@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "contract_id": "rare-disease-technical-arrays-r-rust-supplement-v1",
+  "frozen_utc": "2026-12-13T22:24:29.906962+00:00",
+  "primary_contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+  "pair": [
+    "R",
+    "Rust"
+  ],
+  "reason": "Before aggregate pairwise numerical comparison, independent review found C native missing-address status23646 for EPIC versus R zero raw M/U missing. The native C source assumes strictly ascending IDAT addresses for binary lookup. Add a separately labelled R/Rust diagnostic to distinguish upstream C lookup limitations from Rust stage behavior; do not replace the two original C-reference comparisons.",
+  "scope": "Exactly both original arrays, all six stages and every full original row/field. Inherit all exact/tolerant criteria, inputs, pins and resource limits unchanged.",
+  "selection": "No individual probe, stage or platform selection. No tolerance or numeric-method changes.",
+  "original_contract_preserved": true,
+  "primary_pair_acceptance_overridden": false,
+  "promotion": "Supplementary diagnostic only; does not qualify a default backend or scientific route."
+}

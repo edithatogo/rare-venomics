@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-13T22:20:05.707704+00:00",
+  "status": "completed_all_six_reference_stages",
+  "actual_exit_code": 0,
+  "platform": "EPIC",
+  "complete_probe_rows": 866553,
+  "comparison_contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+  "command": [
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-environment/bin/Rscript",
+    "--vanilla",
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/technical_array_reference.R",
+    "EPIC",
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/mask-tracks.tsv.gz",
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-source",
+    "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01"
+  ],
+  "environment": {
+    "R_LIBS_USER": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-library-serial",
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1"
+  },
+  "script_sha256": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c",
+  "r_source_revision": "8b1fcfaed89b28e0def8b031a81611a0a770053c",
+  "r_source_sha256": {
+    "sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+    "SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+    "mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+    "readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+    "background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+    "dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+    "channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+    "detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+    "QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+    "open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5"
+  },
+  "source_verification": "Downloaded unchanged by size and SHA256 before execution; rehashed against the same existing pins after execution.",
+  "input_verification": "Source/audit intake checked before the run by platform writer; all declared files rehashed against the frozen contract after the run.",
+  "declared_input_objects": {
+    "assets/EPIC/EPIC.ordering.tsv.gz": {
+      "bytes": 7756734,
+      "sha256": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f"
+    },
+    "assets/EPIC/EPIC.hg38.coord.tsv.gz": {
+      "bytes": 5505138,
+      "sha256": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7"
+    },
+    "assets/EPIC/EPIC.hg38.mask.cm": {
+      "bytes": 365760,
+      "sha256": "28a4d03b714fe84fb64985fd9ed4826c51f7d619e9361d249bbce80e3f0d447e"
+    },
+    "assets/EPIC/EPIC.hg38.mask.cm.idx": {
+      "bytes": 733,
+      "sha256": "bf0ba81485964e805f2c6652e5e1d336c895185c4391f500f23deba7eaa8e593"
+    },
+    "assets/EPIC/EPIC.typeI_ext.tsv.gz": {
+      "bytes": 91446,
+      "sha256": "e2ecbe9c7bc7610a298427bf623b9c5f881ab40aa7d47e89bf103d8d1222a4db"
+    },
+    "assets/EPIC/Q.tsv": {
+      "bytes": 11283196,
+      "sha256": "395c2358710bc4b881021a48cc003aacd03ba650ec5dc8bf0b417ccbd3c6629e"
+    },
+    "assets/EPIC/mask-tracks.tsv.gz": {
+      "bytes": 3396751,
+      "sha256": "a808e4ea5236828c62a0c174f86d49ddff61d794222dd366898fb49bac116679"
+    },
+    "EPIC/200144450018_R04C01_Grn.idat": {
+      "bytes": 13687019,
+      "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+    },
+    "EPIC/200144450018_R04C01_Red.idat": {
+      "bytes": 13687019,
+      "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+    }
+  },
+  "runtime_receipt_sha256": "7f0215d2aa5b203da5ba223556dc3d643d34607eabd88043e7a5c9053d297bed",
+  "runtime_binary_sha256": {
+    "r-environment/bin/Rscript": "fff195e6daf469caf79accf49887c26890e7ef47e5880fe21f4ba19045c10da7",
+    "r-environment/lib/R/lib/libR.so": "1fba298fa3e166a3e3fab108d38c56c118a1df713e4878bec8baf79e127aa24f",
+    "r-library-serial/preprocessCore/libs/preprocessCore.so": "ddea7ce545f319e3ff206d77a8b0b14c1f62ebb2c4709c841821c1c974dc9663"
+  },
+  "output_sha256": {
+    "Q.tsv": "85a3c301222fc879d1b7ca95565d0cad3ee93421a47bd580a7f4763059ceead8",
+    "QC.tsv": "a3384ffe6b2abef42b02edb4ae8054bb63654685f473c066f8c2507e985af15e",
+    "QCD.tsv": "a60f78872a4a344a7566054d581ff9f437a7e1b0834f629e3c4655dec3165c7f",
+    "QCDP.tsv": "9dfae1b1263755cd9958f2d26e4f70b1ff9b9fa56feb545e3e8a9dc92c9fd669",
+    "QCDPB.tsv": "30a0ac32886b638f8aa60ddfa22a818cccb0d00cf669ecb056c23074e81d985a",
+    "adapter-scope.txt": "dfac565a13001d39e08cf0317c9916b83f439ebb481f0c7788d4f1cf6d8a8b2f",
+    "background-mask-ids.txt": "8ff6f3902d4f57b27d8a60c05cf81c2dbd55c15ef8f266de9532c8ddc599084f",
+    "completed.txt": "df668dd6f4a304e88b71ccdb094a33e6f6495640cdae98544c05f3833779570d",
+    "control-row-ids.txt": "700621978169eb73e3a6fec7ecacf80a26d94bb0138bd5174c8bcbb2b88ff232",
+    "input-mask-tracks.tsv": "ff73885f37604d17f6875599d8b4caabff9a6e45c9b9b9b55acf008d31edb87b",
+    "negative-row-ids.txt": "ec85cac18ee55c199a60b1c1c47712d5687a79ebfe7e25c75d85965a6d57b632",
+    "original-G.f64": "62e49d0b706f7e923638ffc7e727c4d1642d206402a649748b38477e7b4bde8a",
+    "original-GN.f64": "18e48f06e64706286273a40f2fa0b1e430126dbc4cd2c2d872bbc66432d9f1da",
+    "original-R.f64": "6f9af114c71916bd0516bbc3216ebac7d2554545b4799a6df40db4a4cfb872af",
+    "original-RN.f64": "18e48f06e64706286273a40f2fa0b1e430126dbc4cd2c2d872bbc66432d9f1da",
+    "original-address-ids.txt": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9",
+    "pool-lineage.tsv": "b620fcaf7a9d43c385c13cf9cb5efe7beb31d29b5c66dd3fad279ca109dca635",
+    "probe-ids.txt": "3b534fac880814912d705ff7961d3497916dbdb1ac859a54809d971825ad608a",
+    "q-mask-ids.txt": "3529ab50dfe871cd60f52a8a4473051bec8ba8651d9b2becc43cd33e926b91cf",
+    "q-track-names.txt": "01f99fe2f8b4626b6babe18bdd1eac6b368152b566d291be65d0546321a8d4c9",
+    "raw.tsv": "07139d2653f41f09c845bf9bb162a7c65161578be036eb29475fb10f0f7075cf",
+    "session-info.txt": "fa082c91a8bd6ba9352074729075132dc80e0576334b92b961bb78764c059056",
+    "stage-summary.tsv": "bd5c6112e23b20d3795cc54e962286267a8c01e6ad9d2cb23874fc8680c669b8"
+  },
+  "log_sha256": "34f6f412fa74d2510a4e3249a44cac46b582d74999aef38bdcbd824b1b6569d5",
+  "observed_warning": "dplyr binary was built under R4.5.3; actual required runtime remains R4.5.2.",
+  "reference_mode": "unchanged_source_functions_with_declared_annotation_cache_adapter_not_installed_sesame_package",
+  "comparison_performed": false,
+  "scientific_admission": false,
+  "per_probe_outputs_private": true
+}

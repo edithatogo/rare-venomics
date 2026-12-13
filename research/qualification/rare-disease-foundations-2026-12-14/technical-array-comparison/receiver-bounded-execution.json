@@ -1,0 +1,60 @@
+{
+  "aggregate_bytes_equal_attempt01": true,
+  "aggregate_path": "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-02.json",
+  "aggregate_sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+  "aggregate_status": "diagnostic_complete",
+  "command": [
+    "tools/hf-release/.venv/bin/python",
+    "scripts/qualify_technical_arrays.py",
+    "--input-root",
+    "artifacts/integration/gm12878-technical-inputs",
+    "--c-root",
+    "artifacts/verification/rare-disease-foundations/technical-array-execution/C",
+    "--r-root",
+    "artifacts/verification/rare-disease-foundations/technical-array-execution/R",
+    "--rust-root",
+    "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust",
+    "--output",
+    "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-02.json"
+  ],
+  "completed_utc": "2026-12-13T22:40:47.989728+00:00",
+  "elapsed_seconds": 276.2953425200003,
+  "environment_overrides": {
+    "PYTHONUNBUFFERED": "1"
+  },
+  "log_path": "artifacts/runtime/technical-array/comparison-attempt-02.log",
+  "log_sha256": "a877878ee56b75e17bcef72f6de63cc8c96f7e61c2c44d9e2bc8b0861824cb22",
+  "observed_exit_code": 0,
+  "original_R_wall_bound": "not measured or enforced; no R rerun performed by this wrapper",
+  "original_receiver_wall_bound": "not measured or enforced; attempt01 preserved unchanged",
+  "primary_all_parity_passed": false,
+  "python_executable_sha256": "a7c70ccf838d4e70a0d33ea7227d870d6f5b0d63004e41e8ced94133d3497af4",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "source_and_prior_artifact_sha256_after": {
+    "artifacts/runtime/technical-array/receiver-execution-receipt.json": "3f0ffe9f5548941d864b1b76ad38d79495d3e500079084f17ca1974adbb4f742",
+    "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-01.json": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/supplementary-pair-contract.json": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c",
+    "scripts/qualify_technical_arrays.py": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+    "scripts/tests/test_qualify_technical_arrays.py": "66aab74b0ab39d093138988593bcb7b34a16ccfef5c26e13bae504b084b6a453"
+  },
+  "source_and_prior_artifact_sha256_before": {
+    "artifacts/runtime/technical-array/receiver-execution-receipt.json": "3f0ffe9f5548941d864b1b76ad38d79495d3e500079084f17ca1974adbb4f742",
+    "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-01.json": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/supplementary-pair-contract.json": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c",
+    "scripts/qualify_technical_arrays.py": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+    "scripts/tests/test_qualify_technical_arrays.py": "66aab74b0ab39d093138988593bcb7b34a16ccfef5c26e13bae504b084b6a453"
+  },
+  "source_and_prior_artifacts_unchanged": true,
+  "started_utc": "2026-12-13T22:36:11.688262+00:00",
+  "status": "diagnostic_complete",
+  "supplementary_all_parity_passed": false,
+  "timed_out": false,
+  "timeout_implementation": "subprocess.run(timeout=900), TimeoutExpired retained as failure",
+  "timeout_seconds": 900,
+  "working_directory": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations",
+  "wrapper_path": "artifacts/runtime/technical-array/receiver-bounded-attempt-02.py",
+  "wrapper_sha256": "ab52a435ab24c8812b53711e02a8bbac54d565f253038056b324d7b2b6b403fe"
+}

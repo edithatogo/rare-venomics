@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "recorded_utc": "2026-12-13T22:33:42.265470+00:00",
+  "status": "diagnostic_complete",
+  "observed_tool_exit_code": 0,
+  "elapsed_seconds": null,
+  "elapsed_note": "No monotonic stopwatch was captured; no runtime-performance claim is made.",
+  "command": [
+    "tools/hf-release/.venv/bin/python",
+    "scripts/qualify_technical_arrays.py",
+    "--input-root",
+    "artifacts/integration/gm12878-technical-inputs",
+    "--c-root",
+    "artifacts/verification/rare-disease-foundations/technical-array-execution/C",
+    "--r-root",
+    "artifacts/verification/rare-disease-foundations/technical-array-execution/R",
+    "--rust-root",
+    "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust",
+    "--output",
+    "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-01.json"
+  ],
+  "environment": {
+    "PYTHONUNBUFFERED": "1"
+  },
+  "receiver_sha256": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+  "test_sha256": "66aab74b0ab39d093138988593bcb7b34a16ccfef5c26e13bae504b084b6a453",
+  "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+  "supplementary_contract_sha256": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c",
+  "aggregate_sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+  "log_sha256": "3e0127e64867201a215b135bd3543b7288b31f68d5b033e268db8eeb2bfcc3c3",
+  "full_families_validated": true,
+  "primary_all_parity_passed": false,
+  "supplementary_all_parity_passed": false,
+  "supplementary_overrides_primary": false,
+  "scientific_admission": false,
+  "verification": {
+    "unit_tests": 13,
+    "unit_test_exit_code": 0,
+    "ruff_check_exit_code": 0,
+    "ruff_format_check_exit_code": 0,
+    "strict_pyright_errors": 0,
+    "strict_pyright_warnings": 0,
+    "coverage": {
+      "covered_lines": 213,
+      "num_statements": 214,
+      "percent_covered": 99.2,
+      "percent_covered_display": "99",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 99.53271028037383,
+      "percent_statements_covered_display": "99",
+      "num_branches": 36,
+      "num_partial_branches": 1,
+      "covered_branches": 35,
+      "missing_branches": 1,
+      "percent_branches_covered": 97.22222222222223,
+      "percent_branches_covered_display": "97"
+    }
+  }
+}

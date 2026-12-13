@@ -1,0 +1,1494 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "rare-disease-technical-references-r03-r05-2026-12-14",
+  "reviewed_on": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+  "candidate_revision_scope": "Current base; uncommitted adapter and contract bytes are bound below. No claim that this base contains the additions.",
+  "scope": "Independent read-only review of the new C/R technical-array diagnostic wrappers and their original fixed public GM12878 execution records. No duplicate full-array executions, source edits, input reordering, numerical tuning or pairwise full comparison was performed by this reviewer.",
+  "execution_mode": "actual_separate_independent_agent_context",
+  "reviewers": [
+    {
+      "context": "/root/platform_reference",
+      "role_ids": [
+        "R03",
+        "R05"
+      ],
+      "independent_of_author_contexts": [
+        "/root",
+        "/root/statistical_receivers"
+      ],
+      "model": "GPT-6 Astra Pro",
+      "limitation": "One independent reviewer with two lenses. Reviewer previously performed the separate public-source intake, mask export and shared unchanged native build; those contributions are corroborating evidence, not an independent second build or source acquisition."
+    }
+  ],
+  "candidate_file_sha256": {
+    "scripts/tests/technical_array_reference.R": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c",
+    "scripts/tests/technical_array_reference.c": "292d4c2f74543dde43a7b31b3e326f8991ec6392bc7962cb23d0639acdb079e0",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "research/qualification/t07-reference-2026-11-23/reference-sources.json": "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b",
+    "research/qualification/t07-reference-2026-11-23/preprocesscore-source.json": "3aa3604133dbd5a8a1fbd1004d832f7e7b3021de6b0c82b6a60a3d7b9938fb87",
+    "research/qualification/t07-reference-2026-11-23/environment-qcdpb-packages.json": "baadc1db7699e8f3ee50515b89de60be96c9882d6baf1430fdfc8638f1807f97",
+    "research/qualification/t07-reference-2026-11-23/runtime-linux64-explicit.txt": "215dfe3f2992ce9a61021b4403fc3c2a05b11b6a0a5823487565da4638d5c8ae"
+  },
+  "reference_source_pins": {
+    "C": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+    "YAME": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+    "R": "8b1fcfaed89b28e0def8b031a81611a0a770053c",
+    "R_original_file_sha256": {
+      "sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+      "SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+      "mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+      "readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+      "background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+      "dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+      "channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+      "detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+      "QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+      "open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5"
+    },
+    "C_inspected_file_sha256": {
+      "include/sesame.h": "10f9d307bf9e1b6c13d4ab9648483ceba0ca8acf2d5bda1837b1968163d54d89",
+      "src/idat.c": "76ac9dad3d4dbf45416f969cda6baafb449df54071d3587c937132fb2ef7fde1",
+      "src/sigdf.c": "df0c248bc0ae56a3ffec3411a829374f55a4ed1424fc5065a10401bbbcf0c58e",
+      "src/mask.c": "b51d9338ad379bfc55340aedcdd15ad414ace9e36beeb22ba448877463d51bfa",
+      "src/prep.c": "eb087f3e8a8227dac1f96d5309053077473e9baf601a799739fd61eadc41de3a"
+    },
+    "native_checkout_exact_and_clean": true
+  },
+  "findings": [
+    {
+      "id": "RD-TECHREF-R03-01",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "The pinned native C reader must not treat present EPIC manifest addresses as absent.",
+      "evidence": [
+        "artifacts/integration/sesame-foundations-native/src/sigdf.c: static addr_find and sesame_sigdf_from_idats",
+        "artifacts/integration/sesame-foundations-native/src/idat.c: sesame_idat_read preserves numeric field102 order",
+        "artifacts/integration/sesame-foundations-native/include/sesame.h: public IDAT and SigDF API",
+        "artifacts/verification/rare-disease-foundations/technical-array-execution/C/EPIC/native-status.tsv",
+        "independent_checks.address_lookup_diagnostic"
+      ],
+      "observation": "The original EPIC address axis has 1,052,641 unique addresses and 10,150 descending adjacent pairs, beginning at zero-based position 1,032,278. Every required manifest address is present by exact membership. The pinned C static addr_find assumes ascending input and uses binary search; the public reader preserves file order and neither validates nor canonicalizes it. Reproducing the exact C midpoint/control flow on the preserved R-exported original address axis produces exactly 23,646 falsely missing probe rows, matching the native C execution status. EPICv2 has a strictly ascending unique axis and exactly two genuinely missing manifest rows, matching its C status.",
+      "interpretation": "This is an unresolved upstream C reference defect exposed by the new technical fixture. It is not an adapter numeric tolerance issue, a missing source object, a true absence of 23,646 EPIC probes, or a reason to alter the original array. The complete original C EPIC pipeline is unqualified from raw assembly onward.",
+      "recommended_action": "Keep original EPIC C parity and default promotion blocked; preserve the original C execution and failed comparison. A correction requires a separately reviewed reference revision or an explicitly separate transformation contract preserving original lineage and failure evidence. Do not quietly sort or replace the original inputs. The diagnostic adapters may integrate because they expose this failure; this package does not modify native C or promote the route.",
+      "status": "open"
+    },
+    {
+      "id": "RD-TECHREF-R03-02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "The C and R adapters invoke the intended unchanged Q/C/D/P/B stage semantics and explicit default parameters.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.c: stage loop and public API calls",
+        "scripts/tests/technical_array_reference.R: prepSesame stage loop",
+        "artifacts/runtime/technical-array/r-source/open.R",
+        "artifacts/runtime/technical-array/r-source/channel_inference.R",
+        "artifacts/runtime/technical-array/r-source/dye_bias.R",
+        "artifacts/runtime/technical-array/r-source/detection.R",
+        "artifacts/runtime/technical-array/r-source/background.R"
+      ],
+      "observation": "C directly calls sesame_prep_quality_mask, sesame_prep_infer_channel(sdf,0,0), sesame_prep_dye_bias_nl, sesame_poobah_pvals and sesame_prep_poobah with threshold 0.05/combine_neg 1, then sesame_prep_noob with combine_neg 1/offset 15. R runs unchanged prepSesame one code at a time with native defaults: qualityMask, inferInfiniumIChannel(FALSE,FALSE), dyeBiasNL(mask=TRUE), pOOBAH(combine.neg=TRUE, threshold 0.05), and noob(combine.neg=TRUE, offset 15). Bead filtering is disabled equivalently by C 0 / R NULL. Detection values are computed on QCD before P and retained through P/B.",
+      "interpretation": "The wrappers align intended API parameters and stage lineage. This observation does not assert numeric equivalence of those implementations, especially after the original EPIC C address failure.",
+      "recommended_action": "Use the unchanged frozen per-stage comparison criteria and retain any original C or Rust mismatch.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHREF-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "R quality and background mask adapters preserve complete literal identity and the distinct native track selections.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.R: complete Probe_ID validation, mask_db and retrieval adapter",
+        "artifacts/runtime/technical-array/r-source/mask.R: recommendedMaskNames, getMask and backgroundMask",
+        "artifacts/integration/sesame-foundations-native/src/mask.c: REC_HUMAN and BG_NAMES",
+        "independent_checks.mask_and_control_sets"
+      ],
+      "observation": "Only sesameDataList/Get/Has retrieval is adapted to an explicitly labeled local cache containing every pinned decoded track. Original native mask selection functions are unchanged. The supplied leading Probe_ID vector must exactly equal the complete manifest order; bits, names and duplicate identity are checked. Independently recomputed Q and background membership from the private all-track tables and matched every R-emitted ID set: EPIC Q 44,339 / background 29,165, EPICv2 Q 31,983 / background 22,727. The five Q names and applicable three background names match pinned C/R definitions.",
+      "interpretation": "This receives use of the declared pinned native annotation table in R. It is not independent sesameData cache acquisition or evidence that an installed sesameData release has identical annotation. The background set is not replaced with Q or M_general.",
+      "recommended_action": "Retain the declared annotation-adapter scope and full-row checks.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHREF-R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Raw channels, controls and negative-control lineage remain explicit and are not fabricated by the R adapter.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.R: readIDAT, paired Quants validation, original binary exports and chipAddressToSignal",
+        "artifacts/runtime/technical-array/r-source/sesame.R: chipAddressToSignal",
+        "artifacts/runtime/technical-array/r-source/SigDFMethods.R: signalMU, oobG, oobR and controls",
+        "artifacts/runtime/technical-array/r-source/detection.R: negControls",
+        "R execution receipts and pool-lineage.tsv for both platforms"
+      ],
+      "observation": "Unchanged readIDAT supplies both channels, and exact ordered unique address identity is required before combining G/R/GN/RN. Full original values are retained privately as little-endian binary64 arrays. The only manifest conversion is declared Type-II channel representation2 to NA for unchanged chipAddressToSignal; probe order is then checked. No controls attribute is injected. Each platform carries 635 literal control-row IDs and 411 negative-row IDs; independent full-table checks matched these ordered identity lists. Native negControls selects the existing negative rows, so neither tested fixture requires the controls fallback. Pool summaries retain background exclusion and positive/finite pool counts.",
+      "interpretation": "The reference uses the declared source rows rather than inventing a controls annotation. C and R both require ordered paired address equality; expected internal barcode validation belongs to the separate Rust adapter and exact source-object bindings, not these C/R wrappers.",
+      "recommended_action": "Preserve full raw/control/negative provenance and avoid claiming separately installed controls annotation or independent donors.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHREF-R05-05",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The common TSV preserves native missingness, masks, beta and detection lineage without converting held or absent observations to zero.",
+      "evidence": [
+        "scripts/tests/technical_array_reference.R: numeric_text and emit",
+        "scripts/tests/technical_array_reference.c: number and snapshot",
+        "artifacts/integration/sesame-foundations-native/src/sigdf.c: sesame_signal_mu and sesame_get_betas",
+        "independent_checks.retained_R_table_validation",
+        "R stage-summary.tsv for both platforms"
+      ],
+      "observation": "Both adapters emit literal full IDs/channel, unmasked M/U, native masked and unmasked beta, detection p and binary mask; numeric fields use 17-digit binary64 text with NA as missing. C rejects infinities and I/O failure; R rejects nonfinite numeric values and invalid beta/p ranges. Independent complete-row scans of R raw and QCDPB tables on both platforms verified ordered IDs, finite-or-NA encoding, beta missing iff masked or unmasked-beta missing, and exact beta equality on unmasked rows. EPICv2 has two raw M/U/unmasked-beta missing rows throughout, with Q beta NA 31,985 versus mask 31,983; P then masks both, leaving final beta NA/mask 50,458. EPIC final beta NA/mask 108,062. Detection is allNA before P and fully finite after P.",
+      "interpretation": "Missing-address observations are retained in the row universe and remain distinguishable from quality-mask effects. The original C EPIC artifact separately contains the unresolved false-missing behavior in RD-TECHREF-R03-01; no export fix masks it.",
+      "recommended_action": "Maintain all original denominators and NA positions in comparison; do not intersect rows or treat successful export as parity.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHREF-R03-06",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Actual C/R source, runtime, input and output evidence is bound to exact bytes and genuine completed executions.",
+      "evidence": [
+        "artifacts/verification/rare-disease-foundations/technical-array-execution/C/execution.json",
+        "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01/execution-receipt.json",
+        "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-01/execution-receipt.json",
+        "artifacts/runtime/technical-array/runtime-receipt.json",
+        "artifacts/runtime/technical-array/source-intake.json",
+        "independent_checks.byte_bindings"
+      ],
+      "observation": "C compiled with -std=c11 -O2 -Wall -Wextra -Werror and completed both original arrays with exit 0; every current source, 23 linked object/archive, 18 input and 14 output binding matches its receipt. Both actual R runs completed all six stages with exit 0. For each R run, all 10 original R source hashes, 3 runtime binaries, 9 declared input objects, 23 output files, script, log, contract and runtime receipt hashes match. All 111 installed conda package metadata records match the historical exact lock inventory. Serial preprocessCore source/shared-library hashes match and the loaded library path and versions are asserted inside the adapter.",
+      "interpretation": "These are actual completed reference executions, not source inspection passed off as execution. Completion remains separate from parity. R execution is unchanged sourced functions with a declared annotation cache adapter, not full installed sesame package qualification. Local package metadata and explicit binary hashes corroborate the runtime; this review does not attest every installed runtime file or reproduce the upstream build independently.",
+      "recommended_action": "Retain exact execution receipts and scope; let the separate full comparator decide per-stage parity.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHREF-R03-07",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Malformed R annotation inputs fail at the intended receiving boundaries, and partial executions cannot imply completed stage qualification.",
+      "evidence": [
+        "artifacts/runtime/technical-array/adapter-adversarial/receipt.json",
+        "artifacts/runtime/technical-array/adapter-adversarial/misordered_id.log",
+        "artifacts/runtime/technical-array/adapter-adversarial/duplicate_id.log",
+        "artifacts/runtime/technical-array/adapter-adversarial/invalid_bit.log",
+        "artifacts/runtime/technical-array/adapter-adversarial/missing_track.log",
+        "scripts/tests/technical_array_reference.R: completed marker only after all stage writes",
+        "scripts/tests/technical_array_reference.c: return-code and fclose failure propagation"
+      ],
+      "observation": "Inspected four actual author-executed adversarial cases: misordered/duplicate mask IDs fail exact identity assertions, invalid bits fail binary validation, and missing Q tracks fail required track membership before raw IDAT decoding. Their logs reach the intended distinct assertions, not a shared unrelated runtime failure. Actual successful runs have all six stage records and final completion markers. C propagates failed native calls, unsupported platform/count, output creation/write/close errors and nonfinite exports.",
+      "interpretation": "The wrappers expose failures without fabricating completed results. Resource/file bounds and exact input pins are provided by the task-specific acquisition/execution/receiving route, not a generic untrusted-input sandbox inside these standalone wrappers.",
+      "recommended_action": "Keep validation and completion evidence separate from numerical acceptance.",
+      "status": "resolved"
+    }
+  ],
+  "independent_checks": {
+    "mask_and_control_sets": {
+      "execution": "actual independent streaming read of the already pinned complete private all-track masks and R-exported identity lists",
+      "all_sets_and_literal_ordered_control_lists_match": true,
+      "observations": [
+        {
+          "platform": "EPIC",
+          "rows": 866553,
+          "Q": 44339,
+          "background": 29165,
+          "controls": 635,
+          "negatives": 411
+        },
+        {
+          "platform": "EPICv2",
+          "rows": 937690,
+          "Q": 31983,
+          "background": 22727,
+          "controls": 635,
+          "negatives": 411
+        }
+      ]
+    },
+    "retained_R_table_validation": {
+      "execution": "actual independent complete-row validation of R raw and final exported artifacts; no reprocessing",
+      "scanned_rows": 3608486,
+      "all_rows_literal_ordered_ID_hash_matches": true,
+      "all_rows_beta_mask_relation_and_finite_NA_encoding_passed": true,
+      "observations": [
+        {
+          "platform": "EPIC",
+          "stage": "raw",
+          "rows": 866553,
+          "masked": 0,
+          "beta_na": 0,
+          "unmasked_beta_na": 0,
+          "methylated_na": 0,
+          "unmethylated_na": 0,
+          "detection_na": 866553
+        },
+        {
+          "platform": "EPIC",
+          "stage": "QCDPB",
+          "rows": 866553,
+          "masked": 108062,
+          "beta_na": 108062,
+          "unmasked_beta_na": 0,
+          "methylated_na": 0,
+          "unmethylated_na": 0,
+          "detection_na": 0
+        },
+        {
+          "platform": "EPICv2",
+          "stage": "raw",
+          "rows": 937690,
+          "masked": 0,
+          "beta_na": 2,
+          "unmasked_beta_na": 2,
+          "methylated_na": 2,
+          "unmethylated_na": 2,
+          "detection_na": 937690
+        },
+        {
+          "platform": "EPICv2",
+          "stage": "QCDPB",
+          "rows": 937690,
+          "masked": 50458,
+          "beta_na": 50458,
+          "unmasked_beta_na": 2,
+          "methylated_na": 2,
+          "unmethylated_na": 2,
+          "detection_na": 0
+        }
+      ]
+    },
+    "address_lookup_diagnostic": {
+      "execution": "actual read-only diagnostic on preserved R-exported original address axes and exact pinned manifest tables",
+      "algorithm": "Compare complete address membership with a direct reproduction of pinned C addr_find: lo=0, hi=n-1, mid=lo+((hi-lo)>>1), early equality return, then lo/hi adjustment. No sorting, data edits or full preprocessing rerun.",
+      "observations": [
+        {
+          "platform": "EPIC",
+          "address_rows": 1052641,
+          "unique_addresses": 1052641,
+          "descending_adjacent_pairs": 10150,
+          "first_descending_zero_based_position": 1032278,
+          "exact_membership_missing_probe_rows": 0,
+          "exact_C_midpoint_search_missing_probe_rows": 23646,
+          "native_status_missing_probe_rows": 23646,
+          "false_missing_probe_rows": 23646,
+          "python_bisect_initial_diagnostic_missing_probe_rows": 23645,
+          "note": "Python bisect search path differs on unsorted arrays; only the exact C midpoint/control-flow reproduction explains the native count."
+        },
+        {
+          "platform": "EPICv2",
+          "address_rows": 1105209,
+          "unique_addresses": 1105209,
+          "descending_adjacent_pairs": 0,
+          "exact_membership_missing_probe_rows": 2,
+          "exact_C_midpoint_search_missing_probe_rows": 2,
+          "native_status_missing_probe_rows": 2,
+          "false_missing_probe_rows": 0
+        }
+      ],
+      "public_api_audit": "Header exposes sesame_idat_read/free and sesame_sigdf_from_idats. No public sorting/canonicalization or alternate address lookup exists. Implementation relies on ascending addresses, but public header neither documents that precondition nor validates it.",
+      "source_files_unchanged": true,
+      "original_input_files_unchanged": true,
+      "original_C_artifacts_unchanged": true
+    },
+    "byte_bindings": {
+      "C": {
+        "source_files": 1,
+        "native_objects_and_archives": 23,
+        "input_objects": 18,
+        "output_files": 14,
+        "binary_matches": true,
+        "mismatches": []
+      },
+      "R_each_platform": {
+        "source_files": 10,
+        "runtime_binaries": 3,
+        "input_objects": 9,
+        "output_files": 23,
+        "script_log_contract_runtime_receipt_match": true,
+        "mismatches": []
+      },
+      "runtime": {
+        "historical_package_inventory": 111,
+        "installed_metadata_records": 111,
+        "metadata_name_version_build_url_size_sha256_match": true,
+        "original_and_sha256_lock_hashes_match": true,
+        "serial_preprocessCore_source_and_shared_library_hashes_match": true,
+        "full_installed_file_rehash_performed": false
+      }
+    },
+    "adversarial_execution_inspected": {
+      "author_executed_cases": 4,
+      "reviewer_reexecuted_cases": 0,
+      "source_sha256": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c",
+      "cases": [
+        "misordered_id",
+        "duplicate_id",
+        "invalid_bit",
+        "missing_track"
+      ],
+      "all_fail_at_expected_assertion_before_raw_decode": true
+    }
+  },
+  "actual_execution_evidence": {
+    "C": {
+      "receipt": "artifacts/verification/rare-disease-foundations/technical-array-execution/C/execution.json",
+      "receipt_sha256": "c19902d01465bc9bcbcc93c6ae2df7551ecd8ec9bcd3755755087e7044f3bdec",
+      "commands": [
+        {
+          "argv": [
+            "cc",
+            "-std=c11",
+            "-O2",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-I/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/include",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/technical_array_reference.c",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cache.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/calibrate.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cbs.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cgwrite.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cnv.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/collapse.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/deidentify.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/describe.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/dml.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/idat.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/impute.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/index.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/liftover.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/mask.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/numerics.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/prep.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/qc.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/region.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/sigdf.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/util.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/vcf.o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/libyame.a",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/htslib/libhts.a",
+            "-lpthread",
+            "-lz",
+            "-lm",
+            "-lrt",
+            "-lcurl",
+            "-o",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/technical-reference"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 0.366,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/technical-reference",
+            "EPIC",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.hg38.mask.cm",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/EPIC"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 11.677,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/technical-reference",
+            "EPICv2",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.ordering.tsv.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.hg38.mask.cm",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/EPICv2"
+          ],
+          "returncode": 0,
+          "elapsed_seconds": 12.08,
+          "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "binary_sha256": "c7c427a9d9923337b9a6cc6cb187fec1455c59069cf6ebc237ff59ea09b3bb6b",
+      "native_object_sha256": {
+        "src/cache.o": "e821e8ab9b26bd58285a62fd7e260bebe9ff3f6daccde33c85f4cfbcca63d254",
+        "src/calibrate.o": "f848beadda292f3153cb7feaa0412011511e8bc27bd2b63e65f526eaac517707",
+        "src/cbs.o": "cd3a75fd5a63bd1cdb62b24b65b42ce22a7900117a6a2649396e006c28655956",
+        "src/cgwrite.o": "71d933fb522b00697bf45b3b6f4e449d41cd8f41cf3fab534631f5c5962b0453",
+        "src/cnv.o": "7630bb3f607afbc395291cec4d0b9a545f84243e3f66ef058cdc46c89fff63e0",
+        "src/collapse.o": "aba6c692e10496b7fda45279976680f4c3c5b57f5ad03f680376b641a8aa192a",
+        "src/deidentify.o": "41ffa319c3e2a0e1d2f99764f8e97ca2a89e6153ae2da18fb65008b7273ff006",
+        "src/describe.o": "04a5f09032f0760a8d0bb5bf11a81e7c48403d09132ac7aba3794750d23070be",
+        "src/dml.o": "07e3a9e9dbc2731cbbc87db9b1a46c217ac986ddfd456af02a10a325de7be4b9",
+        "src/idat.o": "b3c429e22ebca05ecd85552918005e67ff465781884067405b398f03637b359b",
+        "src/impute.o": "003610421db7dc33fba8dda5feda234f158e3b59951b52b43246f3d2f05c357d",
+        "src/index.o": "4352b7dc582ecb03ab25635f169b4a9e718e6c72d5242374b88ccfc29a2ebe71",
+        "src/liftover.o": "562f02a2b4f84045eb0d1e4c13db34a376919b4aea12e8c52959d55f13be4f01",
+        "src/mask.o": "acc4db806df1f23d17833f83f0887f220da80d90f71e62d7cf6ea9f38a15558e",
+        "src/numerics.o": "2c97811147349a64c4ff2eedf46dca51de10f094b0114c8b9ac3c9efab7637da",
+        "src/prep.o": "f7dc2f80b33507b305ad20fd833c0f598d13fbbbf927584db735857a8fe3dd1d",
+        "src/qc.o": "f49996c124f60bc355860b165d722bba459034ab058847991f367f5d6471bc2d",
+        "src/region.o": "8be77d28245d77e5503adf73a15f5e356ee8e909aed2f0cc34a949f1ace42dcd",
+        "src/sigdf.o": "4b86569a75af352482bf14ad67224f13fbde96c996c270b76070e87f820dad8c",
+        "src/util.o": "a7ef9fb0ce8a097b3538e80a0958523ff8168833bb18e61ffc89f83103d2d093",
+        "src/vcf.o": "f1c2da2a7c4226511d60bc6ad980703e1bd9d0a3c77d3e2adfd3da64cb88a818",
+        "YAME/libyame.a": "e9765d5e9f7928ac4a43ce14c2dd4c30d750dcab7efc3a0c18c282f6063505a0",
+        "YAME/htslib/libhts.a": "53c2f5763f0806e5ade3a925283e14beddcf3de938046082b60789ea1167a17d"
+      },
+      "status": "executed_complete_outputs_not_yet_compared",
+      "original_outputs_sha256": {
+        "EPIC": {
+          "Q.tsv": {
+            "bytes": 57885723,
+            "sha256": "c41b71ca0408e0e34959931a1b83b169e7985e50596cd7b4fa7e252c174c300e"
+          },
+          "QC.tsv": {
+            "bytes": 57886060,
+            "sha256": "5ebbf9aaf3ffd0baed9577102986e032469dc4d3a87c989ffbea82b725ea0266"
+          },
+          "QCD.tsv": {
+            "bytes": 64441880,
+            "sha256": "8ec11441f82a80fa562e923b6d9ebca6cf15c5c09e1e96f3b12849f465e168f7"
+          },
+          "QCDP.tsv": {
+            "bytes": 78512706,
+            "sha256": "47d1e15cbe68f43d083b3ae98609e9e7e6872a896cb49ab91fd2aff3f494c95d"
+          },
+          "QCDPB.tsv": {
+            "bytes": 95040611,
+            "sha256": "27deafc3eddecf65494c637b71d12682c781b767911ea687665004628ab8c9fc"
+          },
+          "native-status.tsv": {
+            "bytes": 150,
+            "sha256": "29843717464afed3afc6f8d04fb6899aedabdf50859c4bb50d486c4178045aba"
+          },
+          "raw.tsv": {
+            "bytes": 58615701,
+            "sha256": "9d37af8edefae873d668536424e368fecf92a2aad540ce1c28149349730e860e"
+          }
+        },
+        "EPICv2": {
+          "Q.tsv": {
+            "bytes": 67623784,
+            "sha256": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c"
+          },
+          "QC.tsv": {
+            "bytes": 67623958,
+            "sha256": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512"
+          },
+          "QCD.tsv": {
+            "bytes": 71824767,
+            "sha256": "d5e05a1f695f3a3db688ef2633dc53bd83fbbf6bf11f2d2ef374a4efbb2e3ecc"
+          },
+          "QCDP.tsv": {
+            "bytes": 89086143,
+            "sha256": "86ea84c1780b9f5cd0dabc3413c7ff4e846f77c820f60d8e1a0985a6492376bb"
+          },
+          "QCDPB.tsv": {
+            "bytes": 111451320,
+            "sha256": "37256a62af8e35540d3ad024029b811548df6c3187e21cae198847be7bd86394"
+          },
+          "native-status.tsv": {
+            "bytes": 126,
+            "sha256": "a728e4fd94ae3ea19e3de17de72b138e49075b46d960657ccfc05e6b414143de"
+          },
+          "raw.tsv": {
+            "bytes": 68167028,
+            "sha256": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985"
+          }
+        }
+      }
+    },
+    "R": {
+      "EPIC": {
+        "receipt": "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01/execution-receipt.json",
+        "receipt_sha256": "f926fee68850c6073685955be5abeb6c4f876b5683818eb90bf389b64d4694a5",
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-environment/bin/Rscript",
+          "--vanilla",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/technical_array_reference.R",
+          "EPIC",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/mask-tracks.tsv.gz",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-source",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01"
+        ],
+        "environment": {
+          "R_LIBS_USER": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-library-serial",
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "actual_exit_code": 0,
+        "status": "completed_all_six_reference_stages",
+        "runtime_binary_sha256": {
+          "r-environment/bin/Rscript": "fff195e6daf469caf79accf49887c26890e7ef47e5880fe21f4ba19045c10da7",
+          "r-environment/lib/R/lib/libR.so": "1fba298fa3e166a3e3fab108d38c56c118a1df713e4878bec8baf79e127aa24f",
+          "r-library-serial/preprocessCore/libs/preprocessCore.so": "ddea7ce545f319e3ff206d77a8b0b14c1f62ebb2c4709c841821c1c974dc9663"
+        },
+        "source_sha256": {
+          "sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+          "SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+          "mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+          "readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+          "background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+          "dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+          "channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+          "detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+          "QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+          "open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5"
+        },
+        "original_outputs_sha256": {
+          "Q.tsv": "85a3c301222fc879d1b7ca95565d0cad3ee93421a47bd580a7f4763059ceead8",
+          "QC.tsv": "a3384ffe6b2abef42b02edb4ae8054bb63654685f473c066f8c2507e985af15e",
+          "QCD.tsv": "a60f78872a4a344a7566054d581ff9f437a7e1b0834f629e3c4655dec3165c7f",
+          "QCDP.tsv": "9dfae1b1263755cd9958f2d26e4f70b1ff9b9fa56feb545e3e8a9dc92c9fd669",
+          "QCDPB.tsv": "30a0ac32886b638f8aa60ddfa22a818cccb0d00cf669ecb056c23074e81d985a",
+          "adapter-scope.txt": "dfac565a13001d39e08cf0317c9916b83f439ebb481f0c7788d4f1cf6d8a8b2f",
+          "background-mask-ids.txt": "8ff6f3902d4f57b27d8a60c05cf81c2dbd55c15ef8f266de9532c8ddc599084f",
+          "completed.txt": "df668dd6f4a304e88b71ccdb094a33e6f6495640cdae98544c05f3833779570d",
+          "control-row-ids.txt": "700621978169eb73e3a6fec7ecacf80a26d94bb0138bd5174c8bcbb2b88ff232",
+          "input-mask-tracks.tsv": "ff73885f37604d17f6875599d8b4caabff9a6e45c9b9b9b55acf008d31edb87b",
+          "negative-row-ids.txt": "ec85cac18ee55c199a60b1c1c47712d5687a79ebfe7e25c75d85965a6d57b632",
+          "original-G.f64": "62e49d0b706f7e923638ffc7e727c4d1642d206402a649748b38477e7b4bde8a",
+          "original-GN.f64": "18e48f06e64706286273a40f2fa0b1e430126dbc4cd2c2d872bbc66432d9f1da",
+          "original-R.f64": "6f9af114c71916bd0516bbc3216ebac7d2554545b4799a6df40db4a4cfb872af",
+          "original-RN.f64": "18e48f06e64706286273a40f2fa0b1e430126dbc4cd2c2d872bbc66432d9f1da",
+          "original-address-ids.txt": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9",
+          "pool-lineage.tsv": "b620fcaf7a9d43c385c13cf9cb5efe7beb31d29b5c66dd3fad279ca109dca635",
+          "probe-ids.txt": "3b534fac880814912d705ff7961d3497916dbdb1ac859a54809d971825ad608a",
+          "q-mask-ids.txt": "3529ab50dfe871cd60f52a8a4473051bec8ba8651d9b2becc43cd33e926b91cf",
+          "q-track-names.txt": "01f99fe2f8b4626b6babe18bdd1eac6b368152b566d291be65d0546321a8d4c9",
+          "raw.tsv": "07139d2653f41f09c845bf9bb162a7c65161578be036eb29475fb10f0f7075cf",
+          "session-info.txt": "fa082c91a8bd6ba9352074729075132dc80e0576334b92b961bb78764c059056",
+          "stage-summary.tsv": "bd5c6112e23b20d3795cc54e962286267a8c01e6ad9d2cb23874fc8680c669b8"
+        },
+        "observed_warning": "dplyr binary was built under R4.5.3; actual required runtime remains R4.5.2.",
+        "comparison_performed": false
+      },
+      "EPICv2": {
+        "receipt": "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-01/execution-receipt.json",
+        "receipt_sha256": "6ff9846ac27805b80153c7788fe03ebb326c3b4f243ce35ee12c1c148ddda582",
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-environment/bin/Rscript",
+          "--vanilla",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/technical_array_reference.R",
+          "EPICv2",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.ordering.tsv.gz",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/mask-tracks.tsv.gz",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-source",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-01"
+        ],
+        "environment": {
+          "R_LIBS_USER": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-library-serial",
+          "OPENBLAS_NUM_THREADS": "1",
+          "OMP_NUM_THREADS": "1"
+        },
+        "actual_exit_code": 0,
+        "status": "completed_all_six_reference_stages",
+        "runtime_binary_sha256": {
+          "r-environment/bin/Rscript": "fff195e6daf469caf79accf49887c26890e7ef47e5880fe21f4ba19045c10da7",
+          "r-environment/lib/R/lib/libR.so": "1fba298fa3e166a3e3fab108d38c56c118a1df713e4878bec8baf79e127aa24f",
+          "r-library-serial/preprocessCore/libs/preprocessCore.so": "ddea7ce545f319e3ff206d77a8b0b14c1f62ebb2c4709c841821c1c974dc9663"
+        },
+        "source_sha256": {
+          "sesame.R": "aded5603c661b804468f4d6be4ec0e37d9f0bdeaa1da054d7ad3978e9cac6f5f",
+          "SigDFMethods.R": "3625dc4d804c15fa257fadc25877ef70e970e8bc5353a1d85ead90913adce0bc",
+          "mask.R": "23eae3dfda6fd5ea4cdcfc885ec16c86d15d8d10720b7e8571e60548a7534527",
+          "readIDAT.R": "534986132b27a5c002e3e1842d9cb05428c7040ae03bc7230b8694eddd16f302",
+          "background.R": "fb7846fe803ba2bbc1a1185c6243845ec6fffc22a0fcd13f7fd27a7cdb2012f9",
+          "dye_bias.R": "905427d050427aed78e7420c9d4e1cbc7c7f68afa5ca6c101cac0af1f77eb086",
+          "channel_inference.R": "bbe445682fb1e147661cff78d6ea16a7a8833d4e216d3b0347fc1824ed93fda6",
+          "detection.R": "75b7fff23941a0675f2ede9506653ff582ff2b8a88915f8600f18c066631a316",
+          "QC.R": "23a9757f6afcae9990048538708f1c8cae5a1d2fe6ff504a92543fe45156d824",
+          "open.R": "02cccc4c1df815529a64ef1047592b111610ca212713f750f0eed02384f576c5"
+        },
+        "original_outputs_sha256": {
+          "Q.tsv": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c",
+          "QC.tsv": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512",
+          "QCD.tsv": "02cd4701fe3f30e346da8e2a92825e03014c4e7afc330b81d95b8cb5be1af314",
+          "QCDP.tsv": "8aaa41c390f0c245b67ff684cb4f1c076ee5e20841b52aa40d73371519811251",
+          "QCDPB.tsv": "987c363ce1f148da36db12993b1241f34429e51f949c15e131c78f30d763f518",
+          "adapter-scope.txt": "893bcace65089a4e397e9f0f052e3e6521609129549233a863b4c9fb2c078bfc",
+          "background-mask-ids.txt": "8a2fe00193ff8da2efa4c05769e4ad3e2fbcea51b533f090d1990b56a3a32bbf",
+          "completed.txt": "df668dd6f4a304e88b71ccdb094a33e6f6495640cdae98544c05f3833779570d",
+          "control-row-ids.txt": "700621978169eb73e3a6fec7ecacf80a26d94bb0138bd5174c8bcbb2b88ff232",
+          "input-mask-tracks.tsv": "22056710a7f7acdd75442fd501779bab2afe8210bc9a75951b28fc2a6709c7d1",
+          "negative-row-ids.txt": "ec85cac18ee55c199a60b1c1c47712d5687a79ebfe7e25c75d85965a6d57b632",
+          "original-G.f64": "afa92d25bb2ac833c2eeb8c54702d32f3eaf0e5903941c3744efc3618e28a059",
+          "original-GN.f64": "70fbd2e5cc5ae507867c0a3e6ab998ba5ea6ef77deae98a4bee9d76c97fa77dc",
+          "original-R.f64": "c9a7cd78e84308fec98e279495167e38d3b1955202a315b7d73a7e2daf1b84e5",
+          "original-RN.f64": "70fbd2e5cc5ae507867c0a3e6ab998ba5ea6ef77deae98a4bee9d76c97fa77dc",
+          "original-address-ids.txt": "f7d3b45566163b1257f3113ee2bbae34595ada69cc1b4dd3deac43e29b3fd0e2",
+          "pool-lineage.tsv": "9818ac2df2edfcbaac73419b783f898ce8cd8a42994d1f9a664c174c394d2795",
+          "probe-ids.txt": "209088f2f72dea088e49413927901a4b2e4908113af9bd7049bae4d2eb7db15c",
+          "q-mask-ids.txt": "4bef791e940dfba2c4317166c2228d170c4fcb06380445a12f9a873d288a0192",
+          "q-track-names.txt": "01f99fe2f8b4626b6babe18bdd1eac6b368152b566d291be65d0546321a8d4c9",
+          "raw.tsv": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985",
+          "session-info.txt": "fa082c91a8bd6ba9352074729075132dc80e0576334b92b961bb78764c059056",
+          "stage-summary.tsv": "573d174fb41bc0ff20783d3772fd640df959c9627265479a2c5252f726f65753"
+        },
+        "observed_warning": "dplyr binary was built under R4.5.3; actual required runtime remains R4.5.2.",
+        "comparison_performed": false
+      }
+    },
+    "runtime_receipt": {
+      "path": "artifacts/runtime/technical-array/runtime-receipt.json",
+      "sha256": "7f0215d2aa5b203da5ba223556dc3d643d34607eabd88043e7a5c9053d297bed"
+    },
+    "adversarial_receipt": {
+      "path": "artifacts/runtime/technical-array/adapter-adversarial/receipt.json",
+      "sha256": "5a43de9bdc438cc13844772991bf153d3b2762fddfcb3f02d4690e4a98aae73b"
+    },
+    "orchestration_script_sha256": "d768a9466ac5c027782d41127380374eacf6c5c2e87bc7efb2e7d48575df46e4"
+  },
+  "adversarial_findings": [
+    {
+      "finding_id": "RD-TECHREF-R03-01",
+      "challenge": "A successful pinned C execution could be mistaken for valid EPIC raw assembly despite a hidden sorted-address assumption.",
+      "execution": "actual diagnostic and source inspection",
+      "outcome": "Reproduced 23,646 false missing rows exactly; original C EPIC qualification remains blocked.",
+      "status": "open"
+    },
+    {
+      "finding_id": "RD-TECHREF-R05-03",
+      "challenge": "The local R annotation adapter could substitute quality masks for background exclusions or silently shift row identities.",
+      "execution": "actual full-table set/ordered-ID comparison plus source inspection",
+      "outcome": "Every Q/background/control/negative identity set matches distinct pinned track selections.",
+      "status": "resolved"
+    },
+    {
+      "finding_id": "RD-TECHREF-R05-05",
+      "challenge": "Missing M/U could disappear through masked beta output or an all-finite assertion.",
+      "execution": "actual complete-row raw/final R artifact validation",
+      "outcome": "Both true missing EPICv2 rows persist as NA; P masks them explicitly, with complete row denominators preserved.",
+      "status": "resolved"
+    }
+  ],
+  "strongest_alternative_explanation": "The EPIC C missing rows might reflect wrong-platform inputs or genuinely absent manifest addresses. Exact source-object bindings, complete R address membership and reproduction of the specific C search control flow falsify that explanation: all EPIC manifest addresses exist, and only the unsorted-axis C lookup invents the 23,646 absences. Successful wrappers and identical parameter names still do not establish numerical parity of later stages.",
+  "attempted_falsification": {
+    "execution": "actual",
+    "hypotheses_tested": [
+      "wrong or incomplete reference/runtime/input binding",
+      "Q/background mask substitution or row shift",
+      "masked beta hiding true raw missingness",
+      "genuinely absent EPIC manifest addresses rather than an unsorted C lookup failure",
+      "author adversarial tests failing at an unrelated early runtime check"
+    ],
+    "outcomes": "All concrete provenance/mask/export checks passed; the actual original C EPIC address lookup failed and is retained as an unresolved major reference finding.",
+    "full_array_reprocessing_performed": false,
+    "full_pairwise_numerical_comparison_performed": false
+  },
+  "decision": {
+    "diagnostic_adapter_integration": "permitted because wrappers faithfully expose original execution and reference failure",
+    "open_major_reference_qualification_findings": 1,
+    "open_major_finding_ids": [
+      "RD-TECHREF-R03-01"
+    ],
+    "required_diagnostic_adapter_source_repairs": [],
+    "original_C_EPIC_parity": "blocked from raw assembly onward",
+    "original_C_EPIC_default_promotion": false,
+    "native_C_modified": false,
+    "new_array_route_installed_or_promoted": false,
+    "original_failed_execution_preserved": true,
+    "C_EPICv2_numeric_parity": "separate full comparator and reviewer; not decided here",
+    "R_Rust_supplementary_comparison": "separate contract/reviewer; cannot erase original C failure",
+    "full_installed_sesame_or_sesameData_package_qualified": false,
+    "scientific_admission": false,
+    "full_strict_or_hosted_gates_received_by_this_reviewer": false
+  },
+  "decision_impact": "Retain one open major upstream reference gap. This follow-up package may integrate the diagnostic adapters and preserved evidence, but cannot present original EPIC C preprocessing as qualified, default or scientifically admitted. No source-only, installed-package or zero-open-major overclaim is supported.",
+  "limitations": [
+    "This review covers two fixed public cell-line technical arrays and the declared annotation-cache adapter, not a participant cohort or biological study.",
+    "R uses unchanged sourced functions with exact runtime/annotation provenance; full installed sesame namespace/cache lifecycle and independent sesameData annotation release parity remain unqualified.",
+    "Native C source has an unresolved EPIC unsorted-address defect; this report does not repair it, change source pins, transform the original array or qualify a canonicalization route.",
+    "The reviewer verified retained execution and artifact integrity without duplicating full preprocessing. Original and supplementary complete numeric comparisons are separately owned and must retain their unchanged criteria.",
+    "Standalone wrappers depend on the fixed-input acquisition/orchestration/receiver bounds. No general hostile-file or hostile-process sandbox is claimed.",
+    "Only aggregate counts, hashes, commands and conclusions are retained here; raw arrays and per-probe outputs remain private.",
+    "The actual dplyr binary emits a built-under R 4.5.3 warning on required R 4.5.2; it is preserved in both run logs rather than suppressed or mistaken for runtime-version drift."
+  ],
+  "amendments": [
+    {
+      "amendment_id": "independent-rust-technical-adapter-2026-12-14",
+      "reviewed_on": "2026-12-14",
+      "timezone": "Australia/Brisbane",
+      "previous_report_sha256": "02ac6b3b1d7a8368c19e4d8c20a47998a7fbf03ffc909082dd1b210a20dee943",
+      "candidate_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+      "scope": "Independent read-only review of the new Rust technical-array diagnostic example and existing execution evidence. No reviewed source changes, raw-array transformations, full-array reruns or complete numerical comparison were performed.",
+      "execution_mode": "actual_separate_independent_agent_context",
+      "reviewer": {
+        "context": "/root/platform_reference",
+        "independent_of_author_context": "/root/rust_exchange",
+        "role_ids": [
+          "R03",
+          "R05"
+        ],
+        "model": "GPT-6 Astra Pro"
+      },
+      "candidate_file_sha256": {
+        "rust-toolchain.toml": "f6d2a8e736e4a30b034416cc5c00fcac466d708e385e61b07285949f7074d823",
+        "tools/sesame-rs/Cargo.toml": "80f4424a13dd9a8f7aed7739de2429a87d306275e7b3db09bd9a8c8c305e5905",
+        "tools/sesame-rs/Cargo.lock": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd",
+        "tools/sesame-rs/crates/meth-io/src/lib.rs": "bcddde56865c22900b71e4e135c90e926d8e99d42f25f699248d89c49aa709ae",
+        "tools/sesame-rs/crates/meth-io/src/signals.rs": "d82742250d8998434e4d1381fe0bf50b7fd3c32cce33e048a51bfd62f40643dd",
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs": "aee0f6e1c3a5bdbfabe655445553b09c7a575ddfa7e1ef3e3d282c7a2fafd7c7",
+        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "3219f810c388351e4cdbe57e62da67cc12373a096082068888350ddeae0f8a94",
+        "tools/sesame-rs/crates/meth-preprocess/src/export.rs": "f78a5b3d84445494c2023ecb9d6d0c520dea767362fcd4af48c13cbc853c9d90",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "8cb1a7249935e1caa1d83a9829560d501dca2591178465937e9986023b2e7a29",
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "3caf76d53a6048db8019fab35f2d823746c2b6d7c7bd69e606ef3b2c88cb8a73",
+        "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": "9ab22a620f7bceb506f04cf1b6f4def0dc8c712d93c4feb0df156a56abc037e1",
+        "tools/sesame-rs/crates/meth-preprocess/src/qc.rs": "087c3009c739f362d41521bfdd1659b78a937acb7f767d134a30e16e29011057",
+        "tools/sesame-rs/crates/meth-types/src/lib.rs": "99e67107942167ba8f0c356cd6cc9c95c4ffb68fc1841792d3bc5f679f81e3fa",
+        "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b",
+        "tools/sesame-rs/crates/meth-io/Cargo.toml": "2211a3baf7cc1b6332525ca707e5e8de48ac1404a69f49aa155c42432ebf640a",
+        "tools/sesame-rs/crates/meth-preprocess/Cargo.toml": "8f1a1c6fe55b5b799b3238935a6799d0c34e1a229e479a0358e53fe00fbcb6f7",
+        "tools/sesame-rs/crates/meth-types/Cargo.toml": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs": "d2c5be240411df737332c341aa08e3e87efeec98f53da17be34e3726807b3448"
+      },
+      "core_files_match_current_base": {
+        "tools/sesame-rs/crates/meth-io/src/lib.rs": true,
+        "tools/sesame-rs/crates/meth-io/src/signals.rs": true,
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": true,
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs": true
+      },
+      "findings": [
+        {
+          "id": "RD-TECHREF-R03-08",
+          "role_id": "R03",
+          "severity": "observation",
+          "claim_or_check": "The Rust diagnostic adapter preserves the exact full manifest/Q identities and independently validates paired addresses and declared internal barcodes.",
+          "evidence": [
+            "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs: read_bounded, table_lines, parse_manifest, parse_quality_mask and validate_pair",
+            "tools/sesame-rs/crates/meth-io/src/lib.rs: decode_input, Idat::parse and require_same_addresses",
+            "tools/sesame-rs/crates/meth-io/src/signals.rs: ProbeManifest::try_new and extract_raw_signals",
+            "independent_checks.targeted_tests"
+          ],
+          "observation": "The adapter rejects non-regular/symlink leaf inputs, bounds source/decoded input to 128 MiB, caps IDAT entries at 1.5 million and manifest probes at 1 million, and requires exact platform row counts. TSVs require ASCII, final newline, literal headers, bounded lines/widths, valid channels and positive literal addresses through the existing manifest validator. The Q table must contain every exact full ID in manifest order with a literal 0/1 bit; no suffix canonicalization, intersection or missing-row fill occurs. Each parsed IDAT rejects duplicate addresses. Both internal barcode fields must match the declared barcode, independently of exact ordered Green/Red address equality. Existing raw extraction uses an address-keyed map and does not require an ascending axis.",
+          "interpretation": "These constraints preserve the declared public technical fixture and avoid the native C sorted-address assumption. Barcode/address agreement does not by itself establish specimen or biological identity; exact input object hashes and source metadata supply that separate boundary. This review does not convert successful Rust input receiving into full numerical parity.",
+          "recommended_action": "Keep all pair/identity/resource checks and the independent source-metadata qualification.",
+          "status": "resolved"
+        },
+        {
+          "id": "RD-TECHREF-R05-09",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "The Rust stage writer transports the existing public views, original mask/flags and full row family without replacing numerical or missing-value behavior.",
+          "evidence": [
+            "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs: number, write_stage and export_stage",
+            "tools/sesame-rs/crates/meth-preprocess/src/lib.rs: from_raw, betas, unmasked_betas and flags",
+            "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs: corrected_in_band and detection_pvals",
+            "independent_checks.targeted_tests"
+          ],
+          "observation": "Each probe is written in its existing assay order with active channel, corrected in-band M/U, betas, unmasked_betas, detection_pvals, native masked boolean and exact CellFlags bits. Optional missing values and NaNs become literal NA; infinities fail. Finite values use Rust shortest round-trip f64 decimal formatting. The independent test confirms a Q-held row retains M=6/U=2, masked beta NA, unmasked beta 0.75 and flags 3; an unheld row remains represented. Tests also verify exact f64 round trips including signed zero/extremes, reject infinities, and preserve existing stage files.",
+          "interpretation": "The writer adds no normalization, status reinterpretation, fallback, beta recalculation or participant inference. Rust-only flags remain a separate field, not an asserted C/R protected-status equivalent. An unresolved active channel would be exported asNA for downstream rejection rather than silently assigned a channel; the supplied default path retains manifest channels on inference failure.",
+          "recommended_action": "Receive numerical/NA/mask values and flags under the unchanged complete-row comparator; do not treat successful serialization as parity.",
+          "status": "resolved"
+        },
+        {
+          "id": "RD-TECHREF-R03-10",
+          "role_id": "R03",
+          "severity": "observation",
+          "claim_or_check": "Existing Rust D/P/B and post-D beta semantics are exposed faithfully and remain outside any wrapper-level equivalence claim.",
+          "evidence": [
+            "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs: module limitations and public stage calls",
+            "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs: channel_in_band_pools, oob_pools, dye_bias_corr_nonlinear, detection_poobah, background_noob and refresh_derived_views",
+            "tools/sesame-rs/crates/meth-preprocess/src/lib.rs: apply_quality_mask and infer_infinium_i_channel"
+          ],
+          "observation": "The adapter invokes from_raw, apply_quality_mask, infer_infinium_i_channel(default), dye_bias_corr_nonlinear, detection_poobah(default 0.05), and background_noob(default 15) directly. It does not reimplement a stage. Existing Rust D includes Type-I/II in-band pools and maps Red to Green, unlike the reference midpoint transform. Existing P/B lack the separate external background exclusion and combined negative-control input route. Derived beta after D/P/B remains the existing corrected_beta calculation rather than rewriting it to the C/R clamped raw ratio. Source documentation explicitly names these differences, and metadata retains parity_accepted=false.",
+          "interpretation": "Diagnostic integration can expose current behavior without claiming these core methods are numerically equivalent. The independently reviewed adapter is not a repair of the existing algorithms; later-stage qualification/default promotion must follow the actual separate comparison and remain held on mismatches.",
+          "recommended_action": "Preserve the original methods, outputs and per-stage holds; do not loosen thresholds or alter the export to manufacture reference agreement.",
+          "status": "held"
+        },
+        {
+          "id": "RD-TECHREF-R03-11",
+          "role_id": "R03",
+          "severity": "observation",
+          "claim_or_check": "Rust adapter verification and the original two actual executions are bound to the reviewed exact source and binary.",
+          "evidence": [
+            "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/execution.json",
+            "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/EPIC/metadata.tsv",
+            "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/EPICv2/metadata.tsv",
+            "independent_checks.byte_bindings",
+            "independent_checks.targeted_tests"
+          ],
+          "observation": "All six in-file tests passed independently using pinned Rust 1.95.0 with --locked. All 18 source hashes, 18 input hashes/lengths, 14 output hashes/lengths and the release binary match the existing successful two-platform execution receipt. That receipt records both real commands and exit 0; per-platform metadata records parsed paired address counts, expected internal barcode, exact manifest/Q counts and unchanged parameters. The four inspected raw-reader/preprocessing core files match current base HEAD exactly; no core implementation was changed by this adapter or review.",
+          "interpretation": "This is independently reviewed source plus verified existing actual execution evidence. Tests use invented tiny inputs; actual full arrays were not rerun by this reviewer. Original C failures and supplementary numeric comparisons remain separate and unchanged.",
+          "recommended_action": "Integrate the diagnostic adapter with its current scope and exact receipt; retain the open C reference finding and all later-stage numerical holds.",
+          "status": "resolved"
+        }
+      ],
+      "independent_checks": {
+        "targeted_tests": {
+          "execution": "actual independent invocation",
+          "command": "env PATH=/workspace/scratch/03a6da80ac0c/tooling/cargo/bin:$PATH CARGO_HOME=/workspace/scratch/03a6da80ac0c/tooling/cargo RUSTUP_HOME=/workspace/scratch/03a6da80ac0c/tooling/rustup cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-preprocess --example qualify_technical_array -- --nocapture",
+          "exit_code": 0,
+          "tests": 6,
+          "failed": 0,
+          "cases": [
+            "finite_numbers_round_trip_and_infinities_cannot_be_exported",
+            "q_mask_requires_every_ordered_full_id_and_binary_bit",
+            "barcode_and_ordered_address_checks_are_independent",
+            "input_byte_bound_and_exclusive_stage_files_fail_closed",
+            "stage_export_keeps_held_rows_and_original_numeric_observations",
+            "manifest_keeps_full_identity_and_rejects_malformed_or_incomplete_rows"
+          ]
+        },
+        "byte_bindings": {
+          "source_files": 18,
+          "input_objects": 18,
+          "output_files": 14,
+          "release_binary_matches_receipt": true,
+          "mismatches": []
+        },
+        "metadata": {
+          "EPIC": {
+            "address_rows_per_channel": 1052641,
+            "manifest_rows": 866553,
+            "Q_set_rows": 44339,
+            "declared_internal_barcode_verified": true,
+            "ordered_address_pairing": "identical"
+          },
+          "EPICv2": {
+            "address_rows_per_channel": 1105209,
+            "manifest_rows": 937690,
+            "Q_set_rows": 31983,
+            "declared_internal_barcode_verified": true,
+            "ordered_address_pairing": "identical"
+          },
+          "scope": "existing_method_diagnostic_exports_only",
+          "parity_accepted": false
+        }
+      },
+      "actual_execution_evidence": {
+        "receipt": "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/execution.json",
+        "receipt_sha256": "12f336b326b0893cb0b8e129900a7c0a8d4fc411d5f2ff864359744758310263",
+        "binary_sha256": "a99cd4e8843044ad36673c16a1e77dec4aaf7bbe8303372936c36041553dc550",
+        "commands": [
+          {
+            "argv": [
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/sesame-rs/target/release/examples/qualify_technical_array",
+              "EPIC",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/Q.tsv",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+              "200144450018",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/EPIC"
+            ],
+            "returncode": 0,
+            "elapsed_seconds": 9.902,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "argv": [
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/sesame-rs/target/release/examples/qualify_technical_array",
+              "EPICv2",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.ordering.tsv.gz",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/Q.tsv",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+              "206909630040",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/EPICv2"
+            ],
+            "returncode": 0,
+            "elapsed_seconds": 9.457,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "original_outputs_sha256": {
+          "EPIC": {
+            "Q.tsv": {
+              "bytes": 59215380,
+              "sha256": "7cb6278d5def3286ad5ce629dbf9c043056c55c3b49482901a8c19632fc461c0"
+            },
+            "QC.tsv": {
+              "bytes": 59218485,
+              "sha256": "7de6663076272ccc317beee1428655fb82e6a4d16dd4fddcdc2f8d7dc0f22e08"
+            },
+            "QCD.tsv": {
+              "bytes": 61198179,
+              "sha256": "83fb6648a8f6e7ae3db949bc464be95655d447259580ff183d45889e57e6bf03"
+            },
+            "QCDP.tsv": {
+              "bytes": 75177245,
+              "sha256": "8e8d48f5f31fba19a45c8a6c5c0250612521d2736c11ea4e0f5a47cd84f2968e"
+            },
+            "QCDPB.tsv": {
+              "bytes": 97902087,
+              "sha256": "8705fe3b63dd95a3ea234d6a5ed1f7b2889c68c8b9378d744e7852eb86eec0d5"
+            },
+            "metadata.tsv": {
+              "bytes": 487,
+              "sha256": "0cffa2b2ba7c52b594bc28be59c5ab6dbbdbe3bbedccc5ae6e4fbb302fbe6d4c"
+            },
+            "raw.tsv": {
+              "bytes": 59934395,
+              "sha256": "e71dc56163f4c41d670a1b206d0d274aa27bc37e833ce37e5b05bf7f5c854da3"
+            }
+          },
+          "EPICv2": {
+            "Q.tsv": {
+              "bytes": 68072230,
+              "sha256": "26b4ea5d48c518745a379dea972bb6749a19ed2b21b0d5d5ec0922ba8cb44d16"
+            },
+            "QC.tsv": {
+              "bytes": 68073748,
+              "sha256": "8f287541ae520cf5069d4acc1d4d2ba54fd814abf51b7b3a6705f14fb26a9179"
+            },
+            "QCD.tsv": {
+              "bytes": 69864638,
+              "sha256": "62b801e6f4b99957875f753b336d80f5545c91c4e92a7f442a99bee52e1dfe7d"
+            },
+            "QCDP.tsv": {
+              "bytes": 86650457,
+              "sha256": "2661234a1e5d8a5433a9a84d77ea29752e7350fac68e52cb66d876bb06e0fe21"
+            },
+            "QCDPB.tsv": {
+              "bytes": 112458283,
+              "sha256": "bd61c429aa4a127f7aba39bb086f7009fdc3710480725b827365ec379dd43ffe"
+            },
+            "metadata.tsv": {
+              "bytes": 487,
+              "sha256": "06e06584b76bd51b02881c48e6e2af32baa687b2c48e448b5452628f81066a58"
+            },
+            "raw.tsv": {
+              "bytes": 68593830,
+              "sha256": "0dff34581f3d5e26ba284b68c2db9d29def77e9d15141e172132321abcc7c7e2"
+            }
+          }
+        },
+        "status": "executed_complete_outputs_not_yet_compared"
+      },
+      "adversarial_findings": [
+        {
+          "finding_id": "RD-TECHREF-R03-08",
+          "challenge": "Matching barcodes could conceal a swapped ordered address pair, or the Q table could discard suffixes/reorder probes.",
+          "execution": "actual independent tests and source review",
+          "outcome": "Separate barcode/address mismatches and altered/missing/surplus/reordered full Q identities reject.",
+          "status": "resolved"
+        },
+        {
+          "finding_id": "RD-TECHREF-R05-09",
+          "challenge": "A held row could be dropped or its raw observation overwritten by NA to create apparent parity.",
+          "execution": "actual independent known-answer exporter test",
+          "outcome": "Complete rows, original intensities, unmasked beta, masked beta and flags remain separately visible.",
+          "status": "resolved"
+        },
+        {
+          "finding_id": "RD-TECHREF-R03-10",
+          "challenge": "The exporter could silently apply reference-like D/P/B or beta calculations despite unchanged core source.",
+          "execution": "actual direct-call/core inspection and source/binary evidence binding",
+          "outcome": "No replacement math or mask inputs occur; current known non-equivalent semantics remain exposed and explicitly unaccepted as parity.",
+          "status": "held"
+        }
+      ],
+      "strongest_alternative_explanation": "A thin exporter might hide a core semantic repair or transform its outputs to look reference-compatible. Exact source inspection shows only direct public method calls and unmodified view export; the core hashes match base HEAD, and the executed binary/outputs are bound. This supports diagnostic fidelity while leaving actual later-stage parity decisions to the independent comparison.",
+      "attempted_falsification": {
+        "execution": "actual",
+        "independent_tests": 6,
+        "full_arrays_reexecuted": false,
+        "full_pairwise_comparison_repeated": false,
+        "outcome": "No new diagnostic adapter defect found; source-only D/P/B non-equivalence limitations and original open C reference defect remain explicit."
+      },
+      "decision": {
+        "diagnostic_adapter_integration": "accepted within the stated existing-method diagnostic scope",
+        "new_diagnostic_adapter_repairs": [],
+        "new_open_adapter_findings": 0,
+        "preserved_open_major_reference_findings": [
+          "RD-TECHREF-R03-01"
+        ],
+        "original_C_EPIC_parity_and_promotion": "blocked",
+        "Rust_D_P_B_or_beta_reference_parity": "not accepted by this source review; separate actual comparator controls per-stage holds",
+        "original_C_and_Rust_outputs_preserved": true,
+        "scientific_admission": false,
+        "full_strict_or_hosted_gate_received": false
+      },
+      "limitations": [
+        "The adapter accepts only the declared fixed platform counts and is a private technical qualification example, not a production reader or stream admission switch.",
+        "Internal chip barcode and address-axis checks are not independent proof of specimen identity; the exact source-object contract and metadata remain necessary.",
+        "Full C/R/Rust or supplementary R/Rust comparison is outside this amendment. No original failed C result is removed or reclassified.",
+        "Finite-or-NA export and exact flags do not establish biological meaning or cross-language typed-status equivalence.",
+        "The six independently executed tests use invented small data; actual public arrays were already executed by the integrator and this review only rechecked their source/input/output/binary bindings."
+      ]
+    },
+    {
+      "amendment_id": "independent-bounded-r-replay-2026-12-14",
+      "reviewed_on": "2026-12-14",
+      "timezone": "Australia/Brisbane",
+      "previous_report_sha256": "7f28c71af7c6ee9a606a7323de89ab112bbca6771cbb7fc157eebb6e5edbc074",
+      "candidate_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+      "scope": "Close the concrete missing outer-deadline gate with one independent unchanged R replay per public technical platform. Earlier attempt01 files and their original deadline-evidence gap remain historical and unchanged.",
+      "execution_mode": "actual_separate_independent_agent_context",
+      "reviewer": {
+        "context": "/root/platform_reference",
+        "role_ids": [
+          "R05"
+        ],
+        "independent_of_adapter_author": "/root/statistical_receivers",
+        "authored_this_bounded_execution_wrapper": true
+      },
+      "orchestrator": {
+        "path": "artifacts/verification/rare-disease-foundations/r-bounded-replay.py",
+        "sha256": "0c293cbf09d7cc5f7613a91c87c55c8a8ddfd68ac02f72e65421c2f05c321aaa",
+        "timeout_call": "subprocess.run(..., timeout=900, check=False)",
+        "elapsed_clock": "time.monotonic",
+        "peak_memory": "resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss; Linux KiB, one R child per separate orchestrator process"
+      },
+      "runs": [
+        {
+          "platform": "EPIC",
+          "receipt": "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-02/execution-receipt.json",
+          "receipt_sha256": "408ae50633a79687e64f0a523bfdfe21dc44cba5647da3bf36abf098e26aa8ac",
+          "original_receipt": "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01/execution-receipt.json",
+          "original_receipt_sha256": "f926fee68850c6073685955be5abeb6c4f876b5683818eb90bf389b64d4694a5",
+          "command": [
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-environment/bin/Rscript",
+            "--vanilla",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/technical_array_reference.R",
+            "EPIC",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/mask-tracks.tsv.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-source",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-02"
+          ],
+          "environment": {
+            "R_LIBS_USER": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-library-serial",
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1"
+          },
+          "status": "passed_bounded_replay_with_identical_original_outputs",
+          "actual_exit_code": 0,
+          "timeout_seconds": 900,
+          "timeout_mechanism": "Python subprocess.run(argv, timeout=900) with no shell; timeout kills/waits for this direct R process.",
+          "deadline_exceeded": false,
+          "elapsed_monotonic_seconds": 88.568768,
+          "peak_child_rss_kib": 947256,
+          "peak_rss_scope": "Linux getrusage(RUSAGE_CHILDREN).ru_maxrss in a fresh one-platform wrapper whose only launched child is this R command; unit KiB.",
+          "source_files_verified_before_and_after": 10,
+          "runtime_binaries_verified_before_and_after": 3,
+          "declared_inputs_verified_before_and_after": 9,
+          "adapter_sha256": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c",
+          "runtime_receipt_sha256": "7f0215d2aa5b203da5ba223556dc3d643d34607eabd88043e7a5c9053d297bed",
+          "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+          "original_and_new_output_files_identical": 23,
+          "original_and_new_stage_tables_identical": 6,
+          "complete_original_file_set_match": true,
+          "original_output_hashes": {
+            "Q.tsv": "85a3c301222fc879d1b7ca95565d0cad3ee93421a47bd580a7f4763059ceead8",
+            "QC.tsv": "a3384ffe6b2abef42b02edb4ae8054bb63654685f473c066f8c2507e985af15e",
+            "QCD.tsv": "a60f78872a4a344a7566054d581ff9f437a7e1b0834f629e3c4655dec3165c7f",
+            "QCDP.tsv": "9dfae1b1263755cd9958f2d26e4f70b1ff9b9fa56feb545e3e8a9dc92c9fd669",
+            "QCDPB.tsv": "30a0ac32886b638f8aa60ddfa22a818cccb0d00cf669ecb056c23074e81d985a",
+            "adapter-scope.txt": "dfac565a13001d39e08cf0317c9916b83f439ebb481f0c7788d4f1cf6d8a8b2f",
+            "background-mask-ids.txt": "8ff6f3902d4f57b27d8a60c05cf81c2dbd55c15ef8f266de9532c8ddc599084f",
+            "completed.txt": "df668dd6f4a304e88b71ccdb094a33e6f6495640cdae98544c05f3833779570d",
+            "control-row-ids.txt": "700621978169eb73e3a6fec7ecacf80a26d94bb0138bd5174c8bcbb2b88ff232",
+            "input-mask-tracks.tsv": "ff73885f37604d17f6875599d8b4caabff9a6e45c9b9b9b55acf008d31edb87b",
+            "negative-row-ids.txt": "ec85cac18ee55c199a60b1c1c47712d5687a79ebfe7e25c75d85965a6d57b632",
+            "original-G.f64": "62e49d0b706f7e923638ffc7e727c4d1642d206402a649748b38477e7b4bde8a",
+            "original-GN.f64": "18e48f06e64706286273a40f2fa0b1e430126dbc4cd2c2d872bbc66432d9f1da",
+            "original-R.f64": "6f9af114c71916bd0516bbc3216ebac7d2554545b4799a6df40db4a4cfb872af",
+            "original-RN.f64": "18e48f06e64706286273a40f2fa0b1e430126dbc4cd2c2d872bbc66432d9f1da",
+            "original-address-ids.txt": "21405390e1e8192095647acb5f80aaa5883898f7ef533f7e1eeb37cb0bb43aa9",
+            "pool-lineage.tsv": "b620fcaf7a9d43c385c13cf9cb5efe7beb31d29b5c66dd3fad279ca109dca635",
+            "probe-ids.txt": "3b534fac880814912d705ff7961d3497916dbdb1ac859a54809d971825ad608a",
+            "q-mask-ids.txt": "3529ab50dfe871cd60f52a8a4473051bec8ba8651d9b2becc43cd33e926b91cf",
+            "q-track-names.txt": "01f99fe2f8b4626b6babe18bdd1eac6b368152b566d291be65d0546321a8d4c9",
+            "raw.tsv": "07139d2653f41f09c845bf9bb162a7c65161578be036eb29475fb10f0f7075cf",
+            "session-info.txt": "fa082c91a8bd6ba9352074729075132dc80e0576334b92b961bb78764c059056",
+            "stage-summary.tsv": "bd5c6112e23b20d3795cc54e962286267a8c01e6ad9d2cb23874fc8680c669b8"
+          },
+          "mismatches": [],
+          "tracked_receipt_copy": "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epic-bounded-execution.json"
+        },
+        {
+          "platform": "EPICv2",
+          "receipt": "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-02/execution-receipt.json",
+          "receipt_sha256": "40f5b72c56597c56ee957c683c9d37fd59087d120f846a15154e2e5fc101c27f",
+          "original_receipt": "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-01/execution-receipt.json",
+          "original_receipt_sha256": "6ff9846ac27805b80153c7788fe03ebb326c3b4f243ce35ee12c1c148ddda582",
+          "command": [
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-environment/bin/Rscript",
+            "--vanilla",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/technical_array_reference.R",
+            "EPICv2",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.ordering.tsv.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/mask-tracks.tsv.gz",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-source",
+            "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-02"
+          ],
+          "environment": {
+            "R_LIBS_USER": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/runtime/technical-array/r-library-serial",
+            "OPENBLAS_NUM_THREADS": "1",
+            "OMP_NUM_THREADS": "1"
+          },
+          "status": "passed_bounded_replay_with_identical_original_outputs",
+          "actual_exit_code": 0,
+          "timeout_seconds": 900,
+          "timeout_mechanism": "Python subprocess.run(argv, timeout=900) with no shell; timeout kills/waits for this direct R process.",
+          "deadline_exceeded": false,
+          "elapsed_monotonic_seconds": 115.508969,
+          "peak_child_rss_kib": 1034648,
+          "peak_rss_scope": "Linux getrusage(RUSAGE_CHILDREN).ru_maxrss in a fresh one-platform wrapper whose only launched child is this R command; unit KiB.",
+          "source_files_verified_before_and_after": 10,
+          "runtime_binaries_verified_before_and_after": 3,
+          "declared_inputs_verified_before_and_after": 9,
+          "adapter_sha256": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c",
+          "runtime_receipt_sha256": "7f0215d2aa5b203da5ba223556dc3d643d34607eabd88043e7a5c9053d297bed",
+          "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+          "original_and_new_output_files_identical": 23,
+          "original_and_new_stage_tables_identical": 6,
+          "complete_original_file_set_match": true,
+          "original_output_hashes": {
+            "Q.tsv": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c",
+            "QC.tsv": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512",
+            "QCD.tsv": "02cd4701fe3f30e346da8e2a92825e03014c4e7afc330b81d95b8cb5be1af314",
+            "QCDP.tsv": "8aaa41c390f0c245b67ff684cb4f1c076ee5e20841b52aa40d73371519811251",
+            "QCDPB.tsv": "987c363ce1f148da36db12993b1241f34429e51f949c15e131c78f30d763f518",
+            "adapter-scope.txt": "893bcace65089a4e397e9f0f052e3e6521609129549233a863b4c9fb2c078bfc",
+            "background-mask-ids.txt": "8a2fe00193ff8da2efa4c05769e4ad3e2fbcea51b533f090d1990b56a3a32bbf",
+            "completed.txt": "df668dd6f4a304e88b71ccdb094a33e6f6495640cdae98544c05f3833779570d",
+            "control-row-ids.txt": "700621978169eb73e3a6fec7ecacf80a26d94bb0138bd5174c8bcbb2b88ff232",
+            "input-mask-tracks.tsv": "22056710a7f7acdd75442fd501779bab2afe8210bc9a75951b28fc2a6709c7d1",
+            "negative-row-ids.txt": "ec85cac18ee55c199a60b1c1c47712d5687a79ebfe7e25c75d85965a6d57b632",
+            "original-G.f64": "afa92d25bb2ac833c2eeb8c54702d32f3eaf0e5903941c3744efc3618e28a059",
+            "original-GN.f64": "70fbd2e5cc5ae507867c0a3e6ab998ba5ea6ef77deae98a4bee9d76c97fa77dc",
+            "original-R.f64": "c9a7cd78e84308fec98e279495167e38d3b1955202a315b7d73a7e2daf1b84e5",
+            "original-RN.f64": "70fbd2e5cc5ae507867c0a3e6ab998ba5ea6ef77deae98a4bee9d76c97fa77dc",
+            "original-address-ids.txt": "f7d3b45566163b1257f3113ee2bbae34595ada69cc1b4dd3deac43e29b3fd0e2",
+            "pool-lineage.tsv": "9818ac2df2edfcbaac73419b783f898ce8cd8a42994d1f9a664c174c394d2795",
+            "probe-ids.txt": "209088f2f72dea088e49413927901a4b2e4908113af9bd7049bae4d2eb7db15c",
+            "q-mask-ids.txt": "4bef791e940dfba2c4317166c2228d170c4fcb06380445a12f9a873d288a0192",
+            "q-track-names.txt": "01f99fe2f8b4626b6babe18bdd1eac6b368152b566d291be65d0546321a8d4c9",
+            "raw.tsv": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985",
+            "session-info.txt": "fa082c91a8bd6ba9352074729075132dc80e0576334b92b961bb78764c059056",
+            "stage-summary.tsv": "573d174fb41bc0ff20783d3772fd640df959c9627265479a2c5252f726f65753"
+          },
+          "mismatches": [],
+          "tracked_receipt_copy": "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epicv2-bounded-execution.json"
+        }
+      ],
+      "findings": [
+        {
+          "id": "RD-TECHREF-R05-12",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "An actual enforced outer 900-second deadline is required; command completion alone cannot establish this bound.",
+          "evidence": {
+            "original_attempt01_receipts": "/actual_execution_evidence",
+            "bounded_attempt02_runs": "/amendments/1/runs",
+            "orchestrator": "/amendments/1/orchestrator"
+          },
+          "observation": "The original R commands had no retained outer deadline or monotonic elapsed evidence. Both new independent runs used subprocess.run(timeout=900), completed with exit 0 in 88.568768 and 115.508969 seconds, and preserved all original files.",
+          "interpretation": "The new executions satisfy the prescribed command deadline. This does not retroactively verify attempt01 timing or erase its evidence gap.",
+          "recommended_action": "Use attempt02 for deadline-bound receiving; retain attempt01 as the original historical execution.",
+          "status": "resolved"
+        },
+        {
+          "id": "RD-TECHREF-R05-13",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "A bounded replay must preserve the original R methods, runtime, complete inputs and output family.",
+          "evidence": {
+            "bindings": "/amendments/1/runs",
+            "original_r_source_pin": "/reference_source_pins"
+          },
+          "observation": "Before and after each run the wrapper checked the unchanged adapter, ten complete pinned R source files, three runtime binaries and runtime receipt, nine declared inputs, frozen contract, original receipt and all original outputs. The command and declared environment matched attempt01 with only its output directory changed. All 46 output files, including all 12 stage TSVs, have identical hashes and identical file sets.",
+          "interpretation": "The deadline correction introduces no new values, selection, source changes or numerical criteria. The same declared source-function and annotation-cache limitations apply.",
+          "recommended_action": "Keep existing original and supplemental comparator results scoped to their own contracts; bind these new execution receipts by hash.",
+          "status": "resolved"
+        }
+      ],
+      "independent_checks": {
+        "full_array_replays": 2,
+        "new_numerical_comparator_runs": 0,
+        "input_reordering_or_value_adjustment": false,
+        "old_receipt_and_output_preservation": true,
+        "same_argv_except_output_directory": true,
+        "same_declared_environment": true,
+        "output_files_identical": 46,
+        "stage_tables_identical": 12
+      },
+      "adversarial_findings": [
+        {
+          "challenge": "Successful output and file timestamps might be mistaken for proof that the original execution enforced a deadline.",
+          "result": "Original deadline compliance remains explicitly unverified; new runs have an actual timeout call and monotonic measurements."
+        },
+        {
+          "challenge": "A faster replay could silently alter its inputs, outputs or source.",
+          "result": "Pre/post exact bindings and all-file identity rejected any drift; no mismatch occurred."
+        }
+      ],
+      "strongest_alternative_explanation": "Matching output alone would leave resource-bound provenance unverified. The retained wrapper and actual new execution receipts supply that missing evidence without changing the original observations.",
+      "attempted_falsification": {
+        "actual": "Checked exact command/environment identity, before/after source/runtime/input/contract bindings, original file preservation, all output filenames and SHA256 values.",
+        "not_executed": "No third R replay, no altered array, no post-hoc tolerance or reference-source adjustment."
+      },
+      "decision": {
+        "new_r_execution_deadline_gate": "satisfied for attempt02 only",
+        "original_r_execution_deadline_gate": "unverified and preserved",
+        "original_open_major_reference_findings": [
+          "RD-TECHREF-R03-01"
+        ],
+        "C_EPIC_parity_or_promotion": false,
+        "scientific_admission": false
+      },
+      "decision_impact": "Closes the execution deadline evidence gap prospectively. Does not change any numerical parity outcome or the open upstream C reference qualification defect.",
+      "limitations": [
+        "Original attempt01 elapsed/deadline compliance remains unverified.",
+        "Peak RSS is measured child high-water usage, not an enforced memory cap or whole-host memory measurement.",
+        "The known dplyr built-under R 4.5.3 warning persists on actual pinned R 4.5.2.",
+        "Source-function execution does not establish installed sesame/sesameData package parity.",
+        "Private row-level outputs are retained locally; this amendment contains only provenance and aggregates."
+      ]
+    },
+    {
+      "amendment_id": "independent-current-main-rust-receiving-2026-12-14",
+      "reviewed_on": "2026-12-14",
+      "timezone": "Australia/Brisbane",
+      "previous_report_sha256": "7f28c71af7c6ee9a606a7323de89ab112bbca6771cbb7fc157eebb6e5edbc074",
+      "candidate_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+      "scope": "Narrow independent source and artifact receiving after PR268 main integration. The original technical adapter, inputs, individual Q/C/D/P/B methods and frozen comparison criteria are unchanged.",
+      "execution_mode": "actual_separate_independent_agent_context",
+      "reviewer": {
+        "context": "/root/platform_reference",
+        "role_ids": [
+          "R03",
+          "R05"
+        ],
+        "independent_of_adapter_author": "/root/rust_exchange",
+        "independent_of_current_replay_operator": "/root"
+      },
+      "candidate_file_sha256": {
+        "rust-toolchain.toml": "f6d2a8e736e4a30b034416cc5c00fcac466d708e385e61b07285949f7074d823",
+        "tools/sesame-rs/Cargo.toml": "80f4424a13dd9a8f7aed7739de2429a87d306275e7b3db09bd9a8c8c305e5905",
+        "tools/sesame-rs/Cargo.lock": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd",
+        "tools/sesame-rs/crates/meth-io/src/lib.rs": "bcddde56865c22900b71e4e135c90e926d8e99d42f25f699248d89c49aa709ae",
+        "tools/sesame-rs/crates/meth-io/src/signals.rs": "d82742250d8998434e4d1381fe0bf50b7fd3c32cce33e048a51bfd62f40643dd",
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs": "aee0f6e1c3a5bdbfabe655445553b09c7a575ddfa7e1ef3e3d282c7a2fafd7c7",
+        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "3219f810c388351e4cdbe57e62da67cc12373a096082068888350ddeae0f8a94",
+        "tools/sesame-rs/crates/meth-preprocess/src/export.rs": "f78a5b3d84445494c2023ecb9d6d0c520dea767362fcd4af48c13cbc853c9d90",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "887f84d92a8769874f78f748fecd4f671c67a98b97338b75e7a4ff3725175318",
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "3caf76d53a6048db8019fab35f2d823746c2b6d7c7bd69e606ef3b2c88cb8a73",
+        "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": "eb38d07bafff111a3b4df348dc29e9914452de8b6afcc1a1edae8934f6698a4c",
+        "tools/sesame-rs/crates/meth-preprocess/src/qc.rs": "087c3009c739f362d41521bfdd1659b78a937acb7f767d134a30e16e29011057",
+        "tools/sesame-rs/crates/meth-types/src/lib.rs": "99e67107942167ba8f0c356cd6cc9c95c4ffb68fc1841792d3bc5f679f81e3fa",
+        "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b",
+        "tools/sesame-rs/crates/meth-io/Cargo.toml": "2211a3baf7cc1b6332525ca707e5e8de48ac1404a69f49aa155c42432ebf640a",
+        "tools/sesame-rs/crates/meth-preprocess/Cargo.toml": "8f1a1c6fe55b5b799b3238935a6799d0c34e1a229e479a0358e53fe00fbcb6f7",
+        "tools/sesame-rs/crates/meth-types/Cargo.toml": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs": "d2c5be240411df737332c341aa08e3e87efeec98f53da17be34e3726807b3448"
+      },
+      "changed_source_bindings": {
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": {
+          "original_sha256": "8cb1a7249935e1caa1d83a9829560d501dca2591178465937e9986023b2e7a29",
+          "current_sha256": "887f84d92a8769874f78f748fecd4f671c67a98b97338b75e7a4ff3725175318"
+        },
+        "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": {
+          "original_sha256": "9ab22a620f7bceb506f04cf1b6f4def0dc8c712d93c4feb0df156a56abc037e1",
+          "current_sha256": "eb38d07bafff111a3b4df348dc29e9914452de8b6afcc1a1edae8934f6698a4c"
+        }
+      },
+      "actual_execution_evidence": {
+        "receipt": "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/rust-current-main-execution.json",
+        "receipt_sha256": "f77708e73c30e10387bdeda60bdc38e031e975b2bf9290d25780ba3d286b9be6",
+        "candidate_base": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+        "receipt_status": "executed_complete_outputs_not_yet_compared",
+        "binary_sha256": "7deeb3bda2c82478144f306e4d5eaa9d0bcf3a4620670e8a83509b463a0006a7",
+        "commands": [
+          {
+            "argv": [
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/sesame-rs/target/release/examples/qualify_technical_array",
+              "EPIC",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/Q.tsv",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+              "200144450018",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/Rust-current-main/EPIC"
+            ],
+            "returncode": 0,
+            "elapsed_seconds": 14.616,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "argv": [
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/sesame-rs/target/release/examples/qualify_technical_array",
+              "EPICv2",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.ordering.tsv.gz",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/Q.tsv",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+              "206909630040",
+              "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/Rust-current-main/EPICv2"
+            ],
+            "returncode": 0,
+            "elapsed_seconds": 7.648,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+        "original_receipt": "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/execution.json",
+        "original_receipt_sha256": "12f336b326b0893cb0b8e129900a7c0a8d4fc411d5f2ff864359744758310263",
+        "output_sha256_and_sizes": {
+          "EPIC": {
+            "Q.tsv": {
+              "bytes": 59215380,
+              "sha256": "7cb6278d5def3286ad5ce629dbf9c043056c55c3b49482901a8c19632fc461c0"
+            },
+            "QC.tsv": {
+              "bytes": 59218485,
+              "sha256": "7de6663076272ccc317beee1428655fb82e6a4d16dd4fddcdc2f8d7dc0f22e08"
+            },
+            "QCD.tsv": {
+              "bytes": 61198179,
+              "sha256": "83fb6648a8f6e7ae3db949bc464be95655d447259580ff183d45889e57e6bf03"
+            },
+            "QCDP.tsv": {
+              "bytes": 75177245,
+              "sha256": "8e8d48f5f31fba19a45c8a6c5c0250612521d2736c11ea4e0f5a47cd84f2968e"
+            },
+            "QCDPB.tsv": {
+              "bytes": 97902087,
+              "sha256": "8705fe3b63dd95a3ea234d6a5ed1f7b2889c68c8b9378d744e7852eb86eec0d5"
+            },
+            "metadata.tsv": {
+              "bytes": 487,
+              "sha256": "0cffa2b2ba7c52b594bc28be59c5ab6dbbdbe3bbedccc5ae6e4fbb302fbe6d4c"
+            },
+            "raw.tsv": {
+              "bytes": 59934395,
+              "sha256": "e71dc56163f4c41d670a1b206d0d274aa27bc37e833ce37e5b05bf7f5c854da3"
+            }
+          },
+          "EPICv2": {
+            "Q.tsv": {
+              "bytes": 68072230,
+              "sha256": "26b4ea5d48c518745a379dea972bb6749a19ed2b21b0d5d5ec0922ba8cb44d16"
+            },
+            "QC.tsv": {
+              "bytes": 68073748,
+              "sha256": "8f287541ae520cf5069d4acc1d4d2ba54fd814abf51b7b3a6705f14fb26a9179"
+            },
+            "QCD.tsv": {
+              "bytes": 69864638,
+              "sha256": "62b801e6f4b99957875f753b336d80f5545c91c4e92a7f442a99bee52e1dfe7d"
+            },
+            "QCDP.tsv": {
+              "bytes": 86650457,
+              "sha256": "2661234a1e5d8a5433a9a84d77ea29752e7350fac68e52cb66d876bb06e0fe21"
+            },
+            "QCDPB.tsv": {
+              "bytes": 112458283,
+              "sha256": "bd61c429aa4a127f7aba39bb086f7009fdc3710480725b827365ec379dd43ffe"
+            },
+            "metadata.tsv": {
+              "bytes": 487,
+              "sha256": "06e06584b76bd51b02881c48e6e2af32baa687b2c48e448b5452628f81066a58"
+            },
+            "raw.tsv": {
+              "bytes": 68593830,
+              "sha256": "0dff34581f3d5e26ba284b68c2db9d29def77e9d15141e172132321abcc7c7e2"
+            }
+          }
+        }
+      },
+      "findings": [
+        {
+          "id": "RD-TECHREF-R05-14",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "Current-base library changes must not silently invalidate earlier technical-array receiving.",
+          "evidence": {
+            "source_bindings": "/amendments/2/candidate_file_sha256",
+            "changed_source_bindings": "/amendments/2/changed_source_bindings",
+            "current_execution": "/amendments/2/actual_execution_evidence"
+          },
+          "observation": "Inspected the exact aedbc036 to e777a1ce diff: lib.rs adds an atomic clone/apply wrapper around run_qcdpb; platform.rs rejects blank suffixed canonical prefixes in collapse_replicates. The unchanged technical adapter calls individual public stage methods and neither altered route. Verified all 18 current source bindings, 18 input objects, current release binary, and all 14 current output hash/size entries. Every output byte matches the original execution.",
+          "interpretation": "The original diagnostic-source review and unchanged numerical observations remain applicable on this current base. This is output identity receiving, not a new declaration of C/R/Rust parity.",
+          "recommended_action": "Retain all original holds, including RD-TECHREF-R03-01 and the separately controlled D/P/B comparisons; use this amendment as current-base binding.",
+          "status": "resolved"
+        }
+      ],
+      "independent_checks": {
+        "source_diff_command": "git diff aedbc0362141223de8bdc2fa500c41b71a154d5f e777a1ceee6973081394f72423eabaff21bd8f6b -- tools/sesame-rs/crates/meth-preprocess/src/lib.rs tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+        "current_source_files_verified": 18,
+        "current_input_objects_verified": 18,
+        "current_output_files_verified": 14,
+        "current_release_binary_verified": true,
+        "current_output_hashes_and_sizes_identical_to_original": true,
+        "mismatches": [],
+        "duplicate_full_array_execution_by_this_reviewer": false
+      },
+      "adversarial_findings": [
+        {
+          "challenge": "A fresh receipt could be stale or bind changed stage behavior under an unchanged adapter name.",
+          "result": "Current source and release binary hashes were checked against disk; exact changed call paths were inspected; all current output files match the earlier complete file family byte for byte."
+        }
+      ],
+      "strongest_alternative_explanation": "Unchanged outputs on two inputs alone would not prove all future behavior unchanged. The inspected changes are outside this adapter call path; only the two fixed declared technical executions are received.",
+      "attempted_falsification": {
+        "actual": "Compared all current sources and binary against the current receipt, input and output dictionaries against the original, and output file SHA256/size against disk; inspected the two changed source paths.",
+        "not_executed": "No duplicate full-array run or relaxed comparator; no claim for all run_qcdpb/collapse_replicates behavior."
+      },
+      "decision": {
+        "current_base_diagnostic_adapter_receiving": "accepted for the unchanged fixed executions",
+        "open_major_reference_findings": [
+          "RD-TECHREF-R03-01"
+        ],
+        "original_C_EPIC_parity_or_promotion": false,
+        "numerical_criteria_changed": false,
+        "scientific_admission": false,
+        "full_strict_or_hosted_gates_received_by_this_reviewer": false
+      },
+      "decision_impact": "Updates source and binary provenance to current main without changing any existing parity or promotion hold.",
+      "limitations": [
+        "Current-base full-array commands were executed by the parent; this reviewer independently verified the retained files and exact byte bindings.",
+        "The separate comparator owns numerical acceptance under original and supplementary contracts.",
+        "The unresolved upstream C EPIC address lookup defect and known Rust stage-method differences remain preserved."
+      ]
+    }
+  ],
+  "amendment_scope_note": "Top-level scope, findings, checks and limitations describe the original review. Amendments preserve that history and add the independent Rust adapter review, two explicitly authorized bounded R replays, and narrow receiving of current-main Rust outputs. Original attempt01 timing was not verified. The original open major C reference finding remains open.",
+  "evidence": {
+    "original_candidate_source": {
+      "json_pointer": "/candidate_file_sha256"
+    },
+    "original_reference_sources": {
+      "json_pointer": "/reference_source_pins"
+    },
+    "original_independent_checks": {
+      "json_pointer": "/independent_checks"
+    },
+    "original_actual_executions": {
+      "json_pointer": "/actual_execution_evidence"
+    },
+    "independent_rust_adapter": {
+      "json_pointer": "/amendments/0"
+    },
+    "bounded_r_replay": {
+      "json_pointer": "/amendments/1"
+    },
+    "current_main_rust": {
+      "json_pointer": "/amendments/2"
+    },
+    "preserved_open_major": {
+      "json_pointer": "/findings/0",
+      "finding_id": "RD-TECHREF-R03-01"
+    },
+    "prior_report_sha256": "7f28c71af7c6ee9a606a7323de89ab112bbca6771cbb7fc157eebb6e5edbc074"
+  }
+}

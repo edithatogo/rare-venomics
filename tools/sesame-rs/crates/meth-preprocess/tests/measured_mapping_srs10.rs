@@ -2,7 +2,8 @@
 
 use meth_preprocess::ReplicateCollapseRule;
 use meth_preprocess::mapping::{
-    MappingDisposition, MappingError, MappingPlan, ProbeMappingRow, common_locus_pairs,
+    FirstSourceRowIncludingMissing, MappedValues, MappingDisposition, MappingError, MappingPlan,
+    ProbeMappingRow, common_locus_pairs,
 };
 use meth_types::{
     AxesRef, CellFlags, ContractError, DenseRef, MethylationScale, ObservedValuesRef, ValueOrigin,
@@ -122,6 +123,197 @@ fn full_id_many_to_one_projection_has_explicit_collapse_and_complete_lineage() {
 }
 
 #[test]
+fn first_source_row_preserves_missing_first_cells_and_complete_lineage() {
+    let sources = ids(&["z_full_TC21", "a_full_TC22"]);
+    let targets = ids(&["absent", "locus"]);
+    let assays = ids(&[
+        "missing_first",
+        "missing_later",
+        "failed_first",
+        "both_missing",
+        "both_observed",
+    ]);
+    let rows = sources
+        .iter()
+        .map(|id| ProbeMappingRow {
+            source_id: id,
+            targets: &targets[1..],
+            disposition: MappingDisposition::Matched,
+        })
+        .collect::<Vec<_>>();
+    let values = [
+        f64::NAN,
+        0.5,
+        0.125,
+        f64::NAN,
+        0.25,
+        0.75,
+        f64::NAN,
+        f64::NAN,
+        0.25,
+        0.75,
+    ];
+    let flags = [
+        CellFlags::SIGNAL_MISSING,
+        CellFlags::MEASURED,
+        CellFlags::MEASURED,
+        CellFlags::SIGNAL_MISSING,
+        CellFlags::MEASURED.union(CellFlags::FAILED_MEASUREMENT),
+        CellFlags::MEASURED,
+        CellFlags::FAILED_MEASUREMENT,
+        CellFlags::PROBE_ABSENT,
+        CellFlags::MEASURED,
+        CellFlags::MEASURED,
+    ];
+    let view = observed(&sources, &assays, &values, &flags, MethylationScale::Beta);
+    let plan = MappingPlan::try_new(&sources, &targets, &rows).unwrap();
+    let mapped = plan
+        .apply_first_source_row_including_missing(&view)
+        .unwrap();
+    // Hand answers by assay: NA, 1/8, NA (failed), NA, 1/4.
+    for column in 0..assays.len() {
+        assert!(mapped.values[2 * column].is_nan());
+        assert_eq!(mapped.flags[2 * column], CellFlags::PROBE_ABSENT);
+        assert!(mapped.source_status_union[2 * column].is_empty());
+    }
+    for index in [1, 5, 7] {
+        assert!(mapped.values[index].is_nan());
+        assert!(mapped.flags[index].contains(CellFlags::SIGNAL_MISSING));
+    }
+    assert_eq!(mapped.values[3], 0.125);
+    assert_eq!(mapped.values[9], 0.25);
+    assert_eq!(mapped.flags[3], CellFlags::MEASURED);
+    assert_eq!(mapped.contributing_counts, [0, 0, 0, 1, 0, 0, 0, 0, 0, 1]);
+    assert_eq!(mapped.source_ids, sources);
+    assert_eq!(mapped.target_ids, targets);
+    assert_eq!(mapped.assay_ids, assays);
+    assert_eq!(mapped.target_sources, [vec![], vec![0, 1]]);
+    assert_eq!(mapped.rule, FirstSourceRowIncludingMissing);
+    assert_eq!(mapped.origin, ValueOrigin::Normalized);
+    assert_eq!(mapped.scale, MethylationScale::Beta);
+    assert_eq!(
+        mapped.source_status_union[1],
+        CellFlags::SIGNAL_MISSING.union(CellFlags::MEASURED)
+    );
+    assert_eq!(
+        mapped.source_status_union[5],
+        CellFlags::MEASURED.union(CellFlags::FAILED_MEASUREMENT)
+    );
+    assert_eq!(
+        mapped.source_status_union[7],
+        CellFlags::FAILED_MEASUREMENT.union(CellFlags::PROBE_ABSENT)
+    );
+    mapped.observed_view().unwrap();
+    // Existing result type and first-finite behavior remain unchanged.
+    let first_finite: MappedValues = plan
+        .apply(&view, ReplicateCollapseRule::FirstSource)
+        .unwrap();
+    assert_eq!(first_finite.values[1], 0.5);
+    assert_eq!(first_finite.values[5], 0.75);
+    assert_eq!(first_finite.values[9], 0.25);
+    assert_eq!(first_finite.rule, ReplicateCollapseRule::FirstSource);
+    let mean = plan
+        .apply(&view, ReplicateCollapseRule::MeanObserved)
+        .unwrap();
+    assert_eq!(mean.values[1], 0.5);
+    assert_eq!(mean.values[5], 0.75);
+    assert_eq!(mean.values[9], 0.5);
+    assert!(view.values().as_slice()[0].is_nan());
+    assert_eq!(view.values().as_slice()[4], 0.25);
+}
+
+#[test]
+fn first_source_row_uses_declared_source_order_not_sorted_identity() {
+    let targets = ids(&["locus"]);
+    let assays = ids(&["sample"]);
+    for (sources, values, flags, expected) in [
+        (
+            ids(&["z_full_TC21", "a_full_TC22"]),
+            [f64::NAN, 0.5],
+            [CellFlags::SIGNAL_MISSING, CellFlags::MEASURED],
+            None,
+        ),
+        (
+            ids(&["a_full_TC22", "z_full_TC21"]),
+            [0.5, f64::NAN],
+            [CellFlags::MEASURED, CellFlags::SIGNAL_MISSING],
+            Some(0.5),
+        ),
+    ] {
+        let rows = sources
+            .iter()
+            .map(|id| ProbeMappingRow {
+                source_id: id,
+                targets: &targets,
+                disposition: MappingDisposition::Matched,
+            })
+            .collect::<Vec<_>>();
+        let view = observed(&sources, &assays, &values, &flags, MethylationScale::Beta);
+        let mapped = MappingPlan::try_new(&sources, &targets, &rows)
+            .unwrap()
+            .apply_first_source_row_including_missing(&view)
+            .unwrap();
+        if let Some(value) = expected {
+            assert_eq!(mapped.values, [value]);
+            assert_eq!(mapped.contributing_counts, [1]);
+        } else {
+            assert!(mapped.values[0].is_nan());
+            assert_eq!(mapped.contributing_counts, [0]);
+        }
+        assert_eq!(mapped.source_ids, sources);
+        assert_eq!(mapped.target_sources, [vec![0, 1]]);
+        mapped.observed_view().unwrap();
+    }
+}
+
+#[test]
+fn first_source_row_does_not_hide_a_later_mapping_conflict() {
+    let sources = ids(&["matched_first", "conflicting_later"]);
+    let targets = ids(&["locus", "other_locus"]);
+    let assays = ids(&["sample"]);
+    let values = [0.25, 0.75];
+    let flags = [CellFlags::MEASURED; 2];
+    let view = observed(&sources, &assays, &values, &flags, MethylationScale::Beta);
+    for disposition in [
+        MappingDisposition::Ambiguous,
+        MappingDisposition::CoordinateConflict,
+        MappingDisposition::StrandConflict,
+        MappingDisposition::ChannelConflict,
+    ] {
+        let candidates = if disposition == MappingDisposition::Ambiguous {
+            &targets[..]
+        } else {
+            &targets[..1]
+        };
+        let rows = [
+            ProbeMappingRow {
+                source_id: &sources[0],
+                targets: &targets[..1],
+                disposition: MappingDisposition::Matched,
+            },
+            ProbeMappingRow {
+                source_id: &sources[1],
+                targets: candidates,
+                disposition,
+            },
+        ];
+        let mapped = MappingPlan::try_new(&sources, &targets, &rows)
+            .unwrap()
+            .apply_first_source_row_including_missing(&view)
+            .unwrap();
+        assert!(mapped.values.iter().all(|value| value.is_nan()));
+        assert_eq!(mapped.contributing_counts, [0, 0]);
+        assert_eq!(mapped.target_sources[0], [0, 1]);
+        assert_eq!(mapped.dispositions[1], disposition);
+        for index in 0..candidates.len() {
+            assert!(mapped.flags[index].contains(CellFlags::MAPPING_AMBIGUOUS));
+            assert_eq!(mapped.source_status_union[index], CellFlags::MEASURED);
+        }
+        mapped.observed_view().unwrap();
+    }
+}
+
+#[test]
 fn beta_values_are_projected_on_beta_scale_without_a_logit_conversion() {
     let sources = ids(&["one", "two"]);
     let targets = ids(&["locus"]);
@@ -226,6 +418,25 @@ fn protected_replicate_statuses_cannot_be_rescued_by_another_measurement() {
             assert!(mapped.values[0].is_nan());
             assert_eq!(mapped.flags[0], flags[0]);
             assert_eq!(mapped.source_status_union[0], flags[0]);
+            assert_eq!(mapped.contributing_counts, [0]);
+            mapped.observed_view().unwrap();
+        }
+        // A protected hold on either row survives first-row selection, even
+        // when the held row would not contribute the selected numeric value.
+        for flags in [flags, [flags[1], flags[0]]] {
+            let view = observed(
+                &sources,
+                &assays,
+                &values,
+                &flags,
+                MethylationScale::Log2MethylationOdds,
+            );
+            let mapped = plan
+                .apply_first_source_row_including_missing(&view)
+                .unwrap();
+            assert!(mapped.values[0].is_nan());
+            assert_eq!(mapped.flags[0], CellFlags::MEASURED.union(protected));
+            assert_eq!(mapped.source_status_union[0], mapped.flags[0]);
             assert_eq!(mapped.contributing_counts, [0]);
             mapped.observed_view().unwrap();
         }
@@ -362,6 +573,11 @@ fn exact_source_axis_and_finite_arithmetic_are_required() {
             .unwrap_err(),
         MappingError::SourceOrder
     );
+    assert_eq!(
+        plan.apply_first_source_row_including_missing(&wrong)
+            .unwrap_err(),
+        MappingError::SourceOrder
+    );
     let right = observed(
         &sources,
         &assays,
@@ -376,6 +592,12 @@ fn exact_source_axis_and_finite_arithmetic_are_required() {
     );
     assert_eq!(
         plan.apply(&right, ReplicateCollapseRule::FirstSource)
+            .unwrap()
+            .values,
+        [f64::MAX]
+    );
+    assert_eq!(
+        plan.apply_first_source_row_including_missing(&right)
             .unwrap()
             .values,
         [f64::MAX]

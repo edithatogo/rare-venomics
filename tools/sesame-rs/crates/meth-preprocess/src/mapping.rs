@@ -39,6 +39,20 @@ pub enum MappingError {
     ScaleMismatch,
 }
 
+/// Select the first mapped source row in original order, including missingness.
+/// Unlike `ReplicateCollapseRule::FirstSource`, this does not search later rows
+/// for an eligible finite observation. All mapping and protected-status holds
+/// still apply, including holds on an unselected source row.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct FirstSourceRowIncludingMissing;
+
+#[derive(Clone, Copy, PartialEq, Eq)]
+enum SelectionPolicy {
+    FirstFinite,
+    MeanObserved,
+    FirstSourceRow,
+}
+
 /// Explicit, auditable map. It contains no observed values or scientific gate.
 #[derive(Debug)]
 pub struct MappingPlan<'a> {
@@ -99,14 +113,45 @@ impl<'a> MappingPlan<'a> {
         })
     }
 
-    /// Preserve target order and full source lineage. Missing replicates may be
-    /// omitted; QC, ambiguity or suspected structural-loss flags hold a target.
-    /// No target without an eligible observation receives a synthetic value.
+    /// Preserve target order and full source lineage. `FirstSource` selects the
+    /// first eligible finite observation; `MeanObserved` averages eligible
+    /// finite observations. Missing replicates may be omitted; QC, ambiguity or
+    /// suspected structural-loss flags hold a target. No target without an
+    /// eligible observation receives a synthetic value.
     pub fn apply(
         &self,
         observations: &ObservedValuesRef<'_>,
         rule: ReplicateCollapseRule,
     ) -> Result<MappedValues, MappingError> {
+        let policy = match rule {
+            ReplicateCollapseRule::FirstSource => SelectionPolicy::FirstFinite,
+            ReplicateCollapseRule::MeanObserved => SelectionPolicy::MeanObserved,
+        };
+        self.apply_with_policy(observations, rule, policy)
+    }
+
+    /// Preserve the first source row, even when a later replicate is finite.
+    /// A missing or analysis-held first cell stays missing. The full source
+    /// status union, source order, target universe and protected holds remain
+    /// available exactly as with `apply`. The result's rule marker distinguishes
+    /// this selection from the existing first-finite `FirstSource` rule.
+    pub fn apply_first_source_row_including_missing(
+        &self,
+        observations: &ObservedValuesRef<'_>,
+    ) -> Result<MappedValues<FirstSourceRowIncludingMissing>, MappingError> {
+        self.apply_with_policy(
+            observations,
+            FirstSourceRowIncludingMissing,
+            SelectionPolicy::FirstSourceRow,
+        )
+    }
+
+    fn apply_with_policy<Rule>(
+        &self,
+        observations: &ObservedValuesRef<'_>,
+        rule: Rule,
+        policy: SelectionPolicy,
+    ) -> Result<MappedValues<Rule>, MappingError> {
         if observations.values().axes().feature_ids() != self.source_ids {
             return Err(MappingError::SourceOrder);
         }
@@ -130,7 +175,7 @@ impl<'a> MappingPlan<'a> {
                 let mut first = None;
                 let mut sum = 0.0;
                 let mut count = 0;
-                for &source in members {
+                for (position, &source) in members.iter().enumerate() {
                     let status = *observations.flags().get(source, assay).unwrap();
                     source_flags = source_flags.union(status);
                     if self.dispositions[source] != MappingDisposition::Matched {
@@ -138,11 +183,12 @@ impl<'a> MappingPlan<'a> {
                         continue;
                     }
                     let value = observations.analysis_value(source, assay).unwrap();
-                    if value.is_finite() {
+                    let selected = policy != SelectionPolicy::FirstSourceRow || position == 0;
+                    if selected && value.is_finite() {
                         if first.is_none() {
                             first = Some(value);
                         }
-                        if rule == ReplicateCollapseRule::MeanObserved {
+                        if policy == SelectionPolicy::MeanObserved {
                             sum += value;
                             if !sum.is_finite() {
                                 return Err(MappingError::NumericalRange);
@@ -161,9 +207,9 @@ impl<'a> MappingPlan<'a> {
                 } else if source_flags.intersects(protected) {
                     (f64::NAN, source_flags, 0)
                 } else if let Some(value) = first {
-                    let collapsed = match rule {
-                        ReplicateCollapseRule::FirstSource => value,
-                        ReplicateCollapseRule::MeanObserved => sum / count as f64,
+                    let collapsed = match policy {
+                        SelectionPolicy::FirstFinite | SelectionPolicy::FirstSourceRow => value,
+                        SelectionPolicy::MeanObserved => sum / count as f64,
                     };
                     let derived = source_flags.intersects(CellFlags::DERIVED_NORMALIZATION);
                     let status = if derived {
@@ -174,10 +220,10 @@ impl<'a> MappingPlan<'a> {
                     (
                         collapsed,
                         status,
-                        if rule == ReplicateCollapseRule::FirstSource {
-                            1
-                        } else {
+                        if policy == SelectionPolicy::MeanObserved {
                             count
+                        } else {
+                            1
                         },
                     )
                 } else {
@@ -214,8 +260,10 @@ impl<'a> MappingPlan<'a> {
 /// are retained even when a usable replicate supplies the mapped observation.
 /// `origin` records the source preprocessing stage; `rule` separately records
 /// the projection. A mean is an observed aggregate, not an individual raw cell.
+/// The default rule type preserves the existing `apply` result. First-row
+/// selection uses the explicit `FirstSourceRowIncludingMissing` marker instead.
 #[derive(Debug)]
-pub struct MappedValues {
+pub struct MappedValues<Rule = ReplicateCollapseRule> {
     pub source_ids: Vec<String>,
     pub target_ids: Vec<String>,
     pub assay_ids: Vec<String>,
@@ -227,10 +275,10 @@ pub struct MappedValues {
     pub contributing_counts: Vec<usize>,
     pub scale: MethylationScale,
     pub origin: ValueOrigin,
-    pub rule: ReplicateCollapseRule,
+    pub rule: Rule,
 }
 
-impl MappedValues {
+impl<Rule> MappedValues<Rule> {
     pub fn observed_view(&self) -> Result<ObservedValuesRef<'_>, meth_types::ObservationError> {
         let axes = AxesRef::try_new(&self.target_ids, &self.assay_ids)
             .map_err(meth_types::ObservationError::Contract)?;

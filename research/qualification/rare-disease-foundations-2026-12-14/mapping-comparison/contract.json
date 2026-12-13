@@ -1,0 +1,42 @@
+{
+  "comparison": "Exact parsed binary64 values and missingness on fixed dyadic beta fixture; no new numerical tolerance. C/R native collapse has five prefix groups; receiving alignment retains all six declared targets with an absent target null.",
+  "contract_id": "srs10-invented-mapping-comparators-v1",
+  "dplyr_version": "1.1.4",
+  "fixture_sha256": "e815041b2daedff6ebb7ded4da3d77ae0ac45eea7ba23c8a7b6101551ecabcfe",
+  "impute": false,
+  "legacy_policy": "first_finite remains unchanged and is an explicit expected divergence from mLiftOver on missing first source",
+  "matched_methods": [
+    "first_source_row",
+    "mean_observed"
+  ],
+  "production_mapping_qualified": false,
+  "r_files": {
+    "mLiftOver.R": {
+      "bytes": 8991,
+      "sha256": "bba9a81fffcf1951cf4a8c596cf9dba7c4dfd68d3a10d1e62a611cdd8011afab"
+    },
+    "sesame.R": {
+      "bytes": 20603,
+      "sha256": "13d5a032e66aed56a9565c9453b82538945db94b3a42d95d6d2084b54c7aa1f1"
+    }
+  },
+  "r_functions": [
+    "remove_suffix",
+    "betasCollapseToPfx",
+    "convertProbeID",
+    "mLiftOver"
+  ],
+  "r_reference_mode": "exact_unmodified_source_functions_not_installed_package",
+  "r_runtime": "4.5.2",
+  "r_source_package_version": "1.28.1",
+  "r_source_revision": "3fa12279a56279c9edf3a82fa9b646fb0e3abaef",
+  "raw_array_parity": false,
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "invented_mapping_fixture_only",
+  "source_platform": "EPICv2",
+  "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+  "status_comparison": "Reference numeric APIs expose NA only; Rust flags and source lineage are checked against declared synthetic input separately, not called C/R status parity.",
+  "target_platform": "EPIC",
+  "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d"
+}
