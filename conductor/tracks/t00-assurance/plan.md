@@ -151,9 +151,10 @@ Unobserved provider coverage and the current continuation remain open.
 - [x] Preserve the existing Kabuki CpG completion and all scientific holds;
   the E0/E2/E3 narrative now distinguishes the received work from inactive
   generic adapters and unadmitted extensions.
-- [ ] Receive the bounded requirement formatting repair with current-base
-  installed-hook, full Strict, privacy, dependency, coverage and applicable
-  assurance checks, changed-blob readback and actual receiving-main evidence.
+- [x] Receive the bounded requirement formatting repair with
+  current-base installed-hook, full Strict, privacy, dependency, coverage
+  and applicable assurance checks, changed-blob readback and actual
+  receiving-main evidence.
 - [ ] Observe the repaired 17+1 pins through the actual provider dashboard.
 - [ ] Reconcile this consumer's central registry row using that source-bound
   evidence and the central repository's own review and receiving gates.
