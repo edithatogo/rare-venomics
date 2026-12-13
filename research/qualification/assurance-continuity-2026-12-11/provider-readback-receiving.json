@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "record_type": "provider_dashboard_readback_and_central_registry_receiving",
+  "observed_on": "2026-12-13",
+  "repository": "edithatogo/rare-venomics",
+  "source_base": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "predecessor_observation": "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
+  "provider_readback": {
+    "dashboard_issue": 18,
+    "dashboard_url": "https://github.com/edithatogo/rare-venomics/issues/18",
+    "observed_on": "2026-12-13",
+    "dashboard_updated_at": "2026-12-13T19:02:53Z",
+    "dashboard_body_sha256_utf8": "e5f8a3d16f28f1cb4962529a1a9c58df61c2990054abf7a03cb2a5e27b4a3272",
+    "managers": [
+      "cargo",
+      "git-submodules",
+      "github-actions",
+      "pep621",
+      "rust-toolchain",
+      "pip_requirements"
+    ],
+    "pip_requirements": {
+      "tools/assurance-fair/requirements.txt": {
+        "source_sha256": "52054eb3ad043ae0c1c580d48e08728f082c8aec953b030de3e059e4790f3b93",
+        "pins_detected": 17,
+        "dependencies": [
+          "backoff==1.11.1",
+          "beautifulsoup4==4.15.0",
+          "certifi==2026.11.20",
+          "charset-normalizer==3.5.3",
+          "click==7.1.2",
+          "colorama==0.4.6",
+          "docutils==0.16",
+          "howfairis==0.14.2",
+          "idna==3.21",
+          "Pygments==2.21.0",
+          "ratelimit==2.2.1",
+          "requests==2.34.2",
+          "ruamel.yaml==0.16.13",
+          "soupsieve==4.1.5",
+          "typing_extensions==4.16.0",
+          "urllib3==2.8.0",
+          "voluptuous==0.11.7"
+        ]
+      },
+      "tools/assurance-fair/build-requirements.txt": {
+        "source_sha256": "6befe51c44b19df087919e9ee31fa114f257ecc12c5831ea26fb7017990bc11f",
+        "pins_detected": 1,
+        "dependencies": [
+          "setuptools==84.2.1"
+        ]
+      }
+    },
+    "total_pins_detected": 18,
+    "interpretation": "Each dashboard file section matches its source_base pins exactly, excluding suggested upgrades. PR214 repaired discovery without changing installer semantics. PR258 subsequently updated soupsieve; this dashboard is a fresh observation, not the original repair snapshot. PR263 was closed unmerged: FAIR job 151133672162 rejected docutils 0.23.1 because howfairis requires 0.16.*. Discovery does not imply compatibility."
+  },
+  "central_registry_receiving": {
+    "repository": "edithatogo/repository-standards",
+    "registry_path": "registry/repositories.json",
+    "consumer_repository": "edithatogo/rare-venomics",
+    "repository_id": 1467227964,
+    "observed_on": "2026-12-13",
+    "registry_revision": "ea335c0cead1a710bd6696f468538c7509ad277c",
+    "registry_sha256": "2715015aaeb38e5b5c0534479c20474181dbc4d887abddd469c928b63cf79b06",
+    "central_pr": 423,
+    "predecessor_registry_revision": "57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf",
+    "observed_registry_head": "6adc694b984ea78c5edd88f23ad4788538a55743",
+    "registry_main_push_runs_passed": [48946696806, 48946696776, 48946696784, 48946696770, 48946696791],
+    "renovate_status": {
+      "current": "hosted_app_verified",
+      "target": "hosted_app_plus_inherited_config",
+      "canonical_preset": "github>edithatogo/renovate-config",
+      "dependabot_detected": false,
+      "removal_gate": "Renovate first successful run",
+      "hosted_observation": {
+        "observed_on": "2026-12-12",
+        "dashboard": "https://github.com/edithatogo/rare-venomics/issues/18",
+        "dashboard_updated_at": "2026-12-11T12:18:22Z",
+        "merged_dependency_prs": [130, 133, 134],
+        "scope": "Repository-specific merged Renovate updates preceded PR211 Dependabot removal; PR214 repaired FAIR requirements discovery and the later dashboard detects all 18 exact pins. Shared preset declared; provider deployment version, estate entitlement and full manager coverage remain unverified."
+      }
+    },
+    "codecov_status": {
+      "current": "active_oidc_upload_verified",
+      "warranted": true,
+      "target": "active_oidc_upload_with_real_coverage",
+      "receiving_main_qualified": true
+    },
+    "interpretation": "The central registry consumer row for rare-venomics has been reconciled. The Renovate status advanced from 'migrate_from_dependabot_after_renovate_first_run' to 'hosted_app_verified' with explicit observation that the dashboard detects all 18 exact pins from the repaired requirements files. Codecov OIDC upload remains verified. The nested hosted observation is historical, not the later dashboard readback above. Compared the consumer ID, complete Renovate object and listed Codecov fields at the merged central revision."
+  },
+  "previous_dependency_refresh": {
+    "pull_request": 259,
+    "head": "fdb84a8abb47086b826ac37accac07afc9c090ce",
+    "merge": "b6055f7859db813c95a4f132f7688c3418b8bdf8",
+    "matching_tree": "14ed36e255613d7ca652b289d564fe27d52a2412",
+    "main_strict_passed": 49123001826,
+    "main_assurance_passed": 49123002220,
+    "main_publisher_passed": 49123001877,
+    "main_failures": {
+      "49123001810": "Native QC fixture archive HTTP 404",
+      "49123001812": "First results rejected changed qualified code or evidence",
+      "49123001816": "VIT paired results raised ValueError"
+    },
+    "scope": "Dependency refresh only. A later green main run without these jobs does not clear these failures."
+  },
+  "acceptance_boundary": {
+    "provider_dashboard_readback": "complete",
+    "central_registry_reconciliation": "complete",
+    "requirements_repair_integrated": true,
+    "receiving_main_qualification": "pending"
+  },
+  "limits": [
+    "Provider deployment version, estate entitlement and full manager coverage remain unverified per central registry observation.",
+    "Dashboard versions match the comparison base, but the dashboard does not identify its evaluated commit or validate package hashes.",
+    "This receiving evidence does not change scientific milestone statuses or activate planned-science adapters.",
+    "Actual integrated candidate qualification and receiving-main evidence remain separate steps."
+  ]
+}

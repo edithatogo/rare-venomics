@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "renovate/github-actions",
-  "pull_request": 259,
+  "branch": "rv-s3/assurance-receiving-cac228d",
+  "pull_request": 265,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -154,6 +154,9 @@
         "research/qualification/assurance-continuity-2026-12-11/README.md",
         "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
         "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
+        "research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json",
+        "research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json",
+        "research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json",
         "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json",
         "conductor/dependencies.json",
         "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
@@ -181,6 +184,18 @@
     }
   ],
   "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json",
+      "sha256": "f9f35d08bedf1707889b6df06c6ac007359edeec53bf0e38e642af5b392d30de",
+      "source_sha": "cac228deb8557f4e65753d14de4d4e887ace5fbe"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json",
+      "sha256": "cb4de20120a8c1d6b973e3f964e9ee0c9b7058f244ac9dcd83f3ca97af23165b",
+      "source_sha": "cac228deb8557f4e65753d14de4d4e887ace5fbe"
+    },
     {
       "kind": "execution",
       "path": "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
@@ -248,6 +263,12 @@
     },
     {
       "kind": "execution",
+      "path": "research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json",
+      "sha256": "cc6192d66a868580d2e57ec59412d981272a2cda50ecf4c9c10217083ee6c23e",
+      "source_sha": "cac228deb8557f4e65753d14de4d4e887ace5fbe"
+    },
+    {
+      "kind": "execution",
       "path": "research/qualification/dependency-refresh-2026-12-13/pr259-uv-contract.json",
       "sha256": "46d0a5562ba7096a1112f5f085f6c739e4fc4cb2940a34175d6247138d4a497d"
     }
@@ -265,6 +286,7 @@
     "12 December: the existing publication workflow path transfers serially to WP-EVIDENCE-PUBLICATION-05 for the reviewed evidence-preservation step. All remaining assurance reservations and acceptance rules are unchanged.",
     "The prior maintenance/a01-readback-20261213 branch context with no pull request is preserved in the dependency refresh receipt. PR259 is only the current bounded receiving increment; active status, existing writers and unfinished Assurance reservations remain.",
     "Only the previously received V01 clinical-information package is marked received. No A01-A08 completion, canonical scientific milestone change, frozen release edit or unrelated optional qualification is implied.",
-    "PR259 preserves the existing Renovate workflow/action changes, repairs the current uv version contract and retains failed attempts. All existing strict, privacy, coverage, provider and current-base native-hook gates still apply."
+    "PR259 preserves the existing Renovate workflow/action changes, repairs the current uv version contract and retains failed attempts. All existing strict, privacy, coverage, provider and current-base native-hook gates still apply.",
+    "PR265 succeeds renovate/github-actions (PR259). Only the provider readback and consumer registry gaps are reconciled against cac228d and central PR423. Previous receipts retain their original bindings. Account and recovery evidence, the three separate failed main jobs and all current receiving gates remain outstanding."
   ]
 }
