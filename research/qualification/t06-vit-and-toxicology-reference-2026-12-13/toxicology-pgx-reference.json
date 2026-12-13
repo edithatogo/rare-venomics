@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "scope": "T06 clinical toxicology & PGx source reference; not clinical actionability",
+  "panel_genes": [
+    {
+      "gene": "TPSAB1",
+      "uniprot_reviewed_accessions": [
+        "Q15661"
+      ],
+      "clinvar_pathogenic_count": 50
+    },
+    {
+      "gene": "KIT",
+      "uniprot_reviewed_accessions": [
+        "P10721"
+      ],
+      "clinvar_pathogenic_count": 392
+    },
+    {
+      "gene": "F2",
+      "uniprot_reviewed_accessions": [
+        "P00734"
+      ],
+      "clinvar_pathogenic_count": 73
+    },
+    {
+      "gene": "F5",
+      "uniprot_reviewed_accessions": [
+        "P12259"
+      ],
+      "clinvar_pathogenic_count": 194
+    },
+    {
+      "gene": "F10",
+      "uniprot_reviewed_accessions": [
+        "P00742",
+        "Q9BQ89"
+      ],
+      "clinvar_pathogenic_count": 188
+    },
+    {
+      "gene": "FGA",
+      "uniprot_reviewed_accessions": [
+        "P02671"
+      ],
+      "clinvar_pathogenic_count": 115
+    },
+    {
+      "gene": "FGB",
+      "uniprot_reviewed_accessions": [
+        "P02675"
+      ],
+      "clinvar_pathogenic_count": 74
+    },
+    {
+      "gene": "FGG",
+      "uniprot_reviewed_accessions": [
+        "P02679"
+      ],
+      "clinvar_pathogenic_count": 104
+    },
+    {
+      "gene": "CYP2D6",
+      "uniprot_reviewed_accessions": [
+        "P10635"
+      ],
+      "clinvar_pathogenic_count": 32
+    },
+    {
+      "gene": "CYP2C19",
+      "uniprot_reviewed_accessions": [
+        "P33261"
+      ],
+      "clinvar_pathogenic_count": 21
+    },
+    {
+      "gene": "SLCO1B1",
+      "uniprot_reviewed_accessions": [
+        "Q9Y6L6"
+      ],
+      "clinvar_pathogenic_count": 56
+    },
+    {
+      "gene": "HLA-B",
+      "uniprot_reviewed_accessions": [
+        "P01889"
+      ],
+      "clinvar_pathogenic_count": 15
+    }
+  ],
+  "reactome_pathways": [
+    {
+      "query": "Coagulation cascade",
+      "top_pathways": [
+        {
+          "stId": "R-HSA-9769735",
+          "name": "Initiation of <span class=\"highlighting\" >coagulation</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-9769726",
+          "name": "Defects of <span class=\"highlighting\" >Coagulation</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-9769743",
+          "name": "Amplification and propagation of <span class=\"highlighting\" >coagulation</span> <span class=\"highlighting\" >cascade</span>"
+        }
+      ]
+    },
+    {
+      "query": "Complement cascade",
+      "top_pathways": [
+        {
+          "stId": "R-HSA-166658",
+          "name": "<span class=\"highlighting\" >Complement</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-977606",
+          "name": "Regulation of <span class=\"highlighting\" >Complement</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-2514856",
+          "name": "The phototransduction <span class=\"highlighting\" >cascade</span>"
+        }
+      ]
+    },
+    {
+      "query": "Fc epsilon receptor",
+      "top_pathways": [
+        {
+          "stId": "R-HSA-2454202",
+          "name": "<span class=\"highlighting\" >Fc</span> <span class=\"highlighting\" >epsilon</span> <span class=\"highlighting\" >receptor</span> (FCERI) signaling"
+        },
+        {
+          "stId": "R-HSA-74752",
+          "name": "Signaling by Insulin <span class=\"highlighting\" >receptor</span>"
+        },
+        {
+          "stId": "R-HSA-1170546",
+          "name": "Prolactin <span class=\"highlighting\" >receptor</span> signaling"
+        }
+      ]
+    }
+  ],
+  "chembl_epinephrine_ids": [
+    "CHEMBL1256958",
+    "CHEMBL679",
+    "CHEMBL227634"
+  ],
+  "openfda_epinephrine_label_total": 191
+}
