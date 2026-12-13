@@ -1,0 +1,367 @@
+{
+  "schema": "independent-clinical-provenance-disclosure-addendum-v1",
+  "reviewer_id": "/root/review_clinical_source_results",
+  "observed_at_utc": "2026-12-13T00:16:02.525944+00:00",
+  "review_only": true,
+  "prior_semantic_numerical_receipt": {
+    "sha256": "38de8f90ec9185923a27b3b477f85daddfb00e11abfb44260e64648b4e068fb9",
+    "bytes": 20715
+  },
+  "prior_receipt_unchanged": true,
+  "decision": "Accepted local provenance consistency and aggregate disclosure; no claim of provider-authenticated isolation, independent errors, clinical accuracy, deployment validation or human workload saving.",
+  "checks": [
+    {
+      "check": "complete original first-pass/adjudication inventory",
+      "passed": true,
+      "actual": [
+        861,
+        861,
+        861
+      ],
+      "expected": [
+        861,
+        861,
+        861
+      ]
+    },
+    {
+      "check": "identical unit ID sets",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "first_pass_a_status_counts",
+      "passed": true,
+      "actual": {
+        "no_nominated_fact": 859,
+        "evidence": 2
+      },
+      "expected": {
+        "no_nominated_fact": 859,
+        "evidence": 2
+      }
+    },
+    {
+      "check": "first_pass_b_status_counts",
+      "passed": true,
+      "actual": {
+        "no_nominated_fact": 859,
+        "evidence": 2
+      },
+      "expected": {
+        "no_nominated_fact": 859,
+        "evidence": 2
+      }
+    },
+    {
+      "check": "final_status_counts",
+      "passed": true,
+      "actual": {
+        "no_nominated_fact": 859,
+        "evidence": 2
+      },
+      "expected": {
+        "no_nominated_fact": 859,
+        "evidence": 2
+      }
+    },
+    {
+      "check": "status disagreements",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "exact evidence disagreements",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "adjudication labels changed from first pass A",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "same-label concern groups retained",
+      "passed": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "check": "no unresolved nomination concerns",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "all per-unit review seconds null",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "public reviewer metadata matches private",
+      "passed": true,
+      "actual": {
+        "first_pass_a": {
+          "completed_at": "2026-12-12T23:29:41+00:00",
+          "elapsed_seconds": 179.0,
+          "execution_record_sha256": "c167f308582bded3fdaae8baf9f2843fbd72630b733c4f7f6a5f61c92f656bf4",
+          "kind": "agent",
+          "model": "GPT-6 Astra Pro",
+          "model_revision": null,
+          "prompt_sha256": "8515588654972010fb575003d5811ee8b82bfa0a38fc6d8572b4f04bc5e6f71e",
+          "provider": "OpenAI",
+          "reviewer_id": "reviewer-a",
+          "run_id": null,
+          "runtime": "ChatGPT collaboration agent",
+          "session_id": "/root/clinical_firstpass_a"
+        },
+        "first_pass_b": {
+          "completed_at": "2026-12-12T23:29:23+00:00",
+          "elapsed_seconds": 159.0,
+          "execution_record_sha256": "b2e7d948ae8af247a4341bf9c22cee76079b4fabc4e2f2f7e12af307805cd1c5",
+          "kind": "agent",
+          "model": "GPT-6 Astra Pro",
+          "model_revision": null,
+          "prompt_sha256": "657da75c17f84c9c980f766dfd10a77ca78d9c8b5311fddd7319d0cf4fb4f6d1",
+          "provider": "OpenAI",
+          "reviewer_id": "reviewer-b",
+          "run_id": null,
+          "runtime": "ChatGPT collaboration agent",
+          "session_id": "/root/clinical_firstpass_b"
+        },
+        "final_adjudication": {
+          "completed_at": "2026-12-12T23:59:44.493715+00:00",
+          "elapsed_seconds": 1682.084683108,
+          "execution_record_sha256": "6b82faf5aad491509d14ff633aef10af6883b286b5a0c4c79a78baefdbc5554f",
+          "kind": "agent",
+          "model": "GPT-6 Astra Pro",
+          "model_revision": null,
+          "prompt_sha256": "bb65649a4526666327a63d6f4eb3f6d796ca582b8beb721badb75f429e589440",
+          "provider": "OpenAI",
+          "reviewer_id": "adjudicator",
+          "run_id": null,
+          "runtime": "ChatGPT collaboration agent",
+          "session_id": "/root/clinical_adjudicator"
+        }
+      },
+      "expected": {
+        "first_pass_a": {
+          "completed_at": "2026-12-12T23:29:41+00:00",
+          "elapsed_seconds": 179.0,
+          "execution_record_sha256": "c167f308582bded3fdaae8baf9f2843fbd72630b733c4f7f6a5f61c92f656bf4",
+          "kind": "agent",
+          "model": "GPT-6 Astra Pro",
+          "model_revision": null,
+          "prompt_sha256": "8515588654972010fb575003d5811ee8b82bfa0a38fc6d8572b4f04bc5e6f71e",
+          "provider": "OpenAI",
+          "reviewer_id": "reviewer-a",
+          "run_id": null,
+          "runtime": "ChatGPT collaboration agent",
+          "session_id": "/root/clinical_firstpass_a"
+        },
+        "first_pass_b": {
+          "completed_at": "2026-12-12T23:29:23+00:00",
+          "elapsed_seconds": 159.0,
+          "execution_record_sha256": "b2e7d948ae8af247a4341bf9c22cee76079b4fabc4e2f2f7e12af307805cd1c5",
+          "kind": "agent",
+          "model": "GPT-6 Astra Pro",
+          "model_revision": null,
+          "prompt_sha256": "657da75c17f84c9c980f766dfd10a77ca78d9c8b5311fddd7319d0cf4fb4f6d1",
+          "provider": "OpenAI",
+          "reviewer_id": "reviewer-b",
+          "run_id": null,
+          "runtime": "ChatGPT collaboration agent",
+          "session_id": "/root/clinical_firstpass_b"
+        },
+        "final_adjudication": {
+          "completed_at": "2026-12-12T23:59:44.493715+00:00",
+          "elapsed_seconds": 1682.084683108,
+          "execution_record_sha256": "6b82faf5aad491509d14ff633aef10af6883b286b5a0c4c79a78baefdbc5554f",
+          "kind": "agent",
+          "model": "GPT-6 Astra Pro",
+          "model_revision": null,
+          "prompt_sha256": "bb65649a4526666327a63d6f4eb3f6d796ca582b8beb721badb75f429e589440",
+          "provider": "OpenAI",
+          "reviewer_id": "adjudicator",
+          "run_id": null,
+          "runtime": "ChatGPT collaboration agent",
+          "session_id": "/root/clinical_adjudicator"
+        }
+      }
+    },
+    {
+      "check": "distinct declared clinical sessions",
+      "passed": true,
+      "actual": 3,
+      "expected": 3
+    },
+    {
+      "check": "same exposed model family",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "unknown provider run/revision not invented",
+      "passed": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "check": "first pass A exact execution hash",
+      "passed": true,
+      "actual": "c167f308582bded3fdaae8baf9f2843fbd72630b733c4f7f6a5f61c92f656bf4",
+      "expected": "c167f308582bded3fdaae8baf9f2843fbd72630b733c4f7f6a5f61c92f656bf4"
+    },
+    {
+      "check": "first pass A exact prompt hash",
+      "passed": true,
+      "actual": "8515588654972010fb575003d5811ee8b82bfa0a38fc6d8572b4f04bc5e6f71e",
+      "expected": "8515588654972010fb575003d5811ee8b82bfa0a38fc6d8572b4f04bc5e6f71e"
+    },
+    {
+      "check": "first pass B exact execution hash",
+      "passed": true,
+      "actual": "b2e7d948ae8af247a4341bf9c22cee76079b4fabc4e2f2f7e12af307805cd1c5",
+      "expected": "b2e7d948ae8af247a4341bf9c22cee76079b4fabc4e2f2f7e12af307805cd1c5"
+    },
+    {
+      "check": "first pass B exact prompt hash",
+      "passed": true,
+      "actual": "657da75c17f84c9c980f766dfd10a77ca78d9c8b5311fddd7319d0cf4fb4f6d1",
+      "expected": "657da75c17f84c9c980f766dfd10a77ca78d9c8b5311fddd7319d0cf4fb4f6d1"
+    },
+    {
+      "check": "adjudication exact execution hash",
+      "passed": true,
+      "actual": "6b82faf5aad491509d14ff633aef10af6883b286b5a0c4c79a78baefdbc5554f",
+      "expected": "6b82faf5aad491509d14ff633aef10af6883b286b5a0c4c79a78baefdbc5554f"
+    },
+    {
+      "check": "adjudication exact prompt hash",
+      "passed": true,
+      "actual": "bb65649a4526666327a63d6f4eb3f6d796ca582b8beb721badb75f429e589440",
+      "expected": "bb65649a4526666327a63d6f4eb3f6d796ca582b8beb721badb75f429e589440"
+    },
+    {
+      "check": "all public annotation input hashes match retained bytes",
+      "passed": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "check": "initial adjudication interval preserved",
+      "passed": true,
+      "actual": 1188.391738863,
+      "expected": 1188.391738863
+    },
+    {
+      "check": "final cumulative adjudication interval",
+      "passed": true,
+      "actual": 1682.084683108,
+      "expected": 1682.084683108
+    },
+    {
+      "check": "failed intake count",
+      "passed": true,
+      "actual": 1,
+      "expected": 1
+    },
+    {
+      "check": "serialization amendment leaves labels and selections unchanged",
+      "passed": true,
+      "actual": [
+        0,
+        0
+      ],
+      "expected": [
+        0,
+        0
+      ]
+    },
+    {
+      "check": "single report projection count",
+      "passed": true,
+      "actual": 820,
+      "expected": 820
+    },
+    {
+      "check": "multi report projection count",
+      "passed": true,
+      "actual": 9,
+      "expected": 9
+    },
+    {
+      "check": "unresolved report projection count",
+      "passed": true,
+      "actual": 32,
+      "expected": 32
+    },
+    {
+      "check": "limits remain false",
+      "passed": true,
+      "actual": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "check": "aggregate public outputs contain no source/doc IDs or long source text",
+      "passed": true,
+      "actual": [],
+      "expected": []
+    }
+  ],
+  "checks_passed": 31,
+  "method": "Independently compared all original first-pass and final units, original returns and metadata, prompt/execution hashes and timing declarations. Read final clinical/source-care narratives and retained conservative limits. Provider-level execution cannot be authenticated from retained local records.",
+  "adjudication_time_interpretation": "The final cumulative interval includes earlier adjudication, waiting, idle time and amendment. Do not add the earlier interval to the final cumulative interval.",
+  "historical_pending_flags": "Original pending/producer flags remain unchanged. Later acceptance is established by separate timestamped receipts.",
+  "public_files_reviewed": {
+    "clinical-results.md": {
+      "sha256": "093aa30cd5c9e9cbc56c4c0d559553a82f959bd4435033de47f3a94559e0248f",
+      "bytes": 8822
+    },
+    "source-care-results.md": {
+      "sha256": "3012263787f3a95d9e4837d982fc9d88b28af2a95d9f8afcbbb3714d24e34b43",
+      "bytes": 7716
+    },
+    "annotation-summary.json": {
+      "sha256": "87840fe210d86f3fde3638cfc7f9b00b0de9a1e42ccc3bc3dcf3de6dd8075882",
+      "bytes": 4896
+    },
+    "clinical-results.json": {
+      "sha256": "bba8bd2436ed767acd6060f62e14aa524ab62f443897505518f42e5c2aa84745",
+      "bytes": 4444
+    },
+    "clinical-result-review.json": {
+      "sha256": "38de8f90ec9185923a27b3b477f85daddfb00e11abfb44260e64648b4e068fb9",
+      "bytes": 20715
+    },
+    "source-care-summary.json": {
+      "sha256": "f9af7d4854d6081266aec204d4544c32f7d986a711c629ef0598cd017fd175b8",
+      "bytes": 7562
+    },
+    "source-care-domain-summary.csv": {
+      "sha256": "fd7be208ab3f6b4cde1f62a30d44f145b2b0a17291783a99d7fe4ac46cf46847",
+      "bytes": 362
+    }
+  },
+  "unique_people_or_events_estimated": false,
+  "external_retrieval_or_transfer": false,
+  "subagents_spawned": false
+}

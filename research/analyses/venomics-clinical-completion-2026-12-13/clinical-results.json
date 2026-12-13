@@ -1,0 +1,174 @@
+{
+  "schema": "v01-documentation-comparison-v1",
+  "source_coverage": {
+    "source_records": 1081,
+    "source_sting_records": 1013,
+    "eligible_sting_records": 995,
+    "records_with_comments": 744,
+    "records_without_comments": 251,
+    "selected_documents": 861,
+    "documents_by_source_field": {
+      "EVENT_COMMENTS": 556,
+      "PATIENT_COMMENTS": 305
+    }
+  },
+  "reference_kind": "agent_adjudicated_source_documentation",
+  "nominated_documents": 861,
+  "scored_documents": 861,
+  "excluded_documents": 0,
+  "distinct_source_records_with_exact_additions": 2,
+  "metrics": {
+    "structured_only": {
+      "sweating": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "correct_empty": 0,
+        "missing": 861,
+        "abstained": 0,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      }
+    },
+    "literal_baseline": {
+      "sweating": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "correct_empty": 859,
+        "missing": 0,
+        "abstained": 859,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    },
+    "supplemented_baseline": {
+      "sweating": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "correct_empty": 859,
+        "missing": 0,
+        "abstained": 859,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      }
+    }
+  },
+  "paired": {
+    "sweating": {
+      "baseline": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "correct_empty": 0,
+        "missing": 861,
+        "abstained": 0,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": null,
+        "recall": 0.0,
+        "f1": 0.0
+      },
+      "candidate": {
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "correct_empty": 859,
+        "missing": 0,
+        "abstained": 859,
+        "span_errors": 0,
+        "assertion_errors": 0,
+        "time_errors": 0,
+        "subject_errors": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      "units": 861,
+      "declared_groups": 1,
+      "both_correct": 0,
+      "baseline_only_correct": 0,
+      "candidate_only_correct": 861,
+      "neither_correct": 0,
+      "exact_agreement_delta": 1.0,
+      "leave_one_group_out_delta_range": null
+    }
+  },
+  "by_source_field": {
+    "EVENT_COMMENTS": {
+      "documents": 556,
+      "metrics": {
+        "sweating": {
+          "tp": 0,
+          "fp": 0,
+          "fn": 0,
+          "correct_empty": 556,
+          "missing": 0,
+          "abstained": 556,
+          "span_errors": 0,
+          "assertion_errors": 0,
+          "time_errors": 0,
+          "subject_errors": 0,
+          "precision": null,
+          "recall": null,
+          "f1": null
+        }
+      }
+    },
+    "PATIENT_COMMENTS": {
+      "documents": 305,
+      "metrics": {
+        "sweating": {
+          "tp": 2,
+          "fp": 0,
+          "fn": 0,
+          "correct_empty": 303,
+          "missing": 0,
+          "abstained": 303,
+          "span_errors": 0,
+          "assertion_errors": 0,
+          "time_errors": 0,
+          "subject_errors": 0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1": 1.0
+        }
+      }
+    }
+  },
+  "semantic_audit": {
+    "status": "pending_actual_source_review",
+    "documents": 861,
+    "non_null_predictions": 2,
+    "non_null_predictions_in_excluded_documents": 0
+  },
+  "literal_equals_supplemented": true,
+  "clinical_accuracy_validated": false,
+  "human_workload_estimated": false,
+  "correct_empty_is_recovered_information": false,
+  "status": "executed_pending_semantic_and_disclosure_review",
+  "n1_sha256": "d361e0de86232e586b7c782588dbfec1be10d1d9472427db20cecd9a9eb50719",
+  "reference_sha256": "f71cf090a534b29ff49fb11035a0e3b6cc2c372c0bc9ed45bd29b3311d53a9ed",
+  "predictions_sha256": "56e6accda79ca699eb7f6367ecac86c2670e57a465068f25d4e81cc11e9842d7",
+  "started_at_utc": "2026-12-13T00:01:15.032912+00:00",
+  "completed_at_utc": "2026-12-13T00:01:15.098727+00:00",
+  "extraction_elapsed_seconds": 0.06578797400015901
+}

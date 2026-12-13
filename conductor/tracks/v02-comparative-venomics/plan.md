@@ -1,6 +1,6 @@
 # V02 execution plan
 
-## First-study decision
+## Initial Irukandji decision and current Bothrops scope
 
 Retain Irukandji as the first clinical application. The candidate comparison is
 human phenotype by independently documented animal identification or life stage.
@@ -18,12 +18,15 @@ apply only to a question that consumes V02 evidence; V01's other questions keep
 their own applicable admission. Do not count the shared comparison as two
 studies.
 
-The [initial source assessment](spec.md#initial-source-assessment) establishes
-scientific precedents, not a ready combined dataset. No first outcome or cohort
-size has been selected, and N1 is not frozen. The fourteen-pair *Bothrops* study
-is a conditional method benchmark if it resolves a concrete question about
-representing or reproducing linked evidence. It does not automatically become
-a second scientific project or permit patient-level processing here.
+The [initial source assessment](spec.md#initial-source-assessment) established
+precedents. Its then-conditional fourteen-pair Bothrops benchmark has since
+been qualified and executed, first for the original endpoint family and now
+for the [four-endpoint extension](../../../research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md).
+The latter has a separate actual prospective N1, all 52 comparisons, full
+multiplicity/representation/case sensitivity and independent reconstruction.
+It remains the same 14 pairs and a secondary observational analysis. The
+Irukandji animal-identification comparison above remains a separate held
+question; it is not resolved by the Bothrops result.
 
 ## Bounded sequence
 
@@ -45,11 +48,14 @@ a second scientific project or permit patient-level processing here.
    source owner. Preserve identifiers, source versions, assay context, pooling,
    repeat measurements and uncertainty.
 
-   Acceptance and current state: Pending. The [provenance
+   Acceptance and current state: complete for the selected 14 culprit profiles,
+   as received in the [first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md).
+   Other animal sources retain their own qualification. The historical [provenance
    follow-up](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
-   corrects source interpretation; selected artifacts, reuse terms, independent
-   biological units, method QC and a defensible clinical link remain to be
-   qualified.
+   corrects source interpretation. Its then-unqualified artifacts, reuse
+   terms, biological units, method QC and clinical linkage describe that
+   historical cutoff. The accepted 14-pair route supersedes those holds for
+   its exact inputs; other sources still require their own qualification.
 
 3. Milestone: `V02.results`
 
@@ -57,10 +63,12 @@ a second scientific project or permit patient-level processing here.
    V01-owned comparison; preserve the full analysis family and assess
    incremental information and uncertainty.
 
-   Acceptance and current state: Planned: requires `V02.animal_evidence` and
-   `V01.results` for the same identified question and frozen inputs. Reference
-   its single N1 contract, results receipt, approved aggregates, null findings,
-   deviations and N2. An unrelated V01 result cannot satisfy this milestone.
+   Acceptance and current state: complete for the same 14-pair V01-owned pilot,
+   including the separately frozen 52-comparison extension. Its [results and
+   reviews](../../../research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md)
+   retain the single-cohort identity, full family, null findings and N2.
+   Any new source or estimand requires its own applicable admission. An
+   unrelated V01 result cannot satisfy a future comparison.
    Recheck N3 before any separately authorised submission.
 
 Statuses and prerequisites are maintained in
@@ -84,9 +92,11 @@ supports a new named-species join or changes the clinical hold.
 The [reconciliation
 receipt](../../../research/qualification/v02-provenance-reconciliation-2026-11-29.md)
 binds the amended register to its historical version and records the checks.
-This is a bounded source task within animal-evidence qualification. The broader
-milestone remains pending. Next, qualify a selected source's actual biological
-units and the event-linked identification needed for the chosen comparison.
+This was a bounded source task within animal-evidence qualification. At that
+historical cutoff the broader milestone remained pending; the later accepted
+14-pair route has its own completed qualification. For other selected sources,
+qualify actual biological units and event-linked identification for the chosen
+comparison.
 An assembly parser becomes useful only when an actual official response and a
 selected assembly consumer justify it; a catalogue-page join is not a byte
 receipt.

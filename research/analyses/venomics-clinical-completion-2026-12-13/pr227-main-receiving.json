@@ -1,0 +1,173 @@
+{
+  "schema": "receiving-main-reconciliation-v1",
+  "pull_request": 227,
+  "main_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c",
+  "tree_sha": "c77bc660e6dc0f9aa1853a60c5ab6b7a6f4a14ae",
+  "strict_run_id": 49039017213,
+  "strict_job_id": 150840694307,
+  "full_checks_passed": 44,
+  "full_checks": [
+    "rust-version: passed (0)",
+    "python-version: passed (0)",
+    "uv-version: passed (0)",
+    "cargo-llvm-cov-version: passed (0)",
+    "cargo-audit-version: passed (0)",
+    "gitleaks-version: passed (0)",
+    "actionlint-version: passed (0)",
+    "diff: passed (0)",
+    "python-lock: passed (0)",
+    "contracts: passed (0)",
+    "workflow-lint: passed (0)",
+    "rust-format: passed (0)",
+    "rust-clippy: passed (0)",
+    "rust-test-debug: passed (0)",
+    "rust-test-release: passed (0)",
+    "rust-doctests: passed (0)",
+    "rust-docs: passed (0)",
+    "sesame-rust-format: passed (0)",
+    "sesame-rust-clippy: passed (0)",
+    "sesame-rust-test-debug: passed (0)",
+    "sesame-rust-test-release: passed (0)",
+    "sesame-rust-doctests: passed (0)",
+    "sesame-rust-docs: passed (0)",
+    "python-lint: passed (0)",
+    "python-format: passed (0)",
+    "python-types: passed (0)",
+    "harness-tests: passed (0)",
+    "publisher-tests: passed (0)",
+    "limma-consumer-contract: passed (0)",
+    "python-coverage: passed (0)",
+    "python-coverage-summary: passed (0)",
+    "rust-coverage: passed (0)",
+    "rust-advisories: passed (0)",
+    "rust-coverage-xml: passed (0)",
+    "sesame-rust-coverage: passed (0)",
+    "sesame-rust-advisories: passed (0)",
+    "sesame-rust-coverage-xml: passed (0)",
+    "sesame-rust-dependency-inventory: passed (0)",
+    "patch-coverage: passed (0)",
+    "python-advisories: passed (0)",
+    "rust-dependency-inventory: passed (0)",
+    "source-secrets: passed (0)",
+    "complete-history: passed (0)",
+    "history-secrets: passed (0)"
+  ],
+  "contexts": [
+    {
+      "name": "verify-assurance-release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017132/job/150842433382"
+    },
+    {
+      "name": "hosted-v01",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017132/job/150842315988"
+    },
+    {
+      "name": "hosted-assurance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017132/job/150842315938"
+    },
+    {
+      "name": "hosted-pipeline",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017132/job/150842315935"
+    },
+    {
+      "name": "hosted-estate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017132/job/150842315902"
+    },
+    {
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017213/job/150840696299"
+    },
+    {
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017132/job/150840694889"
+    },
+    {
+      "name": "CodeQL qualification (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017576/job/150840694709"
+    },
+    {
+      "name": "Workflow security qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017576/job/150840694705"
+    },
+    {
+      "name": "Release inventory and Grype qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017576/job/150840694648"
+    },
+    {
+      "name": "Python SAST qualification / OpenGrep SAST (Python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017576/job/150840694587"
+    },
+    {
+      "name": "CodeQL qualification (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017576/job/150840694577"
+    },
+    {
+      "name": "Universal repository health qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017576/job/150840694567"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017213/job/150840694550"
+    },
+    {
+      "name": "CodeQL qualification (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017576/job/150840694327"
+    },
+    {
+      "name": "strict-verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017213/job/150840694307"
+    },
+    {
+      "name": "strict-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017132/job/150840693358"
+    },
+    {
+      "name": "analysis",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017204/job/150840693210"
+    },
+    {
+      "name": "FAIR software metadata (advisory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49039017152/job/150840692753"
+    }
+  ],
+  "source": "Actual GitHub check-runs and strict job log read during this execution; no inference from PR title.",
+  "scope": "Receive PR227 engineering package and release its path reservations; does not supply actual source annotations or clinical acceptance."
+}

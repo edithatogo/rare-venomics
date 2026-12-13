@@ -1,22 +1,24 @@
 # V01: Toxinology — incremental clinical information and evidence reconciliation
 
-**Status:** the selected 116-patient relative-admission analysis, separate
-Australian published-table audit and one linked 14-pair Bothrops pilot have
-executed and reached immutable publication. Their
-[complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md)
-retain their original finite-source scope. The broader clinical stream remains
-open. Original October 2017 eAtlas workbook bytes, person/event linkage,
-narrative annotation and additional analyses remain separate unresolved work.
-Tracking
-[issue #30](https://github.com/edithatogo/rare-venomics/issues/30).
+**Status, 13 December 2026:** the selected 116-patient relative-admission
+analysis, separate Australian published-table audit and one linked 14-pair
+Bothrops pilot retain their published [first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md).
+The [completed documentation and paired-study extension](../../../research/analyses/venomics-clinical-completion-2026-12-13/README.md)
+adds actual all-source eAtlas report/care review, two agent first passes,
+adjudication, a prospectively frozen structured/deterministic comparison and
+52 further endpoint comparisons in the same 14 pairs. The broader V01 stream
+remains open for distinct questions and source-specific missing inputs.
 
-**Current review direction, 13 December 2026:** the owner requires agents for
-reviews. The [agent-only reference package](../../../research/qualification/v01-agent-review-2026-12-13/README.md)
-supersedes human reviewer nominations for the issue #30 documentation increment.
-It uses isolated agent first passes, source-supported adjudication and explicit
-agent-reference provenance. Agreement with that reference is not independent
-clinical validation or a measure of clinician workload. Actual private source
-reviews, evaluation and broader source/care dispositions remain outstanding.
+The owner requires agents for reviews and approved this private ChatGPT
+workspace. The [agent-only reference contract](../../../research/qualification/v01-agent-review-2026-12-13/README.md)
+is now executed for the issue #30 documentation increment. Agreement with the
+reference is not independent clinical validation or a measure of clinician
+workload. First actual reporter/care and unique person/event identities remain
+unknown where the source cannot establish them; those are explicit completed
+feasibility dispositions, not invented labels. Native workbook properties,
+unreleased inputs and optional model extensions retain their separate scope.
+The [issue #30](https://github.com/edithatogo/rare-venomics/issues/30) and receiving
+PR retain the actual integration and post-merge verification record.
 
 - [Specification](spec.md)
 - [Bounded execution plan](plan.md)

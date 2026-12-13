@@ -1,0 +1,117 @@
+{
+  "schema": "venomics-completion-format-repair-v1",
+  "date_brisbane": "2026-12-13",
+  "recorded_at_utc": "2026-12-13T00:38:00.126901+00:00",
+  "initial_commit": "607c8fbfa32e85cbb0c573f90feef28511b72313",
+  "initial_tree": "2046f621e48a47a37aa0ad2925fea2ed7c9a3821",
+  "pull_request": 228,
+  "status": "local_format_qualified_pending_successor_hosted_checks",
+  "initial_hosted": {
+    "health_run": 49045501732,
+    "health_job": 150861802128,
+    "health_conclusion": "failure",
+    "full_log_sha256": "bbe35b452877e3946efb659155a04d207c4de73cdaf42f1f0c55831ba249b165",
+    "markdown_errors": 44,
+    "affected_files": 10,
+    "strict_run": 49045501542,
+    "strict_checks_passed": 44,
+    "native_hook": {
+      "base": "93968810f7ba54158b5261b5a3d385f1ebc7da0c",
+      "candidate": "4953112bb3b9f9f1b3b00a3239fba413c1892ee8",
+      "tree": "2046f621e48a47a37aa0ad2925fea2ed7c9a3821",
+      "replay_commit": "e6f07c0ef0b8457b0e86872c8d805d6bd44a1b7f",
+      "hook_passed": true
+    },
+    "strict_artifact_sha256": "82d33decd46c0a2e656384f2c0165391890701070da84eed54f3ee5c10220581"
+  },
+  "repair_scope": [
+    "Reformat mutable overview/clinical/Bothrops reports without changing results or interpretations.",
+    "Wrap the unsent draft and remove three doubled blank lines in Conductor files.",
+    "Associate PR228 and reserve the exact immutable manifest in the existing package.",
+    "Preserve three consumed scientific inputs via the existing exact-path/SHA immutable-Markdown contract; no wildcards, workflow or rule changes."
+  ],
+  "representation_lineage": {
+    ".github/health-immutable-markdown.json": {
+      "initial_sha256": "4b2cb6c813fe538439c2e53190b2c7aea586853fbdfb17a800e2add1ff5c5809",
+      "successor_sha256": "7d5dfc599f7e8d78037d72d45498dfb422502e24974d6d92d8e9b65f6400257c"
+    },
+    "conductor/work-packages.json": {
+      "initial_sha256": "27479133b8d189a61267ff111f020756991fce9a46c63bcbedd1aef69ee89bbb",
+      "successor_sha256": "954aa63087c2a3a5afbd8506f72948bd3fc5c0af4c63ef857226abf8f3002c75"
+    },
+    "research/analyses/venomics-clinical-completion-2026-12-13/README.md": {
+      "initial_sha256": "c06332777e95e9781616e859fb80579cee5e6f56ac562650435c62eb74f1edab",
+      "successor_sha256": "512acd37c580eae43f32a1bb535c51916f1ee238079e6cbe3aba4f4f883e55d7"
+    },
+    "research/analyses/venomics-clinical-completion-2026-12-13/clinical-results.md": {
+      "initial_sha256": "093aa30cd5c9e9cbc56c4c0d559553a82f959bd4435033de47f3a94559e0248f",
+      "successor_sha256": "aa4f1b44775641f52e74724d8453414130d1076787e0925c381c683df49da6c7"
+    },
+    "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md": {
+      "initial_sha256": "15874044a7c93b3942cd777c857c45268f13b7c34e717033674d13683833be15",
+      "successor_sha256": "7d054530b8e3c58af1cd4c736a88f61e628b51cf4a88b26b421c02f6797cead3"
+    },
+    "research/analyses/venomics-clinical-completion-2026-12-13/data-request-draft.md": {
+      "initial_sha256": "b9050de4e6f1c30ccb748e5d39cd9723d1ad8f6ec1be70b5b2b909fedd48f18c",
+      "successor_sha256": "8f2978349438c9a25cc2966527506364d9ef558579910ba5e846e7445734d7de"
+    },
+    "conductor/tracks/v01-toxinology/plan.md": {
+      "initial_sha256": "3887d6adaf8d9862de718dfe8c210fb37fc48eba84ca028af5e5397ec5dd5a77",
+      "successor_sha256": "8c5700d8d165e7cf50b5ab3ec3ecf042164809587921851af4f7406aa4270030"
+    },
+    "conductor/tracks/v01-toxinology/spec.md": {
+      "initial_sha256": "4aa263c711c5dc83c9a53d0df2738d0f050cc42f93ccbcb470fb3e274ff35d97",
+      "successor_sha256": "826690dde75efb3eb58214fbe39009a460398622e81979545d311c294336d060"
+    },
+    "conductor/tracks/v02-comparative-venomics/spec.md": {
+      "initial_sha256": "1b62135d050aef32f90c670e31430b71c8d995b24449d2247a94dd0d43cae66d",
+      "successor_sha256": "5d415df72dd47be59d67e3331fa15ee3b8ba593da01ceda3be25cb550f1ca8ce"
+    }
+  },
+  "immutable_policy": {
+    "central_commit": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "source_sha256": {
+      "action.yml": "d12f400e2ed55633f5169778632a06f7bd31ce619a71fdcee1e6c4db87d274cd",
+      "check.sh": "042689b1ac3a8b2af92885fe2a9f787cf9fc06357ba0f6b7a73dcb7744c841c4",
+      "health_immutable_markdown.py": "5275fe1a9fba6378936aa86e2cf786f97e783909cadfc5e7427d0caf8799df7b"
+    },
+    "old_entries": 86,
+    "old_entries_changed_or_removed": 0,
+    "new_entries": {
+      "research/analyses/venomics-clinical-completion-2026-12-13/source-care-instructions.md": "747418b9b118924da8a784955f38356e0083302938c385d86661be92f9d43242",
+      "research/analyses/venomics-clinical-completion-2026-12-13/nomination-examples.md": "770758525b524e2d963d3ffaf67859c6848aaeaac097d27d27154aa37abb4c1c",
+      "research/analyses/venomics-clinical-completion-2026-12-13/novelty-and-expansion.md": "a8177d9d31f6b36b1a63984b5ac75fee2e3595f9412936d8dbc24b3b6a94f451"
+    },
+    "acceptance_binding": {
+      "source-care-instructions.md": "clinical-n1.json/source_care_instructions_sha256",
+      "nomination-examples.md": "clinical-n1.json/nomination_examples_sha256",
+      "novelty-and-expansion.md": "N2.json/public_artifact_sha256"
+    },
+    "continued_checks": [
+      "spelling",
+      "offline links",
+      "exact staged regular-file/index/hash validation"
+    ]
+  },
+  "local_validation": {
+    "receipt_sha256": "a2c1bf0e00fe6e733ac2ee8910e34c8a8c228fc337aa360299e0d5c9287eff2f",
+    "initial_local_failure_sha256": "051fd5e88f4709a9742329b82104c9531685acc19030b2620c30eb7880d6b975",
+    "exact_tool": "markdownlint-cli2@0.23.2 / markdownlint@0.41.1",
+    "isolated_no_repository_js_config": true,
+    "immutable_validator_exit": 0,
+    "immutable_count": 89,
+    "mutable_markdown_count": 368,
+    "markdown_exit": 0
+  },
+  "scientific_preservation": {
+    "N2_sha256": "b37b6fa45fbc8034b6e1362410a1fa890775f96b7885544966e7e974e9639d78",
+    "N2_artifacts_verified_unchanged": 19,
+    "N1_implementations_unchanged": true,
+    "source_selection_reference_metrics_results_unchanged": true,
+    "old_completion_review_sha256": "010296c3412880261611be33dd96c93d57cdc884fb2fdbae73f4fc498f282a8e",
+    "old_bothrops_report_review_sha256": "a665bef5de011fcdf81c5cbc8034beaf2ac395882c7c7a01741cf8d5969d15fb",
+    "historical_review_interpretation": "Original receipts still identify the original representations at initial_commit. The separate health-repair review assesses successor presentation bytes; old hashes are not claimed to match changed reports.",
+    "scientific_reexecution": false
+  },
+  "next_required": "Independent review, exact successor native-hook/current-base hosted checks, blob readback, merge and receiving-main verification."
+}

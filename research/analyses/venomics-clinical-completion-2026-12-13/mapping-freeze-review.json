@@ -1,0 +1,72 @@
+{
+  "schema": "independent_mapping_freeze_review_v1",
+  "reviewer_id": "/root/review_clinical_source_results",
+  "observed_at_utc": "2026-12-12T23:55:29.976070+00:00",
+  "decision": "accepted_for_single_block_evaluation_freeze",
+  "scope": "Metadata, source-record inventory, supplied-citation identity, and dependence mapping; care-domain semantic review remains pending.",
+  "document_count": 861,
+  "unique_document_ids": 861,
+  "source_record_keys_represented": 744,
+  "source_records_with_both_fields": 117,
+  "source_records_with_one_field": 627,
+  "document_counts_by_field": {
+    "PATIENT_COMMENTS": 305,
+    "EVENT_COMMENTS": 556
+  },
+  "exact_original_document_source_field_metadata_match": true,
+  "all_documents_evaluation": true,
+  "one_conservative_corpus_overlap_block": true,
+  "both_fields_of_same_source_record_kept_together": true,
+  "all_person_and_event_ids_null": true,
+  "no_independence_claims": true,
+  "mapping_matches_source_ledger": true,
+  "distinct_citation_strings_contextually_inspected": 325,
+  "specific_supplied_citation_or_message_identities": 284,
+  "specific_report_identity_scope": "Supplied specific citation or source message only; no external article retrieval or independent event/person identity adjudication.",
+  "generic_source_strings_not_promoted_to_specific_report_identity": true,
+  "common_domains_or_wording_not_used_as_unique_report_identity": true,
+  "possible_report_equivalences_retained_unmerged": 2,
+  "possible_record_overlap_edges_retained_unmerged": 3,
+  "explicit_possible_overlap_with_unidentified_counterpart": 1,
+  "partial_cross_reference_retained_unresolved": 1,
+  "all_original_csv_fields_present": 51,
+  "source_classified_sting_records_checked_against_csv": 1013,
+  "source_csv_cell_mismatches": 0,
+  "remaining_care_semantic_review_pending": true,
+  "care_domain_defects_found_separately_do_not_change": "Selected documents, annotation labels, source-record linkage, report-ID membership or dependence mapping.",
+  "annotation_labels_inspected_in_this_review": false,
+  "predictions_inspected": false,
+  "candidate_rules_inspected": false,
+  "external_search_or_transfer": false,
+  "human_clinical_validation_claimed": false,
+  "input_receipts": {
+    "source-care-instructions.md": {
+      "sha256": "747418b9b118924da8a784955f38356e0083302938c385d86661be92f9d43242",
+      "bytes": 5973
+    },
+    "source-care-full-context.json": {
+      "sha256": "cc68a6e5f5a9560c0b489a868facf3e87414f759838803f7386a42b698642316",
+      "bytes": 1415590
+    },
+    "care-review/source-care-ledger.jsonl": {
+      "sha256": "d9b588ce3e89e3708bd9edd14711300650ef4d1268066185d64abd7e79ec6bd8",
+      "bytes": 6809490
+    },
+    "care-review/report-relationship-ledger.json": {
+      "sha256": "fc72285855ae72db4fd6ce7e99c685a2a5fbb262674268acbc474d5324893d24",
+      "bytes": 549456
+    },
+    "care-review/document-report-mapping.json": {
+      "sha256": "99b968fe804a2392d1ae32504c350d578665f903fb773551686e841d9bb08817",
+      "bytes": 448750
+    },
+    "annotation/private-index.json": {
+      "sha256": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25",
+      "bytes": 208126
+    }
+  },
+  "original_csv_receipt": {
+    "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+    "bytes": 523416
+  }
+}

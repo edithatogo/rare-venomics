@@ -1,5 +1,17 @@
 # V02 specification
 
+## Four-endpoint increment — 13 December 2026
+
+The [executed extension](../../../research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md)
+uses the same 14 source-linked Bothrops pairs for 52 complete additional
+comparisons, with a separate prospective freeze and independent numerical
+reconstruction. It introduces no new cohort, biological pair or demonstrated
+new mechanism. All52 Holm-adjusted probabilities are 1.0; case and spectral
+representation sensitivity are reported in full. Larger sources have explicit
+[feasibility dispositions](../../../research/analyses/venomics-clinical-completion-2026-12-13/novelty-and-expansion.md).
+Earlier planning language remains historical where this received bounded
+increment supersedes it; other animal questions retain their own conditions.
+
 ## Research question and ownership
 
 Which documented differences in venomous-animal identity, phenotype, genotype

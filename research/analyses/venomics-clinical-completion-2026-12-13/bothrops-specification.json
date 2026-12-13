@@ -1,0 +1,124 @@
+{
+  "schema": "bothrops-four-endpoint-extension-v1",
+  "created_at_utc": "2026-12-12T23:23:54.459064+00:00",
+  "date_brisbane": "2026-12-13",
+  "status": "prospective_specification_before_extension_estimates",
+  "prior_information": "All source endpoint values were published in2020; previous13 unclottable-blood results have been seen. This is an exploratory secondary analysis, not independent confirmation. Original protocol and results remain unchanged.",
+  "question": "How do exact complete-family multiplicity control, case influence and spectral representation affect the four published clinical associations in the same14 pairs?",
+  "source_objects": [
+    {
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7302866.1/pntd.0008299.s001.xlsx",
+      "local_path": "sources/venomics/bothrops-pairs/pntd.0008299.s001.xlsx",
+      "size_bytes": 52383,
+      "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9"
+    },
+    {
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7302866.1/PMC7302866.1.json",
+      "local_path": "sources/venomics/bothrops-pairs/PMC7302866.1.json",
+      "size_bytes": 1821,
+      "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e"
+    },
+    {
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7302866.1/PMC7302866.1.xml",
+      "local_path": "sources/venomics/bothrops-pairs/PMC7302866.1.xml",
+      "size_bytes": 189860,
+      "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c"
+    },
+    {
+      "source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC7302866.1/pntd.0008299.s002.xlsx",
+      "local_path": "sources/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+      "size_bytes": 4506432,
+      "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259"
+    }
+  ],
+  "source_qualification": "Reuse existing joint.audit and read_source, exact14 keys and13 disjoint source groups; Control excluded and technical duplicates not newanimals.",
+  "n": 14,
+  "endpoints": [
+    {
+      "id": "local_bleeding",
+      "source_field": "Local bleeding§",
+      "kind": "binary",
+      "positive_literal": "1",
+      "counts": [
+        8,
+        6
+      ]
+    },
+    {
+      "id": "local_ecchymosis",
+      "source_field": "Local ecchymosis§",
+      "kind": "binary",
+      "positive_literal": "1",
+      "counts": [
+        11,
+        3
+      ]
+    },
+    {
+      "id": "edema",
+      "source_field": "Edema*",
+      "kind": "ordinal",
+      "levels": [
+        1,
+        2,
+        3
+      ],
+      "counts": [
+        3,
+        9,
+        2
+      ]
+    },
+    {
+      "id": "recorded_complication_48h_row",
+      "source_field": "Complications after 48 hs",
+      "kind": "binary_composite",
+      "positive_definition": "source literal differs from0; retain original category privately",
+      "counts": [
+        9,
+        5
+      ],
+      "interpretation": "Any recorded complication in the source48-hour row; not incident within48hours, infection alone, validatedseverity, or time-to-event."
+    }
+  ],
+  "exposures": "13 disjoint groups in qualified S1 Planilha1 rows123–135; closed total_spectra primary; source-exact Fraction ties and zeros. Relative spectral signal, not massfraction/dose.",
+  "primary_family": {
+    "comparisons": 52,
+    "binary_effect": "rank-biserial positive for greater spectral share in source-positive patients",
+    "binary_test": "Existing exact doubled-average-rank absolute extremeness, all fixed-size label allocations incl observed/equality",
+    "binary_allocations": {
+      "local_bleeding": 3003,
+      "local_ecchymosis": 364,
+      "recorded_complication_48h_row": 2002
+    },
+    "ordinal_effect": "Spearman average-rank correlation",
+    "ordinal_test": "Exact absolute centered doubled-rank covariance, all20020 unique multiset allocations with fixedcounts3,9,2; sqrt denominator only for reported effect",
+    "constant_exposure": "binary effect0 andp1; ordinal correlation undefined/null andp1; retain in52-family denominator",
+    "multiplicity": "One Holm family52 computed as exact rational probabilities; all52 reported; exploratory within-extension adjustment only"
+  },
+  "sensitivities": {
+    "alternative_spectral_representation": "All52 effects on exclusive_unique_spectra; no alternative-representation pvalues",
+    "case_influence": "All14 leave-one-pair effects for every52 comparison; no omission pvalues; full labelled diagnostics private and complete aggregates public",
+    "endpoint_overlap": "Complete binary cooccurrence counts and ordinal level crosscounts; no endpoint selection",
+    "combined_holm65": "Descriptive sensitivity across frozen original13 raw exact probabilities and new52. Does not retroactively change originalHolm13 or claim study-wide prospective confirmation."
+  },
+  "forbidden_interpretations": [
+    "causal or treatment effect",
+    "clinical prediction or individualdiagnosis",
+    "greater toxin potency or toxinoptimization",
+    "additional biologicalsample size from omissions/technicalreplicates",
+    "deliveredvenom dose",
+    "sex-adjusted/host-genetic mechanism"
+  ],
+  "reporting": [
+    "All52 primary rows and rationalp/Holm counts",
+    "All52 alternateeffects",
+    "All728 omissioneffects retained privately; all52 effectranges/signchanges public",
+    "Source selection32→14,16late-arrival and2dry-bite exclusions",
+    "Full result family even if no evidence survives multiplicity",
+    "No bootstrapCI/asymptotic small-sample pvalues or posthoc endpointselection"
+  ],
+  "novelty": "Exact complete-family robustness findings may be new computations; original study already tested clinical correlations. Not a novel biological claim.",
+  "journal_fit": "Potential short reproducibility/data-methods contribution integrated with overallvenomics programme; no submissionoracceptance claim",
+  "admission": "Existing source/use rights accepted; freeze exact implementation and specification in dated N1 after synthetic numerical qualification and review, before source estimateexecution."
+}

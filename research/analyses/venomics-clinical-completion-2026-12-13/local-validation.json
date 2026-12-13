@@ -1,0 +1,109 @@
+{
+  "schema": "venomics-completion-local-validation-v1",
+  "recorded_at_utc": "2026-12-13T00:19:22.832548+00:00",
+  "status": "local_toolchain_incomplete_hosted_exact_source_gate_required",
+  "baseline_receipt_sha256": "2a13c13f4341655a06b7b8fe4c09065bcf63f97d0991324e92a9e32782fb3398",
+  "after_change_receipt_sha256": "275b9607df2dbc02c4be1289df91e3ac13417f6c64a88a854361fdc7e51a867d",
+  "after_change_command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/completion-20261213",
+  "after_change_status": "failed",
+  "after_change_failed_checks": [
+    "rust-version",
+    "cargo-llvm-cov-version",
+    "cargo-audit-version",
+    "gitleaks-version",
+    "actionlint-version",
+    "contracts",
+    "workflow-lint",
+    "rust-format",
+    "rust-clippy",
+    "rust-test-debug",
+    "rust-test-release",
+    "rust-doctests",
+    "rust-docs",
+    "sesame-rust-format",
+    "sesame-rust-clippy",
+    "sesame-rust-test-debug",
+    "sesame-rust-test-release",
+    "sesame-rust-doctests",
+    "sesame-rust-docs",
+    "harness-tests",
+    "limma-consumer-contract",
+    "rust-coverage",
+    "rust-advisories",
+    "rust-coverage-xml",
+    "sesame-rust-coverage",
+    "sesame-rust-advisories",
+    "sesame-rust-coverage-xml",
+    "sesame-rust-dependency-inventory",
+    "patch-coverage",
+    "rust-dependency-inventory",
+    "source-secrets",
+    "history-secrets",
+    "artifact-rust-lcov.info",
+    "artifact-rust-coverage.xml",
+    "artifact-sesame-rust-lcov.info",
+    "artifact-sesame-rust-coverage.xml"
+  ],
+  "focused_tests": {
+    "tests": 40,
+    "passed": 40,
+    "failures": 0,
+    "errors": 0,
+    "scope": "comparison4 + Bothrops6 + existing annotation intake30"
+  },
+  "after_change_python_gates": {
+    "diff": "passed",
+    "python-lock": "passed",
+    "python-lint": "passed",
+    "python-format": "passed",
+    "python-types": "passed",
+    "publisher-tests": "passed",
+    "python-coverage": "passed",
+    "python-coverage-summary": "passed",
+    "python-advisories": "passed",
+    "complete-history": "passed"
+  },
+  "full_harness": {
+    "tests": 676,
+    "skips": 5,
+    "errors": 1,
+    "failures": 0,
+    "remaining_error": "history-gate test requires isolated clone-local native privacy-scanner paths, unavailable here"
+  },
+  "focused_branch_coverage": {
+    "comparison_percent": 97,
+    "bothrops_percent": 99,
+    "combined_percent": 98,
+    "full_patch_gate_pass_claimed": false
+  },
+  "toolchain_limits": [
+    "Rust/cargo1.95.0 and native Rust coverage/audit tools unavailable; limma contract reports cargo FileNotFoundError.",
+    "Gitleaks8.30.1, Actionlint and isolated pinned privacy-scanner configuration unavailable.",
+    "Full patch gate cannot run without native Rust coverage XML."
+  ],
+  "integration_repairs": [
+    {
+      "finding": "Work-package review was not a permitted evidence-kind enum",
+      "repair": "Used existing acceptance kind; did not change validator or milestone statuses/prerequisites.",
+      "context_validation": "passed",
+      "path_conflicts": "none"
+    },
+    {
+      "finding": "First after-change contract check found completion-review.json and local-validation.json not yet written",
+      "repair": "Actual preserved review and local failure receipts now present; complete local-link/contract recheck follows.",
+      "status": "rechecked_passed"
+    }
+  ],
+  "final_local_contract_recheck": {
+    "status": "passed",
+    "observed_at_utc": "2026-12-13T00:19:43.761711+00:00",
+    "local_links_json_workpackages_and_milestones": 71,
+    "context_errors": 0,
+    "diff_check": "passed"
+  },
+  "hosted_native_hook_replay": "required_unobserved_for_current_candidate",
+  "hosted_full_checks": "required_unobserved_for_current_candidate",
+  "engineering_or_device_acceptance_claimed": false,
+  "no_local_gate_waiver": true,
+  "frozen_scientific_code_unchanged": true
+}
