@@ -1,0 +1,127 @@
+{
+  "schema": "pgx-held-reference-independent-review-v1",
+  "status": "accepted",
+  "reviewer": "/root/review_open_v01",
+  "reviewed_at_utc": "2026-12-13T02:14:31.669583+00:00",
+  "adjudication_sha256": "b2200933fd3e2a9829f90871164dbd54cb03d370ba2304b0cf17a76fbc064c33",
+  "predictions_seen": false,
+  "accepted_scope": "Complete, source-bound agent interpretation reference for the separately declared held subset; not corrected author gold, human clinical validation or a unique resolution of every linguistic ambiguity.",
+  "reference_counts": {
+    "selected_relations": 36,
+    "source_notes": 31,
+    "selected_documents": 9,
+    "selected_pmids": 9,
+    "resolved_reference_relations": 26,
+    "unresolved_relations": 10,
+    "resolved_reference_documents": 8,
+    "resolved_reference_pmids": 8,
+    "final_labels": {
+      "affirmed": 12,
+      "negated": 9,
+      "hypothetical": 5,
+      "hypothetical_negated": 0,
+      "unresolved": 10
+    },
+    "canonical_notes": 12,
+    "noncanonical_notes": 19,
+    "entity_comments": 0,
+    "initial_exact_agreement": 32,
+    "initial_disagreements": 4,
+    "changed_from_a": 3,
+    "changed_from_b": 1,
+    "initially_agreed_labels_changed": 0
+  },
+  "checks": [
+    {
+      "id": "all_blind_source_objects",
+      "passed": true,
+      "count": 24,
+      "detail": "Actual bytes/sizes/SHA256 verified, unique exact inventory matches directory; all nine source TXT/ANN pairs read."
+    },
+    {
+      "id": "original_source_coordinates",
+      "passed": true,
+      "detail": "All relation and entity raw annotation lines, byte slices, argument spans, document text/hash/PMID identities and relation lists independently checked."
+    },
+    {
+      "id": "initial_reviews_and_adjudication_complete",
+      "passed": true,
+      "detail": "Exact36relation and31note key inventories for both first passes and adjudication; nonblank rationale/uncertainty, valid labels and final dispositions."
+    },
+    {
+      "id": "initial_decisions_preserved",
+      "passed": true,
+      "detail": "Every nested original A/B relation and note record equals its untouched original file record. Hash bindings and all disagreement/change flags independently recomputed."
+    },
+    {
+      "id": "literal_note_status",
+      "passed": true,
+      "detail": "All31raw note payloads/targets/lines preserved; exactly12canonical and19noncanonical; documented canonical labels4negated,6hypothetical,2hypothetical_negated. Noncanonical intent remains undocumented."
+    },
+    {
+      "id": "full_semantic_review",
+      "passed": true,
+      "detail": "All36final rationales and uncertainties assessed against unchanged sentences, exact supplied arguments/types and original guideline primary definitions. All31note rationales inspected. Four initial disagreements inspected in full."
+    },
+    {
+      "id": "unresolved_preserved",
+      "passed": true,
+      "detail": "All10unresolved rows retain specific argument/predicate/polarity reasons and explicit exclusion from scoring; source modality/default remains separately preserved."
+    },
+    {
+      "id": "source_guideline_inspection",
+      "passed": true,
+      "detail": "Relationship definitions, Table1, section2.3, nominal-group rule and examples read; PDF page12/Figure3 rendered and visually inspected. Policy ambiguities are retained below."
+    },
+    {
+      "id": "prospective_procedure_identity",
+      "passed": true,
+      "detail": "Protocol, instructions, blind inventory and prospective-review pins verified against procedure freeze; freeze precedes both first-pass starts, adjudication starts after both completions."
+    },
+    {
+      "id": "timing_and_exposure",
+      "passed": true,
+      "detail": "Declared UTC timestamp differences match all three elapsed values within1microsecond; human false, revisions/executionIDs unavailable. First passes declare no other reviews/predictions; adjudicator declares previous procedure, method and aggregate exposure. These declarations do not authenticate sandbox isolation or provider timing."
+    },
+    {
+      "id": "source_blank_cells_preserved",
+      "passed": true,
+      "detail": "All288original blank review-entry cells remain blank, including72label cells; new reference lives separately."
+    },
+    {
+      "id": "aggregate_disclosure",
+      "passed": true,
+      "detail": "This receiving report contains aggregate counts, hashes and methodological limits only. Source narrative, note payloads, row identities, crosswalks and per-row labels remain in private files."
+    }
+  ],
+  "mechanical_checks_passed": 1078,
+  "interpretation_sensitivities": [
+    "The guideline patient-study example treats observations as hypothetical, while primary definitions and other examples distinguish direct assertions from tentative statements. The reference uses a declared primary-definition interpretation. Agreement under this reference must not be described as recovery of uniquely determined source-author modality.",
+    "Broad case-level association versus contextual co-occurrence, suspected toxicity versus temporal sequence, conventional functional classification versus epistemic hedge, and exact predicate scope versus contextual explanatory inference remain legitimate alternatives in specified private rows.",
+    "The four original first-pass disagreements and their alternatives remain preserved. This review accepts defensibility of the stated bounded interpretation without asserting universal semantic consensus.",
+    "No resolved reference row has the hypothetical_negated label. Subsequent performance cannot establish sensitivity for that class; unresolved cases and all selected-source denominators must remain visible.",
+    "All six selected relations from one document remain unresolved; the resolved reference spans eight documents/PMIDs rather than the nine selected documents/PMIDs."
+  ],
+  "exposure": {
+    "original_predictions_or_results_files_read": false,
+    "predictor_or_scorer_executed": false,
+    "new_reference_labels_and_sources_read": true,
+    "prior_scorer_code_protocol_and_summarizer_seen": true,
+    "prior_fixed_method_names_and_constant_baseline_known": true,
+    "earlier_code_review_was_completed_before_reference_exposure": true,
+    "procedural_boundary_not_security_sandbox": true,
+    "access_details": "Read both initial files and adjudication, permitted procedure/review files and all24blind-source objects. Source TXT/ANN, three CSVs and relevant guideline text were inspected semantically; guideline PDF page12 visually inspected. License bytes hashed. Some combined tool output was truncated; the omitted final-row rationales were re-read in bounded output."
+  },
+  "private_evidence": {
+    "inventory_checks_sha256": "98e26688b3a61901b5c05c9cfd4a3340519953d854f80a05c36b229b90f61c9f",
+    "inventory_check_script_sha256": "f352d4232a23f12a717db9598e8692d8d5ea39689e28abb4dc000919d7718975",
+    "semantic_appendix_sha256": "07e998ee3eb6307d791641e541e5921817d540e85422ad0568187fdfe064ff91",
+    "publish_private_evidence": false
+  },
+  "blocking_findings": [],
+  "required_limits": [
+    "Freeze this exact review with all final input/reference/scorer hashes before scoring.",
+    "Compare only the unchanged saved predictions; retain unresolved and complete class/type denominators, and keep results separate from the original author-reference benchmark.",
+    "Publish reviewed aggregates only. Agent agreement does not establish human clinical accuracy, prescribing utility, clinical ADR eligibility, independent errors or biological novelty."
+  ]
+}

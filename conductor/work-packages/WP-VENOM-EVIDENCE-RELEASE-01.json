@@ -1,0 +1,154 @@
+{
+  "id": "WP-VENOM-EVIDENCE-RELEASE-01",
+  "objective": "Complete the remaining 36 PGx source-relation interpretations under a separately frozen agent reference, preserve initial decisions and disagreements, compare immutable saved predictions, and publish this bounded aggregate evidence plus the complete eligible received PR228 clinical/14-pair evidence through the existing Hugging Face pipeline.",
+  "status": "active",
+  "milestones": [
+    "T09.hf_publication",
+    "V01.results",
+    "V02.results",
+    "T06.pgx_benchmark",
+    "T06.pgx_reference"
+  ],
+  "integrator": "root",
+  "branch": "evidence/venom-completion-release-20261213",
+  "acceptance": [
+    "All 36 held relations and 31 source notes receive two independent agent first passes and third-agent adjudication with unresolved labels retained; original author labels, partial benchmark and stored predictions remain immutable.",
+    "Freeze final adjudication, complete metric family and unchanged stored-prediction comparison code before scoring; independent source/inventory and numerical review; no pooling with the earlier author-reference benchmark or human/clinical accuracy claim.",
+    "Every selected PR228 clinical/14-pair source file matches immutable received 38d9423 bytes, preserving protocols, full result families, original reviews, failures and limits.",
+    "Independent disclosure/rights review accepts only public aggregates and exact complete source notices; private narratives, row keys, labels and predictions remain private.",
+    "Reuse existing trusted publisher and pipeline with zero scientific consumers, exact current-main Strict gate, guarded Hub commit and complete immutable read-back.",
+    "Candidate passes actual installed-hook replay and applicable hosted checks; changed blobs and receiving main are verified before delivery."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "tools/hf-release/README.md",
+    "research/releases/2026-12-13-venomics-clinical-completion/README.md",
+    "conductor/tracks/t06-toxin/index.md",
+    "research/qualification/scientific-use-2026-12-12/README.md",
+    "research/analyses/pgx-source-adjudication-2026-12-13/protocol.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "research/experiments/pipeline.json",
+        "research/releases/2026-12-13-venomics-clinical-completion/",
+        "research/qualification/venomics-evidence-publication-2026-12-13/",
+        "research/analyses/pgx-source-adjudication-2026-12-13/",
+        "research/releases/2026-12-13-pgx-source-adjudication/",
+        "conductor/tracks/t06-toxin/index.md",
+        "conductor/work-packages/WP-VENOM-EVIDENCE-RELEASE-01.json",
+        "conductor/work-packages/WP-V01-REFERENCE-EVAL-01.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/pr228-receiving.json",
+      "sha256": "f33bacc45ecb3727e69766763c72036b3f0800fbd135f256e14281cb068f1fb1",
+      "source_sha": "38d9423f73900180dcb14ed3bcd315c7447a8221"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/independent-review-initial.json",
+      "sha256": "e4d407ed8442d4a78cc79cd8e32bfafd1f0c3ce5a952a55feae35a12898a5ee7"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/independent-review-final.json",
+      "sha256": "6e94c6d78df1fa9906bd743051efc638b915b8a3e0329d96aff0543592ada04f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/format-recheck.json",
+      "sha256": "58f7fd366d480baa82bde943eb7630d7e72d4ef56861e8f3b7aa362bb7c0a7db"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/baseline-attempt.json",
+      "sha256": "959ddd72599f79571bb0060bf353cbedb946ce2d920053d4563890ad19a3a818"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/publisher-dry-run-initial.json",
+      "sha256": "4935c739f154fd08a2b81798c851ef5effbb5326b4594a5a831633d5cd8f2d7d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/publisher-dry-run-final.json",
+      "sha256": "f9213a09cb051a4174326541eaa0238c1a2131bd29de70618259fbea081a771d"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/pr230-receiving.json",
+      "sha256": "f3d3a1951f129e7fd5d593a01128a2b1006cc029206432a22d129252eabdc6e2",
+      "source_sha": "11f73abeea2ba3dc09f232ace34ad393b53c301e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/evaluation-freeze.json",
+      "sha256": "80bc9ae719854ea9fbafde566557887aaea00a8779322197fde51e5252c03628"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/reference-review.json",
+      "sha256": "03aa642834fd5f752247df0897b66931a8461fccf68bbcbbf712b51c396f85c6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/results.json",
+      "sha256": "a60f14f06c24798f215c60bb63a434d1aad828810fa2fa3ff708914d46377394"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/result-review.json",
+      "sha256": "0b3cc8192f8b6af44127cff1cffa2004c9eb2d5726d1c6144500b9106758257e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/N2.json",
+      "sha256": "aea97d05de9a3666dc2a6c72dc9cf3c68c6a5a01fb2f4f0c075072fb2d2df644"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/pgx-release-disclosure-review.json",
+      "sha256": "38d0caf9af151d6c70ece5f3ca2861c03fac6baeaf398a2ef4814cb4f46e443c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/pgx-release-final-review.json",
+      "sha256": "fe2437485efdda685c28a8a510168cf8282217d6c474a0fa84f7202a4878af09"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/pgx-publisher-dry-run.json",
+      "sha256": "195ee576e6bfa2f07e38099702bf2a41442f03ab79e3100becf70d8bb9b5bd9b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/pgx-source-baseline-attempt.json",
+      "sha256": "f3692702f11e0d49e9f9ccc811b318a374434e56fd6eed2acb685ead92bd65bd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/pgx-publication-post-change-attempt.json",
+      "sha256": "ea02840dec16b0f5c69edd79c6a41daf3e023e62c2f7aa4ce26e8785a476d99a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-publication-2026-12-13/local-verification-notes.json",
+      "sha256": "9e0a1ac9de5d6cd6f5b42f7c8b72605ae73adfeef4f166b3b1627652461d0939"
+    }
+  ],
+  "exclusions": [
+    "Received PR228 scientific protocol/reference/result/rule/source bytes remain unchanged. PGx author gold, original partial benchmark and original predictions also remain unchanged; the new held-subset agent reference is separately scoped and frozen.",
+    "No private clinical payload publication, new source data, model execution, additional paired cohort, author messages, paid service or new publisher/scheduler.",
+    "PR230 evaluator repair is independently received at 11f73abeea2ba3dc09f232ace34ad393b53c301e; PR231 T07 preprocessing has merged separately upstream at 8148182; this package changes neither its implementation nor its acceptance boundary.",
+    "No milestone readiness status or prerequisite-edge changes; publication acceptance is established by actual provider evidence, not a prepared manifest.",
+    "Adopt received PR238 per-package register layout; preserve the index and all other package files. Prior locally prepared register changes were saved and transferred only to these two owned package files."
+  ],
+  "pull_request": null
+}

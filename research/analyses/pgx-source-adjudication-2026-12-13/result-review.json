@@ -1,0 +1,209 @@
+{
+  "schema": "pgx-held-agent-reference-independent-result-review-v1",
+  "status": "accepted",
+  "reviewed_at_utc": "2026-12-13T02:37:53.191317+00:00",
+  "reviewer": {
+    "agent_name": "/root/review_pgx_arithmetic",
+    "provider": "OpenAI",
+    "model": "GPT-6 Astra Pro",
+    "model_revision": null,
+    "provider_execution_id": null,
+    "human": false,
+    "independence": "Actual separate agent context; same model family. Frozen labels and saved predictions were seen for result checking; no blinding or human/expert independence is claimed."
+  },
+  "result_sha256": "a60f14f06c24798f215c60bb63a434d1aad828810fa2fa3ff708914d46377394",
+  "evaluation_freeze_sha256": "80bc9ae719854ea9fbafde566557887aaea00a8779322197fde51e5252c03628",
+  "adjudication_sha256": "b2200933fd3e2a9829f90871164dbd54cb03d370ba2304b0cf17a76fbc064c33",
+  "analysis_sha256": "de2f0a206c71dfa328c5a205a547bf8c941b423a7ba39358475f24c7d7963c7b",
+  "stored_predictions_sha256": "cbb1fb424d32acf5e78915b6303ed3e9d916840005d98379a5538f834a7c681e",
+  "original_partial_result_sha256": "a466db0593c2e13d9248b6b64889ccb1493f5ff11d98ea4a9c495464e1aada4a",
+  "reference_review_sha256": "03aa642834fd5f752247df0897b66931a8461fccf68bbcbbf712b51c396f85c6",
+  "accepted_scope": "Independent arithmetic, frozen-input identities, complete selected inventory and public aggregate-result disclosure only. This review does not repeat semantic source adjudication or approve clinical use.",
+  "reconstruction": {
+    "method": "Fresh standard-library counters and exact Fraction arithmetic joined the frozen relation inventory, adjudicated labels and original saved document predictions. The existing scorer, summarize function and predictors were not imported, called or rerun.",
+    "score_called": false,
+    "original_summarize_called": false,
+    "predictor_rerun": false,
+    "comparison_rule": "Exact integer, key-family, string, null and floating-point equality; no metric tolerance. Declared elapsed-time subtraction uses one microsecond tolerance.",
+    "precision": "TP / predicted-class count",
+    "recall": "TP / reference-class count",
+    "f1": "2TP / (predicted-class count + reference-class count)",
+    "false_affirmation": "Affirmed predictions with nonaffirmed references / all nonaffirmed references",
+    "pmid_macro_accuracy": "Exact mean of each contributing PMID correct/total fraction; PMIDs with no resolved relations do not contribute.",
+    "zero_denominator": "Null value, with numerator and denominator retained. Empty resolved strata remain in the result."
+  },
+  "checks": {
+    "identity": {
+      "freeze_inputs": 15,
+      "protocol_input_pins": 9,
+      "blind_source_files": 24,
+      "distinct_pinned_files": 42,
+      "public_copies_checked": 4,
+      "all_passed": true
+    },
+    "selected_inventory": {
+      "relations": 36,
+      "documents": 9,
+      "pmids": 9,
+      "source_notes": 31,
+      "resolved_relations": 26,
+      "unresolved_relations": 10,
+      "contributing_pmids": 8,
+      "unresolved_private_reasons_present": 10
+    },
+    "metric_family": {
+      "methods": [
+        "all_affirmed",
+        "sentence_cues"
+      ],
+      "relation_types_derived_from_full_inventory": [
+        "causes",
+        "decreases",
+        "increases",
+        "influences",
+        "isAssociatedWith",
+        "isEquivalentTo",
+        "treats"
+      ],
+      "overall_summaries": 2,
+      "stratified_summaries": 14,
+      "four_by_four_confusion_matrices": 16,
+      "confusion_cells": 256,
+      "ratio_objects": 224,
+      "pmid_macro_summaries": 16,
+      "exact_metric_scalar_comparisons": 992,
+      "all_passed": true
+    },
+    "relation_type_counts": {
+      "causes": {
+        "selected": 2,
+        "resolved": 2,
+        "unresolved": 0
+      },
+      "decreases": {
+        "selected": 3,
+        "resolved": 2,
+        "unresolved": 1
+      },
+      "increases": {
+        "selected": 2,
+        "resolved": 2,
+        "unresolved": 0
+      },
+      "influences": {
+        "selected": 20,
+        "resolved": 13,
+        "unresolved": 7
+      },
+      "isAssociatedWith": {
+        "selected": 7,
+        "resolved": 6,
+        "unresolved": 1
+      },
+      "isEquivalentTo": {
+        "selected": 1,
+        "resolved": 1,
+        "unresolved": 0
+      },
+      "treats": {
+        "selected": 1,
+        "resolved": 0,
+        "unresolved": 1
+      }
+    },
+    "initial_review_aggregates": {
+      "label_counts": {
+        "a": {
+          "negated": 9,
+          "hypothetical": 8,
+          "affirmed": 11,
+          "unresolved": 8
+        },
+        "b": {
+          "negated": 9,
+          "hypothetical": 6,
+          "unresolved": 9,
+          "affirmed": 12
+        },
+        "adjudication": {
+          "negated": 9,
+          "hypothetical": 5,
+          "unresolved": 10,
+          "affirmed": 12
+        }
+      },
+      "exact_agreement": 32,
+      "denominator": 36,
+      "changed_from": {
+        "a": 3,
+        "b": 1
+      },
+      "initially_agreed_decisions_changed": 0,
+      "note_role_counts": {
+        "noncanonical_relation_note": 19,
+        "canonical_modality": 12
+      }
+    },
+    "timing_and_provenance": "All three source reviewer projections and elapsed timestamp differences match; declared procedure, review, evaluation-freeze and scoring timestamps are ordered. Timing declarations are not independently authenticated provider or human-effort measurements.",
+    "public_result_disclosure": {
+      "status": "passed_for_bound_result_bytes",
+      "checks_performed": [
+        "Exact aggregate structure and nested metric families checked.",
+        "No source document, PMID, relation, argument or note identifiers occur as literal result keys or string values.",
+        "No exact private source sentence, annotation or note payload occurs; long source payloads were also checked as substrings.",
+        "No private filesystem paths occur; reviewer provenance is limited to the frozen public projection.",
+        "Result explicitly retains distinct agent-reference, no pooling, no population-test and no clinical-eligibility declarations."
+      ],
+      "limits": "Applies to the bound aggregate result and this public-safe review. The separate release disclosure review owns the wider publication file selection; this is not a repeat rights or semantic review."
+    }
+  },
+  "verified_key_results": {
+    "all_affirmed": {
+      "accuracy": {
+        "numerator": 12,
+        "denominator": 26,
+        "value": 0.46153846153846156
+      },
+      "false_affirmed_given_nonaffirmed": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1.0
+      },
+      "pmid_macro_accuracy": {
+        "exact_fraction": "3/8",
+        "value": 0.375
+      }
+    },
+    "sentence_cues": {
+      "accuracy": {
+        "numerator": 23,
+        "denominator": 26,
+        "value": 0.8846153846153846
+      },
+      "false_affirmed_given_nonaffirmed": {
+        "numerator": 2,
+        "denominator": 14,
+        "value": 0.14285714285714285
+      },
+      "pmid_macro_accuracy": {
+        "exact_fraction": "3/4",
+        "value": 0.75
+      }
+    }
+  },
+  "private_evidence": {
+    "independent_script_sha256": "9003bc0f3a2fc636792120b04c2eb669f0c536595f6a26069bb8568afadfbb7e",
+    "independent_row_ledger_sha256": "b60a5bc4deee0c3a85f4a2022122b1908e3d08a1b21a1e7dfe8992e0cb928eae",
+    "publication": "Script and row ledger retained separately as private evidence; no row keys, labels, rationales or prediction rows are included here."
+  },
+  "mechanical_check_count": 2623,
+  "blocking_findings": [],
+  "limits": [
+    "Acceptance is numerical consistency with a new same-family agent interpretation, not corrected author gold, human/expert validation, relation-detection accuracy, clinical ADR eligibility or prescribing utility.",
+    "The selected incomplete-record subset contains 36 relations from nine documents/PMIDs. Ten unresolved references are excluded; no successful model abstention is inferred.",
+    "Relations remain dependent within documents/PMIDs. The eight-PMID macro mean and pooled relation accuracy are different descriptive estimands; no population interval, significance test or general improvement claim is made.",
+    "No resolved hypothetical-negated reference exists; the complete class family and undefined denominators are retained.",
+    "The original author-reference benchmark and saved predictions match pinned bytes. Historical execution provenance and procedural blinding are declarations, not enforced isolation or authenticated provider attestations.",
+    "Source-label semantic adequacy, wider release rights/disclosure, N2 novelty assessment and publication receiving remain separately scoped reviews or gates."
+  ]
+}

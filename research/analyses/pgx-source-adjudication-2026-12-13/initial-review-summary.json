@@ -1,0 +1,75 @@
+{
+  "schema": "pgx-held-initial-review-summary-v1",
+  "scope": "Complete actual initial agent reviews; source-linked individual decisions and narratives remain private.",
+  "initial_exact_agreement": 32,
+  "initial_disagreement": 4,
+  "selected_relations": 36,
+  "passes": [
+    {
+      "role": "a",
+      "file_name": "first-pass-a.json",
+      "bytes": 38968,
+      "sha256": "3fa2439a5b7009a8f9f65fc8d913ff2e453b1dd0e2d80befab3e8b8b6a8e3818",
+      "protocol_sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e",
+      "reviewer": {
+        "agent_name": "/root/pgx_firstpass_a",
+        "provider": "OpenAI",
+        "model": "GPT-6 Astra Pro",
+        "model_revision": null,
+        "provider_execution_id": null,
+        "human": false,
+        "started_at_utc": "2026-12-13T01:49:29.098094+00:00",
+        "completed_at_utc": "2026-12-13T01:56:10.649763+00:00",
+        "elapsed_seconds": 401.551669
+      },
+      "relations": 36,
+      "notes": 31,
+      "label_counts": {
+        "affirmed": 11,
+        "hypothetical": 8,
+        "negated": 9,
+        "unresolved": 8
+      },
+      "note_role_counts": {
+        "canonical_modality": 12,
+        "noncanonical_relation_note": 19
+      },
+      "predictions_seen": false,
+      "other_review_seen": false,
+      "complete_initial_decisions_and_rationales_retained_privately": true
+    },
+    {
+      "role": "b",
+      "file_name": "first-pass-b.json",
+      "bytes": 33352,
+      "sha256": "54c7f61c7cce77925179f60424e57b1936280d2d020ef361ee4f5f7054cad8c0",
+      "protocol_sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e",
+      "reviewer": {
+        "agent_name": "/root/pgx_firstpass_b",
+        "provider": "OpenAI",
+        "model": "GPT-6 Astra Pro",
+        "model_revision": null,
+        "provider_execution_identifier": null,
+        "human": false,
+        "started_at_utc": "2026-12-13T01:49:36+00:00",
+        "completed_at_utc": "2026-12-13T01:56:59.978836+00:00",
+        "elapsed_seconds": 443.978836
+      },
+      "relations": 36,
+      "notes": 31,
+      "label_counts": {
+        "affirmed": 12,
+        "hypothetical": 6,
+        "negated": 9,
+        "unresolved": 9
+      },
+      "note_role_counts": {
+        "canonical_modality": 12,
+        "noncanonical_relation_note": 19
+      },
+      "predictions_seen": false,
+      "other_review_seen": false,
+      "complete_initial_decisions_and_rationales_retained_privately": true
+    }
+  ]
+}

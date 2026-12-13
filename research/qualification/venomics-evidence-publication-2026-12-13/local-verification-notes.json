@@ -1,0 +1,27 @@
+{
+  "schema": "venom-evidence-local-verification-notes-v1",
+  "scope": "Local attempts are retained failures, not a substitute for actual native-hook/full hosted candidate acceptance.",
+  "before_receipt": "pgx-source-baseline-attempt.json",
+  "after_receipt": "pgx-publication-post-change-attempt.json",
+  "after_receipt_sha256": "ea02840dec16b0f5c69edd79c6a41daf3e023e62c2f7aa4ce26e8785a476d99a",
+  "local_native_setup": "Rust/cargo, isolated native scanners and hook configuration were unavailable. Their checks, dependent coverage/artifacts and the one native-history unit test remain failed.",
+  "harness_after": {
+    "tests_run": 693,
+    "errors": 1,
+    "skipped": 5,
+    "error": "Native history test requires configured isolated scanner paths."
+  },
+  "source_changed_during_after_attempt": {
+    "observed": true,
+    "reason": "Root corrected prose spacing around the receiving commit in the two mutable package records while the local full attempt was running. The source-unchanged gate correctly recorded that mutation.",
+    "scientific_protocol_reference_result_or_code_changed": false,
+    "disposition": "Retain the failed receipt; recheck corrected metadata with the context validator and Typos. Final committed exact source/native-hook/full hosted acceptance remains required."
+  },
+  "subsequent_targeted_checks": {
+    "markdownlint_cli2": "0.23.2 / markdownlint0.41.1; five edited Markdown files passed",
+    "typos": "1.36.2; all new public analysis/release/qualification files and both package records passed after correcting prose spacing",
+    "package_validation": "Passed with received sharded register and hash-verified central engine",
+    "package_path_conflicts": "No active package conflicts in current source snapshot"
+  },
+  "native_hook_or_hosted_waiver": false
+}

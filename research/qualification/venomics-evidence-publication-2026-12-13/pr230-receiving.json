@@ -1,0 +1,214 @@
+{
+  "schema": "venomics-receiving-evidence-v1",
+  "observed_at_utc": "2026-12-13T02:01:46.009788+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 230,
+  "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/230",
+  "merged_at_utc": "2026-12-13T01:50:59Z",
+  "candidate_head": "d8bff965b57e6e50579deb08fcec8cb1dd45a8c6",
+  "receiving_main": "11f73abeea2ba3dc09f232ace34ad393b53c301e",
+  "merge_tree": "14e8f2b91a67b9090348dfae83502623f3ed2a07",
+  "source_tree_sha256": "2094d95c8b3fcc99aba39aed8c954ccc7cb8a313b2c40e6866a8c7103ddac4b6",
+  "changed_blob_readback": {
+    "files": 14,
+    "all_matched": true
+  },
+  "independent_tree_reconstruction": {
+    "schema": "pr230-receiving-tree-reconstruction-v1",
+    "main": "11f73abeea2ba3dc09f232ace34ad393b53c301e",
+    "tree": "14e8f2b91a67b9090348dfae83502623f3ed2a07",
+    "source_tree_sha256": "2094d95c8b3fcc99aba39aed8c954ccc7cb8a313b2c40e6866a8c7103ddac4b6",
+    "files": 1840,
+    "method": "Git blob bytes independently reassembled in pathlib component ordering used by the strict source_hash contract.",
+    "initial_attempt": "A full-path-byte ordering differed from the contract and was rejected; corrected component ordering matches.",
+    "passed": true
+  },
+  "candidate_strict": {
+    "schema": "pr230-current-base-artifact-validation-v1",
+    "artifact_id": 16650312236,
+    "archive_sha256": "d248e7a8200238b04d6ccdda662d7293f3d919b0df977886c75a41ac2e0edefb",
+    "members": 64,
+    "native_hook": {
+      "base": "1435b5aa033d2740d6aebdcac4ad9619fd48c6b7",
+      "candidate": "2945982db06cac2150a99bb399b2aabf1eca91fd",
+      "tree": "14e8f2b91a67b9090348dfae83502623f3ed2a07",
+      "replay_commit": "52e85f80f864bbd74638558f851c776bca2dae62",
+      "hook_passed": true
+    },
+    "receipt_sha256": "7882cdf2e9d1a4a225e0feabf0e8ab2cf1e48645c0cd453a4b16e1580c19dc8a",
+    "source_tree_sha256": "2094d95c8b3fcc99aba39aed8c954ccc7cb8a313b2c40e6866a8c7103ddac4b6",
+    "all_checks_passed": 44,
+    "failed_checks": []
+  },
+  "receiving_strict": {
+    "run_id": 49053253022,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253022",
+    "artifact_id": 16650343196,
+    "archive_sha256": "c328e8f0414d9c74fa8b9123d50bbeb3ba9b5e03632ba562b4a8887a2e89a29c",
+    "archive_bytes": 317597,
+    "members": 62,
+    "zip_crc_passed": true,
+    "receipt_sha256": "c906c77bc64a8f7aaa0fa8437e5cced57ad158560cbbe8ddb876b182b526184b",
+    "checks_passed": 44,
+    "failed_checks": [],
+    "clean": true
+  },
+  "checks": [
+    {
+      "name": "verify-assurance-release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976/job/150888577152"
+    },
+    {
+      "name": "hosted-pipeline",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976/job/150888487268"
+    },
+    {
+      "name": "hosted-estate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976/job/150888487267"
+    },
+    {
+      "name": "hosted-v01",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976/job/150888487250"
+    },
+    {
+      "name": "hosted-assurance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976/job/150888487218"
+    },
+    {
+      "name": "Python SAST qualification / OpenGrep SAST (Python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387/job/150887039221"
+    },
+    {
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253022/job/150887039140"
+    },
+    {
+      "name": "CodeQL qualification (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387/job/150887039098"
+    },
+    {
+      "name": "CodeQL qualification (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387/job/150887039078"
+    },
+    {
+      "name": "CodeQL qualification (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387/job/150887039075"
+    },
+    {
+      "name": "Release inventory and Grype qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387/job/150887039039"
+    },
+    {
+      "name": "Workflow security qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387/job/150887039015"
+    },
+    {
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976/job/150887039005"
+    },
+    {
+      "name": "Universal repository health qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387/job/150887038828"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253022/job/150887037956"
+    },
+    {
+      "name": "strict-verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253022/job/150887037660"
+    },
+    {
+      "name": "strict-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976/job/150887037445"
+    },
+    {
+      "name": "FAIR software metadata (advisory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253002/job/150887037214"
+    },
+    {
+      "name": "analysis",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252947/job/150887037115"
+    }
+  ],
+  "workflows": [
+    {
+      "id": 49053253002,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253002"
+    },
+    {
+      "id": 49053252947,
+      "name": "Scorecard supply-chain security",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252947"
+    },
+    {
+      "id": 49053253022,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253022"
+    },
+    {
+      "id": 49053253387,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253387"
+    },
+    {
+      "id": 49053252976,
+      "name": "Publish reviewed medallion release",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053252976"
+    }
+  ],
+  "limits": [
+    "Source-bound engineering acceptance only; no scientific reference, clinical model or actual owner-device qualification.",
+    "PR228 scientific inputs/results remain unchanged.",
+    "Package snapshot on merged PR230 was pre-receiving; this observed receipt reconciles that completed package in the next substantive evidence work."
+  ]
+}

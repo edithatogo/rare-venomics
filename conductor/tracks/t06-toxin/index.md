@@ -78,3 +78,27 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
+## 13 December held-source interpretation
+
+The [separate agent-source review](../../../research/analyses/pgx-source-adjudication-2026-12-13/README.md)
+now covers all 36 held relations and all 31 source notes. Two actual first
+passes, all four disagreements, and third-agent adjudication are preserved.
+Ten relations remain unresolved; 26 resolved interpretations span eight
+contributing PMIDs. All original source notes retain their literal meaning,
+including 19 noncanonical notes with undocumented modality.
+
+The final reference and comparison code were frozen after independent source
+and code review, before reading the unchanged stored predictions. On this
+selected agent-reference subset, fixed cues agree on 23/26 relations versus
+12/26 always affirmed; incorrect affirmation among nonaffirmed references is
+2/14 versus 14/14. All seven relation-type strata, null undefined class
+metrics and exclusions are retained. Neither baseline abstains. These results
+are separate from the original 2,835-relation author-reference benchmark.
+
+This completes the bounded agent interpretation and evidence-preservation
+continuation; it does not correct author gold, establish independent human
+ADR eligibility, or close the clinical benchmark gate. Milestone statuses and
+prerequisite edges remain unchanged. WP-VENOM-EVIDENCE-RELEASE-01 owns the
+receiving publication boundary; actual current-base checks, protected merge,
+main verification and immutable Hub read-back establish delivery separately.

@@ -1,0 +1,114 @@
+{
+  "schema": "pgx-held-agent-reference-evaluation-freeze-v1",
+  "status": "evaluation_frozen",
+  "frozen_at_utc": "2026-12-13T02:15:52.348553+00:00",
+  "date_brisbane": "2026-12-13",
+  "analysis_sha256": "de2f0a206c71dfa328c5a205a547bf8c941b423a7ba39358475f24c7d7963c7b",
+  "analysis_bytes": 15244,
+  "files": {
+    "extension/adjudication.json": {
+      "bytes": 191002,
+      "sha256": "b2200933fd3e2a9829f90871164dbd54cb03d370ba2304b0cf17a76fbc064c33"
+    },
+    "extension/blind-inventory.json": {
+      "bytes": 3975,
+      "sha256": "5cddc62594711a7d5877c2d2e761da22f2b2cd8607ea138facf4c6086e85862c"
+    },
+    "extension/first-pass-a.json": {
+      "bytes": 38968,
+      "sha256": "3fa2439a5b7009a8f9f65fc8d913ff2e453b1dd0e2d80befab3e8b8b6a8e3818"
+    },
+    "extension/first-pass-b.json": {
+      "bytes": 33352,
+      "sha256": "54c7f61c7cce77925179f60424e57b1936280d2d020ef361ee4f5f7054cad8c0"
+    },
+    "extension/instructions.md": {
+      "bytes": 2583,
+      "sha256": "123cbd74d4c08501b45173a5d5a69965bb0e87436707362fbcc531f2516eb6af"
+    },
+    "extension/procedure-freeze.json": {
+      "bytes": 1764,
+      "sha256": "1e75f1b151ba1f371bf71a10a179d3bfbbe4601e92cd9f490d7c088d00455375"
+    },
+    "extension/prospective-review-blank-cell-addendum.json": {
+      "bytes": 1622,
+      "sha256": "d990c8e4179e377e03a886162d8ea5aa53788a915bab09cdefbeace2bed98281"
+    },
+    "extension/prospective-review.json": {
+      "bytes": 6086,
+      "sha256": "265e4778fd1ece0e8ba188f568d0c8d97700f477350eae0e9065a1f2ea4549fd"
+    },
+    "extension/protocol.json": {
+      "bytes": 5670,
+      "sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e"
+    },
+    "extension/reference-review.json": {
+      "bytes": 7573,
+      "sha256": "03aa642834fd5f752247df0897b66931a8461fccf68bbcbbf712b51c396f85c6"
+    },
+    "extension/reviewer-assignments.json": {
+      "bytes": 3439,
+      "sha256": "7a80c3e91d6c84e66eb1ff058b5fc4d2331fcfb080cfc0eeaf11d51cdd4e7fcc"
+    },
+    "extension/scorer-code-review-final.json": {
+      "bytes": 4510,
+      "sha256": "baa7d4c72fe16f3522d419d8573c7d2bbbccaea083fe8377d2bb8a066d6b90a7"
+    },
+    "materialization.json": {
+      "bytes": 4663,
+      "sha256": "f52f25106b71a16d18989a3913063bd20a85951ede9852b283bdd90a65f53130"
+    },
+    "original-scientific-use/benchmark-format-v2.py": {
+      "bytes": 15087,
+      "sha256": "8ffb76eb1dfb00c78c016b8010fdc93917f997ced05814ca48f40bd0271d73b1"
+    },
+    "original-scientific-use/results-v2/predictions-before-gold.json": {
+      "bytes": 218912,
+      "sha256": "cbb1fb424d32acf5e78915b6303ed3e9d916840005d98379a5538f834a7c681e"
+    }
+  },
+  "prior_art": {
+    "bytes": 2018,
+    "sha256": "706460ced1a5db7bb11c62b76212a4648c5a20b9317b3ccc484524c15207f9f7"
+  },
+  "source_selection": "All36 previously held relations/all31notes/all9documents/all9PMIDs; unchanged complete held subset.",
+  "reference_kind": "new_agent_adjudicated_source_interpretation",
+  "selected_relations": 36,
+  "resolved_relations": 26,
+  "unresolved_relations": 10,
+  "selected_pmids": 9,
+  "resolved_pmids": 8,
+  "label_counts": {
+    "affirmed": 12,
+    "negated": 9,
+    "hypothetical": 5,
+    "hypothetical_negated": 0,
+    "unresolved": 10
+  },
+  "methods": [
+    "all_affirmed",
+    "sentence_cues"
+  ],
+  "metrics": [
+    "complete4by4confusion for bothmethods",
+    "accuracy and denominator",
+    "perclass precision recall F1 with null undefined denominators",
+    "false affirmation among nonaffirmed references",
+    "equalweight mean accuracy over contributing PMIDs",
+    "descriptive complete relation-type strata",
+    "agreement between initial agents and numberchanged atadjudication",
+    "unresolved/excluded count and reasons",
+    "declared actualelapsedagent time with limitations"
+  ],
+  "uncertainty": "Every unresolved relation excluded only from scored denominator; original author annotations and their ambiguities preserved. No clinical or human-gold accuracy claims.",
+  "development_evaluation": "Fixed saved predictions, no fitted method, no train/test tuning; relation/document/PMID dependence retained, no population intervals or significance tests.",
+  "original_author_reference_unchanged": true,
+  "original_partial_benchmark_unchanged": true,
+  "stored_predictions_unchanged": true,
+  "predictor_rerun_permitted": false,
+  "pooling_with_original_benchmark_permitted": false,
+  "scoring_started": false,
+  "no_new_results_exist": true,
+  "review_scope": "Two procedurally isolated same-family agent first passes, third adjudication with disclosed prior aggregate exposure, independent source/reference and code receiving. No authenticated human/expert independence.",
+  "execution_requirement": "Invoke the exact scorer with this freeze path and separately recorded expectedSHA256. Preserve every failure; no silent reference/code revisions after exposure to scores."
+}

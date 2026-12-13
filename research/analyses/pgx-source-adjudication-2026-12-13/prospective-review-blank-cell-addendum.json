@@ -1,0 +1,37 @@
+{
+  "schema": "pgx-prospective-review-blank-cell-clarification-v1",
+  "reviewer": "/root/review_remaining_venom_scope",
+  "created_at_utc": "2026-12-13T01:49:22.130030+00:00",
+  "prospective_review_path": "/mnt/data/rare-venomics-pgx-private-20261213/extension/prospective-review.json",
+  "prospective_review_sha256": "265e4778fd1ece0e8ba188f568d0c8d97700f477350eae0e9065a1f2ea4549fd",
+  "scope": "Arithmetic and wording clarification only; frozen review bytes are unchanged.",
+  "clarification": {
+    "relation_count": 36,
+    "blank_review_entry_fields_per_relation": 8,
+    "blank_review_entry_cells_total": 288,
+    "blank_label_fields_per_relation": 2,
+    "blank_label_cells_total": 72,
+    "other_blank_review_entry_cells_total": 216,
+    "statement": "The 288 blank review-entry cells include the 72 blank proposed/adjudicated label cells. They are not additional to those 72 cells.",
+    "blank_review_entry_fields": [
+      "proposed_gold_label",
+      "adjudicated_gold_label",
+      "adjudicator",
+      "adjudicated_at_utc",
+      "adjudication_rationale",
+      "supporting_evidence",
+      "independent_reviewer",
+      "reviewer_disposition"
+    ]
+  },
+  "verification_provenance": {
+    "root_reports_exact_inventory_row_comparison": 24,
+    "root_reports_unique_relations": 36,
+    "root_reports_unique_notes": 31,
+    "root_reports_unique_documents": 9,
+    "root_reports_unique_pmids": 9,
+    "new_source_annotation_interpretation_by_this_reviewer": false,
+    "new_label_or_prediction_inspection_by_this_reviewer": false
+  },
+  "decision_unchanged": "accepted_for_prospective_freeze_before_labels"
+}
