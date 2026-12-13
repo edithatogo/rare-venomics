@@ -1279,8 +1279,4 @@ scientific admission remain unchanged and held.
 [selected40-primary-m-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
 [selected40-fixed-column-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
 [selected40-array-row-failed]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
-[streaming-runtime]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-streaming-m-reader-2026-12-10/README.md
-[limma-pin]: https://github.com/edithatogo/rare-venomics/blob/main/research/contracts/limma-named-v1.json
-[full-exchange-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json
-[pr188-pin-repair]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json
 [limma-canonical-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/limma-canonical-receiving-2026-12-10.json
