@@ -25,11 +25,15 @@ The mapping-only `v01-source-mapping-v3` replaces `report_id` with an explicit
 association has exactly `report_id`, `relationship`, `basis` and `uncertainty`.
 The relationship is either `supplied_citation` or `possible_report`.
 
-| Relationship | Meaning | Dependence treatment |
-| --- | --- | --- |
-| `supplied_citation` | Reviewed association to a source-supplied citation, including a cited communication; external full-report verification is a separate question | Shared report identities constrain conservative grouping |
-| `possible_report` | A named candidate association whose support remains uncertain | Also constrains grouping; requires nonblank uncertainty and a conservative grouping basis |
-| Empty array | No resolved supplied/candidate report association in this mapping; uncertainty must explain the limit | Other source, event or person relationships still constrain grouping |
+- `supplied_citation`: a reviewed association to a source-supplied citation,
+  including a cited communication. External full-report verification is a
+  separate question. Shared report identities constrain conservative grouping.
+- `possible_report`: a named candidate association whose support remains
+  uncertain. It also constrains grouping and requires nonblank uncertainty and
+  a conservative grouping basis.
+- An empty array means there is no resolved supplied or candidate report
+  association in this mapping. Uncertainty must explain the limit. Other source,
+  event or person relationships still constrain grouping.
 
 Neither category establishes a unique clinical event, patient, biological unit,
 first reporter or care sequence. Duplicate associations, unsupported categories,
