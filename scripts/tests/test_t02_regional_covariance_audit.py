@@ -9,6 +9,8 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+from dataclasses import replace
+from fractions import Fraction
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -30,7 +32,20 @@ def make_result(url: str, payload: dict[str, object], status: int = 200) -> t02.
 class T02RegionalCovarianceTests(unittest.TestCase):
     def _fake_fetcher(self, url: str) -> t02.FetchResult:
         if "rest.uniprot.org" in url:
-            return make_result(url, {"results": [{"primaryAccession": "O14686"}]})
+            gene = next(symbol for symbol in t02.COMPASS_GENES if symbol in url)
+            return make_result(
+                url,
+                {
+                    "results": [
+                        {
+                            "primaryAccession": "O14686",
+                            "entryType": "UniProtKB reviewed (Swiss-Prot)",
+                            "organism": {"taxonId": 9606},
+                            "genes": [{"geneName": {"value": gene}}],
+                        }
+                    ]
+                },
+            )
         if "ols4/api/search" in url:
             docs = [
                 {
@@ -74,6 +89,73 @@ class T02RegionalCovarianceTests(unittest.TestCase):
                 snap_file = out_dir / req["snapshot"]
                 self.assertTrue(snap_file.is_file())
                 self.assertEqual(hashlib.sha256(snap_file.read_bytes()).hexdigest(), req["sha256"])
+
+    def test_full_grid_against_exact_lag_multiplicities(self):
+        rows = t02.evaluate_covariance_calibration()["scenarios"]
+        grid = {(k, rho) for k in (3, 5, 10) for rho in (0.0, 0.3, 0.6, 0.85)}
+        self.assertEqual(len(rows), len(grid))
+        self.assertEqual({(r["probe_count"], r["ar1_rho"]) for r in rows}, grid)
+        for row in rows:
+            k = int(row["probe_count"])
+            rho = Fraction(str(row["ar1_rho"]))
+            variance = Fraction(4 * k)
+            for lag in range(1, k):
+                x = rho**lag
+                variance += (k - lag) * x * (3263 + x * (710 + 27 * x)) / 500
+            scale = variance / (4 * k)
+            for field, expected in (
+                ("var_brown", variance),
+                ("variance_inflation_ratio", scale),
+                ("brown_scale_c", scale),
+                ("brown_effective_df", 2 * k / scale),
+            ):
+                self.assertAlmostEqual(row[field], float(expected), delta=0.000000501)
+
+    def test_replay_and_preserve_existing_freeze(self):
+        source = t02.ROOT / t02.OUT_DIR_DEFAULT
+        requests = json.loads((source / "provenance.json").read_bytes())["requests"]
+        responses = {
+            r["url"]: t02.FetchResult(
+                r["url"],
+                r["status"],
+                (source / r["snapshot"]).read_bytes(),
+                r["sha256"],
+                r["fetched_at_utc"],
+            )
+            for r in requests
+        }
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            out = root / "result"
+            t02.run_t02_audit(root, out_dir=out, fetcher=responses.__getitem__)
+            with self.assertRaises(FileExistsError):
+                t02.run_t02_audit(root, out_dir=out, fetcher=self._fake_fetcher)
+            for name in (
+                "covariance-calibration.json",
+                "kmt2d-pathway-reference.json",
+                "provenance.json",
+                *(r["snapshot"] for r in requests),
+            ):
+                self.assertEqual((out / name).read_bytes(), (source / name).read_bytes())
+
+    def test_invalid_response_leaves_no_output(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            for field in ("url", "digest", "synonym"):
+
+                def invalid(url: str, mode: str = field) -> t02.FetchResult:
+                    result = self._fake_fetcher(url)
+                    if mode == "url":
+                        return replace(result, url="wrong")
+                    if mode == "digest":
+                        return replace(result, sha256="../wrong")
+                    data = json.loads(result.body)
+                    data["results"][0]["genes"] = [{"synonyms": [{"value": "KMT2D"}]}]
+                    return make_result(url, data)
+
+                with self.subTest(field=field), self.assertRaises((RuntimeError, ValueError)):
+                    t02.run_t02_audit(root, out_dir=root / "out", fetcher=invalid)
+                self.assertEqual(list(root.iterdir()), [])
 
     def test_fail_closed_guards_and_default_fetcher(self):
         with self.assertRaises(ValueError):
