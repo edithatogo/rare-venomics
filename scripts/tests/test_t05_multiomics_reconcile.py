@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import hashlib
+import io
 import json
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import t05_multiomics_reconcile as t05
@@ -35,22 +37,15 @@ class T05ReconcileTests(unittest.TestCase):
                 txt = "^SAMPLE = GSM3\n!Sample_relation = BioSample: https://www.ncbi.nlm.nih.gov/biosample/SAMN3\n"
             return make_result(url, txt.encode("utf-8"))
         if "ols4/api/search" in url:
-            return make_result(
-                url,
-                json.dumps(
-                    {
-                        "response": {
-                            "docs": [
-                                {
-                                    "obo_id": "MONDO:0007184",
-                                    "label": "Sotos syndrome",
-                                    "iri": "http://purl.obolibrary.org/obo/MONDO_0007184",
-                                }
-                            ]
-                        }
-                    }
-                ).encode("utf-8"),
-            )
+            docs = [
+                {
+                    "obo_id": obo_id,
+                    "label": query,
+                    "iri": f"http://purl.obolibrary.org/obo/{obo_id.replace(':', '_')}",
+                }
+                for _, query, obo_id in t05.OLS_QUERIES
+            ]
+            return make_result(url, json.dumps({"response": {"docs": docs}}).encode("utf-8"))
         if "reactome.org" in url:
             return make_result(
                 url,
@@ -81,32 +76,49 @@ class T05ReconcileTests(unittest.TestCase):
             self.assertEqual(pairing["cohorts"][0]["shared_biosample_count"], 0)
             self.assertEqual(pairing["cohorts"][1]["shared_biosample_count"], 1)
 
-    def test_http_errors_fail_closed(self):
+    def test_rejects_empty_geo_soft_and_unmatched_ols_and_http_errors(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             bad = lambda u: make_result(u, b"{}", status=503)  # noqa: E731
             with self.assertRaises(RuntimeError):
                 t05.run_reconciliation(root, out_dir=root / "out", fetcher=bad)
 
-    def test_ols_reactome_errors_and_default_fetcher(self):
-        import io
-        import urllib.error
-        from unittest.mock import MagicMock
+            def empty_geo(url: str) -> t05.FetchResult:
+                if "geo/query/acc.cgi" in url:
+                    return make_result(url, b"<html>error</html>", status=200)
+                return self._fake_fetcher(url)
 
-        with tempfile.TemporaryDirectory() as folder:
-            root = Path(folder).resolve()
+            with self.assertRaisesRegex(RuntimeError, "zero \\^SAMPLE records"):
+                t05.run_reconciliation(root, out_dir=root / "out", fetcher=empty_geo)
 
-            def fail_at(needle):
-                def _f(url):
-                    if needle in url:
+            def wrong_ols(url: str) -> t05.FetchResult:
+                if "ols4/api/search" in url:
+                    return make_result(
+                        url,
+                        json.dumps(
+                            {
+                                "response": {
+                                    "docs": [
+                                        {"obo_id": "WRONG:1", "label": "bad", "iri": "http://x"}
+                                    ]
+                                }
+                            }
+                        ).encode("utf-8"),
+                    )
+                return self._fake_fetcher(url)
+
+            with self.assertRaisesRegex(RuntimeError, "did not return expected ontology term"):
+                t05.run_reconciliation(root, out_dir=root / "out", fetcher=wrong_ols)
+
+            for needle in ("ols4/api/search", "reactome.org"):
+
+                def fail_at(url: str, target: str = needle) -> t05.FetchResult:
+                    if target in url:
                         return make_result(url, b"{}", status=502)
                     return self._fake_fetcher(url)
 
-                return _f
-
-            for needle in ("ols4/api/search", "reactome.org"):
                 with self.subTest(needle=needle), self.assertRaises(RuntimeError):
-                    t05.run_reconciliation(root, out_dir=root / "out", fetcher=fail_at(needle))
+                    t05.run_reconciliation(root, out_dir=root / "out", fetcher=fail_at)
 
         resp = MagicMock()
         resp.read.return_value = b"{}"

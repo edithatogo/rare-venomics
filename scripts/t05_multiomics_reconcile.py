@@ -24,11 +24,11 @@ COHORT_PAIRS = (
 )
 
 OLS_QUERIES = (
-    ("mondo", "Sotos syndrome"),
-    ("mondo", "Helsmoortel-Van der Aa syndrome"),
-    ("uberon", "blood"),
-    ("cl", "peripheral blood mononuclear cell"),
-    ("go", "histone H3-K36 methylation"),
+    ("mondo", "Sotos syndrome", "MONDO:0019349"),
+    ("mondo", "Helsmoortel-Van der Aa syndrome", "MONDO:0014379"),
+    ("uberon", "blood", "UBERON:0000178"),
+    ("cl", "peripheral blood mononuclear cell", "CL:2000001"),
+    ("go", "histone H3K36 methyltransferase activity", "GO:0046975"),
 )
 
 
@@ -89,6 +89,8 @@ def parse_geo_soft_biosamples(soft_text: str) -> tuple[int, set[str]]:
             acc = url.rstrip("/").rsplit("/", 1)[-1]
             if acc:
                 biosamples.add(acc)
+    if not gsms:
+        raise RuntimeError("GEO SOFT response contained zero ^SAMPLE records")
     return len(gsms), biosamples
 
 
@@ -149,8 +151,10 @@ def run_reconciliation(
         )
 
     ols_terms: list[dict[str, str]] = []
-    for ontology, query in OLS_QUERIES:
-        params = urllib.parse.urlencode({"q": query, "ontology": ontology, "rows": "1"})
+    for ontology, query, expected_obo_id in OLS_QUERIES:
+        params = urllib.parse.urlencode(
+            {"q": query, "ontology": ontology, "exact": "true", "rows": "5"}
+        )
         url = f"https://www.ebi.ac.uk/ols4/api/search?{params}"
         res = active_fetcher(url)
         _record(provenance, f"ols4:{ontology}:{query}", res)
@@ -161,14 +165,18 @@ def run_reconciliation(
             list[dict[str, Any]],
             cast(dict[str, Any], payload.get("response", {})).get("docs", []),
         )
-        first = docs[0] if docs else {}
+        matched = next((d for d in docs if d.get("obo_id") == expected_obo_id), None)
+        if matched is None or not matched.get("label") or not matched.get("iri"):
+            raise RuntimeError(
+                f"OLS4 did not return expected ontology term {expected_obo_id} for {query!r}"
+            )
         ols_terms.append(
             {
                 "ontology": ontology.upper(),
                 "query": query,
-                "obo_id": str(first.get("obo_id", "")),
-                "label": str(first.get("label", "")),
-                "iri": str(first.get("iri", "")),
+                "obo_id": str(matched["obo_id"]),
+                "label": str(matched["label"]),
+                "iri": str(matched["iri"]),
             }
         )
 
