@@ -1,0 +1,53 @@
+{
+  "id": "WP-T06-RIGHTS-01",
+  "objective": "Reconcile issue #117 planned reference rows with PR #253 and exact prior source receipts, separating availability, object identity and redistribution terms.",
+  "status": "active",
+  "milestones": [
+    "T06.pgx_reference",
+    "T06.toxicology_sources"
+  ],
+  "integrator": "root",
+  "branch": "docs/t06-reference-receiving",
+  "pull_request": null,
+  "acceptance": [
+    "Account for all 11 A and 12 B rows and 18 matrix names, including overlaps, omissions, unavailable sources and conditional uses.",
+    "Distinguish the two CPIC releases and private ClinPGx intake from permission to redistribute. Limit API claims to the recorded requests and responses.",
+    "Check citations and object identities against existing public receipts. Require independent review, current-base native hook, hosted gates and receiving-main verification before delivery."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/tracks/t06-toxin/spec.md",
+    "conductor/tracks/t06-toxin/reference-resources.md",
+    "conductor/tracks/t06-toxin/plan.md",
+    "research/qualification/t06-clinpgx-portfolio-2026-12-13/portfolio-audit.json",
+    "research/qualification/t06-clinpgx-portfolio-2026-12-13/provenance.json",
+    "research/qualification/t06-clinpgx-variant-source-receiving-2026-12-10.json",
+    "research/qualification/scientific-use-2026-12-12/receiving.json",
+    "research/releases/2026-12-08-cpic-diplotypes/NOTICE.md",
+    "research/qualification/acquisition-admission-2026-12-08/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "worker",
+      "paths": [
+        "conductor/tracks/t06-toxin/reference-resources.md",
+        "conductor/tracks/t06-toxin/plan.md",
+        "research/qualification/t06-reference-reconciliation-2026-12-14/README.md",
+        "conductor/work-packages/WP-T06-RIGHTS-01.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/t06-reference-reconciliation-2026-12-14/README.md",
+      "sha256": "7c017a0f4dbd0bdfdc800a1c4c769382143287b281f8e8b05a32d6b7c173cf37"
+    }
+  ],
+  "exclusions": [
+    "Documentation only. No data acquisition, redistribution, scientific execution, manuscript work or new permission determination.",
+    "Preserve historical receipts, other tracks and dependency graph; no milestone promotion or new readiness record."
+  ]
+}
