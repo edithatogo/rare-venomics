@@ -59,6 +59,43 @@ class T06ToxicologyAuditTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 t06.run_toxicology_audit(root, out_dir=root / "out", fetcher=bad)
 
+    def test_clinvar_reactome_chembl_openfda_error_branches_and_default_fetcher(self):
+        import io
+        import urllib.error
+        from unittest.mock import MagicMock
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+
+            def fail_at(needle):
+                def _f(url):
+                    if needle in url:
+                        return make_result(url, {"err": 1}, status=502)
+                    return self._fake_fetcher(url)
+
+                return _f
+
+            for needle in ("esearch.fcgi", "reactome.org", "chembl", "api.fda.gov"):
+                with self.subTest(needle=needle), self.assertRaises(RuntimeError):
+                    t06.run_toxicology_audit(root, out_dir=root / "out", fetcher=fail_at(needle))
+
+        resp = MagicMock()
+        resp.read.return_value = b"{}"
+        resp.status = 200
+        cm = MagicMock()
+        cm.__enter__.return_value = resp
+        cm.__exit__.return_value = False
+        with patch.object(t06.urllib.request, "urlopen", return_value=cm):
+            ok_res = t06.default_fetcher("https://example.invalid/ok")
+            self.assertEqual(ok_res.status, 200)
+
+        http_err = urllib.error.HTTPError(
+            "https://example.invalid/err", 404, "Not Found", {}, io.BytesIO(b"nope")
+        )
+        with patch.object(t06.urllib.request, "urlopen", side_effect=http_err):
+            err_res = t06.default_fetcher("https://example.invalid/err")
+            self.assertEqual(err_res.status, 404)
+
 
 if __name__ == "__main__":
     unittest.main()
