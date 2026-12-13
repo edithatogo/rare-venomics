@@ -71,6 +71,37 @@ class V01LiteratureAuditTests(unittest.TestCase):
             with self.assertRaises(RuntimeError):
                 v01.run_v01_audit(root, out_dir=root / "out", fetcher=bad)
 
+    def test_pubmed_error_and_default_fetcher_and_unsupported_assertion(self):
+        import io
+        import urllib.error
+        from unittest.mock import MagicMock
+
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+
+            def fail_pubmed(url):
+                if "esearch.fcgi" in url:
+                    return make_result(url, {"err": 1}, status=502)
+                return self._fake_fetcher(url)
+
+            with self.assertRaises(RuntimeError):
+                v01.run_v01_audit(root, out_dir=root / "out", fetcher=fail_pubmed)
+
+        resp = MagicMock()
+        resp.read.return_value = b"{}"
+        resp.status = 200
+        cm = MagicMock()
+        cm.__enter__.return_value = resp
+        cm.__exit__.return_value = False
+        with patch.object(v01.urllib.request, "urlopen", return_value=cm):
+            self.assertEqual(v01.default_fetcher("https://example.invalid/ok").status, 200)
+
+        http_err = urllib.error.HTTPError(
+            "https://example.invalid/err", 404, "Not Found", {}, io.BytesIO(b"nope")
+        )
+        with patch.object(v01.urllib.request, "urlopen", side_effect=http_err):
+            self.assertEqual(v01.default_fetcher("https://example.invalid/err").status, 404)
+
 
 if __name__ == "__main__":
     unittest.main()
