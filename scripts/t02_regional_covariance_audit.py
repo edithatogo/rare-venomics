@@ -46,6 +46,7 @@ class ProvenanceRecord(TypedDict):
     status: int
     bytes: int
     sha256: str
+    snapshot: str
     fetched_at_utc: str
 
 
@@ -114,7 +115,16 @@ def evaluate_covariance_calibration() -> dict[str, Any]:
     }
 
 
-def _record(provenance: list[ProvenanceRecord], label: str, res: FetchResult) -> None:
+def _record(
+    provenance: list[ProvenanceRecord],
+    label: str,
+    res: FetchResult,
+    out_dir: Path,
+) -> None:
+    snap_dir = out_dir / "snapshots"
+    snap_dir.mkdir(parents=True, exist_ok=True)
+    snap_rel = f"snapshots/{res.sha256}.json"
+    (out_dir / snap_rel).write_bytes(res.body)
     provenance.append(
         {
             "label": label,
@@ -122,6 +132,7 @@ def _record(provenance: list[ProvenanceRecord], label: str, res: FetchResult) ->
             "status": res.status,
             "bytes": len(res.body),
             "sha256": res.sha256,
+            "snapshot": snap_rel,
             "fetched_at_utc": res.fetched_at_utc,
         }
     )
@@ -147,7 +158,7 @@ def run_t02_audit(
             }
         )
         res = active_fetcher(f"https://rest.uniprot.org/uniprotkb/search?{q}")
-        _record(provenance, f"uniprot:{gene}", res)
+        _record(provenance, f"uniprot:{gene}", res, out_dir)
         if res.status != 200:
             raise RuntimeError(f"UniProtKB query failed for {gene}: HTTP {res.status}")
         payload = cast(dict[str, Any], json.loads(res.body.decode("utf-8")))
@@ -164,7 +175,7 @@ def run_t02_audit(
     for ont, query, expected_obo_id in OLS_QUERIES:
         params = urllib.parse.urlencode({"q": query, "ontology": ont, "exact": "true", "rows": "5"})
         res = active_fetcher(f"https://www.ebi.ac.uk/ols4/api/search?{params}")
-        _record(provenance, f"ols4:{ont}:{query}", res)
+        _record(provenance, f"ols4:{ont}:{query}", res, out_dir)
         if res.status != 200:
             raise RuntimeError(f"OLS4 query failed for {ont}/{query}: HTTP {res.status}")
         docs = cast(
@@ -187,7 +198,7 @@ def run_t02_audit(
 
     rq = urllib.parse.urlencode({"query": "KMT2D", "species": "Homo sapiens", "types": "Pathway"})
     r_res = active_fetcher(f"https://reactome.org/ContentService/search/query?{rq}")
-    _record(provenance, "reactome:KMT2D", r_res)
+    _record(provenance, "reactome:KMT2D", r_res, out_dir)
     if r_res.status != 200:
         raise RuntimeError(f"Reactome query failed: HTTP {r_res.status}")
     r_json = cast(dict[str, Any], json.loads(r_res.body.decode("utf-8")))
@@ -241,7 +252,7 @@ def run_t02_audit(
             f"- Reviewed COMPASS genes anchored: {len(gene_rows)}.",
             f"- OLS4 ontology terms frozen: {len(ols_terms)}.",
             f"- Reactome KMT2D pathways indexed: {len(pathways)}.",
-            f"- SHA-256-pinned HTTP requests logged: {len(provenance)}.",
+            f"- SHA-256-pinned HTTP requests & content-addressed snapshots logged: {len(provenance)}.",
             "",
         ]
     )

@@ -19,4 +19,4 @@ Does not promote `T02.results` or fit clinical data.
 - Reviewed COMPASS genes anchored: 6.
 - OLS4 ontology terms frozen: 3.
 - Reactome KMT2D pathways indexed: 5.
-- SHA-256-pinned HTTP requests logged: 10.
+- SHA-256-pinned HTTP requests & content-addressed snapshots logged: 10.

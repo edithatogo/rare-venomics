@@ -69,6 +69,11 @@ class T02RegionalCovarianceTests(unittest.TestCase):
             self.assertTrue((out_dir / "covariance-calibration.json").is_file())
             self.assertTrue((out_dir / "kmt2d-pathway-reference.json").is_file())
             self.assertTrue((out_dir / "README.md").is_file())
+            prov = json.loads((out_dir / "provenance.json").read_text(encoding="utf-8"))
+            for req in prov["requests"]:
+                snap_file = out_dir / req["snapshot"]
+                self.assertTrue(snap_file.is_file())
+                self.assertEqual(hashlib.sha256(snap_file.read_bytes()).hexdigest(), req["sha256"])
 
     def test_fail_closed_guards_and_default_fetcher(self):
         with self.assertRaises(ValueError):
