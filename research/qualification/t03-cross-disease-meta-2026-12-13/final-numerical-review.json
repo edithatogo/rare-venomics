@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T07:09:07.520462+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 251,
+  "reviewer": "independent read-only agent /root/sync_review_t03",
+  "disposition": "accepted_for_bounded_numerical_engineering_scope",
+  "candidate": {
+    "state": "uncommitted repairs on the original PR head",
+    "base_head": "2f85d83f8e08ab1dd517b8a65f38d55fb17ce55a",
+    "files": [
+      {
+        "path": "scripts/t03_cross_disease_meta_harness.py",
+        "bytes": 31525,
+        "sha256": "1f491a190c05c28db6d8801c8574585fbe68b881ea7411fab49910fee0171e7d",
+        "git_blob_sha": "dfe2f7e342f65489a146e2029f922a55ad4d41bb"
+      },
+      {
+        "path": "scripts/tests/test_t03_cross_disease_meta_harness.py",
+        "bytes": 18245,
+        "sha256": "9915a9fc067e3544c17fb0655991b42f3cdf4ca1a6d505d4c2b52a8853ce8bdc",
+        "git_blob_sha": "552c3515928d80c866b22bef58f464c0e0737c46"
+      },
+      {
+        "path": "research/qualification/t03-cross-disease-meta-2026-12-13/README.md",
+        "bytes": 1968,
+        "sha256": "33fc6a6bbbe7313ad19b82a02764a989a8bfe253dacc09ea30f9498e58949ade",
+        "git_blob_sha": "e96cda7200420465155c5f4b5511d1f7a30a86d1"
+      },
+      {
+        "path": "research/qualification/t03-cross-disease-meta-2026-12-13/meta-calibration.json",
+        "bytes": 108357,
+        "sha256": "01d1bd980b6e5bc504c4fac486fc92027e22c002418490048a7b6e48068259cf",
+        "git_blob_sha": "1a717c8b5d9661f217b1c838006bc8623be24479"
+      },
+      {
+        "path": "research/qualification/t03-cross-disease-meta-2026-12-13/review-repair.md",
+        "bytes": 2204,
+        "sha256": "00d33628e0950a1555ac248b46d949dd71ac3845a899c686603e4a52e2553c9f",
+        "git_blob_sha": "25e0e2242a1966447d7dd383a04c1ff3dce391d8"
+      }
+    ],
+    "all_five_working_bytes_rechecked_unchanged_after_review": true
+  },
+  "initial_findings": [
+    {
+      "id": "T03-R1",
+      "priority": "P2",
+      "title": "Reject unconverged Paule-Mandel root on iteration exhaustion",
+      "disposition": "resolved",
+      "initial_observation": {
+        "q_at_tau2": 2.5230769230769226,
+        "df": 2,
+        "p_value": 0.006473357719188248
+      },
+      "remedy": "Fail on iteration exhaustion or expose a non-admitted convergence result; test a deliberately insufficient iteration bound."
+    },
+    {
+      "id": "T03-R2",
+      "priority": "P2",
+      "title": "Reject or safely compute finite inputs whose arithmetic overflows",
+      "disposition": "resolved",
+      "initial_observation": "Returns infinite estimate, z and Q, p=0 and I2=0 instead of a failure.",
+      "remedy": "Validate intermediates/final values and raise on unsupported arithmetic, or use stable scaled arithmetic; do not merely add a JSON serializer guard."
+    },
+    {
+      "id": "T03-R3",
+      "priority": "P2",
+      "title": "Avoid silent underflow in DerSimonian-Laird scaling constant",
+      "disposition": "resolved",
+      "initial_observation": {
+        "unscaled_tau2": 1.0,
+        "scaled_normalized_tau2": 0.5000000000000002,
+        "unscaled_p": 0.04550026389635844,
+        "scaled_p": 0.02092133533779405
+      },
+      "remedy": "Normalize weights when computing C or reject unsupported intermediates, with a scale-invariance or explicit-rejection regression."
+    }
+  ],
+  "initial_review_sha256": "d9af5fe9c2edc17abc34f828513a94796c99f3e86535e5416d2537e4cd40f2c1",
+  "actual_verification": {
+    "targeted_unit_tests_passed": 11,
+    "targeted_test_command": "python -m unittest -v scripts/tests/test_t03_cross_disease_meta_harness.py",
+    "targeted_test_log_sha256": "e3ce6d53cf37985af5ba7973fc716dd792a43d010f1a2d6a810137984211bdbe",
+    "independent_numeric_comparisons_passed": 234,
+    "independent_numeric_cases": 30,
+    "independent_numeric_method": "Direct weighted algebra and independently implemented scipy.optimize.brentq Q-root solve, including order and 1e-7/1e7 scale transformations.",
+    "independent_numeric_receipt_sha256": "73a971777005228992ea3ddcf157591a0bad49e583e0ca854729f4ca978aae24",
+    "affected_range_convergence_and_scope_checks_passed": 18,
+    "affected_checks": [
+      {
+        "check": "R1_PM_iteration_exhaustion",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Paule-Mandel solver did not converge within max_iter"
+      },
+      {
+        "check": "R2_FE_nonfinite_output",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Weighted summary must contain only finite statistics"
+      },
+      {
+        "check": "fixed_effect_meta_opposite_large_effects",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Weighted summary exceeds the finite floating-point range"
+      },
+      {
+        "check": "fixed_effect_meta_weight_sum_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Weighted summary exceeds the finite floating-point range"
+      },
+      {
+        "check": "random_effects_dl_opposite_large_effects",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Weighted summary exceeds the finite floating-point range"
+      },
+      {
+        "check": "random_effects_dl_weight_sum_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Weighted summary exceeds the finite floating-point range"
+      },
+      {
+        "check": "random_effects_pm_opposite_large_effects",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Weighted summary exceeds the finite floating-point range"
+      },
+      {
+        "check": "random_effects_pm_weight_sum_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Weighted summary exceeds the finite floating-point range"
+      },
+      {
+        "check": "integer_conversion_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "effects[0] exceeds the finite floating-point range"
+      },
+      {
+        "check": "PM_variance_bracket_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Paule-Mandel bracket exceeds the finite numeric range"
+      },
+      {
+        "check": "PM_tolerance_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "Q tolerance must be finite"
+      },
+      {
+        "check": "HKSJ_heterogeneity_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "HKSJ variance factor must be finite"
+      },
+      {
+        "check": "HKSJ_weight_sum_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "HKSJ adjustment exceeds the finite floating-point range"
+      },
+      {
+        "check": "HKSJ_t_stat_overflow",
+        "status": "passed",
+        "disposition": "rejected",
+        "error": "HKSJ t statistic must be finite"
+      },
+      {
+        "check": "R3_DL_scale_1e-100",
+        "status": "passed",
+        "normalized_tau2": 1.0,
+        "z": 2.0,
+        "p": 0.04550026389635844
+      },
+      {
+        "check": "R3_DL_scale_1.0",
+        "status": "passed",
+        "normalized_tau2": 1.0,
+        "z": 2.0,
+        "p": 0.04550026389635844
+      },
+      {
+        "check": "R3_DL_scale_1e+100",
+        "status": "passed",
+        "normalized_tau2": 1.0000000000000004,
+        "z": 2.0,
+        "p": 0.04550026389635844
+      },
+      {
+        "check": "scope_flags",
+        "status": "passed",
+        "real_patient_data_used": false,
+        "promotes_t03_results": false,
+        "biological_independence_established": false
+      }
+    ],
+    "affected_check_receipt_sha256": "e387425ee32d04d01adbfc93613cb77f04d8b0e108e1fb23f1cbc827bad24aed",
+    "calibration_reproduction": [
+      {
+        "path": "README.md",
+        "bytes": 1968,
+        "sha256": "33fc6a6bbbe7313ad19b82a02764a989a8bfe253dacc09ea30f9498e58949ade",
+        "equals_candidate_bytes": true
+      },
+      {
+        "path": "meta-calibration.json",
+        "bytes": 108357,
+        "sha256": "01d1bd980b6e5bc504c4fac486fc92027e22c002418490048a7b6e48068259cf",
+        "equals_candidate_bytes": true
+      }
+    ],
+    "runtime": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "static_review": "Read the complete original code and tests, complete repair diff, regenerated artifact diff and repair documentation. Normalized DL weights remove the reproduced squared-weight underflow, PM exhaustion raises, and nonfinite summary/HKSJ arithmetic and bracket failures reject."
+  },
+  "scope_limits": {
+    "synthetic_only": true,
+    "real_patient_data_used": false,
+    "promotes_t03_results": false,
+    "biological_independence_established": false,
+    "hksj": "Modified q-at-least-one variance adjustment and t statistic only; no t-distribution interval or p-value inference.",
+    "controls": "Distinct declared identifiers reject a declared shared label but do not establish biological independence.",
+    "unrepresentable_numeric_range": "Remains an explicit error; this review does not certify every floating-point input.",
+    "full_hosted_gates": "Not performed by this reviewer; exact current-base installed-hook, hosted checks, coverage and receiving-main verification remain required.",
+    "metadata_receiving": "Root is separately integrating package and receiving metadata; this numerical review does not attest the PR247/248/249 receiving evidence stated in the review note."
+  },
+  "remaining_material_findings_within_review_scope": [],
+  "remote_mutations": 0,
+  "production_writes": false
+}

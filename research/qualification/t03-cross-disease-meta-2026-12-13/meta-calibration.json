@@ -1,0 +1,3442 @@
+{
+  "schema_version": 1,
+  "status": "synthetic_method_qualification_only; does not promote T03.results",
+  "promotes_t03_results": false,
+  "real_patient_data_used": false,
+  "imputation_applied": false,
+  "distinct_control_group_ids_enforced": true,
+  "biological_independence_established": false,
+  "fail_closed_checks": {
+    "shared_control_group_id_rejected": true,
+    "duplicate_study_probe_rejected": true,
+    "non_positive_se_rejected": true
+  },
+  "intersection_audit": {
+    "study_ids": [
+      "SYN_SOTOS",
+      "SYN_WEAVER",
+      "SYN_KABUKI",
+      "SYN_ADNP"
+    ],
+    "control_group_ids": [
+      "CTRL_SYN_SOTOS",
+      "CTRL_SYN_WEAVER",
+      "CTRL_SYN_KABUKI",
+      "CTRL_SYN_ADNP"
+    ],
+    "common_probe_ids": [
+      "cg_syn_01",
+      "cg_syn_02",
+      "cg_syn_03"
+    ],
+    "common_locus_count": 3,
+    "union_locus_count": 5,
+    "imputation_applied": false,
+    "per_study": [
+      {
+        "study_id": "SYN_SOTOS",
+        "control_group_id": "CTRL_SYN_SOTOS",
+        "measured_count": 4,
+        "common_count": 3,
+        "excluded_count": 1,
+        "missing_count": 1,
+        "excluded_probe_ids": [
+          "cg_syn_04"
+        ],
+        "missing_probe_ids": [
+          "cg_syn_05"
+        ]
+      },
+      {
+        "study_id": "SYN_WEAVER",
+        "control_group_id": "CTRL_SYN_WEAVER",
+        "measured_count": 4,
+        "common_count": 3,
+        "excluded_count": 1,
+        "missing_count": 1,
+        "excluded_probe_ids": [
+          "cg_syn_05"
+        ],
+        "missing_probe_ids": [
+          "cg_syn_04"
+        ]
+      },
+      {
+        "study_id": "SYN_KABUKI",
+        "control_group_id": "CTRL_SYN_KABUKI",
+        "measured_count": 4,
+        "common_count": 3,
+        "excluded_count": 1,
+        "missing_count": 1,
+        "excluded_probe_ids": [
+          "cg_syn_04"
+        ],
+        "missing_probe_ids": [
+          "cg_syn_05"
+        ]
+      },
+      {
+        "study_id": "SYN_ADNP",
+        "control_group_id": "CTRL_SYN_ADNP",
+        "measured_count": 4,
+        "common_count": 3,
+        "excluded_count": 1,
+        "missing_count": 1,
+        "excluded_probe_ids": [
+          "cg_syn_05"
+        ],
+        "missing_probe_ids": [
+          "cg_syn_04"
+        ]
+      }
+    ],
+    "loci": {
+      "cg_syn_01": {
+        "study_ids": [
+          "SYN_SOTOS",
+          "SYN_WEAVER",
+          "SYN_KABUKI",
+          "SYN_ADNP"
+        ],
+        "effects": [
+          0.42,
+          0.38,
+          0.4,
+          0.44
+        ],
+        "ses": [
+          0.08,
+          0.09,
+          0.07,
+          0.1
+        ]
+      },
+      "cg_syn_02": {
+        "study_ids": [
+          "SYN_SOTOS",
+          "SYN_WEAVER",
+          "SYN_KABUKI",
+          "SYN_ADNP"
+        ],
+        "effects": [
+          0.55,
+          0.15,
+          0.9,
+          0.35
+        ],
+        "ses": [
+          0.11,
+          0.1,
+          0.12,
+          0.09
+        ]
+      },
+      "cg_syn_03": {
+        "study_ids": [
+          "SYN_SOTOS",
+          "SYN_WEAVER",
+          "SYN_KABUKI",
+          "SYN_ADNP"
+        ],
+        "effects": [
+          -0.3,
+          0.45,
+          -0.25,
+          0.4
+        ],
+        "ses": [
+          0.12,
+          0.13,
+          0.1,
+          0.11
+        ]
+      }
+    }
+  },
+  "common_loci_meta": {
+    "cg_syn_01": {
+      "study_ids": [
+        "SYN_SOTOS",
+        "SYN_WEAVER",
+        "SYN_KABUKI",
+        "SYN_ADNP"
+      ],
+      "effects": [
+        0.42,
+        0.38,
+        0.4,
+        0.44
+      ],
+      "ses": [
+        0.08,
+        0.09,
+        0.07,
+        0.1
+      ],
+      "fixed_effect": {
+        "method": "fixed_effect",
+        "k": 4,
+        "estimate": 0.40797525955617175,
+        "se": 0.04138779229607793,
+        "z": 9.857381535057938,
+        "p_value": 6.368860979582807e-23,
+        "q": 0.23475099061578658,
+        "df": 3,
+        "i_squared": 0.0,
+        "weights": [
+          156.25,
+          123.4567901234568,
+          204.0816326530612,
+          99.99999999999999
+        ]
+      },
+      "random_effects_dl": {
+        "method": "random_effects_dl",
+        "k": 4,
+        "estimate": 0.40797525955617175,
+        "se": 0.04138779229607793,
+        "z": 9.857381535057938,
+        "p_value": 6.368860979582807e-23,
+        "tau_squared": 0.0,
+        "q_fe": 0.23475099061578658,
+        "q_at_tau2": 0.23475099061578658,
+        "df": 3,
+        "i_squared": 0.0,
+        "weights": [
+          156.25,
+          123.4567901234568,
+          204.0816326530612,
+          99.99999999999999
+        ]
+      },
+      "random_effects_pm": {
+        "method": "random_effects_pm",
+        "k": 4,
+        "estimate": 0.40797525955617175,
+        "se": 0.04138779229607793,
+        "z": 9.857381535057938,
+        "p_value": 6.368860979582807e-23,
+        "tau_squared": 0.0,
+        "q_fe": 0.23475099061578658,
+        "q_at_tau2": 0.23475099061578658,
+        "df": 3,
+        "i_squared": 0.0,
+        "iterations": 0,
+        "weights": [
+          156.25,
+          123.4567901234568,
+          204.0816326530612,
+          99.99999999999999
+        ]
+      },
+      "hksj_dl": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 0.07825033020526219,
+        "q": 1.0,
+        "truncated_to_one": true,
+        "sum_weights": 583.788422776518,
+        "se_hksj": 0.04138779229607793,
+        "t_stat": 9.857381535057938
+      },
+      "hksj_pm": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 0.07825033020526219,
+        "q": 1.0,
+        "truncated_to_one": true,
+        "sum_weights": 583.788422776518,
+        "se_hksj": 0.04138779229607793,
+        "t_stat": 9.857381535057938
+      },
+      "sign_concordance": {
+        "k": 4,
+        "n_positive": 4,
+        "n_negative": 0,
+        "n_zero": 0,
+        "majority_count": 4,
+        "majority_direction": "positive",
+        "concordance_ratio": 1.0,
+        "all_same_nonzero_sign": true,
+        "direction_pattern": "++++"
+      },
+      "leave_one_study_out": {
+        "k": 4,
+        "full": {
+          "fixed_effect": {
+            "method": "fixed_effect",
+            "k": 4,
+            "estimate": 0.40797525955617175,
+            "se": 0.04138779229607793,
+            "z": 9.857381535057938,
+            "p_value": 6.368860979582807e-23,
+            "q": 0.23475099061578658,
+            "df": 3,
+            "i_squared": 0.0,
+            "weights": [
+              156.25,
+              123.4567901234568,
+              204.0816326530612,
+              99.99999999999999
+            ]
+          },
+          "random_effects_dl": {
+            "method": "random_effects_dl",
+            "k": 4,
+            "estimate": 0.40797525955617175,
+            "se": 0.04138779229607793,
+            "z": 9.857381535057938,
+            "p_value": 6.368860979582807e-23,
+            "tau_squared": 0.0,
+            "q_fe": 0.23475099061578658,
+            "q_at_tau2": 0.23475099061578658,
+            "df": 3,
+            "i_squared": 0.0,
+            "weights": [
+              156.25,
+              123.4567901234568,
+              204.0816326530612,
+              99.99999999999999
+            ]
+          },
+          "random_effects_pm": {
+            "method": "random_effects_pm",
+            "k": 4,
+            "estimate": 0.40797525955617175,
+            "se": 0.04138779229607793,
+            "z": 9.857381535057938,
+            "p_value": 6.368860979582807e-23,
+            "tau_squared": 0.0,
+            "q_fe": 0.23475099061578658,
+            "q_at_tau2": 0.23475099061578658,
+            "df": 3,
+            "i_squared": 0.0,
+            "iterations": 0,
+            "weights": [
+              156.25,
+              123.4567901234568,
+              204.0816326530612,
+              99.99999999999999
+            ]
+          },
+          "hksj_dl": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 0.07825033020526219,
+            "q": 1.0,
+            "truncated_to_one": true,
+            "sum_weights": 583.788422776518,
+            "se_hksj": 0.04138779229607793,
+            "t_stat": 9.857381535057938
+          },
+          "hksj_pm": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 0.07825033020526219,
+            "q": 1.0,
+            "truncated_to_one": true,
+            "sum_weights": 583.788422776518,
+            "se_hksj": 0.04138779229607793,
+            "t_stat": 9.857381535057938
+          }
+        },
+        "folds": [
+          {
+            "omitted_study_id": "SYN_SOTOS",
+            "remaining_study_ids": [
+              "SYN_WEAVER",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.40358064706229,
+              "se": 0.048362910012560476,
+              "z": 8.344837954487744,
+              "p_value": 7.131159687119158e-17,
+              "q": 0.20390123165772872,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                123.4567901234568,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.40358064706229,
+              "se": 0.048362910012560476,
+              "z": 8.344837954487744,
+              "p_value": 7.131159687119158e-17,
+              "tau_squared": 0.0,
+              "q_fe": 0.20390123165772872,
+              "q_at_tau2": 0.20390123165772872,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                123.4567901234568,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.40358064706229,
+              "se": 0.048362910012560476,
+              "z": 8.344837954487744,
+              "p_value": 7.131159687119158e-17,
+              "tau_squared": 0.0,
+              "q_fe": 0.20390123165772872,
+              "q_at_tau2": 0.20390123165772872,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                123.4567901234568,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10195061582886436,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 427.538422776518,
+              "se_hksj": 0.048362910012560476,
+              "t_stat": 8.344837954487744
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10195061582886436,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 427.538422776518,
+              "se_hksj": 0.048362910012560476,
+              "t_stat": 8.344837954487744
+            },
+            "delta_fe": -0.004394612493881733,
+            "delta_dl": -0.004394612493881733,
+            "delta_pm": -0.004394612493881733,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_WEAVER",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.41547797173732337,
+              "se": 0.046608442480966086,
+              "z": 8.914221321748649,
+              "p_value": 4.912561675947164e-19,
+              "q": 0.11221945137157091,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.41547797173732337,
+              "se": 0.046608442480966086,
+              "z": 8.914221321748649,
+              "p_value": 4.912561675947164e-19,
+              "tau_squared": 0.0,
+              "q_fe": 0.11221945137157091,
+              "q_at_tau2": 0.11221945137157091,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.41547797173732337,
+              "se": 0.046608442480966086,
+              "z": 8.914221321748649,
+              "p_value": 4.912561675947164e-19,
+              "tau_squared": 0.0,
+              "q_fe": 0.11221945137157091,
+              "q_at_tau2": 0.11221945137157091,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                156.25,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.056109725685785455,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 460.3316326530612,
+              "se_hksj": 0.046608442480966086,
+              "t_stat": 8.914221321748649
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.056109725685785455,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 460.3316326530612,
+              "se_hksj": 0.046608442480966086,
+              "t_stat": 8.914221321748649
+            },
+            "delta_fe": 0.007502712181151616,
+            "delta_dl": 0.007502712181151616,
+            "delta_pm": 0.007502712181151616,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_KABUKI",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.4122617354196301,
+              "se": 0.05131872031397204,
+              "z": 8.033359618037625,
+              "p_value": 9.483915788475507e-16,
+              "q": 0.21479374110953053,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.4122617354196301,
+              "se": 0.05131872031397204,
+              "z": 8.033359618037625,
+              "p_value": 9.483915788475507e-16,
+              "tau_squared": 0.0,
+              "q_fe": 0.21479374110953053,
+              "q_at_tau2": 0.21479374110953053,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                99.99999999999999
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.4122617354196301,
+              "se": 0.05131872031397204,
+              "z": 8.033359618037625,
+              "p_value": 9.483915788475507e-16,
+              "tau_squared": 0.0,
+              "q_fe": 0.21479374110953053,
+              "q_at_tau2": 0.21479374110953053,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                99.99999999999999
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10739687055476527,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 379.7067901234568,
+              "se_hksj": 0.051318720313972034,
+              "t_stat": 8.033359618037625
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10739687055476527,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 379.7067901234568,
+              "se_hksj": 0.051318720313972034,
+              "t_stat": 8.033359618037625
+            },
+            "delta_fe": 0.004286475863458372,
+            "delta_dl": 0.004286475863458372,
+            "delta_pm": 0.004286475863458372,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_ADNP",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_KABUKI"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.4013556839449915,
+              "se": 0.04546448378173796,
+              "z": 8.827894887617902,
+              "p_value": 1.0666422627221223e-18,
+              "q": 0.11099357148669531,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                204.0816326530612
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.4013556839449915,
+              "se": 0.04546448378173796,
+              "z": 8.827894887617902,
+              "p_value": 1.0666422627221223e-18,
+              "tau_squared": 0.0,
+              "q_fe": 0.11099357148669531,
+              "q_at_tau2": 0.11099357148669531,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                204.0816326530612
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.4013556839449915,
+              "se": 0.04546448378173796,
+              "z": 8.827894887617902,
+              "p_value": 1.0666422627221223e-18,
+              "tau_squared": 0.0,
+              "q_fe": 0.11099357148669531,
+              "q_at_tau2": 0.11099357148669531,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                204.0816326530612
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.055496785743347654,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 483.788422776518,
+              "se_hksj": 0.04546448378173795,
+              "t_stat": 8.827894887617902
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.055496785743347654,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 483.788422776518,
+              "se_hksj": 0.04546448378173795,
+              "t_stat": 8.827894887617902
+            },
+            "delta_fe": -0.006619575611180262,
+            "delta_dl": -0.006619575611180262,
+            "delta_pm": -0.006619575611180262,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          }
+        ],
+        "max_abs_shift_fe": 0.007502712181151616,
+        "max_abs_shift_dl": 0.007502712181151616,
+        "max_abs_shift_pm": 0.007502712181151616,
+        "most_influential_study_fe": "SYN_WEAVER",
+        "most_influential_study_dl": "SYN_WEAVER",
+        "most_influential_study_pm": "SYN_WEAVER",
+        "any_sign_flip_fe": false,
+        "any_sign_flip_dl": false,
+        "any_sign_flip_pm": false
+      }
+    },
+    "cg_syn_02": {
+      "study_ids": [
+        "SYN_SOTOS",
+        "SYN_WEAVER",
+        "SYN_KABUKI",
+        "SYN_ADNP"
+      ],
+      "effects": [
+        0.55,
+        0.15,
+        0.9,
+        0.35
+      ],
+      "ses": [
+        0.11,
+        0.1,
+        0.12,
+        0.09
+      ],
+      "fixed_effect": {
+        "method": "fixed_effect",
+        "k": 4,
+        "estimate": 0.4424610640566736,
+        "se": 0.05160223462889999,
+        "z": 8.57445549090372,
+        "p_value": 9.955667649860906e-18,
+        "q": 25.102169824634487,
+        "df": 3,
+        "i_squared": 0.8804884190905324,
+        "weights": [
+          82.64462809917356,
+          99.99999999999999,
+          69.44444444444444,
+          123.4567901234568
+        ]
+      },
+      "random_effects_dl": {
+        "method": "random_effects_dl",
+        "k": 4,
+        "estimate": 0.48150499517432827,
+        "se": 0.15065941890993786,
+        "z": 3.195983355426091,
+        "p_value": 0.0013935515060425653,
+        "tau_squared": 0.07970369238933717,
+        "q_fe": 25.102169824634487,
+        "q_at_tau2": 3.3342745761601065,
+        "df": 3,
+        "i_squared": 0.8804884190905324,
+        "weights": [
+          10.892808055682826,
+          11.147813131924847,
+          10.62657558496939,
+          11.389042679046144
+        ]
+      },
+      "random_effects_pm": {
+        "method": "random_effects_pm",
+        "k": 4,
+        "estimate": 0.48210589987891955,
+        "se": 0.15894391751013473,
+        "z": 3.0331824421540325,
+        "p_value": 0.002419892516151792,
+        "tau_squared": 0.08995718543462397,
+        "q_fe": 25.102169824634487,
+        "q_at_tau2": 2.9999999999981424,
+        "df": 3,
+        "i_squared": 0.8804884190905324,
+        "iterations": 38,
+        "weights": [
+          9.798428163008497,
+          10.004283290409775,
+          9.582473845334437,
+          10.198130769995569
+        ]
+      },
+      "hksj_dl": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 1.1114248587200355,
+        "q": 1.1114248587200355,
+        "truncated_to_one": false,
+        "sum_weights": 44.056239451623206,
+        "se_hksj": 0.15883139165915208,
+        "t_stat": 3.0315480469227714
+      },
+      "hksj_pm": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 0.9999999999993808,
+        "q": 1.0,
+        "truncated_to_one": true,
+        "sum_weights": 39.583316068748275,
+        "se_hksj": 0.15894391751013473,
+        "t_stat": 3.0331824421540325
+      },
+      "sign_concordance": {
+        "k": 4,
+        "n_positive": 4,
+        "n_negative": 0,
+        "n_zero": 0,
+        "majority_count": 4,
+        "majority_direction": "positive",
+        "concordance_ratio": 1.0,
+        "all_same_nonzero_sign": true,
+        "direction_pattern": "++++"
+      },
+      "leave_one_study_out": {
+        "k": 4,
+        "full": {
+          "fixed_effect": {
+            "method": "fixed_effect",
+            "k": 4,
+            "estimate": 0.4424610640566736,
+            "se": 0.05160223462889999,
+            "z": 8.57445549090372,
+            "p_value": 9.955667649860906e-18,
+            "q": 25.102169824634487,
+            "df": 3,
+            "i_squared": 0.8804884190905324,
+            "weights": [
+              82.64462809917356,
+              99.99999999999999,
+              69.44444444444444,
+              123.4567901234568
+            ]
+          },
+          "random_effects_dl": {
+            "method": "random_effects_dl",
+            "k": 4,
+            "estimate": 0.48150499517432827,
+            "se": 0.15065941890993786,
+            "z": 3.195983355426091,
+            "p_value": 0.0013935515060425653,
+            "tau_squared": 0.07970369238933717,
+            "q_fe": 25.102169824634487,
+            "q_at_tau2": 3.3342745761601065,
+            "df": 3,
+            "i_squared": 0.8804884190905324,
+            "weights": [
+              10.892808055682826,
+              11.147813131924847,
+              10.62657558496939,
+              11.389042679046144
+            ]
+          },
+          "random_effects_pm": {
+            "method": "random_effects_pm",
+            "k": 4,
+            "estimate": 0.48210589987891955,
+            "se": 0.15894391751013473,
+            "z": 3.0331824421540325,
+            "p_value": 0.002419892516151792,
+            "tau_squared": 0.08995718543462397,
+            "q_fe": 25.102169824634487,
+            "q_at_tau2": 2.9999999999981424,
+            "df": 3,
+            "i_squared": 0.8804884190905324,
+            "iterations": 38,
+            "weights": [
+              9.798428163008497,
+              10.004283290409775,
+              9.582473845334437,
+              10.198130769995569
+            ]
+          },
+          "hksj_dl": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 1.1114248587200355,
+            "q": 1.1114248587200355,
+            "truncated_to_one": false,
+            "sum_weights": 44.056239451623206,
+            "se_hksj": 0.15883139165915208,
+            "t_stat": 3.0315480469227714
+          },
+          "hksj_pm": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 0.9999999999993808,
+            "q": 1.0,
+            "truncated_to_one": true,
+            "sum_weights": 39.583316068748275,
+            "se_hksj": 0.15894391751013473,
+            "t_stat": 3.0331824421540325
+          }
+        },
+        "folds": [
+          {
+            "omitted_study_id": "SYN_SOTOS",
+            "remaining_study_ids": [
+              "SYN_WEAVER",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.4121180189673341,
+              "se": 0.05843047258450759,
+              "z": 7.053135132037322,
+              "p_value": 1.7493081398907877e-12,
+              "q": 23.87674159934434,
+              "df": 2,
+              "i_squared": 0.9162364767538079,
+              "weights": [
+                99.99999999999999,
+                69.44444444444444,
+                123.4567901234568
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.46111985959906737,
+              "se": 0.20474590141639645,
+              "z": 2.252156728946077,
+              "p_value": 0.024312369409250183,
+              "tau_squared": 0.11498415384615385,
+              "q_fe": 23.87674159934434,
+              "q_at_tau2": 2.3634935311422725,
+              "df": 2,
+              "i_squared": 0.9162364767538079,
+              "weights": [
+                8.001014282425956,
+                7.728921744072809,
+                8.124522684292298
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.46197139224443984,
+              "se": 0.22283650506610445,
+              "z": 2.0731405391024063,
+              "p_value": 0.03815920218278966,
+              "tau_squared": 0.13818135376274612,
+              "q_fe": 23.87674159934434,
+              "q_at_tau2": 1.9999999999984552,
+              "df": 2,
+              "i_squared": 0.9162364767538079,
+              "iterations": 39,
+              "weights": [
+                6.748487408214023,
+                6.55388076812409,
+                6.836141273493415
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.1817467655711362,
+              "q": 1.1817467655711362,
+              "truncated_to_one": false,
+              "sum_weights": 23.854458710791064,
+              "se_hksj": 0.2225755360554665,
+              "t_stat": 2.0717454746875457
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9999999999992276,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 20.138509449831528,
+              "se_hksj": 0.22283650506610442,
+              "t_stat": 2.0731405391024063
+            },
+            "delta_fe": -0.03034304508933955,
+            "delta_dl": -0.020385135575260893,
+            "delta_pm": -0.020134507634479715,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_WEAVER",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.5485998611432539,
+              "se": 0.06024250921638268,
+              "z": 9.106524085388937,
+              "p_value": 8.506358964851027e-20,
+              "q": 13.444675872354653,
+              "df": 2,
+              "i_squared": 0.8512422300851105,
+              "weights": [
+                82.64462809917356,
+                69.44444444444444,
+                123.4567901234568
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.5925398433976066,
+              "se": 0.15891270715354197,
+              "z": 3.7287127883680986,
+              "p_value": 0.0001924603551063262,
+              "tau_squared": 0.06431676300578036,
+              "q_fe": 13.444675872354653,
+              "q_at_tau2": 2.036911041149912,
+              "df": 2,
+              "i_squared": 0.8512422300851105,
+              "weights": [
+                13.086133992934998,
+                12.703774416213832,
+                13.808957463621777
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.5926760535975736,
+              "se": 0.16037975034103472,
+              "z": 3.6954543970625675,
+              "p_value": 0.00021949387620113917,
+              "tau_squared": 0.06572034975171846,
+              "q_fe": 13.444675872354653,
+              "q_at_tau2": 1.999999999998997,
+              "df": 2,
+              "i_squared": 0.8512422300851105,
+              "iterations": 35,
+              "weights": [
+                12.850109299051532,
+                12.4812235979855,
+                13.54640019132016
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.018455520574956,
+              "q": 1.018455520574956,
+              "truncated_to_one": false,
+              "sum_weights": 39.59886587277061,
+              "se_hksj": 0.1603724114118413,
+              "t_stat": 3.6947741708263395
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9999999999994985,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 38.87773308835719,
+              "se_hksj": 0.16037975034103472,
+              "t_stat": 3.6954543970625675
+            },
+            "delta_fe": 0.10613879708658025,
+            "delta_dl": 0.1110348482232783,
+            "delta_pm": 0.11057015371865403,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_KABUKI",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.33866037798740045,
+              "se": 0.05715672404564383,
+              "z": 5.925118761476871,
+              "p_value": 3.1207177224371898e-09,
+              "q": 7.26642445251825,
+              "df": 2,
+              "i_squared": 0.7247614678899083,
+              "weights": [
+                82.64462809917356,
+                99.99999999999999,
+                123.4567901234568
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.3463413891544372,
+              "se": 0.10977511790364657,
+              "z": 3.155008127237295,
+              "p_value": 0.0016049363453802868,
+              "tau_squared": 0.026158609271523185,
+              "q_fe": 7.26642445251825,
+              "q_at_tau2": 2.150642775633288,
+              "df": 2,
+              "i_squared": 0.7247614678899083,
+              "weights": [
+                26.137907755688452,
+                27.655930915118265,
+                29.189742994944947
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.34659046781953456,
+              "se": 0.11395621253593922,
+              "z": 3.0414354786513087,
+              "p_value": 0.0023545302186104844,
+              "tau_squared": 0.028959660123073282,
+              "q_fe": 7.26642445251825,
+              "q_at_tau2": 2.000000000001492,
+              "df": 2,
+              "i_squared": 0.7247614678899083,
+              "iterations": 38,
+              "weights": [
+                24.35480461851302,
+                25.667575046625338,
+                26.98351783796856
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.075321387816644,
+              "q": 1.075321387816644,
+              "truncated_to_one": false,
+              "sum_weights": 82.98358166575167,
+              "se_hksj": 0.11383427716439613,
+              "t_stat": 3.042505278566148
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.000000000000746,
+              "q": 1.000000000000746,
+              "truncated_to_one": false,
+              "sum_weights": 77.00589750310692,
+              "se_hksj": 0.11395621253598173,
+              "t_stat": 3.041435478650174
+            },
+            "delta_fe": -0.10380068606927317,
+            "delta_dl": -0.13516360601989108,
+            "delta_pm": -0.135515432059385,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_ADNP",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_KABUKI"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.48774246425644296,
+              "se": 0.06298294876383374,
+              "z": 7.744039836644103,
+              "p_value": 9.63068134823099e-15,
+              "q": 23.529847008469172,
+              "df": 2,
+              "i_squared": 0.9150015722890109,
+              "weights": [
+                82.64462809917356,
+                99.99999999999999,
+                69.44444444444444
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.5294563040490631,
+              "se": 0.21732363766814786,
+              "z": 2.436257324468037,
+              "p_value": 0.01484012334668556,
+              "tau_squared": 0.12954479452054793,
+              "q_fe": 23.529847008469172,
+              "q_at_tau2": 1.9886699277769475,
+              "df": 2,
+              "i_squared": 0.9150015722890109,
+              "weights": [
+                7.059913520894927,
+                7.1661576731387875,
+                6.947107766771318
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.5294342282828854,
+              "se": 0.21670737116070585,
+              "z": 2.443083617540022,
+              "p_value": 0.014562362821645821,
+              "tau_squared": 0.12874248777941524,
+              "q_fe": 23.529847008469172,
+              "q_at_tau2": 2.0000000000002345,
+              "df": 2,
+              "i_squared": 0.9150015722890109,
+              "iterations": 38,
+              "weights": [
+                7.100130193427004,
+                7.207597441887348,
+                6.986045970788319
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9943349638884738,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 21.173178960805032,
+              "se_hksj": 0.21732363766814788,
+              "t_stat": 2.436257324468037
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000001172,
+              "q": 1.0000000000001172,
+              "truncated_to_one": false,
+              "sum_weights": 21.293773606102672,
+              "se_hksj": 0.21670737116071856,
+              "t_stat": 2.4430836175398785
+            },
+            "delta_fe": 0.04528140019976934,
+            "delta_dl": 0.04795130887473481,
+            "delta_pm": 0.04732832840396589,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          }
+        ],
+        "max_abs_shift_fe": 0.10613879708658025,
+        "max_abs_shift_dl": 0.13516360601989108,
+        "max_abs_shift_pm": 0.135515432059385,
+        "most_influential_study_fe": "SYN_WEAVER",
+        "most_influential_study_dl": "SYN_KABUKI",
+        "most_influential_study_pm": "SYN_KABUKI",
+        "any_sign_flip_fe": false,
+        "any_sign_flip_dl": false,
+        "any_sign_flip_pm": false
+      }
+    },
+    "cg_syn_03": {
+      "study_ids": [
+        "SYN_SOTOS",
+        "SYN_WEAVER",
+        "SYN_KABUKI",
+        "SYN_ADNP"
+      ],
+      "effects": [
+        -0.3,
+        0.45,
+        -0.25,
+        0.4
+      ],
+      "ses": [
+        0.12,
+        0.13,
+        0.1,
+        0.11
+      ],
+      "fixed_effect": {
+        "method": "fixed_effect",
+        "k": 4,
+        "estimate": 0.04450204657524325,
+        "se": 0.05668104857370457,
+        "z": 0.7851309687289132,
+        "p_value": 0.4323767840546886,
+        "q": 37.08895837852063,
+        "df": 3,
+        "i_squared": 0.9191133930108591,
+        "weights": [
+          69.44444444444444,
+          59.17159763313609,
+          99.99999999999999,
+          82.64462809917356
+        ]
+      },
+      "random_effects_dl": {
+        "method": "random_effects_dl",
+        "k": 4,
+        "estimate": 0.07249901425518948,
+        "se": 0.20076977196730855,
+        "z": 0.36110522786764204,
+        "p_value": 0.7180207852956042,
+        "tau_squared": 0.14792501444005723,
+        "q_fe": 37.08895837852063,
+        "q_at_tau2": 3.0482229940142567,
+        "df": 3,
+        "i_squared": 0.9191133930108591,
+        "weights": [
+          6.160479969458288,
+          6.067040269325595,
+          6.332119098077174,
+          6.249023026175597
+        ]
+      },
+      "random_effects_pm": {
+        "method": "random_effects_pm",
+        "k": 4,
+        "estimate": 0.0725384990998908,
+        "se": 0.2023803741204285,
+        "z": 0.358426549091791,
+        "p_value": 0.7200241263594551,
+        "tau_squared": 0.15052162335239858,
+        "q_fe": 37.08895837852063,
+        "q_at_tau2": 3.0000000000003375,
+        "df": 3,
+        "i_squared": 0.9191133930108591,
+        "iterations": 39,
+        "weights": [
+          6.063486277134419,
+          5.972944115439276,
+          6.229690300381937,
+          6.1492437437610326
+        ]
+      },
+      "hksj_dl": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 1.0160743313380856,
+        "q": 1.0160743313380856,
+        "truncated_to_one": false,
+        "sum_weights": 24.808662363036653,
+        "se_hksj": 0.2023769590195941,
+        "t_stat": 0.35823749208609335
+      },
+      "hksj_pm": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 1.0000000000001126,
+        "q": 1.0000000000001126,
+        "truncated_to_one": false,
+        "sum_weights": 24.415364436716665,
+        "se_hksj": 0.2023803741204399,
+        "t_stat": 0.3584265490917708
+      },
+      "sign_concordance": {
+        "k": 4,
+        "n_positive": 2,
+        "n_negative": 2,
+        "n_zero": 0,
+        "majority_count": 2,
+        "majority_direction": "tied",
+        "concordance_ratio": 0.5,
+        "all_same_nonzero_sign": false,
+        "direction_pattern": "-+-+"
+      },
+      "leave_one_study_out": {
+        "k": 4,
+        "full": {
+          "fixed_effect": {
+            "method": "fixed_effect",
+            "k": 4,
+            "estimate": 0.04450204657524325,
+            "se": 0.05668104857370457,
+            "z": 0.7851309687289132,
+            "p_value": 0.4323767840546886,
+            "q": 37.08895837852063,
+            "df": 3,
+            "i_squared": 0.9191133930108591,
+            "weights": [
+              69.44444444444444,
+              59.17159763313609,
+              99.99999999999999,
+              82.64462809917356
+            ]
+          },
+          "random_effects_dl": {
+            "method": "random_effects_dl",
+            "k": 4,
+            "estimate": 0.07249901425518948,
+            "se": 0.20076977196730855,
+            "z": 0.36110522786764204,
+            "p_value": 0.7180207852956042,
+            "tau_squared": 0.14792501444005723,
+            "q_fe": 37.08895837852063,
+            "q_at_tau2": 3.0482229940142567,
+            "df": 3,
+            "i_squared": 0.9191133930108591,
+            "weights": [
+              6.160479969458288,
+              6.067040269325595,
+              6.332119098077174,
+              6.249023026175597
+            ]
+          },
+          "random_effects_pm": {
+            "method": "random_effects_pm",
+            "k": 4,
+            "estimate": 0.0725384990998908,
+            "se": 0.2023803741204285,
+            "z": 0.358426549091791,
+            "p_value": 0.7200241263594551,
+            "tau_squared": 0.15052162335239858,
+            "q_fe": 37.08895837852063,
+            "q_at_tau2": 3.0000000000003375,
+            "df": 3,
+            "i_squared": 0.9191133930108591,
+            "iterations": 39,
+            "weights": [
+              6.063486277134419,
+              5.972944115439276,
+              6.229690300381937,
+              6.1492437437610326
+            ]
+          },
+          "hksj_dl": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 1.0160743313380856,
+            "q": 1.0160743313380856,
+            "truncated_to_one": false,
+            "sum_weights": 24.808662363036653,
+            "se_hksj": 0.2023769590195941,
+            "t_stat": 0.35823749208609335
+          },
+          "hksj_pm": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 1.0000000000001126,
+            "q": 1.0000000000001126,
+            "truncated_to_one": false,
+            "sum_weights": 24.415364436716665,
+            "se_hksj": 0.2023803741204399,
+            "t_stat": 0.3584265490917708
+          }
+        },
+        "folds": [
+          {
+            "omitted_study_id": "SYN_SOTOS",
+            "remaining_study_ids": [
+              "SYN_WEAVER",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.1434356609840442,
+              "se": 0.06430685653338376,
+              "z": 2.230487831567107,
+              "p_value": 0.025715074403291165,
+              "q": 26.480313049808892,
+              "df": 2,
+              "i_squared": 0.9244721919926685,
+              "weights": [
+                59.17159763313609,
+                99.99999999999999,
+                82.64462809917356
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.19574736699834877,
+              "se": 0.23674638266742062,
+              "z": 0.8268230533994391,
+              "p_value": 0.4083373614420302,
+              "tau_squared": 0.15519576923076922,
+              "q_fe": 26.480313049808892,
+              "q_at_tau2": 1.8277630348869238,
+              "df": 2,
+              "i_squared": 0.9244721919926685,
+              "weights": [
+                5.810718093011718,
+                6.053423793215043,
+                5.977437472555516
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.1953498811536408,
+              "se": 0.22640132572479288,
+              "z": 0.862847779394643,
+              "p_value": 0.3882211654140115,
+              "tau_squared": 0.1408264622806974,
+              "q_fe": 26.480313049808892,
+              "q_at_tau2": 2.000000000000975,
+              "df": 2,
+              "i_squared": 0.9244721919926685,
+              "iterations": 39,
+              "weights": [
+                6.340090214033668,
+                6.630136282974919,
+                6.5390906523718195
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9138815174434619,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 17.841579358782276,
+              "se_hksj": 0.2367463826674206,
+              "t_stat": 0.8268230533994392
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000004876,
+              "q": 1.0000000000004876,
+              "truncated_to_one": false,
+              "sum_weights": 19.509317149380408,
+              "se_hksj": 0.22640132572484806,
+              "t_stat": 0.8628477793944327
+            },
+            "delta_fe": 0.09893361440880094,
+            "delta_dl": 0.12324835274315929,
+            "delta_pm": 0.12281138205375,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_WEAVER",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": -0.05067844458610324,
+              "se": 0.06298294876383374,
+              "z": -0.804637534138509,
+              "p_value": 0.42102887593453253,
+              "q": 25.07569893452327,
+              "df": 2,
+              "i_squared": 0.9202415053226503,
+              "weights": [
+                69.44444444444444,
+                99.99999999999999,
+                82.64462809917356
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": -0.04968976431687961,
+              "se": 0.22434457287096082,
+              "z": -0.22148859533794168,
+              "p_value": 0.8247120157058841,
+              "tau_squared": 0.13884616438356168,
+              "q_fe": 25.07569893452327,
+              "q_at_tau2": 2.018110366513507,
+              "df": 2,
+              "i_squared": 0.9202415053226503,
+              "weights": [
+                6.525448803384651,
+                6.718345777611709,
+                6.624878506080821
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": -0.04969226661133369,
+              "se": 0.22535903352422224,
+              "z": -0.22050266117241146,
+              "p_value": 0.8254797000651365,
+              "tau_squared": 0.14021459242648687,
+              "q_fe": 25.07569893452327,
+              "q_at_tau2": 2.0000000000001927,
+              "df": 2,
+              "i_squared": 0.9202415053226503,
+              "iterations": 39,
+              "weights": [
+                6.467694829486812,
+                6.657142850415064,
+                6.565359129872209
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0090551832567536,
+              "q": 1.0090551832567536,
+              "truncated_to_one": false,
+              "sum_weights": 19.86867308707718,
+              "se_hksj": 0.22535802440394964,
+              "t_stat": -0.2204925449107227
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000000964,
+              "q": 1.0000000000000964,
+              "truncated_to_one": false,
+              "sum_weights": 19.690196809774086,
+              "se_hksj": 0.22535903352423306,
+              "t_stat": -0.22050266117240086
+            },
+            "delta_fe": -0.0951804911613465,
+            "delta_dl": -0.12218877857206908,
+            "delta_pm": -0.12223076571122449,
+            "sign_flip_fe": true,
+            "sign_flip_dl": true,
+            "sign_flip_pm": true
+          },
+          {
+            "omitted_study_id": "SYN_KABUKI",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.18390425822630166,
+              "se": 0.06880035409426756,
+              "z": 2.6730132518551173,
+              "p_value": 0.007517328080332158,
+              "q": 24.310389171984763,
+              "df": 2,
+              "i_squared": 0.917730646521085,
+              "weights": [
+                69.44444444444444,
+                59.17159763313609,
+                82.64462809917356
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.18304210370884616,
+              "se": 0.24106829049897718,
+              "z": 0.7592956474282659,
+              "p_value": 0.4476757206442461,
+              "tau_squared": 0.1598971198156682,
+              "q_fe": 24.310389171984763,
+              "q_at_tau2": 2.015458556348672,
+              "df": 2,
+              "i_squared": 0.917730646521085,
+              "weights": [
+                5.737329458212346,
+                5.656200740388857,
+                5.814050846152043
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.18304410610439967,
+              "se": 0.2419989585484627,
+              "z": 0.7563838588493068,
+              "p_value": 0.4494190827187006,
+              "tau_squared": 0.1612456766209941,
+              "q_fe": 24.310389171984763,
+              "q_at_tau2": 1.999999999999687,
+              "df": 2,
+              "i_squared": 0.917730646521085,
+              "iterations": 39,
+              "weights": [
+                5.693279898700762,
+                5.61338349022921,
+                5.768819964206069
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.007729278174336,
+              "q": 1.007729278174336,
+              "truncated_to_one": false,
+              "sum_weights": 17.207581044753248,
+              "se_hksj": 0.24199813913100235,
+              "t_stat": 0.7563781455763957
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9999999999998435,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 17.075483353136043,
+              "se_hksj": 0.24199895854846273,
+              "t_stat": 0.7563838588493067
+            },
+            "delta_fe": 0.1394022116510584,
+            "delta_dl": 0.11054308945365668,
+            "delta_pm": 0.11050560700450887,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_ADNP",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_KABUKI"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": -0.08401035300884319,
+              "se": 0.06613732861440588,
+              "z": -1.2702410993743138,
+              "p_value": 0.20399876184908844,
+              "q": 22.86873607017039,
+              "df": 2,
+              "i_squared": 0.9125443577702238,
+              "weights": [
+                69.44444444444444,
+                59.17159763313609,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": -0.03798116261772739,
+              "se": 0.22677223936656,
+              "z": -0.16748594415180484,
+              "p_value": 0.8669877062597906,
+              "tau_squared": 0.14056331719128326,
+              "q_fe": 22.86873607017039,
+              "q_at_tau2": 2.253852627812425,
+              "df": 2,
+              "i_squared": 0.9125443577702238,
+              "weights": [
+                6.4531401245471685,
+                6.3506854665408845,
+                6.641724017873154
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": -0.03745464357380322,
+              "se": 0.24089163825527116,
+              "z": -0.15548336938998605,
+              "p_value": 0.8764402638031284,
+              "tau_squared": 0.16036665055727856,
+              "q_fe": 22.86873607017039,
+              "q_at_tau2": 2.0000000000011515,
+              "df": 2,
+              "i_squared": 0.9125443577702238,
+              "iterations": 39,
+              "weights": [
+                5.721915461624396,
+                5.641219015851372,
+                5.869693374430651
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.1269263139062125,
+              "q": 1.1269263139062125,
+              "truncated_to_one": false,
+              "sum_weights": 19.44554960896121,
+              "se_hksj": 0.2407341200529593,
+              "t_stat": -0.15777224520301436
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000005758,
+              "q": 1.0000000000005758,
+              "truncated_to_one": false,
+              "sum_weights": 17.232827851906418,
+              "se_hksj": 0.24089163825534046,
+              "t_stat": -0.15548336938994134
+            },
+            "delta_fe": -0.12851239958408645,
+            "delta_dl": -0.11048017687291686,
+            "delta_pm": -0.10999314267369402,
+            "sign_flip_fe": true,
+            "sign_flip_dl": true,
+            "sign_flip_pm": true
+          }
+        ],
+        "max_abs_shift_fe": 0.1394022116510584,
+        "max_abs_shift_dl": 0.12324835274315929,
+        "max_abs_shift_pm": 0.12281138205375,
+        "most_influential_study_fe": "SYN_KABUKI",
+        "most_influential_study_dl": "SYN_SOTOS",
+        "most_influential_study_pm": "SYN_SOTOS",
+        "any_sign_flip_fe": true,
+        "any_sign_flip_dl": true,
+        "any_sign_flip_pm": true
+      }
+    }
+  },
+  "scenarios": {
+    "homogeneous_zero_tau2": {
+      "study_ids": [
+        "SYN_SOTOS",
+        "SYN_WEAVER",
+        "SYN_KABUKI",
+        "SYN_ADNP"
+      ],
+      "effects": [
+        0.42,
+        0.38,
+        0.4,
+        0.44
+      ],
+      "ses": [
+        0.08,
+        0.09,
+        0.07,
+        0.1
+      ],
+      "fixed_effect": {
+        "method": "fixed_effect",
+        "k": 4,
+        "estimate": 0.40797525955617175,
+        "se": 0.04138779229607793,
+        "z": 9.857381535057938,
+        "p_value": 6.368860979582807e-23,
+        "q": 0.23475099061578658,
+        "df": 3,
+        "i_squared": 0.0,
+        "weights": [
+          156.25,
+          123.4567901234568,
+          204.0816326530612,
+          99.99999999999999
+        ]
+      },
+      "random_effects_dl": {
+        "method": "random_effects_dl",
+        "k": 4,
+        "estimate": 0.40797525955617175,
+        "se": 0.04138779229607793,
+        "z": 9.857381535057938,
+        "p_value": 6.368860979582807e-23,
+        "tau_squared": 0.0,
+        "q_fe": 0.23475099061578658,
+        "q_at_tau2": 0.23475099061578658,
+        "df": 3,
+        "i_squared": 0.0,
+        "weights": [
+          156.25,
+          123.4567901234568,
+          204.0816326530612,
+          99.99999999999999
+        ]
+      },
+      "random_effects_pm": {
+        "method": "random_effects_pm",
+        "k": 4,
+        "estimate": 0.40797525955617175,
+        "se": 0.04138779229607793,
+        "z": 9.857381535057938,
+        "p_value": 6.368860979582807e-23,
+        "tau_squared": 0.0,
+        "q_fe": 0.23475099061578658,
+        "q_at_tau2": 0.23475099061578658,
+        "df": 3,
+        "i_squared": 0.0,
+        "iterations": 0,
+        "weights": [
+          156.25,
+          123.4567901234568,
+          204.0816326530612,
+          99.99999999999999
+        ]
+      },
+      "hksj_dl": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 0.07825033020526219,
+        "q": 1.0,
+        "truncated_to_one": true,
+        "sum_weights": 583.788422776518,
+        "se_hksj": 0.04138779229607793,
+        "t_stat": 9.857381535057938
+      },
+      "hksj_pm": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 0.07825033020526219,
+        "q": 1.0,
+        "truncated_to_one": true,
+        "sum_weights": 583.788422776518,
+        "se_hksj": 0.04138779229607793,
+        "t_stat": 9.857381535057938
+      },
+      "sign_concordance": {
+        "k": 4,
+        "n_positive": 4,
+        "n_negative": 0,
+        "n_zero": 0,
+        "majority_count": 4,
+        "majority_direction": "positive",
+        "concordance_ratio": 1.0,
+        "all_same_nonzero_sign": true,
+        "direction_pattern": "++++"
+      },
+      "leave_one_study_out": {
+        "k": 4,
+        "full": {
+          "fixed_effect": {
+            "method": "fixed_effect",
+            "k": 4,
+            "estimate": 0.40797525955617175,
+            "se": 0.04138779229607793,
+            "z": 9.857381535057938,
+            "p_value": 6.368860979582807e-23,
+            "q": 0.23475099061578658,
+            "df": 3,
+            "i_squared": 0.0,
+            "weights": [
+              156.25,
+              123.4567901234568,
+              204.0816326530612,
+              99.99999999999999
+            ]
+          },
+          "random_effects_dl": {
+            "method": "random_effects_dl",
+            "k": 4,
+            "estimate": 0.40797525955617175,
+            "se": 0.04138779229607793,
+            "z": 9.857381535057938,
+            "p_value": 6.368860979582807e-23,
+            "tau_squared": 0.0,
+            "q_fe": 0.23475099061578658,
+            "q_at_tau2": 0.23475099061578658,
+            "df": 3,
+            "i_squared": 0.0,
+            "weights": [
+              156.25,
+              123.4567901234568,
+              204.0816326530612,
+              99.99999999999999
+            ]
+          },
+          "random_effects_pm": {
+            "method": "random_effects_pm",
+            "k": 4,
+            "estimate": 0.40797525955617175,
+            "se": 0.04138779229607793,
+            "z": 9.857381535057938,
+            "p_value": 6.368860979582807e-23,
+            "tau_squared": 0.0,
+            "q_fe": 0.23475099061578658,
+            "q_at_tau2": 0.23475099061578658,
+            "df": 3,
+            "i_squared": 0.0,
+            "iterations": 0,
+            "weights": [
+              156.25,
+              123.4567901234568,
+              204.0816326530612,
+              99.99999999999999
+            ]
+          },
+          "hksj_dl": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 0.07825033020526219,
+            "q": 1.0,
+            "truncated_to_one": true,
+            "sum_weights": 583.788422776518,
+            "se_hksj": 0.04138779229607793,
+            "t_stat": 9.857381535057938
+          },
+          "hksj_pm": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 0.07825033020526219,
+            "q": 1.0,
+            "truncated_to_one": true,
+            "sum_weights": 583.788422776518,
+            "se_hksj": 0.04138779229607793,
+            "t_stat": 9.857381535057938
+          }
+        },
+        "folds": [
+          {
+            "omitted_study_id": "SYN_SOTOS",
+            "remaining_study_ids": [
+              "SYN_WEAVER",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.40358064706229,
+              "se": 0.048362910012560476,
+              "z": 8.344837954487744,
+              "p_value": 7.131159687119158e-17,
+              "q": 0.20390123165772872,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                123.4567901234568,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.40358064706229,
+              "se": 0.048362910012560476,
+              "z": 8.344837954487744,
+              "p_value": 7.131159687119158e-17,
+              "tau_squared": 0.0,
+              "q_fe": 0.20390123165772872,
+              "q_at_tau2": 0.20390123165772872,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                123.4567901234568,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.40358064706229,
+              "se": 0.048362910012560476,
+              "z": 8.344837954487744,
+              "p_value": 7.131159687119158e-17,
+              "tau_squared": 0.0,
+              "q_fe": 0.20390123165772872,
+              "q_at_tau2": 0.20390123165772872,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                123.4567901234568,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10195061582886436,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 427.538422776518,
+              "se_hksj": 0.048362910012560476,
+              "t_stat": 8.344837954487744
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10195061582886436,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 427.538422776518,
+              "se_hksj": 0.048362910012560476,
+              "t_stat": 8.344837954487744
+            },
+            "delta_fe": -0.004394612493881733,
+            "delta_dl": -0.004394612493881733,
+            "delta_pm": -0.004394612493881733,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_WEAVER",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.41547797173732337,
+              "se": 0.046608442480966086,
+              "z": 8.914221321748649,
+              "p_value": 4.912561675947164e-19,
+              "q": 0.11221945137157091,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.41547797173732337,
+              "se": 0.046608442480966086,
+              "z": 8.914221321748649,
+              "p_value": 4.912561675947164e-19,
+              "tau_squared": 0.0,
+              "q_fe": 0.11221945137157091,
+              "q_at_tau2": 0.11221945137157091,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.41547797173732337,
+              "se": 0.046608442480966086,
+              "z": 8.914221321748649,
+              "p_value": 4.912561675947164e-19,
+              "tau_squared": 0.0,
+              "q_fe": 0.11221945137157091,
+              "q_at_tau2": 0.11221945137157091,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                156.25,
+                204.0816326530612,
+                99.99999999999999
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.056109725685785455,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 460.3316326530612,
+              "se_hksj": 0.046608442480966086,
+              "t_stat": 8.914221321748649
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.056109725685785455,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 460.3316326530612,
+              "se_hksj": 0.046608442480966086,
+              "t_stat": 8.914221321748649
+            },
+            "delta_fe": 0.007502712181151616,
+            "delta_dl": 0.007502712181151616,
+            "delta_pm": 0.007502712181151616,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_KABUKI",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.4122617354196301,
+              "se": 0.05131872031397204,
+              "z": 8.033359618037625,
+              "p_value": 9.483915788475507e-16,
+              "q": 0.21479374110953053,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.4122617354196301,
+              "se": 0.05131872031397204,
+              "z": 8.033359618037625,
+              "p_value": 9.483915788475507e-16,
+              "tau_squared": 0.0,
+              "q_fe": 0.21479374110953053,
+              "q_at_tau2": 0.21479374110953053,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                99.99999999999999
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.4122617354196301,
+              "se": 0.05131872031397204,
+              "z": 8.033359618037625,
+              "p_value": 9.483915788475507e-16,
+              "tau_squared": 0.0,
+              "q_fe": 0.21479374110953053,
+              "q_at_tau2": 0.21479374110953053,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                99.99999999999999
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10739687055476527,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 379.7067901234568,
+              "se_hksj": 0.051318720313972034,
+              "t_stat": 8.033359618037625
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.10739687055476527,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 379.7067901234568,
+              "se_hksj": 0.051318720313972034,
+              "t_stat": 8.033359618037625
+            },
+            "delta_fe": 0.004286475863458372,
+            "delta_dl": 0.004286475863458372,
+            "delta_pm": 0.004286475863458372,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_ADNP",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_KABUKI"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.4013556839449915,
+              "se": 0.04546448378173796,
+              "z": 8.827894887617902,
+              "p_value": 1.0666422627221223e-18,
+              "q": 0.11099357148669531,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                204.0816326530612
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.4013556839449915,
+              "se": 0.04546448378173796,
+              "z": 8.827894887617902,
+              "p_value": 1.0666422627221223e-18,
+              "tau_squared": 0.0,
+              "q_fe": 0.11099357148669531,
+              "q_at_tau2": 0.11099357148669531,
+              "df": 2,
+              "i_squared": 0.0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                204.0816326530612
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.4013556839449915,
+              "se": 0.04546448378173796,
+              "z": 8.827894887617902,
+              "p_value": 1.0666422627221223e-18,
+              "tau_squared": 0.0,
+              "q_fe": 0.11099357148669531,
+              "q_at_tau2": 0.11099357148669531,
+              "df": 2,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "weights": [
+                156.25,
+                123.4567901234568,
+                204.0816326530612
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.055496785743347654,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 483.788422776518,
+              "se_hksj": 0.04546448378173795,
+              "t_stat": 8.827894887617902
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.055496785743347654,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 483.788422776518,
+              "se_hksj": 0.04546448378173795,
+              "t_stat": 8.827894887617902
+            },
+            "delta_fe": -0.006619575611180262,
+            "delta_dl": -0.006619575611180262,
+            "delta_pm": -0.006619575611180262,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          }
+        ],
+        "max_abs_shift_fe": 0.007502712181151616,
+        "max_abs_shift_dl": 0.007502712181151616,
+        "max_abs_shift_pm": 0.007502712181151616,
+        "most_influential_study_fe": "SYN_WEAVER",
+        "most_influential_study_dl": "SYN_WEAVER",
+        "most_influential_study_pm": "SYN_WEAVER",
+        "any_sign_flip_fe": false,
+        "any_sign_flip_dl": false,
+        "any_sign_flip_pm": false
+      }
+    },
+    "heterogeneous_concordant": {
+      "study_ids": [
+        "SYN_SOTOS",
+        "SYN_WEAVER",
+        "SYN_KABUKI",
+        "SYN_ADNP"
+      ],
+      "effects": [
+        0.55,
+        0.15,
+        0.9,
+        0.35
+      ],
+      "ses": [
+        0.11,
+        0.1,
+        0.12,
+        0.09
+      ],
+      "fixed_effect": {
+        "method": "fixed_effect",
+        "k": 4,
+        "estimate": 0.4424610640566736,
+        "se": 0.05160223462889999,
+        "z": 8.57445549090372,
+        "p_value": 9.955667649860906e-18,
+        "q": 25.102169824634487,
+        "df": 3,
+        "i_squared": 0.8804884190905324,
+        "weights": [
+          82.64462809917356,
+          99.99999999999999,
+          69.44444444444444,
+          123.4567901234568
+        ]
+      },
+      "random_effects_dl": {
+        "method": "random_effects_dl",
+        "k": 4,
+        "estimate": 0.48150499517432827,
+        "se": 0.15065941890993786,
+        "z": 3.195983355426091,
+        "p_value": 0.0013935515060425653,
+        "tau_squared": 0.07970369238933717,
+        "q_fe": 25.102169824634487,
+        "q_at_tau2": 3.3342745761601065,
+        "df": 3,
+        "i_squared": 0.8804884190905324,
+        "weights": [
+          10.892808055682826,
+          11.147813131924847,
+          10.62657558496939,
+          11.389042679046144
+        ]
+      },
+      "random_effects_pm": {
+        "method": "random_effects_pm",
+        "k": 4,
+        "estimate": 0.48210589987891955,
+        "se": 0.15894391751013473,
+        "z": 3.0331824421540325,
+        "p_value": 0.002419892516151792,
+        "tau_squared": 0.08995718543462397,
+        "q_fe": 25.102169824634487,
+        "q_at_tau2": 2.9999999999981424,
+        "df": 3,
+        "i_squared": 0.8804884190905324,
+        "iterations": 38,
+        "weights": [
+          9.798428163008497,
+          10.004283290409775,
+          9.582473845334437,
+          10.198130769995569
+        ]
+      },
+      "hksj_dl": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 1.1114248587200355,
+        "q": 1.1114248587200355,
+        "truncated_to_one": false,
+        "sum_weights": 44.056239451623206,
+        "se_hksj": 0.15883139165915208,
+        "t_stat": 3.0315480469227714
+      },
+      "hksj_pm": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 0.9999999999993808,
+        "q": 1.0,
+        "truncated_to_one": true,
+        "sum_weights": 39.583316068748275,
+        "se_hksj": 0.15894391751013473,
+        "t_stat": 3.0331824421540325
+      },
+      "sign_concordance": {
+        "k": 4,
+        "n_positive": 4,
+        "n_negative": 0,
+        "n_zero": 0,
+        "majority_count": 4,
+        "majority_direction": "positive",
+        "concordance_ratio": 1.0,
+        "all_same_nonzero_sign": true,
+        "direction_pattern": "++++"
+      },
+      "leave_one_study_out": {
+        "k": 4,
+        "full": {
+          "fixed_effect": {
+            "method": "fixed_effect",
+            "k": 4,
+            "estimate": 0.4424610640566736,
+            "se": 0.05160223462889999,
+            "z": 8.57445549090372,
+            "p_value": 9.955667649860906e-18,
+            "q": 25.102169824634487,
+            "df": 3,
+            "i_squared": 0.8804884190905324,
+            "weights": [
+              82.64462809917356,
+              99.99999999999999,
+              69.44444444444444,
+              123.4567901234568
+            ]
+          },
+          "random_effects_dl": {
+            "method": "random_effects_dl",
+            "k": 4,
+            "estimate": 0.48150499517432827,
+            "se": 0.15065941890993786,
+            "z": 3.195983355426091,
+            "p_value": 0.0013935515060425653,
+            "tau_squared": 0.07970369238933717,
+            "q_fe": 25.102169824634487,
+            "q_at_tau2": 3.3342745761601065,
+            "df": 3,
+            "i_squared": 0.8804884190905324,
+            "weights": [
+              10.892808055682826,
+              11.147813131924847,
+              10.62657558496939,
+              11.389042679046144
+            ]
+          },
+          "random_effects_pm": {
+            "method": "random_effects_pm",
+            "k": 4,
+            "estimate": 0.48210589987891955,
+            "se": 0.15894391751013473,
+            "z": 3.0331824421540325,
+            "p_value": 0.002419892516151792,
+            "tau_squared": 0.08995718543462397,
+            "q_fe": 25.102169824634487,
+            "q_at_tau2": 2.9999999999981424,
+            "df": 3,
+            "i_squared": 0.8804884190905324,
+            "iterations": 38,
+            "weights": [
+              9.798428163008497,
+              10.004283290409775,
+              9.582473845334437,
+              10.198130769995569
+            ]
+          },
+          "hksj_dl": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 1.1114248587200355,
+            "q": 1.1114248587200355,
+            "truncated_to_one": false,
+            "sum_weights": 44.056239451623206,
+            "se_hksj": 0.15883139165915208,
+            "t_stat": 3.0315480469227714
+          },
+          "hksj_pm": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 0.9999999999993808,
+            "q": 1.0,
+            "truncated_to_one": true,
+            "sum_weights": 39.583316068748275,
+            "se_hksj": 0.15894391751013473,
+            "t_stat": 3.0331824421540325
+          }
+        },
+        "folds": [
+          {
+            "omitted_study_id": "SYN_SOTOS",
+            "remaining_study_ids": [
+              "SYN_WEAVER",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.4121180189673341,
+              "se": 0.05843047258450759,
+              "z": 7.053135132037322,
+              "p_value": 1.7493081398907877e-12,
+              "q": 23.87674159934434,
+              "df": 2,
+              "i_squared": 0.9162364767538079,
+              "weights": [
+                99.99999999999999,
+                69.44444444444444,
+                123.4567901234568
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.46111985959906737,
+              "se": 0.20474590141639645,
+              "z": 2.252156728946077,
+              "p_value": 0.024312369409250183,
+              "tau_squared": 0.11498415384615385,
+              "q_fe": 23.87674159934434,
+              "q_at_tau2": 2.3634935311422725,
+              "df": 2,
+              "i_squared": 0.9162364767538079,
+              "weights": [
+                8.001014282425956,
+                7.728921744072809,
+                8.124522684292298
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.46197139224443984,
+              "se": 0.22283650506610445,
+              "z": 2.0731405391024063,
+              "p_value": 0.03815920218278966,
+              "tau_squared": 0.13818135376274612,
+              "q_fe": 23.87674159934434,
+              "q_at_tau2": 1.9999999999984552,
+              "df": 2,
+              "i_squared": 0.9162364767538079,
+              "iterations": 39,
+              "weights": [
+                6.748487408214023,
+                6.55388076812409,
+                6.836141273493415
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.1817467655711362,
+              "q": 1.1817467655711362,
+              "truncated_to_one": false,
+              "sum_weights": 23.854458710791064,
+              "se_hksj": 0.2225755360554665,
+              "t_stat": 2.0717454746875457
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9999999999992276,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 20.138509449831528,
+              "se_hksj": 0.22283650506610442,
+              "t_stat": 2.0731405391024063
+            },
+            "delta_fe": -0.03034304508933955,
+            "delta_dl": -0.020385135575260893,
+            "delta_pm": -0.020134507634479715,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_WEAVER",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.5485998611432539,
+              "se": 0.06024250921638268,
+              "z": 9.106524085388937,
+              "p_value": 8.506358964851027e-20,
+              "q": 13.444675872354653,
+              "df": 2,
+              "i_squared": 0.8512422300851105,
+              "weights": [
+                82.64462809917356,
+                69.44444444444444,
+                123.4567901234568
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.5925398433976066,
+              "se": 0.15891270715354197,
+              "z": 3.7287127883680986,
+              "p_value": 0.0001924603551063262,
+              "tau_squared": 0.06431676300578036,
+              "q_fe": 13.444675872354653,
+              "q_at_tau2": 2.036911041149912,
+              "df": 2,
+              "i_squared": 0.8512422300851105,
+              "weights": [
+                13.086133992934998,
+                12.703774416213832,
+                13.808957463621777
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.5926760535975736,
+              "se": 0.16037975034103472,
+              "z": 3.6954543970625675,
+              "p_value": 0.00021949387620113917,
+              "tau_squared": 0.06572034975171846,
+              "q_fe": 13.444675872354653,
+              "q_at_tau2": 1.999999999998997,
+              "df": 2,
+              "i_squared": 0.8512422300851105,
+              "iterations": 35,
+              "weights": [
+                12.850109299051532,
+                12.4812235979855,
+                13.54640019132016
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.018455520574956,
+              "q": 1.018455520574956,
+              "truncated_to_one": false,
+              "sum_weights": 39.59886587277061,
+              "se_hksj": 0.1603724114118413,
+              "t_stat": 3.6947741708263395
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9999999999994985,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 38.87773308835719,
+              "se_hksj": 0.16037975034103472,
+              "t_stat": 3.6954543970625675
+            },
+            "delta_fe": 0.10613879708658025,
+            "delta_dl": 0.1110348482232783,
+            "delta_pm": 0.11057015371865403,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_KABUKI",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.33866037798740045,
+              "se": 0.05715672404564383,
+              "z": 5.925118761476871,
+              "p_value": 3.1207177224371898e-09,
+              "q": 7.26642445251825,
+              "df": 2,
+              "i_squared": 0.7247614678899083,
+              "weights": [
+                82.64462809917356,
+                99.99999999999999,
+                123.4567901234568
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.3463413891544372,
+              "se": 0.10977511790364657,
+              "z": 3.155008127237295,
+              "p_value": 0.0016049363453802868,
+              "tau_squared": 0.026158609271523185,
+              "q_fe": 7.26642445251825,
+              "q_at_tau2": 2.150642775633288,
+              "df": 2,
+              "i_squared": 0.7247614678899083,
+              "weights": [
+                26.137907755688452,
+                27.655930915118265,
+                29.189742994944947
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.34659046781953456,
+              "se": 0.11395621253593922,
+              "z": 3.0414354786513087,
+              "p_value": 0.0023545302186104844,
+              "tau_squared": 0.028959660123073282,
+              "q_fe": 7.26642445251825,
+              "q_at_tau2": 2.000000000001492,
+              "df": 2,
+              "i_squared": 0.7247614678899083,
+              "iterations": 38,
+              "weights": [
+                24.35480461851302,
+                25.667575046625338,
+                26.98351783796856
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.075321387816644,
+              "q": 1.075321387816644,
+              "truncated_to_one": false,
+              "sum_weights": 82.98358166575167,
+              "se_hksj": 0.11383427716439613,
+              "t_stat": 3.042505278566148
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.000000000000746,
+              "q": 1.000000000000746,
+              "truncated_to_one": false,
+              "sum_weights": 77.00589750310692,
+              "se_hksj": 0.11395621253598173,
+              "t_stat": 3.041435478650174
+            },
+            "delta_fe": -0.10380068606927317,
+            "delta_dl": -0.13516360601989108,
+            "delta_pm": -0.135515432059385,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_ADNP",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_KABUKI"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.48774246425644296,
+              "se": 0.06298294876383374,
+              "z": 7.744039836644103,
+              "p_value": 9.63068134823099e-15,
+              "q": 23.529847008469172,
+              "df": 2,
+              "i_squared": 0.9150015722890109,
+              "weights": [
+                82.64462809917356,
+                99.99999999999999,
+                69.44444444444444
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.5294563040490631,
+              "se": 0.21732363766814786,
+              "z": 2.436257324468037,
+              "p_value": 0.01484012334668556,
+              "tau_squared": 0.12954479452054793,
+              "q_fe": 23.529847008469172,
+              "q_at_tau2": 1.9886699277769475,
+              "df": 2,
+              "i_squared": 0.9150015722890109,
+              "weights": [
+                7.059913520894927,
+                7.1661576731387875,
+                6.947107766771318
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.5294342282828854,
+              "se": 0.21670737116070585,
+              "z": 2.443083617540022,
+              "p_value": 0.014562362821645821,
+              "tau_squared": 0.12874248777941524,
+              "q_fe": 23.529847008469172,
+              "q_at_tau2": 2.0000000000002345,
+              "df": 2,
+              "i_squared": 0.9150015722890109,
+              "iterations": 38,
+              "weights": [
+                7.100130193427004,
+                7.207597441887348,
+                6.986045970788319
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9943349638884738,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 21.173178960805032,
+              "se_hksj": 0.21732363766814788,
+              "t_stat": 2.436257324468037
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000001172,
+              "q": 1.0000000000001172,
+              "truncated_to_one": false,
+              "sum_weights": 21.293773606102672,
+              "se_hksj": 0.21670737116071856,
+              "t_stat": 2.4430836175398785
+            },
+            "delta_fe": 0.04528140019976934,
+            "delta_dl": 0.04795130887473481,
+            "delta_pm": 0.04732832840396589,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          }
+        ],
+        "max_abs_shift_fe": 0.10613879708658025,
+        "max_abs_shift_dl": 0.13516360601989108,
+        "max_abs_shift_pm": 0.135515432059385,
+        "most_influential_study_fe": "SYN_WEAVER",
+        "most_influential_study_dl": "SYN_KABUKI",
+        "most_influential_study_pm": "SYN_KABUKI",
+        "any_sign_flip_fe": false,
+        "any_sign_flip_dl": false,
+        "any_sign_flip_pm": false
+      }
+    },
+    "divergent_mixed_signs": {
+      "study_ids": [
+        "SYN_SOTOS",
+        "SYN_WEAVER",
+        "SYN_KABUKI",
+        "SYN_ADNP"
+      ],
+      "effects": [
+        -0.3,
+        0.45,
+        -0.25,
+        0.4
+      ],
+      "ses": [
+        0.12,
+        0.13,
+        0.1,
+        0.11
+      ],
+      "fixed_effect": {
+        "method": "fixed_effect",
+        "k": 4,
+        "estimate": 0.04450204657524325,
+        "se": 0.05668104857370457,
+        "z": 0.7851309687289132,
+        "p_value": 0.4323767840546886,
+        "q": 37.08895837852063,
+        "df": 3,
+        "i_squared": 0.9191133930108591,
+        "weights": [
+          69.44444444444444,
+          59.17159763313609,
+          99.99999999999999,
+          82.64462809917356
+        ]
+      },
+      "random_effects_dl": {
+        "method": "random_effects_dl",
+        "k": 4,
+        "estimate": 0.07249901425518948,
+        "se": 0.20076977196730855,
+        "z": 0.36110522786764204,
+        "p_value": 0.7180207852956042,
+        "tau_squared": 0.14792501444005723,
+        "q_fe": 37.08895837852063,
+        "q_at_tau2": 3.0482229940142567,
+        "df": 3,
+        "i_squared": 0.9191133930108591,
+        "weights": [
+          6.160479969458288,
+          6.067040269325595,
+          6.332119098077174,
+          6.249023026175597
+        ]
+      },
+      "random_effects_pm": {
+        "method": "random_effects_pm",
+        "k": 4,
+        "estimate": 0.0725384990998908,
+        "se": 0.2023803741204285,
+        "z": 0.358426549091791,
+        "p_value": 0.7200241263594551,
+        "tau_squared": 0.15052162335239858,
+        "q_fe": 37.08895837852063,
+        "q_at_tau2": 3.0000000000003375,
+        "df": 3,
+        "i_squared": 0.9191133930108591,
+        "iterations": 39,
+        "weights": [
+          6.063486277134419,
+          5.972944115439276,
+          6.229690300381937,
+          6.1492437437610326
+        ]
+      },
+      "hksj_dl": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 1.0160743313380856,
+        "q": 1.0160743313380856,
+        "truncated_to_one": false,
+        "sum_weights": 24.808662363036653,
+        "se_hksj": 0.2023769590195941,
+        "t_stat": 0.35823749208609335
+      },
+      "hksj_pm": {
+        "k": 4,
+        "df": 3,
+        "q_raw": 1.0000000000001126,
+        "q": 1.0000000000001126,
+        "truncated_to_one": false,
+        "sum_weights": 24.415364436716665,
+        "se_hksj": 0.2023803741204399,
+        "t_stat": 0.3584265490917708
+      },
+      "sign_concordance": {
+        "k": 4,
+        "n_positive": 2,
+        "n_negative": 2,
+        "n_zero": 0,
+        "majority_count": 2,
+        "majority_direction": "tied",
+        "concordance_ratio": 0.5,
+        "all_same_nonzero_sign": false,
+        "direction_pattern": "-+-+"
+      },
+      "leave_one_study_out": {
+        "k": 4,
+        "full": {
+          "fixed_effect": {
+            "method": "fixed_effect",
+            "k": 4,
+            "estimate": 0.04450204657524325,
+            "se": 0.05668104857370457,
+            "z": 0.7851309687289132,
+            "p_value": 0.4323767840546886,
+            "q": 37.08895837852063,
+            "df": 3,
+            "i_squared": 0.9191133930108591,
+            "weights": [
+              69.44444444444444,
+              59.17159763313609,
+              99.99999999999999,
+              82.64462809917356
+            ]
+          },
+          "random_effects_dl": {
+            "method": "random_effects_dl",
+            "k": 4,
+            "estimate": 0.07249901425518948,
+            "se": 0.20076977196730855,
+            "z": 0.36110522786764204,
+            "p_value": 0.7180207852956042,
+            "tau_squared": 0.14792501444005723,
+            "q_fe": 37.08895837852063,
+            "q_at_tau2": 3.0482229940142567,
+            "df": 3,
+            "i_squared": 0.9191133930108591,
+            "weights": [
+              6.160479969458288,
+              6.067040269325595,
+              6.332119098077174,
+              6.249023026175597
+            ]
+          },
+          "random_effects_pm": {
+            "method": "random_effects_pm",
+            "k": 4,
+            "estimate": 0.0725384990998908,
+            "se": 0.2023803741204285,
+            "z": 0.358426549091791,
+            "p_value": 0.7200241263594551,
+            "tau_squared": 0.15052162335239858,
+            "q_fe": 37.08895837852063,
+            "q_at_tau2": 3.0000000000003375,
+            "df": 3,
+            "i_squared": 0.9191133930108591,
+            "iterations": 39,
+            "weights": [
+              6.063486277134419,
+              5.972944115439276,
+              6.229690300381937,
+              6.1492437437610326
+            ]
+          },
+          "hksj_dl": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 1.0160743313380856,
+            "q": 1.0160743313380856,
+            "truncated_to_one": false,
+            "sum_weights": 24.808662363036653,
+            "se_hksj": 0.2023769590195941,
+            "t_stat": 0.35823749208609335
+          },
+          "hksj_pm": {
+            "k": 4,
+            "df": 3,
+            "q_raw": 1.0000000000001126,
+            "q": 1.0000000000001126,
+            "truncated_to_one": false,
+            "sum_weights": 24.415364436716665,
+            "se_hksj": 0.2023803741204399,
+            "t_stat": 0.3584265490917708
+          }
+        },
+        "folds": [
+          {
+            "omitted_study_id": "SYN_SOTOS",
+            "remaining_study_ids": [
+              "SYN_WEAVER",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.1434356609840442,
+              "se": 0.06430685653338376,
+              "z": 2.230487831567107,
+              "p_value": 0.025715074403291165,
+              "q": 26.480313049808892,
+              "df": 2,
+              "i_squared": 0.9244721919926685,
+              "weights": [
+                59.17159763313609,
+                99.99999999999999,
+                82.64462809917356
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.19574736699834877,
+              "se": 0.23674638266742062,
+              "z": 0.8268230533994391,
+              "p_value": 0.4083373614420302,
+              "tau_squared": 0.15519576923076922,
+              "q_fe": 26.480313049808892,
+              "q_at_tau2": 1.8277630348869238,
+              "df": 2,
+              "i_squared": 0.9244721919926685,
+              "weights": [
+                5.810718093011718,
+                6.053423793215043,
+                5.977437472555516
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.1953498811536408,
+              "se": 0.22640132572479288,
+              "z": 0.862847779394643,
+              "p_value": 0.3882211654140115,
+              "tau_squared": 0.1408264622806974,
+              "q_fe": 26.480313049808892,
+              "q_at_tau2": 2.000000000000975,
+              "df": 2,
+              "i_squared": 0.9244721919926685,
+              "iterations": 39,
+              "weights": [
+                6.340090214033668,
+                6.630136282974919,
+                6.5390906523718195
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9138815174434619,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 17.841579358782276,
+              "se_hksj": 0.2367463826674206,
+              "t_stat": 0.8268230533994392
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000004876,
+              "q": 1.0000000000004876,
+              "truncated_to_one": false,
+              "sum_weights": 19.509317149380408,
+              "se_hksj": 0.22640132572484806,
+              "t_stat": 0.8628477793944327
+            },
+            "delta_fe": 0.09893361440880094,
+            "delta_dl": 0.12324835274315929,
+            "delta_pm": 0.12281138205375,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_WEAVER",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_KABUKI",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": -0.05067844458610324,
+              "se": 0.06298294876383374,
+              "z": -0.804637534138509,
+              "p_value": 0.42102887593453253,
+              "q": 25.07569893452327,
+              "df": 2,
+              "i_squared": 0.9202415053226503,
+              "weights": [
+                69.44444444444444,
+                99.99999999999999,
+                82.64462809917356
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": -0.04968976431687961,
+              "se": 0.22434457287096082,
+              "z": -0.22148859533794168,
+              "p_value": 0.8247120157058841,
+              "tau_squared": 0.13884616438356168,
+              "q_fe": 25.07569893452327,
+              "q_at_tau2": 2.018110366513507,
+              "df": 2,
+              "i_squared": 0.9202415053226503,
+              "weights": [
+                6.525448803384651,
+                6.718345777611709,
+                6.624878506080821
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": -0.04969226661133369,
+              "se": 0.22535903352422224,
+              "z": -0.22050266117241146,
+              "p_value": 0.8254797000651365,
+              "tau_squared": 0.14021459242648687,
+              "q_fe": 25.07569893452327,
+              "q_at_tau2": 2.0000000000001927,
+              "df": 2,
+              "i_squared": 0.9202415053226503,
+              "iterations": 39,
+              "weights": [
+                6.467694829486812,
+                6.657142850415064,
+                6.565359129872209
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0090551832567536,
+              "q": 1.0090551832567536,
+              "truncated_to_one": false,
+              "sum_weights": 19.86867308707718,
+              "se_hksj": 0.22535802440394964,
+              "t_stat": -0.2204925449107227
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000000964,
+              "q": 1.0000000000000964,
+              "truncated_to_one": false,
+              "sum_weights": 19.690196809774086,
+              "se_hksj": 0.22535903352423306,
+              "t_stat": -0.22050266117240086
+            },
+            "delta_fe": -0.0951804911613465,
+            "delta_dl": -0.12218877857206908,
+            "delta_pm": -0.12223076571122449,
+            "sign_flip_fe": true,
+            "sign_flip_dl": true,
+            "sign_flip_pm": true
+          },
+          {
+            "omitted_study_id": "SYN_KABUKI",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_ADNP"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": 0.18390425822630166,
+              "se": 0.06880035409426756,
+              "z": 2.6730132518551173,
+              "p_value": 0.007517328080332158,
+              "q": 24.310389171984763,
+              "df": 2,
+              "i_squared": 0.917730646521085,
+              "weights": [
+                69.44444444444444,
+                59.17159763313609,
+                82.64462809917356
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": 0.18304210370884616,
+              "se": 0.24106829049897718,
+              "z": 0.7592956474282659,
+              "p_value": 0.4476757206442461,
+              "tau_squared": 0.1598971198156682,
+              "q_fe": 24.310389171984763,
+              "q_at_tau2": 2.015458556348672,
+              "df": 2,
+              "i_squared": 0.917730646521085,
+              "weights": [
+                5.737329458212346,
+                5.656200740388857,
+                5.814050846152043
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": 0.18304410610439967,
+              "se": 0.2419989585484627,
+              "z": 0.7563838588493068,
+              "p_value": 0.4494190827187006,
+              "tau_squared": 0.1612456766209941,
+              "q_fe": 24.310389171984763,
+              "q_at_tau2": 1.999999999999687,
+              "df": 2,
+              "i_squared": 0.917730646521085,
+              "iterations": 39,
+              "weights": [
+                5.693279898700762,
+                5.61338349022921,
+                5.768819964206069
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.007729278174336,
+              "q": 1.007729278174336,
+              "truncated_to_one": false,
+              "sum_weights": 17.207581044753248,
+              "se_hksj": 0.24199813913100235,
+              "t_stat": 0.7563781455763957
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 0.9999999999998435,
+              "q": 1.0,
+              "truncated_to_one": true,
+              "sum_weights": 17.075483353136043,
+              "se_hksj": 0.24199895854846273,
+              "t_stat": 0.7563838588493067
+            },
+            "delta_fe": 0.1394022116510584,
+            "delta_dl": 0.11054308945365668,
+            "delta_pm": 0.11050560700450887,
+            "sign_flip_fe": false,
+            "sign_flip_dl": false,
+            "sign_flip_pm": false
+          },
+          {
+            "omitted_study_id": "SYN_ADNP",
+            "remaining_study_ids": [
+              "SYN_SOTOS",
+              "SYN_WEAVER",
+              "SYN_KABUKI"
+            ],
+            "fixed_effect": {
+              "method": "fixed_effect",
+              "k": 3,
+              "estimate": -0.08401035300884319,
+              "se": 0.06613732861440588,
+              "z": -1.2702410993743138,
+              "p_value": 0.20399876184908844,
+              "q": 22.86873607017039,
+              "df": 2,
+              "i_squared": 0.9125443577702238,
+              "weights": [
+                69.44444444444444,
+                59.17159763313609,
+                99.99999999999999
+              ]
+            },
+            "random_effects_dl": {
+              "method": "random_effects_dl",
+              "k": 3,
+              "estimate": -0.03798116261772739,
+              "se": 0.22677223936656,
+              "z": -0.16748594415180484,
+              "p_value": 0.8669877062597906,
+              "tau_squared": 0.14056331719128326,
+              "q_fe": 22.86873607017039,
+              "q_at_tau2": 2.253852627812425,
+              "df": 2,
+              "i_squared": 0.9125443577702238,
+              "weights": [
+                6.4531401245471685,
+                6.3506854665408845,
+                6.641724017873154
+              ]
+            },
+            "random_effects_pm": {
+              "method": "random_effects_pm",
+              "k": 3,
+              "estimate": -0.03745464357380322,
+              "se": 0.24089163825527116,
+              "z": -0.15548336938998605,
+              "p_value": 0.8764402638031284,
+              "tau_squared": 0.16036665055727856,
+              "q_fe": 22.86873607017039,
+              "q_at_tau2": 2.0000000000011515,
+              "df": 2,
+              "i_squared": 0.9125443577702238,
+              "iterations": 39,
+              "weights": [
+                5.721915461624396,
+                5.641219015851372,
+                5.869693374430651
+              ]
+            },
+            "hksj_dl": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.1269263139062125,
+              "q": 1.1269263139062125,
+              "truncated_to_one": false,
+              "sum_weights": 19.44554960896121,
+              "se_hksj": 0.2407341200529593,
+              "t_stat": -0.15777224520301436
+            },
+            "hksj_pm": {
+              "k": 3,
+              "df": 2,
+              "q_raw": 1.0000000000005758,
+              "q": 1.0000000000005758,
+              "truncated_to_one": false,
+              "sum_weights": 17.232827851906418,
+              "se_hksj": 0.24089163825534046,
+              "t_stat": -0.15548336938994134
+            },
+            "delta_fe": -0.12851239958408645,
+            "delta_dl": -0.11048017687291686,
+            "delta_pm": -0.10999314267369402,
+            "sign_flip_fe": true,
+            "sign_flip_dl": true,
+            "sign_flip_pm": true
+          }
+        ],
+        "max_abs_shift_fe": 0.1394022116510584,
+        "max_abs_shift_dl": 0.12324835274315929,
+        "max_abs_shift_pm": 0.12281138205375,
+        "most_influential_study_fe": "SYN_KABUKI",
+        "most_influential_study_dl": "SYN_SOTOS",
+        "most_influential_study_pm": "SYN_SOTOS",
+        "any_sign_flip_fe": true,
+        "any_sign_flip_dl": true,
+        "any_sign_flip_pm": true
+      }
+    }
+  }
+}

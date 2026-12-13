@@ -1,0 +1,22 @@
+{
+  "kind": "actual_local_post_change",
+  "source_head": "a0a15cd9119098e420e97c1fd5beefad7472d39d",
+  "command": [
+    "uv",
+    "run",
+    "--project",
+    "tools/hf-release",
+    "--frozen",
+    "--python",
+    "3.15.2",
+    "python",
+    "scripts/verify.py",
+    "--deep"
+  ],
+  "started_at_utc": "2026-12-13T07:12:18.633026+00:00",
+  "finished_at_utc": "2026-12-13T07:13:00.393739+00:00",
+  "returncode": 1,
+  "log_sha256": "e9fc5ae4ee0f7236e1433ea7ac16e58592ee4e24b3e4fa57d08d61cd61e336e4",
+  "log_bytes": 1595,
+  "native_acceptance_claimed": false
+}

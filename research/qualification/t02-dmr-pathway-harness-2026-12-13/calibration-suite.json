@@ -1,0 +1,310 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic_method_calibration_only; does not promote T02.results",
+  "real_clinical_data": false,
+  "promotes_t02_results": false,
+  "seed": 20261213,
+  "chi2_benchmarks": [
+    {
+      "label": "series_df1",
+      "x": 0.5,
+      "df": 1.0,
+      "computed": 0.47950012218695,
+      "exact": 0.47950012218695,
+      "abs_error": 1.1102230246251565e-16
+    },
+    {
+      "label": "cf_df1_alpha05",
+      "x": 3.841458820694124,
+      "df": 1.0,
+      "computed": 0.05,
+      "exact": 0.05,
+      "abs_error": 4.163336342344337e-17
+    },
+    {
+      "label": "series_df2",
+      "x": 1.0,
+      "df": 2.0,
+      "computed": 0.60653065971263,
+      "exact": 0.60653065971263,
+      "abs_error": 0.0
+    },
+    {
+      "label": "cf_df2_alpha05",
+      "x": 5.991464547107979,
+      "df": 2.0,
+      "computed": 0.05,
+      "exact": 0.05,
+      "abs_error": 6.938893903907228e-18
+    },
+    {
+      "label": "series_df4",
+      "x": 2.0,
+      "df": 4.0,
+      "computed": 0.73575888234288,
+      "exact": 0.73575888234288,
+      "abs_error": 0.0
+    },
+    {
+      "label": "cf_df4_alpha05",
+      "x": 9.487729036781154,
+      "df": 4.0,
+      "computed": 0.05,
+      "exact": 0.05,
+      "abs_error": 2.0816681711721685e-17
+    },
+    {
+      "label": "cf_df6_alpha05",
+      "x": 12.591587243743977,
+      "df": 6.0,
+      "computed": 0.05,
+      "exact": 0.05,
+      "abs_error": 6.938893903907228e-18
+    }
+  ],
+  "spatial_binning_example": {
+    "bins": [
+      {
+        "region_id": "chr1:1000-2500",
+        "chrom": "chr1",
+        "start_bp": 1000,
+        "end_bp": 2500,
+        "probe_count": 3,
+        "observed_count": 2,
+        "missing_count": 1,
+        "observed_probe_ids": [
+          "cg01",
+          "cg02"
+        ],
+        "observed_positions": [
+          1000,
+          1500
+        ],
+        "observed_pvals": [
+          0.002,
+          0.004
+        ],
+        "missing_probe_ids": [
+          "cg03"
+        ],
+        "imputed": false
+      },
+      {
+        "region_id": "chr1:4000-4400",
+        "chrom": "chr1",
+        "start_bp": 4000,
+        "end_bp": 4400,
+        "probe_count": 2,
+        "observed_count": 0,
+        "missing_count": 2,
+        "observed_probe_ids": [],
+        "observed_positions": [],
+        "observed_pvals": [],
+        "missing_probe_ids": [
+          "cg04",
+          "cg05"
+        ],
+        "imputed": false
+      },
+      {
+        "region_id": "chr2:100-700",
+        "chrom": "chr2",
+        "start_bp": 100,
+        "end_bp": 700,
+        "probe_count": 2,
+        "observed_count": 2,
+        "missing_count": 0,
+        "observed_probe_ids": [
+          "cg06",
+          "cg07"
+        ],
+        "observed_positions": [
+          100,
+          700
+        ],
+        "observed_pvals": [
+          0.4,
+          0.55
+        ],
+        "missing_probe_ids": [],
+        "imputed": false
+      }
+    ],
+    "full_family_bh": {
+      "family_size": 3,
+      "tested_count": 2,
+      "missing_count": 1,
+      "results": [
+        {
+          "index": 0,
+          "disposition": "tested",
+          "p_raw": 0.0008008294881029129,
+          "q_bh": 0.0024024884643087385,
+          "rank": 1
+        },
+        {
+          "index": 1,
+          "disposition": "missing_none",
+          "p_raw": null,
+          "q_bh": null,
+          "rank": null
+        },
+        {
+          "index": 2,
+          "disposition": "tested",
+          "p_raw": 0.5076528643518579,
+          "q_bh": 0.7614792965277868,
+          "rank": 2
+        }
+      ]
+    }
+  },
+  "brown_null_calibration": [
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.0,
+      "replicates": 1500,
+      "scale_c": 1.0,
+      "effective_df": 6.0,
+      "brown_empirical_alpha_05": 0.0533,
+      "naive_fisher_empirical_alpha_05": 0.0533
+    },
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.3,
+      "replicates": 1500,
+      "scale_c": 1.39775,
+      "effective_df": 4.292614,
+      "brown_empirical_alpha_05": 0.0527,
+      "naive_fisher_empirical_alpha_05": 0.08
+    },
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.6,
+      "replicates": 1500,
+      "scale_c": 1.95107,
+      "effective_df": 3.075236,
+      "brown_empirical_alpha_05": 0.042,
+      "naive_fisher_empirical_alpha_05": 0.0847
+    },
+    {
+      "probe_count": 3,
+      "ar1_rho": 0.85,
+      "replicates": 1500,
+      "scale_c": 2.557423,
+      "effective_df": 2.346112,
+      "brown_empirical_alpha_05": 0.0467,
+      "naive_fisher_empirical_alpha_05": 0.1053
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.0,
+      "replicates": 1500,
+      "scale_c": 1.0,
+      "effective_df": 10.0,
+      "brown_empirical_alpha_05": 0.0453,
+      "naive_fisher_empirical_alpha_05": 0.0453
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.3,
+      "replicates": 1500,
+      "scale_c": 1.527615,
+      "effective_df": 6.546151,
+      "brown_empirical_alpha_05": 0.0467,
+      "naive_fisher_empirical_alpha_05": 0.0847
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.6,
+      "replicates": 1500,
+      "scale_c": 2.459208,
+      "effective_df": 4.066351,
+      "brown_empirical_alpha_05": 0.0567,
+      "naive_fisher_empirical_alpha_05": 0.1373
+    },
+    {
+      "probe_count": 5,
+      "ar1_rho": 0.85,
+      "replicates": 1500,
+      "scale_c": 3.788385,
+      "effective_df": 2.639647,
+      "brown_empirical_alpha_05": 0.048,
+      "naive_fisher_empirical_alpha_05": 0.136
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.0,
+      "replicates": 1500,
+      "scale_c": 1.0,
+      "effective_df": 20.0,
+      "brown_empirical_alpha_05": 0.058,
+      "naive_fisher_empirical_alpha_05": 0.058
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.3,
+      "replicates": 1500,
+      "scale_c": 1.630915,
+      "effective_df": 12.263056,
+      "brown_empirical_alpha_05": 0.0433,
+      "naive_fisher_empirical_alpha_05": 0.0833
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.6,
+      "replicates": 1500,
+      "scale_c": 3.010869,
+      "effective_df": 6.6426,
+      "brown_empirical_alpha_05": 0.046,
+      "naive_fisher_empirical_alpha_05": 0.136
+    },
+    {
+      "probe_count": 10,
+      "ar1_rho": 0.85,
+      "replicates": 1500,
+      "scale_c": 5.915222,
+      "effective_df": 3.381107,
+      "brown_empirical_alpha_05": 0.052,
+      "naive_fisher_empirical_alpha_05": 0.196
+    }
+  ],
+  "camera_null_calibration": [
+    {
+      "gene_count": 200,
+      "set_size": 20,
+      "mean_inter_gene_corr": 0.0,
+      "vif": 1.0,
+      "replicates": 1000,
+      "camera_empirical_alpha_05": 0.06,
+      "naive_empirical_alpha_05": 0.06
+    },
+    {
+      "gene_count": 200,
+      "set_size": 20,
+      "mean_inter_gene_corr": 0.05,
+      "vif": 1.95,
+      "replicates": 1000,
+      "camera_empirical_alpha_05": 0.043,
+      "naive_empirical_alpha_05": 0.157
+    },
+    {
+      "gene_count": 200,
+      "set_size": 20,
+      "mean_inter_gene_corr": 0.15,
+      "vif": 3.85,
+      "replicates": 1000,
+      "camera_empirical_alpha_05": 0.05,
+      "naive_empirical_alpha_05": 0.307
+    },
+    {
+      "gene_count": 200,
+      "set_size": 20,
+      "mean_inter_gene_corr": 0.25,
+      "vif": 5.75,
+      "replicates": 1000,
+      "camera_empirical_alpha_05": 0.048,
+      "naive_empirical_alpha_05": 0.414
+    }
+  ]
+}

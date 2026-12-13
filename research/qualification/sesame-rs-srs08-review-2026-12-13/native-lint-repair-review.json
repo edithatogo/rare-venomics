@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T07:25:22.336899+00:00",
+  "reviewer": "/root/sync_review_srs08",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 255,
+  "previous_candidate": "83d8f01c49cb06d172ddd043e6831d9738d772e7",
+  "status": "minimal_native_lint_repair_accepted_pending_exact_candidate_hosted_gates",
+  "candidate_files": [
+    {
+      "path": "research/qualification/sesame-rs-srs08-epic-2026-12-13.md",
+      "bytes": 3049,
+      "sha256": "b960bb6a6719f00f6a590d4b64eaee42859d5c6ab6a8af72f52c384e72f2a12b",
+      "git_blob": "7c12be7bd1af46b75133b92626773d12eb77056d",
+      "previous_git_blob": "7c12be7bd1af46b75133b92626773d12eb77056d",
+      "changed": false
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+      "bytes": 20845,
+      "sha256": "6aef2cbf27a5a9788f8dc3525a8354abafb63e1ea3e975adb32100a73414fba4",
+      "git_blob": "fdad65f653245374fbeb2191a27c08ac5fae4710",
+      "previous_git_blob": "fdad65f653245374fbeb2191a27c08ac5fae4710",
+      "changed": false
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+      "bytes": 7176,
+      "sha256": "9ab22a620f7bceb506f04cf1b6f4def0dc8c712d93c4feb0df156a56abc037e1",
+      "git_blob": "ddadb067073cb7aceb8c1d19cba79aef2e349577",
+      "previous_git_blob": "ddadb067073cb7aceb8c1d19cba79aef2e349577",
+      "changed": false
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs",
+      "bytes": 7290,
+      "sha256": "c67d8636b0cb1bf19d6e52213dcd65ab1430ad28bbb0bffd3e6e306d6c04deb7",
+      "git_blob": "0cf04b041a232facaa92b52e36c7ca6fb56810f3",
+      "previous_git_blob": "42ed01102ad23d22513f27347f39a94eaf4ad8c6",
+      "changed": true
+    }
+  ],
+  "changed_file_count_in_review_scope": 1,
+  "exact_delta": "--- tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs\n+++ tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs\n@@ -210,7 +210,7 @@\n     let ids: Vec<String> = (1..=4)\n         .map(|index| format!(\"cg00000029_TC2{index}\"))\n         .collect();\n-    let channels = vec![ProbeChannel::TypeII; 4];\n+    let channels = [ProbeChannel::TypeII; 4];\n     for values in [\n         vec![f64::MAX, f64::MAX],\n         vec![-f64::MAX, -f64::MAX],",
+  "reasoning": "The fixed array is sliced at the existing call sites exactly as the vector was. The four entries, n-dependent slices, three overflow cases, both rule assertions and production algorithm are unchanged. This directly removes the actual clippy::useless_vec diagnostic without suppressing a lint or changing a test assertion.",
+  "previous_failed_attempt_receipt_sha256": "df98369233cc2ac07894a9fd783acfc791889ad53fb80803fa313753236f64b4",
+  "native_execution": "The first candidate passed all seven tests in debug and release but failed Clippy. The corrected final candidate still requires a new actual hosted native-hook/Strict result.",
+  "outside_review_scope": "Root-owned package, integration-history and copied evidence files; independently reviewed elsewhere.",
+  "remote_mutations_by_reviewer": 0,
+  "production_edits_by_reviewer": 0
+}

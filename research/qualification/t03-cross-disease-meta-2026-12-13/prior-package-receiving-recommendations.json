@@ -1,0 +1,424 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T07:06:04.323387+00:00",
+  "status": "prior-bounded-package-receiving-supported",
+  "reviewer": "independent read-only agent context",
+  "production_or_remote_mutations": 0,
+  "observed_main": "e265698e1ffd7081a9ea57c66979079c6158f0ae",
+  "observed_main_source": {
+    "revision": "e265698e1ffd7081a9ea57c66979079c6158f0ae",
+    "tree": "4047d05f8ccdc81dec4ebdc781745a7ef7841918",
+    "blob_count": 2089,
+    "source_tree_sha256": "0aa52573b1bd0ad1134c5564102f2e3f33e552062d13c2fab977b8238dcd30ee"
+  },
+  "observed_main_strict": {
+    "run_id": 49079133368,
+    "artifact_id": 16661827143,
+    "artifact_sha256": "8177493fd6f22753c7a4577d164ce72bded6cefba62cb04ad92c57522dcbf163",
+    "artifact_bytes": 344243,
+    "workflow_head": "e265698e1ffd7081a9ea57c66979079c6158f0ae",
+    "receipt_sha256": "a47e3e485b0fdb11c2626a0daf281c01b2333e36d3fde39a2ec7eedcff5d8c55",
+    "receipt_source_revision": "e265698e1ffd7081a9ea57c66979079c6158f0ae",
+    "source_tree_sha256": "0aa52573b1bd0ad1134c5564102f2e3f33e552062d13c2fab977b8238dcd30ee",
+    "status": "passed",
+    "full_check_count": 44,
+    "failed_check_count": 0,
+    "excluded_check_count": 0,
+    "dirty_paths": [],
+    "native_hook": null,
+    "limitations": [
+      "Code gates do not establish scientific or owner-device acceptance.",
+      "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+      "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+    ]
+  },
+  "observed_main_assurance": {
+    "run_id": 49079133610,
+    "conclusion": "success"
+  },
+  "prior_packages": [
+    {
+      "pull_request": 247,
+      "package": "WP-V02-CROTALUS-SOURCE-01",
+      "head": "1875bb046942aeb919656c0b77ec72fcbe41ca2c",
+      "receiving_commit": "ee326ed036b54f9f01fbaf832224fbece5f91afc",
+      "receiving_tree": "bce63fb514fdb17b198adbd5f2581862404cd5ff",
+      "source_tree_sha256": "7f96942c3cee10086b9157e501d1dbfee0474d4841ab6bca8af6a7187c073fc0",
+      "native": {
+        "head": "1875bb046942aeb919656c0b77ec72fcbe41ca2c",
+        "base": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+        "merge_preview": "5689a64f6f30d3b6adf83e986f2a4a010e79e75e",
+        "replay_commit": "2bb76091d6039a90b5455bdd0fba7141ff48d431",
+        "run_id": 49075299950,
+        "job_id": 150957815358,
+        "artifact_id": 16659343842,
+        "artifact_sha256": "c74953f589f7265a228bffe2cfc5f7cab2fa7815dab461b4ce597a5939784840",
+        "artifact_crc_verified": true,
+        "installed_hook_and_real_commit_observed": true,
+        "full_checks_passed": 44,
+        "not_applicable_checks": []
+      },
+      "receiving_main": {
+        "run_id": 49075830022,
+        "job_id": 150959519224,
+        "artifact_id": 16659859118,
+        "artifact_sha256": "d47b1b21585df69e4adba95430a229b435e8b4a7a1eee8df70d9958f76b581da",
+        "artifact_crc_verified": true,
+        "full_checks_passed": 44,
+        "not_applicable_checks": [],
+        "clean_worktree": true,
+        "native_and_receiving_fingerprints_equal": true,
+        "assurance_run_id": 49075830273,
+        "dependency_review": "Required PR check passed; push-event job skipped by design."
+      },
+      "original_receiving_receipt_sha256": "d3400c407ed381293c88e40f4d23623a231e76dca58edb7a2cfb8cc165bbc53c",
+      "original_receiving_url": "https://github.com/edithatogo/rare-venomics/pull/247#issuecomment-7667545005",
+      "recovery_receipt_sha256": "00e8854ee020c4fcd3ee0b61146b36188bf610dc772cf905cef1fc05dd69e5cd",
+      "recovery_url": "https://github.com/edithatogo/rare-venomics/pull/247#issuecomment-7667738131",
+      "publication": {
+        "input_release_id": "2026-12-13-v02-crotalus-source",
+        "input_hub_commit": "2ac790a48be19297127f06dd6c58e3769040fac3",
+        "original_objects_accounted_for": 23,
+        "successful_recovery_run": 49077203259,
+        "output_hub_commit": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+        "historical_failed_runs_retained": [
+          49075830024,
+          49076647942
+        ],
+        "scientific_admission": false
+      },
+      "preservation_at_observed_main": {
+        "files": 33,
+        "all_original_bytes_unchanged": true,
+        "proof_sha256": "008087f382a3d15c6528321ab99edcf88981d0f868b99d7894fb3da476648062"
+      },
+      "review_scope": "Earlier independent native/main/HF receiving receipts reused, not represented as a new full publication download. This reviewer independently re-read all33 exact candidate blobs at observed main.",
+      "recommendation": "Mark only this bounded source/code/publication package received; retain no-new-human-pair, measurement and source-license limits."
+    },
+    {
+      "pull_request": 248,
+      "head": "5c6187309e8336a48fa6877f7652285b3edf0197",
+      "base": "ee326ed036b54f9f01fbaf832224fbece5f91afc",
+      "receiving_commit": "9649347761c5a1e3f32eb5caa56d1dec2ddb9b20",
+      "receiving_tree": "4dc4e85d66493d562b4bafe401d32dc91868c20c",
+      "source_tree_sha256": "696952ec531a6b36676387d8a9530828af9ad67ddde63c0e377a290af2b9b914",
+      "changed_files_verified": [
+        {
+          "path": "conductor/work-packages/WP-T02-FREEZE-ATOMIC-01.json",
+          "blob": "fcfe5356e162377d3484c208b3738ca72f05151f",
+          "bytes": 1347,
+          "sha256": "1bd0d205bf6dc84d94549d7394e69b2a16827662a5e442074a6cf40fc178a561",
+          "unchanged_at_observed_main": true
+        },
+        {
+          "path": "scripts/t02_regional_covariance_audit.py",
+          "blob": "1ecb710dc57c4fb33bd7ea977269003b6a1dde2c",
+          "bytes": 11443,
+          "sha256": "2ad6b3cc587521d002cc81bccf3cd2150f066c407eb7ed32c2ce99afe408125e",
+          "unchanged_at_observed_main": true
+        },
+        {
+          "path": "scripts/tests/test_t02_regional_covariance_audit.py",
+          "blob": "2bf8d9598bbfd5015a8b81b6988c4a82aeb60b53",
+          "bytes": 9676,
+          "sha256": "766fa01dc9fda634da814405ffcec878aa8903a08a47b47fa843645b64bcdd67",
+          "unchanged_at_observed_main": true
+        }
+      ],
+      "pr_run": 49076215765,
+      "main_run": 49076647891,
+      "matched_native_hook_and_receiving": true,
+      "package": "WP-T02-FREEZE-ATOMIC-01",
+      "native_receipt": {
+        "run_id": 49076215765,
+        "artifact_id": 16659833386,
+        "artifact_sha256": "f172805ccf651c2cf705626600df02251556e7351c98a47ebfe49a3601107330",
+        "artifact_bytes": 336533,
+        "workflow_head": "5c6187309e8336a48fa6877f7652285b3edf0197",
+        "receipt_sha256": "a023d6d6f635dad54e658424da55c83d1a087b85c24e77f6b5bcdff82bf37883",
+        "receipt_source_revision": "ee326ed036b54f9f01fbaf832224fbece5f91afc",
+        "source_tree_sha256": "696952ec531a6b36676387d8a9530828af9ad67ddde63c0e377a290af2b9b914",
+        "status": "passed",
+        "full_check_count": 44,
+        "failed_check_count": 0,
+        "excluded_check_count": 0,
+        "dirty_paths": [
+          "A  conductor/work-packages/WP-T02-FREEZE-ATOMIC-01.json",
+          "M  scripts/t02_regional_covariance_audit.py",
+          "M  scripts/tests/test_t02_regional_covariance_audit.py"
+        ],
+        "native_hook": {
+          "base": "ee326ed036b54f9f01fbaf832224fbece5f91afc",
+          "candidate": "9ab129e437a24ec76f5dc245f32443a774daf99c",
+          "tree": "4dc4e85d66493d562b4bafe401d32dc91868c20c",
+          "replay_commit": "cee65f2b68a8a2aa3b6deac89c64ac20d32762c0",
+          "hook_passed": true
+        },
+        "limitations": [
+          "Code gates do not establish scientific or owner-device acceptance.",
+          "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+          "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+        ],
+        "native_hook_log_sha256": "c0cf7818d9e421593a900ec81f3745289f8723dd8951ce9945cb22dccb82875c"
+      },
+      "receiving_receipt": {
+        "run_id": 49076647891,
+        "artifact_id": 16659719670,
+        "artifact_sha256": "1002f79b8a51f386c573d5e3477f2fc605c687c8fddfe0b584dd09e92f022825",
+        "artifact_bytes": 334731,
+        "workflow_head": "9649347761c5a1e3f32eb5caa56d1dec2ddb9b20",
+        "receipt_sha256": "a4574038190709eb4c1fadb67c8f7f97547294daaeeea08c9239b70085c349a2",
+        "receipt_source_revision": "9649347761c5a1e3f32eb5caa56d1dec2ddb9b20",
+        "source_tree_sha256": "696952ec531a6b36676387d8a9530828af9ad67ddde63c0e377a290af2b9b914",
+        "status": "passed",
+        "full_check_count": 44,
+        "failed_check_count": 0,
+        "excluded_check_count": 0,
+        "dirty_paths": [],
+        "native_hook": null,
+        "limitations": [
+          "Code gates do not establish scientific or owner-device acceptance.",
+          "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+          "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+        ]
+      },
+      "required_pr_provider_checks": [
+        {
+          "context": "codecov/patch",
+          "app_id": 254,
+          "conclusion": "success"
+        },
+        {
+          "context": "privacy-and-secrets",
+          "app_id": 15368,
+          "conclusion": "success"
+        },
+        {
+          "context": "dependency-review",
+          "app_id": 15368,
+          "conclusion": "success"
+        },
+        {
+          "context": "strict-verification",
+          "app_id": 15368,
+          "conclusion": "success"
+        }
+      ],
+      "actual_native_hook_job_step": {
+        "name": "Replay actual staged native hook on the current PR merge tree",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-13T06:22:03Z",
+        "completed_at": "2026-12-13T06:26:04Z"
+      },
+      "original_receiving_assurance": "cancelled: Rust CodeQL job; all other observed assurance jobs succeeded",
+      "retained_publication_outcome": "Original source run49076647942 failed after main advanced; unchanged source later preserved by successful49077203259",
+      "later_unchanged_code_assurance": {
+        "source_revision": "e265698e1ffd7081a9ea57c66979079c6158f0ae",
+        "run_id": 49079133610,
+        "conclusion": "success"
+      },
+      "recommendation": "Mark bounded engineering repair package received, release its reservations, preserve all original failed/cancelled/local-limit evidence; no milestone status promotion."
+    },
+    {
+      "pull_request": 249,
+      "head": "9d24dccce5afc91a2862a6242450b2dfb5f47c30",
+      "base": "9649347761c5a1e3f32eb5caa56d1dec2ddb9b20",
+      "receiving_commit": "bf074aa562990761771432f903188e5286529ea1",
+      "receiving_tree": "eeb67329fcf04399567e369c04312ff0a04c1034",
+      "source_tree_sha256": "241b1868369136f29d2b016bda309bd0e1c2848bd9fc195208fb83215b13ceb1",
+      "changed_files_verified": [
+        {
+          "path": "conductor/work-packages/WP-T07-DPB-ATOMIC-01.json",
+          "blob": "1533757b38d9c182ded043f9df052d316d60f2d5",
+          "bytes": 1366,
+          "sha256": "9d5cb6088226e56cee5261c7d811e40c47568bfcc377084d6e2d27e09a777b67",
+          "unchanged_at_observed_main": true
+        },
+        {
+          "path": "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs",
+          "blob": "80f7640211991077c2b9ebac506fc2ba0f00e58d",
+          "bytes": 24446,
+          "sha256": "aee0f6e1c3a5bdbfabe655445553b09c7a575ddfa7e1ef3e3d282c7a2fafd7c7",
+          "unchanged_at_observed_main": true
+        },
+        {
+          "path": "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs",
+          "blob": "316a3d3266d3fdf4f34e2c4f3d7e79f3f4603d7b",
+          "bytes": 12374,
+          "sha256": "ee7d4d5ff13752d888d32502f6efded8a9368db3d2196763f3dcb79dd552cf87",
+          "unchanged_at_observed_main": true
+        }
+      ],
+      "pr_run": 49076708487,
+      "main_run": 49077203194,
+      "matched_native_hook_and_receiving": true,
+      "package": "WP-T07-DPB-ATOMIC-01",
+      "native_receipt": {
+        "run_id": 49076708487,
+        "artifact_id": 16660707296,
+        "artifact_sha256": "71d06d4c4af6cf2ab37d3861761889daba1091e127a8d7fa1f7e5d69818bf06f",
+        "artifact_bytes": 336805,
+        "workflow_head": "9d24dccce5afc91a2862a6242450b2dfb5f47c30",
+        "receipt_sha256": "1318c8d616c05676edd14455b14c242791f10fdacef1827a9f5024e403c514e4",
+        "receipt_source_revision": "9649347761c5a1e3f32eb5caa56d1dec2ddb9b20",
+        "source_tree_sha256": "241b1868369136f29d2b016bda309bd0e1c2848bd9fc195208fb83215b13ceb1",
+        "status": "passed",
+        "full_check_count": 44,
+        "failed_check_count": 0,
+        "excluded_check_count": 0,
+        "dirty_paths": [
+          "A  conductor/work-packages/WP-T07-DPB-ATOMIC-01.json",
+          "M  tools/sesame-rs/crates/meth-preprocess/src/dpb.rs",
+          "M  tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
+        ],
+        "native_hook": {
+          "base": "9649347761c5a1e3f32eb5caa56d1dec2ddb9b20",
+          "candidate": "bff855a3933fd5987880fb42e4c84a40a001cd3d",
+          "tree": "eeb67329fcf04399567e369c04312ff0a04c1034",
+          "replay_commit": "ae5b9381d4f1fa5ac27dec88a8fd350355c88c88",
+          "hook_passed": true
+        },
+        "limitations": [
+          "Code gates do not establish scientific or owner-device acceptance.",
+          "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+          "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+        ],
+        "native_hook_log_sha256": "017ca4edc41a21b7f9ed9cdc6d3952bd4a32cd1d6bc4340f7a9168b9b756d3fa"
+      },
+      "receiving_receipt": {
+        "run_id": 49077203194,
+        "artifact_id": 16660314818,
+        "artifact_sha256": "0ffb495e197070439c7db185e17cc3f8df2842f510e991745bb708efaf31dedf",
+        "artifact_bytes": 335077,
+        "workflow_head": "bf074aa562990761771432f903188e5286529ea1",
+        "receipt_sha256": "27e13f02bc405cb0f79f4d98d4583ac2ad4f62c9c6020cf2ec00962a67cfd39c",
+        "receipt_source_revision": "bf074aa562990761771432f903188e5286529ea1",
+        "source_tree_sha256": "241b1868369136f29d2b016bda309bd0e1c2848bd9fc195208fb83215b13ceb1",
+        "status": "passed",
+        "full_check_count": 44,
+        "failed_check_count": 0,
+        "excluded_check_count": 0,
+        "dirty_paths": [],
+        "native_hook": null,
+        "limitations": [
+          "Code gates do not establish scientific or owner-device acceptance.",
+          "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+          "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+        ]
+      },
+      "required_pr_provider_checks": [
+        {
+          "context": "codecov/patch",
+          "app_id": 254,
+          "conclusion": "success"
+        },
+        {
+          "context": "dependency-review",
+          "app_id": 15368,
+          "conclusion": "success"
+        },
+        {
+          "context": "strict-verification",
+          "app_id": 15368,
+          "conclusion": "success"
+        },
+        {
+          "context": "privacy-and-secrets",
+          "app_id": 15368,
+          "conclusion": "success"
+        }
+      ],
+      "actual_native_hook_job_step": {
+        "name": "Replay actual staged native hook on the current PR merge tree",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9,
+        "started_at": "2026-12-13T06:27:55Z",
+        "completed_at": "2026-12-13T06:32:02Z"
+      },
+      "original_receiving_assurance": "all applicable jobs succeeded",
+      "retained_publication_outcome": "Successful publisher49077203259; code acceptance is distinct from scientific admission",
+      "later_unchanged_code_assurance": {
+        "source_revision": "e265698e1ffd7081a9ea57c66979079c6158f0ae",
+        "run_id": 49079133610,
+        "conclusion": "success"
+      },
+      "recommendation": "Mark bounded engineering repair package received, release its reservations, preserve all original failed/cancelled/local-limit evidence; no milestone status promotion."
+    }
+  ],
+  "required_merge_rule": {
+    "ruleset_id": 28329335,
+    "enforcement": "active",
+    "required_checks": {
+      "strict_required_status_checks_policy": true,
+      "do_not_enforce_on_create": false,
+      "required_status_checks": [
+        {
+          "context": "strict-verification",
+          "integration_id": 15368
+        },
+        {
+          "context": "privacy-and-secrets",
+          "integration_id": 15368
+        },
+        {
+          "context": "dependency-review",
+          "integration_id": 15368
+        },
+        {
+          "context": "codecov/patch",
+          "integration_id": 254
+        }
+      ]
+    },
+    "pull_request": {
+      "required_approving_review_count": 0,
+      "dismiss_stale_reviews_on_push": false,
+      "required_reviewers": [],
+      "require_code_owner_review": false,
+      "require_last_push_approval": false,
+      "required_review_thread_resolution": true,
+      "require_extra_approval_for_unattributed_changes": true,
+      "allowed_merge_methods": [
+        "merge",
+        "squash",
+        "rebase"
+      ]
+    },
+    "bypass_actors": [],
+    "current_user_can_bypass": "never",
+    "classic_branch_protection_read": "403 integration scope; no setting modified"
+  },
+  "conductor": {
+    "packages_before": 30,
+    "package_counts_before": {
+      "received": 26,
+      "active": 4
+    },
+    "milestones": 71,
+    "milestone_status_counts_preserved": {
+      "complete": 43,
+      "not_observed": 1,
+      "blocked_external": 2,
+      "in_progress": 12,
+      "planned": 1,
+      "conditional": 12
+    },
+    "actual_runtime_or_scientific_milestone_changes_proposed": []
+  },
+  "integration_recommendation": {
+    "receiving_closures_candidate": 251,
+    "reason": "Carry verified prior-package closure in an existing substantive repair, following the current workflow; no receipt-only successor.",
+    "other_candidate": 254,
+    "ownership": "One root integrator. T03 candidate owns its four original paths, own new package record, the three prior-package records and shared receiving evidence; SRS08 candidate owns its four original paths and own new package record. No original implementation path overlap or active reservation collision was found.",
+    "unresolved_assurance_package": "WP-ASSURANCE-01 remains active; account/provider/optional assurance conditions are not inferred from this receiving audit."
+  },
+  "limits": [
+    "This is engineering/source receiving, not new scientific admission, device acceptance or independent clinical validation.",
+    "Original failures and cancelled runs remain historical outcomes; later unchanged-code acceptance does not rewrite them.",
+    "No third-party contact, new CI dispatch, protection change, token or paid service was used.",
+    "The observed-main publisher remained in progress at the recorded API observation; no new publication success on that source is claimed here."
+  ]
+}

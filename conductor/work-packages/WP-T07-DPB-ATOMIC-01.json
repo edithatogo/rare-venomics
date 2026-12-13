@@ -1,0 +1,48 @@
+{
+  "id": "WP-T07-DPB-ATOMIC-01",
+  "objective": "Make D/P/B preprocessing atomic on stage failure",
+  "status": "received",
+  "milestones": [
+    "T07.technical_preprocessing",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "fix/t07-dpb-rollback",
+  "pull_request": 249,
+  "acceptance": [
+    "Apply the pipeline to a working copy, trading one assay of temporary memory for rollback on any stage error. Test failures at P and B on skewed synthetic inputs, including missing values. Verify previous stages, flags, masks, corrected signals and detection values survive. Compare retry beta and M values bitwise to a clean run. No real-array parity claim.",
+    "Require exact current-base hook replay, Strict, provider checks and receiving-main verification."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs",
+    "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/prior-package-receiving-recommendations.json",
+      "sha256": "1bcaeb58ab2b0904f5573132c0416de5bbc4d51f902f2df85df16503e0499207",
+      "source_sha": "9d24dccce5afc91a2862a6242450b2dfb5f47c30"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/prior-package-receiving-recommendations.json",
+      "sha256": "1bcaeb58ab2b0904f5573132c0416de5bbc4d51f902f2df85df16503e0499207",
+      "source_sha": "bf074aa562990761771432f903188e5286529ea1"
+    }
+  ],
+  "exclusions": [
+    "Preserve all historical evidence, scientific decisions, milestones and dependency edges. No participant data or external publication changes."
+  ]
+}
