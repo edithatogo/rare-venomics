@@ -1,0 +1,160 @@
+{
+  "schema": "coordinated-dependency-contract-repair-v1",
+  "observed_utc": "2026-12-13T14:30:32.010132+00:00",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/259",
+  "package_id": "WP-ASSURANCE-01",
+  "branch": "renovate/github-actions",
+  "observed_source_revision": "475269a080c359206656f9b24cca6e0158c956c7",
+  "observed_base_revision": "d75aeba055241309012914a7c837db4cd568c938",
+  "problem": "All 19 workflow/action setup sites moved uv to 0.13.15 while the executable verifier and successful fixture still required 0.13.13. The installed-hook attempt stopped at uv-version.",
+  "repair": "Coordinate the executable exact version, the successful fixture, rejection of the previously accepted 0.13.13, and both current setup documents. Preserve all rejection assertions and historical pin snapshots.",
+  "current_implementation_bindings": [
+    {
+      "path": "scripts/verify.py",
+      "sha256": "7df505db47a73fe74f85f3ba68855a209724944c0f363bc9daa6ec96d16b2bb7"
+    },
+    {
+      "path": "scripts/tests/test_verify.py",
+      "sha256": "c6459d1e4d0d5037102eb52d897f62b09651c4d3bf919698a3288bdaf1acd6bc"
+    },
+    {
+      "path": "research/ci-plan.md",
+      "sha256": "489d75e3d7eb4ae3ec3695b398a20e9a16a6935e9ef0158b8d5ff1867e07b7d3"
+    },
+    {
+      "path": "research/acquisition-batches/README.md",
+      "sha256": "4a0b5909d72be66c96cd8f67c8a6210062872b0827e640421de80cdf5d8255f9"
+    }
+  ],
+  "rebased_source_review": "The four repair-source blobs are identical in the independently reviewed initial head and the preserved current Renovate rebase. Existing 15 workflow/action changes remain unchanged.",
+  "actual_independent_review": {
+    "reviewer": "Separate source-review agent, read-only",
+    "initial_source_revision": "bea8f64a93f111b6f98acca4f581a2a24d084618",
+    "receipt_sha256": "00931dc5271f66b6fe35dd2f39339d27f99bee110d5d5111419704bb349ede31",
+    "result": "One blocking version-contract mismatch, repaired by this candidate. Official CodeQL v4.39.6 tag matched proposed action pin; no release object references the four repair paths."
+  },
+  "original_hosted_failure": {
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49120005970",
+    "source_revision": "bea8f64a93f111b6f98acca4f581a2a24d084618",
+    "artifact_id": 16678333638,
+    "artifact_sha256": "fef82f447e775422705579acb05d047f195a3753a1a33dd7f83d899727c5a1ab",
+    "artifact_bytes": 270551,
+    "zip_crc_verified": true,
+    "full_checks": 44,
+    "failed_checks": [
+      "uv-version"
+    ],
+    "native_hook_receipt_present": false,
+    "observed_version": "0.13.15",
+    "required_version": "0.13.13",
+    "preserved": true
+  },
+  "local_baseline": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+    "status": "failed",
+    "source_revision": "475269a080c359206656f9b24cca6e0158c956c7",
+    "receipt_sha256": "78acfc8138328cf21b4cc8fb96e09f49518f2094fa2944f2b17c24bec7a82be0",
+    "full_check_entries": 48,
+    "failed_checks": [
+      "rust-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "contracts",
+      "workflow-lint",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "sesame-rust-format",
+      "sesame-rust-clippy",
+      "sesame-rust-test-debug",
+      "sesame-rust-test-release",
+      "sesame-rust-doctests",
+      "sesame-rust-docs",
+      "harness-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "sesame-rust-coverage",
+      "sesame-rust-advisories",
+      "sesame-rust-coverage-xml",
+      "sesame-rust-dependency-inventory",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "source-secrets",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml",
+      "artifact-sesame-rust-lcov.info",
+      "artifact-sesame-rust-coverage.xml"
+    ],
+    "interpretation": "Pinned Rust/native tools, initial context cache and initial native-hook configuration were unavailable. These are actual local failures, not a waiver. Hosted full current-base qualification remains required."
+  },
+  "focused_validation": {
+    "command": "PATH=<verified Gitleaks 8.30.1 directory>:$PATH uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest scripts.tests.test_verify -v",
+    "tests": 17,
+    "passed": 17,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "log_sha256": "9e70ded17113383cf32185ef963842b53a4e2a6789f59ce555f0ab805541e000",
+    "initial_attempt": "The first targeted run lacked the verified Gitleaks directory in PATH; 16 passed and one merge-history fixture failed on absent executable lookup. The unchanged suite passed after supplying the actual verified binary path.",
+    "initial_log_sha256": "13dcfc7c5c1a2bd1e5c894dd8ca41a4002dac88a8726a96a952833e8fd8488ab"
+  },
+  "source_preservation": {
+    "clinical_manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+    "selected_objects_verified_unchanged": 39,
+    "original_source_bytes_frozen_results_and_protocols_changed": false,
+    "scientific_milestone_registry_changed": false,
+    "historical_version_snapshots_changed": false
+  },
+  "prior_assurance_branch_context": {
+    "branch": "maintenance/a01-readback-20261213",
+    "pull_request": null,
+    "source_revision": "475269a080c359206656f9b24cca6e0158c956c7",
+    "retained": "Existing Assurance evidence, writers, path reservations, active status and unfinished acceptance scope remain. PR259 is the current bounded dependency receiving increment; it does not complete A01-A08."
+  },
+  "reconciliation": "The already received PR257 clinical package is reconciled using its own source-bound native, receiving-main and exact 41-object Hub proof, in this substantive change. Its frozen release remains unchanged.",
+  "separate_holds": [
+    {
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49120006005",
+      "jobs": [
+        "exchange",
+        "buffer-only"
+      ],
+      "observed_failure": "Existing meth-types Git-blob assertion failed before uv verification; the source guard and source file were unchanged by the dependency PR.",
+      "disposition": "Retain failure and guard. No new method qualification or relaxation is claimed."
+    },
+    {
+      "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49120005964",
+      "job": "native-qc-receive",
+      "observed_failure": "GitHub artifact 15303996739 download returned 404; the workflow noted 13 December expiry.",
+      "disposition": "Unavailable original archive remains a receiving hold; no reconstruction or waiver."
+    }
+  ],
+  "acceptance_boundary": {
+    "status": "candidate",
+    "actual_current_base_installed_hook_required": true,
+    "all_required_provider_checks_required": true,
+    "receiving_main_verification_required": true,
+    "current_candidate_full_success_claimed": false,
+    "broader_assurance_completion_claimed": false,
+    "merge_or_rule_bypass": false
+  },
+  "initial_observed_base_revision": "49063f3441eb466a7b691fe39730de56287f440c",
+  "base_synchronization": {
+    "prior_head": "475269a080c359206656f9b24cca6e0158c956c7",
+    "receiving_main": "d75aeba055241309012914a7c837db4cd568c938",
+    "preserved_dependency_prs": [
+      260,
+      261
+    ],
+    "method": "Normal non-fast-forward merge tree computed with both parents retained; no force rewrite or competing file replacement.",
+    "latest_main_qualification": "Separate review of the actual receiving run; not inferred from this candidate receipt."
+  }
+}

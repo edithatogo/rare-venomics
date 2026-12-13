@@ -1,0 +1,126 @@
+{
+  "schema": "prior-package-receiving-reconciliation-v1",
+  "observed_utc": "2026-12-13T14:29:19.999407+00:00",
+  "package_id": "WP-V01-CLINICAL-INFORMATION-01",
+  "acceptance_scope": "Accepted clinical-information resource, descriptive literal inventory, public eligible release and exact receiving engineering evidence. Parent scientific and clinical validation limits are retained.",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/257",
+  "received_revision": "fa1b895b8935f38b7fd8e7a636b6b58c5dd26ad5",
+  "received_tree": "72f2fc4f725df5bb360319d9e3c87490595275df",
+  "parent_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+  "qualified_pr_head": "964b988f7477ac47a5cec7f3c2b8c0a6e057cd22",
+  "qualified_pr_merge": "c8afd05b2384fa47dab25980289c6a0516cc8da5",
+  "merged_at": "2026-12-13T14:01:15Z",
+  "qualified_and_received_tree_identical": true,
+  "source_fingerprint": "47e31628ecb939ee5886b2a45909921d9f7caf50b4c3baf7f1f93402333b7fe4",
+  "source_fingerprint_method": "Existing verifier function, independently reconstructed using pathlib.Path ordering and immutable Git blobs; matches native and fresh receiving receipts.",
+  "pr_native": {
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49118249222",
+    "artifact_id": 16677404896,
+    "artifact_bytes": 351138,
+    "artifact_sha256": "0b3824ce5b96536d96f9077fc8aa86ab17fccdbe3338ab5e386c197734e77cb1",
+    "zip_crc_verified": true,
+    "installed_hook_passed": true,
+    "replay_commit": "516e9818f4dac016d81b5f8a9f00a0bbda3fba27",
+    "full_checks": 44,
+    "passed_checks": 44,
+    "failed_checks": 0,
+    "omitted_checks": 0,
+    "source_files_staged": 47
+  },
+  "pr_required_providers": {
+    "strict_privacy_dependency_app_id": 15368,
+    "codecov_patch_app_id": 254,
+    "all_four_required_contexts_succeeded": true,
+    "all_twelve_pr_checks_succeeded": true,
+    "unresolved_threads": 0
+  },
+  "fresh_receiving_strict": {
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49118784933",
+    "job_id": 151095058592,
+    "artifact_id": 16677449524,
+    "artifact_bytes": 348189,
+    "artifact_sha256": "3223a5ade90b58a904e60e744fdb30256649ac5cb5eeffb22ebbee57f3078ac7",
+    "zip_crc_verified": true,
+    "status": "passed",
+    "clean_received_source": true,
+    "full_checks": 44,
+    "passed_checks": 44,
+    "failed_checks": 0,
+    "omitted_checks": 0,
+    "harness_tests": 799,
+    "harness_passed": 794,
+    "harness_skipped": 5,
+    "harness_skip_scope": "Separate independently pinned numerical-reference runtime capability cases; explicit skips retained.",
+    "publisher_tests_passed": 124
+  },
+  "receiving_assurance": {
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49118785487",
+    "all_seven_jobs_succeeded": true
+  },
+  "receiving_fair": {
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49118785030",
+    "status": "success"
+  },
+  "hub_receiving": {
+    "release_id": "2026-12-13-irukandji-clinical-information",
+    "manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+    "hub_repository": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas",
+    "hub_verified_revision": "48f963be2bcfd961a115c208ee531a1db8f0a3cc",
+    "release_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/48f963be2bcfd961a115c208ee531a1db8f0a3cc/releases/2026-12-13-irukandji-clinical-information",
+    "per_release_publication_status": "published_verified",
+    "per_release_inventory_status": "remote_verified",
+    "source_selected_objects_verified": 39,
+    "independent_remote_object_count": 41,
+    "independent_remote_total_bytes": 500842,
+    "provenance_sha256": "2e13daabd48a9670bd90d4813b963c5f80d262a0129097a837bcada4e97ee7cf"
+  },
+  "publication_execution": {
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49118784909",
+    "source_revision": "fa1b895b8935f38b7fd8e7a636b6b58c5dd26ad5",
+    "overall_conclusion": "failure",
+    "clinical_target_status": "published_verified",
+    "inventory_status": "remote_verified",
+    "publisher_verified_objects": 41,
+    "inventory_regular_objects": 40,
+    "provenance_separately_verified": true,
+    "artifact_id": 16678826055,
+    "artifact_sha256": "6de3caa73169f613378e694242625ca71565c980a54336f43a09dbc63a5d24f4",
+    "later_failed_steps": [
+      "Publish the validated result and interpretation bundle",
+      "Preserve exact expanded catalogue artifact using existing publisher",
+      "Preserve exact synthetic replay artifacts using existing publisher"
+    ],
+    "later_failure_interpretation": "The current-main guard stopping stale downstream publication after PR258 advanced main is an evidence-supported inference. Logs omit the remote SHA and exception message. No downstream success or exact cause is inferred from clinical target success."
+  },
+  "independent_evidence": [
+    {
+      "kind": "actual native and receiving review",
+      "sha256": "fce8a2b182c8a38c85f6ddcb274f306b92d47fc06ec4998f3dcce8e3748a00a6"
+    },
+    {
+      "kind": "actual independent 41-object Hub receiving review",
+      "sha256": "3115d09978e71ef596ed2c6c9b4de6ef23e5474dc5d65546d3da3233038c0e6c"
+    }
+  ],
+  "preservation": {
+    "selected_release_objects": 39,
+    "selected_objects_and_manifest_unchanged": true,
+    "earlier_freezes_original_sources_and_results_unchanged": true,
+    "failed_execution_and_initial_reviews_preserved": true
+  },
+  "reconciliation": {
+    "status": "received",
+    "path_reservations": "Released by the existing received status; prior writer paths retained as history.",
+    "carried_with_substantive_pr": 259,
+    "scientific_dependency_registry_changed": false,
+    "unfinished_parent_scientific_scope_closed": false,
+    "clinical_validation_claimed": false,
+    "new_heldout_performance_claimed": false,
+    "merge_mechanism": null
+  },
+  "limitations": [
+    "Documentation and literal inventory remain source-bound descriptions. They do not identify independent patients, first actual reporting, first care or unrecorded sequences.",
+    "No private narrative, source row key, individual label or detailed mapping is included.",
+    "This receipt qualifies immutable PR257 and its exact clinical release. Later dependency changes require their own current-base native/provider and receiving evidence."
+  ]
+}
