@@ -13,6 +13,7 @@ use std::collections::HashMap;
 
 pub mod dpb;
 pub mod export;
+pub mod platform;
 pub mod qc;
 pub use dpb::{
     DpbReport, DyeBiasMethod, DyeBiasSummary, NoobSummary, PoobahSummary, QcdpbOptions,
@@ -21,6 +22,10 @@ pub use dpb::{
 pub use export::{
     LimmaMValueExchange, deserialize_cg_f32_le, deserialize_cg_f64_le, deserialize_flags_le,
     serialize_cg_f32_le, serialize_cg_f64_le, serialize_flags_le,
+};
+pub use platform::{
+    ArrayPlatform, CollapseAuditSummary, ReplicateCollapseRule, collapse_replicates,
+    parse_epicv2_prefix,
 };
 pub use qc::{
     SampleQcStats, bis_conversion_control, compute_sample_qc, compute_sample_qc_with_pre_mask,
