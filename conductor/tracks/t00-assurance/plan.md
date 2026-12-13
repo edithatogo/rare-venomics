@@ -63,6 +63,11 @@ already-qualified six-tool route. Fresh health and strict execution are still
 required for the integrated candidate; no duplicate lint gate or broad waiver
 is introduced.
 
+RepoHealth is deferred as an advisory option. No specific implementation,
+version or validated longitudinal score is identified in the baseline.
+The existing A07 run window measures workflow behaviour, not a composite
+project-health score. Do not introduce another gate or claim a tool pass.
+
 ## A04 — fair research software
 
 Central advisory FAIR opt-in and the CFF/CodeMeta route are received. Official
@@ -90,6 +95,13 @@ qualification is not a live provider outage or rollback. No new property or
 mutation framework is required. The current continuation still needs its own
 integrated qualification and receiving evidence.
 
+The [14 December offline replay][mutations] binds the unchanged scripts at
+`cac228d`. The first baseline failed the archive path guard. With a physical
+temporary directory the ten baseline tests passed and all eleven faults
+were detected. Neither attempt changes the production safeguards.
+
+[mutations]: ../../../research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json
+
 ## A06 — release assurance
 
 PR #167 and its original HTTP 429 and repair evidence remain received and
@@ -115,14 +127,16 @@ distinct from queue CPU and incident MTTR. PR #211 removes duplicate
 Dependabot after actual merged Renovate updates and shared-policy inheritance
 were verified. Dashboard #18 updated at 2026-12-10T23:54:11Z after removal and
 reflects the changed FAIR, publisher and assurance workflows: 34 applicable
-Actions paths, 39 dependency files and 231 declarations. It omits the two
-newly added FAIR requirements files with 17+1 same-line hash pins. The current
-continuation repairs their formatting with preserved pip requirements and
-bounded pinned-extractor evidence; integrated qualification, actual receiving
-and provider discovery readback remain pending. The separate central registry
-row still records migration held and requires reconciliation. Preserve
-historical holds, source observations, HTTP 429 history, existing schedules
-and incomplete storage samples; no new scheduler or estate-wide claim.
+Actions paths, 39 dependency files and 231 declarations. That observation omitted
+the two FAIR requirements files. PR #214 repaired discovery. Central PR #423
+received the consumer row at `ea335c0cead1` on 12 December. A separate
+[13 December readback][provider] matches all 17 runtime pins and the build
+pin at `cac228d` after the PR #258 update. These observations supersede
+only the earlier discovery and registry gaps. Preserve prior failures,
+HTTP 429 history, schedules and incomplete storage samples. No estate-wide
+coverage or acceptance of failed scientific jobs is implied.
+
+[provider]: ../../../research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json
 
 ## A08 — Hub assurance
 
@@ -135,7 +149,14 @@ publisher and independently verifies six objects at Hub revision
 verification. The 34 offline records and exact PR209 V01/V02/T06/LOINC notices
 remain preserved, as does the guarded 9,428-byte README preimage and prior
 immutable notice. Dated native provider observations of 245 safe, seven
-unscanned, 19 queued and two unknown paths remain real coverage gaps.
+unscanned, 19 queued and two unknown paths are preserved. The [follow-up
+at the same revision][scan] matched all 28 outstanding object identities.
+Both unknowns now report safe; 26 remain queued. Antivirus sub-results
+cannot substitute for the aggregate disposition. The other 245 were not
+rechecked.
+
+[scan]: ../../../research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
+
 BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
 activation, new source rights and new scientific admission are not claimed.
 Unobserved provider coverage and the current continuation remain open.
@@ -157,8 +178,8 @@ Unobserved provider coverage and the current continuation remain open.
   current-base installed-hook, full Strict, privacy, dependency, coverage
   and applicable assurance checks, changed-blob readback and actual
   receiving-main evidence.
-- [ ] Observe the repaired 17+1 pins through the actual provider dashboard.
-- [ ] Reconcile this consumer's central registry row using that source-bound
+- [x] Observe the repaired 17+1 pins through the actual provider dashboard.
+- [x] Reconcile this consumer's central registry row using that source-bound
   evidence and the central repository's own review and receiving gates.
 
 Root's separate [repair receipt][repair] records actual identical pip
@@ -176,8 +197,8 @@ The 11 December snapshot lacked collaborator evidence and recorded disabled
 thread resolution. The A01 readback above supersedes those observations.
 Account MFA, recovery readiness and applicable external release controls
 remain unverified. The dated
-Hub observations of seven unscanned, 19 queued and two unknown paths remain
-coverage gaps. Optional alint, BioCroissant and external certification limits
+Hub observations are preserved; 26 follow-up paths remain queued.
+Optional alint, BioCroissant and external certification limits
 are preserved. No new publisher, scheduler, allocator, token, paid service,
 required check or human approval count is introduced.
 

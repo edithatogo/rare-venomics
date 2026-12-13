@@ -1,0 +1,932 @@
+{
+  "schema_version": 1,
+  "record_type": "provider_native_scan_followup",
+  "source_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "predecessor": {
+    "path": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-provider-scan.json",
+    "sha256": "4d1c58363546e750d6d582ad64da1e39ff896e066f8d49b93d4d46d2f2648b99",
+    "completed_at_utc": "2026-12-10T21:31:10.165649+00:00",
+    "status_counts": {
+      "safe": 245,
+      "unscanned": 7,
+      "queued": 19,
+      "unknown": 2
+    }
+  },
+  "repository": "edithatogo/rare-omics-atlas",
+  "repo_type": "dataset",
+  "revision": "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+  "metadata_endpoint": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/paths-info/872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+  "started_at_utc": "2026-12-13T21:28:22.598639+00:00",
+  "completed_at_utc": "2026-12-13T21:28:24.229350+00:00",
+  "scope": "Only the 28 previous non-safe or unknown paths. Public expanded paths-info metadata, no credentials or file content. One single-path follow-up only for absent security metadata. No refresh of the 245 historical safe observations.",
+  "verification": "Exact path, size, Git object ID and LFS SHA-256 (where present) matched predecessor metadata on every request. Response hashes cover decoded HTTP bodies, not file contents. Query numbers are one-based.",
+  "interpretation": "Status is the last provider security status or unknown if absent. Provider observations are time-bound even for immutable content. No independent malware scan, whole-collection clearance, pickle safety, rights or scientific admission inferred.",
+  "matched_path_count": 28,
+  "status_counts": {
+    "queued": 26,
+    "safe": 2
+  },
+  "transitions": {
+    "unscanned -> queued": 7,
+    "queued -> queued": 19,
+    "unknown -> safe": 2
+  },
+  "runtime": {
+    "python": "3.15.3",
+    "huggingface_hub": "2.4.0",
+    "httpx2": "2.16.0"
+  },
+  "command_format": "Join command_lines with LF and run from repository root. Exclusive output creation; use a clean source checkout. Later metadata can differ.",
+  "command_lines": [
+    "env -i PATH=/opt/homebrew/bin:/usr/bin:/bin HOME=/nonexistent HF_HUB_DISABLE_IMPLICIT_TOKEN=1 HF_HUB_DISABLE_TELEMETRY=1 python3 -I -B -c 'import hashlib,json,sys,platform,subprocess",
+    "from pathlib import Path",
+    "from datetime import datetime,UTC",
+    "from collections import Counter",
+    "import huggingface_hub as hf, httpx2",
+    "from huggingface_hub.utils import get_session",
+    "",
+    "def now(): return datetime.now(UTC).isoformat()",
+    "def digest(data): return hashlib.sha256(data).hexdigest()",
+    "def status(sec): return (sec or {}).get(\"status\") or \"unknown\"",
+    "source = subprocess.check_output([\"git\",\"rev-parse\",\"HEAD\"],text=True).strip()",
+    "assert source == \"cac228deb8557f4e65753d14de4d4e887ace5fbe\"",
+    "prior = Path(\"research/qualification/assurance-2026-12-11/fair-hub-refresh34-provider-scan.json\")",
+    "output = Path(\"research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json\")",
+    "assert not output.exists()",
+    "data = prior.read_bytes()",
+    "assert digest(data) == \"4d1c58363546e750d6d582ad64da1e39ff896e066f8d49b93d4d46d2f2648b99\"",
+    "base = json.loads(data)",
+    "revision = base[\"revision\"]",
+    "assert revision == \"872983372a3a7d3f3d63df5f6c97c3832623ecc5\"",
+    "previous = {r[\"path\"]:r for r in base[\"rows\"] if status(r[\"security\"]) != \"safe\"}",
+    "assert Counter(status(r[\"security\"]) for r in previous.values()) == {\"queued\":19,\"unscanned\":7,\"unknown\":2}",
+    "repo = \"edithatogo/rare-omics-atlas\"",
+    "endpoint = \"https://huggingface.co/api/datasets/\"+repo+\"/paths-info/\"+revision",
+    "assert hf.__version__ == \"2.4.0\"",
+    "api = hf.HfApi(token=False)",
+    "queries = []",
+    "rows = {}",
+    "def request_guard(req):",
+    "    assert req.method == \"POST\" and str(req.url) == endpoint",
+    "    assert not {\"authorization\",\"cookie\",\"proxy-authorization\"}.intersection(req.headers)",
+    "def observe(resp):",
+    "    assert resp.status_code == 200",
+    "    body = resp.read()",
+    "    queries[-1].update(http_status=resp.status_code,response_bytes=len(body),response_sha256=digest(body))",
+    "client = get_session()",
+    "client.event_hooks[\"request\"].append(request_guard)",
+    "client.event_hooks[\"response\"].append(observe)",
+    "def query(paths):",
+    "    queries.append(dict(requested_paths=paths,started_at_utc=now()))",
+    "    files = api.get_paths_info(repo,paths,repo_type=\"dataset\",revision=revision,expand=True,token=False)",
+    "    queries[-1][\"completed_at_utc\"] = now()",
+    "    assert sorted(f.path for f in files) == sorted(paths)",
+    "    for f in files:",
+    "        old = previous[f.path]",
+    "        identity = dict(path=f.path,size_bytes=f.size,oid=f.blob_id,lfs_sha256=f.lfs.sha256 if f.lfs else None)",
+    "        assert all(old[k] == v for k,v in identity.items())",
+    "        assert not f.lfs or f.lfs.size == f.size",
+    "        row = rows.setdefault(f.path,dict(**identity,previous_status=status(old[\"security\"]),observations=[]))",
+    "        row[\"observations\"].append(dict(query_number=len(queries),security=f.security))",
+    "        row[\"status\"] = status(f.security)",
+    "paths = list(previous)",
+    "for i in range(0,len(paths),10): query(paths[i:i+10])",
+    "for path in paths:",
+    "    if rows[path][\"observations\"][0][\"security\"] is None: query([path])",
+    "assert list(sorted(rows)) == sorted(paths)",
+    "results = [rows[p] for p in paths]",
+    "counts = Counter(r[\"status\"] for r in results)",
+    "transitions = Counter(r[\"previous_status\"]+\" -> \"+r[\"status\"] for r in results)",
+    "receipt = dict(schema_version=1,record_type=\"provider_native_scan_followup\",source_revision=source,",
+    "    predecessor=dict(path=str(prior),sha256=digest(data),completed_at_utc=base[\"completed_at_utc\"],status_counts=base[\"status_counts\"]),",
+    "    repository=repo,repo_type=\"dataset\",revision=revision,metadata_endpoint=endpoint,",
+    "    started_at_utc=queries[0][\"started_at_utc\"],completed_at_utc=now(),",
+    "    scope=\"Only the 28 previous non-safe or unknown paths. Public expanded paths-info metadata, no credentials or file content. One single-path follow-up only for absent security metadata. No refresh of the 245 historical safe observations.\",",
+    "    verification=\"Exact path, size, Git object ID and LFS SHA-256 (where present) matched predecessor metadata on every request. Response hashes cover decoded HTTP bodies, not file contents. Query numbers are one-based.\",",
+    "    interpretation=\"Status is the last provider security status or unknown if absent. Provider observations are time-bound even for immutable content. No independent malware scan, whole-collection clearance, pickle safety, rights or scientific admission inferred.\",",
+    "    matched_path_count=len(results),status_counts=counts,transitions=transitions,",
+    "    runtime=dict(python=platform.python_version(),huggingface_hub=hf.__version__,httpx2=httpx2.__version__),",
+    "    command_format=\"Join command_lines with LF and run from repository root. Exclusive output creation; use a clean source checkout. Later metadata can differ.\",",
+    "    command_lines=[\"env -i PATH=/opt/homebrew/bin:/usr/bin:/bin HOME=/nonexistent HF_HUB_DISABLE_IMPLICIT_TOKEN=1 HF_HUB_DISABLE_TELEMETRY=1 python3 -I -B -c \"+chr(39)+sys.orig_argv[-1].splitlines()[0],*sys.orig_argv[-1].splitlines()[1:-1],sys.orig_argv[-1].splitlines()[-1]+chr(39)],",
+    "    queries=queries,rows=results)",
+    "encoded = (json.dumps(receipt,indent=2,allow_nan=False)+\"\\n\").encode()",
+    "with output.open(\"xb\") as stream: stream.write(encoded)",
+    "print(len(queries),counts,transitions,digest(encoded))'"
+  ],
+  "queries": [
+    {
+      "requested_paths": [
+        "bronze/geo/GSE132181/GSE132181_BetaValues.csv.gz",
+        "bronze/geo/GSE132181/GSE132181_MethUnmeth.csv.gz",
+        "bronze/geo/GSE132181/GSE132181_RAW.tar",
+        "bronze/geo/GSE199836/GSE199836_RAW.tar",
+        "bronze/geo/GSE248215/GSE248215_normalized_data.txt.gz",
+        "bronze/geo/GSE248215/GSE248215_raw_counts.txt.gz",
+        "bronze/geo/GSE269416/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz",
+        "bronze/geo/GSE269416/GSE269416_RAW.tar",
+        "bronze/geo/GSE287744/GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+        "bronze/geo/GSE289158/GSE289158_RAW.tar"
+      ],
+      "started_at_utc": "2026-12-13T21:28:22.598639+00:00",
+      "http_status": 200,
+      "response_bytes": 9344,
+      "response_sha256": "d192495584e9056d8d04b139245b545f9c89d6b6a1dde27d88e6098e775ed2ce",
+      "completed_at_utc": "2026-12-13T21:28:23.315422+00:00"
+    },
+    {
+      "requested_paths": [
+        "bronze/geo/GSE334138/GSE334138_gene_counts.txt.gz",
+        "bronze/geo/GSE334138/GSE334138_gene_tpm.txt.gz",
+        "bronze/geo/GSE92866/GSE92866_series_matrix.txt.gz",
+        "bronze/geo/GSE97362/GSE97362_RAW.tar",
+        "bronze/reference/methylation/2026-12-09/originals-wave4-review.json",
+        "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+        "bronze/toxinology/ncsbc-24753265-v2/snakebite_dataset_workbook.xlsx",
+        "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_assembly_report.txt",
+        "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_genomic.fna.gz",
+        "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM3_ESM.xls"
+      ],
+      "started_at_utc": "2026-12-13T21:28:23.315466+00:00",
+      "http_status": 200,
+      "response_bytes": 8659,
+      "response_sha256": "f5c45cd7238af5114e6aebb413d8df986e086bfd4c272a3240411e9128f16668",
+      "completed_at_utc": "2026-12-13T21:28:23.816118+00:00"
+    },
+    {
+      "requested_paths": [
+        "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM4_ESM.xls",
+        "bronze/venomics/alatina-transcriptome/GEUJ01.1.fsa_nt.gz",
+        "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+        "bronze/venomics/chironex-proteome/pone.0047866.s001.xls",
+        "bronze/venomics/chironex-proteome/pone.0047866.s002.xlsx",
+        "bronze/venomics/chironex-proteome/pone.0047866.s004.xlsx",
+        "bronze/venomics/chironex-proteome/pone.0047866.s006.pdf",
+        "bronze/venomics/morbakka/GCA_003991215.1_MVIv1_genomic.fna.gz"
+      ],
+      "started_at_utc": "2026-12-13T21:28:23.816167+00:00",
+      "http_status": 200,
+      "response_bytes": 7443,
+      "response_sha256": "451436fbcbc275e882562d290399f9ed3f3bddfecfbd9896c04178174d2aab82",
+      "completed_at_utc": "2026-12-13T21:28:24.229066+00:00"
+    }
+  ],
+  "rows": [
+    {
+      "path": "bronze/geo/GSE132181/GSE132181_BetaValues.csv.gz",
+      "size_bytes": 2226632425,
+      "oid": "32eeb8f35169306be82d9f244efd263ee76565bf",
+      "lfs_sha256": "0a2a77fc4cb9ef03c1840bf4c92d324a3d9b9dd7e231324857c448f9ec39ad78",
+      "previous_status": "unscanned",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28206"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE132181/GSE132181_MethUnmeth.csv.gz",
+      "size_bytes": 3586062406,
+      "oid": "2bf50e52a86fe85318bf01df06c8c173cf543e3b",
+      "lfs_sha256": "aebbf47ffba26895d56e09ff3e84a08f410a2b1aaf56cde4d9881224c027b9df",
+      "previous_status": "unscanned",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28206"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE132181/GSE132181_RAW.tar",
+      "size_bytes": 5923256320,
+      "oid": "665279ff190fb9734503ca00012a2dbe958bc270",
+      "lfs_sha256": "e3a273769ff0addc39c36e188ea1f5a2a3ac81c11cf7f81981baa737ef1059f8",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28206"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+      "size_bytes": 3776665600,
+      "oid": "031ad2b389db81baefdc7353183df0c98128f023",
+      "lfs_sha256": "62883568342f3e176c04ef98e08b39b5b35bd415ecf6d765c3c1aa537ca3008c",
+      "previous_status": "unscanned",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28204"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE248215/GSE248215_normalized_data.txt.gz",
+      "size_bytes": 91799,
+      "oid": "a9e9d2994d5a813b63cffce4e90e1273cc193af9",
+      "lfs_sha256": "ac1ff5f6491262b7cc0e7d4ccff0ca34206b2a97d490ac3c8e2acda1510a53cd",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE248215/GSE248215_raw_counts.txt.gz",
+      "size_bytes": 50343,
+      "oid": "c50f01df8d702a15847d7ae1377c148723676e96",
+      "lfs_sha256": "1b32f9cdbec94b0271dc368b98197ce77aab33ef9db1852256bf91090cad857f",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE269416/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz",
+      "size_bytes": 1950493825,
+      "oid": "b498dcbcb731ee3c41f10201b86c2faf37449c5e",
+      "lfs_sha256": "a1d9a5c044aaad765dbc787649b9ab0efa36b20dd00c49e7d6dc393907294333",
+      "previous_status": "unscanned",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE269416/GSE269416_RAW.tar",
+      "size_bytes": 4478484480,
+      "oid": "0d211bd2522c3c3b1bdbee3e7ae0ef6a9b93b75b",
+      "lfs_sha256": "a3b61f85a589acee644ca9c6f0a7f2c341124e31dea747906c51602e91133353",
+      "previous_status": "unscanned",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28206"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE287744/GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+      "size_bytes": 2568044,
+      "oid": "5ed6792cf0c75b554ab0211c2cfd30ea359248ec",
+      "lfs_sha256": "28b88931c79d32cfe45d531d5fc2193966cdcfb997b037cfc3ef80551fa8f9b1",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE289158/GSE289158_RAW.tar",
+      "size_bytes": 13139374080,
+      "oid": "707a5339710bd8585cb1be8ff7bd43206fa5c199",
+      "lfs_sha256": "4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd",
+      "previous_status": "unscanned",
+      "observations": [
+        {
+          "query_number": 1,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28206"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE334138/GSE334138_gene_counts.txt.gz",
+      "size_bytes": 897696,
+      "oid": "aa32cffc93a8db35b203372316cece680e4c3ebb",
+      "lfs_sha256": "e5c7f1f5016f854e0428e5fccbe1820f021ad05c3348757412e85d74ff439763",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE334138/GSE334138_gene_tpm.txt.gz",
+      "size_bytes": 1091433,
+      "oid": "bb9cb00bb3efe6e1d5dbdbe8bd18c9f1005fe04e",
+      "lfs_sha256": "b1cd5c91f25490cf7002d7e55d90107aabd3a19b3c483880910172d0671f5fd2",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE92866/GSE92866_series_matrix.txt.gz",
+      "size_bytes": 8675215,
+      "oid": "9e2f0d9c26e8c992f9e808d59b07befd049c0a4a",
+      "lfs_sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28205"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+      "size_bytes": 2181539840,
+      "oid": "be2111c60aecfcddce875c0c98b7f634498927c2",
+      "lfs_sha256": "521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7",
+      "previous_status": "unscanned",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "unscanned",
+              "message": "",
+              "version": "1.5.5/28204"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/reference/methylation/2026-12-09/originals-wave4-review.json",
+      "size_bytes": 15958,
+      "oid": "d1099ad7010dec4667aa66c47753615a5dcd333d",
+      "lfs_sha256": null,
+      "previous_status": "unknown",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": true,
+            "status": "safe",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28206"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "safe"
+    },
+    {
+      "path": "bronze/reference/methylation/2026-12-10/large-originals-review.json",
+      "size_bytes": 13742,
+      "oid": "36f47a8409ead54b308bf25496e0ad767e71f198",
+      "lfs_sha256": null,
+      "previous_status": "unknown",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": true,
+            "status": "safe",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28206"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "safe"
+    },
+    {
+      "path": "bronze/toxinology/ncsbc-24753265-v2/snakebite_dataset_workbook.xlsx",
+      "size_bytes": 1070047,
+      "oid": "a6697d368c52b396762996e3aeeb9da20a312406",
+      "lfs_sha256": "396c993a545645039b3ef3d0f0dfbf8f5d3568dea2dd94692539d03078b8f465",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28205"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_assembly_report.txt",
+      "size_bytes": 157660606,
+      "oid": "9f4aad810156fa55108a77af98de2b36d79fe66a",
+      "lfs_sha256": "19d05b7be50183332e2a7ab3a45df8fddf52d511cd5475429fb838c0823feea4",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/alatina-genome/GCA_008930755.2_ASM893075v2_genomic.fna.gz",
+      "size_bytes": 453238025,
+      "oid": "11c7438c6ce6d5306216f63fcff2202892a88481",
+      "lfs_sha256": "90e3b511f22aa34c99817edc0e8a8d865cb998847dee9e0246e931345a6970c9",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM3_ESM.xls",
+      "size_bytes": 11930112,
+      "oid": "f0c2cedcde8c6881d43a856fcc08b42ac5485178",
+      "lfs_sha256": "dc81ee5ed4e7780d758e625a352020709b1806b35306d34f5ab9c1805a910430",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 2,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/alatina-supplements/12864_2016_2944_MOESM4_ESM.xls",
+      "size_bytes": 1498624,
+      "oid": "f66504fd9ba0d2e909a7fdc32950d15866137f6d",
+      "lfs_sha256": "ee1ded5da097adba590f966401c0f4208d7614c3e656baf481fac59dc19c1f44",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/alatina-transcriptome/GEUJ01.1.fsa_nt.gz",
+      "size_bytes": 12522659,
+      "oid": "6361f79015709f505b94ac03dd3962c5faf9b35d",
+      "lfs_sha256": "887a8481900e36abc866e08f238278632ba2f311d083d3880ac8a229c8e27194",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+      "size_bytes": 4506432,
+      "oid": "a532fba300c2529244f6cfd5db723f529cd5f2d0",
+      "lfs_sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/chironex-proteome/pone.0047866.s001.xls",
+      "size_bytes": 438272,
+      "oid": "42b1b7f5764abc63f78be9f26e6a8ed33e8001d4",
+      "lfs_sha256": "c27a3fa68b95d05a5df0449a6a2c6105906fb5cc423eddfcf5c7e64eb0891efe",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/chironex-proteome/pone.0047866.s002.xlsx",
+      "size_bytes": 423555,
+      "oid": "1c613bdb378ca65cdd60f126413170b5a4c217cc",
+      "lfs_sha256": "f36579ba471207e47979d48943cdd3ea62f88f74d6e2a7522ee4c88ca1acf200",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/chironex-proteome/pone.0047866.s004.xlsx",
+      "size_bytes": 454298,
+      "oid": "1f30e37f2bbad7a45e299e5140e0942e475732b6",
+      "lfs_sha256": "af394ff72d7b9375f98f7247649989b39a3601029cae2c36ca00196a042ace07",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/chironex-proteome/pone.0047866.s006.pdf",
+      "size_bytes": 2290973,
+      "oid": "46fe6d974cf71c21adaa2871b148fd8104722359",
+      "lfs_sha256": "52724b00e776bf5424ee934c7850a0e0500335b38fea27e6a08379505bc23e60",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    },
+    {
+      "path": "bronze/venomics/morbakka/GCA_003991215.1_MVIv1_genomic.fna.gz",
+      "size_bytes": 265620163,
+      "oid": "56b75864cdc7c88bb9ae13fbb6ab13208e7b72ba",
+      "lfs_sha256": "e5d7dac99d26965fd8c3924a00dba581196f510e458829d27a5250e190c1a0a8",
+      "previous_status": "queued",
+      "observations": [
+        {
+          "query_number": 3,
+          "security": {
+            "safe": false,
+            "status": "queued",
+            "av_scan": {
+              "status": "safe",
+              "message": "",
+              "version": "1.5.5/28207"
+            },
+            "pickle_import_scan": {
+              "status": "unscanned",
+              "pickleImports": [],
+              "version": "0.0.0"
+            }
+          }
+        }
+      ],
+      "status": "queued"
+    }
+  ]
+}
