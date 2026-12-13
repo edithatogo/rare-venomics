@@ -324,7 +324,7 @@ below. The later malformed-control-label finding leaves intended
 negative-control backgrounds unqualified pending corrected replay; the
 predecessor failure remains historical and supplies no scientific QC acceptance.
 The [existing
-receipt](../../../research/qualification/t07-native-reference-candidate.md#fixed-denominator-candidate-failure-and-reviewed-successor)
+receipt][t07-fixed-denom-receipt]
 preserves the failure, artifact identity and earlier merge-order evidence gaps.
 
 [Selected-contract.md](selected-contract.md) now includes the actual native
@@ -489,7 +489,7 @@ retains its V01 publication paths and sequential receiving priority.
 ### 27 November — actual T07.03h output review and next receiving rule
 
 [Full native output
-review](../../../research/qualification/t07-native-reference-candidate.md#27-november--actual-full-reference-qualification-and-independent-receiving-review)
+review][t07-full-native-review]
 records the passing initial full-reference candidate and independent
 408966-row/344498-pair census. Keep T07.03h open pending historical-field audit
 successor and exact current-base merge/receiving evidence. N1 receives #44's
@@ -508,7 +508,7 @@ active #42/#44 work.
 The original prepared consumer has been recovered with its exact recorded ZIP
 hash;
 see the [receiving
-record](../../../research/qualification/t07-native-reference-candidate.md#29-november--native-named-file-and-common-region-receiving).
+record][t07-nov29-receiving-record].
 Receive it within T07.02/.03 on the repaired #52 baseline; its receiving-main
 run 46238666091 passed all 34 strict checks with a clean working tree.
 The code reads manifest-pinned synthetic M-value files, reconciles named axes,
@@ -536,7 +536,7 @@ N1 and E2/E3 retain their existing gates.
 ### 29 November 2026 — bounded reference and named-consumer receiving
 
 The [durable receiving
-receipt](../../../research/qualification/t07-native-named-receiving-2026-11-29.json)
+receipt][t07-native-named-receiving]
 and [bounded
 archive](../../archive/t07_native_reference_consumer_20261129/index.md)
 record PR #55 merged at `1a91b6568cdc63edfc27141c61b5e72d21571413`, with
@@ -567,7 +567,7 @@ biological independence, institution, official device, N1 and E2/E3 remain open.
 ### 5 December — reuse established preprocessing/harmonisation
 
 The [route
-decision](../../../research/qualification/t02-replication-route-2026-12-05.md)
+decision][t02-replication-route]
 prioritises the selected HM450 discovery and possible same-platform replication.
 Do not rerun or reimplement accepted HM450 census, named limma or enrichment
 fixtures without a real changed contract. Use the existing native R route and
@@ -585,7 +585,7 @@ and reserved replication effects. No scientific processing in this increment.
 ### 5 December — bounded native technical export receiving
 
 The [native QC receiving
-receipt](../../../research/qualification/t07-native-qc-receiving-2026-12-05.md)
+receipt][t07-native-qc-receiving]
 reuses the accepted #55 artifact and existing QC/verification helpers.
 The actual local full-sized technical replay reconciled 486427 rows,
 408966 fixed eligible, 366308 legacy and 366397 corrected valid, 89
@@ -605,7 +605,7 @@ admission, N1 or E2/E3. Continue those named gates before inference.
 current-base hook, 34 strict checks, 186 harness tests and 44/44 patch lines;
 independent native QC replay reproduced all six counts. Receiving-main remains
 required. The [new full-size synthetic
-exchange](../../../research/qualification/t07-native-named-scale-2026-12-05.md)
+exchange][t07-native-named-scale]
 reuses the unchanged native consumer, 408966 invented rows and 22/36 samples,
 separate complete/sensitivity whole-family fits and independent OLS/uncertainty
 checks. Actual free hosted execution and receiving evidence pending; no local R
@@ -621,7 +621,7 @@ evidence. Independent QC receiving and the full-sized invented
 qualifications are complete at that scope. Do not repeat those
 unchanged workloads or treat them as production cohort ingestion.
 The [QC/admission
-handoff](../../../research/qualification/t02-qc-admission-handoff-2026-12-05.md)
+handoff][t02-qc-admission-handoff]
 now distinguishes the actual 89.6517% detection-only and 89.5911%
 combined valid rates. The sample-policy hold cannot be resolved
 by relabelling the denominator or lowering the threshold to pass
@@ -633,7 +633,7 @@ status change.
 ### 5 December — established independent sample QC comparator
 
 The [received MethylAid technical
-comparator](../../../research/qualification/t07-methylaid-comparator-2026-12-05.md)
+comparator][t07-methylaid-comparator]
 reuses published HM450-specific control and detection criteria and the exact
 previously qualified technical fixture. Native MethylAid diagnostics are
 separate from pOOBAH and the existing combined usable-M rule; preserve the
@@ -644,10 +644,10 @@ native and strict runs passed on the candidate and receiving main (native
 47523134598; strict 47523134590); the 8 December receipt reconciles this already
 executed scope. Prospective scientific sample-policy selection remains open.
 
-### 7 December — shared research evidence envelope for the synthetic receiving replay
+### 7 Dec — shared research evidence envelope for synthetic receiving replay
 
 Use the [retrospective T07 receiving evidence
-bundle](../../../research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md)
+bundle][t07-synthetic-native-receiving]
 as the first actual consumer of the central research evidence standard. It
 preserves an observed repeat of the accepted #136 exact-byte receiving check,
 its versioned input/parameter/environment references, the observed aggregate
@@ -675,7 +675,7 @@ source/institutional and N1 requirements remain open at their existing scope.
 ### 7 December — retained synthetic outputs and bounded acceptance
 
 The [retained-output
-successor](../../../research/qualification/t07-synthetic-native-acceptance-2026-12-07/README.md)
+successor][t07-synthetic-native-acceptance]
 and [dated
 review](../../../research/qualification/engineering-acceptance-2026-12-07.md)
 preserve the selected 28 original synthetic files and complete Gold projection,
@@ -698,7 +698,7 @@ remain.
 ## 8 December — non-R-first qualification
 
 [Updated non-R
-review](../../../research/qualification/non-r-methylation-backends-2026-12-08.md)
+review][non-r-methylation-backends]
 prioritises existing SeSAMe2 C and limma-core Rust, Pylluminator 2.2 as
 independent comparator, Bismark Rust 3.6.0 and Modkit for actual sequencing
 consumers. R isolated oracle/fallback for required sample-control and
@@ -712,10 +712,9 @@ required. No scientific admission or N1 freeze. Apply adversarial panel v2.
 The owner requested accelerator capability classification, CPU profiling,
 optional CPU/high-RAM/CUDA/TPU profiles and eventually comparable evidence.
 Reuse [the dependency
-decisions](../../../research/language-dependency-triage.md), [the measured CPU
-baseline](../../../research/qualification/accelerator-cpu-baseline-2026-12-09.json)
-and [the optional
-profiles](../../../research/experiments/execution-profiles.json). These are a
+decisions][language-dependency-triage], [the measured CPU
+baseline][accelerator-cpu-baseline] and [the optional
+profiles][execution-profiles]. These are a
 bounded planning/retrospective receipt, not a new scientific or live device
 acceptance. Existing T07 native diagnostics retain failed continuous and
 near-zero acceptance criteria. Before an FP64 producer extension, measure actual
@@ -780,11 +779,11 @@ existing readiness graph and independent receiving gates.
 
 \#171 merges the tested directory-order correction; see [actual independent
 native
-receipt](../../../research/qualification/sesame-rs-idat-directory-order-receiving-2026-12-09.json):
+receipt][sesame-rs-idat-dir-receiving]:
 24/120 exact before, 120/120 after, 10/10 original valid plain fixtures after;
 C/R each 11/11. Actual receiving-main verification remains separate. [Next
 metadata
-increment](../../../research/qualification/sesame-rs-idat-metadata-2026-12-09.md)
+increment][sesame-rs-idat-metadata]
 uses the existing four independent length-boundary fixtures and same test
 before/after an isolated prefix-decoding repair, plus actual R metadata readout.
 Full RunInfo, strict field validation, gzip, pairing, real-array and native
@@ -794,7 +793,7 @@ dependency or readiness-graph change.
 ## 9 December — first real shared numerical member
 
 The [observed metadata
-receipt](../../../research/qualification/sesame-rs-metadata-receiving-2026-12-09.json)
+receipt][sesame-rs-metadata-receiving]
 preserves #174 actual 1/4 before, 4/4 after Barcode length agreement and
 repeated numeric/directory results. R metadata not exposed; full five-field
 RunInfo remains unsupported. Actual #174 receiving-main checks separately
@@ -813,9 +812,9 @@ hosted compile/test/coverage required.
 
 \#175 first meth-types member passes actual 44/44 Strict, six native
 debug/release tests and 72/72 changed executable coverage; see [exact premerge
-receipt](../../../research/qualification/sesame-rs-meth-types-premerge-2026-12-09.json).
+receipt][sesame-rs-meth-types-premerge].
 Actual receiving remains separate. The [RunInfo
-successor](../../../research/qualification/sesame-rs-idat-runinfo-2026-12-09.md)
+successor][sesame-rs-idat-runinfo]
 retains the observed legacy-pair discrepancy, adds isolated full five-field
 records and tests absent/present-empty, preserves prior numeric/metadata
 regressions. No new dependency, reader acceptance or scientific gate. Continue
@@ -840,15 +839,15 @@ failures. All 279 public HM450 pairs/558 channels pass byte-integrity checks,
 without a selected manifest or assay/probe QC. Matched-mask/control C/R decision
 agreement on the unrelated technical fixture does not resolve continuous
 serialized disagreement. Both invented 408966-feature Rust comparisons retain
-failed relative-t criteria: 762 rows for 22 samples and 18 for 18 samples. The
-[fresh independent
-review](../../../research/qualification/native-method-current-base-review-2026-12-09.json)
+failed relative-t criteria: 762 rows for 22 samples and 18 for 18 samples.
+The [fresh independent
+review][native-method-current-base-review]
 distinguishes a changed R18 oracle digest and two changed exact-zero failure
 memberships from unchanged inputs and recorded native output hashes. It does not
 infer the runtime cause or change any tolerance.
 
 The [finite retention
-manifest](../../../research/releases/2026-12-09-native-method-diagnostics/manifest.json)
+manifest][native-method-diagnostics-manifest]
 registers the original 18 selected synthetic/aggregate members, plus a
 separately identified aggregate-only SeSAMe projection, through the existing T09
 publisher with no consumer stages. Historical bytes remain distinct from the
@@ -895,14 +894,14 @@ reports successful fixture verification and all seven native phases, including
 the new unrelated-fixture QC regression. The job nevertheless failed because its
 host uploader could not traverse the container-root-owned private output
 directory; no native artifact was retained. The [qualification
-record](../../../research/qualification/t07-cohort-native-qc-2026-12-09.md)
+record][t07-cohort-native-qc-record]
 preserves the exact candidate, log identity and failure boundary. A
 workflow-only ownership handoff preserves the private modes and numerical
 implementation. Fresh required checks and actual native artifact review remain
 mandatory; this failed attempt does not close the bounded implementation,
 selected-cohort execution, scientific parents or N1.
 
-### Native QC invocation: serialized-output receiving correction — 9 December 2026
+### Native QC: serialized-output receiving correction — 9 Dec 2026
 
 The [independent output-integrity
 finding](https://github.com/edithatogo/rare-venomics/pull/181#issuecomment-7550018339)
@@ -920,16 +919,17 @@ Ownership-successor [native run
 48297771287](https://github.com/edithatogo/rare-venomics/actions/runs/48297771287)
 retained a valid 101-member artifact. The frozen corrected receiver passed
 locally on that actual output, and the full 408966-row comparison has zero
-observed p/beta/M differences with exact NA/mask/reason/reference agreement. The
-fixture retains three MethylAid flags and false admission fields. The
-[qualification
-record](../../../research/qualification/t07-cohort-native-qc-2026-12-09.md)
+observed p/beta/M differences with exact NA/mask/reason/reference
+agreement. The
+fixture retains three MethylAid flags and false admission fields.
+The [qualification
+record][t07-cohort-native-qc-record]
 records exact artifact/source identities, failure history and the distinction
 between this preparation and the still-required corrected-head hosted
 gates/receiving. This does not close selected-cohort execution, T01/T02/T07
 scientific parents or N1.
 
-### #181 protected receiving and next private cohort invocation — 9 December 2026
+### #181 protected receiving and next private cohort invocation — 9 Dec 2026
 
 **Receiving disposition: completed for the bounded technical implementation and
 serialized-output receiving.** Protected main
@@ -971,9 +971,9 @@ and V01 callbacks are
 / passed; existing inputs/output reused and
 [48307128708](https://github.com/edithatogo/rare-venomics/actions/runs/48307128708)
 / successful activation check; no publication. The [qualification
-record](../../../research/qualification/t07-cohort-native-qc-2026-12-09.md) and
+record][t07-cohort-native-qc-record] and
 [combined independent
-review](../../../research/qualification/t07-cohort-native-qc-independent-review-2026-12-09.json)
+review][t07-cohort-native-qc-review]
 retain the exact source/artifact identities and [the final receiving
 receipt](https://github.com/edithatogo/rare-venomics/pull/181#issuecomment-7552349917).
 
@@ -991,7 +991,7 @@ selected-cohort execution and the T01/T02/T07 scientific parents open.
 
 The previously described next private invocation is complete. The [aggregate
 execution
-receipt](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
+receipt][t01-selected40-qc-execution]
 records 40 native completions, zero failed attempts and the exact
 runtime/source/output bindings. The independently qualified private runtime
 reproduced all seven unrelated native reference outputs byte for byte before
@@ -1000,10 +1000,10 @@ unobserved route; it is not a new prerequisite for this completed private
 workload.
 
 The [initial independent assay
-review](../../../research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md)
+review][selected40-initial-assay-review]
 records 23 technical retentions, 17 holds and zero exclusions. The [initial
 structural design
-review](../../../research/qualification/t01-initial-post-qc-design-2026-12-10.json)
+review][t01-initial-post-qc-design]
 completed with held status. The control-component supplement and any revised
 assay decision remain separately bound. Neither high usable-probe coverage nor
 successful process exit waives a flag; no 95% combined-valid-M sample
@@ -1017,7 +1017,7 @@ T01/T02/T07 scientific admission remain open. Optional Rust admission is
 separate from the qualified native fallback.
 
 The separate [control-component
-export](../../../research/qualification/selected-qc-2026-12-10-control-components-aggregate.json)
+export][selected-qc-control-components]
 is also complete: all 40 assays, all 848 canonical control rows per assay, all
 200 screening-score comparisons with zero residual, and byte-identical
 original screening files. The unchanged flags and thresholds remain in force.
@@ -1028,7 +1028,7 @@ separate decision.
 ## 10 December — control-informed adjudication and actual design received
 
 The [separately frozen assay
-addendum](../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md)
+addendum][selected40-assay-adjudication-addendum]
 now retains all 40 assays for subsequent technical/design review, with zero
 holds or exclusions. All 17 original numerical flags and the initial 23/17
 review remain preserved. The independent decision uses native control
@@ -1036,15 +1036,15 @@ responses and background separation, not a new numeric override, a 95%
 combined-valid-M gate or disease/design/effect consequences.
 
 The [direct original staining
-supplement](../../../research/qualification/selected-qc-2026-12-10-raw-staining-aggregate.json)
+supplement][selected-qc-raw-staining]
 received all 320 address-channel rows. All 44 native unavailable staining cells
 map to original Mean=0/NBeads=0; positive controls remain explicitly unavailable
 for 13 assays. No zero was imputed as a measured signal or conversion fraction.
 
 The [actual subsequent design
-invocation](../../../research/qualification/t01-component-post-qc-design-2026-12-10.json)
+invocation][t01-component-post-qc-design]
 exited zero. [Independent source and matrix
-receiving](../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md)
+receiving][selected40-post-qc-design-review]
 reconstructed all 126 full and leave-one-out matrices and matched every reported
 field. Those omission checks rebuilt observed factor levels. The 11+11 and 9+9
 full primary models have rank/residual-df 7/15 and 6/12; the original 22/22 and
@@ -1057,10 +1057,10 @@ the additional discovery fragility without changing assay dispositions.
 accepted private M/design implementation path after identical duplicate #196
 was closed. The fresh integrated design `0fa72b4d` and primary no-fit M receipt
 `b62ca362` have now completed against the unchanged `b86587b0` assay decisions.
-[Independent receiving](../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json)
+[Independent receiving][selected40-primary-m-review]
 checked all 16,358,640 literal M/NA cells and 817,932 study-feature audit rows.
 
-The [independent fixed-column review](../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json)
+The [independent fixed-column review][selected40-fixed-column-review]
 of the same six sealed `b86587b0` / `0fa72b4d` designs reports discovery
 readiness of 21/22 for primary and 20/22 for each position model; replication
 readiness is 18/18 for primary and 17/18 for each position model. The discovery
@@ -1069,7 +1069,7 @@ Exact rational and SVD checks agree across all 126 full/omission matrices.
 These are structural diagnostics, not effects or a new sample-exclusion rule.
 
 The interrupted first primary attempt and the later
-[array-row native exit 137](../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json)
+[array-row native exit 137][selected40-array-row-failed]
 remain preserved; no row-plus-column M job ran on this `b86587b0` lineage.
 Its candidate receipts retain false admission and effect flags.
 
@@ -1096,9 +1096,9 @@ methods, unfinished discovery comparisons and conditional consumers remain
 open. Preserve the historical 341-assay ledger, original no-fit flags,
 all 17 screening flags and both leave-one-out diagnostic conventions.
 
-[backend-native-candidate]: ../../../research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate
+[backend-native-candidate]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-native-reference-candidate.md#27-november--pr-27-receiving-reconciliation-and-full-eligible-reference-candidate
 
-[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[canonical-history]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 
 ## 10 December — streaming-reader runtime successor received
 
@@ -1119,12 +1119,12 @@ still precede actual replication. Empty invented selections do not qualify
 nonempty full-scale transfer, actual effects or final N2. Existing closures,
 original N1 and every earlier completed or failed attempt remain preserved.
 
-[streaming-runtime]: ../../../research/qualification/t07-streaming-m-reader-2026-12-10/README.md
+[streaming-runtime]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-streaming-m-reader-2026-12-10/README.md
 
 ## 10 December — canonical limma correction and both receiving pins
 
 The [bounded receiving
-record](../../../research/qualification/limma-canonical-receiving-2026-12-10.json)
+record][limma-canonical-receiving]
 records accepted producer `11c603d61bf3ee581f8c0dffd83d0fec4ff3088a` on the
 same tree as the independently reviewed native and PR hooks. Its three
 source-based arithmetic corrections preserve the original reference, fixtures
@@ -1209,9 +1209,9 @@ scale-workflow evaluation of candidate
 compatibility and producer-pin acceptance remain held until the original
 receiving criteria pass.
 
-[limma-pin]: ../../../research/contracts/limma-named-v1.json
-[full-exchange-receiving]: ../../../research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json
-[pr188-pin-repair]: ../../../research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json
+[limma-pin]: https://github.com/edithatogo/rare-venomics/blob/main/research/contracts/limma-named-v1.json
+[full-exchange-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json
+[pr188-pin-repair]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json
 
 ## 12 December — SRS-02b observed raw-signal and raw-beta boundary
 
@@ -1243,3 +1243,44 @@ note](../../../research/qualification/sesame-rs-srs03-qc-2026-12-12.md).
 This is synthetic and archived invented-fixture qualification only; real-array
 compatibility, D/P/B stages, full-scale limma numerical compatibility and
 scientific admission remain unchanged and held.
+
+[t07-fixed-denom-receipt]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-native-reference-candidate.md#fixed-denominator-candidate-failure-and-reviewed-successor
+[t07-full-native-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-native-reference-candidate.md#27-november--actual-full-reference-qualification-and-independent-receiving-review
+[t07-nov29-receiving-record]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-native-reference-candidate.md#29-november--native-named-file-and-common-region-receiving
+[t07-native-named-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-native-named-receiving-2026-11-29.json
+[t02-replication-route]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t02-replication-route-2026-12-05.md
+[t07-native-qc-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-native-qc-receiving-2026-12-05.md
+[t07-native-named-scale]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-native-named-scale-2026-12-05.md
+[t02-qc-admission-handoff]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t02-qc-admission-handoff-2026-12-05.md
+[t07-methylaid-comparator]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-methylaid-comparator-2026-12-05.md
+[t07-synthetic-native-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md
+[t07-synthetic-native-acceptance]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-synthetic-native-acceptance-2026-12-07/README.md
+[non-r-methylation-backends]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/non-r-methylation-backends-2026-12-08.md
+[language-dependency-triage]: https://github.com/edithatogo/rare-venomics/blob/main/research/language-dependency-triage.md
+[accelerator-cpu-baseline]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/accelerator-cpu-baseline-2026-12-09.json
+[execution-profiles]: https://github.com/edithatogo/rare-venomics/blob/main/research/experiments/execution-profiles.json
+[sesame-rs-idat-dir-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/sesame-rs-idat-directory-order-receiving-2026-12-09.json
+[sesame-rs-idat-metadata]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/sesame-rs-idat-metadata-2026-12-09.md
+[sesame-rs-metadata-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/sesame-rs-metadata-receiving-2026-12-09.json
+[sesame-rs-meth-types-premerge]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/sesame-rs-meth-types-premerge-2026-12-09.json
+[sesame-rs-idat-runinfo]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/sesame-rs-idat-runinfo-2026-12-09.md
+[native-method-current-base-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/native-method-current-base-review-2026-12-09.json
+[native-method-diagnostics-manifest]: https://github.com/edithatogo/rare-venomics/blob/main/research/releases/2026-12-09-native-method-diagnostics/manifest.json
+[t07-cohort-native-qc-record]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-cohort-native-qc-2026-12-09.md
+[t07-cohort-native-qc-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-cohort-native-qc-independent-review-2026-12-09.json
+[t01-selected40-qc-execution]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t01-selected40-qc-execution-2026-12-10.json
+[selected40-initial-assay-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-initial-assay-adjudication-v2-2026-12-10.md
+[t01-initial-post-qc-design]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t01-initial-post-qc-design-2026-12-10.json
+[selected-qc-control-components]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected-qc-2026-12-10-control-components-aggregate.json
+[selected40-assay-adjudication-addendum]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md
+[selected-qc-raw-staining]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected-qc-2026-12-10-raw-staining-aggregate.json
+[t01-component-post-qc-design]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t01-component-post-qc-design-2026-12-10.json
+[selected40-post-qc-design-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md
+[selected40-primary-m-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
+[selected40-fixed-column-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
+[selected40-array-row-failed]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
+[streaming-runtime]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-streaming-m-reader-2026-12-10/README.md
+[limma-pin]: https://github.com/edithatogo/rare-venomics/blob/main/research/contracts/limma-named-v1.json
+[full-exchange-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json
+[pr188-pin-repair]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json
+[limma-canonical-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/limma-canonical-receiving-2026-12-10.json
