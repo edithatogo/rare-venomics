@@ -70,6 +70,15 @@ Current delivery policy is in [workflow.md](workflow.md), domain rules in
 -
   [7 December engineering acceptance review](../research/qualification/engineering-acceptance-2026-12-07.md)
 
+## Current clinical information resource
+
+The [Irukandji clinical guide and eAtlas documentation inventory][clinical-info]
+connect primary clinical sources, the 51-field codebook, the new 17-field
+literal review, and the preserved report/care and sweating comparisons.
+Scientific readiness remains in the existing dependency registry.
+
+[clinical-info]: ../research/analyses/irukandji-clinical-information-2026-12-13/README.md
+
 ## Scientific streams
 
 - **Rare Disease (Rare Omics Atlas):** existing T01–T05 and applicable T07

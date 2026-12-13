@@ -1,0 +1,106 @@
+{
+  "schema": "v01-clinical-inventory-local-validation-v1",
+  "source_base": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8",
+  "baseline_status": "failed_required_native_tools_unavailable",
+  "baseline_receipt_sha256": "8c4cb241c307a5e03d20df5fccd7a2aa0817259afaa84d746799b6e44765baae",
+  "initial_focused_failure": {
+    "tests": 5,
+    "failures": 1,
+    "errors": 4,
+    "reason": "Invented zero-count salp category compared with a plain dictionary; repaired comparison uses Counter. Real source packet unaffected."
+  },
+  "initial_types_failure": {
+    "count": 11,
+    "reason": "Strict unknown-type narrowing required explicit validated casts; repaired."
+  },
+  "initial_coverage_failure": {
+    "reason": "Invalid module path supplied to coverage produced no data; corrected module name before acceptance.",
+    "coverage_claimed": false
+  },
+  "focused": {
+    "tests_passed": 9,
+    "statement_coverage": 100.0,
+    "branch_coverage": 100.0,
+    "statements": 133,
+    "branches": 60,
+    "ruff": "passed",
+    "pyright": "passed"
+  },
+  "packet_reproduction": {
+    "packet": true,
+    "occurrences": true,
+    "coverage": true
+  },
+  "implementation_sha256": "9f62f0feee975e3d38f5916266ab74c8ca849009e670e0b65aa6f058d31dcfaa",
+  "test_sha256": "0cd0ecb7d1f808c6258c96ef4d10dba5a043cf19b258ed2e6028f4868642d51d",
+  "independent_probes": {
+    "initial_passed": 16,
+    "initial_total": 18,
+    "repaired_passed": 22,
+    "repaired_total": 22
+  },
+  "strict_acceptance": "Requires actual current-base native hook/full hosted and receiving-main gates; no exclusion/waiver.",
+  "postchange_full": {
+    "source_base": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+    "status": "failed",
+    "receipt_sha256": "1e8607da525b6755b06fd11556a4f13508a1f2ce33631c64ccfbd60464b919b3",
+    "attempt": {
+      "started_at_utc": "2026-12-13T12:53:59.074566+00:00",
+      "ended_at_utc": "2026-12-13T12:54:47.258713+00:00",
+      "exit_code": 1,
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+      "log_sha256": "b45b1113fc75cb135a04f64c8c8e2dd9c41b15e8a0a205ecc2be5aac6b830b2c",
+      "local_native_toolchain_qualification": false
+    },
+    "harness_tests": 799,
+    "harness_environment_errors": 1,
+    "harness_skips": 5,
+    "harness_error": "Required isolated scanner paths/native hook unavailable. No new clinical-helper test failed.",
+    "limma_error": "cargo executable unavailable",
+    "patch_coverage_error": "Required native Rust coverage XML unavailable",
+    "failed_checks": [
+      "rust-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "workflow-lint",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "sesame-rust-format",
+      "sesame-rust-clippy",
+      "sesame-rust-test-debug",
+      "sesame-rust-test-release",
+      "sesame-rust-doctests",
+      "sesame-rust-docs",
+      "harness-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "sesame-rust-coverage",
+      "sesame-rust-advisories",
+      "sesame-rust-coverage-xml",
+      "sesame-rust-dependency-inventory",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "source-secrets",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml",
+      "artifact-sesame-rust-lcov.info",
+      "artifact-sesame-rust-coverage.xml"
+    ],
+    "hosted_native_replay_still_required": true
+  },
+  "publisher_after_registration": {
+    "tests": 124,
+    "elapsed_seconds": 3.516,
+    "status": "passed",
+    "scope": "Existing publisher regression suite after registering new metadata release; not an upload."
+  }
+}

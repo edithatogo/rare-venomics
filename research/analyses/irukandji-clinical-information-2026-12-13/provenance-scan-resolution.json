@@ -1,0 +1,72 @@
+{
+  "schema": "v01-clinical-provenance-scan-resolution-v1",
+  "observed_at_utc": "2026-12-13T13:53:23.346561+00:00",
+  "scope": "Adopt only the received existing privacy scanner capability after exact nonsecret review; preserve all clinical data, reference decisions, result files and reviewed release objects.",
+  "producer_repository": "edithatogo/repository-standards",
+  "producer_revision": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+  "producer_tree": "c908ab4dc17dcd44d11e4e820ba2801c13901533",
+  "producer_pull_requests": [
+    "https://github.com/edithatogo/repository-standards/pull/442",
+    "https://github.com/edithatogo/repository-standards/pull/445"
+  ],
+  "producer_receiving": {
+    "status": "received_for_privacy_scanner_capability",
+    "exact_received_tree_equals_tested_current_base_candidate": true,
+    "required_checks": [
+      "policy-gate",
+      "Analyze (actions)",
+      "Analyze (python)"
+    ],
+    "policy_full_suite_source": "https://github.com/edithatogo/repository-standards/actions/runs/49117454172",
+    "fresh_main_policy_run_claimed": false,
+    "policy_proof_reused_only_for_identical_received_tree": true,
+    "actual_main_privacy": "https://github.com/edithatogo/repository-standards/actions/runs/49117780409/job/151091916796",
+    "actual_main_behavioral": "https://github.com/edithatogo/repository-standards/actions/runs/49117780418/job/151091916536",
+    "actual_main_canary": "https://github.com/edithatogo/repository-standards/actions/runs/49117780418/job/151091916760",
+    "all_three_main_jobs": "success"
+  },
+  "historical_review": {
+    "introduced_consumer_revision": "4a164af28f78562d081cef26fc44ff702ce2a2a9",
+    "new_exact_occurrences": 3,
+    "previous_reviewed_occurrences": 8,
+    "actual_history_detected": 11,
+    "actual_history_reviewed": 11,
+    "actual_history_blocking": 0,
+    "synthetic_merge_admissions": 0,
+    "scope": "Each commit/path/rule/line/value digest is bound independently; no blanket rule, path, or hash exemption."
+  },
+  "current_representation": {
+    "independently_verified_original_review_sha256": "a9a222a7f4351de07f7546b1c4719fe37c42baf226fa8ab0364703baae0c2484",
+    "public_projection_sha256": "5f9f104acd6abf1b11ee38d192f1e135f1c5b9ec4c5d86a5a9a9053ef912a853",
+    "staged_admissions_applied": false,
+    "original_failed_receipts_preserved": true
+  },
+  "source_binding_review": [
+    {
+      "path": "clinical-source-review/central-consumer-nonsecret-semantic-review.json",
+      "sha256": "26ddc11615a39b959e647b893bf2aa605830d83b4ed739e7c20e7a8ec7c1ba44"
+    }
+  ],
+  "preserved_failures": [
+    "Initial generated CSV line-ending/manifest mismatch and malformed Conductor heading.",
+    "Initial clinical provenance hash matches and original public review bytes.",
+    "Original central full-suite local socket failures and capability skips.",
+    "Timestamp-dependent synthetic scanner fixture failed on receiving; fixed invented input retains all original assertions."
+  ],
+  "distinct_capability_holds": [
+    "Pre-existing central offline-image source qualification failure reproduced on unchanged base.",
+    "Conductor missing-manifest failure inherited from the Renovate-updated central submodule, reproduced on pre-repair main. Neither capability is adopted by this privacy pin."
+  ],
+  "unchanged_clinical_release": {
+    "manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+    "selected_objects": 39,
+    "final_reference_sha256": "eafecc20c889c0e09c25c9328689ada981b109ae4635732c7c701f507e151a4f",
+    "reviewed_source_or_results_changed": false
+  },
+  "consumer_receiving_still_required": [
+    "Exact API blob readback and publisher dry-run",
+    "Current-base installed native-hook replay and all applicable protected checks",
+    "Protected clinical merge and receiving-main verification",
+    "Existing trusted publisher and release-specific immutable HF readback"
+  ]
+}

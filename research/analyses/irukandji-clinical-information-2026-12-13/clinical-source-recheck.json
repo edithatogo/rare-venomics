@@ -1,0 +1,50 @@
+{
+  "schema": "v01-final-clinical-documentation-assessment-v1",
+  "at_utc": "2026-12-13T12:46:01.418387+00:00",
+  "reviewer": "/root/irukandji_clinical_sources",
+  "scope": "Integrated public clinical source matrix, literature inventory, and51-field codebook; no root adjudication or final reference read.",
+  "decision": "No material unsupported clinical content found in inspected documents; three bounded wording/provenance clarifications recorded.",
+  "files": {
+    "clinical-evidence-matrix.md": {
+      "bytes": 14388,
+      "sha256": "ca8288e3852074abaa694da8c042d6fb56537f182ec4c359a9cb1d2870673ab9"
+    },
+    "literature-source-inventory.json": {
+      "bytes": 58204,
+      "sha256": "9fe141cbf772b798c0e3826ad851ef0d3ea7551564ce9f741bf9511a06aa869e"
+    },
+    "semantic-codebook.md": {
+      "bytes": 9517,
+      "sha256": "cbcea02c60b432468d50611d605dbd16ad1fcaa9497ac06a6ebf5ad1fae42bca"
+    },
+    "semantic-codebook.csv": {
+      "bytes": 7508,
+      "sha256": "1c3b17971f6f83f9cab78efc26430573e7c9c3b3b9a69d705fb65ad3dc4c60cd"
+    }
+  },
+  "header_count": 51,
+  "ordered_headers_match_pinned_source": true,
+  "literal_review_fields": 17,
+  "literal_review_selection_matches_protocol": true,
+  "pccm_version": "12th edition2025, v1.03 includingJuly2026 updates",
+  "pccm_verified_locations": [
+    "Copyright/version page PDFindex2",
+    "Irukandji printedpage227 PDFindex234"
+  ],
+  "pccm_text_refs": [
+    "turn914474739view0",
+    "turn914474739view1"
+  ],
+  "pccm_source_url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf",
+  "visual_verification": false,
+  "dosage_recommendation_in_reviewed_matrix": false,
+  "independence_limit": "Reviewer authored initial literature matrix; read-only recheck of integration and official context. No independent authorship or final-reference validation claimed.",
+  "root_reference_read": false,
+  "repo_mutated": false,
+  "scientific_discovery_admitted": false,
+  "clarifications": [
+    "Scope literature-inventory privacy statement to earlier literature task, before later private B annotation.",
+    "Does-not-establish codebook phrases concern header/nonblank status alone; off-header content must retain actual wording.",
+    "Declare adjudication/completion only after actual acceptance and publication evidence."
+  ]
+}

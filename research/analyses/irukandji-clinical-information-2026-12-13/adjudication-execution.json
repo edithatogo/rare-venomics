@@ -1,0 +1,20 @@
+{
+  "schema": "v01-clinical-adjudication-execution-summary-v1",
+  "observed_interval_started_at_utc": "2026-12-13T12:30:44.491561+00:00",
+  "observed_interval_ended_at_utc": "2026-12-13T12:56:36.358865+00:00",
+  "observed_interval_seconds": 1551.867304,
+  "interval_definition": "Comparison/adjudication and final result integration interval, including tools, waiting, independent review and report writing; prior root source reading is not included. No active-time or per-unit workload estimate.",
+  "first_pass_a_seconds": 668.279,
+  "first_pass_b_seconds": 907.908,
+  "parallel_intervals_must_not_be_summed": true,
+  "units_read_by_both_firstpasses": 757,
+  "root_source_literals_read": 757,
+  "initial_root_explicit_unit_decisions": 564,
+  "final_root_explicit_unique_units": 566,
+  "independent_semantic_units": 250,
+  "provider_authenticated_independence": false,
+  "human_workload_estimated": false,
+  "reference_kind": "agent_reviewed_cell_literals",
+  "final_reference_sha256": "eafecc20c889c0e09c25c9328689ada981b109ae4635732c7c701f507e151a4f",
+  "independent_acceptance_sha256": "4b59d2e3a30a3492398f402c7bcea598adcbc818fa376b96db13bfafb5c614a0"
+}

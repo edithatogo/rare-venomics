@@ -1,0 +1,419 @@
+{
+  "schema": "pr256-independent-receiving-review-v1",
+  "reviewer": "/root/irukandji_scope_review",
+  "completed_at_utc": "2026-12-13T12:52:00.208894+00:00",
+  "decision": "accepted_exact_receiving_main_all_observed_runs_complete",
+  "pr": {
+    "number": 256,
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-12-13T12:40:34Z",
+    "merged_by": "edithatogo",
+    "head": "6bfcbc109c59dbb9cfccf4b1ebdc6be456c87a7f",
+    "base": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8",
+    "merge_commit": "7dd6983a219db76a18d033113f6c8ce637b3a156"
+  },
+  "receiving_commit": {
+    "sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+    "tree": "dd20e4afa443da9fbd3be519cbf53e1c674c8cff",
+    "parents": [
+      "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8"
+    ],
+    "message": "docs: clarify AIHW spelling while preserving immutable source (#256)\n\n* fix: correct typo 'instition' to 'institution' in AIHW animals release notes\n\n* Preserve immutable AIHW source and record spelling correction separately\n\n---------\n\nCo-authored-by: Hermes Agent <hermesagent@nousresearch.com>"
+  },
+  "current_main_at_final_check": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+  "merge_trigger": "GitHub reports merged_by edithatogo; no merge call by reviewer or integrator reported. Exact trigger not independently proven.",
+  "changed_files": [
+    {
+      "filename": "research/qualification/v01-aihw-editorial-note-2026-12-13.md",
+      "sha": "e8bb7dc929c7cd1a027cea29497b8129ff78386a",
+      "status": "added"
+    }
+  ],
+  "received_object_hashes": {
+    "csv": {
+      "bytes": 46195,
+      "sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349"
+    },
+    "note": {
+      "bytes": 911,
+      "sha256": "0bebe415b868d8a1879358f5d7b6f40216b82a414bf0253bcecfddc8f5218aff"
+    }
+  },
+  "tested_tree_matches_received_tree": true,
+  "candidate_receiving_source_fingerprint_matches": true,
+  "source_tree_sha256": "bedd77aaa8c9cdd809da37df84569f845a0439af1fa7a5e9e8e45fc39f583907",
+  "native_hook": {
+    "base": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8",
+    "candidate": "bd02ada16a791e8bf6dcc31ad4b9f509b7250856",
+    "tree": "dd20e4afa443da9fbd3be519cbf53e1c674c8cff",
+    "replay_commit": "d2f312c3d34404fa958e1d3bca9ce968ec69f328",
+    "hook_passed": true
+  },
+  "receiving_strict": {
+    "run_id": 49110729392,
+    "artifact_id": 16675161132,
+    "artifact_sha256": "344f7814b0a7b51c86af631f8952066f1211b30329e85514ccd72c73d0169360",
+    "artifact_bytes": 347451,
+    "metadata_digest_and_all_crc_verified": true,
+    "receipt_sha256": "3ede79159ca2250a071ca0928c890e7bf0c3cc6dbb7b45216803d570916cd448",
+    "status": "passed",
+    "scope": "full",
+    "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+    "dirty_paths": [],
+    "passed_checks": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "harness_tests": 790,
+    "harness_skips": 5,
+    "publisher_tests": 124,
+    "completed_at": "2026-12-13T12:45:28.769264+00:00"
+  },
+  "check_summary": {
+    "skipped": 3,
+    "success": 16
+  },
+  "checks": [
+    {
+      "id": 151071383977,
+      "name": "verify-assurance-release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453/job/151071383977",
+      "completed_at": "2026-12-13T12:46:13Z"
+    },
+    {
+      "id": 151071274915,
+      "name": "hosted-v01",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453/job/151071274915",
+      "completed_at": "2026-12-13T12:46:12Z"
+    },
+    {
+      "id": 151071274892,
+      "name": "hosted-pipeline",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453/job/151071274892",
+      "completed_at": "2026-12-13T12:50:03Z"
+    },
+    {
+      "id": 151071274872,
+      "name": "hosted-estate",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453/job/151071274872",
+      "completed_at": "2026-12-13T12:46:07Z"
+    },
+    {
+      "id": 151071274859,
+      "name": "hosted-assurance",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453/job/151071274859",
+      "completed_at": "2026-12-13T12:46:13Z"
+    },
+    {
+      "id": 151069641655,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453/job/151069641655",
+      "completed_at": "2026-12-13T12:40:37Z"
+    },
+    {
+      "id": 151069641112,
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "skipped",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729392/job/151069641112",
+      "completed_at": "2026-12-13T12:40:37Z"
+    },
+    {
+      "id": 151069640688,
+      "name": "CodeQL qualification (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588/job/151069640688",
+      "completed_at": "2026-12-13T12:43:24Z"
+    },
+    {
+      "id": 151069640680,
+      "name": "CodeQL qualification (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588/job/151069640680",
+      "completed_at": "2026-12-13T12:42:54Z"
+    },
+    {
+      "id": 151069640678,
+      "name": "Universal repository health qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588/job/151069640678",
+      "completed_at": "2026-12-13T12:41:23Z"
+    },
+    {
+      "id": 151069640637,
+      "name": "Python SAST qualification / OpenGrep SAST (Python)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588/job/151069640637",
+      "completed_at": "2026-12-13T12:40:59Z"
+    },
+    {
+      "id": 151069640605,
+      "name": "Release inventory and Grype qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588/job/151069640605",
+      "completed_at": "2026-12-13T12:41:50Z"
+    },
+    {
+      "id": 151069640527,
+      "name": "CodeQL qualification (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588/job/151069640527",
+      "completed_at": "2026-12-13T12:46:05Z"
+    },
+    {
+      "id": 151069640393,
+      "name": "Workflow security qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588/job/151069640393",
+      "completed_at": "2026-12-13T12:40:55Z"
+    },
+    {
+      "id": 151069640085,
+      "name": "strict-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453/job/151069640085",
+      "completed_at": "2026-12-13T12:45:52Z"
+    },
+    {
+      "id": 151069640028,
+      "name": "strict-verification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729392/job/151069640028",
+      "completed_at": "2026-12-13T12:45:37Z"
+    },
+    {
+      "id": 151069639852,
+      "name": "analysis",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729286/job/151069639852",
+      "completed_at": "2026-12-13T12:41:21Z"
+    },
+    {
+      "id": 151069639719,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729392/job/151069639719",
+      "completed_at": "2026-12-13T12:41:02Z"
+    },
+    {
+      "id": 151069639570,
+      "name": "FAIR software metadata (advisory)",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729404/job/151069639570",
+      "completed_at": "2026-12-13T12:41:05Z"
+    }
+  ],
+  "workflow_runs": [
+    {
+      "id": 49110729588,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729588",
+      "updated_at": "2026-12-13T12:46:06Z"
+    },
+    {
+      "id": 49110729404,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729404",
+      "updated_at": "2026-12-13T12:41:05Z"
+    },
+    {
+      "id": 49110729286,
+      "name": "Scorecard supply-chain security",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729286",
+      "updated_at": "2026-12-13T12:41:22Z"
+    },
+    {
+      "id": 49110729392,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729392",
+      "updated_at": "2026-12-13T12:45:38Z"
+    },
+    {
+      "id": 49110729453,
+      "name": "Publish reviewed medallion release",
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+      "event": "push",
+      "run_attempt": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49110729453",
+      "updated_at": "2026-12-13T12:50:04Z"
+    }
+  ],
+  "hf_continuation": {
+    "run_id": 49110729453,
+    "status": "success",
+    "artifact_id": 16675745122,
+    "artifact_sha256": "fa6f74814a83eb196b0ef0f85215b55b81d4ce6a676f93da15919df038707858",
+    "artifact_bytes": 95004,
+    "metadata_digest_and_all_crc_verified": true,
+    "receipt_summary": {
+      "receipts/catalogue-35-publication.json": {
+        "status": "already_published_verified",
+        "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+        "hub_verified_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+        "release_id": "2026-12-08-catalogue-35",
+        "scientific_admission": false
+      },
+      "receipts/input-publication.json": {
+        "status": "complete",
+        "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+        "hub_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+        "releases_count": 45,
+        "release_status_counts": {
+          "already_published_verified": 38,
+          "remote_verified": 7
+        },
+        "aihw": {
+          "release_id": "2026-12-10-v01-aihw-animals",
+          "status": "already_published_verified",
+          "hub_verified_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+          "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+          "remote_objects": []
+        }
+      },
+      "receipts/arrival-2026-12-08-catalogue-refresh.json": {
+        "status": "downloaded_verified",
+        "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+        "hub_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+        "release_id": "2026-12-08-catalogue-refresh"
+      },
+      "receipts/arrival-2026-12-08-t07-synthetic.json": {
+        "status": "downloaded_verified",
+        "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+        "hub_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+        "release_id": "2026-12-08-t07-synthetic"
+      },
+      "receipts/limma-replay-publication.json": {
+        "status": "already_published_verified",
+        "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+        "hub_verified_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+        "release_id": "2026-12-12-limma-replay-evidence",
+        "scientific_admission": false
+      },
+      "receipts/inventory.json": {
+        "status": "complete",
+        "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+        "hub_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+        "releases_count": 45,
+        "release_status_counts": {
+          "remote_verified": 45
+        },
+        "aihw": {
+          "release_id": "2026-12-10-v01-aihw-animals",
+          "status": "remote_verified",
+          "hub_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca",
+          "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+          "remote_objects": [
+            {
+              "local_sha256": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+              "observed_hash": "65e5d6a91dd70324223b734247a98312a46554a348d69df8806a22be19a8b349",
+              "path_in_repo": "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/table1-10-cells.csv",
+              "size_bytes": 46195,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+              "observed_hash": "2c5073541a38fcb9d958437b1399fbdb8a8b268a90c8d090c6f0c2652f2e67f5",
+              "path_in_repo": "releases/2026-12-10-v01-aihw-animals/NOTICE.md",
+              "size_bytes": 3612,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+              "observed_hash": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a",
+              "path_in_repo": "bronze/public-aggregates/aihw/contact-with-animals/2026-12-10/source-rights-projection-review.json",
+              "size_bytes": 10983,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            },
+            {
+              "local_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+              "observed_hash": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+              "path_in_repo": "releases/2026-12-10-v01-aihw-animals/manifest.json",
+              "size_bytes": 1788,
+              "status": "verified",
+              "verification_method": "download_sha256"
+            }
+          ]
+        }
+      },
+      "output/skip.json": {
+        "status": "already_published_verified",
+        "source_revision": "7dd6983a219db76a18d033113f6c8ce637b3a156",
+        "analysis_id": "6680067a6f1a90dff65381577ffcdde2140add76740602a24e8ad98643f6ee66",
+        "known_output_hub_revision": "e60396690fc9c02c6c9eb1be2ba1bc5c118b60ca"
+      }
+    },
+    "interpretation": "Existing eligible releases were verified. AIHW remains the immutable four-object release with original CSV hash; pipeline result was already published and not recomputed. No new clinical dataset, scientific release or source edit is inferred.",
+    "verification_level": "Reviewer independently downloaded/validated actual CI artifacts and inspected retained immutable Hub download-hash receipts; no additional separate direct HF object download."
+  },
+  "reviewer_mutation_performed": false,
+  "clinical_review_b_or_adjudication_inspected": false,
+  "remaining_blockers": []
+}

@@ -1,0 +1,16 @@
+{
+  "schema": "v01-api-staging-receiving-repair-v1",
+  "initial_dry_run_status": "failed_size_mismatch",
+  "generated_codebook_initial_sha256": "1c3b17971f6f83f9cab78efc26430573e7c9c3b3b9a69d705fb65ad3dc4c60cd",
+  "generated_codebook_canonical_lf_sha256": "58a46c3021f5679e1b70cd54ce394931c4e8b5e32230ed9281a0d5748e6acb2c",
+  "generated_codebook_initial_bytes": 7508,
+  "generated_codebook_canonical_bytes": 7456,
+  "codebook_csv_parsed_rows_identical": true,
+  "original_source_artifacts_changed": false,
+  "clinical_reference_or_results_changed": false,
+  "initial_health_failure": "Conductor prose line beginning #30 parsed as malformed heading (MD018); changed to Issue #30.",
+  "repaired_manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+  "manifest_objects": 39,
+  "required_next_step": "Exact API blob readback, dry-run, actual native-hook replay and required hosted gates on repaired head.",
+  "initial_source_commit": "83bd9efcae890f7cbc6be20e4c0443ba790da512"
+}

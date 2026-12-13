@@ -1,0 +1,1617 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "repository_revision": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8",
+  "scope": "Bounded primary clinical source and official-reference audit for Irukandji documentation domains; not systematic review, meta-analysis or clinical guidance.",
+  "queries": [
+    {
+      "provider": "PubMed connector",
+      "query": "Irukandji syndrome clinical prospective retrospective trial",
+      "sort": "relevance",
+      "total_count": 2,
+      "returned": 2,
+      "interpretation": "Overrestrictive all-terms discovery query; replaced by single-concept query."
+    },
+    {
+      "provider": "PubMed connector",
+      "query": "Irukandji",
+      "sort": "publication_date",
+      "offsets": [
+        0,
+        50,
+        100
+      ],
+      "total_count": 113,
+      "returned_counts": [
+        49,
+        50,
+        13
+      ],
+      "next_offset": null,
+      "hydrated_records": 112,
+      "unique_pmids": 112,
+      "notes": [
+        "Provider reported 113 matches but hydrated 112 records across pages; no warning identified which result was absent. No assertion of complete retrieval.",
+        "Discovery abstracts bounded to 1000 characters; selected supporting records re-fetched with complete abstracts. Remaining clipped discovery abstracts are not treated as fully reviewed.",
+        "MeSH and author nested lists were bounded; complete bibliographic identity and cited abstracts support this bounded matrix.",
+        "One indexed molecular paper carries 2026-12-15 issue date; not used to support human clinical claims."
+      ]
+    },
+    {
+      "provider": "web system1",
+      "queries": [
+        "site.ambulance.qld.gov.au \"Irukandji\" clinical guideline",
+        "site.mja.com.au \"Irukandji\" \"cardiac failure\""
+      ],
+      "purpose": "Official current clinical-reference verification and primary case-report discovery"
+    }
+  ],
+  "selected_primary_sources": [
+    {
+      "pmid": "9887916",
+      "title": "A year's experience of Irukandji envenomation in far north Queensland.",
+      "citation": "M Little, R F Mulcahy. A year's experience of Irukandji envenomation in far north Queensland. The Medical journal of Australia. 1998 Dec 7-21;169(11-12):638-41. doi:10.5694/j.1326-5377.1998.tb123443.x. PMID:9887916.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9887916/",
+      "doi": "10.5694/j.1326-5377.1998.tb123443.x",
+      "publication_date": "1998 Dec 7-21",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 661,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "12492390",
+      "title": "Severity of Irukandji syndrome and nematocyst identification from skin scrapings.",
+      "citation": "Truc T Huynh, Jamie Seymour, Peter Pereira, et al. Severity of Irukandji syndrome and nematocyst identification from skin scrapings. The Medical journal of Australia. 2003 Jan 06;178(1):38-41. doi:10.5694/j.1326-5377.2003.tb05041.x. PMID:12492390.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12492390/",
+      "doi": "10.5694/j.1326-5377.2003.tb05041.x",
+      "publication_date": "2003 Jan 06",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1858,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "23508658",
+      "title": "Long-term analysis of Irukandji stings in Far North Queensland.",
+      "citation": "Teresa J Carrette, Jamie J Seymour. Long-term analysis of Irukandji stings in Far North Queensland. Diving and hyperbaric medicine. 2013 Mar;43(1):9-15. PMID:23508658.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23508658/",
+      "doi": null,
+      "publication_date": "2013 Mar",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1746,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "19409658",
+      "title": "Irukandji syndrome case series from Australia's Tropical Northern Territory.",
+      "citation": "Christopher P Nickson, Edith B Waugh, Susan P Jacups, et al. Irukandji syndrome case series from Australia's Tropical Northern Territory. Annals of emergency medicine. 2009 Sep;54(3):395-403. doi:10.1016/j.annemergmed.2009.03.022. PMID:19409658.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19409658/",
+      "doi": "10.1016/j.annemergmed.2009.03.022",
+      "publication_date": "2009 Sep",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1945,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "15588216",
+      "title": "Irukandji syndrome in northern Western Australia: an emerging health problem.",
+      "citation": "Conrad J Macrokanis, Nicole L Hall, Jacki K Mein. Irukandji syndrome in northern Western Australia: an emerging health problem. The Medical journal of Australia. 2004 Dec 6-20;181(11-12):699-702. doi:10.5694/j.1326-5377.2004.tb06527.x. PMID:15588216.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15588216/",
+      "doi": "10.5694/j.1326-5377.2004.tb06527.x",
+      "publication_date": "2004 Dec 6-20",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 2263,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "23039299",
+      "title": "Randomised trial of magnesium in the treatment of Irukandji syndrome.",
+      "citation": "Nora McCullagh, Peter Pereira, Paul Cullen, et al. Randomised trial of magnesium in the treatment of Irukandji syndrome. Emergency medicine Australasia : EMA. 2012 Oct;24(5):560-5. doi:10.1111/j.1742-6723.2012.01602.x. PMID:23039299.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23039299/",
+      "doi": "10.1111/j.1742-6723.2012.01602.x",
+      "publication_date": "2012 Oct",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1611,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "20507250",
+      "title": "Intracerebral hemorrhage and death after envenoming by the jellyfish Carukia barnesi.",
+      "citation": "Peter Pereira, Jane Barry, Michael Corkeron, et al. Intracerebral hemorrhage and death after envenoming by the jellyfish Carukia barnesi. Clinical toxicology (Philadelphia, Pa.). 2010 May;48(4):390-2. doi:10.3109/15563651003662675. PMID:20507250.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20507250/",
+      "doi": "10.3109/15563651003662675",
+      "publication_date": "2010 May",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 837,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "20500249",
+      "title": "'To swim or not to swim': the impact of jellyfish stings causing Irukandji Syndrome in Tropical Queensland.",
+      "citation": "Jennifer J Sando, Kim Usher, Petra Buettner. 'To swim or not to swim': the impact of jellyfish stings causing Irukandji Syndrome in Tropical Queensland. Journal of clinical nursing. 2010 Jan;19(1-2):109-17. doi:10.1111/j.1365-2702.2009.03034.x. PMID:20500249.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20500249/",
+      "doi": "10.1111/j.1365-2702.2009.03034.x",
+      "publication_date": "2010 Jan",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1910,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "40763722",
+      "title": "Probable Irukandji-Like Syndrome in the US Florida Keys.",
+      "citation": "Niki Viradia, Jesica Miroslava Godinez Paredes, Michael Kron. Probable Irukandji-Like Syndrome in the US Florida Keys. The American journal of tropical medicine and hygiene. 2025 Oct 01;113(4):917-918. doi:10.4269/ajtmh.25-0217. PMID:40763722.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40763722/",
+      "doi": "10.4269/ajtmh.25-0217",
+      "publication_date": "2025 Oct 01",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 989,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "22000547",
+      "title": "Irukandji sydrome in the Torres Strait: a series of 8 cases.",
+      "citation": "Lachlan J McIver, Irene G Tjhung, Shaun T Parish, et al. Irukandji sydrome in the Torres Strait: a series of 8 cases. Wilderness & environmental medicine. 2011 Dec;22(4):338-42. doi:10.1016/j.wem.2011.08.002. PMID:22000547.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22000547/",
+      "doi": "10.1016/j.wem.2011.08.002",
+      "publication_date": "2011 Dec",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1558,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "34145581",
+      "title": "Fatal jellyfish envenoming-Pediatric and geographic vulnerabilities.",
+      "citation": "Marianne Tiemensma, Bart J Currie, Roger W Byard. Fatal jellyfish envenoming-Pediatric and geographic vulnerabilities. Journal of forensic sciences. 2021 Sep;66(5):2006-2009. doi:10.1111/1556-4029.14753. PMID:34145581.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34145581/",
+      "doi": "10.1111/1556-4029.14753",
+      "publication_date": "2021 Sep",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 897,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "35638940",
+      "title": "Use of clonidine in the treatment of Irukandji syndrome: A 4-year retrospective cohort study on safety, efficacy and clinical utility.",
+      "citation": "Ari Isman, Jamie Seymour, Mark Little. Use of clonidine in the treatment of Irukandji syndrome: A 4-year retrospective cohort study on safety, efficacy and clinical utility. Emergency medicine Australasia : EMA. 2022 Aug;34(4):504-508. doi:10.1111/1742-6723.14017. PMID:35638940.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35638940/",
+      "doi": "10.1111/1742-6723.14017",
+      "publication_date": "2022 Aug",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1825,
+      "abstract_copied": false
+    },
+    {
+      "pmid": "12174784",
+      "title": "Cnidarian (coelenterate) envenomations in Hawai'i improve following heat application.",
+      "citation": "Cedric M Yoshimoto, Angel Anne Yanagihara. Cnidarian (coelenterate) envenomations in Hawai'i improve following heat application. Transactions of the Royal Society of Tropical Medicine and Hygiene. 2002;96(3):300-3. doi:10.1016/s0035-9203(02)90105-7. PMID:12174784.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12174784/",
+      "doi": "10.1016/s0035-9203(02)90105-7",
+      "publication_date": "2002",
+      "evidence_depth": "complete PubMed abstract and bibliographic metadata",
+      "abstract_chars": 1032,
+      "abstract_copied": false
+    }
+  ],
+  "additional_primary_full_text": [
+    {
+      "pmid": "12492390",
+      "url": "https://www.mja.com.au/journal/2003/178/1/severity-irukandji-syndrome-and-nematocyst-identification-skin-scrapings",
+      "depth": "Publisher HTML methods/results/discussion inspected with web retrieval",
+      "locations": [
+        "Methods, retrospective and prospective series",
+        "Results, cardiac findings and skin scrapings"
+      ],
+      "ref": "turn583267757view0"
+    },
+    {
+      "pmid": "15588216",
+      "url": "https://www.mja.com.au/journal/2004/181/11/irukandji-syndrome-northern-western-australia-emerging-health-problem",
+      "depth": "Publisher HTML methods/results/definition table inspected",
+      "locations": [
+        "Methods",
+        "Symptoms and signs",
+        "Treatment and outcomes",
+        "Box 1",
+        "Box 2"
+      ],
+      "ref": "turn583267757view1"
+    },
+    {
+      "pmid": "14636148",
+      "url": "https://www.mja.com.au/journal/2003/179/11/another-cause-irukandji-stingings",
+      "depth": "Full publisher letter inspected",
+      "locations": [
+        "First case paragraph and reference 2"
+      ],
+      "ref": "turn691546256search3",
+      "relationship": "Explicit follow-up of previously published 2001 patient, PMID11314837; not another person."
+    }
+  ],
+  "official_sources": [
+    {
+      "id": "QH_PCCM12_2025_v1.03",
+      "title": "Primary Clinical Care Manual, 12th edition 2025, version 1.03 (updates July 2026)",
+      "url": "https://www.health.qld.gov.au/__data/assets/pdf_file/0022/1447051/PCCM_full.pdf",
+      "locations": [
+        "Copyright/version page",
+        "Printed page 227 / PDF index234, Irukandji syndrome"
+      ],
+      "evidence": "Official PDF retrieved via web text; no original PDF-byte hash claimed.",
+      "ref": "turn439440863view2",
+      "rights": "CC BY-NC-SA4.0 stated on copyright page; cited/paraphrased here, no PDF redistributed."
+    },
+    {
+      "id": "QAS_MARINE_2024",
+      "title": "Queensland Ambulance Service, Clinical Practice Guidelines: Envenomation – Marine",
+      "url": "https://www.ambulance.qld.gov.au/__data/assets/pdf_file/0016/219121/cpg_envenomation_marine.pdf",
+      "version": "September 2024",
+      "evidence": "Official indexed guideline excerpt; only corroborative clinical domains, no new treatment rule.",
+      "ref": "turn691546256search7"
+    },
+    {
+      "id": "QPIC_SEA_CREATURES",
+      "title": "Queensland Poisons Information Centre: Sea creature bites and stings",
+      "url": "https://www.poisonsinfo.health.qld.gov.au/bites-and-stings/sea-creature-bites-and-stings",
+      "evidence": "Official public reference excerpt",
+      "ref": "turn691546256search0"
+    }
+  ],
+  "inventory": [
+    {
+      "pmid": "42731606",
+      "title": "Too hot, too cold or just right? The influence of environmental temperature on the venom of the Irukandji jellyfish Carukia barnesi across two life stages.",
+      "publication_date": "2026 Dec 15",
+      "doi": "10.1016/j.toxicon.2026.109305",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42731606/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40763722",
+      "title": "Probable Irukandji-Like Syndrome in the US Florida Keys.",
+      "publication_date": "2025 Oct 01",
+      "doi": "10.4269/ajtmh.25-0217",
+      "pmcid": "PMC12493255",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40763722/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "40174167",
+      "title": "Cubozoans (Cnidaria, Cubozoa) in the western Caribbean Sea: new and additional records of Carybdea xaymacana, Alatina alata, and Tamoya cf. haplonema.",
+      "publication_date": "2025 Mar 19",
+      "doi": "10.11646/zootaxa.5609.1.2",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40174167/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37572796",
+      "title": "Rapid and permanent cytotoxic effects of venom from Chiropsella bronzie and Malo maxima on human skeletal and cardiac muscle cells.",
+      "publication_date": "2023 Sep",
+      "doi": "10.1016/j.toxicon.2023.107250",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37572796/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "37272501",
+      "title": "Interventions for the symptoms and signs resulting from jellyfish stings.",
+      "publication_date": "2023 Jun 05",
+      "doi": "10.1002/14651858.CD009688.pub3",
+      "pmcid": "PMC10240560",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37272501/",
+      "publication_types": [
+        "Systematic Review",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "37251904",
+      "title": "Differences in clinical manifestations between cases stung by single-tentacle and multiple-tentacle box jellyfish over two decades.",
+      "publication_date": "2023 May",
+      "doi": "10.1016/j.heliyon.2023.e16374",
+      "pmcid": "PMC10208881",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/37251904/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35925949",
+      "title": "Environmental drivers of the occurrence and abundance of the Irukandji jellyfish (Carukia barnesi).",
+      "publication_date": "2022",
+      "doi": "10.1371/journal.pone.0272359",
+      "pmcid": "PMC9352007",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35925949/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "35638940",
+      "title": "Use of clonidine in the treatment of Irukandji syndrome: A 4-year retrospective cohort study on safety, efficacy and clinical utility.",
+      "publication_date": "2022 Aug",
+      "doi": "10.1111/1742-6723.14017",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35638940/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "35641559",
+      "title": "Inducing metamorphosis in the irukandji jellyfish Carukia barnesi.",
+      "publication_date": "2022 May 31",
+      "doi": "10.1038/s41598-022-12812-2",
+      "pmcid": "PMC9156746",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/35641559/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "36583407",
+      "title": "There's something in the water: an overview of jellyfish, their stings, and treatment.",
+      "publication_date": "2022",
+      "doi": "10.5603/IMH.2022.0034",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/36583407/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34145581",
+      "title": "Fatal jellyfish envenoming-Pediatric and geographic vulnerabilities.",
+      "publication_date": "2021 Sep",
+      "doi": "10.1111/1556-4029.14753",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34145581/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "34040609",
+      "title": "Immunological Responses to Envenomation.",
+      "publication_date": "2021",
+      "doi": "10.3389/fimmu.2021.661082",
+      "pmcid": "PMC8141633",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/34040609/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "33383955",
+      "title": "Differences in Cardiac Effects of Venoms from Tentacles and the Bell of Live Carukia barnesi: Using Non-Invasive Pulse Wave Doppler.",
+      "publication_date": "2020 Dec 29",
+      "doi": "10.3390/toxins13010019",
+      "pmcid": "PMC7824248",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33383955/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "33070064",
+      "title": "Coastal acidification and deoxygenation enhance settlement but do not influence movement behaviour of creeping polyps of the Irukandji jellyfish, Alatina alata (Cubozoa).",
+      "publication_date": "2020 Dec",
+      "doi": "10.1016/j.marenvres.2020.105175",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/33070064/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "32604451",
+      "title": "Irukandji-like syndrome caused by single-tentacle box jellyfish found in Thailand, 2007-2019.",
+      "publication_date": "2020",
+      "doi": "10.5603/IMH.2020.0017",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/32604451/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "31176232",
+      "title": "Extreme, but not moderate climate scenarios, impart sublethal effects on polyps of the Irukandji jellyfish, Carukia barnesi.",
+      "publication_date": "2019 Oct 01",
+      "doi": "10.1016/j.scitotenv.2019.05.451",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/31176232/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "28711467",
+      "title": "Retrospective study of jellyfish envenomation in emergency wards in Guadeloupe between 2010 and 2016: When to diagnose Irukandji syndrome?",
+      "publication_date": "2017 Oct",
+      "doi": "10.1016/j.toxicon.2017.07.011",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28711467/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "28686221",
+      "title": "Evaluation of Cyanea capillata Sting Management Protocols Using Ex Vivo and In Vitro Envenomation Models.",
+      "publication_date": "2017 Jul 07",
+      "doi": "10.3390/toxins9070215",
+      "pmcid": "PMC5535162",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28686221/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S.",
+        "Research Support, N.I.H., Extramural"
+      ]
+    },
+    {
+      "pmid": "27748058",
+      "title": "Review article: Role of magnesium sulphate in the management of Irukandji syndrome: A systematic review.",
+      "publication_date": "2017 Feb",
+      "doi": "10.1111/1742-6723.12694",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27748058/",
+      "publication_types": [
+        "Journal Article",
+        "Systematic Review"
+      ]
+    },
+    {
+      "pmid": "27659905",
+      "title": "Clonidine to treat Irukandji syndrome.",
+      "publication_date": "2016 Dec",
+      "doi": "10.1111/1742-6723.12675",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27659905/",
+      "publication_types": [
+        "Case Reports",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "27770113",
+      "title": "Jellyfish stings on Langkawi Island, Malaysia.",
+      "publication_date": "2016 Aug",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27770113/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "27441693",
+      "title": "Thermal and Osmotic Tolerance of 'Irukandji' Polyps: Cubozoa; Carukia barnesi.",
+      "publication_date": "2016",
+      "doi": "10.1371/journal.pone.0159380",
+      "pmcid": "PMC4956319",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/27441693/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "26954781",
+      "title": "Early Life History of the 'Irukandji' Jellyfish Carukia barnesi.",
+      "publication_date": "2016",
+      "doi": "10.1371/journal.pone.0151197",
+      "pmcid": "PMC4783009",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26954781/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "26598636",
+      "title": "BET 2: role of vinegar in Irukandji syndrome.",
+      "publication_date": "2015 Dec",
+      "doi": "10.1136/emermed-2014-204985.2",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/26598636/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "28611910",
+      "title": "Jellyfish Envenomation Resulting In Vascular Insufficiency And Neurogenic Injury of Upper Limb.",
+      "publication_date": "2015 Nov",
+      "doi": "10.5704/MOJ.1511.007",
+      "pmcid": "PMC5393135",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/28611910/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "25694497",
+      "title": "Towards evidence-based emergency medicine: best BETs from the Manchester Royal Infirmary. BET 1: role of vinegar in Irukandji syndrome.",
+      "publication_date": "2015 Mar",
+      "doi": "10.1136/emermed-2014-204599.1",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25694497/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "25688956",
+      "title": "Marine envenomations.",
+      "publication_date": "2015",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/25688956/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24829278",
+      "title": "Dangerous jellyfish blooms are predictable.",
+      "publication_date": "2014 Jul 06",
+      "doi": "10.1098/rsif.2013.1168",
+      "pmcid": "PMC4032527",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24829278/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "24275176",
+      "title": "Marine envenomations.",
+      "publication_date": "2014 Feb",
+      "doi": "10.1016/j.emc.2013.09.009",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24275176/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "24323533",
+      "title": "Irukandji jellyfish polyps exhibit tolerance to interacting climate change stressors.",
+      "publication_date": "2014 Jan",
+      "doi": "10.1111/gcb.12408",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24323533/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "24318773",
+      "title": "Interventions for the symptoms and signs resulting from jellyfish stings.",
+      "publication_date": "2013 Dec 09",
+      "doi": "10.1002/14651858.CD009688.pub2",
+      "pmcid": "PMC8966045",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24318773/",
+      "publication_types": [
+        "Journal Article",
+        "Meta-Analysis",
+        "Systematic Review"
+      ]
+    },
+    {
+      "pmid": "23508658",
+      "title": "Long-term analysis of Irukandji stings in Far North Queensland.",
+      "publication_date": "2013 Mar",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23508658/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23379465",
+      "title": "Response to 'Randomised trial of magnesium in the treatment of Irukandji syndrome'.",
+      "publication_date": "2013 Feb",
+      "doi": "10.1111/1742-6723.12026",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23379465/",
+      "publication_types": [
+        "Letter",
+        "Comment"
+      ]
+    },
+    {
+      "pmid": "24182899",
+      "title": "Biology and ecology of Irukandji jellyfish (Cnidaria: Cubozoa).",
+      "publication_date": "2013",
+      "doi": "10.1016/B978-0-12-408096-6.00001-8",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/24182899/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23431853",
+      "title": "Public authority responses to marine stinger public health risks: a scenario analysis of the Irukandji health threat in controlled spaces at public beaches in Australia.",
+      "publication_date": "2012 Dec",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23431853/",
+      "publication_types": [
+        "Journal Article",
+        "Legal Case",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "23258458",
+      "title": "Irukandji syndrome: a widely misunderstood and poorly researched tropical marine envenoming.",
+      "publication_date": "2012 Dec",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23258458/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "23039299",
+      "title": "Randomised trial of magnesium in the treatment of Irukandji syndrome.",
+      "publication_date": "2012 Oct",
+      "doi": "10.1111/j.1742-6723.2012.01602.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/23039299/",
+      "publication_types": [
+        "Journal Article",
+        "Randomized Controlled Trial"
+      ]
+    },
+    {
+      "pmid": "22361384",
+      "title": "Australian carybdeid jellyfish causing \"Irukandji syndrome\".",
+      "publication_date": "2012 May",
+      "doi": "10.1016/j.toxicon.2012.01.006",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22361384/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "22000547",
+      "title": "Irukandji sydrome in the Torres Strait: a series of 8 cases.",
+      "publication_date": "2011 Dec",
+      "doi": "10.1016/j.wem.2011.08.002",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22000547/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21777663",
+      "title": "Conus magus vs. Irukandji syndrome: a computational approach of a possible new therapy.",
+      "publication_date": "2011 Oct 10",
+      "doi": "10.1016/j.brainresbull.2011.07.003",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21777663/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21824077",
+      "title": "Immunological and toxinological responses to jellyfish stings.",
+      "publication_date": "2011 Oct",
+      "doi": "10.2174/187152811797200650",
+      "pmcid": "PMC3773479",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21824077/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, N.I.H., Extramural",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "21878023",
+      "title": "How the creative spirit saved me from a fate worse than hospitalization.",
+      "publication_date": "2011 Jul",
+      "doi": "10.3109/10398562.2011.583071",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21878023/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21722240",
+      "title": "Fatal and severe box jellyfish stings, including Irukandji stings, in Malaysia, 2000-2010.",
+      "publication_date": "2011",
+      "doi": "10.1111/j.1708-8305.2011.00531.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21722240/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21237252",
+      "title": "The pharmacology of Malo maxima jellyfish venom extract in isolated cardiovascular tissues: A probable cause of the Irukandji syndrome in Western Australia.",
+      "publication_date": "2011 Mar 25",
+      "doi": "10.1016/j.toxlet.2011.01.003",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21237252/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "20494230",
+      "title": "Priapism and Irukandji syndrome.",
+      "publication_date": "2010 Jun",
+      "doi": "10.1016/j.annemergmed.2010.01.006",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20494230/",
+      "publication_types": [
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "20507250",
+      "title": "Intracerebral hemorrhage and death after envenoming by the jellyfish Carukia barnesi.",
+      "publication_date": "2010 May",
+      "doi": "10.3109/15563651003662675",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20507250/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "19923131",
+      "title": "Evolution of box jellyfish (Cnidaria: Cubozoa), a group of highly toxic invertebrates.",
+      "publication_date": "2010 Feb 07",
+      "doi": "10.1098/rspb.2009.1707",
+      "pmcid": "PMC2842657",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19923131/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Research Support, U.S. Gov't, Non-P.H.S."
+      ]
+    },
+    {
+      "pmid": "20500249",
+      "title": "'To swim or not to swim': the impact of jellyfish stings causing Irukandji Syndrome in Tropical Queensland.",
+      "publication_date": "2010 Jan",
+      "doi": "10.1111/j.1365-2702.2009.03034.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/20500249/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "22753247",
+      "title": "Severe Irukandji-like jellyfish stings in Thai waters.",
+      "publication_date": "2009 Sep",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/22753247/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "19409658",
+      "title": "Irukandji syndrome case series from Australia's Tropical Northern Territory.",
+      "publication_date": "2009 Sep",
+      "doi": "10.1016/j.annemergmed.2009.03.022",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19409658/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "21564724",
+      "title": "Eight microsatellite loci for the Irukandji syndrome-causing carybdeid jellyfish, Carukia barnesi (Cubozoa, Cnidaria).",
+      "publication_date": "2009 Mar",
+      "doi": "10.1111/j.1755-0998.2008.02509.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/21564724/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "18801721",
+      "title": "Irukandji syndrome, catecholamines, and mid-ventricular stress cardiomyopathy.",
+      "publication_date": "2009 Mar",
+      "doi": "10.1093/ejechocard/jen246",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18801721/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "19135019",
+      "title": "Case review: a 28-year-old Korean man with Irukandji syndrome.",
+      "publication_date": "2009 Jan",
+      "doi": "10.1016/j.ienj.2008.07.004",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/19135019/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "18723637",
+      "title": "Preliminary observations on the response of Chironex fleckeri (Cnidaria: Cubozoa: Chirodropida) to different colors of light.",
+      "publication_date": "2008 Aug",
+      "doi": "10.2307/25470683",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18723637/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "18547753",
+      "title": "An examination of the cardiovascular effects of an 'Irukandji' jellyfish, Alatina nr mordens.",
+      "publication_date": "2008 Jul 10",
+      "doi": "10.1016/j.toxlet.2008.04.011",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/18547753/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17583440",
+      "title": "The excitatory:inhibitory ratio model (EIR model): An integrative explanation of acute autonomic overactivity syndromes.",
+      "publication_date": "2008",
+      "doi": "10.1016/j.mehy.2007.04.037",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17583440/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17395227",
+      "title": "Venom ontogeny, diet and morphology in Carukia barnesi, a species of Australian box jellyfish that causes Irukandji syndrome.",
+      "publication_date": "2007 Jun 15",
+      "doi": "10.1016/j.toxicon.2007.01.014",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17395227/",
+      "publication_types": [
+        "Comparative Study",
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17070882",
+      "title": "The Jellyfish hunter--Jack Barnes: a pioneer medical toxinologist in Australia.",
+      "publication_date": "2006 Dec 01",
+      "doi": "10.1016/j.toxicon.2006.07.024",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17070882/",
+      "publication_types": [
+        "Biography",
+        "Historical Article",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16928389",
+      "title": "Australian venomous jellyfish, envenomation syndromes, toxins and therapy.",
+      "publication_date": "2006 Dec 01",
+      "doi": "10.1016/j.toxicon.2006.07.020",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16928389/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "17038417",
+      "title": "Jellyfish responsible for Irukandji syndrome.",
+      "publication_date": "2006 Nov",
+      "doi": "10.1093/qjmed/hcl105",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17038417/",
+      "publication_types": [
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "17038415",
+      "title": "Jellyfish responsible for Irukandji syndrome.",
+      "publication_date": "2006 Nov",
+      "doi": "10.1093/qjmed/hcl104",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17038415/",
+      "publication_types": [
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "16884407",
+      "title": "A probable case of Irukandji syndrome in Thailand.",
+      "publication_date": "2006",
+      "doi": "10.1111/j.1708-8305.2006.00041.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16884407/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16687419",
+      "title": "Jellyfish responsible for Irukandji syndrome.",
+      "publication_date": "2006 Jun",
+      "doi": "10.1093/qjmed/hcl057",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16687419/",
+      "publication_types": [
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "16451431",
+      "title": "Irukandji Syndrome: what nurses need to know.",
+      "publication_date": "2006 Mar",
+      "doi": "10.1111/j.1442-2018.2006.00255.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16451431/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "16548492",
+      "title": "[Systemic envenomation by jellyfish in Guadeloupe: Irukandji-like syndrome?].",
+      "publication_date": "2005 Sep",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16548492/",
+      "publication_types": [
+        "Case Reports",
+        "English Abstract",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "16173936",
+      "title": "Cardiovascular actions of the venom from the Irukandji (Carukia barnesi) jellyfish: effects in human, rat and guinea-pig tissues in vitro and in pigs in vitro.",
+      "publication_date": "2005 Sep",
+      "doi": "10.1111/j.1440-1681.2005.04258.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16173936/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "16119507",
+      "title": "Failure of magnesium in treatment of Irukandji syndrome.",
+      "publication_date": "2005 Aug",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16119507/",
+      "publication_types": [
+        "Case Reports",
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "16124840",
+      "title": "Management of Irukandji syndrome in northern Australia.",
+      "publication_date": "2005",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/16124840/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "17292001",
+      "title": "Health advice obtained by tourists travelling to Magnetic Island: a risk area for 'Irukandji' jellyfish in North Queensland, Australia.",
+      "publication_date": "2005 Feb",
+      "doi": "10.1016/j.tmaid.2004.06.004",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/17292001/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "15585368",
+      "title": "The in vivo cardiovascular effects of the Irukandji jellyfish (Carukia barnesi) nematocyst venom and a tentacle extract in rats.",
+      "publication_date": "2005 Jan 15",
+      "doi": "10.1016/j.toxlet.2004.09.004",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15585368/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "15588216",
+      "title": "Irukandji syndrome in northern Western Australia: an emerging health problem.",
+      "publication_date": "2004 Dec 6-20",
+      "doi": "10.5694/j.1326-5377.2004.tb06527.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15588216/",
+      "publication_types": [
+        "Comparative Study",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "15535491",
+      "title": "Early experience with magnesium administration in Irukandji syndrome.",
+      "publication_date": "2004 Oct",
+      "doi": "10.1177/0310057X0403200510",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15535491/",
+      "publication_types": [
+        "Comparative Study",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "15195346",
+      "title": "Sublingual glyceryl trinitrate as prehospital treatment for hypertension in Irukandji syndrome.",
+      "publication_date": "2004 May 03",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15195346/",
+      "publication_types": [
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "15179947",
+      "title": "Sublingual glyceryl trinitrate as prehospital treatment for hypertension in Irukandji syndrome.",
+      "publication_date": "2004 May 03",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15179947/",
+      "publication_types": [
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "15115432",
+      "title": "Sublingual glyceryl trinitrate as prehospital treatment for hypertension in Irukandji syndrome.",
+      "publication_date": "2004 May 03",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15115432/",
+      "publication_types": [
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "15040500",
+      "title": "Reported knowledge, perceptions, and behavior of tourists and North Queensland residents at risk of contact with jellyfish that cause the \"Irukandji syndrome\".",
+      "publication_date": "2004",
+      "doi": "10.1580/1080-6032(2004)015[0004:rkpabo]2.0.co;2",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/15040500/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "14719425",
+      "title": "Severe cardiac failure associated with presumed jellyfish sting. Irukandji syndrome?",
+      "publication_date": "2003 Dec",
+      "doi": "10.1177/0310057X0303100605",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14719425/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "14636149",
+      "title": "Sublingual glyceryl trinitrate as prehospital treatment for hypertension in Irukandji syndrome.",
+      "publication_date": "2003 Dec 1-15",
+      "doi": "10.5694/j.1326-5377.2003.tb05740.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14636149/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "14636148",
+      "title": "Another cause of \"Irukandji stingings\".",
+      "publication_date": "2003 Dec 1-15",
+      "doi": "10.5694/j.1326-5377.2003.tb05738.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14636148/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "14634600",
+      "title": "Irukandji-like syndrome in South Florida divers.",
+      "publication_date": "2003 Dec",
+      "doi": "10.1016/s0196-0644(03)00513-4",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14634600/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12697017",
+      "title": "Magnesium infusion to treat Irukandji syndrome.",
+      "publication_date": "2003 Apr 21",
+      "doi": "10.5694/j.1326-5377.2003.tb05263.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12697017/",
+      "publication_types": [
+        "Case Reports",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "12776732",
+      "title": "Fatal envenomation by jellyfish causing Irukandji syndrome.",
+      "publication_date": "2003 Feb 03",
+      "doi": "10.5694/j.1326-5377.2003.tb05109.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12776732/",
+      "publication_types": [
+        "Case Reports",
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "12558488",
+      "title": "Fatal envenomation by jellyfish causing Irukandji syndrome.",
+      "publication_date": "2003 Feb 03",
+      "doi": "10.5694/j.1326-5377.2003.tb05108.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12558488/",
+      "publication_types": [
+        "Case Reports",
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "12492390",
+      "title": "Severity of Irukandji syndrome and nematocyst identification from skin scrapings.",
+      "publication_date": "2003 Jan 06",
+      "doi": "10.5694/j.1326-5377.2003.tb05041.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12492390/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12492389",
+      "title": "Jellyfish envenoming syndromes: unknown toxic mechanisms and unproven therapies.",
+      "publication_date": "2003 Jan 06",
+      "doi": "10.5694/j.1326-5377.2003.tb05040.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12492389/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "12463991",
+      "title": "Temperature effects on box jellyfish venom: a possible treatment for envenomed patients?",
+      "publication_date": "2002 Dec 2-16",
+      "doi": "10.5694/j.1326-5377.2002.tb05000.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12463991/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12358578",
+      "title": "Fatal envenomation by jellyfish causing Irukandji syndrome.",
+      "publication_date": "2002 Oct 07",
+      "doi": "10.5694/j.1326-5377.2002.tb04838.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12358578/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12164168",
+      "title": "A sting from an unknown jellyfish species associated with persistent symptoms and raised troponin I levels.",
+      "publication_date": "2002 Jun",
+      "doi": "10.1046/j.1442-2026.2002.00296.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12164168/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "12174784",
+      "title": "Cnidarian (coelenterate) envenomations in Hawai'i improve following heat application.",
+      "publication_date": "2002",
+      "doi": "10.1016/s0035-9203(02)90105-7",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/12174784/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11837877",
+      "title": "Prospective study of jellyfish stings from tropical Australia, including the major box jellyfish Chironex fleckeri.",
+      "publication_date": "2001 Dec 3-17",
+      "doi": "10.5694/j.1326-5377.2001.tb143765.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11837877/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11669442",
+      "title": "Mechanism of cardiac failure in Irukandji syndrome and first aid treatment for stings.",
+      "publication_date": "2001 Oct",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11669442/",
+      "publication_types": [
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "11314837",
+      "title": "Life-threatening cardiac failure in a healthy young female with Irukandji syndrome.",
+      "publication_date": "2001 Apr",
+      "doi": "10.1177/0310057X0102900212",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11314837/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "10688264",
+      "title": "Clinical toxicology: a tropical Australian perspective.",
+      "publication_date": "2000 Feb",
+      "doi": "10.1097/00007691-200002000-00016",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10688264/",
+      "publication_types": [
+        "Journal Article",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "11199528",
+      "title": "Optimization and preliminary characterization of venom isolated from 3 medically important jellyfish: the box (Chironex fleckeri), Irukandji (Carukia barnesi), and blubber (Catostylus mosaicus) jellyfish.",
+      "publication_date": "2000",
+      "doi": "10.1580/1080-6032(2000)011[0241:oapcov]2.3.co;2",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11199528/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "11199527",
+      "title": "Irukandji and Chironex fleckeri jellyfish envenomation in tropical Australia.",
+      "publication_date": "2000",
+      "doi": "10.1580/1080-6032(2000)011[0233:iacfje]2.3.co;2",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/11199527/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "10677135",
+      "title": "Irukandji-like syndrome in Victoria.",
+      "publication_date": "1999 Dec",
+      "doi": "10.1111/j.1445-5994.1999.tb00797.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10677135/",
+      "publication_types": [
+        "Case Reports",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "10615756",
+      "title": "The Irukandji syndrome. A devastating syndrome caused by a north Australian jellyfish.",
+      "publication_date": "1999 Nov",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10615756/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't"
+      ]
+    },
+    {
+      "pmid": "10376041",
+      "title": "Irukandji envenomation in far north Queensland.",
+      "publication_date": "1999 May 17",
+      "doi": "10.5694/j.1326-5377.1999.tb127869.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/10376041/",
+      "publication_types": [
+        "Comment",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "9887916",
+      "title": "A year's experience of Irukandji envenomation in far north Queensland.",
+      "publication_date": "1998 Dec 7-21",
+      "doi": "10.5694/j.1326-5377.1998.tb123443.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9887916/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "9613803",
+      "title": "Autonomic neurotoxicity of jellyfish and marine animal venoms.",
+      "publication_date": "1998 Apr",
+      "doi": "10.1007/BF02267823",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9613803/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, U.S. Gov't, P.H.S.",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "9418816",
+      "title": "Papilloedema and coma in a child: undescribed symptoms of the \"Irukandji\" syndrome.",
+      "publication_date": "1997 Dec 1-15",
+      "doi": "10.5694/j.1326-5377.1997.tb138935.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9418816/",
+      "publication_types": [
+        "Case Reports",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "9418815",
+      "title": "\"Irukandji\" syndrome: a risk for divers in tropical waters.",
+      "publication_date": "1997 Dec 1-15",
+      "doi": "10.5694/j.1326-5377.1997.tb138934.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/9418815/",
+      "publication_types": [
+        "Case Reports",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "8713006",
+      "title": "Marine stingers in far north Queensland.",
+      "publication_date": "1996 May",
+      "doi": "10.1111/j.1440-0960.1996.tb01074.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/8713006/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "1974028",
+      "title": "Cardiac failure following Irukandji envenomation.",
+      "publication_date": "1990 Aug 06",
+      "doi": "10.5694/j.1326-5377.1990.tb136838.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/1974028/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "2899834",
+      "title": "The \"Irukandji syndrome\" and acute pulmonary oedema.",
+      "publication_date": "1988 Aug 01",
+      "doi": "10.5694/j.1326-5377.1988.tb120544.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2899834/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "2888220",
+      "title": "Venomous pelagic coelenterates: chemistry, toxicology, immunology and treatment of their stings.",
+      "publication_date": "1987",
+      "doi": "10.1016/0041-0101(87)90105-x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2888220/",
+      "publication_types": [
+        "Journal Article",
+        "Research Support, Non-U.S. Gov't",
+        "Review"
+      ]
+    },
+    {
+      "pmid": "2879213",
+      "title": "Further understanding of, and a new treatment for, \"Irukandji\" (Carukia barnesi) stings.",
+      "publication_date": "1986 Dec 1-15",
+      "doi": "10.5694/j.1326-5377.1986.tb139500.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2879213/",
+      "publication_types": [
+        "Case Reports",
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "2872583",
+      "title": "Box jellyfish antivenom and \"Irukandji\" stings.",
+      "publication_date": "1986 Jun 09",
+      "doi": "10.5694/j.1326-5377.1986.tb112357.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/2872583/",
+      "publication_types": [
+        "Case Reports",
+        "Letter"
+      ]
+    },
+    {
+      "pmid": "14163139",
+      "title": "IRUKANDJI STINGS.",
+      "publication_date": "1964 Jul 25",
+      "doi": null,
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14163139/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "14172390",
+      "title": "CAUSE AND EFFECT IN IRUKANDJI STINGINGS.",
+      "publication_date": "1964 Jun 13",
+      "doi": "10.5694/j.1326-5377.1964.tb114424.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14172390/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "13399511",
+      "title": "Further notes on irukandji stings.",
+      "publication_date": "1957 Jan 05",
+      "doi": "10.5694/j.1326-5377.1957.tb49412.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/13399511/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    },
+    {
+      "pmid": "14956317",
+      "title": "Irukandji sting to North Queensland bathers without production of weals but with severe general symptoms.",
+      "publication_date": "1952 Jul 19",
+      "doi": "10.5694/j.1326-5377.1952.tb100081.x",
+      "pmcid": null,
+      "url": "https://pubmed.ncbi.nlm.nih.gov/14956317/",
+      "publication_types": [
+        "Journal Article"
+      ]
+    }
+  ],
+  "exclusion_notes": [
+    {
+      "pmid": "34145581",
+      "reason": "Primary fatal paediatric cases concern Chironex fleckeri, not Irukandji syndrome; do not import as Irukandji fatality evidence despite search-keyword match."
+    },
+    {
+      "pmid": "35925949",
+      "reason": "Animal/environment study; cannot supply a human clinical cohort."
+    },
+    {
+      "pmid": "42731606",
+      "reason": "Molecular/animal work; not a clinically paired cohort or support for new syndrome features."
+    }
+  ],
+  "privacy": "Only public bibliographic metadata and analyst paraphrases are included in this inventory. This reviewer had not inspected eAtlas source values during the literature-source task; the same agent subsequently completed a separately preserved private first-pass B literal review.",
+  "unchanged": [
+    "Earlier clinical evaluation freeze",
+    "Earlier source-care labels",
+    "Scientific admission",
+    "Treatment guidance"
+  ],
+  "limitations": [
+    "Not all supplied eAtlas reports independently retrieved.",
+    "No absence-of-prior-art or first-ever novelty inference.",
+    "Full text not retrieved for every selected study.",
+    "No participant linkage or pooling of study counts."
+  ]
+}

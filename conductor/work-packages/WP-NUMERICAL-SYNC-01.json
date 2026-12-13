@@ -1,7 +1,7 @@
 {
   "id": "WP-NUMERICAL-SYNC-01",
   "objective": "Repair the numerical and source-identity defects found while receiving PR251/254, preserve both external merges and independent reviews, and synchronize prior package evidence and current scope.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T03.results",
     "T07.technical_preprocessing",
@@ -97,6 +97,18 @@
       "kind": "execution",
       "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/native-lint-repair-review.json",
       "sha256": "dc5c3f0aec86cbd8dc88ef87d43fa16bc23f4ed06d67c96cd3d17c62350065bc"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/pr255-receiving.json",
+      "sha256": "298133bc145c7c6ff91acdd4f90ed201c79d3d185f0f72036ba32a027c51a1d1",
+      "source_sha": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/pr255-receiving.json",
+      "sha256": "298133bc145c7c6ff91acdd4f90ed201c79d3d185f0f72036ba32a027c51a1d1",
+      "source_sha": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8"
     }
   ],
   "exclusions": [
@@ -104,6 +116,7 @@
     "Synthetic meta-analysis does not promote T03.results; distinct declared control IDs do not establish biological independence.",
     "No real-IDAT EPIC/EPICv2 parity, completed platform comparator or clinical deployment is claimed; MeanObserved explicitly retains its intermediate-sum numerical-range limit.",
     "No new external dependencies, infrastructure, paid compute, journal submission or third-party contact.",
-    "Both externally merged original PRs and all failed/cancelled execution evidence remain preserved."
+    "Both externally merged original PRs and all failed/cancelled execution evidence remain preserved.",
+    "Received PR255 at9f8f436 with actual44/44Strict/native-hook and receiving-main verification, preserved failed attempts and immutable HF reuse. Routine postmerge receipt reconciled by this substantive V01 successor; release reservations, scientific readiness unchanged."
   ]
 }

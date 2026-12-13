@@ -1,0 +1,41 @@
+{
+  "schema": "v01-clinical-inventory-protocol-method-review-v2",
+  "created_at_utc": "2026-12-13T12:13:32.455759+00:00",
+  "reviewer": "/root/irukandji_method_review",
+  "review_kind": "agent_static_protocol_review",
+  "protocol_path": "/workspace/scratch/457cdfe6c256/clinical-evidence-20261213/clinical-inventory-protocol-v2.json",
+  "protocol_sha256": "a8871d85bd6d116cc1ae2aaac439a3c1b718c698a17200f6db9cc0d1524f1c04",
+  "decision": "accepted_for_declared_post_exposure_cell_documentation_inventory",
+  "prior_review": "protocol-review-initial.json",
+  "required_findings_resolved": {
+    "P1": "Cell-only scope/subject/temporality and occurrence_context_reviewed=false are explicit; existing source-grain/context ledger preserved separately.",
+    "P2": "Required integer start/end and exact substring identity; no automatic first-match disambiguation.",
+    "temporal_subject_clarification": "Explicit vocabularies include historical/future/hypothetical and other-person, unspecified default."
+  },
+  "independent_inventory_reconciliation": {
+    "source_sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+    "source_rows": 1081,
+    "selected_rows": 1013,
+    "declared_fields": 17,
+    "distinct_exact_nonblank_field_value_units": 757,
+    "nonblank_comment_cell_occurrences": 884,
+    "matches_protocol": true
+  },
+  "conditions_already_in_protocol": [
+    "No new heldout, clinical accuracy, patient/event prevalence, incidence or independence claim.",
+    "Earlier sweating protocols/results remain unchanged.",
+    "All first passes, disagreements, unresolved decisions and adjudication retained.",
+    "Scope/statistics remain source-literal and source-row units.",
+    "No public narrative or row identifiers; public aggregate release separately reviewed."
+  ],
+  "implementation_review_points": [
+    "Safety-adjudication selection should use the union of relevant labels from both first passes and final decisions; retain concrete selected IDs and packet order for every-twentieth sample.",
+    "Boolean offsets are not integers for contract purposes; require exact type(int), bounded positions and unchanged source strings.",
+    "Occurrence expansion must not overwrite or erase previous source-care/group-report scopes.",
+    "Literal-domain counts and unique rows with those literals need distinct explicit denominators; neither is a count of confirmed clinical cases."
+  ],
+  "implementation_accepted": false,
+  "outcomes_reviewed": false,
+  "tests_executed": false,
+  "human_clinical_validation": false
+}

@@ -1,0 +1,57 @@
+{
+  "schema": "v01-clinical-inventory-implementation-review-v1",
+  "created_at_utc": "2026-12-13T12:18:19.127837+00:00",
+  "reviewer": "/root/irukandji_method_review",
+  "implementation_path": "/workspace/scratch/457cdfe6c256/rare-venomics-clinical/scripts/v01_clinical_inventory.py",
+  "implementation_sha256_at_report": "2fdd8ad95b219bbb73629a02931a9683a1df4ef767946e2647c024b093599a80",
+  "tested_implementation_sha256": "049fcf691ec9b197e2bc16874aefd2b488a935b3a36a399a33051539ada6012a",
+  "decision": "receiving_boundary_repairs_required",
+  "reviewer_outputs_inspected": false,
+  "invented_probe_receipt": "implementation-probes-initial.json",
+  "findings": [
+    {
+      "id": "I1",
+      "priority": "must_fix_before_real_summary",
+      "finding": "A changed occurrence mapping remains accepted when it retains all unit IDs/record counts/field names.",
+      "reproduction": "With three invented event-comment occurrences and two distinct event-comment units, blank the third repeated positive occurrence. All unit IDs remain represented. summarize accepts modified data and changes clinical_content3/blank0 to clinical_content2/blank1.",
+      "repair": "At receiving boundary consume exact already-frozen occurrence bytes via read_pinned_bytes and its frozen SHA; bind raw packet and protocol bytes too. Public counts must use the pinned object returned by that reader, not a second unverified read.",
+      "scope": "Does not show the real frozen occurrence file changed; demonstrates missing API/receiving protection."
+    },
+    {
+      "id": "I2",
+      "priority": "small_mechanical_repair",
+      "finding": "dependence_groups=True is accepted as one group because equality treats bool as int.",
+      "repair": "Require type(value) is int and value==1."
+    },
+    {
+      "id": "I3",
+      "priority": "receiving_provenance_clarification",
+      "finding": "review_sha256 currently hashes encode(review), which need not equal the preserved original file bytes.",
+      "repair": "Record raw input byte SHA in receiving result; name reserialized/semantic digests distinctly if retained."
+    },
+    {
+      "id": "I4",
+      "priority": "completeness_improvement",
+      "finding": "Allblank selected field is absent from field_unit_status, though source-cell blank counts remain present.",
+      "repair": "Initialize declared field maps even when they have zero literal units."
+    },
+    {
+      "id": "I5",
+      "priority": "output_scope_followthrough",
+      "finding": "Current summary does not expose a domain-by-source-field table, so off-header clinical information promised in protocol needs another concrete result.",
+      "repair": "Provide a domain-by-source-field aggregate or an explicit documented calculation from the private inventory; do not classify merely from header."
+    }
+  ],
+  "strengths": [
+    "Source identity/shape/unique keys/selection/expected literal inventory validated during preparation.",
+    "Blank cells retained separately from clinical_content decisions.",
+    "Evidence integer type, offsets, exact substring, enum membership and duplicate facts validated.",
+    "Full review unit inventory required.",
+    "Private IDs/text/reasons/notes absent from public sentinel probe.",
+    "Occurrence-context false and conservative group declaration preserved.",
+    "Distinct literals, source cells and source rows are separated in domain coverage.",
+    "Does not fabricate clinical accuracy or human workload."
+  ],
+  "tests_executed": "18 small invented probes;16 passed,2 intentionally expected-reject cases exposed I1/I2. No production workflows or real-data semantic evaluation rerun.",
+  "human_validation": false
+}

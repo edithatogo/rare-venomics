@@ -1,0 +1,2858 @@
+{
+  "schema": "v01-reviewed-clinical-literal-summary-v1",
+  "packet_sha256": "0ae2c9c2d266867b34c0e6984e295588585f26eea14ed0919ba8d3a491a68a6c",
+  "canonical_review_sha256": "eafecc20c889c0e09c25c9328689ada981b109ae4635732c7c701f507e151a4f",
+  "source_records": 1013,
+  "review_units": 757,
+  "field_unit_status": {
+    "BLOOD_PRESSURE": {
+      "clinical_content": 40
+    },
+    "DISCHARGED": {
+      "clinical_content": 24
+    },
+    "EVENT_COMMENTS": {
+      "source_context": 100,
+      "clinical_content": 61
+    },
+    "NAUSEA_VOMITING": {
+      "clinical_content": 30
+    },
+    "NEMATO_SAMPLES": {
+      "clinical_content": 7,
+      "source_context": 1
+    },
+    "NUMBER_STINGS": {
+      "clinical_content": 6
+    },
+    "ONGOING_SYMPTOMS": {
+      "clinical_content": 9
+    },
+    "PAIN": {
+      "clinical_content": 4
+    },
+    "PATIENT_COMMENTS": {
+      "clinical_content": 144,
+      "source_context": 52,
+      "unresolvable": 1
+    },
+    "PATIENT_CONDITION": {
+      "clinical_content": 57,
+      "source_context": 1
+    },
+    "PPE_WORN": {
+      "clinical_content": 33,
+      "unresolvable": 1
+    },
+    "SPECIES_NAME": {
+      "clinical_content": 4
+    },
+    "STING_SITE_BODY": {
+      "clinical_content": 30,
+      "explicit_unknown": 1
+    },
+    "SWEATING": {
+      "clinical_content": 14
+    },
+    "TIME_TO_ONSET": {
+      "clinical_content": 33,
+      "source_context": 3
+    },
+    "TREATMENT": {
+      "clinical_content": 47,
+      "unresolvable": 2
+    },
+    "VISIBLE_STING": {
+      "clinical_content": 51,
+      "source_context": 1
+    }
+  },
+  "field_source_cell_status": {
+    "BLOOD_PRESSURE": {
+      "blank": 966,
+      "clinical_content": 47
+    },
+    "DISCHARGED": {
+      "blank": 980,
+      "clinical_content": 33
+    },
+    "EVENT_COMMENTS": {
+      "blank": 451,
+      "source_context": 267,
+      "clinical_content": 295
+    },
+    "NAUSEA_VOMITING": {
+      "blank": 967,
+      "clinical_content": 46
+    },
+    "NEMATO_SAMPLES": {
+      "blank": 957,
+      "clinical_content": 19,
+      "source_context": 37
+    },
+    "NUMBER_STINGS": {
+      "blank": 800,
+      "clinical_content": 213
+    },
+    "ONGOING_SYMPTOMS": {
+      "blank": 1004,
+      "clinical_content": 9
+    },
+    "PAIN": {
+      "blank": 1009,
+      "clinical_content": 4
+    },
+    "PATIENT_COMMENTS": {
+      "source_context": 112,
+      "blank": 691,
+      "clinical_content": 209,
+      "unresolvable": 1
+    },
+    "PATIENT_CONDITION": {
+      "clinical_content": 122,
+      "blank": 890,
+      "source_context": 1
+    },
+    "PPE_WORN": {
+      "blank": 945,
+      "clinical_content": 67,
+      "unresolvable": 1
+    },
+    "SPECIES_NAME": {
+      "clinical_content": 977,
+      "blank": 36
+    },
+    "STING_SITE_BODY": {
+      "blank": 671,
+      "clinical_content": 247,
+      "explicit_unknown": 95
+    },
+    "SWEATING": {
+      "blank": 995,
+      "clinical_content": 18
+    },
+    "TIME_TO_ONSET": {
+      "blank": 959,
+      "clinical_content": 47,
+      "source_context": 7
+    },
+    "TREATMENT": {
+      "blank": 959,
+      "clinical_content": 52,
+      "unresolvable": 2
+    },
+    "VISIBLE_STING": {
+      "blank": 956,
+      "clinical_content": 56,
+      "source_context": 1
+    }
+  },
+  "domain_by_source_field": [
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "blood_pressure",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 5,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "blood_pressure",
+      "assertion": "not_measured",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "blood_pressure",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "blood_pressure",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 30,
+      "source_cells": 35,
+      "source_records_containing_literal": 35
+    },
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "cardiovascular",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "respiratory",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "BLOOD_PRESSURE",
+      "domain": "treatment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "DISCHARGED",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "DISCHARGED",
+      "domain": "disposition",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "DISCHARGED",
+      "domain": "disposition",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 16,
+      "source_cells": 24,
+      "source_records_containing_literal": 24
+    },
+    {
+      "source_field": "DISCHARGED",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "DISCHARGED",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 8,
+      "source_cells": 8,
+      "source_records_containing_literal": 8
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 5,
+      "source_cells": 40,
+      "source_records_containing_literal": 40
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 16,
+      "source_records_containing_literal": 16
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "reference_only",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 1,
+      "source_cells": 65,
+      "source_records_containing_literal": 65
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 8,
+      "source_cells": 8,
+      "source_records_containing_literal": 8
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "uncertain",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 2,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "unparsed_value",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 2,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 26,
+      "source_records_containing_literal": 26
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "negated",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 2,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "negated",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 61,
+      "source_records_containing_literal": 61
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "psychological",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "specimen_evidence",
+      "assertion": "affirmed",
+      "scope": "general_information",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "sting_body_site",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "sting_count",
+      "assertion": "unparsed_value",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 14,
+      "source_cells": 64,
+      "source_records_containing_literal": 64
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "sting_count",
+      "assertion": "unparsed_value",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 11,
+      "source_records_containing_literal": 11
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "symptom_onset",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "affirmed",
+      "scope": "general_information",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 18,
+      "source_cells": 77,
+      "source_records_containing_literal": 77
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 10,
+      "source_records_containing_literal": 10
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 14,
+      "source_records_containing_literal": 14
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "reference_only",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 1,
+      "source_cells": 65,
+      "source_records_containing_literal": 65
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 7,
+      "source_cells": 40,
+      "source_records_containing_literal": 40
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "reference_only",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 1,
+      "source_cells": 65,
+      "source_records_containing_literal": 65
+    },
+    {
+      "source_field": "EVENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "uncertain",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 26,
+      "source_records_containing_literal": 26
+    },
+    {
+      "source_field": "NAUSEA_VOMITING",
+      "domain": "nausea",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 13,
+      "source_cells": 24,
+      "source_records_containing_literal": 24
+    },
+    {
+      "source_field": "NAUSEA_VOMITING",
+      "domain": "nausea",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 5,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "NAUSEA_VOMITING",
+      "domain": "nausea",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "NAUSEA_VOMITING",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "NAUSEA_VOMITING",
+      "domain": "vomiting",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 14,
+      "source_cells": 20,
+      "source_records_containing_literal": 20
+    },
+    {
+      "source_field": "NAUSEA_VOMITING",
+      "domain": "vomiting",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 8,
+      "source_cells": 8,
+      "source_records_containing_literal": 8
+    },
+    {
+      "source_field": "NAUSEA_VOMITING",
+      "domain": "vomiting",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "NEMATO_SAMPLES",
+      "domain": "specimen_evidence",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 5,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "NEMATO_SAMPLES",
+      "domain": "specimen_evidence",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 14,
+      "source_records_containing_literal": 14
+    },
+    {
+      "source_field": "NEMATO_SAMPLES",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "NUMBER_STINGS",
+      "domain": "sting_count",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 6,
+      "source_cells": 213,
+      "source_records_containing_literal": 213
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "blood_pressure",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "cardiovascular",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "disposition",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "future",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 6,
+      "source_cells": 6,
+      "source_records_containing_literal": 6
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "ongoing_outcome",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "psychological",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "ONGOING_SYMPTOMS",
+      "domain": "syndrome_assertion",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PAIN",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PAIN",
+      "domain": "pain",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "blood_pressure",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "blood_pressure",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "blood_pressure",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "blood_pressure",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "blood_pressure",
+      "assertion": "unparsed_value",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 31,
+      "source_records_containing_literal": 31
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "cardiovascular",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "historical",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "cardiovascular",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "cardiovascular",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 31,
+      "source_cells": 33,
+      "source_records_containing_literal": 33
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "historical",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 8,
+      "source_records_containing_literal": 8
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "disposition",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 7,
+      "source_records_containing_literal": 7
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "nausea",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 8,
+      "source_cells": 9,
+      "source_records_containing_literal": 9
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "nausea",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "nausea",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "neurological",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 11,
+      "source_cells": 11,
+      "source_records_containing_literal": 11
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 5,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 16,
+      "source_cells": 18,
+      "source_records_containing_literal": 18
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "ongoing_outcome",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "historical",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "ongoing_outcome",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "ongoing_outcome",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "hypothetical",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "ongoing_outcome",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 14,
+      "source_cells": 14,
+      "source_records_containing_literal": 14
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "other_symptom",
+      "assertion": "unparsed_value",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 31,
+      "source_records_containing_literal": 31
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 4,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 47,
+      "source_cells": 59,
+      "source_records_containing_literal": 59
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "pain",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "pain",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "historical",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "acute_event",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 5,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "protective_equipment",
+      "assertion": "uncertain",
+      "scope": "general_information",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "psychological",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "respiratory",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 12,
+      "source_cells": 12,
+      "source_records_containing_literal": 12
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 7,
+      "source_records_containing_literal": 7
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "specimen_evidence",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 5,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "specimen_evidence",
+      "assertion": "affirmed",
+      "scope": "general_information",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "specimen_evidence",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "sting_body_site",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "sting_body_site",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "sting_body_site",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "sweating",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 6,
+      "source_cells": 6,
+      "source_records_containing_literal": 6
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "symptom_onset",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "symptom_onset",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 8,
+      "source_cells": 8,
+      "source_records_containing_literal": 8
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "symptom_onset",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 10,
+      "source_cells": 10,
+      "source_records_containing_literal": 10
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "syndrome_assertion",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 5,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "syndrome_assertion",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "syndrome_assertion",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "syndrome_assertion",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 14,
+      "source_records_containing_literal": 14
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "general_information",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "taxon_attribution",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 17,
+      "source_cells": 20,
+      "source_records_containing_literal": 20
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "treatment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 7,
+      "source_records_containing_literal": 7
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "visible_sting",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "vomiting",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 9,
+      "source_cells": 10,
+      "source_records_containing_literal": 10
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "vomiting",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 6,
+      "source_cells": 6,
+      "source_records_containing_literal": 6
+    },
+    {
+      "source_field": "PATIENT_COMMENTS",
+      "domain": "vomiting",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "blood_pressure",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "cardiovascular",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "cardiovascular",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 11,
+      "source_cells": 15,
+      "source_records_containing_literal": 15
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "nausea",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "nausea",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "neurological",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 50,
+      "source_records_containing_literal": 50
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "ongoing_outcome",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "ongoing_outcome",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "other_symptom",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 14,
+      "source_cells": 24,
+      "source_records_containing_literal": 24
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 18,
+      "source_cells": 19,
+      "source_records_containing_literal": 19
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "psychological",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "other_person",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "psychological",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "respiratory",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 14,
+      "source_records_containing_literal": 14
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "sweating",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "symptom_onset",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "syndrome_assertion",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "treatment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "PATIENT_CONDITION",
+      "domain": "vomiting",
+      "assertion": "affirmed",
+      "scope": "group_report",
+      "subject": "group",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "PPE_WORN",
+      "domain": "protective_equipment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 19,
+      "source_cells": 26,
+      "source_records_containing_literal": 26
+    },
+    {
+      "source_field": "PPE_WORN",
+      "domain": "protective_equipment",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 11,
+      "source_cells": 38,
+      "source_records_containing_literal": 38
+    },
+    {
+      "source_field": "PPE_WORN",
+      "domain": "protective_equipment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "SPECIES_NAME",
+      "domain": "taxon_attribution",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 54,
+      "source_records_containing_literal": 54
+    },
+    {
+      "source_field": "SPECIES_NAME",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 923,
+      "source_records_containing_literal": 923
+    },
+    {
+      "source_field": "STING_SITE_BODY",
+      "domain": "sting_body_site",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 29,
+      "source_cells": 246,
+      "source_records_containing_literal": 246
+    },
+    {
+      "source_field": "STING_SITE_BODY",
+      "domain": "sting_body_site",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "SWEATING",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "SWEATING",
+      "domain": "other_symptom",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "SWEATING",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "SWEATING",
+      "domain": "sweating",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 11,
+      "source_records_containing_literal": 11
+    },
+    {
+      "source_field": "SWEATING",
+      "domain": "sweating",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "SWEATING",
+      "domain": "sweating",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "protective_equipment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "sting_body_site",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "symptom_onset",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 5,
+      "source_cells": 6,
+      "source_records_containing_literal": 6
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "symptom_onset",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 25,
+      "source_cells": 38,
+      "source_records_containing_literal": 38
+    },
+    {
+      "source_field": "TIME_TO_ONSET",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "disposition",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 11,
+      "source_cells": 13,
+      "source_records_containing_literal": 13
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "disposition",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "disposition",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 6,
+      "source_cells": 6,
+      "source_records_containing_literal": 6
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "nausea",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 7,
+      "source_cells": 7,
+      "source_records_containing_literal": 7
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "ongoing_outcome",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "ongoing_outcome",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "other_symptom",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "pain",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "syndrome_assertion",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "explicit_patient",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "treatment",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 14,
+      "source_cells": 14,
+      "source_records_containing_literal": 14
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "treatment",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "treatment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 22,
+      "source_cells": 25,
+      "source_records_containing_literal": 25
+    },
+    {
+      "source_field": "TREATMENT",
+      "domain": "vomiting",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "neurological",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "ongoing_outcome",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "pain",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 4,
+      "source_cells": 4,
+      "source_records_containing_literal": 4
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "pain",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "protective_equipment",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "skin_local",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 34,
+      "source_cells": 36,
+      "source_records_containing_literal": 36
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "skin_local",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 5,
+      "source_records_containing_literal": 5
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "specimen_evidence",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "sting_body_site",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 3,
+      "source_cells": 3,
+      "source_records_containing_literal": 3
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "sting_body_site",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "sting_count",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "sting_count",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "sweating",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "symptom_onset",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "symptom_onset",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 2,
+      "source_cells": 2,
+      "source_records_containing_literal": 2
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "taxon_attribution",
+      "assertion": "uncertain",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "visible_sting",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "ongoing",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "visible_sting",
+      "assertion": "affirmed",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 34,
+      "source_cells": 36,
+      "source_records_containing_literal": 36
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "visible_sting",
+      "assertion": "negated",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 8,
+      "source_cells": 11,
+      "source_records_containing_literal": 11
+    },
+    {
+      "source_field": "VISIBLE_STING",
+      "domain": "visible_sting",
+      "assertion": "unparsed_value",
+      "scope": "cell_statement",
+      "subject": "unspecified",
+      "temporality": "unspecified",
+      "distinct_literal_units": 1,
+      "source_cells": 1,
+      "source_records_containing_literal": 1
+    }
+  ],
+  "occurrence_context_reviewed": false,
+  "dependence_groups": 1,
+  "clinical_prevalence_estimated": false,
+  "independent_clinical_validation": false,
+  "human_workload_estimated": false,
+  "input_bindings": {
+    "freeze_sha256": "918ed1a31992b0f63fe7510a2b9c533e21732f014d6dbff753fa10220867df0f",
+    "protocol_sha256": "a8871d85bd6d116cc1ae2aaac439a3c1b718c698a17200f6db9cc0d1524f1c04",
+    "packet_sha256": "0ae2c9c2d266867b34c0e6984e295588585f26eea14ed0919ba8d3a491a68a6c",
+    "occurrences_sha256": "83523352ecb0b04dd702a968a806ff9c1b1e71c876eda70e21f315f84fc76504",
+    "review_sha256": "eafecc20c889c0e09c25c9328689ada981b109ae4635732c7c701f507e151a4f"
+  },
+  "domain_record_unions": [
+    {
+      "domain": "symptom_onset",
+      "source_records_with_any_literal": 56,
+      "source_records_with_comment_literal": 21,
+      "source_records_with_other_selected_field_literal": 48,
+      "source_records_with_affirmed_comment_cell_statement": 11,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 8
+    },
+    {
+      "domain": "pain",
+      "source_records_with_any_literal": 122,
+      "source_records_with_comment_literal": 99,
+      "source_records_with_other_selected_field_literal": 34,
+      "source_records_with_affirmed_comment_cell_statement": 67,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 57
+    },
+    {
+      "domain": "nausea",
+      "source_records_with_any_literal": 38,
+      "source_records_with_comment_literal": 14,
+      "source_records_with_other_selected_field_literal": 36,
+      "source_records_with_affirmed_comment_cell_statement": 9,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 1
+    },
+    {
+      "domain": "vomiting",
+      "source_records_with_any_literal": 35,
+      "source_records_with_comment_literal": 16,
+      "source_records_with_other_selected_field_literal": 33,
+      "source_records_with_affirmed_comment_cell_statement": 10,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 1
+    },
+    {
+      "domain": "sweating",
+      "source_records_with_any_literal": 18,
+      "source_records_with_comment_literal": 6,
+      "source_records_with_other_selected_field_literal": 16,
+      "source_records_with_affirmed_comment_cell_statement": 6,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 2
+    },
+    {
+      "domain": "cardiovascular",
+      "source_records_with_any_literal": 8,
+      "source_records_with_comment_literal": 5,
+      "source_records_with_other_selected_field_literal": 5,
+      "source_records_with_affirmed_comment_cell_statement": 4,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 2
+    },
+    {
+      "domain": "respiratory",
+      "source_records_with_any_literal": 26,
+      "source_records_with_comment_literal": 12,
+      "source_records_with_other_selected_field_literal": 15,
+      "source_records_with_affirmed_comment_cell_statement": 12,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 11
+    },
+    {
+      "domain": "neurological",
+      "source_records_with_any_literal": 16,
+      "source_records_with_comment_literal": 11,
+      "source_records_with_other_selected_field_literal": 6,
+      "source_records_with_affirmed_comment_cell_statement": 11,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 10
+    },
+    {
+      "domain": "psychological",
+      "source_records_with_any_literal": 8,
+      "source_records_with_comment_literal": 4,
+      "source_records_with_other_selected_field_literal": 5,
+      "source_records_with_affirmed_comment_cell_statement": 3,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 2
+    },
+    {
+      "domain": "skin_local",
+      "source_records_with_any_literal": 47,
+      "source_records_with_comment_literal": 8,
+      "source_records_with_other_selected_field_literal": 44,
+      "source_records_with_affirmed_comment_cell_statement": 8,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 3
+    },
+    {
+      "domain": "other_symptom",
+      "source_records_with_any_literal": 86,
+      "source_records_with_comment_literal": 57,
+      "source_records_with_other_selected_field_literal": 34,
+      "source_records_with_affirmed_comment_cell_statement": 16,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 14
+    },
+    {
+      "domain": "blood_pressure",
+      "source_records_with_any_literal": 79,
+      "source_records_with_comment_literal": 37,
+      "source_records_with_other_selected_field_literal": 48,
+      "source_records_with_affirmed_comment_cell_statement": 3,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 2
+    },
+    {
+      "domain": "treatment",
+      "source_records_with_any_literal": 192,
+      "source_records_with_comment_literal": 164,
+      "source_records_with_other_selected_field_literal": 38,
+      "source_records_with_affirmed_comment_cell_statement": 21,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 18
+    },
+    {
+      "domain": "disposition",
+      "source_records_with_any_literal": 233,
+      "source_records_with_comment_literal": 183,
+      "source_records_with_other_selected_field_literal": 65,
+      "source_records_with_affirmed_comment_cell_statement": 39,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 37
+    },
+    {
+      "domain": "ongoing_outcome",
+      "source_records_with_any_literal": 93,
+      "source_records_with_comment_literal": 29,
+      "source_records_with_other_selected_field_literal": 72,
+      "source_records_with_affirmed_comment_cell_statement": 24,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 17
+    },
+    {
+      "domain": "sting_body_site",
+      "source_records_with_any_literal": 248,
+      "source_records_with_comment_literal": 6,
+      "source_records_with_other_selected_field_literal": 247,
+      "source_records_with_affirmed_comment_cell_statement": 3,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 0
+    },
+    {
+      "domain": "visible_sting",
+      "source_records_with_any_literal": 50,
+      "source_records_with_comment_literal": 2,
+      "source_records_with_other_selected_field_literal": 49,
+      "source_records_with_affirmed_comment_cell_statement": 2,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 1
+    },
+    {
+      "domain": "sting_count",
+      "source_records_with_any_literal": 288,
+      "source_records_with_comment_literal": 75,
+      "source_records_with_other_selected_field_literal": 213,
+      "source_records_with_affirmed_comment_cell_statement": 0,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 0
+    },
+    {
+      "domain": "protective_equipment",
+      "source_records_with_any_literal": 135,
+      "source_records_with_comment_literal": 79,
+      "source_records_with_other_selected_field_literal": 68,
+      "source_records_with_affirmed_comment_cell_statement": 5,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 2
+    },
+    {
+      "domain": "syndrome_assertion",
+      "source_records_with_any_literal": 12,
+      "source_records_with_comment_literal": 10,
+      "source_records_with_other_selected_field_literal": 2,
+      "source_records_with_affirmed_comment_cell_statement": 5,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 5
+    },
+    {
+      "domain": "taxon_attribution",
+      "source_records_with_any_literal": 990,
+      "source_records_with_comment_literal": 183,
+      "source_records_with_other_selected_field_literal": 977,
+      "source_records_with_affirmed_comment_cell_statement": 5,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 3
+    },
+    {
+      "domain": "specimen_evidence",
+      "source_records_with_any_literal": 28,
+      "source_records_with_comment_literal": 10,
+      "source_records_with_other_selected_field_literal": 20,
+      "source_records_with_affirmed_comment_cell_statement": 5,
+      "source_records_with_affirmed_comment_cell_statement_without_same_affirmed_domain_in_other_selected_fields": 3
+    }
+  ],
+  "union_count_interpretation": "Counts are source rows containing labelled cell literals; labels are not occurrence-context validation, independent people/events, confirmed syndrome, treatment effect or prevalence. Comment-only comparison is descriptive after source exposure; no held-out extraction performance is estimated.",
+  "cell_status_totals": {
+    "clinical_content": 594,
+    "source_context": 158,
+    "unresolvable": 4,
+    "explicit_unknown": 1
+  },
+  "facts_total": 983
+}
