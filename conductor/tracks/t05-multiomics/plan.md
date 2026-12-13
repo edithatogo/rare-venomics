@@ -251,3 +251,17 @@ an eligible benign human disease protein and a justified independent
 structural reference. Neither is a prerequisite of conventional T05
 analyses or the original Kabuki study. No model execution, new dependency,
 clinical validation or T05 admission is implied.
+
+## 14 December — optional factor-core byte access resolved
+
+The [static core inspection][rd-t05-core-20261214] records actual receipt
+of the pinned 302,218,214-byte MethylGPT factor artifact with matching
+SHA-256. The existing bounded inspector accepted the four NPY members,
+shapes, types and numeric domains. The temporary artifact was removed;
+no checkpoint was redistributed and no model was executed.
+
+This resolves that historical byte-access gap only. Orthogonality, runtime
+security, model execution, source independence and scientific qualification
+remain separate. T05's conditional research plan and status are unchanged.
+
+[rd-t05-core-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/integration-core.json

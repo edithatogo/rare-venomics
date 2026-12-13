@@ -1,0 +1,408 @@
+{
+  "clinical_inference": false,
+  "contrast": "case_minus_control",
+  "covariance_assumption": "declared_zero_for_synthetic_fixture",
+  "gene_statistics": {
+    "genes": [
+      "synthetic-gene-1",
+      "synthetic-gene-2",
+      "synthetic-gene-3",
+      "synthetic-gene-4",
+      "synthetic-gene-5",
+      "synthetic-gene-6"
+    ],
+    "values": [
+      -1.0,
+      0.5,
+      2.0,
+      -0.75,
+      1.5,
+      -0.5
+    ]
+  },
+  "gene_universe": [
+    "synthetic-gene-1",
+    "synthetic-gene-2",
+    "synthetic-gene-3",
+    "synthetic-gene-4",
+    "synthetic-gene-5",
+    "synthetic-gene-6"
+  ],
+  "genome_build": "synthetic-coordinate-build-v1",
+  "meta_se_field": "ordinary_se",
+  "n1_frozen": false,
+  "native_summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665",
+  "pathway_family": [
+    {
+      "genes": [
+        "synthetic-gene-1",
+        "synthetic-gene-2"
+      ],
+      "pathway": "synthetic-pathway-a"
+    },
+    {
+      "genes": [
+        "synthetic-gene-3",
+        "synthetic-gene-4",
+        "synthetic-gene-5"
+      ],
+      "pathway": "synthetic-pathway-b"
+    },
+    {
+      "genes": [
+        "synthetic-gene-1",
+        "synthetic-gene-3",
+        "synthetic-gene-5"
+      ],
+      "pathway": "synthetic-pathway-held"
+    }
+  ],
+  "pathway_inputs": [
+    {
+      "mean_inter_gene_correlation": 0.0,
+      "pathway": "synthetic-pathway-a",
+      "reason": null,
+      "status": "tested"
+    },
+    {
+      "mean_inter_gene_correlation": 0.1,
+      "pathway": "synthetic-pathway-b",
+      "reason": null,
+      "status": "tested"
+    },
+    {
+      "mean_inter_gene_correlation": null,
+      "pathway": "synthetic-pathway-held",
+      "reason": "correlation_not_supplied",
+      "status": "held"
+    }
+  ],
+  "region_family": [
+    {
+      "probes": [
+        "synthetic-common-01",
+        "synthetic-common-02",
+        "synthetic-common-03",
+        "synthetic-common-04"
+      ],
+      "region": "chr1:0:1000"
+    },
+    {
+      "probes": [
+        "synthetic-common-05",
+        "synthetic-common-06",
+        "synthetic-common-07"
+      ],
+      "region": "chr1:1000:2000"
+    },
+    {
+      "probes": [
+        "synthetic-common-08",
+        "synthetic-common-09",
+        "synthetic-common-10"
+      ],
+      "region": "chr1:2000:3000"
+    },
+    {
+      "probes": [
+        "synthetic-common-11",
+        "synthetic-common-12",
+        "synthetic-common-13"
+      ],
+      "region": "chr1:3000:4000"
+    },
+    {
+      "probes": [
+        "synthetic-common-14",
+        "synthetic-common-15",
+        "synthetic-common-16"
+      ],
+      "region": "chr1:4000:5000"
+    }
+  ],
+  "region_inputs": [
+    {
+      "correlation": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "correlation_probe_ids": [
+        "synthetic-common-01",
+        "synthetic-common-02",
+        "synthetic-common-03",
+        "synthetic-common-04"
+      ],
+      "p_values": [
+        0.2,
+        0.1,
+        0.3,
+        0.4
+      ],
+      "probe_ids": [
+        "synthetic-common-01",
+        "synthetic-common-02",
+        "synthetic-common-03",
+        "synthetic-common-04"
+      ],
+      "reason": null,
+      "region": "chr1:0:1000",
+      "status": "tested"
+    },
+    {
+      "correlation": [
+        [
+          1.0,
+          0.2,
+          0.2
+        ],
+        [
+          0.2,
+          1.0,
+          0.2
+        ],
+        [
+          0.2,
+          0.2,
+          1.0
+        ]
+      ],
+      "correlation_probe_ids": [
+        "synthetic-common-05",
+        "synthetic-common-06",
+        "synthetic-common-07"
+      ],
+      "p_values": [
+        0.04,
+        0.03,
+        0.2
+      ],
+      "probe_ids": [
+        "synthetic-common-05",
+        "synthetic-common-06",
+        "synthetic-common-07"
+      ],
+      "reason": null,
+      "region": "chr1:1000:2000",
+      "status": "tested"
+    },
+    {
+      "correlation": null,
+      "correlation_probe_ids": null,
+      "p_values": null,
+      "probe_ids": null,
+      "reason": "insufficient_common",
+      "region": "chr1:2000:3000",
+      "status": "held"
+    },
+    {
+      "correlation": null,
+      "correlation_probe_ids": null,
+      "p_values": null,
+      "probe_ids": null,
+      "reason": "insufficient_common",
+      "region": "chr1:3000:4000",
+      "status": "held"
+    },
+    {
+      "correlation": null,
+      "correlation_probe_ids": null,
+      "p_values": null,
+      "probe_ids": null,
+      "reason": "coordinate_conflict",
+      "region": "chr1:4000:5000",
+      "status": "held"
+    }
+  ],
+  "scale": "M_log2_ratio",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "synthetic_only",
+  "studies": [
+    {
+      "contrast": "case_minus_control",
+      "control_group_id": "synthetic-discovery-controls",
+      "genome_build": "synthetic-coordinate-build-v1",
+      "role": "discovery",
+      "scale": "M_log2_ratio",
+      "study_id": "synthetic-discovery",
+      "units": [
+        {
+          "case": 0,
+          "family": "discovery-fictional-family-synthetic-sample-01",
+          "person": "discovery-fictional-person-synthetic-sample-01",
+          "sample": "synthetic-sample-01"
+        },
+        {
+          "case": 0,
+          "family": "discovery-fictional-family-synthetic-sample-02",
+          "person": "discovery-fictional-person-synthetic-sample-02",
+          "sample": "synthetic-sample-02"
+        },
+        {
+          "case": 0,
+          "family": "discovery-fictional-family-synthetic-sample-03",
+          "person": "discovery-fictional-person-synthetic-sample-03",
+          "sample": "synthetic-sample-03"
+        },
+        {
+          "case": 0,
+          "family": "discovery-fictional-family-synthetic-sample-04",
+          "person": "discovery-fictional-person-synthetic-sample-04",
+          "sample": "synthetic-sample-04"
+        },
+        {
+          "case": 0,
+          "family": "discovery-fictional-family-synthetic-sample-05",
+          "person": "discovery-fictional-person-synthetic-sample-05",
+          "sample": "synthetic-sample-05"
+        },
+        {
+          "case": 0,
+          "family": "discovery-fictional-family-synthetic-sample-06",
+          "person": "discovery-fictional-person-synthetic-sample-06",
+          "sample": "synthetic-sample-06"
+        },
+        {
+          "case": 1,
+          "family": "discovery-fictional-family-synthetic-sample-07",
+          "person": "discovery-fictional-person-synthetic-sample-07",
+          "sample": "synthetic-sample-07"
+        },
+        {
+          "case": 1,
+          "family": "discovery-fictional-family-synthetic-sample-08",
+          "person": "discovery-fictional-person-synthetic-sample-08",
+          "sample": "synthetic-sample-08"
+        },
+        {
+          "case": 1,
+          "family": "discovery-fictional-family-synthetic-sample-09",
+          "person": "discovery-fictional-person-synthetic-sample-09",
+          "sample": "synthetic-sample-09"
+        },
+        {
+          "case": 1,
+          "family": "discovery-fictional-family-synthetic-sample-10",
+          "person": "discovery-fictional-person-synthetic-sample-10",
+          "sample": "synthetic-sample-10"
+        },
+        {
+          "case": 1,
+          "family": "discovery-fictional-family-synthetic-sample-11",
+          "person": "discovery-fictional-person-synthetic-sample-11",
+          "sample": "synthetic-sample-11"
+        },
+        {
+          "case": 1,
+          "family": "discovery-fictional-family-synthetic-sample-12",
+          "person": "discovery-fictional-person-synthetic-sample-12",
+          "sample": "synthetic-sample-12"
+        }
+      ]
+    },
+    {
+      "contrast": "case_minus_control",
+      "control_group_id": "synthetic-replication-controls",
+      "genome_build": "synthetic-coordinate-build-v1",
+      "role": "replication",
+      "scale": "M_log2_ratio",
+      "study_id": "synthetic-replication",
+      "units": [
+        {
+          "case": 0,
+          "family": "replication-fictional-family-synthetic-rep-01",
+          "person": "replication-fictional-person-synthetic-rep-01",
+          "sample": "synthetic-rep-01"
+        },
+        {
+          "case": 0,
+          "family": "replication-fictional-family-synthetic-rep-02",
+          "person": "replication-fictional-person-synthetic-rep-02",
+          "sample": "synthetic-rep-02"
+        },
+        {
+          "case": 0,
+          "family": "replication-fictional-family-synthetic-rep-03",
+          "person": "replication-fictional-person-synthetic-rep-03",
+          "sample": "synthetic-rep-03"
+        },
+        {
+          "case": 0,
+          "family": "replication-fictional-family-synthetic-rep-04",
+          "person": "replication-fictional-person-synthetic-rep-04",
+          "sample": "synthetic-rep-04"
+        },
+        {
+          "case": 0,
+          "family": "replication-fictional-family-synthetic-rep-05",
+          "person": "replication-fictional-person-synthetic-rep-05",
+          "sample": "synthetic-rep-05"
+        },
+        {
+          "case": 0,
+          "family": "replication-fictional-family-synthetic-rep-06",
+          "person": "replication-fictional-person-synthetic-rep-06",
+          "sample": "synthetic-rep-06"
+        },
+        {
+          "case": 1,
+          "family": "replication-fictional-family-synthetic-rep-07",
+          "person": "replication-fictional-person-synthetic-rep-07",
+          "sample": "synthetic-rep-07"
+        },
+        {
+          "case": 1,
+          "family": "replication-fictional-family-synthetic-rep-08",
+          "person": "replication-fictional-person-synthetic-rep-08",
+          "sample": "synthetic-rep-08"
+        },
+        {
+          "case": 1,
+          "family": "replication-fictional-family-synthetic-rep-09",
+          "person": "replication-fictional-person-synthetic-rep-09",
+          "sample": "synthetic-rep-09"
+        },
+        {
+          "case": 1,
+          "family": "replication-fictional-family-synthetic-rep-10",
+          "person": "replication-fictional-person-synthetic-rep-10",
+          "sample": "synthetic-rep-10"
+        },
+        {
+          "case": 1,
+          "family": "replication-fictional-family-synthetic-rep-11",
+          "person": "replication-fictional-person-synthetic-rep-11",
+          "sample": "synthetic-rep-11"
+        },
+        {
+          "case": 1,
+          "family": "replication-fictional-family-synthetic-rep-12",
+          "person": "replication-fictional-person-synthetic-rep-12",
+          "sample": "synthetic-rep-12"
+        }
+      ]
+    }
+  ]
+}

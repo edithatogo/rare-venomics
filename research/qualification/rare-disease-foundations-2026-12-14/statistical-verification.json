@@ -1,0 +1,127 @@
+{
+  "base_commit": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "biological_independence_established": false,
+  "checks": [
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_rare_disease_receiving -v",
+      "exit_code": 0,
+      "tests": 17
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m coverage run --data-file /tmp/rare-disease-statistical-receiving.coverage --branch -m unittest scripts.tests.test_rare_disease_receiving scripts.tests.test_common_region_gold scripts.tests.test_named_artifact_receiving scripts.tests.test_t02_dmr_pathway_harness scripts.tests.test_t03_cross_disease_meta_harness",
+      "exit_code": 0,
+      "tests": 52
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m ruff check scripts/rare_disease_receiving.py scripts/tests/test_rare_disease_receiving.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m ruff format --check scripts/rare_disease_receiving.py scripts/tests/test_rare_disease_receiving.py",
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m pyright scripts/rare_disease_receiving.py",
+      "errors": 0,
+      "exit_code": 0,
+      "warnings": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python scripts/rare_disease_receiving.py --native-root research/qualification/t07-synthetic-native-acceptance-2026-12-07/native-named --summary-sha256 c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665 --contract research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json --output research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json",
+      "exit_code": 0
+    }
+  ],
+  "clinical_inference": false,
+  "files": [
+    {
+      "bytes": 16796,
+      "path": "scripts/rare_disease_receiving.py",
+      "sha256": "c9263ecc2ef044cb366d0d1d06ab767582fdd5309baeab38b6a29ab6e1decf7f"
+    },
+    {
+      "bytes": 24560,
+      "path": "scripts/tests/test_rare_disease_receiving.py",
+      "sha256": "85b7918a39de4de49bd41746c7a154874ec1c92239f3d8edbb611064815fb2e7"
+    },
+    {
+      "bytes": 9586,
+      "path": "scripts/named_artifact_receiving.py",
+      "sha256": "c3cb14ca26a8afd080c3b511f9f7e61e64a147630660001a73bbde0b34b832e1"
+    },
+    {
+      "bytes": 37683,
+      "path": "scripts/t02_dmr_pathway_harness.py",
+      "sha256": "c81582e45c505d72d15fdf97d5926568c7ce628997de7adc584437974e4cfacc"
+    },
+    {
+      "bytes": 31525,
+      "path": "scripts/t03_cross_disease_meta_harness.py",
+      "sha256": "1f491a190c05c28db6d8801c8574585fbe68b881ea7411fab49910fee0171e7d"
+    },
+    {
+      "bytes": 10848,
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json",
+      "sha256": "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9"
+    },
+    {
+      "bytes": 38881,
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json",
+      "sha256": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762"
+    }
+  ],
+  "hosted_execution_observed": false,
+  "n1_frozen": false,
+  "native_numerical_refit_performed": false,
+  "native_summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665",
+  "observed_date": "2026-12-14",
+  "observed_families": {
+    "t02_pathways": {
+      "family_size": 3,
+      "missing_count": 1,
+      "tested_count": 2
+    },
+    "t02_regions": {
+      "family_size": 5,
+      "missing_count": 3,
+      "tested_count": 2
+    },
+    "t03_synthetic_meta": {
+      "fixed_effect": {
+        "family_size": 5,
+        "missing_count": 3,
+        "tested_count": 2
+      },
+      "random_effects_dl": {
+        "family_size": 5,
+        "missing_count": 3,
+        "tested_count": 2
+      },
+      "random_effects_pm": {
+        "family_size": 5,
+        "missing_count": 3,
+        "tested_count": 2
+      }
+    }
+  },
+  "python_version": "3.15.2",
+  "receiver_branch_coverage": {
+    "covered_branches": 95,
+    "covered_lines": 233,
+    "excluded_lines": 0,
+    "missing_branches": 1,
+    "missing_lines": 1,
+    "num_branches": 96,
+    "num_partial_branches": 1,
+    "num_statements": 234,
+    "percent_branches_covered": 98.95833333333333,
+    "percent_branches_covered_display": "99",
+    "percent_covered": 99.39393939393939,
+    "percent_covered_display": "99",
+    "percent_statements_covered": 99.57264957264957,
+    "percent_statements_covered_display": "99"
+  },
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "local_synthetic_foundation_receiving_verification",
+  "timezone": "Australia/Brisbane"
+}

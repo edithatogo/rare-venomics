@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "status": "failed",
+  "scope": "fixed_synthetic_interchange_only",
+  "source_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "source_sha256": {
+    "scripts/qualify_rare_disease_foundations.py": "b86156a5dfe6db0f7eef0608658389171cd14158b835a09f0e30e9a66f9ab031",
+    "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "research/contracts/limma-named-v1.json": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48",
+    "tools/sesame-rs/crates/meth-types/src/observed.rs": "8c6df25042ecfa577763c836952e9d2f8a145e9ec24c6b4b722dedc6bb7bf0e9",
+    "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "38d3a9d0ccc9ad1d490568abf1bcfbfea4f75a9031300b4de1d7792d761a9cbe",
+    "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs": "6af05542f3324c8eede42c291b22bd63eb7fb18f91a097a7c6310a282f43c19f"
+  },
+  "started_at": "2026-12-13T21:16:47.482769+00:00",
+  "rust_toolchain": "1.95.0",
+  "github_run_id": null,
+  "production_ingestion_qualified": false,
+  "scientific_admitted": false,
+  "limma_revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+  "error_type": "CalledProcessError",
+  "error": "Command ['cargo', '+1.95.0', 'run', '--locked', '--example', 'export_named', '--', '/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/exchange-attempt-01/input', '/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/exchange-attempt-01/received', 'log2_methylation_odds'] returned non-zero exit status 1.",
+  "completed_at": "2026-12-13T21:17:11.317000+00:00"
+}

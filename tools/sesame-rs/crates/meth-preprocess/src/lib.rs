@@ -12,7 +12,9 @@ use meth_types::{AxesRef, CellFlags, ContractError, DenseRef, ValueOrigin};
 use std::collections::HashMap;
 
 pub mod dpb;
+pub mod exchange;
 pub mod export;
+pub mod mapping;
 pub mod platform;
 pub mod qc;
 pub use dpb::{

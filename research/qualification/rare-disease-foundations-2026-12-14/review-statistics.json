@@ -1,0 +1,472 @@
+{
+  "adversarial_findings": [
+    {
+      "challenge": "A tested-only denominator could understate multiplicity while retained null rows create an appearance of completeness.",
+      "decision_impact": "Accept the tested full-family behavior; no tested-only denominator claim.",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "execution": "actual",
+      "id": "STAT-ADV-01",
+      "observed": "Independent full-five-family calculations match FE, DL and PM; all three null rows remain. Dropping a held region is rejected.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "Meta uncertainty could silently use moderated SE or reuse dependent controls.",
+      "decision_impact": "Accept only explicit ordinary-SE synthetic independent-unit declarations; no real independence finding.",
+      "evidence": [
+        "E02",
+        "E05",
+        "E06"
+      ],
+      "execution": "actual",
+      "id": "STAT-ADV-02",
+      "observed": "Unequal source SE test and independent FE calculations confirm ordinary_se. Shared-control/family and unknown-covariance mutations reject.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "Matching names could conceal reordered correlation/gene axes or a stale native result.",
+      "decision_impact": "Accept the checked byte and axis contract for a stable snapshot.",
+      "evidence": [
+        "E05",
+        "E06"
+      ],
+      "execution": "actual",
+      "id": "STAT-ADV-03",
+      "observed": "Axis permutation, incomplete gene values, stale externally supplied pin and unknown fields all reject. Native/fixture receipt replays exactly.",
+      "status": "resolved"
+    },
+    {
+      "challenge": "An internally consistent synthetic pipeline could be misread as an admitted disease comparison or biologically independent study.",
+      "decision_impact": "Keep scientific, clinical, N1 and shared-control E4 claims held; bounded engineering acceptance stands.",
+      "evidence": [
+        "E01",
+        "E04",
+        "E07"
+      ],
+      "execution": "actual source/receipt inspection; real-world biological falsification not performed",
+      "id": "STAT-ADV-04",
+      "observed": "All relevant flags remain false, biological independence is explicitly not established, and the scope describes synthetic foundations only. Real-world identity/selection/covariance remain untested.",
+      "status": "held"
+    }
+  ],
+  "attempted_falsification": {
+    "additional_counterexample_count": 10,
+    "counterexamples": [
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "shared or duplicated control",
+        "name": "shared_control"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "shared or duplicated family",
+        "name": "shared_family_within_study"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "only the native M-value case-minus-control estimand is supported",
+        "name": "wrong_scale"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "only explicit non-admitted synthetic contracts are supported",
+        "name": "admission_claim"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "shared or unknown covariance requires a separately qualified joint contrast",
+        "name": "unknown_covariance"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "probe and correlation axes must equal the ordered frozen membership",
+        "name": "correlation_axis_permutation"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "native regional family differs from the frozen receiving contract",
+        "name": "drop_held_family"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "receipt checksum mismatch",
+        "name": "stale_independent_pin"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "gene statistics must match the complete ordered frozen universe",
+        "name": "incomplete_gene_universe"
+      },
+      {
+        "actual_outcome": "rejected with ValueError",
+        "message_or_prefix": "region input: expected exactly the declared fields",
+        "name": "unknown_input_field"
+      }
+    ],
+    "execution": "actual",
+    "positive_challenges": [
+      "Byte-exact retained receipt replay",
+      "Independent native FE estimate/SE/Q and normal-reference p calculations",
+      "Independent full-five-family BH for FE/DL/PM",
+      "Independent Brown chi-square(8) tail at statistic 6"
+    ],
+    "unexecuted": [
+      "Actual clinical/biological identity verification",
+      "New R/limma fitting or source oracle replay",
+      "Shared-control E4 joint contrast",
+      "Independent hosted CI/native-hook receiving",
+      "Participant reidentification or real-data mutation"
+    ],
+    "unit_and_existing_source_tests": 52
+  },
+  "candidate_file_bytes": {
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json": 10848,
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json": 38881,
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": 6193,
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json": 4658,
+    "scripts/rare_disease_receiving.py": 16796,
+    "scripts/tests/test_rare_disease_receiving.py": 24560
+  },
+  "candidate_file_sha256": {
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json": "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json": "caea72c113e8d0274156e8c9a929a95ce3791984cf11287c40bcbd0608437495",
+    "scripts/rare_disease_receiving.py": "c9263ecc2ef044cb366d0d1d06ab767582fdd5309baeab38b6a29ab6e1decf7f",
+    "scripts/tests/test_rare_disease_receiving.py": "85b7918a39de4de49bd41746c7a154874ec1c92239f3d8edbb611064815fb2e7"
+  },
+  "candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "candidate_tree_state": "Uncommitted candidate over the stated base; the exact reviewed statistical scope is bound by candidate_file_sha256, not by the base alone.",
+  "decision": {
+    "biological_independence": "not_established",
+    "blocking_engineering_findings": 0,
+    "bounded_synthetic_statistical_receiving": "accepted on the exact examined files after actual independent verification",
+    "clinical_inference": false,
+    "integrated_native_hook_or_hosted_receiving": "not assessed by this review",
+    "n1_frozen": false,
+    "required_repairs": [],
+    "reviewer_authored_Rust_contribution": "not assessed in this report",
+    "scientific_admission": false,
+    "shared_control_E4": "held; requires qualified joint contrast"
+  },
+  "decision_impact": "No blocking defect was found in this bounded statistical adapter. Accept only the exact reviewed local synthetic receiving behavior. The executed falsification checks support named identity, complete family handling and explicit uncertainty/dependence boundaries; they do not authorize broader scientific claims or replace mandatory integrated gates.",
+  "evidence": {
+    "E01": {
+      "identity": {
+        "bytes": 16796,
+        "sha256": "c9263ecc2ef044cb366d0d1d06ab767582fdd5309baeab38b6a29ab6e1decf7f"
+      },
+      "kind": "reviewed_receiver_source",
+      "path": "scripts/rare_disease_receiving.py"
+    },
+    "E02": {
+      "identity": {
+        "bytes": 24560,
+        "sha256": "85b7918a39de4de49bd41746c7a154874ec1c92239f3d8edbb611064815fb2e7"
+      },
+      "kind": "reviewed_tests",
+      "new_tests": 17,
+      "path": "scripts/tests/test_rare_disease_receiving.py"
+    },
+    "E03": {
+      "files": {
+        "scripts/named_artifact_receiving.py": {
+          "bytes": 9586,
+          "sha256": "c3cb14ca26a8afd080c3b511f9f7e61e64a147630660001a73bbde0b34b832e1"
+        },
+        "scripts/t02_dmr_pathway_harness.py": {
+          "bytes": 37683,
+          "sha256": "c81582e45c505d72d15fdf97d5926568c7ce628997de7adc584437974e4cfacc"
+        },
+        "scripts/t03_cross_disease_meta_harness.py": {
+          "bytes": 31525,
+          "sha256": "1f491a190c05c28db6d8801c8574585fbe68b881ea7411fab49910fee0171e7d"
+        }
+      },
+      "kind": "existing_reused_method_owners",
+      "modified_by_reviewer": false
+    },
+    "E04": {
+      "candidate_files": {
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json": "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json": "caea72c113e8d0274156e8c9a929a95ce3791984cf11287c40bcbd0608437495",
+        "scripts/rare_disease_receiving.py": "c9263ecc2ef044cb366d0d1d06ab767582fdd5309baeab38b6a29ab6e1decf7f",
+        "scripts/tests/test_rare_disease_receiving.py": "85b7918a39de4de49bd41746c7a154874ec1c92239f3d8edbb611064815fb2e7"
+      },
+      "historical_native_versions": {
+        "R": "4.5.2",
+        "limma": "3.66.0",
+        "rerun_by_this_reviewer": false,
+        "source": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/native-named/summary.tsv"
+      },
+      "kind": "exact_retained_synthetic_input_and_outputs",
+      "native_output_inventory": {
+        "bytes": 2408,
+        "sha256": "b9f56fdd7f4c289d729805fa9ecb3ccad28e13fa3edf0d61b7137f3b2eda4c69"
+      },
+      "native_root": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/native-named",
+      "native_summary": {
+        "bytes": 915,
+        "sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665"
+      },
+      "verification_recorded_files_hash_and_byte_count_match": true
+    },
+    "E05": {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_rare_disease_receiving scripts.tests.test_common_region_gold scripts.tests.test_named_artifact_receiving scripts.tests.test_t02_dmr_pathway_harness scripts.tests.test_t03_cross_disease_meta_harness -v",
+      "coverage_lint_typecheck_reexecuted_by_reviewer": false,
+      "execution_session_id": 14257,
+      "exit_code": 0,
+      "kind": "independent_actual_test_run",
+      "python_version": "3.15.2",
+      "reported_duration_seconds": 3.672,
+      "tests": 52,
+      "tool_result_chunks": [
+        "aa730e",
+        "b214fc"
+      ],
+      "working_directory": "repository root"
+    },
+    "E06": {
+      "brown_closed_form": 0.6472318887822313,
+      "brown_observed": 0.6472318887822314,
+      "command": [
+        "tools/hf-release/.venv/bin/python",
+        "-"
+      ],
+      "counterexamples_rejected": 10,
+      "exit_code": 0,
+      "full_family_BH_sorted_tested_values": {
+        "fixed_effect": [
+          0.027736124910553335,
+          0.03329651579981738
+        ],
+        "random_effects_dl": [
+          0.03799462902828368,
+          0.03799462902828368
+        ],
+        "random_effects_pm": [
+          0.03799462902829799,
+          0.03799462902829799
+        ]
+      },
+      "held_count_each": 3,
+      "kind": "independent_actual_replay_arithmetic_and_counterexamples",
+      "native_FE": [
+        {
+          "Q": 1.2835912879563587,
+          "estimate": -0.24273664276455365,
+          "region": "chr1:0:1000",
+          "se": 0.08752282479789512
+        },
+        {
+          "Q": 0.1614005109987593,
+          "estimate": 0.6195297999010864,
+          "region": "chr1:1000:2000",
+          "se": 0.25030148345930325
+        }
+      ],
+      "retained_receipt_byte_exact": true,
+      "review_check_tolerances": {
+        "absolute_for_FE": 1e-15,
+        "relative": 1e-13,
+        "scope": "Additional independent reviewer sanity checks only; no repository acceptance tolerance changed."
+      },
+      "stdin": "import copy,hashlib,json,math,sys\nfrom pathlib import Path\nsys.path.insert(0,'scripts')\nimport rare_disease_receiving as receiving\nroot=Path('research/qualification/t07-synthetic-native-acceptance-2026-12-07/native-named')\nevidence=Path('research/qualification/rare-disease-foundations-2026-12-14')\nraw=(evidence/'statistical-fixture.json').read_bytes(); spec=json.loads(raw)\nresult=receiving.receive(root,spec['native_summary_sha256'],spec)\nresult['contract_sha256']=hashlib.sha256(raw).hexdigest()\nencoded=(json.dumps(result,indent=2,sort_keys=True,allow_nan=False)+'\\n').encode()\nassert encoded==(evidence/'statistical-receipt.json').read_bytes()\nchecks=[]\nfor row in result['t03_synthetic_meta']['results']:\n    if row['meta'] is None:\n        assert row['source']['discovery'] is None and row['source']['replication'] is None\n        continue\n    a=row['source']['discovery']; b=row['source']['replication']\n    weights=[1/a['ordinary_se']**2,1/b['ordinary_se']**2]\n    mean=(weights[0]*a['effect']+weights[1]*b['effect'])/sum(weights)\n    se=math.sqrt(1/sum(weights)); q=weights[0]*(a['effect']-mean)**2+weights[1]*(b['effect']-mean)**2\n    fe=row['meta']['full']['fixed_effect']\n    assert math.isclose(fe['estimate'],mean,rel_tol=1e-13,abs_tol=1e-15)\n    assert math.isclose(fe['se'],se,rel_tol=1e-13,abs_tol=1e-15)\n    assert math.isclose(fe['q'],q,rel_tol=1e-13,abs_tol=1e-15)\n    assert math.isclose(fe['p_value'],math.erfc(abs(mean/se)/math.sqrt(2)),rel_tol=1e-13,abs_tol=1e-15)\n    checks.append({'region':row['region'],'independent_FE':{'estimate':mean,'se':se,'Q':q}})\nfor method,bh in result['t03_synthetic_meta']['bh_full_family'].items():\n    actual=bh['results']; tested=sorted((r['p_raw'],i) for i,r in enumerate(actual) if r['p_raw'] is not None)\n    assert len(actual)==5 and len(tested)==2\n    (p1,i1),(p2,i2)=tested\n    q2=min(1,5*p2/2);q1=min(1,5*p1,q2)\n    assert actual[i1]['q_bh']==q1 and actual[i2]['q_bh']==q2\n    assert sum(r['q_bh'] is None for r in actual)==3\n    checks.append({'method':method,'full_family_BH':[q1,q2,None,None,None]})\ntrial=copy.deepcopy(spec); trial['region_inputs'][0]['p_values']=[math.exp(-1),math.exp(-2),1,1]\nanswer=receiving.receive(root,spec['native_summary_sha256'],trial)['t02_regions']['results'][0]['brown']\nassert math.isclose(answer['p_brown'],13*math.exp(-3),rel_tol=1e-13)\nchecks.append({'brown_independent_chi2_8_stat6':answer['p_brown'],'closed_form':13*math.exp(-3)})\nmutations={\n 'shared_control':lambda s:s['studies'][1].update(control_group_id=s['studies'][0]['control_group_id']),\n 'shared_family_within_study':lambda s:s['studies'][0]['units'][1].update(family=s['studies'][0]['units'][0]['family']),\n 'wrong_scale':lambda s:s.update(scale='beta'),\n 'admission_claim':lambda s:s.update(scientific_admission=True),\n 'unknown_covariance':lambda s:s.update(covariance_assumption='unknown'),\n 'correlation_axis_permutation':lambda s:s['region_inputs'][0]['correlation_probe_ids'].reverse(),\n 'drop_held_family':lambda s:(s['region_family'].pop(),s['region_inputs'].pop()),\n 'stale_independent_pin':lambda s:s.update(native_summary_sha256='0'*64),\n 'incomplete_gene_universe':lambda s:s['gene_statistics']['values'].pop(),\n 'unknown_input_field':lambda s:s['region_inputs'][0].update(eligible=True),\n}\nfor name,mutate in mutations.items():\n    changed=copy.deepcopy(spec);mutate(changed)\n    try: receiving.receive(root,changed['native_summary_sha256'],changed)\n    except ValueError as error: checks.append({'counterexample':name,'rejected':str(error)})\n    else: raise AssertionError('unexpected acceptance '+name)\nprint(json.dumps({'retained_receipt_replays_byte_exactly':True,'independent_checks':checks},indent=2))\n",
+      "tool_result_chunk": "f642ee"
+    },
+    "E07": {
+      "actual_readback_chunk": "b4f366",
+      "change": "Integrator wrapped the reproduction command with shell variables at 80 columns; reviewer reread current note and confirmed the same path, pin, contract, output destination and bounded claims. Statistical code/data hashes unchanged.",
+      "current_identity": {
+        "bytes": 6193,
+        "sha256": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595"
+      },
+      "kind": "documentation_readback_amendment",
+      "original_reviewed_sha256": "baecafddcc19c881d3f1a8802a6bdd682cb4eab2d2c1206ca06bdda2f923c3bc",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md"
+    }
+  },
+  "execution_mode": "Actual separate reviewer agent context. One reviewer performs both R04 and R05; these are not two independent people or simulated reviewers.",
+  "findings": [
+    {
+      "claim_or_check": "Complete frozen families, held/null results and multiplicity denominators",
+      "evidence": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R04-01",
+      "interpretation": "The receiver does not use the tested-count denominator or manufacture zero effects/p-values for held rows. This is a synthetic family receiving check, not proof of outcome-blind freezing.",
+      "observation": "Independent execution retains five Brown regions (two tested, three held), three competitive pathways (two tested, one held), and five meta regions for each FE/DL/PM method (two tested, three held). Three null meta estimates and their audit dispositions remain present. Removing a held region from contract family and inputs is rejected against the verified native family. Independent five-family BH calculations match all three methods.",
+      "recommended_action": "Accept the bounded complete-family receiving behavior. Retain every held member and keep real N1 freezing separate; no code repair was required after the independent rechecks in E05/E06.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Ordinary versus moderated uncertainty and reuse of statistical implementations",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R04-02",
+      "interpretation": "The checked boundary preserves the declared estimand and does not silently substitute moderated uncertainty or introduce a new numerical engine. Meta p-values use the existing normal reference; HKSJ remains variance/t-statistic output only.",
+      "observation": "The adapter calls the unchanged Brown, CAMERA, BH and FE/DL/PM/leave-one-study-out implementations. Meta-analysis reads ordinary_se explicitly and retains source moderated SE, residual/moderated df, p, BH and CI separately. Independent FE estimates are -0.24273664276455365 and 0.6195297999010864, with SEs 0.08752282479789512 and 0.25030148345930325. The 52-test run includes deliberately unequal ordinary/moderated SEs, a zero ordinary-SE rejection and analytical DL/PM checks.",
+      "recommended_action": "Accept the explicit ordinary-SE synthetic route. Preserve the uncertainty-field and p-reference labels; no new HKSJ p-value, interval, equivalence or E4 claim is authorized.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Declared shared units and unsupported covariance fail closed",
+      "evidence": [
+        "E01",
+        "E02",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R04-03",
+      "interpretation": "These checks can reject explicitly declared dependence but cannot authenticate identities or establish independent biological units from disjoint strings.",
+      "observation": "Study roles and complete sample/case declarations are checked against native ordered sample tables. Reused study/control/sample/person/family identifiers are rejected. Additional reviewer challenges confirm shared controls, repeated family within a study and unknown covariance all reject. The result states biological_independence=not_established.",
+      "recommended_action": "Accept this fail-closed synthetic receiving behavior and retain dependence/covariance qualification as a separate real-data gate.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Real disease comparison, shared-control E4 and scientific admission",
+      "evidence": [
+        "E01",
+        "E04",
+        "E07"
+      ],
+      "id": "STAT-R04-04",
+      "interpretation": "Passing engineering checks cannot support a scientific comparison or shared-control E4 result. The strongest competing explanation is internally consistent synthetic data with unproven real-world units, selection and covariance.",
+      "observation": "All exercised inputs are invented synthetic declarations or a previously retained synthetic native fixture. No actual independence, outcome-blind N1 freeze, disease-to-disease joint contrast or clinical input admission is established. Scientific, clinical and N1 flags remain false.",
+      "recommended_action": "Keep scientific/clinical admission, real independence and E4 claims held. This hold does not block the explicitly bounded synthetic adapter.",
+      "role_id": "R04",
+      "severity": "major",
+      "status": "held"
+    },
+    {
+      "claim_or_check": "Exact input identity, native family membership and named axes",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R05-01",
+      "interpretation": "The reviewed receiver preserves exact named boundaries and provenance for a stable local snapshot. These checks are not archive extraction, source authentication or genome-build validation.",
+      "observation": "The existing native verifier checks the independently supplied summary pin, exact inventory, manifest links and receipt table bytes. The new receiver requires the same pin in its contract and matches complete native regional membership. Reviewer mutations of the external pin, correlation-axis order, gene-universe width and unknown schema fields all reject. Every verification-receipt byte count and hash agrees with the examined code/data files.",
+      "recommended_action": "Accept exact-byte and axis validation for the declared stable-snapshot route. Preserve the independent trusted pin and all source/build limitations.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Actual executable evidence and deterministic retained output",
+      "evidence": [
+        "E02",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R05-02",
+      "interpretation": "These are actual local checks from a separate reviewer context, not simulated runs or consensus. The reviewer did not rerun the historical R/limma native fit, coverage, Ruff or Pyright; those contributor observations remain separately labelled.",
+      "observation": "The reviewer independently executed the combined 52-test command under Python 3.15.2, exit 0. Re-executing receive on the retained fixture and canonical serialization reproduces statistical-receipt.json byte-for-byte. Independent Brown chi-square(8) survival at statistic 6 is 0.6472318887822314 versus the closed form 13*exp(-3)=0.6472318887822313. The committed tests also exercise finite-number rejection, full held families, CLI duplicate-key/nonfinite rejection and exclusive output creation.",
+      "recommended_action": "Accept this local synthetic evidence. Keep whole-repository/native-hook/hosted execution outside this review decision.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Synthetic auxiliary constants and documentation amendment remain accurately labelled",
+      "evidence": [
+        "E01",
+        "E04",
+        "E07"
+      ],
+      "id": "STAT-R05-03",
+      "interpretation": "The retained methods/evidence distinction is accurate. The documentation adjustment does not change numerical receiving or acceptance scope.",
+      "observation": "Brown p-values/correlations and pathway/gene statistics are explicitly invented adapter constants, not re-estimated native outputs. The integrator later wrapped only the documented shell command; the reviewer reread the updated note and confirmed the same native path, summary pin, contract and new output path. Code, fixture and receipt hashes remain unchanged; both note identities are recorded.",
+      "recommended_action": "Accept the current note hash and preserve its prior reviewed hash as amendment lineage; no numerical requalification is needed for this formatting-only change.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Clinical eligibility, age support and longitudinal inference checks",
+      "evidence": [
+        "E01",
+        "E04",
+        "E07"
+      ],
+      "id": "STAT-R04-05",
+      "interpretation": "Clinical and longitudinal scientific checks are outside this engineering-only review and must not be counted as passed.",
+      "observation": "This review contains no participant-level observations, clinical cohort, age measurements, repeated collections, case eligibility adjudication or longitudinal model.",
+      "recommended_action": "Require those checks at any future real-data admission; no present scientific decision is made.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "not_applicable"
+    }
+  ],
+  "limitations": [
+    "Synthetic person/family/control identifiers are declarations; disjoint labels do not prove biological independence or resolve unknown reuse.",
+    "The frozen contract is an input assertion. This review does not prove outcome-blind prespecification, clinical admission, age support, selection exchangeability or independent replication.",
+    "The native directory must be a stable snapshot without concurrent writers. Exact byte identity does not establish source authenticity, safe archive extraction or a genome build.",
+    "Brown and pathway auxiliary values are invented fixture constants; they are not reconstructed from native matrices or presented as native fit outputs.",
+    "This reviewer did not rerun historical R 4.5.2/limma 3.66.0 fits, new coverage, Ruff or Pyright. Contributor records for those checks remain separate from the actual reviewer tests reported here.",
+    "No HKSJ p-value/confidence interval, shared-control covariance estimate, direct disease contrast or equivalence calculation is newly qualified.",
+    "Full strict verification, installed native-hook execution, hosted receiving, publication and merge remain integrator responsibilities; no result for them is inferred here.",
+    "One actual independent agent covered two roles. This is an internal engineering review, not independent human clinical, institutional or journal review."
+  ],
+  "observed_date": "2026-12-14",
+  "required_trace": {
+    "admitted_cohort_and_exclusions": "No admitted participant cohort. Only existing synthetic native evidence and invented auxiliary constants; all scientific and clinical admission flags false.",
+    "claim_or_actual_result": "Bounded complete-family synthetic T02/T03 receiving with existing method owners; no new numerical engine or scientific admission.",
+    "complete_tested_family_and_all_dispositions": "E04 receipt: Brown 5/2/3, pathways 3/2/1, FE/DL/PM each 5/2/3 (family/tested/held). Full retained native audit/source uncertainties and null estimates inspected.",
+    "exact_commands_and_runtime_dependency_reference_identity": "E05/E06 commands and retained inline reviewer script; Python 3.15.2; reused source identities in E03.",
+    "frozen_protocol_and_selection_rules": "The synthetic statistical-fixture.json names complete ordered region and gene/pathway universes. Outcome-blind real N1 freezing is not established.",
+    "original_input_bytes_or_governed_locator_with_hash": "E04 native summary and inventory identities plus candidate_file_sha256 for exact statistical fixture/receipt.",
+    "retained_run_and_outputs": "E04 retained statistical receipt and verification, E05 observed tool session output, E06 numerical/counterexample results retained in this review."
+  },
+  "review_id": "RD-FOUNDATIONS-STATISTICS-R04-R05-INDEPENDENT-2026-12-14",
+  "reviewers": [
+    {
+      "id": "/root/rust_exchange",
+      "independence": "Reviewer did not author or modify the statistical code, tests, fixtures or receipt. Reviewer authored only the separate Rust exchange/mapping contribution, which is excluded from this review. Findings and checks were reported to the integrator before synthesis.",
+      "model": "GPT-6 Astra Pro as exposed by the session; exact model build not exposed",
+      "roles": [
+        "R04",
+        "R05"
+      ],
+      "tool_result_chunks": [
+        "aa730e",
+        "b214fc",
+        "f642ee",
+        "3dee6c",
+        "b4f366"
+      ],
+      "tool_sessions": [
+        14257
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Independent read-only R04/R05 review of the statistical receiver, tests, retained synthetic fixture/receipt and receiving note only. Excludes the reviewer-authored Rust exchange/mapping contribution and all integrated release decisions.",
+  "strongest_alternative_explanation": "The code and hashes can be internally consistent while the synthetic labels, supplied correlations and invented gene statistics say nothing about real participant independence, outcome-blind selection, genomic build or shared-control covariance. That alternative is not excluded by engineering replay and is the reason all scientific/N1/clinical and E4 claims remain held.",
+  "timezone": "Australia/Brisbane",
+  "workflow_id": "rare-venomics-agentic-panel-v2"
+}

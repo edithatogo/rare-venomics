@@ -1,0 +1,1300 @@
+{
+  "biological_independence": "not_established",
+  "clinical_inference": false,
+  "contract": {
+    "clinical_inference": false,
+    "contrast": "case_minus_control",
+    "covariance_assumption": "declared_zero_for_synthetic_fixture",
+    "gene_statistics": {
+      "genes": [
+        "synthetic-gene-1",
+        "synthetic-gene-2",
+        "synthetic-gene-3",
+        "synthetic-gene-4",
+        "synthetic-gene-5",
+        "synthetic-gene-6"
+      ],
+      "values": [
+        -1.0,
+        0.5,
+        2.0,
+        -0.75,
+        1.5,
+        -0.5
+      ]
+    },
+    "gene_universe": [
+      "synthetic-gene-1",
+      "synthetic-gene-2",
+      "synthetic-gene-3",
+      "synthetic-gene-4",
+      "synthetic-gene-5",
+      "synthetic-gene-6"
+    ],
+    "genome_build": "synthetic-coordinate-build-v1",
+    "meta_se_field": "ordinary_se",
+    "n1_frozen": false,
+    "native_summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665",
+    "pathway_family": [
+      {
+        "genes": [
+          "synthetic-gene-1",
+          "synthetic-gene-2"
+        ],
+        "pathway": "synthetic-pathway-a"
+      },
+      {
+        "genes": [
+          "synthetic-gene-3",
+          "synthetic-gene-4",
+          "synthetic-gene-5"
+        ],
+        "pathway": "synthetic-pathway-b"
+      },
+      {
+        "genes": [
+          "synthetic-gene-1",
+          "synthetic-gene-3",
+          "synthetic-gene-5"
+        ],
+        "pathway": "synthetic-pathway-held"
+      }
+    ],
+    "pathway_inputs": [
+      {
+        "mean_inter_gene_correlation": 0.0,
+        "pathway": "synthetic-pathway-a",
+        "reason": null,
+        "status": "tested"
+      },
+      {
+        "mean_inter_gene_correlation": 0.1,
+        "pathway": "synthetic-pathway-b",
+        "reason": null,
+        "status": "tested"
+      },
+      {
+        "mean_inter_gene_correlation": null,
+        "pathway": "synthetic-pathway-held",
+        "reason": "correlation_not_supplied",
+        "status": "held"
+      }
+    ],
+    "region_family": [
+      {
+        "probes": [
+          "synthetic-common-01",
+          "synthetic-common-02",
+          "synthetic-common-03",
+          "synthetic-common-04"
+        ],
+        "region": "chr1:0:1000"
+      },
+      {
+        "probes": [
+          "synthetic-common-05",
+          "synthetic-common-06",
+          "synthetic-common-07"
+        ],
+        "region": "chr1:1000:2000"
+      },
+      {
+        "probes": [
+          "synthetic-common-08",
+          "synthetic-common-09",
+          "synthetic-common-10"
+        ],
+        "region": "chr1:2000:3000"
+      },
+      {
+        "probes": [
+          "synthetic-common-11",
+          "synthetic-common-12",
+          "synthetic-common-13"
+        ],
+        "region": "chr1:3000:4000"
+      },
+      {
+        "probes": [
+          "synthetic-common-14",
+          "synthetic-common-15",
+          "synthetic-common-16"
+        ],
+        "region": "chr1:4000:5000"
+      }
+    ],
+    "region_inputs": [
+      {
+        "correlation": [
+          [
+            1.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            1.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        ],
+        "correlation_probe_ids": [
+          "synthetic-common-01",
+          "synthetic-common-02",
+          "synthetic-common-03",
+          "synthetic-common-04"
+        ],
+        "p_values": [
+          0.2,
+          0.1,
+          0.3,
+          0.4
+        ],
+        "probe_ids": [
+          "synthetic-common-01",
+          "synthetic-common-02",
+          "synthetic-common-03",
+          "synthetic-common-04"
+        ],
+        "reason": null,
+        "region": "chr1:0:1000",
+        "status": "tested"
+      },
+      {
+        "correlation": [
+          [
+            1.0,
+            0.2,
+            0.2
+          ],
+          [
+            0.2,
+            1.0,
+            0.2
+          ],
+          [
+            0.2,
+            0.2,
+            1.0
+          ]
+        ],
+        "correlation_probe_ids": [
+          "synthetic-common-05",
+          "synthetic-common-06",
+          "synthetic-common-07"
+        ],
+        "p_values": [
+          0.04,
+          0.03,
+          0.2
+        ],
+        "probe_ids": [
+          "synthetic-common-05",
+          "synthetic-common-06",
+          "synthetic-common-07"
+        ],
+        "reason": null,
+        "region": "chr1:1000:2000",
+        "status": "tested"
+      },
+      {
+        "correlation": null,
+        "correlation_probe_ids": null,
+        "p_values": null,
+        "probe_ids": null,
+        "reason": "insufficient_common",
+        "region": "chr1:2000:3000",
+        "status": "held"
+      },
+      {
+        "correlation": null,
+        "correlation_probe_ids": null,
+        "p_values": null,
+        "probe_ids": null,
+        "reason": "insufficient_common",
+        "region": "chr1:3000:4000",
+        "status": "held"
+      },
+      {
+        "correlation": null,
+        "correlation_probe_ids": null,
+        "p_values": null,
+        "probe_ids": null,
+        "reason": "coordinate_conflict",
+        "region": "chr1:4000:5000",
+        "status": "held"
+      }
+    ],
+    "scale": "M_log2_ratio",
+    "schema_version": 1,
+    "scientific_admission": false,
+    "scope": "synthetic_only",
+    "studies": [
+      {
+        "contrast": "case_minus_control",
+        "control_group_id": "synthetic-discovery-controls",
+        "genome_build": "synthetic-coordinate-build-v1",
+        "role": "discovery",
+        "scale": "M_log2_ratio",
+        "study_id": "synthetic-discovery",
+        "units": [
+          {
+            "case": 0,
+            "family": "discovery-fictional-family-synthetic-sample-01",
+            "person": "discovery-fictional-person-synthetic-sample-01",
+            "sample": "synthetic-sample-01"
+          },
+          {
+            "case": 0,
+            "family": "discovery-fictional-family-synthetic-sample-02",
+            "person": "discovery-fictional-person-synthetic-sample-02",
+            "sample": "synthetic-sample-02"
+          },
+          {
+            "case": 0,
+            "family": "discovery-fictional-family-synthetic-sample-03",
+            "person": "discovery-fictional-person-synthetic-sample-03",
+            "sample": "synthetic-sample-03"
+          },
+          {
+            "case": 0,
+            "family": "discovery-fictional-family-synthetic-sample-04",
+            "person": "discovery-fictional-person-synthetic-sample-04",
+            "sample": "synthetic-sample-04"
+          },
+          {
+            "case": 0,
+            "family": "discovery-fictional-family-synthetic-sample-05",
+            "person": "discovery-fictional-person-synthetic-sample-05",
+            "sample": "synthetic-sample-05"
+          },
+          {
+            "case": 0,
+            "family": "discovery-fictional-family-synthetic-sample-06",
+            "person": "discovery-fictional-person-synthetic-sample-06",
+            "sample": "synthetic-sample-06"
+          },
+          {
+            "case": 1,
+            "family": "discovery-fictional-family-synthetic-sample-07",
+            "person": "discovery-fictional-person-synthetic-sample-07",
+            "sample": "synthetic-sample-07"
+          },
+          {
+            "case": 1,
+            "family": "discovery-fictional-family-synthetic-sample-08",
+            "person": "discovery-fictional-person-synthetic-sample-08",
+            "sample": "synthetic-sample-08"
+          },
+          {
+            "case": 1,
+            "family": "discovery-fictional-family-synthetic-sample-09",
+            "person": "discovery-fictional-person-synthetic-sample-09",
+            "sample": "synthetic-sample-09"
+          },
+          {
+            "case": 1,
+            "family": "discovery-fictional-family-synthetic-sample-10",
+            "person": "discovery-fictional-person-synthetic-sample-10",
+            "sample": "synthetic-sample-10"
+          },
+          {
+            "case": 1,
+            "family": "discovery-fictional-family-synthetic-sample-11",
+            "person": "discovery-fictional-person-synthetic-sample-11",
+            "sample": "synthetic-sample-11"
+          },
+          {
+            "case": 1,
+            "family": "discovery-fictional-family-synthetic-sample-12",
+            "person": "discovery-fictional-person-synthetic-sample-12",
+            "sample": "synthetic-sample-12"
+          }
+        ]
+      },
+      {
+        "contrast": "case_minus_control",
+        "control_group_id": "synthetic-replication-controls",
+        "genome_build": "synthetic-coordinate-build-v1",
+        "role": "replication",
+        "scale": "M_log2_ratio",
+        "study_id": "synthetic-replication",
+        "units": [
+          {
+            "case": 0,
+            "family": "replication-fictional-family-synthetic-rep-01",
+            "person": "replication-fictional-person-synthetic-rep-01",
+            "sample": "synthetic-rep-01"
+          },
+          {
+            "case": 0,
+            "family": "replication-fictional-family-synthetic-rep-02",
+            "person": "replication-fictional-person-synthetic-rep-02",
+            "sample": "synthetic-rep-02"
+          },
+          {
+            "case": 0,
+            "family": "replication-fictional-family-synthetic-rep-03",
+            "person": "replication-fictional-person-synthetic-rep-03",
+            "sample": "synthetic-rep-03"
+          },
+          {
+            "case": 0,
+            "family": "replication-fictional-family-synthetic-rep-04",
+            "person": "replication-fictional-person-synthetic-rep-04",
+            "sample": "synthetic-rep-04"
+          },
+          {
+            "case": 0,
+            "family": "replication-fictional-family-synthetic-rep-05",
+            "person": "replication-fictional-person-synthetic-rep-05",
+            "sample": "synthetic-rep-05"
+          },
+          {
+            "case": 0,
+            "family": "replication-fictional-family-synthetic-rep-06",
+            "person": "replication-fictional-person-synthetic-rep-06",
+            "sample": "synthetic-rep-06"
+          },
+          {
+            "case": 1,
+            "family": "replication-fictional-family-synthetic-rep-07",
+            "person": "replication-fictional-person-synthetic-rep-07",
+            "sample": "synthetic-rep-07"
+          },
+          {
+            "case": 1,
+            "family": "replication-fictional-family-synthetic-rep-08",
+            "person": "replication-fictional-person-synthetic-rep-08",
+            "sample": "synthetic-rep-08"
+          },
+          {
+            "case": 1,
+            "family": "replication-fictional-family-synthetic-rep-09",
+            "person": "replication-fictional-person-synthetic-rep-09",
+            "sample": "synthetic-rep-09"
+          },
+          {
+            "case": 1,
+            "family": "replication-fictional-family-synthetic-rep-10",
+            "person": "replication-fictional-person-synthetic-rep-10",
+            "sample": "synthetic-rep-10"
+          },
+          {
+            "case": 1,
+            "family": "replication-fictional-family-synthetic-rep-11",
+            "person": "replication-fictional-person-synthetic-rep-11",
+            "sample": "synthetic-rep-11"
+          },
+          {
+            "case": 1,
+            "family": "replication-fictional-family-synthetic-rep-12",
+            "person": "replication-fictional-person-synthetic-rep-12",
+            "sample": "synthetic-rep-12"
+          }
+        ]
+      }
+    ]
+  },
+  "contract_sha256": "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9",
+  "dependence_check": "declared_synthetic_person_family_sample_control_ids_are_disjoint",
+  "genome_build_provenance": "declared_synthetic_only",
+  "n1_frozen": false,
+  "native_receipt": {
+    "clinical_inference": false,
+    "contrast": "case_minus_control",
+    "independence": "not_assessed",
+    "n1_frozen": false,
+    "output_inventory_sha256": "b9f56fdd7f4c289d729805fa9ecb3ccad28e13fa3edf0d61b7137f3b2eda4c69",
+    "scale": "M_log2_ratio",
+    "schema_version": 1,
+    "scientific_admission": false,
+    "scope": "synthetic_only",
+    "summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665",
+    "verified_files": 26
+  },
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "synthetic_foundation_receiving_only",
+  "t02_pathways": {
+    "bh_full_family": {
+      "family_size": 3,
+      "missing_count": 1,
+      "results": [
+        {
+          "disposition": "tested",
+          "index": 0,
+          "p_raw": 0.5151228164216974,
+          "q_bh": 0.7726842246325462,
+          "rank": 2
+        },
+        {
+          "disposition": "tested",
+          "index": 1,
+          "p_raw": 0.29693670720008736,
+          "q_bh": 0.7726842246325462,
+          "rank": 1
+        },
+        {
+          "disposition": "missing_none",
+          "index": 2,
+          "p_raw": null,
+          "q_bh": null,
+          "rank": null
+        }
+      ],
+      "tested_count": 2
+    },
+    "results": [
+      {
+        "camera": {
+          "complement_size": 4,
+          "df": 4,
+          "gene_count": 6,
+          "mean_inter_gene_corr": 0.0,
+          "p_camera": 0.5151228164216974,
+          "p_naive": 0.5151228164216974,
+          "set_size": 2,
+          "t_camera": -0.7131992166629237,
+          "t_naive": -0.7131992166629237,
+          "vif": 1.0
+        },
+        "pathway": "synthetic-pathway-a",
+        "reason": null,
+        "status": "tested"
+      },
+      {
+        "camera": {
+          "complement_size": 3,
+          "df": 4,
+          "gene_count": 6,
+          "mean_inter_gene_corr": 0.1,
+          "p_camera": 0.29693670720008736,
+          "p_naive": 0.260190867533848,
+          "set_size": 3,
+          "t_camera": 1.1983182088119475,
+          "t_naive": 1.310556084991557,
+          "vif": 1.2
+        },
+        "pathway": "synthetic-pathway-b",
+        "reason": null,
+        "status": "tested"
+      },
+      {
+        "camera": null,
+        "pathway": "synthetic-pathway-held",
+        "reason": "correlation_not_supplied",
+        "status": "held"
+      }
+    ]
+  },
+  "t02_regions": {
+    "bh_full_family": {
+      "family_size": 5,
+      "missing_count": 3,
+      "results": [
+        {
+          "disposition": "tested",
+          "index": 0,
+          "p_raw": 0.1483459622946295,
+          "q_bh": 0.37086490573657377,
+          "rank": 2
+        },
+        {
+          "disposition": "tested",
+          "index": 1,
+          "p_raw": 0.02052659851138335,
+          "q_bh": 0.10263299255691674,
+          "rank": 1
+        },
+        {
+          "disposition": "missing_none",
+          "index": 2,
+          "p_raw": null,
+          "q_bh": null,
+          "rank": null
+        },
+        {
+          "disposition": "missing_none",
+          "index": 3,
+          "p_raw": null,
+          "q_bh": null,
+          "rank": null
+        },
+        {
+          "disposition": "missing_none",
+          "index": 4,
+          "p_raw": null,
+          "q_bh": null,
+          "rank": null
+        }
+      ],
+      "tested_count": 2
+    },
+    "results": [
+      {
+        "brown": {
+          "effective_df": 8.0,
+          "expected_stat": 8.0,
+          "fisher_stat": 12.064573083256473,
+          "p_brown": 0.1483459622946295,
+          "p_fisher_naive": 0.1483459622946295,
+          "probe_count": 4,
+          "scale_c": 1.0,
+          "scaled_stat": 12.064573083256473,
+          "var_brown": 16.0,
+          "var_independent": 16.0
+        },
+        "reason": null,
+        "region": "chr1:0:1000",
+        "status": "tested"
+      },
+      {
+        "brown": {
+          "effective_df": 4.475581228815582,
+          "expected_stat": 6.0,
+          "fisher_stat": 16.669743269244567,
+          "p_brown": 0.02052659851138335,
+          "p_fisher_naive": 0.010576779412185084,
+          "probe_count": 3,
+          "scale_c": 1.3406080000000002,
+          "scaled_stat": 12.43446501083431,
+          "var_brown": 16.087296000000002,
+          "var_independent": 12.0
+        },
+        "reason": null,
+        "region": "chr1:1000:2000",
+        "status": "tested"
+      },
+      {
+        "brown": null,
+        "reason": "insufficient_common",
+        "region": "chr1:2000:3000",
+        "status": "held"
+      },
+      {
+        "brown": null,
+        "reason": "insufficient_common",
+        "region": "chr1:3000:4000",
+        "status": "held"
+      },
+      {
+        "brown": null,
+        "reason": "coordinate_conflict",
+        "region": "chr1:4000:5000",
+        "status": "held"
+      }
+    ]
+  },
+  "t03_synthetic_meta": {
+    "bh_full_family": {
+      "fixed_effect": {
+        "family_size": 5,
+        "missing_count": 3,
+        "results": [
+          {
+            "disposition": "tested",
+            "index": 0,
+            "p_raw": 0.005547224982110667,
+            "q_bh": 0.027736124910553335,
+            "rank": 1
+          },
+          {
+            "disposition": "tested",
+            "index": 1,
+            "p_raw": 0.01331860631992695,
+            "q_bh": 0.03329651579981738,
+            "rank": 2
+          },
+          {
+            "disposition": "missing_none",
+            "index": 2,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          },
+          {
+            "disposition": "missing_none",
+            "index": 3,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          },
+          {
+            "disposition": "missing_none",
+            "index": 4,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          }
+        ],
+        "tested_count": 2
+      },
+      "random_effects_dl": {
+        "family_size": 5,
+        "missing_count": 3,
+        "results": [
+          {
+            "disposition": "tested",
+            "index": 0,
+            "p_raw": 0.015197851611313472,
+            "q_bh": 0.03799462902828368,
+            "rank": 2
+          },
+          {
+            "disposition": "tested",
+            "index": 1,
+            "p_raw": 0.01331860631992695,
+            "q_bh": 0.03799462902828368,
+            "rank": 1
+          },
+          {
+            "disposition": "missing_none",
+            "index": 2,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          },
+          {
+            "disposition": "missing_none",
+            "index": 3,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          },
+          {
+            "disposition": "missing_none",
+            "index": 4,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          }
+        ],
+        "tested_count": 2
+      },
+      "random_effects_pm": {
+        "family_size": 5,
+        "missing_count": 3,
+        "results": [
+          {
+            "disposition": "tested",
+            "index": 0,
+            "p_raw": 0.015197851611319197,
+            "q_bh": 0.03799462902829799,
+            "rank": 2
+          },
+          {
+            "disposition": "tested",
+            "index": 1,
+            "p_raw": 0.01331860631992695,
+            "q_bh": 0.03799462902829799,
+            "rank": 1
+          },
+          {
+            "disposition": "missing_none",
+            "index": 2,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          },
+          {
+            "disposition": "missing_none",
+            "index": 3,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          },
+          {
+            "disposition": "missing_none",
+            "index": 4,
+            "p_raw": null,
+            "q_bh": null,
+            "rank": null
+          }
+        ],
+        "tested_count": 2
+      }
+    },
+    "hksj_scope": "variance_and_t_statistic_only; no_HKSJ_p_value_or_interval",
+    "p_value_reference": "existing_harness_normal_approximation",
+    "results": [
+      {
+        "meta": {
+          "any_sign_flip_dl": false,
+          "any_sign_flip_fe": false,
+          "any_sign_flip_pm": false,
+          "folds": [
+            {
+              "delta_dl": -0.09339384211077958,
+              "delta_fe": -0.09167200937623221,
+              "delta_pm": -0.0933938421107802,
+              "fixed_effect": {
+                "df": 0,
+                "estimate": -0.33440865214078586,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "fixed_effect",
+                "p_value": 0.005022721742193273,
+                "q": 0.0,
+                "se": 0.11919442600545972,
+                "weights": [
+                  70.38629523717297
+                ],
+                "z": -2.8055729059466943
+              },
+              "hksj_dl": null,
+              "hksj_pm": null,
+              "omitted_study_id": "synthetic-discovery",
+              "random_effects_dl": {
+                "df": 0,
+                "estimate": -0.33440865214078586,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "random_effects_dl",
+                "p_value": 0.005022721742193273,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.11919442600545972,
+                "tau_squared": 0.0,
+                "weights": [
+                  70.38629523717297
+                ],
+                "z": -2.8055729059466943
+              },
+              "random_effects_pm": {
+                "df": 0,
+                "estimate": -0.33440865214078586,
+                "i_squared": 0.0,
+                "iterations": 0,
+                "k": 1,
+                "method": "random_effects_pm",
+                "p_value": 0.005022721742193273,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.11919442600545972,
+                "tau_squared": 0.0,
+                "weights": [
+                  70.38629523717297
+                ],
+                "z": -2.8055729059466943
+              },
+              "remaining_study_ids": [
+                "synthetic-replication"
+              ],
+              "sign_flip_dl": false,
+              "sign_flip_fe": false,
+              "sign_flip_pm": false
+            },
+            {
+              "delta_dl": 0.1055369001500821,
+              "delta_fe": 0.10725873288462948,
+              "delta_pm": 0.10553690015008149,
+              "fixed_effect": {
+                "df": 0,
+                "estimate": -0.13547790987992417,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "fixed_effect",
+                "p_value": 0.2933565450811003,
+                "q": 0.0,
+                "se": 0.12892997611046936,
+                "weights": [
+                  60.15783464345802
+                ],
+                "z": -1.0507867446112333
+              },
+              "hksj_dl": null,
+              "hksj_pm": null,
+              "omitted_study_id": "synthetic-replication",
+              "random_effects_dl": {
+                "df": 0,
+                "estimate": -0.13547790987992417,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "random_effects_dl",
+                "p_value": 0.2933565450811003,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.12892997611046936,
+                "tau_squared": 0.0,
+                "weights": [
+                  60.15783464345802
+                ],
+                "z": -1.0507867446112333
+              },
+              "random_effects_pm": {
+                "df": 0,
+                "estimate": -0.13547790987992417,
+                "i_squared": 0.0,
+                "iterations": 0,
+                "k": 1,
+                "method": "random_effects_pm",
+                "p_value": 0.2933565450811003,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.12892997611046936,
+                "tau_squared": 0.0,
+                "weights": [
+                  60.15783464345802
+                ],
+                "z": -1.0507867446112333
+              },
+              "remaining_study_ids": [
+                "synthetic-discovery"
+              ],
+              "sign_flip_dl": false,
+              "sign_flip_fe": false,
+              "sign_flip_pm": false
+            }
+          ],
+          "full": {
+            "fixed_effect": {
+              "df": 1,
+              "estimate": -0.24273664276455365,
+              "i_squared": 0.22093581548677557,
+              "k": 2,
+              "method": "fixed_effect",
+              "p_value": 0.005547224982110667,
+              "q": 1.2835912879563587,
+              "se": 0.08752282479789512,
+              "weights": [
+                60.15783464345802,
+                70.38629523717297
+              ],
+              "z": -2.773409602867289
+            },
+            "hksj_dl": {
+              "df": 1,
+              "k": 2,
+              "q": 1.0,
+              "q_raw": 0.9999999999999999,
+              "se_hksj": 0.09927989015645555,
+              "sum_weights": 101.45592715646364,
+              "t_stat": -2.4276297007398995,
+              "truncated_to_one": true
+            },
+            "hksj_pm": {
+              "df": 1,
+              "k": 2,
+              "q": 1.0,
+              "q_raw": 0.9999999999998932,
+              "se_hksj": 0.09927989015646088,
+              "sum_weights": 101.45592715645273,
+              "t_stat": -2.4276297007397627,
+              "truncated_to_one": true
+            },
+            "random_effects_dl": {
+              "df": 1,
+              "estimate": -0.24101481003000627,
+              "i_squared": 0.22093581548677557,
+              "k": 2,
+              "method": "random_effects_dl",
+              "p_value": 0.015197851611313472,
+              "q_at_tau2": 0.9999999999999999,
+              "q_fe": 1.2835912879563587,
+              "se": 0.09927989015645555,
+              "tau_squared": 0.004371595142920088,
+              "weights": [
+                47.63144566981155,
+                53.82448148665209
+              ],
+              "z": -2.4276297007398995
+            },
+            "random_effects_pm": {
+              "df": 1,
+              "estimate": -0.24101481003000566,
+              "i_squared": 0.22093581548677557,
+              "iterations": 37,
+              "k": 2,
+              "method": "random_effects_pm",
+              "p_value": 0.015197851611319197,
+              "q_at_tau2": 0.9999999999998932,
+              "q_fe": 1.2835912879563587,
+              "se": 0.09927989015646088,
+              "tau_squared": 0.0043715951429222,
+              "weights": [
+                47.63144566980675,
+                53.82448148664598
+              ],
+              "z": -2.4276297007397627
+            }
+          },
+          "k": 2,
+          "max_abs_shift_dl": 0.1055369001500821,
+          "max_abs_shift_fe": 0.10725873288462948,
+          "max_abs_shift_pm": 0.10553690015008149,
+          "most_influential_study_dl": "synthetic-replication",
+          "most_influential_study_fe": "synthetic-replication",
+          "most_influential_study_pm": "synthetic-replication"
+        },
+        "region": "chr1:0:1000",
+        "source": {
+          "absent_count": 1,
+          "common_count": 3,
+          "common_probes": [
+            "synthetic-common-01",
+            "synthetic-common-02",
+            "synthetic-common-03"
+          ],
+          "conflicting_count": 0,
+          "discovery": {
+            "bh": 0.33382488673203536,
+            "ci_lower": -0.45095819639246937,
+            "ci_upper": 0.180002376632621,
+            "effect": -0.13547790987992417,
+            "moderated_df": 6.0,
+            "moderated_se": 0.12892997611046936,
+            "ordinary_se": 0.12892997611046936,
+            "p": 0.33382488673203536,
+            "residual_df": 6.0
+          },
+          "discovery_count": 4,
+          "frozen_probes": [
+            "synthetic-common-01",
+            "synthetic-common-02",
+            "synthetic-common-03",
+            "synthetic-common-04"
+          ],
+          "region": "chr1:0:1000",
+          "replication": {
+            "bh": 0.05262542042836888,
+            "ci_lower": -0.6162586825279776,
+            "ci_upper": -0.05255862175359416,
+            "effect": -0.33440865214078586,
+            "moderated_df": 7.0,
+            "moderated_se": 0.11919442600545972,
+            "ordinary_se": 0.11919442600545972,
+            "p": 0.02631271021418444,
+            "residual_df": 7.0
+          },
+          "status": "tested"
+        }
+      },
+      {
+        "meta": {
+          "any_sign_flip_dl": false,
+          "any_sign_flip_fe": false,
+          "any_sign_flip_pm": false,
+          "folds": [
+            {
+              "delta_dl": -0.10213801696949931,
+              "delta_fe": -0.10213801696949931,
+              "delta_pm": -0.10213801696949931,
+              "fixed_effect": {
+                "df": 0,
+                "estimate": 0.517391782931587,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "fixed_effect",
+                "p_value": 0.14700178909383357,
+                "q": 0.0,
+                "se": 0.3567718567776012,
+                "weights": [
+                  7.856313815845694
+                ],
+                "z": 1.450203465051086
+              },
+              "hksj_dl": null,
+              "hksj_pm": null,
+              "omitted_study_id": "synthetic-discovery",
+              "random_effects_dl": {
+                "df": 0,
+                "estimate": 0.517391782931587,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "random_effects_dl",
+                "p_value": 0.14700178909383357,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.3567718567776012,
+                "tau_squared": 0.0,
+                "weights": [
+                  7.856313815845694
+                ],
+                "z": 1.450203465051086
+              },
+              "random_effects_pm": {
+                "df": 0,
+                "estimate": 0.517391782931587,
+                "i_squared": 0.0,
+                "iterations": 0,
+                "k": 1,
+                "method": "random_effects_pm",
+                "p_value": 0.14700178909383357,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.3567718567776012,
+                "tau_squared": 0.0,
+                "weights": [
+                  7.856313815845694
+                ],
+                "z": 1.450203465051086
+              },
+              "remaining_study_ids": [
+                "synthetic-replication"
+              ],
+              "sign_flip_dl": false,
+              "sign_flip_fe": false,
+              "sign_flip_pm": false
+            },
+            {
+              "delta_dl": 0.0990020826691449,
+              "delta_fe": 0.0990020826691449,
+              "delta_pm": 0.0990020826691449,
+              "fixed_effect": {
+                "df": 0,
+                "estimate": 0.7185318825702313,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "fixed_effect",
+                "p_value": 0.0407928265033363,
+                "q": 0.0,
+                "se": 0.3512521920135853,
+                "weights": [
+                  8.10516599455987
+                ],
+                "z": 2.045629604334087
+              },
+              "hksj_dl": null,
+              "hksj_pm": null,
+              "omitted_study_id": "synthetic-replication",
+              "random_effects_dl": {
+                "df": 0,
+                "estimate": 0.7185318825702313,
+                "i_squared": 0.0,
+                "k": 1,
+                "method": "random_effects_dl",
+                "p_value": 0.0407928265033363,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.3512521920135853,
+                "tau_squared": 0.0,
+                "weights": [
+                  8.10516599455987
+                ],
+                "z": 2.045629604334087
+              },
+              "random_effects_pm": {
+                "df": 0,
+                "estimate": 0.7185318825702313,
+                "i_squared": 0.0,
+                "iterations": 0,
+                "k": 1,
+                "method": "random_effects_pm",
+                "p_value": 0.0407928265033363,
+                "q_at_tau2": 0.0,
+                "q_fe": 0.0,
+                "se": 0.3512521920135853,
+                "tau_squared": 0.0,
+                "weights": [
+                  8.10516599455987
+                ],
+                "z": 2.045629604334087
+              },
+              "remaining_study_ids": [
+                "synthetic-discovery"
+              ],
+              "sign_flip_dl": false,
+              "sign_flip_fe": false,
+              "sign_flip_pm": false
+            }
+          ],
+          "full": {
+            "fixed_effect": {
+              "df": 1,
+              "estimate": 0.6195297999010864,
+              "i_squared": 0.0,
+              "k": 2,
+              "method": "fixed_effect",
+              "p_value": 0.01331860631992695,
+              "q": 0.1614005109987593,
+              "se": 0.25030148345930325,
+              "weights": [
+                8.10516599455987,
+                7.856313815845694
+              ],
+              "z": 2.475134351338418
+            },
+            "hksj_dl": {
+              "df": 1,
+              "k": 2,
+              "q": 1.0,
+              "q_raw": 0.1614005109987593,
+              "se_hksj": 0.25030148345930325,
+              "sum_weights": 15.961479810405564,
+              "t_stat": 2.475134351338418,
+              "truncated_to_one": true
+            },
+            "hksj_pm": {
+              "df": 1,
+              "k": 2,
+              "q": 1.0,
+              "q_raw": 0.1614005109987593,
+              "se_hksj": 0.25030148345930325,
+              "sum_weights": 15.961479810405564,
+              "t_stat": 2.475134351338418,
+              "truncated_to_one": true
+            },
+            "random_effects_dl": {
+              "df": 1,
+              "estimate": 0.6195297999010864,
+              "i_squared": 0.0,
+              "k": 2,
+              "method": "random_effects_dl",
+              "p_value": 0.01331860631992695,
+              "q_at_tau2": 0.1614005109987593,
+              "q_fe": 0.1614005109987593,
+              "se": 0.25030148345930325,
+              "tau_squared": 0.0,
+              "weights": [
+                8.10516599455987,
+                7.856313815845694
+              ],
+              "z": 2.475134351338418
+            },
+            "random_effects_pm": {
+              "df": 1,
+              "estimate": 0.6195297999010864,
+              "i_squared": 0.0,
+              "iterations": 0,
+              "k": 2,
+              "method": "random_effects_pm",
+              "p_value": 0.01331860631992695,
+              "q_at_tau2": 0.1614005109987593,
+              "q_fe": 0.1614005109987593,
+              "se": 0.25030148345930325,
+              "tau_squared": 0.0,
+              "weights": [
+                8.10516599455987,
+                7.856313815845694
+              ],
+              "z": 2.475134351338418
+            }
+          },
+          "k": 2,
+          "max_abs_shift_dl": 0.10213801696949931,
+          "max_abs_shift_fe": 0.10213801696949931,
+          "max_abs_shift_pm": 0.10213801696949931,
+          "most_influential_study_dl": "synthetic-discovery",
+          "most_influential_study_fe": "synthetic-discovery",
+          "most_influential_study_pm": "synthetic-discovery"
+        },
+        "region": "chr1:1000:2000",
+        "source": {
+          "absent_count": 0,
+          "common_count": 3,
+          "common_probes": [
+            "synthetic-common-05",
+            "synthetic-common-06",
+            "synthetic-common-07"
+          ],
+          "conflicting_count": 0,
+          "discovery": {
+            "bh": 0.1735308674062238,
+            "ci_lower": -0.14095126880845876,
+            "ci_upper": 1.5780150339489212,
+            "effect": 0.7185318825702313,
+            "moderated_df": 6.0,
+            "moderated_se": 0.3512521920135853,
+            "ordinary_se": 0.3512521920135853,
+            "p": 0.0867654337031119,
+            "residual_df": 6.0
+          },
+          "discovery_count": 3,
+          "frozen_probes": [
+            "synthetic-common-05",
+            "synthetic-common-06",
+            "synthetic-common-07"
+          ],
+          "region": "chr1:1000:2000",
+          "replication": {
+            "bh": 0.1902860168919268,
+            "ci_lower": -0.3262396018905164,
+            "ci_upper": 1.3610231677536904,
+            "effect": 0.517391782931587,
+            "moderated_df": 7.0,
+            "moderated_se": 0.35677185677760126,
+            "ordinary_se": 0.35677185677760126,
+            "p": 0.1902860168919268,
+            "residual_df": 7.0
+          },
+          "status": "tested"
+        }
+      },
+      {
+        "meta": null,
+        "region": "chr1:2000:3000",
+        "source": {
+          "absent_count": 1,
+          "common_count": 2,
+          "common_probes": null,
+          "conflicting_count": 0,
+          "discovery": null,
+          "discovery_count": 3,
+          "frozen_probes": [
+            "synthetic-common-08",
+            "synthetic-common-09",
+            "synthetic-common-10"
+          ],
+          "region": "chr1:2000:3000",
+          "replication": null,
+          "status": "insufficient_common"
+        }
+      },
+      {
+        "meta": null,
+        "region": "chr1:3000:4000",
+        "source": {
+          "absent_count": 0,
+          "common_count": 2,
+          "common_probes": null,
+          "conflicting_count": 0,
+          "discovery": null,
+          "discovery_count": 3,
+          "frozen_probes": [
+            "synthetic-common-11",
+            "synthetic-common-12",
+            "synthetic-common-13"
+          ],
+          "region": "chr1:3000:4000",
+          "replication": null,
+          "status": "insufficient_common"
+        }
+      },
+      {
+        "meta": null,
+        "region": "chr1:4000:5000",
+        "source": {
+          "absent_count": 0,
+          "common_count": 2,
+          "common_probes": null,
+          "conflicting_count": 1,
+          "discovery": null,
+          "discovery_count": 3,
+          "frozen_probes": [
+            "synthetic-common-14",
+            "synthetic-common-15",
+            "synthetic-common-16"
+          ],
+          "region": "chr1:4000:5000",
+          "replication": null,
+          "status": "coordinate_conflict"
+        }
+      }
+    ],
+    "se_field": "ordinary_se"
+  }
+}

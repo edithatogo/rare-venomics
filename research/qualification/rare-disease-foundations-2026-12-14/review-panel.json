@@ -1,0 +1,507 @@
+{
+  "schema_version": 2,
+  "review_id": "rare-disease-foundations-20261214-integrator-index",
+  "candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "candidate_identity_note": "Revision is the reviewed integration base. Each discipline report binds the actual candidate file bytes by SHA-256; no current-main or merge acceptance is inferred.",
+  "scope": "Public-reference and synthetic Rare Disease foundational engineering only",
+  "execution_mode": "three_separate_read_only_agent_review_contexts",
+  "reviewers": [
+    {
+      "agent": "platform_reference",
+      "roles": [
+        "R03",
+        "R05"
+      ],
+      "report": "review-rust.json",
+      "reviewed_own_implementation": false
+    },
+    {
+      "agent": "rust_exchange",
+      "roles": [
+        "R04",
+        "R05"
+      ],
+      "report": "review-statistics.json",
+      "reviewed_own_implementation": false
+    },
+    {
+      "agent": "statistical_receivers",
+      "roles": [
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "report": "review-platform-and-integration.json",
+      "reviewed_own_implementation": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "RD-RUST-R03-01",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "The observed-value boundary excludes inferred values and contradictory measurement states.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-types/src/observed.rs: ObservedValuesRef::try_new",
+        "tools/sesame-rs/crates/meth-types/tests/observed_values.rs",
+        "focused_tests.observed_values"
+      ],
+      "observation": "The constructor checks exact axes, rejects latent/imputed origins and cell flags, rejects infinities, requires MEASURED for finite values, requires a reason for NaN, rejects finite SIGNAL_MISSING or PROBE_ABSENT cells, and constrains beta to [0,1]. Finite FAILED_MEASUREMENT cells remain inspectable but are held for analysis.",
+      "interpretation": "This is a checked declaration boundary, not proof that a measurement occurred. The source documentation states that limitation explicitly.",
+      "recommended_action": "Retain the declaration-versus-provenance distinction in downstream claims.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RUST-R03-02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "The preprocessing bridge preserves held observations and their original reasons.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs: PreprocessedAssay::observed_m_value_view",
+        "tools/sesame-rs/crates/meth-preprocess/tests/observed_preprocess_bridge_srs09.rs",
+        "focused_tests.observed_preprocess_bridge_srs09"
+      ],
+      "observation": "The bridge borrows unmasked_m_values and the exact status buffer. A finite Q-held value remains 2 with flags 3 in the status companion; a finite channel-failed value remains 0 with flags 65. Both become NA in the analysis plane. Original buffer bits remain unchanged. Dye-bias processing changes the declared origin to Normalized consistently with the existing exporter.",
+      "interpretation": "The source-value versus analysis-value distinction survives the direct bridge. Permitting a finite FAILED_MEASUREMENT cell is supported by the existing channel-inference behavior and does not release it for analysis. The test uses synthetic encoded IDAT bytes through the real parser and Q/C/D code, not actual subject-array evidence.",
+      "recommended_action": "Retain the synthetic IDAT bridge regression and do not describe it as real-array scientific qualification.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RUST-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Named exchange preserves identity, units, missingness and write failures.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs: NamedLimmaInput",
+        "tools/sesame-rs/crates/meth-preprocess/tests/named_exchange_srs09.rs",
+        "limma-rust c08c53943a7acb9c6a1152df8d79e27cffe7199b: tests/common/matrix.rs and examples/export_named.rs",
+        "focused_tests.named_exchange_srs09"
+      ],
+      "observation": "Exchange requires log2 methylation odds, exact sample and coefficient ordering, finite design/contrast values, and absent weights. It preserves complete feature order and quoted literal identities, uses roundtrip f64 text, retains source values and flags in a separate companion, and propagates partial-write failures. The pinned reader uses csv::Reader and supports the emitted quoted names including embedded quotes and newlines.",
+      "interpretation": "The format is compatible with the actual pinned synthetic CSV interface. Rank, estimability and numerical qualification remain the producer's responsibility.",
+      "recommended_action": "Keep the status companion with received artifacts; the unchanged producer does not consume it.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RUST-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Mapping retains ordered identity, explicit ambiguity and complete target membership.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
+        "focused_tests.measured_mapping_srs10"
+      ],
+      "observation": "Mapping rejects duplicate/blank axes, reordered or missing source records, unknown or duplicate targets, and invalid disposition cardinalities. It retains caller-declared target order, source indices and dispositions. Ambiguous/conflicting sources hold candidate targets. QC, mapping ambiguity and suspected structural-loss flags prevent rescue by another replicate. Missing replicates may be omitted while their reasons remain in source_status_union. Entirely absent or held common loci retain membership and zero observed counts.",
+      "interpretation": "No arbitrary suffix stripping, implicit positional alignment, or synthetic value filling is introduced. Mapping dispositions remain caller declarations and do not independently prove genomic equivalence.",
+      "recommended_action": "Require separately qualified mapping/build provenance for scientific inputs.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RUST-R05-03",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Projection does not silently overflow or change methylation scale.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: MappingPlan::apply",
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: exact_source_axis_and_finite_arithmetic_are_required",
+        "tools/sesame-rs/crates/meth-preprocess/tests/named_exchange_srs09.rs: finite_f64_values_survive_decimal_roundtrip_without_a_precision_tolerance"
+      ],
+      "observation": "Mean projection rejects a nonfinite intermediate sum with NumericalRange. FirstSource avoids unnecessary summation. Beta projection remains on beta scale and common-locus comparison rejects scale mismatch. Export roundtrip checks include f64 extremes, subnormal values and signed zero.",
+      "interpretation": "Finite-domain checks prevent silent overflow and scale conversion. Rejecting an overflowing intermediate sum is conservative even when a mathematically representable mean could exist.",
+      "recommended_action": "Keep the explicit NumericalRange failure; do not reinterpret it as a missing observation.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RUST-R05-04",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Aggregated observations remain distinguishable from individual raw measurements.",
+      "evidence": [
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: MappedValues documentation and fields",
+        "Reviewer question to /root/rust_exchange and writer clarification, retained in this task conversation",
+        "Final mapping.rs SHA-256 b1f95b4dea0a73cc55cc08a7650f3c2c723bbd689e842232b2ec8c0d09db22ca"
+      ],
+      "observation": "MappedValues records source preprocessing origin, collapse rule, contributing counts, full source identities, source membership and status unions. Following reviewer challenge, final documentation explicitly states that a mean is an observed aggregate rather than an individual raw cell. The reviewer read the clarification and rechecked the final file hash.",
+      "interpretation": "Origin alone is insufficient to describe the projection; origin and rule must be interpreted together. The documentation repair resolves the possible raw-origin overstatement without inventing a new numerical or provenance engine.",
+      "recommended_action": "Preserve collapse rule and lineage whenever mapped values are exported or summarized.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-RUST-R05-05",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Actual pinned producer acceptance of the complete eight-feature synthetic universe remains unsupported.",
+      "evidence": [
+        "artifacts/verification/rare-disease-foundations/exchange-attempt-01/receipt.json",
+        "artifacts/verification/rare-disease-foundations/exchange-attempt-01/limma-consumer.log",
+        "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs",
+        "Pinned producer HEAD independently checked as c08c53943a7acb9c6a1152df8d79e27cffe7199b with a clean working tree"
+      ],
+      "observation": "The real producer rejected the eight-feature fixture because named v1 requires positive residual degrees of freedom for every feature. The complete fixture deliberately retains two entirely held/absent features. Final exporter documentation records this rejection and distinguishes a separately selected six-feature demonstration. The integrator later reported a passed expected-rejection plus six-feature selection run at exchange-final; that orchestration is assigned to a separate reviewer.",
+      "interpretation": "CSV transport compatibility does not imply acceptance of every missingness pattern. The eight-feature inference claim stays held as an intentional limitation, not an unresolved Rust implementation defect. This reviewer does not claim to have reverified the later orchestration repair.",
+      "recommended_action": "Retain the original failed attempt, the expected full-universe rejection, and a separate fixed six-feature fit/BH family. Do not advance the producer pin or claim eight-feature inference from the six-feature demonstration.",
+      "status": "held"
+    },
+    {
+      "claim_or_check": "Complete frozen families, held/null results and multiplicity denominators",
+      "evidence": [
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R04-01",
+      "interpretation": "The receiver does not use the tested-count denominator or manufacture zero effects/p-values for held rows. This is a synthetic family receiving check, not proof of outcome-blind freezing.",
+      "observation": "Independent execution retains five Brown regions (two tested, three held), three competitive pathways (two tested, one held), and five meta regions for each FE/DL/PM method (two tested, three held). Three null meta estimates and their audit dispositions remain present. Removing a held region from contract family and inputs is rejected against the verified native family. Independent five-family BH calculations match all three methods.",
+      "recommended_action": "Accept the bounded complete-family receiving behavior. Retain every held member and keep real N1 freezing separate; no code repair was required after the independent rechecks in E05/E06.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Ordinary versus moderated uncertainty and reuse of statistical implementations",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R04-02",
+      "interpretation": "The checked boundary preserves the declared estimand and does not silently substitute moderated uncertainty or introduce a new numerical engine. Meta p-values use the existing normal reference; HKSJ remains variance/t-statistic output only.",
+      "observation": "The adapter calls the unchanged Brown, CAMERA, BH and FE/DL/PM/leave-one-study-out implementations. Meta-analysis reads ordinary_se explicitly and retains source moderated SE, residual/moderated df, p, BH and CI separately. Independent FE estimates are -0.24273664276455365 and 0.6195297999010864, with SEs 0.08752282479789512 and 0.25030148345930325. The 52-test run includes deliberately unequal ordinary/moderated SEs, a zero ordinary-SE rejection and analytical DL/PM checks.",
+      "recommended_action": "Accept the explicit ordinary-SE synthetic route. Preserve the uncertainty-field and p-reference labels; no new HKSJ p-value, interval, equivalence or E4 claim is authorized.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Declared shared units and unsupported covariance fail closed",
+      "evidence": [
+        "E01",
+        "E02",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R04-03",
+      "interpretation": "These checks can reject explicitly declared dependence but cannot authenticate identities or establish independent biological units from disjoint strings.",
+      "observation": "Study roles and complete sample/case declarations are checked against native ordered sample tables. Reused study/control/sample/person/family identifiers are rejected. Additional reviewer challenges confirm shared controls, repeated family within a study and unknown covariance all reject. The result states biological_independence=not_established.",
+      "recommended_action": "Accept this fail-closed synthetic receiving behavior and retain dependence/covariance qualification as a separate real-data gate.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Real disease comparison, shared-control E4 and scientific admission",
+      "evidence": [
+        "E01",
+        "E04",
+        "E07"
+      ],
+      "id": "STAT-R04-04",
+      "interpretation": "Passing engineering checks cannot support a scientific comparison or shared-control E4 result. The strongest competing explanation is internally consistent synthetic data with unproven real-world units, selection and covariance.",
+      "observation": "All exercised inputs are invented synthetic declarations or a previously retained synthetic native fixture. No actual independence, outcome-blind N1 freeze, disease-to-disease joint contrast or clinical input admission is established. Scientific, clinical and N1 flags remain false.",
+      "recommended_action": "Keep scientific/clinical admission, real independence and E4 claims held. This hold does not block the explicitly bounded synthetic adapter.",
+      "role_id": "R04",
+      "severity": "major",
+      "status": "held"
+    },
+    {
+      "claim_or_check": "Exact input identity, native family membership and named axes",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R05-01",
+      "interpretation": "The reviewed receiver preserves exact named boundaries and provenance for a stable local snapshot. These checks are not archive extraction, source authentication or genome-build validation.",
+      "observation": "The existing native verifier checks the independently supplied summary pin, exact inventory, manifest links and receipt table bytes. The new receiver requires the same pin in its contract and matches complete native regional membership. Reviewer mutations of the external pin, correlation-axis order, gene-universe width and unknown schema fields all reject. Every verification-receipt byte count and hash agrees with the examined code/data files.",
+      "recommended_action": "Accept exact-byte and axis validation for the declared stable-snapshot route. Preserve the independent trusted pin and all source/build limitations.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Actual executable evidence and deterministic retained output",
+      "evidence": [
+        "E02",
+        "E04",
+        "E05",
+        "E06"
+      ],
+      "id": "STAT-R05-02",
+      "interpretation": "These are actual local checks from a separate reviewer context, not simulated runs or consensus. The reviewer did not rerun the historical R/limma native fit, coverage, Ruff or Pyright; those contributor observations remain separately labelled.",
+      "observation": "The reviewer independently executed the combined 52-test command under Python 3.15.2, exit 0. Re-executing receive on the retained fixture and canonical serialization reproduces statistical-receipt.json byte-for-byte. Independent Brown chi-square(8) survival at statistic 6 is 0.6472318887822314 versus the closed form 13*exp(-3)=0.6472318887822313. The committed tests also exercise finite-number rejection, full held families, CLI duplicate-key/nonfinite rejection and exclusive output creation.",
+      "recommended_action": "Accept this local synthetic evidence. Keep whole-repository/native-hook/hosted execution outside this review decision.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Synthetic auxiliary constants and documentation amendment remain accurately labelled",
+      "evidence": [
+        "E01",
+        "E04",
+        "E07"
+      ],
+      "id": "STAT-R05-03",
+      "interpretation": "The retained methods/evidence distinction is accurate. The documentation adjustment does not change numerical receiving or acceptance scope.",
+      "observation": "Brown p-values/correlations and pathway/gene statistics are explicitly invented adapter constants, not re-estimated native outputs. The integrator later wrapped only the documented shell command; the reviewer reread the updated note and confirmed the same native path, summary pin, contract and new output path. Code, fixture and receipt hashes remain unchanged; both note identities are recorded.",
+      "recommended_action": "Accept the current note hash and preserve its prior reviewed hash as amendment lineage; no numerical requalification is needed for this formatting-only change.",
+      "role_id": "R05",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Clinical eligibility, age support and longitudinal inference checks",
+      "evidence": [
+        "E01",
+        "E04",
+        "E07"
+      ],
+      "id": "STAT-R04-05",
+      "interpretation": "Clinical and longitudinal scientific checks are outside this engineering-only review and must not be counted as passed.",
+      "observation": "This review contains no participant-level observations, clinical cohort, age measurements, repeated collections, case eligibility adjudication or longitudinal model.",
+      "recommended_action": "Require those checks at any future real-data admission; no present scientific decision is made.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "not_applicable"
+    },
+    {
+      "id": "PLAT-R06-001",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Every recorded asset provenance pin should be checked against the bytes received.",
+      "evidence": [
+        "scripts/epic_reference.py:load_contract/fetch_asset/platform_census",
+        "scripts/qualify_preprocessing.py:checked_file",
+        "Independent counterexample replaced EPIC ordering git_blob with forty zeroes; load_contract accepted it."
+      ],
+      "observation": "Per-asset git_blob was checked only for hexadecimal syntax. Download and census verified byte length and SHA-256 but did not compute Git blob identity. Correct SHA-256 paired with incorrect Git metadata was accepted.",
+      "interpretation": "This was a provenance metadata consistency gap, not evidence of incorrect current bytes. Independently checked upstream tree and SHA256SUMS matched all ten current asset blob IDs, byte sizes and SHA-256 values.",
+      "recommended_action": "Compute the Git blob SHA-1 over its standard header and exact bytes in the platform receiving path, preserve SHA-256 verification, and reject correct-SHA256/wrong-git_blob input in a test.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "PLAT-R06-001",
+        "source_sha256": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+        "test_sha256": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+        "observation": "checked_asset now computes Git blob identity after size/SHA-256 verification; fetch, census and mask paths all call it. Independent correct-SHA256/wrong-blob literal-byte attack rejected with reference Git blob identity differs; correct blob accepted. Updated nine tests passed.",
+        "actual_reexecution_receipt_sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+        "actual_reexecution_status": "passed_reference_structure_only",
+        "census_unchanged_from_original": true
+      }
+    },
+    {
+      "id": "PLAT-R06-002",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Hosted platform qualification should rerun when its acquisition-safety dependency changes.",
+      "evidence": [
+        ".github/workflows/rare-disease-foundations.yml:pull_request.paths/push.paths",
+        "scripts/epic_reference.py imports and hashes acquisition_batch.NoRedirect."
+      ],
+      "observation": "Both workflow path filters omitted scripts/acquisition_batch.py; changes to its actual redirect handler alone would not trigger this workflow.",
+      "interpretation": "The reviewed handler rejected redirects correctly. The gap concerned future automatic requalification.",
+      "recommended_action": "Add scripts/acquisition_batch.py to both pull_request and push path filters.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "PLAT-R06-002",
+        "workflow_sha256": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+        "observation": "Both PR and push path filters now include scripts/acquisition_batch.py."
+      }
+    },
+    {
+      "id": "PLAT-R03-001",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Full array denominators and literal probe lineage must survive canonical grouping and cross-platform comparison.",
+      "evidence": [
+        "scripts/epic_reference.py:platform_census/Group/compare_groups",
+        "scripts/tests/test_epic_reference.py",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json"
+      ],
+      "observation": "All 1,804,243 input rows remained represented. Independent sums of probe-kind, channel, mapping, chromosome, mapQ and extension counts matched each platform total; group dispositions matched each CpG-group denominator; comparison dispositions conserved all 718,960 common groups. Full IDs enter ordered identity/full-row hashes. Duplicate IDs reject; conflicting groups reserve every known occupied anchor; no representative wins a conflict.",
+      "interpretation": "The aggregate evidence conserves declared universes and does not silently promote repeated or conflicted probes to accepted unique anchors. Literal IDs remain bound by ordered hashes while raw annotations are intentionally not redistributed.",
+      "recommended_action": "Preserve complete denominators, conflict precedence and literal-identity hashes; do not treat same_unique_anchor as assay parity.",
+      "status": "resolved"
+    },
+    {
+      "id": "PLAT-R03-002",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Opaque mask lineage and coordinate consistency must not be presented as mask semantic qualification or real-array parity.",
+      "evidence": [
+        "scripts/epic_reference.py:mask_lineage/compare_groups",
+        "research/contracts/epic-platform-reference-v1.json",
+        "Immutable upstream README Git blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b"
+      ],
+      "observation": "The parser checks expected mask signature, required unique tracks, widths and monotonic bounded virtual offsets. It does not decode bits, verify mask row count or recompute extension exclusions. Receipt flags explicitly state those limits. The upstream README confirms positional zero-based strand-specific coordinates and provider M_general exclusions in extension annotations.",
+      "interpretation": "The structural claim is supportable. Mask semantics, real IDAT QC, preprocessing parity and scientific eligibility remain unqualified by this increment.",
+      "recommended_action": "Keep all relevant false flags and require separate mask/array execution before any broader claim.",
+      "status": "held"
+    },
+    {
+      "id": "PLAT-R06-003",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current reference contract and retained receipt must reverse-trace to immutable upstream source.",
+      "evidence": [
+        "GitHub Git commit and recursive tree APIs for revision 678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+        "Immutable upstream README.md",
+        "Immutable upstream EPIC/SHA256SUMS and EPICv2/SHA256SUMS",
+        "research/contracts/epic-platform-reference-v1.json"
+      ],
+      "observation": "Independent network reads confirmed commit-to-tree identity 9824016454a318835fca39ca612bace645e2f655, nontruncated tree, README blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b, all ten Git blob IDs/sizes and all ten SHA-256 values. README Git blob was recomputed from exact fetched bytes. Retained driver and contract hashes matched reviewed files.",
+      "interpretation": "No current provenance or pin mismatch was found; source semantics matched the immutable README.",
+      "recommended_action": "Preserve source identities and bind a new observation to each repaired driver.",
+      "status": "resolved"
+    },
+    {
+      "id": "PLAT-R06-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Acquisition, decompression and retained evidence should remain bounded.",
+      "evidence": [
+        "scripts/epic_reference.py:fetch_asset/table_rows/qualify",
+        "scripts/acquisition_batch.py:NoRedirect",
+        "Independent platform test execution: nine tests passed."
+      ],
+      "observation": "Actual redirect handler refuses redirects. Download requires original URL/status200, declared length when present, exact maximum size and hash; it has deadline checks and bounded socket waits. Gzip parsing caps line length, uncompressed bytes, row count and schema/companion lengths. Temporary downloads are cleaned up; workflow platform artifact is aggregate-only.",
+      "interpretation": "Concrete integrity/resource bounds support the pinned reference workload. These tests do not establish mask decoding or real-array scientific validity.",
+      "recommended_action": "Retain bounds and aggregate-only output; resolve dependency-trigger finding PLAT-R06-002.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-R04-001",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Producer BH6 values must remain distinguishable from receiving BH8 values.",
+      "evidence": [
+        "scripts/qualify_rare_disease_foundations.py:validate_output",
+        "scripts/tests/test_qualify_rare_disease_foundations.py:parser_fixture",
+        "Temporary-copy counterexample using actual exchange-attempt-02 results."
+      ],
+      "observation": "Replacing only producer adj_p_value with independently calculated BH8 values was accepted and labelled producer_adjusted_p_family_size=6. Validator checked only p<=adjusted_p<=1. Parser fixture also had six equal p=.5 with q=.75, which is not BH6.",
+      "interpretation": "Actual retained attempt02 values were correct, but the gate could certify the exact producer/receiving-family confusion it was intended to prevent.",
+      "recommended_action": "Recompute BH6 with the existing BH function, compare producer q values using unchanged matches tolerance, retain separate BH8, correct fixture and add BH8-substitution rejection. Preserve attempt02 and rerun repaired driver to a new destination.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "INT-R04-001",
+        "source_sha256": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+        "test_sha256": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612",
+        "observation": "Existing benjamini_hochberg computes producer BH6 and existing matches checks adj_p_value. BH8 remains separate. Parser fixture is p=.5/q=.5; dedicated substitution test and exact-negative-consumer-error test added. Independently replayed original attack using temporary copies of final actual output: rejected with producer BH differs from its declared six-feature family. Original final output accepted.",
+        "actual_reexecution_receipt_sha256": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
+        "actual_reexecution_status": "passed_synthetic_interchange_only",
+        "observed_checks": {
+          "actual_estimates_and_metadata_unchanged_from_attempt02": true,
+          "all14_artifact_hashes_match": true,
+          "all_recorded_source_hashes_match": true,
+          "artifact_count": 14,
+          "final_receipt_passed": true,
+          "full_family_size": 8,
+          "original_BH8_attack_rejected": true,
+          "original_final_output_accepted": true,
+          "producer_family_size": 6,
+          "rejection_message": "producer BH differs from its declared six-feature family"
+        }
+      }
+    },
+    {
+      "id": "INT-R04-002",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Ordinary coefficient, standard-error and residual-df oracle must be independently correct.",
+      "evidence": [
+        "exchange-attempt-02/input/input_log2.csv",
+        "exchange-attempt-02/received/estimates.csv",
+        "Independent Fraction-based calculations from actual CSV values."
+      ],
+      "observation": "Exact rational arithmetic gave effects 0,1/2,-1,7/4,7/20,4/5; SSE 1/5,1/10,2/5,5/8,1/4,7/25; ordinary SE squared 1/60,1/120,1/30,5/96,1/48,49/1500; residual df6,6,6,6,6,5. Actual values matched. Independent BH6 and BH8 calculations matched original actual outputs.",
+      "interpretation": "Closed-form transport oracle is correct for the fixed fixture including the partially observed feature. It does not independently qualify empirical-Bayes calculations.",
+      "recommended_action": "Retain separate ordinary/moderated fields and the separate existing qualify_limma gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-R06-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Unsupported full-family consumer call must remain an explicit rejection; bounded selection must retain full original statuses and denominator.",
+      "evidence": [
+        "scripts/qualify_rare_disease_foundations.py:execute/fixed_subset",
+        "exchange-attempt-02/full-fixture-rejection.log",
+        "exchange-attempt-02/eligible/selection.json",
+        "exchange-attempt-02/input/cell_status.csv",
+        "exchange-attempt-02/receipt.json"
+      ],
+      "observation": "Full eight-feature call is attempted before selection and must fail with exact pinned positive-residual-df error without a result directory. Log has that error. Selection is exactly first six validated fixed-fixture features, not chosen from results. All64 original status cells remain:47 analysed,8 measured-held,9 missing. Held source values remain recorded while analysis values are NA; platform absence has distinct flag. All14 artifact hashes matched independently.",
+      "interpretation": "This is an explicit traceable fixed-subset transport plus full-family receiving, not production selection or a successful unfiltered eight-row consumer call.",
+      "recommended_action": "Keep rejection log, original statuses, fixed selection, full denominator and production_selection_authorized=false. Preserve prior failed attempts.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-R06-002",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Persisted synthetic artifacts must retain their exact recorded byte hashes.",
+      "evidence": [
+        "integration-receipt.json",
+        "integration-artifacts/eligible/input_log2.csv",
+        ".gitattributes",
+        "integration-verification.json"
+      ],
+      "observation": "The integrator compared all14 artifact hashes against Git index blobs and detected oneCRLF-to-LF normalization (375to368bytes). Worktree bytes matched the recorded actual execution; the initial staged blob did not. All14 staged artifact hashes now match the original execution receipt after the persistence repair.",
+      "interpretation": "Numerical values were unchanged, but exact artifact receiving was held until persisted byte identity was restored.",
+      "recommended_action": "Preserve exact producer bytes with evidence-local Git attributes and verify all14 staged hashes before remote staging.",
+      "status": "resolved"
+    }
+  ],
+  "decision": {
+    "bounded_implementation_review": "accepted_with_explicit_scope_holds",
+    "unresolved_implementation_findings": 0,
+    "repository_native_hook_and_provider_receiving": "separate_required_gates",
+    "scientific_admitted": false,
+    "merged": false
+  },
+  "limitations": [
+    "These are independently scoped AI agent contexts, not independent human peer review.",
+    "Real-array parity, opaque mask semantics, production ingestion, C/R mapping comparators and scientific E4 are not qualified.",
+    "Synthetic identity declarations do not establish real biological independence.",
+    "Review of retained execution evidence does not imply a reviewer independently reran every network or binary workload."
+  ],
+  "evidence": [
+    {
+      "path": "review-rust.json",
+      "sha256": "6733b74ca9eacd120af8161a00d0004d7a66ed0896c649a958f30491c46f2822"
+    },
+    {
+      "path": "review-statistics.json",
+      "sha256": "70ce263d6cc21dfaa06c863845251b2979c6b728c1f25b3002ba86b4b7acffc5"
+    },
+    {
+      "path": "review-platform-and-integration.json",
+      "sha256": "a71ddd16a5b02056f6d620ce852153d74379376e1c89575f46c2dd9f0488e4bb"
+    }
+  ],
+  "adversarial_findings": [
+    "PLAT-R06-001: wrong Git-blob metadata was accepted; repaired and independently rejected.",
+    "PLAT-R06-002: redirect-helper changes did not trigger requalification; both workflow filters repaired.",
+    "INT-R04-001: BH8 values passed as producer BH6; existing-BH6 arithmetic enforcement and substitution test repaired and independently rechecked."
+  ],
+  "strongest_alternative_explanation": "A successful transport, synthetic fit or reference census could be mistaken for complete assay, model or scientific qualification; explicit scope/status fields and preserved failures prevent that conclusion.",
+  "attempted_falsification": [
+    "Inferred values disguised as observed; axis, scale and status corruption; hidden source modifications.",
+    "Duplicate/conflicting reference anchors, wrong size/hash/Git blob, redirects, gzip bounds.",
+    "Incomplete families, shared declared controls/families and unknown covariance.",
+    "Substituting eight-feature BH as six-feature producer BH; wrong expected-negative error; stale output reuse."
+  ],
+  "decision_impact": "All discovered implementation defects were repaired and independently rechecked. Domain and receiving limits remain holds, without overriding existing numerical or scientific gates.",
+  "current_receiving_base": "1e4f22b0f345c881f647d3d41ab703749da4258f"
+}

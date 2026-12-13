@@ -195,3 +195,18 @@ result family and ordinary/moderated uncertainty remain distinct.
 No direct joint contrast, covariance qualification, equivalence decision,
 cross-study independence, E4 execution or N1 freeze is established.
 All T03 scientific tasks remain planned.
+
+## 14 December — synthetic cross-study receiver foundation candidate
+
+The [foundation record][rd-t03-foundations-20261214] receives the fixed
+native synthetic study pair with explicit ordinary SE through existing
+FE/DL/PM and leave-one-study-out functions. Full families and held results
+remain; synthetic person/family/sample/control declarations are checked
+against the retained native sample tables. Shared or unknown covariance
+rejects and requires the separately qualified joint-contrast route.
+
+No E4 result or biological independence is established. T03.results remains
+planned; this package supplies its bounded engineering receiver without
+changing scientific prerequisites or conflating moderated uncertainty.
+
+[rd-t03-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md

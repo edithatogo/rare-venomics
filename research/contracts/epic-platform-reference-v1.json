@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "contract_id": "epic-platform-reference-v1",
+  "source_repository": "https://github.com/zhou-lab/InfiniumAnnotation",
+  "source_revision": "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+  "source_tree": "9824016454a318835fca39ca612bace645e2f655",
+  "genome_build": "hg38",
+  "coordinate_convention": "zero-based CpG start; strand is the interrogated cytosine",
+  "source_readme_blob": "b859a7ff3266fc490ad71a3a0d14db3639c9ba1b",
+  "identity_policy": "Preserve every full Probe_ID. Only exact cg######## or EPICv2 cg########_[TB][CO][12][1-9][0-9]* identifies a CpG group. Never infer coordinates or strip arbitrary suffixes.",
+  "mask_policy": "Pin the opaque YAME bitset and validate its BGZF virtual-offset track index. No mask bits are decoded or applied by this contract; extension annotations already exclude provider M_general-masked probes.",
+  "rights": "Public analytical reference use only. Raw reference redistribution is not cleared; temporary downloads are deleted and only aggregate receipts are retained.",
+  "scientific_admitted": false,
+  "real_array_parity_accepted": false,
+  "mask_semantics_qualified": false,
+  "platforms": {
+    "EPIC": {
+      "manifest": "B5",
+      "rows": 866553,
+      "ordering": {"path": "EPIC/EPIC.ordering.tsv.gz", "bytes": 7756734, "sha256": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f", "git_blob": "134a7c6c67720c8a03219e5df825286b12a149a9"},
+      "coordinates": {"path": "EPIC/EPIC.hg38.coord.tsv.gz", "bytes": 5505138, "sha256": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7", "git_blob": "7cd6c0fb9b3251dacb13fb59842a4a42e809deda"},
+      "mask": {"path": "EPIC/EPIC.hg38.mask.cm", "bytes": 365760, "sha256": "28a4d03b714fe84fb64985fd9ed4826c51f7d619e9361d249bbce80e3f0d447e", "git_blob": "38bfd4d0c9b8f4c9a10bfa185642631db8fae924"},
+      "mask_index": {"path": "EPIC/EPIC.hg38.mask.cm.idx", "bytes": 733, "sha256": "bf0ba81485964e805f2c6652e5e1d336c895185c4391f500f23deba7eaa8e593", "git_blob": "2ec122a3f6bd25e8174d22c47806ec6eaa48ad06"},
+      "extension": {"path": "EPIC/EPIC.typeI_ext.tsv.gz", "bytes": 91446, "sha256": "e2ecbe9c7bc7610a298427bf623b9c5f881ab40aa7d47e89bf103d8d1222a4db", "git_blob": "ecd76d2524e7fd053015b028f82dc1752e12d5eb"}
+    },
+    "EPICv2": {
+      "manifest": "A2",
+      "rows": 937690,
+      "ordering": {"path": "EPICv2/EPICv2.ordering.tsv.gz", "bytes": 8546436, "sha256": "52f8c45dc9d90c59367e020489a295b4b0c4f434e20930c44fe6cc079ba2de7d", "git_blob": "47192bd0bcef4c897d797caa7f7f9227e7a1e23a"},
+      "coordinates": {"path": "EPICv2/EPICv2.hg38.coord.tsv.gz", "bytes": 5728827, "sha256": "6c2213eff46a14a1cb414f60b2f12ec25bfce949c2419498a919c316aa9be12e", "git_blob": "8633130064bcfdd0765eb3adf7b624f0b1146676"},
+      "mask": {"path": "EPICv2/EPICv2.hg38.mask.cm", "bytes": 301037, "sha256": "7463ce67bb26904e8ef236f1befffbac8db1c2e4ac07fc3d6d7eb2b8072782d0", "git_blob": "4780da79a9752ea1dce264da3f4f434155df0949"},
+      "mask_index": {"path": "EPICv2/EPICv2.hg38.mask.cm.idx", "bytes": 760, "sha256": "00b94541b3c8083d65e861ca1ccae1dc9a1093172591ea9c4dc539f3eadd290e", "git_blob": "5adc9dd69783c61f77b5ca903d97cd5beb5bb6ef"},
+      "extension": {"path": "EPICv2/EPICv2.typeI_ext.tsv.gz", "bytes": 89958, "sha256": "4872dab7ec1e8db7ed99c24a3990137478bdd8b659ea60f821230eb352692938", "git_blob": "0c462790ea18a71f67335b7e396efc80ab47a192"}
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "columns": [
+    "feature_id",
+    "contrast_id",
+    "estimate",
+    "stdev_unscaled",
+    "s2_post",
+    "ordinary_se",
+    "moderated_se",
+    "df_residual",
+    "df_total",
+    "t",
+    "p_value",
+    "adj_p_value",
+    "ci_lower",
+    "ci_upper",
+    "non_estimable",
+    "input_scale"
+  ],
+  "contract_id": "limma-named-contrasts-v1",
+  "contrast_ids": [
+    "case_minus_control"
+  ],
+  "crate_version": "0.1.0",
+  "design_ids": [
+    "intercept",
+    "case"
+  ],
+  "feature_ids": [
+    "complete_zero",
+    "complete_positive",
+    "complete_negative",
+    "complete_large",
+    "complete_small",
+    "partial_observation"
+  ],
+  "input_scale": "log2_methylation_odds",
+  "layout": "contrast_major_then_feature",
+  "method": {
+    "adjustment": "BH_per_contrast",
+    "confidence_level": 0.95,
+    "fit": "unweighted_least_squares",
+    "missing_value": "NaN",
+    "moderation": "ebayes_default",
+    "numeric_type": "float64",
+    "robust": false,
+    "trend": false
+  },
+  "purpose": "synthetic_qualification",
+  "sample_ids": [
+    "control_1",
+    "control_2",
+    "control_3",
+    "control_4",
+    "case_1",
+    "case_2",
+    "case_3",
+    "case_4"
+  ],
+  "schema_version": 1,
+  "warnings": []
+}

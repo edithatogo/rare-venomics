@@ -1,0 +1,123 @@
+name: Rare Disease foundations
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/rare-disease-foundations.yml
+      - scripts/epic_reference.py
+      - scripts/acquisition_batch.py
+      - scripts/qualify_rare_disease_foundations.py
+      - scripts/rare_disease_receiving.py
+      - scripts/qualify_limma.py
+      - scripts/qualify_preprocessing.py
+      - scripts/named_artifact_receiving.py
+      - scripts/t02_dmr_pathway_harness.py
+      - scripts/t03_cross_disease_meta_harness.py
+      - research/contracts/epic-platform-reference-v1.json
+      - research/contracts/limma-named-v1.json
+      - research/qualification/rare-disease-foundations-2026-12-14/**
+      - research/qualification/t07-synthetic-native-acceptance-2026-12-07/**
+      - tools/sesame-rs/**
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/rare-disease-foundations.yml
+      - scripts/epic_reference.py
+      - scripts/acquisition_batch.py
+      - scripts/qualify_rare_disease_foundations.py
+      - scripts/rare_disease_receiving.py
+      - scripts/qualify_limma.py
+      - scripts/qualify_preprocessing.py
+      - scripts/named_artifact_receiving.py
+      - scripts/t02_dmr_pathway_harness.py
+      - scripts/t03_cross_disease_meta_harness.py
+      - research/contracts/epic-platform-reference-v1.json
+      - research/contracts/limma-named-v1.json
+      - research/qualification/rare-disease-foundations-2026-12-14/**
+      - research/qualification/t07-synthetic-native-acceptance-2026-12-07/**
+      - tools/sesame-rs/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: rare-disease-foundations-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  platform-references:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Verify all pinned EPIC and EPICv2 references
+        run: |
+          uv run --no-project --python 3.15.2 python scripts/epic_reference.py \
+            --output artifacts/verification/rare-disease-platform/receipt.json
+      - name: Retain aggregate reference evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: rare-disease-platform-${{ github.sha }}
+          path: artifacts/verification/rare-disease-platform/receipt.json
+          if-no-files-found: error
+          retention-days: 14
+
+  synthetic-integration:
+    if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      CARGO_BUILD_JOBS: '2'
+      RUSTDOCFLAGS: '-D warnings'
+    steps:
+      - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Install prescribed toolchain
+        run: |
+          uv sync --project tools/hf-release --frozen --python 3.15.2
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/bootstrap.py --hosted-prebuilt
+      - name: Execute typed observed-M interchange with the unchanged limma pin
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/qualify_rare_disease_foundations.py \
+            --output artifacts/verification/rare-disease-foundations/exchange
+      - name: Receive frozen regional, pathway and cross-study synthetic families
+        if: success() || failure()
+        run: |
+          fixture=research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json
+          frozen=7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9
+          printf '%s  %s\n' "$frozen" "$fixture" | sha256sum --check -
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/rare_disease_receiving.py \
+            --native-root research/qualification/t07-synthetic-native-acceptance-2026-12-07/native-named \
+            --summary-sha256 c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665 \
+            --contract "$fixture" \
+            --output artifacts/verification/rare-disease-foundations/statistical-receipt.json
+      - name: Retain synthetic inputs, outputs and receiving results
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: rare-disease-synthetic-${{ github.sha }}
+          path: artifacts/verification/rare-disease-foundations
+          if-no-files-found: error
+          retention-days: 14
