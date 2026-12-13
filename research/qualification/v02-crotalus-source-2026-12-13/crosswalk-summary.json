@@ -1,0 +1,160 @@
+{
+  "alias_count": 3,
+  "alias_input": {
+    "file": "reviewed-aliases.private.json",
+    "raw_response_sha256": "b3daba92764a2a7d5d38e22c739ad972a2d744f780a38e2a3f7298bf81d95301",
+    "size_bytes": 753
+  },
+  "alias_policy": "Only explicit reviewed aliases; original literals retained privately",
+  "analysis_admitted": false,
+  "article_doi": "10.1371/journal.pone.0319316",
+  "assay_columns": [
+    "isoseq_PB",
+    "paired_end_ILL",
+    "DVbaits_targeted_capture_seq_PB",
+    "IObaits_targeted_capture_seq_PB"
+  ],
+  "biological_or_sequence_analysis_performed": false,
+  "blank_assay_semantics": "Unknown/not supplied; never a negative assay or zero measurement",
+  "clinical_pairs_added": 0,
+  "consumed_peptide_fields": [
+    "specimenID",
+    "geoID"
+  ],
+  "counts": {
+    "analysis_admitted": false,
+    "clinical_pairs_added": 0,
+    "independent_animal_count": null,
+    "instrument_models": {
+      "Illumina HiSeq 2500": 7,
+      "Sequel": 2,
+      "Sequel II": 18
+    },
+    "known_assay_slots": 27,
+    "known_slots_by_assay": [
+      4,
+      7,
+      8,
+      8
+    ],
+    "peptide_rows": 2955,
+    "sequencing_linked_source_labels": 8,
+    "source_labels_with_both": 7,
+    "source_labels_with_dna": 8,
+    "source_labels_with_rna": 7,
+    "source_labels_without_sequencing_accession": 1,
+    "source_specimen_labels": 9,
+    "unique_biosamples": 15,
+    "unique_runs": 27,
+    "unknown_assay_slots": 9,
+    "unknown_slots_by_assay": [
+      5,
+      2,
+      1,
+      1
+    ]
+  },
+  "ignored_peptide_fields": [
+    "Protein.accession.numbers",
+    "Protein.identification.probability",
+    "Exclusive.unique.peptide.count",
+    "Exclusive.unique.spectrum.count",
+    "Percentage.of.total.spectra",
+    "Percentage.sequence.coverage",
+    "Peptide.sequence",
+    "Peptide.start.index",
+    "Peptide.stop.index",
+    "Assigned",
+    "Other.Proteins",
+    "shortIDs",
+    "peptideID"
+  ],
+  "independence": "Table identities alone do not establish independent animals; see the separate primary-paper assessment",
+  "raw_mirroring": "held_source_specific_reuse_terms_unresolved",
+  "schema_version": 1,
+  "scope": "Source-linked identity/cardinality qualification only",
+  "source_contract": {
+    "file": "source-contract.json",
+    "raw_response_sha256": "dc7d4e9e12f8d0e9fd1cfeee598bfa43118ede967513fb7847eb3e35cebed18a",
+    "size_bytes": 1921
+  },
+  "source_id": "dowell-2025-crotalus-atrox-individual-source",
+  "source_objects": [
+    {
+      "data_license": {
+        "name": null,
+        "url": null,
+        "value": null
+      },
+      "provider_article_id": 26499178,
+      "provider_file_id": 48189670,
+      "provider_md5_verified": true,
+      "provider_metadata": {
+        "file": "26499178.json",
+        "raw_response_sha256": "607637601ce5c4fd75293ae38c9d94d9e1f765427827dd73cb1b9e1805e23a1c",
+        "size_bytes": 2795
+      },
+      "provider_version": 1,
+      "raw_mirroring": "held_source_specific_reuse_terms_unresolved",
+      "raw_source": {
+        "file": "geoSpecimenIDs_venom_petideCoords_EUPcounts.txt",
+        "raw_response_sha256": "6c198f89578afd214fd34e27e1279b09acd9724bcfdcebc912367dd9172ae7ac",
+        "size_bytes": 342844
+      },
+      "role": "peptides",
+      "source_doi": "10.6084/m9.figshare.26499178.v1",
+      "source_url": "https://ndownloader.figshare.com/files/48189670"
+    },
+    {
+      "data_license": {
+        "name": null,
+        "url": null,
+        "value": null
+      },
+      "provider_article_id": 27244716,
+      "provider_file_id": 49838919,
+      "provider_md5_verified": true,
+      "provider_metadata": {
+        "file": "27244716.json",
+        "raw_response_sha256": "243ec08360e42ff47d9e7d76a87fa359a9435d05cb8f1a12657c48966ae5bce2",
+        "size_bytes": 2531
+      },
+      "provider_version": 1,
+      "raw_mirroring": "held_source_specific_reuse_terms_unresolved",
+      "raw_source": {
+        "file": "specimen_geoIDs_data_Accessions.csv",
+        "raw_response_sha256": "4ebd6222f0c8dd28d63b14e453ae95abcb0f5563bcd9bdec6a6e14ddb5fe80bb",
+        "size_bytes": 580
+      },
+      "role": "crosswalk",
+      "source_doi": "10.6084/m9.figshare.27244716.v1",
+      "source_url": "https://ndownloader.figshare.com/files/49838919"
+    },
+    {
+      "data_license": {
+        "name": null,
+        "url": null,
+        "value": null
+      },
+      "provider_article_id": 27244740,
+      "provider_file_id": 49838970,
+      "provider_md5_verified": true,
+      "provider_metadata": {
+        "file": "27244740.json",
+        "raw_response_sha256": "ad5d22b829dae1f6bf37b79466cf8a80192766f5d0283ce697a97452e75b688c",
+        "size_bytes": 2355
+      },
+      "provider_version": 1,
+      "raw_mirroring": "held_source_specific_reuse_terms_unresolved",
+      "raw_source": {
+        "file": "NCBI_metadata-14633695-processed-ok.csv",
+        "raw_response_sha256": "458f29aa008c4c0bde2e037ca99a34462bb7789d6039a2815c21942cbe551d1a",
+        "size_bytes": 25830
+      },
+      "role": "submission",
+      "source_doi": "10.6084/m9.figshare.27244740.v1",
+      "source_url": "https://ndownloader.figshare.com/files/49838970"
+    }
+  ],
+  "submission_status": "Deposited submission metadata, not a current SRA live-status check"
+}

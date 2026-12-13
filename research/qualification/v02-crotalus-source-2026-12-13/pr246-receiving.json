@@ -1,0 +1,176 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T06:02:19.435331+00:00",
+  "status": "code-and-source-bound-publication-verified",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/246",
+  "source_revision": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+  "source_tree": "d68aa5b2c3fc564b0ae5d427513308058590726e",
+  "source_tree_sha256": "f6a83babcc41f68baf4a49a30904e6ffba5ca955958ea66ab670fee5bd82b349",
+  "source_readback": {
+    "git_blobs_recomputed": 2041,
+    "changed_files_verified": 42,
+    "root_candidate_files_preserved": 41,
+    "external_change": "One reviewed _typos.toml exact upstream-summary spelling rule; archived execution receipt bytes preserved.",
+    "root_verification_sha256": "a656bd2b88be6d560499eeb71a03e4cca54a68462e2caa055068b195eb4427c2"
+  },
+  "native_pull_request": {
+    "head": "9eda7c376cf07bc0070d33ae76879b8e52df1587",
+    "base": "41c15a3cebb2f54a9fbc33b72323b75aca330c93",
+    "merge_preview": "aa9c0b01bc102c6ce74aaeadf8d87d99c8403509",
+    "replay_commit": "e0461878f26e4c779ac0cf1d3f64c701a86d60e5",
+    "run_id": 49072847651,
+    "artifact_id": 16658882190,
+    "artifact_sha256": "8c67b3d8ae9144c24299a21d2c641649852657a3e95bba7eb001e1f9f4749d98",
+    "artifact_crc_verified": true,
+    "full_checks_passed": 44,
+    "not_applicable_checks": [],
+    "hook_passed": true
+  },
+  "receiving_main": {
+    "run_id": 49073309057,
+    "artifact_id": 16658962854,
+    "artifact_sha256": "96e2747683b08bd6d63d3a3fbf681162bf25540674c50fb1c8c7130c9e025689",
+    "artifact_crc_verified": true,
+    "full_checks_passed": 44,
+    "not_applicable_checks": [],
+    "clean_worktree": true,
+    "native_and_receiving_source_fingerprints_equal": true,
+    "successful_applicable_checks": [
+      "strict-verification",
+      "privacy-and-secrets",
+      "Universal repository health qualification",
+      "Workflow security qualification",
+      "Python SAST qualification / OpenGrep SAST (Python)",
+      "CodeQL qualification (actions)",
+      "CodeQL qualification (python)",
+      "CodeQL qualification (rust)",
+      "Release inventory and Grype qualification",
+      "FAIR software metadata (advisory)",
+      "analysis"
+    ],
+    "dependency_review": "PR-only job passed on the accepted head; expected push-event skip."
+  },
+  "required_check_app_bindings": [
+    {
+      "context": "strict-verification",
+      "app_id": 15368,
+      "check_run_id": 150950229385,
+      "conclusion": "success"
+    },
+    {
+      "context": "privacy-and-secrets",
+      "app_id": 15368,
+      "check_run_id": 150950229720,
+      "conclusion": "success"
+    },
+    {
+      "context": "dependency-review",
+      "app_id": 15368,
+      "check_run_id": 150950229697,
+      "conclusion": "success"
+    },
+    {
+      "context": "codecov/patch",
+      "app_id": 254,
+      "check_run_id": 150951566827,
+      "conclusion": "success"
+    }
+  ],
+  "coverage": {
+    "codecov_patch_percent": 98.38,
+    "patch_target_percent": 90,
+    "separate_codecov_project_context_observed": false,
+    "scope": "Actual app-bound PR checks support acceptance; no separate project-provider acceptance is claimed."
+  },
+  "source_bound_publication": {
+    "run_id": 49073309088,
+    "job_id": 150953003905,
+    "job_name": "hosted-pipeline",
+    "workflow_conclusion": "success",
+    "strict_gate_artifact_id": 16659461675,
+    "strict_gate_artifact_sha256": "11d650e461c09bff5fe7e7f0520d7dec4bff2dfbb2ba523a3c5adfa5d2b99980",
+    "pipeline_artifact_id": 16659338035,
+    "pipeline_artifact_sha256": "d27266122258162bbfe589a125c5edf2b90b40ce95fab6703d8f36ae928b5609",
+    "pipeline_artifact_crc_verified": true,
+    "dataset": "edithatogo/rare-omics-atlas",
+    "release_id": "2026-12-13-venom-source-contracts",
+    "hub_commit": "8d76af71e03d307304e0306af25d546771f7f79d",
+    "hub_parent_commit": "93efc314de7884d40ffd34bc49ee2795972ea340",
+    "hub_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/tree/8d76af71e03d307304e0306af25d546771f7f79d/releases/2026-12-13-venom-source-contracts",
+    "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+    "selected_source_objects": 22,
+    "generated_metadata_objects": 2,
+    "new_objects_verified": 24,
+    "new_bytes_verified": 302213,
+    "independent_complete_byte_readbacks": 24,
+    "verification": "All 24 immutable HF files read completely with no truncation. UTF-8 byte counts, SHA256, ordinary Git blob identities and sizes matched the trusted publisher receipt and listing. All 22 selected source objects also matched manifest pins and independently verified receiving Git bytes; manifest and provenance bindings passed.",
+    "independent_readback_receipt_sha256": "1a266d16be4e4685400f20699834d417ce0f0aaa1dd1ba2427b36b58dc935a8a",
+    "source_repository_alias": {
+      "declared": "https://github.com/edithatogo/rare-omics-atlas",
+      "resolved_full_name": "edithatogo/rare-venomics",
+      "resolved_repository_id": 1467227964,
+      "exact_source_commit": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+      "exact_source_tree": "d68aa5b2c3fc564b0ae5d427513308058590726e",
+      "same_receiving_tree": true
+    }
+  },
+  "protected_prior_releases": [
+    {
+      "release_id": "2026-12-13-venomics-clinical-completion",
+      "baseline_hub_revision": "640fc961d9281b3381cff986fb48e8da722b35cf",
+      "current_hub_revision": "8d76af71e03d307304e0306af25d546771f7f79d",
+      "object_count": 53,
+      "all_objects_unchanged": true
+    },
+    {
+      "release_id": "2026-12-13-pgx-source-adjudication",
+      "baseline_hub_revision": "640fc961d9281b3381cff986fb48e8da722b35cf",
+      "current_hub_revision": "8d76af71e03d307304e0306af25d546771f7f79d",
+      "object_count": 25,
+      "all_objects_unchanged": true
+    },
+    {
+      "release_id": "2026-12-13-v02-molecular-reference",
+      "baseline_hub_revision": "ce715143c558824e53c5f1f1da5f1b7455ade9d4",
+      "current_hub_revision": "8d76af71e03d307304e0306af25d546771f7f79d",
+      "object_count": 12,
+      "all_objects_unchanged": true
+    }
+  ],
+  "protected_prior_verification": {
+    "objects_unchanged": 90,
+    "method": "At the new release commit, complete exact path sets, non-LFS/non-Xet Git blob identities and byte sizes matched previously verified baselines: clinical 53, PGx 25, molecular 12. Prior object contents were not re-downloaded in this review.",
+    "total_new_and_prior_object_identities_verified": 114
+  },
+  "retained_findings_and_limits": {
+    "gitleaks_history": {
+      "detected": 8,
+      "reviewed_nonsecret": 8,
+      "blocking": 0
+    },
+    "presidio": "42 selected text files scanned, zero supported identifier findings, no selected files skipped. Does not establish absence of names, addresses, narratives, re-identification risk, binary/LFS/submodule or runtime data.",
+    "codeql_python": "12 incomplete-URL-substring-sanitization warnings in test fixtures: T02 4, T05 1, T06 5, V02 2. T06 hits are synthetic fake-fetcher routing, with no production URL trust or network action in those branches.",
+    "codeql_actions_results": 0,
+    "codeql_rust": "Zero results; eight extraction warnings for unchanged files without a semantic analyzer/manifest. Warnings omit the SARIF level field and remain explicitly retained.",
+    "opengrep": "Two selected publisher files; two findings match exact existing reviewed not-applicable dispositions; zero undisposed findings and analysis errors.",
+    "grype": "50 identified packages, zero matches, zero unmatchable components; critical cutoff and identified-package-version scope.",
+    "original_failures": "Two repository-health failures and three cancelled partial native receipts are retained; none are used as acceptance evidence. Final native and receiving execution passed."
+  },
+  "pipeline_interpretation": {
+    "execution_status": "partial",
+    "counts": {
+      "failed": 0,
+      "held": 164,
+      "passed": 2
+    },
+    "scientific_admission": false,
+    "central_validation": "passed",
+    "output_publication_status": "published_verified",
+    "output_hub_commit": "07aac778feb5dac33cd0e270ba4017974d49f4e9",
+    "output_hub_commit_basis": "Trusted publisher receipt; output bundle bytes not independently read back by this review."
+  },
+  "scientific_admission": false,
+  "new_clinical_pairs": 0,
+  "new_consumers": 0,
+  "scope_limit": "This closes source-contract code receiving and publication only. Existing clinical independence, reference-label, Day7, consent and reuse holds remain; no new scientific result or biological evaluation is claimed."
+}

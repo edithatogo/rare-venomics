@@ -87,3 +87,18 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
+## Nine-animal source qualification, 13 December 2026
+
+The [Crotalus source package](../../../research/qualification/v02-crotalus-source-2026-12-13/README.md)
+qualifies nine source-reported individual animals and the complete received
+specimen/assay crosswalk. Nine specimen labels map to 27 runs and 15 BioSamples;
+eight have sequencing accessions and one has none supplied. Blank assay cells
+remain unknown. The wider collection's count discrepancy remains separate.
+
+This is an independent animal-source increment under
+`WP-V02-CROTALUS-SOURCE-01`, with no new clinical pair or biological comparison.
+Only source-linked metadata, aggregate QA and code enter the existing publisher;
+null Figshare license evidence holds raw mirroring. Further processed-value
+analysis needs a question-specific N0/N1 and measurement contract. Existing
+scientific dependency states and the 14-pair results remain unchanged.

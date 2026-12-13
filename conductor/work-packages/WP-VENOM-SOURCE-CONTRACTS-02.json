@@ -1,7 +1,7 @@
 {
   "id": "WP-VENOM-SOURCE-CONTRACTS-02",
   "objective": "Preserve reviewed multi-report associations in V01 and repair bounded T06 source identity, count and response-integrity contracts without changing frozen scientific evidence.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V01.extraction_method",
     "T06.allergy_response_results",
@@ -9,7 +9,7 @@
   ],
   "integrator": "root",
   "branch": "fix/venom-source-relationships-20261213",
-  "pull_request": null,
+  "pull_request": 246,
   "acceptance": [
     "Keep legacy V01 v1/v2 packet and mapping behavior; explicitly version multi-report mappings and preserve supplied-citation versus possible-report uncertainty.",
     "Validate all shared source, report, event and person dependence, including excluded bridging documents, before admitting development/evaluation partitions.",
@@ -129,6 +129,18 @@
       "kind": "execution",
       "path": "research/qualification/venom-source-contracts-2026-12-13/local-verification-notes.json",
       "sha256": "7b919c8f292e8cb3a7b6eed8878008160ec48585ddbc1c9bdd843d3f7a52cb75"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/pr246-receiving.json",
+      "sha256": "0cd2eb16c80945278fb578604488c9ddf38204510ebdeb9d7db3c9c898ef4e47",
+      "source_sha": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/pr246-receiving.json",
+      "sha256": "0cd2eb16c80945278fb578604488c9ddf38204510ebdeb9d7db3c9c898ef4e47",
+      "source_sha": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6"
     }
   ],
   "exclusions": [

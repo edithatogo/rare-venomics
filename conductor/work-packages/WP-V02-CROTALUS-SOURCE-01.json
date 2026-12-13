@@ -1,0 +1,147 @@
+{
+  "id": "WP-V02-CROTALUS-SOURCE-01",
+  "objective": "Qualify the received nine-animal Crotalus source and preserve exact specimen/assay relationships without biological inference or raw redistribution.",
+  "status": "active",
+  "milestones": [
+    "V02.animal_evidence",
+    "T09.hf_publication"
+  ],
+  "integrator": "root",
+  "branch": "feat/v02-crotalus-source-20261213",
+  "pull_request": null,
+  "acceptance": [
+    "Validate pinned bytes, provider metadata, explicit aliases, complete specimen/run/BioSample relationships and unknown assay slots.",
+    "Retain the original table-only assessment and the primary-paper evidence for nine individual animals; do not inflate animal or clinical-pair counts.",
+    "Preserve source-specific license uncertainty and publish only reviewed code, source-linked metadata and aggregate qualification through the existing publisher.",
+    "Obtain scoped independent review, actual installed native-hook replay, full hosted gates, exact changed-blob and receiving-main verification."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/v02-comparative-venomics/index.md",
+    "research/qualification/v02-crotalus-source-2026-12-13/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/v02_crotalus_source.py",
+        "scripts/tests/test_v02_crotalus_source.py",
+        "conductor/work-packages/WP-V02-CROTALUS-SOURCE-01.json",
+        "research/qualification/v02-crotalus-source-2026-12-13/",
+        "research/releases/2026-12-13-v02-crotalus-source/",
+        "conductor/tracks/v02-comparative-venomics/index.md",
+        "conductor/tracks/v02-comparative-venomics/plan.md",
+        "research/experiments/source-dispositions.json",
+        "conductor/work-packages/WP-VENOM-SOURCE-CONTRACTS-02.json",
+        "research/experiments/pipeline.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/source-contract.json",
+      "sha256": "dc7d4e9e12f8d0e9fd1cfeee598bfa43118ede967513fb7847eb3e35cebed18a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/paper-assessment.json",
+      "sha256": "23f786f2c2e5406cb782846450dd8064cad682a9387d71c5849174d8a5aa2e3f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/initial-table-only-assessment.json",
+      "sha256": "a942fe68e66045b67f9acfa2f36285d29d1db69d4789b1132226954ee3837acc"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/crosswalk-summary.json",
+      "sha256": "de9ceaef8a356166ff1fd9108f55cf27fa70f3eaa98257c0c84698561c06304a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/execution-receipt.json",
+      "sha256": "9696b4ee144ba386eaf1fd9e0436f3bef8651350edeee3271ca3c04ffdcfec6b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/initial-execution-receipt.json",
+      "sha256": "b6d0cdd3e3225d660c8368452b901960816e889fc28c65086e0cbb6f6e684243"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/root-source-comparison.json",
+      "sha256": "737f09bcacd0ed3528533daae3f3c326342e9a0aaf0ce63d9a37a3ac93757780"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/independent-code-source-review.json",
+      "sha256": "3389c790a8d0c3fa3c9d2501bc8d241cab4d96967255b3725d9fbffdbe9a753d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/initial-receipt-failure-probe.json",
+      "sha256": "8ae028ea0053877f90ffb6387218f5f955d7c55e89a8cf2b607f1bc1fc9f3d57"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/finalization-repair-review.json",
+      "sha256": "c28be9811795076aab94b63b2baefa4a1441a710d57696e47bc3e292ac4b8a05"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/scientific-source-review.json",
+      "sha256": "8cf15603faf26c166e806310abc44cf36af0270db6eb79fff99992181b7ce178"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/focused-validation.json",
+      "sha256": "f6fa6943aba14245341eb1b1507ced9f83dfb17dc0a1fdbe6bbb9955d15161cd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/focused-coverage.json",
+      "sha256": "41a705b57038367f59ba4e4064e1a410aa64eb0fd30529822d31967fa4c2a8e3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/local-baseline-attempt.json",
+      "sha256": "054fb67a4ea6d3d641b479749eb7ea92c13aacda05d1ebc79bde55c432c81c20"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/public-selection-review.json",
+      "sha256": "ceb48d71f8e78d723b4e0f2edda63248fd4ed80865af52301331281ce5abcb0a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/publisher-dry-run.json",
+      "sha256": "dd4f55ab0a2cc12f2f8c8cf2e07c60f90111759cf956e649c745ea505483a4eb"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/pr246-receiving.json",
+      "sha256": "0cd2eb16c80945278fb578604488c9ddf38204510ebdeb9d7db3c9c898ef4e47",
+      "source_sha": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/local-post-change-attempt.json",
+      "sha256": "d406d01edceeabf19b3a6491538dc4fb7005eedab74eaca323521124061e777f"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/registry-integration-review.json",
+      "sha256": "4631366c675db7272614cfd32b8c6ca73af37196d1b1819600249ec23f003273"
+    }
+  ],
+  "exclusions": [
+    "No biological comparison, toxin activity inference, sequence analysis or additional human clinical pairs.",
+    "No source narratives, source-derived rows, aliases, peptide sequences or individual assay crosswalk are selected for public storage.",
+    "No new publisher or scientific consumer. Prior source-contract reservations are released only on the actual PR246 native, receiving and immutable publication evidence; register this reviewed release on the existing publisher.",
+    "This distinct animal-source and source-license boundary does not change frozen V01, Bothrops, PGx or T06 results or scientific dependency state."
+  ]
+}
