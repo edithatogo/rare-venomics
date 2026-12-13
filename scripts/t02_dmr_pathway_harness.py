@@ -911,7 +911,7 @@ def render_readme(
         "",
         "## Brown vs naive Fisher (null alpha=0.05)",
         "",
-        "| k | AR(1) rho | Scale c | Eff df | Brown FPR | Naive FPR |",
+        "| k | AR(1) rho | Scale c | Eff df | Brown type I error | Naive type I error |",
         "| ---: | ---: | ---: | ---: | ---: | ---: |",
     ]
     for row in calibration["brown_null_calibration"]:
@@ -927,7 +927,7 @@ def render_readme(
             "",
             "## CAMERA vs naive two-sample t-test (m=20, G=200)",
             "",
-            "| Mean corr | VIF | CAMERA FPR | Naive FPR |",
+            "| Mean corr | VIF | CAMERA type I error | Naive type I error |",
             "| ---: | ---: | ---: | ---: |",
         ]
     )

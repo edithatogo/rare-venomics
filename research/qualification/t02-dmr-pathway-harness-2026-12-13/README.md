@@ -6,7 +6,7 @@ No clinical data is read or fitted here.
 
 ## Brown vs naive Fisher (null alpha=0.05)
 
-| k | AR(1) rho | Scale c | Eff df | Brown FPR | Naive FPR |
+| k | AR(1) rho | Scale c | Eff df | Brown type I error | Naive type I error |
 | ---: | ---: | ---: | ---: | ---: | ---: |
 | 3 | 0.0 | 1.0 | 6.0 | 0.0533 | 0.0533 |
 | 3 | 0.85 | 2.557423 | 2.346112 | 0.0467 | 0.1053 |
@@ -15,7 +15,7 @@ No clinical data is read or fitted here.
 
 ## CAMERA vs naive two-sample t-test (m=20, G=200)
 
-| Mean corr | VIF | CAMERA FPR | Naive FPR |
+| Mean corr | VIF | CAMERA type I error | Naive type I error |
 | ---: | ---: | ---: | ---: |
 | 0.0 | 1.0 | 0.06 | 0.06 |
 | 0.05 | 1.95 | 0.043 | 0.157 |

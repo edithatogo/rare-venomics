@@ -248,11 +248,11 @@ class BenjaminiHochbergAndBundleTests(unittest.TestCase):
                 self.assertEqual(text_a, text_b)
 
             cal = json.loads((out_a / "calibration-suite.json").read_text(encoding="utf-8"))
-            fals = json.loads((out_a / "falsification-checks.json").read_text(encoding="utf-8"))
+            checks = json.loads((out_a / "falsification-checks.json").read_text(encoding="utf-8"))
             self.assertEqual(cal["scope"], t02.SCOPE_LABEL)
             self.assertFalse(cal["real_clinical_data"])
             self.assertFalse(cal["promotes_t02_results"])
-            self.assertTrue(fals["all_passed"])
+            self.assertTrue(checks["all_passed"])
             for row in cal["chi2_benchmarks"]:
                 self.assertLess(row["abs_error"], 1e-12)
             for line in (out_a / "README.md").read_text(encoding="utf-8").splitlines():
