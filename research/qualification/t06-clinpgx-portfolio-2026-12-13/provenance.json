@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "digest_semantics": "Observed response-body SHA-256 paired with content-addressed snapshots",
+  "requests": [
+    {
+      "label": "cpic:genes",
+      "url": "https://api.cpicpgx.org/v1/gene?select=symbol,hgncid,ncbiid,clinpgxid,ensemblid,lookupmethod,version&symbol=in.(CYP2D6,CYP2C19,SLCO1B1,HLA-B,DPYD,TPMT,NUDT15,VKORC1,G6PD,UGT1A1)",
+      "status": 200,
+      "bytes": 1550,
+      "sha256": "b11fe4e2e349864640bdc3391902aefa997d57c7027ff23717902f01fa68f949",
+      "snapshot": "snapshots/b11fe4e2e349864640bdc3391902aefa997d57c7027ff23717902f01fa68f949.json",
+      "fetched_at_utc": "2026-12-13T06:27:00.248816+00:00"
+    },
+    {
+      "label": "cpic:guidelines",
+      "url": "https://api.cpicpgx.org/v1/guideline?select=id,name,url&order=id.asc&limit=20",
+      "status": 200,
+      "bytes": 2293,
+      "sha256": "528b732d5e3610ba1f3dc6ecdc075469e3efd40df3408f2dd8ce774c28491655",
+      "snapshot": "snapshots/528b732d5e3610ba1f3dc6ecdc075469e3efd40df3408f2dd8ce774c28491655.json",
+      "fetched_at_utc": "2026-12-13T06:27:01.387782+00:00"
+    },
+    {
+      "label": "uniprot:tox_prot",
+      "url": "https://rest.uniprot.org/uniprotkb/search?query=%28keyword%3AKW-0800%29+AND+%28reviewed%3Atrue%29&fields=accession%2Cid%2Corganism_name%2Cprotein_name&format=json&size=5",
+      "status": 200,
+      "bytes": 4191,
+      "sha256": "748db2cd3b6c7a25ad9c2fe0e8a96421352de81b9662a53f7714828bfc867b20",
+      "snapshot": "snapshots/748db2cd3b6c7a25ad9c2fe0e8a96421352de81b9662a53f7714828bfc867b20.json",
+      "fetched_at_utc": "2026-12-13T06:27:02.702300+00:00"
+    },
+    {
+      "label": "gtopdb:target:SCN9A",
+      "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=SCN9A",
+      "status": 401,
+      "bytes": 161,
+      "sha256": "e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3",
+      "snapshot": "snapshots/e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3.json",
+      "fetched_at_utc": "2026-12-13T06:27:04.074899+00:00"
+    },
+    {
+      "label": "gtopdb:target:CACNA1A",
+      "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=CACNA1A",
+      "status": 401,
+      "bytes": 161,
+      "sha256": "e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3",
+      "snapshot": "snapshots/e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3.json",
+      "fetched_at_utc": "2026-12-13T06:27:05.418549+00:00"
+    },
+    {
+      "label": "gtopdb:target:CHRNA7",
+      "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=CHRNA7",
+      "status": 401,
+      "bytes": 161,
+      "sha256": "e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3",
+      "snapshot": "snapshots/e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3.json",
+      "fetched_at_utc": "2026-12-13T06:27:06.787679+00:00"
+    },
+    {
+      "label": "gtopdb:target:F2",
+      "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=F2",
+      "status": 401,
+      "bytes": 161,
+      "sha256": "e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3",
+      "snapshot": "snapshots/e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3.json",
+      "fetched_at_utc": "2026-12-13T06:27:08.138506+00:00"
+    },
+    {
+      "label": "gtopdb:target:KIT",
+      "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=KIT",
+      "status": 401,
+      "bytes": 161,
+      "sha256": "e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3",
+      "snapshot": "snapshots/e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3.json",
+      "fetched_at_utc": "2026-12-13T06:27:09.511671+00:00"
+    }
+  ]
+}

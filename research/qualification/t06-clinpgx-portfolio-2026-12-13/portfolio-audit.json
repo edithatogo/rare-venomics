@@ -1,0 +1,501 @@
+{
+  "schema_version": 1,
+  "issue_ref": "#117",
+  "scope": "Live source-bound T06 ClinPGx/CPIC, UniProtKB Tox-Prot, and IUPHAR/GtoPdb metadata audit plus Issue #117 18-source disposition matrix; does not promote T06.pgx_reference or T06.toxicology_sources or admit clinical use.",
+  "safety_boundaries": [
+    "Metadata and rights/availability qualification only.",
+    "Does not promote T06.pgx_reference or T06.toxicology_sources.",
+    "Does not admit clinical use, prescribing advice, or personal genotype upload.",
+    "No toxin sequence payload, target binding, or activity/interaction prediction."
+  ],
+  "cpic_api": {
+    "schema_observation": "CPIC /v1/gene replaced legacy pharmgkbid and cpicstatus columns with clinpgxid, lookupmethod, and version.",
+    "genes_queried": [
+      "CYP2D6",
+      "CYP2C19",
+      "SLCO1B1",
+      "HLA-B",
+      "DPYD",
+      "TPMT",
+      "NUDT15",
+      "VKORC1",
+      "G6PD",
+      "UGT1A1"
+    ],
+    "genes": [
+      {
+        "symbol": "CYP2C19",
+        "hgncid": "HGNC:2621",
+        "ncbiid": "1557",
+        "clinpgxid": "PA124",
+        "ensemblid": "ENSG00000165841",
+        "lookupmethod": "PHENOTYPE",
+        "version": 467
+      },
+      {
+        "symbol": "CYP2D6",
+        "hgncid": "HGNC:2625",
+        "ncbiid": "1565",
+        "clinpgxid": "PA128",
+        "ensemblid": "ENSG00000100197",
+        "lookupmethod": "ACTIVITY_SCORE",
+        "version": 464
+      },
+      {
+        "symbol": "DPYD",
+        "hgncid": "HGNC:3012",
+        "ncbiid": "282617",
+        "clinpgxid": "PA145",
+        "ensemblid": "ENSG00000188641",
+        "lookupmethod": "ACTIVITY_SCORE",
+        "version": 467
+      },
+      {
+        "symbol": "G6PD",
+        "hgncid": "HGNC:4057",
+        "ncbiid": "2539",
+        "clinpgxid": "PA28469",
+        "ensemblid": "ENSG00000160211",
+        "lookupmethod": "PHENOTYPE",
+        "version": 412
+      },
+      {
+        "symbol": "HLA-B",
+        "hgncid": "HGNC:4932",
+        "ncbiid": "3106",
+        "clinpgxid": "PA35056",
+        "ensemblid": "ENSG00000234745",
+        "lookupmethod": "ALLELE_STATUS",
+        "version": 234
+      },
+      {
+        "symbol": "NUDT15",
+        "hgncid": "HGNC:23063",
+        "ncbiid": "55270",
+        "clinpgxid": "PA134963132",
+        "ensemblid": "ENSG00000136159",
+        "lookupmethod": "PHENOTYPE",
+        "version": 458
+      },
+      {
+        "symbol": "SLCO1B1",
+        "hgncid": "HGNC:10959",
+        "ncbiid": "10599",
+        "clinpgxid": "PA134865839",
+        "ensemblid": "ENSG00000134538",
+        "lookupmethod": "PHENOTYPE",
+        "version": 456
+      },
+      {
+        "symbol": "TPMT",
+        "hgncid": "HGNC:12014",
+        "ncbiid": "7172",
+        "clinpgxid": "PA356",
+        "ensemblid": "ENSG00000137364",
+        "lookupmethod": "PHENOTYPE",
+        "version": 456
+      },
+      {
+        "symbol": "UGT1A1",
+        "hgncid": "HGNC:12530",
+        "ncbiid": "54658",
+        "clinpgxid": "PA420",
+        "ensemblid": "ENSG00000241635",
+        "lookupmethod": "PHENOTYPE",
+        "version": 458
+      },
+      {
+        "symbol": "VKORC1",
+        "hgncid": "HGNC:23663",
+        "ncbiid": "79001",
+        "clinpgxid": "PA133787052",
+        "ensemblid": "ENSG00000167397",
+        "lookupmethod": "PHENOTYPE",
+        "version": 358
+      }
+    ],
+    "guidelines_limit": 20,
+    "guidelines": [
+      {
+        "id": 100409,
+        "name": "CFTR and Ivacaftor",
+        "url": "https://www.clinpgx.org/guideline/PA166251449"
+      },
+      {
+        "id": 100410,
+        "name": "CYP2C19 and Voriconazole",
+        "url": "https://www.clinpgx.org/guideline/PA166251456"
+      },
+      {
+        "id": 100411,
+        "name": "CYP2C19 and Clopidogrel",
+        "url": "https://www.clinpgx.org/guideline/PA166251443"
+      },
+      {
+        "id": 100412,
+        "name": "CYP2C9, HLA-B and Phenytoin",
+        "url": "https://www.clinpgx.org/guideline/PA166251461"
+      },
+      {
+        "id": 100413,
+        "name": "CYP2D6, CYP2C19, CYP2B6, SLC6A4, HTR2A and Serotonin Reuptake Inhibitor Antidepressants",
+        "url": "https://www.clinpgx.org/guideline/PA166251452"
+      },
+      {
+        "id": 100414,
+        "name": "CYP2D6, CYP2C19 and Tricyclic Antidepressants",
+        "url": "https://www.clinpgx.org/guideline/PA166251445"
+      },
+      {
+        "id": 100415,
+        "name": "CYP2D6 and Tamoxifen",
+        "url": "https://www.clinpgx.org/guideline/PA166251458"
+      },
+      {
+        "id": 100416,
+        "name": "CYP2D6, OPRM1, COMT, and Opioids",
+        "url": "https://www.clinpgx.org/guideline/PA166251454"
+      },
+      {
+        "id": 100417,
+        "name": "CYP2D6 and Ondansetron and Tropisetron",
+        "url": "https://www.clinpgx.org/guideline/PA166251457"
+      },
+      {
+        "id": 100418,
+        "name": "CYP3A5 and Tacrolimus",
+        "url": "https://www.clinpgx.org/guideline/PA166251451"
+      },
+      {
+        "id": 100419,
+        "name": "DPYD and Fluoropyrimidines",
+        "url": "https://www.clinpgx.org/guideline/PA166251462"
+      },
+      {
+        "id": 100421,
+        "name": "HLA-B and Abacavir",
+        "url": "https://www.clinpgx.org/guideline/PA166251444"
+      },
+      {
+        "id": 100422,
+        "name": "HLA-B and Allopurinol",
+        "url": "https://www.clinpgx.org/guideline/PA166251446"
+      },
+      {
+        "id": 100423,
+        "name": "HLA-A, HLA-B and Carbamazepine and Oxcarbazepine",
+        "url": "https://www.clinpgx.org/guideline/PA166251448"
+      },
+      {
+        "id": 100424,
+        "name": "IFNL3 and Peginterferon-alpha-based Regimens",
+        "url": "https://www.clinpgx.org/guideline/PA166251455"
+      },
+      {
+        "id": 100425,
+        "name": "CYP2C9, VKORC1, CYP4F2 and Warfarin",
+        "url": "https://www.clinpgx.org/guideline/PA166251465"
+      },
+      {
+        "id": 100426,
+        "name": "SLCO1B1, ABCG2, CYP2C9, and Statins",
+        "url": "https://www.clinpgx.org/guideline/PA166264281"
+      },
+      {
+        "id": 100427,
+        "name": "RYR1, CACNA1S and Volatile anesthetic agents and Succinylcholine",
+        "url": "https://www.clinpgx.org/guideline/PA166251460"
+      },
+      {
+        "id": 100428,
+        "name": "TPMT, NUDT15 and Thiopurines",
+        "url": "https://www.clinpgx.org/guideline/PA166251442"
+      },
+      {
+        "id": 100429,
+        "name": "UGT1A1 and Atazanavir",
+        "url": "https://www.clinpgx.org/guideline/PA166251453"
+      }
+    ]
+  },
+  "tox_prot_api": {
+    "query": "(keyword:KW-0800) AND (reviewed:true)",
+    "limit": 5,
+    "entries": [
+      {
+        "primary_accession": "O34344",
+        "uniprot_id": "SDPC_BACSU",
+        "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+        "organism_name": "Bacillus subtilis (strain 168)",
+        "taxon_id": 224308,
+        "protein_name": "Sporulation delaying protein C"
+      },
+      {
+        "primary_accession": "Q1JPL7",
+        "uniprot_id": "PME18_ARATH",
+        "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+        "organism_name": "Arabidopsis thaliana",
+        "taxon_id": 3702,
+        "protein_name": "Pectinesterase/pectinesterase inhibitor 18"
+      },
+      {
+        "primary_accession": "Q07833",
+        "uniprot_id": "WAPA_BACSU",
+        "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+        "organism_name": "Bacillus subtilis (strain 168)",
+        "taxon_id": 224308,
+        "protein_name": "tRNA nuclease WapA"
+      },
+      {
+        "primary_accession": "P77335",
+        "uniprot_id": "HLYE_ECOLI",
+        "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+        "organism_name": "Escherichia coli (strain K12)",
+        "taxon_id": 83333,
+        "protein_name": "Hemolysin E, chromosomal"
+      },
+      {
+        "primary_accession": "P0A968",
+        "uniprot_id": "CSPD_ECOLI",
+        "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+        "organism_name": "Escherichia coli (strain K12)",
+        "taxon_id": 83333,
+        "protein_name": "Cold shock-like protein CspD"
+      }
+    ]
+  },
+  "gtopdb_api": {
+    "symbols_queried": [
+      "SCN9A",
+      "CACNA1A",
+      "CHRNA7",
+      "F2",
+      "KIT"
+    ],
+    "results": [
+      {
+        "symbol": "SCN9A",
+        "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=SCN9A",
+        "http_status": 401,
+        "available": false,
+        "target_count": 0,
+        "targets": [],
+        "api_message": "API key is missing. In order to use the GtoPdb Web Services you must register and request an API Key. https://www.guidetopharmacology.org/login.jsp",
+        "disposition": "unavailable_without_api_key"
+      },
+      {
+        "symbol": "CACNA1A",
+        "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=CACNA1A",
+        "http_status": 401,
+        "available": false,
+        "target_count": 0,
+        "targets": [],
+        "api_message": "API key is missing. In order to use the GtoPdb Web Services you must register and request an API Key. https://www.guidetopharmacology.org/login.jsp",
+        "disposition": "unavailable_without_api_key"
+      },
+      {
+        "symbol": "CHRNA7",
+        "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=CHRNA7",
+        "http_status": 401,
+        "available": false,
+        "target_count": 0,
+        "targets": [],
+        "api_message": "API key is missing. In order to use the GtoPdb Web Services you must register and request an API Key. https://www.guidetopharmacology.org/login.jsp",
+        "disposition": "unavailable_without_api_key"
+      },
+      {
+        "symbol": "F2",
+        "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=F2",
+        "http_status": 401,
+        "available": false,
+        "target_count": 0,
+        "targets": [],
+        "api_message": "API key is missing. In order to use the GtoPdb Web Services you must register and request an API Key. https://www.guidetopharmacology.org/login.jsp",
+        "disposition": "unavailable_without_api_key"
+      },
+      {
+        "symbol": "KIT",
+        "url": "https://www.guidetopharmacology.org/services/targets?geneSymbol=KIT",
+        "http_status": 401,
+        "available": false,
+        "target_count": 0,
+        "targets": [],
+        "api_message": "API key is missing. In order to use the GtoPdb Web Services you must register and request an API Key. https://www.guidetopharmacology.org/login.jsp",
+        "disposition": "unavailable_without_api_key"
+      }
+    ]
+  },
+  "source_disposition_matrix": [
+    {
+      "resource": "ClinPGx/PharmGKB",
+      "category": "clinpgx_ecosystem",
+      "owner": "T06",
+      "live_probe_status": "referenced_via_cpic_clinpgxid_and_urls",
+      "disposition": "held_pending_rights_verification",
+      "rights_and_availability": "Registry notes CC BY-SA 4.0 for certain archives, not byte-verified here; retain legacy PharmGKB IDs as provenance only.",
+      "safety_boundary": "No bulk data acquisition, automated scraping, or clinical treatment advice."
+    },
+    {
+      "resource": "PharmCAT",
+      "category": "clinpgx_ecosystem",
+      "owner": "T06",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_consumer_and_rights_gate",
+      "rights_and_availability": "Upstream MPL-2.0 software does not govern bundled external data sources.",
+      "safety_boundary": "No fork, no software execution, no personal genotype upload, and no custom rules."
+    },
+    {
+      "resource": "CPIC",
+      "category": "clinpgx_ecosystem",
+      "owner": "T06",
+      "live_probe_status": "live_http_200",
+      "disposition": "metadata_audited_not_promoted",
+      "rights_and_availability": "Public REST API metadata reachable; schema replaced pharmgkbid with clinpgxid.",
+      "safety_boundary": "Reference metadata only; does not promote T06.pgx_reference or admit clinical use."
+    },
+    {
+      "resource": "PharmDOG",
+      "category": "clinpgx_ecosystem",
+      "owner": "T06",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "excluded_from_automation_manual_reference_only",
+      "rights_and_availability": "Interactive ClinPGx web tool; not a bulk data distribution.",
+      "safety_boundary": "Manual presentation reference only; no automation, genotype upload, or deployment."
+    },
+    {
+      "resource": "GSI",
+      "category": "clinpgx_ecosystem",
+      "owner": "T06",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "excluded_from_automation_manual_reference_only",
+      "rights_and_availability": "Interactive ClinPGx web tool; not a bulk data distribution.",
+      "safety_boundary": "Manual guidance-comparison reference only; no automation or clinical advice."
+    },
+    {
+      "resource": "PharmVar",
+      "category": "clinpgx_ecosystem",
+      "owner": "T06",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_key_and_terms_verification",
+      "rights_and_availability": "Public downloads and key-gated beta API; no API key requested in this increment.",
+      "safety_boundary": "Human nomenclature reference only; structural alleles may be absent."
+    },
+    {
+      "resource": "ClinGen/ClinVar",
+      "category": "clinpgx_ecosystem",
+      "owner": "T01/T06",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "deferred_to_shared_t01_t06_owner",
+      "rights_and_availability": "Public NCBI/ClinGen reference metadata; ClinPGx affiliate.",
+      "safety_boundary": "Retain review status and conflicts; Mendelian pathogenicity is not drug response."
+    },
+    {
+      "resource": "regulatory/guideline sources",
+      "category": "clinpgx_ecosystem",
+      "owner": "T06",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_per_source_terms_review",
+      "rights_and_availability": "DPWG, FDA PGx tables, and related authorities require per-source terms verification.",
+      "safety_boundary": "Comparison of evidence standards only; no prescribing rule execution."
+    },
+    {
+      "resource": "CTD",
+      "category": "toxicology_and_cross_condition",
+      "owner": "T06/T08",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_rights_verification",
+      "rights_and_availability": "Direct CTD terms not retrieved in planning review; acquisition remains held.",
+      "safety_boundary": "Clinical exposure/disease metadata only; no mechanistic or target network integration."
+    },
+    {
+      "resource": "T3DB",
+      "category": "toxicology_and_cross_condition",
+      "owner": "V01/T08",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_permission_and_scope_gate",
+      "rights_and_availability": "Downloads page states commercial reuse or redistribution requires explicit permission.",
+      "safety_boundary": "Clinical naming metadata only; exclude targets, mechanisms, structures, and potency."
+    },
+    {
+      "resource": "Tox-Prot",
+      "category": "toxicology_and_cross_condition",
+      "owner": "V02",
+      "live_probe_status": "live_http_200",
+      "disposition": "metadata_audited_not_promoted",
+      "rights_and_availability": "Reviewed UniProtKB Swiss-Prot KW-0800 metadata accessible under UniProt attribution.",
+      "safety_boundary": "Accession, taxon, and protein name only; no sequence, binding, or toxicity prediction."
+    },
+    {
+      "resource": "VenomZone",
+      "category": "toxicology_and_cross_condition",
+      "owner": "V02",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "metadata_index_only_overlaps_toxprot",
+      "rights_and_availability": "ExPASy portal index linked to Tox-Prot; not an independent evidence source.",
+      "safety_boundary": "Taxonomy/citation cross-check only; no activity or target joins."
+    },
+    {
+      "resource": "ConoServer",
+      "category": "toxicology_and_cross_condition",
+      "owner": "V02",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_availability_and_terms",
+      "rights_and_availability": "Live availability and redistribution terms not verified.",
+      "safety_boundary": "Species and bibliographic metadata only; no molecular data or prediction tools."
+    },
+    {
+      "resource": "ArachnoServer",
+      "category": "toxicology_and_cross_condition",
+      "owner": "V02",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_availability_and_terms",
+      "rights_and_availability": "Live availability and redistribution terms not verified.",
+      "safety_boundary": "Graded taxonomic and citation metadata only; no molecular data or prediction tools."
+    },
+    {
+      "resource": "VenomsBase",
+      "category": "toxicology_and_cross_condition",
+      "owner": "V02",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "literature_tracking_only_no_service",
+      "rights_and_availability": "Published FAIR vision paper only; no deployed API or service verified.",
+      "safety_boundary": "Interoperability/provenance tracking only; no new service integration."
+    },
+    {
+      "resource": "IUPHAR/GtoPdb",
+      "category": "toxicology_and_cross_condition",
+      "owner": "T06",
+      "live_probe_status": "live_http_401_api_key_required",
+      "disposition": "unavailable_without_api_key",
+      "rights_and_availability": "Database ODbL / contents CC BY-SA 4.0 per publisher; REST endpoints returned HTTP 401 requiring API key registration.",
+      "safety_boundary": "Therapeutic-drug naming metadata only; no venom/chemical target or binding integration."
+    },
+    {
+      "resource": "gnomAD",
+      "category": "toxicology_and_cross_condition",
+      "owner": "T01/T06",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_pending_release_and_consumer_gate",
+      "rights_and_availability": "Public aggregate population frequencies; verify current release and terms.",
+      "safety_boundary": "Aggregate coverage/frequency context only; no individual ancestry or genotype upload."
+    },
+    {
+      "resource": "Open TG-GATEs",
+      "category": "toxicology_and_cross_condition",
+      "owner": "T06/T05",
+      "live_probe_status": "not_queried_in_increment",
+      "disposition": "held_offline_archive_unverified",
+      "rights_and_availability": "Registry reports original site offline in Oct 2026; archived copies not verified.",
+      "safety_boundary": "Study-design metadata only; no payload acquisition, potency, or clinical inference."
+    }
+  ],
+  "summary": {
+    "cpic_genes_returned": 10,
+    "cpic_guidelines_returned": 20,
+    "toxprot_entries_returned": 5,
+    "gtopdb_queries_logged": 5,
+    "gtopdb_available_count": 0,
+    "disposition_matrix_entries": 18,
+    "requests_logged": 8
+  }
+}
