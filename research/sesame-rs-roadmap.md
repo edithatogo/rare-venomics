@@ -579,7 +579,6 @@ array preprocessing/masks and SRS-10 matched C/R mapping comparators remain
 separate acceptance work; these batch descriptions are not marked complete.
 No existing scientific route, numerical tolerance or dependency changes.
 
-
 ## 14 December — native reference and measured mapping follow-up
 
 The [initial foundation package][rd-foundation-followup] is received through

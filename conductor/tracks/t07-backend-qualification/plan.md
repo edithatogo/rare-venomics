@@ -1297,7 +1297,6 @@ backend pin and tolerances are unchanged.
 
 [rd-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md
 
-
 ## 14 December — native mask, mapping and technical-array receiving
 
 PR #267 is received at `aedbc0362141223de8bdc2fa500c41b71a154d5f` with
