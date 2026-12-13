@@ -1296,3 +1296,32 @@ scientific admission remain distinct. Existing milestone states, qualified
 backend pin and tolerances are unchanged.
 
 [rd-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md
+
+## 14 December — native mask, mapping and technical-array receiving
+
+PR #267 is received at `aedbc0362141223de8bdc2fa500c41b71a154d5f` with
+exact accepted-tree identity and 44/44 receiving-main checks. The substantive
+`WP-RD-NATIVE-PARITY-01` follow-up releases the prior package reservations
+and adds the native reference and mapping work described in the
+[foundation record][rd-foundations-20261214].
+
+The unchanged C/YAME reference now receives all 1,804,243 EPIC/EPICv2 rows
+and all 49 mask tracks. The matched synthetic C/R/Rust first-row and mean
+mapping rules pass, while the original first-finite policy remains explicit.
+Full-ID ambiguity, absent targets, protected holds and source lineage remain.
+
+Two public GM12878 cell-line technical arrays supply complete raw/Q/C/D/P/B
+stage exports from unchanged C/R and the existing Rust implementation.
+The frozen comparison retains every probe and all failed criteria. Native C
+assumes sorted IDAT addresses; the selected EPIC source exposes an actual
+lookup failure. The original failed native outputs remain evidence, and a
+separate predeclared R/Rust diagnostic distinguishes reference lookup from
+Rust method differences. No backend promotion or scientific fit follows.
+See the exact contracts, executions and aggregate receiving under
+[technical-array-comparison][rd-technical-20261214].
+
+All original methods, producer pins, tolerances and scientific milestones
+remain unchanged. C/R and Rust acceptance is recorded by platform and stage;
+a successful diagnostic process is never full numerical qualification.
+
+[rd-technical-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/

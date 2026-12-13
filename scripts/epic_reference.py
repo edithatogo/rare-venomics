@@ -4,7 +4,8 @@
 Positional companions are joined only after checking their exact immutable pins.
 Every full identifier contributes to the lineage hash. Recognized CpG suffixes
 form groups without choosing a representative or inferring a genomic position.
-Opaque YAME masks are source/index qualified, never decoded or applied here.
+The optional pinned native route decodes masks and checks their complete row
+space without array samples. It does not establish real-array or R parity.
 """
 
 from __future__ import annotations
@@ -13,9 +14,13 @@ import argparse
 import gzip
 import hashlib
 import json
+import os
 import platform
 import re
 import resource
+import shlex
+import shutil
+import subprocess
 import tempfile
 import time
 import urllib.request
@@ -29,7 +34,7 @@ from typing import cast
 
 from acquisition_batch import NoRedirect
 from qualify_limma import digest, git, read_object, require
-from qualify_preprocessing import Q_TRACKS, checked_file, object_field
+from qualify_preprocessing import Q_TRACKS, check_source, checked_file, object_field
 
 ROOT = Path(__file__).resolve().parents[1]
 CONTRACT = ROOT / "research/contracts/epic-platform-reference-v1.json"
@@ -50,6 +55,14 @@ MAX_LINE_BYTES = 512
 MAX_INDEX_BYTES = 8192
 MAX_ROWS = 1_000_000
 TIMEOUT_SECONDS = 120
+NATIVE_TIMEOUT_SECONDS = 180
+NATIVE_MEMORY_BYTES = 1024 * 1024 * 1024
+NATIVE_LINE_BYTES = 4096
+NATIVE_REVISION = "f6713747181764e0b7a97b64c3c0d52ab9d82703"
+YAME_REVISION = "e1e7b38e9f3b67981a78b1116e7312864677d69d"
+NATIVE_DRIVER = ROOT / "scripts/tests/epic_native_reference.c"
+ORDER_HEADER = ["Probe_ID", "M", "U", "col"]
+COORD_HEADER = ["CpG_chrm", "CpG_beg", "strand", "mapQ"]
 CHUNK = 1024 * 1024
 AUTOSOMES = {f"chr{i}" for i in range(1, 23)}
 CPG = re.compile(r"cg[0-9]{8}")
@@ -131,19 +144,22 @@ def fetch_asset(pin: dict[str, object], target: Path) -> str:
     return checked_asset(target, pin)
 
 
-def table_rows(path: Path, header: list[str], rows: int) -> Iterator[list[str]]:
+def table_rows(
+    path: Path, header: list[str], rows: int, *, compressed: bool = True
+) -> Iterator[list[str]]:
     """Limit uncompressed bytes, line length and row count before parsing fields."""
     require(type(rows) is int and 0 < rows <= MAX_ROWS, "invalid table row bound")
     total = 0
-    with gzip.open(path, "rb") as stream:
+    line_bound = MAX_LINE_BYTES if compressed else NATIVE_LINE_BYTES
+    with gzip.open(path, "rb") if compressed else path.open("rb") as stream:
         for index in range(rows + 2):
-            raw = stream.readline(MAX_LINE_BYTES + 1)
+            raw = stream.readline(line_bound + 1)
             if not raw:
                 require(index > 0, "empty table")
                 return
             total += len(raw)
             require(total <= MAX_TSV_BYTES, "decompressed table exceeds byte bound")
-            require(len(raw) <= MAX_LINE_BYTES and raw.endswith(b"\n"), "invalid or oversized line")
+            require(len(raw) <= line_bound and raw.endswith(b"\n"), "invalid or oversized line")
             fields = raw.decode("ascii").removesuffix("\n").removesuffix("\r").split("\t")
             if index == 0:
                 require(fields == header, "table schema differs")
@@ -458,7 +474,288 @@ def compare_groups(left: dict[str, Group], right: dict[str, Group]) -> dict[str,
     }
 
 
-def qualify(contract_path: Path, output: Path) -> int:
+def native_limits() -> None:
+    """Apply process limits before executing any native reader or adapter."""
+    resource.setrlimit(resource.RLIMIT_AS, (NATIVE_MEMORY_BYTES, NATIVE_MEMORY_BYTES))
+    resource.setrlimit(resource.RLIMIT_CPU, (TIMEOUT_SECONDS, TIMEOUT_SECONDS))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_TSV_BYTES, MAX_TSV_BYTES))
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+
+
+def native_command(
+    command: list[str], work: Path, output: Path, commands: list[dict[str, object]]
+) -> None:
+    """Bound native output on disk, not in a captured Python string."""
+    error_path = output.with_suffix(output.suffix + ".stderr")
+    evidence: dict[str, object] = {"command": command, "status": "failed"}
+    commands.append(evidence)
+    started = time.monotonic()
+    try:
+        with output.open("xb") as stdout, error_path.open("xb") as stderr:
+            result = subprocess.run(
+                command,
+                cwd=work,
+                stdout=stdout,
+                stderr=stderr,
+                stdin=subprocess.DEVNULL,
+                timeout=NATIVE_TIMEOUT_SECONDS,
+                check=False,
+                preexec_fn=native_limits,
+                env={**os.environ, "LC_ALL": "C", "YAME_DATA_HOME": str(work / "empty-assets")},
+            )
+        evidence["returncode"] = result.returncode
+        require(error_path.stat().st_size <= CHUNK, "native stderr exceeds bound")
+        require(output.stat().st_size <= MAX_TSV_BYTES, "native output exceeds bound")
+        evidence["stderr_excerpt"] = error_path.read_text(encoding="utf-8", errors="replace")[:2048]
+        require(result.returncode == 0, f"native command failed: {command[0]}")
+        evidence["status"] = "passed"
+    finally:
+        evidence["elapsed_seconds"] = round(time.monotonic() - started, 3)
+        for key, path in (("stdout", output), ("stderr", error_path)):
+            if path.is_file():
+                evidence[f"{key}_bytes"] = path.stat().st_size
+                evidence[f"{key}_sha256"] = digest(path)
+
+
+def prepare_native(
+    checkout: Path, contract: dict[str, object], work: Path, evidence: dict[str, object]
+) -> Path:
+    """Link a tiny caller to the existing unchanged native implementation."""
+    pin = object_field(contract, "native_reference")
+    require(
+        pin.get("source_revision") == NATIVE_REVISION
+        and pin.get("yame_revision") == YAME_REVISION
+        and pin.get("source_repository") == "https://github.com/zhou-lab/sesame.git",
+        "unsupported native source pins",
+    )
+    check_source(checkout, pin)
+    evidence.update(
+        source_revision=NATIVE_REVISION,
+        yame_revision=YAME_REVISION,
+        source_repository=pin["source_repository"],
+        license=pin["license"],
+        build_command=["make", "-j2", "sesame"],
+        build_requirement="caller builds clean pinned checkout with the unchanged upstream Makefile",
+        driver_source_sha256=digest(NATIVE_DRIVER),
+    )
+    evidence["license_sha256"] = {
+        key: checked_file(checkout / key, object_field(pin, key))
+        for key in ("LICENSE", "YAME/LICENSE")
+    }
+    evidence["source_file_sha256"] = {
+        key: digest(checkout / key)
+        for key in (
+            "Makefile",
+            "include/sesame.h",
+            "src/mask.c",
+            "src/index.c",
+            "src/describe.c",
+            "src/qc.c",
+            "YAME/Makefile",
+            "YAME/src/unpack.c",
+            "YAME/src/cdata.h",
+        )
+    }
+    executables = {"sesame": checkout / "sesame", "yame": checkout / "YAME/yame"}
+    require(
+        all(path.is_file() and not path.is_symlink() for path in executables.values()),
+        "native executables missing or symlinked",
+    )
+    evidence["binary_sha256"] = {key: digest(path) for key, path in executables.items()}
+    objects = sorted(checkout.glob("src/*.o"))
+    require(
+        {path.stem for path in objects} == {path.stem for path in checkout.glob("src/*.c")}
+        and bool(objects)
+        and all(not path.is_symlink() for path in objects),
+        "native object set differs",
+    )
+    evidence["linked_object_sha256"] = {path.name: digest(path) for path in objects}
+    commands: list[dict[str, object]] = []
+    evidence["commands"] = commands
+    config = work / "native-libs.txt"
+    native_command([str(checkout / "YAME/yame-config"), "--libs"], work, config, commands)
+    require(config.stat().st_size <= 8192, "native linker configuration exceeds bound")
+    compiler = shutil.which("cc")
+    require(compiler is not None, "C compiler unavailable")
+    driver = work / "epic-native-reference"
+    native_command(
+        [
+            cast(str, compiler),
+            "-O2",
+            "-std=c11",
+            "-Wall",
+            "-Wextra",
+            "-Werror",
+            "-I",
+            str(checkout / "include"),
+            str(NATIVE_DRIVER),
+            *[str(path) for path in objects],
+            *shlex.split(config.read_text(encoding="ascii")),
+            "-o",
+            str(driver),
+        ],
+        work,
+        work / "native-build.txt",
+        commands,
+    )
+    evidence["adapter_binary_sha256"] = digest(driver)
+    evidence["compiler_path"] = compiler
+    return driver
+
+
+def receive_native_rows(
+    root: Path, name: str, rows: int, tracks: list[str], paths: dict[str, Path]
+) -> dict[str, object]:
+    """Compare every decoded cell and literal positional identity; conserve rows."""
+    tables = (
+        table_rows(root / f"{name}.ordering.tsv.gz", ORDER_HEADER, rows),
+        table_rows(root / f"{name}.hg38.coord.tsv.gz", COORD_HEADER, rows),
+        table_rows(root / f"{name}.typeI_ext.tsv.gz", ["ext"], rows),
+        table_rows(paths["yame"], tracks, rows, compressed=False),
+        table_rows(paths["named_mask"], [*ORDER_HEADER, *tracks], rows, compressed=False),
+        table_rows(
+            paths["named_coordinates"], [*ORDER_HEADER, *COORD_HEADER], rows, compressed=False
+        ),
+        table_rows(paths["api"], ["Probe_ID", "Q", "ext_code"], rows, compressed=False),
+    )
+    track_hashes = [hashlib.sha256() for _ in tracks]
+    counts = [0] * len(tracks)
+    q_indices = [tracks.index(track) for track in Q_TRACKS]
+    general_index = tracks.index("M_general")
+    q_hash, full_hash = hashlib.sha256(), hashlib.sha256()
+    relationships: Counter[str] = Counter(
+        {key: 0 for key in ("both", "Q_only", "M_general_only", "neither")}
+    )
+    extension_codes: Counter[str] = Counter()
+    count = 0
+    for group in zip_longest(*tables):
+        require(all(item is not None for item in group), "native companion length differs")
+        order, coords, ext, bits, named, named_coords, api = cast(tuple[list[str], ...], group)
+        require(all(bit in {"0", "1"} for bit in bits), "native mask is not binary")
+        require(named == [*order, *bits], "native mask row or literal identity differs")
+        require(
+            named_coords == [*order, *coords], "native coordinate row or literal identity differs"
+        )
+        q = int(any(bits[index] == "1" for index in q_indices))
+        require(ext[0] in {".", "C", "T"}, "invalid source extension")
+        code = {".": "0", "C": "1", "T": "2"}[ext[0]]
+        require(api == [order[0], str(q), code], "native Q, extension code or identity differs")
+        general = bits[general_index] == "1"
+        require(not general or ext == ["."], "M_general extension exclusion differs")
+        for index, bit in enumerate(bits):
+            counts[index] += bit == "1"
+            track_hashes[index].update((bit + "\n").encode("ascii"))
+        relationships[
+            "both"
+            if q and general
+            else "Q_only"
+            if q
+            else "M_general_only"
+            if general
+            else "neither"
+        ] += 1
+        extension_codes[code] += 1
+        q_hash.update(f"{q}\n".encode("ascii"))
+        full_hash.update(
+            ("\t".join([*order, *coords, ext[0], *bits, str(q)]) + "\n").encode("ascii")
+        )
+        count += 1
+    require(count == rows == sum(relationships.values()), "native row denominator differs")
+    return {
+        "status": "passed_native_reference_receiving_only",
+        "full_probe_rows": count,
+        "track_count": len(tracks),
+        "tracks": {
+            track: {
+                "rows": count,
+                "set_rows": counts[index],
+                "ordered_bits_sha256": track_hashes[index].hexdigest(),
+            }
+            for index, track in enumerate(tracks)
+        },
+        "bit_hash_encoding": "ASCII 0 or 1 followed by LF for each ordering row",
+        "ordered_full_reference_and_mask_sha256": full_hash.hexdigest(),
+        "full_lineage_columns": [*ORDER_HEADER, *COORD_HEADER, "ext", *tracks, "Q"],
+        "native_Q": {
+            "tracks": list(Q_TRACKS),
+            "rows": count,
+            "set_rows": relationships["both"] + relationships["Q_only"],
+            "ordered_bits_sha256": q_hash.hexdigest(),
+            "matches_yame_selected_track_union": True,
+        },
+        "Q_vs_M_general": dict(relationships),
+        "Q_equals_M_general": relationships["Q_only"] + relationships["M_general_only"] == 0,
+        "extension_codes": dict(sorted(extension_codes.items())),
+        "extension_mask_exclusion_recomputed": True,
+        "native_ordering_coordinates_extension_received": True,
+        "mask_bits_decoded": True,
+        "mask_row_count_checked": True,
+        "native_mask_receiving_qualified": True,
+        "mask_semantics_qualified": False,
+        "masks_applied_to_array": False,
+        "real_array_parity_accepted": False,
+        "scientific_admitted": False,
+        "limitation": "SeSAMe and YAME share the pinned codec. This tests native positional receiving and Q selection, not an independent decoder, R-mask concordance or array preprocessing.",
+    }
+
+
+def native_census(
+    root: Path,
+    name: str,
+    pins: dict[str, object],
+    checkout: Path,
+    driver: Path,
+    commands: list[dict[str, object]],
+) -> dict[str, object]:
+    lineage = mask_lineage(root, name, pins)
+    tracks = cast(list[str], lineage["tracks"])
+    require("M_general" in tracks, "M_general track missing")
+    mask = root / f"{name}.hg38.mask.cm"
+    ordering = root / f"{name}.ordering.tsv.gz"
+    coords = root / f"{name}.hg38.coord.tsv.gz"
+    extension = root / f"{name}.typeI_ext.tsv.gz"
+    paths = {
+        key: root / f"{name}.native-{key}.tsv"
+        for key in ("yame", "named_mask", "named_coordinates", "api")
+    }
+    exports = {
+        "yame": [
+            str(checkout / "YAME/yame"),
+            "unpack",
+            "-C",
+            "-c",
+            "-s",
+            "65536",
+            str(mask),
+            *tracks,
+        ],
+        "named_mask": [
+            str(checkout / "sesame"),
+            "describe-probe",
+            "--platform",
+            str(ordering),
+            "--with",
+            "M,U,col",
+            "--all",
+            str(mask),
+        ],
+        "named_coordinates": [
+            str(checkout / "sesame"),
+            "describe-probe",
+            "--platform",
+            str(ordering),
+            "--with",
+            "M,U,col",
+            str(coords),
+        ],
+        "api": [str(driver), name, str(ordering), str(mask), str(extension), str(pins["rows"])],
+    }
+    for key, command in exports.items():
+        native_command(command, root, paths[key], commands)
+    return receive_native_rows(root, name, cast(int, pins["rows"]), tracks, paths)
+
+
+def qualify(contract_path: Path, output: Path, native_checkout: Path | None = None) -> int:
     started = time.monotonic()
     receipt: dict[str, object] = {
         "schema_version": 1,
@@ -477,6 +774,7 @@ def qualify(contract_path: Path, output: Path) -> int:
         "real_array_parity_accepted": False,
         "scientific_admitted": False,
         "raw_reference_files_retained": False,
+        "native_mask_receiving_qualified": False,
         "limits": {
             "max_object_bytes": MAX_OBJECT_BYTES,
             "max_decompressed_table_bytes": MAX_TSV_BYTES,
@@ -484,6 +782,10 @@ def qualify(contract_path: Path, output: Path) -> int:
             "max_rows": MAX_ROWS,
             "object_deadline_seconds": TIMEOUT_SECONDS,
             "max_socket_block_seconds": 30,
+            "native_process_memory_bytes": NATIVE_MEMORY_BYTES,
+            "native_process_cpu_seconds": TIMEOUT_SECONDS,
+            "native_process_wall_seconds": NATIVE_TIMEOUT_SECONDS,
+            "native_output_file_bytes": MAX_TSV_BYTES,
         },
     }
     result = 1
@@ -496,13 +798,50 @@ def qualify(contract_path: Path, output: Path) -> int:
         receipt["platforms"] = summaries
         with tempfile.TemporaryDirectory(prefix="epic-reference-") as folder:
             root = Path(folder)
+            native_evidence: dict[str, object] = {}
+            driver = None
+            if native_checkout is not None:
+                native_checkout = native_checkout.absolute()
+                receipt["native_execution"] = native_evidence
+                driver = prepare_native(native_checkout, contract, root, native_evidence)
             for name in PLATFORMS:
                 entry = object_field(pins, name)
                 for kind, suffix in ASSETS.items():
                     fetch_asset(object_field(entry, kind), root / f"{name}.{suffix}")
-                summaries[name], groups[name] = platform_census(root, name, entry)
+                summary, groups[name] = platform_census(root, name, entry)
+                summaries[name] = summary
+                if native_checkout is not None and driver is not None:
+                    summary["native_reference"] = native_census(
+                        root,
+                        name,
+                        entry,
+                        native_checkout,
+                        driver,
+                        cast(list[dict[str, object]], native_evidence["commands"]),
+                    )
+                    object_field(summary, "mask_lineage").update(
+                        mask_bits_decoded=True,
+                        mask_row_count_checked=True,
+                        extension_mask_exclusion_recomputed=True,
+                        native_mask_receiving_qualified=True,
+                    )
             receipt["comparison"] = compare_groups(groups["EPIC"], groups["EPICv2"])
-        receipt["status"] = "passed_reference_structure_only"
+            if native_checkout is not None:
+                check_source(native_checkout, object_field(contract, "native_reference"))
+                require(
+                    native_evidence["binary_sha256"]
+                    == {
+                        "sesame": digest(native_checkout / "sesame"),
+                        "yame": digest(native_checkout / "YAME/yame"),
+                    },
+                    "native executables changed during receiving",
+                )
+                receipt["native_mask_receiving_qualified"] = True
+        receipt["status"] = (
+            "passed_native_reference_receiving_only"
+            if native_checkout is not None
+            else "passed_reference_structure_only"
+        )
         result = 0
     except Exception as error:
         receipt["error_type"] = type(error).__name__
@@ -519,8 +858,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--contract", type=Path, default=CONTRACT)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--native-checkout", type=Path)
     args = parser.parse_args()
-    return qualify(args.contract, args.output)
+    return qualify(args.contract, args.output, args.native_checkout)
 
 
 if __name__ == "__main__":

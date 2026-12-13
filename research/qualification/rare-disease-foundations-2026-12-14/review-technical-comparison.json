@@ -1,0 +1,1520 @@
+{
+  "schema_version": 2,
+  "workflow_id": "rare-venomics-agentic-panel-v2",
+  "review_id": "RD-TECHNICAL-COMPARISON-2026-12-14",
+  "reviewed_on": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "candidate_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+  "candidate_revision_scope": "Current-main PR268 anchor plus the exact uncommitted candidate hashes below. Historical original execution/audit evidence was obtained before this main update and is retained separately; a fresh current-main Rust replay binds the identical stage outputs. This review does not claim receiving-main delivery or hosted-CI completion of the new candidate.",
+  "scope": "Independent read-only review of the complete technical-array comparison receiver, its frozen primary and supplementary contracts, actual producer/receiver evidence and aggregate. Two fixed public GM12878 cell-line arrays, EPIC and EPICv2, all raw/Q/QC/QCD/QCDP/QCDPB rows. No participant cohort, scientific admission, general backend promotion or independent review of this reviewer's own Rust adapter.",
+  "execution_mode": "Actual separate agent context rust_exchange reviewing root/statistical_receivers contributions. R03/R05/R06 lenses are one reviewer's roles, not three independent people. Full producer preprocessing and full comparator were not repeated by this reviewer; bounded synthetic challenges and byte/aggregate audits were actually executed.",
+  "reviewers": [
+    {
+      "agent": "rust_exchange",
+      "roles": [
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "independent_from_authors": [
+        "scripts/qualify_technical_arrays.py",
+        "scripts/tests/test_qualify_technical_arrays.py",
+        "scripts/tests/technical_array_reference.c",
+        "scripts/tests/technical_array_reference.R"
+      ],
+      "excluded_self_authored_source": [
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs"
+      ],
+      "excluded_source_boundary": "Rust artifact hashes and execution labels were checked only as receiver inputs; Rust-adapter correctness review belongs to platform_reference."
+    }
+  ],
+  "candidate_file_sha256": {
+    "scripts/qualify_technical_arrays.py": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+    "scripts/tests/test_qualify_technical_arrays.py": "66aab74b0ab39d093138988593bcb7b34a16ccfef5c26e13bae504b084b6a453",
+    "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "scripts/tests/technical_array_reference.c": "292d4c2f74543dde43a7b31b3e326f8991ec6392bc7962cb23d0639acdb079e0",
+    "scripts/tests/technical_array_reference.R": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c",
+    "research/contracts/agentic-panel-review-v2.json": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/supplementary-pair-contract.json": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c"
+  },
+  "artifact_bindings": {
+    "scripts/qualify_technical_arrays.py": {
+      "bytes": 15271,
+      "sha256": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4"
+    },
+    "scripts/tests/test_qualify_technical_arrays.py": {
+      "bytes": 16223,
+      "sha256": "66aab74b0ab39d093138988593bcb7b34a16ccfef5c26e13bae504b084b6a453"
+    },
+    "scripts/qualify_limma.py": {
+      "bytes": 16058,
+      "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765"
+    },
+    "scripts/tests/technical_array_reference.c": {
+      "bytes": 4916,
+      "sha256": "292d4c2f74543dde43a7b31b3e326f8991ec6392bc7962cb23d0639acdb079e0"
+    },
+    "scripts/tests/technical_array_reference.R": {
+      "bytes": 11226,
+      "sha256": "53efe84bcf756767a959ea9bc3ec8e3590c7a6fcdf5854410dd8ede7f688c72c"
+    },
+    "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs": {
+      "bytes": 18087,
+      "sha256": "d2c5be240411df737332c341aa08e3e87efeec98f53da17be34e3726807b3448"
+    },
+    "research/contracts/agentic-panel-review-v2.json": {
+      "bytes": 5853,
+      "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json": {
+      "bytes": 7652,
+      "sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/supplementary-pair-contract.json": {
+      "bytes": 1175,
+      "sha256": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c"
+    },
+    "artifacts/runtime/technical-array/receiver-execution-receipt.json": {
+      "bytes": 2389,
+      "sha256": "3f0ffe9f5548941d864b1b76ad38d79495d3e500079084f17ca1974adbb4f742"
+    },
+    "artifacts/runtime/technical-array/comparison-attempt-01.log": {
+      "bytes": 687,
+      "sha256": "3e0127e64867201a215b135bd3543b7288b31f68d5b033e268db8eeb2bfcc3c3"
+    },
+    "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-01.json": {
+      "bytes": 112587,
+      "sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77"
+    },
+    "artifacts/integration/sesame-foundations-native/src/idat.c": {
+      "bytes": 8412,
+      "sha256": "76ac9dad3d4dbf45416f969cda6baafb449df54071d3587c937132fb2ef7fde1"
+    },
+    "artifacts/integration/sesame-foundations-native/src/sigdf.c": {
+      "bytes": 10724,
+      "sha256": "df0c248bc0ae56a3ffec3411a829374f55a4ed1424fc5065a10401bbbcf0c58e"
+    },
+    "artifacts/integration/sesame-foundations-native/include/sesame.h": {
+      "bytes": 36986,
+      "sha256": "10f9d307bf9e1b6c13d4ab9648483ceba0ca8acf2d5bda1837b1968163d54d89"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receipt.json": {
+      "bytes": 112587,
+      "sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+      "byte_identical_to": "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-02.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/c-execution.json": {
+      "bytes": 13750,
+      "sha256": "c19902d01465bc9bcbcc93c6ae2df7551ecd8ec9bcd3755755087e7044f3bdec",
+      "byte_identical_to": "artifacts/verification/rare-disease-foundations/technical-array-execution/C/execution.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/rust-execution.json": {
+      "bytes": 9877,
+      "sha256": "12f336b326b0893cb0b8e129900a7c0a8d4fc411d5f2ff864359744758310263",
+      "byte_identical_to": "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/execution.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receiver-execution.json": {
+      "bytes": 2389,
+      "sha256": "3f0ffe9f5548941d864b1b76ad38d79495d3e500079084f17ca1974adbb4f742",
+      "byte_identical_to": "artifacts/runtime/technical-array/receiver-execution-receipt.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receiver-bounded-execution.json": {
+      "bytes": 4111,
+      "sha256": "bda1fd24c5a173892afcc78ec31c5c5a1edc922c59d25e1c5584ba09068f09df",
+      "byte_identical_to": "artifacts/runtime/technical-array/receiver-execution-attempt-02.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epic-execution.json": {
+      "bytes": 7367,
+      "sha256": "f926fee68850c6073685955be5abeb6c4f876b5683818eb90bf389b64d4694a5",
+      "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01/execution-receipt.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epicv2-execution.json": {
+      "bytes": 7465,
+      "sha256": "6ff9846ac27805b80153c7788fe03ebb326c3b4f243ce35ee12c1c148ddda582",
+      "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-01/execution-receipt.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epic-bounded-execution.json": {
+      "bytes": 8352,
+      "sha256": "408ae50633a79687e64f0a523bfdfe21dc44cba5647da3bf36abf098e26aa8ac",
+      "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-02/execution-receipt.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epicv2-bounded-execution.json": {
+      "bytes": 8454,
+      "sha256": "40f5b72c56597c56ee957c683c9d37fd59087d120f846a15154e2e5fc101c27f",
+      "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-02/execution-receipt.json"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/review-technical-references.json": {
+      "bytes": 106061,
+      "sha256": "1108f36288bac1efb9a7b6bc4c9b2fb6b2e7c8885ffa4363711df223367a8c28"
+    },
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/rust-current-main-execution.json": {
+      "sha256": "f77708e73c30e10387bdeda60bdc38e031e975b2bf9290d25780ba3d286b9be6"
+    }
+  },
+  "reference_source_pins": {
+    "C": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+    "YAME": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+    "R": "8b1fcfaed89b28e0def8b031a81611a0a770053c",
+    "R_scope": "Unchanged sourced functions with declared pinned-annotation cache adapter and serial preprocessCore; not a fully installed sesame/sesameData namespace."
+  },
+  "findings": [
+    {
+      "id": "RD-TECHCMP-R05-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Every producer must retain the complete literal, ordered manifest universe, including missing and masked rows.",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "observation": "The receiver reads the exact frozen ordering, requires each full literal ID at every row for every engine/stage, rejects missing, surplus, duplicate and reordered identities, and compares channels, masks and all five numeric fields. Independent shared-omission/shared-permutation and design-suffix-loss challenges reject even where all producers otherwise agree. Every actual field denominator equals 866,553 for EPIC or 937,690 for EPICv2.",
+      "interpretation": "No successful subset, finite-only intersection or prefix collapse can masquerade as complete-family parity. NA/NA remains in the denominator, while unequal missingness fails parity.",
+      "recommended_action": "Receive the bounded full-family mechanism and retain all original stage rows and dispositions.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHCMP-R05-02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Exact stages and the frozen absolute-OR-relative later-stage criterion must be implemented without tolerance tuning.",
+      "evidence": [
+        "E01",
+        "E02",
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "observation": "raw/Q/QC use exact parsed binary64 equality. QCD/QCDP/QCDPB pass a finite pair only when absolute error <= 1e-12 OR abs(a-b)/max(abs(a),abs(b))<=1e-12; both zero gives 0. Independent one-ULP, absolute-only, relative-only and just-over-boundary cases behaved as specified. Finite subtraction overflow fails and is counted without invalid JSON Infinity.",
+      "interpretation": "The receiver applies the original numerical contract. A later absolute error above 1e-12 may still pass through its separately frozen relative limb; this is not an altered tolerance.",
+      "recommended_action": "Keep both thresholds and the OR rule unchanged; record full errors and failed cells.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHCMP-R06-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The compared artifacts must bind to actual, correctly labelled source/input/runtime executions.",
+      "evidence": [
+        "E05",
+        "E06",
+        "E08",
+        "E09",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "observation": "All 18 input pins match. C source, 23 linked object/archive hashes, binary and actual completed commands match its receipt; Rust 18 source-file bindings and binary match its receipt without self-review of their correctness. Each R execution matches 10 original source files, 3 runtime binaries, 9 inputs, 23 outputs, script/log/runtime receipt and explicit command environment. All 36 compared stage-file sizes/hashes match these producer receipts, totalling 2,669,456,043 bytes. The Python receiver explicitly requires separate producer-execution binding instead of implying it executed producers. A fresh e777 current-main Rust replay binds all 18 current source files and a new binary while retaining all 14 original output hashes/sizes; bounded R replays retain all 46 original output hashes, including all 12 stages.",
+      "interpretation": "The numerical aggregate is tied to the retained actual outputs and declared source-function/cache scope. Hash agreement establishes identity, not scientific correctness or a full independent upstream rebuild.",
+      "recommended_action": "Keep the exact producer receipts and source/runtime qualifications beside the aggregate.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHCMP-R05-04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Diagnostic completion must remain distinct from parity and the supplementary R/Rust comparison must not erase original C failures.",
+      "evidence": [
+        "E01",
+        "E02",
+        "E04",
+        "E08",
+        "E09"
+      ],
+      "observation": "The complete aggregate records status diagnostic_complete with primary parity held: 9 of 24 primary stage/pairs pass and 15 are held; 6 of 12 supplementary stage/pairs pass and 6 are held. R/Rust is separately labelled and supplementary_overrides_primary is false. Independent majority-agreement challenge gives diagnostic completion while retaining both failing primary C comparisons.",
+      "interpretation": "Exit 0 means receiving completed; it does not grant whole-backend parity. The supplementary contract was frozen after the observed C missing-address discrepancy but before formal aggregate comparison, so it is a post-observation diagnostic, not the original outcome-blind acceptance plan.",
+      "recommended_action": "Preserve both contracts and all original comparisons. Do not describe the supplement as primary acceptance or use it to promote the C route.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHCMP-R03-05",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "The original native C EPIC route cannot be qualified while present addresses are falsely reported missing.",
+      "evidence": [
+        "E07",
+        "E08",
+        "E10"
+      ],
+      "observation": "Unchanged C addr_find assumes sorted ascending addresses while idat.c preserves field 102 order. The peer's exact full-axis reproduction finds 23,646 false-missing EPIC rows, matching the C native status; actual C/R raw beta/unmasked-beta NA mismatches are 23,646, M 21,984 and U 22,014. This reviewer independently linked a two-case synthetic test against the unchanged public C API: the same present address/value pairs produce one false-missing row on the unsorted axis and none on the ascending axis. All six original C EPIC comparisons fail.",
+      "interpretation": "The original C EPIC route is unqualified from raw assembly onward. Successful execution, EPICv2 agreement, masking or the supplementary R/Rust comparison cannot repair this failure.",
+      "recommended_action": "Keep original C EPIC qualification/default promotion blocked and retain all failed evidence. Any correction needs a separately reviewed reference change or explicitly declared transformation with original lineage; do not silently sort original inputs.",
+      "status": "open",
+      "related_finding_ids": [
+        "RD-TECHREF-R03-01"
+      ]
+    },
+    {
+      "id": "RD-TECHCMP-R03-06",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "Rust stages after Q/C must remain held where complete technical measurements differ from the reference.",
+      "evidence": [
+        "E08",
+        "E10"
+      ],
+      "observation": "Supplementary R/Rust agrees exactly on raw/Q/QC for both arrays and fails QCD/QCDP/QCDPB for both. EPICv2 C/Rust has the same three early passes and later holds while C/R passes all six stages. R/Rust P/B mask disagreements are 6,628 EPIC and 1,361 EPICv2; D beta missingness differs on 42 EPIC and 26 EPICv2 rows. These measured differences were retained without source, value or tolerance changes.",
+      "interpretation": "The original C EPIC defect cannot explain away the Rust later-stage failures: they persist against R on both arrays and against mutually agreeing C/R on EPICv2. This review does not assign every numerical difference to a specific Rust core cause or independently review its own adapter.",
+      "recommended_action": "Keep optional Rust D/P/B replacement unqualified. Receive the diagnostic evidence and tested early-stage boundary without a full Rust backend promotion.",
+      "status": "held"
+    },
+    {
+      "id": "RD-TECHCMP-R03-07",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "The passed C/R EPICv2 boundary must be described at the exact tested scope.",
+      "evidence": [
+        "E01",
+        "E06",
+        "E08"
+      ],
+      "observation": "C/R EPICv2 passes all six complete stages. raw/Q/QC are exactly equal on all prescribed numeric, channel, mask and NA positions. Later M/U maximum absolute error is 4.547473508864641e-12; maximum relative error through B is 5.108714517774804e-15, satisfying the unchanged OR rule. The two genuine missing M/U rows remain in all stages, and P/B beta both-NA count is 50,458.",
+      "interpretation": "This is bounded agreement for one full source-pinned EPICv2 technical array with the declared annotation adapter. It does not qualify the failed EPIC C route, other arrays/platforms, an installed sesameData release or scientific transportability.",
+      "recommended_action": "Retain this positive technical result and its limits without replacing whole-package holds with a blanket pass.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHCMP-R06-08",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Receiving should remain bounded, fail on malformed data and emit aggregate-only evidence.",
+      "evidence": [
+        "E02",
+        "E03",
+        "E04",
+        "E08",
+        "E09"
+      ],
+      "observation": "Stage size, line, row and total-output bounds are enforced; headers, canonical flags, channels/masks, finite numeric encodings and exact source-input hashes are checked. In-stream output hashes and before/after file state detect changes; actual temporary input/stage mutations and cross-producer symlink aliasing reject. Output creation is exclusive and restricted to artifacts/verification with symlink-path rejection. The actual aggregate contains counts, errors and hashes without per-probe rows.",
+      "interpretation": "The bounded receiver preserves privacy and integrity within the fixed-input task. It is not a general adversarial-process sandbox, and command runtime compliance belongs to separately recorded execution evidence.",
+      "recommended_action": "Keep raw arrays and per-probe outputs private and publish only eligible reviewed aggregate/manifests.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-TECHCMP-R06-09",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Full package strict, hosted and receiving-main gates are separate from this source review.",
+      "evidence": [
+        "E01",
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "observation": "This reviewer executed the targeted receiver suite and independent counterexamples and checked actual retained outputs. It did not execute the full strict suite or observe the follow-on package's exact-current-base hosted and receiving-main gates.",
+      "interpretation": "The diagnostic receiver may be integrated subject to parent-owned existing gates; this report is not a delivery or scientific-admission receipt.",
+      "recommended_action": "Parent integrator must retain and complete the existing current-base verification and receiving workflow without overriding the open C EPIC or held Rust numerical findings.",
+      "status": "held"
+    },
+    {
+      "id": "RD-TECHCMP-R06-10",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The initial absent deadline evidence must be repaired by a distinct bounded execution, not inferred from successful completion or tool yield intervals.",
+      "evidence": [
+        "E09",
+        "E11",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "observation": "Original receiver and R runs did not capture an enforced outer deadline. Those receipts remain unchanged. The separate receiver attempt02 directly enforces timeout=900 and completes in 276.2953425200003 seconds with a byte-identical aggregate. Separate R attempts02 enforce the same deadline and complete in 88.568768 seconds (EPIC) and 115.508969 seconds (EPICv2); all 46 output hashes match the originals. The actual bounded-wrapper source and receipt/source/runtime/log bindings were inspected and verified. The separately retained current-main Rust wrapper also enforces timeout 900, and its two actual producer commands complete in 14.616 and 7.648 seconds.",
+      "interpretation": "The current bounded execution boundary is evidenced without retroactively rewriting the original attempts, changing numerical rules or selecting a successful subset. These are execution observations, not a general performance benchmark.",
+      "recommended_action": "Receive the separate bounded receipts and preserve the original deadline gap as history. Keep all original numerical holds unchanged.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "A01",
+      "strongest_alternative_explanation": "All engines may agree only because they jointly omit or reorder hard rows.",
+      "attempted_falsification": "Removed the same final full-ID row from all three synthetic producers, then permuted the same two rows in all three.",
+      "evidence": [
+        "E04",
+        "E08"
+      ],
+      "observation": "Both attempts reject against the frozen independent ordering; all actual denominators equal their full platform sizes.",
+      "decision_impact": "Shared subset agreement cannot establish parity.",
+      "status": "resolved"
+    },
+    {
+      "id": "A02",
+      "strongest_alternative_explanation": "Small raw disagreements or large-scale later differences may pass through an accidentally weakened numerical rule.",
+      "attempted_falsification": "One-ULP exact-stage differences; exact absolute boundary and next float; relative-only large-scale case; opposite-sign finite-overflow case.",
+      "evidence": [
+        "E03",
+        "E04",
+        "E08"
+      ],
+      "observation": "Exact stages fail on one ULP; only the explicitly frozen OR branches pass; overflow remains held.",
+      "decision_impact": "No tolerance change is needed or justified by observed failures.",
+      "status": "resolved"
+    },
+    {
+      "id": "A03",
+      "strongest_alternative_explanation": "Supplementary R/Rust agreement or process exit 0 may overwrite primary C failures.",
+      "attempted_falsification": "Made R and Rust agree on a different value while C retained the original, then checked all top-level and pair dispositions.",
+      "evidence": [
+        "E04",
+        "E08",
+        "E09"
+      ],
+      "observation": "Diagnostic completion is true, both C comparisons fail, primary qualification remains held and supplement cannot override.",
+      "decision_impact": "Receive diagnostic completion only; preserve all original failure states.",
+      "status": "resolved"
+    },
+    {
+      "id": "A04",
+      "strongest_alternative_explanation": "EPIC C missingness reflects genuinely absent addresses rather than a native lookup assumption.",
+      "attempted_falsification": "Read native lookup/read source, checked the peer's complete address-membership reproduction, and executed the unchanged public C API on two invented address axes with the same address/value pairs.",
+      "evidence": [
+        "E07",
+        "E08",
+        "E10"
+      ],
+      "observation": "The unsorted synthetic axis alone produces a false missing row. Full technical evidence contains 23,646 false-missing C EPIC rows; EPICv2's 2 real misses remain distinct.",
+      "decision_impact": "Open major C EPIC reference-qualification hold; no quiet input sorting.",
+      "status": "open"
+    },
+    {
+      "id": "A05",
+      "strongest_alternative_explanation": "Rust later-stage failures are only a consequence of the broken C EPIC reference.",
+      "attempted_falsification": "Examined every supplementary R/Rust stage on both full arrays, plus EPICv2 C/R and C/Rust results without dropping rows.",
+      "evidence": [
+        "E08",
+        "E10"
+      ],
+      "observation": "Rust later-stage discrepancies persist against R on both arrays and on EPICv2 where C/R passes all stages.",
+      "decision_impact": "Keep Rust D/P/B replacement held independently of the original C EPIC defect.",
+      "status": "held"
+    },
+    {
+      "id": "A06",
+      "strongest_alternative_explanation": "Changed or relabelled files, aliased producers or lost missingness might manufacture a clean aggregate.",
+      "attempted_falsification": "Verified all 36 actual stage hashes against producer receipts; challenged actual file/input mutations, aliasing and NA-to-zero substitution; checked aggregate accounting identities.",
+      "evidence": [
+        "E04",
+        "E05",
+        "E06",
+        "E08"
+      ],
+      "observation": "Mutations/aliases reject, NA-to-zero fails parity, and actual full-family accounting and output labels match receipts.",
+      "decision_impact": "Accept the aggregate's bounded identity and accounting; do not infer algorithmic correctness from hashes alone.",
+      "status": "resolved"
+    }
+  ],
+  "strongest_alternative_explanation": "The original C EPIC lookup assumption could account for apparent Rust disagreement, or common producer omissions could yield false agreement. Complete literal-ID receiving rejects shared omissions, the unchanged native C synthetic counterexample isolates the lookup defect, and supplementary R/Rust plus agreeing C/R EPICv2 measurements show that Rust later-stage differences remain independently held.",
+  "attempted_falsification": {
+    "targeted_unit_tests": 13,
+    "independent_receiver_cases": 12,
+    "actual_native_C_synthetic_cases": 2,
+    "full_preprocessing_reruns_by_reviewer": 0,
+    "full_numerical_receiver_reruns_by_reviewer": 0,
+    "executed_evidence": [
+      "E03",
+      "E04",
+      "E05",
+      "E06",
+      "E07",
+      "E08",
+      "E12",
+      "E13",
+      "E14"
+    ],
+    "not_claimed": [
+      "Independent correctness review of own Rust adapter",
+      "A fully installed R sesame/sesameData package",
+      "A repaired original C EPIC route",
+      "A qualified complete Rust D/P/B route",
+      "Biological replication",
+      "Full current-base CI or receiving-main acceptance"
+    ]
+  },
+  "decision": {
+    "diagnostic_receiver_engineering": "accepted at reviewed source hashes, subject to existing integrator gates",
+    "required_receiver_source_repairs": [],
+    "original_C_EPIC_qualification": "blocked from raw assembly onward",
+    "open_major_reference_qualification_findings": 1,
+    "open_major_finding_ids": [
+      "RD-TECHCMP-R03-05"
+    ],
+    "held_major_finding_ids": [
+      "RD-TECHCMP-R03-06"
+    ],
+    "primary_stage_pairs": {
+      "passed": 9,
+      "held": 15,
+      "total": 24
+    },
+    "supplementary_stage_pairs": {
+      "passed": 6,
+      "held": 6,
+      "total": 12
+    },
+    "EPIC_C_vs_R": "held all six stages",
+    "EPIC_C_vs_Rust": "held all six stages",
+    "EPIC_R_vs_Rust": "exact raw/Q/QC agreement only; QCD/QCDP/QCDPB held",
+    "EPICv2_C_vs_R": "all six stages pass on this fixed technical array under unchanged criteria",
+    "EPICv2_C_vs_Rust": "exact raw/Q/QC agreement only; QCD/QCDP/QCDPB held",
+    "EPICv2_R_vs_Rust": "exact raw/Q/QC agreement only; QCD/QCDP/QCDPB held",
+    "supplementary_overrides_primary": false,
+    "raw_array_release": false,
+    "scientific_admission": false,
+    "full_backend_promotion": false,
+    "receiving_main_or_full_hosted_gates_observed": false,
+    "receiver_wall_bound": "Received separate attempt02: direct timeout 900, exit 0 in 276.2953425200003 seconds, original aggregate byte-identical; original attempt01 remains untimed/unbounded.",
+    "R_producer_wall_bound": "Received separate attempts02: direct timeout 900, exit 0 in 88.568768 seconds EPIC and 115.508969 seconds EPICv2; all 46 original output hashes unchanged; original deadline gap retained.",
+    "current_main_Rust_replay": "Current-main e777 source/binary bindings and all 14 identical output hashes verified. Retained actual wrapper enforces timeout 900; the two producer commands complete in 14.616 and 7.648 seconds. Independent adapter/core source review belongs to platform_reference."
+  },
+  "decision_impact": "This closes independent receiving review of the diagnostic comparison and records the actual positive and negative technical boundaries. It does not turn execution completion into full preprocessing qualification. Original C EPIC and optional Rust later stages remain unavailable for promotion through this evidence.",
+  "limitations": [
+    "Only two fixed public GM12878 technical cell-line arrays were tested; they are not independent donors or a disease cohort.",
+    "This reviewer authored the Rust technical adapter and explicitly excludes its correctness from independent review. Platform_reference supplies that independent review.",
+    "The numerical aggregate was produced by the separate statistical_receivers author. This reviewer independently challenged the receiver on small hand-constructed cases and validated full aggregate accounting and exact output bindings, without duplicating all real numerical comparisons.",
+    "R uses unchanged sourced functions and a declared native-annotation cache adapter with serial preprocessCore. Independent sesameData acquisition and a fully installed sesame package are not qualified.",
+    "The original native C EPIC unsorted-address defect remains unresolved and open major; no real inputs were changed or silently sorted.",
+    "Rust QCD/QCDP/QCDPB parity remains held on both tested arrays. The report records actual discrepancies without changing producer pins, tolerances or core methods.",
+    "The first receiver run captured exit 0 and exact artifacts but no enforced deadline or elapsed time. Separate bounded attempt02 now supplies that evidence; no timing is retroactively attributed to attempt01.",
+    "Package strict, installed-hook, provider CI and receiving-main verification remain parent-integrator responsibilities.",
+    "Raw IDATs and all per-probe results remain private; this report contains source identities, aggregate counts, hashes and synthetic review fixtures only.",
+    "The original R runs had no retained outer deadline. Separately bound attempts02 now meet the 900-second deadline and reproduce all original hashes, while retaining the original evidence gap."
+  ],
+  "evidence": {
+    "E01": {
+      "description": "Frozen full technical contracts and source-policy boundary",
+      "paths": {
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json": {
+          "bytes": 7652,
+          "sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/supplementary-pair-contract.json": {
+          "bytes": 1175,
+          "sha256": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c"
+        }
+      },
+      "primary_selection": "Complete literal EPIC 866,553 and EPICv2 937,690 rows at all six stages; original C/R and C/Rust comparisons.",
+      "supplementary_selection": "Same complete rows, stages, fields and thresholds for labelled R/Rust diagnostic; frozen after C missingness observation and before aggregate numerical comparison."
+    },
+    "E02": {
+      "description": "Reviewed receiver and test source plus imported hashing/validation helper",
+      "files": {
+        "scripts/qualify_technical_arrays.py": {
+          "bytes": 15271,
+          "sha256": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4"
+        },
+        "scripts/tests/test_qualify_technical_arrays.py": {
+          "bytes": 16223,
+          "sha256": "66aab74b0ab39d093138988593bcb7b34a16ccfef5c26e13bae504b084b6a453"
+        },
+        "scripts/qualify_limma.py": {
+          "bytes": 16058,
+          "sha256": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765"
+        }
+      }
+    },
+    "E03": {
+      "description": "Reviewer actually executed targeted tests",
+      "command": [
+        "tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "scripts.tests.test_qualify_technical_arrays",
+        "-v"
+      ],
+      "exit_code": 0,
+      "tests": 13,
+      "reported_test_seconds": 0.055,
+      "tool_chunk": "ab19dd",
+      "result": "Ran 13 tests; OK. No full strict or coverage replay by reviewer."
+    },
+    "E04": {
+      "description": "Independent hand-constructed wire-family challenges; no reuse of author's fixture helper",
+      "replay_python": "import contextlib,gzip,hashlib,io,json,math,sys,tempfile\nfrom pathlib import Path\nfrom unittest.mock import patch\nsys.path.insert(0,str(Path.cwd()/'scripts'))\nimport qualify_technical_arrays as q\nSOURCE=Path('scripts/qualify_technical_arrays.py')\nSOURCE_PIN='d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4'\nassert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==SOURCE_PIN\nq.load_contract()\nHEAD=['probe_id','channel','methylated','unmethylated','beta','unmasked_beta','detection_p','mask']\nIDS=['cg01990001_TC21','cg01990001_TC22','cg01990002_TC21','ctl_901_REVIEW']\nSTAGES=['raw','Q','QC','QCD','QCDP','QCDPB']\nclass F:\n def __init__(self):\n  self.tmp=tempfile.TemporaryDirectory()\n  self.root=Path(self.tmp.name)\n  self.inputs=self.root/'inputs';self.inputs.mkdir()\n  self.input=self.inputs/'source';self.input.write_bytes(b'fixed synthetic')\n  self.order=self.inputs/'ordering.gz'\n  with gzip.open(self.order,'wt') as o:\n   o.write('Probe_ID\\tM\\tU\\tcol\\n')\n   for i,name in enumerate(IDS):o.write(f'{name}\\tNA\\t{901+i}\\t2\\n')\n  def pin(p):return {'path':p.name,'bytes':p.stat().st_size,'sha256':hashlib.sha256(p.read_bytes()).hexdigest()}\n  self.contract={'stages':STAGES,'platforms':{'EPIC':{'rows':4,'raw_objects':{'source':pin(self.input)},'assets':{'ordering':pin(self.order)}}},'limits':{'max_stage_bytes':100000,'max_stage_line_bytes':4096,'max_stage_rows':4,'max_stage_output_total_bytes':2000000},'comparison':{'exact_stages':['raw','Q','QC'],'absolute_tolerance':1e-12,'relative_tolerance':1e-12}}\n  self.roots={e:self.root/e for e in ('C','R','Rust')}\n  for e,r in self.roots.items():\n   (r/'EPIC').mkdir(parents=True)\n   for stage in STAGES:\n    ps=['0.125','0.875','1','0.5'] if stage in ('QCDP','QCDPB') else ['NA']*4\n    rows=[[IDS[0],'G','6','2','0.75','0.75',ps[0],'0'],[IDS[1],'R','2','6','NA','0.25',ps[1],'1'],[IDS[2],'2','NA','NA','NA','NA',ps[2],'0'],[IDS[3],'2','6','6','0.5','0.5',ps[3],'0']]\n    if e=='Rust':rows=[r+[flag] for r,flag in zip(rows,['1','3','4','1'],strict=True)]\n    self.write(e,stage,[HEAD+(['flags'] if e=='Rust' else []),*rows])\n def path(self,e,s):return self.roots[e]/'EPIC'/(s+'.tsv')\n def write(self,e,s,rows):self.path(e,s).write_text('\\n'.join('\\t'.join(row) for row in rows)+'\\n')\n def rows(self,e,s):return [line.split('\\t') for line in self.path(e,s).read_text().splitlines()]\n def edit(self,e,s,row,col,value):\n  rows=self.rows(e,s);rows[row+1][HEAD.index(col)]=value;self.write(e,s,rows)\n def receive(self):\n  with contextlib.redirect_stdout(io.StringIO()):return q.receive(self.inputs,self.roots,self.contract)\n def close(self):self.tmp.cleanup()\ndef rejection(call,expected):\n try:call()\n except ValueError as error:\n  assert expected in str(error),(expected,str(error));return str(error)\n raise AssertionError('expected rejection not observed')\nchecks=[]\ndef run(name,func):\n f=F()\n try:detail=func(f);checks.append({'id':name,'status':'passed','observed':detail})\n finally:f.close()\ndef positive(f):\n result=f.receive()\n assert result['status']=='diagnostic_complete' and result['all_parity_passed'] and result['supplementary_all_parity_passed']\n for stage in STAGES:\n  for pair in [*result['platforms']['EPIC'][stage]['pairs'].values(),*result['platforms']['EPIC'][stage]['supplementary_pairs'].values()]:\n   m=pair['numeric_fields']['methylated'];b=pair['numeric_fields']['beta']\n   assert (m['denominator'],m['paired_finite'],m['both_na'],m['left_na'],m['right_na'])==(4,3,1,1,1)\n   assert b['both_na']==2 and pair['rows']==4\n assert not any(x in json.dumps(result,allow_nan=False) for x in IDS)\n return 'Four full identities; every field denominator4, methylated3finite/1bothNA, beta2bothNA; no per-probe identities in aggregate.'\nrun('I01_independent_known_answer',positive)\ndef all_drop(f):\n for engine in f.roots:f.write(engine,'raw',f.rows(engine,'raw')[:-1])\n return rejection(f.receive,'missing complete stage row')\nrun('I02_all_producers_drop_same_row',all_drop)\ndef all_swap(f):\n for engine in f.roots:\n  rows=f.rows(engine,'raw');rows[1],rows[2]=rows[2],rows[1];f.write(engine,'raw',rows)\n return rejection(f.receive,'ordered stage identity')\nrun('I03_all_producers_same_permutation',all_swap)\ndef suffix(f):\n rows=f.rows('C','raw');rows[1][0]='cg01990001';f.write('C','raw',rows)\n return rejection(f.receive,'ordered stage identity')\nrun('I04_literal_design_suffix_loss',suffix)\ndef exact(f):\n for stage in ('raw','Q','QC'):f.edit('R',stage,0,'methylated',repr(math.nextafter(6,math.inf)))\n r=f.receive()\n for stage in ('raw','Q','QC'):\n  pair=r['platforms']['EPIC'][stage]['pairs']['C_vs_R']\n  assert pair['exact_numeric'] and not pair['parity_passed']\n  assert pair['numeric_fields']['methylated']['over_tolerance']==1\n assert r['platforms']['EPIC']['QCD']['pairs']['C_vs_R']['parity_passed']\n return 'One-ULP changes held independently at all three exact stages; unchanged later stage passes.'\nrun('I05_exact_stage_one_ulp',exact)\ndef thresholds(f):\n for engine in f.roots:\n  f.edit(engine,'QCD',0,'methylated','0')\n  f.edit(engine,'QCD',1,'methylated','1000000')\n  f.edit(engine,'QCD',3,'methylated','0')\n f.edit('R','QCD',0,'methylated','1e-12')\n f.edit('R','QCD',1,'methylated',repr(1e6+5e-7))\n f.edit('R','QCD',3,'methylated',repr(math.nextafter(1e-12,math.inf)))\n m=f.receive()['platforms']['EPIC']['QCD']['pairs']['C_vs_R']['numeric_fields']['methylated']\n assert (m['denominator'],m['paired_finite'],m['over_tolerance'],m['both_na'])==(4,3,1,1)\n assert m['maximum_relative_error']==1\n return 'Absolute-only boundary accepted; relative-only 1e6+5e-7 accepted; next float above absolute threshold at zero rejected; exactly1 of3 finite disagreements over tolerance.'\nrun('I06_absolute_or_relative_frozen_boundary',thresholds)\ndef missing(f):\n f.edit('R','raw',2,'methylated','0')\n pair=f.receive()['platforms']['EPIC']['raw']['pairs']['C_vs_R'];m=pair['numeric_fields']['methylated']\n assert not pair['parity_passed'] and (m['denominator'],m['left_na'],m['right_na'],m['na_mismatches'],m['paired_finite'])==(4,1,0,1,3)\n return 'NA versus measured zero remains a failure with full denominator4.'\nrun('I07_na_not_zero',missing)\ndef majority(f):\n f.edit('R','raw',0,'methylated','7');f.edit('Rust','raw',0,'methylated','7')\n r=f.receive()\n assert r['status']=='diagnostic_complete' and r['parity_qualification']=='held' and not r['all_parity_passed']\n assert r['supplementary_all_parity_passed'] and r['supplementary_overrides_primary'] is False\n assert not r['platforms']['EPIC']['raw']['pairs']['C_vs_R']['parity_passed']\n assert not r['platforms']['EPIC']['raw']['pairs']['C_vs_Rust']['parity_passed']\n return 'Agreeing R/Rust cannot override two original C failures; completion remains diagnostic only.'\nrun('I08_supplement_cannot_rescue_primary',majority)\ndef source_change(f):\n original=q.compare_stage;done=False\n def wrapped(*args,**kwargs):\n  nonlocal done\n  result=original(*args,**kwargs)\n  if not done:f.input.write_bytes(b'other synthetic');done=True\n  return result\n with patch.object(q,'compare_stage',side_effect=wrapped):return rejection(f.receive,'declared input hash differs')\nrun('I09_actual_input_mutation_after_first_stage',source_change)\ndef stage_change(f):\n original=q.parse_row;done=False\n def wrapped(*args,**kwargs):\n  nonlocal done\n  result=original(*args,**kwargs)\n  if not done:\n   with f.path('C','raw').open('a') as output:output.write('surplus\\n')\n   done=True\n  return result\n with patch.object(q,'parse_row',side_effect=wrapped):return rejection(f.receive,'surplus complete stage row')\nrun('I10_actual_file_mutation_during_read',stage_change)\ndef overflow(f):\n metric=q.NumericComparison();metric.add(1.79e308,-1.79e308,False,1e-12,1e-12)\n r=metric.record()\n assert r['absolute_error_overflows']==1 and r['maximum_absolute_error'] is None and r['maximum_relative_error']==2 and not r['parity_passed']\n json.dumps(r,allow_nan=False)\n return 'Finite subtraction overflow is held, counted and represented without JSON Infinity.'\nrun('I11_finite_overflow_cannot_pass',overflow)\ndef alias(f):\n p=f.path('R','raw');p.unlink();p.symlink_to(f.path('C','raw'))\n return rejection(f.receive,'producer outputs alias one file')\nrun('I12_cross_producer_symlink_alias',alias)\nassert hashlib.sha256(SOURCE.read_bytes()).hexdigest()==SOURCE_PIN\nprint(json.dumps({'receiver_sha256':SOURCE_PIN,'independent_checks':checks,'total':len(checks),'scope':'Independent invented wire families only; no numerical preprocessing oracle or full rerun.'},sort_keys=True))\n",
+      "execution": {
+        "independent_checks": [
+          {
+            "id": "I01_independent_known_answer",
+            "observed": "Four full identities; every field denominator4, methylated3finite/1bothNA, beta2bothNA; no per-probe identities in aggregate.",
+            "status": "passed"
+          },
+          {
+            "id": "I02_all_producers_drop_same_row",
+            "observed": "missing complete stage row",
+            "status": "passed"
+          },
+          {
+            "id": "I03_all_producers_same_permutation",
+            "observed": "complete ordered stage identity differs",
+            "status": "passed"
+          },
+          {
+            "id": "I04_literal_design_suffix_loss",
+            "observed": "complete ordered stage identity differs",
+            "status": "passed"
+          },
+          {
+            "id": "I05_exact_stage_one_ulp",
+            "observed": "One-ULP changes held independently at all three exact stages; unchanged later stage passes.",
+            "status": "passed"
+          },
+          {
+            "id": "I06_absolute_or_relative_frozen_boundary",
+            "observed": "Absolute-only boundary accepted; relative-only 1e6+5e-7 accepted; next float above absolute threshold at zero rejected; exactly1 of3 finite disagreements over tolerance.",
+            "status": "passed"
+          },
+          {
+            "id": "I07_na_not_zero",
+            "observed": "NA versus measured zero remains a failure with full denominator4.",
+            "status": "passed"
+          },
+          {
+            "id": "I08_supplement_cannot_rescue_primary",
+            "observed": "Agreeing R/Rust cannot override two original C failures; completion remains diagnostic only.",
+            "status": "passed"
+          },
+          {
+            "id": "I09_actual_input_mutation_after_first_stage",
+            "observed": "declared input hash differs",
+            "status": "passed"
+          },
+          {
+            "id": "I10_actual_file_mutation_during_read",
+            "observed": "surplus complete stage row",
+            "status": "passed"
+          },
+          {
+            "id": "I11_finite_overflow_cannot_pass",
+            "observed": "Finite subtraction overflow is held, counted and represented without JSON Infinity.",
+            "status": "passed"
+          },
+          {
+            "id": "I12_cross_producer_symlink_alias",
+            "observed": "producer outputs alias one file",
+            "status": "passed"
+          }
+        ],
+        "receiver_sha256": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+        "scope": "Independent invented wire families only; no numerical preprocessing oracle or full rerun.",
+        "total": 12
+      },
+      "exit_code": 0,
+      "tool_chunk": "a80848"
+    },
+    "E05": {
+      "description": "Historical independent exact C/Rust execution/input/output binding and complete stage row-count audit before the e777 current-main integration; no numeric rerun. New current-main Rust source bindings are received separately.",
+      "replay_python": "from pathlib import Path\nimport hashlib,json,subprocess\nroot=Path.cwd()\nbundle=root/\"research/qualification/rare-disease-foundations-2026-12-14\"\ncontract_path=bundle/\"technical-array-comparison/contract.json\"\ncontract_bytes=contract_path.read_bytes()\ncontract=json.loads(contract_bytes)\ncontract_sha=hashlib.sha256(contract_bytes).hexdigest()\nassert contract_sha==\"7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302\"\ninput_root=root/\"artifacts/integration/gm12878-technical-inputs\"\nexecution_root=root/\"artifacts/verification/rare-disease-foundations/technical-array-execution\"\nnative=root/\"artifacts/integration/sesame-foundations-native\"\nassert subprocess.check_output([\"git\",\"-C\",str(native),\"rev-parse\",\"HEAD\"],text=True).strip()==contract[\"source_revision\"]\nassert subprocess.check_output([\"git\",\"-C\",str(native/\"YAME\"),\"rev-parse\",\"HEAD\"],text=True).strip()==contract[\"yame_revision\"]\nassert not subprocess.check_output([\"git\",\"-C\",str(native),\"status\",\"--porcelain\",\"--untracked-files=all\"])\nassert not subprocess.check_output([\"git\",\"-C\",str(native/\"YAME\"),\"status\",\"--porcelain\",\"--untracked-files=all\"])\n\ncache={}\ndef bind(path, expected=None, lines=False):\n    path=Path(path)\n    if path not in cache or lines:\n        h=hashlib.sha256(); count=0\n        with path.open(\"rb\") as stream:\n            while block:=stream.read(1024*1024):\n                h.update(block)\n                if lines:\n                    count+=block.count(b\"\\n\")\n        cache[path]={\"bytes\":path.stat().st_size,\"sha256\":h.hexdigest()}\n        if lines:\n            cache[path][\"lines\"]=count\n    result=cache[path]\n    if expected is not None:\n        assert result[\"bytes\"]==expected[\"bytes\"],str(path)+\" size\"\n        assert result[\"sha256\"]==expected[\"sha256\"],str(path)+\" hash\"\n    return result\n\naudit=bind(bundle/\"platform-fixture-source-audit.json\")\nassert audit[\"sha256\"]==contract[\"source_audit_sha256\"]\nr_manifest=bind(root/contract[\"r_source_manifest\"])\nassert r_manifest[\"sha256\"]==contract[\"r_source_manifest_sha256\"]\nexpected_inputs={}\nfor platform,entry in contract[\"platforms\"].items():\n    for group in [\"raw_objects\",\"assets\"]:\n        for pin in entry[group].values():\n            expected_inputs[pin[\"path\"]]={\"bytes\":pin[\"bytes\"],\"sha256\":pin[\"sha256\"]}\nengines={}\ntotal_stage_bytes=0\nfor engine in [\"C\",\"Rust\"]:\n    engine_root=execution_root/engine\n    execution_path=engine_root/\"execution.json\"\n    execution=json.loads(execution_path.read_text())\n    assert execution[\"engine\"]==engine\n    assert execution[\"contract_sha256\"]==contract_sha\n    assert execution[\"status\"]==\"executed_complete_outputs_not_yet_compared\"\n    assert execution[\"inputs\"]==expected_inputs\n    for path,pin in expected_inputs.items():\n        bind(input_root/path,pin)\n    for path,pin in execution[\"source_files\"].items():\n        assert bind(root/path)[\"sha256\"]==pin,path\n    if engine==\"C\":\n        for path,pin in execution[\"native_object_hashes\"].items():\n            assert bind(native/path)[\"sha256\"]==pin,path\n        binary=engine_root/\"technical-reference\"\n    else:\n        binary=root/\"tools/sesame-rs/target/release/examples/qualify_technical_array\"\n    assert bind(binary)[\"sha256\"]==execution[\"binary_sha256\"]\n    assert all(command[\"returncode\"]==0 for command in execution[\"commands\"])\n    assert all(command[\"elapsed_seconds\"]<contract[\"limits\"][\"max_command_seconds\"] for command in execution[\"commands\"])\n    assert contract[\"frozen_utc\"]<execution[\"started_utc\"]<execution[\"completed_utc\"]\n    stages={}\n    for platform,files in execution[\"outputs\"].items():\n        expected_files={stage+\".tsv\" for stage in contract[\"stages\"]}\n        expected_files.add(\"native-status.tsv\" if engine==\"C\" else \"metadata.tsv\")\n        assert set(files)==expected_files\n        for name,pin in files.items():\n            is_stage=name.removesuffix(\".tsv\") in contract[\"stages\"]\n            actual=bind(engine_root/platform/name,pin,lines=is_stage)\n            if is_stage:\n                assert actual[\"lines\"]==contract[\"platforms\"][platform][\"rows\"]+1\n                assert actual[\"bytes\"]<=contract[\"limits\"][\"max_stage_bytes\"]\n                total_stage_bytes+=actual[\"bytes\"]\n                with (engine_root/platform/name).open(\"rt\",encoding=\"ascii\") as stream:\n                    header=stream.readline().rstrip(\"\\n\").split(\"\\t\")\n                assert header==contract[\"header\"]+(contract[\"rust_extra_header\"] if engine==\"Rust\" else [])\n        stages[platform]={\"files\":len(files),\"stage_files\":6,\"rows_per_stage\":contract[\"platforms\"][platform][\"rows\"]}\n    for command in execution[\"commands\"]:\n        name=\"build\" if command[\"argv\"][0]==\"cc\" else command[\"argv\"][1]\n        for channel in [\"stdout\",\"stderr\"]:\n            assert bind(engine_root/f\"{name}.{channel}.log\")[\"sha256\"]==command[f\"{channel}_sha256\"]\n    engines[engine]={\"execution_receipt\":bind(execution_path),\"recorded_commands\":len(execution[\"commands\"]),\"source_file_bindings\":len(execution[\"source_files\"]),\"native_object_bindings\":len(execution.get(\"native_object_hashes\",{})),\"input_bindings\":len(expected_inputs),\"outputs\":stages,\"binary_sha256\":execution[\"binary_sha256\"]}\nassert total_stage_bytes<=contract[\"limits\"][\"max_stage_output_total_bytes\"]\nprint(json.dumps({\"status\":\"verified_source_and_byte_bindings_only\",\"contract\":bind(contract_path),\"source_audit\":audit,\"r_manifest\":r_manifest,\"engines\":engines,\"complete_stage_files\":24,\"total_stage_bytes\":total_stage_bytes,\"stage_line_counts_match\":True,\"numeric_parity_assessed\":False,\"rust_adapter_independently_reviewed\":False},sort_keys=True))\n",
+      "execution": {
+        "complete_stage_files": 24,
+        "contract": {
+          "bytes": 7652,
+          "sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302"
+        },
+        "engines": {
+          "C": {
+            "binary_sha256": "c7c427a9d9923337b9a6cc6cb187fec1455c59069cf6ebc237ff59ea09b3bb6b",
+            "execution_receipt": {
+              "bytes": 13750,
+              "sha256": "c19902d01465bc9bcbcc93c6ae2df7551ecd8ec9bcd3755755087e7044f3bdec"
+            },
+            "input_bindings": 18,
+            "native_object_bindings": 23,
+            "outputs": {
+              "EPIC": {
+                "files": 7,
+                "rows_per_stage": 866553,
+                "stage_files": 6
+              },
+              "EPICv2": {
+                "files": 7,
+                "rows_per_stage": 937690,
+                "stage_files": 6
+              }
+            },
+            "recorded_commands": 3,
+            "source_file_bindings": 1
+          },
+          "Rust": {
+            "binary_sha256": "a99cd4e8843044ad36673c16a1e77dec4aaf7bbe8303372936c36041553dc550",
+            "execution_receipt": {
+              "bytes": 9877,
+              "sha256": "12f336b326b0893cb0b8e129900a7c0a8d4fc411d5f2ff864359744758310263"
+            },
+            "input_bindings": 18,
+            "native_object_bindings": 0,
+            "outputs": {
+              "EPIC": {
+                "files": 7,
+                "rows_per_stage": 866553,
+                "stage_files": 6
+              },
+              "EPICv2": {
+                "files": 7,
+                "rows_per_stage": 937690,
+                "stage_files": 6
+              }
+            },
+            "recorded_commands": 2,
+            "source_file_bindings": 18
+          }
+        },
+        "numeric_parity_assessed": false,
+        "r_manifest": {
+          "bytes": 2720,
+          "sha256": "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b"
+        },
+        "rust_adapter_independently_reviewed": false,
+        "source_audit": {
+          "bytes": 53387,
+          "sha256": "19c158dd9a2531e350ddf4e7c73d02ca84ae7e851e34203c2a7748ad20fca373"
+        },
+        "stage_line_counts_match": true,
+        "status": "verified_source_and_byte_bindings_only",
+        "total_stage_bytes": 1774518638
+      },
+      "exit_code": 0,
+      "tool_chunks": [
+        "abf21d",
+        "ca2f9b"
+      ]
+    },
+    "E06": {
+      "description": "Historical original R execution source/runtime/input/output/log binding and full stage counts; original runs had no outer deadline. Bounded replay evidence is received separately.",
+      "replay_python": "import hashlib,json\nfrom pathlib import Path\nROOT=Path.cwd()\nE=ROOT/'research/qualification/rare-disease-foundations-2026-12-14'\nA=ROOT/'artifacts'\ncontract=json.loads((E/'technical-array-comparison/contract.json').read_text())\ndef h(p):\n with p.open('rb') as f: return hashlib.file_digest(f,'sha256').hexdigest()\nruntime=A/'runtime/technical-array'\ninputs=A/'integration/gm12878-technical-inputs'\nrecords=[]\nfor platform in ('EPIC','EPICv2'):\n out=A/f'verification/rare-disease-foundations/r-reference-{platform}-attempt-01'\n receipt=out/'execution-receipt.json'\n d=json.loads(receipt.read_text())\n assert d['actual_exit_code']==0 and d['comparison_performed'] is False\n assert d['comparison_contract_sha256']==h(E/'technical-array-comparison/contract.json')\n assert d['script_sha256']==h(ROOT/'scripts/tests/technical_array_reference.R')\n assert d['r_source_revision']==contract['r_source_revision']\n assert d['runtime_receipt_sha256']==h(runtime/'runtime-receipt.json')\n for name,sha in d['r_source_sha256'].items(): assert h(runtime/'r-source'/name)==sha\n for name,sha in d['runtime_binary_sha256'].items(): assert h(runtime/name)==sha\n pins={v['path']:{'bytes':v['bytes'],'sha256':v['sha256']} for key in ('raw_objects','assets') for v in contract['platforms'][platform][key].values()}\n assert d['declared_input_objects']==pins\n for name,pin in pins.items():\n  assert (inputs/name).stat().st_size==pin['bytes'] and h(inputs/name)==pin['sha256']\n total=0\n stage_files={}\n for name,sha in d['output_sha256'].items():\n  p=out/name\n  assert h(p)==sha\n  if name in [stage+'.tsv' for stage in contract['stages']]:\n   with p.open('rb') as f:\n    header=f.readline().decode().rstrip('\\n').split('\\t')\n    rows=sum(block.count(b'\\n') for block in iter(lambda:f.read(4*1024*1024),b''))\n   assert header==contract['header'] and rows==contract['platforms'][platform]['rows']\n   total+=p.stat().st_size\n   stage_files[name]={'sha256':sha,'bytes':p.stat().st_size,'rows':rows}\n log=runtime/('epic-reference-attempt-01.log' if platform=='EPIC' else 'epicv2-reference-attempt-01.log')\n assert h(log)==d['log_sha256']\n assert d['command'][0]==str(runtime/'r-environment/bin/Rscript')\n assert d['command'][1:4]==['--vanilla',str(ROOT/'scripts/tests/technical_array_reference.R'),platform]\n assert d['command'][-2:]==[str(runtime/'r-source'),str(out)]\n assert d['environment']['OPENBLAS_NUM_THREADS']=='1' and d['environment']['OMP_NUM_THREADS']=='1'\n records.append({'platform':platform,'receipt_sha256':h(receipt),'source_files':len(d['r_source_sha256']),'runtime_binaries':len(d['runtime_binary_sha256']),'input_objects':len(pins),'output_objects':len(d['output_sha256']),'stage_bytes':total,'stages':stage_files,'comparison_performed':False,'actual_exit_code':0})\nprint(json.dumps({'status':'passed','r_executions':records,'scope':'byte/header/full-row-count binding only; no repeated preprocessing or numerical comparison'},sort_keys=True))\n",
+      "execution": {
+        "r_executions": [
+          {
+            "actual_exit_code": 0,
+            "comparison_performed": false,
+            "input_objects": 9,
+            "output_objects": 23,
+            "platform": "EPIC",
+            "receipt_sha256": "f926fee68850c6073685955be5abeb6c4f876b5683818eb90bf389b64d4694a5",
+            "runtime_binaries": 3,
+            "source_files": 10,
+            "stage_bytes": 419161421,
+            "stages": {
+              "Q.tsv": {
+                "bytes": 58772251,
+                "rows": 866553,
+                "sha256": "85a3c301222fc879d1b7ca95565d0cad3ee93421a47bd580a7f4763059ceead8"
+              },
+              "QC.tsv": {
+                "bytes": 58772637,
+                "rows": 866553,
+                "sha256": "a3384ffe6b2abef42b02edb4ae8054bb63654685f473c066f8c2507e985af15e"
+              },
+              "QCD.tsv": {
+                "bytes": 65355331,
+                "rows": 866553,
+                "sha256": "a60f78872a4a344a7566054d581ff9f437a7e1b0834f629e3c4655dec3165c7f"
+              },
+              "QCDP.tsv": {
+                "bytes": 79793477,
+                "rows": 866553,
+                "sha256": "9dfae1b1263755cd9958f2d26e4f70b1ff9b9fa56feb545e3e8a9dc92c9fd669"
+              },
+              "QCDPB.tsv": {
+                "bytes": 96942156,
+                "rows": 866553,
+                "sha256": "30a0ac32886b638f8aa60ddfa22a818cccb0d00cf669ecb056c23074e81d985a"
+              },
+              "raw.tsv": {
+                "bytes": 59525569,
+                "rows": 866553,
+                "sha256": "07139d2653f41f09c845bf9bb162a7c65161578be036eb29475fb10f0f7075cf"
+              }
+            }
+          },
+          {
+            "actual_exit_code": 0,
+            "comparison_performed": false,
+            "input_objects": 9,
+            "output_objects": 23,
+            "platform": "EPICv2",
+            "receipt_sha256": "6ff9846ac27805b80153c7788fe03ebb326c3b4f243ce35ee12c1c148ddda582",
+            "runtime_binaries": 3,
+            "source_files": 10,
+            "stage_bytes": 475775984,
+            "stages": {
+              "Q.tsv": {
+                "bytes": 67623784,
+                "rows": 937690,
+                "sha256": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c"
+              },
+              "QC.tsv": {
+                "bytes": 67623958,
+                "rows": 937690,
+                "sha256": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512"
+              },
+              "QCD.tsv": {
+                "bytes": 71823913,
+                "rows": 937690,
+                "sha256": "02cd4701fe3f30e346da8e2a92825e03014c4e7afc330b81d95b8cb5be1af314"
+              },
+              "QCDP.tsv": {
+                "bytes": 89085287,
+                "rows": 937690,
+                "sha256": "8aaa41c390f0c245b67ff684cb4f1c076ee5e20841b52aa40d73371519811251"
+              },
+              "QCDPB.tsv": {
+                "bytes": 111452014,
+                "rows": 937690,
+                "sha256": "987c363ce1f148da36db12993b1241f34429e51f949c15e131c78f30d763f518"
+              },
+              "raw.tsv": {
+                "bytes": 68167028,
+                "rows": 937690,
+                "sha256": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985"
+              }
+            }
+          }
+        ],
+        "scope": "byte/header/full-row-count binding only; no repeated preprocessing or numerical comparison",
+        "status": "passed"
+      },
+      "exit_code": 0,
+      "tool_chunk": "86673b",
+      "prior_reviewer_attempt": {
+        "tool_chunk": "5b743f",
+        "exit_code": 1,
+        "error_type": "KeyError",
+        "error": "common_tsv_columns",
+        "cause": "Reviewer audit used an incorrect contract field name; read actual contract header field, corrected only the temporary review script and reran. No candidate/source/input changes."
+      }
+    },
+    "E07": {
+      "description": "Actual unchanged public C API counterexample, entirely invented values; original arrays untouched",
+      "replay_python": "import hashlib,json,subprocess,tempfile\nfrom pathlib import Path\nROOT=Path.cwd()\nbase=ROOT/'artifacts/integration/sesame-foundations-native'\nreceipt=json.loads((ROOT/'artifacts/verification/rare-disease-foundations/technical-array-execution/C/execution.json').read_text())\nentry=receipt['commands'][0]\noriginal=entry.get('argv',entry.get('command'))\nassert isinstance(original,list)\ncode=r'''#include \"sesame.h\"\n#include <math.h>\n#include <stdio.h>\n\nint main(int argc, char **argv) {\n    if (argc != 2) return 64;\n    sesame_err_t error = {0};\n    sesame_index_t *ix = sesame_index_open(argv[1], &error);\n    if (!ix) return 65;\n    uint32_t unsorted_addr[3] = {202, 101, 303};\n    uint32_t sorted_addr[3] = {101, 202, 303};\n    uint16_t unsorted_green[3] = {6, 2, 9};\n    uint16_t sorted_green[3] = {2, 6, 9};\n    uint16_t unsorted_red[3] = {3, 1, 4};\n    uint16_t sorted_red[3] = {1, 3, 4};\n    sesame_idat_t ug = {.n=3, .addr=unsorted_addr, .mean=unsorted_green};\n    sesame_idat_t ur = {.n=3, .addr=unsorted_addr, .mean=unsorted_red};\n    sesame_idat_t sg = {.n=3, .addr=sorted_addr, .mean=sorted_green};\n    sesame_idat_t sr = {.n=3, .addr=sorted_addr, .mean=sorted_red};\n    sesame_sigdf_t *bad = sesame_sigdf_from_idats(&ug, &ur, ix, 0, &error);\n    sesame_sigdf_t *good = sesame_sigdf_from_idats(&sg, &sr, ix, 0, &error);\n    if (!bad || !good) return 66;\n    int confirmed = bad->n == 1 && good->n == 1\n        && bad->n_addr_missing == 1 && bad->status == SESAME_STAT_ADDR_MISSING\n        && isnan(bad->MG[0]) && bad->UG[0] == 2\n        && good->n_addr_missing == 0 && good->status == 0\n        && good->MG[0] == 6 && good->UG[0] == 2;\n    printf(\"{\\\"unsorted_false_missing_rows\\\":%d,\\\"sorted_missing_rows\\\":%d,\"\n           \"\\\"same_synthetic_address_value_pairs\\\":true,\"\n           \"\\\"expected_methylated\\\":6,\\\"expected_unmethylated\\\":2,\"\n           \"\\\"confirmed\\\":%s}\\n\", bad->n_addr_missing, good->n_addr_missing,\n           confirmed ? \"true\" : \"false\");\n    sesame_sigdf_free(bad);\n    sesame_sigdf_free(good);\n    sesame_index_close(ix);\n    return confirmed ? 0 : 1;\n}\n'''\nwith tempfile.TemporaryDirectory(prefix='technical-review-c-') as temporary:\n root=Path(temporary);source=root/'counterexample.c';binary=root/'counterexample';ordering=root/'ordering.tsv'\n source.write_text(code)\n ordering.write_text('Probe_ID\\tM\\tU\\tcol\\ncg01990001_TC21\\t202\\t101\\tG\\n')\n args=[str(source) if str(x).endswith('scripts/tests/technical_array_reference.c') else x for x in original]\n args[args.index('-o')+1]=str(binary)\n build=subprocess.run(args,capture_output=True,text=True,timeout=30,check=False)\n assert build.returncode==0,{'returncode':build.returncode,'stderr':build.stderr[:2000]}\n run=subprocess.run([str(binary),str(ordering)],capture_output=True,text=True,timeout=10,check=False)\n assert run.returncode==0,{'returncode':run.returncode,'stdout':run.stdout,'stderr':run.stderr[:2000]}\n result=json.loads(run.stdout)\n print(json.dumps({'status':'confirmed_original_reference_defect','compile_returncode':build.returncode,'run_returncode':run.returncode,'synthetic_api_result':result,'counterexample_source_sha256':hashlib.sha256(source.read_bytes()).hexdigest(),'native_sigdf_sha256':hashlib.sha256((base/'src/sigdf.c').read_bytes()).hexdigest(),'source_pin':'f6713747181764e0b7a97b64c3c0d52ab9d82703','scope':'Actual unchanged public C API with two separately constructed invented axes; original real inputs never changed.'},sort_keys=True))\n",
+      "execution": {
+        "compile_returncode": 0,
+        "counterexample_source_sha256": "9abee5159038c94d21ba0ea7a14312714df3690823d23a9cc019b33c9cc3111a",
+        "native_sigdf_sha256": "df0c248bc0ae56a3ffec3411a829374f55a4ed1424fc5065a10401bbbcf0c58e",
+        "run_returncode": 0,
+        "scope": "Actual unchanged public C API with two separately constructed invented axes; original real inputs never changed.",
+        "source_pin": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+        "status": "confirmed_original_reference_defect",
+        "synthetic_api_result": {
+          "confirmed": true,
+          "expected_methylated": 6,
+          "expected_unmethylated": 2,
+          "same_synthetic_address_value_pairs": true,
+          "sorted_missing_rows": 0,
+          "unsorted_false_missing_rows": 1
+        }
+      },
+      "exit_code": 0,
+      "tool_chunk": "dd18d4"
+    },
+    "E08": {
+      "description": "Independent complete aggregate accounting and 36 producer-file hash binding audit; no repeated full numerical scan",
+      "replay_python": "import hashlib,json,math\nfrom pathlib import Path\nROOT=Path.cwd()\ne=ROOT/'research/qualification/rare-disease-foundations-2026-12-14'\naggregate=ROOT/'artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-01.json'\nd=json.loads(aggregate.read_text())\ncontract=json.loads((e/'technical-array-comparison/contract.json').read_text())\ndef h(p):return hashlib.sha256(p.read_bytes()).hexdigest()\nassert d['contract_sha256']==h(e/'technical-array-comparison/contract.json')=='7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302'\nassert d['supplementary_contract_sha256']==h(e/'technical-array-comparison/supplementary-pair-contract.json')=='a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c'\nassert d['receiver_sha256']==h(ROOT/'scripts/qualify_technical_arrays.py')=='d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4'\nassert d['status']=='diagnostic_complete' and d['full_families_validated'] is True\nassert d['scientific_admission'] is False and d['per_probe_values_retained'] is False\nassert d['supplementary_overrides_primary'] is False\nassert d['producer_execution_binding']=='separate_source_bound_execution_receipts_required'\npins={v['path']:v['sha256'] for spec in contract['platforms'].values() for category in ('raw_objects','assets') for v in spec[category].values()}\nassert d['input_sha256']==pins\nexecutions={engine:json.loads((ROOT/f'artifacts/verification/rare-disease-foundations/technical-array-execution/{engine}/execution.json').read_text()) for engine in ('C','Rust')}\nr_receipts={p:json.loads((ROOT/f'artifacts/verification/rare-disease-foundations/r-reference-{p}-attempt-01/execution-receipt.json').read_text()) for p in contract['platforms']}\nsummary=[];primary=[];supplement=[];total_bytes=0;numeric_cells=0;row_denominators=0;max_cr_v2={}\nassert set(d['platforms'])==set(contract['platforms'])\nfor platform,stages in d['platforms'].items():\n assert set(stages)==set(contract['stages'])\n n=contract['platforms'][platform]['rows']\n for stage,s in stages.items():\n  assert s['rows']==n and sum(s['rust_flag_counts'].values())==n\n  assert s['rust_flag_scope']=='retained_status_distribution_not_C_R_flag_parity'\n  assert set(s['pairs'])=={'C_vs_R','C_vs_Rust'} and set(s['supplementary_pairs'])=={'R_vs_Rust'}\n  for engine,meta in s['stage_files'].items():\n   if engine=='R':\n    expected_sha=r_receipts[platform]['output_sha256'][stage+'.tsv']\n    p=ROOT/f'artifacts/verification/rare-disease-foundations/r-reference-{platform}-attempt-01/{stage}.tsv'\n    assert meta=={'bytes':p.stat().st_size,'sha256':expected_sha}\n   else:assert meta==executions[engine]['outputs'][platform][stage+'.tsv']\n   assert 0<meta['bytes']<=contract['limits']['max_stage_bytes']\n   total_bytes+=meta['bytes']\n  all_pairs={**s['pairs'],**s['supplementary_pairs']}\n  for name,pair in all_pairs.items():\n   assert pair['rows']==pair['channel_denominator']==pair['mask_denominator']==n\n   assert pair['exact_numeric']==(stage in contract['comparison']['exact_stages'])\n   assert 0<=pair['channel_mismatches']<=n and 0<=pair['mask_mismatches']<=n\n   assert set(pair['numeric_fields'])==set(contract['comparison']['numeric_fields'])\n   for field,m in pair['numeric_fields'].items():\n    assert m['denominator']==n\n    assert m['paired_finite']+m['both_na']+m['na_mismatches']==n\n    assert m['na_mismatches']==m['left_na']+m['right_na']-2*m['both_na']\n    assert 0<=m['both_na']<=min(m['left_na'],m['right_na'])<=n\n    assert 0<=m['over_tolerance']<=m['paired_finite']\n    assert 0<=m['absolute_error_overflows']<=m['paired_finite']\n    assert (m['maximum_absolute_error'] is None)==(m['absolute_error_overflows']>0)\n    if m['maximum_absolute_error'] is not None:assert math.isfinite(m['maximum_absolute_error']) and m['maximum_absolute_error']>=0\n    assert math.isfinite(m['maximum_relative_error']) and 0<=m['maximum_relative_error']<=2\n    assert m['parity_passed']==(m['na_mismatches']==0 and m['over_tolerance']==0)\n    numeric_cells+=n\n   assert pair['parity_passed']==(pair['channel_mismatches']==0 and pair['mask_mismatches']==0 and all(m['parity_passed'] for m in pair['numeric_fields'].values()))\n   row_denominators+=n\n   (supplement if name=='R_vs_Rust' else primary).append(pair['parity_passed'])\n   summary.append({'platform':platform,'stage':stage,'pair':name,'parity_passed':pair['parity_passed'],'rows':n,'channel_mismatches':pair['channel_mismatches'],'mask_mismatches':pair['mask_mismatches']})\n   if platform=='EPICv2' and name=='C_vs_R':max_cr_v2[stage]={field:{key:m[key] for key in ('maximum_absolute_error','maximum_relative_error','both_na')} for field,m in pair['numeric_fields'].items()}\n  for field in contract['comparison']['numeric_fields']:\n   cr=all_pairs['C_vs_R']['numeric_fields'][field];cu=all_pairs['C_vs_Rust']['numeric_fields'][field];ru=all_pairs['R_vs_Rust']['numeric_fields'][field]\n   assert cr['left_na']==cu['left_na'] and cr['right_na']==ru['left_na'] and cu['right_na']==ru['right_na']\n  for key in ('channel_mismatches','mask_mismatches'):\n   counts=[p[key] for p in all_pairs.values()]\n   assert max(counts)<=sum(counts)-max(counts)\nassert len(primary)==24 and len(supplement)==12\nassert d['all_parity_passed']==all(primary) and d['supplementary_all_parity_passed']==all(supplement)\nassert d['parity_qualification']==('passed' if all(primary) else 'held')\nassert total_bytes<=contract['limits']['max_stage_output_total_bytes']\nassert sum(primary)==9 and sum(supplement)==6\nprint(json.dumps({'status':'passed','aggregate_sha256':h(aggregate),'aggregate_bytes':aggregate.stat().st_size,'primary_passed':sum(primary),'primary_held':len(primary)-sum(primary),'supplement_passed':sum(supplement),'supplement_held':len(supplement)-sum(supplement),'stage_file_bindings':36,'stage_bytes':total_bytes,'pair_row_denominators':row_denominators,'numeric_field_denominators':numeric_cells,'complete_stage_pair_summary':summary,'C_R_EPICv2_maxima':max_cr_v2,'scope':'Aggregate arithmetic and source/producer-output binding audit; no repeated whole-array numerical comparison.'},sort_keys=True))\n",
+      "execution": {
+        "C_R_EPICv2_maxima": {
+          "Q": {
+            "beta": {
+              "both_na": 31985,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "detection_p": {
+              "both_na": 937690,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "methylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "unmasked_beta": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "unmethylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            }
+          },
+          "QC": {
+            "beta": {
+              "both_na": 31985,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "detection_p": {
+              "both_na": 937690,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "methylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "unmasked_beta": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "unmethylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            }
+          },
+          "QCD": {
+            "beta": {
+              "both_na": 31985,
+              "maximum_absolute_error": 7.771561172376096e-16,
+              "maximum_relative_error": 2.9898588277825927e-15
+            },
+            "detection_p": {
+              "both_na": 937690,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "methylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 4.547473508864641e-12,
+              "maximum_relative_error": 2.8468398176086872e-15
+            },
+            "unmasked_beta": {
+              "both_na": 2,
+              "maximum_absolute_error": 7.771561172376096e-16,
+              "maximum_relative_error": 2.9898588277825927e-15
+            },
+            "unmethylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 4.547473508864641e-12,
+              "maximum_relative_error": 2.8468398176086872e-15
+            }
+          },
+          "QCDP": {
+            "beta": {
+              "both_na": 50458,
+              "maximum_absolute_error": 3.3306690738754696e-16,
+              "maximum_relative_error": 2.9898588277825927e-15
+            },
+            "detection_p": {
+              "both_na": 0,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "methylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 4.547473508864641e-12,
+              "maximum_relative_error": 2.8468398176086872e-15
+            },
+            "unmasked_beta": {
+              "both_na": 2,
+              "maximum_absolute_error": 7.771561172376096e-16,
+              "maximum_relative_error": 2.9898588277825927e-15
+            },
+            "unmethylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 4.547473508864641e-12,
+              "maximum_relative_error": 2.8468398176086872e-15
+            }
+          },
+          "QCDPB": {
+            "beta": {
+              "both_na": 50458,
+              "maximum_absolute_error": 6.661338147750939e-16,
+              "maximum_relative_error": 5.332126154375362e-15
+            },
+            "detection_p": {
+              "both_na": 0,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "methylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 4.547473508864641e-12,
+              "maximum_relative_error": 5.108714517774804e-15
+            },
+            "unmasked_beta": {
+              "both_na": 2,
+              "maximum_absolute_error": 1.4432899320127035e-15,
+              "maximum_relative_error": 5.332126154375362e-15
+            },
+            "unmethylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 4.547473508864641e-12,
+              "maximum_relative_error": 5.108714517774804e-15
+            }
+          },
+          "raw": {
+            "beta": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "detection_p": {
+              "both_na": 937690,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "methylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "unmasked_beta": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            },
+            "unmethylated": {
+              "both_na": 2,
+              "maximum_absolute_error": 0,
+              "maximum_relative_error": 0
+            }
+          }
+        },
+        "aggregate_bytes": 112587,
+        "aggregate_sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+        "complete_stage_pair_summary": [
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "raw"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "raw"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "raw"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "Q"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "Q"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "Q"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QC"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QC"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QC"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCD"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCD"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCD"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 19061,
+            "pair": "C_vs_R",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCDP"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 25411,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCDP"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 6628,
+            "pair": "R_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCDP"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 19061,
+            "pair": "C_vs_R",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCDPB"
+          },
+          {
+            "channel_mismatches": 53,
+            "mask_mismatches": 25411,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCDPB"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 6628,
+            "pair": "R_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPIC",
+            "rows": 866553,
+            "stage": "QCDPB"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "raw"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "raw"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "raw"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "Q"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "Q"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "Q"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QC"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QC"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QC"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCD"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCD"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "R_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCD"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCDP"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCDP"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "pair": "R_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCDP"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "pair": "C_vs_R",
+            "parity_passed": true,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCDPB"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "pair": "C_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCDPB"
+          },
+          {
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "pair": "R_vs_Rust",
+            "parity_passed": false,
+            "platform": "EPICv2",
+            "rows": 937690,
+            "stage": "QCDPB"
+          }
+        ],
+        "numeric_field_denominators": 162381870,
+        "pair_row_denominators": 32476374,
+        "primary_held": 15,
+        "primary_passed": 9,
+        "scope": "Aggregate arithmetic and source/producer-output binding audit; no repeated whole-array numerical comparison.",
+        "stage_bytes": 2669456043,
+        "stage_file_bindings": 36,
+        "status": "passed",
+        "supplement_held": 6,
+        "supplement_passed": 6
+      },
+      "exit_code": 0,
+      "tool_chunk": "f32628"
+    },
+    "E09": {
+      "description": "Actual original receiver command/exit 0/log/aggregate receipt; elapsed not captured",
+      "execution_receipt": {
+        "bytes": 2389,
+        "sha256": "3f0ffe9f5548941d864b1b76ad38d79495d3e500079084f17ca1974adbb4f742"
+      },
+      "aggregate": {
+        "bytes": 112587,
+        "sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77"
+      },
+      "progress_log": {
+        "bytes": 687,
+        "sha256": "3e0127e64867201a215b135bd3543b7288b31f68d5b033e268db8eeb2bfcc3c3"
+      },
+      "elapsed_seconds": null
+    },
+    "E10": {
+      "description": "Separate final platform_reference C/R and Rust-adapter source/boundary review, including the repaired required evidence index, bounded R replay and current-main Rust amendments.",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/review-technical-references.json",
+      "sha256": "1108f36288bac1efb9a7b6bc4c9b2fb6b2e7c8885ffa4363711df223367a8c28",
+      "bytes": 106061,
+      "prior_observed_sha256": "7f28c71af7c6ee9a606a7323de89ab112bbca6771cbb7fc157eebb6e5edbc074",
+      "independence": "Platform_reference did not author the Rust adapter; this reviewer did. Its independently reviewed current-main amendment and original open C EPIC finding RD-TECHREF-R03-01 remain separate from this receiver review.",
+      "required_panel_fields_checked": true,
+      "evidence_index_present": true,
+      "amendments": 3,
+      "tool_chunk": "007304"
+    },
+    "E11": {
+      "description": "Parent's actual C/Rust orchestration helper, inspected read-only; command() enforces subprocess.run(timeout=900), records monotonic elapsed and exact commands. No actual numerical source edits.",
+      "source_path": "/workspace/scratch/03a6da80ac0c/tooling/run_technical_native.py",
+      "source_text": "import datetime, json, pathlib, shlex, subprocess, sys, time\nroot=pathlib.Path('/workspace/scratch/03a6da80ac0c/rare-disease-foundations')\nsys.path.insert(0,str(root/'scripts'))\nfrom qualify_preprocessing import check_source\nfrom qualify_limma import digest\nbase=root/'artifacts/verification/rare-disease-foundations/technical-array-execution'\nbase.mkdir(exist_ok=True)\ncontract_path=root/'research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json'\nassert digest(contract_path)=='7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302'\ncontract=json.loads(contract_path.read_text())\ninputs=root/'artifacts/integration/gm12878-technical-inputs'\nnative=root/'artifacts/integration/sesame-foundations-native'\ncheck_source(native,contract)\nmode=sys.argv[1]\nparent=base/mode\nparent.mkdir()\nreceipt={'schema_version':1,'engine':mode,'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'contract_sha256':digest(contract_path),'commands':[],'source_files':{},'inputs':{},'outputs':{}}\ndef command(args,name):\n start=time.monotonic()\n with (parent/(name+'.stdout.log')).open('x') as out,(parent/(name+'.stderr.log')).open('x') as err:\n  p=subprocess.run(args,cwd=root,stdout=out,stderr=err,timeout=900)\n receipt['commands'].append({'argv':args,'returncode':p.returncode,'elapsed_seconds':round(time.monotonic()-start,3),'stdout_sha256':digest(parent/(name+'.stdout.log')),'stderr_sha256':digest(parent/(name+'.stderr.log'))})\n (parent/'execution.json').write_text(json.dumps(receipt,indent=2)+'\\n')\n if p.returncode: raise RuntimeError(name+' failed '+str(p.returncode))\nif mode=='C':\n paths=[root/'scripts/tests/technical_array_reference.c']\n objects=sorted((native/'src').glob('*.o'))\n linked=[*objects,native/'YAME/libyame.a',native/'YAME/htslib/libhts.a']\n receipt['native_object_hashes']={str(p.relative_to(native)):digest(p) for p in linked}\n linker=subprocess.check_output([str(native/'YAME/yame-config'),'--libs'],text=True)\n binary=parent/'technical-reference'\n command(['cc','-std=c11','-O2','-Wall','-Wextra','-Werror','-I'+str(native/'include'),str(paths[0]),*map(str,objects),*shlex.split(linker),'-o',str(binary)],'build')\n receipt['binary_sha256']=digest(binary)\nelif mode=='Rust':\n paths=[root/'rust-toolchain.toml',root/'tools/sesame-rs/Cargo.toml',root/'tools/sesame-rs/Cargo.lock']\n paths+=sorted((root/'tools/sesame-rs/crates').glob('*/src/*.rs'))\n paths+=sorted((root/'tools/sesame-rs/crates').glob('*/Cargo.toml'))\n paths+=[root/'tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs']\n binary=root/'tools/sesame-rs/target/release/examples/qualify_technical_array'\n receipt['binary_sha256']=digest(binary)\nelse: raise ValueError(mode)\nreceipt['source_files']={str(p.relative_to(root)):digest(p) for p in paths}\nfor platform,entry in contract['platforms'].items():\n for item in [*entry['raw_objects'].values(),*entry['assets'].values()]:\n  path=inputs/item['path']; assert path.stat().st_size==item['bytes'] and digest(path)==item['sha256']\n  receipt['inputs'][item['path']]={'bytes':item['bytes'],'sha256':digest(path)}\n assets=entry['assets']; order=str(inputs/assets['ordering']['path'])\n green=next(inputs/v['path'] for k,v in entry['raw_objects'].items() if '_Grn.' in k)\n red=next(inputs/v['path'] for k,v in entry['raw_objects'].items() if '_Red.' in k)\n destination=parent/platform\n if mode=='C': args=[str(binary),platform,order,str(inputs/assets['mask']['path']),str(green),str(red),str(destination)]\n else: args=[str(binary),platform,order,str(inputs/assets['quality']['path']),str(green),str(red),entry['barcode'],str(destination)]\n command(args,platform)\n receipt['outputs'][platform]={p.name:{'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(destination.iterdir()) if p.is_file()}\n print(mode,platform,'completed',flush=True)\nassert receipt['source_files']=={str(p.relative_to(root)):digest(p) for p in paths}\ncheck_source(native,contract)\nreceipt['completed_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()\nreceipt['status']='executed_complete_outputs_not_yet_compared'\n(parent/'execution.json').write_text(json.dumps(receipt,indent=2)+'\\n')\nprint(mode,'receipt',digest(parent/'execution.json'),flush=True)\n"
+    },
+    "E12": {
+      "description": "Independent receipt/wrapper/source/log audit of the separately executed bounded receiver replay; original untimed attempt retained.",
+      "receipt_path": "artifacts/runtime/technical-array/receiver-execution-attempt-02.json",
+      "repository_copy": "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receiver-bounded-execution.json",
+      "replay_python": "import hashlib,json\nfrom pathlib import Path\nroot=Path.cwd()\ndef h(p):\n with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()\nreceipt=Path('artifacts/runtime/technical-array/receiver-execution-attempt-02.json')\nd=json.loads(receipt.read_text())\nassert h(receipt)=='bda1fd24c5a173892afcc78ec31c5c5a1edc922c59d25e1c5584ba09068f09df'\nassert d['status']=='diagnostic_complete' and d['observed_exit_code']==0 and not d['timed_out']\nassert d['timeout_seconds']==900 and 0<d['elapsed_seconds']<900\nassert d['source_and_prior_artifact_sha256_before']==d['source_and_prior_artifact_sha256_after']\nfor p,pin in d['source_and_prior_artifact_sha256_after'].items():assert h(Path(p))==pin\nassert h(Path(d['wrapper_path']))==d['wrapper_sha256']\nassert 'timeout=900' in Path(d['wrapper_path']).read_text()\nassert h(Path(d['command'][0]))==d['python_executable_sha256']\nassert h(Path(d['log_path']))==d['log_sha256']\nassert h(Path(d['aggregate_path']))==d['aggregate_sha256']=='70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77'\nold=Path('artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-01.json')\nassert Path(d['aggregate_path']).read_bytes()==old.read_bytes()\nassert d['aggregate_bytes_equal_attempt01'] and d['source_and_prior_artifacts_unchanged']\nassert not d['primary_all_parity_passed'] and not d['supplementary_all_parity_passed'] and not d['scientific_admission']\nlog=Path(d['log_path']).read_text().splitlines()\nassert sum(line.startswith('Received complete ') for line in log)==12\nassert log[-1].startswith('Technical array receiving diagnostic_complete:')\nprint(json.dumps({'status':'passed','receipt_sha256':h(receipt),'elapsed_seconds':d['elapsed_seconds'],'timeout_seconds':d['timeout_seconds'],'observed_exit_code':d['observed_exit_code'],'source_and_prior_artifacts':len(d['source_and_prior_artifact_sha256_after']),'aggregate_byte_identical':True,'aggregate_sha256':d['aggregate_sha256'],'wrapper_sha256':d['wrapper_sha256'],'log_sha256':d['log_sha256'],'original_attempt_preserved':True,'original_deadline_gap_not_rewritten':True},sort_keys=True))\n",
+      "execution": {
+        "aggregate_byte_identical": true,
+        "aggregate_sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+        "elapsed_seconds": 276.2953425200003,
+        "log_sha256": "a877878ee56b75e17bcef72f6de63cc8c96f7e61c2c44d9e2bc8b0861824cb22",
+        "observed_exit_code": 0,
+        "original_attempt_preserved": true,
+        "original_deadline_gap_not_rewritten": true,
+        "receipt_sha256": "bda1fd24c5a173892afcc78ec31c5c5a1edc922c59d25e1c5584ba09068f09df",
+        "source_and_prior_artifacts": 6,
+        "status": "passed",
+        "timeout_seconds": 900,
+        "wrapper_sha256": "ab52a435ab24c8812b53711e02a8bbac54d565f253038056b324d7b2b6b403fe"
+      },
+      "exit_code": 0,
+      "tool_chunk": "b6d1ef"
+    },
+    "E13": {
+      "description": "Independent source/runtime/input/output/hash audit of bounded R attempts02 and current-main Rust replay. No producer process rerun by this reviewer; Rust correctness remains independently reviewed by platform_reference.",
+      "replay_python": "import hashlib,json,subprocess\nfrom pathlib import Path\nroot=Path.cwd()\ndef h(p):\n with p.open('rb') as f:return hashlib.file_digest(f,'sha256').hexdigest()\nbase=root/'artifacts/verification/rare-disease-foundations'\nruntime=root/'artifacts/runtime/technical-array'\ninputs=root/'artifacts/integration/gm12878-technical-inputs'\ne=root/'research/qualification/rare-disease-foundations-2026-12-14'\nrecords=[]\nexpected={'EPIC':'408ae50633a79687e64f0a523bfdfe21dc44cba5647da3bf36abf098e26aa8ac','EPICv2':'40f5b72c56597c56ee957c683c9d37fd59087d120f846a15154e2e5fc101c27f'}\nfor platform in ('EPIC','EPICv2'):\n out=base/f'r-reference-{platform}-attempt-02'\n receipt=out/'execution-receipt.json';d=json.loads(receipt.read_text())\n assert h(receipt)==expected[platform]\n old_path=root/d['original_execution_receipt'];old=json.loads(old_path.read_text())\n assert h(old_path)==d['original_execution_receipt_sha256']\n assert d['status']=='passed_bounded_replay_with_identical_original_outputs' and d['actual_exit_code']==0\n assert d['timeout_seconds']==900 and not d['deadline_exceeded'] and 0<d['elapsed_monotonic_seconds']<900\n assert d['command'][:-1]==old['command'][:-1] and d['command'][-1]==str(out)\n assert d['environment']==old['environment']\n assert d['output_sha256']==old['output_sha256'] and d['output_files_compared']==23\n assert d['output_hash_mismatches']==[] and d['all_original_output_hashes_identical']\n assert d['comparison_contract_sha256']==h(e/'technical-array-comparison/contract.json')\n assert d['script_sha256']==h(root/'scripts/tests/technical_array_reference.R')\n for key in ('r_source_revision','r_source_sha256','runtime_binary_sha256','runtime_receipt_sha256','declared_input_objects'):\n  assert d[key]==old[key]\n for name,pin in d['r_source_sha256'].items():assert h(runtime/'r-source'/name)==pin\n for name,pin in d['runtime_binary_sha256'].items():assert h(runtime/name)==pin\n assert h(runtime/'runtime-receipt.json')==d['runtime_receipt_sha256']\n for name,pin in d['declared_input_objects'].items():\n  p=inputs/name;assert p.stat().st_size==pin['bytes'] and h(p)==pin['sha256']\n for name,pin in d['output_sha256'].items():assert h(out/name)==pin\n label='epic' if platform=='EPIC' else 'epicv2'\n for stream in ('stdout','stderr'):\n  assert h(runtime/f'{label}-reference-attempt-02.{stream}.log')==d[stream+'_sha256']\n records.append({'platform':platform,'receipt_sha256':h(receipt),'elapsed_monotonic_seconds':d['elapsed_monotonic_seconds'],'timeout_seconds':d['timeout_seconds'],'peak_child_rss_kib':d['peak_child_rss_kib'],'actual_exit_code':0,'all23_outputs_identical':True,'six_stage_hashes_identical':True,'original_receipt_unchanged':True})\npath=e/'technical-array-comparison/rust-current-main-execution.json';d=json.loads(path.read_text())\nassert h(path)=='f77708e73c30e10387bdeda60bdc38e031e975b2bf9290d25780ba3d286b9be6'\nassert d['candidate_base']=='e777a1ceee6973081394f72423eabaff21bd8f6b'\nassert subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()==d['candidate_base']\nold=json.loads((base/'technical-array-execution/Rust/execution.json').read_text())\nassert d['outputs']==old['outputs'] and d['inputs']==old['inputs']\nassert len(d['source_files'])==18\nfor name,pin in d['source_files'].items():assert h(root/name)==pin\nbinary=Path(d['commands'][0]['argv'][0]);assert h(binary)==d['binary_sha256']\nfor cmd in d['commands']:\n assert cmd['returncode']==0 and 0<cmd['elapsed_seconds']<900\n out=Path(cmd['argv'][-1]);platform=cmd['argv'][1]\n assert set(p.name for p in out.iterdir())==set(d['outputs'][platform])\n for name,meta in d['outputs'][platform].items():\n  assert (out/name).stat().st_size==meta['bytes'] and h(out/name)==meta['sha256']\n parent=out.parent\n for stream in ('stdout','stderr'):\n  assert h(parent/(platform+'.'+stream+'.log'))==cmd[stream+'_sha256']\nprint(json.dumps({'status':'passed','bounded_R_replays':records,'current_main_Rust':{'receipt_sha256':h(path),'candidate_base':d['candidate_base'],'source_files':len(d['source_files']),'binary_sha256':d['binary_sha256'],'output_objects':sum(len(v) for v in d['outputs'].values()),'all14_outputs_identical_to_original':True,'all12_stage_hashes_identical_to_aggregate':True,'elapsed_seconds':[c['elapsed_seconds'] for c in d['commands']],'source_correctness_independent_review':'platform_reference; excluded from this reviewer because own adapter'},'scope':'Read-only source/input/output/receipt integrity audit of separately executed new replays; no reviewer rerun.'},sort_keys=True))\n",
+      "execution": {
+        "bounded_R_replays": [
+          {
+            "actual_exit_code": 0,
+            "all23_outputs_identical": true,
+            "elapsed_monotonic_seconds": 88.568768,
+            "original_receipt_unchanged": true,
+            "peak_child_rss_kib": 947256,
+            "platform": "EPIC",
+            "receipt_sha256": "408ae50633a79687e64f0a523bfdfe21dc44cba5647da3bf36abf098e26aa8ac",
+            "six_stage_hashes_identical": true,
+            "timeout_seconds": 900
+          },
+          {
+            "actual_exit_code": 0,
+            "all23_outputs_identical": true,
+            "elapsed_monotonic_seconds": 115.508969,
+            "original_receipt_unchanged": true,
+            "peak_child_rss_kib": 1034648,
+            "platform": "EPICv2",
+            "receipt_sha256": "40f5b72c56597c56ee957c683c9d37fd59087d120f846a15154e2e5fc101c27f",
+            "six_stage_hashes_identical": true,
+            "timeout_seconds": 900
+          }
+        ],
+        "current_main_Rust": {
+          "all12_stage_hashes_identical_to_aggregate": true,
+          "all14_outputs_identical_to_original": true,
+          "binary_sha256": "7deeb3bda2c82478144f306e4d5eaa9d0bcf3a4620670e8a83509b463a0006a7",
+          "candidate_base": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+          "elapsed_seconds": [
+            14.616,
+            7.648
+          ],
+          "output_objects": 14,
+          "receipt_sha256": "f77708e73c30e10387bdeda60bdc38e031e975b2bf9290d25780ba3d286b9be6",
+          "source_correctness_independent_review": "platform_reference; excluded from this reviewer because own adapter",
+          "source_files": 18
+        },
+        "scope": "Read-only source/input/output/receipt integrity audit of separately executed new replays; no reviewer rerun.",
+        "status": "passed"
+      },
+      "exit_code": 0,
+      "tool_chunk": "01f8a7",
+      "bounded_R_orchestrator": {
+        "path": "artifacts/verification/rare-disease-foundations/r-bounded-replay.py",
+        "sha256": "0c293cbf09d7cc5f7613a91c87c55c8a8ddfd68ac02f72e65421c2f05c321aaa",
+        "source_text": "import datetime, hashlib, json, os, resource, subprocess, sys, time\nfrom pathlib import Path\nos.umask(0o077)\nROOT=Path('/workspace/scratch/03a6da80ac0c/rare-disease-foundations')\nBASE=ROOT/'artifacts/verification/rare-disease-foundations'\nRUNTIME=ROOT/'artifacts/runtime/technical-array'\nPRIVATE=ROOT/'artifacts/integration/gm12878-technical-inputs'\nPLATFORM=sys.argv[1]\nassert PLATFORM in ('EPIC','EPICv2')\nOLD=BASE/f'r-reference-{PLATFORM}-attempt-01'\nNEW=BASE/f'r-reference-{PLATFORM}-attempt-02'\nORIGINAL=OLD/'execution-receipt.json'\nEXPECTED_RECEIPTS={'EPIC':'f926fee68850c6073685955be5abeb6c4f876b5683818eb90bf389b64d4694a5','EPICv2':'6ff9846ac27805b80153c7788fe03ebb326c3b4f243ce35ee12c1c148ddda582'}\ndef sha(path):\n    result=hashlib.sha256()\n    with path.open('rb') as stream:\n        while chunk:=stream.read(1024*1024):result.update(chunk)\n    return result.hexdigest()\nassert sha(ORIGINAL)==EXPECTED_RECEIPTS[PLATFORM]\noriginal=json.loads(ORIGINAL.read_text())\ncommand=original['command'].copy()\nassert command[-1]==str(OLD)\ncommand[-1]=str(NEW)\nassert not NEW.exists()\nstdout=RUNTIME/f'{PLATFORM.lower()}-reference-attempt-02.stdout.log'\nstderr=RUNTIME/f'{PLATFORM.lower()}-reference-attempt-02.stderr.log'\nfor path in (stdout,stderr):assert not path.exists()\ncontract=ROOT/'research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json'\ndef verify():\n    assert sha(ROOT/'scripts/tests/technical_array_reference.R')==original['script_sha256']\n    assert sha(contract)==original['comparison_contract_sha256']\n    assert sha(RUNTIME/'runtime-receipt.json')==original['runtime_receipt_sha256']\n    for name,value in original['r_source_sha256'].items():assert sha(RUNTIME/'r-source'/name)==value\n    for name,value in original['runtime_binary_sha256'].items():assert sha(RUNTIME/name)==value\n    for name,value in original['declared_input_objects'].items():\n        path=PRIVATE/name\n        assert path.stat().st_size==value['bytes'] and sha(path)==value['sha256']\n    assert sha(ORIGINAL)==EXPECTED_RECEIPTS[PLATFORM]\n    for name,value in original['output_sha256'].items():assert sha(OLD/name)==value\nverify()\nreceipt={'schema_version':1,'platform':PLATFORM,'status':'running','started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'original_execution_receipt':str(ORIGINAL.relative_to(ROOT)),'original_execution_receipt_sha256':EXPECTED_RECEIPTS[PLATFORM],'original_execution_deadline_evidence':'Original execution had no retained enforced outer deadline or monotonic elapsed; this is a distinct bounded replay.','command':command,'environment':original['environment'],'timeout_seconds':900,'timeout_mechanism':'Python subprocess.run(argv, timeout=900) with no shell; timeout kills/waits for this direct R process.','script_sha256':original['script_sha256'],'r_source_revision':original['r_source_revision'],'r_source_sha256':original['r_source_sha256'],'runtime_binary_sha256':original['runtime_binary_sha256'],'runtime_receipt_sha256':original['runtime_receipt_sha256'],'declared_input_objects':original['declared_input_objects'],'comparison_contract_sha256':original['comparison_contract_sha256'],'checks_before_execution':'adapter, ten complete original R files, runtime binaries/receipt, all nine declared inputs, contract, original receipt and all original output hashes matched','orchestrator_sha256':sha(Path(__file__)),'scientific_admission':False,'parity_accepted':False,'per_probe_outputs_private':True}\ncontrol=RUNTIME/f'{PLATFORM.lower()}-reference-attempt-02-control.json'\nwith control.open('x') as stream:stream.write(json.dumps(receipt,indent=2)+'\\n')\nstarted=time.monotonic()\ntry:\n    with stdout.open('x') as out,stderr.open('x') as err:\n        run=subprocess.run(command,cwd=ROOT,env={**os.environ,**original['environment']},stdin=subprocess.DEVNULL,stdout=out,stderr=err,timeout=900,check=False)\n    receipt['actual_exit_code']=run.returncode\n    receipt['deadline_exceeded']=False\nexcept subprocess.TimeoutExpired as error:\n    receipt['actual_exit_code']=None\n    receipt['deadline_exceeded']=True\n    receipt['error_type']=type(error).__name__\n    receipt['error']='Direct R process exceeded enforced 900-second deadline.'\nexcept OSError as error:\n    receipt['actual_exit_code']=None\n    receipt['deadline_exceeded']=False\n    receipt['error_type']=type(error).__name__\n    receipt['error']=str(error)\nfinally:\n    receipt['elapsed_monotonic_seconds']=round(time.monotonic()-started,6)\n    receipt['peak_child_rss_kib']=resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss\n    receipt['peak_rss_scope']='Linux getrusage(RUSAGE_CHILDREN).ru_maxrss in a fresh one-platform wrapper whose only launched child is this R command; unit KiB.'\n    receipt['completed_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()\n    receipt['stdout_sha256']=sha(stdout)\n    receipt['stderr_sha256']=sha(stderr)\ntry:\n    verify()\n    receipt['checks_after_execution']='All original source/runtime/input/contract/receipt/output bindings still match; originals unchanged.'\n    receipt['output_sha256']={p.name:sha(p) for p in sorted(NEW.iterdir()) if p.is_file()} if NEW.is_dir() else {}\n    receipt['complete_original_file_set_match']=set(receipt['output_sha256'])==set(original['output_sha256'])\n    mismatches=[name for name,value in original['output_sha256'].items() if receipt['output_sha256'].get(name)!=value]\n    receipt['output_hash_mismatches']=mismatches\n    receipt['output_files_compared']=len(original['output_sha256'])\n    receipt['all_original_output_hashes_identical']=not mismatches and receipt['complete_original_file_set_match']\n    if receipt['actual_exit_code']==0 and not receipt['deadline_exceeded'] and receipt['all_original_output_hashes_identical']:\n        receipt['status']='passed_bounded_replay_with_identical_original_outputs'\n    else:receipt['status']='failed_bounded_replay_or_output_identity'\nexcept Exception as error:\n    receipt['status']='failed_post_execution_binding'\n    receipt['post_execution_error']=str(error)\nif NEW.is_dir():\n    with (NEW/'execution-receipt.json').open('x') as stream:stream.write(json.dumps(receipt,indent=2,allow_nan=False)+'\\n')\ncontrol.write_text(json.dumps(receipt,indent=2,allow_nan=False)+'\\n')\nprint(json.dumps({'platform':PLATFORM,'status':receipt['status'],'exit_code':receipt.get('actual_exit_code'),'elapsed_monotonic_seconds':receipt['elapsed_monotonic_seconds'],'peak_child_rss_kib':receipt['peak_child_rss_kib'],'output_files_compared':receipt.get('output_files_compared'),'all_original_output_hashes_identical':receipt.get('all_original_output_hashes_identical'),'output_hash_mismatches':receipt.get('output_hash_mismatches'),'receipt':str((NEW/'execution-receipt.json').relative_to(ROOT)),'receipt_sha256':sha(NEW/'execution-receipt.json') if NEW.is_dir() else None}),flush=True)\nraise SystemExit(0 if receipt['status']=='passed_bounded_replay_with_identical_original_outputs' else 1)",
+        "independently_inspected": "Direct subprocess.run timeout900, monotonic timing, pre/post exact source/input checks, new-only output paths, full original/new output equality and separately retained original deadline gap."
+      },
+      "current_main_source_correctness": "Platform_reference owns independent review of changed run_qcdpb transaction wrapper / blank-prefix guard and the unchanged technical Rust adapter.",
+      "current_main_Rust_orchestrator": {
+        "path": "/workspace/scratch/03a6da80ac0c/tooling/run_technical_current_native.py",
+        "sha256": "d1a7b58ce8177e211a0b26084e84f72e11a800bab07848fdc00fa44e4f0fd5be",
+        "source_text": "import datetime, json, pathlib, shlex, subprocess, sys, time\nroot=pathlib.Path('/workspace/scratch/03a6da80ac0c/rare-disease-foundations')\nsys.path.insert(0,str(root/'scripts'))\nfrom qualify_preprocessing import check_source\nfrom qualify_limma import digest\nbase=root/'artifacts/verification/rare-disease-foundations/technical-array-execution'\nbase.mkdir(exist_ok=True)\ncontract_path=root/'research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json'\nassert digest(contract_path)=='7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302'\ncontract=json.loads(contract_path.read_text())\ninputs=root/'artifacts/integration/gm12878-technical-inputs'\nnative=root/'artifacts/integration/sesame-foundations-native'\ncheck_source(native,contract)\nmode=sys.argv[1]\nparent=base/(mode+'-current-main')\nparent.mkdir()\nreceipt={'schema_version':1,'engine':mode,'started_utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'contract_sha256':digest(contract_path),'commands':[],'source_files':{},'inputs':{},'outputs':{}}\ndef command(args,name):\n start=time.monotonic()\n with (parent/(name+'.stdout.log')).open('x') as out,(parent/(name+'.stderr.log')).open('x') as err:\n  p=subprocess.run(args,cwd=root,stdout=out,stderr=err,timeout=900)\n receipt['commands'].append({'argv':args,'returncode':p.returncode,'elapsed_seconds':round(time.monotonic()-start,3),'stdout_sha256':digest(parent/(name+'.stdout.log')),'stderr_sha256':digest(parent/(name+'.stderr.log'))})\n (parent/'execution.json').write_text(json.dumps(receipt,indent=2)+'\\n')\n if p.returncode: raise RuntimeError(name+' failed '+str(p.returncode))\nif mode=='C':\n paths=[root/'scripts/tests/technical_array_reference.c']\n objects=sorted((native/'src').glob('*.o'))\n linked=[*objects,native/'YAME/libyame.a',native/'YAME/htslib/libhts.a']\n receipt['native_object_hashes']={str(p.relative_to(native)):digest(p) for p in linked}\n linker=subprocess.check_output([str(native/'YAME/yame-config'),'--libs'],text=True)\n binary=parent/'technical-reference'\n command(['cc','-std=c11','-O2','-Wall','-Wextra','-Werror','-I'+str(native/'include'),str(paths[0]),*map(str,objects),*shlex.split(linker),'-o',str(binary)],'build')\n receipt['binary_sha256']=digest(binary)\nelif mode=='Rust':\n paths=[root/'rust-toolchain.toml',root/'tools/sesame-rs/Cargo.toml',root/'tools/sesame-rs/Cargo.lock']\n paths+=sorted((root/'tools/sesame-rs/crates').glob('*/src/*.rs'))\n paths+=sorted((root/'tools/sesame-rs/crates').glob('*/Cargo.toml'))\n paths+=[root/'tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs']\n binary=root/'tools/sesame-rs/target/release/examples/qualify_technical_array'\n receipt['binary_sha256']=digest(binary)\nelse: raise ValueError(mode)\nreceipt['source_files']={str(p.relative_to(root)):digest(p) for p in paths}\nreceipt['candidate_base']=subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()\nfor platform,entry in contract['platforms'].items():\n for item in [*entry['raw_objects'].values(),*entry['assets'].values()]:\n  path=inputs/item['path']; assert path.stat().st_size==item['bytes'] and digest(path)==item['sha256']\n  receipt['inputs'][item['path']]={'bytes':item['bytes'],'sha256':digest(path)}\n assets=entry['assets']; order=str(inputs/assets['ordering']['path'])\n green=next(inputs/v['path'] for k,v in entry['raw_objects'].items() if '_Grn.' in k)\n red=next(inputs/v['path'] for k,v in entry['raw_objects'].items() if '_Red.' in k)\n destination=parent/platform\n if mode=='C': args=[str(binary),platform,order,str(inputs/assets['mask']['path']),str(green),str(red),str(destination)]\n else: args=[str(binary),platform,order,str(inputs/assets['quality']['path']),str(green),str(red),entry['barcode'],str(destination)]\n command(args,platform)\n receipt['outputs'][platform]={p.name:{'bytes':p.stat().st_size,'sha256':digest(p)} for p in sorted(destination.iterdir()) if p.is_file()}\n print(mode,platform,'completed',flush=True)\nassert receipt['source_files']=={str(p.relative_to(root)):digest(p) for p in paths}\ncheck_source(native,contract)\nreceipt['completed_utc']=datetime.datetime.now(datetime.timezone.utc).isoformat()\nreceipt['status']='executed_complete_outputs_not_yet_compared'\n(parent/'execution.json').write_text(json.dumps(receipt,indent=2)+'\\n')\nprint(mode,'receipt',digest(parent/'execution.json'),flush=True)",
+        "independently_inspected": "New exclusive Rust-current-main destination, actual git HEAD recorded, exact current source/binary/input hashes, direct producer subprocess.run(timeout=900), monotonic elapsed, all output hashes and post-run source verification.",
+        "tool_chunk": "8138d3"
+      }
+    },
+    "E14": {
+      "description": "Independent byte-identity check of proposed repository evidence copies against retained private originals. This records candidate copies, not publication or receiving-main delivery.",
+      "tool_chunk": "6eeecb",
+      "candidate_evidence_copy_bindings": {
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receipt.json": {
+          "bytes": 112587,
+          "sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77",
+          "byte_identical_to": "artifacts/verification/rare-disease-foundations/technical-array-comparison-attempt-02.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/c-execution.json": {
+          "bytes": 13750,
+          "sha256": "c19902d01465bc9bcbcc93c6ae2df7551ecd8ec9bcd3755755087e7044f3bdec",
+          "byte_identical_to": "artifacts/verification/rare-disease-foundations/technical-array-execution/C/execution.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/rust-execution.json": {
+          "bytes": 9877,
+          "sha256": "12f336b326b0893cb0b8e129900a7c0a8d4fc411d5f2ff864359744758310263",
+          "byte_identical_to": "artifacts/verification/rare-disease-foundations/technical-array-execution/Rust/execution.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receiver-execution.json": {
+          "bytes": 2389,
+          "sha256": "3f0ffe9f5548941d864b1b76ad38d79495d3e500079084f17ca1974adbb4f742",
+          "byte_identical_to": "artifacts/runtime/technical-array/receiver-execution-receipt.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receiver-bounded-execution.json": {
+          "bytes": 4111,
+          "sha256": "bda1fd24c5a173892afcc78ec31c5c5a1edc922c59d25e1c5584ba09068f09df",
+          "byte_identical_to": "artifacts/runtime/technical-array/receiver-execution-attempt-02.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epic-execution.json": {
+          "bytes": 7367,
+          "sha256": "f926fee68850c6073685955be5abeb6c4f876b5683818eb90bf389b64d4694a5",
+          "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-01/execution-receipt.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epicv2-execution.json": {
+          "bytes": 7465,
+          "sha256": "6ff9846ac27805b80153c7788fe03ebb326c3b4f243ce35ee12c1c148ddda582",
+          "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-01/execution-receipt.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epic-bounded-execution.json": {
+          "bytes": 8352,
+          "sha256": "408ae50633a79687e64f0a523bfdfe21dc44cba5647da3bf36abf098e26aa8ac",
+          "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPIC-attempt-02/execution-receipt.json"
+        },
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/r-epicv2-bounded-execution.json": {
+          "bytes": 8454,
+          "sha256": "40f5b72c56597c56ee957c683c9d37fd59087d120f846a15154e2e5fc101c27f",
+          "byte_identical_to": "artifacts/verification/rare-disease-foundations/r-reference-EPICv2-attempt-02/execution-receipt.json"
+        }
+      }
+    }
+  },
+  "historical_base_revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+  "repair_history": [
+    {
+      "id": "REPLAY-DEADLINE-EVIDENCE-01",
+      "original_observation": "Original receiver and both R executions had no retained enforced outer deadline; tool yield intervals were not deadlines.",
+      "action": "Parent authorized distinct bounded replays by the original receiver author and platform reviewer, without source/schema/tolerance changes.",
+      "actual_result": "Receiver aggregate byte-identical and all 46 R output hashes unchanged under direct 900-second deadlines. Original attempts remain preserved.",
+      "evidence": [
+        "E09",
+        "E12",
+        "E13",
+        "E14"
+      ],
+      "status": "resolved"
+    },
+    {
+      "id": "PEER-EVIDENCE-INDEX-01",
+      "original_observation": "The detailed peer reference report initially lacked the required top-level evidence index.",
+      "action": "The peer report's owner added the evidence index and preserved all prior findings/amendments.",
+      "actual_result": "Final exact hash verified and all required panel-v2 receipt/adversarial fields present; no implementation or numerical-result change.",
+      "evidence": [
+        "E10"
+      ],
+      "status": "resolved"
+    }
+  ],
+  "frozen_for_integration": true,
+  "freeze_scope": "This review file is final at the recorded candidate/source/evidence bindings. Further material source or evidence changes require an explicit amendment; parent-owned strict/hosted/receiving records remain separate."
+}

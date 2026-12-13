@@ -578,3 +578,29 @@ This implements the engineering boundaries and synthetic checks. SRS-08 real
 array preprocessing/masks and SRS-10 matched C/R mapping comparators remain
 separate acceptance work; these batch descriptions are not marked complete.
 No existing scientific route, numerical tolerance or dependency changes.
+
+## 14 December — native reference and measured mapping follow-up
+
+The [initial foundation package][rd-foundation-followup] is received through
+PR #267 at `aedbc0362141223de8bdc2fa500c41b71a154d5f`. Its substantive
+follow-up `WP-RD-NATIVE-PARITY-01` closes native platform-mask receiving and
+the fixed synthetic C/R/Rust mapping comparator. Every full probe identity,
+replicate, held cell and absent target remains represented.
+
+SRS-08 now has two explicitly sourced public GM12878 technical arrays and
+complete raw/Q/C/D/P/B exports from unchanged pinned C/R and existing Rust.
+Full-family comparisons retain original tolerances and per-stage outcomes.
+The selected EPIC source reveals an undocumented sorted-address assumption
+in the native C reader; its failed original output is preserved. Rust D/P/B
+and derived beta semantics also remain implementation-specific until exact
+parity is demonstrated. The reference and Rust replacement decisions stay
+separate; no optional backend is promoted by diagnostic execution alone.
+
+SRS-10 adds a named first-source-row-including-missing rule. Its actual
+C/R/Rust fixture comparison agrees on twelve first-row cells and ten native
+mean cells; two absent-target cells remain in the receiving family. Existing
+first-finite behavior is unchanged and its declared difference is tested.
+These results qualify the stated mapping semantics, not real genomic-build
+identity or scientific cohort admission.
+
+[rd-foundation-followup]: qualification/rare-disease-foundations-2026-12-14/README.md

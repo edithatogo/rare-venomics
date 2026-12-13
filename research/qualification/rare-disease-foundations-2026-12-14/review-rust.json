@@ -11,7 +11,10 @@
   "reviewers": [
     {
       "context": "/root/platform_reference",
-      "role_ids": ["R03", "R05"],
+      "role_ids": [
+        "R03",
+        "R05"
+      ],
       "independent_of_author_context": "/root/rust_exchange",
       "model": "GPT-6 Astra Pro",
       "limitation": "One actual independent reviewer applying two engineering lenses, not two independent reviewers or external human peer review."
@@ -147,12 +150,31 @@
     ],
     "cwd": "repository root",
     "environment": "Task-installed Cargo/Rustup with explicit CARGO_HOME, RUSTUP_HOME and PATH; Rust 1.95.0 selected in both commands.",
-    "observed_values": {"passed": 4, "failed": 0, "exit_code": 0},
-    "named_exchange_srs09": {"passed": 6, "failed": 0, "exit_code": 0},
-    "measured_mapping_srs10": {"passed": 8, "failed": 0, "exit_code": 0},
-    "observed_preprocess_bridge_srs09": {"passed": 2, "failed": 0, "exit_code": 0},
+    "observed_values": {
+      "passed": 4,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "named_exchange_srs09": {
+      "passed": 6,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "measured_mapping_srs10": {
+      "passed": 8,
+      "failed": 0,
+      "exit_code": 0
+    },
+    "observed_preprocess_bridge_srs09": {
+      "passed": 2,
+      "failed": 0,
+      "exit_code": 0
+    },
     "total_passed": 20,
-    "tool_output_locators": ["exec_command chunk 388831", "write_stdin chunk ebdb40"],
+    "tool_output_locators": [
+      "exec_command chunk 388831",
+      "write_stdin chunk ebdb40"
+    ],
     "retention_limit": "Independent command stdout is retained in this task's tool transcript. No duplicate test log file was created by this reviewer; final integrated test receipts are the integrator's responsibility."
   },
   "adversarial_findings": [
@@ -220,11 +242,16 @@
   ],
   "not_applicable_checks": [
     {
-      "role_ids": ["R01", "R02"],
+      "role_ids": [
+        "R01",
+        "R02"
+      ],
       "reason": "No participant, phenotype, molecular eligibility, age or longitudinal scientific data enter this engineering-only review."
     },
     {
-      "role_ids": ["R04"],
+      "role_ids": [
+        "R04"
+      ],
       "reason": "This review does not establish an admitted cohort, estimand, scientific testing family or independent eBayes numerical parity. The fixed demonstration and its held full-family boundary are scoped separately."
     }
   ],
@@ -248,7 +275,10 @@
     {
       "repository": "limma-rust",
       "revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
-      "files_read": ["tests/common/matrix.rs", "examples/export_named.rs"],
+      "files_read": [
+        "tests/common/matrix.rs",
+        "examples/export_named.rs"
+      ],
       "head_and_clean_worktree_verified": true
     },
     {
@@ -257,6 +287,165 @@
       "reported_result": "passed_expected_full_eight_rejection_and_fixed_six_feature_selection",
       "independently_reverified_by_this_reviewer": false,
       "review_assignment": "separate integration reviewer"
+    }
+  ],
+  "amendments": [
+    {
+      "review_id": "rare-disease-foundations-rust-mapping-amendment-2026-12-14",
+      "reviewed_on": "2026-12-14",
+      "timezone": "Australia/Brisbane",
+      "candidate_revision": "d37b1833ccb3193bdebddc4f06d0362b88eb5787",
+      "candidate_revision_scope": "Local base before uncommitted native-comparator follow-on changes; exact reviewed candidates are the hashes below.",
+      "scope": "Independent read-only review of the three newly changed Rust mapping files; no reviewed code edits.",
+      "execution_mode": "actual_separate_independent_agent_context",
+      "reviewer": "/root/platform_reference",
+      "author": "/root/rust_exchange",
+      "role_ids": [
+        "R03",
+        "R05"
+      ],
+      "candidate_file_sha256": {
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "3caf76d53a6048db8019fab35f2d823746c2b6d7c7bd69e606ef3b2c88cb8a73",
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs": "25810214ed571d1b28d6405eb9ad8c4d58b3e6271c50c4603dd347d3fb67a949",
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs": "ac9d6d15ab08998f0da409dfc9de5f41ff9ba47a42486e6b950ed36c35559251"
+      },
+      "findings": [
+        {
+          "id": "RD-RUST-R03-08",
+          "role_id": "R03",
+          "severity": "observation",
+          "claim_or_check": "FirstSourceRowIncludingMissing is a separate declared policy and does not change legacy FirstSource first-finite selection.",
+          "evidence": [
+            "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: apply/apply_first_source_row_including_missing/apply_with_policy",
+            "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: first_source_row_preserves_missing_first_cells_and_complete_lineage",
+            "amendment focused_tests"
+          ],
+          "observation": "The added marker type and selection enum distinguish the new first-row policy. Selection is position==0 in each ordered source membership vector. Existing FirstSource still finds the first finite analysis value and MeanObserved keeps its existing finite-value aggregation. Independent execution yielded NA for the missing-first cell under first_source_row and 0.5 under first_finite.",
+          "interpretation": "The native C/R first-row behavior can be compared explicitly without silently changing the existing Rust rule or disguising missingness.",
+          "recommended_action": "Retain explicit policy names in interchange and comparator receipts.",
+          "status": "resolved"
+        },
+        {
+          "id": "RD-RUST-R03-09",
+          "role_id": "R03",
+          "severity": "observation",
+          "claim_or_check": "First-row selection does not rescue mapping conflicts or protected statuses on unselected rows.",
+          "evidence": [
+            "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs: source_flags/mapping_held/protected",
+            "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: first_source_row_does_not_hide_a_later_mapping_conflict/protected_replicate_statuses_cannot_be_rescued_by_another_measurement"
+          ],
+          "observation": "Application scans all members and unions their original statuses before accepting the selected value. Any ambiguous/coordinate/strand/channel mapping conflict or QC_HELD, MAPPING_AMBIGUOUS or SUSPECTED_STRUCTURAL_LOSS flag holds the target, including a later member. Target membership, source indices, dispositions, status union and zero contributing counts remain available.",
+          "interpretation": "Choosing the first row changes the selection rule while preserving the previously reviewed conservative hold boundary.",
+          "recommended_action": "Keep held targets in the complete target universe and preserve source_status_union in downstream transport.",
+          "status": "resolved"
+        },
+        {
+          "id": "RD-RUST-R05-10",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "Ordering, NA reason preservation and extreme numeric behavior remain explicit.",
+          "evidence": [
+            "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs: first_source_row_uses_declared_source_order_not_sorted_identity/exact_source_axis_and_finite_arithmetic_are_required",
+            "amendment attempted_falsification"
+          ],
+          "observation": "Independent tests passed for swapped lexical order, missing-first/later/both cells, finite failed first measurements, mismatched source axes, mapping conflicts, beta-scale preservation and extreme finite arithmetic. The new policy performs selection only; it never sums finite values. MeanObserved overflow rejection is retained. Missing/absent targets remain NaN with reason flags, and the full source status union is preserved.",
+          "interpretation": "No evidence of accidental sorting, first-finite fallback in the new policy, scale conversion, lost denominator or nonfinite numeric fabrication was found.",
+          "recommended_action": "Do not infer source eligibility from output flags alone; the declared mapping and source union remain required lineage.",
+          "status": "resolved"
+        },
+        {
+          "id": "RD-RUST-R05-11",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "The executable comparator fixture is fixed and wholly synthetic, with an exact source audit and complete target outputs.",
+          "evidence": [
+            "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs",
+            "artifacts/verification/rare-disease-foundations/mapping-review/input-audit.tsv",
+            "artifacts/verification/rare-disease-foundations/mapping-review/command-1.stdout"
+          ],
+          "observation": "The example constructs eight literal full source IDs by two assays, six explicit targets and an explicit mapping array. It accepts no external observations. Its optional audit uses create_new, preserving an existing file rather than overwriting it. Reviewer execution produced 16 audited input cells and 36 output cells (six targets by two assays by three policies), with exact target/assay order, flags, contributor counts and full source-index membership. Audit values and flags were programmatically checked against the literal fixture.",
+          "interpretation": "This is a reproducible engineering comparator input; the ObservedCorrected origin is a synthetic declared stage, not proof of an actual corrected array. External C/R equality still requires its separate executed receiving evidence.",
+          "recommended_action": "Keep synthetic-only and separate external-comparator claims explicit in the final qualification.",
+          "status": "resolved"
+        }
+      ],
+      "focused_tests": {
+        "reviewer_execution": true,
+        "rust_toolchain": "1.95.0",
+        "commands": [
+          "cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-preprocess --test measured_mapping_srs10",
+          "cargo +1.95.0 run --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-preprocess --example qualify_mapping -- --input-audit <new temporary audit path>"
+        ],
+        "test_passed": 11,
+        "test_failed": 0,
+        "command_exit_codes": [
+          0,
+          0
+        ],
+        "input_audit_cells": 16,
+        "projection_cells": 36,
+        "fixed_audit_identity_value_flag_order_assertions_passed": true
+      },
+      "evidence": [
+        {
+          "path": "artifacts/verification/rare-disease-foundations/mapping-review/command-0.stderr",
+          "bytes": 194,
+          "sha256": "8a0323f152457d0af285ef9e2593ddfe0dafa17a6028f070d9e0eab270f1db71"
+        },
+        {
+          "path": "artifacts/verification/rare-disease-foundations/mapping-review/command-0.stdout",
+          "bytes": 964,
+          "sha256": "7e2900562439a47f05f7d47727d252e7754be9ab351d8ff525a927d2898de03b"
+        },
+        {
+          "path": "artifacts/verification/rare-disease-foundations/mapping-review/command-1.stderr",
+          "bytes": 291,
+          "sha256": "b46ee6c6637c58ed0bd90bb3c84f7206ffdf613dc497a591658e02e6f598f6f5"
+        },
+        {
+          "path": "artifacts/verification/rare-disease-foundations/mapping-review/command-1.stdout",
+          "bytes": 1455,
+          "sha256": "968e83ede1256470d0ace318fcfaeeec48df5c403415f3d8418d9450de2b4ffb"
+        },
+        {
+          "path": "artifacts/verification/rare-disease-foundations/mapping-review/input-audit.tsv",
+          "bytes": 416,
+          "sha256": "ab47ac913c5bf718e755a5c09508fb31e6e9f038738d5ab0ebfec4cb5bda3024"
+        }
+      ],
+      "adversarial_findings": [],
+      "strongest_alternative_explanation": "A first-row API could merely rename the old first-finite selection or conceal held later sources. Independent missing-first and later-conflict tests falsified both alternatives.",
+      "attempted_falsification": [
+        {
+          "challenge": "Missing first row followed by a finite replicate might be rescued.",
+          "actual_method": "Read selector position check; independently ran first-source-row tests and inspected actual fixed example.",
+          "outcome": "New policy retains NA and reason union; old policy retains its separate first-finite result."
+        },
+        {
+          "challenge": "Lexical identity ordering or a later protected conflict could alter the chosen source or disappear.",
+          "actual_method": "Read source-index construction and full-member scan; independently ran declared-order and later-conflict/protected-status tests.",
+          "outcome": "Source order controls selection; all applicable conflicts hold the complete target."
+        },
+        {
+          "challenge": "The audit could describe values other than the actual fixed observed view or quietly omit targets.",
+          "actual_method": "Ran the actual example, parsed both emitted TSVs, checked 16 input cells and all 36 outputs, literal full IDs, flags, policy/target/assay order and diagnostic values.",
+          "outcome": "Exact audited fixture and all target outputs agree; the missing-first difference is directly observable."
+        }
+      ],
+      "decision": {
+        "outcome": "accepted_for_bounded_engineering_integration",
+        "blocking_findings": 0,
+        "open_findings": 0,
+        "external_C_R_comparators_independently_received": false,
+        "real_array_parity_accepted": false,
+        "scientific_admitted": false
+      },
+      "limitations": [
+        "This is one actual independent agent applying two review lenses, not two separate reviewers.",
+        "The C/R receiving driver is owned and executed separately; this amendment reviews only Rust and its fixed audit.",
+        "No real-array source provenance, clinical data, new scientific fits, complete repository gates or hosted gates are qualified here.",
+        "Original Rust review and original full-eight limma limitation above remain unchanged."
+      ]
     }
   ]
 }

@@ -8,11 +8,19 @@
   "coordinate_convention": "zero-based CpG start; strand is the interrogated cytosine",
   "source_readme_blob": "b859a7ff3266fc490ad71a3a0d14db3639c9ba1b",
   "identity_policy": "Preserve every full Probe_ID. Only exact cg######## or EPICv2 cg########_[TB][CO][12][1-9][0-9]* identifies a CpG group. Never infer coordinates or strip arbitrary suffixes.",
-  "mask_policy": "Pin the opaque YAME bitset and validate its BGZF virtual-offset track index. No mask bits are decoded or applied by this contract; extension annotations already exclude provider M_general-masked probes.",
+  "mask_policy": "Always pin the YAME bitset and its BGZF virtual-offset track index. The optional exact pinned native route receives every track and positional full Probe_ID, compares the C Q union to the five selected YAME tracks, and checks native ordering/coordinate/extension receiving and provider M_general extension exclusion. Q and M_general remain distinct; no mask is applied to an array and R-mask/real-array parity is not established.",
   "rights": "Public analytical reference use only. Raw reference redistribution is not cleared; temporary downloads are deleted and only aggregate receipts are retained.",
   "scientific_admitted": false,
   "real_array_parity_accepted": false,
   "mask_semantics_qualified": false,
+  "native_reference": {
+    "source_repository": "https://github.com/zhou-lab/sesame.git",
+    "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+    "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+    "license": "LicenseRef-CHOP-Academic-BSD-2-Clause; academic/nonprofit research use; commercial use/transfers require separate inquiry. No native source or binary redistribution in this receipt.",
+    "LICENSE": {"bytes": 1619, "sha256": "00d1fbe63b05234f14d29c1730b2f3cb5ca289356bafafec86df13a003acf339"},
+    "YAME/LICENSE": {"bytes": 1619, "sha256": "0b8d869d4e4a947ef4abe301f0317b9762b6d5918bf5811d0e51a92c4d0efe7f"}
+  },
   "platforms": {
     "EPIC": {
       "manifest": "B5",

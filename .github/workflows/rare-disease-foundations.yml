@@ -5,6 +5,13 @@ on:
     paths:
       - .github/workflows/rare-disease-foundations.yml
       - scripts/epic_reference.py
+      - scripts/tests/epic_native_reference.c
+      - scripts/qualify_mapping_comparators.py
+      - scripts/qualify_technical_arrays.py
+      - scripts/tests/technical_array_reference.c
+      - scripts/tests/technical_array_reference.R
+      - scripts/tests/mapping_reference.c
+      - scripts/tests/mapping_reference.R
       - scripts/acquisition_batch.py
       - scripts/qualify_rare_disease_foundations.py
       - scripts/rare_disease_receiving.py
@@ -23,6 +30,13 @@ on:
     paths:
       - .github/workflows/rare-disease-foundations.yml
       - scripts/epic_reference.py
+      - scripts/tests/epic_native_reference.c
+      - scripts/qualify_mapping_comparators.py
+      - scripts/qualify_technical_arrays.py
+      - scripts/tests/technical_array_reference.c
+      - scripts/tests/technical_array_reference.R
+      - scripts/tests/mapping_reference.c
+      - scripts/tests/mapping_reference.R
       - scripts/acquisition_batch.py
       - scripts/qualify_rare_disease_foundations.py
       - scripts/rare_disease_receiving.py
@@ -62,16 +76,37 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
+      - name: Build the unchanged pinned native reference reader
+        shell: bash
+        run: |
+          set -euo pipefail
+          native="$RUNNER_TEMP/rare-disease-sesame"
+          mkdir -p artifacts/verification/rare-disease-platform
+          git clone --quiet --no-checkout https://github.com/zhou-lab/sesame.git "$native"
+          git -C "$native" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
+          git -C "$native" submodule update --init --recursive
+          test "$(git -C "$native/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
+          make -C "$native" CURL=0 -j2 sesame > artifacts/verification/rare-disease-platform/build.log 2>&1
+      - name: Compile the technical-array native API adapter
+        shell: bash
+        run: |
+          set -euo pipefail
+          native="$RUNNER_TEMP/rare-disease-sesame"
+          read -r -a libraries <<< "$("$native/YAME/yame-config" --libs)"
+          cc -std=c11 -O2 -Wall -Wextra -Werror -I"$native/include" \
+            scripts/tests/technical_array_reference.c "$native"/src/*.o \
+            "${libraries[@]}" -o "$RUNNER_TEMP/technical-array-reference"
       - name: Verify all pinned EPIC and EPICv2 references
         run: |
           uv run --no-project --python 3.15.2 python scripts/epic_reference.py \
+            --native-checkout "$RUNNER_TEMP/rare-disease-sesame" \
             --output artifacts/verification/rare-disease-platform/receipt.json
       - name: Retain aggregate reference evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
           name: rare-disease-platform-${{ github.sha }}
-          path: artifacts/verification/rare-disease-platform/receipt.json
+          path: artifacts/verification/rare-disease-platform
           if-no-files-found: error
           retention-days: 14
 
@@ -113,6 +148,39 @@ jobs:
             --summary-sha256 c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665 \
             --contract "$fixture" \
             --output artifacts/verification/rare-disease-foundations/statistical-receipt.json
+      - name: Prepare the pinned C and R mapping references
+        shell: bash
+        run: |
+          set -euo pipefail
+          native="$RUNNER_TEMP/rare-disease-mapping-native"
+          runtime="$RUNNER_TEMP/rare-disease-mapping-runtime"
+          evidence=artifacts/verification/rare-disease-foundations/mapping-setup
+          lock=research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/runtime-explicit.txt
+          mkdir -p "$runtime" "$evidence"
+          git clone --quiet --no-checkout https://github.com/zhou-lab/sesame.git "$native"
+          git -C "$native" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
+          git -C "$native" submodule update --init --recursive
+          test "$(git -C "$native/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
+          make -C "$native" CURL=0 -j2 sesame > "$evidence/native-build.log" 2>&1
+          curl --fail --silent --show-error --proto '=https' --max-time 120 --max-filesize 6647388 \
+            https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.5.0-1.tar.bz2 \
+            -o "$runtime/micromamba.tar.bz2"
+          printf '%s  %s\n' 4ae6e5cdff233616c94d4bb69cf77a572d67b0b227073de12c3aa0ff23795ded "$runtime/micromamba.tar.bz2" | sha256sum --check -
+          tar -xjf "$runtime/micromamba.tar.bz2" -C "$runtime" bin/micromamba
+          printf '%s  %s\n' 329103ed0893915a4e2e7df78cc44e54d2554b117be9a6aa9746e2f14f5223fb "$lock" | sha256sum --check -
+          "$runtime/bin/micromamba" create --no-rc --root-prefix "$runtime/cache" \
+            --prefix "$runtime/environment" --file "$lock" --yes > "$evidence/runtime-install.log" 2>&1
+      - name: Check the isolated technical R adapter syntax
+        run: |
+          "$RUNNER_TEMP/rare-disease-mapping-runtime/environment/bin/Rscript" \
+            --vanilla -e "parse(file='scripts/tests/technical_array_reference.R')" \
+            > artifacts/verification/rare-disease-foundations/mapping-setup/technical-r-parse.log
+      - name: Compare exact synthetic mapping rules with unchanged C and R
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/qualify_mapping_comparators.py \
+            --native-source "$RUNNER_TEMP/rare-disease-mapping-native" \
+            --rscript "$RUNNER_TEMP/rare-disease-mapping-runtime/environment/bin/Rscript" \
+            --output artifacts/verification/rare-disease-foundations/mapping-comparison
       - name: Retain synthetic inputs, outputs and receiving results
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

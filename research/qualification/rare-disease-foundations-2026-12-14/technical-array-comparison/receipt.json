@@ -1,0 +1,3110 @@
+{
+  "schema_version": 1,
+  "status": "diagnostic_complete",
+  "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+  "supplementary_contract_sha256": "a5d04e9d4db01b658d2d5a1f29d64402254519f35b196b322160c59f768c6d3c",
+  "receiver_sha256": "d71832a55ace439b5d7a4d62747f005ca86374307a3cf345e3e624a146924ed4",
+  "scientific_admission": false,
+  "per_probe_values_retained": false,
+  "github_run_id": null,
+  "full_families_validated": true,
+  "all_parity_passed": false,
+  "parity_qualification": "held",
+  "supplementary_all_parity_passed": false,
+  "supplementary_overrides_primary": false,
+  "platforms": {
+    "EPIC": {
+      "raw": {
+        "rows": 866553,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          },
+          "C_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 58615701,
+            "sha256": "9d37af8edefae873d668536424e368fecf92a2aad540ce1c28149349730e860e"
+          },
+          "R": {
+            "bytes": 59525569,
+            "sha256": "07139d2653f41f09c845bf9bb162a7c65161578be036eb29475fb10f0f7075cf"
+          },
+          "Rust": {
+            "bytes": 59934395,
+            "sha256": "e71dc56163f4c41d670a1b206d0d274aa27bc37e833ce37e5b05bf7f5c854da3"
+          }
+        },
+        "rust_flag_counts": {
+          "1": 866553
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "Q": {
+        "rows": 866553,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 799944,
+                "both_na": 44339,
+                "left_na": 66609,
+                "right_na": 44339,
+                "na_mismatches": 22270,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          },
+          "C_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 799944,
+                "both_na": 44339,
+                "left_na": 66609,
+                "right_na": 44339,
+                "na_mismatches": 22270,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 822214,
+                "both_na": 44339,
+                "left_na": 44339,
+                "right_na": 44339,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 57885723,
+            "sha256": "c41b71ca0408e0e34959931a1b83b169e7985e50596cd7b4fa7e252c174c300e"
+          },
+          "R": {
+            "bytes": 58772251,
+            "sha256": "85a3c301222fc879d1b7ca95565d0cad3ee93421a47bd580a7f4763059ceead8"
+          },
+          "Rust": {
+            "bytes": 59215380,
+            "sha256": "7cb6278d5def3286ad5ce629dbf9c043056c55c3b49482901a8c19632fc461c0"
+          }
+        },
+        "rust_flag_counts": {
+          "1": 822214,
+          "3": 44339
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QC": {
+        "rows": 866553,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 10,
+                "maximum_absolute_error": 27694.0,
+                "maximum_relative_error": 0.921290751829674,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 10,
+                "maximum_absolute_error": 17123.0,
+                "maximum_relative_error": 0.8648416586696298,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 799944,
+                "both_na": 44339,
+                "left_na": 66609,
+                "right_na": 44339,
+                "na_mismatches": 22270,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          },
+          "C_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 10,
+                "maximum_absolute_error": 27694.0,
+                "maximum_relative_error": 0.921290751829674,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 10,
+                "maximum_absolute_error": 17123.0,
+                "maximum_relative_error": 0.8648416586696298,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 799944,
+                "both_na": 44339,
+                "left_na": 66609,
+                "right_na": 44339,
+                "na_mismatches": 22270,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": true,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 822214,
+                "both_na": 44339,
+                "left_na": 44339,
+                "right_na": 44339,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 57886060,
+            "sha256": "5ebbf9aaf3ffd0baed9577102986e032469dc4d3a87c989ffbea82b725ea0266"
+          },
+          "R": {
+            "bytes": 58772637,
+            "sha256": "a3384ffe6b2abef42b02edb4ae8054bb63654685f473c066f8c2507e985af15e"
+          },
+          "Rust": {
+            "bytes": 59218485,
+            "sha256": "7de6663076272ccc317beee1428655fb82e6a4d16dd4fddcdc2f8d7dc0f22e08"
+          }
+        },
+        "rust_flag_counts": {
+          "1": 819896,
+          "3": 43991,
+          "65": 2318,
+          "67": 348
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QCD": {
+        "rows": 866553,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 759032,
+                "maximum_absolute_error": 23249.354965126346,
+                "maximum_relative_error": 0.8807289454328991,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 720795,
+                "maximum_absolute_error": 20270.0,
+                "maximum_relative_error": 0.9094172013100632,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 799944,
+                "both_na": 44339,
+                "left_na": 66609,
+                "right_na": 44339,
+                "na_mismatches": 22270,
+                "over_tolerance": 790218,
+                "maximum_absolute_error": 0.010282438940100919,
+                "maximum_relative_error": 0.5626483218983276,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 832703,
+                "maximum_absolute_error": 0.010282438940100919,
+                "maximum_relative_error": 0.5626483218983276,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          },
+          "C_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 844310,
+                "maximum_absolute_error": 19679.5,
+                "maximum_relative_error": 0.8661157024793389,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 843192,
+                "maximum_absolute_error": 17780.0,
+                "maximum_relative_error": 0.8980251527854942,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 799908,
+                "both_na": 44345,
+                "left_na": 66609,
+                "right_na": 44381,
+                "na_mismatches": 22300,
+                "over_tolerance": 799891,
+                "maximum_absolute_error": 0.10590662548521346,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842871,
+                "both_na": 8,
+                "left_na": 23646,
+                "right_na": 44,
+                "na_mismatches": 23674,
+                "over_tolerance": 842853,
+                "maximum_absolute_error": 0.10590662548521346,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 866102,
+                "maximum_absolute_error": 12735.634665959398,
+                "maximum_relative_error": 0.6095347311475239,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 863248,
+                "maximum_absolute_error": 11797.910406750525,
+                "maximum_relative_error": 0.6095347311475239,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 822172,
+                "both_na": 44339,
+                "left_na": 44339,
+                "right_na": 44381,
+                "na_mismatches": 42,
+                "over_tolerance": 822150,
+                "maximum_absolute_error": 0.10647047805288085,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 866509,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 44,
+                "na_mismatches": 44,
+                "over_tolerance": 866485,
+                "maximum_absolute_error": 0.10647965163152706,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 0,
+                "both_na": 866553,
+                "left_na": 866553,
+                "right_na": 866553,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 64441880,
+            "sha256": "8ec11441f82a80fa562e923b6d9ebca6cf15c5c09e1e96f3b12849f465e168f7"
+          },
+          "R": {
+            "bytes": 65355331,
+            "sha256": "a60f78872a4a344a7566054d581ff9f437a7e1b0834f629e3c4655dec3165c7f"
+          },
+          "Rust": {
+            "bytes": 61198179,
+            "sha256": "83fb6648a8f6e7ae3db949bc464be95655d447259580ff183d45889e57e6bf03"
+          }
+        },
+        "rust_flag_counts": {
+          "129": 819896,
+          "131": 43991,
+          "193": 2318,
+          "195": 348
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QCDP": {
+        "rows": 866553,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 19061,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 759032,
+                "maximum_absolute_error": 23249.354965126346,
+                "maximum_relative_error": 0.8807289454328991,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 720795,
+                "maximum_absolute_error": 20270.0,
+                "maximum_relative_error": 0.9094172013100632,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 737625,
+                "both_na": 107967,
+                "left_na": 128833,
+                "right_na": 108062,
+                "na_mismatches": 20961,
+                "over_tolerance": 729656,
+                "maximum_absolute_error": 0.0011029900489010203,
+                "maximum_relative_error": 0.5626483218983276,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 832703,
+                "maximum_absolute_error": 0.010282438940100919,
+                "maximum_relative_error": 0.5626483218983276,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 818817,
+                "maximum_absolute_error": 1.0,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          },
+          "C_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 25411,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 844310,
+                "maximum_absolute_error": 19679.5,
+                "maximum_relative_error": 0.8661157024793389,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 843192,
+                "maximum_absolute_error": 17780.0,
+                "maximum_relative_error": 0.8980251527854942,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 731138,
+                "both_na": 108108,
+                "left_na": 128833,
+                "right_na": 114690,
+                "na_mismatches": 27307,
+                "over_tolerance": 731128,
+                "maximum_absolute_error": 0.08392941201926962,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842871,
+                "both_na": 8,
+                "left_na": 23646,
+                "right_na": 44,
+                "na_mismatches": 23674,
+                "over_tolerance": 842853,
+                "maximum_absolute_error": 0.10590662548521346,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 818818,
+                "maximum_absolute_error": 1.0,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 6628,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 866102,
+                "maximum_absolute_error": 12735.634665959398,
+                "maximum_relative_error": 0.6095347311475239,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 863248,
+                "maximum_absolute_error": 11797.910406750525,
+                "maximum_relative_error": 0.6095347311475239,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 751863,
+                "both_na": 108062,
+                "left_na": 108062,
+                "right_na": 114690,
+                "na_mismatches": 6628,
+                "over_tolerance": 751852,
+                "maximum_absolute_error": 0.08454936100925148,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 866509,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 44,
+                "na_mismatches": 44,
+                "over_tolerance": 866485,
+                "maximum_absolute_error": 0.10647965163152706,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 817159,
+                "maximum_absolute_error": 0.7766985978385534,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 78512706,
+            "sha256": "47d1e15cbe68f43d083b3ae98609e9e7e6872a896cb49ab91fd2aff3f494c95d"
+          },
+          "R": {
+            "bytes": 79793477,
+            "sha256": "9dfae1b1263755cd9958f2d26e4f70b1ff9b9fa56feb545e3e8a9dc92c9fd669"
+          },
+          "Rust": {
+            "bytes": 75177245,
+            "sha256": "8e8d48f5f31fba19a45c8a6c5c0250612521d2736c11ea4e0f5a47cd84f2968e"
+          }
+        },
+        "rust_flag_counts": {
+          "129": 751470,
+          "131": 112417,
+          "193": 393,
+          "195": 2273
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QCDPB": {
+        "rows": 866553,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 19061,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 844569,
+                "maximum_absolute_error": 23461.438145512337,
+                "maximum_relative_error": 0.9279016897566632,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 844539,
+                "maximum_absolute_error": 19896.383917913103,
+                "maximum_relative_error": 0.9515594831811306,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 737625,
+                "both_na": 107967,
+                "left_na": 128833,
+                "right_na": 108062,
+                "na_mismatches": 20961,
+                "over_tolerance": 737623,
+                "maximum_absolute_error": 0.0009833225156511416,
+                "maximum_relative_error": 0.004348508933648222,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 842905,
+                "maximum_absolute_error": 0.0012282542752792835,
+                "maximum_relative_error": 0.004348508933648222,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 818817,
+                "maximum_absolute_error": 1.0,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          },
+          "C_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 53,
+            "mask_mismatches": 25411,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 844569,
+                "both_na": 0,
+                "left_na": 21984,
+                "right_na": 0,
+                "na_mismatches": 21984,
+                "over_tolerance": 844569,
+                "maximum_absolute_error": 20028.8890760463,
+                "maximum_relative_error": 0.9165762885147064,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 844539,
+                "both_na": 0,
+                "left_na": 22014,
+                "right_na": 0,
+                "na_mismatches": 22014,
+                "over_tolerance": 844539,
+                "maximum_absolute_error": 17991.463968944154,
+                "maximum_relative_error": 0.946703991629559,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 731138,
+                "both_na": 108108,
+                "left_na": 128833,
+                "right_na": 114690,
+                "na_mismatches": 27307,
+                "over_tolerance": 731136,
+                "maximum_absolute_error": 0.06793711309593853,
+                "maximum_relative_error": 0.3615444294360467,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 842907,
+                "both_na": 0,
+                "left_na": 23646,
+                "right_na": 0,
+                "na_mismatches": 23646,
+                "over_tolerance": 842905,
+                "maximum_absolute_error": 0.15560528660805628,
+                "maximum_relative_error": 0.3717360096853552,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 818818,
+                "maximum_absolute_error": 1.0,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 866553,
+            "exact_numeric": false,
+            "channel_denominator": 866553,
+            "mask_denominator": 866553,
+            "channel_mismatches": 0,
+            "mask_mismatches": 6628,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 866553,
+                "maximum_absolute_error": 12598.328770299082,
+                "maximum_relative_error": 0.36260371338588454,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 866553,
+                "maximum_absolute_error": 11660.604511090212,
+                "maximum_relative_error": 0.36260371338588454,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 866553,
+                "paired_finite": 751863,
+                "both_na": 108062,
+                "left_na": 108062,
+                "right_na": 114690,
+                "na_mismatches": 6628,
+                "over_tolerance": 751861,
+                "maximum_absolute_error": 0.06837651236398357,
+                "maximum_relative_error": 0.36211612127850135,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 866551,
+                "maximum_absolute_error": 0.15643149364000053,
+                "maximum_relative_error": 0.37301248015073335,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 866553,
+                "paired_finite": 866553,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 817159,
+                "maximum_absolute_error": 0.7766985978385534,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 95040611,
+            "sha256": "27deafc3eddecf65494c637b71d12682c781b767911ea687665004628ab8c9fc"
+          },
+          "R": {
+            "bytes": 96942156,
+            "sha256": "30a0ac32886b638f8aa60ddfa22a818cccb0d00cf669ecb056c23074e81d985a"
+          },
+          "Rust": {
+            "bytes": 97902087,
+            "sha256": "8705fe3b63dd95a3ea234d6a5ed1f7b2889c68c8b9378d744e7852eb86eec0d5"
+          }
+        },
+        "rust_flag_counts": {
+          "129": 751470,
+          "131": 112417,
+          "193": 393,
+          "195": 2273
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      }
+    },
+    "EPICv2": {
+      "raw": {
+        "rows": 937690,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          },
+          "C_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 68167028,
+            "sha256": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985"
+          },
+          "R": {
+            "bytes": 68167028,
+            "sha256": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985"
+          },
+          "Rust": {
+            "bytes": 68593830,
+            "sha256": "0dff34581f3d5e26ba284b68c2db9d29def77e9d15141e172132321abcc7c7e2"
+          }
+        },
+        "rust_flag_counts": {
+          "1": 937688,
+          "4": 2
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "Q": {
+        "rows": 937690,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905705,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 31985,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          },
+          "C_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905705,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 31985,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905705,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 31985,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 67623784,
+            "sha256": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c"
+          },
+          "R": {
+            "bytes": 67623784,
+            "sha256": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c"
+          },
+          "Rust": {
+            "bytes": 68072230,
+            "sha256": "26b4ea5d48c518745a379dea972bb6749a19ed2b21b0d5d5ec0922ba8cb44d16"
+          }
+        },
+        "rust_flag_counts": {
+          "1": 905705,
+          "3": 31983,
+          "4": 2
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QC": {
+        "rows": 937690,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905705,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 31985,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          },
+          "C_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905705,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 31985,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": true,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905705,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 31985,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 67623958,
+            "sha256": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512"
+          },
+          "R": {
+            "bytes": 67623958,
+            "sha256": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512"
+          },
+          "Rust": {
+            "bytes": 68073748,
+            "sha256": "8f287541ae520cf5069d4acc1d4d2ba54fd814abf51b7b3a6705f14fb26a9179"
+          }
+        },
+        "rust_flag_counts": {
+          "1": 904486,
+          "3": 31854,
+          "4": 2,
+          "65": 1219,
+          "67": 129
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QCD": {
+        "rows": 937690,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 4.547473508864641e-12,
+                "maximum_relative_error": 2.8468398176086872e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 4.547473508864641e-12,
+                "maximum_relative_error": 2.8468398176086872e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905705,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 31985,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 7.771561172376096e-16,
+                "maximum_relative_error": 2.9898588277825927e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 7.771561172376096e-16,
+                "maximum_relative_error": 2.9898588277825927e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          },
+          "C_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 936677,
+                "maximum_absolute_error": 3605.5,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937046,
+                "maximum_absolute_error": 3462.781214832461,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905679,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 32011,
+                "na_mismatches": 26,
+                "over_tolerance": 905652,
+                "maximum_absolute_error": 0.3005947323704333,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937662,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 28,
+                "na_mismatches": 26,
+                "over_tolerance": 937633,
+                "maximum_absolute_error": 0.5815850815850816,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 936677,
+                "maximum_absolute_error": 3605.5,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937046,
+                "maximum_absolute_error": 3462.781214832461,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 905679,
+                "both_na": 31985,
+                "left_na": 31985,
+                "right_na": 32011,
+                "na_mismatches": 26,
+                "over_tolerance": 905652,
+                "maximum_absolute_error": 0.3005947323704333,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937662,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 28,
+                "na_mismatches": 26,
+                "over_tolerance": 937633,
+                "maximum_absolute_error": 0.5815850815850816,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 0,
+                "both_na": 937690,
+                "left_na": 937690,
+                "right_na": 937690,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 71824767,
+            "sha256": "d5e05a1f695f3a3db688ef2633dc53bd83fbbf6bf11f2d2ef374a4efbb2e3ecc"
+          },
+          "R": {
+            "bytes": 71823913,
+            "sha256": "02cd4701fe3f30e346da8e2a92825e03014c4e7afc330b81d95b8cb5be1af314"
+          },
+          "Rust": {
+            "bytes": 69864638,
+            "sha256": "62b801e6f4b99957875f753b336d80f5545c91c4e92a7f442a99bee52e1dfe7d"
+          }
+        },
+        "rust_flag_counts": {
+          "4": 2,
+          "129": 904486,
+          "131": 31854,
+          "193": 1219,
+          "195": 129
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QCDP": {
+        "rows": 937690,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 4.547473508864641e-12,
+                "maximum_relative_error": 2.8468398176086872e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 4.547473508864641e-12,
+                "maximum_relative_error": 2.8468398176086872e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 887232,
+                "both_na": 50458,
+                "left_na": 50458,
+                "right_na": 50458,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 3.3306690738754696e-16,
+                "maximum_relative_error": 2.9898588277825927e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 7.771561172376096e-16,
+                "maximum_relative_error": 2.9898588277825927e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 937690,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          },
+          "C_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 936677,
+                "maximum_absolute_error": 3605.5,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937046,
+                "maximum_absolute_error": 3462.781214832461,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 885871,
+                "both_na": 50458,
+                "left_na": 50458,
+                "right_na": 51819,
+                "na_mismatches": 1361,
+                "over_tolerance": 885850,
+                "maximum_absolute_error": 0.05300760088319387,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937662,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 28,
+                "na_mismatches": 26,
+                "over_tolerance": 937633,
+                "maximum_absolute_error": 0.5815850815850816,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 937690,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 908779,
+                "maximum_absolute_error": 0.7557968982365681,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 936677,
+                "maximum_absolute_error": 3605.5,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937046,
+                "maximum_absolute_error": 3462.781214832461,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 885871,
+                "both_na": 50458,
+                "left_na": 50458,
+                "right_na": 51819,
+                "na_mismatches": 1361,
+                "over_tolerance": 885850,
+                "maximum_absolute_error": 0.05300760088319387,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937662,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 28,
+                "na_mismatches": 26,
+                "over_tolerance": 937633,
+                "maximum_absolute_error": 0.5815850815850816,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 937690,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 908779,
+                "maximum_absolute_error": 0.7557968982365681,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 89086143,
+            "sha256": "86ea84c1780b9f5cd0dabc3413c7ff4e846f77c820f60d8e1a0985a6492376bb"
+          },
+          "R": {
+            "bytes": 89085287,
+            "sha256": "8aaa41c390f0c245b67ff684cb4f1c076ee5e20841b52aa40d73371519811251"
+          },
+          "Rust": {
+            "bytes": 86650457,
+            "sha256": "2661234a1e5d8a5433a9a84d77ea29752e7350fac68e52cb66d876bb06e0fe21"
+          }
+        },
+        "rust_flag_counts": {
+          "70": 2,
+          "129": 885714,
+          "131": 50626,
+          "193": 157,
+          "195": 1191
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      },
+      "QCDPB": {
+        "rows": 937690,
+        "pairs": {
+          "C_vs_R": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 0,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 4.547473508864641e-12,
+                "maximum_relative_error": 5.108714517774804e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 4.547473508864641e-12,
+                "maximum_relative_error": 5.108714517774804e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 887232,
+                "both_na": 50458,
+                "left_na": 50458,
+                "right_na": 50458,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 6.661338147750939e-16,
+                "maximum_relative_error": 5.332126154375362e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 1.4432899320127035e-15,
+                "maximum_relative_error": 5.332126154375362e-15,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 937690,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 0,
+                "maximum_absolute_error": 0.0,
+                "maximum_relative_error": 0.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": true
+              }
+            },
+            "parity_passed": true
+          },
+          "C_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937688,
+                "maximum_absolute_error": 3473.3967117059346,
+                "maximum_relative_error": 0.41295305276459277,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937688,
+                "maximum_absolute_error": 3387.606976059251,
+                "maximum_relative_error": 0.41295305276459277,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 885871,
+                "both_na": 50458,
+                "left_na": 50458,
+                "right_na": 51819,
+                "na_mismatches": 1361,
+                "over_tolerance": 885867,
+                "maximum_absolute_error": 0.040635314757945684,
+                "maximum_relative_error": 0.3876165557608985,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937682,
+                "maximum_absolute_error": 0.08249119081098394,
+                "maximum_relative_error": 0.3876165557608985,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 937690,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 908779,
+                "maximum_absolute_error": 0.7557968982365681,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "supplementary_pairs": {
+          "R_vs_Rust": {
+            "rows": 937690,
+            "exact_numeric": false,
+            "channel_denominator": 937690,
+            "mask_denominator": 937690,
+            "channel_mismatches": 0,
+            "mask_mismatches": 1361,
+            "numeric_fields": {
+              "methylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937688,
+                "maximum_absolute_error": 3473.3967117059346,
+                "maximum_relative_error": 0.412953052764594,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmethylated": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937688,
+                "maximum_absolute_error": 3387.606976059251,
+                "maximum_relative_error": 0.412953052764594,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "beta": {
+                "denominator": 937690,
+                "paired_finite": 885871,
+                "both_na": 50458,
+                "left_na": 50458,
+                "right_na": 51819,
+                "na_mismatches": 1361,
+                "over_tolerance": 885867,
+                "maximum_absolute_error": 0.04063531475794557,
+                "maximum_relative_error": 0.3876165557608997,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "unmasked_beta": {
+                "denominator": 937690,
+                "paired_finite": 937688,
+                "both_na": 2,
+                "left_na": 2,
+                "right_na": 2,
+                "na_mismatches": 0,
+                "over_tolerance": 937682,
+                "maximum_absolute_error": 0.08249119081098355,
+                "maximum_relative_error": 0.3876165557608997,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              },
+              "detection_p": {
+                "denominator": 937690,
+                "paired_finite": 937690,
+                "both_na": 0,
+                "left_na": 0,
+                "right_na": 0,
+                "na_mismatches": 0,
+                "over_tolerance": 908779,
+                "maximum_absolute_error": 0.7557968982365681,
+                "maximum_relative_error": 1.0,
+                "absolute_error_overflows": 0,
+                "parity_passed": false
+              }
+            },
+            "parity_passed": false
+          }
+        },
+        "stage_files": {
+          "C": {
+            "bytes": 111451320,
+            "sha256": "37256a62af8e35540d3ad024029b811548df6c3187e21cae198847be7bd86394"
+          },
+          "R": {
+            "bytes": 111452014,
+            "sha256": "987c363ce1f148da36db12993b1241f34429e51f949c15e131c78f30d763f518"
+          },
+          "Rust": {
+            "bytes": 112458283,
+            "sha256": "bd61c429aa4a127f7aba39bb086f7009fdc3710480725b827365ec379dd43ffe"
+          }
+        },
+        "rust_flag_counts": {
+          "70": 2,
+          "129": 885714,
+          "131": 50626,
+          "193": 157,
+          "195": 1191
+        },
+        "rust_flag_scope": "retained_status_distribution_not_C_R_flag_parity"
+      }
+    }
+  },
+  "input_sha256": {
+    "EPIC/200144450018_R04C01_Grn.idat": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b",
+    "EPIC/200144450018_R04C01_Red.idat": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e",
+    "assets/EPIC/EPIC.ordering.tsv.gz": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f",
+    "assets/EPIC/EPIC.hg38.coord.tsv.gz": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7",
+    "assets/EPIC/EPIC.hg38.mask.cm": "28a4d03b714fe84fb64985fd9ed4826c51f7d619e9361d249bbce80e3f0d447e",
+    "assets/EPIC/EPIC.hg38.mask.cm.idx": "bf0ba81485964e805f2c6652e5e1d336c895185c4391f500f23deba7eaa8e593",
+    "assets/EPIC/EPIC.typeI_ext.tsv.gz": "e2ecbe9c7bc7610a298427bf623b9c5f881ab40aa7d47e89bf103d8d1222a4db",
+    "assets/EPIC/Q.tsv": "395c2358710bc4b881021a48cc003aacd03ba650ec5dc8bf0b417ccbd3c6629e",
+    "assets/EPIC/mask-tracks.tsv.gz": "a808e4ea5236828c62a0c174f86d49ddff61d794222dd366898fb49bac116679",
+    "EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz": "1b990d4be7d43371f8bc214b18d7e1deb0f4762e0e3db4bb415f6257812eecce",
+    "EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz": "a6d21ab179f9a60929f7372edea644a9940b5d03e861dc50cf0be9165acff0a4",
+    "assets/EPICv2/EPICv2.ordering.tsv.gz": "52f8c45dc9d90c59367e020489a295b4b0c4f434e20930c44fe6cc079ba2de7d",
+    "assets/EPICv2/EPICv2.hg38.coord.tsv.gz": "6c2213eff46a14a1cb414f60b2f12ec25bfce949c2419498a919c316aa9be12e",
+    "assets/EPICv2/EPICv2.hg38.mask.cm": "7463ce67bb26904e8ef236f1befffbac8db1c2e4ac07fc3d6d7eb2b8072782d0",
+    "assets/EPICv2/EPICv2.hg38.mask.cm.idx": "00b94541b3c8083d65e861ca1ccae1dc9a1093172591ea9c4dc539f3eadd290e",
+    "assets/EPICv2/EPICv2.typeI_ext.tsv.gz": "4872dab7ec1e8db7ed99c24a3990137478bdd8b659ea60f821230eb352692938",
+    "assets/EPICv2/Q.tsv": "b373a666af58790e6d8a89118bdf47885749b0dc1b1cf19c8619fb1908a3d98e",
+    "assets/EPICv2/mask-tracks.tsv.gz": "b35d5cd0eaaad55b5291e81c221c89f017de13c6e12917167a65e5326be02a0e"
+  },
+  "producer_execution_binding": "separate_source_bound_execution_receipts_required"
+}

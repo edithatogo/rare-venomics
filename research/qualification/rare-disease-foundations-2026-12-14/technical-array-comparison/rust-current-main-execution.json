@@ -1,0 +1,200 @@
+{
+  "schema_version": 1,
+  "engine": "Rust",
+  "started_utc": "2026-12-13T22:41:01.122060+00:00",
+  "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+  "commands": [
+    {
+      "argv": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/sesame-rs/target/release/examples/qualify_technical_array",
+        "EPIC",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/Q.tsv",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+        "200144450018",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/Rust-current-main/EPIC"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 14.616,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/sesame-rs/target/release/examples/qualify_technical_array",
+        "EPICv2",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.ordering.tsv.gz",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/Q.tsv",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+        "206909630040",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/Rust-current-main/EPICv2"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 7.648,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_files": {
+    "rust-toolchain.toml": "f6d2a8e736e4a30b034416cc5c00fcac466d708e385e61b07285949f7074d823",
+    "tools/sesame-rs/Cargo.toml": "80f4424a13dd9a8f7aed7739de2429a87d306275e7b3db09bd9a8c8c305e5905",
+    "tools/sesame-rs/Cargo.lock": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd",
+    "tools/sesame-rs/crates/meth-io/src/lib.rs": "bcddde56865c22900b71e4e135c90e926d8e99d42f25f699248d89c49aa709ae",
+    "tools/sesame-rs/crates/meth-io/src/signals.rs": "d82742250d8998434e4d1381fe0bf50b7fd3c32cce33e048a51bfd62f40643dd",
+    "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs": "aee0f6e1c3a5bdbfabe655445553b09c7a575ddfa7e1ef3e3d282c7a2fafd7c7",
+    "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "3219f810c388351e4cdbe57e62da67cc12373a096082068888350ddeae0f8a94",
+    "tools/sesame-rs/crates/meth-preprocess/src/export.rs": "f78a5b3d84445494c2023ecb9d6d0c520dea767362fcd4af48c13cbc853c9d90",
+    "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "887f84d92a8769874f78f748fecd4f671c67a98b97338b75e7a4ff3725175318",
+    "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "3caf76d53a6048db8019fab35f2d823746c2b6d7c7bd69e606ef3b2c88cb8a73",
+    "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": "eb38d07bafff111a3b4df348dc29e9914452de8b6afcc1a1edae8934f6698a4c",
+    "tools/sesame-rs/crates/meth-preprocess/src/qc.rs": "087c3009c739f362d41521bfdd1659b78a937acb7f767d134a30e16e29011057",
+    "tools/sesame-rs/crates/meth-types/src/lib.rs": "99e67107942167ba8f0c356cd6cc9c95c4ffb68fc1841792d3bc5f679f81e3fa",
+    "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b",
+    "tools/sesame-rs/crates/meth-io/Cargo.toml": "2211a3baf7cc1b6332525ca707e5e8de48ac1404a69f49aa155c42432ebf640a",
+    "tools/sesame-rs/crates/meth-preprocess/Cargo.toml": "8f1a1c6fe55b5b799b3238935a6799d0c34e1a229e479a0358e53fe00fbcb6f7",
+    "tools/sesame-rs/crates/meth-types/Cargo.toml": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+    "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs": "d2c5be240411df737332c341aa08e3e87efeec98f53da17be34e3726807b3448"
+  },
+  "inputs": {
+    "EPIC/200144450018_R04C01_Grn.idat": {
+      "bytes": 13687019,
+      "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+    },
+    "EPIC/200144450018_R04C01_Red.idat": {
+      "bytes": 13687019,
+      "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+    },
+    "assets/EPIC/EPIC.ordering.tsv.gz": {
+      "bytes": 7756734,
+      "sha256": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f"
+    },
+    "assets/EPIC/EPIC.hg38.coord.tsv.gz": {
+      "bytes": 5505138,
+      "sha256": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7"
+    },
+    "assets/EPIC/EPIC.hg38.mask.cm": {
+      "bytes": 365760,
+      "sha256": "28a4d03b714fe84fb64985fd9ed4826c51f7d619e9361d249bbce80e3f0d447e"
+    },
+    "assets/EPIC/EPIC.hg38.mask.cm.idx": {
+      "bytes": 733,
+      "sha256": "bf0ba81485964e805f2c6652e5e1d336c895185c4391f500f23deba7eaa8e593"
+    },
+    "assets/EPIC/EPIC.typeI_ext.tsv.gz": {
+      "bytes": 91446,
+      "sha256": "e2ecbe9c7bc7610a298427bf623b9c5f881ab40aa7d47e89bf103d8d1222a4db"
+    },
+    "assets/EPIC/Q.tsv": {
+      "bytes": 11283196,
+      "sha256": "395c2358710bc4b881021a48cc003aacd03ba650ec5dc8bf0b417ccbd3c6629e"
+    },
+    "assets/EPIC/mask-tracks.tsv.gz": {
+      "bytes": 3396751,
+      "sha256": "a808e4ea5236828c62a0c174f86d49ddff61d794222dd366898fb49bac116679"
+    },
+    "EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz": {
+      "bytes": 7558621,
+      "sha256": "1b990d4be7d43371f8bc214b18d7e1deb0f4762e0e3db4bb415f6257812eecce"
+    },
+    "EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz": {
+      "bytes": 7668808,
+      "sha256": "a6d21ab179f9a60929f7372edea644a9940b5d03e861dc50cf0be9165acff0a4"
+    },
+    "assets/EPICv2/EPICv2.ordering.tsv.gz": {
+      "bytes": 8546436,
+      "sha256": "52f8c45dc9d90c59367e020489a295b4b0c4f434e20930c44fe6cc079ba2de7d"
+    },
+    "assets/EPICv2/EPICv2.hg38.coord.tsv.gz": {
+      "bytes": 5728827,
+      "sha256": "6c2213eff46a14a1cb414f60b2f12ec25bfce949c2419498a919c316aa9be12e"
+    },
+    "assets/EPICv2/EPICv2.hg38.mask.cm": {
+      "bytes": 301037,
+      "sha256": "7463ce67bb26904e8ef236f1befffbac8db1c2e4ac07fc3d6d7eb2b8072782d0"
+    },
+    "assets/EPICv2/EPICv2.hg38.mask.cm.idx": {
+      "bytes": 760,
+      "sha256": "00b94541b3c8083d65e861ca1ccae1dc9a1093172591ea9c4dc539f3eadd290e"
+    },
+    "assets/EPICv2/EPICv2.typeI_ext.tsv.gz": {
+      "bytes": 89958,
+      "sha256": "4872dab7ec1e8db7ed99c24a3990137478bdd8b659ea60f821230eb352692938"
+    },
+    "assets/EPICv2/Q.tsv": {
+      "bytes": 16914697,
+      "sha256": "b373a666af58790e6d8a89118bdf47885749b0dc1b1cf19c8619fb1908a3d98e"
+    },
+    "assets/EPICv2/mask-tracks.tsv.gz": {
+      "bytes": 3910671,
+      "sha256": "b35d5cd0eaaad55b5291e81c221c89f017de13c6e12917167a65e5326be02a0e"
+    }
+  },
+  "outputs": {
+    "EPIC": {
+      "Q.tsv": {
+        "bytes": 59215380,
+        "sha256": "7cb6278d5def3286ad5ce629dbf9c043056c55c3b49482901a8c19632fc461c0"
+      },
+      "QC.tsv": {
+        "bytes": 59218485,
+        "sha256": "7de6663076272ccc317beee1428655fb82e6a4d16dd4fddcdc2f8d7dc0f22e08"
+      },
+      "QCD.tsv": {
+        "bytes": 61198179,
+        "sha256": "83fb6648a8f6e7ae3db949bc464be95655d447259580ff183d45889e57e6bf03"
+      },
+      "QCDP.tsv": {
+        "bytes": 75177245,
+        "sha256": "8e8d48f5f31fba19a45c8a6c5c0250612521d2736c11ea4e0f5a47cd84f2968e"
+      },
+      "QCDPB.tsv": {
+        "bytes": 97902087,
+        "sha256": "8705fe3b63dd95a3ea234d6a5ed1f7b2889c68c8b9378d744e7852eb86eec0d5"
+      },
+      "metadata.tsv": {
+        "bytes": 487,
+        "sha256": "0cffa2b2ba7c52b594bc28be59c5ab6dbbdbe3bbedccc5ae6e4fbb302fbe6d4c"
+      },
+      "raw.tsv": {
+        "bytes": 59934395,
+        "sha256": "e71dc56163f4c41d670a1b206d0d274aa27bc37e833ce37e5b05bf7f5c854da3"
+      }
+    },
+    "EPICv2": {
+      "Q.tsv": {
+        "bytes": 68072230,
+        "sha256": "26b4ea5d48c518745a379dea972bb6749a19ed2b21b0d5d5ec0922ba8cb44d16"
+      },
+      "QC.tsv": {
+        "bytes": 68073748,
+        "sha256": "8f287541ae520cf5069d4acc1d4d2ba54fd814abf51b7b3a6705f14fb26a9179"
+      },
+      "QCD.tsv": {
+        "bytes": 69864638,
+        "sha256": "62b801e6f4b99957875f753b336d80f5545c91c4e92a7f442a99bee52e1dfe7d"
+      },
+      "QCDP.tsv": {
+        "bytes": 86650457,
+        "sha256": "2661234a1e5d8a5433a9a84d77ea29752e7350fac68e52cb66d876bb06e0fe21"
+      },
+      "QCDPB.tsv": {
+        "bytes": 112458283,
+        "sha256": "bd61c429aa4a127f7aba39bb086f7009fdc3710480725b827365ec379dd43ffe"
+      },
+      "metadata.tsv": {
+        "bytes": 487,
+        "sha256": "06e06584b76bd51b02881c48e6e2af32baa687b2c48e448b5452628f81066a58"
+      },
+      "raw.tsv": {
+        "bytes": 68593830,
+        "sha256": "0dff34581f3d5e26ba284b68c2db9d29def77e9d15141e172132321abcc7c7e2"
+      }
+    }
+  },
+  "binary_sha256": "7deeb3bda2c82478144f306e4d5eaa9d0bcf3a4620670e8a83509b463a0006a7",
+  "candidate_base": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+  "completed_utc": "2026-12-13T22:41:25.712512+00:00",
+  "status": "executed_complete_outputs_not_yet_compared"
+}
