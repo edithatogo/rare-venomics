@@ -1,0 +1,149 @@
+{
+  "id": "WP-VENOMICS-RESULTS-01",
+  "objective": "Freeze and execute the first bounded V01 patient and Australian aggregate, V02 animal, T06 donor response and joint Bothrops analyses; independently review complete results and publish eligible outputs through the existing trusted manifest publisher.",
+  "status": "received",
+  "milestones": [
+    "V01.clinical_source_qc",
+    "V01.n1_admission",
+    "V01.results",
+    "V01.aggregate_admission",
+    "V01.aggregate_results",
+    "V02.animal_evidence",
+    "V02.animal_n1_admission",
+    "V02.animal_results",
+    "V02.results",
+    "T06.host_response_admission",
+    "T06.host_response_results",
+    "T09.hf_publication"
+  ],
+  "integrator": "root",
+  "branch": "analysis/venomics-first-results-release-20261211",
+  "acceptance": [
+    "Dated source-specific N1 and actual independent numerical/source review precede any new real-data effects; immutable protocol and source pins bind execution.",
+    "The exact fixed eligible hosted workload retains full families, nulls, exclusions, failures, independent units and measured resources.",
+    "Complete result/N2 review qualifies only finite-source descriptive and exploratory findings with unresolved clinical, specimen and batch definitions retained.",
+    "Eligible reviewed aggregate outputs and full feature families reach immutable Hugging Face readback through the existing trusted publisher.",
+    "Current-base installed-hook replay, full required CI, changed-blob verification and receiving-main checks establish repository delivery; no unrelated parent or held source is silently closed."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "research/novelty-priority-protocol.md",
+    "research/qualification/venomics-designs-2026-12-11/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "research/analyses/venomics-first-results-2026-12-11/README.md",
+        "research/analyses/venomics-first-results-2026-12-11/receiving-and-ownership.json",
+        "research/analyses/venomics-first-results-2026-12-11/verification-baseline.json",
+        "research/analyses/venomics-first-results-2026-12-11/verification-after.json",
+        "research/analyses/venomics-first-results-2026-12-11/freeze.json",
+        "research/analyses/venomics-first-results-2026-12-11/integration.json",
+        "research/analyses/venomics-first-results-2026-12-11/reviews/",
+        "research/analyses/venomics-first-results-2026-12-11/results/",
+        "scripts/venomics_first_results.py",
+        "scripts/tests/test_venomics_first_results.py",
+        ".github/workflows/venomics-first-results.yml",
+        "conductor/work-packages.json",
+        "conductor/dependencies.json",
+        "conductor/tracks.md",
+        "research/experiments/pipeline.json",
+        "research/releases/2026-12-11-venomics-first-results/"
+      ]
+    },
+    {
+      "owner": "v01_results",
+      "paths": [
+        "research/analyses/venomics-first-results-2026-12-11/v01/",
+        "scripts/venomics_v01_results.py",
+        "scripts/tests/test_venomics_v01_results.py"
+      ]
+    },
+    {
+      "owner": "bothrops_results",
+      "paths": [
+        "research/analyses/venomics-first-results-2026-12-11/bothrops/",
+        "scripts/venomics_bothrops_results.py",
+        "scripts/tests/test_venomics_bothrops_results.py"
+      ]
+    },
+    {
+      "owner": "t06_results",
+      "paths": [
+        "research/analyses/venomics-first-results-2026-12-11/t06/",
+        "scripts/venomics_t06_results.py",
+        "scripts/tests/test_venomics_t06_results.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "receiving",
+      "path": "research/analyses/venomics-first-results-2026-12-11/receiving-and-ownership.json",
+      "sha256": "cd9a9bb0aef89046ff78724a8597b9769675d0177a7fac8d1da683cc96ef2ef9",
+      "source_sha": "a8f607ce68b3224c5334d812cee1fccf55070a1d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/venomics-first-results-2026-12-11/freeze.json",
+      "sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/venomics-first-results-2026-12-11/integration.json",
+      "sha256": "6723235a43bc3add2b6619bb305ba28e20438fd7ffa6b58cff3ccfb5d0ef84ee"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/releases/2026-12-11-venomics-first-results/reviews/execution-source-receiving.json",
+      "sha256": "509019bb1e9d945115fbb0736d4e85b6630d5754aca6f52edba7e73de723f237",
+      "source_sha": "17750903c36273f475dd6110828d04b346dcd98e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/releases/2026-12-11-venomics-first-results/execution.json",
+      "sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+      "source_sha": "17750903c36273f475dd6110828d04b346dcd98e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/releases/2026-12-11-venomics-first-results/N2.json",
+      "sha256": "2d51cbcaaafe30c659873eff5fcabff9bc1841b0d34bb0516f366c3ef2306182"
+    },
+    {
+      "kind": "execution",
+      "path": "research/releases/2026-12-11-venomics-first-results/manifest.json",
+      "sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/venomics-first-results-2026-12-11/reviews/result-release-independent.json",
+      "sha256": "6eb315b324b7ba1ac806acee6a842ba5289a4e9ca6bc76edad825754f103cacd",
+      "source_sha": "17750903c36273f475dd6110828d04b346dcd98e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-curation-2026-12-11/previous-results-receiving.json",
+      "sha256": "f3739930855acd3bf5216813d223ea9e6b1528902ae3ad0d60c3d1ea9a32df1e",
+      "source_sha": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venomics-curation-2026-12-11/previous-results-receiving.json",
+      "sha256": "f3739930855acd3bf5216813d223ea9e6b1528902ae3ad0d60c3d1ea9a32df1e",
+      "source_sha": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea"
+    }
+  ],
+  "exclusions": [
+    "Preserve every PR188 path and unrelated active assurance reservations.",
+    "Keep prior qualification and frozen N1 history immutable; later N2 cannot change preselected outcomes or feature families.",
+    "No original downloaded script execution, toxin optimisation, new perturbation, causal treatment claim, germline susceptibility claim, external communication, paid compute, clinical deployment or journal submission.",
+    "No participant/donor-labelled derived tables in public Git or result artifacts; no captive Control or invented replication.",
+    "A prerequisite execution-source merge may precede result interpretation and publication because only trusted current main may run the eligible fixed hosted consumer. Both increments belong to this package; the second contains substantive results/N2, not a receipt-only PR.",
+    "11 December follow-on reconciliation accepts the completed PR216 package from its actual receiving-main and immutable HF publication evidence. All old reservations are released; the frozen N1, effects, result report and reviews are unchanged. Broader source and scientific holds persist."
+  ],
+  "pull_request": 216
+}

@@ -1,0 +1,138 @@
+{
+  "id": "WP-V01-REFERENCE-01",
+  "objective": "Make the missing issue #30 clinical reference evidence collectable and auditable through a source-bound private preparation/return adapter, precise reviewer protocol and source/care supporting ledger; preserve real clinical and scientific acceptance requirements.",
+  "status": "received",
+  "milestones": [
+    "V01.clinical_source_qc",
+    "V01.extraction_method",
+    "V01.model_reference",
+    "V01.n1_admission"
+  ],
+  "integrator": "root",
+  "branch": "issue30/v01-reference-intake-20261213",
+  "pull_request": 226,
+  "acceptance": [
+    "Reuse exact received source validation and existing evidence/evaluator interfaces, without new runtime dependencies, scoring engine, model or public patient-text workflow.",
+    "Create complete blank independent first-pass packets for the proposed exact sweating-documentation task; preserve all eligible no-text denominators and a negative no-document outcome.",
+    "Receive immutable hash-bound first passes, complete mappings and adjudication; reject changed inputs, incomplete/extra units, bad spans, duplicate declared people, unresolved decisions and cross-partition dependence groups.",
+    "Keep reviewer declarations, source-record/group identity, clinical correctness, scientific admission and public-release approval distinct; only qualified human/source evidence supplies the missing clinical reference.",
+    "Record independently reviewed protocol, privacy/linkage and bounded primary-source prior-art triage; keep broader origin/care and source-specific workbook questions explicit.",
+    "Receive the complete candidate through actual current-base native-hook replay, all full hosted checks, exact blob read-back and actual receiving-main verification; retain local tool failures and substantive review repairs."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/v01-toxinology/spec.md",
+    "conductor/tracks/v01-toxinology/plan.md",
+    "research/qualification/v01-issue30-2026-12-12/protocol.json",
+    "research/qualification/v01-reference-intake-2026-12-13/README.md",
+    "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages.json",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v01-toxinology/plan.md",
+        "research/qualification/v01-reference-intake-2026-12-13/"
+      ]
+    },
+    {
+      "owner": "v01_release_validation",
+      "paths": [
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/protocol-draft.json",
+      "sha256": "24c363c4888ca188f6201726ef97610f787ce039977d61c62005d0071fd35332"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/closure-requirements.json",
+      "sha256": "4c001ff17abf15d20114dc3be43d8588673f7bf0f3d9cfc08add70b268bb82a1"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/v01-sweating-prior-art-triage.json",
+      "sha256": "40746d40ef128605cc242236e6bc26c11d23f20bd0a50b6ad44cae4528054790"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/pr225-main-receiving.json",
+      "sha256": "1b78a1d2ab64109ee5a243e878bb33a4c4e53f230445750fd34f7463a4e723b6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/baseline-attempt.json",
+      "sha256": "3743559b3b2b7ea2b2e532a0c797ef5c21e525bd54065f7da80a5c470f7f01a2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/panel-review.json",
+      "sha256": "c271c6b50f6fa736434f4e2712e92b4bf33a55d6667a4f5873bb393996c41ce0"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/engineering.json",
+      "sha256": "a6b4e8a050fa08c6dac30a9cfaac3327320f6938bfc73d2ddeffcb1e39e5c7d6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/scientific-interpretation.json",
+      "sha256": "f251976eb27e64e66a5c4346084aa6fa58ff6bd4cf3119dfe778ad8cdde0b7a6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/scientific-amendment.json",
+      "sha256": "e6d7bbef62d1b51ec16e18699dec7196c7329a52f54954c9b442694829e80e1d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/reviews/privacy-linkage.json",
+      "sha256": "4cb32c18f6c1cc04bf746af5998fc69d009c4fe60fc756fe86643f18bef731a3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/local-strict-receipt.json",
+      "sha256": "dfc2a741664b7aee7fb08727b9f3be6c30c56e02a322bee68af19cfaf31516a1"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/retained-attempts.json",
+      "sha256": "00f474c99aabbd293119b60f40f92f18464a4ba2bdc4981e65d468ec4c7c8350"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-reference-intake-2026-12-13/local-focused.json",
+      "sha256": "74a1e2d181ec8fda66ef07ed43b4195cf61ea29598f016b6ac75ade8f21bdf1c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v01-agent-review-2026-12-13/pr226-main-receiving.json",
+      "sha256": "9737418b9bc4cfef75337656d7f1925833dd4e1f4d16f363c2badfc2c5fda654",
+      "source_sha": "39706133530d2117cb7dd65ae39f2a2fd73de1f3"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v01-agent-review-2026-12-13/pr226-main-receiving.json",
+      "sha256": "9737418b9bc4cfef75337656d7f1925833dd4e1f4d16f363c2badfc2c5fda654",
+      "source_sha": "39706133530d2117cb7dd65ae39f2a2fd73de1f3"
+    }
+  ],
+  "exclusions": [
+    "No actual patient text, source keys, record-level fingerprints, reviewer identities, event/person mappings, labels or predictions in public GitHub/Hub; no real narrative execution in this executor or public CI.",
+    "No fabricated human reviews, observed time, source independence, clinical validity, N1, model performance or scientific issue closure. The owner confirmed no existing adjudicated mapping/reference in their holdings.",
+    "Current-use institutional determination remains accepted; approved private/local processing and actual reviewers are separate operational/evidence requirements. No third-party communications or new blanket determination request.",
+    "No change to any conductor/dependencies.json milestone status/edge, numerical tolerances, producer/consumer pins, existing result families, frozen protocols or publisher configuration.",
+    "Software package acceptance does not close issue #30. Historical workbook properties and the 1268-record crosswalk are source-specific; a complete person roster or optional model is not a universal prerequisite.",
+    "Received PR226 at main39706133530d2117cb7dd65ae39f2a2fd73de1f3 with reviewed treeba686c891e582cff7f4d3064ad74f90664130b8f, actual 44/44 main Strict checks and all19 contexts completed. Release its engineering path reservations. Its historical human-reference contract is superseded prospectively by owner-directed WP-V01-AGENT-REVIEW-01; no old evidence is relabelled and no scientific milestone is promoted."
+  ]
+}

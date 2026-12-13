@@ -1,0 +1,147 @@
+{
+  "id": "WP-V01-AGENT-REVIEW-01",
+  "objective": "Implement owner-directed agent-only source review/annotation/adjudication for issue30, with explicit agent reference provenance and relative-agreement semantics; preserve all source/privacy/full-result requirements and reconcile received PR226.",
+  "status": "received",
+  "milestones": [
+    "V01.clinical_source_qc",
+    "V01.extraction_method",
+    "V01.model_reference",
+    "V01.n1_admission"
+  ],
+  "integrator": "root",
+  "branch": "issue30/agent-only-reviews-20261213",
+  "pull_request": 227,
+  "acceptance": [
+    "New preparation and intake default to explicit versioned agent mode; human nominations are not prerequisites and historical v1 evidence remains usable only in explicitly selected legacy mode.",
+    "All review roles carry declared agent provenance; first passes use distinct recorded sessions and isolation declarations, while actual execution/independence remains unproven by syntax alone.",
+    "Retain complete source/label inventories, exact spans, immutable returns, conservative grouping, partitions and explicit exclusions/uncertainty.",
+    "Output an agent-reference artifact with full-file provenance and reference-relative interpretation; disclose adjudication session reuse and unmeasured timing without fabricated human workload or clinical validation.",
+    "Reconcile the complete issue scope and future private execution without processing real clinical rows, weakening source rights or changing scientific milestone statuses/edges.",
+    "Receive actual current-base native-hook replay, all full hosted checks, independent blob read-back and actual receiving main."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v01-toxinology/spec.md",
+    "conductor/tracks/v01-toxinology/plan.md",
+    "research/qualification/v01-agent-review-2026-12-13/README.md",
+    "research/qualification/v01-agent-review-2026-12-13/protocol-draft.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages.json",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v01-toxinology/plan.md",
+        "conductor/tracks/v01-toxinology/spec.md",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/tests/test_clinical_annotation_intake.py",
+        "research/qualification/v01-agent-review-2026-12-13/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/owner-direction.json",
+      "sha256": "4488b7ccf680963c915de544422cd0ed4c0b0ffd98f592edea6283b562b5d776"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/protocol-draft.json",
+      "sha256": "011be2d3496e929a0ccd270c84ed21a3af3819623c44c6222e36da6c3d4e66f8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/closure-requirements.json",
+      "sha256": "8f12ec4e5d6e84daa1a8ca3fb3cb88d9a1b2893e603ed25288500d4bbb515adb"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/design-review.json",
+      "sha256": "f25bcfa754d97a90538385e5a020519814f337742b28d6d962d9076b5276ca9f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/panel-review.json",
+      "sha256": "a5b1a01e19788ec09e153f7520a7c3483afd6d25e22b2c984c85b9afc32bdc85"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/baseline-attempt.json",
+      "sha256": "93bf3d2a3e2160694e1e01aaad88fbfa0c8dfc0266ff6e807cad319a86b8bab6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/engineering-initial.json",
+      "sha256": "c9e3217563ba8fe51684c6abf519703a208dfb4089ffd78cbb3fe9e447f38a1e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/engineering-recheck.json",
+      "sha256": "63a8292642cc72640667bb08a5000ecf9a07234a50e043f03d732879d4595eb4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/scientific-scope.json",
+      "sha256": "162a7b89528f76d7bde060b564fddb02bb41663e6f70bdb0e99a95026b931f5b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/local-focused.json",
+      "sha256": "50aff22eb74dada08177dcaa46d88d2d72396021893f7e580d0505d2650fe922"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/patch-coverage.json",
+      "sha256": "9f1956d310ace65858751ef53914aa698d0c88c4fe40dabe96876555661f99c3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/retained-attempts.json",
+      "sha256": "97f9c7513d41e893d84e2292019802e38734b49f9946506caa26d8be0bd48c03"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/post-change-strict-attempt.json",
+      "sha256": "47a3891ce524aa2fee76ce9ebc844e142eb0d2a58d83c9a184bd42996e73f14e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/local-strict-receipt.json",
+      "sha256": "b74d0dcf69e81f1197d2796a23b44b80828e2ff59db09f89c38c121368cf038b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/hosted-attempt-1.json",
+      "sha256": "c973e1c7fa4595375015afac922361367136d1749afd37bc523d2c7c0f960d44"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v01-agent-review-2026-12-13/reviews/metadata-repair.json",
+      "sha256": "e1763fa9386b7b7540a90c95913e57b3b36c8af9a81207f17828899ede405391"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
+      "sha256": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e",
+      "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
+      "sha256": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e",
+      "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
+    }
+  ],
+  "exclusions": [
+    "Only root implements; agents perform read-only reviews. No human reviewer nomination required for this documentation increment.",
+    "No real clinical source processing, external model call or raw narrative disclosure in this executor/public CI. Existing current-use institutional determination remains accepted; agent-only review does not approve a new patient-text service.",
+    "No independent clinical accuracy, human-workload savings, reviewer expertise or actual provenance proof inferred from model agreement or hash syntax.",
+    "No dependency milestone/status/edge changes, numerical changes, publisher changes, new runtime dependencies or relabelling of received v1 histories.",
+    "Issue30 remains open until actual source/review/evaluation evidence and broader source/care dispositions, including legitimate negative or stop outcomes.",
+    "Received PR227 on9396881 with all44 strict checks and19 completed contexts (16success,3expectedskip). Release reservations; actual approved private execution is the successor WP-VENOM-CLINICAL-COMPLETION-01."
+  ]
+}
