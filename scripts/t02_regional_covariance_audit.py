@@ -147,12 +147,17 @@ def run_t02_audit(
     """Run analytical Brown calibration plus live KMT2D/COMPASS & OLS4/Reactome freeze."""
     active_fetcher = fetcher or default_fetcher
     provenance: list[ProvenanceRecord] = []
+    snap_dir = out_dir / "snapshots"
+    if snap_dir.exists():
+        for old_snap in snap_dir.glob("*.json"):
+            old_snap.unlink()
 
     gene_rows: list[dict[str, Any]] = []
     for gene in COMPASS_GENES:
         q = urllib.parse.urlencode(
             {
                 "query": f"(gene_exact:{gene}) AND (organism_id:9606) AND (reviewed:true)",
+                "fields": "accession,id,gene_names,protein_name,organism_name,reviewed",
                 "format": "json",
                 "size": "3",
             }
