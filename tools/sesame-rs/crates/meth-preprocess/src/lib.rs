@@ -11,12 +11,21 @@ use meth_io::{ProbeChannel, RawAssaySignals, raw_beta};
 use meth_types::{AxesRef, CellFlags, ContractError, DenseRef, ValueOrigin};
 use std::collections::HashMap;
 
-/// Structural or contract error during bounded Q/C preprocessing.
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub mod dpb;
+pub use dpb::{
+    DpbReport, DyeBiasMethod, DyeBiasSummary, NoobSummary, PoobahSummary, QcdpbOptions,
+    beta_to_m_value, corrected_beta,
+};
+
+#[derive(Debug, Clone, Copy, PartialEq)]
 pub enum PreprocessError {
     MaskLengthMismatch { expected: usize, actual: usize },
     EmptyMaskTracks,
     BlankProbeId,
+    InvalidPvalThreshold(f64),
+    InvalidOffset(f64),
+    EmptyOobPool,
+    EmptyNormControls,
     Contract(ContractError),
 }
 
@@ -25,6 +34,9 @@ pub enum PreprocessError {
 pub enum PrepStage {
     QualityMask,
     InferInfiniumIChannel,
+    DyeBiasCorrection,
+    DetectionPoobah,
+    BackgroundNoob,
 }
 
 /// Options matching published SeSAMe `inferInfiniumIChannel` defaults
@@ -156,8 +168,16 @@ pub fn union_mask_tracks(tracks: &[&[bool]]) -> Result<Vec<bool>, PreprocessErro
 pub struct PreprocessedAssay {
     probe_ids: Vec<String>,
     probes: Vec<PreprocessedProbe>,
+    corr_mg: Vec<Option<f64>>,
+    corr_mr: Vec<Option<f64>>,
+    corr_ug: Vec<Option<f64>>,
+    corr_ur: Vec<Option<f64>>,
+    detection_pvals: Vec<f64>,
+    poobah_masked: Vec<bool>,
     betas: Vec<f64>,
     unmasked_betas: Vec<f64>,
+    m_values: Vec<f64>,
+    unmasked_m_values: Vec<f64>,
     flags: Vec<CellFlags>,
     stages_applied: Vec<PrepStage>,
 }
@@ -169,7 +189,13 @@ impl PreprocessedAssay {
         let count = raw.len();
         let mut probes = Vec::with_capacity(count);
         let mut unmasked_betas = Vec::with_capacity(count);
+        let mut corr_mg = Vec::with_capacity(count);
+        let mut corr_mr = Vec::with_capacity(count);
+        let mut corr_ug = Vec::with_capacity(count);
+        let mut corr_ur = Vec::with_capacity(count);
         let mut betas = Vec::with_capacity(count);
+        let mut m_values = Vec::with_capacity(count);
+        let mut unmasked_m_values = Vec::with_capacity(count);
         let mut flags = Vec::with_capacity(count);
 
         for row in raw.rows() {
@@ -191,10 +217,17 @@ impl PreprocessedAssay {
                 masked: false,
                 flags: row.flags,
             };
+            corr_mg.push(mg.map(f64::from));
+            corr_mr.push(mr.map(f64::from));
+            corr_ug.push(ug.map(f64::from));
+            corr_ur.push(ur.map(f64::from));
             let (m_sig, u_sig) = probe.in_band_signals();
             let b = raw_beta(m_sig, u_sig);
+            let mv = beta_to_m_value(m_sig.map(f64::from), u_sig.map(f64::from), 1.0);
             unmasked_betas.push(b);
             betas.push(b);
+            unmasked_m_values.push(mv);
+            m_values.push(mv);
             flags.push(row.flags);
             probes.push(probe);
         }
@@ -202,8 +235,16 @@ impl PreprocessedAssay {
         Self {
             probe_ids: raw.probe_ids().to_vec(),
             probes,
+            corr_mg,
+            corr_mr,
+            corr_ug,
+            corr_ur,
+            detection_pvals: vec![f64::NAN; count],
+            poobah_masked: vec![false; count],
             betas,
             unmasked_betas,
+            m_values,
+            unmasked_m_values,
             flags,
             stages_applied: Vec::new(),
         }
@@ -302,6 +343,7 @@ impl PreprocessedAssay {
                 probe.flags = probe.flags.union(CellFlags::QC_HELD);
                 self.flags[idx] = probe.flags;
                 self.betas[idx] = f64::NAN;
+                self.m_values[idx] = f64::NAN;
             }
             if probe.masked {
                 total_masked += 1;
@@ -436,8 +478,11 @@ impl PreprocessedAssay {
 
             let (m_sig, u_sig) = probe.in_band_signals();
             let unmasked = raw_beta(m_sig, u_sig);
+            let unmasked_m = beta_to_m_value(m_sig.map(f64::from), u_sig.map(f64::from), 1.0);
             self.unmasked_betas[idx] = unmasked;
             self.betas[idx] = if probe.masked { f64::NAN } else { unmasked };
+            self.unmasked_m_values[idx] = unmasked_m;
+            self.m_values[idx] = if probe.masked { f64::NAN } else { unmasked_m };
 
             match (old_channel, next_channel) {
                 (Some(ProbeChannel::Red), Some(ProbeChannel::Red)) => r_to_r += 1,
