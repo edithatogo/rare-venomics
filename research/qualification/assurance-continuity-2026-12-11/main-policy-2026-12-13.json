@@ -1,0 +1,85 @@
+{
+  "observed_at_utc": "2026-12-13T05:04:23Z",
+  "source_main": "773ef60b935503f61aeda56c67ab11a3d5234c90",
+  "repository_id": 1467227964,
+  "source": "GitHub REST GET /repos/edithatogo/rare-venomics/{rulesets/28329335,rules/branches/main,collaborators,invitations}; paginated access lists, no account identifiers retained.",
+  "ruleset": {
+    "bypass_count": 0,
+    "conditions": {
+      "ref_name": {
+        "exclude": [],
+        "include": [
+          "refs/heads/main"
+        ]
+      }
+    },
+    "current_user_can_bypass": "never",
+    "enforcement": "active",
+    "id": 28329335,
+    "updated_at": "2026-12-13T10:57:20.233+10:00"
+  },
+  "effective_rules": [
+    {
+      "parameters": null,
+      "ruleset_id": 28329335,
+      "type": "deletion"
+    },
+    {
+      "parameters": null,
+      "ruleset_id": 28329335,
+      "type": "non_fast_forward"
+    },
+    {
+      "parameters": {
+        "allowed_merge_methods": [
+          "merge",
+          "squash",
+          "rebase"
+        ],
+        "dismiss_stale_reviews_on_push": false,
+        "require_code_owner_review": false,
+        "require_extra_approval_for_unattributed_changes": true,
+        "require_last_push_approval": false,
+        "required_approving_review_count": 0,
+        "required_review_thread_resolution": true,
+        "required_reviewers": []
+      },
+      "ruleset_id": 28329335,
+      "type": "pull_request"
+    },
+    {
+      "parameters": {
+        "do_not_enforce_on_create": false,
+        "required_status_checks": [
+          {
+            "context": "strict-verification",
+            "integration_id": 15368
+          },
+          {
+            "context": "privacy-and-secrets",
+            "integration_id": 15368
+          },
+          {
+            "context": "dependency-review",
+            "integration_id": 15368
+          },
+          {
+            "context": "codecov/patch",
+            "integration_id": 254
+          }
+        ],
+        "strict_required_status_checks_policy": true
+      },
+      "ruleset_id": 28329335,
+      "type": "required_status_checks"
+    }
+  ],
+  "collaborators": [
+    {
+      "owner": true,
+      "role": "admin"
+    }
+  ],
+  "pending_invitations": 0,
+  "limits": "Settings snapshot only. No account MFA, recovery readiness, app permissions or historical enforcement inferred. No provider changes."
+}
