@@ -1,0 +1,60 @@
+{
+  "id": "WP-T00-T01-207",
+  "objective": "Receive the bounded T00/T01 reconciliation and advisory software metadata from PR207.",
+  "status": "received",
+  "milestones": [
+    "T00.context",
+    "T00.strict_code",
+    "T00.hosted_ci",
+    "T00.native_hooks",
+    "A04.fair_research_software"
+  ],
+  "integrator": "root",
+  "branch": "maintenance/t00-t01-reconciliation-20261211",
+  "pull_request": 207,
+  "acceptance": [
+    "All eleven reviewed blobs, exact current-base native-hook replay, four required provider checks and independent Codex review received.",
+    "Receiving main6074b9fb3fa28931b7521069782aab98ae49dde1 preserves the exact accepted tree and passes all44Strict checks.",
+    "FAIR tool failures and remaining A01\u2013A08 requirements remain explicit; this bounded package does not complete them."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "research/qualification/t00-t01-reconciliation-2026-12-11.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "README.md",
+        "CITATION.cff",
+        "codemeta.json",
+        ".github/workflows/fair-software.yml",
+        "conductor/tracks/t00-assurance/index.md",
+        "conductor/tracks/t00-governance/index.md",
+        "conductor/tracks/t00-governance/plan.md",
+        "conductor/tracks/t01-sources/index.md",
+        "conductor/tracks/t01-sources/plan.md",
+        "research/qualification/t00-t01-reconciliation-2026-12-11.md",
+        "research/qualification/t00-t01-reconciliation-2026-12-11.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-2026-12-11/pr207-receiving.json",
+      "sha256": "4153f70e451ba18c211478bf1fdf9f78b4fd2745a1eb4d7f36bc9b1ea2d4738e",
+      "source_sha": "cd32676b25f169887c69c364bca3c51063f11733"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/assurance-2026-12-11/pr207-receiving.json",
+      "sha256": "4153f70e451ba18c211478bf1fdf9f78b4fd2745a1eb4d7f36bc9b1ea2d4738e",
+      "source_sha": "6074b9fb3fa28931b7521069782aab98ae49dde1"
+    }
+  ],
+  "exclusions": [
+    "The four baseline required checks remain unchanged; provider/account settings, optional tools and wider scientific scopes are separate."
+  ]
+}

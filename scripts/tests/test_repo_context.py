@@ -265,3 +265,44 @@ class ContextAdapterTests(unittest.TestCase):
         with patch.object(repo_context, "run_engine", side_effect=ValueError("missing")):
             with self.assertRaises(SystemExit):
                 repo_context.main(["--root", str(self.root), "ready"])
+
+    def test_load_manifest_supports_packages_dir_and_rejects_bad_entries(self):
+        pkg = {"id": "WP-01", "status": "planned"}
+        wp_dir = self.root / "conductor/work-packages"
+        wp_dir.mkdir()
+        (wp_dir / "WP-01.json").write_text(json.dumps(pkg), encoding="utf-8")
+        (self.root / repo_context.MANIFEST_PATH).write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "repository": "edithatogo/rare-venomics",
+                    "packages_dir": "conductor/work-packages",
+                }
+            ),
+            encoding="utf-8",
+        )
+        loaded = repo_context.load_manifest(self.root)
+        self.assertEqual(loaded["packages"], [pkg])
+
+        (wp_dir / "WRONG.json").write_text(json.dumps(pkg), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Package filename mismatch"):
+            repo_context.load_manifest(self.root)
+        (wp_dir / "WRONG.json").unlink()
+
+        (wp_dir / "README.md").write_text("# stray\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "Invalid work-package file"):
+            repo_context.load_manifest(self.root)
+        (wp_dir / "README.md").unlink()
+
+        (self.root / repo_context.MANIFEST_PATH).write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "repository": "edithatogo/rare-venomics",
+                    "packages_dir": "conductor/missing",
+                }
+            ),
+            encoding="utf-8",
+        )
+        with self.assertRaisesRegex(ValueError, "Invalid work-package directory"):
+            repo_context.load_manifest(self.root)

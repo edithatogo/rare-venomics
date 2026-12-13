@@ -1,0 +1,129 @@
+{
+  "id": "WP-VENOMICS-EVIDENCE-04",
+  "objective": "Resolve the owner-selected early-VIT export/QC/batch, Bothrops abundance/unit, Morbakka reference and clinical historical-source/linkage evidence using actual sources; receive independently reviewed qualification and any separately admissible analyses.",
+  "status": "received",
+  "milestones": [
+    "V01.source_metadata",
+    "V01.event_source_bytes",
+    "V01.clinical_source_qc",
+    "V02.animal_evidence",
+    "T06.toxicology_sources",
+    "T09.hf_publication"
+  ],
+  "integrator": "root",
+  "branch": "analysis/venomics-evidence-20261212",
+  "acceptance": [
+    "Each of the four requested source questions has an actual bounded recovery and source-bound qualification record with successful, failed and still-unavailable evidence distinguished.",
+    "Use exact assay/animal/source units and tested mappings; do not infer clinical identities, abundance from search hits, or biological effects from source registration.",
+    "Any proposed scientific analysis has actual applicable N0/N1, source/method/independence/QC/design acceptance and independent review before outcome execution; unresolved criteria retain the affected hold.",
+    "Preserve all prior source/protocol/result/review bytes, unrelated PR188 and nontransferred assurance ownership.",
+    "Receive the complete candidate through actual native/full Strict/privacy/provider gates, protected integration, receiving-main checks and exact immutable readback for any newly selected eligible release."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "research/source-access-ethics.md",
+    "research/novelty-priority-protocol.md",
+    "research/qualification/venomics-evidence-resolution-2026-12-12/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages.json",
+        "conductor/dependencies.json",
+        "conductor/tracks.md",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v02-comparative-venomics/index.md",
+        "conductor/tracks/t06-toxin/index.md",
+        "research/experiments/pipeline.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/README.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/v01/",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/verification-baseline.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/verification-after.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/prior-publication-receiving.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/source-clarification-drafts.md",
+        "_typos.toml",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/health-qualification.json"
+      ]
+    },
+    {
+      "owner": "source_opportunities",
+      "paths": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/t06/",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/morbakka-independent.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/integration.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/integration.md"
+      ]
+    },
+    {
+      "owner": "venom_scope",
+      "paths": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.md"
+      ]
+    },
+    {
+      "owner": "verification_setup",
+      "paths": [
+        "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/v01-independent.md",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.json",
+        "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/bothrops-independent.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/verification-baseline.json",
+      "sha256": "399da9b0a7c418efa1bef06d87934b8ff04ba18331eb7998677c0e0d42d5ebb0",
+      "source_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/prior-package-receiving.json",
+      "sha256": "48ac2a4a130970f7712d5d1158af468131e721ea111e68d191bd417c68d41c6a",
+      "source_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/source-index.json",
+      "sha256": "81c5ee3a57513e878454452643769a4c0ce0083f171f93ec4668957d504b4451",
+      "source_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/integration.json",
+      "sha256": "fd091a5ebb3b3ffafffcfe31f8354154ecec4d81e2a8a304942b2a365bd5bde4",
+      "source_sha": "51d9249943a6aa2b147dfb59b64cbffe029e3177"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+      "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+      "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    }
+  ],
+  "exclusions": [
+    "No third-party communications, journal submission, new perturbation, toxin optimization or clinical deployment is authorised by this package.",
+    "No public event or person-level derivative mirror; exact reviewed public originals retain source-specific terms. Clinical narratives remain outside current processing.",
+    "No new uploader, scheduler, paid compute or numerical-backend modification. Root is the only integration/shared-path writer; contributors use disjoint new qualification paths.",
+    "The bounded source increment is received through PR220. Newly selected Hub preservation is owned by WP-EVIDENCE-PUBLICATION-05; source-specific scientific holds and the separate PR188 numerical hold remain unchanged.",
+    "Received bounded source/code scope through PR220 at 85c2ffd6813320e1e331358db0dfab1ea88cf8bb, with exact native/head/main tree identity, actual 44/44 checks in each execution context, all required app-bound head checks, main assurance and normal existing publisher completion. No new source release or biological admission; affected source-specific holds remain in the unchanged dependency graph."
+  ],
+  "pull_request": 220
+}
