@@ -1,0 +1,135 @@
+{
+  "id": "WP-LIMMA-FOLLOWON-01",
+  "objective": "Reconcile held PR188 with current main, receive exact numerical failure evidence, and complete independently reviewed source/runtime qualification without treating diagnostic execution as numerical or scientific acceptance.",
+  "status": "received",
+  "milestones": [
+    "T07.synthetic_consumer",
+    "T07.consumer_contract",
+    "T07.selected_backend",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "qualification/t07-limma-canonical-receiving-20261210",
+  "pull_request": 188,
+  "acceptance": [
+    "Preserve current-main T07 history, every original PR188 source and failed observation, and the existing distinct named-v1 and full-scale acceptance criteria.",
+    "Use exact current-base source identities and independently inspect actual full-family receipts; successful execution or metadata cannot supply numerical acceptance.",
+    "Retain all six exact full synthetic input/oracle/native files in a compressed allowlisted artifact with explicit SHA-256 and byte sizes, bounded resources and unambiguous incomplete/failure states. Preserve the original complete comparison semantics and separate failed numerical acceptance.",
+    "Any new canonical full-family challenge requires a separately specified and independently reviewed exact runtime, unchanged complete input families and field tolerances before execution; it cannot clear the original OpenBLAS compatibility hold.",
+    "The exact combined source must pass current native-hook, Strict, privacy, provider and applicable assurance gates; prior successful trees do not attest changed bytes.",
+    "Receiving-main and any producer-pin acceptance remain pending until their actual requirements pass. Existing accepted native scientific results are independent of this optional Rust compatibility work."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t07-backend-qualification/index.md",
+    "conductor/tracks/t07-backend-qualification/spec.md",
+    "conductor/tracks/t07-backend-qualification/plan.md",
+    "research/repository-integration.md",
+    "research/contracts/limma-named-v1.json",
+    "research/ci-plan.md",
+    "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages.json",
+        "research/qualification/pr188-follow-on-2026-12-12/prior-package-receiving.json",
+        "research/qualification/pr188-follow-on-2026-12-12/pr221-publication-receiving.json",
+        "research/qualification/pr188-follow-on-2026-12-12/scientific-package-receiving.json",
+        "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json"
+      ]
+    },
+    {
+      "owner": "venom_scope",
+      "paths": [
+        ".github/workflows/native-method-qualification.yml",
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "research/contracts/limma-named-v1.json",
+        "research/qualification/limma-canonical-receiving-2026-12-10.json",
+        "scripts/tests/blas_rounding_diagnostic.py",
+        "scripts/tests/blas_rounding_state.c",
+        "scripts/tests/qualify_blas_rounding.R",
+        "scripts/retain_limma_scale_exchange.py",
+        "scripts/tests/test_retain_limma_scale_exchange.py",
+        "research/qualification/pr188-follow-on-2026-12-12/README.md",
+        "research/qualification/pr188-follow-on-2026-12-12/integration-status.json",
+        "research/qualification/pr188-follow-on-2026-12-12/artifact-retention-validation.json"
+      ]
+    },
+    {
+      "owner": "verification_setup",
+      "paths": [
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.json",
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/numerical-independent.md"
+      ]
+    },
+    {
+      "owner": "source_opportunities",
+      "paths": [
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/integration-independent.json",
+        "research/qualification/pr188-follow-on-2026-12-12/reviews/integration-independent.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+      "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/integration-status.json",
+      "sha256": "ed92977991116c3486c5a3c0c65e87b42bc856a90a1f649349db4cfb7148ee89",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/artifact-retention-validation.json",
+      "sha256": "347fb9ca8f594ae1cd58119f5184d7ca1f7cdf7d135b0200715fb32c7910923d",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/reviews/numerical-independent.json",
+      "sha256": "ea846c11589160a2e4daeadb475c56d2fc3e06f090c7d3b52cdbd9d5aba0a435",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json",
+      "sha256": "362dd998b442e5d6192d5d9de4ce6cd1f37ce009177315e339eccbcc3e13d7c6",
+      "source_sha": "30b638b52e81412f5ee5c048803f5d81bef0eba2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
+      "sha256": "69d2e9b752425b9a20b8b84aa92025382919ebc6edbece931d14d24de4926ba8",
+      "source_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/pr188-follow-on-2026-12-12/pr188-receiving-and-pin-repair-2026-12-12.json",
+      "sha256": "69d2e9b752425b9a20b8b84aa92025382919ebc6edbece931d14d24de4926ba8",
+      "source_sha": "2d911eb5244b5a973a4a065752ddb5bd63de6590"
+    }
+  ],
+  "exclusions": [
+    "The owner explicitly added the follow-on PR on 12 December. The live identifiable candidate is PR188, already targeting main. Its original branch and draft status are retained; no duplicate PR or retarget is required.",
+    "The predecessor WP-VENOMICS-EVIDENCE-04 is received from actual PR220 source/native/head/main and workflow evidence. Only its overlapping shared-register reservation transfers to this substantive successor; all 58 prior changed source files remain unchanged outside the register closure.",
+    "The isolated preparation branch is repair/t07-limma-follow-on-20261212. Final source is based on exact receiving main 85c2ffd6813320e1e331358db0dfab1ea88cf8bb and preserves original PR188 head 32f8d927ab91eeae7eec357f9f0e639be29adfa9. The single T07 plan conflict preserves current-main bytes as its exact prefix and retains the original follow-on narrative.",
+    "Retain the original 761/20 relative-t failures, earlier 762/18 and 722/20 observations, both complete 408,966-feature families and all 12 comparison fields. No tolerance relaxation, zero snapping, oracle substitution, selection of a favorable runtime or scientific acceptance.",
+    "The existing draft-PR workflow receives the new bounded full synthetic exchange artifacts through its existing read-only hosted route and 14-day retention. No new runner, scheduler, publisher, private-human execution, clinical deployment, paid service or third-party communication.",
+    "Root is the integrator and sole shared-register writer. Source contributors use this isolated worktree. The numerical/retention and integration reviewers use separate actual read-only contexts and author only their registered review files.",
+    "Original full-scale numerical acceptance remains failed. Successful diagnostic execution, source repair, small-fixture qualification or upstream producer/guard merges cannot clear that separate compatibility requirement; keep the PR draft and preserve the main producer pins until it is actually met.",
+    "The subsequent PR221 base reconciliation targets received main cfaf051b482ec33a141e38f62b9d361dea752768 while preserving measured PR188 head 7e936062d68ea519d38e05f86b78418335260c60. Earlier 85c2ffd preparation and receipts remain historical; the new combined candidate requires its own installed-hook and hosted source qualification. Publication of the failed 761/20 results does not satisfy numerical compatibility, change the producer pin or release the draft hold.",
+    "Serial register handoff prepared against main cfaf051b482ec33a141e38f62b9d361dea752768 and PR188 head b995c97ccc324e2a8cebbb0fd4bd5afcfdb6cc25. Only conductor/work-packages.json transfers from this active package to WP-SCIENTIFIC-USE-06 while the independent scientific candidate is received. All 18 non-register PR188 reservations, branch, draft hold, acceptance criteria, numerical failures and source-bound evidence remain intact. The four copied receipts and one reused existing current-main receipt are byte-identical to the original PR188 evidence and their original path/head identities are recorded in research/qualification/scientific-use-2026-12-12/reconciliation/serial-register-handoff.json. The register returns to this package only after actual WP-SCIENTIFIC-USE-06 receiving and source-bound closure; exclusions alone do not remove a live PR overlap.",
+    "The register returns serially from actually received WP-SCIENTIFIC-USE-06 after PR222 receiving main 7adef2faec1abc12fbdc69f6b449e1d7d2e97d4b. Received main is already integrated at PR188 head 35162f45637c8a7272e4e041072d726f6c5b4c80. This single-parent metadata-only closure preserves that complete independently verified union and every original PR188 non-register blob. PR188 stays draft, active and subject to its unchanged numerical, producer-pin, production and current-source qualification requirements.",
+    "The already executed run 48949542351 at PR188 head 30afabf603d61d017db8ec90d3def3c2eeeb65cd and measured checkout 30b638b52e81412f5ee5c048803f5d81bef0eba2 has independently received all six files in each complete family and all 4,907,592 comparisons per family. Current t failures are 722/20 for 22/18 samples; the other eleven fields have zero failures. Prior 761/20 and every earlier failure remain historical evidence. This latest-source execution receipt supplies no tolerance change, portable numerical fix, producer-pin acceptance or production/scientific admission.",
+    "PR188 merged into main at 2d911eb5244b5a973a4a065752ddb5bd63de6590 (2026-12-12T12:11:50Z) with passing receiving-main workflows (Strict 48972703124, assurance 48972703393, FAIR 48972703180, Scorecard 48972703105 and publisher 48972703111). Full-scale numerical compatibility remains failed (722/20) and post-merge Codex review comment 4898440730 flagged the premature advance of research/contracts/limma-named-v1.json. Close this historical package reservation from observed main receiving evidence and transfer the consumer-pin restoration to WP-LIMMA-PIN-REPAIR-01."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "WP-EVIDENCE-PUBLICATION-05",
+  "objective": "Publish the received four-stream source qualification and complete failed synthetic limma replay through the existing trusted Hugging Face publisher, with exact source identity, independent disclosure and implementation review, and immutable receiving evidence.",
+  "status": "received",
+  "milestones": [
+    "T09.hf_publication",
+    "T00.hosted_ci"
+  ],
+  "integrator": "root",
+  "branch": "publish/venomics-evidence-20261212",
+  "pull_request": 221,
+  "acceptance": [
+    "The four-stream metadata selection matches received main bytes and preserves its source, unit, QC and scientific holds.",
+    "The six original synthetic provider ZIPs and full numerical dispositions retain exact measurement revision, failed outcomes, source rights and disclosure review; no scientific or production acceptance is inferred.",
+    "Reuse the current official publisher, exact current-main Strict prerequisite, scoped trusted identity, explicit artifact and object pins, guarded parent, no overwrite, and immutable verification. No new scientific consumer is enabled.",
+    "Actual installed-hook candidate verification, current hosted checks, independent source readback and receiving-main evidence precede eligible publication; actual immutable Hub records establish delivery."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "tools/hf-release/README.md",
+    "research/qualification/evidence-publication-2026-12-12/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages.json",
+        "research/qualification/evidence-publication-2026-12-12/README.md",
+        "research/qualification/evidence-publication-2026-12-12/bootstrap.json",
+        "research/qualification/evidence-publication-2026-12-12/verification-baseline.json",
+        "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+        "research/qualification/evidence-publication-2026-12-12/native-workflow-completion.json",
+        "research/qualification/evidence-publication-2026-12-12/native-array-integrity.json",
+        "research/qualification/evidence-publication-2026-12-12/integration.json",
+        "research/qualification/evidence-publication-2026-12-12/metadata-author-validation.json",
+        "research/qualification/evidence-publication-2026-12-12/synthetic-author-validation.json",
+        "research/qualification/evidence-publication-2026-12-12/candidate-verification-attempt-1.json",
+        "research/qualification/evidence-publication-2026-12-12/candidate-validation-repair.json",
+        "scripts/tests/test_publisher_workdir.py"
+      ]
+    },
+    {
+      "owner": "venom_scope",
+      "paths": [
+        "research/releases/2026-12-12-venomics-evidence-resolution/",
+        "research/experiments/pipeline.json",
+        "research/qualification/evidence-publication-2026-12-12/reviews/synthetic-publisher-independent.json",
+        "research/qualification/evidence-publication-2026-12-12/reviews/synthetic-publisher-independent.md"
+      ]
+    },
+    {
+      "owner": "verification_setup",
+      "paths": [
+        ".github/workflows/publish-hf.yml",
+        "scripts/publish_limma_replay_evidence.py",
+        "scripts/tests/test_publish_limma_replay_evidence.py",
+        "research/releases/2026-12-12-limma-replay-evidence/"
+      ]
+    },
+    {
+      "owner": "source_opportunities",
+      "paths": [
+        "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.json",
+        "research/qualification/evidence-publication-2026-12-12/reviews/public-selection-independent.md",
+        "research/qualification/evidence-publication-2026-12-12/reviews/metadata-release-independent.json",
+        "research/qualification/evidence-publication-2026-12-12/reviews/metadata-release-independent.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/evidence-publication-2026-12-12/verification-baseline.json",
+      "sha256": "e7981dbb2ba34df7eca65aac49c033cc403f1a336415f1ba43b8099c252ca1f0",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/evidence-publication-2026-12-12/prior-source-receiving.json",
+      "sha256": "bb0c5021e3ce24512c985ee8499bba39980902b306613bb38d6fd08718b17d83",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/evidence-publication-2026-12-12/integration.json",
+      "sha256": "3c3b6812004acbb39ecae1dfd761b41486ef684e9d7cd963bf4f1dee6f7d6933",
+      "source_sha": "85c2ffd6813320e1e331358db0dfab1ea88cf8bb"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
+      "source_sha": "cfaf051b482ec33a141e38f62b9d361dea752768"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/scientific-use-2026-12-12/prior-publication-receiving.json",
+      "sha256": "1e0eb03fa10525b406bfd197c10127df47688554b05f3a6f814fd6b0e5245f34",
+      "source_sha": "cfaf051b482ec33a141e38f62b9d361dea752768"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/pr221-publication-receiving.json",
+      "sha256": "a57264ef48d22312766c6a3be43e663279f7f05aef07c6599a84dd592fea8545",
+      "source_sha": "cfaf051b482ec33a141e38f62b9d361dea752768"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/scientific-use-2026-12-12/reconciliation/pr188-source/pr221-publication-receiving.json",
+      "sha256": "a57264ef48d22312766c6a3be43e663279f7f05aef07c6599a84dd592fea8545",
+      "source_sha": "cfaf051b482ec33a141e38f62b9d361dea752768"
+    }
+  ],
+  "exclusions": [
+    "No raw clinical records, human linkage tables or third-party publisher workbooks are selected for this increment. The complete private CI/log archive is not the public payload.",
+    "No numerical comparator, tolerance, producer pin, biological admission, source collection or experimental perturbation changes. Preserve draft PR188 and all prior failures.",
+    "No second uploader, scheduler, paid execution, credential handoff or third-party communication. Publication uses only the existing reviewed dataset destination.",
+    "The workflow path is transferred serially from WP-ASSURANCE-01; other active reservations are preserved. Contributors own disjoint paths and root owns integration.",
+    "Bounded publication received through PR221 and exact main cfaf051b with actual native/full Strict and immutable 66-object receiving. Historical writer reservations are released; failed numerical/scientific holds remain unchanged."
+  ]
+}
