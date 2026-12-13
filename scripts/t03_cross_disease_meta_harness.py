@@ -687,7 +687,7 @@ def _render_readme(calibration: Mapping[str, Any]) -> str:
         hksj_dl = cast(Mapping[str, Any], bundle["hksj_dl"])
         conc = cast(Mapping[str, Any], bundle["sign_concordance"])
         lines.append(
-            f"| {name} | {fe['estimate']:.4f} | {dl['tau_squared']:.6f} | "
+            f"|{name}| {fe['estimate']:.4f} | {dl['tau_squared']:.6f} | "
             f"{pm['tau_squared']:.6f} | {hksj_dl['q']:.4f} | "
             f"{conc['concordance_ratio']:.2f} ({conc['direction_pattern']}) |"
         )
