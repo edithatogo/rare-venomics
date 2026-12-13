@@ -1,0 +1,100 @@
+{
+  "schema": "pgx-held-adjudication-public-summary-v1",
+  "reference_kind": "new_agent_adjudicated_source_interpretation",
+  "adjudication_sha256": "b2200933fd3e2a9829f90871164dbd54cb03d370ba2304b0cf17a76fbc064c33",
+  "adjudication_bytes": 191002,
+  "protocol_sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e",
+  "procedure_freeze_sha256": "1e75f1b151ba1f371bf71a10a179d3bfbbe4601e92cd9f490d7c088d00455375",
+  "first_pass_sha256": {
+    "a": "3fa2439a5b7009a8f9f65fc8d913ff2e453b1dd0e2d80befab3e8b8b6a8e3818",
+    "b": "54c7f61c7cce77925179f60424e57b1936280d2d020ef361ee4f5f7054cad8c0"
+  },
+  "reviewer": {
+    "agent_name": "/root/review_remaining_venom_scope",
+    "provider": "OpenAI",
+    "model": "GPT-6 Astra Pro",
+    "model_revision": null,
+    "provider_execution_id": null,
+    "human": false,
+    "started_at_utc": "2026-12-13T02:01:01.255901+00:00",
+    "completed_at_utc": "2026-12-13T02:08:57.418496+00:00",
+    "elapsed_seconds": 476.162595
+  },
+  "prior_exposure": {
+    "original_benchmark_protocol_seen": true,
+    "original_fixed_method_descriptions_seen": true,
+    "original_aggregate_performance_seen": true,
+    "original_summarize_implementation_seen_during_prospective_review": true,
+    "stored_row_predictions_seen": false,
+    "held_source_notes_semantically_interpreted_before_first_pass_completion": false,
+    "held_first_pass_labels_seen_before_first_pass_completion": false,
+    "disclosure": "Earlier readiness and prospective reviews exposed this adjudicator to the original protocol, fixed-method descriptions, aggregate performance and summarize implementation. Actual held source interpretations and both completed first passes were first reviewed for this adjudication after root assigned the task. No stored row predictions, new scorer, or new scoring output was read."
+  },
+  "predictions_seen": false,
+  "coverage": {
+    "relations_reviewed": 36,
+    "notes_reviewed": 31,
+    "documents": 9,
+    "pmids": 9,
+    "all_relation_keys_exact": true,
+    "all_note_keys_exact": true,
+    "blind_source_file_pins_verified": 24,
+    "original_blank_review_entry_cells_preserved": 288,
+    "original_blank_label_cells_included_in_total": 72
+  },
+  "adjudication_statistics": {
+    "label_counts": {
+      "affirmed": 12,
+      "negated": 9,
+      "hypothetical": 5,
+      "hypothetical_negated": 0,
+      "unresolved": 10
+    },
+    "initial_relation_agreement_numerator": 32,
+    "initial_relation_agreement_denominator": 36,
+    "initial_relation_disagreements": 4,
+    "changed_from_a": 3,
+    "changed_from_b": 1,
+    "changed_from_both": 0,
+    "initially_agreed_decisions_changed": 0,
+    "note_role_counts": {
+      "canonical_modality": 12,
+      "noncanonical_relation_note": 19,
+      "entity_comment": 0
+    },
+    "documented_note_label_counts": {
+      "affirmed": 0,
+      "negated": 4,
+      "hypothetical": 6,
+      "hypothetical_negated": 2,
+      "undocumented": 19
+    },
+    "initial_note_role_and_label_disagreements": 0,
+    "notes_changed_from_either_first_pass": 0,
+    "unresolved_excluded_count": 10,
+    "resolved_reference_count": 26,
+    "distinct_unresolved_reason_counts": {
+      "association_predicate_scope_not_explicit_for_supplied_arguments": 1,
+      "cell_exposure_does_not_establish_supplied_disease_treatment_relation": 1,
+      "chemical_target_differs_from_clearance_phenotype": 1,
+      "temporal_drug_exposure_does_not_establish_self_clearance_influence": 1,
+      "driver_status_predicate_differs_from_drug_response_influence": 1,
+      "response_outcome_does_not_resolve_genetic_influence": 1,
+      "driver_negation_does_not_resolve_response_influence": 2,
+      "two_negative_propositions_do_not_resolve_response_influence": 1,
+      "chemical_target_and_driver_predicate_do_not_state_supplied_influence": 1
+    }
+  },
+  "limitations": [
+    "This is an agent source-interpretation reference, not corrected author gold, authenticated expert consensus, independent human validation, clinical ADR eligibility, prescribing utility, or a novel biological finding.",
+    "Two separate first-pass contexts and a third adjudication context use the same model family. Agreement does not establish independent errors or clinical expertise, and this adjudicator had the prior aggregate/procedure exposure disclosed above.",
+    "Only the selected 36 held relations from nine supplied sentence documents and nine PMIDs were reviewed. The subset was selected by earlier source-note/document holds, not by a representative sampling design; it is not nine patients or an independent population estimate.",
+    "No external literature, full-article reconstruction, author clarification, or assumed biological mechanism was used to repair the supplied sentences or relation arguments.",
+    "The guideline study-context example and primary modality definitions permit some interpretive ambiguity. Row uncertainties and original A/B rationales are preserved, including alternatives to the chosen decisions.",
+    "Ten relations remain unresolved because of argument, predicate, type or negation-scope limitations. They must be excluded from the separate scored denominator and enumerated, not reclassified to improve completeness or performance.",
+    "Literal source notes retain four negated, six hypothetical and two hypothetical-negated codes, while 19 notes remain noncanonical. The new interpreted relation set has no hypothetical_negated final row because the supplied candidate negative hypotheses do not resolve the exact annotated response-influence predicates. This is not an assertion that the original source labels are wrong.",
+    "All source bytes, original author metadata, initial reviews, original benchmark and stored predictions remain unchanged. No method was scored or predictor executed in this task; subsequent evaluation requires the final-reference and receiving/disclosure freeze.",
+    "Model family and provider are context declarations, not authenticated serving metadata. Precise model revision and provider execution ID remain null."
+  ],
+  "full_initial_final_decisions_rationales_and_source_note_conflicts_retained_privately": true
+}

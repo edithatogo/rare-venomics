@@ -1,0 +1,91 @@
+{
+  "schema": "pgx-held-scorer-independent-code-review-v1",
+  "status": "accepted",
+  "reviewer": "/root/review_open_v01",
+  "reviewed_at_utc": "2026-12-13T02:05:44.756123+00:00",
+  "analysis_sha256": "de2f0a206c71dfa328c5a205a547bf8c941b423a7ba39358475f24c7d7963c7b",
+  "analysis_bytes": 15244,
+  "prior_review_sha256": "15b196bf3e89131ca9510bea8cd3be46d63ea53d70ab08b35f0e9b5eec1dd7aa",
+  "prior_scorer_sha256": "72884a352691ad053f168dc975793f6ddd13894cca05038a5ddccee211e3ee5b",
+  "accepted_scope": "Bounded source-code/procedure repair before final evaluation freeze; no reference labels, source narratives, saved predictions or results exposed to this reviewer.",
+  "exposure": {
+    "saved_predictions_read": false,
+    "saved_results_read": false,
+    "first_pass_labels_read": false,
+    "adjudication_read": false,
+    "blind_source_narratives_read": false,
+    "predictor_executed": false,
+    "actual_scorer_run_called": false,
+    "production_files_changed": false,
+    "synthetic_guard_helpers_executed": true
+  },
+  "finding_dispositions": [
+    {
+      "id": "PGX-SCORER-01",
+      "status": "resolved",
+      "evidence": "Exact15-file manifest equality and explicit externally supplied freezeSHA256 checked. Files bind procedure/protocol/inventory, assignment, first passes/adjudication, accepted code/reference reviews, materialization and original summarizer/predictions. Code review must accept this scorerSHA; reference review must accept current adjudicationSHA with predictions unseen. Protocol provides transitive original source/result pins."
+    },
+    {
+      "id": "PGX-SCORER-02",
+      "status": "resolved",
+      "evidence": "Output must be new under existing parent, with no linked/Git ancestor; directory0700, exclusive files0600, no overwrite. Synthetic linked/Git/existing-path/permission checks passed."
+    },
+    {
+      "id": "PGX-SCORER-03",
+      "status": "resolved",
+      "evidence": "Reviewer dictionary checked against explicit required/optional field sets, declared human flag false, agent-name shape, bounded model metadata, UTC timestamps and finite nonnegative elapsed time. Explicit projection normalizes alternate execution-key spelling and rejects extra fields."
+    },
+    {
+      "id": "PGX-SCORER-04",
+      "status": "resolved",
+      "evidence": "Pinned document CSV now read: unique9documents/9PMIDs, exact source-document set, exact relation lists and per-document counts, and consistent PMID/textSHA/annotationSHA across relation and document rows."
+    }
+  ],
+  "checks": [
+    {
+      "id": "synthetic_guard_checks",
+      "passed": true,
+      "count": 21,
+      "artifact_sha256": "b9af873c8e3ddbe69a1d0b776a7b77ef424cc880562d562f341f92476ad34806"
+    },
+    {
+      "id": "initial_code_and_review_preserved",
+      "passed": true
+    },
+    {
+      "id": "original_summarizer_whole_file_hash_unchanged",
+      "passed": true,
+      "sha256": "8ffb76eb1dfb00c78c016b8010fdc93917f997ced05814ca48f40bd0271d73b1"
+    },
+    {
+      "id": "frozen_summary_called_without_predictor_rerun",
+      "passed": true,
+      "basis": "Static source inspection; import-time source has only guarded main execution and helper definitions."
+    },
+    {
+      "id": "unresolved_and_empty_denominators_preserved",
+      "passed": true,
+      "basis": "Static source comparison; unresolved retained separately, complete4x4confusion and null undefined fractions remain unchanged."
+    },
+    {
+      "id": "all_selected_relation_type_strata_preserved",
+      "passed": true
+    },
+    {
+      "id": "original_benchmark_and_reference_not_pooled_or_relabelled",
+      "passed": true
+    },
+    {
+      "id": "code_compiles",
+      "passed": true,
+      "basis": "AST parse and isolated helper-module import succeeded."
+    }
+  ],
+  "blocking_findings": [],
+  "conditions": [
+    "This exact accepted code-review file, completed accepted reference-review file, final A/B/adjudication bytes and all required inputs must be frozen before scoring; independently verify the supplied freeze digest at execution.",
+    "No code/source/label changes after that freeze without an explicit retained amendment and renewed affected review.",
+    "Actual reference completeness/semantic review and after-scoring independent arithmetic/disclosure review remain separate; this code review does not predict actual metrics.",
+    "Public release remains aggregate-only with source narratives, note payloads, row IDs, crosswalks and reference/prediction rows retained privately."
+  ]
+}

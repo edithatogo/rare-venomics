@@ -1,0 +1,25 @@
+{
+  "schema": "pgx-source-adjudication-prior-art-v1",
+  "date_brisbane": "2026-12-13",
+  "classification": "bounded_source_interpretation_and_fixed_baseline_extension",
+  "original_study": {
+    "citation": "Legrand et al. PGxCorpus, a manually annotated corpus for pharmacogenomics. Scientific Data7,3(2020).",
+    "doi": "10.1038/s41597-019-0342-9",
+    "pmid": "31896797",
+    "url": "https://www.nature.com/articles/s41597-019-0342-9",
+    "source_revision": "067513c1ed0ad55c28e62aef5a5bc14b6945595e"
+  },
+  "queries": [
+    "PGxCorpus corpus pharmacogenomics relationship modality annotation \"hyp\" \"neg\"",
+    "\"PGxCorpus\" \"adjudication\" modality"
+  ],
+  "retrieval": "Actual web search, primary author paper at publisher/PMC/PubMed,13December2026; complete returned search evidence retained privately. Original pinned guidelines were already used before first-pass annotation.",
+  "retrieval_evidence_sha256": "1d356cb058f4743bc7743c2dbeba83932b92142f9ceeee04b5cb3de3aaa0f3ac",
+  "known_prior_work": "The original corpus already includes entity relations and four-state modality, human annotation/revision and baseline extraction experiments. The source study describes annotation heterogeneity and guideline revisions. This extension is a review of an already identified held subset, not a new corpus or new clinical finding.",
+  "timing": "This explicit literature recheck occurs after initial source interpretations started but before final reference freeze and scoring. It is not represented as a new prospectively registered literature search. Original source/guideline provenance and the separate pre-review procedure freeze are retained.",
+  "novelty_claim": false,
+  "standalone_paper_claim": false,
+  "selected_records_unchanged": true,
+  "metrics_unchanged": true,
+  "submission": "No journal submission; the increment contributes evidence within the existing T06 reproducibility programme. Any later manuscript needs full N3 review and external/human validation appropriate to its claims."
+}

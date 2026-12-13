@@ -1,0 +1,139 @@
+{
+  "schema": "pgx-held-scorer-independent-code-review-v1",
+  "reviewer": "/root/review_open_v01",
+  "reviewed_at_utc": "2026-12-13T02:03:29.048126+00:00",
+  "status": "changes_requested_before_evaluation_freeze",
+  "analysis_sha256": "72884a352691ad053f168dc975793f6ddd13894cca05038a5ddccee211e3ee5b",
+  "review_scope": "Static source/procedure review and hash checks only. The original summarizer constants, summarize and rate function source and top-level AST structure were inspected without importing or executing the benchmark.",
+  "exposure": {
+    "read_paths": [
+      "extension/score.py",
+      "extension/protocol.json",
+      "extension/instructions.md",
+      "extension/procedure-freeze.json",
+      "extension/prospective-review.json",
+      "extension/prospective-review-blank-cell-addendum.json",
+      "original-scientific-use/benchmark-format-v2.py"
+    ],
+    "saved_predictions_read": false,
+    "saved_results_read": false,
+    "first_pass_labels_read": false,
+    "adjudication_read": false,
+    "blind_source_narratives_read": false,
+    "source_notes_interpreted": false,
+    "predictor_executed": false,
+    "scoring_executed": false,
+    "production_files_changed": false
+  },
+  "reviewed_file_pins": {
+    "extension/score.py": {
+      "bytes": 10142,
+      "sha256": "72884a352691ad053f168dc975793f6ddd13894cca05038a5ddccee211e3ee5b"
+    },
+    "extension/protocol.json": {
+      "bytes": 5670,
+      "sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e"
+    },
+    "extension/instructions.md": {
+      "bytes": 2583,
+      "sha256": "123cbd74d4c08501b45173a5d5a69965bb0e87436707362fbcc531f2516eb6af"
+    },
+    "extension/procedure-freeze.json": {
+      "bytes": 1764,
+      "sha256": "1e75f1b151ba1f371bf71a10a179d3bfbbe4601e92cd9f490d7c088d00455375"
+    },
+    "extension/prospective-review.json": {
+      "bytes": 6086,
+      "sha256": "265e4778fd1ece0e8ba188f568d0c8d97700f477350eae0e9065a1f2ea4549fd"
+    },
+    "extension/prospective-review-blank-cell-addendum.json": {
+      "bytes": 1622,
+      "sha256": "d990c8e4179e377e03a886162d8ea5aa53788a915bab09cdefbeace2bed98281"
+    },
+    "original-scientific-use/benchmark-format-v2.py": {
+      "bytes": 15087,
+      "sha256": "8ffb76eb1dfb00c78c016b8010fdc93917f997ced05814ca48f40bd0271d73b1"
+    }
+  },
+  "findings": [
+    {
+      "id": "PGX-SCORER-01",
+      "priority": "P1",
+      "summary": "Freeze manifests need enforced complete coverage and a trusted external identity.",
+      "location": "run(): freeze files loop and subsequent review loads",
+      "evidence": "The scorer loops only over supplied freeze.files entries. There is no required path set or explicit expected freeze digest. Protocol, blind inventory, A/B or adjudication can be omitted and still consumed later. Protocol inputs do not include those later review artifacts.",
+      "repair": "Require the complete bounded manifest set and supplied expected freeze SHA256. Bind source/procedure inputs, original summarizer/predictions, completed reviews and accepted independent reference/code reviews before scoring; validate accepted reviews against the same adjudication and scorer hashes."
+    },
+    {
+      "id": "PGX-SCORER-02",
+      "priority": "P2",
+      "summary": "Private comparison rows can be written to an unsafe destination.",
+      "location": "run(): output.mkdir and two write_text calls",
+      "evidence": "Output has no canonical-path, symlink-ancestor or Git-worktree exclusion and uses default directory/file permissions. The row file contains document/relation/PMID identities and individual reference/prediction labels.",
+      "repair": "Require a new canonical destination outside Git worktrees, reject linked ancestry, create the directory0700 and each file0600 without overwrite. Keep row outputs private and do not promote them with aggregate results."
+    },
+    {
+      "id": "PGX-SCORER-03",
+      "priority": "P2",
+      "summary": "Aggregate resource output reflects unvalidated reviewer fields.",
+      "location": "run(): resources[role] = identity",
+      "evidence": "Only human and elapsed_seconds are validated before the entire reviewer dictionary is emitted. Unexpected extra free-text or source-key fields would be copied into results.json.",
+      "repair": "Require exact declared reviewer keys/types and project only approved provenance and timing fields into the aggregate receipt."
+    },
+    {
+      "id": "PGX-SCORER-04",
+      "priority": "P2",
+      "summary": "Source document coverage is not enforced against the pinned document inventory.",
+      "location": "run(): source CSV indexing and prediction source checks",
+      "evidence": "The scorer fixes36relations and31notes but never consumes held-documents.csv or checks the prospective9document/9PMID denominator. It compares each prediction hash/PMID with the relation CSV, without checking the relation CSV against the document inventory or consistency among rows sharing a document.",
+      "repair": "Validate the exact document inventory and expected9document/9PMID coverage, and require each relation source hash/PMID to agree with its document row. This is an admission-control gap; no inconsistency in the actual source data is alleged because those rows were not inspected."
+    }
+  ],
+  "checks": [
+    {
+      "id": "prospective_selected_family",
+      "passed": true,
+      "detail": "Protocol predeclares all36heldrelations/all31notes and separate reporting, with no model rerun or tuning."
+    },
+    {
+      "id": "review_completeness_existing",
+      "passed": true,
+      "detail": "Each role has unique complete36relation and31note inventories by tuple keys; relation labels and nonblank rationale checked; A/B isolation flags and protocol/adjudication hash bindings checked."
+    },
+    {
+      "id": "source_note_semantics",
+      "passed": true,
+      "detail": "Adjudicated note role and documented label checked against unchanged MODALITIES mapping and source target kind."
+    },
+    {
+      "id": "stored_prediction_identity_existing",
+      "passed": true,
+      "detail": "Per-document prediction text hash and PMID checked against each selected relation CSV row; both method labels restricted to original four classes."
+    },
+    {
+      "id": "unresolved_denominator",
+      "passed": true,
+      "detail": "Unresolved retained in full private selected inventory and aggregate counts, excluded only from scoring; no conversion to another class."
+    },
+    {
+      "id": "summarizer_semantics",
+      "passed": true,
+      "detail": "Unchanged summarizer preserves full4x4confusion, numerator/denominator/null fractions, per-class nulls, false affirmation and equal-PMID weighting over groups with scored relations."
+    },
+    {
+      "id": "empty_strata",
+      "passed": true,
+      "detail": "Empty or entirely unresolved strata produce complete zero matrices and null accuracy/class/macro denominators; scorer iterates every selected relation type."
+    },
+    {
+      "id": "scientific_limits",
+      "passed": true,
+      "detail": "Protocol/output distinguish the new agent interpretation from author gold and clinical accuracy, preserve original benchmark, and prohibit pooling or population inference."
+    }
+  ],
+  "verdict": "Repair the four bounded input/output controls and re-review the exact scorer before final freeze. Do not run predictions or score this new reference in the interim.",
+  "limitations": [
+    "No actual reference labels, prediction values or source narratives were examined. Source inventory/semantic review and independent arithmetic verification remain separate future steps.",
+    "This review does not assert independent human/clinical truth, authenticated model independence or suitability for prescribing decisions."
+  ]
+}

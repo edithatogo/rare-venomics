@@ -1,0 +1,591 @@
+{
+  "schema": "pgx-release-disclosure-review-v1",
+  "reviewer": "/root/review_hf_publication",
+  "reviewed_at_utc": "2026-12-13T02:29:52.495454+00:00",
+  "status": "accepted_initial_public_selection_pending_final_manifest_and_remaining_receiving",
+  "accepted_scope": "Rights, disclosure, aggregate claim fidelity and bounded ownership/PR230 reconciliation for the exact current19-object initial PGx public selection. Not numerical, final-manifest, repository-merge or HF-publication acceptance.",
+  "frozen_scientific_identities": {
+    "results_sha256": "a60f14f06c24798f215c60bb63a434d1aad828810fa2fa3ff708914d46377394",
+    "evaluation_freeze_sha256": "80bc9ae719854ea9fbafde566557887aaea00a8779322197fde51e5252c03628",
+    "analysis_sha256": "de2f0a206c71dfa328c5a205a547bf8c941b423a7ba39358475f24c7d7963c7b",
+    "reference_review_sha256": "03aa642834fd5f752247df0897b66931a8461fccf68bbcbbf712b51c396f85c6",
+    "adjudication_sha256": "b2200933fd3e2a9829f90871164dbd54cb03d370ba2304b0cf17a76fbc064c33"
+  },
+  "public_files": [
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/LICENSE-PGxCorpus.txt",
+      "bytes": 13326,
+      "sha256": "67ce293f9569359eb43f128e485e5f00917c1c76605144118459ebbfd5ca1c99"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/N0.json",
+      "bytes": 2018,
+      "sha256": "706460ced1a5db7bb11c62b76212a4648c5a20b9317b3ccc484524c15207f9f7"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/README.md",
+      "bytes": 9543,
+      "sha256": "a863ee6908a114f7942d99ade1cdeb03367806a1987adf5e07a840fbe41e8ba6"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/adjudication-summary.json",
+      "bytes": 6162,
+      "sha256": "83c3bde29e498e56b677d221676379341a9f2d130aa79b38bc6560f81b50c2da"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/evaluation-freeze.json",
+      "bytes": 4890,
+      "sha256": "80bc9ae719854ea9fbafde566557887aaea00a8779322197fde51e5252c03628"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/execution.json",
+      "bytes": 1798,
+      "sha256": "ec3421248a3816858d634375e5b3b18787a076ccbe59a24e6faddb27caea8b12"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/initial-review-summary.json",
+      "bytes": 2477,
+      "sha256": "405e3af9e7959775f9099fd37dd1bc6c94bcfb7cc5c71550146ed209eace418f"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/procedure-freeze.json",
+      "bytes": 1764,
+      "sha256": "1e75f1b151ba1f371bf71a10a179d3bfbbe4601e92cd9f490d7c088d00455375"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/prospective-review-blank-cell-addendum.json",
+      "bytes": 1622,
+      "sha256": "d990c8e4179e377e03a886162d8ea5aa53788a915bab09cdefbeace2bed98281"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/prospective-review.json",
+      "bytes": 6086,
+      "sha256": "265e4778fd1ece0e8ba188f568d0c8d97700f477350eae0e9065a1f2ea4549fd"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/protocol.json",
+      "bytes": 5670,
+      "sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/reference-review.json",
+      "bytes": 7573,
+      "sha256": "03aa642834fd5f752247df0897b66931a8461fccf68bbcbbf712b51c396f85c6"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/results.json",
+      "bytes": 49393,
+      "sha256": "a60f14f06c24798f215c60bb63a434d1aad828810fa2fa3ff708914d46377394"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/score.py",
+      "bytes": 15244,
+      "sha256": "de2f0a206c71dfa328c5a205a547bf8c941b423a7ba39358475f24c7d7963c7b"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/scorer-code-review-final.json",
+      "bytes": 4510,
+      "sha256": "baa7d4c72fe16f3522d419d8573c7d2bbbccaea083fe8377d2bb8a066d6b90a7"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/scorer-code-review.json",
+      "bytes": 7789,
+      "sha256": "15b196bf3e89131ca9510bea8cd3be46d63ea53d70ab08b35f0e9b5eec1dd7aa"
+    },
+    {
+      "path": "research/analyses/pgx-source-adjudication-2026-12-13/scorer-guard-checks.json",
+      "bytes": 1671,
+      "sha256": "b9af873c8e3ddbe69a1d0b776a7b77ef424cc880562d562f341f92476ad34806"
+    },
+    {
+      "path": "research/releases/2026-12-13-pgx-source-adjudication/NOTICE.md",
+      "bytes": 1927,
+      "sha256": "e16ca3b9fc607a1dfc3714773327d14e6b68bb8b5541c07c98ffe91cd41d1fa4"
+    },
+    {
+      "path": "research/releases/2026-12-13-pgx-source-adjudication/README.md",
+      "bytes": 2388,
+      "sha256": "150d20ec45e83171e5580dbd8bc871f763dbc464761562f77a16d22e75228d47"
+    }
+  ],
+  "checks": [
+    {
+      "id": "public_inventory_exact",
+      "passed": true,
+      "detail": "Initial reviewed selection has 17 analysis objects and two release guide/notice objects; every path, byte count and hash is recorded. Final manifest and later N2/numerical review are outside this initial acceptance."
+    },
+    {
+      "id": "private_original_copy_identity",
+      "passed": true,
+      "detail": "All14 matching public objects equal their frozen/private originals byte for byte.",
+      "evidence": {
+        "copies": [
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/LICENSE-PGxCorpus.txt",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "67ce293f9569359eb43f128e485e5f00917c1c76605144118459ebbfd5ca1c99",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/N0.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "706460ced1a5db7bb11c62b76212a4648c5a20b9317b3ccc484524c15207f9f7",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/evaluation-freeze.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "80bc9ae719854ea9fbafde566557887aaea00a8779322197fde51e5252c03628",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/execution.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "ec3421248a3816858d634375e5b3b18787a076ccbe59a24e6faddb27caea8b12",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/procedure-freeze.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "1e75f1b151ba1f371bf71a10a179d3bfbbe4601e92cd9f490d7c088d00455375",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/prospective-review-blank-cell-addendum.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "d990c8e4179e377e03a886162d8ea5aa53788a915bab09cdefbeace2bed98281",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/prospective-review.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "265e4778fd1ece0e8ba188f568d0c8d97700f477350eae0e9065a1f2ea4549fd",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/protocol.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/reference-review.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "03aa642834fd5f752247df0897b66931a8461fccf68bbcbbf712b51c396f85c6",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/results.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "a60f14f06c24798f215c60bb63a434d1aad828810fa2fa3ff708914d46377394",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/score.py",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "de2f0a206c71dfa328c5a205a547bf8c941b423a7ba39358475f24c7d7963c7b",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/scorer-code-review-final.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "baa7d4c72fe16f3522d419d8573c7d2bbbccaea083fe8377d2bb8a066d6b90a7",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/scorer-code-review.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "15b196bf3e89131ca9510bea8cd3be46d63ea53d70ab08b35f0e9b5eec1dd7aa",
+            "equal": true
+          },
+          {
+            "public_path": "research/analyses/pgx-source-adjudication-2026-12-13/scorer-guard-checks.json",
+            "private_source_kind": "retained_original_or_frozen_extension",
+            "sha256": "b9af873c8e3ddbe69a1d0b776a7b77ef424cc880562d562f341f92476ad34806",
+            "equal": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "evaluation_source_pins",
+      "passed": true,
+      "detail": "All15 exact evaluation-file pins match current retained source bytes, including final adjudication, first passes, protocol and accepted source/code reviews."
+    },
+    {
+      "id": "transitive_original_benchmark_pins",
+      "passed": true,
+      "detail": "All9 protocol input pins match, including unchanged original summary code, saved predictions and original partial results. No original benchmark file was rewritten."
+    },
+    {
+      "id": "review_and_freeze_order",
+      "passed": true,
+      "detail": "Source review accepted at02:14:31.669583 UTC; code review accepted at02:05:44.756123; evaluation freeze at02:15:52.348553; recorded scoring starts02:15:59.108445. Procedure freeze precedes both initial agent passes; final reference and code hashes are stable. These are local records, not authenticated public preregistration."
+    },
+    {
+      "id": "clinical_release_unchanged",
+      "passed": true,
+      "detail": "Earlier clinical51-object manifest is still exactly926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46. The original75 disclosure/identity checks were not rerun."
+    },
+    {
+      "id": "source_license_complete",
+      "passed": true,
+      "detail": "Complete13326-byte CC BY-NC4.0 licence equals all three retained source copies; original source authors, DOI, article PMID and source commit are attributed. The notice explicitly does not relicense source material under Apache-2.0.",
+      "evidence": {
+        "public_sha256": "67ce293f9569359eb43f128e485e5f00917c1c76605144118459ebbfd5ca1c99",
+        "bytes": 13326,
+        "all_three_received_copies_equal": true,
+        "contains_cc_by_nc_4_title": true,
+        "contains_noncommercial_scope": true
+      }
+    },
+    {
+      "id": "rights_scope_retained",
+      "passed": true,
+      "detail": "Public aggregates, wrapper code, source/review hashes and original licence only. Existing noncommercial research-use determination is stated; no broader data-use, clinical-use or redistribution entitlement is claimed."
+    },
+    {
+      "id": "private_identifier_scan",
+      "passed": true,
+      "detail": "Initial33 public/package files scanned against9 selected document identities and9 selected PMID identities; zero literal identifier hits. The author-paper PMID is an allowed public bibliographic attribution, distinct from selected-document identities."
+    },
+    {
+      "id": "source_text_and_annotation_scan",
+      "passed": true,
+      "detail": "Nine complete sentences, normalized100-character source windows and60 source annotation lines of at least35 characters yield zero hits. No source sentences or matching source lines were copied into this review."
+    },
+    {
+      "id": "changed_wording_followup_scan",
+      "passed": true,
+      "detail": "Six changed/current guide, index and migrated package files scanned again; all selected-identifier, complete-sentence and source-window hit counts remain zero.",
+      "evidence": {
+        "file_checks": [
+          {
+            "path": "research/analyses/pgx-source-adjudication-2026-12-13/README.md",
+            "bytes": 9543,
+            "sha256": "a863ee6908a114f7942d99ade1cdeb03367806a1987adf5e07a840fbe41e8ba6",
+            "selected_identifier_hits": 0,
+            "complete_source_sentence_hits": 0,
+            "source_window_hits": 0
+          },
+          {
+            "path": "research/releases/2026-12-13-pgx-source-adjudication/README.md",
+            "bytes": 2388,
+            "sha256": "150d20ec45e83171e5580dbd8bc871f763dbc464761562f77a16d22e75228d47",
+            "selected_identifier_hits": 0,
+            "complete_source_sentence_hits": 0,
+            "source_window_hits": 0
+          },
+          {
+            "path": "research/qualification/venomics-evidence-publication-2026-12-13/README.md",
+            "bytes": 2041,
+            "sha256": "c19fe00bfb1cb53d4710f4cea59e8ab455d30ab22ec5cf3269fc14f8b10c3986",
+            "selected_identifier_hits": 0,
+            "complete_source_sentence_hits": 0,
+            "source_window_hits": 0
+          },
+          {
+            "path": "research/qualification/venomics-evidence-publication-2026-12-13/concurrent-review-index.json",
+            "bytes": 15674,
+            "sha256": "18589414e29990997e08b16457367b8daa0ae6c14ccfe8504c75b694e4380696",
+            "selected_identifier_hits": 0,
+            "complete_source_sentence_hits": 0,
+            "source_window_hits": 0
+          },
+          {
+            "path": "conductor/work-packages/WP-VENOM-EVIDENCE-RELEASE-01.json",
+            "bytes": 5740,
+            "sha256": "e5665c5aac10ef32c8ba7be3135b6e261e99ff4cfbf5f1275dd7be191ce8e420",
+            "selected_identifier_hits": 0,
+            "complete_source_sentence_hits": 0,
+            "source_window_hits": 0
+          },
+          {
+            "path": "conductor/work-packages/WP-V01-REFERENCE-EVAL-01.json",
+            "bytes": 5348,
+            "sha256": "7c09d26c22c31a5492a9c603d424cfb48805972f71bb79bbb9da94f086f3e6d1",
+            "selected_identifier_hits": 0,
+            "complete_source_sentence_hits": 0,
+            "source_window_hits": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "public_row_payload_absence",
+      "passed": true,
+      "detail": "Manual inspection of public JSON shapes, method code, summaries and guide content finds aggregate matrices/counts and hashes, with no selected row crosswalk, row-linked label, row prediction or note payload. Short generic class labels and schema field names are not individual records."
+    },
+    {
+      "id": "reference_denominators_retained",
+      "passed": true,
+      "detail": "All36 selected relations,31 source notes,9 selected documents/PMIDs,26 resolved relations,10 unresolved relations and8 contributing PMIDs are distinct and consistent across the freeze, summaries, methods and reported result."
+    },
+    {
+      "id": "complete_metric_family_described",
+      "passed": true,
+      "detail": "Both methods retain complete4x4 confusion, class metrics with undefined denominators null, false affirmation, contributing-PMID macro accuracy and all7 selected relation-type strata, including empty scored strata. No resolved hypothetical-negated class is claimed."
+    },
+    {
+      "id": "headline_table_matches_reported_aggregates",
+      "passed": true,
+      "detail": "Public guide table matches recorded aggregate outputs:12/26 versus23/26 agreement;14/14 versus2/14 incorrect affirmation;3/8 versus3/4 PMID macro accuracy. This is an output-to-prose check, not independent arithmetic reproduction.",
+      "evidence": {
+        "selected": 36,
+        "resolved": 26,
+        "unresolved": 10,
+        "type_strata": [
+          "causes",
+          "decreases",
+          "increases",
+          "influences",
+          "isAssociatedWith",
+          "isEquivalentTo",
+          "treats"
+        ],
+        "methods": {
+          "all_affirmed": {
+            "relations": 26,
+            "pmids_with_relations": 8,
+            "accuracy": {
+              "numerator": 12,
+              "denominator": 26,
+              "value": 0.46153846153846156
+            },
+            "false_affirmed_given_nonaffirmed": {
+              "numerator": 14,
+              "denominator": 14,
+              "value": 1.0
+            },
+            "pmid_macro_accuracy": {
+              "exact_fraction": "3/8",
+              "value": 0.375
+            },
+            "confusion": {
+              "affirmed": {
+                "affirmed": 12,
+                "negated": 0,
+                "hypothetical": 0,
+                "hypothetical_negated": 0
+              },
+              "negated": {
+                "affirmed": 9,
+                "negated": 0,
+                "hypothetical": 0,
+                "hypothetical_negated": 0
+              },
+              "hypothetical": {
+                "affirmed": 5,
+                "negated": 0,
+                "hypothetical": 0,
+                "hypothetical_negated": 0
+              },
+              "hypothetical_negated": {
+                "affirmed": 0,
+                "negated": 0,
+                "hypothetical": 0,
+                "hypothetical_negated": 0
+              }
+            }
+          },
+          "sentence_cues": {
+            "relations": 26,
+            "pmids_with_relations": 8,
+            "accuracy": {
+              "numerator": 23,
+              "denominator": 26,
+              "value": 0.8846153846153846
+            },
+            "false_affirmed_given_nonaffirmed": {
+              "numerator": 2,
+              "denominator": 14,
+              "value": 0.14285714285714285
+            },
+            "pmid_macro_accuracy": {
+              "exact_fraction": "3/4",
+              "value": 0.75
+            },
+            "confusion": {
+              "affirmed": {
+                "affirmed": 11,
+                "negated": 0,
+                "hypothetical": 1,
+                "hypothetical_negated": 0
+              },
+              "negated": {
+                "affirmed": 0,
+                "negated": 9,
+                "hypothetical": 0,
+                "hypothetical_negated": 0
+              },
+              "hypothetical": {
+                "affirmed": 2,
+                "negated": 0,
+                "hypothetical": 3,
+                "hypothetical_negated": 0
+              },
+              "hypothetical_negated": {
+                "affirmed": 0,
+                "negated": 0,
+                "hypothetical": 0,
+                "hypothetical_negated": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "id": "initial_decisions_disagreements_retained",
+      "passed": true,
+      "detail": "Both actual initial passes and the third adjudication are separately hashed. Aggregate32/36 agreement,4 disagreements,3 changes fromA and1 fromB, plus10 unresolved decisions and31 note dispositions are explicitly retained. Independent source review supplies the detailed1078 checks; this review does not re-adjudicate semantics."
+    },
+    {
+      "id": "source_note_semantics_not_overwritten",
+      "passed": true,
+      "detail": "Twelve canonical notes preserve4 negated,6 hypothetical and2 hypothetical-negated literal codes;19 noncanonical notes remain undocumented. The separate interpretation has no resolved hypothetical-negated row, and the distinction is explained."
+    },
+    {
+      "id": "no_classifier_rerun_claim_supported",
+      "passed": true,
+      "detail": "Static AST/source inspection shows calls to the frozen module only through MODALITIES and summarize; its actual execution remains behind the original main guard. Saved prediction hash is retained. This reviewer did not import or execute the scorer or predictor."
+    },
+    {
+      "id": "agent_and_blinding_limits_explicit",
+      "passed": true,
+      "detail": "Same-family separate contexts, procedural rather than enforced isolation, adjudicator prior aggregate exposure, unavailable serving revisions/execution identifiers and declared overlapping wall times are disclosed. No human agreement or measured clinician effort is claimed."
+    },
+    {
+      "id": "unresolved_not_model_abstention",
+      "passed": true,
+      "detail": "Ten unresolved reference decisions are exclusions from scoring; neither fixed comparator has an abstention class. No success credit is assigned for reference uncertainty."
+    },
+    {
+      "id": "no_pooling_or_clinical_overclaim",
+      "passed": true,
+      "detail": "New agent-reference subset stays separate from the original2835 author-reference relations. No general performance gain, independent clinical accuracy, ADR eligibility, prescribing utility, linked genetic susceptibility or new biological novelty is asserted."
+    },
+    {
+      "id": "novelty_timing_honest",
+      "passed": true,
+      "detail": "N0 explicitly states the literature recheck was after initial interpretation started and before final scoring freeze. Novelty and standalone-paper flags are false; no later search is portrayed as a prospectively registered initial search."
+    },
+    {
+      "id": "pr230_receipt_matches_provider",
+      "passed": true,
+      "detail": "Official PR merge state/head, receiving commit/tree, exact19 receiving context records and successful push Strict run agree with the stored receipt. This review checks receiving reconciliation; it does not redownload prior candidate/native-hook artifacts.",
+      "evidence": {
+        "receipt_sha256": "f3d3a1951f129e7fd5d593a01128a2b1006cc029206432a22d129252eabdc6e2",
+        "provider_observation_sha256": "1a8d9a19e57e8ceb12bba6129586924538b069545272c4025ea05033d4a13fb0",
+        "observed_check_count": 19,
+        "successful_checks": 16,
+        "expected_skipped_checks": 3,
+        "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49053253022"
+      }
+    },
+    {
+      "id": "package_migration_and_ownership",
+      "passed": true,
+      "detail": "After concurrent main migration, the descriptor remains identical to HEAD. Only the two owned package records are amended/added; new release ownership lists their exact per-package paths and applicable output/T06 paths. PR230 package is received; new publication package remains active.",
+      "evidence": {
+        "descriptor": {
+          "schema_version": 1,
+          "repository": "edithatogo/rare-venomics",
+          "packages_dir": "conductor/work-packages"
+        },
+        "new_package_path": "conductor/work-packages/WP-VENOM-EVIDENCE-RELEASE-01.json",
+        "new_package_status": "active",
+        "new_package_writers": [
+          {
+            "owner": "root",
+            "paths": [
+              "research/experiments/pipeline.json",
+              "research/releases/2026-12-13-venomics-clinical-completion/",
+              "research/qualification/venomics-evidence-publication-2026-12-13/",
+              "research/analyses/pgx-source-adjudication-2026-12-13/",
+              "research/releases/2026-12-13-pgx-source-adjudication/",
+              "conductor/tracks/t06-toxin/index.md",
+              "conductor/work-packages/WP-VENOM-EVIDENCE-RELEASE-01.json",
+              "conductor/work-packages/WP-V01-REFERENCE-EVAL-01.json"
+            ]
+          }
+        ],
+        "received_package_path": "conductor/work-packages/WP-V01-REFERENCE-EVAL-01.json",
+        "received_package_status": "received",
+        "working_head": "feb8fc048c4f9263568a2645a046c2648cfabfc9",
+        "tracked_diff_paths": [
+          "conductor/tracks/t06-toxin/index.md",
+          "conductor/work-packages/WP-V01-REFERENCE-EVAL-01.json",
+          "research/experiments/pipeline.json"
+        ],
+        "descriptor_matches_head": true
+      }
+    },
+    {
+      "id": "unchanged_scientific_readiness",
+      "passed": true,
+      "detail": "T06 index explicitly keeps clinical benchmark conditional and milestone/prerequisite status unchanged. Source-review completion does not close clinical/host susceptibility gates."
+    },
+    {
+      "id": "concurrent_pr_review_not_imported",
+      "passed": true,
+      "detail": "Concise public index preserves all8 time-bounded findings and links exact external review comments; it explicitly imports no concurrent candidate scientific claims. Original full report remains separately hashed and retained."
+    },
+    {
+      "id": "publication_not_claimed_early",
+      "passed": true,
+      "detail": "PGx release guide describes selected destinations and states that only successful trusted-main publication plus immutable Hub read-back establish storage. Qualification guide now confines existing53-payload dry-run evidence to the51-object clinical release."
+    }
+  ],
+  "checks_passed": 27,
+  "blocking_findings": [],
+  "resolved_review_findings": [
+    {
+      "id": "PGX-DISCLOSURE-01",
+      "finding": "Expanded package acceptance universally bound scientific source files to PR228 despite new PGx files.",
+      "repair": "Qualified exact38d9423 identity requirement to selected PR228 clinical/14-pair source files; PGx retains its distinct frozen identities.",
+      "status": "resolved"
+    },
+    {
+      "id": "PGX-DISCLOSURE-02",
+      "finding": "Expanded qualification guide could imply existing53-payload review/dry-run also covered the pending PGx release.",
+      "repair": "Explicitly identified the51-object clinical release as the subject of that prior review/dry-run evidence.",
+      "status": "resolved"
+    },
+    {
+      "id": "PGX-DISCLOSURE-03",
+      "finding": "PGx release guide used present-tense HF storage wording before publication.",
+      "repair": "Changed to selected destination wording and retained the explicit successful-publication/read-back condition.",
+      "status": "resolved"
+    }
+  ],
+  "private_review_evidence": {
+    "mechanical_evidence_sha256": "b1b772ea60c1748a01b41509acedadae875ba34111e6bdf2ab36d222eaf7cb6e",
+    "wording_recheck_sha256": "8f9a00c741614183e00e7bda47956c3eeecfa0698aba8f97b7f51f30d8cb17a5",
+    "provider_observation_sha256": "1a8d9a19e57e8ceb12bba6129586924538b069545272c4025ea05033d4a13fb0",
+    "contains_no_source_sentences_or_selected_identifiers": true
+  },
+  "remaining_conditions": [
+    "Final manifest, packaging, exact destination paths and later added files need a bounded final disclosure/hash recheck.",
+    "Independent numerical reconstruction and N2 assessment remain separate pending inputs at this review.",
+    "Actual current-base native-hook/hosted checks, protected merge, changed-blob/main receiving and immutable trusted-publisher Hub read-back are still required.",
+    "Do not change frozen reference/code/results after exposure to metrics without a retained amendment and affected independent review."
+  ],
+  "performed": {
+    "production_files_changed": false,
+    "branches_or_remotes_changed": false,
+    "source_semantics_readjudicated": false,
+    "private_identifiers_or_source_text_reproduced_in_review": false,
+    "classifier_or_scorer_executed": false,
+    "independent_numerical_reconstruction": false,
+    "hash_and_disclosure_scans": true,
+    "static_source_inspection": true,
+    "provider_receiving_readback": true
+  },
+  "limitations": [
+    "Literal/normalized source scans are bounded disclosure evidence, not a universal reidentification guarantee. Manual review also checked aggregate schemas and absence of source-linked row payloads.",
+    "This reviewer did not independently authenticate model-serving metadata, agent timing or enforced sandbox isolation; public methods disclose those limits.",
+    "Original51-object clinical review is reused by unchanged manifest identity, not rerun.",
+    "Private source content was used only for byte identities and disclosure comparisons in this task; no source-label decisions were revised."
+  ]
+}
