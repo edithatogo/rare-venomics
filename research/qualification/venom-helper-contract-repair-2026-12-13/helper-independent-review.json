@@ -1,0 +1,979 @@
+{
+  "schema_version": 2,
+  "review_id": "venom-helper-contracts-independent-20261213",
+  "candidate_revision": {
+    "base_commit": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+    "snapshot_manifest_sha256": "ee719f20e70733a58d3ac5e13d7adf9952c360d9cf2810e7863ee38991c67eeb",
+    "code_files": [
+      {
+        "path": "scripts/v01_literature_audit.py",
+        "sha256": "8aa5a9b831b40fc707e307d0a54992b88d22bf8eafdd8d73814e8173061d1508",
+        "bytes": 12054,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/t06_vit_day7_benchmark.py",
+        "sha256": "d0709526c8e75138e59d0db217c212edb08e7dfd78ac8185aea197bb4ce846f0",
+        "bytes": 11859,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/t06_toxicology_reference_audit.py",
+        "sha256": "4599426a04e346566e64458e3ad877b4e83eba77f0c642f1d1466de22dce6ff4",
+        "bytes": 9360,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/tests/test_v01_literature_audit.py",
+        "sha256": "9deee54985695cea066dbd6f5927cf67858b34fb28668f0e1e779b8d609c9d77",
+        "bytes": 6325,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+        "sha256": "89c5915bc72322e19761af1d0d059d70737333701dd9ec6a8aeae4c34262be10",
+        "bytes": 10678,
+        "candidate_snapshot": true
+      }
+    ],
+    "unchanged_direct_caller_test": [
+      {
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "sha256": "974ac8fd3fe13668d20557d41d62ffa954a9d2862f23459a059118b4de30d609",
+        "bytes": 4025,
+        "candidate_snapshot": false
+      }
+    ],
+    "initial_snapshot_manifest_sha256": "2f75bab0b805f476d77d1812158000452bbcb1fc336e33b62b27b42533468e4b",
+    "initial_code_files": [
+      {
+        "path": "scripts/v01_literature_audit.py",
+        "sha256": "da02f3a8411cf8665a1671cd9eb1bab662bc80a9ee202d88a69c92be2e82cef3",
+        "bytes": 12038,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/t06_vit_day7_benchmark.py",
+        "sha256": "bc65fbdd85157e174f533c51867536e7f629dc1cfd4c85c69d6c1e20c36eb49b",
+        "bytes": 10926,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/t06_toxicology_reference_audit.py",
+        "sha256": "3817e1242b741e23e8295571a1d41e98f2e46fc8ae1d4354a52e330b148afc71",
+        "bytes": 9344,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/tests/test_v01_literature_audit.py",
+        "sha256": "9deee54985695cea066dbd6f5927cf67858b34fb28668f0e1e779b8d609c9d77",
+        "bytes": 6325,
+        "candidate_snapshot": true
+      },
+      {
+        "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+        "sha256": "fb6c6d56122b35e7dcf5b66bd70effa89c39404e427acf586ff63b4535c1cdf5",
+        "bytes": 9290,
+        "candidate_snapshot": true
+      }
+    ]
+  },
+  "scope": "Proportional panel-v2 engineering review of the received V01 synthetic-note demonstration, T06 declared-synthetic CSV arithmetic helper, tests, one direct caller and correction notes. No real-source or scientific result execution.",
+  "execution_mode": "One actual independent child agent separate from production writer root. A single reviewer covers relevant engineering and governance checks; this is not an independent multi-person expert panel or simulated review.",
+  "reviewers": [
+    {
+      "agent_id": "/root/review_hf_publication",
+      "production_writer": false,
+      "roles": [
+        {
+          "role_id": "R05",
+          "applicability": "applicable",
+          "scope": "Static code/input contracts, direct caller compatibility and adversarial invented-fixture tests."
+        },
+        {
+          "role_id": "R06",
+          "applicability": "applicable",
+          "scope": "Exact byte identities, preserved prior receipts, honest source/provenance language and claim boundaries."
+        },
+        {
+          "role_id": "R04",
+          "applicability": "limited",
+          "scope": "Known-effect synthetic arithmetic and control validity only; no inference or population statistics."
+        },
+        {
+          "role_id": "R01",
+          "applicability": "not_applicable",
+          "reason": "No participant phenotypes, clinical eligibility, variant labels or clinical decision validation is performed."
+        },
+        {
+          "role_id": "R02",
+          "applicability": "not_applicable",
+          "reason": "No real cohort, longitudinal design, selection or causal inference is executed."
+        },
+        {
+          "role_id": "R03",
+          "applicability": "not_applicable",
+          "reason": "No real assay, workbook export, molecular measurement or native assay QC is qualified."
+        }
+      ]
+    }
+  ],
+  "findings": [
+    {
+      "id": "H01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Synthetic arithmetic must not inherit caller exponent/trap behaviour or silently relabel an unrepresentable nonzero delta as zero.",
+      "evidence": [
+        "Initial t06_vit_day7_benchmark.py SHA256 bc65fbdd85157e174f533c51867536e7f629dc1cfd4c85c69d6c1e20c36eb49b; localcontext and arithmetic at initial lines 123-147.",
+        "helper-independent-initial/results.json",
+        "helper-independent-initial/underflow-reproduction.json",
+        "helper-independent-initial/control-context-reproduction.json",
+        "Final t06_vit_day7_benchmark.py SHA256 d0709526c8e75138e59d0db217c212edb08e7dfd78ac8185aea197bb4ce846f0; explicit Context at lines 139-147, exception/finite checks at lines 148-173, copy_negate at line 250.",
+        "helper-independent-final/results.json"
+      ],
+      "observation": "Initial code returned Infinity summaries under a caller context with Emax=0 and Overflow trap disabled; finite 1e9999999 likewise produced Infinity with a disabled ambient overflow trap. A finite delta 1e-9999999 returned zero and n_zero=1 under the default context. Ambient precision=1 made the visit-swap oracle fail because unary minus rounded its comparison operand.",
+      "interpretation": "These are engineering input-contract failures. They do not establish or alter a biological or clinical result. Ordinary committed fixtures had passed, so the initial focused suite alone did not expose these cases.",
+      "recommended_action": "Resolved by the production owner using a fresh precision-28 ROUND_HALF_EVEN Context with explicit Emin/Emax and Overflow/Underflow traps, conversion of Decimal exceptions to ValueError, explicit finite-result checks and exact copy_negate. The independent recheck reproduces the original challenge family and now passes. Preserve both failure and repair evidence.",
+      "status": "resolved"
+    },
+    {
+      "id": "H02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Observed HTTP response digests must not be described as prospective immutable-response pins.",
+      "evidence": [
+        "scripts/v01_literature_audit.py:303",
+        "scripts/t06_toxicology_reference_audit.py:239",
+        "Both historical qualification README correction notes"
+      ],
+      "observation": "Initial generated README templates said SHA-256-pinned HTTP requests. Final templates say HTTP responses logged with observed SHA-256 digests; historical README notes explain the same distinction without rewriting the original receipt counts.",
+      "interpretation": "The correction avoids a stronger reproducibility claim than the saved response metadata supports.",
+      "recommended_action": "Resolved by the owner; exact final strings were read and the mocked offline caller tests passed.",
+      "status": "resolved"
+    },
+    {
+      "id": "H03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Retained source artifacts must be described accurately.",
+      "evidence": [
+        "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md:11-12"
+      ],
+      "observation": "The new supersession note originally said saved responses; the final note says saved metadata and response hashes. No raw-response archive is asserted.",
+      "interpretation": "The wording now matches the retained public reference artifacts.",
+      "recommended_action": "Resolved by the owner; the final note was inspected.",
+      "status": "resolved"
+    },
+    {
+      "id": "H04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The synthetic classifier and CSV contract have supported, explicit boundaries.",
+      "evidence": [
+        "scripts/v01_literature_audit.py:97-110",
+        "scripts/t06_vit_day7_benchmark.py:28-137",
+        "scripts/tests/test_v01_literature_audit.py",
+        "scripts/tests/test_t06_vit_day7_benchmark.py",
+        "helper-independent-final/results.json"
+      ],
+      "observation": "The V01 decision takes text only and full-matches a declared invented grammar. The T06 callable requires both exact-byte digests, complete paired people, unique assay IDs, exact labelled assay coverage, an ordered complete gene axis, closed headers and full row widths. Unknown V01 syntax and the seven additional malformed CSV cases tested were rejected. Legacy run_day7_benchmark rejected before file reads.",
+      "interpretation": "The implementation addresses the received toy-feature assertion and ambiguous synthetic input-contract defects. Hashes establish byte identity, not authenticity or real-source qualification.",
+      "recommended_action": "Accept this bounded engineering behaviour. Retain the explicit synthetic-only scope and real-source hold.",
+      "status": "resolved"
+    },
+    {
+      "id": "H05",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Arithmetic and metamorphic controls need a nonzero independent oracle.",
+      "evidence": [
+        "helper-independent-final/results.json",
+        "scripts/tests/test_t06_vit_day7_benchmark.py"
+      ],
+      "observation": "Independent invented differences [4,-1] gave mean and median 1.5; [-3,-7] gave mean and median -5, with exact sign counts. Existing and new tests cover odd median, labelled permutations, equal visits, sign reversal and deliberate wrong-mean mutation. The final full control receipt still passes with ambient precision=1 and Emin=Emax=0.",
+      "interpretation": "This supports the tested arithmetic and input handling only. It is not a statistical performance estimate, real-study replication or claim of unlimited decimal precision.",
+      "recommended_action": "Accept the explicit bounded Decimal policy and preserve known-effect controls.",
+      "status": "resolved"
+    },
+    {
+      "id": "H06",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "The only supported direct caller must remain usable.",
+      "evidence": [
+        "scripts/t06_toxicology_reference_audit.py:110,198-199,228-239",
+        "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "helper-independent-final/focused-tests.log"
+      ],
+      "observation": "The reference helper imports verify_synthetic_controls and consumes the preserved three Boolean keys. All focused tests, including the unchanged reference-helper caller tests with mocked providers, passed.",
+      "interpretation": "No justified concrete real-data consumer was found in this bounded caller review. The named legacy apparent-real entry is intentionally rejected before I/O.",
+      "recommended_action": "Accept interface preservation within the inspected helper/caller scope.",
+      "status": "resolved"
+    },
+    {
+      "id": "H07",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Historical observations and the separate GSE240503 admission hold must remain identifiable.",
+      "evidence": [
+        "helper-independent-initial/historical-preservation.json",
+        "Reviewed correction notes and new qualification README"
+      ],
+      "observation": "All six JSON files in the original two V01/T06 qualification bundles match received e4dfae44617af87d648b42e8c19420913ae6b69c bytes. The linked prospective alternatives and independent T06 scientific-value review also match that base. Correction prose retains the original observations and separates the new synthetic repair.",
+      "interpretation": "Eight unchanged artifact comparisons support preservation within this repair scope. This is not a rerun of prior clinical, PGx or full release reviews.",
+      "recommended_action": "Accept historical preservation. Keep future real-source execution subject to its existing qualification and scientific-value requirements.",
+      "status": "resolved"
+    },
+    {
+      "id": "H08",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Independent code review must not stand in for final publication or merge gates.",
+      "evidence": [
+        "conductor/work-packages/WP-VENOM-HELPER-CONTRACTS-01.json",
+        "research/qualification/venom-helper-contract-repair-2026-12-13/README.md"
+      ],
+      "observation": "The work package isolates the two helpers, their tests, correction notes and qualification output. Final receipt assembly, installed-hook replay, hosted checks, privacy/coverage gates, blob readback and receiving-main verification were the owner\u2019s separate work at the time of this review.",
+      "interpretation": "This review can accept the exact source implementation without asserting that unfinished or unexamined receiving gates have passed.",
+      "recommended_action": "Carry this review forward only with the bound source hashes; complete and record remaining mandatory gates before merging or claiming final publication.",
+      "status": "held"
+    }
+  ],
+  "decision": {
+    "review_disposition": "accepted_after_bounded_repairs",
+    "scope": "The five exact source/test files and inspected supporting text meet the bounded synthetic engineering review. H01-H03 were repaired and independently rechecked. H08 records separate receiving gates and is not treated as a passed gate.",
+    "unresolved_code_findings": 0,
+    "unresolved_scientific_validation": "not_applicable_to_this_review",
+    "merge_or_publication_status": "not_established_by_this_review",
+    "required_owner_followthrough": [
+      "Regenerate and freeze the repair qualification receipts against these exact sources.",
+      "Complete actual installed native hooks and current hosted/privacy/coverage requirements.",
+      "Verify changed blobs and received main before claiming merge completion.",
+      "Re-review if the bound decision, arithmetic, validation or interface code changes."
+    ]
+  },
+  "limitations": [
+    "All executed inputs are invented local fixtures or mocked provider metadata. No real clinical, GSE240503, eAtlas or PGx source data was read or processed in this review.",
+    "The generic synthetic callable cannot authenticate the origin of arbitrary caller-supplied bytes; its explicit scope declaration does not qualify a workbook export.",
+    "The deliberately narrow V01 grammar does not validate the production extractor, identify Irukandji clinically or measure clinical extraction performance.",
+    "The literature helper is an unscreened first-page metadata sample with separate PubMed counts; it does not establish systematic-review coverage or novelty.",
+    "Arithmetic uses the declared finite precision and exponent policy; it is not an arbitrary-precision or clinical statistical guarantee.",
+    "This single actual review agent does not replace investigators, clinical oversight, source scientific-value admission or independent human expert validation.",
+    "Final generated qualification receipts and remote receiving/publication actions were outside the frozen code-review scope. Documentation identities are observations at review time."
+  ],
+  "adversarial_findings": [
+    {
+      "finding_id": "H01",
+      "initial_disposition": "failed and held",
+      "repair_disposition": "resolved",
+      "manifestations": [
+        "Ambient exponent/trap settings returned nonfinite summaries.",
+        "Finite extreme positive exponent returned Infinity when the ambient trap was disabled.",
+        "Default-context extreme negative exponent silently became a zero difference.",
+        "Ambient precision=1 invalidated the sign-reversal check through rounded unary minus."
+      ],
+      "preserved_original_failures": true
+    },
+    {
+      "finding_id": "H02",
+      "initial_disposition": "misleading provenance wording",
+      "repair_disposition": "resolved"
+    },
+    {
+      "finding_id": "H03",
+      "initial_disposition": "overstated retained response artifact",
+      "repair_disposition": "resolved"
+    }
+  ],
+  "strongest_alternative_explanation": "Passing a hand-authored demonstration can merely show that its fixture follows its own narrow grammar, and passing symmetric arithmetic controls can conceal a constant-zero or context-dependent implementation. The final positive label is restricted to a synthetic pattern, an independent nonzero oracle and wrong-mean mutation challenge vacuous arithmetic, and explicitly hostile Decimal contexts challenge environment sensitivity. These checks still do not establish real clinical performance or admit a biological study.",
+  "attempted_falsification": {
+    "initial_recorded_groups": [
+      {
+        "id": "committed-focused-tests-offline",
+        "passed": true,
+        "detail": {
+          "run": 16,
+          "failures": 0,
+          "errors": 0
+        }
+      },
+      {
+        "id": "closed-grammar-12-independent-variants",
+        "passed": true,
+        "detail": {
+          "zero-time": "abstain",
+          "leading-zero-time": "abstain",
+          "unknown-clause": "abstain",
+          "negated-clause": "abstain",
+          "prior-history": "abstain",
+          "other-person": "abstain",
+          "counterevidence": "abstain",
+          "misleading-prefix": "abstain",
+          "internal-newline": "abstain",
+          "absent-features": "abstain",
+          "substituted-taxon": "abstain",
+          "prefixed-negation": "abstain"
+        }
+      },
+      {
+        "id": "closed-grammar-positive",
+        "passed": true,
+        "detail": "synthetic_feature_pattern_match"
+      },
+      {
+        "id": "independent-signed-known-effect-oracle",
+        "passed": true,
+        "detail": {
+          "expected": [
+            {
+              "gene_symbol": "G1",
+              "n_pairs": 2,
+              "median_diff": "1.5",
+              "mean_diff": "1.5",
+              "n_positive": 1,
+              "n_negative": 1,
+              "n_zero": 0
+            },
+            {
+              "gene_symbol": "G2",
+              "n_pairs": 2,
+              "median_diff": "-5",
+              "mean_diff": "-5",
+              "n_positive": 0,
+              "n_negative": 2,
+              "n_zero": 0
+            }
+          ],
+          "actual": [
+            {
+              "gene_symbol": "G1",
+              "n_pairs": 2,
+              "median_diff": "1.5",
+              "mean_diff": "1.5",
+              "n_positive": 1,
+              "n_negative": 1,
+              "n_zero": 0
+            },
+            {
+              "gene_symbol": "G2",
+              "n_pairs": 2,
+              "median_diff": "-5",
+              "mean_diff": "-5",
+              "n_positive": 0,
+              "n_negative": 2,
+              "n_zero": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "independent-malformed-inputs",
+        "passed": true,
+        "detail": {
+          "wrong-case-visit": "ValueError",
+          "extra-person-single-visit": "ValueError",
+          "quoted-duplicate-assay-header": "ValueError",
+          "blank-trailing-row": "ValueError",
+          "nonfinite-number": "ValueError",
+          "quoted-ragged-row": "ValueError",
+          "wrong-gene-order": "ValueError"
+        }
+      },
+      {
+        "id": "precision-rounding-ambient-independence",
+        "passed": true,
+        "detail": [
+          {
+            "gene_symbol": "G1",
+            "n_pairs": 2,
+            "median_diff": "1.5",
+            "mean_diff": "1.5",
+            "n_positive": 1,
+            "n_negative": 1,
+            "n_zero": 0
+          },
+          {
+            "gene_symbol": "G2",
+            "n_pairs": 2,
+            "median_diff": "-5",
+            "mean_diff": "-5",
+            "n_positive": 0,
+            "n_negative": 2,
+            "n_zero": 0
+          }
+        ]
+      },
+      {
+        "id": "ambient-exponent-trap-nonfinite-rejection",
+        "passed": false,
+        "detail": {
+          "ambient_Emax": 0,
+          "ambient_overflow_trap": false,
+          "actual": [
+            {
+              "gene_symbol": "G1",
+              "n_pairs": 2,
+              "median_diff": "Infinity",
+              "mean_diff": "Infinity",
+              "n_positive": 1,
+              "n_negative": 1,
+              "n_zero": 0
+            },
+            {
+              "gene_symbol": "G2",
+              "n_pairs": 2,
+              "median_diff": "-Infinity",
+              "mean_diff": "-Infinity",
+              "n_positive": 0,
+              "n_negative": 2,
+              "n_zero": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "finite-input-overflow-rejection",
+        "passed": false,
+        "detail": {
+          "actual": [
+            {
+              "gene_symbol": "G1",
+              "n_pairs": 1,
+              "median_diff": "Infinity",
+              "mean_diff": "Infinity",
+              "n_positive": 1,
+              "n_negative": 0,
+              "n_zero": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "legacy-real-entry-rejects-before-io",
+        "passed": true,
+        "detail": "ValueError with read_bytes forbidden"
+      },
+      {
+        "id": "copied-sources-unchanged-after-review",
+        "passed": true,
+        "detail": [
+          {
+            "path": "scripts/v01_literature_audit.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/t06_vit_day7_benchmark.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/t06_toxicology_reference_audit.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/tests/test_v01_literature_audit.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "unchanged": true
+          }
+        ]
+      }
+    ],
+    "initial_supplementary_failures": [
+      {
+        "finite_nonzero_input": "1e-9999999",
+        "ambient": "default decimal context",
+        "actual": [
+          {
+            "gene_symbol": "G1",
+            "n_pairs": 1,
+            "median_diff": "0",
+            "mean_diff": "0",
+            "n_positive": 0,
+            "n_negative": 0,
+            "n_zero": 1
+          }
+        ],
+        "returned_zero_instead_of_rejecting_unrepresentable_nonzero": true
+      },
+      {
+        "ambient_precision": 1,
+        "observed": "ValueError",
+        "message": "Synthetic arithmetic control failed",
+        "context_sensitive_control": true
+      }
+    ],
+    "final_recorded_groups": [
+      {
+        "id": "committed-focused-tests-offline",
+        "passed": true,
+        "detail": {
+          "run": 18,
+          "failures": 0,
+          "errors": 0
+        }
+      },
+      {
+        "id": "closed-grammar-12-independent-variants",
+        "passed": true,
+        "detail": {
+          "zero-time": "abstain",
+          "leading-zero-time": "abstain",
+          "unknown-clause": "abstain",
+          "negated-clause": "abstain",
+          "prior-history": "abstain",
+          "other-person": "abstain",
+          "counterevidence": "abstain",
+          "misleading-prefix": "abstain",
+          "internal-newline": "abstain",
+          "absent-features": "abstain",
+          "substituted-taxon": "abstain",
+          "prefixed-negation": "abstain"
+        }
+      },
+      {
+        "id": "closed-grammar-positive",
+        "passed": true,
+        "detail": "synthetic_feature_pattern_match"
+      },
+      {
+        "id": "independent-signed-known-effect-oracle",
+        "passed": true,
+        "detail": {
+          "expected": [
+            {
+              "gene_symbol": "G1",
+              "n_pairs": 2,
+              "median_diff": "1.5",
+              "mean_diff": "1.5",
+              "n_positive": 1,
+              "n_negative": 1,
+              "n_zero": 0
+            },
+            {
+              "gene_symbol": "G2",
+              "n_pairs": 2,
+              "median_diff": "-5",
+              "mean_diff": "-5",
+              "n_positive": 0,
+              "n_negative": 2,
+              "n_zero": 0
+            }
+          ],
+          "actual": [
+            {
+              "gene_symbol": "G1",
+              "n_pairs": 2,
+              "median_diff": "1.5",
+              "mean_diff": "1.5",
+              "n_positive": 1,
+              "n_negative": 1,
+              "n_zero": 0
+            },
+            {
+              "gene_symbol": "G2",
+              "n_pairs": 2,
+              "median_diff": "-5",
+              "mean_diff": "-5",
+              "n_positive": 0,
+              "n_negative": 2,
+              "n_zero": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "independent-malformed-inputs",
+        "passed": true,
+        "detail": {
+          "wrong-case-visit": "ValueError",
+          "extra-person-single-visit": "ValueError",
+          "quoted-duplicate-assay-header": "ValueError",
+          "blank-trailing-row": "ValueError",
+          "nonfinite-number": "ValueError",
+          "quoted-ragged-row": "ValueError",
+          "wrong-gene-order": "ValueError"
+        }
+      },
+      {
+        "id": "precision-rounding-ambient-independence",
+        "passed": true,
+        "detail": [
+          {
+            "gene_symbol": "G1",
+            "n_pairs": 2,
+            "median_diff": "1.5",
+            "mean_diff": "1.5",
+            "n_positive": 1,
+            "n_negative": 1,
+            "n_zero": 0
+          },
+          {
+            "gene_symbol": "G2",
+            "n_pairs": 2,
+            "median_diff": "-5",
+            "mean_diff": "-5",
+            "n_positive": 0,
+            "n_negative": 2,
+            "n_zero": 0
+          }
+        ]
+      },
+      {
+        "id": "ambient-exponent-trap-nonfinite-rejection",
+        "passed": true,
+        "detail": {
+          "ambient_Emax": 0,
+          "ambient_overflow_trap": false,
+          "actual": [
+            {
+              "gene_symbol": "G1",
+              "n_pairs": 2,
+              "median_diff": "24",
+              "mean_diff": "24",
+              "n_positive": 1,
+              "n_negative": 1,
+              "n_zero": 0
+            },
+            {
+              "gene_symbol": "G2",
+              "n_pairs": 2,
+              "median_diff": "-5",
+              "mean_diff": "-5",
+              "n_positive": 0,
+              "n_negative": 2,
+              "n_zero": 0
+            }
+          ]
+        }
+      },
+      {
+        "id": "finite-input-overflow-rejection",
+        "passed": true,
+        "detail": {
+          "rejected_with": "ValueError"
+        }
+      },
+      {
+        "id": "finite-underflow-rejection",
+        "passed": true,
+        "detail": {
+          "rejected_with": "ValueError",
+          "message": "Synthetic decimal arithmetic exceeded declared bounds"
+        }
+      },
+      {
+        "id": "complete-controls-ambient-context-independence",
+        "passed": true,
+        "detail": {
+          "known_nonzero_arithmetic_passed": true,
+          "equal_visits_zero_passed": true,
+          "visit_swap_sign_reversal_passed": true,
+          "column_permutation_invariance_passed": true
+        }
+      },
+      {
+        "id": "legacy-real-entry-rejects-before-io",
+        "passed": true,
+        "detail": "ValueError with read_bytes forbidden"
+      },
+      {
+        "id": "copied-sources-unchanged-after-review",
+        "passed": true,
+        "detail": [
+          {
+            "path": "scripts/v01_literature_audit.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/t06_vit_day7_benchmark.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/t06_toxicology_reference_audit.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/tests/test_v01_literature_audit.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+            "unchanged": true
+          },
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "unchanged": true
+          }
+        ]
+      }
+    ],
+    "counts": {
+      "initial_focused_unit_tests": 16,
+      "initial_focused_unit_failures": 0,
+      "initial_recorded_groups_passed": 8,
+      "initial_recorded_groups_failed": 2,
+      "initial_additional_confirmed_failures": 2,
+      "final_focused_unit_tests": 18,
+      "final_focused_unit_failures": 0,
+      "final_recorded_groups_passed": 12,
+      "final_recorded_groups_failed": 0,
+      "independent_v01_abstention_variants": 12,
+      "independent_malformed_csv_cases": 7,
+      "historical_unchanged_artifacts": 8
+    },
+    "not_attempted": [
+      "Real-source analysis",
+      "Clinical diagnosis validation",
+      "Remote source retrieval",
+      "Hosted CI or native-hook replay",
+      "Raw private-data scanning outside this synthetic scope"
+    ]
+  },
+  "decision_impact": "The initial implementation was held for one substantive arithmetic contract finding and two wording corrections. The owner applied bounded repairs; independent re-execution resolved them. Exact synthetic engineering code review is accepted. Scientific and real-source admission decisions remain unchanged and no unknown receiving gate is converted to a pass.",
+  "evidence": {
+    "runtime": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "executable": "/workspace/scratch/457cdfe6c256/rare-venomics-helper-repairs/tools/hf-release/.venv/bin/python",
+    "commands": [
+      "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/457cdfe6c256/rare-venomics-helper-repairs/tools/hf-release/.venv/bin/python /mnt/data/rare-venomics-evidence-release-review-20261213/helper-independent-initial/run_independent.py",
+      "PYTHONDONTWRITEBYTECODE=1 /workspace/scratch/457cdfe6c256/rare-venomics-helper-repairs/tools/hf-release/.venv/bin/python /mnt/data/rare-venomics-evidence-release-review-20261213/helper-independent-final/run_independent.py"
+    ],
+    "command_exit_codes": [
+      0,
+      0
+    ],
+    "group_results_govern_disposition": "The first runner intentionally retained two failed check groups despite successful process exit; initial supplementary checks retained two further manifestations. Final checks all passed.",
+    "network_boundary": "connect/create_connection forbidden for committed tests; independent cases call only pure or local-file functions",
+    "test_isolation": "Candidate code copied byte-for-byte into reviewer directories; imports/tests ran on the copies with bytecode writing disabled. Six copied sources, including the unchanged caller test, matched production after final execution.",
+    "source_preservation": {
+      "production_vs_tested_copy": [
+        {
+          "path": "scripts/v01_literature_audit.py",
+          "sha256": "8aa5a9b831b40fc707e307d0a54992b88d22bf8eafdd8d73814e8173061d1508",
+          "bytes": 12054,
+          "unchanged_from_tested_copy": true
+        },
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "sha256": "d0709526c8e75138e59d0db217c212edb08e7dfd78ac8185aea197bb4ce846f0",
+          "bytes": 11859,
+          "unchanged_from_tested_copy": true
+        },
+        {
+          "path": "scripts/t06_toxicology_reference_audit.py",
+          "sha256": "4599426a04e346566e64458e3ad877b4e83eba77f0c642f1d1466de22dce6ff4",
+          "bytes": 9360,
+          "unchanged_from_tested_copy": true
+        },
+        {
+          "path": "scripts/tests/test_v01_literature_audit.py",
+          "sha256": "9deee54985695cea066dbd6f5927cf67858b34fb28668f0e1e779b8d609c9d77",
+          "bytes": 6325,
+          "unchanged_from_tested_copy": true
+        },
+        {
+          "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+          "sha256": "89c5915bc72322e19761af1d0d059d70737333701dd9ec6a8aeae4c34262be10",
+          "bytes": 10678,
+          "unchanged_from_tested_copy": true
+        },
+        {
+          "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+          "sha256": "974ac8fd3fe13668d20557d41d62ffa954a9d2862f23459a059118b4de30d609",
+          "bytes": 4025,
+          "unchanged_from_tested_copy": true
+        }
+      ],
+      "reviewed_document_identities": [
+        {
+          "path": "research/qualification/venom-helper-contract-repair-2026-12-13/README.md",
+          "sha256": "de6b7ef68cf0dbe586dc7373c0157e4bd06ef97fafb9f50ea4ef213b4149513a",
+          "bytes": 4793,
+          "identity_scope": "at_review_time"
+        },
+        {
+          "path": "research/qualification/v01-literature-and-stress-audit-2026-12-13/README.md",
+          "sha256": "a558da832d05f2b08b24f848554e9a7e989173b0f3308be85758b516f5c9a0c2",
+          "bytes": 1119,
+          "identity_scope": "at_review_time"
+        },
+        {
+          "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md",
+          "sha256": "93aa3c878640c3c2dd01ffa820f53ee8df3add3af952f1664aebd13a0286f28a",
+          "bytes": 1358,
+          "identity_scope": "at_review_time"
+        },
+        {
+          "path": "conductor/work-packages/WP-VENOM-HELPER-CONTRACTS-01.json",
+          "sha256": "82d119fd191b99ce9cf63353abef190cb5b8fb0c0f5acc677c293a579a88e2e6",
+          "bytes": 2919,
+          "identity_scope": "at_review_time"
+        },
+        {
+          "path": "research/contracts/agentic-panel-review-v2.json",
+          "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+          "bytes": 5853,
+          "identity_scope": "at_review_time"
+        }
+      ]
+    },
+    "historical_preservation": {
+      "base": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+      "checks": [
+        {
+          "path": "research/qualification/v01-literature-and-stress-audit-2026-12-13/literature-inventory.json",
+          "sha256": "db90fdef2747b4ce1c375a7554ca40269fe2d1aedbde18006da33d19d949ca11",
+          "bytes": 7661,
+          "matches_received_base": true
+        },
+        {
+          "path": "research/qualification/v01-literature-and-stress-audit-2026-12-13/provenance.json",
+          "sha256": "50704c5bb2c44827291c1c0008bfc5e44e860d118718cbcca9d9ae1c5d563084",
+          "bytes": 1859,
+          "matches_received_base": true
+        },
+        {
+          "path": "research/qualification/v01-literature-and-stress-audit-2026-12-13/synthetic-stress-results.json",
+          "sha256": "d351e257e654ce80e97871633b421ff1a82411ee1ca247cec579d5f9b61801cd",
+          "bytes": 1175,
+          "matches_received_base": true
+        },
+        {
+          "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/provenance.json",
+          "sha256": "43d626cb896b3951584047a0e7777731b0bb09c9a1beddf61a03652b19338677",
+          "bytes": 11412,
+          "matches_received_base": true
+        },
+        {
+          "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+          "sha256": "d4cb7fbe4e37ec13e4ea79d2c9b5679ce5c3e9942382879ebb4f8443d55fd912",
+          "bytes": 3784,
+          "matches_received_base": true
+        },
+        {
+          "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/vit-synthetic-controls-receipt.json",
+          "sha256": "ac10a826a7aef3f3cab307ef07ab0c12fb60d378d3d35399eab9e9a0edcda371",
+          "bytes": 153,
+          "matches_received_base": true
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md",
+          "sha256": "34e0423b0dd492ac418f40b7ef86ec8562e28c37fd70989530902d29be5b4923",
+          "bytes": 10169,
+          "matches_received_base": true
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.md",
+          "sha256": "c003efa212d625670c75686809d6f6d59b1474727e863cbac40d9497d6523530",
+          "bytes": 9078,
+          "matches_received_base": true
+        }
+      ]
+    },
+    "supporting_artifacts": [
+      {
+        "path": "helper-independent-initial/snapshot.json",
+        "sha256": "2d9438b031e8943640d7b4dca8a3da1920aba4d1417abe0ec90bc48873a71271",
+        "bytes": 1334,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/run_independent.py",
+        "sha256": "ae32339416d4c7c0f24d2a7f144cefb135783a90469176b323258815011378a3",
+        "bytes": 7859,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/results.json",
+        "sha256": "c51bca7c4385bf62ac2fd89c385742d10f4ae83fcb233325b554188448bcaaa6",
+        "bytes": 5292,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/focused-tests.log",
+        "sha256": "4581c1a88dd84b95f48007160575e1bf1a15f77b89456546824ed9d6839e607a",
+        "bytes": 2809,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/focused-test-stdout.log",
+        "sha256": "31cdf1942ba44d849772d7c6533220cc5a56a4bdccd30dbb8288863cda207c0a",
+        "bytes": 145,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/historical-preservation.json",
+        "sha256": "c278cdc41a765e74cab3a59ff2bf016b45d95dfc34813e05628d192b6b787334",
+        "bytes": 2178,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/underflow-reproduction.json",
+        "sha256": "d40be607cd55cbc4c2f81838f40d7871c61b44360d6021df0db905f58fc4606c",
+        "bytes": 345,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/control-context-reproduction.json",
+        "sha256": "9129a73e2f95075c95424fb3cf76ff4703cf43d260316427b75a691d439bf5fa",
+        "bytes": 146,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-initial/initial-findings.json",
+        "sha256": "25a918c18d1ea25ef82c9b1e90d3fbd7e613c616e3d09bfdaf262b2a176dd298",
+        "bytes": 4832,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-final/snapshot.json",
+        "sha256": "253198c6b586aa78e4b53f702ede5362ec35bb340ceb41f3573370da9d04c388",
+        "bytes": 1431,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-final/run_independent.py",
+        "sha256": "fe5130e22b25e25c300242a138a690ade1b2a509405c104e90a02ab426266fc6",
+        "bytes": 8962,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-final/results.json",
+        "sha256": "950399e0e9d1f78789bc701476ba6f8d4b048c6f2b4c0180cb06cd0f37182cbd",
+        "bytes": 5565,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-final/focused-tests.log",
+        "sha256": "12d477121dfda59b5a40c9e49679ec1aae583dad51f463074cc3eba3a571af1d",
+        "bytes": 3167,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-final/focused-test-stdout.log",
+        "sha256": "31cdf1942ba44d849772d7c6533220cc5a56a4bdccd30dbb8288863cda207c0a",
+        "bytes": 145,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      },
+      {
+        "path": "helper-independent-final/final-source-and-document-identities.json",
+        "sha256": "d7515c62727a7cc2cadfcc48845b54bf3617991cc20a9d6ec7aa034011574ae8",
+        "bytes": 2600,
+        "retention": "reviewer-side supporting artifact; no assertion of remote publication"
+      }
+    ]
+  },
+  "public_disclosure": {
+    "public_safe": true,
+    "contains_real_narrative": false,
+    "contains_private_row_identifiers_or_labels": false,
+    "contains_credentials": false,
+    "source_assertions": "Only repository source identities, engineering limits and invented-fixture outcomes; no external source claims are imported."
+  }
+}

@@ -1,0 +1,231 @@
+{
+  "schema": "received-v01-t06-helper-repair-design-v1",
+  "reviewer": "/root/review_hf_publication",
+  "observed_at_utc": "2026-12-13T02:51:44Z",
+  "source_main": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+  "scope": "Read-only bounded implementation recommendation for the two received synthetic helpers and their direct tests/receipt wording. PR235, scientific result files, frozen protocols and real-data execution are excluded.",
+  "received": {
+    "pr234": {
+      "merge_commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+      "merged_at": "2026-12-13T02:41:45Z",
+      "head": "8d5286edcc77005dea31592c1fcda9c2d7375805"
+    },
+    "pr236": {
+      "merge_commit": "0edd20c3815d8a74a07620cc14397b7f8f58a37c",
+      "merged_at": "2026-12-13T02:28:44Z",
+      "head": "60eb643c1a3d91814bcf943a298e150161909090"
+    }
+  },
+  "current_observations": [
+    {
+      "id": "V01-current",
+      "evidence": [
+        {
+          "path": "scripts/v01_literature_audit.py",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 112,
+          "line_end": 145,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/scripts/v01_literature_audit.py#L112-L145"
+        },
+        {
+          "path": "scripts/tests/test_v01_literature_audit.py",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 53,
+          "line_end": 65,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/scripts/tests/test_v01_literature_audit.py#L53-L65"
+        }
+      ],
+      "detail": "The V01 assertion branch is unchanged: taxon plus timing and absence of a few global negation tokens can assert syndrome features without finding any symptom. Tests exercise the five bundled cases but no independent symptom-absent/other-subject counterexample."
+    },
+    {
+      "id": "T06-repaired-before-merge",
+      "evidence": [
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 49,
+          "line_end": 67,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/scripts/t06_vit_day7_benchmark.py#L49-L67"
+        },
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 129,
+          "line_end": 145,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/scripts/t06_vit_day7_benchmark.py#L129-L145"
+        }
+      ],
+      "detail": "The merged T06 version already separates the source-workbook hash from the CSV hash, adds a default 18763 gene count and an optional ordered gene-axis check. Do not describe the original XLSX-hash-applied-to-CSV defect as still present."
+    },
+    {
+      "id": "T06-current",
+      "evidence": [
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 49,
+          "line_end": 104,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/scripts/t06_vit_day7_benchmark.py#L49-L104"
+        },
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 129,
+          "line_end": 145,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/scripts/t06_vit_day7_benchmark.py#L129-L145"
+        }
+      ],
+      "detail": "The pinned workbook is never connected to the CSV or sample-table bytes. Matrix pin and ordered gene axis are optional; sample hash is observed only; duplicate/extra headers and ragged rows are not rejected; incomplete persons are silently dropped. Hashing arbitrary bytes named source.xlsx in the current unit test does not qualify a source-to-export contract."
+    },
+    {
+      "id": "T06-admission",
+      "evidence": [
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 37,
+          "line_end": 87,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md#L37-L87"
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.md",
+          "commit": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+          "line_start": 96,
+          "line_end": 109,
+          "url": "https://github.com/edithatogo/rare-venomics/blob/20ab45ed4897de4ec5c82f04b2906e294972c236/research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.md#L96-L109"
+        }
+      ],
+      "detail": "The original protocol requires exact source/assay/gene identity and a separate N1. The independent scientific-value review explicitly retains Alternative A without execution until a concrete additional validation target is justified. Repairing synthetic helpers does not lift that hold."
+    }
+  ],
+  "preferred_implementation": {
+    "v01": {
+      "aim": "Make this an explicit closed-grammar synthetic demonstration, not a clinical classifier or validation of the previously qualified V01 extractors.",
+      "steps": [
+        "Extract a small pure classify_synthetic_note(text) function in the existing file. It must not receive an expected label, case ID or case rationale.",
+        "Replace the syndrome assertion label with a descriptive synthetic-only label such as synthetic_feature_pattern_match; bump the synthetic receipt schema.",
+        "For the one supported positive grammar, use an anchored full-string match for the existing deliberately invented positive template: confirmed taxon, positive integer minutes, and both explicit same-clause back-pain and diaphoresis phrases. Exact case/outer-whitespace normalization may be supported. All additional clauses, different subjects, unknown syntax, missing features, negation and hedging abstain.",
+        "Retain the original five examples, update the positive expected label and add a small independent negative-case table. A bare has_symptom substring condition is insufficient because another person, a negated phrase or historical clause can still match.",
+        "Keep output language at literal synthetic feature-pattern detection. Explicitly set production_extractor_validation=false. Do not claim that a closed grammar establishes general clinical sensitivity, specificity or syndrome diagnosis.",
+        "Do not add an NLP framework, new model or broad clinical lexicon. Leave the already frozen real V01 comparators/results unchanged."
+      ],
+      "api_contract": "classify_synthetic_note(text: str) -> synthetic_feature_pattern_match | abstain. evaluate_synthetic_stress_cases() remains the existing aggregator; comparison with expected labels occurs only after the pure decision.",
+      "why_closed_grammar": "It removes the concrete false assertion with a short auditable rule and intentionally abstains outside the toy language. Broader clinical parsing would require separately scoped source/reference evidence and is not needed for this repair."
+    },
+    "t06": {
+      "aim": "Expose synthetic arithmetic and CSV-contract checks only; retire the misleading apparent real-workbook admission path.",
+      "public_contract": [
+        "Keep verify_synthetic_controls(work_dir) and the existing CLI --verify-controls [--work-dir DIR], so the direct toxicology-reference caller continues to work.",
+        "There must be no supported real-data CLI or flag that admits GSE240503. Retire run_day7_benchmark as a real-input entry point; a short compatibility stub may raise a clear admission-hold error before opening any supplied paths.",
+        "Rename the computational function to a private synthetic helper, for example _summarize_synthetic_csv. It receives only explicitly generated fixture files and required fixture expectations. This is a scope declaration, not an authentication mechanism for arbitrary caller-supplied data.",
+        "Remove source_workbook and its real-source hash/count defaults from the runnable helper. Preserve those identities in the unchanged historical source/protocol documents.",
+        "Return scope=synthetic_fixture, real_source_run=false, source_export_qualified=false and synthetic-unit labels. Avoid naming a synthetic fixture result as deposited-source validation."
+      ],
+      "private_helper_signature": "_summarize_synthetic_csv(sample_csv, matrix_csv, *, expected_sample_sha256: str, expected_matrix_sha256: str, expected_pairs: int, expected_genes: Sequence[str])",
+      "required_guards": [
+        "Require both exact fixture digests; no None bypass. Verify each digest against the corresponding CSV, never against a workbook. Use explicitly generated literal fixture bytes to establish the expected inputs.",
+        "Require a positive integer pair count and a nonempty, unique ordered gene axis. Derive expected gene count from that axis instead of retaining a second optional count.",
+        "Require exact sample-table headers assay_id/person_id/visit. Reject blank, duplicate or unexpected headers and rows with extra/missing fields.",
+        "Reject duplicate assay IDs and duplicate person/visit entries; require every declared person to contain exactly baseline and Day7. Do not silently select complete pairs from a larger supplied fixture.",
+        "Require one gene_symbol column and unique assay columns, whose set equals the complete sample-table assay set. Permit assay-column permutation with labels, but reject extras, duplicates and omissions.",
+        "Reject ragged matrix rows, duplicate/missing genes, gene-axis/order mismatch, missing cells and nonfinite/invalid decimals before returning any summary.",
+        "Keep the existing Decimal calculations for the small literal fixtures; describe them as Decimal arithmetic rather than asserting exact arbitrary-precision results for unbounded input."
+      ],
+      "direct_caller": "scripts/t06_toxicology_reference_audit.py imports only verify_synthetic_controls in the inspected source. Preserve its three existing Boolean receipt keys while adding explicit scope/contract fields. Its hardcoded 'fail-closed Alternative A benchmark' description should receive a minimal wording correction if touched; retrieval logic and live reference outputs need no rerun."
+    }
+  },
+  "minimal_regressions": {
+    "v01": [
+      {
+        "id": "V01-positive",
+        "control": "Canonical invented positive template returns synthetic_feature_pattern_match, not a syndrome diagnosis. This prevents an always-abstain implementation from satisfying the suite."
+      },
+      {
+        "id": "V01-no-feature",
+        "control": "Confirmed taxon and time with symptom-free wording or no symptom phrase abstain. This directly covers the original defect."
+      },
+      {
+        "id": "V01-scope-negation",
+        "control": "Parameterize missing one feature, negated features, mother/other-person symptoms, previous-visit symptoms, and a positive-prefix string with an appended contradictory clause; each abstains."
+      },
+      {
+        "id": "V01-original-negative-cases",
+        "control": "Retain the existing negative, hedged, multiple-taxon and missing-time examples. Tests call the pure decision with separately authored text, not only the aggregate pass counter."
+      }
+    ],
+    "t06": [
+      {
+        "id": "T06-known-arithmetic",
+        "control": "For two pairs, G1 differences [2.5,-1] must give mean=median=0.75, signs(+,-,0)=(1,1,0); G2 differences [0,1] must give mean=median=0.5, signs=(1,0,1). This rejects an always-zero implementation that could pass the old metamorphic-only checks."
+      },
+      {
+        "id": "T06-metamorphic",
+        "control": "Retain equal-visits zero, visit-swap sign reversal and labelled column-permutation invariance against the known nonzero fixture."
+      },
+      {
+        "id": "T06-identity",
+        "control": "Incorrect or missing sample and matrix digests reject. Changing either CSV after its expected digest is fixed rejects."
+      },
+      {
+        "id": "T06-schema",
+        "control": "Parameterize duplicate sample headers, duplicate assay headers, extra assay columns and extra/missing row cells; all reject."
+      },
+      {
+        "id": "T06-incomplete-person",
+        "control": "Append an incomplete third person to a valid two-pair sample fixture while expected_pairs remains two. It must reject rather than silently ignore the extra person."
+      },
+      {
+        "id": "T06-axis-values",
+        "control": "Wrong ordered genes, omitted/extra genes, duplicate gene, missing assay and invalid/nonfinite/missing numeric cells reject. Retain existing duplicate-assay and duplicate-visit tests."
+      },
+      {
+        "id": "T06-admission",
+        "control": "Legacy real-input entry rejects before any file I/O, using dummy paths and no real source. CLI remains synthetic-controls only; receipt explicitly reports no real-source run or export qualification."
+      }
+    ],
+    "execution_scope": "All controls use invented local fixture bytes. Do not acquire or process GSE240503, rerun real V01 extraction or call the network merely to refresh these receipts."
+  },
+  "receipt_supersession": {
+    "preserve_unchanged": [
+      "research/qualification/v01-literature-and-stress-audit-2026-12-13/synthetic-stress-results.json at20ab45ed4897de4ec5c82f04b2906e294972c236",
+      "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/vit-synthetic-controls-receipt.json at20ab45ed4897de4ec5c82f04b2906e294972c236"
+    ],
+    "new_receipts": "Create distinct v2 synthetic receipts in the root-owned repair qualification directory, with explicit supersedes source path + immutable commit/hash. Retain the old receipts and initial findings; do not overwrite the historical five-case or three-Boolean evidence.",
+    "new_receipt_fields": [
+      "synthetic-only scope and schema/contract version",
+      "exact repaired code and fixture-spec hashes",
+      "fixture input hashes, expected and observed values/decisions",
+      "named meaningful rejection/control outcomes and actual runtime/command",
+      "real_source_run=false, source_export_qualified=false, production_extractor_validation=false as applicable",
+      "old receipt identity and precise supersession reason"
+    ],
+    "documentation": "Add a concise dated supersession link/qualification to the two historical README summaries, retaining original numbers as historical fixture observations. For future combined audit output, keep the helper's explicit synthetic-only wording. Existing literature/reference query snapshots and request provenance are unchanged and should not be refetched solely for this repair.",
+    "original_receipt_interpretation": "The original counts can remain true for their limited fixtures; they do not qualify the corrected decision rule, CSV contract or real-source admission.",
+    "no_scientific_protocol_revision": "The 12 December prospective protocol and independent hold remain immutable history. A future real-export analysis needs its own justified validation target, qualified conversion/axis identities and explicit freeze; do not invent those in this repair."
+  },
+  "implementation_boundary": {
+    "expected_code_paths": [
+      "scripts/v01_literature_audit.py",
+      "scripts/tests/test_v01_literature_audit.py",
+      "scripts/t06_vit_day7_benchmark.py",
+      "scripts/tests/test_t06_vit_day7_benchmark.py"
+    ],
+    "possible_minimal_direct_caller_wording": "scripts/t06_toxicology_reference_audit.py, only the synthetic-scope display strings if needed; preserve its callable interface and live-query logic.",
+    "evidence_paths": "One owned repair qualification directory plus small supersession notes in the two received helper README files and the applicable per-package ownership record.",
+    "do_not_touch": [
+      "PR235 branch or molecular-reference work",
+      "PR239 release bytes/manifests",
+      "Frozen clinical/14-pair/PGx results",
+      "GSE240503 source/protocol/admission records"
+    ],
+    "verification": "Root should inspect current callers with rg in its fresh repair worktree, implement the bounded changes, run targeted meaningful controls and the existing exact-candidate native-hook/hosted gates. No consumer/workflow/model additions are needed."
+  },
+  "performed": {
+    "production_mutations": false,
+    "remote_mutations": false,
+    "real_data_execution": false,
+    "helper_execution": false,
+    "source_and_test_reading": true,
+    "static_design_only": true
+  }
+}

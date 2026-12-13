@@ -1,0 +1,115 @@
+{
+  "id": "WP-VENOM-HELPER-CONTRACTS-01",
+  "objective": "Repair unsupported assertions and incomplete input contracts in the received V01 and T06 synthetic helpers, retaining historical evidence and the separate real-source admission boundaries.",
+  "status": "active",
+  "milestones": [
+    "V01.extraction_method",
+    "T06.allergy_response_results"
+  ],
+  "integrator": "root",
+  "branch": "fix/venom-helper-evidence-contracts-20261213",
+  "pull_request": null,
+  "acceptance": [
+    "The V01 demonstration asserts only its declared closed synthetic feature pattern; absent, negated, historical, other-person and contradictory features abstain. No clinical diagnosis or production-extractor validation is implied.",
+    "The T06 helper accepts only the declared synthetic contract with two required CSV hashes, complete paired participants, exact gene/assay axes and closed row/header schemas; its legacy real-input entry fails before file access.",
+    "Known nonzero arithmetic, equal visits, swapped visits and labelled column permutations are checked with invented fixtures; existing direct callers remain compatible.",
+    "Original clinical, 14-pair, PGx and GSE240503 scientific evidence and historical synthetic receipts remain unchanged; separate repair receipts preserve findings, supersession and actual validation.",
+    "Independent review, actual installed native-hook replay, current hosted checks, changed-blob readback and receiving-main verification complete the engineering boundary."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "research/qualification/venomics-evidence-resolution-2026-12-12/t06/prospective-protocol.md",
+    "research/qualification/venomics-evidence-resolution-2026-12-12/reviews/t06-independent.md",
+    "research/qualification/venom-helper-contract-repair-2026-12-13/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/v01_literature_audit.py",
+        "scripts/tests/test_v01_literature_audit.py",
+        "scripts/t06_vit_day7_benchmark.py",
+        "scripts/tests/test_t06_vit_day7_benchmark.py",
+        "scripts/t06_toxicology_reference_audit.py",
+        "research/qualification/venom-helper-contract-repair-2026-12-13/",
+        "research/qualification/v01-literature-and-stress-audit-2026-12-13/README.md",
+        "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md",
+        "conductor/work-packages/WP-VENOM-HELPER-CONTRACTS-01.json",
+        "conductor/work-packages/WP-VENOM-EVIDENCE-RELEASE-01.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/design-review.json",
+      "sha256": "e191bc62856e964b1ab5841f19cdbfc314c9548ae5102803d0864b941596eacb"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/local-baseline-attempt.json",
+      "sha256": "fc528755377e38a89a74a3555ca9e72af205b691676e494938d6a5c73fb7b4cd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/focused-validation-initial.json",
+      "sha256": "22d4aaff6176b6e35deb88e62f1ee811c5cd556b5980cccf69db521a54bac5e7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/v01-synthetic-v2-initial.json",
+      "sha256": "1ee21c6d261292df444ba28cab768fcd702a7f3186b666abe3aebee7ec0c2b4f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/t06-synthetic-v2-initial.json",
+      "sha256": "2316a1400c675cd08c80fa4723880f970f6740ef68139a28d1b783019d7fb9bb"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/focused-validation.json",
+      "sha256": "59a10ae2952790a82bb008377883522c72a54efeb0722e2e52f280ddb338c0c4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/v01-synthetic-v2.json",
+      "sha256": "0c64b592dbdb309c2084768eccc67e06609a58ddbe8c567ccaefe8fc89387674"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/t06-synthetic-v2.json",
+      "sha256": "0a66d82793b870284de0cd3ea1675163ee92cc27cd6a550724c74b360c698d29"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/helper-independent-review.json",
+      "sha256": "178aacfd2744718cad752abfc743f53520fba1f36324fbe42dae5f8533fe6e91"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/local-post-change-attempt.json",
+      "sha256": "d9981846450da73e0a8ccd95c8a8e6b97d7cdea7e28e8e9d21c5bf36b38134f4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/local-verification-notes.json",
+      "sha256": "9cc06b39d6db91d862003dec08429d76f394cb86613ea966d57f54a5512e0079"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venom-helper-contract-repair-2026-12-13/pr239-receiving.json",
+      "sha256": "4dcd9cd76fab549afc871a5ea6855305ab6d56144067d74b94aa150d198f4888",
+      "source_sha": "e4dfae44617af87d648b42e8c19420913ae6b69c"
+    }
+  ],
+  "exclusions": [
+    "No scientific result, protocol, model, dependency status or prerequisite-edge change.",
+    "No real GSE240503 or clinical source execution, new acquisition, public private-data upload or publication consumer.",
+    "PR235 molecular-reference work remains owned by its existing branch; no competing mutation.",
+    "PR239 release payloads and manifests remain unchanged.",
+    "The prior PR239 package is reconciled only from its completed receiving-main and all78 observed publication readbacks; scientific readiness records remain unchanged."
+  ]
+}

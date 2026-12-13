@@ -26,6 +26,38 @@ def make_result(url: str, payload: dict[str, object], status: int = 200) -> v01.
 
 
 class V01LiteratureAuditTests(unittest.TestCase):
+    def test_closed_synthetic_grammar_rejects_unsupported_feature_scope(self):
+        prefix = "Synthetic note: confirmed Carukia barnesi sting 15 min prior"
+        positive = prefix + " with severe back pain and diaphoresis."
+        self.assertEqual(v01.classify_synthetic_note(positive), "synthetic_feature_pattern_match")
+        self.assertEqual(
+            v01.classify_synthetic_note("  " + positive.upper() + "  "),
+            "synthetic_feature_pattern_match",
+        )
+        unsupported = [
+            prefix + ".",
+            prefix + " with no symptoms.",
+            prefix + " with severe back pain.",
+            prefix + " with diaphoresis.",
+            prefix + " with no severe back pain and no diaphoresis.",
+            prefix + " with a history of severe back pain and diaphoresis.",
+            prefix + " with mother reporting severe back pain and diaphoresis in herself.",
+            positive + " These features were denied on review.",
+            positive.replace("15 min", "-15 min"),
+            positive.replace("confirmed", "possible"),
+        ]
+        for text in unsupported:
+            with self.subTest(text=text):
+                self.assertEqual(v01.classify_synthetic_note(text), "abstain")
+
+    def test_wrong_assertion_is_counted_after_the_independent_decision(self):
+        with patch.object(
+            v01, "classify_synthetic_note", return_value="synthetic_feature_pattern_match"
+        ):
+            result = v01.evaluate_synthetic_stress_cases()
+        self.assertEqual(result["unsupported_issued_assertions"], 9)
+        self.assertEqual(result["passed_cases"], 1)
+
     def _fake_fetcher(self, url: str) -> v01.FetchResult:
         if "europepmc" in url:
             return make_result(
@@ -54,6 +86,8 @@ class V01LiteratureAuditTests(unittest.TestCase):
         stress = v01.evaluate_synthetic_stress_cases()
         self.assertEqual(stress["passed_cases"], stress["total_cases"])
         self.assertEqual(stress["unsupported_issued_assertions"], 0)
+        self.assertFalse(stress["production_extractor_validation"])
+        self.assertFalse(stress["clinical_diagnosis"])
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder).resolve()
             out_dir = root / "out"
@@ -63,6 +97,13 @@ class V01LiteratureAuditTests(unittest.TestCase):
             self.assertTrue((out_dir / "literature-inventory.json").is_file())
             self.assertTrue((out_dir / "synthetic-stress-results.json").is_file())
             self.assertTrue((out_dir / "README.md").is_file())
+            inventory = json.loads((out_dir / "literature-inventory.json").read_text())
+            self.assertFalse(inventory["systematic_review"])
+            self.assertFalse(inventory["novelty_established"])
+            for group in inventory["queries"]:
+                self.assertEqual(group["pages_requested"], 1)
+                self.assertFalse(group["relevance_screened"])
+                self.assertFalse(group["followed_next_cursor"])
 
     def test_http_errors_fail_closed(self):
         with tempfile.TemporaryDirectory() as folder:
