@@ -150,14 +150,17 @@ def run_v01_audit(
     root: Path,
     *,
     out_dir: Path,
-    fetcher: Fetcher = default_fetcher,
+    fetcher: Fetcher | None = None,
 ) -> dict[str, Any]:
     """Query Europe PMC + PubMed for V01 clinical toxinology literature and run stress suite."""
+    active_fetcher = fetcher or default_fetcher
     provenance: list[ProvenanceRecord] = []
     literature_groups: list[dict[str, Any]] = []
     for label, query in LITERATURE_QUERIES:
         epmc_q = urllib.parse.urlencode({"query": query, "format": "json", "pageSize": "10"})
-        epmc_res = fetcher(f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{epmc_q}")
+        epmc_res = active_fetcher(
+            f"https://www.ebi.ac.uk/europepmc/webservices/rest/search?{epmc_q}"
+        )
         provenance.append(
             {
                 "label": f"europepmc:{label}",
@@ -191,7 +194,9 @@ def run_v01_audit(
         pm_q = urllib.parse.urlencode(
             {"db": "pubmed", "term": query, "retmax": "0", "retmode": "json"}
         )
-        pm_res = fetcher(f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?{pm_q}")
+        pm_res = active_fetcher(
+            f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?{pm_q}"
+        )
         provenance.append(
             {
                 "label": f"pubmed_count:{label}",
