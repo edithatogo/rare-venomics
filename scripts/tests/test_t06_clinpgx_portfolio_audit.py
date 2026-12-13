@@ -116,6 +116,7 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
             readme = (out_dir / "README.md").read_text(encoding="utf-8")
 
             self.assertEqual(audit["issue_ref"], "#117")
+            self.assertEqual(audit["tox_prot_api"]["query"], t06.TOXPROT_QUERY)
             self.assertIn("does not promote T06.pgx_reference", audit["scope"])
             self.assertEqual(audit["summary"]["cpic_genes_returned"], 10)
             self.assertEqual(audit["summary"]["cpic_guidelines_returned"], 2)
@@ -156,6 +157,36 @@ class T06ClinPGxPortfolioAuditTests(unittest.TestCase):
             self.assertEqual(
                 audit["gtopdb_api"]["results"][0]["disposition"], "unavailable_http_503"
             )
+
+    def test_gtopdb_html_503_non_json_body(self) -> None:
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            out_dir = root / "out"
+            base_fetch = self._make_fetcher(gtopdb_status=401)
+            seen_urls: list[str] = []
+
+            def html_503_fetch(url: str) -> t06.FetchResult:
+                seen_urls.append(url)
+                if "guidetopharmacology.org" in url:
+                    body = b"<html><body><h1>503 Service Unavailable</h1></body></html>"
+                    return t06.FetchResult(
+                        url=url,
+                        status=503,
+                        body=body,
+                        sha256=hashlib.sha256(body).hexdigest(),
+                        fetched_at_utc="2026-12-13T06:00:00+00:00",
+                    )
+                return base_fetch(url)
+
+            summary = t06.run_clinpgx_portfolio_audit(root, out_dir=out_dir, fetcher=html_503_fetch)
+            self.assertEqual(summary["gtopdb_queries"], 5)
+            self.assertTrue(any("taxonomy_id%3A33208" in u for u in seen_urls))
+            audit = json.loads((out_dir / "portfolio-audit.json").read_text(encoding="utf-8"))
+            self.assertEqual(audit["summary"]["gtopdb_available_count"], 0)
+            for row in audit["gtopdb_api"]["results"]:
+                self.assertEqual(row["http_status"], 503)
+                self.assertEqual(row["api_message"], "")
+                self.assertEqual(row["disposition"], "unavailable_http_503")
 
     def test_gtopdb_non_dict_error_body_and_non_string_message(self) -> None:
         with tempfile.TemporaryDirectory() as folder:

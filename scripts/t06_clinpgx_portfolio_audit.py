@@ -41,6 +41,7 @@ CPIC_GENE_FIELDS = (
     "version",
 )
 CPIC_GUIDELINE_LIMIT = 20
+TOXPROT_QUERY = "(keyword:KW-0800) AND (taxonomy_id:33208) AND (reviewed:true)"
 TOXPROT_LIMIT = 5
 GTOPDB_TARGET_SYMBOLS = ("SCN9A", "CACNA1A", "CHRNA7", "F2", "KIT")
 
@@ -181,7 +182,7 @@ SOURCE_DISPOSITION_MATRIX: tuple[dict[str, str], ...] = (
         "live_probe_status": "live_http_200",
         "disposition": "metadata_audited_not_promoted",
         "rights_and_availability": (
-            "Reviewed UniProtKB Swiss-Prot KW-0800 metadata accessible under UniProt attribution."
+            "Reviewed UniProtKB Swiss-Prot KW-0800 Metazoa (taxonomy_id:33208) metadata accessible under UniProt attribution."
         ),
         "safety_boundary": (
             "Accession, taxon, and protein name only; no sequence, binding, or toxicity prediction."
@@ -430,7 +431,7 @@ def _cpic_guidelines_url() -> str:
 def _toxprot_url() -> str:
     query = urllib.parse.urlencode(
         {
-            "query": "(keyword:KW-0800) AND (reviewed:true)",
+            "query": TOXPROT_QUERY,
             "fields": "accession,id,organism_name,protein_name",
             "format": "json",
             "size": str(TOXPROT_LIMIT),
@@ -534,8 +535,8 @@ def _probe_gtopdb(
         status, body = _fetch_and_snapshot(
             fetcher, url, f"gtopdb:target:{symbol}", out_dir, provenance
         )
-        parsed = _parse_json(body)
         if status == 200:
+            parsed = _parse_json(body)
             target_items = _list(parsed)
             compact_targets = [
                 {
@@ -558,8 +559,13 @@ def _probe_gtopdb(
             )
         else:
             api_msg = ""
-            if isinstance(parsed, dict):
-                msg_val = cast(dict[str, Any], parsed).get("message")
+            parsed_err: object = None
+            try:
+                parsed_err = _parse_json(body)
+            except (UnicodeDecodeError, ValueError):
+                parsed_err = None
+            if isinstance(parsed_err, dict):
+                msg_val = cast(dict[str, Any], parsed_err).get("message")
                 if isinstance(msg_val, str):
                     api_msg = msg_val.strip()
             rows.append(
@@ -689,7 +695,7 @@ def run_clinpgx_portfolio_audit(
             "guidelines": cpic_guidelines,
         },
         "tox_prot_api": {
-            "query": "(keyword:KW-0800) AND (reviewed:true)",
+            "query": TOXPROT_QUERY,
             "limit": TOXPROT_LIMIT,
             "entries": toxprot_entries,
         },
