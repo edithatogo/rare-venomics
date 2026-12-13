@@ -4,8 +4,8 @@
   "real_clinical_data": false,
   "promotes_t02_results": false,
   "all_passed": true,
-  "passed_count": 10,
-  "total_count": 10,
+  "passed_count": 11,
+  "total_count": 11,
   "checks": [
     {
       "check": "chi2_rejects_nonpositive_df",
@@ -31,6 +31,11 @@
       "check": "brown_rejects_non_psd_negative_variance",
       "passed": true,
       "detail": "impossible non-PSD correlation producing var_brown <= 0 raises ValueError"
+    },
+    {
+      "check": "brown_rejects_non_psd_positive_variance_and_accepts_singular_psd",
+      "passed": true,
+      "detail": "non-PSD matrix with positive Brown variance fails closed while rank-1 PSD is accepted"
     },
     {
       "check": "camera_rejects_invalid_inputs",

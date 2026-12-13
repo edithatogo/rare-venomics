@@ -167,11 +167,21 @@ class BrownAndCameraTests(unittest.TestCase):
         ]:
             with self.assertRaises(ValueError):
                 t02.brown_region_test([0.2, 0.3], bad_mat)
-        with self.assertRaises(ValueError):
-            t02.brown_region_test(
-                [0.2, 0.3, 0.4],
-                [[1.0, -0.9, -0.9], [-0.9, 1.0, -0.9], [-0.9, -0.9, 1.0]],
-            )
+        for non_psd in [
+            [[1.0, -0.9, -0.9], [-0.9, 1.0, -0.9], [-0.9, -0.9, 1.0]],
+            [[1.0, 0.9, 0.9], [0.9, 1.0, -0.9], [0.9, -0.9, 1.0]],
+            [[1.0, 1.0, 0.0], [1.0, 1.0, 0.5], [0.0, 0.5, 1.0]],
+        ]:
+            with self.assertRaises(ValueError):
+                t02.brown_region_test([0.2, 0.3, 0.4], non_psd)
+        # Singular rank-1 and rank-2 (requiring pivot swap) PSD matrices are accepted
+        rank1 = t02.brown_region_test([0.05, 0.05], [[1.0, 1.0], [1.0, 1.0]])
+        self.assertAlmostEqual(rank1["p_brown"], 0.05, places=4)
+        rank2 = t02.brown_region_test(
+            [0.05, 0.05, 0.5],
+            [[1.0, 1.0, 0.0], [1.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
+        )
+        self.assertGreater(rank2["p_brown"], 0.0)
 
     def test_camera_competitive_test_vif_and_validation(self) -> None:
         stats = [2.4, 2.1, 1.9, 2.2, 0.1, -0.2, 0.0, 0.3, -0.1, 0.2]
@@ -184,6 +194,36 @@ class BrownAndCameraTests(unittest.TestCase):
         self.assertAlmostEqual(res_pos["vif"], 1.75, places=12)
         self.assertLess(abs(res_pos["t_camera"]), abs(res_pos["t_naive"]))
         self.assertGreater(res_pos["p_camera"], res_pos["p_naive"])
+
+        # Correlation correction for ss_in: m=100, N=200, rho=0.5 -> unbiased pooled_var=4.0
+        m_large = 100
+        rho_half = 0.5
+        in_centered = [
+            (-1.0 if i % 2 == 0 else 1.0) * math.sqrt(2.0 * (m_large - 1) / m_large)
+            for i in range(m_large)
+        ]
+        in_shifted = [val + 1.0 for val in in_centered]
+        out_centered = [
+            (-1.0 if i % 2 == 0 else 1.0) * math.sqrt(4.0 * (m_large - 1) / m_large)
+            for i in range(m_large)
+        ]
+        res_corr = t02.camera_competitive_test(
+            in_shifted + out_centered, list(range(m_large)), rho_half
+        )
+        expected_vif = 1.0 + (m_large - 1) * rho_half
+        expected_t_cam = 1.0 / (2.0 * math.sqrt(expected_vif / m_large + 1.0 / m_large))
+        expected_t_naive = 1.0 / (math.sqrt(3.0) * math.sqrt(2.0 / m_large))
+        self.assertAlmostEqual(res_corr["t_camera"], expected_t_cam, places=12)
+        self.assertAlmostEqual(res_corr["t_naive"], expected_t_naive, places=12)
+
+        # rho == 1.0 estimates sigma^2 from ss_out / (m2 - 1) when m2 >= 2
+        res_perf = t02.camera_competitive_test([5.0, 5.0, 1.0, 3.0, 2.0], [0, 1], 1.0)
+        self.assertEqual(res_perf["df"], 2)
+        self.assertAlmostEqual(
+            res_perf["t_camera"], 3.0 / math.sqrt(1.0 * (2.0 / 2.0 + 1.0 / 3.0)), places=12
+        )
+        with self.assertRaises(ValueError):
+            t02.camera_competitive_test([5.0, 5.0, 1.0], [0, 1], 1.0)
 
         for bad_call in [
             lambda: t02.camera_competitive_test([1.0, 2.0], [0], 0.0),

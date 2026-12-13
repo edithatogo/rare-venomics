@@ -19,11 +19,11 @@ No clinical data is read or fitted here.
 | ---: | ---: | ---: | ---: |
 | 0.0 | 1.0 | 0.06 | 0.06 |
 | 0.05 | 1.95 | 0.043 | 0.157 |
-| 0.15 | 3.85 | 0.051 | 0.307 |
+| 0.15 | 3.85 | 0.05 | 0.307 |
 | 0.25 | 5.75 | 0.048 | 0.414 |
 
 ## Falsification summary
 
-- Checks passed: 10/10 (all_passed=True).
+- Checks passed: 11/11 (all_passed=True).
 - Missing/masked probes stay explicit without imputation.
 - Full-family BH retains failed regions with explicit status.

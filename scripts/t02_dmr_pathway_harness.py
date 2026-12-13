@@ -394,6 +394,47 @@ def bin_probes_to_regions(
     return bins
 
 
+def _validate_psd_correlation_matrix(
+    corr_matrix: Sequence[Sequence[float]],
+    *,
+    tol: float = 1e-10,
+) -> None:
+    """Validate positive semidefiniteness via pivoted Cholesky / LDL^T decomposition."""
+    k = len(corr_matrix)
+    work = [list(row) for row in corr_matrix]
+    for step in range(k):
+        piv = step
+        max_diag = work[step][step]
+        for idx in range(step, k):
+            diag_val = work[idx][idx]
+            if diag_val < -tol:
+                raise ValueError(
+                    f"corr_matrix is not positive semidefinite (pivot diag {diag_val})"
+                )
+            if diag_val > max_diag:
+                max_diag = diag_val
+                piv = idx
+        if max_diag <= tol:
+            for i in range(step, k):
+                for j in range(step, k):
+                    if abs(work[i][j]) > 1e-8:
+                        raise ValueError(
+                            "corr_matrix is not positive semidefinite (indefinite block)"
+                        )
+            break
+        if piv != step:
+            work[step], work[piv] = work[piv], work[step]
+            for row in work:
+                row[step], row[piv] = row[piv], row[step]
+        diag = work[step][step]
+        for i in range(step + 1, k):
+            factor = work[i][step] / diag
+            for j in range(i, k):
+                updated = work[i][j] - factor * work[step][j]
+                work[i][j] = updated
+                work[j][i] = updated
+
+
 def kost_mcdermott_covariance(rho: float) -> float:
     """Kost-McDermott polynomial cov(-2 ln P_i, -2 ln P_j) for rho in [-1, 1]."""
     rho_f = _validate_real_number(rho, "rho")
@@ -441,6 +482,8 @@ def brown_region_test(
                     f"corr_matrix is not symmetric at ({i}, {j}): "
                     f"{clean_corr[i][j]} vs {clean_corr[j][i]}"
                 )
+
+    _validate_psd_correlation_matrix(clean_corr)
 
     fisher_stat = -2.0 * sum(math.log(p) for p in clean_pvals)
     expected = 2.0 * k
@@ -520,22 +563,38 @@ def camera_competitive_test(
     mean_out = sum(out_set) / m2
     ss_in = sum((val - mean_in) ** 2 for val in in_set)
     ss_out = sum((val - mean_out) ** 2 for val in out_set)
-    df = total_genes - 2
-    pooled_var = (ss_in + ss_out) / df
-    if pooled_var <= 0.0:
+    df_naive = total_genes - 2
+    pooled_var_naive = (ss_in + ss_out) / df_naive
+    if pooled_var_naive <= 0.0:
         raise ValueError("Pooled sample variance must be positive")
-    pooled_sd = math.sqrt(pooled_var)
+    pooled_sd_naive = math.sqrt(pooled_var_naive)
+
+    if abs(1.0 - rho_f) < 1e-12:
+        if m >= 2 and m2 < 2:
+            raise ValueError(
+                "Cannot estimate CAMERA variance when mean_inter_gene_corr == 1.0 "
+                "and complement_size < 2"
+            )
+        df_camera = m2 - 1
+        pooled_var_camera = ss_out / df_camera
+    else:
+        ss_in_adj = ss_in / (1.0 - rho_f)
+        df_camera = total_genes - 2
+        pooled_var_camera = (ss_in_adj + ss_out) / df_camera
+    if pooled_var_camera <= 0.0:
+        raise ValueError("Correlation-adjusted CAMERA pooled variance must be positive")
+    pooled_sd_camera = math.sqrt(pooled_var_camera)
 
     delta = mean_in - mean_out
-    t_naive = delta / (pooled_sd * math.sqrt(1.0 / m + 1.0 / m2))
-    t_camera = delta / (pooled_sd * math.sqrt(vif / m + 1.0 / m2))
-    p_naive = student_t_two_sided_p(t_naive, float(df))
-    p_camera = student_t_two_sided_p(t_camera, float(df))
+    t_naive = delta / (pooled_sd_naive * math.sqrt(1.0 / m + 1.0 / m2))
+    t_camera = delta / (pooled_sd_camera * math.sqrt(vif / m + 1.0 / m2))
+    p_naive = student_t_two_sided_p(t_naive, float(df_naive))
+    p_camera = student_t_two_sided_p(t_camera, float(df_camera))
     return {
         "gene_count": total_genes,
         "set_size": m,
         "complement_size": m2,
-        "df": df,
+        "df": df_camera,
         "mean_inter_gene_corr": rho_f,
         "vif": vif,
         "t_camera": t_camera,
@@ -819,6 +878,17 @@ def run_falsification_checks(calibration: CalibrationSuite) -> FalsificationRepo
             )
         ),
         "impossible non-PSD correlation producing var_brown <= 0 raises ValueError",
+    )
+    record(
+        "brown_rejects_non_psd_positive_variance_and_accepts_singular_psd",
+        _expect_value_error(
+            lambda: brown_region_test(
+                [0.2, 0.3, 0.4],
+                [[1.0, 0.9, 0.9], [0.9, 1.0, -0.9], [0.9, -0.9, 1.0]],
+            )
+        )
+        and 0.0 < brown_region_test([0.05, 0.05], [[1.0, 1.0], [1.0, 1.0]])["p_brown"] <= 1.0,
+        "non-PSD matrix with positive Brown variance fails closed while rank-1 PSD is accepted",
     )
 
     record(
