@@ -13,6 +13,7 @@ from pathlib import Path
 from typing import Any
 
 EXPECTED_WORKBOOK_SHA256 = "26ed4e564a8530e7dd6de3c7fdd6725f20d8913468693b77eaa5fb3a00605c92"
+EXPECTED_GENE_COUNT = 18763
 
 
 def verify_source_digest(path: Path, expected_sha256: str | None) -> str:
@@ -50,10 +51,19 @@ def run_day7_benchmark(
     matrix_csv: Path,
     *,
     expected_pairs: int = 12,
-    expected_matrix_sha256: str | None = EXPECTED_WORKBOOK_SHA256,
+    expected_gene_count: int | None = EXPECTED_GENE_COUNT,
+    expected_genes: Sequence[str] | None = None,
+    expected_matrix_csv_sha256: str | None = None,
+    source_workbook: Path | None = None,
+    expected_workbook_sha256: str | None = EXPECTED_WORKBOOK_SHA256,
 ) -> dict[str, Any]:
     """Compute exact Decimal Day7-minus-baseline aggregate summaries per gene."""
-    matrix_sha = verify_source_digest(matrix_csv, expected_matrix_sha256)
+    workbook_sha: str | None = None
+    if source_workbook is not None:
+        workbook_sha = verify_source_digest(source_workbook, expected_workbook_sha256)
+    elif expected_workbook_sha256 is not None:
+        raise ValueError("source_workbook is required when expected_workbook_sha256 pin is active")
+    matrix_sha = verify_source_digest(matrix_csv, expected_matrix_csv_sha256)
     samples_sha = verify_source_digest(sample_table_csv, None)
 
     pair_map: dict[str, dict[str, str]] = {}
@@ -118,13 +128,20 @@ def run_day7_benchmark(
 
     if not gene_summaries:
         raise ValueError("Matrix contains zero gene rows")
+    if expected_gene_count is not None and len(gene_summaries) != expected_gene_count:
+        raise ValueError(f"Expected {expected_gene_count} gene rows, found {len(gene_summaries)}")
+    if expected_genes is not None and [g["gene_symbol"] for g in gene_summaries] != list(
+        expected_genes
+    ):
+        raise ValueError("Observed gene axis does not match expected ordered gene axis")
 
     return {
         "schema_version": 1,
         "unit_label": "difference in uninterpreted deposited source units",
         "complete_pairs": len(complete_pairs),
         "gene_count": len(gene_summaries),
-        "matrix_sha256": matrix_sha,
+        "source_workbook_sha256": workbook_sha,
+        "matrix_csv_sha256": matrix_sha,
         "sample_table_sha256": samples_sha,
         "genes": gene_summaries,
     }
@@ -141,7 +158,14 @@ def verify_synthetic_controls(work_dir: Path) -> dict[str, Any]:
 
     eq_p = work_dir / "equal.csv"
     eq_p.write_text("gene_symbol,A1,A2,B1,B2\nG1,10.5,10.5,3.0,3.0\n", encoding="utf-8")
-    eq_res = run_day7_benchmark(samples_p, eq_p, expected_pairs=2, expected_matrix_sha256=None)
+    eq_res = run_day7_benchmark(
+        samples_p,
+        eq_p,
+        expected_pairs=2,
+        expected_gene_count=1,
+        expected_genes=["G1"],
+        expected_workbook_sha256=None,
+    )
     assert eq_res["genes"][0]["n_zero"] == 2
     assert eq_res["genes"][0]["median_diff"] == "0"
 
@@ -149,14 +173,28 @@ def verify_synthetic_controls(work_dir: Path) -> dict[str, Any]:
     asym_p.write_text(
         "gene_symbol,A1,A2,B1,B2\nG1,10.0,12.5,5.0,4.0\nG2,1.0,1.0,2.0,3.0\n", encoding="utf-8"
     )
-    fwd = run_day7_benchmark(samples_p, asym_p, expected_pairs=2, expected_matrix_sha256=None)
+    fwd = run_day7_benchmark(
+        samples_p,
+        asym_p,
+        expected_pairs=2,
+        expected_gene_count=2,
+        expected_genes=["G1", "G2"],
+        expected_workbook_sha256=None,
+    )
 
     swapped_samples = work_dir / "samples_swap.csv"
     swapped_samples.write_text(
         "assay_id,person_id,visit\nA1,P1,Day7\nA2,P1,baseline\nB1,P2,Day7\nB2,P2,baseline\n",
         encoding="utf-8",
     )
-    rev = run_day7_benchmark(swapped_samples, asym_p, expected_pairs=2, expected_matrix_sha256=None)
+    rev = run_day7_benchmark(
+        swapped_samples,
+        asym_p,
+        expected_pairs=2,
+        expected_gene_count=2,
+        expected_genes=["G1", "G2"],
+        expected_workbook_sha256=None,
+    )
     for g_fwd, g_rev in zip(fwd["genes"], rev["genes"], strict=True):
         assert Decimal(g_fwd["mean_diff"]) == -Decimal(g_rev["mean_diff"])
         assert Decimal(g_fwd["median_diff"]) == -Decimal(g_rev["median_diff"])
@@ -165,7 +203,14 @@ def verify_synthetic_controls(work_dir: Path) -> dict[str, Any]:
     perm_p.write_text(
         "gene_symbol,B2,A1,B1,A2\nG1,4.0,10.0,5.0,12.5\nG2,3.0,1.0,2.0,1.0\n", encoding="utf-8"
     )
-    perm = run_day7_benchmark(samples_p, perm_p, expected_pairs=2, expected_matrix_sha256=None)
+    perm = run_day7_benchmark(
+        samples_p,
+        perm_p,
+        expected_pairs=2,
+        expected_gene_count=2,
+        expected_genes=["G1", "G2"],
+        expected_workbook_sha256=None,
+    )
     assert perm["genes"] == fwd["genes"]
 
     return {
