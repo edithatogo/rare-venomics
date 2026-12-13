@@ -1,0 +1,36 @@
+{
+  "schema": "v01-reference-private-helper-import-review-v1",
+  "reviewer": "/root/review_open_v01",
+  "reviewed_at_utc": "2026-12-13T01:34:51.773170+00:00",
+  "disposition": "accept_two_symbol_specific_private_usage_annotations",
+  "previous_repair_review_sha256": "b316344e62a52d2dc1ee36f3949d89d4b15cc0f4270c71cb45b32faffd76f8ec",
+  "original_code_sha256": "7e53327ac02bff054731b71c6acd3a16c9b6ba050369f9e8f8b215b9279a503c",
+  "reviewed_code_sha256": "b080c35b00ede8b4ec2398c265f70b9d2067bdf997a81e4ace0bccccfe9053dc",
+  "intake_sha256": "7801365d154506147033b35695decf79160147f2a2e7d20555f887d47e0da3df",
+  "rationale": [
+    "The two existing helper imports deliberately create an internal dependency on canonical validators in the same repository. The original scientific freeze pins the complete intake module, so adding public wrappers there would change the frozen implementation identity.",
+    "The annotations suppress reportPrivateUsage for exactly _mapping and _packet, leaving normal argument/return type checking and all other diagnostics enabled.",
+    "The comments explain the dependency and frozen-code reason beside the two imports. No global configuration, runtime permission, input validation, numerical tolerance or test requirement changes.",
+    "Copying the validators would recreate the divergence that caused the reproduced leakage defect. Dynamic lookup or casts would obscure the dependency and reduce signature visibility. A new adapter solely to hide private imports would add an unnecessary indirection."
+  ],
+  "validation": {
+    "actual_command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m pyright scripts/v01_agent_reference_eval.py",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 0,
+    "ast_identical_to_previously_reviewed_repair": true,
+    "original_code_identity_reconstructed_exactly_by_reverting_comment_and_import_formatting": true,
+    "canonical_intake_bytes_unchanged": true,
+    "private_usage_annotations": 2,
+    "packet_signature": "(value: 'Record', review_kind: 'str') -> 'dict[str, Record]'",
+    "mapping_signature": "(value: 'Record', documents: 'dict[str, Record]', packet_hash: 'str', review_kind: 'str') -> 'dict[str, Record]'",
+    "information": 0
+  },
+  "conditions": [
+    "The frozen source remains unchanged. Existing 41 focused tests retain their validity because the repaired evaluator AST is identical. Full hosted/current-base verification and receiving-main checks remain required."
+  ],
+  "new_blocking_findings": [],
+  "supersedes_sha256": "ba83cee119ddea688a79c64e1328383b96942f01512bbc77a9cef8fd41dad301",
+  "amended_at_utc": "2026-12-13T01:35:33.297941+00:00",
+  "amendment": "Renamed one zero-count diagnostic key to the spelling accepted by pinned repository health tooling. No code, semantic finding, test result or acceptance condition changed. The original review remains preserved outside Git."
+}

@@ -1,0 +1,110 @@
+{
+  "schema": "v01-reference-evaluator-repair-review-v1",
+  "reviewed_at_utc": "2026-12-13T01:32:50.377801+00:00",
+  "reviewer": "/root/review_open_v01",
+  "review_type": "actual_independent_agent_read_only_review",
+  "original_candidate_sha": "55ffccc6e743b9fe376debac0dbeaec3bf603503",
+  "candidate_identity": "Uncommitted root repair on the original candidate, bound by file SHA256 values below. Current-base hosted candidate and receiving acceptance remain separate.",
+  "disposition": "repair_accepted_pending_full_current_base_hosted_and_receiving_gates",
+  "finding_dispositions": [
+    {
+      "id": "PR230-GROUP-01",
+      "status": "resolved",
+      "evidence": "Evaluator now calls the unchanged canonical _packet and _mapping validators before any metrics or outputs. The regression mutates source-related development/evaluation partitions and all affected pins; canonical validation rejects with known related documents cross groups before creating the output directory."
+    }
+  ],
+  "new_blocking_findings": [],
+  "commands_actually_run": [
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_v01_agent_reference_eval.py -v",
+      "exit_code": 0,
+      "tests": 11,
+      "passed": 11,
+      "elapsed_seconds": 0.078
+    },
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_clinical_annotation_intake.py -v",
+      "exit_code": 0,
+      "tests": 30,
+      "passed": 30,
+      "elapsed_seconds": 0.073
+    },
+    {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    {
+      "command": "Independent Python verification of all evidence SHA256 entries in the received PR228 and new evaluator package records",
+      "exit_code": 0
+    },
+    {
+      "command": "Independent byte comparison of canonical clinical_annotation_intake.py and frozen v01_documentation_comparison.py against38d9423",
+      "exit_code": 0
+    }
+  ],
+  "review_checks": {
+    "original_test_cases_preserved": true,
+    "five_existing_negative_expectations_changed_only_for_earlier_canonical_diagnostics": true,
+    "synthetic_regression_updates_all_affected_pins": true,
+    "rejection_precedes_any_output": true,
+    "canonical_intake_source_unchanged": true,
+    "frozen_comparator_source_unchanged": true,
+    "frozen_protocols_and_results_not_modified": true,
+    "original_independent_reviews_and_reproduction_preserved": true,
+    "received_PR228_status_supported_by_provided_actual_main_receipt": true,
+    "new_package_ownership_and_pending_acceptance_declared": true,
+    "real_patient_narratives_or_identifiers_in_new_files": false,
+    "public_receipts_contain_only_engineering_metadata_synthetic_reproduction_or_previously_approved_aggregate_evidence": true,
+    "new_scientific_or_clinical_accuracy_claims": false,
+    "required_native_or_hosted_gates_waived": false
+  },
+  "limitations": [
+    "This bounded review validates the described source repair and selected tests; it does not replace full native-hook replay, coverage/privacy/provider checks, remote blob readback or actual receiving-main verification.",
+    "No real clinical reference or source was executed. Same-model agent reference agreement does not establish human clinical truth, independent errors or clinical deployment suitability.",
+    "Original pre-change local full verification failures remain retained and are not relabelled as passes.",
+    "Reviewed public qualification files contain local engineering path names and artifact digests, not clinical record identifiers or text."
+  ],
+  "reviewed_files": {
+    "scripts/v01_agent_reference_eval.py": {
+      "sha256": "7e53327ac02bff054731b71c6acd3a16c9b6ba050369f9e8f8b215b9279a503c",
+      "bytes": 30409
+    },
+    "scripts/tests/test_v01_agent_reference_eval.py": {
+      "sha256": "9dcb8cbecf509ca657757b627d5248c6b21a7eacde10c9ac0a922700aacf4849",
+      "bytes": 64102
+    },
+    "conductor/work-packages.json": {
+      "sha256": "fec46b4b499313f967b71d9cec68f07d32a7205ebbd56950bc04edb297905714",
+      "bytes": 166492
+    },
+    "research/qualification/v01-agent-reference-eval-2026-12-13/README.md": {
+      "sha256": "1f953543d07739ebf0295390e19cda5af0d56a3d9ebc1f341f240a8ed57d4323",
+      "bytes": 2686
+    },
+    "research/qualification/v01-agent-reference-eval-2026-12-13/baseline-attempt.json": {
+      "sha256": "bad41a78b80324d9e42285833204640660d6933485296c269ce22a6f1965b32f",
+      "bytes": 20006
+    },
+    "research/qualification/v01-agent-reference-eval-2026-12-13/leakage-reproduction.json": {
+      "sha256": "4d22518ca2c98345b5948abd2712e1ca890213792bdec1030a46f7f23bd2b3aa",
+      "bytes": 1310
+    },
+    "research/qualification/v01-agent-reference-eval-2026-12-13/pr228-receiving.json": {
+      "sha256": "f33bacc45ecb3727e69766763c72036b3f0800fbd135f256e14281cb068f1fb1",
+      "bytes": 12204
+    },
+    "research/qualification/v01-agent-reference-eval-2026-12-13/review-initial-correction.json": {
+      "sha256": "b83ab96ae3b7aaff9000c6eab8dfa64ad1cf706758fc7e5f97bb38c64d9a23be",
+      "bytes": 6189
+    },
+    "research/qualification/v01-agent-reference-eval-2026-12-13/review-initial.json": {
+      "sha256": "60c61e3bcf12a5c42aba0f7a5c352b6802734be63b77a300d9ead375915cb5b5",
+      "bytes": 5731
+    },
+    "research/qualification/v01-agent-reference-eval-2026-12-13/validation.json": {
+      "sha256": "6da9957a1f165aae1f9c8042165ce664a62c4a612cab7abb3bc6e40bc55c4af5",
+      "bytes": 1214
+    }
+  },
+  "upstream_review_sha256": "b83ab96ae3b7aaff9000c6eab8dfa64ad1cf706758fc7e5f97bb38c64d9a23be"
+}

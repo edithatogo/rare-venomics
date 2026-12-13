@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-13",
+  "timezone": "Australia/Brisbane",
+  "original_candidate": "55ffccc6e743b9fe376debac0dbeaec3bf603503",
+  "original_base": "38d9423f73900180dcb14ed3bcd315c7447a8221",
+  "synthetic_only": true,
+  "real_source_processed": false,
+  "initial_repair_test_run": {
+    "tests": 11,
+    "failure_count": 5,
+    "cause": "Canonical validators reject five invalid cases before the previous validator, changing the expected diagnostic strings; no invalid input was newly accepted."
+  },
+  "focused_final": {
+    "runtime": "CPython3.15.2",
+    "tests": 11,
+    "passed": 11,
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python -m unittest discover -s scripts/tests -p test_v01_agent_reference_eval.py -v"
+  },
+  "implementation_choice": "Reuse canonical _packet and _mapping; no frozen intake/comparator or scientific output change.",
+  "native_hook_local_installation": "Unavailable scanner paths in this executor; use existing actual hosted installed-hook commit replay before protected integration.",
+  "candidate_acceptance": "Pending actual current-base hosted verification and independent changed-blob readback; no local failure waived."
+}

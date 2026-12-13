@@ -2434,7 +2434,7 @@
     {
       "id": "WP-VENOM-CLINICAL-COMPLETION-01",
       "objective": "Complete owner-requested eAtlas source/report/care review, actual agent annotation and frozen deterministic documentation comparison; execute separately frozen full14-pair Bothrops extension and resolve larger-cohort feasibility. One integration boundary with separate immutable scientific protocols.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "V01.clinical_source_qc",
         "V01.extraction_method",
@@ -2526,13 +2526,117 @@
           "kind": "acceptance",
           "path": "research/analyses/venomics-clinical-completion-2026-12-13/N2.json",
           "sha256": "b37b6fa45fbc8034b6e1362410a1fa890775f96b7885544966e7e974e9639d78"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/pr228-receiving.json",
+          "sha256": "f33bacc45ecb3727e69766763c72036b3f0800fbd135f256e14281cb068f1fb1",
+          "source_sha": "38d9423f73900180dcb14ed3bcd315c7447a8221"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/pr228-receiving.json",
+          "sha256": "f33bacc45ecb3727e69766763c72036b3f0800fbd135f256e14281cb068f1fb1",
+          "source_sha": "38d9423f73900180dcb14ed3bcd315c7447a8221"
         }
       ],
       "exclusions": [
         "All raw eAtlas narratives, source keys, detailed relationships, labels, prompts and private working files remain outside GitHub and public CI; user explicitly approved this private workspace for analysis.",
         "No fabricated human review, independent clinical accuracy, clinician effort, unique person/event denominator, causal treatment effect, additional venom-patient cohort or first-ever finding.",
         "No author messages, new clinical deployment, paidcompute or journal submission.",
-        "Existing source originals and frozen original analyses remain immutable; optional MedGemma/model generations and unreleased/native source gaps retain their own boundaries."
+        "Existing source originals and frozen original analyses remain immutable; optional MedGemma/model generations and unreleased/native source gaps retain their own boundaries.",
+        "Received PR228 at38d9423 with actual native-hook, all44 full Strict checks, all12 final candidate contexts and all19 completed receiving contexts; issue30 bounded source/comparison scope is closed. Release reservations for this successor; original scientific protocols/results and wider programme conditions remain unchanged."
+      ]
+    },
+    {
+      "id": "WP-V01-REFERENCE-EVAL-01",
+      "objective": "Receive the existing PR230 reusable aggregate evaluator with canonical dependence validation, preserved independent failure evidence and synthetic regression; leave PR228 scientific results unchanged.",
+      "status": "active",
+      "milestones": [
+        "V01.extraction_method",
+        "V01.model_reference",
+        "T00.strict_code"
+      ],
+      "integrator": "root",
+      "branch": "feat/v01-agent-reference-eval",
+      "pull_request": 230,
+      "acceptance": [
+        "Preserve original PR230 implementation/history and reuse canonical source/mapping semantics so related documents cannot cross evaluation groups.",
+        "A synthetic internally re-pinned cross-partition regression is rejected before writing outputs; existing evaluator and intake tests remain valid.",
+        "Retain actual independent review, initial failed attempt and measured limits; no real-source execution or scientific result is invented.",
+        "Actual installed-hook replay, all applicable current-base hosted checks, changed-blob readback and receiving-main evidence precede completion."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/policy/current.md",
+        "conductor/workflow.md",
+        "conductor/tracks/v01-toxinology/index.md",
+        "research/qualification/v01-agent-reference-eval-2026-12-13/README.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "scripts/v01_agent_reference_eval.py",
+            "scripts/tests/test_v01_agent_reference_eval.py",
+            "research/qualification/v01-agent-reference-eval-2026-12-13/"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "receiving",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/pr228-receiving.json",
+          "sha256": "f33bacc45ecb3727e69766763c72036b3f0800fbd135f256e14281cb068f1fb1",
+          "source_sha": "38d9423f73900180dcb14ed3bcd315c7447a8221"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/review-initial-correction.json",
+          "sha256": "b83ab96ae3b7aaff9000c6eab8dfa64ad1cf706758fc7e5f97bb38c64d9a23be"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/leakage-reproduction.json",
+          "sha256": "4d22518ca2c98345b5948abd2712e1ca890213792bdec1030a46f7f23bd2b3aa"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/baseline-attempt.json",
+          "sha256": "bad41a78b80324d9e42285833204640660d6933485296c269ce22a6f1965b32f"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/validation.json",
+          "sha256": "6da9957a1f165aae1f9c8042165ce664a62c4a612cab7abb3bc6e40bc55c4af5"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/post-change-attempt-initial.json",
+          "sha256": "0231f5ee68d0017cedc6fa72750ad9a0fdbdcd00a824807836fa4ceb480c77b0"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/repair-review-initial.json",
+          "sha256": "b316344e62a52d2dc1ee36f3949d89d4b15cc0f4270c71cb45b32faffd76f8ec"
+        },
+        {
+          "kind": "execution",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/type-repair.json",
+          "sha256": "9a5bf1678d453fd9513baca8d769507a994d136a6add03af5c5de60c9af0137f"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/v01-agent-reference-eval-2026-12-13/private-helper-import-review.json",
+          "sha256": "9ba4dddf714fe099ae30131fd1dbefd3760f3992c6f54db3a86f9993be89613e"
+        }
+      ],
+      "exclusions": [
+        "Root is the sole repair writer; separate agent performs read-only review. Original PR230 commit is retained and expected-head update protects concurrent contributions.",
+        "No real clinical source, reference labels, private identifiers, model calls, numerical result changes, publication workflow changes or new scientific claims.",
+        "The independent HF evidence release owns its manifest/pipeline paths; PR231 preprocessing and all unrelated active assurance paths are unchanged.",
+        "The completed issue30 audit is not reopened by this reusable engineering continuation. Clinical/model milestones retain their source-specific remaining conditions."
       ]
     },
     {
