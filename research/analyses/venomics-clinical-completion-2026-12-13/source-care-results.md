@@ -110,8 +110,8 @@ These source-care repairs are separate from the sweating annotations. They
 changed no nominated document, annotation label, report membership or
 dependence group. The clinical N1 explicitly records that independent
 care-domain review was continuing; its frozen selection and results were not
-retuned. The [independent final source review](source-care-review.json) binds
-the exact corrected ledger and aggregate bytes. Producer-level provisional
+tuned again. The [independent final source review](source-care-review.json)
+binds the exact corrected ledger and aggregate bytes. Producer-level provisional
 review flags remain unchanged in their original files; later acceptance is
 recorded in the separate review receipts.
 
