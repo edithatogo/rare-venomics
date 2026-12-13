@@ -231,6 +231,35 @@ def validate_tracks(root: Path) -> None:
         raise ValueError("Generated Conductor tracks are stale; regenerate from dependencies.json")
 
 
+def load_manifest(root: Path) -> dict[str, Any]:
+    """Load monolithic work-packages.json or assemble from its packages_dir."""
+    raw = cast(dict[str, Any], json.loads((root / MANIFEST_PATH).read_text(encoding="utf-8")))
+    packages_dir = raw.get("packages_dir")
+    if not isinstance(packages_dir, str):
+        return raw
+    base = root.resolve(strict=True)
+    directory = root / packages_dir
+    if (
+        directory.is_symlink()
+        or not directory.is_dir()
+        or not directory.resolve().is_relative_to(base)
+    ):
+        raise ValueError("Invalid work-package directory")
+    packages: list[Any] = []
+    for entry in sorted(directory.iterdir(), key=lambda p: p.name):
+        if entry.is_symlink() or not entry.is_file() or entry.suffix != ".json":
+            raise ValueError(f"Invalid work-package file: {entry.name}")
+        pkg = cast(dict[str, Any], json.loads(entry.read_text(encoding="utf-8")))
+        if pkg.get("id") != entry.stem:
+            raise ValueError(f"Package filename mismatch: {entry.name}")
+        packages.append(pkg)
+    return {
+        "schema_version": raw["schema_version"],
+        "repository": raw["repository"],
+        "packages": packages,
+    }
+
+
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
@@ -287,7 +316,7 @@ def main(argv: list[str] | None = None) -> None:
             if args.command == "status":
                 result = {
                     "validation": result,
-                    "manifest": json.loads((root / MANIFEST_PATH).read_text(encoding="utf-8")),
+                    "manifest": load_manifest(root),
                     "remote_freshness": "unknown; refresh provider observations before integration",
                     "readiness_authority": DAG_PATH,
                     "writes_performed": False,
