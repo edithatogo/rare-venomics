@@ -1,0 +1,68 @@
+{
+  "schema": "v01-additive-mapping-v3-validation-v1",
+  "recorded_at_utc": "2026-12-13T05:18:06.413895+00:00",
+  "operation": "Serialize already reviewed supplied-source associations; validate only; no reference reception or evaluation",
+  "input_identities": {
+    "rich_mapping": {
+      "bytes": 448750,
+      "sha256": "99b968fe804a2392d1ae32504c350d578665f903fb773551686e841d9bb08817"
+    },
+    "legacy_mapping": {
+      "bytes": 832231,
+      "sha256": "b32caf6cc53f28aeda690da741a6ad2f3986ce6125081c47f57ee810647f850d"
+    },
+    "source_report_ledger": {
+      "bytes": 549456,
+      "sha256": "fc72285855ae72db4fd6ce7e99c685a2a5fbb262674268acbc474d5324893d24"
+    },
+    "packet": {
+      "bytes": 208126,
+      "sha256": "2ea49def85a4f06c78dd583e484442eb77eaa0551dbce37db8d10b31b5e3ea25"
+    }
+  },
+  "output_identity": {
+    "private_artifact": "mapping-v3.private.json",
+    "bytes": 1449190,
+    "sha256": "7ea6816a46f69826ee44d5631f8e5859896f279d35c929f9eebbd4ee3e780d16"
+  },
+  "code_sha256": {
+    "scripts/clinical_annotation_intake.py": "b5538c3c088720c25e734f837baef83d63970958eb19012ca76332ff7be57eff",
+    "scripts/v01_agent_reference_eval.py": "a0e4d3554fabba90ae22de4bc4f1748188bb3a8e008c5c99d0acbeb53254542b"
+  },
+  "documents": 861,
+  "supplied_citation_associations": 840,
+  "associations_by_document_count": {
+    "0": 32,
+    "1": 820,
+    "2": 7,
+    "3": 2
+  },
+  "original_report_identity_levels_by_association": {
+    "cited_document": 839,
+    "supplied_message": 1
+  },
+  "multi_report_documents": 9,
+  "multi_report_associations": 20,
+  "possible_report_associations_added": 0,
+  "all_associations_match_rich_source": true,
+  "all_nonreport_unit_fields_unchanged": true,
+  "evaluation_documents": 861,
+  "dependence_groups": 1,
+  "all_event_and_person_identities_null": true,
+  "all_external_report_identities_unresolved": true,
+  "historical_files_verified_unchanged": 184,
+  "private_preservation_manifest_sha256": "53b83fadf9807f973a20324cfba88491fb909760a56b7f6ac6f40139b4e88205",
+  "source_or_initial_review_decisions_changed": false,
+  "new_adjudication": false,
+  "historical_adjudication_rebound": false,
+  "clinical_extraction_rerun": false,
+  "new_clinical_findings": false,
+  "private_row_identifiers_selected_for_publication": false,
+  "limits": [
+    "Original reviewer declaration is retained as provenance of reviewed associations, not a newly executed review.",
+    "839 associations identify supplied citations and one identifies a supplied message; all remain externally unverified.",
+    "An empty association list retains unresolved/no supplied report status and the original uncertainty.",
+    "The frozen legacy reference remains authoritative for the completed comparison. This additive mapping has not been rebound to that adjudication or evaluation.",
+    "The existing one-group design remains unchanged and supplies no independent event or patient denominator."
+  ]
+}

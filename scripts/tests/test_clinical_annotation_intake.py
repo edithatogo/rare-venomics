@@ -15,7 +15,7 @@ from collections import Counter
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from clinical_annotation_intake import main, prepare_packet, receive_reference
+from clinical_annotation_intake import _mapping, main, prepare_packet, receive_reference
 from clinical_extraction_eval import Document, benchmark_digest
 from clinical_extraction_run import decode_response
 
@@ -187,6 +187,39 @@ class AnnotationIntakeTests(unittest.TestCase):
             )
         self.adjudication["reviewer"] = identity("A")
         self.adjudication["units"] = copy.deepcopy(labels)
+
+    def test_mapping_v3_is_explicit_and_does_not_change_other_packet_schemas(self):
+        output = self.root / "v3-prepared"
+        prepare_packet(
+            self.protocol,
+            self.original,
+            self.expanded,
+            self.instructions,
+            output,
+            expected_protocol_sha256=self.protocol_hash,
+            expected_instructions_sha256=self.instructions_hash,
+            review_kind=self.review_kind,
+            mapping_version=3,
+        )
+        mapping = json.loads((output / "mapping.json").read_text())
+        self.assertEqual(mapping["schema"], "v01-source-mapping-v3")
+        self.assertEqual(self.mapping["schema"], "v01-source-mapping-v1")
+        for unit in mapping["units"]:
+            self.assertEqual(unit["report_associations"], [])
+            self.assertNotIn("report_id", unit)
+        for filename in ("private-index.json", "reviewer-a.json", "adjudication.json"):
+            self.assertTrue(json.loads((output / filename).read_text())["schema"].endswith("-v1"))
+        with self.assertRaisesRegex(ValueError, "mapping version"):
+            prepare_packet(
+                self.protocol,
+                self.original,
+                self.expanded,
+                self.instructions,
+                self.root / "invalid-version",
+                expected_protocol_sha256=self.protocol_hash,
+                expected_instructions_sha256=self.instructions_hash,
+                mapping_version=2,
+            )
 
     def _pins(self):
         packet_hash = digest(self.paths["packet"])
@@ -644,6 +677,134 @@ class AnnotationIntakeTests(unittest.TestCase):
         self.assertEqual(json.loads(stdout.getvalue())["status"], "failed")
         for private in ("PRIVATE-sensitive-timestamp", "PRIVATE-source", str(self.root)):
             self.assertNotIn(private, stdout.getvalue() + stderr.getvalue())
+
+
+class MappingV3Tests(unittest.TestCase):
+    def setUp(self):
+        self.docs = {f"invented-{i}": {"source_key": f"source-{i}"} for i in range(4)}
+        self.value = {
+            "schema": "v01-source-mapping-v3",
+            "packet_sha256": "c" * 64,
+            "reviewer": identity("mapping-v3"),
+            "locked": True,
+            "units": [
+                {
+                    "document_id": name,
+                    "status": "admitted",
+                    "report_associations": [],
+                    "event_id": None,
+                    "person_id": None,
+                    "group_id": "group-AB",
+                    "group_basis": "conservative_possible_overlap",
+                    "partition": "evaluation",
+                    "reason": "Invented source review.",
+                    "uncertainty": "Event identity unresolved.",
+                    "seconds": 1,
+                }
+                for name in self.docs
+            ],
+        }
+        units = self.value["units"]
+        units[0]["report_associations"] = [self.association("A"), self.association("B")]
+        units[1]["report_associations"] = [self.association("A")]
+        units[2]["report_associations"] = [self.association("B")]
+        units[3].update(group_id="group-unlinked", partition="development")
+
+    @staticmethod
+    def association(report, relationship="supplied_citation"):
+        return {
+            "report_id": report,
+            "relationship": relationship,
+            "basis": "Invented supplied citation or named candidate.",
+            "uncertainty": "External full report and event identity unverified.",
+        }
+
+    def validate(self):
+        return _mapping(self.value, self.docs, "c" * 64, "human")
+
+    def test_multiple_and_possible_associations_remain_explicit(self):
+        rows = self.validate()
+        self.assertEqual(len(rows["invented-0"]["report_associations"]), 2)
+        self.value["units"][0]["report_associations"][1]["relationship"] = "possible_report"
+        rows = self.validate()
+        self.assertEqual(
+            rows["invented-0"]["report_associations"][1]["relationship"], "possible_report"
+        )
+        self.value["units"][0]["group_basis"] = "reviewed_report"
+        with self.assertRaisesRegex(ValueError, "conservative grouping"):
+            self.validate()
+
+    def test_overlap_cannot_cross_groups_or_partitions_even_through_excluded_bridge(self):
+        original = copy.deepcopy(self.value)
+        for excluded in (False, True):
+            for relationship in ("supplied_citation", "possible_report"):
+                for split in ("different_group", "different_partition"):
+                    self.value = copy.deepcopy(original)
+                    units = self.value["units"]
+                    units[0]["report_associations"][1]["relationship"] = relationship
+                    if excluded:
+                        units[0].update(
+                            status="excluded", group_id=None, group_basis=None, partition=None
+                        )
+                    if split == "different_group":
+                        units[2]["group_id"] = "group-B"
+                    else:
+                        units[2]["partition"] = "development"
+                    with self.subTest(excluded=excluded, relationship=relationship, split=split):
+                        with self.assertRaisesRegex(ValueError, "cross"):
+                            self.validate()
+                    units[2].update(group_id="group-AB", partition="evaluation")
+                    self.validate()
+
+    def test_excluded_source_event_and_person_bridges_retain_dependence(self):
+        original = copy.deepcopy(self.value)
+        for kind in ("source_key", "event_id", "person_id"):
+            self.value = copy.deepcopy(original)
+            units = self.value["units"]
+            units[0].update(status="excluded", group_id=None, group_basis=None, partition=None)
+            units[0]["report_associations"] = [self.association("A")]
+            units[2]["report_associations"] = []
+            units[2]["group_id"] = "group-B"
+            if kind == "source_key":
+                self.docs["invented-2"][kind] = self.docs["invented-0"][kind]
+            else:
+                self.docs["invented-2"]["source_key"] = "source-2"
+                units[0][kind] = units[2][kind] = "invented-reviewed-identity"
+            with self.subTest(kind=kind), self.assertRaisesRegex(ValueError, "related documents"):
+                self.validate()
+
+    def test_malformed_missing_and_duplicate_associations_fail_closed(self):
+        original = copy.deepcopy(self.value)
+        bad = [
+            None,
+            {},
+            [self.association("A"), self.association("A", "possible_report")],
+            [{**self.association("A"), "report_id": " "}],
+            [{**self.association("A"), "relationship": "confirmed_event"}],
+            [{**self.association("A"), "relationship": []}],
+            [{**self.association("A"), "basis": ""}],
+            [{**self.association("A"), "uncertainty": None}],
+            [{**self.association("A", "possible_report"), "uncertainty": ""}],
+            [{**self.association("A"), "extra": True}],
+        ]
+        for associations in bad:
+            self.value = copy.deepcopy(original)
+            self.value["units"][0]["report_associations"] = associations
+            with self.subTest(associations=associations), self.assertRaises(ValueError):
+                self.validate()
+        self.value = copy.deepcopy(original)
+        self.value["units"][3]["uncertainty"] = ""
+        with self.assertRaisesRegex(ValueError, "nonblank"):
+            self.validate()
+
+    def test_possible_only_membership_cannot_be_reviewed_report_evidence(self):
+        row = self.value["units"][0]
+        row["report_associations"] = [self.association("A", "possible_report")]
+        row["group_basis"] = "reviewed_report"
+        with self.assertRaisesRegex(ValueError, "lacks report evidence"):
+            self.validate()
+        row["report_associations"] = [self.association("A")]
+        self.validate()
 
 
 def agent_identity(suffix):

@@ -1,0 +1,47 @@
+{
+  "scope": "Synthetic offline counterexamples only; production and historical outputs unchanged. No biological data or hypothesis tests.",
+  "source_revision": "773ef60b935503f61aeda56c67ab11a3d5234c90",
+  "source_sha256": "4599426a04e346566e64458e3ad877b4e83eba77f0c642f1d1466de22dce6ff4",
+  "probes": [
+    {
+      "case": "fractional_clinvar",
+      "accepted": true,
+      "reported_first_gene_count": 12,
+      "requests": 29,
+      "reported_first_digest": "9799a3153dd075d0c3758e6a19b03c5847730506edf20a631e09aedc5c167b0f"
+    },
+    {
+      "case": "boolean_clinvar",
+      "accepted": true,
+      "reported_first_gene_count": 1,
+      "requests": 29,
+      "reported_first_digest": "9799a3153dd075d0c3758e6a19b03c5847730506edf20a631e09aedc5c167b0f"
+    },
+    {
+      "case": "negative_clinvar",
+      "accepted": true,
+      "reported_first_gene_count": -1,
+      "requests": 29,
+      "reported_first_digest": "9799a3153dd075d0c3758e6a19b03c5847730506edf20a631e09aedc5c167b0f"
+    },
+    {
+      "case": "missing_clinvar",
+      "accepted": true,
+      "reported_first_gene_count": 0,
+      "requests": 29,
+      "reported_first_digest": "9799a3153dd075d0c3758e6a19b03c5847730506edf20a631e09aedc5c167b0f"
+    },
+    {
+      "case": "mismatched_digest",
+      "accepted": true,
+      "reported_first_gene_count": 12,
+      "requests": 29,
+      "reported_first_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "case": "existing_output_overwrite",
+      "prior_bytes_preserved": false,
+      "requests_before_overwrite": 29
+    }
+  ]
+}

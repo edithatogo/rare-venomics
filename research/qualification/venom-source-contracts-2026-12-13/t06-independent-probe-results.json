@@ -1,0 +1,263 @@
+{
+  "scope": "Offline synthetic independent review; no real-source acquisition or biological effects",
+  "cases": [
+    {
+      "case": "clinvar_count_12.9",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_12.9",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "clinvar_count_True",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_True",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "clinvar_count_-1",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_-1",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "clinvar_count_None",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_None",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "clinvar_count_'01'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_'01'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "clinvar_count_'+0'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_'+0'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "clinvar_count_'1e2'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_'1e2'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "clinvar_count_'NaN'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "fda_count_'NaN'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "missing_clinvar",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "nested_clinvar_error",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 2,
+      "output_absent": true
+    },
+    {
+      "case": "missing_uniprot",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "malformed_reactome",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 25,
+      "output_absent": true
+    },
+    {
+      "case": "missing_chembl",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 28,
+      "output_absent": true
+    },
+    {
+      "case": "missing_fda",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "error_even_with_count",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 29,
+      "output_absent": true
+    },
+    {
+      "case": "digest_mismatch",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "url_mismatch",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "boolean_status",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "naive_time",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "future_time",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "nonbytes_body",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "invalid_json_b'[]'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "invalid_json_b'{\"results\":[],\"results\":[]}'",
+      "passed": true,
+      "error_type": "ValueError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "invalid_json_b'\\xff'",
+      "passed": true,
+      "error_type": "UnicodeDecodeError",
+      "requests": 1,
+      "output_absent": true
+    },
+    {
+      "case": "output_created_during_fetch",
+      "passed": true,
+      "requests": 29,
+      "prior_bytes_preserved": true
+    },
+    {
+      "case": "parent_link_changed_during_fetch",
+      "passed": true,
+      "requests": 29,
+      "target_untouched": true
+    },
+    {
+      "case": "write_failure_surfaced",
+      "passed": true,
+      "partial_files": [
+        "vit-synthetic-controls-receipt.json"
+      ],
+      "completed_receipt_absent": true
+    },
+    {
+      "case": "primary_synonym_and_excluded_identity",
+      "passed": true,
+      "candidate_accessions": [
+        "P00742",
+        "Q9BQ89",
+        "P00001"
+      ],
+      "primary_human_reviewed_accessions": [
+        "P00742"
+      ]
+    }
+  ],
+  "case_count": 36,
+  "all_passed": true
+}

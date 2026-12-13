@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "773ef60b935503f61aeda56c67ab11a3d5234c90",
+  "before": [
+    {
+      "path": "scripts/t06_toxicology_reference_audit.py",
+      "bytes": 15218,
+      "sha256": "65fd28996aee50c96154a763fd47d91cb10c2bda0505dd8c6d36e2c88d87721a"
+    },
+    {
+      "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+      "bytes": 15060,
+      "sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62"
+    },
+    {
+      "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+      "bytes": 3784,
+      "sha256": "d4cb7fbe4e37ec13e4ea79d2c9b5679ce5c3e9942382879ebb4f8443d55fd912"
+    }
+  ],
+  "after": [
+    {
+      "path": "scripts/t06_toxicology_reference_audit.py",
+      "bytes": 15218,
+      "sha256": "65fd28996aee50c96154a763fd47d91cb10c2bda0505dd8c6d36e2c88d87721a"
+    },
+    {
+      "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+      "bytes": 15060,
+      "sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62"
+    },
+    {
+      "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+      "bytes": 3784,
+      "sha256": "d4cb7fbe4e37ec13e4ea79d2c9b5679ce5c3e9942382879ebb4f8443d55fd912"
+    }
+  ],
+  "reviewed_files_unchanged_during_checks": true,
+  "commands": [
+    {
+      "argv": [
+        "python",
+        "-m",
+        "unittest",
+        "scripts.tests.test_t06_toxicology_reference_audit",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/457cdfe6c256/rare-venomics-continuation",
+      "started_at_utc": "2026-12-13T05:18:09.916836+00:00",
+      "finished_at_utc": "2026-12-13T05:18:10.063294+00:00",
+      "exit_code": 0,
+      "stdout_file": "focused-tests.stdout",
+      "stderr_file": "focused-tests.stderr"
+    },
+    {
+      "argv": [
+        "python",
+        "/mnt/data/rare-venomics-continuation-review-20261213/t06/candidate-review/independent_probe.py"
+      ],
+      "cwd": "/workspace/scratch/457cdfe6c256/rare-venomics-continuation",
+      "started_at_utc": "2026-12-13T05:18:10.063314+00:00",
+      "finished_at_utc": "2026-12-13T05:18:10.175495+00:00",
+      "exit_code": 0,
+      "stdout_file": "independent-probes.stdout",
+      "stderr_file": "independent-probes.stderr"
+    }
+  ],
+  "coverage_module_available": false
+}

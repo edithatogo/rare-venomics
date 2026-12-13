@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T04:24:18.781094+00:00",
+  "decision": "received_and_published_verified",
+  "work_package": "WP-V02-MOLECULAR-REFERENCE-01",
+  "pull_request": 241,
+  "repository": "edithatogo/rare-venomics",
+  "candidate_head": "f1aef18e1f010d6994eb0e9026250fb0673ebac8",
+  "receiving_commit": "773ef60b935503f61aeda56c67ab11a3d5234c90",
+  "parent": "302b9e88b3d40cff8d6306e3144ba768b27cacc2",
+  "tree": "be8c7837467f07181fae67e1a774eeedb7880087",
+  "source_tree_sha256": "9bd100e3cb6353e4f888bcad0f3c8edbdb2068debc9bf967f7220d868518ab5b",
+  "all_37_changed_blobs_verified": true,
+  "candidate": {
+    "native_replay_commit": "a86c4c1cda4e974d84e1c1124922df71bdecbc18",
+    "strict_run": 49064514695,
+    "artifact_id": 16655477859,
+    "artifact_bytes": 329161,
+    "artifact_sha256": "c6c9b33696b5e502f86a8fcafc2b9d25511f2db28d8c421f04f6861affcf9861",
+    "all_44_checks_passed": true,
+    "all_12_required_and_applicable_contexts_passed": true,
+    "required_app_contexts": 4
+  },
+  "receiving_main": {
+    "strict_run": 49065129787,
+    "artifact_id": 16655587678,
+    "artifact_bytes": 326227,
+    "artifact_sha256": "454d4519783b8885825be76fa715e9dfa1e3b07e8640a997beeeedd6f7204515",
+    "all_44_checks_passed": true,
+    "clean_tree": true,
+    "failed_or_excluded_checks": 0,
+    "completed_contexts": 19,
+    "successful_contexts": 16,
+    "expected_skips": [
+      "dependency-review",
+      "publish",
+      "verify-assurance-release"
+    ],
+    "assurance_run": 49065130135,
+    "all_seven_assurance_jobs_passed": true
+  },
+  "publication": {
+    "run_id": 49065129829,
+    "status": "completed_success",
+    "guard_artifact_id": 16655163487,
+    "pipeline_artifact_id": 16656081836,
+    "pipeline_artifact_sha256": "8de913482da5423f33524e70a347741b10031292a1c9a21e2f37e9ba015a6316",
+    "release_id": "2026-12-13-v02-molecular-reference",
+    "dataset": "edithatogo/rare-omics-atlas",
+    "hub_commit": "ce715143c558824e53c5f1f1da5f1b7455ade9d4",
+    "hub_parent_commit": "f9303e6523008a3f32e27d59244234260757d569",
+    "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+    "new_objects": 12,
+    "new_bytes": 123531,
+    "actual_full_download_sha256_checks": 12,
+    "prior_53_clinical_and_25_pgx_objects_unchanged": true,
+    "total_immutable_object_identities_verified": 90,
+    "new_consumers": 0
+  },
+  "independent_review_identities": {
+    "source_code": {
+      "bytes": 28951,
+      "sha256": "050feda7f81365c34659705c87078996760c97f7f26bcef0e97972a1042375a0"
+    },
+    "candidate_ci": {
+      "bytes": 14967,
+      "sha256": "eec026b436282c620a576545bebf98d9d1a5aba0ff454d02f47696aa719a3b79"
+    },
+    "receiving_ci": {
+      "bytes": 25926,
+      "sha256": "57be63a4101cb343322bfaef40cd689be589c7c4132966815aef72d5d3e96d0d"
+    },
+    "root_receiving_blob_readback": {
+      "bytes": 11028,
+      "sha256": "c9c6f3abe488c427443360fe62414eb502b214f0e0beecc3801356ebd855ae4f"
+    },
+    "root_trusted_publication": {
+      "bytes": 1824,
+      "sha256": "80ff1ef10c8bec7f96efe948d2a0d946cbccabe863bd41be7b7da7dd29ce3aad"
+    },
+    "root_immutable_hf_readback": {
+      "bytes": 6360,
+      "sha256": "1660b98e8977adb877a742b85954aec549e1b6b83ceda2e35719db0c971f521d"
+    },
+    "legacy_repository_alias": {
+      "bytes": 4265,
+      "sha256": "295d425b8ac35ca280cceb322318b7c40be24b7a1a8cd7657430cd9c6da5d9e1"
+    }
+  },
+  "scope_and_limits": [
+    "Corrected all16 received accession/length bindings and bounded saved-query claims; no additional animal, patient, clinical pair, biological result or scientific admission.",
+    "Initial source defects, initial health failure, local tool failures and all accepted corrections remain preserved.",
+    "Nonzero OpenGrep, Qodana, CodeQL, FAIR and Scorecard findings and Rust semantic-coverage limits remain explicit; passing required gates is not a clean-scan claim.",
+    "The historical rare-omics-atlas source URL redirects to the same repository ID1467227964 and exact receiving commit; no source identity mismatch remains.",
+    "Raw sequences, full private source comparisons, patient narratives, source-row identities and detailed annotations are not selected for the public molecular release.",
+    "Reviews are separate agent sessions from the same model family, not independent human clinical validation."
+  ]
+}
