@@ -341,3 +341,15 @@ extend-glob = ['ed672ae4e403c30eeca63d2627b7c4c5aa6cf2e969a5cfc56b8cf87779054088
 'occuring' = 'occuring'
 'WNT' = 'WNT'
 'Wnt' = 'Wnt'
+
+# Assurance evidence files preserve the exact PyPI package name "certifi".
+[type.assurance_retained_certifi]
+extend-glob = [
+  'requirements-repair.json',
+  'fair-hub-croissant-validation.json',
+  'fair-cli-capture-qualification.json',
+  'fair-hub-howfairis-environment.json',
+  'fair-hub-refresh34-croissant-validation.json',
+]
+[type.assurance_retained_certifi.extend-identifiers]
+'certifi' = 'certifi'
