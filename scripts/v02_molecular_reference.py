@@ -20,26 +20,11 @@ ROOT = Path(__file__).resolve().parents[1]
 BOTHROPS_CSV_DEFAULT = (
     "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-complete-family.csv"
 )
+MORBAKKA_AUDIT_REL = (
+    "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json"
+)
+SCIENTIFIC_RECEIVING_REL = "research/qualification/scientific-use-2026-12-12/receiving.json"
 OUT_DIR_DEFAULT = "research/qualification/v02-molecular-reference-2026-12-13"
-
-PINNED_MORBAKKA_ACCESSIONS: dict[str, int] = {
-    "PV987723.2": 1021,
-    "PV987724.2": 1528,
-    "PV987725.2": 1824,
-    "PV987726.2": 2178,
-    "PV987727.2": 3622,
-    "PV987728.2": 1568,
-    "PV987729.2": 2083,
-    "PV987730.2": 4165,
-    "BK067245.1": 2440,
-    "BK067246.1": 2440,
-    "BK067247.1": 3439,
-    "BK067248.1": 2678,
-    "BK067249.1": 6564,
-    "BK067250.1": 2722,
-    "BK067251.1": 5210,
-    "BK067252.1": 2195,
-}
 
 TOXIN_FAMILY_QUERIES: dict[str, str] = {
     "CRISP": '(taxonomy_id:8689) AND (reviewed:true) AND (protein_name:"cysteine-rich secretory" OR gene:CRISP)',
@@ -112,6 +97,36 @@ def load_bothrops_families(csv_path: Path) -> list[str]:
     if not families:
         raise ValueError(f"No toxin family groups found in {csv_path}")
     return families
+
+
+def load_received_morbakka_pins(root: Path) -> dict[str, int]:
+    """Derive Morbakka accession.version -> length_bp pins from received repo records."""
+    pins_by_base: dict[str, tuple[int, str, int]] = {}
+    audit_path = root / MORBAKKA_AUDIT_REL
+    if audit_path.is_file():
+        audit_data = cast(dict[str, Any], json.loads(audit_path.read_text(encoding="utf-8")))
+        for item in cast(list[dict[str, Any]], audit_data.get("genbank_feature_inventory", [])):
+            ver_str = str(item.get("version", ""))
+            slen = item.get("length_bp")
+            if "." in ver_str and isinstance(slen, int):
+                base, ver_num_s = ver_str.rsplit(".", 1)
+                ver_num = int(ver_num_s)
+                prev = pins_by_base.get(base)
+                if prev is None or ver_num > prev[0]:
+                    pins_by_base[base] = (ver_num, ver_str, slen)
+
+    pins: dict[str, int] = {ver_str: slen for _, ver_str, slen in sorted(pins_by_base.values())}
+    rec_path = root / SCIENTIFIC_RECEIVING_REL
+    if rec_path.is_file():
+        rec_data = cast(dict[str, Any], json.loads(rec_path.read_text(encoding="utf-8")))
+        morb = cast(dict[str, Any], rec_data.get("morbakka", {}))
+        chr8 = morb.get("chr8_accession")
+        chr8_len = morb.get("chr8_length_bp")
+        if isinstance(chr8, str) and isinstance(chr8_len, int):
+            pins[chr8] = chr8_len
+    if not pins:
+        raise ValueError("No received Morbakka accession pins found in repository")
+    return pins
 
 
 def _extract_uniprot_entry(entry: dict[str, Any]) -> dict[str, Any]:
@@ -187,13 +202,15 @@ def query_bothrops_references(
 def query_morbakka_cubozoa_audit(
     fetcher: Fetcher,
     provenance: list[ProvenanceRecord],
+    pinned_accessions: dict[str, int],
 ) -> dict[str, Any]:
     """Query NCBI nuccore/protein, UniProtKB Cubozoa, and Europe PMC for Morbakka reconciliation."""
     ncbi_taxa: dict[str, Any] = {}
     for db in ("nuccore", "protein"):
         for taxon in ("Morbakka", "Carukia barnesi", "Chironex fleckeri"):
+            retmax = 200 if (db == "nuccore" and taxon == "Morbakka") else 25
             esearch_q = urllib.parse.urlencode(
-                {"db": db, "term": f'"{taxon}"[Organism]', "retmax": "25", "retmode": "json"}
+                {"db": db, "term": f'"{taxon}"[Organism]', "retmax": str(retmax), "retmode": "json"}
             )
             esearch_url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?{esearch_q}"
             r_search = fetcher(esearch_url)
@@ -214,15 +231,16 @@ def query_morbakka_cubozoa_audit(
             idlist = [str(x) for x in cast(list[Any], es_res.get("idlist", []))]
             total_count = int(es_res.get("count", "0"))
             summaries: list[dict[str, Any]] = []
-            if idlist:
+            for start in range(0, len(idlist), 50):
+                batch = idlist[start : start + 50]
                 esum_q = urllib.parse.urlencode(
-                    {"db": db, "id": ",".join(idlist[:25]), "retmode": "json"}
+                    {"db": db, "id": ",".join(batch), "retmode": "json"}
                 )
                 esum_url = f"https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?{esum_q}"
                 r_sum = fetcher(esum_url)
                 provenance.append(
                     {
-                        "label": f"ncbi_esummary:{db}:{taxon}",
+                        "label": f"ncbi_esummary:{db}:{taxon}:{start}",
                         "url": r_sum.url,
                         "status": r_sum.status,
                         "bytes": len(r_sum.body),
@@ -236,7 +254,7 @@ def query_morbakka_cubozoa_audit(
                     )
                 sum_json = cast(dict[str, Any], json.loads(r_sum.body.decode("utf-8")))
                 result_map = cast(dict[str, Any], sum_json.get("result", {}))
-                for uid in idlist[:25]:
+                for uid in batch:
                     item = cast(dict[str, Any], result_map.get(uid, {}))
                     if item:
                         summaries.append(
@@ -250,13 +268,18 @@ def query_morbakka_cubozoa_audit(
             ncbi_taxa.setdefault(taxon, {})[db] = {
                 "total_count": total_count,
                 "returned": len(summaries),
+                "complete_retrieval": len(summaries) >= total_count,
                 "records": summaries,
             }
 
-    morbakka_nuccore = cast(list[dict[str, Any]], ncbi_taxa["Morbakka"]["nuccore"]["records"])
+    morbakka_nuc = cast(dict[str, Any], ncbi_taxa["Morbakka"]["nuccore"])
+    morbakka_records = cast(list[dict[str, Any]], morbakka_nuc["records"])
+    morbakka_total = int(morbakka_nuc["total_count"])
+    complete_search = bool(morbakka_nuc["complete_retrieval"])
+
     observed_versions = {
         rec["accession_version"]: rec["slen"]
-        for rec in morbakka_nuccore
+        for rec in morbakka_records
         if rec["accession_version"]
     }
     pinned_matches = {
@@ -265,9 +288,33 @@ def query_morbakka_cubozoa_audit(
             "observed_bp": observed_versions.get(acc),
             "matches_pin": observed_versions.get(acc) == exp_bp,
         }
-        for acc, exp_bp in PINNED_MORBAKKA_ACCESSIONS.items()
+        for acc, exp_bp in pinned_accessions.items()
     }
-    has_702bp = any(rec.get("slen") == 702 for rec in morbakka_nuccore)
+    matched_count = sum(1 for row in pinned_matches.values() if row["matches_pin"])
+    total_pins = len(pinned_matches)
+    has_702bp = any(rec.get("slen") == 702 for rec in morbakka_records)
+
+    if has_702bp:
+        resolution_note = "A 702 bp Morbakka nuccore record was observed in the retrieved set."
+    elif not complete_search:
+        unexamined = max(0, morbakka_total - len(morbakka_records))
+        resolution_note = (
+            f"Matched {matched_count}/{total_pins} received Morbakka pins; "
+            f"{unexamined} of {morbakka_total} NCBI nuccore records were not retrieved, "
+            "so absence of a 702 bp record remains unresolved."
+        )
+    elif matched_count == total_pins:
+        resolution_note = (
+            f"All {matched_count}/{total_pins} received Morbakka pins matched across "
+            f"all {len(morbakka_records)}/{morbakka_total} NCBI nuccore records; "
+            "no 702 bp Morbakka record exists in NCBI nuccore."
+        )
+    else:
+        resolution_note = (
+            f"Matched {matched_count}/{total_pins} received Morbakka pins across "
+            f"all {len(morbakka_records)}/{morbakka_total} NCBI nuccore records; "
+            "no 702 bp Morbakka record exists in NCBI nuccore, but pin mismatches remain."
+        )
 
     epmc_q = urllib.parse.urlencode(
         {
@@ -334,13 +381,9 @@ def query_morbakka_cubozoa_audit(
         "scope": "Live NCBI/UniProt/EuropePMC reconciliation for Morbakka & Cubozoa",
         "ncbi_taxa": ncbi_taxa,
         "pinned_accession_reconciliation": pinned_matches,
+        "complete_nuccore_search": complete_search,
         "morbakka_702bp_public_record_found": has_702bp,
-        "resolution_note": (
-            "Public GenBank records confirm 16 pinned Morbakka records (PV987723.2-PV987730.2 "
-            "and BK067245.1-BK067252.1); no public 702 bp Morbakka record exists in NCBI nuccore."
-            if not has_702bp
-            else "A 702 bp Morbakka nuccore record was observed."
-        ),
+        "resolution_note": resolution_note,
         "europepmc_hits": papers,
         "uniprot_cubozoa_reviewed": cub_entries,
     }
@@ -376,20 +419,16 @@ def render_readme(
             f"| {fam['family']} | {fam['reviewed_hits_returned']} | {acc} | {ipr} | {pdb} |"
         )
 
-    matched_pins = sum(
-        1
-        for row in cast(
-            dict[str, dict[str, Any]], morbakka_report["pinned_accession_reconciliation"]
-        ).values()
-        if row["matches_pin"]
-    )
-    total_pins = len(PINNED_MORBAKKA_ACCESSIONS)
+    pins = cast(dict[str, dict[str, Any]], morbakka_report["pinned_accession_reconciliation"])
+    matched_pins = sum(1 for row in pins.values() if row["matches_pin"])
+    total_pins = len(pins)
     lines.extend(
         [
             "",
             "## Morbakka and Cubozoa reconciliation",
             "",
             f"- Pinned Morbakka accessions verified in NCBI nuccore: {matched_pins}/{total_pins}.",
+            f"- Complete Morbakka nuccore search: {morbakka_report['complete_nuccore_search']}.",
             f"- Public 702 bp Morbakka nuccore record observed: "
             f"{morbakka_report['morbakka_702bp_public_record_found']}.",
             f"- Reviewed Cubozoa UniProtKB entries returned: "
@@ -413,9 +452,10 @@ def run_audit(
     """Execute the full V02 molecular reference audit and write JSON + README artifacts."""
     active_fetcher = fetcher or default_fetcher
     families = load_bothrops_families(bothrops_csv)
+    pinned_accessions = load_received_morbakka_pins(root)
     provenance: list[ProvenanceRecord] = []
     bothrops_report = query_bothrops_references(families, active_fetcher, provenance)
-    morbakka_report = query_morbakka_cubozoa_audit(active_fetcher, provenance)
+    morbakka_report = query_morbakka_cubozoa_audit(active_fetcher, provenance, pinned_accessions)
     out_dir.mkdir(parents=True, exist_ok=True)
     (out_dir / "bothrops-toxin-reference.json").write_text(
         json.dumps(bothrops_report, indent=2) + "\n", encoding="utf-8"
@@ -433,6 +473,7 @@ def run_audit(
     )
     return {
         "families_audited": len(families),
+        "pins_checked": len(pinned_accessions),
         "requests_logged": len(provenance),
         "out_dir": str(out_dir.relative_to(root)) if out_dir.is_relative_to(root) else str(out_dir),
     }

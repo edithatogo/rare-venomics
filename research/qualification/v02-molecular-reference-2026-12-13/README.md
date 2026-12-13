@@ -26,7 +26,8 @@ admit new clinical/specimen claims.
 
 ## Morbakka and Cubozoa reconciliation
 
-- Pinned Morbakka accessions verified in NCBI nuccore: 4/16.
+- Pinned Morbakka accessions verified in NCBI nuccore: 8/8.
+- Complete Morbakka nuccore search: True.
 - Public 702 bp Morbakka nuccore record observed: False.
 - Reviewed Cubozoa UniProtKB entries returned: 10.
 - Europe PMC Morbakka literature hits returned: 10.
