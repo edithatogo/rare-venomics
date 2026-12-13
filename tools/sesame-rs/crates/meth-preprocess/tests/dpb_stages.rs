@@ -138,6 +138,42 @@ fn linear_and_nonlinear_dye_bias_preserve_raw_and_match_analytical_identities() 
 }
 
 #[test]
+fn failed_pipeline_preserves_prior_stages_and_retry_matches_clean_run() {
+    let mut clean = PreprocessedAssay::from_raw(&fixture_raw(false, true));
+    clean.infer_infinium_i_channel(ChannelInferenceOptions::default());
+    let mut retry = clean.clone();
+    for options in [
+        QcdpbOptions {
+            pval_threshold: f64::NAN,
+            ..QcdpbOptions::default()
+        },
+        QcdpbOptions {
+            noob_offset: -1.0,
+            ..QcdpbOptions::default()
+        },
+    ] {
+        assert!(retry.run_dpb(options).is_err());
+        assert_eq!(retry.stages_applied(), clean.stages_applied());
+        assert_eq!(retry.flags(), clean.flags());
+        assert_eq!(retry.poobah_masked(), clean.poobah_masked());
+        for i in 0..clean.len() {
+            assert_eq!(retry.corrected_in_band(i), clean.corrected_in_band(i));
+            assert_eq!(
+                retry.detection_pvals()[i].to_bits(),
+                clean.detection_pvals()[i].to_bits()
+            );
+        }
+    }
+    clean.run_dpb(QcdpbOptions::default()).unwrap();
+    retry.run_dpb(QcdpbOptions::default()).unwrap();
+    assert_eq!(retry.stages_applied(), clean.stages_applied());
+    for i in 0..clean.len() {
+        assert_eq!(retry.betas()[i].to_bits(), clean.betas()[i].to_bits());
+        assert_eq!(retry.m_values()[i].to_bits(), clean.m_values()[i].to_bits());
+    }
+}
+
+#[test]
 fn poobah_noob_and_full_qcdpb_pipeline_and_views_succeed() {
     let raw = fixture_raw(false, true);
     let mut assay = PreprocessedAssay::from_raw(&raw);
