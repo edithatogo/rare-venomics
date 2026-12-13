@@ -1,0 +1,87 @@
+{
+  "package": "WP-T07-SESAME-SRS03-01",
+  "pull_request": 231,
+  "head": "768a253bab1f0ff30775c706d70abd292f0eb7e2",
+  "merged": "8148182c006aa9624d3cad9d13e9a5050166017b",
+  "identical_git_tree": "2594beb5c2c06fa566a416b24a81464a54f558f4",
+  "candidate_checks": [
+    {
+      "name": "FAIR software metadata (advisory)",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056572625/job/150898001263"
+    },
+    {
+      "name": "Universal repository health qualification",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056573011/job/150898002767"
+    },
+    {
+      "name": "dependency-review",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056572778/job/150898001934"
+    },
+    {
+      "name": "Workflow security qualification",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056573011/job/150898002720"
+    },
+    {
+      "name": "strict-verification",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056572778/job/150898002143"
+    },
+    {
+      "name": "Python SAST qualification / OpenGrep SAST (Python)",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056573011/job/150898002632"
+    },
+    {
+      "name": "privacy-and-secrets",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056572778/job/150898002072"
+    },
+    {
+      "name": "CodeQL qualification (actions)",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056573011/job/150898002487"
+    },
+    {
+      "name": "CodeQL qualification (python)",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056573011/job/150898002760"
+    },
+    {
+      "name": "CodeQL qualification (rust)",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056573011/job/150898002642"
+    },
+    {
+      "name": "Release inventory and Grype qualification",
+      "conclusion": "SUCCESS",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49056573011/job/150898002674"
+    },
+    {
+      "name": "codecov/patch",
+      "conclusion": "SUCCESS",
+      "url": "https://app.codecov.io/gh/edithatogo/rare-venomics/pull/231"
+    }
+  ],
+  "native_hook_replay": {
+    "run": 49056572778,
+    "conclusion": "success"
+  },
+  "main_strict": {
+    "run": 49057122847,
+    "conclusion": "success"
+  },
+  "other_main_outcomes": {
+    "assurance": "cancelled",
+    "publication": "failure",
+    "subsequent_main_publication": {
+      "run": 49057675643,
+      "conclusion": "success",
+      "source": "20ab45ed4897de4ec5c82f04b2906e294972c236"
+    }
+  },
+  "scope": "SRS-03 software only. No real-array qualification, downstream publication acceptance or scientific admission."
+}
