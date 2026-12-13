@@ -11,9 +11,9 @@ member for SRS-03 (`Q` then `C`) under the
 
 - **Workspace member with zero new external dependencies:** adds
   `crates/meth-preprocess` (`#![forbid(unsafe_code)]`, Apache-2.0) depending
-  only on workspace crates `meth-types` and `meth-io`. `tools/sesame-rs/Cargo.lock`
-  adds only the local `meth-preprocess` package entry; external dependencies
-  remain unchanged with zero advisories.
+  only on workspace crates `meth-types` and `meth-io`.
+  `tools/sesame-rs/Cargo.lock` adds only the local `meth-preprocess` package
+  entry; external dependencies remain unchanged with zero advisories.
 - **Observation-preserving preprocessing state (`PreprocessedAssay`):**
   constructs `ValueOrigin::ObservedCorrected` state from an immutable
   `RawAssaySignals` while preserving the complete ordered probe universe, raw
@@ -45,9 +45,10 @@ member for SRS-03 (`Q` then `C`) under the
 
 - **Independent R 4.5.0 mathematical oracle:** evaluated the exact published
   `inferInfiniumIChannel` and `quantile(..., 0.95, na.rm = TRUE)` equations on
-  the synthetic seven-probe fixture across all four `(switch_failed, mask_failed)`
-  combinations and Type-7 quantile edge cases (`bg_max = 1875` within
-  `3e-12`, `oob_pool_len = 10`, `failed = 2`, exact channel counts and masks).
+  the synthetic seven-probe fixture across all four
+  `(switch_failed, mask_failed)` combinations and Type-7 quantile edge cases
+  (`bg_max = 1875` within `3e-12`, `oob_pool_len = 10`, `failed = 2`,
+  exact channel counts and masks).
 - **RED:** tests in `crates/meth-preprocess/tests/qc_stages.rs` failed to
   compile before `src/lib.rs` implementation.
 - **GREEN:** on Rust 1.95.0 (`--locked --workspace --no-default-features`),
