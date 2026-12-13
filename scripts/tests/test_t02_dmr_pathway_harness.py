@@ -56,6 +56,37 @@ class Chi2AndStudentTTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             t02.chi2_upper_tail(True, 2.0)  # type: ignore[arg-type]
 
+    def test_student_t_two_sided_p_near_zero(self) -> None:
+        t = 1e-9
+        for df, expected in [
+            (1.0, 1.0 - 2.0 * math.atan(t) / math.pi),
+            (2.0, 1.0 - t / math.sqrt(t * t + 2.0)),
+        ]:
+            with self.subTest(df=df):
+                actual = t02.student_t_two_sided_p(t, df)
+                self.assertAlmostEqual(actual, expected, delta=math.ulp(expected))
+                self.assertEqual(actual, t02.student_t_two_sided_p(-t, df))
+
+    def test_student_t_two_sided_p_extreme_tails(self) -> None:
+        # Reciprocal Cauchy identity avoids subtraction from one even at max float.
+        for t in (1e200, sys.float_info.max):
+            with self.subTest(t=t):
+                expected = 2.0 * math.atan(1.0 / t) / math.pi
+                actual = t02.student_t_two_sided_p(-t, 1.0)
+                self.assertAlmostEqual(actual, expected, delta=expected * 2e-13)
+        # df=2: rationalizing 1 - t/sqrt(t²+2) gives a leading term 1/t².
+        self.assertAlmostEqual(t02.student_t_two_sided_p(1e155, 2.0), 1e-310, delta=2e-323)
+        self.assertEqual(t02.student_t_two_sided_p(1e200, 2.0), 0.0)
+
+    def test_student_t_two_sided_p_rejects_unsupported_df(self) -> None:
+        for t in (0.0, 1.0):
+            with self.subTest(t=t), self.assertRaisesRegex(ValueError, "df/2 underflows"):
+                t02.student_t_two_sided_p(t, math.ulp(0.0))
+        for df in (math.nextafter(1_000_000.0, math.inf), 1e17):
+            for t in (0.0, 1.0, 2.0):
+                with self.subTest(df=df, t=t), self.assertRaisesRegex(ValueError, "df exceeds"):
+                    t02.student_t_two_sided_p(t, df)
+
     def test_student_t_two_sided_p_exact_identities(self) -> None:
         self.assertEqual(t02.student_t_two_sided_p(0.0, 10.0), 1.0)
         # df = 1 (Cauchy): p = 1 - (2/pi)*atan(|t|)
@@ -182,6 +213,51 @@ class BrownAndCameraTests(unittest.TestCase):
             [[1.0, 1.0, 0.0], [1.0, 1.0, 0.0], [0.0, 0.0, 1.0]],
         )
         self.assertGreater(rank2["p_brown"], 0.0)
+
+    def test_camera_competitive_test_rejects_non_integer_indices(self) -> None:
+        for bad_index in (0.0, 1.5, "0", None, True):
+            with self.subTest(index=bad_index), self.assertRaisesRegex(ValueError, "must be int"):
+                t02.camera_competitive_test([1.0, 2.0, 3.0], [bad_index], 0.0)  # type: ignore[list-item]
+
+    def test_camera_competitive_test_singular_and_near_singular_sets(self) -> None:
+        for second in (3.0, math.nextafter(1.0, 2.0)):
+            with self.subTest(second=second), self.assertRaisesRegex(ValueError, "constant"):
+                t02.camera_competitive_test([1.0, second, -1.0, 1.0], [0, 1], 1.0)
+
+        rho = math.nextafter(1.0, 0.0)
+        result = t02.camera_competitive_test([1.0, 3.0, -1.0, 1.0], [0, 1], rho)
+        # Both sums of squares are 2; below one both contribute, with two residual df.
+        variance = 1.0 / (1.0 - rho) + 1.0
+        expected = 2.0 / math.sqrt(variance * (1.0 + rho / 2.0))
+        self.assertEqual(result["df"], 2)
+        self.assertAlmostEqual(result["t_camera"], expected, delta=expected * 1e-14)
+
+    def test_camera_rejects_overflow_instead_of_reporting_null(self) -> None:
+        rho = math.nextafter(1.0, 0.0)
+        values = [2.0**32 + 1, 2.0**32 - 1, 0.0]
+        result = t02.camera_competitive_test(values, [0, 1], rho)
+        self.assertAlmostEqual(result["p_camera"], 0.028116589332879065)
+        scaled = [x * 2.0**490 for x in values]
+        with self.assertRaisesRegex(ValueError, "CAMERA pooled variance"):
+            t02.camera_competitive_test(scaled, [0, 1], rho)
+        with self.assertRaisesRegex(ValueError, "Pooled sample variance"):
+            t02.camera_competitive_test([1e154, -1e154, 0.0], [0, 1], 0.0)
+
+    def test_camera_competitive_test_constant_group_rounding(self) -> None:
+        repeated = [0.1] * 3
+        rho = math.nextafter(1.0, 0.0)
+        with self.assertRaisesRegex(ValueError, "Pooled sample variance"):
+            t02.camera_competitive_test(repeated + [0.0, 0.0], [0, 1, 2], rho)
+        with self.assertRaisesRegex(ValueError, "Pooled sample variance"):
+            t02.camera_competitive_test([0.0, 0.0] + repeated, [0, 1], 1.0)
+
+        # A varying pair with the same mean must give an exactly zero contrast.
+        pair = [0.0, 0.2]
+        for indices in ([0, 1, 2], [3, 4]):
+            with self.subTest(indices=indices):
+                result = t02.camera_competitive_test(repeated + pair, indices, rho)
+                self.assertEqual(result["t_camera"], 0.0)
+                self.assertEqual(result["t_naive"], 0.0)
 
     def test_camera_competitive_test_vif_and_validation(self) -> None:
         stats = [2.4, 2.1, 1.9, 2.2, 0.1, -0.2, 0.0, 0.3, -0.1, 0.2]

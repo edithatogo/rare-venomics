@@ -86,7 +86,7 @@ Scientific readiness remains in the existing dependency registry.
 - **Clinical Toxinology:** [V01 source reconciliation, clinical information
   extraction and research opportunities](tracks/v01-toxinology/index.md),
   tracked by
-  [issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30). V01
+  [issue #30](https://github.com/edithatogo/rare-venomics/issues/30). V01
   retains human events, clinical outcomes and their source ownership.
 - **Comparative Venomics:** [V02 animal variation, venom evidence and clinical
   linkage](tracks/v02-comparative-venomics/index.md). The [29 November

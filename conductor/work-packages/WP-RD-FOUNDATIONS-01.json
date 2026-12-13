@@ -1,7 +1,7 @@
 {
   "id": "WP-RD-FOUNDATIONS-01",
   "objective": "Qualify the remaining Rare Disease engineering foundations with public platform references and fixed synthetic interchange and statistical receivers",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T00.strict_code",
     "T07.technical_preprocessing",
@@ -121,11 +121,24 @@
       "kind": "execution",
       "path": "research/qualification/rare-disease-foundations-2026-12-14/integration-native-current.json",
       "sha256": "83ba6ee8e0f352f9cbb967c8eb73e751e4a5bdeb454e0b6264574a2ceb34ca5a"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/synthetic-guards-2026-12-14/pr267-receiving.json",
+      "sha256": "0ab351891136c2b8cfd955f5111ae619994ec30fd53fd9f71ceec2305f45984e",
+      "source_sha": "aedbc0362141223de8bdc2fa500c41b71a154d5f"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/synthetic-guards-2026-12-14/pr267-receiving.json",
+      "sha256": "0ab351891136c2b8cfd955f5111ae619994ec30fd53fd9f71ceec2305f45984e",
+      "source_sha": "aedbc0362141223de8bdc2fa500c41b71a154d5f"
     }
   ],
   "exclusions": [
     "No participant-level input or new scientific fits, admission, N1/N2 decisions, clinical conclusions or experiment plans.",
     "No default limma source-pin change or tolerance loosening. No dependency-graph completion claims from synthetic results.",
-    "Preserve active WP-ASSURANCE-01 and Renovate-owned paths. No reference redistribution, paid compute, access or visibility changes."
+    "Preserve active WP-ASSURANCE-01 and Renovate-owned paths. No reference redistribution, paid compute, access or visibility changes.",
+    "Receive only public reference structure and fixed synthetic interfaces. The earlier health job 151252807559 failed MD013. After wrapping tables and binding fixture and source digests, independent review and current hosted workload checks passed. Scientific holds, unsupported masks, model execution and pairing restrictions remain."
   ]
 }

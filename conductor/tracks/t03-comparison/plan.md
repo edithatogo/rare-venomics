@@ -210,3 +210,49 @@ planned; this package supplies its bounded engineering receiver without
 changing scientific prerequisites or conflating moderated uncertainty.
 
 [rd-t03-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md
+
+## 14 December — synthetic dependence benchmark, not E4 execution
+
+The [#255 receipt][pr255] records the repair to the #251 synthetic
+independent-study harness at `9f8f4367863d90bac7d8c4351d54bba4e1eb73d8`
+(main run 49082423578). It [rejects exhausted Paule–Mandel iterations
+and nonfinite arithmetic and checks DL scale invariance][repair]. It
+still rejects repeated control-group IDs; distinct labels do not prove
+independence. The shared-control example below does not enter that harness.
+
+At `cac228d`, the [pinned named v1 exchange][pin] supports multiple
+contrasts, but [its receiver][receiver] checks per-feature, per-contrast
+estimates and marginal uncertainty, not a serialized cross-contrast
+covariance. The [native named fit][native] selects `case`; the
+[Gold projection][gold] preserves separate discovery and replication
+fits. Neither supplies the joint contrast and covariance required by .02.
+Do not infer independence from the absence of this field or create a
+local substitute for the producer contract.
+
+The [test-only benchmark][benchmark] uses one ordinary homoscedastic
+linear model with independent errors and synthetic integer observations.
+It checks a B-reference design matrix and exact normal equations against
+pooled within-group residuals and group means. A shared C contributes
+`s²/nC` to the covariance of A−C and B−C. Ignoring it overstates the
+variance of A−B by `2s²/nC`. An independent local R 4.3.0 `lm`/`vcov`
+check with C as reference agreed at tolerance `1e-13` (rank 3, residual
+df 6 for both); R is not a dependency of the test.
+
+| nA/nB/nC | A−B | Cov(A−C, B−C) | Var(A−B) | Incorrect independent sum |
+| --- | ---: | ---: | ---: | ---: |
+| 3/3/3 | 3 | 1/3 | 2/3 | 4/3 |
+| 2/3/4 | −2 | 5/6 | 25/9 | 40/9 |
+
+Missing groups, no residual df and invalid rows fail the fixture checks.
+No limma moderation, actual export qualification or inference is tested.
+T03.results remains planned. T03.01/.02 still require a locked reference,
+independent admission, N0/N1 and a qualified joint export with identity,
+rank, df, complete families, held cases and covariance verified.
+
+[pr255]: ../../../research/analyses/irukandji-clinical-information-2026-12-13/pr255-receiving.json
+[repair]: ../../../research/qualification/t03-cross-disease-meta-2026-12-13/review-repair.md
+[pin]: ../../../research/contracts/limma-named-v1.json
+[receiver]: ../../../scripts/qualify_limma.py
+[native]: ../../../scripts/native_named_consumer.R
+[gold]: ../../../scripts/named_artifact_receiving.py
+[benchmark]: ../../../scripts/tests/test_t03_shared_controls.py
