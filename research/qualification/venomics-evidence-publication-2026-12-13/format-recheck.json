@@ -1,0 +1,36 @@
+{
+  "schema": "venomics-release-format-recheck-v1",
+  "observed_at_utc": "2026-12-13T01:34:07.282640+00:00",
+  "reviewer": "/root/review_hf_publication",
+  "source_sha256": {
+    "research/releases/2026-12-13-venomics-clinical-completion/README.md": "7329a221d3deb4ce17810a34c10dbb04b901ed888772338b06d6f804950a41ed",
+    "research/releases/2026-12-13-venomics-clinical-completion/NOTICE.md": "3c2755fe59858dba998a90a750ad3a7dd135dddbe47836d52d9ae3a465ee4b11"
+  },
+  "source_bytes_unchanged_by_checks": true,
+  "runs": [
+    {
+      "name": "markdownlint",
+      "command": [
+        "node",
+        "/mnt/data/rare-venomics-md-lint-20261213/node_modules/markdownlint-cli2/markdownlint-cli2-bin.mjs",
+        "research/releases/2026-12-13-venomics-clinical-completion/README.md",
+        "research/releases/2026-12-13-venomics-clinical-completion/NOTICE.md"
+      ],
+      "source": "Exact copied two-file bytes in an isolated directory without repository JavaScript configuration.",
+      "exit_code": 0,
+      "output": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1)\nFinding: research/releases/2026-12-13-venomics-clinical-completion/README.md research/releases/2026-12-13-venomics-clinical-completion/NOTICE.md\nLinting: 2 files\nSummary: 0 issues in 0 files\n"
+    },
+    {
+      "name": "spelling",
+      "command": [
+        "/mnt/data/rare-venomics-health-tools-20261213/typos",
+        "research/releases/2026-12-13-venomics-clinical-completion/README.md",
+        "research/releases/2026-12-13-venomics-clinical-completion/NOTICE.md"
+      ],
+      "exit_code": 0,
+      "output": ""
+    }
+  ],
+  "typos_version": "typos-cli 1.36.2",
+  "interpretation": "Bounded two-file presentation and spelling checks; no scientific replay or repository-wide pass claim."
+}

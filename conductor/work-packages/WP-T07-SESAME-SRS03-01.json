@@ -1,0 +1,58 @@
+{
+  "id": "WP-T07-SESAME-SRS03-01",
+  "objective": "Implement the bounded SeSAMe.rs SRS-03 Q (qualityMask) and C (inferInfiniumIChannel) preprocessing stages in a new dependency-free meth-preprocess workspace member, reconcile prior merged WP-V01-AGENT-REVIEW-01 receiving evidence, and preserve all numerical and scientific holds.",
+  "status": "active",
+  "milestones": [
+    "T07.hm450_raw_q",
+    "T07.technical_preprocessing",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "feat/t07-sesame-srs03-qc",
+  "pull_request": null,
+  "acceptance": [
+    "Add workspace member crates/meth-preprocess (#![forbid(unsafe_code)], Apache-2.0) depending only on workspace meth-types and meth-io with zero new external crate dependencies in tools/sesame-rs/Cargo.lock.",
+    "Implement observation-preserving PreprocessedAssay retaining raw four-channel observations (mg, mr, ug, ur), manifest_channel, independent CellFlags, separate masked and unmasked beta planes and zero-copy DenseRef views.",
+    "Implement Stage Q (positional apply_quality_mask, named apply_quality_mask_by_ids and union_mask_tracks) with monotonic masking and Stage C (infer_infinium_i_channel with Hyndman & Fan Type-7 95th-percentile OOB threshold, exact tie-to-Green, missing-channel handling and all four switch_failed/mask_failed modes), cross-checked against an independent R 4.5.0 mathematical oracle and archived IDAT fixtures.",
+    "Reconcile WP-V01-AGENT-REVIEW-01 from observed PR #227 merge and main-workflow evidence without altering conductor/dependencies.json milestone statuses, edges, numerical tolerances or consumer pins.",
+    "Pass locked Rust format, clippy, debug/release/doc tests, rustdoc, audit and metadata checks locally and pass exact current-base hosted native-hook replay, full Strict CI, branch-aware patch coverage and repository assurance checks."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t07-backend-qualification/plan.md",
+    "research/sesame-rs-roadmap.md",
+    "research/contracts/sesame-rs-workspace.md",
+    "research/qualification/sesame-rs-srs03-qc-2026-12-12.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "research/qualification/sesame-rs-srs03-qc-2026-12-12.md",
+        "tools/sesame-rs/Cargo.toml",
+        "tools/sesame-rs/Cargo.lock",
+        "tools/sesame-rs/crates/meth-preprocess/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/sesame-rs-srs03-qc-2026-12-12.md",
+      "sha256": "8889a198766d72c95b0c8d95f19438f46ad3a8a3c62e9cba580e1f0e9dc75d2d"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/pr227-main-receiving.json",
+      "sha256": "286999182eabd63cc4dc63eaf5ba36e49130a646a26040139ba7820f2ede700e",
+      "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
+    }
+  ],
+  "exclusions": [
+    "Refs https://github.com/edithatogo/rare-venomics/issues/15; synthetic and archived invented IDAT fixtures only.",
+    "No real-array IDAT compatibility, HM450/EPIC annotation loading, D/P/B normalization stages, faer/Rayon/Arrow/Parquet integration, new external dependencies, tolerance changes, consumer-pin edits or scientific cohort admission.",
+    "Preserve all conductor/dependencies.json milestone statuses and dependency edges unchanged."
+  ]
+}

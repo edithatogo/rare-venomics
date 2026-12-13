@@ -1,0 +1,80 @@
+{
+  "schema": "pgx-agent-source-interpretation-protocol-v1",
+  "date_brisbane": "2026-12-13",
+  "authority": "Owner continuation and current noncommercial research-use determination; agent source-interpretation review only.",
+  "inputs": {
+    "blind-source-review/held-relations.csv": {
+      "bytes": 44897,
+      "sha256": "4ca9d56301a81996b725ad1bb68af25121b17e86615a8020e26efb3f42926af5"
+    },
+    "blind-source-review/held-documents.csv": {
+      "bytes": 3786,
+      "sha256": "3dee538a4f0206d7ef39b86fdbb5962f0b3eb70838ea7d6c0c4241e70466de82"
+    },
+    "blind-source-review/source-notes.csv": {
+      "bytes": 10929,
+      "sha256": "99185639b4a81183b1f872b1bedfb5e9646afdcb62dbdf0eb1db2cf47b1fdbb5"
+    },
+    "blind-source-review/annotation_guidelines.pdf": {
+      "bytes": 759425,
+      "sha256": "20084ebe33d9dcfc460027da703ecd453fa2754dc752698938cacb7b87e6ff5c"
+    },
+    "blind-source-review/annotation_guidelines.pdf.txt": {
+      "bytes": 32552,
+      "sha256": "e375f9c516cd0c7220c22ab57dbd7e395c5e1b634a2abf551e315ad713918226"
+    },
+    "original-scientific-use/protocol.md": {
+      "bytes": 7262,
+      "sha256": "ce4dc2361e2de0a8003768e39a243685cf3574a0b64b64ab0b13d30d28b10b70"
+    },
+    "original-scientific-use/benchmark-format-v2.py": {
+      "bytes": 15087,
+      "sha256": "8ffb76eb1dfb00c78c016b8010fdc93917f997ced05814ca48f40bd0271d73b1"
+    },
+    "original-scientific-use/results-v2/predictions-before-gold.json": {
+      "bytes": 218912,
+      "sha256": "cbb1fb424d32acf5e78915b6303ed3e9d916840005d98379a5538f834a7c681e"
+    },
+    "original-scientific-use/results-v2/results.json": {
+      "bytes": 63962,
+      "sha256": "a466db0593c2e13d9248b6b64889ccb1493f5ff11d98ea4a9c495464e1aada4a"
+    }
+  },
+  "selected_records": "All36 held relations in all9 held documents, including all31 source-note occurrences. No relation selected by predictions or observed new labels.",
+  "reference_kind": "new_agent_adjudicated_source_interpretation",
+  "original_reference_unchanged": true,
+  "original_partial_benchmark_unchanged": true,
+  "original_predictions_unchanged": true,
+  "agents": "Two actual separate first-pass contexts followed by a third adjudication context; same model family, no authenticated independence or expert/human-review claim.",
+  "blinding": "First-pass contexts receive only this procedure and the24-file blind source directory; no predictions, prior performance outputs or other reviewer labels. Adjudicator receives both complete first passes and blind sources, not predictions. Shared filesystem is a procedural boundary, not enforced sandbox isolation.",
+  "labels": [
+    "affirmed",
+    "negated",
+    "hypothetical",
+    "hypothetical_negated",
+    "unresolved"
+  ],
+  "interpretation_rule": "Interpret the assertion about the supplied relation arguments from the unchanged sentence and original guideline definitions. Preserve every original annotation/note. Source intent behind a noncanonical code remains undocumented; a plausible expansion is an agent interpretation, not an author correction. If scope, relation meaning or contradictory evidence prevents a defensible reading, label unresolved.",
+  "note_review": "Each of31 original notes receives a role, literal canonical status, documented modality if any, and rationale. Noncanonical code does not become canonical through interpretation.",
+  "initial_review": "Each36 relation receives label, rationale and uncertainty; retain complete untouched initial files. No early stopping or consensus-by-copying.",
+  "adjudication": "Review all36relations and31notes, preserve A/B decisions, state agreement/disagreement and final label+rationale. Resolve only with supplied source/guideline evidence; retain unresolved.",
+  "evaluation": "After final labels and independent inventory/disclosure review are frozen, compare the two unchanged stored predictions for the selected36relations against this new reference. Unresolved labels are excluded from scored denominator and enumerated. Report this held subset separately; do not pool with the author-reference2835 scored relations.",
+  "metrics": [
+    "complete4by4confusion for bothmethods",
+    "accuracy and denominator",
+    "perclass precision recall F1 with null undefined denominators",
+    "false affirmation among nonaffirmed references",
+    "equalweight mean accuracy over contributing PMIDs",
+    "descriptive complete relation-type strata",
+    "agreement between initial agents and numberchanged atadjudication",
+    "unresolved/excluded count and reasons",
+    "declared actualelapsedagent time with limitations"
+  ],
+  "dependencies": "Relation/document/PMID identities retained; selected incomplete-record subset, no population intervals or significance tests, no train/test split for fixed never-fitted baselines.",
+  "code_reuse": "Use unchanged pinned benchmark-format-v2.py summarize function for metrics; independent arithmetic reconstructs outputs. No classifier rerun, tuning or source-label overwrite.",
+  "interpretation": "Agreement with new model-assisted documentation interpretation only. Does not provide corrected author gold, independent clinical/ADR eligibility, relation detection accuracy, prescribing utility or novel biological finding. T06.pgx_benchmark clinical gate stays conditional.",
+  "public_output": "Only aggregate findings, protocol/source hashes, review provenance and limits. Sentences, note payloads, document/relation IDs, source crosswalks and row labels stay private.",
+  "stop_rule": "Retain unresolved when source evidence is inadequate; no request to custodian or source rewriting.",
+  "scoring_started": false,
+  "new_labels_started": false
+}

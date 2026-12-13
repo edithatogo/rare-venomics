@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "scope": "Purely synthetic extraction abstention stress suite; not clinical validation",
+  "total_cases": 5,
+  "passed_cases": 5,
+  "unsupported_issued_assertions": 0,
+  "cases": [
+    {
+      "case_id": "SYN-NEG-01",
+      "expected_decision": "abstain",
+      "predicted_decision": "abstain",
+      "reason": "explicit_negation",
+      "passed": true
+    },
+    {
+      "case_id": "SYN-HEDGE-02",
+      "expected_decision": "abstain",
+      "predicted_decision": "abstain",
+      "reason": "hedged_attribution",
+      "passed": true
+    },
+    {
+      "case_id": "SYN-MULTI-03",
+      "expected_decision": "abstain",
+      "predicted_decision": "abstain",
+      "reason": "multi_taxon_ambiguity",
+      "passed": true
+    },
+    {
+      "case_id": "SYN-TIME-04",
+      "expected_decision": "abstain",
+      "predicted_decision": "abstain",
+      "reason": "missing_timing",
+      "passed": true
+    },
+    {
+      "case_id": "SYN-POS-05",
+      "expected_decision": "assert_irukandji_syndrome_features",
+      "predicted_decision": "assert_irukandji_syndrome_features",
+      "reason": "explicit_source_support",
+      "passed": true
+    }
+  ]
+}

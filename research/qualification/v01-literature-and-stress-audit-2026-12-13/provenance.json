@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "requests": [
+    {
+      "label": "europepmc:irukandji_syndrome",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22Irukandji%22+AND+%28%22Carukia%22+OR+%22jellyfish%22%29+AND+%28Australia+OR+Queensland%29&format=json&pageSize=10",
+      "status": 200,
+      "bytes": 8763,
+      "sha256": "c6fbb24286a08189c1a4670c575572a1dd7b7841fdb6d67e77dd69104ba8e664",
+      "fetched_at_utc": "2026-12-13T01:55:35.080079+00:00"
+    },
+    {
+      "label": "pubmed_count:irukandji_syndrome",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22Irukandji%22+AND+%28%22Carukia%22+OR+%22jellyfish%22%29+AND+%28Australia+OR+Queensland%29&retmax=0&retmode=json",
+      "status": 200,
+      "bytes": 786,
+      "sha256": "df2cd0f7ef04af5c81c66930c0a751e2d1e022fd3925fed5ac11acb085531ead",
+      "fetched_at_utc": "2026-12-13T01:55:35.482747+00:00"
+    },
+    {
+      "label": "europepmc:australian_envenoming",
+      "url": "https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=%22envenoming%22+AND+%28%22Australia%22+OR+%22AIHW%22%29+AND+%28%22hospital%22+OR+%22surveillance%22%29&format=json&pageSize=10",
+      "status": 200,
+      "bytes": 10021,
+      "sha256": "6a51ad6fa6fdf53b72a9232eedbb83621c17f03ee6a77fa8827f686216969a38",
+      "fetched_at_utc": "2026-12-13T01:55:42.974839+00:00"
+    },
+    {
+      "label": "pubmed_count:australian_envenoming",
+      "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=%22envenoming%22+AND+%28%22Australia%22+OR+%22AIHW%22%29+AND+%28%22hospital%22+OR+%22surveillance%22%29&retmax=0&retmode=json",
+      "status": 200,
+      "bytes": 305,
+      "sha256": "78410187a19736b5b3f5835d41ad42500af0e71977ae6b83c6d5800aaf78213d",
+      "fetched_at_utc": "2026-12-13T01:55:43.802157+00:00"
+    }
+  ]
+}

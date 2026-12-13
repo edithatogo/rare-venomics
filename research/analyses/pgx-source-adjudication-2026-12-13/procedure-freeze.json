@@ -1,0 +1,42 @@
+{
+  "schema": "pgx-agent-source-interpretation-procedure-freeze-v1",
+  "status": "frozen_before_first_passes",
+  "frozen_at_utc": "2026-12-13T01:49:03.154995+00:00",
+  "date_brisbane": "2026-12-13",
+  "pins": {
+    "protocol": {
+      "bytes": 5670,
+      "sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e"
+    },
+    "instructions": {
+      "bytes": 2583,
+      "sha256": "123cbd74d4c08501b45173a5d5a69965bb0e87436707362fbcc531f2516eb6af"
+    },
+    "blind_inventory": {
+      "bytes": 3975,
+      "sha256": "5cddc62594711a7d5877c2d2e761da22f2b2cd8607ea138facf4c6086e85862c"
+    },
+    "materialization": {
+      "bytes": 4663,
+      "sha256": "f52f25106b71a16d18989a3913063bd20a85951ede9852b283bdd90a65f53130"
+    },
+    "prospective_review": {
+      "bytes": 6086,
+      "sha256": "265e4778fd1ece0e8ba188f568d0c8d97700f477350eae0e9065a1f2ea4549fd"
+    }
+  },
+  "records": 36,
+  "notes": 31,
+  "documents": 9,
+  "pmids": 9,
+  "initial_blank_review_cells_total": 288,
+  "initial_blank_label_cells_included_in_total": 72,
+  "initial_blank_other_review_cells": 216,
+  "first_passes_started": false,
+  "new_labels_assigned": false,
+  "scoring_started": false,
+  "original_predicate_and_result_change": false,
+  "source_dependency_groups": "Allrelations retain source document and PMID grouping; selected subset has9 documents from9 PMIDs, not9patients.",
+  "adjudicator_exposure": "Prospective reviewer has seen prior procedure and aggregate baseline performance, but not stored row predictions or new interpretations. This exposure is retained if reused as adjudicator.",
+  "final_reference_freeze": "All complete initial reviews, adjudication, inventory/disclosure review and finalreference hash will be frozen before any new scoring."
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "status": "received_and_published",
+  "observed_at_utc": "2026-12-13T03:14:25.735945+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 239,
+  "source_revision": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+  "git_tree": "b96b63aa24547c665ec73c6da2fbbb40495efb04",
+  "changed_blobs_verified": 48,
+  "candidate": {
+    "head": "509438d540d84c990aabfd36b77855f375de4b58",
+    "base": "20ab45ed4897de4ec5c82f04b2906e294972c236",
+    "native_merge_candidate": "00bda781828e1d3b29420ec383a4a0149520fee7",
+    "actual_hook_commit": "bc4e932b06bb01790ee258e82b5addfabbaf36a3",
+    "artifact_id": 16652598683,
+    "artifact_sha256": "c4b16da4f5923204a3d50563ba3a412116cade6d33d4a0f8b083be7d18cffb7a",
+    "strict_checks_passed": 44,
+    "provider_checks_passed": 12
+  },
+  "receiving_main": {
+    "strict_run": 49059031059,
+    "strict_checks_passed": 44,
+    "strict_scope": "full",
+    "strict_artifact": 16653350620,
+    "strict_artifact_sha256": "40f89478fb8b20f28ad8a24f4329a569d6c77b9e7da15edf277c60bcee8da566",
+    "source_tree_sha256": "1df77ccdcc522e292b8c2431930996fa532da54a09f8754a93c96bece367b327",
+    "source_blob_count": 1933,
+    "publisher_run": 49059031175,
+    "publisher_status": "success",
+    "pipeline_artifact": 16653137024,
+    "pipeline_artifact_sha256": "19262702ee9f06be7c6f2bec8e4e8941277bba0be40898178b2642d512b3086a",
+    "check_runs": {
+      "total": 19,
+      "skipped": 3,
+      "success": 16,
+      "skipped_names": [
+        "verify-assurance-release",
+        "publish",
+        "dependency-review"
+      ]
+    },
+    "preserved_findings": {
+      "codeql_python": 4,
+      "codeql_actions": 0,
+      "codeql_rust": 0,
+      "grype_matches": 0,
+      "grype_blocking_matches": 0,
+      "privacy_gitleaks_findings": 0,
+      "privacy_presidio_advisory_findings": 4,
+      "privacy_presidio_blocking_findings": 0,
+      "privacy_selected_blobs": 48,
+      "privacy_scanned_blobs": 48
+    }
+  },
+  "independent_review": {
+    "path": "research/qualification/venom-helper-contract-repair-2026-12-13/pr239-independent-receiving.json",
+    "sha256": "ec9c9e95125d8357462bb194c86cdc3c1a83bdd85ee0d61d1849b67d6d6cefd2",
+    "status": "accepted"
+  },
+  "root_verification": {
+    "all_8_artifact_hashes_sizes_and_crc_rechecked": true,
+    "actual_strict_receipt_read": true,
+    "publisher_78_full_byte_readbacks_compared_with_independent_root_Hub_objects": true,
+    "clinical_and_pgx_manifest_bytes_unchanged": true
+  },
+  "releases": [
+    {
+      "release_id": "2026-12-13-venomics-clinical-completion",
+      "hub_commit": "8ad8ae4eed934164f08e839d4da2a0389be4d64e",
+      "hub_parent_commit": "10ae5549d9e6c2b279ff159e308908b351aaf5b5",
+      "payloads": 53,
+      "manifest_sha256": "926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46",
+      "root_readback_path": "research/qualification/venom-helper-contract-repair-2026-12-13/2026-12-13-venomics-clinical-completion-root-hf-readback.json",
+      "root_readback_sha256": "9866ff77e7b5ef40a844913f984052fcf893fdea3574adcd75a3e7536971cc06",
+      "full_byte_publisher_readbacks_match": true
+    },
+    {
+      "release_id": "2026-12-13-pgx-source-adjudication",
+      "hub_commit": "640fc961d9281b3381cff986fb48e8da722b35cf",
+      "hub_parent_commit": "8ad8ae4eed934164f08e839d4da2a0389be4d64e",
+      "payloads": 25,
+      "manifest_sha256": "c12dd30d3f72763af2979317cf7ec20824b912bbff671f32085733e4549d9020",
+      "root_readback_path": "research/qualification/venom-helper-contract-repair-2026-12-13/2026-12-13-pgx-source-adjudication-root-hf-readback.json",
+      "root_readback_sha256": "35850044c0834fbe9fdf1895025b80630f3e89efb63127f901fbfac10b9639ea",
+      "full_byte_publisher_readbacks_match": true
+    }
+  ],
+  "limits": [
+    "Code and publication acceptance do not establish new clinical validity, biological novelty or an owner-device qualification.",
+    "Source narratives, row identities, individual labels and predictions remain outside public GitHub and Hugging Face.",
+    "Four existing Python test-helper CodeQL findings and four nonblocking privacy advisories are retained; success is not a claim of zero findings.",
+    "Raw API snapshots and complete artifact bytes are retained separately with provider run/artifact identities; this public record contains their reviewed aggregate evidence."
+  ]
+}

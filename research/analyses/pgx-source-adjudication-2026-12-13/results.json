@@ -1,0 +1,1935 @@
+{
+  "schema": "pgx-held-agent-reference-results-v1",
+  "status": "completed",
+  "started_at_utc": "2026-12-13T02:15:59.108445+00:00",
+  "completed_at_utc": "2026-12-13T02:15:59.135461+00:00",
+  "evaluation_freeze_sha256": "80bc9ae719854ea9fbafde566557887aaea00a8779322197fde51e5252c03628",
+  "analysis_sha256": "de2f0a206c71dfa328c5a205a547bf8c941b423a7ba39358475f24c7d7963c7b",
+  "reference_kind": "new_agent_adjudicated_source_interpretation",
+  "original_author_reference_and_partial_benchmark_changed": false,
+  "stored_predictions_sha256": "cbb1fb424d32acf5e78915b6303ed3e9d916840005d98379a5538f834a7c681e",
+  "predictor_rerun": false,
+  "pooled_with_original_benchmark": false,
+  "selected_relations": 36,
+  "scored_relations": 26,
+  "unresolved_relations": 10,
+  "selected_documents": 9,
+  "selected_pmids": 9,
+  "source_notes_reviewed": 31,
+  "note_role_counts": {
+    "canonical_modality": 12,
+    "noncanonical_relation_note": 19
+  },
+  "initial_label_counts": {
+    "a": {
+      "affirmed": 11,
+      "hypothetical": 8,
+      "negated": 9,
+      "unresolved": 8
+    },
+    "b": {
+      "affirmed": 12,
+      "hypothetical": 6,
+      "negated": 9,
+      "unresolved": 9
+    },
+    "adjudication": {
+      "affirmed": 12,
+      "hypothetical": 5,
+      "negated": 9,
+      "unresolved": 10
+    }
+  },
+  "initial_exact_agreement": 32,
+  "adjudication_changed_from": {
+    "a": 3,
+    "b": 1
+  },
+  "methods": {
+    "all_affirmed": {
+      "relations": 26,
+      "pmids_with_relations": 8,
+      "confusion_gold_rows_prediction_columns": {
+        "affirmed": {
+          "affirmed": 12,
+          "negated": 0,
+          "hypothetical": 0,
+          "hypothetical_negated": 0
+        },
+        "negated": {
+          "affirmed": 9,
+          "negated": 0,
+          "hypothetical": 0,
+          "hypothetical_negated": 0
+        },
+        "hypothetical": {
+          "affirmed": 5,
+          "negated": 0,
+          "hypothetical": 0,
+          "hypothetical_negated": 0
+        },
+        "hypothetical_negated": {
+          "affirmed": 0,
+          "negated": 0,
+          "hypothetical": 0,
+          "hypothetical_negated": 0
+        }
+      },
+      "accuracy": {
+        "numerator": 12,
+        "denominator": 26,
+        "value": 0.46153846153846156
+      },
+      "per_class": {
+        "affirmed": {
+          "precision": {
+            "numerator": 12,
+            "denominator": 26,
+            "value": 0.46153846153846156
+          },
+          "recall": {
+            "numerator": 12,
+            "denominator": 12,
+            "value": 1.0
+          },
+          "f1": {
+            "numerator": 24,
+            "denominator": 38,
+            "value": 0.631578947368421
+          }
+        },
+        "negated": {
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 9,
+            "value": 0.0
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 9,
+            "value": 0.0
+          }
+        },
+        "hypothetical": {
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 5,
+            "value": 0.0
+          }
+        },
+        "hypothetical_negated": {
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "false_affirmed_given_nonaffirmed": {
+        "numerator": 14,
+        "denominator": 14,
+        "value": 1.0
+      },
+      "pmid_macro_accuracy": {
+        "exact_fraction": "3/8",
+        "value": 0.375
+      }
+    },
+    "sentence_cues": {
+      "relations": 26,
+      "pmids_with_relations": 8,
+      "confusion_gold_rows_prediction_columns": {
+        "affirmed": {
+          "affirmed": 11,
+          "negated": 0,
+          "hypothetical": 1,
+          "hypothetical_negated": 0
+        },
+        "negated": {
+          "affirmed": 0,
+          "negated": 9,
+          "hypothetical": 0,
+          "hypothetical_negated": 0
+        },
+        "hypothetical": {
+          "affirmed": 2,
+          "negated": 0,
+          "hypothetical": 3,
+          "hypothetical_negated": 0
+        },
+        "hypothetical_negated": {
+          "affirmed": 0,
+          "negated": 0,
+          "hypothetical": 0,
+          "hypothetical_negated": 0
+        }
+      },
+      "accuracy": {
+        "numerator": 23,
+        "denominator": 26,
+        "value": 0.8846153846153846
+      },
+      "per_class": {
+        "affirmed": {
+          "precision": {
+            "numerator": 11,
+            "denominator": 13,
+            "value": 0.8461538461538461
+          },
+          "recall": {
+            "numerator": 11,
+            "denominator": 12,
+            "value": 0.9166666666666666
+          },
+          "f1": {
+            "numerator": 22,
+            "denominator": 25,
+            "value": 0.88
+          }
+        },
+        "negated": {
+          "precision": {
+            "numerator": 9,
+            "denominator": 9,
+            "value": 1.0
+          },
+          "recall": {
+            "numerator": 9,
+            "denominator": 9,
+            "value": 1.0
+          },
+          "f1": {
+            "numerator": 18,
+            "denominator": 18,
+            "value": 1.0
+          }
+        },
+        "hypothetical": {
+          "precision": {
+            "numerator": 3,
+            "denominator": 4,
+            "value": 0.75
+          },
+          "recall": {
+            "numerator": 3,
+            "denominator": 5,
+            "value": 0.6
+          },
+          "f1": {
+            "numerator": 6,
+            "denominator": 9,
+            "value": 0.6666666666666666
+          }
+        },
+        "hypothetical_negated": {
+          "precision": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "recall": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          },
+          "f1": {
+            "numerator": 0,
+            "denominator": 0,
+            "value": null
+          }
+        }
+      },
+      "false_affirmed_given_nonaffirmed": {
+        "numerator": 2,
+        "denominator": 14,
+        "value": 0.14285714285714285
+      },
+      "pmid_macro_accuracy": {
+        "exact_fraction": "3/4",
+        "value": 0.75
+      }
+    }
+  },
+  "relation_type_strata": {
+    "causes": {
+      "all_affirmed": {
+        "relations": 2,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 2,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 2,
+              "value": 0.0
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "0",
+          "value": 0.0
+        }
+      },
+      "sentence_cues": {
+        "relations": 2,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 2,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 2,
+          "value": 0.0
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1",
+          "value": 1.0
+        }
+      }
+    },
+    "decreases": {
+      "all_affirmed": {
+        "relations": 2,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 2,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1",
+          "value": 1.0
+        }
+      },
+      "sentence_cues": {
+        "relations": 2,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 2,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1",
+          "value": 1.0
+        }
+      }
+    },
+    "increases": {
+      "all_affirmed": {
+        "relations": 2,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 2,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1",
+          "value": 1.0
+        }
+      },
+      "sentence_cues": {
+        "relations": 2,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 2,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 2,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1",
+          "value": 1.0
+        }
+      }
+    },
+    "influences": {
+      "all_affirmed": {
+        "relations": 13,
+        "pmids_with_relations": 5,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 5,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 5,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 3,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 5,
+          "denominator": 13,
+          "value": 0.38461538461538464
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 13,
+              "value": 0.38461538461538464
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 5,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 10,
+              "denominator": 18,
+              "value": 0.5555555555555556
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 5,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 5,
+              "value": 0.0
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 3,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 3,
+              "value": 0.0
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 8,
+          "denominator": 8,
+          "value": 1.0
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1/5",
+          "value": 0.2
+        }
+      },
+      "sentence_cues": {
+        "relations": 13,
+        "pmids_with_relations": 5,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 5,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 5,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 2,
+            "negated": 0,
+            "hypothetical": 1,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 11,
+          "denominator": 13,
+          "value": 0.8461538461538461
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 7,
+              "value": 0.7142857142857143
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 5,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 10,
+              "denominator": 12,
+              "value": 0.8333333333333334
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 5,
+              "denominator": 5,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 5,
+              "denominator": 5,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 10,
+              "denominator": 10,
+              "value": 1.0
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 3,
+              "value": 0.3333333333333333
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 4,
+              "value": 0.5
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 2,
+          "denominator": 8,
+          "value": 0.25
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "3/5",
+          "value": 0.6
+        }
+      }
+    },
+    "isAssociatedWith": {
+      "all_affirmed": {
+        "relations": 6,
+        "pmids_with_relations": 3,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 2,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 4,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 2,
+          "denominator": 6,
+          "value": 0.3333333333333333
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 2,
+              "denominator": 6,
+              "value": 0.3333333333333333
+            },
+            "recall": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 4,
+              "denominator": 8,
+              "value": 0.5
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 4,
+              "value": 0.0
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 4,
+              "value": 0.0
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 4,
+          "denominator": 4,
+          "value": 1.0
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "2/3",
+          "value": 0.6666666666666666
+        }
+      },
+      "sentence_cues": {
+        "relations": 6,
+        "pmids_with_relations": 3,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 1,
+            "negated": 0,
+            "hypothetical": 1,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 4,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 5,
+          "denominator": 6,
+          "value": 0.8333333333333334
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 2,
+              "value": 0.5
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 3,
+              "value": 0.6666666666666666
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 4,
+              "denominator": 4,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 8,
+              "denominator": 8,
+              "value": 1.0
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 1,
+              "value": 0.0
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 4,
+          "value": 0.0
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "2/3",
+          "value": 0.6666666666666666
+        }
+      }
+    },
+    "isEquivalentTo": {
+      "all_affirmed": {
+        "relations": 1,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 1,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1",
+          "value": 1.0
+        }
+      },
+      "sentence_cues": {
+        "relations": 1,
+        "pmids_with_relations": 1,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 1,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 1,
+          "denominator": 1,
+          "value": 1.0
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "recall": {
+              "numerator": 1,
+              "denominator": 1,
+              "value": 1.0
+            },
+            "f1": {
+              "numerator": 2,
+              "denominator": 2,
+              "value": 1.0
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": "1",
+          "value": 1.0
+        }
+      }
+    },
+    "treats": {
+      "all_affirmed": {
+        "relations": 0,
+        "pmids_with_relations": 0,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": null,
+          "value": null
+        }
+      },
+      "sentence_cues": {
+        "relations": 0,
+        "pmids_with_relations": 0,
+        "confusion_gold_rows_prediction_columns": {
+          "affirmed": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          },
+          "hypothetical_negated": {
+            "affirmed": 0,
+            "negated": 0,
+            "hypothetical": 0,
+            "hypothetical_negated": 0
+          }
+        },
+        "accuracy": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "per_class": {
+          "affirmed": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          },
+          "hypothetical_negated": {
+            "precision": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "recall": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            },
+            "f1": {
+              "numerator": 0,
+              "denominator": 0,
+              "value": null
+            }
+          }
+        },
+        "false_affirmed_given_nonaffirmed": {
+          "numerator": 0,
+          "denominator": 0,
+          "value": null
+        },
+        "pmid_macro_accuracy": {
+          "exact_fraction": null,
+          "value": null
+        }
+      }
+    }
+  },
+  "unresolved_by_relation_type": {
+    "decreases": 1,
+    "influences": 7,
+    "isAssociatedWith": 1,
+    "treats": 1
+  },
+  "agent_resources": {
+    "a": {
+      "agent_name": "/root/pgx_firstpass_a",
+      "completed_at_utc": "2026-12-13T01:56:10.649763+00:00",
+      "elapsed_seconds": 401.551669,
+      "human": false,
+      "model": "GPT-6 Astra Pro",
+      "model_revision": null,
+      "provider": "OpenAI",
+      "started_at_utc": "2026-12-13T01:49:29.098094+00:00",
+      "provider_execution_id": null
+    },
+    "b": {
+      "agent_name": "/root/pgx_firstpass_b",
+      "completed_at_utc": "2026-12-13T01:56:59.978836+00:00",
+      "elapsed_seconds": 443.978836,
+      "human": false,
+      "model": "GPT-6 Astra Pro",
+      "model_revision": null,
+      "provider": "OpenAI",
+      "started_at_utc": "2026-12-13T01:49:36+00:00",
+      "provider_execution_id": null
+    },
+    "adjudication": {
+      "agent_name": "/root/review_remaining_venom_scope",
+      "completed_at_utc": "2026-12-13T02:08:57.418496+00:00",
+      "elapsed_seconds": 476.162595,
+      "human": false,
+      "model": "GPT-6 Astra Pro",
+      "model_revision": null,
+      "provider": "OpenAI",
+      "started_at_utc": "2026-12-13T02:01:01.255901+00:00",
+      "provider_execution_id": null
+    }
+  },
+  "interpretation": "Metric keys retain the frozen summarizer's gold terminology, but their reference here is the new agent interpretation. Agreement is not independent human or clinical accuracy. Timings are declared agent wall time, not human review effort.",
+  "population_intervals_or_tests": false,
+  "clinical_adr_eligibility_established": false,
+  "private_comparison_rows_sha256": "d6ea79b2b999d474042d553c5a1e3b36053e69afce9aa9a24846521c206e8389"
+}

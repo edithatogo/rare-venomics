@@ -1,0 +1,141 @@
+{
+  "schema": "pgx-agent-source-interpretation-prospective-review-v1",
+  "reviewer": "/root/review_remaining_venom_scope",
+  "reviewed_at_utc": "2026-12-13T01:47:36.701013+00:00",
+  "decision": "accepted_for_prospective_freeze_before_labels",
+  "protocol_sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e",
+  "instructions_sha256": "123cbd74d4c08501b45173a5d5a69965bb0e87436707362fbcc531f2516eb6af",
+  "blind_inventory_sha256": "5cddc62594711a7d5877c2d2e761da22f2b2cd8607ea138facf4c6086e85862c",
+  "materialization_sha256": "f52f25106b71a16d18989a3913063bd20a85951ede9852b283bdd90a65f53130",
+  "bindings": {
+    "protocol.json": {
+      "bytes": 5670,
+      "sha256": "095afbd7a78288f5171bfc0ec8aac841f2e5ec92e42e9010053e68f49c48931e"
+    },
+    "instructions.md": {
+      "bytes": 2583,
+      "sha256": "123cbd74d4c08501b45173a5d5a69965bb0e87436707362fbcc531f2516eb6af"
+    },
+    "blind-inventory.json": {
+      "bytes": 3975,
+      "sha256": "5cddc62594711a7d5877c2d2e761da22f2b2cd8607ea138facf4c6086e85862c"
+    }
+  },
+  "protocol_input_pins_verified": 9,
+  "blind_source_pins_verified": 24,
+  "checks": [
+    {
+      "id": "source_scope",
+      "passed": true,
+      "evidence": "All36 held relations and31 source-note occurrences fixed without selecting on new labels or predictions."
+    },
+    {
+      "id": "reference_scope",
+      "passed": true,
+      "evidence": "Explicit new agent source interpretation; author gold, originalpartialbenchmark and originalpredictions unchanged."
+    },
+    {
+      "id": "labels",
+      "passed": true,
+      "evidence": "Four original guideline modalitydefinitions plus distinct unresolved disposition; sourceintent not inferred from noncanonicalcodes."
+    },
+    {
+      "id": "guidelines",
+      "passed": true,
+      "evidence": "Section2.3/Table1 distinguish affirmed, negated, hypothetical affirmation and hypothetical negation; instructions preserve those distinctions."
+    },
+    {
+      "id": "coverage",
+      "passed": true,
+      "evidence": "All36relations/all31notes receive separate firstpasses and complete adjudication; no earlystopping or selected disagreements only."
+    },
+    {
+      "id": "dependence",
+      "passed": true,
+      "evidence": "Relation,document,PMID identities retained; perPMIDmacro separated from relationaccuracy; no populationCI/pvalue."
+    },
+    {
+      "id": "metrics",
+      "passed": true,
+      "evidence": "Bothunchangedmethods receive full4x4confusion, accuracy, classprecision/recall/F1, falseaffirmation, PMIDmacro and allrelationtypestrata; undefineddenominators null."
+    },
+    {
+      "id": "unresolved",
+      "passed": true,
+      "evidence": "Unresolved labels excluded from scored denominator with explicit count/reasons; not relabelled negative or affirmed."
+    },
+    {
+      "id": "comparator_reuse",
+      "passed": true,
+      "evidence": "Pinned summarizefunction inspected without executingpredictor or readingrowpredictions. Empty-record metricdenominators become null and4x4zero counts remain."
+    },
+    {
+      "id": "review_provenance",
+      "passed": true,
+      "evidence": "Actual agentfirstpasses and adjudication, samefamily limitation, unknownrevision nullable, no authenticatedindependence/expertclaim."
+    },
+    {
+      "id": "procedural_blinding",
+      "passed": true,
+      "evidence": "Firstpasses confined to procedure/instructions/source24files; no otherreviews or outcomes; sharedfilesystemnotmisrepresented as enforcedsandbox."
+    },
+    {
+      "id": "adjudicator_exposure",
+      "passed": true,
+      "evidence": "Prospective reviewer prioraudit encountered originalbenchmarkprocedure/aggregateperformance. Storedrowpredictions and originalheldnoteinterpretations notread; disclose if reused as adjudicator."
+    },
+    {
+      "id": "rights",
+      "passed": true,
+      "evidence": "Existingnoncommercialcurrentuse and CC BY-NC4.0attribution preserved; publicaggregate-only outputs; no newpublicsentence/rowlabelmirror."
+    },
+    {
+      "id": "freeze_completeness",
+      "passed": true,
+      "evidence": "All9protocolinputpins and24blindsourceobjectpins verified. Actualfreeze mustalso bindprotocol,instructions,materialization,blindinventory andthisreview beforelabels."
+    },
+    {
+      "id": "clinical_boundary",
+      "passed": true,
+      "evidence": "No correctedauthorgold, independenthumanADReligibility, relationdetection, clinicalactionability, prescribingutility or newbiological finding; T06 clinicalgate staysconditional."
+    },
+    {
+      "id": "future_output_freeze",
+      "passed": true,
+      "evidence": "Final newreference and independentinventory/disclosure review frozen before heldsubsetscoring; no poolingwith original2835-author-reference result."
+    },
+    {
+      "id": "execution_boundary",
+      "passed": true,
+      "evidence": "No noteinterpretation,labelassignment,predictionread,rescoring,sourcecodemutation or authorcontact performedbythisreview."
+    }
+  ],
+  "material_findings": [],
+  "required_freeze_bindings": [
+    "protocol.json",
+    "instructions.md",
+    "blind-inventory.json",
+    "materialization.json",
+    "prospective-review.json"
+  ],
+  "blinding_disclosure": {
+    "prior_readiness_review_seen_original_benchmark_protocol": true,
+    "prior_readiness_review_seen_aggregate_performance": true,
+    "stored_row_predictions_seen": false,
+    "source_notes_interpreted": false,
+    "firstpass_labels_seen": false,
+    "applicable_to_later_adjudication": "Retain this exposure disclosure; no claim of blindness to prior benchmarkstrategy or aggregateperformance."
+  },
+  "scientific_acceptance": "Bounded prospective agent-interpretation procedure only; not a new human/clinical reference or scientific result.",
+  "performed": {
+    "hash_checks": true,
+    "guidelines_definition_reading": true,
+    "summarize_source_inspection": true,
+    "predictor_executed": false,
+    "row_predictions_read": false,
+    "source_notes_interpreted": false,
+    "labels_assigned": false,
+    "benchmark_scored": false,
+    "production_files_changed": false
+  }
+}

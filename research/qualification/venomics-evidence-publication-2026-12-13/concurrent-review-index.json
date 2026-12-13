@@ -1,0 +1,261 @@
+{
+  "schema": "concurrent-venom-source-review-index-v1",
+  "scope": "Bounded read-only review of concurrently owned candidates; none of their scientific claims is imported into this package. Detailed original report retained privately; actionable reviews stored on GitHub.",
+  "snapshot_utc": "2026-12-13 02:10:51 UTC",
+  "original_report": {
+    "bytes": 56590,
+    "sha256": "0d2896403fd80e376f9419b982384d9d158a4b89c83d07e2286b66c5acebdefd"
+  },
+  "review_urls": {
+    "234": "https://github.com/edithatogo/rare-venomics/pull/234#pullrequestreview-6316979754",
+    "235": "https://github.com/edithatogo/rare-venomics/pull/235#pullrequestreview-6316979793",
+    "236": "https://github.com/edithatogo/rare-venomics/pull/236#pullrequestreview-6316979831"
+  },
+  "findings": [
+    {
+      "id": "PR235-01",
+      "severity": "high",
+      "title": "The emitted claim that all 16 pinned accessions are confirmed contradicts the emitted reconciliation.",
+      "source_evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "line_start": 25,
+          "line_end": 41,
+          "blob_sha": "d54c0b0f6969fb856bc53372c80eb3d6af013c0d",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/scripts/v02_molecular_reference.py#L25-L41"
+        },
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "line_start": 262,
+          "line_end": 269,
+          "blob_sha": "d54c0b0f6969fb856bc53372c80eb3d6af013c0d",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/scripts/v02_molecular_reference.py#L262-L269"
+        },
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "line_start": 338,
+          "line_end": 343,
+          "blob_sha": "d54c0b0f6969fb856bc53372c80eb3d6af013c0d",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/scripts/v02_molecular_reference.py#L338-L343"
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+          "line_start": 948,
+          "line_end": 1031,
+          "blob_sha": "b56e291fcb4b559472cbdb43b280de540ff9e8fe",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json#L948-L1031"
+        }
+      ],
+      "impact": "Consumers may admit unresolved or wrongly specified accession/version lengths as source-qualified. This is a contradiction in the PR's own data, independent of any fresh provider fetch.",
+      "smallest_repair": "Derive the resolution note from explicit per-accession dispositions. Reconcile expected lengths against accepted exact source receipts and fetch the missing exact versions. Distinguish not returned by this query from returned-but-mismatched. Preserve all mismatches until resolved."
+    },
+    {
+      "id": "PR235-02",
+      "severity": "high",
+      "title": "A partial first page and whole-record length check cannot establish that no public 702 bp Morbakka record exists.",
+      "source_evidence": [
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "line_start": 193,
+          "line_end": 220,
+          "blob_sha": "d54c0b0f6969fb856bc53372c80eb3d6af013c0d",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/scripts/v02_molecular_reference.py#L193-L220"
+        },
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "line_start": 250,
+          "line_end": 270,
+          "blob_sha": "d54c0b0f6969fb856bc53372c80eb3d6af013c0d",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/scripts/v02_molecular_reference.py#L250-L270"
+        },
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "line_start": 338,
+          "line_end": 343,
+          "blob_sha": "d54c0b0f6969fb856bc53372c80eb3d6af013c0d",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/scripts/v02_molecular_reference.py#L338-L343"
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+          "line_start": 5,
+          "line_end": 8,
+          "blob_sha": "b56e291fcb4b559472cbdb43b280de540ff9e8fe",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json#L5-L8"
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+          "line_start": 1030,
+          "line_end": 1031,
+          "blob_sha": "b56e291fcb4b559472cbdb43b280de540ff9e8fe",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json#L1030-L1031"
+        }
+      ],
+      "impact": "Failure to observe a 702 bp whole record on one page is being converted into a source-wide absence conclusion; it also does not search for a 702 bp subsequence or feature within a longer record.",
+      "smallest_repair": "Replace the global statement with the bounded observation: no 702 bp whole-record length was observed among the 25 selected records; 20 reported records were unexamined and the cited 702 bp identity remains unresolved. If pursuing resolution, fetch exact cited accessions/features or paginate the declared search, with explicit search scope and date. Complete pagination alone still does not prove universal nonexistence."
+    },
+    {
+      "id": "PR236-01",
+      "severity": "high",
+      "title": "The Day7 helper applies the original XLSX hash to an input it parses as CSV.",
+      "source_evidence": [
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "line_start": 15,
+          "line_end": 22,
+          "blob_sha": "755c4692478d7d11ae2594dd0284067e41bd0580",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/scripts/t06_vit_day7_benchmark.py#L15-L22"
+        },
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "line_start": 48,
+          "line_end": 57,
+          "blob_sha": "755c4692478d7d11ae2594dd0284067e41bd0580",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/scripts/t06_vit_day7_benchmark.py#L48-L57"
+        },
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "line_start": 88,
+          "line_end": 95,
+          "blob_sha": "755c4692478d7d11ae2594dd0284067e41bd0580",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/scripts/t06_vit_day7_benchmark.py#L88-L95"
+        }
+      ],
+      "impact": "The advertised default cannot run on the qualified real source or on a legitimate CSV export while retaining its source identity check.",
+      "smallest_repair": "Either consume the pinned original workbook with a qualified parser, or define a deterministic source-to-CSV conversion receipt with separate original-workbook, derived-matrix, sample-table and axis pins. Keep the original hash attached to the original file."
+    },
+    {
+      "id": "PR236-02",
+      "severity": "high",
+      "title": "The proposed benchmark can silently select ambiguous columns or a partial gene/sample set.",
+      "source_evidence": [
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "line_start": 56,
+          "line_end": 57,
+          "blob_sha": "755c4692478d7d11ae2594dd0284067e41bd0580",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/scripts/t06_vit_day7_benchmark.py#L56-L57"
+        },
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "line_start": 59,
+          "line_end": 84,
+          "blob_sha": "755c4692478d7d11ae2594dd0284067e41bd0580",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/scripts/t06_vit_day7_benchmark.py#L59-L84"
+        },
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "line_start": 88,
+          "line_end": 120,
+          "blob_sha": "755c4692478d7d11ae2594dd0284067e41bd0580",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/scripts/t06_vit_day7_benchmark.py#L88-L120"
+        }
+      ],
+      "impact": "Passing the expected count of 12 complete pairs does not prove the frozen source population or source cells are being summarized.",
+      "smallest_repair": "Bind the expected sample table and gene/assay axes, reject duplicate headers before DictReader consumption, validate the complete source gene axis/order, and explicitly account for every sample/person row under the accepted source contract."
+    },
+    {
+      "id": "PR234-01",
+      "severity": "medium",
+      "title": "The stress rule asserts syndrome features without checking any feature and does not exercise the qualified extractor.",
+      "source_evidence": [
+        {
+          "path": "scripts/v01_literature_audit.py",
+          "line_start": 112,
+          "line_end": 145,
+          "blob_sha": "ce678d6903209f3630ca40356e8d6a1297a01cba",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/f3968bde25ada956fd96c488f6c81e04c2ffe5b7/scripts/v01_literature_audit.py#L112-L145"
+        }
+      ],
+      "impact": "Five passing hand-written cases and zero unsupported assertions are properties of this tiny fixture, not evidence that the actual frozen V01 comparators remain robust.",
+      "smallest_repair": "Require explicit relevant feature evidence, retain appropriate scope/subject/time/negation handling, and direct the stress cases at the existing qualified extraction comparator. If this remains a toy demonstration, label it accordingly and do not count it as validation of the real comparator."
+    },
+    {
+      "id": "PR234-02",
+      "severity": "medium",
+      "title": "The literature output is a sampled query result, not a completed clinical evidence review.",
+      "source_evidence": [
+        {
+          "path": "scripts/v01_literature_audit.py",
+          "line_start": 155,
+          "line_end": 195,
+          "blob_sha": "ce678d6903209f3630ca40356e8d6a1297a01cba",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/f3968bde25ada956fd96c488f6c81e04c2ffe5b7/scripts/v01_literature_audit.py#L155-L195"
+        },
+        {
+          "path": "scripts/v01_literature_audit.py",
+          "line_start": 210,
+          "line_end": 228,
+          "blob_sha": "ce678d6903209f3630ca40356e8d6a1297a01cba",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/f3968bde25ada956fd96c488f6c81e04c2ffe5b7/scripts/v01_literature_audit.py#L210-L228"
+        }
+      ],
+      "impact": "The broad Australian clinical-toxinology inventory label can be read as screened coverage or completion of the prior literature scope, which this output does not establish.",
+      "smallest_repair": "Label the artifacts as first-page query snapshots with explicit coverage limits and retain query totals. For a completed clinical review, use the established bibliography and disposition every eligible/ineligible/duplicate/unavailable source rather than treating counts as read articles."
+    },
+    {
+      "id": "COMMON-01",
+      "severity": "medium",
+      "title": "Observed response fingerprints are described as pinned source requests.",
+      "source_evidence": [
+        {
+          "path": "scripts/v01_literature_audit.py",
+          "line_start": 87,
+          "line_end": 108,
+          "blob_sha": "ce678d6903209f3630ca40356e8d6a1297a01cba",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/f3968bde25ada956fd96c488f6c81e04c2ffe5b7/scripts/v01_literature_audit.py#L87-L108"
+        },
+        {
+          "path": "scripts/v01_literature_audit.py",
+          "line_start": 229,
+          "line_end": 252,
+          "blob_sha": "ce678d6903209f3630ca40356e8d6a1297a01cba",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/f3968bde25ada956fd96c488f6c81e04c2ffe5b7/scripts/v01_literature_audit.py#L229-L252"
+        },
+        {
+          "path": "scripts/v02_molecular_reference.py",
+          "line_start": 392,
+          "line_end": 399,
+          "blob_sha": "d54c0b0f6969fb856bc53372c80eb3d6af013c0d",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/b14528973238c2f9e2657ad6df041cd9be8cff35/scripts/v02_molecular_reference.py#L392-L399"
+        },
+        {
+          "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md",
+          "line_start": 14,
+          "line_end": 17,
+          "blob_sha": "c0d03814f32d42d8eeb8cc92db598c644ded3fef",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md#L14-L17"
+        }
+      ],
+      "impact": "A SHA recorded at retrieval supports an observed fingerprint but does not itself make the mutable provider query a reproducible pinned source snapshot.",
+      "smallest_repair": "Use precise 'observed response SHA-256' wording. For exact source receiving, preserve eligible response bytes or a verified immutable archive reference and bind derived outputs to them; source-linked storage may be used under the existing policy."
+    },
+    {
+      "id": "PR236-03",
+      "severity": "advisory",
+      "title": "Development controls and public reference counts do not lift the accepted Day7/PGx scientific limits.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md",
+          "line_start": 3,
+          "line_end": 17,
+          "blob_sha": "c0d03814f32d42d8eeb8cc92db598c644ded3fef",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md#L3-L17"
+        },
+        {
+          "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+          "line_start": 109,
+          "line_end": 140,
+          "blob_sha": "32462e52caaed6303411a1cfc0f8625d478af31a",
+          "url": "https://github.com/edithatogo/rare-venomics/blob/44d4c0f2dc23cdc918d501154e119e679a6a59fd/research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json#L109-L140"
+        }
+      ],
+      "impact": null,
+      "smallest_repair": "Keep the prior scientific-value hold explicit. Label all search hits as uncurated candidates until individually accepted. Do not equate the 12 gene lookups/ClinVar counts with PGxCorpus adjudication, clinical actionability, gene-pathway validation or a host-response result."
+    }
+  ],
+  "limitations": [
+    "Snapshot only; active authors subsequently advanced branches. No branch/code changes or merges were performed by this review.",
+    "T05 was examined only for scope/overlap; no full correctness review.",
+    "The complete 27-file inventory, observed provider/check metadata and initial/current snapshots remain in the original hashed private report."
+  ]
+}
