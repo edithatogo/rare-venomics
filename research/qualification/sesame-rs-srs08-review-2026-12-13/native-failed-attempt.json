@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T07:24:25.696758+00:00",
+  "status": "failed_attempt_verified_and_retained",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 255,
+  "run_id": 49080988355,
+  "job_id": 150975727692,
+  "head": "83d8f01c49cb06d172ddd043e6831d9738d772e7",
+  "base": "afc78ad2187d147adddf306547088d7374b37cc0",
+  "preview": "ec9041f059d57e1d830d63e67a02c63764ea013a",
+  "tree": "f6dfa1de442fa8af6e44ab4e1906faf1fde380fb",
+  "source_tree_sha256": "6b37950468bece165363c71f7296fb766467b584d0dc67bed375e2cb729b6dc6",
+  "all_git_blobs_recomputed": 2109,
+  "source_proof_v2_sha256": "4826b43d534749201751b425c5a5bc1716ba8f265a7253548ba45011529ff54a",
+  "artifact": {
+    "id": 16662151971,
+    "bytes": 270781,
+    "sha256": "22ca5a9bec726e3ab752e7de3c7281f478c1cb09811fcc504468b8ed54438ec2",
+    "zip_crc_verified": true
+  },
+  "full_checks": 44,
+  "passed_checks": 43,
+  "failed_checks": [
+    {
+      "name": "sesame-rust-clippy",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 101,
+      "status": "failed",
+      "elapsed_seconds": 1.504,
+      "log": "sesame-rust-clippy.log"
+    }
+  ],
+  "native_hook_completion_receipt_present": false,
+  "native_replay_commit_created": false,
+  "actual_native_regression_execution": {
+    "sesame-rust-test-debug.log": {
+      "tests": [
+        "array_platform_metadata_matches_expected_names",
+        "collapse_replicates_fails_closed_on_mismatched_lengths_and_blank_ids",
+        "collapse_replicates_first_source_and_mean_observed_preserve_order_and_nan",
+        "collapse_replicates_rejects_duplicate_full_ids_for_both_rules",
+        "collapse_replicates_handles_empty_input",
+        "collapse_replicates_rejects_overflow_without_changing_first_source",
+        "parse_epicv2_prefix_separates_replicate_suffixes_and_preserves_non_tags"
+      ],
+      "summary": "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "log_sha256": "9c02d58bd34c700f226ba8debd2fce5e3c797144ff729d50ae12c9e205d369e8"
+    },
+    "sesame-rust-test-release.log": {
+      "tests": [
+        "array_platform_metadata_matches_expected_names",
+        "collapse_replicates_fails_closed_on_mismatched_lengths_and_blank_ids",
+        "collapse_replicates_first_source_and_mean_observed_preserve_order_and_nan",
+        "collapse_replicates_handles_empty_input",
+        "collapse_replicates_rejects_duplicate_full_ids_for_both_rules",
+        "collapse_replicates_rejects_overflow_without_changing_first_source",
+        "parse_epicv2_prefix_separates_replicate_suffixes_and_preserves_non_tags"
+      ],
+      "summary": "test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s",
+      "log_sha256": "4b74e43fbbcbb278dc170a2c67d2e1f26e75121969f714334bec50cb8eab4fae"
+    }
+  },
+  "required_repair": "Replace the test-only vec![ProbeChannel::TypeII;4] with a fixed array at platform_srs08.rs:213. No algorithm, gate or threshold change.",
+  "limits": [
+    "This failed native-hook attempt is not merge acceptance.",
+    "Native debug/release regression success does not override failed Clippy.",
+    "No scientific or real-array parity admission.",
+    "The earlier source-fingerprint calculation used the wrong ordering; correction retained without rewriting original proof."
+  ]
+}

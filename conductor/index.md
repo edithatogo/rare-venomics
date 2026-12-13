@@ -85,8 +85,12 @@ Current delivery policy is in [workflow.md](workflow.md), domain rules in
   records the available evidence, source corrections and a decision to narrow
   source work while holding the proposed clinical comparison. The bounded
   metadata replay and assessment are [accepted and
-  archived](archive/v02_source_feasibility_20261129/index.md). Animal evidence
-  and clinical association analyses remain unadmitted. The
+  archived](archive/v02_source_feasibility_20261129/index.md). Current
+  [milestone scopes](dependencies.json) record completed, frozen finite-study
+  results for the selected 14-animal Bothrops profiles and the same V01-owned
+  14-pair clinical pilot. Additional sources and new contrasts retain their own
+  admission requirements; no additional matched clinical pairs are established.
+  The
   11 December direction adds independent `V02.animal_results` alongside the
   existing linked clinical endpoint.
 - **Cross-stream:** existing [T06](tracks/t06-toxin/index.md) now also owns

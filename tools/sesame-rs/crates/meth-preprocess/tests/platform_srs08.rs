@@ -6,6 +6,7 @@ use meth_preprocess::{
     ArrayPlatform, CollapseAuditSummary, PreprocessError, ReplicateCollapseRule,
     collapse_replicates, parse_epicv2_prefix,
 };
+use meth_types::ContractError;
 
 #[test]
 fn array_platform_metadata_matches_expected_names() {
@@ -170,4 +171,68 @@ fn collapse_replicates_fails_closed_on_mismatched_lengths_and_blank_ids() {
         ),
         Err(PreprocessError::BlankProbeId)
     );
+}
+
+#[test]
+fn collapse_replicates_rejects_duplicate_full_ids_for_both_rules() {
+    let ids = vec![
+        "cg00000029_TC21".to_string(),
+        "cg00000029_TC21".to_string(),
+        "cg00000029_TC22".to_string(),
+    ];
+    let channels = vec![ProbeChannel::TypeII; 3];
+    let values = vec![0.2, 0.2, 0.8];
+    for rule in [
+        ReplicateCollapseRule::FirstSource,
+        ReplicateCollapseRule::MeanObserved,
+    ] {
+        assert_eq!(
+            collapse_replicates(&ids, &channels, &values, rule),
+            Err(PreprocessError::Contract(ContractError::DuplicateId))
+        );
+    }
+
+    let distinct_ids = vec![ids[0].clone(), ids[2].clone()];
+    let (_, means, summary) = collapse_replicates(
+        &distinct_ids,
+        &channels[..2],
+        &[0.2, 0.8],
+        ReplicateCollapseRule::MeanObserved,
+    )
+    .unwrap();
+    assert_eq!(means, vec![0.5]);
+    assert_eq!(summary.input_probes, 2);
+    assert_eq!(summary.duplicate_groups, 1);
+}
+
+#[test]
+fn collapse_replicates_rejects_overflow_without_changing_first_source() {
+    let ids: Vec<String> = (1..=4)
+        .map(|index| format!("cg00000029_TC2{index}"))
+        .collect();
+    let channels = [ProbeChannel::TypeII; 4];
+    for values in [
+        vec![f64::MAX, f64::MAX],
+        vec![-f64::MAX, -f64::MAX],
+        vec![f64::MAX, f64::MAX, -f64::MAX, -f64::MAX],
+    ] {
+        let n = values.len();
+        assert_eq!(
+            collapse_replicates(
+                &ids[..n],
+                &channels[..n],
+                &values,
+                ReplicateCollapseRule::MeanObserved,
+            ),
+            Err(PreprocessError::ReplicateSumOverflow)
+        );
+        let (_, first, _) = collapse_replicates(
+            &ids[..n],
+            &channels[..n],
+            &values,
+            ReplicateCollapseRule::FirstSource,
+        )
+        .unwrap();
+        assert_eq!(first, vec![values[0]]);
+    }
 }

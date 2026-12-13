@@ -4,7 +4,8 @@
   "promotes_t03_results": false,
   "real_patient_data_used": false,
   "imputation_applied": false,
-  "independent_controls_enforced": true,
+  "distinct_control_group_ids_enforced": true,
+  "biological_independence_established": false,
   "fail_closed_checks": {
     "shared_control_group_id_rejected": true,
     "duplicate_study_probe_rejected": true,
@@ -1087,19 +1088,19 @@
             "random_effects_dl": {
               "method": "random_effects_dl",
               "k": 3,
-              "estimate": 0.34634138915443724,
+              "estimate": 0.3463413891544372,
               "se": 0.10977511790364657,
-              "z": 3.1550081272372954,
-              "p_value": 0.0016049363453802834,
-              "tau_squared": 0.026158609271523182,
+              "z": 3.155008127237295,
+              "p_value": 0.0016049363453802868,
+              "tau_squared": 0.026158609271523185,
               "q_fe": 7.26642445251825,
               "q_at_tau2": 2.150642775633288,
               "df": 2,
               "i_squared": 0.7247614678899083,
               "weights": [
-                26.137907755688456,
+                26.137907755688452,
                 27.655930915118265,
-                29.189742994944954
+                29.189742994944947
               ]
             },
             "random_effects_pm": {
@@ -1129,7 +1130,7 @@
               "truncated_to_one": false,
               "sum_weights": 82.98358166575167,
               "se_hksj": 0.11383427716439613,
-              "t_stat": 3.0425052785661486
+              "t_stat": 3.042505278566148
             },
             "hksj_pm": {
               "k": 3,
@@ -1142,7 +1143,7 @@
               "t_stat": 3.041435478650174
             },
             "delta_fe": -0.10380068606927317,
-            "delta_dl": -0.13516360601989102,
+            "delta_dl": -0.13516360601989108,
             "delta_pm": -0.135515432059385,
             "sign_flip_fe": false,
             "sign_flip_dl": false,
@@ -1237,7 +1238,7 @@
           }
         ],
         "max_abs_shift_fe": 0.10613879708658025,
-        "max_abs_shift_dl": 0.13516360601989102,
+        "max_abs_shift_dl": 0.13516360601989108,
         "max_abs_shift_pm": 0.135515432059385,
         "most_influential_study_fe": "SYN_WEAVER",
         "most_influential_study_dl": "SYN_KABUKI",
@@ -2730,19 +2731,19 @@
             "random_effects_dl": {
               "method": "random_effects_dl",
               "k": 3,
-              "estimate": 0.34634138915443724,
+              "estimate": 0.3463413891544372,
               "se": 0.10977511790364657,
-              "z": 3.1550081272372954,
-              "p_value": 0.0016049363453802834,
-              "tau_squared": 0.026158609271523182,
+              "z": 3.155008127237295,
+              "p_value": 0.0016049363453802868,
+              "tau_squared": 0.026158609271523185,
               "q_fe": 7.26642445251825,
               "q_at_tau2": 2.150642775633288,
               "df": 2,
               "i_squared": 0.7247614678899083,
               "weights": [
-                26.137907755688456,
+                26.137907755688452,
                 27.655930915118265,
-                29.189742994944954
+                29.189742994944947
               ]
             },
             "random_effects_pm": {
@@ -2772,7 +2773,7 @@
               "truncated_to_one": false,
               "sum_weights": 82.98358166575167,
               "se_hksj": 0.11383427716439613,
-              "t_stat": 3.0425052785661486
+              "t_stat": 3.042505278566148
             },
             "hksj_pm": {
               "k": 3,
@@ -2785,7 +2786,7 @@
               "t_stat": 3.041435478650174
             },
             "delta_fe": -0.10380068606927317,
-            "delta_dl": -0.13516360601989102,
+            "delta_dl": -0.13516360601989108,
             "delta_pm": -0.135515432059385,
             "sign_flip_fe": false,
             "sign_flip_dl": false,
@@ -2880,7 +2881,7 @@
           }
         ],
         "max_abs_shift_fe": 0.10613879708658025,
-        "max_abs_shift_dl": 0.13516360601989102,
+        "max_abs_shift_dl": 0.13516360601989108,
         "max_abs_shift_pm": 0.135515432059385,
         "most_influential_study_fe": "SYN_WEAVER",
         "most_influential_study_dl": "SYN_KABUKI",

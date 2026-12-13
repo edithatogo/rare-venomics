@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T07:07:59.877665+00:00",
+  "reviewer": "/root/sync_review_srs08",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 254,
+  "candidate_form": "four uncommitted repaired source files on exact stated base; final commit and hosted verification remain integrator responsibilities",
+  "base_head": "693b51868742741ab84131921e670c7697ef10b1",
+  "candidate_files": [
+    {
+      "path": "research/qualification/sesame-rs-srs08-epic-2026-12-13.md",
+      "bytes": 3049,
+      "sha256": "b960bb6a6719f00f6a590d4b64eaee42859d5c6ab6a8af72f52c384e72f2a12b",
+      "git_blob": "7c12be7bd1af46b75133b92626773d12eb77056d"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+      "bytes": 20845,
+      "sha256": "6aef2cbf27a5a9788f8dc3525a8354abafb63e1ea3e975adb32100a73414fba4",
+      "git_blob": "fdad65f653245374fbeb2191a27c08ac5fae4710"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+      "bytes": 7176,
+      "sha256": "9ab22a620f7bceb506f04cf1b6f4def0dc8c712d93c4feb0df156a56abc037e1",
+      "git_blob": "ddadb067073cb7aceb8c1d19cba79aef2e349577"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs",
+      "bytes": 7294,
+      "sha256": "446a9f34ea09c26f2f04a5d167b8284c772f70e15f7b2ba8a9770c619eece4dd",
+      "git_blob": "42ed01102ad23d22513f27347f39a94eaf4ad8c6"
+    }
+  ],
+  "status": "bounded_source_repairs_accepted_pending_exact_candidate_hosted_gates",
+  "initial_review_sha256": "619b7db60e53633c4d5d79393aea021a8993bef8caeb9b5617e4b643a5265e9d",
+  "findings": [
+    {
+      "id": "SRS08-R1",
+      "status": "resolved_in_reviewed_files",
+      "repair": "MeanObserved checks each candidate sum for finiteness and returns ReplicateSumOverflow before assigning an unsupported sum. FirstSource performs no sum.",
+      "source_reasoning": "For supported MeanObserved groups, stored sum is finite and count is a positive representable usize cast to f64; division therefore cannot create infinite output. Initial positive, negative and mixed-sign overflow examples now reach an explicit error.",
+      "tests_inspected": "Regression cases contain [MAX,MAX], [-MAX,-MAX] and [MAX,MAX,-MAX,-MAX], asserting MeanObserved error and the unchanged finite FirstSource result.",
+      "retained_limit": "Intermediate-sum overflow may reject a representable final mean; documentation states this clearly. No biologically motivated value threshold introduced."
+    },
+    {
+      "id": "SRS08-R2",
+      "status": "resolved_in_reviewed_files",
+      "repair": "HashSet validates uniqueness of complete source IDs before grouping, returning existing ContractError::DuplicateId.",
+      "source_reasoning": "Rust Hash/Eq for references to String compare the string content; distinct suffix strings therefore remain allowed while repeated identical source IDs are rejected. Set iteration does not influence output order.",
+      "tests_inspected": "Both collapse rules reject repeated TC21; distinct TC21 and TC22 remain accepted with mean0.5 and duplicate group count1."
+    },
+    {
+      "id": "SRS08-A1",
+      "status": "retained_advisory",
+      "claim": "Broad documented suffix regex remains unchanged; stricter nomenclature is outside this bounded repair."
+    },
+    {
+      "id": "SRS08-G1",
+      "status": "integrator_action_pending",
+      "claim": "Root is adding the bounded work-package/ownership record after this code review; those bytes are outside this four-file review."
+    }
+  ],
+  "checks": {
+    "git_diff_check": {
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "complete_four_file_source_review": true,
+    "regression_test_source_review": true,
+    "native_rust_test_execution": {
+      "status": "unavailable",
+      "reason": "No local cargo/rustc; original explicit failed attempt retained. Do not count source review as native execution."
+    },
+    "hosted_native_hook_and_full_checks": "required_on_exact_final_candidate",
+    "scientific_admission": false,
+    "real_array_parity": "not_claimed"
+  },
+  "scope_preserved": {
+    "new_dependencies": false,
+    "frozen_scientific_protocol_changes": false,
+    "milestone_promotion": false,
+    "private_data": false,
+    "production_edits_by_reviewer": 0,
+    "remote_mutations_by_reviewer": 0
+  },
+  "interpretation_note": "The .2/.2/.8 rounded arithmetic difference in the initial probe is ordinary floating-point rounding, not an additional defect. The actionable duplicate finding concerns repeat-ID weighting, independently resolved by the uniqueness guard."
+}

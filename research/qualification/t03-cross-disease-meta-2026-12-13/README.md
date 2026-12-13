@@ -6,9 +6,13 @@ Status: `synthetic_method_qualification_only; does not promote T03.results`.
 
 - Pure stdlib Python synthetic method calibration only.
 - Does not use real patient cohorts or promote `T03.results`.
-- Enforces independent `control_group_id` across studies (fails closed).
+- Rejects shared declared `control_group_id` values across studies.
+- Distinct IDs do not establish biological independence.
 - Enforces unique `(study_id, probe_id)` pairs without imputation.
 - Fails closed on empty inputs, length mismatches, or invalid SEs.
+- Rejects nonfinite arithmetic and exhausted PM iterations.
+- HKSJ is the modified q >= 1 variance adjustment and t statistic only.
+- No t-distribution inference or real-cohort admission is provided.
 
 ## Common-loci intersection audit (synthetic)
 
