@@ -98,13 +98,37 @@ fn mean_and_median(values: &[f64]) -> (f64, f64) {
 /// Absent-signal pOOBAH failures (`p == 1.0`) are treated as finite detection
 /// failures (included in `frac_dt*` denominators and NOT counted in `num_dtna`),
 /// while non-finite (`NaN`) detection p-values count in `num_dtna` / `frac_dtna`.
-/// Empty denominators return `f64::NAN` without coercion.
+/// Uses `probe.quality_masked || probe.channel_failed_masked` as the pre-`P`
+/// mask; pass an explicit pre-detection mask via
+/// [`compute_sample_qc_with_pre_mask`] when invoking mid-pipeline after `P`.
+/// Beta QC metrics (`mean_beta`, `median_beta`, `frac_meth`, `frac_unmeth`,
+/// `num_na_beta`, `frac_na_beta`) are computed on an independent `D -> B -> P`
+/// (`dyeBiasNL` -> `noob(15.0)` -> `pOOBAH`) clone without mutating `assay`.
 pub fn compute_sample_qc(
     assay: &PreprocessedAssay,
     pval_threshold: f64,
 ) -> Result<SampleQcStats, PreprocessError> {
+    compute_sample_qc_with_pre_mask(assay, pval_threshold, None)
+}
+
+/// Compute `sesame-hm450-qc-v2` sample QC statistics using an optional explicit
+/// pre-detection mask (`pre_detection_masked`) for `num_dt_masked` /
+/// `frac_dt_masked` and an independent `D -> B -> P` clone for beta metrics.
+pub fn compute_sample_qc_with_pre_mask(
+    assay: &PreprocessedAssay,
+    pval_threshold: f64,
+    pre_detection_masked: Option<&[bool]>,
+) -> Result<SampleQcStats, PreprocessError> {
     if !pval_threshold.is_finite() || pval_threshold <= 0.0 || pval_threshold > 1.0 {
         return Err(PreprocessError::InvalidPvalThreshold(pval_threshold));
+    }
+    if let Some(mask) = pre_detection_masked
+        && mask.len() != assay.len()
+    {
+        return Err(PreprocessError::MaskLengthMismatch {
+            expected: assay.len(),
+            actual: mask.len(),
+        });
     }
 
     let num_probes = assay.len();
@@ -132,11 +156,13 @@ pub fn compute_sample_qc(
     let mut ig_vals = Vec::new();
     let mut ir_vals = Vec::new();
 
-    for ((id, probe), &pval) in assay
+    let mut pre_mask_buf = Vec::with_capacity(num_probes);
+    for (idx, ((id, probe), &pval)) in assay
         .probe_ids()
         .iter()
         .zip(assay.probes().iter())
         .zip(assay.detection_pvals().iter())
+        .enumerate()
     {
         match probe.manifest_channel {
             ProbeChannel::TypeII => {
@@ -185,7 +211,12 @@ pub fn compute_sample_qc(
             num_dtna += 1;
         }
         dt_all.push(pval, pval_threshold);
-        if !probe.masked {
+        let was_pre_masked = match pre_detection_masked {
+            Some(mask) => mask[idx],
+            None => probe.quality_masked || probe.channel_failed_masked,
+        };
+        pre_mask_buf.push(was_pre_masked);
+        if !was_pre_masked {
             dt_masked.push(pval, pval_threshold);
         }
 
@@ -217,11 +248,21 @@ pub fn compute_sample_qc(
     let (mean_ig, median_ig) = mean_and_median(&ig_vals);
     let (mean_ir, median_ir) = mean_and_median(&ir_vals);
 
+    let mut dbp_copy = assay.clone_for_dbp(&pre_mask_buf);
+    let dbp_ok = dbp_copy.dye_bias_corr_nonlinear().is_ok()
+        && dbp_copy.background_noob(15.0).is_ok()
+        && dbp_copy.detection_poobah(pval_threshold).is_ok();
+    let beta_values = if dbp_ok {
+        dbp_copy.betas()
+    } else {
+        assay.betas()
+    };
+
     let mut num_na_beta = 0usize;
     let mut finite_betas = Vec::with_capacity(num_probes);
     let mut meth_count = 0usize;
     let mut unmeth_count = 0usize;
-    for &b in assay.betas() {
+    for &b in beta_values {
         if b.is_finite() {
             finite_betas.push(b);
             if b > 0.7 {

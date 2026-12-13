@@ -5,9 +5,9 @@
 use meth_io::{Idat, Limits, ProbeChannel, ProbeManifest, ProbeSpec, extract_raw_signals};
 use meth_preprocess::{
     ChannelInferenceOptions, DyeBiasMethod, PrepStage, PreprocessError, PreprocessedAssay,
-    QcdpbOptions, bis_conversion_control, compute_sample_qc, deserialize_cg_f32_le,
-    deserialize_cg_f64_le, deserialize_flags_le, format_pval_f32, format_qc_sig10,
-    serialize_cg_f32_le, serialize_cg_f64_le, serialize_flags_le,
+    QcdpbOptions, bis_conversion_control, compute_sample_qc, compute_sample_qc_with_pre_mask,
+    deserialize_cg_f32_le, deserialize_cg_f64_le, deserialize_flags_le, format_pval_f32,
+    format_qc_sig10, serialize_cg_f32_le, serialize_cg_f64_le, serialize_flags_le,
 };
 use meth_types::{CellFlags, ContractError, ValueOrigin};
 
@@ -232,9 +232,19 @@ fn compute_sample_qc_enforces_v2_semantics_and_handles_empty_denominators() {
     // 6 rs_r_zero:   mr=400, ur=400 > 150 -> p=0.0 <= 0.5 (unmasked)
     assert_eq!(qc.num_dt, 6);
     assert!((qc.frac_dt - (6.0 / 7.0)).abs() < 1e-12);
-    // Unmasked probes are indices 0, 1, 2, 3, 6 (5 probes, all p=0.0 <= 0.5)
+    // Pre-detection unmasked probes are indices 0, 1, 2, 3, 4, 6 (6 probes;
+    // index 4 cg_miss_both failed P with p=1.0 and MUST remain in denominator)
     assert_eq!(qc.num_dt_masked, 5);
-    assert!((qc.frac_dt_masked - 1.0).abs() < 1e-12);
+    assert!((qc.frac_dt_masked - (5.0 / 6.0)).abs() < 1e-12);
+
+    // Explicit pre-detection mask length mismatch fails closed
+    assert_eq!(
+        compute_sample_qc_with_pre_mask(&assay, 0.5, Some(&[false, true])),
+        Err(PreprocessError::MaskLengthMismatch {
+            expected: 7,
+            actual: 2
+        })
+    );
     // cg: 0 (pass), 1 (pass), 4 (p=1.0 fail) -> 2/3
     assert_eq!(qc.num_dt_cg, 2);
     assert!((qc.frac_dt_cg - (2.0 / 3.0)).abs() < 1e-12);
@@ -259,21 +269,33 @@ fn compute_sample_qc_enforces_v2_semantics_and_handles_empty_denominators() {
     assert!((qc.mean_ir - 1760.0).abs() < 1e-12);
     assert!((qc.median_ir - 500.0).abs() < 1e-12);
 
-    // Finite masked betas:
-    // 0: 5000/6000 = 5/6 (0.8333.. > 0.7)
-    // 1: 500/5000 = 0.1 (< 0.3)
-    // 2: 2500/5000 = 0.5
-    // 3: NaN (missing U)
-    // 4: NaN (missing both + masked)
-    // 5: NaN (Q-masked)
-    // 6: 400/800 = 0.5
-    assert_eq!(qc.num_na_beta, 3);
-    assert!((qc.frac_na_beta - (3.0 / 7.0)).abs() < 1e-12);
-    let expected_mean_beta = (5.0 / 6.0 + 0.1 + 0.5 + 0.5) / 4.0;
+    // Beta QC metrics are computed on an independent D -> B -> P clone
+    let mut dbp_ref = PreprocessedAssay::from_raw(&raw);
+    dbp_ref.apply_quality_mask_by_ids(&["ch_ii_qmask"]).unwrap();
+    dbp_ref.dye_bias_corr_nonlinear().unwrap();
+    dbp_ref.background_noob(15.0).unwrap();
+    dbp_ref.detection_poobah(0.5).unwrap();
+    let dbp_finite: Vec<f64> = dbp_ref
+        .betas()
+        .iter()
+        .copied()
+        .filter(|b| b.is_finite())
+        .collect();
+    let expected_mean_beta = dbp_finite.iter().sum::<f64>() / (dbp_finite.len() as f64);
+    let expected_median_beta = meth_preprocess::quantile_type7(&dbp_finite, 0.5).unwrap();
+    let expected_meth =
+        (dbp_finite.iter().filter(|&&b| b > 0.7).count() as f64) / (dbp_finite.len() as f64);
+    let expected_unmeth =
+        (dbp_finite.iter().filter(|&&b| b < 0.3).count() as f64) / (dbp_finite.len() as f64);
+    assert_eq!(
+        qc.num_na_beta,
+        dbp_ref.betas().iter().filter(|b| !b.is_finite()).count()
+    );
+    assert!((qc.frac_na_beta - (qc.num_na_beta as f64 / 7.0)).abs() < 1e-12);
     assert!((qc.mean_beta - expected_mean_beta).abs() < 1e-12);
-    assert!((qc.median_beta - 0.5).abs() < 1e-12);
-    assert!((qc.frac_meth - 0.25).abs() < 1e-12);
-    assert!((qc.frac_unmeth - 0.25).abs() < 1e-12);
+    assert!((qc.median_beta - expected_median_beta).abs() < 1e-12);
+    assert!((qc.frac_meth - expected_meth).abs() < 1e-12);
+    assert!((qc.frac_unmeth - expected_unmeth).abs() < 1e-12);
 
     // Empty ch/rs denominators on cg-only fixture return NaN, and all-masked returns NaN
     let mut cg_assay = PreprocessedAssay::from_raw(&cg_only_raw());
@@ -373,6 +395,9 @@ fn run_qcdpb_executes_optional_q_and_c_d_p_qc_b_chain() {
     );
     assert_eq!(r_no_q.sample_qc.num_probes, 7);
     assert_eq!(r_no_q.sample_qc.num_dtna, 0);
+    // All 7 probes were unmasked before P; cg_miss_both failed P (p=1.0), so frac_dt_masked = 6/7 < 1.0
+    assert_eq!(r_no_q.sample_qc.num_dt_masked, 6);
+    assert!((r_no_q.sample_qc.frac_dt_masked - (6.0 / 7.0)).abs() < 1e-12);
 
     // With Q mask tracks (multi-track union with overlap + unmatched ID)
     let mut with_q = PreprocessedAssay::from_raw(&raw);
@@ -533,4 +558,107 @@ fn limma_m_value_exchange_exposes_zero_copy_aligned_views_and_rejects_bad_axes()
         assay.limma_m_value_exchange(&two_samples).unwrap_err(),
         PreprocessError::Contract(ContractError::Shape)
     );
+}
+
+#[test]
+fn run_qcdpb_preserves_main_pipeline_and_counts_weak_unmasked_failures() {
+    // Weak real-signal probe cg_weak_g has MG=100, UG=90, below OOB G=[150, 200] -> fails P!
+    let green_rows = vec![
+        (301, 5000, 10, 5),
+        (302, 1000, 10, 5),
+        (303, 150, 10, 5),
+        (304, 200, 10, 5),
+        (305, 100, 10, 5),
+        (306, 90, 10, 5),
+    ];
+    let red_rows = vec![
+        (301, 100, 10, 5),
+        (302, 120, 10, 5),
+        (303, 4500, 10, 5),
+        (304, 1500, 10, 5),
+        (305, 110, 10, 5),
+        (306, 130, 10, 5),
+    ];
+    let green_bytes = encode_idat(&green_rows);
+    let red_bytes = encode_idat(&red_rows);
+    let green = Idat::parse(&green_bytes, Limits::default()).unwrap();
+    let red = Idat::parse(&red_bytes, Limits::default()).unwrap();
+    let manifest = ProbeManifest::try_new(vec![
+        ProbeSpec {
+            probe_id: "cg_strong_g".into(),
+            channel: ProbeChannel::Green,
+            m_address: Some(301),
+            u_address: Some(302),
+        },
+        ProbeSpec {
+            probe_id: "cg_strong_r".into(),
+            channel: ProbeChannel::Red,
+            m_address: Some(303),
+            u_address: Some(304),
+        },
+        ProbeSpec {
+            probe_id: "cg_weak_g".into(),
+            channel: ProbeChannel::Green,
+            m_address: Some(305),
+            u_address: Some(306),
+        },
+    ])
+    .unwrap();
+    let raw = extract_raw_signals(&green, &red, &manifest, 1).unwrap();
+
+    let mut assay = PreprocessedAssay::from_raw(&raw);
+    let report = assay
+        .run_qcdpb(
+            &[],
+            ChannelInferenceOptions::default(),
+            QcdpbOptions {
+                dye_bias: DyeBiasMethod::Nonlinear,
+                pval_threshold: 0.05,
+                noob_offset: 15.0,
+            },
+        )
+        .unwrap();
+
+    // Initially unmasked cg_weak_g failed P with real signal (p > 0.05):
+    // frac_dt_masked MUST be < 1.0 (2/3)
+    assert!(assay.detection_pvals()[2] > 0.05);
+    assert_eq!(report.sample_qc.num_dt_masked, 2);
+    assert!((report.sample_qc.frac_dt_masked - (2.0 / 3.0)).abs() < 1e-12);
+
+    // Independent D -> B -> P clone matches report.sample_qc.mean_beta without
+    // altering the main Q -> C -> D -> P -> B assay state
+    let mut dbp_ref = PreprocessedAssay::from_raw(&raw);
+    dbp_ref.infer_infinium_i_channel(ChannelInferenceOptions::default());
+    dbp_ref.dye_bias_corr_nonlinear().unwrap();
+    dbp_ref.background_noob(15.0).unwrap();
+    dbp_ref.detection_poobah(0.05).unwrap();
+    let dbp_finite: Vec<f64> = dbp_ref
+        .betas()
+        .iter()
+        .copied()
+        .filter(|b| b.is_finite())
+        .collect();
+    let expected_dbp_mean = dbp_finite.iter().sum::<f64>() / (dbp_finite.len() as f64);
+    assert!((report.sample_qc.mean_beta - expected_dbp_mean).abs() < 1e-12);
+    assert_eq!(
+        assay.stages_applied(),
+        &[
+            PrepStage::InferInfiniumIChannel,
+            PrepStage::DyeBiasCorrection,
+            PrepStage::DetectionPoobah,
+            PrepStage::BackgroundNoob,
+        ]
+    );
+    // Single-channel fallback path in compute_sample_qc (EmptyNormControls -> raw betas)
+    let g_only_manifest = ProbeManifest::try_new(vec![ProbeSpec {
+        probe_id: "cg_g_only".into(),
+        channel: ProbeChannel::Green,
+        m_address: Some(301),
+        u_address: Some(302),
+    }])
+    .unwrap();
+    let g_only_raw = extract_raw_signals(&green, &red, &g_only_manifest, 1).unwrap();
+    let g_only_assay = PreprocessedAssay::from_raw(&g_only_raw);
+    let g_only_qc = compute_sample_qc(&g_only_assay, 0.05).unwrap();
+    assert!((g_only_qc.mean_beta - g_only_assay.betas()[0]).abs() < 1e-12);
 }

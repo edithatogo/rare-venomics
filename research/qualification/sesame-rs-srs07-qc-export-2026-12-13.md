@@ -9,12 +9,14 @@ entrypoint.
 
 ## Implemented scope
 
-- **Sample QC (`src/qc.rs`):** `compute_sample_qc` implements
-  `sesame-hm450-qc-v2` semantics from `research/native-qc-semantics.md`.
-  Absent-signal `pOOBAH` failures (`p == 1.0`) are treated as finite detection
-  failures included in `frac_dt*` denominators and excluded from `num_dtna` /
-  `frac_dtna`; empty denominators preserve `f64::NAN` without coercion; raw
-  intensity missingness counts remain separate.
+- **Sample QC (`src/qc.rs`):** `compute_sample_qc` and
+  `compute_sample_qc_with_pre_mask` implement `sesame-hm450-qc-v2` semantics
+  from `research/native-qc-semantics.md`. Absent-signal `pOOBAH` failures
+  (`p == 1.0`) are finite detection failures included in `frac_dt*`
+  denominators and excluded from `num_dtna` / `frac_dtna`; `frac_dt_masked`
+  uses the pre-detection mask; beta QC metrics run on an independent
+  `D -> B -> P` (`dyeBiasNL` -> `noob(15.0)` -> `pOOBAH`) clone without
+  mutating the main assay; empty denominators preserve `f64::NAN`.
 - **Independent GCT (`bis_conversion_control`):** intersects `ext_c_ids` and
   `ext_t_ids` against raw Type-I Red (`ProbeChannel::Red`) probes, ignores
   probe masks, omits missing `mg`/`ug` green values per mean, and returns

@@ -23,7 +23,8 @@ pub use export::{
     serialize_cg_f32_le, serialize_cg_f64_le, serialize_flags_le,
 };
 pub use qc::{
-    SampleQcStats, bis_conversion_control, compute_sample_qc, format_pval_f32, format_qc_sig10,
+    SampleQcStats, bis_conversion_control, compute_sample_qc, compute_sample_qc_with_pre_mask,
+    format_pval_f32, format_qc_sig10,
 };
 
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -528,6 +529,21 @@ impl PreprocessedAssay {
         }
     }
 
+    pub(crate) fn clone_for_dbp(&self, pre_detection_masked: &[bool]) -> Self {
+        let mut copy = self.clone();
+        for (idx, probe) in copy.probes.iter_mut().enumerate() {
+            probe.masked = pre_detection_masked[idx];
+            copy.corr_mg[idx] = probe.mg.map(f64::from);
+            copy.corr_mr[idx] = probe.mr.map(f64::from);
+            copy.corr_ug[idx] = probe.ug.map(f64::from);
+            copy.corr_ur[idx] = probe.ur.map(f64::from);
+            copy.poobah_masked[idx] = false;
+            copy.detection_pvals[idx] = f64::NAN;
+        }
+        copy.refresh_derived_views();
+        copy
+    }
+
     /// Execute the complete bounded `Q (optional) -> C -> D -> P -> QC -> B`
     /// preprocessing pipeline.
     pub fn run_qcdpb(
@@ -548,8 +564,10 @@ impl PreprocessedAssay {
             DyeBiasMethod::Linear => self.dye_bias_corr_linear()?,
             DyeBiasMethod::Nonlinear => self.dye_bias_corr_nonlinear()?,
         };
+        let pre_p_masked: Vec<bool> = self.probes.iter().map(|p| p.masked).collect();
         let poobah = self.detection_poobah(dpb_opts.pval_threshold)?;
-        let sample_qc = compute_sample_qc(self, dpb_opts.pval_threshold)?;
+        let sample_qc =
+            compute_sample_qc_with_pre_mask(self, dpb_opts.pval_threshold, Some(&pre_p_masked))?;
         let noob = self.background_noob(dpb_opts.noob_offset)?;
         Ok(QcdpbPipelineReport {
             quality_mask,
