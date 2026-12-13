@@ -1,0 +1,99 @@
+{
+  "schema": "v01-actual-annotation-summary-v1",
+  "documents": 861,
+  "first_pass_a_status_counts": {
+    "no_nominated_fact": 859,
+    "evidence": 2
+  },
+  "first_pass_b_status_counts": {
+    "no_nominated_fact": 859,
+    "evidence": 2
+  },
+  "final_status_counts": {
+    "no_nominated_fact": 859,
+    "evidence": 2
+  },
+  "status_disagreements": 0,
+  "exact_evidence_disagreements": 0,
+  "final_label_changes_from_first_pass_a": 0,
+  "adjudicated_same_label_concern_groups": 9,
+  "original_returns_and_reasons_preserved": true,
+  "all_per_unit_seconds_null": true,
+  "reviewer_metadata": {
+    "first_pass_a": {
+      "completed_at": "2026-12-12T23:29:41+00:00",
+      "elapsed_seconds": 179.0,
+      "execution_record_sha256": "c167f308582bded3fdaae8baf9f2843fbd72630b733c4f7f6a5f61c92f656bf4",
+      "kind": "agent",
+      "model": "GPT-6 Astra Pro",
+      "model_revision": null,
+      "prompt_sha256": "8515588654972010fb575003d5811ee8b82bfa0a38fc6d8572b4f04bc5e6f71e",
+      "provider": "OpenAI",
+      "reviewer_id": "reviewer-a",
+      "run_id": null,
+      "runtime": "ChatGPT collaboration agent",
+      "session_id": "/root/clinical_firstpass_a"
+    },
+    "first_pass_b": {
+      "completed_at": "2026-12-12T23:29:23+00:00",
+      "elapsed_seconds": 159.0,
+      "execution_record_sha256": "b2e7d948ae8af247a4341bf9c22cee76079b4fabc4e2f2f7e12af307805cd1c5",
+      "kind": "agent",
+      "model": "GPT-6 Astra Pro",
+      "model_revision": null,
+      "prompt_sha256": "657da75c17f84c9c980f766dfd10a77ca78d9c8b5311fddd7319d0cf4fb4f6d1",
+      "provider": "OpenAI",
+      "reviewer_id": "reviewer-b",
+      "run_id": null,
+      "runtime": "ChatGPT collaboration agent",
+      "session_id": "/root/clinical_firstpass_b"
+    },
+    "final_adjudication": {
+      "completed_at": "2026-12-12T23:59:44.493715+00:00",
+      "elapsed_seconds": 1682.084683108,
+      "execution_record_sha256": "6b82faf5aad491509d14ff633aef10af6883b286b5a0c4c79a78baefdbc5554f",
+      "kind": "agent",
+      "model": "GPT-6 Astra Pro",
+      "model_revision": null,
+      "prompt_sha256": "bb65649a4526666327a63d6f4eb3f6d796ca582b8beb721badb75f429e589440",
+      "provider": "OpenAI",
+      "reviewer_id": "adjudicator",
+      "run_id": null,
+      "runtime": "ChatGPT collaboration agent",
+      "session_id": "/root/clinical_adjudicator"
+    }
+  },
+  "first_adjudication_elapsed_seconds": 1188.391738863,
+  "adjudication_timing_note": "Final declared elapsed_seconds is cumulative from initial review start and includes waiting/idle time and serialization amendment; do not add it to first_adjudication_elapsed_seconds.",
+  "retained_execution_records_inspected_for_consistency": true,
+  "provider_authenticated_independence": false,
+  "agent_session_isolation_proven": false,
+  "independent_errors_proven": false,
+  "clinical_accuracy_validated": false,
+  "human_workload_estimated": false,
+  "unknown_model_revision_and_run_id_retained": true,
+  "adjudication_session_reused": false,
+  "mapping_projection": {
+    "single_report_documents": 820,
+    "multiple_report_documents_projected_to_null": 9,
+    "unresolved_report_documents_projected_to_null": 32,
+    "rich_associations_preserved": true,
+    "same_evaluation_group_and_selection": true
+  },
+  "failed_intake_attempts": 1,
+  "failed_attempt_reason": "Rich mapping schema did not match the existing strict intake form. Original reviewer completed that form, independent reviewer checked projection, adjudicator rebound without label/selection/group changes. Validation was not relaxed.",
+  "private_input_sha256": {
+    "reviewer-a/completed.json": "9d60d4d4403e069bc855081c49ef1831e003ed2f99e4ca1da608fad632651ae5",
+    "reviewer-b/completed.json": "f2d5d70cafa61974708894ed8180386fc59a6999b83ec6e6a2f87ae3d2bff403",
+    "adjudicator/completed.json": "ff9192aba6aa5c3c077b85eea5ed70c728153fa7ed9dee88c76bfd7299ba395b",
+    "adjudicator/completed-intake.json": "8ba4e198290fcb0180e331dcb755bccd3b84db9a353e43b9b2dd80f7f50b1e5a",
+    "adjudicator/disagreements-and-exclusions.json": "03575cb105ecc6afdf68ccb5fbcf094872fde8f8fe925cbc9582d0f1ccde95b2",
+    "adjudicator/same-label-concerns.json": "fcc2355802d79ae4fd61a92ba9c8d385127181f1e62d1c643dee24a8adcad05d",
+    "adjudicator/provenance-verification.json": "6b462507279d1f0695b02957efa34137d0937058d89a8c9063ddac1e9ddb3928",
+    "adjudicator/completion-intake-receipt.json": "6bf4db38cc61b146f3b410cf2012bba334c406ede6c6bdb241945a9241555667",
+    "care-review/document-report-mapping.json": "99b968fe804a2392d1ae32504c350d578665f903fb773551686e841d9bb08817",
+    "care-review/intake-mapping.json": "b32caf6cc53f28aeda690da741a6ad2f3986ce6125081c47f57ee810647f850d",
+    "reference-intake-attempts.json": "524657442cb7f15729d50ac5d1492a40e35a0c1b854c459f2cccbf86362c4a31",
+    "received-reference/agent-reference.json": "f71cf090a534b29ff49fb11035a0e3b6cc2c372c0bc9ed45bd29b3311d53a9ed"
+  }
+}

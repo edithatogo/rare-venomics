@@ -1,0 +1,132 @@
+{
+  "schema": "independent-bothrops-extension-review-v1",
+  "status": "accepted",
+  "started_at_utc": "2026-12-12T23:36:55.964698+00:00",
+  "completed_at_utc": "2026-12-12T23:36:56.410177+00:00",
+  "reviewer": "independent scientific/numerical subagent",
+  "python_version": "3.12.16",
+  "production_modules_imported": false,
+  "methods": "Independent XML/XLSX parser; direct pairwise ordering scores and wins/losses; lexicographic multiset permutations; threshold-count Holm; independent inclusive descriptive quartiles",
+  "n1_sha256": "2f267b659f27adaf27f8dbb9a8415cf4fd50f84efcd233e77a2e602882155f44",
+  "specification_sha256": "ce5a7caa169d3386c1988c60f4aabcf8fe2772fe90de57092013376f8cb44086",
+  "result_sha256": "c7cf35a61443ace90af25d174cca759fb3ba10663eb805636c70caeb9a48e6af",
+  "private_working_sha256": "a63f929f4d37068fda8e413322f2a9453121a509eb2b839f9863e58c45df9419",
+  "review_script_sha256": "6ab2826d726303c1ae1ca272135acb8acce47e84e34e2499d71c980388450768",
+  "independent_reconstruction_sha256": "420c493707c55b3fb4f82e2d6cec36a5cb5059071254840a10375cd287a9509f",
+  "source_objects": [
+    {
+      "name": "pntd.0008299.s001.xlsx",
+      "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9",
+      "bytes": 52383
+    },
+    {
+      "name": "PMC7302866.1.json",
+      "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e",
+      "bytes": 1821
+    },
+    {
+      "name": "PMC7302866.1.xml",
+      "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c",
+      "bytes": 189860
+    },
+    {
+      "name": "pntd.0008299.s002.xlsx",
+      "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259",
+      "bytes": 4506432
+    }
+  ],
+  "verified": {
+    "distinct_paired_units": 14,
+    "clinical_fields": 16,
+    "missing_clinical_cells": 0,
+    "clinical_to_workbook_axes": 4,
+    "controls_excluded": true,
+    "primary_tests": 52,
+    "original_tests_for_combined_adjustment": 13,
+    "exact_extreme_counts_and_denominators": 52,
+    "original_exact_probabilities_reconstructed": 13,
+    "holm52_rational_values": 52,
+    "combined_holm65_values": 65,
+    "alternate_effects": 52,
+    "omission_effects": 728,
+    "source_literal_vectors": 4,
+    "endpoint_overlap_tables": 6,
+    "source_hashes": 4,
+    "freeze_preceded_run": true,
+    "patient_labels_in_public_output": 0
+  },
+  "floating_comparison_absolute_tolerance": 1e-14,
+  "float_comparisons": 1404,
+  "maximum_float_difference": 5.551115123125783e-17,
+  "aggregate_findings": {
+    "holm52_flags": 0,
+    "combined_holm65_flags": 0,
+    "case_reversal_comparisons": 19,
+    "case_reversal_events": 47,
+    "representation_sign_changes": 10,
+    "by_endpoint": [
+      {
+        "endpoint": "local_bleeding",
+        "n_tests": 13,
+        "minimum_raw_probability": {
+          "group": "CRISP",
+          "effect": -0.5416666666666666,
+          "extreme_allocations": 324,
+          "allocations": 3003,
+          "p_exact": 0.10789210789210789
+        },
+        "case_reversal_comparisons": 3,
+        "case_reversal_events": 10,
+        "representation_sign_changes": 1
+      },
+      {
+        "endpoint": "local_ecchymosis",
+        "n_tests": 13,
+        "minimum_raw_probability": {
+          "group": "SVMP - II",
+          "effect": 0.6363636363636364,
+          "extreme_allocations": 46,
+          "allocations": 364,
+          "p_exact": 0.12637362637362637
+        },
+        "case_reversal_comparisons": 6,
+        "case_reversal_events": 9,
+        "representation_sign_changes": 3
+      },
+      {
+        "endpoint": "edema",
+        "n_tests": 13,
+        "minimum_raw_probability": {
+          "group": "PLA2",
+          "effect": -0.6116256322996233,
+          "extreme_allocations": 402,
+          "allocations": 20020,
+          "p_exact": 0.02007992007992008
+        },
+        "case_reversal_comparisons": 7,
+        "case_reversal_events": 19,
+        "representation_sign_changes": 3
+      },
+      {
+        "endpoint": "recorded_complication_48h_row",
+        "n_tests": 13,
+        "minimum_raw_probability": {
+          "group": "SVSP",
+          "effect": 0.6888888888888889,
+          "extreme_allocations": 84,
+          "allocations": 2002,
+          "p_exact": 0.04195804195804196
+        },
+        "case_reversal_comparisons": 3,
+        "case_reversal_events": 9,
+        "representation_sign_changes": 3
+      }
+    ]
+  },
+  "limitations": [
+    "Same fourteen observational pairs; secondary exploratory analysis.",
+    "Exact conditional probabilities do not remove selection or confounding.",
+    "Omissions and alternate representations are dependent diagnostics.",
+    "This review does not provide new biological units or independent validation."
+  ]
+}

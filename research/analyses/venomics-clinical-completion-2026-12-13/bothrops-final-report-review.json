@@ -1,0 +1,89 @@
+{
+  "schema": "bothrops-final-report-review-v1",
+  "status": "minor_reporting_repairs_requested",
+  "reviewed_at_utc": "2026-12-13T00:05:26.167854+00:00",
+  "reviewer": "independent scientific/numerical subagent",
+  "scope": [
+    "Bothrops numerical reporting against accepted 52/65/52/728 reconstruction",
+    "Bothrops source selection, complication coding and original-study novelty limits",
+    "Larger morphology-study access, denominator discrepancy and possible overlap",
+    "Other venom/host-response candidate boundaries",
+    "Bothrops source attribution and unsent request wording"
+  ],
+  "scope_exclusions": [
+    "V01/eAtlas-only scientific and literature claims",
+    "Independent revalidation of eAtlas source-notice rights wording",
+    "External contact authorization or sending"
+  ],
+  "bound_files": [
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md",
+      "sha256": "6117ca71625f27b84f4c274676548aaf4b9d99dda01ae10f575b68f0adc1dbad"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/novelty-and-expansion.md",
+      "sha256": "a8177d9d31f6b36b1a63984b5ac75fee2e3595f9412936d8dbc24b3b6a94f451"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/data-request-draft.md",
+      "sha256": "39adcc475d45647a135a489b9030511b6dc8413ddac309de89d3cf4fae661c73"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/source-notice.md",
+      "sha256": "54d4d9bf4ee9d79630c59850620b3bc53589944c5b57f387afa352e494c635c2"
+    }
+  ],
+  "supporting_artifacts": [
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-results.json",
+      "sha256": "c7cf35a61443ace90af25d174cca759fb3ba10663eb805636c70caeb9a48e6af"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-result-review.json",
+      "sha256": "f41e637e9b54fee61c90232e1eaeb02ce27a249ba59dc582f342a7f2b21eca0d"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-n1.json",
+      "sha256": "2f267b659f27adaf27f8dbb9a8415cf4fd50f84efcd233e77a2e602882155f44"
+    },
+    {
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-complete-family.csv",
+      "sha256": "973d76fb49d2b38120cc52f842a7a2338cf6d44c544a21533a25384813f15bd6"
+    }
+  ],
+  "checks": {
+    "52_test_results_and_effects": "matched",
+    "65_test_sensitivity": "matched",
+    "52_alternate_effects": "matched",
+    "728_omission_effects_and_47_events_in19comparisons": "matched",
+    "10_representation_reversals": "matched",
+    "csv_projection_numeric_fields": 520,
+    "csv_projection": "all matched accepted results",
+    "biological_pairs": 14,
+    "additional_biological_pairs_admitted": 0,
+    "original_complication_coding_claim": "appropriately qualified",
+    "biological_novelty": "not claimed",
+    "possible_overlap": "inference explicitly qualified",
+    "indexed_primary_text_vs_failed_pdf_acquisition": "appropriately distinguished",
+    "source_direct_identifiers_in_reports": "none observed",
+    "author_contacts": "draft explicitly unsent"
+  },
+  "findings": [
+    {
+      "id": "R1",
+      "severity": "minor_reporting",
+      "file": "data-request-draft.md",
+      "finding": "The statement that the available 14-pair analysis was reproduced can be read as reproduction of the authors original analysis, whose exact coding/code are not reproduced.",
+      "required_repair": "Replace with: We have completed an explicitly specified secondary reanalysis of the 14 publicly reported linked pairs."
+    },
+    {
+      "id": "R2",
+      "severity": "minor_reporting",
+      "file": "bothrops-extension.md",
+      "finding": "32 recruited cases overstates the established source denominator; the article identifies 32 patients who brought the responsible snake to the hospital.",
+      "required_repair": "Describe the 14 pairs as the selected subset of 32 patients who brought the culprit snake to the hospital, retaining the 16 late-presentation and two dry-bite exclusions."
+    }
+  ],
+  "new_searches": 0,
+  "production_edits": false
+}

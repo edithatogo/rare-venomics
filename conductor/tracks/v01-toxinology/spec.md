@@ -1,5 +1,26 @@
 # V01 — specification
 
+## Received-CSV documentation increment — 13 December 2026
+
+The [completed increment](../../../research/analyses/venomics-clinical-completion-2026-12-13/README.md)
+executes the bounded source/report/care review over all 1,013 source-classified
+sting rows and the actual agent-reference extraction comparison over 861
+unchanged documents. The independent report mappings retain uncertainty and
+one corpus overlap block; no unique-event/person count or actual first-care
+sequence is fabricated. Two new sweating annotations occur in two source
+records. The full annotation, errors, abstention, no-text denominator, effort
+and chronological N1 receipts are retained. Broader issue30 questions have
+explicit evidence-backed dispositions in the linked closure matrix.
+
+This supersedes earlier statements below that those specific reviews and
+comparison are wholly unexecuted. The original scientific freezes/results
+remain unchanged. Optional model generations, clinical deployment and unavailable
+native/unreleased source properties are separate; the current-use institutional
+basis and approved private environment are already satisfied. The same
+increment completes 52 additional comparisons in the existing 14-pair Bothrops
+study, with no additional biological pair or adjusted finding.
+
+
 ## Clinical question and boundary
 
 What additional clinically useful information can be recovered from existing

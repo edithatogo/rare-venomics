@@ -9,6 +9,12 @@ executed and reached immutable publication; see the
 [complete first results](../../../research/releases/2026-12-11-venomics-first-results/N2.md).
 Other animal comparisons retain their source-specific replication and
 measurement requirements.
+The [13 December extension](../../../research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md)
+now adds four clinical endpoint domains across those same 14 pairs: 52 complete
+comparisons, 52 alternate-representation effects and 728 case omissions. None
+passes the52-test Holm adjustment; no extra pair is inferred from larger
+morphology studies or host-response samples. Source, scientific and numerical
+reviews are retained with the unchanged executed outputs.
 
 - [Scientific scope, evidence distinctions and candidate sources](spec.md)
 - [Execution plan and first-study decision](plan.md)
