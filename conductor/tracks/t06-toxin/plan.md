@@ -607,3 +607,14 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
+## 14 December 2026 — issue #117 source dispositions
+
+[WP-T06-RIGHTS-01](../../work-packages/WP-T06-RIGHTS-01.json) reconciles the
+[23 planned rows with the 18 PR #253 entries](../../../research/qualification/t06-reference-reconciliation-2026-12-14/README.md).
+This accounts for each candidate, not each release or permission. Reuse the
+independently received ClinPGx archive receipt; redistribution remains held.
+The earlier CPIC publication holds are historical for the history/licence
+files and the 15 selected workbooks only. For any selected source, retain the
+version, rights, coverage and admission checks above. No change to readiness
+in the [dependency graph](../../dependencies.json).
