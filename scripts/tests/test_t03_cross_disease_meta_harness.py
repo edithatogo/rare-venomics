@@ -354,7 +354,14 @@ class T03CrossDiseaseMetaHarnessTests(unittest.TestCase):
 
         for idx, line in enumerate(readme_a.splitlines(), 1):
             stripped = line.strip()
-            if stripped.startswith("|") or "http://" in line or "https://" in line:
+            if stripped.startswith("|"):
+                cells = stripped.split("|")[1:-1]
+                for cell in cells:
+                    self.assertTrue(
+                        cell.startswith(" ") and cell.endswith(" "),
+                        f"README table line {idx} fails MD060 spacing: {line}",
+                    )
+            if "http://" in line or "https://" in line:
                 continue
             self.assertLessEqual(len(line), 80, f"README line {idx} exceeds 80 chars: {line}")
         self.assertTrue(readme_a.endswith("\n"))

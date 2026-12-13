@@ -26,9 +26,9 @@ Status: `synthetic_method_qualification_only; does not promote T03.results`.
 
 | Scenario | FE est | DL tau2 | PM tau2 | HKSJ q(DL) | Concordance |
 | --- | ---: | ---: | ---: | ---: | ---: |
-|homogeneous_zero_tau2| 0.4080 | 0.000000 | 0.000000 | 1.0000 | 1.00 (++++) |
-|heterogeneous_concordant| 0.4425 | 0.079704 | 0.089957 | 1.1114 | 1.00 (++++) |
-|divergent_mixed_signs| 0.0445 | 0.147925 | 0.150522 | 1.0161 | 0.50 (-+-+) |
+| homogeneous_zero_tau2 | 0.4080 | 0.0000 | 0.0000 | 1.0000 | 1.00 (++++) |
+| heterogeneous_concordant | 0.4425 | 0.0797 | 0.0900 | 1.1114 | 1.00 (++++) |
+| divergent_mixed_signs | 0.0445 | 0.1479 | 0.1505 | 1.0161 | 0.50 (-+-+) |
 
 ## Common-loci meta summary
 
