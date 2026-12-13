@@ -87,6 +87,7 @@ SOURCE_PATHS = (
     "scripts/t02_dmr_pathway_harness.py",
     "research/contracts/limma-named-v1.json",
     "tools/sesame-rs/crates/meth-types/src/observed.rs",
+    "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
     "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs",
     "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs",
 )

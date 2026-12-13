@@ -19,13 +19,21 @@ This implements the engineering portion of the existing
 [capability crosswalk](../../../conductor/capability-crosswalk.md).
 The method owners remain:
 
-| Boundary | Reused implementation | Receiving rule |
-| --- | --- | --- |
-| Native identity and Gold projection | `scripts/named_artifact_receiving.py` | Independently pinned summary; exact inventory and cross-manifests; complete native region family. |
-| Brown regional combination | `scripts/t02_dmr_pathway_harness.py` | Ordered p-value and correlation axes match frozen membership; held rows remain null. |
-| CAMERA competitive test | `scripts/t02_dmr_pathway_harness.py` | Exact measured synthetic universe; named set membership; missing statistics hold the entire competitive calculation. |
-| Multiplicity | Existing T02 Benjamini–Hochberg function | Each whole frozen family, including held records, determines its denominator. |
-| FE, DL, PM and leave-one-study-out | `scripts/t03_cross_disease_meta_harness.py` | Ordinary SE only; explicit synthetic separation declarations; no shared-control or covariance-dependent calculation. |
+- **Native identity and Gold projection.**
+  `scripts/named_artifact_receiving.py`. Rule: Independently pinned summary;
+  exact inventory and cross-manifests; complete native region family.
+- **Brown regional combination.** `scripts/t02_dmr_pathway_harness.py`. Rule:
+  Ordered p-value and correlation axes match frozen membership; held rows
+  remain null.
+- **CAMERA competitive test.** `scripts/t02_dmr_pathway_harness.py`. Rule:
+  Exact measured synthetic universe; named set membership; missing statistics
+  hold the entire competitive calculation.
+- **Multiplicity.** Existing T02 Benjamini–Hochberg function. Rule: Each
+  whole frozen family, including held records, determines its denominator.
+- **FE, DL, PM and leave-one-study-out.**
+  `scripts/t03_cross_disease_meta_harness.py`. Rule: Ordinary SE only;
+  explicit synthetic separation declarations; no shared-control or
+  covariance-dependent calculation.
 
 The retained native input is the previously admitted **synthetic engineering
 fixture**, not a new scientific input. Its original summary SHA-256 is

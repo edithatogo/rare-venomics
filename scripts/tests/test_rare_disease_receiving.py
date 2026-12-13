@@ -507,6 +507,8 @@ class SyntheticFamilyReceiving(unittest.TestCase):
 
     def test_committed_native_fixture_cli_end_to_end(self):
         contract = EVIDENCE / "statistical-fixture.json"
+        frozen = "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9"
+        self.assertEqual(digest(contract), frozen)
         spec = json.loads(contract.read_text())
         output = self.directory / "committed-fixture-receipt.json"
         command = [
@@ -524,6 +526,7 @@ class SyntheticFamilyReceiving(unittest.TestCase):
         completed = subprocess.run(command, text=True, capture_output=True, check=False)
         self.assertEqual(completed.returncode, 0, completed.stderr)
         result = json.loads(output.read_text())
+        self.assertEqual(result["contract_sha256"], frozen)
         summary = result["t03_synthetic_meta"]["bh_full_family"]["fixed_effect"]
         self.assertEqual(
             (summary["family_size"], summary["tested_count"], summary["missing_count"]), (5, 2, 3)

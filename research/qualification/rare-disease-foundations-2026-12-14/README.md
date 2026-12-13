@@ -18,15 +18,27 @@ fresh hosted installed-hook replay on the final PR merge tree.
 
 ## Implemented boundaries
 
-| Area | Executed capability | Remaining boundary |
-| --- | --- | --- |
-| EPIC/EPICv2 references | Ten pinned objects; complete positional census, raw-ID lineage and conflict accounting | Opaque mask bits/rows and real-array C/R/Rust parity |
-| SRS-09 observed M | Checked borrowed views, direct QCDPB bridge, named CSV and full status companion | Declared provenance is not proof of measurement; weighted and production interfaces are unqualified |
-| SRS-09 execution | Actual separate Rust processes at unchanged limma pin; closed-form ordinary-statistic oracle | Consumer requires positive residual df for every selected row |
-| SRS-10 mapping | Exact source/target axes, explicit dispositions, replicate policy and source lineage | Real source/build mapping and C/R comparator acceptance |
-| T02 foundations | Frozen five-region and three-pathway synthetic receivers using existing Brown/CAMERA/BH code | Real estimand/calibration, covariance and cohort admission |
-| T03 foundations | FE/DL/PM and leave-one-study-out receiving with full families and ordinary SE | Shared-control joint contrasts and scientific E4 |
-| Optional factor core | Exact artifact bytes and bounded structural/domain scan | Model runtime, orthogonality and independent scientific benchmark |
+- **EPIC/EPICv2 references.** Ten pinned objects; complete positional census,
+  raw-ID lineage and conflict accounting. Remaining: Opaque mask bits/rows and
+  real-array C/R/Rust parity.
+- **SRS-09 observed M.** Checked borrowed views, direct QCDPB bridge, named
+  CSV and full status companion. Remaining: Declared provenance is not proof
+  of measurement; weighted and production interfaces are unqualified.
+- **SRS-09 execution.** Actual separate Rust processes at unchanged limma
+  pin; closed-form ordinary-statistic oracle. Remaining: Consumer requires
+  positive residual df for every selected row.
+- **SRS-10 mapping.** Exact source/target axes, explicit dispositions,
+  replicate policy and source lineage. Remaining: Real source/build mapping
+  and C/R comparator acceptance.
+- **T02 foundations.** Frozen five-region and three-pathway synthetic
+  receivers using existing Brown/CAMERA/BH code. Remaining: Real
+  estimand/calibration, covariance and cohort admission.
+- **T03 foundations.** FE/DL/PM and leave-one-study-out receiving with full
+  families and ordinary SE. Remaining: Shared-control joint contrasts and
+  scientific E4.
+- **Optional factor core.** Exact artifact bytes and bounded
+  structural/domain scan. Remaining: Model runtime, orthogonality and
+  independent scientific benchmark.
 
 ## Platform reference qualification
 

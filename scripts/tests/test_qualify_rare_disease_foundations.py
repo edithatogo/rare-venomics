@@ -321,6 +321,10 @@ class FoundationExchangeTests(unittest.TestCase):
                     )
                     self.assertEqual(code, int(error is not None))
                     receipt = json.loads((output / "receipt.json").read_text())
+                    self.assertIn(
+                        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+                        receipt["source_sha256"],
+                    )
                     self.assertFalse(receipt["scientific_admitted"])
                     self.assertFalse(receipt["production_ingestion_qualified"])
                     before = copy.deepcopy(receipt)

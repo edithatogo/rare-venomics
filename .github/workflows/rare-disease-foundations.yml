@@ -105,10 +105,13 @@ jobs:
       - name: Receive frozen regional, pathway and cross-study synthetic families
         if: success() || failure()
         run: |
+          fixture=research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json
+          frozen=7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9
+          printf '%s  %s\n' "$frozen" "$fixture" | sha256sum --check -
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/rare_disease_receiving.py \
             --native-root research/qualification/t07-synthetic-native-acceptance-2026-12-07/native-named \
             --summary-sha256 c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665 \
-            --contract research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json \
+            --contract "$fixture" \
             --output artifacts/verification/rare-disease-foundations/statistical-receipt.json
       - name: Retain synthetic inputs, outputs and receiving results
         if: always()
