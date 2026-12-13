@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/next_v02_review",
+  "review_type": "Independent scoped production code/source review",
+  "decision": "accepted_for_bounded_source_identity_qualification_after_repair",
+  "production_edits_by_reviewer": false,
+  "reviewed_candidate": {
+    "script": "scripts/v02_crotalus_source.py",
+    "initial_script_sha256": "140088e781b1f3fe88685115ee01d4559c652b525f3f49c34648894457effc4b",
+    "accepted_script_sha256": "9302bcf93bfa743921c45d22ba4694de1ff6fe45b7eb2a889f2e23b94f2737f2",
+    "tests": "scripts/tests/test_v02_crotalus_source.py",
+    "test_sha256": "f36b1e5ac227e998930103608b67d93e53f31b7551a3fefb1c759f491537726a",
+    "helper": "scripts/venomics_metadata.py",
+    "helper_sha256": "3f2208df4c001432a7b037717f9eea39595d9a7438e12d71e7af37060e0b2f51",
+    "contract": "research/qualification/v02-crotalus-source-2026-12-13/source-contract.json",
+    "contract_sha256": "dc7d4e9e12f8d0e9fd1cfeee598bfa43118ede967513fb7847eb3e35cebed18a"
+  },
+  "finding": {
+    "id": "completion_receipt_before_final_permission_success",
+    "initial_severity": "blocking_failure_semantics",
+    "initial_evidence": "initial-receipt-failure-probe.json",
+    "initial_observation": "An injected permission failure for the final receipt raised an exception while leaving a complete source_identity_qualified receipt with0644permissions.",
+    "repair": "A pending receipt is written, closed and assigned0600permissions before being renamed to the final completion name.",
+    "repair_evidence": "finalization-repair-review-v2.json",
+    "status": "resolved",
+    "independent_retests": [
+      "Pending receipt permission failure propagates and leaves no completed receipt",
+      "Final receipt rename failure propagates and leaves no completed receipt",
+      "Successful finalization creates only the final receipt with private modes",
+      "Both source projections remain byte-identical after the repair",
+      "Actual CLI refuses existing output with no changes and no private data in error output"
+    ],
+    "limitation": "No whole-directory transaction, filesystem durability or automatic partial-directory cleanup is claimed."
+  },
+  "source_validation": {
+    "source_and_provider_pins_verified": 6,
+    "reviewed_alias_pin_verified": 1,
+    "provider_md5_values": "Both supplied and computed MD5 values independently match actual source bytes. Production checks computed_md5; exact provider bytes are also SHA256-pinned.",
+    "independent_reconstruction": "Direct CSV/TSV identity-only reconstruction without importing production functions agrees with all private production rows.",
+    "oracle_agreement": "Production agrees with the earlier separately transcribed child oracle and the root oracle.",
+    "source_oracle_checks_passed": 147,
+    "specimen_rows": 9,
+    "sequencing_linked_source_labels": 8,
+    "rna_and_dna_linked_source_labels": 7,
+    "runs": 27,
+    "biosamples": 15,
+    "unknown_slots": 9,
+    "instrument_models_retained": {
+      "Sequel": 2,
+      "Sequel II": 18,
+      "Illumina HiSeq 2500": 7
+    },
+    "metadata_literals_checked": "Every consumed metadata field and source line mapping matches original source rows.",
+    "row_level_data_published": false,
+    "source_labels_present_in_peptide_table_and_crosswalk_without_sequencing_accession": 1
+  },
+  "tests": {
+    "initial_suite": "14passed before repair",
+    "accepted_suite": "15passed after repair",
+    "receipt": "targeted-tests-final.json",
+    "log": "targeted-tests-final.log",
+    "independent_finalization_checks": 6,
+    "synthetic_tests_cover": [
+      "Source/provider/alias pins",
+      "Provider identities/version/checksum/license",
+      "Explicit alias schema/collisions and no integer normalization",
+      "Run/specimen/material/platform/layout/selection joins",
+      "BioSample ownership",
+      "Unknown assay slots",
+      "Private publication projection",
+      "Fresh output, links, existing output and interrupted finalization"
+    ]
+  },
+  "privacy_and_scope": {
+    "source_summary": "Aggregate-only projection; no source specimen/run/BioSample/library rows, actual alias literals, peptide sequences or biological measurements",
+    "source_reader": "Only specimenID and geoID are consumed from the peptide table",
+    "private_modes": "Successful output directory0700 and output files0600",
+    "table_only_independent_animal_count": null,
+    "primary_paper_nine_animal_evidence": "Separate assessment remains required for a source-reported nine-animal statement; the parser does not infer animals from assays.",
+    "clinical_pairs_added": 0,
+    "analysis_admitted": false,
+    "raw_mirroring": "held; all three Figshare licenses remain null",
+    "submission_status": "Author-deposited submission sheet, not an independently verified current SRA status",
+    "publication_performed": false
+  },
+  "accepted_output_identities": [
+    {
+      "file": "crosswalk-summary.json",
+      "bytes": 5218,
+      "sha256": "de9ceaef8a356166ff1fd9108f55cf27fa70f3eaa98257c0c84698561c06304a",
+      "publication": "aggregate candidate"
+    },
+    {
+      "file": "crosswalk.private.json",
+      "bytes": 30156,
+      "sha256": "6a72d0b5526007a7567f863754cbeca0ce7a8f5b1f31bb4b8dd4f8aedcc40ce6",
+      "publication": "private only"
+    }
+  ],
+  "remaining_review_boundaries": [
+    "No biological or statistical analysis admission.",
+    "No raw-table or private-row redistribution approval.",
+    "No full repository native-hook/hosted CI acceptance claimed by this scoped review.",
+    "Package prose, work-package integration and final release allowlist must be reviewed at their actual final bytes.",
+    "Retain initial failing probe and failed output as historical evidence; publish only explicit aggregate review files, never the execution directories."
+  ],
+  "blocking_findings_remaining": 0,
+  "wording_clarification": "The one source unit without sequencing accessions is present in both the peptide table and specimen crosswalk; peptide-only is not used to imply it is absent from the crosswalk."
+}

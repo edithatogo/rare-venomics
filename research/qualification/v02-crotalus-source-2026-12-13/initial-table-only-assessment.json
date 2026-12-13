@@ -1,0 +1,85 @@
+{
+  "alias_count": 3,
+  "alias_policy": "Explicit reviewed mappings; original literals retained privately",
+  "analysis_admitted": false,
+  "assay_columns": [
+    "isoseq_PB",
+    "paired_end_ILL",
+    "DVbaits_targeted_capture_seq_PB",
+    "IObaits_targeted_capture_seq_PB"
+  ],
+  "biological_or_sequence_analysis_performed": false,
+  "blank_assay_semantics": "Unknown/not supplied; not a negative result or zero measurement",
+  "clinical_pairs_added": 0,
+  "consumed_peptide_fields": [
+    "specimenID",
+    "geoID"
+  ],
+  "counts": {
+    "analysis_admitted": false,
+    "clinical_pairs_added": 0,
+    "independent_animal_count": null,
+    "known_assay_slots": 27,
+    "known_slots_by_assay": [
+      4,
+      7,
+      8,
+      8
+    ],
+    "peptide_rows": 2955,
+    "sequencing_linked_source_labels": 8,
+    "source_labels_with_both": 7,
+    "source_labels_with_dna": 8,
+    "source_labels_with_rna": 7,
+    "source_labels_without_sequencing_accession": 1,
+    "source_specimen_labels": 9,
+    "unique_biosamples": 15,
+    "unique_runs": 27,
+    "unknown_assay_slots": 9,
+    "unknown_slots_by_assay": [
+      5,
+      2,
+      1,
+      1
+    ]
+  },
+  "ignored_peptide_fields": [
+    "Protein.accession.numbers",
+    "Protein.identification.probability",
+    "Exclusive.unique.peptide.count",
+    "Exclusive.unique.spectrum.count",
+    "Percentage.of.total.spectra",
+    "Percentage.sequence.coverage",
+    "Peptide.sequence",
+    "Peptide.start.index",
+    "Peptide.stop.index",
+    "Assigned",
+    "Other.Proteins",
+    "shortIDs",
+    "peptideID"
+  ],
+  "independence": "Unresolved; source specimen labels do not establish independent animals",
+  "manual_oracle_comparison": {
+    "assay_slots_compared": 36,
+    "blank_slots_preserved_as_unknown": 9,
+    "oracle_kind": "manual_source_oracle_separate_derivation_same_agent",
+    "populated_run_biosample_pairs_compared": 27,
+    "review_limit": "A separately transcribed agent oracle, not an external human adjudication.",
+    "specimen_rows_compared": 9,
+    "status": "agrees"
+  },
+  "oracle_input_identity": {
+    "file": "manual-oracle.private.json",
+    "raw_response_sha256": "e9786dc6b6ff830acc55adb7c1dcb7edf242b8c5fb872b90acf9f26b2096645f",
+    "size_bytes": 4256
+  },
+  "private_projection_identity": {
+    "bytes": 26907,
+    "file": "typed-crosswalk.private.json",
+    "sha256": "d940fda588e8bd3d5cf92ae2d77fb2d63a70b30d7c5d655fcf0cb9381269d58c"
+  },
+  "schema_version": 1,
+  "scope": "Source identity/cardinality qualification only",
+  "source_caveat": "Article collection count does not expand the received table cohort",
+  "source_id": "dowell-2025-crotalus-atrox-individual-source"
+}
