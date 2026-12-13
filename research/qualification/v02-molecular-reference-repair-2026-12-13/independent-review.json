@@ -1,0 +1,619 @@
+{
+  "schema_version": 2,
+  "review_id": "v02-molecular-reference-independent-final-review-20261213",
+  "candidate_revision": {
+    "observed_head_at_snapshot": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+    "state": "Existing PR235 ancestry with an uncommitted root-owned sequential repair; exact reviewed file hashes below bind this review. No final merge-commit identity is inferred.",
+    "accepted_code_files": [
+      {
+        "path": "scripts/v02_molecular_reference.py",
+        "bytes": 29370,
+        "sha256": "903ce06b65deb5ed757860e67afe6de5bb6c8ebb650889b0c14f456431047eb0"
+      },
+      {
+        "path": "scripts/tests/test_v02_molecular_reference.py",
+        "bytes": 21590,
+        "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9"
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+        "bytes": 3577,
+        "sha256": "6339432042343b4965ebbb2f285aa75709b56ad3b044309d1723be4a7794e696"
+      }
+    ],
+    "corrected_metadata_and_disclosure_files": [
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+        "bytes": 10212,
+        "sha256": "f8adb8a52dada15ff4be4567c5f6563115a449f3af9b763b570c1b0343efd4a6"
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+        "bytes": 5735,
+        "sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9"
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/README.md",
+        "bytes": 4163,
+        "sha256": "00051ad62540e8df58f4b32bf7bc7b959c621009ebac848fb0ae52eed8755ed4"
+      },
+      {
+        "path": "research/releases/2026-12-13-v02-molecular-reference/README.md",
+        "bytes": 1704,
+        "sha256": "c86ced14c7ff15e8b74d5944faa43f4a323f805e3e0cb4f225dbac2b10e5ba8a"
+      },
+      {
+        "path": "research/releases/2026-12-13-v02-molecular-reference/NOTICE.md",
+        "bytes": 1298,
+        "sha256": "d024493380b0caacf55656e0354c93bc9c7260220c9f6c24b411abf5674da230"
+      }
+    ],
+    "additional_inspected_context_files": [
+      {
+        "path": "research/qualification/v02-molecular-reference-2026-12-13/README.md",
+        "bytes": 2255,
+        "sha256": "a6ff829eab3e70d80b795f7bf79fd70e68c940c327b3a15c8361f56c827e1f04"
+      },
+      {
+        "path": "_typos.toml",
+        "bytes": 8325,
+        "sha256": "b9287b1ca0bcf93473c5fc33813f3c33dab15bfd0e7bc0a9957346a07f7c4021"
+      },
+      {
+        "path": "conductor/work-packages/WP-V02-MOLECULAR-REFERENCE-01.json",
+        "bytes": 2899,
+        "sha256": "29300ae429c6cbf8bd14cee0c5f7f4ba9cd9624b792f9547ed12170750e5b3f2"
+      }
+    ]
+  },
+  "scope": "Independent read-only engineering, exact source-metadata and public-disclosure review of the bounded V02 molecular-reference repair. No real-data network audit, scientific experiment, clinical admission or sequence-function inference.",
+  "execution_mode": "One actual independent child agent performed code/source review and offline engineering tests, separate from production writer root. A second actual child agent performed a bounded five-document disclosure subreview. These are AI-agent reviews, not human expert or independent-model validation.",
+  "reviewers": [
+    {
+      "agent_id": "/root/review_hf_publication",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "limited_role": "R03 accession/version/length metadata QA only; no assay validation.",
+      "production_edits": false
+    },
+    {
+      "agent_id": "/root/review_hf_publication/find_morbakka_hf",
+      "roles": [
+        "R06"
+      ],
+      "scope": "Five-document disclosure, rights-language and claim-limit review only; no code execution or source retrieval in that subreview.",
+      "production_edits": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "V02-R1",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Malformed numeric source fields cannot become successful accession/length checks.",
+      "evidence": [
+        "scripts/v02_molecular_reference.py SHA256228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc",
+        "initial/results.json:query-adapter-must-not-coerce-malformed-numeric-inputs"
+      ],
+      "interpretation": "Strict validation in the pure helper is bypassed by lossy query normalization. This is a reproducible engineering issue, not evidence that any retained real provider value is malformed.",
+      "recommended_action": "Retain the regression controls and the initial failed review alongside this repaired-candidate review.",
+      "status": "resolved",
+      "original_observation": "The query adapter applies int() before the strict reconciler sees values. Four synthetic provider cases were accepted: slen1000.75 became1000; slenTrue became1; countTrue and numeric count1.75 became1. Each produced matches_pin=true and count_complete=true.",
+      "observation": "The query adapter now validates exact nonnegative integers or canonical decimal count strings, exact positive integer lengths and canonical UID strings before reconciliation. An explicit summary UID must equal the requested key.",
+      "repair_evidence": [
+        "scripts/v02_molecular_reference.py:_query_count",
+        "scripts/v02_molecular_reference.py:query_morbakka_cubozoa_audit",
+        "final/results.json:query-adapter-must-not-coerce-malformed-numeric-inputs",
+        "final/results.json:query-adapter-rejects-malformed-and-misbound-identities"
+      ],
+      "reverification": "All four original malformed-number counterexamples now reject. Eight additional malformed or misbound UID cases reject. The final 14-test suite includes adapter regressions."
+    },
+    {
+      "id": "V02-R2",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "The reported input identity must bind the bytes that passed source validation.",
+      "evidence": [
+        "scripts/v02_molecular_reference.py:run_audit",
+        "initial/results.json:receipt-must-bind-validated-input-bytes",
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py initial SHA256c2f535a7121e09e572b2c3bc433127aedd6030d03766a07fe65dc2807ac3e690"
+      ],
+      "interpretation": "A receipt can describe different bytes from those consumed, even though no original retained source was changed during this review.",
+      "recommended_action": "Retain the regression controls and the initial failed review alongside this repaired-candidate review.",
+      "status": "resolved",
+      "original_observation": "A mocked fetcher appended a space to a temporary synthetic comparison after validation. run_audit still wrote two matches but attributed them to the new, unvalidated file hash. Replay also reads inputs and later rehashes their paths; that analogous replay path was identified statically, not executed with a mutation.",
+      "observation": "The inventory loader now returns the pins together with identities computed from the same captured, validated input bytes. The live audit uses those identities and the offline replay binds the captured inventory, snapshot and code.",
+      "repair_evidence": [
+        "scripts/v02_molecular_reference.py:load_received_morbakka_inventory",
+        "scripts/v02_molecular_reference.py:run_audit",
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+        "final/results.json:receipt-must-bind-validated-input-bytes",
+        "final/results.json:offline-replay-input-identities-bind-consumed-source-and-code"
+      ],
+      "reverification": "Changing the temporary comparison path after validation leaves the receipt bound to the original consumed SHA-256. The final replay independently reproduced all seven source/code bindings."
+    },
+    {
+      "id": "V02-D1",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Saved record-count coverage and verified search-ID coverage must remain distinct.",
+      "evidence": [
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/README.md",
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+        "disclosure-subreview.json:D1"
+      ],
+      "observation": "The initial wording could imply that search-ID coverage was independently verified. The revised README explicitly states that it remains unverified (null).",
+      "interpretation": "The report contains 45 records against a reported count of 45, but original search-ID bodies were not re-read.",
+      "recommended_action": "Keep the explicit null/unverified limitation in subsequent summaries.",
+      "status": "resolved"
+    },
+    {
+      "id": "V02-D2",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "A portable public metadata projection should omit unnecessary absolute private workspace locations.",
+      "evidence": [
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+        "disclosure-subreview.json:D2"
+      ],
+      "observation": "The public receipt now uses logical private identities or repository-relative paths and records the unchanged original private review hash. All accession/length facts, source bytes and source hashes remain identical.",
+      "interpretation": "The earlier paths were not raw-source disclosure; the projection improves public metadata accuracy and portability without changing source evidence.",
+      "recommended_action": "Retain the full original privately and publish only the reviewed projection.",
+      "status": "resolved"
+    },
+    {
+      "id": "V02-S1",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "All received accession/version/length comparisons derive from accepted original sources.",
+      "evidence": [
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+        "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+        "final/results.json:actual-sixteen-pins-match-original-byte-oracle",
+        "final/results.json:offline-replay-matches-all-sixteen-original-byte-pins"
+      ],
+      "observation": "The exact accepted comparison was recovered at 60,677 bytes and its accepted SHA-256. The reviewed loader and offline replay agree with the independently counted original-source oracle for all 16 pins: eight BK and eight PV. Without the private comparison, all eight BK versions remain present with unknown expected length and cannot count as successful length matches.",
+      "interpretation": "This is accession/length metadata QA. It supplies no new independent animals, paired biological observations, alignment, function, orthology or clinical evidence.",
+      "recommended_action": "Preserve the source QA and biological-unit limits.",
+      "status": "resolved"
+    },
+    {
+      "id": "V02-G1",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Scoped review acceptance must not be presented as final merge or Hub delivery.",
+      "evidence": [
+        "conductor/work-packages/WP-V02-MOLECULAR-REFERENCE-01.json",
+        "research/releases/2026-12-13-v02-molecular-reference/README.md"
+      ],
+      "observation": "The reviewed code and corrected metadata are ready to proceed through existing gates. A final release manifest was not present for this review, and no current-head native-hook, complete hosted acceptance, receiving-main identity or immutable HF read-back is established by this reviewer.",
+      "interpretation": "These remain separate package and publication gates; they do not invalidate the completed bounded code/source checks.",
+      "recommended_action": "Finish the exact-manifest selection review and required current-base native-hook, hosted, receiving and publication checks before claiming delivery.",
+      "status": "held"
+    }
+  ],
+  "decision": "accept_scoped_code_source_metadata_and_reviewed_public_documents_for_existing_receiving_gates",
+  "acceptance_boundary": {
+    "unresolved_substantive_code_or_metadata_findings": 0,
+    "original_two_engineering_findings_resolved": true,
+    "document_findings_resolved": true,
+    "final_manifest_selection_accepted": false,
+    "native_hook_or_hosted_checks_accepted_by_this_review": false,
+    "merge_or_receiving_main_verified": false,
+    "hf_delivery_verified": false,
+    "scientific_or_clinical_admission": false
+  },
+  "limitations": [
+    "All adversarial provider rows and deliberately mutated comparison files were temporary invented fixtures. Accepted original source objects remained read-only.",
+    "The actual private comparison was read only for source-bound metadata identity; no private source payload, raw sequence, clinical record or annotation is included in this review.",
+    "The historical query has 45 unique summaries against a reported count of 45. Its original HTTP bodies and search-ID coverage were not reconstructed. ID coverage remains null.",
+    "The absence observation concerns 702 bp whole-record lengths in the retained snapshot only. Cited identity, feature/subsequence and database-wide absence remain unresolved.",
+    "The sixteen references are not sixteen independent animals or fourteen-pair clinical-study extensions. Original source reuse and specimen/context holds remain unchanged.",
+    "Bothrops and Cubozoa UniProt examples and Europe PMC first pages remain bounded reference queries, not complete inventories, measured-protein identification, validated structures, systematic literature or novelty evidence.",
+    "This review does not replace the existing installed-hook, hosted CI, current-main receiving or trusted publisher gates."
+  ],
+  "evidence": {
+    "runtime": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "network": "socket connect APIs blocked for the entire execution",
+    "commands": {
+      "public_command_template": "PYTHONDONTWRITEBYTECODE=1 <pinned Python 3.15.2> private/reviewer/final/run_independent.py",
+      "template_note": "Logical locations are used here; the exact executed command and exit status are retained in the privately identified execution receipt.",
+      "exit_code": 0
+    },
+    "verification_counts": {
+      "focused_unittest_tests": 14,
+      "focused_failures": 0,
+      "focused_errors": 0,
+      "review_check_groups": 15,
+      "review_check_group_count_note": "The 15 groups include the group wrapping the focused test suite; there are 14 further independent groups. Counts are not added as independent test totals.",
+      "review_check_groups_failed": 0,
+      "final_metadata_rechecks": 6,
+      "final_metadata_recheck_failures": 0
+    },
+    "checks": [
+      {
+        "id": "committed-tests-offline",
+        "passed": true,
+        "observed": {
+          "run": 14,
+          "failures": 0,
+          "errors": 0
+        }
+      },
+      {
+        "id": "actual-sixteen-pins-match-original-byte-oracle",
+        "passed": true,
+        "observed": {
+          "BK067245.1": 4251,
+          "BK067246.1": 2591,
+          "BK067247.1": 3855,
+          "BK067248.1": 3221,
+          "BK067249.1": 3451,
+          "BK067250.1": 4926,
+          "BK067251.1": 3198,
+          "BK067252.1": 2195,
+          "PV987722.1": 3248,
+          "PV987723.2": 1021,
+          "PV987724.1": 2689,
+          "PV987725.1": 1753,
+          "PV987726.1": 1837,
+          "PV987727.1": 3790,
+          "PV987728.2": 1568,
+          "PV987729.2": 2083
+        }
+      },
+      {
+        "id": "all-bk-retained-as-unknown-without-comparison",
+        "passed": true,
+        "observed": {
+          "total": 16,
+          "unknown": 8
+        }
+      },
+      {
+        "id": "explicit-id-coverage-and-sixteen-matches",
+        "passed": true,
+        "observed": {
+          "matched": 16,
+          "count_complete": true,
+          "id_coverage": true
+        }
+      },
+      {
+        "id": "count-equality-alone-does-not-verify-ids",
+        "passed": true,
+        "observed": {
+          "count_complete": true,
+          "id_coverage": null
+        }
+      },
+      {
+        "id": "pure-reconciler-malformed-identity-family",
+        "passed": true,
+        "observed": {
+          "equal-count-wrong-last-id": "ValueError",
+          "duplicate-version-different-uid": "ValueError",
+          "duplicate-uid-different-version": "ValueError",
+          "boolean-length": "ValueError",
+          "float-length": "ValueError",
+          "missing-accession": "ValueError",
+          "empty-uid": "ValueError"
+        }
+      },
+      {
+        "id": "702-whole-record-preserves-cited-identity-hold",
+        "passed": true,
+        "observed": {
+          "pinned_accession_reconciliation": {
+            "EXAMPLE1.1": {
+              "expected_bp": 702,
+              "observed_bp": 702,
+              "version_observed": true,
+              "matches_pin": true,
+              "length_comparison": "match"
+            }
+          },
+          "morbakka_query_record_count_complete": true,
+          "morbakka_query_id_coverage_verified": true,
+          "morbakka_702bp_whole_record_observed": true,
+          "cited_702bp_identity_resolved": false,
+          "feature_or_subsequence_absence_established": false,
+          "resolution_note": "Matched 1/1 received version-and-length pins; 0 expected lengths unavailable. A 702 bp whole-record length was observed among the 1 records returned for this recorded query and snapshot. The cited 702 bp identity remains unresolved. Feature/subsequence absence and database-wide absence are not established."
+        }
+      },
+      {
+        "id": "query-adapter-must-not-coerce-malformed-numeric-inputs",
+        "passed": true,
+        "observed": {
+          "float-slen": {
+            "rejected": true
+          },
+          "boolean-slen": {
+            "rejected": true
+          },
+          "boolean-count": {
+            "rejected": true
+          },
+          "numeric-float-count": {
+            "rejected": true
+          }
+        }
+      },
+      {
+        "id": "receipt-must-bind-validated-input-bytes",
+        "passed": true,
+        "observed": {
+          "rejected": false,
+          "validated_sha256": "bf1e3d4e2313a66911effbd54d6dbb9633f11888d42a7b6e2bfa9ef1d3385b85",
+          "reported_sha256": "bf1e3d4e2313a66911effbd54d6dbb9633f11888d42a7b6e2bfa9ef1d3385b85",
+          "accepted_matches": 2
+        }
+      },
+      {
+        "id": "query-adapter-rejects-malformed-and-misbound-identities",
+        "passed": true,
+        "observed": {
+          "integer-uid": "ValueError",
+          "boolean-uid": "ValueError",
+          "zero-uid": "ValueError",
+          "leading-zero-uid": "ValueError",
+          "whitespace-uid": "ValueError",
+          "uid-list-is-string": "ValueError",
+          "mismatched-summary-uid": "ValueError",
+          "numeric-summary-uid": "ValueError"
+        }
+      },
+      {
+        "id": "offline-replay-retains-count-identity-and-702-limitations",
+        "passed": true,
+        "observed": {
+          "record_count": 45,
+          "reported_query_count": 45,
+          "fresh_http_requests": 0,
+          "raw_http_bodies_available_in_snapshot": false,
+          "morbakka_query_record_count_complete": true,
+          "morbakka_query_id_coverage_verified": null,
+          "morbakka_702bp_whole_record_observed": false,
+          "cited_702bp_identity_resolved": false,
+          "feature_or_subsequence_absence_established": false
+        }
+      },
+      {
+        "id": "offline-replay-matches-all-sixteen-original-byte-pins",
+        "passed": true,
+        "observed": {
+          "pins": 16,
+          "matched": 16
+        }
+      },
+      {
+        "id": "offline-replay-input-identities-bind-consumed-source-and-code",
+        "passed": true,
+        "observed": [
+          {
+            "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+            "bytes_match": true,
+            "sha256_match": true
+          },
+          {
+            "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+            "bytes_match": true,
+            "sha256_match": true
+          },
+          {
+            "path": "private/reference-comparison.json",
+            "bytes_match": true,
+            "sha256_match": true
+          },
+          {
+            "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+            "bytes_match": true,
+            "sha256_match": true
+          },
+          {
+            "path": "research/qualification/v02-molecular-reference-2026-12-13/provenance.json",
+            "bytes_match": true,
+            "sha256_match": true
+          },
+          {
+            "path": "scripts/v02_molecular_reference.py",
+            "bytes_match": true,
+            "sha256_match": true
+          },
+          {
+            "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+            "bytes_match": true,
+            "sha256_match": true
+          }
+        ]
+      },
+      {
+        "id": "root-retained-replay-has-same-scientific-metadata-and-limits",
+        "passed": true,
+        "observed": {
+          "compared_fields": 12,
+          "retained_source_hashes_require_current_code_refresh": true
+        }
+      },
+      {
+        "id": "reviewed-copy-source-unchanged",
+        "passed": true,
+        "observed": 12
+      }
+    ],
+    "final_metadata_recheck": [
+      {
+        "id": "three-tested-code-files-unchanged",
+        "passed": true,
+        "observed": [
+          {
+            "path": "scripts/v02_molecular_reference.py",
+            "matches_reviewed_code": true
+          },
+          {
+            "path": "scripts/tests/test_v02_molecular_reference.py",
+            "matches_reviewed_code": true
+          },
+          {
+            "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+            "matches_reviewed_code": true
+          }
+        ]
+      },
+      {
+        "id": "final-root-replay-equals-independent-replay-except-time",
+        "passed": true,
+        "observed": {
+          "compared_top_level_fields": 18,
+          "all_seven_input_bindings_included": true
+        }
+      },
+      {
+        "id": "public-source-projection-preserves-source-facts",
+        "passed": true,
+        "observed": [
+          "pins",
+          "pin_mapping",
+          "total_records",
+          "original_retrieval",
+          "mapping_schema",
+          "scope",
+          "disposition"
+        ]
+      },
+      {
+        "id": "public-source-projection-retains-original-review-identity",
+        "passed": true
+      },
+      {
+        "id": "public-source-projection-excludes-workspace-paths",
+        "passed": true
+      },
+      {
+        "id": "qualification-readme-identifies-id-coverage-as-unverified",
+        "passed": true
+      }
+    ],
+    "retained_historical_source_files": {
+      "head": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+      "files": [
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/bothrops-toxin-reference.json",
+          "bytes": 23773,
+          "sha256": "fcb7c8404ed38d3b2ea861b78852fc9426d8365d32d7e1172bd270180ed52b3f",
+          "unchanged_from_pr235_head": true
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+          "bytes": 45763,
+          "sha256": "350a4a1308af98c1dab6e9cc47da0882a2f55d0eae74f6347571590d0ec61fed",
+          "unchanged_from_pr235_head": true
+        },
+        {
+          "path": "research/qualification/v02-molecular-reference-2026-12-13/provenance.json",
+          "bytes": 13046,
+          "sha256": "6789eaeff70995b2c829fc39b99033ae0dce97c2f8ad5ca1214b63f9fe722047",
+          "unchanged_from_pr235_head": true
+        },
+        {
+          "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+          "bytes": 29044,
+          "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+          "unchanged_from_pr235_head": true
+        },
+        {
+          "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+          "bytes": 26048,
+          "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+          "unchanged_from_pr235_head": true
+        }
+      ],
+      "all_unchanged": true
+    },
+    "source_identities": {
+      "private_accepted_comparison": {
+        "path": "private/reference-comparison.json",
+        "bytes": 60677,
+        "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449"
+      },
+      "original_private_source_recovery_review_sha256": "0480dbe0e5720f45a58448261e819255471c8fffec8afd856cfc59654eeb8021",
+      "public_source_projection": {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+        "bytes": 10212,
+        "sha256": "f8adb8a52dada15ff4be4567c5f6563115a449f3af9b763b570c1b0343efd4a6"
+      },
+      "final_reconciliation": {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+        "bytes": 5735,
+        "sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9"
+      }
+    },
+    "review_artifacts": [
+      {
+        "path": "private/reviewer/initial/initial-review.json",
+        "bytes": 10358,
+        "sha256": "665db6dfbf353625580902c038ab2611adf49cb0994c67affdaab947a6396cbb"
+      },
+      {
+        "path": "private/reviewer/initial/results.json",
+        "bytes": 4162,
+        "sha256": "59dd2126c71753f9fef838574a5460657d746925b715b88f08553b01e1dcf953"
+      },
+      {
+        "path": "private/reviewer/final/run_independent.py",
+        "bytes": 12374,
+        "sha256": "3b47729c7ccd7c762d6867168c12a9bf50f69d30fe46df1cc131028a7ae26117"
+      },
+      {
+        "path": "private/reviewer/final/results.json",
+        "bytes": 6551,
+        "sha256": "0f0270be6bd5fd3a0ea6bcc16c475fc696b9c2de1792ec5f4cfd3881f111a4c2"
+      },
+      {
+        "path": "private/reviewer/final/focused-tests.log",
+        "bytes": 2597,
+        "sha256": "f26e176748585854cab568f3222f4d68132feec0158fa9e489fbd74fd60a142f"
+      },
+      {
+        "path": "private/reviewer/final/execution.json",
+        "bytes": 460,
+        "sha256": "39d1fafc4feca7497da9e6804f9b561454522a3ba22352d75c88125e3ca716f9"
+      },
+      {
+        "path": "private/reviewer/final/independent-replay.json",
+        "bytes": 5735,
+        "sha256": "8180d82ecd54e6ec4ff96e12cb6c021b637c9c13a2121489e36bdd4bbb9e3c3d"
+      },
+      {
+        "path": "private/reviewer/final-metadata/recheck.json",
+        "bytes": 3756,
+        "sha256": "d5936a8ef3b5fb3874ef585f6dd5182beaf82c4b04ebf260d2e1d63274fd86f4"
+      },
+      {
+        "path": "private/reviewer/disclosure-subreview.json",
+        "bytes": 11565,
+        "sha256": "412f01d4c3a6b5a636bbb74308635872382e0378ec292d84f8a98d2ef498d832"
+      }
+    ],
+    "disclosure_subreview": {
+      "review_id": "v02-molecular-reference-disclosure-subreview-20261213",
+      "sha256": "412f01d4c3a6b5a636bbb74308635872382e0378ec292d84f8a98d2ef498d832",
+      "resolved_findings": [
+        "D1",
+        "D2"
+      ],
+      "open_findings": []
+    }
+  },
+  "adversarial_findings": [
+    "V02-R1",
+    "V02-R2",
+    "V02-D1",
+    "V02-D2"
+  ],
+  "strongest_alternative_explanation": "A passing pure helper can conceal a lossy query adapter, a receipt can hash unconsumed changed bytes, and a complete record count can be mistaken for original search-ID coverage. Furthermore, accession agreement can be misread as independent animals or identification of the cited biological object. The repaired code and scoped report explicitly separate these cases.",
+  "attempted_falsification": "Replayed the original four malformed numeric provider cases and source-file-change counterexample; challenged eight additional UID shapes or mismatches, duplicate/accession identities, equal-count wrong-ID coverage and unknown expected lengths. Independently replayed all 45 retained summary records using the exact accepted comparison and independently recovered 16-pin oracle, with sockets blocked. Confirmed unchanged historical outputs and corrected final public metadata.",
+  "decision_impact": "Both initial major engineering findings and both minor publication findings are resolved on the exact recorded hashes. The bounded code and metadata increment can proceed to existing acceptance gates. No final-manifest, merge, HF delivery or new scientific conclusion is claimed."
+}

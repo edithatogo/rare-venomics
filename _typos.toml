@@ -16,8 +16,6 @@
 "hda65f42_10" = "hda65f42_10"
 "espace" = "espace"
 "EHR" = "EHR"
-"Bitis" = "Bitis"
-"Ba" = "Ba"
 
 # Verbatim GEO source titles in the original catalogue and its retained release.
 [type.retained_geo_title]
@@ -313,3 +311,21 @@ extend-glob = ['n2-independent-searches.json']
 extend-glob = ['morbakka-cubozoa-audit.json']
 [type.venomics_retained_morbakka_cubozoa_audit.extend-words]
 'ACN' = 'ACN'
+
+# Literal taxon and source protein labels in the retained UniProt response projection.
+[type.venomics_retained_uniprot_reference]
+extend-glob = [
+  'bothrops-toxin-reference.json',
+  'initial-independent-review.json',
+  'ownership-reconciliation.json',
+  'independent-code-source-review.json',
+]
+[type.venomics_retained_uniprot_reference.extend-words]
+'Bitis' = 'Bitis'
+'Ba' = 'Ba'
+
+# Exact concatenated hash in the retained independent review of the first candidate.
+[type.venomics_molecular_review_hash]
+extend-glob = ['independent-review.json']
+[type.venomics_molecular_review_hash.extend-identifiers]
+'SHA256228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc' = 'SHA256228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc'

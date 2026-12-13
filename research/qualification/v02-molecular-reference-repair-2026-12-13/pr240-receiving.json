@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "record_type": "observed_helper_package_receiving",
+  "observed_at_utc": "2026-12-13T03:41:51.823133+00:00",
+  "pull_request": 240,
+  "source_revision": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+  "parent": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+  "tree": "5f406cdcee6608712009c82091bef4e8e51b263e",
+  "source_tree_sha256": "0ccb501093ae5ee0958bf5d7523e22d73b39734d681ff6439e6d714993ccc76c",
+  "candidate_head": "5ed4247d95b38b6afb3310241628c996eb74418e",
+  "candidate_native_hook": {
+    "run": 49060998731,
+    "artifact": 16653607771,
+    "sha256": "c9ab2b486bd90775b531a9326fa877cfd2b4b9e41725434d402ea6a7604c2827",
+    "tree_matched": true,
+    "all_44_full_checks_passed": true,
+    "all_12_exact_head_contexts_passed": true
+  },
+  "receiving": {
+    "strict_run": 49061710837,
+    "assurance_run": 49061711099,
+    "strict_artifact": 16654034101,
+    "strict_artifact_sha256": "df8e5ae1db651ede080f1fe0ed050e5c7e1c59c08c97b490f2e7fb671a386232",
+    "all_44_full_checks_passed": true,
+    "all_seven_assurance_jobs_passed": true,
+    "changed_blob_count": 26,
+    "all_changed_blobs_match": true,
+    "root_independent_source_fingerprint_reconstruction": true,
+    "root_read_actual_candidate_and_receiving_artifacts": true
+  },
+  "retained_findings": {
+    "python_codeql": 4,
+    "presidio_advisories": 1,
+    "opengrep_existing_reviewed_disposition": 2,
+    "qodana_advisories": 6,
+    "grype_matches": 0
+  },
+  "evidence": [
+    {
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/pr240-candidate-review.json",
+      "bytes": 18017,
+      "sha256": "dda592cb124aca35a63719f40e375036f477d987b51b49a4db4b4e72f77074e5"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/pr240-independent-receiving.json",
+      "bytes": 40811,
+      "sha256": "23615625a957958a13aeded4a8d6a6089bf08304d146f4053012d487fc05b451"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/pr240-receiving-blob-readback.json",
+      "bytes": 6408,
+      "sha256": "3b140567e59b613e6cfc7f0e789aa5e901553bf5b6b01f7407047a2e94bbc6fd"
+    }
+  ],
+  "limits": [
+    "Engineering helper acceptance only; original scientific results and clinical admission unchanged.",
+    "Local before/after full-verifier failures remain retained; they were not waived or relabelled as passes.",
+    "The existing publisher was still running at the independent observation; no new publication is required or claimed for this helper repair."
+  ]
+}

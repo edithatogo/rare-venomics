@@ -1,0 +1,471 @@
+{
+  "schema_version": 1,
+  "review_id": "v02-molecular-reference-followup-publication-selection-20261213",
+  "status": "accepted_publication_selection",
+  "reviewed_at_utc": "2026-12-13T03:51:52.325248+00:00",
+  "reviewer": {
+    "agent_id": "/root/review_pgx_arithmetic",
+    "roles": [
+      "R06 publication selection and provenance"
+    ],
+    "independent_of_production_writer": true,
+    "code_semantics_reviewed_here": false
+  },
+  "repository": "edithatogo/rare-venomics",
+  "release_id": "2026-12-13-v02-molecular-reference",
+  "scope": "Read-only independent publication selection for the corrected molecular-reference follow-up after the earlier PR235 was received. Exact expected-source pins, disclosure and wording checks are retained on unchanged content; the integration-only delta, all final payload identities, registration and current base are rechecked. This accepts eligibility for existing receiving/publication gates, not delivery.",
+  "candidate_binding": {
+    "kind": "exact current content on the received-main followup worktree before commit",
+    "base_before_increment": "302b9e88b3d40cff8d6306e3144ba768b27cacc2",
+    "retained_source_snapshot_revision": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+    "actual_receiving_revision_of_this_repair": null,
+    "original_pr235_already_received": true,
+    "all_selected_files_stable_across_final_recheck": true
+  },
+  "manifest": {
+    "path": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+    "bytes": 7113,
+    "sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+    "git_blob": "db098981b7748ae85d99a1697faf0196e77b0ee8",
+    "expected_sha256_matches": true,
+    "object_count": 10,
+    "selected_payload_bytes": 113298,
+    "dataset_repo_id": "edithatogo/rare-omics-atlas",
+    "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+    "qualification_source_repository": "https://github.com/edithatogo/rare-venomics",
+    "source_repository_note": "The legacy publisher repository identity is retained by the existing trusted publisher contract; the qualification source repository is explicitly rare-venomics."
+  },
+  "selected_objects": [
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/README.md",
+      "size_bytes": 4153,
+      "sha256": "7f5bf87509a5003ce27266cda2ed64a0758eff700ce79baade96a9fcec07c78f",
+      "git_blob": "b853af0dcb2cbe76dd926bed2a9b67598d995016",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/qualification/README.md",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "metadata, source QA or documentation"
+    },
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+      "size_bytes": 10212,
+      "sha256": "f8adb8a52dada15ff4be4567c5f6563115a449f3af9b763b570c1b0343efd4a6",
+      "git_blob": "af7b5efa2ebcd25f3b304f975ff72208ea95ef05",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/qualification/source-pin-recovery.json",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "metadata, source QA or documentation"
+    },
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+      "size_bytes": 5735,
+      "sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9",
+      "git_blob": "e5e7f8dcdc31264dd388574017fb6f08d8006bec",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/qualification/morbakka-reconciliation.json",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "metadata, source QA or documentation"
+    },
+    {
+      "source_path": "scripts/v02_molecular_reference.py",
+      "size_bytes": 29370,
+      "sha256": "903ce06b65deb5ed757860e67afe6de5bb6c8ebb650889b0c14f456431047eb0",
+      "git_blob": "74b45910cf97d968dcf805a144aaeb59346f36da",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/code/v02_molecular_reference.py",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "repository code and synthetic fixture"
+    },
+    {
+      "source_path": "scripts/tests/test_v02_molecular_reference.py",
+      "size_bytes": 21590,
+      "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+      "git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/code/test_v02_molecular_reference.py",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "repository code and synthetic fixture"
+    },
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+      "size_bytes": 3577,
+      "sha256": "6339432042343b4965ebbb2f285aa75709b56ad3b044309d1723be4a7794e696",
+      "git_blob": "42f47b92c9de09ecc5847181b4f080816734ac12",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/code/replay_saved_metadata.py",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "repository code and synthetic fixture"
+    },
+    {
+      "source_path": "research/releases/2026-12-13-v02-molecular-reference/README.md",
+      "size_bytes": 1704,
+      "sha256": "c86ced14c7ff15e8b74d5944faa43f4a323f805e3e0cb4f225dbac2b10e5ba8a",
+      "git_blob": "b976d3bcddd23fb95b31e18ba1e5c08bb1d23827",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/README.md",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "metadata, source QA or documentation"
+    },
+    {
+      "source_path": "research/releases/2026-12-13-v02-molecular-reference/NOTICE.md",
+      "size_bytes": 1298,
+      "sha256": "d024493380b0caacf55656e0354c93bc9c7260220c9f6c24b411abf5674da230",
+      "git_blob": "f71041bb616e48645120f8dba821e62cc29a0657",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/NOTICE.md",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "metadata, source QA or documentation"
+    },
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/independent-review.json",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/qualification/independent-review.json",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "size_bytes": 28951,
+      "sha256": "050feda7f81365c34659705c87078996760c97f7f26bcef0e97972a1042375a0",
+      "git_blob": "3d65312d105fb4e93d3d3af503912316be35f00e",
+      "identity_verified": true,
+      "selected_content_category": "metadata, source QA or documentation"
+    },
+    {
+      "source_path": "research/releases/2026-12-13-v02-molecular-reference/packaging.json",
+      "size_bytes": 6708,
+      "sha256": "73538a8768f3fb9eb3eec849bfdde7be6eee4be9635bf78b26a8d0f1a4df9dc0",
+      "git_blob": "ba2e928d781e83d74ca2f9ba4208805d64ea67e6",
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/packaging.json",
+      "kind": "metadata",
+      "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md.",
+      "identity_verified": true,
+      "selected_content_category": "metadata, source QA or documentation"
+    }
+  ],
+  "packaging": {
+    "path": "research/releases/2026-12-13-v02-molecular-reference/packaging.json",
+    "bytes": 6708,
+    "sha256": "73538a8768f3fb9eb3eec849bfdde7be6eee4be9635bf78b26a8d0f1a4df9dc0",
+    "git_blob": "ba2e928d781e83d74ca2f9ba4208805d64ea67e6",
+    "all_nine_non_packaging_objects_exactly_match_manifest": true,
+    "self_reference_not_introduced": true,
+    "raw_source_sequences_selected": false,
+    "private_source_archive_selected": false,
+    "full_private_comparison_selected": false,
+    "human_records_selected": false,
+    "scientific_consumers": []
+  },
+  "registration": {
+    "pipeline": {
+      "path": "research/experiments/pipeline.json",
+      "bytes": 32814,
+      "sha256": "bf2b5ceaebdc97fa2e618852a49caa00625bcc3dacccdbb33cbeedf8e540aecc",
+      "git_blob": "6b09d471727fa1c295e32bad04af3252bb7aff8e"
+    },
+    "entry": {
+      "id": "2026-12-13-v02-molecular-reference",
+      "manifest": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+      "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    "matching_input_entries": 1,
+    "consumer_count": 0,
+    "stage_references": 0,
+    "all_existing_input_entries_unchanged": true,
+    "all_stages_and_other_pipeline_configuration_unchanged": true,
+    "base_revision": "302b9e88b3d40cff8d6306e3144ba768b27cacc2",
+    "existing_publisher_components_unchanged": [
+      {
+        "path": "tools/hf-release/publisher.py",
+        "bytes": 52881,
+        "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+        "git_blob": "4bd979052d42a1e747238009c89f7e30a482a4fa",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "tools/hf-release/pipeline.py",
+        "bytes": 42266,
+        "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+        "git_blob": "02284b4f1b135f7e45a9dd5e6759d4d44d12f72a",
+        "unchanged_from_base": true
+      },
+      {
+        "path": ".github/workflows/publish-hf.yml",
+        "bytes": 49102,
+        "sha256": "0071124f648182b225339c0aa11a0f2719b866c807b274871b0a68c53a3eb770",
+        "git_blob": "d99921b85ac449995bb1db1839bf0bd4e53efa19",
+        "unchanged_from_base": true
+      }
+    ]
+  },
+  "independent_expected_pin_check": {
+    "receiving_record": {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 26048,
+      "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+      "git_blob": "4ddce87f4e73f61a1a82d646c6882f46d8203592"
+    },
+    "accepted_comparison": {
+      "logical_path": "private/reference-comparison.json",
+      "bytes": 60677,
+      "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449",
+      "checked_against": "receiving.json:morbakka.result",
+      "selected_for_publication": false
+    },
+    "expected_values_derived_from": "Previously accepted tpa_reference and received_pv_reference maps after exact byte-size/SHA256 verification, not the observed query.",
+    "version_fields_equal_accession_keys": true,
+    "expected_bk_set_matches_receiving_tpa_versions": true,
+    "expected_records": 16,
+    "bk_records": 8,
+    "bk_total_bp": 27688,
+    "pv_records": 8,
+    "pv_total_bp": 17989,
+    "public_recovery_pin_mapping_equals_accepted_mapping": true,
+    "reconciliation_expected_mapping_equals_accepted_mapping": true,
+    "all_expected_pins": {
+      "BK067252.1": 2195,
+      "BK067251.1": 3198,
+      "BK067250.1": 4926,
+      "BK067249.1": 3451,
+      "BK067248.1": 3221,
+      "BK067247.1": 3855,
+      "BK067246.1": 2591,
+      "BK067245.1": 4251,
+      "PV987722.1": 3248,
+      "PV987723.2": 1021,
+      "PV987724.1": 2689,
+      "PV987725.1": 1753,
+      "PV987726.1": 1837,
+      "PV987727.1": 3790,
+      "PV987728.2": 1568,
+      "PV987729.2": 2083
+    },
+    "saved_query_unique_accessions": 45,
+    "saved_query_unique_uids": 45,
+    "saved_query_reported_count": 45,
+    "all_16_observed_lengths_match_expected": true,
+    "original_search_id_coverage_verified": null,
+    "whole_record_702bp_observed": false,
+    "cited_702bp_identity_resolved": false,
+    "feature_or_subsequence_absence_established": false,
+    "all_seven_reconciliation_input_bindings": [
+      {
+        "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+        "bytes": 29044,
+        "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+        "byte_size_and_sha256_match": true
+      },
+      {
+        "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+        "bytes": 26048,
+        "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+        "byte_size_and_sha256_match": true
+      },
+      {
+        "path": "private/reference-comparison.json",
+        "bytes": 60677,
+        "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449",
+        "byte_size_and_sha256_match": true
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+        "bytes": 45763,
+        "sha256": "350a4a1308af98c1dab6e9cc47da0882a2f55d0eae74f6347571590d0ec61fed",
+        "byte_size_and_sha256_match": true
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-2026-12-13/provenance.json",
+        "bytes": 13046,
+        "sha256": "6789eaeff70995b2c829fc39b99033ae0dce97c2f8ad5ca1214b63f9fe722047",
+        "byte_size_and_sha256_match": true
+      },
+      {
+        "path": "scripts/v02_molecular_reference.py",
+        "bytes": 29370,
+        "sha256": "903ce06b65deb5ed757860e67afe6de5bb6c8ebb650889b0c14f456431047eb0",
+        "byte_size_and_sha256_match": true
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+        "bytes": 3577,
+        "sha256": "6339432042343b4965ebbb2f285aa75709b56ad3b044309d1723be4a7794e696",
+        "byte_size_and_sha256_match": true
+      }
+    ]
+  },
+  "disclosure_review": {
+    "manual_content_review_completed": true,
+    "selected_file_types": [
+      "repository-authored code",
+      "synthetic tests",
+      "accession and length metadata",
+      "source-integrity receipts",
+      "engineering review",
+      "documentation and packaging"
+    ],
+    "raw_genbank_bodies_selected": false,
+    "raw_sequence_strings_selected": false,
+    "private_archive_or_complete_private_comparison_selected": false,
+    "human_records_or_clinical_annotations_selected": false,
+    "old_query_report_with_global_absence_claim_selected": false,
+    "absolute_workspace_paths_in_selected_files": false,
+    "public_source_projection_preserves_original_review_sha256": "0480dbe0e5720f45a58448261e819255471c8fffec8afd856cfc59654eeb8021",
+    "private_objects_are_referenced_only_by_logical_identity_and_hash": true,
+    "content_screen_note": "All selected text was inspected, including JSON structures and code/synthetic literals. Supplemental literal checks found no GenBank body markers, long DNA sequence strings or absolute workspace paths. This is a bounded content review, not a general automated privacy clearance."
+  },
+  "wording_limits_verified": [
+    "The 702 bp statement is restricted to whole-record lengths in the saved 45-record query snapshot; feature/subsequence and database-wide absence are not established.",
+    "Record-count coverage is distinguished from original search-ID coverage, which explicitly remains unverified/null. No original HTTP bodies are reconstructed or new search claimed.",
+    "The cited chromosome8 identity, specimen aliases, collection date and clinical linkage remain unresolved.",
+    "Sixteen accessions are source-reference records, not sixteen independent animals or added paired clinical observations; SRR7983773 reuse remains explicit.",
+    "No orthology, molecular function, toxin activity, susceptibility, novelty, new scientific experiment or admission is claimed.",
+    "Bothrops UniProt examples, Cubozoa and Europe PMC first pages remain bounded reference queries, not measured-protein identification, complete inventories, validated structures or systematic literature evidence.",
+    "Source repository paths and observed response identities are provenance; independently accepted source pins supply expected values.",
+    "README and NOTICE require actual trusted-main publication and immutable read-back before Hub delivery can be claimed."
+  ],
+  "separate_code_review_binding": {
+    "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/independent-review.json",
+    "sha256": "050feda7f81365c34659705c87078996760c97f7f26bcef0e97972a1042375a0",
+    "decision": "accept_scoped_code_source_metadata_and_reviewed_public_documents_for_existing_receiving_gates",
+    "all_three_code_and_five_document_bindings_match": false,
+    "bindings": [
+      {
+        "path": "scripts/v02_molecular_reference.py",
+        "bytes": 29370,
+        "sha256": "903ce06b65deb5ed757860e67afe6de5bb6c8ebb650889b0c14f456431047eb0",
+        "matches_selected_bytes": true
+      },
+      {
+        "path": "scripts/tests/test_v02_molecular_reference.py",
+        "bytes": 21590,
+        "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+        "matches_selected_bytes": true
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+        "bytes": 3577,
+        "sha256": "6339432042343b4965ebbb2f285aa75709b56ad3b044309d1723be4a7794e696",
+        "matches_selected_bytes": true
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+        "bytes": 10212,
+        "sha256": "f8adb8a52dada15ff4be4567c5f6563115a449f3af9b763b570c1b0343efd4a6",
+        "matches_selected_bytes": true
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+        "bytes": 5735,
+        "sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9",
+        "matches_selected_bytes": true
+      },
+      {
+        "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/README.md",
+        "bytes": 4163,
+        "sha256": "00051ad62540e8df58f4b32bf7bc7b959c621009ebac848fb0ae52eed8755ed4",
+        "matches_selected_bytes": false,
+        "later_current_selection": {
+          "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/README.md",
+          "bytes": 4153,
+          "sha256": "7f5bf87509a5003ce27266cda2ed64a0758eff700ce79baade96a9fcec07c78f",
+          "git_blob": "b853af0dcb2cbe76dd926bed2a9b67598d995016"
+        },
+        "later_change_review": "Only the integration phrase changed from existing PR235 candidate to received PR235; independently checked exact replacement. All source/claim language is unchanged."
+      },
+      {
+        "path": "research/releases/2026-12-13-v02-molecular-reference/README.md",
+        "bytes": 1704,
+        "sha256": "c86ced14c7ff15e8b74d5944faa43f4a323f805e3e0cb4f225dbac2b10e5ba8a",
+        "matches_selected_bytes": true
+      },
+      {
+        "path": "research/releases/2026-12-13-v02-molecular-reference/NOTICE.md",
+        "bytes": 1298,
+        "sha256": "d024493380b0caacf55656e0354c93bc9c7260220c9f6c24b411abf5674da230",
+        "matches_selected_bytes": true
+      }
+    ],
+    "reported_validation_counts": {
+      "focused_unittest_tests": 14,
+      "focused_failures": 0,
+      "focused_errors": 0,
+      "review_check_groups": 15,
+      "review_check_group_count_note": "The 15 groups include the group wrapping the focused test suite; there are 14 further independent groups. Counts are not added as independent test totals.",
+      "review_check_groups_failed": 0,
+      "final_metadata_rechecks": 6,
+      "final_metadata_recheck_failures": 0
+    },
+    "validation_counts_note": "Reported by the separate actual code/source reviewer; not rerun or counted as tests performed by this selection reviewer.",
+    "native_hook_hosted_receiving_and_hf_holds_preserved": true,
+    "all_three_code_and_four_unchanged_document_bindings_match": true,
+    "qualification_readme_followup_integration_wording_independently_reviewed": true
+  },
+  "observed_local_publisher_preflight": {
+    "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/publisher-dry-run.json",
+    "bytes": 3511,
+    "sha256": "a2f6aeabee8f5c26a5908b1410e5677960ea7a28bef85c3f152c8f6014c74b40",
+    "git_blob": "10ef0fac4abb9d27d9908823b4aac5ab16307c6c",
+    "status": "dry_run_verified",
+    "mode": "dry_run",
+    "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+    "local_objects_verified": 12,
+    "ten_selected_payloads_match": true,
+    "generated_manifest_matches": true,
+    "generated_provenance_record": {
+      "path_in_repo": "releases/2026-12-13-v02-molecular-reference/provenance.json",
+      "sha256": "e177cf5db9271ca5c9e4ff6f9179201c194f58108db5398aeb5439a65a424a91",
+      "size_bytes": 2990,
+      "status": "verified"
+    },
+    "source_revision": null,
+    "independently_rerun_by_this_reviewer": false,
+    "remote_publication_or_readback_claimed": false
+  },
+  "prior_interim_review": {
+    "logical_path": "publication/selection-review-initial.json",
+    "sha256": "4bfb9cf7ef1915cd23ea75f646ea004d1fae4692d74b458837f2bc801839ec96",
+    "interim_manifest_sha256": "a63018cf35bbb003329c5854dd81c492f766e563090a454c25caa6d159ab834f",
+    "resolved": "The known stale README/source-pin projection entries were refreshed, the final independent review was appended, and packaging plus pipeline manifest SHA were updated. All ten final object identities pass."
+  },
+  "findings": [],
+  "blocking_selection_findings": [],
+  "remaining_acceptance_gates": [
+    "Actual installed native-hook replay and full applicable checks on the exact current-base candidate.",
+    "Protected integration and exact receiving-main source/check verification.",
+    "Actual existing trusted-main publisher execution, publication receipt and immutable full-byte Hub read-back."
+  ],
+  "scientific_or_clinical_admission": false,
+  "hf_delivery_verified": false,
+  "limits": [
+    "This review was read-only for production and remote state. Only review evidence was written outside production.",
+    "No live molecular query, production script, scientific analysis, optional test, workflow dispatch/rerun, upload or repository/PR mutation was performed by this reviewer.",
+    "Original raw-source sequence QA and code behavior were separately reviewed; this reviewer independently checked the accepted comparison identity, its metadata mappings and all public selection bytes.",
+    "The local dry-run is observed evidence of local preparation only; source_revision is null and no actual receiving revision or Hub delivery is inferred.",
+    "This receipt is not included in the reviewed HF manifest, avoiding a manifest/review self-reference. Root may retain it in Git qualification evidence."
+  ],
+  "origin_pull_request": 235,
+  "followup_pull_request": null,
+  "integration_only_recheck": {
+    "superseded_manifest_sha256": "c16cc99717f713d649c721b41f6cb33dd49b6298202eee9d245f7bc85595ae59",
+    "previous_review": {
+      "logical_path": "publication/selection-review-c16cc997-superseded.json",
+      "sha256": "a9cead68b1244d7a867aae3c651ad61d0372f54fb4f4bf7af8c2a45eb1252e53"
+    },
+    "changed_payloads": [
+      "research/qualification/v02-molecular-reference-repair-2026-12-13/README.md",
+      "research/releases/2026-12-13-v02-molecular-reference/packaging.json"
+    ],
+    "readme_delta": "Exact replacement of existing PR235 candidate with received PR235; no scientific or disclosure wording changed.",
+    "packaging_delta": "Receiving base changed from 59e91ae207cdac478b3d2e77595c98a74f94fee2 to 302b9e88b3d40cff8d6306e3144ba768b27cacc2, with the corresponding README inventory binding.",
+    "unchanged_payload_count": 8,
+    "three_code_files_source_recovery_reconciliation_and_independent_review_unchanged": true,
+    "no_source_reexecution_or_retesting": true
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "scope": "Read-only bounded intervening PR235 receiving comparison; no test suite or scientific rerun",
+  "prior_pr_head": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+  "observed_received_commit": "302b9e88b3d40cff8d6306e3144ba768b27cacc2",
+  "local_head": "302b9e88b3d40cff8d6306e3144ba768b27cacc2",
+  "receiving_tree": "c9c5aaf60bc96b11d35a3dd16aaad74f54d4e2c4",
+  "source_and_core_base_files": [
+    {
+      "path": "scripts/v02_molecular_reference.py",
+      "bytes": 21343,
+      "sha256": "21ed1fa48914880824841b1f2366970622eaf15a14f3ef39c655d3d0e04dd7c7",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "d343b5aee8901194af926e1064ebff9cb090e75c"
+    },
+    {
+      "path": "scripts/tests/test_v02_molecular_reference.py",
+      "bytes": 9655,
+      "sha256": "b6dd221ff2686243bcd991241e390b9bfdfa7ee77f7644cae315ecd324d55ef7",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "5add9d42b0e19ff776bd1f05b3fc1f38addac072"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/bothrops-toxin-reference.json",
+      "bytes": 23773,
+      "sha256": "fcb7c8404ed38d3b2ea861b78852fc9426d8365d32d7e1172bd270180ed52b3f",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "e6245a9e70ada9691db1ccee439248e7b808adfb"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+      "bytes": 45763,
+      "sha256": "350a4a1308af98c1dab6e9cc47da0882a2f55d0eae74f6347571590d0ec61fed",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "e164b3932a5718d11bd6789621b986ccd056e286"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/provenance.json",
+      "bytes": 13046,
+      "sha256": "6789eaeff70995b2c829fc39b99033ae0dce97c2f8ad5ca1214b63f9fe722047",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "f1ace3f245a892a47bd615363b916bc4b697f99e"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+      "bytes": 29044,
+      "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "f6b5ea9a7037032305aca6f90ddb972c2162f999"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 26048,
+      "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "4ddce87f4e73f61a1a82d646c6882f46d8203592"
+    },
+    {
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/source-snapshots/Morbakka2026-GenBank-2026-12-11.gb",
+      "bytes": 48404,
+      "sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+      "unchanged_between_prior_pr_head_and_received_main": true,
+      "receiving_git_blob": "2ae4517d553dddd8f39adfd044dfdb3dc468da67"
+    }
+  ],
+  "all_eight_files_unchanged": true,
+  "meaning": "The intervening merge received the previously inspected PR235 source/code base. It did not receive the later reviewed repair. Exact reviewed repair bytes still require the new follow-up candidate and normal gates."
+}

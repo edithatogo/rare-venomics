@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "review_id": "morbakka-exact-source-pin-recovery-20261213",
+  "disposition": "exact_accepted_sources_recovered_and_all_16_metadata_pins_verified",
+  "scope": "Read-only original-source recovery and accession/length byte identity verification. No archived analysis code executed, no new molecular hypothesis or biological comparison, no production mutation or remote upload.",
+  "archive": {
+    "file_name": "morbakka-tpa-reference-2026-12-12.zip",
+    "local_path": "private/morbakka-tpa-reference-2026-12-12.zip",
+    "bytes": 68397,
+    "sha256": "5463f85daaecc7f2881861eddaabfe6cf6767e95d5d2c7ccd8dc3e0cfa5039ed",
+    "origin": "owner-held dedicated source archive, recovered from saved files",
+    "content_identity_note": "The two members below match the later accepted Git receiving record exactly; the archive handoff manifest predates that receiving and is not itself a new acceptance."
+  },
+  "accepted_objects": [
+    {
+      "role": "tpa_genbank",
+      "archive_member": "morbakka-tpa-all-versioned.gb",
+      "local_path": "private/morbakka-tpa-all-versioned.gb",
+      "bytes": 62749,
+      "sha256": "89a73ef6eb3e2a5ee810d502c8226092af6e6a1b65ae188a9232a952f2085683",
+      "binding": "research/qualification/scientific-use-2026-12-12/receiving.json:morbakka.tpa_source_sha256/tpa_source_bytes"
+    },
+    {
+      "role": "accepted_comparison",
+      "archive_member": "reference-comparison.json",
+      "local_path": "private/reference-comparison.json",
+      "bytes": 60677,
+      "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449",
+      "binding": "research/qualification/scientific-use-2026-12-12/receiving.json:morbakka.result"
+    }
+  ],
+  "original_retrieval": {
+    "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=nuccore&id=BK067252.1%2CBK067251.1%2CBK067250.1%2CBK067249.1%2CBK067248.1%2CBK067247.1%2CBK067246.1%2CBK067245.1&rettype=gb&retmode=text",
+    "status": 200,
+    "bytes": 62749,
+    "sha256": "89a73ef6eb3e2a5ee810d502c8226092af6e6a1b65ae188a9232a952f2085683",
+    "received_utc": "2026-12-12T07:10:57.694010+00:00",
+    "identical_to_uid_response": true
+  },
+  "mapping_schema": {
+    "bk": "reference-comparison.json:tpa_reference[accession_version].version / .length_bp",
+    "pv": "reference-comparison.json:received_pv_reference[accession_version].version / .length_bp",
+    "source_inputs": "reference-comparison.json:source_input_pins[] carries original exact version lists, bytes and SHA256 for both GenBank objects",
+    "expected_bk_set": "receiving.json:morbakka.tpa_versions",
+    "expected_union_count": "receiving.json:morbakka.records == 16",
+    "validation": "Each accession key equals its version field; all 16 LOCUS lengths equal actual ORIGIN base counts, the accepted length_bp and accepted per-sequence SHA256. Neither expected set nor length was taken from the fresh PR235 summaries."
+  },
+  "source_checks": [
+    {
+      "group": "tpa_reference",
+      "source_path": "private/morbakka-tpa-all-versioned.gb",
+      "source_sha256": "89a73ef6eb3e2a5ee810d502c8226092af6e6a1b65ae188a9232a952f2085683",
+      "source_bytes": 62749,
+      "unique_records": 8,
+      "total_length_bp": 27688,
+      "exact_source_and_comparison_checks_passed": true
+    },
+    {
+      "group": "received_pv_reference",
+      "source_path": "research/qualification/venomics-curation-2026-12-11/v02/source-snapshots/Morbakka2026-GenBank-2026-12-11.gb",
+      "source_sha256": "9b4a0c25aca59334f65aa9d032dac6aaa5dd539e6332264280ad5ab8e3cd3910",
+      "source_bytes": 48404,
+      "unique_records": 8,
+      "total_length_bp": 17989,
+      "exact_source_and_comparison_checks_passed": true
+    }
+  ],
+  "pins": [
+    {
+      "accession_version": "BK067245.1",
+      "length_bp": 4251,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "BK067246.1",
+      "length_bp": 2591,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "BK067247.1",
+      "length_bp": 3855,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "BK067248.1",
+      "length_bp": 3221,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "BK067249.1",
+      "length_bp": 3451,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "BK067250.1",
+      "length_bp": 4926,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "BK067251.1",
+      "length_bp": 3198,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "BK067252.1",
+      "length_bp": 2195,
+      "source_group": "tpa_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987722.1",
+      "length_bp": 3248,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987723.2",
+      "length_bp": 1021,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987724.1",
+      "length_bp": 2689,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987725.1",
+      "length_bp": 1753,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987726.1",
+      "length_bp": 1837,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987727.1",
+      "length_bp": 3790,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987728.2",
+      "length_bp": 1568,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    },
+    {
+      "accession_version": "PV987729.2",
+      "length_bp": 2083,
+      "source_group": "received_pv_reference",
+      "locally_counted_sequence_length_matches": true,
+      "accepted_comparison_length_matches": true,
+      "accepted_sequence_digest_matches": true
+    }
+  ],
+  "pin_mapping": {
+    "BK067245.1": 4251,
+    "BK067246.1": 2591,
+    "BK067247.1": 3855,
+    "BK067248.1": 3221,
+    "BK067249.1": 3451,
+    "BK067250.1": 4926,
+    "BK067251.1": 3198,
+    "BK067252.1": 2195,
+    "PV987722.1": 3248,
+    "PV987723.2": 1021,
+    "PV987724.1": 2689,
+    "PV987725.1": 1753,
+    "PV987726.1": 1837,
+    "PV987727.1": 3790,
+    "PV987728.2": 1568,
+    "PV987729.2": 2083
+  },
+  "total_records": 16,
+  "minimal_safe_code_input": "A separately selected accession/length projection bound to this accepted comparison/source hash is sufficient for the helper. It can avoid publishing raw sequences or the entire private archive. Enforce both exact 8-record families and fail on omitted, duplicate, conflicting or mismatched pins.",
+  "disclosure": {
+    "this_receipt": "Public-safe metadata projection containing accession versions, lengths, artifact hashes and public retrieval URI only.",
+    "raw_archive_and_sources": "Keep recovered raw sources outside public Git/HF unless separately selected under the existing source-use protocol. No archive upload or permission change performed.",
+    "historical_limits_preserved": [
+      "No new independent animals",
+      "No alignment, orthology, function, susceptibility or clinical-linkage assertion",
+      "The separate cited 702 bp identity remains unresolved"
+    ]
+  },
+  "public_hf_lookup": {
+    "path": "private/morbakka-source-recovery-hf.json",
+    "sha256": "14373f5329b0ebde2d85a840ef20ad009b302a11ab1895b6bf515935dbaed32e",
+    "summary": "The bounded checked public snapshots did not yield the accepted TPA/comparison objects; exact recovery came from the dedicated original archive."
+  },
+  "public_projection": {
+    "original_review_sha256": "0480dbe0e5720f45a58448261e819255471c8fffec8afd856cfc59654eeb8021",
+    "change": "Absolute workspace paths replaced with logical private IDs or repository-relative paths; decisions, source hashes, counts and accession/length mappings unchanged.",
+    "original_retention": "Complete original independent review retained in the private evidence workspace."
+  }
+}

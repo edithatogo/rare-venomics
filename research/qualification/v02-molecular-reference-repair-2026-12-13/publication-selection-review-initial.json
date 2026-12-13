@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "status": "interim_selection_review_pending_final_manifest",
+  "observed_at_utc": "2026-12-13T03:44:49.910111+00:00",
+  "release_id": "2026-12-13-v02-molecular-reference",
+  "review_scope": "Independent read-only public metadata selection, claim limits, accepted-source pin binding, manifest identities and zero consumers. Code semantics are separately reviewed.",
+  "manifest": {
+    "bytes": 6438,
+    "sha256": "a63018cf35bbb003329c5854dd81c492f766e563090a454c25caa6d159ab834f",
+    "objects": 9
+  },
+  "objects": [
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/README.md",
+      "destination": "releases/2026-12-13-v02-molecular-reference/qualification/README.md",
+      "manifest_bytes": 4125,
+      "actual_bytes": 4163,
+      "manifest_sha256": "ca5bf714f8a3b21e01a182011646cae7443ccae68eccf4dec300f8c61becf2a4",
+      "actual_sha256": "00051ad62540e8df58f4b32bf7bc7b959c621009ebac848fb0ae52eed8755ed4",
+      "manifest_git_blob": "9185647204f13eadeb8afd1ab63b59d2d1ed6724",
+      "actual_git_blob": "0c5625580dc27d2bac098b76243c3b4fc4c540aa",
+      "all_identity_fields_match": false
+    },
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/source-pin-recovery.json",
+      "destination": "releases/2026-12-13-v02-molecular-reference/qualification/source-pin-recovery.json",
+      "manifest_bytes": 10161,
+      "actual_bytes": 10212,
+      "manifest_sha256": "0480dbe0e5720f45a58448261e819255471c8fffec8afd856cfc59654eeb8021",
+      "actual_sha256": "f8adb8a52dada15ff4be4567c5f6563115a449f3af9b763b570c1b0343efd4a6",
+      "manifest_git_blob": "465b043c232e1545404b811e50aa2ce2a8c57431",
+      "actual_git_blob": "af7b5efa2ebcd25f3b304f975ff72208ea95ef05",
+      "all_identity_fields_match": false
+    },
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+      "destination": "releases/2026-12-13-v02-molecular-reference/qualification/morbakka-reconciliation.json",
+      "manifest_bytes": 5735,
+      "actual_bytes": 5735,
+      "manifest_sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9",
+      "actual_sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9",
+      "manifest_git_blob": "e5e7f8dcdc31264dd388574017fb6f08d8006bec",
+      "actual_git_blob": "e5e7f8dcdc31264dd388574017fb6f08d8006bec",
+      "all_identity_fields_match": true
+    },
+    {
+      "source_path": "scripts/v02_molecular_reference.py",
+      "destination": "releases/2026-12-13-v02-molecular-reference/code/v02_molecular_reference.py",
+      "manifest_bytes": 29370,
+      "actual_bytes": 29370,
+      "manifest_sha256": "903ce06b65deb5ed757860e67afe6de5bb6c8ebb650889b0c14f456431047eb0",
+      "actual_sha256": "903ce06b65deb5ed757860e67afe6de5bb6c8ebb650889b0c14f456431047eb0",
+      "manifest_git_blob": "74b45910cf97d968dcf805a144aaeb59346f36da",
+      "actual_git_blob": "74b45910cf97d968dcf805a144aaeb59346f36da",
+      "all_identity_fields_match": true
+    },
+    {
+      "source_path": "scripts/tests/test_v02_molecular_reference.py",
+      "destination": "releases/2026-12-13-v02-molecular-reference/code/test_v02_molecular_reference.py",
+      "manifest_bytes": 21590,
+      "actual_bytes": 21590,
+      "manifest_sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+      "actual_sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+      "manifest_git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+      "actual_git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+      "all_identity_fields_match": true
+    },
+    {
+      "source_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+      "destination": "releases/2026-12-13-v02-molecular-reference/code/replay_saved_metadata.py",
+      "manifest_bytes": 3577,
+      "actual_bytes": 3577,
+      "manifest_sha256": "6339432042343b4965ebbb2f285aa75709b56ad3b044309d1723be4a7794e696",
+      "actual_sha256": "6339432042343b4965ebbb2f285aa75709b56ad3b044309d1723be4a7794e696",
+      "manifest_git_blob": "42f47b92c9de09ecc5847181b4f080816734ac12",
+      "actual_git_blob": "42f47b92c9de09ecc5847181b4f080816734ac12",
+      "all_identity_fields_match": true
+    },
+    {
+      "source_path": "research/releases/2026-12-13-v02-molecular-reference/README.md",
+      "destination": "releases/2026-12-13-v02-molecular-reference/README.md",
+      "manifest_bytes": 1704,
+      "actual_bytes": 1704,
+      "manifest_sha256": "c86ced14c7ff15e8b74d5944faa43f4a323f805e3e0cb4f225dbac2b10e5ba8a",
+      "actual_sha256": "c86ced14c7ff15e8b74d5944faa43f4a323f805e3e0cb4f225dbac2b10e5ba8a",
+      "manifest_git_blob": "b976d3bcddd23fb95b31e18ba1e5c08bb1d23827",
+      "actual_git_blob": "b976d3bcddd23fb95b31e18ba1e5c08bb1d23827",
+      "all_identity_fields_match": true
+    },
+    {
+      "source_path": "research/releases/2026-12-13-v02-molecular-reference/NOTICE.md",
+      "destination": "releases/2026-12-13-v02-molecular-reference/NOTICE.md",
+      "manifest_bytes": 1298,
+      "actual_bytes": 1298,
+      "manifest_sha256": "d024493380b0caacf55656e0354c93bc9c7260220c9f6c24b411abf5674da230",
+      "actual_sha256": "d024493380b0caacf55656e0354c93bc9c7260220c9f6c24b411abf5674da230",
+      "manifest_git_blob": "f71041bb616e48645120f8dba821e62cc29a0657",
+      "actual_git_blob": "f71041bb616e48645120f8dba821e62cc29a0657",
+      "all_identity_fields_match": true
+    },
+    {
+      "source_path": "research/releases/2026-12-13-v02-molecular-reference/packaging.json",
+      "destination": "releases/2026-12-13-v02-molecular-reference/packaging.json",
+      "manifest_bytes": 6033,
+      "actual_bytes": 6033,
+      "manifest_sha256": "e1b5cba4595243539ce802ea9bf669f2ed92a225ea1ef5c88eb1a6893dac73b5",
+      "actual_sha256": "e1b5cba4595243539ce802ea9bf669f2ed92a225ea1ef5c88eb1a6893dac73b5",
+      "manifest_git_blob": "aa3deed49f98555c2bbadd3af76ffc6e79187f24",
+      "actual_git_blob": "aa3deed49f98555c2bbadd3af76ffc6e79187f24",
+      "all_identity_fields_match": true
+    }
+  ],
+  "pending": [
+    {
+      "kind": "expected_manifest_refresh",
+      "reason": "Root notified that qualification README and public source recovery projection changed after this interim manifest; final code review will be appended as a tenth object and packaging refreshed."
+    }
+  ],
+  "selection_findings": [],
+  "checks": {
+    "all_selected_objects_public_metadata_code_or_docs": true,
+    "raw_genbank_private_archive_full_private_comparison_selected": false,
+    "old_global_absence_report_selected": false,
+    "accepted_comparison_verified": {
+      "bytes": 60677,
+      "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449",
+      "binding": "scientific-use-2026-12-12/receiving.json:morbakka.result"
+    },
+    "all_16_expected_pins_match_independent_accepted_comparison": true,
+    "bk_records": 8,
+    "bk_length_total": 27688,
+    "pv_records": 8,
+    "pv_length_total": 17989,
+    "query_unique_versions": 45,
+    "query_unique_uids": 45,
+    "query_reported_count": 45,
+    "all_16_observed_metadata_lengths_match_expected": true,
+    "whole_record_702bp_observed": false,
+    "id_search_response_coverage": null,
+    "registration": {
+      "id": "2026-12-13-v02-molecular-reference",
+      "manifest": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+      "manifest_sha256": "a63018cf35bbb003329c5854dd81c492f766e563090a454c25caa6d159ab834f",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    "stage_references": 0,
+    "pipeline_difference_only_new_input_release": true,
+    "original_query_bodies_not_reconstructed": true
+  },
+  "claim_review": [
+    "Current qualification README expressly distinguishes 45-record count coverage from unverified (null) original search-ID coverage.",
+    "702bp wording is restricted to whole-record lengths in the saved snapshot; feature/subsequence and database-wide absence are not established.",
+    "Cited chromosome8 identity, specimen aliases, date and clinical linkage remain unresolved.",
+    "No independent animals, orthology, function, susceptibility, novel biological analysis or scientific admission is claimed.",
+    "Expected values are taken from the hash-bound accepted comparison, not copied from this observed query.",
+    "Current public source recovery projection replaces absolute workspace/private paths with logical IDs while retaining original review hash and all source identities.",
+    "Code literal inspection found metadata and synthetic fixture strings, no long DNA sequence or GenBank body. This is a disclosure content check, not a substitute for code review or formal privacy scanning."
+  ],
+  "limits": [
+    "This interim receipt does not accept a stale manifest or claim publication.",
+    "No HTTP query, production script, test, workflow, upload or remote mutation was executed by this reviewer.",
+    "Raw-source sequence QA and final independent code semantics are separately owned; this reviewer independently checked accepted-result identity and metadata mappings only."
+  ]
+}

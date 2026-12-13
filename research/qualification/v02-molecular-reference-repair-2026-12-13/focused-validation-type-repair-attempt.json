@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "stage": "post_adversarial_before_final_type_repair",
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "run",
+        "--data-file",
+        "/mnt/data/rare-venomics-molecular-repair-20261213/focused-final.coverage",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_v02_molecular_reference.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "b8a7a2b86c1ebb28175467db2a18e5b0b8ab21d3251a5e407a9c2828521f7835"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/v02_molecular_reference.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ad06dec59f54baf04a38a93008b959d452c7fc884fcd20cced31fc157c110a11"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "pyright",
+        "scripts/v02_molecular_reference.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "exit_code": 1,
+      "log_sha256": "79482ea7ec8f0e44ac2183c40a928fe8cb888a50f3276a7e3d7d3ae7b7e92882"
+    }
+  ]
+}

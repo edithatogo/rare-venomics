@@ -6,6 +6,18 @@ NCBI E-utilities, and Europe PMC. This bundle provides reference molecular
 identities only and does not replace sample-specific abundance tables or
 admit new clinical/specimen claims.
 
+## Superseding source reconciliation, 13 December 2026
+
+The initial results below are retained as history. The original JSON outputs
+and HTTP provenance are unchanged. The repaired
+[metadata reconciliation](../v02-molecular-reference-repair-2026-12-13/README.md)
+accounts for all 16 received accession versions and their original source
+lengths. The earlier 8/8 denominator omitted the BK family. Its global 702 bp
+absence wording was unsupported: a whole-record length search cannot resolve
+the cited reference or feature/subsequence absence. Recorded HTTP hashes are
+observed response digests, not prospective content pins. UniProt and Europe PMC
+counts refer to limited returned pages.
+
 ## Bothrops toxin-family reference coverage
 
 | Family | Reviewed Viperidae hits | Sample UniProtKB | InterPro | PDB |

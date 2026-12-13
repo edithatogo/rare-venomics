@@ -1,0 +1,494 @@
+{
+  "schema": "pr240-independent-candidate-receiving-review-v1",
+  "status": "ready_for_protected_merge",
+  "reviewed_at_utc": "2026-12-13T03:29:14.288017+00:00",
+  "reviewer": {
+    "agent_name": "/root/review_pgx_arithmetic",
+    "human": false,
+    "scope": "Read-only exact-head candidate, installed native-hook and provider-gate verification. No optional tests or real-data execution."
+  },
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 240,
+  "head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+  "current_base_sha": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+  "merge_candidate_sha": "e1f7771841b42a7b144e8e576b36c49142007155",
+  "expected_tree": "5f406cdcee6608712009c82091bef4e8e51b263e",
+  "source_tree_sha256": "0ccb501093ae5ee0958bf5d7523e22d73b39734d681ff6439e6d714993ccc76c",
+  "source_identity_blobs": 1951,
+  "provider_mergeability": {
+    "state": "open",
+    "mergeable": true,
+    "mergeable_state": "clean",
+    "base_is_current_main": true,
+    "main_protected": true,
+    "observed_at_utc": "2026-12-13T03:27:45.405Z"
+  },
+  "independent_review_binding": {
+    "review_sha256": "178aacfd2744718cad752abfc743f53520fba1f36324fbe42dae5f8533fe6e91",
+    "disposition": "accepted_after_bounded_repairs",
+    "exact_changed_code_hashes_matched": 5,
+    "unchanged_direct_caller_hash_matched": true,
+    "code_files": [
+      {
+        "path": "scripts/v01_literature_audit.py",
+        "bytes": 12054,
+        "sha256": "8aa5a9b831b40fc707e307d0a54992b88d22bf8eafdd8d73814e8173061d1508",
+        "matches_independent_review": true,
+        "changed": true
+      },
+      {
+        "path": "scripts/t06_vit_day7_benchmark.py",
+        "bytes": 11859,
+        "sha256": "d0709526c8e75138e59d0db217c212edb08e7dfd78ac8185aea197bb4ce846f0",
+        "matches_independent_review": true,
+        "changed": true
+      },
+      {
+        "path": "scripts/t06_toxicology_reference_audit.py",
+        "bytes": 9360,
+        "sha256": "4599426a04e346566e64458e3ad877b4e83eba77f0c642f1d1466de22dce6ff4",
+        "matches_independent_review": true,
+        "changed": true
+      },
+      {
+        "path": "scripts/tests/test_v01_literature_audit.py",
+        "bytes": 6325,
+        "sha256": "9deee54985695cea066dbd6f5927cf67858b34fb28668f0e1e779b8d609c9d77",
+        "matches_independent_review": true,
+        "changed": true
+      },
+      {
+        "path": "scripts/tests/test_t06_vit_day7_benchmark.py",
+        "bytes": 10678,
+        "sha256": "89c5915bc72322e19761af1d0d059d70737333701dd9ec6a8aeae4c34262be10",
+        "matches_independent_review": true,
+        "changed": true
+      },
+      {
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "bytes": 4025,
+        "sha256": "974ac8fd3fe13668d20557d41d62ffa954a9d2862f23459a059118b4de30d609",
+        "matches_independent_review": true,
+        "changed": false
+      }
+    ]
+  },
+  "runs": [
+    {
+      "name": "Strict CI",
+      "run_id": 49060998731,
+      "run_attempt": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49060998731",
+      "head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150912354953,
+          "name": "strict-verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912355159,
+          "name": "privacy-and-secrets",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912355200,
+          "name": "dependency-review",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "name": "Repository assurance qualification",
+      "run_id": 49060999188,
+      "run_attempt": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49060999188",
+      "head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150912399268,
+          "name": "Release inventory and Grype qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912399588,
+          "name": "Workflow security qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912399593,
+          "name": "Universal repository health qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912399621,
+          "name": "CodeQL qualification (rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912399665,
+          "name": "Python SAST qualification / OpenGrep SAST (Python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912399675,
+          "name": "CodeQL qualification (python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150912399696,
+          "name": "CodeQL qualification (actions)",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "exact_head_checks": {
+    "total": 12,
+    "successful": 12,
+    "failed": 0,
+    "pending": 0,
+    "skipped": 0,
+    "names": [
+      "codecov/patch",
+      "CodeQL qualification (actions)",
+      "CodeQL qualification (python)",
+      "Python SAST qualification / OpenGrep SAST (Python)",
+      "CodeQL qualification (rust)",
+      "Universal repository health qualification",
+      "Workflow security qualification",
+      "Release inventory and Grype qualification",
+      "dependency-review",
+      "privacy-and-secrets",
+      "strict-verification",
+      "FAIR software metadata (advisory)"
+    ]
+  },
+  "native_hook": {
+    "record": {
+      "base": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+      "candidate": "e1f7771841b42a7b144e8e576b36c49142007155",
+      "tree": "5f406cdcee6608712009c82091bef4e8e51b263e",
+      "replay_commit": "ca78e01785646ee716fbe183deadb241652a5e2a",
+      "hook_passed": true
+    },
+    "actual_log_retained": true,
+    "full_scope_strict_checks": 44,
+    "all_exit_codes_zero": true,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "source_fingerprint_matches_exact_candidate": true,
+    "staged_paths_match_candidate_diff": 26,
+    "receipt_source_revision": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+    "coverage_base_revision": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+    "source_identity_interpretation": "The real pre-commit hook runs after reset --soft to current base and before creating the replay commit. Its source_revision correctly remains the base, and its 26 dirty_paths are the exact staged candidate. The candidate content is bound by the independently reconstructed source fingerprint and native-hook candidate/tree/replay record; no clean-HEAD identity is incorrectly inferred."
+  },
+  "coverage": {
+    "patch": {
+      "reported_percent": 97,
+      "covered_lines": 93,
+      "total_lines": 95,
+      "missing_lines": 2,
+      "missing_source_locations": [
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "lines": [
+            160,
+            161
+          ]
+        }
+      ]
+    },
+    "python_xml_metrics": {
+      "lines-valid": "10241",
+      "lines-covered": "10071",
+      "line-rate": "0.9834",
+      "branches-valid": "3698",
+      "branches-covered": "3550",
+      "branch-rate": "0.96"
+    },
+    "codecov_check_run": {
+      "id": 150914221755,
+      "status": "completed",
+      "conclusion": "success",
+      "head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+      "details_url": "https://app.codecov.io/gh/edithatogo/rare-venomics/pull/240"
+    },
+    "legacy_commit_status_note": "The legacy status endpoint has zero contexts and reports pending. Codecov is represented by a successful exact-head check run; the empty legacy aggregate is not an outstanding Codecov check."
+  },
+  "scanner_findings": {
+    "python_codeql": 4,
+    "actions_codeql": 0,
+    "rust_codeql": 0,
+    "grype_matches": 0,
+    "grype_blocking_matches": 0,
+    "external_privacy": {
+      "gitleaks_findings": 0,
+      "presidio_advisories": 1,
+      "presidio_blocking": 0,
+      "selected_files": 26,
+      "scanned_files": 26
+    },
+    "native_hook_privacy": {
+      "gitleaks_findings": 0,
+      "presidio_advisories": 1,
+      "presidio_blocking": 0,
+      "selected_files": 26,
+      "scanned_files": 26
+    },
+    "interpretation": "Successful gates are not zero-finding claims. All four CodeQL findings are in unchanged test helper files; the one Presidio advisory is retained with its source location in both scan summaries."
+  },
+  "downloaded_artifacts": {
+    "count": 6,
+    "total_zip_bytes": 496179,
+    "complete_zip_members_checked": 86,
+    "all_provider_sizes_and_sha256_match": true,
+    "all_zip_crc_checks_pass": true,
+    "artifacts": [
+      {
+        "artifact_id": 16654145890,
+        "name": "codeql-python-e1f7771841b42a7b144e8e576b36c49142007155",
+        "file": "16654145890.zip",
+        "run_id": 49060999188,
+        "workflow_head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+        "bytes": 52163,
+        "provider_bytes": 52163,
+        "sha256": "d7b95cf3084158a6cb10cb7df09c6ed535bccd28cae802227ead02be0f844e84",
+        "provider_digest": "sha256:d7b95cf3084158a6cb10cb7df09c6ed535bccd28cae802227ead02be0f844e84",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "member_count": 1
+      },
+      {
+        "artifact_id": 16653932312,
+        "name": "codeql-actions-e1f7771841b42a7b144e8e576b36c49142007155",
+        "file": "16653932312.zip",
+        "run_id": 49060999188,
+        "workflow_head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+        "bytes": 26550,
+        "provider_bytes": 26550,
+        "sha256": "92c9f8da36cb5cba88884c2e47f8d662ada1ac75428bfab2ef12afc1aea30414",
+        "provider_digest": "sha256:92c9f8da36cb5cba88884c2e47f8d662ada1ac75428bfab2ef12afc1aea30414",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "member_count": 1
+      },
+      {
+        "artifact_id": 16653518776,
+        "name": "grype-publisher-runtime-e1f7771841b42a7b144e8e576b36c49142007155",
+        "file": "16653518776.zip",
+        "run_id": 49060999188,
+        "workflow_head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+        "bytes": 28788,
+        "provider_bytes": 28788,
+        "sha256": "f8abec70459854a7bc78d533c0e34904037eac83e517839df7141c75ffb19392",
+        "provider_digest": "sha256:f8abec70459854a7bc78d533c0e34904037eac83e517839df7141c75ffb19392",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "member_count": 11
+      },
+      {
+        "artifact_id": 16653419351,
+        "name": "metadata-release-qualification-e1f7771841b42a7b144e8e576b36c49142007155",
+        "file": "16653419351.zip",
+        "run_id": 49060999188,
+        "workflow_head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+        "bytes": 29721,
+        "provider_bytes": 29721,
+        "sha256": "e175c45e233b3255dda46221fc36e2fad28cbe374da90b508ab547b2153b9927",
+        "provider_digest": "sha256:e175c45e233b3255dda46221fc36e2fad28cbe374da90b508ab547b2153b9927",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "member_count": 8
+      },
+      {
+        "artifact_id": 16654211379,
+        "name": "codeql-rust-e1f7771841b42a7b144e8e576b36c49142007155",
+        "file": "16654211379.zip",
+        "run_id": 49060999188,
+        "workflow_head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+        "bytes": 31204,
+        "provider_bytes": 31204,
+        "sha256": "c83cdd21cae6dafc0e89c4983d72b54421b562fa8e957722b067691551fe5312",
+        "provider_digest": "sha256:c83cdd21cae6dafc0e89c4983d72b54421b562fa8e957722b067691551fe5312",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "member_count": 1
+      },
+      {
+        "artifact_id": 16653607771,
+        "name": "strict-verification-e1f7771841b42a7b144e8e576b36c49142007155",
+        "file": "16653607771.zip",
+        "run_id": 49060998731,
+        "workflow_head_sha": "5ed4247d95b38b6afb3310241628c996eb74418e",
+        "bytes": 327753,
+        "provider_bytes": 327753,
+        "sha256": "c9ab2b486bd90775b531a9326fa877cfd2b4b9e41725434d402ea6a7604c2827",
+        "provider_digest": "sha256:c9ab2b486bd90775b531a9326fa877cfd2b4b9e41725434d402ea6a7604c2827",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "member_count": 64
+      }
+    ]
+  },
+  "evidence_files": [
+    {
+      "file": "expected-source-identity.json",
+      "bytes": 2685,
+      "sha256": "2f9403167a634fc12540a49b01e29b335d60a5c6457abde9dd3961a8c4792e7b"
+    },
+    {
+      "file": "independent-review-code-binding.json",
+      "bytes": 2911,
+      "sha256": "c6ee3c1a8bd368761a8c3424392de126c8fbe08792b995fa98a690aeab8c81b1"
+    },
+    {
+      "file": "artifact-verification.json",
+      "bytes": 18237,
+      "sha256": "e65c85c3933916d87270d606b29d86bc9e5dda9473966e054db7caa4bcb04e72"
+    },
+    {
+      "file": "receipt.json",
+      "bytes": 20441,
+      "sha256": "7ac2a5a7874612c0dcad8ab0068a6dc065b14751db3a584e37f0cb6501dac33f"
+    },
+    {
+      "file": "native-hook.json",
+      "bytes": 235,
+      "sha256": "459bced1e7a5acf18525c22858406029ed81ef112f12f7c1d899cd9f98f5df07"
+    },
+    {
+      "file": "native-hook.log",
+      "bytes": 4813,
+      "sha256": "a9686df7728a54d0148aa9a5a3267bde80ed57f185cbdce8952a48a5bf86952a"
+    },
+    {
+      "file": "native-hook-privacy-summary.json",
+      "bytes": 1451,
+      "sha256": "c53e9f428df5eefd61d0bc930d82a4f96742ec27779b4f1ed78045f72125bf08"
+    },
+    {
+      "file": "patch-coverage.log",
+      "bytes": 318,
+      "sha256": "35d060721808e93e6b592edc5ced68c53322f26736f81439424c332750cdd301"
+    },
+    {
+      "file": "python-coverage-summary.log",
+      "bytes": 7443,
+      "sha256": "1287e8d1d3f560c32c37bb53d543598fbf117449a49c86635a1ec381533417b3"
+    },
+    {
+      "file": "privacy-job.log",
+      "bytes": 68019,
+      "sha256": "e31882a883f96c4c01a2987fdb6518807f100eaee87d5a3999a2ef35105a7f4a"
+    },
+    {
+      "file": "privacy-scan-summary.json",
+      "bytes": 1458,
+      "sha256": "0167bc528850a8487d81f925bbdb098e3207ada2a7beef0c54395863ce5d720b"
+    },
+    {
+      "file": "scanner-findings-summary.json",
+      "bytes": 1436,
+      "sha256": "4c2ae0013b8c10805563efd3e9f231308031bdf5b459f0fb5547bcae10151ef6"
+    },
+    {
+      "file": "initial-head-git.json",
+      "bytes": 1639,
+      "sha256": "a710a6ff567e2a3e5ebacaf7339fbeee66f90545dd408be7bffd41a08c3f269d"
+    },
+    {
+      "file": "initial-merge-git.json",
+      "bytes": 3055,
+      "sha256": "6cf662e49d88721ede5274d772e37adfa307ffa50fd490f3f577f9dbac6c6cb2"
+    },
+    {
+      "file": "final-pr-raw.json",
+      "bytes": 23221,
+      "sha256": "40e95e66d640dd59e7e5a81336522a81dc1cdd1d255f13dffe4cb9d666cdea23"
+    },
+    {
+      "file": "final-current-main.json",
+      "bytes": 6199,
+      "sha256": "0bcbfe5dc1e501fe48e93253663745f1dcb0d498fdf24172ce6381c84b9682ed"
+    },
+    {
+      "file": "final-strict-run.json",
+      "bytes": 15340,
+      "sha256": "221cc561fbf7f063947d47270ac7506ca4930d28c83f3447ef78f13a0d650828"
+    },
+    {
+      "file": "final-strict-jobs.json",
+      "bytes": 13921,
+      "sha256": "bc25b813dd15a3cf658c852245f4c43a24297a6df382a71b565e6a9c3b0fb320"
+    },
+    {
+      "file": "final-strict-artifacts.json",
+      "bytes": 1209,
+      "sha256": "c5578c5fbd9cef826790c32f6472a77d8b06d8538b7be6a7dba995875b37f888"
+    },
+    {
+      "file": "final-assurance-run.json",
+      "bytes": 15599,
+      "sha256": "952c2d2e767055ec8415aa83a5aa58a8386f3489158022738100e1ef67852435"
+    },
+    {
+      "file": "final-assurance-jobs.json",
+      "bytes": 32470,
+      "sha256": "81d40c52853a04288e20efbffd7825e00e6b49f433b7e2170e38ebe438fde73a"
+    },
+    {
+      "file": "final-assurance-artifacts.json",
+      "bytes": 5120,
+      "sha256": "454b7ab6d0aa273bd8ad10b0ffc8304418958cc9917142403240763094145852"
+    },
+    {
+      "file": "final-commit-check-runs.json",
+      "bytes": 65806,
+      "sha256": "34e0ef82deacc4e30080b436dc088669b0942d04b8dba9b6d45db0aa389f06e5"
+    },
+    {
+      "file": "final-commit-status.json",
+      "bytes": 5502,
+      "sha256": "1db4b7232fd30045f9c6ce7d12a01ef54fcbe8ef4082a5fc100315ed57c36e1b"
+    },
+    {
+      "file": "final-merge-status.json",
+      "bytes": 5502,
+      "sha256": "fee6fa6de4835002e1f4cedb9e831b2e7edddeb2ba1608d97ecec9bf993391e8"
+    }
+  ],
+  "blocking_findings": [],
+  "owner_remaining_actions": [
+    "Root owns the complete remote 26-blob readback and protected merge.",
+    "After merge, receiving-main verification remains a distinct required task; this candidate receipt does not claim received-main acceptance."
+  ],
+  "limits": [
+    "This review applies only to the stated head, current base, merge candidate and tree at the recorded observation. A changed head/base invalidates this readiness receipt until rechecked.",
+    "The accepted independent helper review owns synthetic code semantics; this task only compares its exact five code hashes and observes provider execution. No tests were rerun locally and no real data were accessed.",
+    "No repository, pull request, workflow or external state was mutated; no workflow dispatch or rerun occurred. Local evidence files are the only writes.",
+    "Clinical/scientific, publication and owner-device acceptance are not established by these candidate code gates."
+  ]
+}

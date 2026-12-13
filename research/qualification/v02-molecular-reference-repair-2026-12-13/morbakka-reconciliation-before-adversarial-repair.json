@@ -1,0 +1,176 @@
+{
+  "schema_version": 2,
+  "record_type": "saved_query_metadata_reconciliation",
+  "executed_at_utc": "2026-12-13T03:37:58.020877+00:00",
+  "source_snapshot_head": "2a9bea495a5b042b39663416052ec7fa78d9837c",
+  "fresh_http_requests": 0,
+  "raw_http_bodies_available_in_snapshot": false,
+  "inputs": [
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/morbakka-cubozoa-audit.json",
+      "bytes": 45763,
+      "sha256": "350a4a1308af98c1dab6e9cc47da0882a2f55d0eae74f6347571590d0ec61fed"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-2026-12-13/provenance.json",
+      "bytes": 13046,
+      "sha256": "6789eaeff70995b2c829fc39b99033ae0dce97c2f8ad5ca1214b63f9fe722047"
+    },
+    {
+      "path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/sequence-audit.json",
+      "bytes": 29044,
+      "sha256": "7d0845b6f2743e9304646275fea170fff7088ee73f9bc707052f103e3f9cdd31"
+    },
+    {
+      "path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "bytes": 26048,
+      "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35"
+    },
+    {
+      "path": "private/reference-comparison.json",
+      "bytes": 60677,
+      "sha256": "6271a6f70d45061e9e7bc53f1117297f54333a14cfe145ccc6aa53bcb5345449"
+    },
+    {
+      "path": "scripts/v02_molecular_reference.py",
+      "bytes": 28222,
+      "sha256": "228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+      "bytes": 3670,
+      "sha256": "c2f535a7121e09e572b2c3bc433127aedd6030d03766a07fe65dc2807ac3e690"
+    }
+  ],
+  "record_count": 45,
+  "reported_query_count": 45,
+  "query": "\"Morbakka\"[Organism]",
+  "database": "nuccore",
+  "pinned_accession_reconciliation": {
+    "BK067245.1": {
+      "expected_bp": 4251,
+      "observed_bp": 4251,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "BK067246.1": {
+      "expected_bp": 2591,
+      "observed_bp": 2591,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "BK067247.1": {
+      "expected_bp": 3855,
+      "observed_bp": 3855,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "BK067248.1": {
+      "expected_bp": 3221,
+      "observed_bp": 3221,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "BK067249.1": {
+      "expected_bp": 3451,
+      "observed_bp": 3451,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "BK067250.1": {
+      "expected_bp": 4926,
+      "observed_bp": 4926,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "BK067251.1": {
+      "expected_bp": 3198,
+      "observed_bp": 3198,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "BK067252.1": {
+      "expected_bp": 2195,
+      "observed_bp": 2195,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987722.1": {
+      "expected_bp": 3248,
+      "observed_bp": 3248,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987723.2": {
+      "expected_bp": 1021,
+      "observed_bp": 1021,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987724.1": {
+      "expected_bp": 2689,
+      "observed_bp": 2689,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987725.1": {
+      "expected_bp": 1753,
+      "observed_bp": 1753,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987726.1": {
+      "expected_bp": 1837,
+      "observed_bp": 1837,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987727.1": {
+      "expected_bp": 3790,
+      "observed_bp": 3790,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987728.2": {
+      "expected_bp": 1568,
+      "observed_bp": 1568,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    },
+    "PV987729.2": {
+      "expected_bp": 2083,
+      "observed_bp": 2083,
+      "version_observed": true,
+      "matches_pin": true,
+      "length_comparison": "match"
+    }
+  },
+  "morbakka_query_record_count_complete": true,
+  "morbakka_query_id_coverage_verified": null,
+  "morbakka_702bp_whole_record_observed": false,
+  "cited_702bp_identity_resolved": false,
+  "feature_or_subsequence_absence_established": false,
+  "resolution_note": "Matched 16/16 received version-and-length pins; 0 expected lengths unavailable. No 702 bp whole-record length was observed among the 45 records returned for this recorded query and snapshot. The cited 702 bp identity remains unresolved. Feature/subsequence absence and database-wide absence are not established.",
+  "limits": [
+    "Expected lengths use the exact previously accepted source result, not this query.",
+    "Count completeness is observed in saved metadata; original search ID bodies were not re-read.",
+    "All16 accession/length matches are source QA, not16 independent animals.",
+    "The cited chromosome8 identity, specimen/date context and clinical linkage remain unresolved.",
+    "No sequence alignment, functional inference, clinical analysis or novelty claim."
+  ]
+}

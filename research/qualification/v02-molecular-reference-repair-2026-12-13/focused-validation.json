@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "tests_passed": 14,
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "coverage",
+        "run",
+        "--data-file",
+        "/mnt/data/rare-venomics-molecular-repair-20261213/accepted-focused.coverage",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_v02_molecular_reference.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ecd8c36f2649730fcfd8747685d044e101712b2210a88d75a1dc0d663e0bf364"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "ruff",
+        "check",
+        "scripts/v02_molecular_reference.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "ad06dec59f54baf04a38a93008b959d452c7fc884fcd20cced31fc157c110a11"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "pyright",
+        "scripts/v02_molecular_reference.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "51343f5c824f76a804383876b0254fae487a7b7885715ef0e5ddd1ca85cc86a0"
+    }
+  ],
+  "sources": [
+    {
+      "path": "scripts/v02_molecular_reference.py",
+      "bytes": 29370,
+      "sha256": "903ce06b65deb5ed757860e67afe6de5bb6c8ebb650889b0c14f456431047eb0"
+    },
+    {
+      "path": "scripts/tests/test_v02_molecular_reference.py",
+      "bytes": 21590,
+      "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9"
+    },
+    {
+      "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/replay_saved_metadata.py",
+      "bytes": 3577,
+      "sha256": "6339432042343b4965ebbb2f285aa75709b56ad3b044309d1723be4a7794e696"
+    }
+  ],
+  "scope": "Focused code regressions only; not hosted/owner-device/scientific acceptance."
+}

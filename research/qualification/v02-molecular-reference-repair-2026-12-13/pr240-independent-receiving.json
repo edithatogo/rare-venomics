@@ -1,0 +1,1181 @@
+{
+  "schema": "rare-venomics-independent-receiving-review/v1",
+  "status": "accepted_receiving_main",
+  "reviewed_at_utc": "2026-12-13T03:40:37.970626+00:00",
+  "reviewer": "Independent bounded evidence review by /root/review_pgx_arithmetic",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 240,
+  "review_scope": "PR240 candidate-to-receiving identity, actual completed main Strict and assurance gates, measured coverage, downloaded evidence integrity and recorded scanner findings. Separate live publisher observation is not counted as completed publication.",
+  "source_identity": {
+    "receiving_revision": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+    "git_tree": "5f406cdcee6608712009c82091bef4e8e51b263e",
+    "parent_sha": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+    "candidate_head": "5ed4247d95b38b6afb3310241628c996eb74418e",
+    "candidate_merge": "e1f7771841b42a7b144e8e576b36c49142007155",
+    "source_tree_sha256": "0ccb501093ae5ee0958bf5d7523e22d73b39734d681ff6439e6d714993ccc76c",
+    "source_blobs": 1951,
+    "basis": "The receiving commit has exactly the independently fingerprinted candidate Git tree. Its blob identity and source fingerprint therefore carry over without rerunning source tests.",
+    "candidate_receipt_sha256": "dda592cb124aca35a63719f40e375036f477d987b51b49a4db4b4e72f77074e5",
+    "root_26_blob_remote_readback": "Separately owned by root.",
+    "provider_merge_commit_verified": true,
+    "provider_parent_and_tree_verified": true,
+    "provider_main_at_receiving_revision": true,
+    "provider_main_protected": true
+  },
+  "candidate_receipt": {
+    "file": "../candidate-review/observed-receipt.json",
+    "bytes": 18017,
+    "sha256": "dda592cb124aca35a63719f40e375036f477d987b51b49a4db4b4e72f77074e5",
+    "historical_status": "ready_for_protected_merge",
+    "candidate_head": "5ed4247d95b38b6afb3310241628c996eb74418e",
+    "candidate_base": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+    "all_12_exact_head_checks_successful": true,
+    "actual_native_hook_verified": true,
+    "independent_five_code_hash_binding_verified": true
+  },
+  "required_receiving_runs": [
+    {
+      "name": "strict",
+      "id": 49061710837,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49061710837",
+      "head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150914619209,
+          "name": "strict-verification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914619360,
+          "name": "privacy-and-secrets",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914620816,
+          "name": "dependency-review",
+          "status": "completed",
+          "conclusion": "skipped"
+        }
+      ]
+    },
+    {
+      "name": "assurance",
+      "id": 49061711099,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49061711099",
+      "head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+      "event": "push",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "jobs": [
+        {
+          "id": 150914619966,
+          "name": "CodeQL qualification (rust)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914620144,
+          "name": "Python SAST qualification / OpenGrep SAST (Python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914620169,
+          "name": "CodeQL qualification (actions)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914620192,
+          "name": "Release inventory and Grype qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914620195,
+          "name": "CodeQL qualification (python)",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914620213,
+          "name": "Workflow security qualification",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 150914620217,
+          "name": "Universal repository health qualification",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "strict_receipt": {
+    "artifact_id": 16654034101,
+    "artifact_sha256": "df8e5ae1db651ede080f1fe0ed050e5c7e1c59c08c97b490f2e7fb671a386232",
+    "member": "receipt.json",
+    "sha256": "d93724e622ae1e3cbd654109e1e2758c9a2367ebc133ee6d647fb8576b783cf1",
+    "source_revision": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+    "coverage_base_revision": "e4dfae44617af87d648b42e8c19420913ae6b69c",
+    "source_tree_sha256": "0ccb501093ae5ee0958bf5d7523e22d73b39734d681ff6439e6d714993ccc76c",
+    "verification_scope": "full",
+    "dirty_paths": [],
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "passed_checks": 44,
+    "all_check_logs_present": true,
+    "checks": [
+      {
+        "name": "rust-version",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-version.log",
+        "log_sha256": "4fdff2578428e9c5c08ddd7a0d3079c1a106b1cdaa46e73e46f7cd32b0fb9cad"
+      },
+      {
+        "name": "python-version",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-version.log",
+        "log_sha256": "b01b5da7ac6a0ecc5ff1aee7998c4ad10df616dc53585c5e44d3c6b916cfaf11"
+      },
+      {
+        "name": "uv-version",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "uv-version.log",
+        "log_sha256": "e417f4b457156216cccc36800b3a66200831337d3696ff9ab63dbd6186792035"
+      },
+      {
+        "name": "cargo-llvm-cov-version",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "cargo-llvm-cov-version.log",
+        "log_sha256": "35c027b707427b0becc406096c32bd507961068f5d869735d7997da10bf44fd7"
+      },
+      {
+        "name": "cargo-audit-version",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "cargo-audit-version.log",
+        "log_sha256": "099b5e31c557b0bcbf0fc8152869301670c0fac7bf23306539fb83030a46ec54"
+      },
+      {
+        "name": "gitleaks-version",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "gitleaks-version.log",
+        "log_sha256": "c9fd9ccb6682c54b5fcb0363757b6c6873564e7c067f70b3b5581b611528b9f4"
+      },
+      {
+        "name": "actionlint-version",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "actionlint-version.log",
+        "log_sha256": "9d34cdaec053c6005199c08f2bac628bd8c087303faa26fd8ab58c3e22216ff5"
+      },
+      {
+        "name": "diff",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "diff.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "python-lock",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-lock.log",
+        "log_sha256": "c8e622ec81940468436a2e536a2a391a0dc34c03ba06782f6a30db6a1c731f5c"
+      },
+      {
+        "name": "contracts",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "contracts.log",
+        "log_sha256": "f0f695de2507eeecb43a2c52e56f556947cff2d71519610e8263629845f31f42"
+      },
+      {
+        "name": "workflow-lint",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "workflow-lint.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "rust-format",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-format.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "rust-clippy",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-clippy.log",
+        "log_sha256": "81f64ef53f82080ffd61bf8401cbf72fb9c17333db25545352f3dbfd36164a03"
+      },
+      {
+        "name": "rust-test-debug",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-test-debug.log",
+        "log_sha256": "377321f80409bb2e01a1a288ac1d5d8674c7d831714d93b3f02d75223594d067"
+      },
+      {
+        "name": "rust-test-release",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-test-release.log",
+        "log_sha256": "4c7372fdac3170a0b14cb3c93398530f555f98192def190232aac8baf11300c0"
+      },
+      {
+        "name": "rust-doctests",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-doctests.log",
+        "log_sha256": "a8d31cad264f5db9cff54b4e1c4d1f8683b415f7e5dd43c4a7ee5d8396b7c8ad"
+      },
+      {
+        "name": "rust-docs",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-docs.log",
+        "log_sha256": "9b7e62fdafdebf5168af7da3fc2e3bb786294cfdf1731173e31d898a60448387"
+      },
+      {
+        "name": "sesame-rust-format",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-format.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "sesame-rust-clippy",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-clippy.log",
+        "log_sha256": "f72f7931229dc38ad9f571f693490a571e3451750ed7d55f0927da4296b72458"
+      },
+      {
+        "name": "sesame-rust-test-debug",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-test-debug.log",
+        "log_sha256": "729c98ce63209244f16f4650ed4933c70f7dd2f7776d2e9368ee2601979312f5"
+      },
+      {
+        "name": "sesame-rust-test-release",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-test-release.log",
+        "log_sha256": "f5b61b2c6ac02663f63397138146f9bbd34d4920942e3e6f79469e63f35f8bca"
+      },
+      {
+        "name": "sesame-rust-doctests",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-doctests.log",
+        "log_sha256": "e6b4fc9d09bc3925ff2e6691960b0a6a56e6782b8614b20fe163eaffed634c4c"
+      },
+      {
+        "name": "sesame-rust-docs",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-docs.log",
+        "log_sha256": "27d35c9c4114a1043406afa12e765fcc129aaa09c550df01157f015f3d02c40f"
+      },
+      {
+        "name": "python-lint",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-lint.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "name": "python-format",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-format.log",
+        "log_sha256": "27b0eb549ee60b2db607fc774f8030ac1994dcb38c3fd6db8e5ef09861482a03"
+      },
+      {
+        "name": "python-types",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-types.log",
+        "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      },
+      {
+        "name": "harness-tests",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "harness-tests.log",
+        "log_sha256": "3a9d42d923a406e838419461b3e0940c5714acaf24c662c9a6a1f43368e081c2"
+      },
+      {
+        "name": "publisher-tests",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "publisher-tests.log",
+        "log_sha256": "47547360a294fd3c1c34a91a72e19566cad264edd35f39bdc4c857751a993077"
+      },
+      {
+        "name": "limma-consumer-contract",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "limma-consumer-contract.log",
+        "log_sha256": "3cff194a7dbe46b8d839c3b47f2f333cfc62793e757d193fe6b18dd95ec61af7"
+      },
+      {
+        "name": "python-coverage",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-coverage.log",
+        "log_sha256": "48623901940c3819e2e49920acd0346ba3aee28f550d9032202e6899fa98efc4"
+      },
+      {
+        "name": "python-coverage-summary",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-coverage-summary.log",
+        "log_sha256": "1287e8d1d3f560c32c37bb53d543598fbf117449a49c86635a1ec381533417b3"
+      },
+      {
+        "name": "rust-coverage",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-coverage.log",
+        "log_sha256": "6231e0514b14489b2730230e4fb52f0c239bbdfa96e949e1f405860b11ad9f76"
+      },
+      {
+        "name": "rust-advisories",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-advisories.log",
+        "log_sha256": "8b70d5319f6cdcbaca1995c8f02a12b95b0e335149f86b540bdbc14e18bb2d53"
+      },
+      {
+        "name": "rust-coverage-xml",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-coverage-xml.log",
+        "log_sha256": "7106f04d5b464f871f6fe77a69f0014879f5c4c329e6e2d497c5ca83f1672582"
+      },
+      {
+        "name": "sesame-rust-coverage",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-coverage.log",
+        "log_sha256": "765515f3b6b15ac87d3c7c6cf680ed598a7ae150332024a13b8c5d65872d7804"
+      },
+      {
+        "name": "sesame-rust-advisories",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-advisories.log",
+        "log_sha256": "9ec28574e4a4652154f8cc4b9cf36292cd3122c476ea5bf65d09395a88d53169"
+      },
+      {
+        "name": "sesame-rust-coverage-xml",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-coverage-xml.log",
+        "log_sha256": "15ae6446a112c4aba467ac3e68d14096cbd3eec727c7a2267a4b6b97bd148507"
+      },
+      {
+        "name": "sesame-rust-dependency-inventory",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "sesame-rust-dependency-inventory.log",
+        "log_sha256": "8059292d4c2494678d2a45af2ecc7afc9589b83af9efaa72630e083922d58b71"
+      },
+      {
+        "name": "patch-coverage",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "patch-coverage.log",
+        "log_sha256": "35d060721808e93e6b592edc5ced68c53322f26736f81439424c332750cdd301"
+      },
+      {
+        "name": "python-advisories",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "python-advisories.log",
+        "log_sha256": "15950a68a7ed99c59779717acefdceb3f69cfd31bde67d2c954f2a3cea4d7955"
+      },
+      {
+        "name": "rust-dependency-inventory",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "rust-dependency-inventory.log",
+        "log_sha256": "9bc51dce9ba6826c39c077673a19b2788a8f30d971501c56354124c0594bbc5b"
+      },
+      {
+        "name": "source-secrets",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "source-secrets.log",
+        "log_sha256": "19b37f0017510384859a2438740e65ac482138481d9a37343b3e7f1c61dc57f6"
+      },
+      {
+        "name": "complete-history",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "complete-history.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "history-secrets",
+        "status": "passed",
+        "exit_code": 0,
+        "log": "history-secrets.log",
+        "log_sha256": "1bfb39fd323d0d3dbef4231dce9e61f2d941ba8fa643183683ec456b7b4524f6"
+      }
+    ],
+    "elapsed_seconds": 254.338,
+    "official_owner_device_accepted": false
+  },
+  "main_event_applicability": {
+    "strict_full_verification_executed": true,
+    "privacy_and_secrets_executed": true,
+    "dependency_review": "Skipped on push/main as a pull-request-only job; exact candidate dependency review passed in the linked candidate receipt.",
+    "native_hook_replay": "Skipped on push/main as a pull-request-only step; the actual staged installed-hook replay was verified at the identical candidate tree in the linked candidate receipt.",
+    "assurance_all_seven_executed": true
+  },
+  "coverage": {
+    "patch": {
+      "covered_lines": 93,
+      "total_lines": 95,
+      "missing_lines": 2,
+      "exact_fraction_percent": 97.89473684210526,
+      "diff_cover_display": "97%",
+      "threshold_percent": 90,
+      "missing": [
+        {
+          "path": "scripts/t06_vit_day7_benchmark.py",
+          "lines": [
+            160,
+            161
+          ]
+        }
+      ]
+    },
+    "python_xml": {
+      "lines-valid": "10241",
+      "lines-covered": "10071",
+      "line-rate": "0.9834",
+      "branches-valid": "3698",
+      "branches-covered": "3550",
+      "branch-rate": "0.96"
+    },
+    "codecov": {
+      "state": "success",
+      "context": "codecov/patch",
+      "description": "97.89% of diff hit (target 90.00%)",
+      "target_url": "https://app.codecov.io/gh/edithatogo/rare-venomics/commit/59e91ae207cdac478b3d2e77595c98a74f94fee2"
+    }
+  },
+  "scanner_findings": {
+    "codeql": [
+      {
+        "artifact_id": 16654525441,
+        "language": "python",
+        "invocations_successful": [
+          true
+        ],
+        "findings": [
+          {
+            "rule": "py/incomplete-url-substring-sanitization",
+            "locations": [
+              {
+                "uri": "scripts/tests/test_t05_multiomics_reconcile.py",
+                "line": 49
+              }
+            ]
+          },
+          {
+            "rule": "py/incomplete-url-substring-sanitization",
+            "locations": [
+              {
+                "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "line": 30
+              }
+            ]
+          },
+          {
+            "rule": "py/incomplete-url-substring-sanitization",
+            "locations": [
+              {
+                "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "line": 34
+              }
+            ]
+          },
+          {
+            "rule": "py/incomplete-url-substring-sanitization",
+            "locations": [
+              {
+                "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "line": 40
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "artifact_id": 16653524561,
+        "language": "actions",
+        "invocations_successful": [
+          true
+        ],
+        "findings": []
+      },
+      {
+        "artifact_id": 16654083980,
+        "language": "rust",
+        "invocations_successful": [
+          true
+        ],
+        "findings": []
+      }
+    ],
+    "privacy_and_secrets": [
+      {
+        "counts_by_rule": {},
+        "detected_finding_count": 0,
+        "finding_count": 0,
+        "findings": [],
+        "mode": "commit_range",
+        "reviewed_nonsecret_count": 0,
+        "scanner": "gitleaks",
+        "status": "clean",
+        "summary_truncated": false
+      },
+      {
+        "advisory_findings": 1,
+        "blocking_findings": 0,
+        "coverage_complete": true,
+        "engine": "presidio",
+        "files_scanned": 26,
+        "files_selected": 26,
+        "findings": [
+          {
+            "count": 1,
+            "entity": "PHONE_NUMBER",
+            "line": 132,
+            "path": "research/qualification/venom-helper-contract-repair-2026-12-13/helper-independent-review.json",
+            "severity": "advisory"
+          }
+        ],
+        "findings_omitted": 0,
+        "limitations": [
+          "Names, addresses, clinical narratives and re-identification risk are not covered by this baseline.",
+          "Only selected Git text blobs are scanned; images, binary documents, LFS payloads and submodule contents are not scanned.",
+          "Repository checks do not inspect application runtime data or prevent upload before CI executes.",
+          "Detection is probabilistic; no findings is not a declaration that data is anonymous or safe to publish."
+        ],
+        "profile": "repository",
+        "reviewed_nonidentifier_count": 0,
+        "schema_version": 1,
+        "scope": "changed",
+        "skipped": [],
+        "skipped_count": 0,
+        "skipped_counts_by_reason": {},
+        "skipped_omitted": 0,
+        "status": "advisory_findings"
+      }
+    ],
+    "grype": {
+      "outcome": "pass",
+      "matches": 0,
+      "blocking_matches": 0,
+      "source_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+      "run_id": "49061711099",
+      "internal_digests_passed": 10
+    },
+    "python_sast": {
+      "job_id": 150914620144,
+      "source_path": "tools/hf-release",
+      "opengrep": {
+        "scanned_files": 2,
+        "findings": 2,
+        "analysis_errors": 0,
+        "reviewed_not_applicable": 2,
+        "undisposed": 0,
+        "basis": "Actual completed job log; existing exact reviewed-finding disposition. No independent semantic re-adjudication in this receiving check."
+      },
+      "qodana_supplement": {
+        "accepted_option_notices": 1,
+        "advisory_findings": 6,
+        "analysis_errors": 0,
+        "compatibility_transforms": [
+          {
+            "derived_git_blob_sha1": "2b44d5e6a9d1db67b7613e726966ad8b9a0dbc05",
+            "derived_sha256": "1af468e26295af00a2d736207de6550d972f9c031471832772e67cc713f71b5e",
+            "name": "python-wildcard-call-selector",
+            "original_git_blob_sha1": "aa774d89ce7d7419d8970148fc6b1c47eecbc215",
+            "original_sha256": "c78b58400f82dfb4b16f6d84549d0a587fc7ee00323159fdbee87e7991deb045",
+            "rule_id": "python_exec_rule-linux-command-wildcard-injection"
+          }
+        ],
+        "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+        "engine_version": "1.33.1",
+        "historical_registry_parity": "unavailable",
+        "manifest_sha256": "a004b78f0f7cbe4594fdfeed85e6238e5fb3b405a9d7df4b71e42f2db0ea532b",
+        "mode": "supplemental-advisory",
+        "rules_loaded": 68,
+        "rules_revision": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+        "scanned_python_files": 7,
+        "tracked_python_files": 7
+      }
+    },
+    "other_assurance_logs": "Actual workflow-security and universal-health job logs preserved. Their provider outcomes are success; no global zero-findings conclusion is inferred from success.",
+    "finding_disposition": "Four Python CodeQL findings, one Presidio advisory, two OpenGrep findings covered by its existing reviewed-not-applicable disposition, and six Qodana supplement advisories are explicitly retained. This engineering receiving review does not newly dismiss or re-adjudicate them."
+  },
+  "provider_check_snapshot": {
+    "observed_at_utc": "2026-12-13T03:37:15.164Z",
+    "total_count": 19,
+    "outcome_counts": {
+      "skipped": 3,
+      "success": 15,
+      "in_progress": 1
+    },
+    "all_provider_checks_completed": false,
+    "checks": [
+      {
+        "id": 150916229341,
+        "name": "verify-assurance-release",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 150916118054,
+        "name": "hosted-estate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150916118041,
+        "name": "hosted-v01",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150916118005,
+        "name": "hosted-pipeline",
+        "status": "in_progress",
+        "conclusion": null
+      },
+      {
+        "id": 150916118004,
+        "name": "hosted-assurance",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914621254,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 150914620816,
+        "name": "dependency-review",
+        "status": "completed",
+        "conclusion": "skipped"
+      },
+      {
+        "id": 150914620217,
+        "name": "Universal repository health qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914620213,
+        "name": "Workflow security qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914620195,
+        "name": "CodeQL qualification (python)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914620192,
+        "name": "Release inventory and Grype qualification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914620169,
+        "name": "CodeQL qualification (actions)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914620144,
+        "name": "Python SAST qualification / OpenGrep SAST (Python)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914619966,
+        "name": "CodeQL qualification (rust)",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914619360,
+        "name": "privacy-and-secrets",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914619263,
+        "name": "strict-gate",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914619209,
+        "name": "strict-verification",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914619120,
+        "name": "analysis",
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 150914618991,
+        "name": "FAIR software metadata (advisory)",
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "required_scope_completed": true
+  },
+  "existing_publisher_observation": {
+    "run_id": 49061710842,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49061710842",
+    "head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+    "observed_at_utc": "2026-12-13T03:38:52.822Z",
+    "status": "in_progress",
+    "conclusion": null,
+    "strict_gate": {
+      "schema_version": 1,
+      "status": "passed",
+      "source_revision": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+      "strict_workflow_id": 426826710,
+      "strict_run_id": 49061710837,
+      "strict_run_attempt": 1,
+      "strict_status": "completed",
+      "strict_conclusion": "success",
+      "polls": 16,
+      "elapsed_seconds": 306.817,
+      "scientific_admission": false
+    },
+    "jobs": [
+      {
+        "id": 150914619263,
+        "name": "strict-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "active_steps": []
+      },
+      {
+        "id": 150914621254,
+        "name": "publish",
+        "status": "completed",
+        "conclusion": "skipped",
+        "active_steps": []
+      },
+      {
+        "id": 150916118004,
+        "name": "hosted-assurance",
+        "status": "completed",
+        "conclusion": "success",
+        "active_steps": []
+      },
+      {
+        "id": 150916118005,
+        "name": "hosted-pipeline",
+        "status": "in_progress",
+        "conclusion": null,
+        "active_steps": [
+          "Inventory approved releases at immutable Hub revisions"
+        ]
+      },
+      {
+        "id": 150916118041,
+        "name": "hosted-v01",
+        "status": "completed",
+        "conclusion": "success",
+        "active_steps": []
+      },
+      {
+        "id": 150916118054,
+        "name": "hosted-estate",
+        "status": "completed",
+        "conclusion": "success",
+        "active_steps": []
+      },
+      {
+        "id": 150916229341,
+        "name": "verify-assurance-release",
+        "status": "completed",
+        "conclusion": "skipped",
+        "active_steps": []
+      }
+    ],
+    "artifact_ids_observed": [
+      16654740384
+    ],
+    "registration_and_target_manifests_unchanged": [
+      {
+        "path": "research/experiments/pipeline.json",
+        "unchanged": true,
+        "bytes": 32470,
+        "sha256": "4d8cd7172771b289296a416ee0f0561db9b7c4c990ae41459b3d5a5325f322f2"
+      },
+      {
+        "path": "research/releases/2026-12-13-pgx-source-adjudication/manifest.json",
+        "unchanged": true,
+        "bytes": 17639,
+        "sha256": "c12dd30d3f72763af2979317cf7ec20824b912bbff671f32085733e4549d9020"
+      },
+      {
+        "path": "research/releases/2026-12-13-venomics-clinical-completion/manifest.json",
+        "unchanged": true,
+        "bytes": 38888,
+        "sha256": "926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46"
+      }
+    ],
+    "target_specific_current_run_publication_receipts_observed": false,
+    "new_publication_claimed": false,
+    "limitation": "The publisher was still running at this observation and only its Strict-gate artifact was available. Successful conditional lanes and skipped jobs are not publication evidence. No publisher completion or new Hub commit is claimed; this does not block the scoped helper receiving decision."
+  },
+  "downloaded_artifacts": {
+    "archives": 7,
+    "bytes": 492984,
+    "members": 85,
+    "all_provider_sizes_and_sha256_match": true,
+    "all_zip_crc_passed": true,
+    "all_members_sha256_recorded": true,
+    "duplicate_or_unsafe_members": false,
+    "member_ledger_file": "artifact-verification.json",
+    "files": [
+      {
+        "artifact_id": 16654510070,
+        "name": "grype-publisher-runtime-59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "file": "16654510070.zip",
+        "run_id": 49061711099,
+        "workflow_head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "bytes": 28797,
+        "provider_bytes": 28797,
+        "sha256": "2e79eca2711c3ea0349ee5dcb98cfae20fd3de71f2cf7880fea26d89066ca8c1",
+        "provider_digest": "sha256:2e79eca2711c3ea0349ee5dcb98cfae20fd3de71f2cf7880fea26d89066ca8c1",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "unsafe_members": [],
+        "member_count": 11
+      },
+      {
+        "artifact_id": 16653558253,
+        "name": "metadata-release-qualification-59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "file": "16653558253.zip",
+        "run_id": 49061711099,
+        "workflow_head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "bytes": 29725,
+        "provider_bytes": 29725,
+        "sha256": "9566820f48492f00be982e2ae518b9f8120843e247595402e289ade5f2e35d96",
+        "provider_digest": "sha256:9566820f48492f00be982e2ae518b9f8120843e247595402e289ade5f2e35d96",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "unsafe_members": [],
+        "member_count": 8
+      },
+      {
+        "artifact_id": 16654525441,
+        "name": "codeql-python-59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "file": "16654525441.zip",
+        "run_id": 49061711099,
+        "workflow_head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "bytes": 52145,
+        "provider_bytes": 52145,
+        "sha256": "b1441940d563512bc33665a352fb371a6280d87df0a842d4d362f213b7dbef4d",
+        "provider_digest": "sha256:b1441940d563512bc33665a352fb371a6280d87df0a842d4d362f213b7dbef4d",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "unsafe_members": [],
+        "member_count": 1
+      },
+      {
+        "artifact_id": 16653524561,
+        "name": "codeql-actions-59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "file": "16653524561.zip",
+        "run_id": 49061711099,
+        "workflow_head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "bytes": 26316,
+        "provider_bytes": 26316,
+        "sha256": "7e12227e9019747acb08ffb87254dbaae0e1050898a5b192526bf01642c5f8c9",
+        "provider_digest": "sha256:7e12227e9019747acb08ffb87254dbaae0e1050898a5b192526bf01642c5f8c9",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "unsafe_members": [],
+        "member_count": 1
+      },
+      {
+        "artifact_id": 16654034101,
+        "name": "strict-verification-59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "file": "16654034101.zip",
+        "run_id": 49061710837,
+        "workflow_head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "bytes": 325128,
+        "provider_bytes": 325128,
+        "sha256": "df8e5ae1db651ede080f1fe0ed050e5c7e1c59c08c97b490f2e7fb671a386232",
+        "provider_digest": "sha256:df8e5ae1db651ede080f1fe0ed050e5c7e1c59c08c97b490f2e7fb671a386232",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "unsafe_members": [],
+        "member_count": 62
+      },
+      {
+        "artifact_id": 16654740384,
+        "name": "publisher-strict-gate-59e91ae207cdac478b3d2e77595c98a74f94fee2-49061710842",
+        "file": "16654740384.zip",
+        "run_id": 49061710842,
+        "workflow_head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "bytes": 374,
+        "provider_bytes": 374,
+        "sha256": "06b58abafc0a5d023bf30ec3625320d9c7b6314fa67cb4868e4ab3bf5c656a12",
+        "provider_digest": "sha256:06b58abafc0a5d023bf30ec3625320d9c7b6314fa67cb4868e4ab3bf5c656a12",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "unsafe_members": [],
+        "member_count": 1
+      },
+      {
+        "artifact_id": 16654083980,
+        "name": "codeql-rust-59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "file": "16654083980.zip",
+        "run_id": 49061711099,
+        "workflow_head_sha": "59e91ae207cdac478b3d2e77595c98a74f94fee2",
+        "bytes": 30499,
+        "provider_bytes": 30499,
+        "sha256": "8b2a79a6f5700ebf731e48acc2cbc9953e478368d865c8e890f8bd5fc2e45f2e",
+        "provider_digest": "sha256:8b2a79a6f5700ebf731e48acc2cbc9953e478368d865c8e890f8bd5fc2e45f2e",
+        "size_and_digest_match": true,
+        "zip_crc_passed": true,
+        "duplicate_members": false,
+        "unsafe_members": [],
+        "member_count": 1
+      }
+    ]
+  },
+  "blocking_findings": [],
+  "owner_remaining_actions": [
+    "Root retains final receiving decision and independently owns the 26-blob remote receiving readback. That separate readback is not claimed by this receipt."
+  ],
+  "limits": [
+    "Read-only GitHub and local immutable Git-object inspection; only requested local evidence files were written. No workflow dispatch/rerun, repository/PR mutation or Hugging Face upload was performed by this reviewer.",
+    "No optional tests or predictions were rerun and no real scientific data were used for this helper review.",
+    "The receiving source fingerprint carries from the independently computed 1,951-blob candidate fingerprint by exact immutable Git-tree identity, and is independently matched by the actual receiving Strict receipt.",
+    "The completed required CI gates establish the scoped engineering receiving result, not scientific validity, clinical utility, owner-device acceptance or dataset rights.",
+    "Scanner success is not a zero-findings or privacy clearance claim. Counts and actual reported dispositions are retained.",
+    "Optional publisher state is explicitly time-bound and incomplete; the prior registered science releases were not altered by this helper change."
+  ],
+  "evidence_files": [
+    {
+      "file": "artifact-verification.json",
+      "bytes": 18713,
+      "sha256": "7cd9bcb5203479649aef4b85eff1fe34e4304b5ce702b5c26e42b68daac9f203"
+    },
+    {
+      "file": "codeql-summary.json",
+      "bytes": 1336,
+      "sha256": "d2fadd7f91ff8cf95380209716ba74d6d13c239fe76725ebbd0e925b7555bead"
+    },
+    {
+      "file": "expected-source-identity.json",
+      "bytes": 788,
+      "sha256": "0a04ee1ad527714e7bc230670c6c68e7328b9f1e309bf73a96a0db6e074b65cf"
+    },
+    {
+      "file": "final-assurance-artifacts.json",
+      "bytes": 4920,
+      "sha256": "cb3a794bb64a844682de3284ade15b433d1ef1c41d541a02899cae17e48629ad"
+    },
+    {
+      "file": "final-assurance-jobs.json",
+      "bytes": 32190,
+      "sha256": "b05a2b8262190a3387e24c998eb945a0d4f6e9038c17da83885e479966816b06"
+    },
+    {
+      "file": "final-assurance-run.json",
+      "bytes": 14886,
+      "sha256": "88e22649b926894e664f57587a530b8e8aae660bcb2ccb0c0eaf75e8f62eb67d"
+    },
+    {
+      "file": "final-strict-artifacts.json",
+      "bytes": 1169,
+      "sha256": "69a272d2f9df8c94e6cc9a3f9448c5ce2225aadb8b779e161b7cae46d79a9643"
+    },
+    {
+      "file": "final-strict-jobs.json",
+      "bytes": 11410,
+      "sha256": "c539a95bd2c577a21c7135f137f3a2438a7a130b6cf9a4acb7e91414b7ab8a56"
+    },
+    {
+      "file": "final-strict-run.json",
+      "bytes": 14627,
+      "sha256": "ac8fab985532ac4003c7373f0bc4ba6c565fbd5f12e5c85db5fd8b461165c6cf"
+    },
+    {
+      "file": "grype-summary.json",
+      "bytes": 185,
+      "sha256": "238bc35dc39d651b157724673b544ea01a6bfb0bfc11f2cc52550cfa281767be"
+    },
+    {
+      "file": "initial-assurance-jobs.json",
+      "bytes": 30639,
+      "sha256": "1e7ec56898fa11e200f9bb0a04fbd71be3b0ca17c7fcf1e870585db0b4af5d58"
+    },
+    {
+      "file": "initial-assurance-run.json",
+      "bytes": 14883,
+      "sha256": "70b375652832b0d1daec31d9cd82847343634a95aae843af0313a698ad366c47"
+    },
+    {
+      "file": "initial-merge-git.json",
+      "bytes": 2869,
+      "sha256": "fce4c0fc6eee0ff99b3a154b503f95d5eba969ebabfd1080f49aee19c36dd281"
+    },
+    {
+      "file": "initial-pr.json",
+      "bytes": 4722,
+      "sha256": "c6a2673e3c02c8a95e0caa582db1e4c7b4a4e73667b9e10dacd1150bba5246c3"
+    },
+    {
+      "file": "initial-publisher-run.json",
+      "bytes": 14656,
+      "sha256": "293a173324f92e2629f08d9e19eff75d848c2ba3736b1f7ade771ce5a03c9a0b"
+    },
+    {
+      "file": "initial-strict-jobs.json",
+      "bytes": 10850,
+      "sha256": "e36775475e157dec9373ecdfa36a66b170bf418960683b2d493065ad6418a27e"
+    },
+    {
+      "file": "initial-strict-run.json",
+      "bytes": 14624,
+      "sha256": "42469b23919a0ff3260f6d88326e04b96fb22e7da13dc116d734172d299dd70e"
+    },
+    {
+      "file": "observed-commit-check-runs.json",
+      "bytes": 86309,
+      "sha256": "b9a8ffd78a72be9a84dea09e83295c6e0c8e1b467e6b43ccff29fa61e3081efe"
+    },
+    {
+      "file": "observed-commit-status.json",
+      "bytes": 6134,
+      "sha256": "68addef90943433f9b514a26215b54ec4bcc6f40d7fa01b37a79d36c86e92703"
+    },
+    {
+      "file": "observed-current-main.json",
+      "bytes": 6211,
+      "sha256": "6115512e3881b03d096b412d6e3c1cb47f938af950c64cc99db0b437a3a23121"
+    },
+    {
+      "file": "observed-publisher-artifacts.json",
+      "bytes": 1066,
+      "sha256": "7537906f8b158cfd5bbc2d1c1b81b98f9fda94d0bb5657edfdf47ac6b6d268f7"
+    },
+    {
+      "file": "observed-publisher-jobs.json",
+      "bytes": 29206,
+      "sha256": "489b8453601a9cd65487402a3925b1ac34017becab63d75b4e92c99bee18139e"
+    },
+    {
+      "file": "observed-publisher-run.json",
+      "bytes": 14565,
+      "sha256": "638b40e4250e76a29af9ca3e2623081166f91229987cbdd59f1151f033204aef"
+    },
+    {
+      "file": "patch-coverage.log",
+      "bytes": 318,
+      "sha256": "35d060721808e93e6b592edc5ced68c53322f26736f81439424c332750cdd301"
+    },
+    {
+      "file": "privacy-job.log",
+      "bytes": 66832,
+      "sha256": "e73650f289c20c521415f0ed4bca2bc41b94f99324365ec6d647fc891e7256e9"
+    },
+    {
+      "file": "privacy-scan-summary.json",
+      "bytes": 1458,
+      "sha256": "0167bc528850a8487d81f925bbdb098e3207ada2a7beef0c54395863ce5d720b"
+    },
+    {
+      "file": "publisher-strict-gate.json",
+      "bytes": 351,
+      "sha256": "d974e72aa025c16a8f2ce3bd32651f422365ec67d3ba0fd092371504da667244"
+    },
+    {
+      "file": "python-coverage-summary.log",
+      "bytes": 7443,
+      "sha256": "1287e8d1d3f560c32c37bb53d543598fbf117449a49c86635a1ec381533417b3"
+    },
+    {
+      "file": "python-sast-job.log",
+      "bytes": 37967,
+      "sha256": "0d92dd822cee61dd9a216e8f77b21ca7cac52bf196d26ba76540d83800da3caf"
+    },
+    {
+      "file": "receipt.json",
+      "bytes": 18085,
+      "sha256": "d93724e622ae1e3cbd654109e1e2758c9a2367ebc133ee6d647fb8576b783cf1"
+    },
+    {
+      "file": "sast-summary.json",
+      "bytes": 1450,
+      "sha256": "f49eb42e866c94540c21f40c69127a0431f5ae2587801330d1a043d0f94e60a8"
+    },
+    {
+      "file": "unchanged-publication-registration.json",
+      "bytes": 621,
+      "sha256": "30c95a089b28219acbc7a05d88e5b01d10b36e77628716e39064afe27d4e26c2"
+    },
+    {
+      "file": "universal-health-job.log",
+      "bytes": 96237,
+      "sha256": "bd5a3e49d950d33006e74688440f778e6e2d0953d7e966b8fbbe4bc4d137c745"
+    },
+    {
+      "file": "workflow-security-job.log",
+      "bytes": 45912,
+      "sha256": "7df2ffb538b3334f77c920cae4ec506c1e5e5dbd9433dba90ad03fef76c16e45"
+    }
+  ]
+}
