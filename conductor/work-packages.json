@@ -2287,7 +2287,7 @@
     {
       "id": "WP-V01-AGENT-REVIEW-01",
       "objective": "Implement owner-directed agent-only source review/annotation/adjudication for issue30, with explicit agent reference provenance and relative-agreement semantics; preserve all source/privacy/full-result requirements and reconcile received PR226.",
-      "status": "active",
+      "status": "received",
       "milestones": [
         "V01.clinical_source_qc",
         "V01.extraction_method",
@@ -2408,6 +2408,18 @@
           "kind": "execution",
           "path": "research/qualification/v01-agent-review-2026-12-13/reviews/metadata-repair.json",
           "sha256": "e1763fa9386b7b7540a90c95913e57b3b36c8af9a81207f17828899ede405391"
+        },
+        {
+          "kind": "acceptance",
+          "path": "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
+          "sha256": "263d761c8630c3f442cb71940d2963cba81911b689be0705aa657b2c0a535e00",
+          "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
+          "sha256": "263d761c8630c3f442cb71940d2963cba81911b689be0705aa657b2c0a535e00",
+          "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
         }
       ],
       "exclusions": [
@@ -2415,7 +2427,68 @@
         "No real clinical source processing, external model call or raw narrative disclosure in this executor/public CI. Existing current-use institutional determination remains accepted; agent-only review does not approve a new patient-text service.",
         "No independent clinical accuracy, human-workload savings, reviewer expertise or actual provenance proof inferred from model agreement or hash syntax.",
         "No dependency milestone/status/edge changes, numerical changes, publisher changes, new runtime dependencies or relabelling of received v1 histories.",
-        "Issue30 remains open until actual source/review/evaluation evidence and broader source/care dispositions, including legitimate negative or stop outcomes."
+        "Issue30 remains open until actual source/review/evaluation evidence and broader source/care dispositions, including legitimate negative or stop outcomes.",
+        "Received PR227 on main at 93968810f7ba54158b5261b5a3d385f1ebc7da0c (tree c77bc660e6dc0f9aa1853a60c5ab6b7a6f4a14ae, 2026-12-12T23:15:02Z) with passing main workflows (Strict CI 49039017213, assurance 49039017576, publisher 49039017132, Scorecard 49039017204 and FAIR 49039017152; 16 success, 3 expected skips); see research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json. Release engineering path reservations while retaining issue #30 clinical holds."
+      ]
+    },
+    {
+      "id": "WP-T07-SESAME-SRS03-01",
+      "objective": "Implement the bounded SeSAMe.rs SRS-03 Q (qualityMask) and C (inferInfiniumIChannel) preprocessing stages in a new dependency-free meth-preprocess workspace member, reconcile prior merged WP-V01-AGENT-REVIEW-01 receiving evidence, and preserve all numerical and scientific holds.",
+      "status": "active",
+      "milestones": [
+        "T07.hm450_raw_q",
+        "T07.technical_preprocessing",
+        "T00.strict_code"
+      ],
+      "integrator": "root",
+      "branch": "feat/t07-sesame-srs03-qc",
+      "pull_request": null,
+      "acceptance": [
+        "Add workspace member crates/meth-preprocess (#![forbid(unsafe_code)], Apache-2.0) depending only on workspace meth-types and meth-io with zero new external crate dependencies in tools/sesame-rs/Cargo.lock.",
+        "Implement observation-preserving PreprocessedAssay retaining raw four-channel observations (mg, mr, ug, ur), manifest_channel, independent CellFlags, separate masked and unmasked beta planes and zero-copy DenseRef views.",
+        "Implement Stage Q (positional apply_quality_mask, named apply_quality_mask_by_ids and union_mask_tracks) with monotonic masking and Stage C (infer_infinium_i_channel with Hyndman & Fan Type-7 95th-percentile OOB threshold, exact tie-to-Green, missing-channel handling and all four switch_failed/mask_failed modes), cross-checked against an independent R 4.5.0 mathematical oracle and archived IDAT fixtures.",
+        "Reconcile WP-V01-AGENT-REVIEW-01 from observed PR #227 merge and main-workflow evidence without altering conductor/dependencies.json milestone statuses, edges, numerical tolerances or consumer pins.",
+        "Pass locked Rust format, clippy, debug/release/doc tests, rustdoc, audit and metadata checks locally and pass exact current-base hosted native-hook replay, full Strict CI, branch-aware patch coverage and repository assurance checks."
+      ],
+      "context": [
+        "AGENTS.md",
+        "conductor/workflow.md",
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "research/sesame-rs-roadmap.md",
+        "research/contracts/sesame-rs-workspace.md",
+        "research/qualification/sesame-rs-srs03-qc-2026-12-12.md"
+      ],
+      "writers": [
+        {
+          "owner": "root",
+          "paths": [
+            "conductor/work-packages.json",
+            "conductor/tracks/t07-backend-qualification/plan.md",
+            "research/qualification/sesame-rs-srs03-qc-2026-12-12.md",
+            "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
+            "tools/sesame-rs/Cargo.toml",
+            "tools/sesame-rs/Cargo.lock",
+            "tools/sesame-rs/crates/meth-preprocess/"
+          ]
+        }
+      ],
+      "evidence": [
+        {
+          "kind": "implementation",
+          "path": "research/qualification/sesame-rs-srs03-qc-2026-12-12.md",
+          "sha256": "be02e2b1c89197a9eab9e6f8ef2f7461bafe1733e290ef9c9429584b610ee560"
+        },
+        {
+          "kind": "receiving",
+          "path": "research/qualification/v01-agent-review-2026-12-13/pr227-main-receiving.json",
+          "sha256": "263d761c8630c3f442cb71940d2963cba81911b689be0705aa657b2c0a535e00",
+          "source_sha": "93968810f7ba54158b5261b5a3d385f1ebc7da0c"
+        }
+      ],
+      "exclusions": [
+        "Refs https://github.com/edithatogo/rare-venomics/issues/15; synthetic and archived invented IDAT fixtures only.",
+        "No real-array IDAT compatibility, HM450/EPIC annotation loading, D/P/B normalization stages, faer/Rayon/Arrow/Parquet integration, new external dependencies, tolerance changes, consumer-pin edits or scientific cohort admission.",
+        "Preserve all conductor/dependencies.json milestone statuses and dependency edges unchanged."
       ]
     }
   ]

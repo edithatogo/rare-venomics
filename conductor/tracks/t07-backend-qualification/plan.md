@@ -1227,3 +1227,19 @@ note](../../../research/qualification/sesame-rs-srs02-signals-2026-12-12.md).
 This is synthetic and archived invented-fixture qualification only; real-array
 compatibility, QCDPB stages, full-scale limma numerical compatibility and
 scientific admission remain unchanged and held.
+
+## 12 December — SRS-03 bounded Q and C preprocessing stages
+
+Under `WP-T07-SESAME-SRS03-01`, `tools/sesame-rs` adds the dependency-free
+CPU-only
+[meth-preprocess](../../../tools/sesame-rs/crates/meth-preprocess/Cargo.toml)
+workspace member implementing SRS-03 stages `Q` (`qualityMask`, positional,
+by-ID and multi-track union) and `C` (`inferInfiniumIChannel`, Hyndman & Fan
+Type-7 95th-percentile out-of-band threshold, exact tie-to-Green, missing
+channel handling and all four `switch_failed`/`mask_failed` modes) while
+preserving raw four-channel observations, original manifest channels and
+independent `CellFlags`. See the [SRS-03 qualification
+note](../../../research/qualification/sesame-rs-srs03-qc-2026-12-12.md).
+This is synthetic and archived invented-fixture qualification only; real-array
+compatibility, D/P/B stages, full-scale limma numerical compatibility and
+scientific admission remain unchanged and held.
