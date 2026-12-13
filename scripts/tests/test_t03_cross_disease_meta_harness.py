@@ -222,6 +222,18 @@ class T03CrossDiseaseMetaHarnessTests(unittest.TestCase):
         self.assertGreater(pm_large["tau_squared"], 100.0)
         self.assertAlmostEqual(pm_large["q_at_tau2"], 2.0, places=9)
 
+        # Small scale (1e-7) must preserve dimensionless Q, z, and p-value
+        scale = 1e-7
+        pm_small = t03.random_effects_pm([y * scale for y in eff], [s * scale for s in se])
+        self.assertAlmostEqual(pm_small["q_at_tau2"], pm_het["q_at_tau2"], places=10)
+        self.assertAlmostEqual(pm_small["z"], pm_het["z"], places=10)
+        self.assertAlmostEqual(pm_small["p_value"], pm_het["p_value"], places=10)
+        self.assertAlmostEqual(
+            pm_small["tau_squared"] / (scale * scale),
+            pm_het["tau_squared"],
+            places=8,
+        )
+
         with self.assertRaises(ValueError):
             t03.random_effects_pm(eff, se, tol=0.0)
         with self.assertRaises(ValueError):

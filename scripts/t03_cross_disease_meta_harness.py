@@ -275,7 +275,9 @@ def random_effects_pm(
         mean_y = math.fsum(clean_effects) / k
         sample_var = math.fsum((y - mean_y) ** 2 for y in clean_effects) / df
         low = 0.0
-        high = max(1.0, sample_var, max(s * s for s in clean_ses))
+        high = max(sample_var, max(s * s for s in clean_ses))
+        if not math.isfinite(high) or high <= 0.0:
+            high = 1.0
         for _ in range(200):
             if _weighted_summary(clean_effects, clean_ses, high)[4] <= df:
                 break
@@ -285,12 +287,13 @@ def random_effects_pm(
 
         iterations = 0
         tau_squared = 0.5 * (low + high)
+        q_tol = tol_val * max(1.0, float(df))
         for step in range(1, max_iter + 1):
             iterations = step
             mid = 0.5 * (low + high)
             q_mid = _weighted_summary(clean_effects, clean_ses, mid)[4]
             tau_squared = mid
-            if abs(q_mid - df) <= tol_val or (high - low) <= tol_val * max(1.0, mid):
+            if abs(q_mid - df) <= q_tol or (mid > 0.0 and (high - low) <= tol_val * mid):
                 break
             if q_mid > df:
                 low = mid
