@@ -1,0 +1,35 @@
+{
+  "id": "WP-T07-DPB-ATOMIC-01",
+  "objective": "Make D/P/B preprocessing atomic on stage failure",
+  "status": "active",
+  "milestones": [
+    "T07.technical_preprocessing",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "fix/t07-dpb-rollback",
+  "pull_request": null,
+  "acceptance": [
+    "Apply the pipeline to a working copy, trading one assay of temporary memory for rollback on any stage error. Test failures at P and B on skewed synthetic inputs, including missing values. Verify previous stages, flags, masks, corrected signals and detection values survive. Compare retry beta and M values bitwise to a clean run. No real-array parity claim.",
+    "Require exact current-base hook replay, Strict, provider checks and receiving-main verification."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs",
+    "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Preserve all historical evidence, scientific decisions, milestones and dependency edges. No participant data or external publication changes."
+  ]
+}
