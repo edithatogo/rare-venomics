@@ -606,5 +606,53 @@ class VerificationContracts(unittest.TestCase):
                         )
 
 
+class MarkdownLineLengthTests(unittest.TestCase):
+    def test_md013_allows_wrapped_prose_tables_link_defs_and_long_tokens(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            (root / "notes.md").write_text(
+                "# Title\n\n"
+                + "Short wrapped prose line.\n"
+                + "https://example.invalid/"
+                + ("a" * 80)
+                + "\n"
+                + "| "
+                + ("cell " * 25)
+                + "|\n"
+                + "[ref]: https://example.invalid/"
+                + ("b" * 70)
+                + "\n",
+                encoding="utf-8",
+            )
+            check_contracts.check_markdown_line_length(root, ["notes.md", "", "missing.md"])
+
+    def test_md013_rejects_long_prose_and_checks_immutable_sha256(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            (root / ".github").mkdir()
+            long_line = ("word " * 20).strip() + "\n"
+            immutable = root / "frozen.md"
+            immutable.write_text(long_line, encoding="utf-8")
+            digest = hashlib.sha256(long_line.encode("utf-8")).hexdigest()
+            (root / ".github/health-immutable-markdown.json").write_text(
+                json.dumps(
+                    {"schema_version": 1, "files": [{"path": "frozen.md", "sha256": digest}]}
+                ),
+                encoding="utf-8",
+            )
+            check_contracts.check_markdown_line_length(root, ["frozen.md"])
+
+            immutable.write_text(long_line + "edited\n", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, r"(?s)MD013.*frozen\.md:1"):
+                check_contracts.check_markdown_line_length(root, ["frozen.md"])
+
+    def test_md013_uses_git_ls_files_when_names_omitted(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder).resolve()
+            (root / "ok.md").write_text("# OK\n", encoding="utf-8")
+            with patch.object(check_contracts.subprocess, "check_output", return_value="ok.md\0"):
+                check_contracts.check_markdown_line_length(root)
+
+
 if __name__ == "__main__":
     unittest.main()
