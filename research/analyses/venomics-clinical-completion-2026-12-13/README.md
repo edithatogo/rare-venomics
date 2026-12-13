@@ -40,16 +40,46 @@ and scientific identities are not retrospectively rebound to this extension.
 
 ## Full scope and acceptance evidence
 
-| Requested work | Completed evidence | Practical limit |
-| --- | --- | --- |
-| Review actual record/report relationships | All-source review; 284 supplied citation/message identities, 92 shared-report groups, exact-context repeats and explicit possible-overlap edges; rich mapping and intake projection preserved | A report identity is not a verified person/event. Possible relationships remain unmerged. |
-| Resolve reporting origin and care sequence | Eight-domain ledger over all 1,013 records, with evidence and uncertainty; final 19 first documented stages and 31 explicit ordered location/transport/care relations | Neither count establishes actual first care or complete pathways. Hospital/retrieval presence alone does not create a sequence. |
-| Complete annotation and adjudication | Two actual 861-document first passes; zero initial label/span/attribute disagreements; nine same-label concern groups reviewed; original and amended adjudication preserved | Same exposed model family; provider-authenticated independence and human clinical validation are not claimed. |
-| Freeze before testing | Dated clinical N1 binds selection, mapping, one dependence block, reference, code, fixed rules, metrics and error interpretation before extraction | Invented development examples only; finite-source audit, with no independent held-out generalisability claim. |
-| Compare extraction methods | Structured-only, fixed lexical and supplemented arms executed; all errors, abstention, missing outputs, source-field strata, no-text denominators and agent effort reported; separate full-inventory semantic audit | Literal and supplemented arms are identical in the blank-field stratum. Correct-empty agreement is not recovered information. |
-| Resolve the broader parent issue | Full reporting-origin, first-reporter, care, transport, treatment, outcome, species-attribution and overlap dispositions, with preserved review corrections | Source-limited unknowns are explicit negative feasibility findings. Optional models and unavailable native/unreleased source questions remain separate. |
-| Expand the 14-pair work | Separate N1; all 52 exact tests, Holm52 and combined Holm65, 52 alternate effects, 728 omissions and six endpoint-overlap tables independently reconstructed | Same 14 observational pairs; no causal or clinical-prediction claim. |
-| Assess more than 14 pairs and novelty | Primary-source literature and actual supplementary-file review; denominator discrepancy and possible overlap recorded; unsent data request prepared | Zero extra proteomic pairs, no author contact, no new study or submission invented. |
+| Requirement | Completed evidence |
+| --- | --- |
+| Record/report relationships | Full-source ledger and uncertainty |
+| Reporting origin and care | Eight domains across 1,013 records |
+| Annotation and adjudication | Two first passes; all 861 documents |
+| Freeze before testing | Actual dated N1 and source/code/reference pins |
+| Extraction comparisons | All arms, errors, abstention and semantic review |
+| Broader parent scope | Evidence-backed dispositions beyond sweating |
+| Four-endpoint extension | All 52 tests and complete sensitivity families |
+| More pairs and novelty | Actual source review and explicit feasibility |
+
+The relationship audit retains 284 supplied citation/message identities and
+92 shared-report groups without converting them into verified people/events.
+Possible overlap remains unmerged. The care audit retains 19 first documented
+stages and 31 ordered location/transport/care relations; neither establishes
+actual first care or complete pathways.
+
+The two 861-document first passes had no initial label/span/attribute
+disagreement. Adjudication separately examined nine same-label concern groups.
+Original and amended decisions remain preserved. Reviewers share an exposed
+model family; provider-authenticated independence and human clinical validity
+are not claimed. Development used invented examples, with all real documents
+in the same conservative evaluation block.
+
+The structured, lexical and supplemented comparison reports every error,
+missing output, abstention, source-field stratum, no-text denominator and
+observed agent-effort limit. Literal and supplemented arms are identical in
+this blank-field stratum. Correct-empty agreement is not recovered information.
+The broader source/care audit supplies explicit negative feasibility outcomes
+where the source cannot answer a question; optional models and native/unreleased
+source properties remain separate.
+
+The paired-study extension includes all 52 exact tests, Holm52 and combined
+Holm65, 52 alternate effects, 728 omissions and six endpoint-overlap tables.
+It remains the same 14 observational pairs, with no causal or clinical
+prediction claim.
+Primary literature and actual supplementary-file inspection resolve the
+larger-cohort feasibility question without inventing added proteomic pairs,
+contacting authors or submitting a study. The larger study's 247/248 denominator
+discrepancy and possible overlap remain unresolved.
 
 The [N2 decision](N2.json) accepts this bounded source-quality and
 reproducibility contribution. It narrows further model-ranking or biological
@@ -75,6 +105,11 @@ remain in the untouched executed JSON files. Subsequent review receipts bind
 those exact bytes and establish the later acceptance state. Earlier rejected
 forms, source-care decisions and local-tool failures are retained, rather than
 rewritten as successful history.
+
+The later [formatting repair](health-repair.json) and
+[its independent review](health-repair-review.json) bind the successor report
+representations to those originals. All N1/N2 inputs retain their exact bytes;
+the earlier review receipts retain their original file identities.
 
 ## Reproduction and privacy
 

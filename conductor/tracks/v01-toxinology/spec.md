@@ -20,7 +20,6 @@ basis and approved private environment are already satisfied. The same
 increment completes 52 additional comparisons in the existing 14-pair Bothrops
 study, with no additional biological pair or adjusted finding.
 
-
 ## Clinical question and boundary
 
 What additional clinically useful information can be recovered from existing

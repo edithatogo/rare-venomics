@@ -20,7 +20,6 @@ basis and approved private environment are already satisfied. The same
 increment completes 52 additional comparisons in the existing 14-pair Bothrops
 study, with no additional biological pair or adjusted finding.
 
-
 One owner per path; retain the existing rare-disease critical path. Do not add
 runtime dependencies before an actual consumer. Use the existing strict command,
 installed pre-commit hook or authorised exact-current-base hosted replay,

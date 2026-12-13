@@ -12,7 +12,6 @@ representation sensitivity are reported in full. Larger sources have explicit
 Earlier planning language remains historical where this received bounded
 increment supersedes it; other animal questions retain their own conditions.
 
-
 ## Research question and ownership
 
 Which documented differences in venomous-animal identity, phenotype, genotype

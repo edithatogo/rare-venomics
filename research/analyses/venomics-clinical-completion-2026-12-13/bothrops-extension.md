@@ -1,7 +1,7 @@
 # Bothrops: completed four-endpoint extension
 
-The existing 14 source-linked venom–clinical pairs now have a complete additional
-family of **52 comparisons**: 13 protein groups against local bleeding,
+The existing 14 source-linked venom–clinical pairs now have a complete
+additional family of **52 comparisons**: 13 protein groups against local bleeding,
 ecchymosis, oedema grade and the recorded complication row. No comparison passes
 Holm adjustment over the 52-test family. All adjusted probabilities are 1.0.
 The combined 65-test sensitivity, incorporating the previous 13 comparisons,
@@ -40,14 +40,16 @@ a claim to reproduce an unspecified original coding convention.
 The [52-row table](bothrops-complete-family.csv) contains every primary
 comparison, adjusted result and sensitivity summary. The following minimum
 unadjusted probabilities describe that complete family; they are not selected
-discoveries.
+discoveries. Each group shown has the lowest raw probability for that
+endpoint. Effects are rank-biserial for binary endpoints and rank correlation
+for oedema grade; Holm52 adjusts across all 52 comparisons.
 
-| Endpoint | Group with lowest raw probability | Effect | Exact raw probability | Holm across 52 |
+| Endpoint | Group | Effect | Exact raw probability | Holm52 |
 | --- | --- | ---: | ---: | ---: |
-| Local bleeding | CRISP | Rank-biserial −0.542 | 324/3,003 = 0.1079 | 1.0 |
-| Ecchymosis | SVMP-II | Rank-biserial +0.636 | 46/364 = 0.1264 | 1.0 |
-| Oedema grade | PLA2 | Rank correlation −0.612 | 402/20,020 = 0.0201 | 1.0 |
-| Recorded complication | SVSP | Rank-biserial +0.689 | 84/2,002 = 0.0420 | 1.0 |
+| Local bleeding | CRISP | −0.542 | 324/3,003 = 0.1079 | 1.0 |
+| Ecchymosis | SVMP-II | +0.636 | 46/364 = 0.1264 | 1.0 |
+| Oedema grade | PLA2 | −0.612 | 402/20,020 = 0.0201 | 1.0 |
+| Recorded complication | SVSP | +0.689 | 84/2,002 = 0.0420 | 1.0 |
 
 All 52 alternate-representation effects and all 728 leave-one-pair effects were
 computed. Nineteen of the 52 comparisons have at least one sign reversal when
@@ -55,9 +57,10 @@ a pair is omitted: there are 47 reversal events across the 728 dependent
 omissions. Ten comparisons change sign under the alternative spectral
 representation. These counts measure fragility of the estimates, not the
 number of independent replications or the probability that an association is
-false.
+false. The table counts comparisons with at least one omission reversal,
+individual reversal events and comparisons with a representation sign change.
 
-| Endpoint | Comparisons with an omission reversal | Reversal events | Representation sign changes |
+| Endpoint | Omission reversal | Reversal events | Representation change |
 | --- | ---: | ---: | ---: |
 | Local bleeding | 3/13 | 10/182 | 1/13 |
 | Ecchymosis | 6/13 | 9/182 | 3/13 |

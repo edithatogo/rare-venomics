@@ -16,16 +16,26 @@ symptom keywords. The expanded CSV has 1,081 records, including 1,013 sting,
 61 specimen and seven salp records. Source-classified sting records are not a
 confirmed Irukandji cohort.
 
-| Coverage step | Count | Meaning |
-| --- | ---: | --- |
-| Source-classified sting records | 1,013 | Source rows, not verified people or events |
-| Populated structured sweating field | 18 | Outside this blank-field nomination; no negative recoding |
-| Eligible blank structured field | 995 | Complete prespecified eligible record denominator |
-| Eligible records with selected comments | 744 | At least one unchanged nominated field |
-| Eligible records without selected comments | 251 | No text to evaluate; retained in coverage |
-| Nominated and scored documents | 861 | 556 event comments and 305 patient comments |
-| Records with both fields | 117 | Fields remain together in the dependence block |
-| Excluded, pending or ambiguous final documents | 0 | Actual adjudicated result, not assumed completeness |
+| Coverage step | Count |
+| --- | ---: |
+| Source-classified sting records | 1,013 |
+| Populated structured sweating field | 18 |
+| Eligible blank structured field | 995 |
+| Eligible records with selected comments | 744 |
+| Eligible records without selected comments | 251 |
+| Nominated and scored documents | 861 |
+| Records with both fields | 117 |
+| Excluded, pending or ambiguous final documents | 0 |
+
+The 1,013 entries are source rows, not verified people or events. The 18
+populated structured fields are outside this blank-field nomination; they are
+not recoded as negative. The 995 eligible records form the complete
+prespecified record denominator. Of these, 744 have at least one unchanged
+nominated field and 251 have no text to evaluate but remain in coverage.
+The 861 documents comprise 556 event comments and 305 patient comments. Both
+fields from each of the 117 records stay together in the dependence block.
+Zero excluded, pending or ambiguous final documents is the actual adjudicated
+result, not assumed completeness.
 
 The addition yield is 2/744 records with text (0.27%) or 2/995 eligible
 blank-field records (0.20%). At the document level it is 2/861 (0.23%). These

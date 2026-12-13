@@ -2,13 +2,15 @@
 
 This is preparation for possible later contact. No message has been sent.
 
-Subject: Individual data and cohort overlap for the Bothrops morphology and venom studies
+Subject: Individual data and cohort overlap for the Bothrops morphology and
+venom studies
 
 Dear study team,
 
 We are conducting a reproducibility and source-quality review of the published
 Bothrops studies, including DOI 10.1371/journal.pntd.0008299 and DOI
-10.1080/15563650.2019.1648817. We have completed an explicitly specified secondary reanalysis of the 14 publicly reported linked pairs
+10.1080/15563650.2019.1648817. We have completed an explicitly specified
+secondary reanalysis of the 14 publicly reported linked pairs
 and reviewed the public morphology supplements.
 
 Would an appropriately de-identified individual-level morphology and clinical
