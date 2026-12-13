@@ -1,3 +1,8 @@
+# Retain the exact Pyright diagnostic summary in both validation receipts.
+[type.venom_source_pyright]
+extend-glob = ['focused-validation-initial.json', 'focused-validation.json']
+extend-ignore-re = ['0 errors, 0 warnings, 0 informations']
+
 [default.extend-identifiers]
 "unparseable" = "unparseable"
 "ACI" = "ACI"
