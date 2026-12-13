@@ -1,6 +1,6 @@
 {
-  "schema": "v01-clinical-information-public-release-review-v1",
-  "reviewed_at_utc": "2026-12-13T13:02:23.883308+00:00",
+  "schema": "v01-clinical-information-public-release-review-v2",
+  "reviewed_at_utc": "2026-12-13T13:09:49.253971+00:00",
   "reviewer_session": "/root/irukandji_scope_review",
   "review_kind": "read_only_public_content_privacy_and_exact_manifest_review",
   "decision": "accepted_exact_public_candidate_for_protected_integration_and_trusted_publication",
@@ -8,9 +8,9 @@
   "reviewer_context": "Reviewer previously completed separately preserved first-pass A and source-preservation review. This pass assesses public disclosure, stated limits, source bindings and release packaging; it is not another independent clinical annotation pass or human validation.",
   "repository_base": "7dd6983a219db76a18d033113f6c8ce637b3a156",
   "bindings_sha256": {
-    "manifest": "c900408e2416632170100560c1f4b28086434b7d09fdfce87e7302e660554125",
-    "packaging": "106eb09ce36b80bce7f64512f81d14cb87f6b265bcbdf19f41ca5322ac0e8499",
-    "pipeline_registry": "6c12a0408717d958d9a80f241068cb465e7186892d430599edcb5531db4566c5",
+    "manifest": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+    "packaging": "eb1ad844a4305a58d0be13bd87c88f5266027a005f32352238378b2d03f2c600",
+    "pipeline_registry": "523df3f03590da626c8e162993a410585f5867af9166640344de5b8075b299a8",
     "immutable_markdown_registry": "79272127f825d073f0bce5e388ada12cae0aa47a7062efa6ae2478f43844e763",
     "clinical_inventory_helper": "9f62f0feee975e3d38f5916266ab74c8ca849009e670e0b65aa6f058d31dcfaa",
     "clinical_inventory_tests": "0cd0ecb7d1f808c6258c96ef4d10dba5a043cf19b258ed2e6028f4868642d51d",
@@ -21,12 +21,17 @@
     "public_integration_receipt": "8e2f57c55052fb870283859ead1858dbdbe9889c52c20f8a3e51f9b1bb462d38",
     "independent_reference_acceptance": "4b59d2e3a30a3492398f402c7bcea598adcbc818fa376b96db13bfafb5c614a0",
     "prior_candidate_manifest": "a79b5edc75bc6272ca550df6542cbbd5cc6d624366ec9c2e40982cd7a2a1ddfe",
-    "private_exact_release_checks": "ae8a3e28929657a0b4df12f3a0606ada578d1c946446e84daeb4e9888f818bdf",
-    "private_initial_release_review": "f94331492659a40a532c20f238733d5ec5dd9c8302313eaf35b65f6e556629fe"
+    "private_initial_release_review": "f94331492659a40a532c20f238733d5ec5dd9c8302313eaf35b65f6e556629fe",
+    "public_semantic_codebook_csv": "58a46c3021f5679e1b70cd54ce394931c4e8b5e32230ed9281a0d5748e6acb2c",
+    "public_wording_resolution": "8c03cad5dd3acdf730eeb891dddd6bc26c641c0756ad4d68ff7bf27d963218ed",
+    "api_staging_repair": "7c1bbcaaf2e017f63ae53ffa0dd589cbc2e4ca08709339d3b987b46ae5c476cd",
+    "prior_accepted_manifest": "c900408e2416632170100560c1f4b28086434b7d09fdfce87e7302e660554125",
+    "private_normalization_delta_review": "7dce6e079423b01718d48e2fabd3445410b954514ff362bea5bec3c7ae39ddd9",
+    "private_prior_exact_release_checks": "ae8a3e28929657a0b4df12f3a0606ada578d1c946446e84daeb4e9888f818bdf"
   },
   "release_selection": {
     "objects": 39,
-    "bytes": 459803,
+    "bytes": 459975,
     "analysis_objects": 29,
     "code_and_invented_test_objects": 3,
     "unchanged_original_source_metadata_objects": 4,
@@ -34,7 +39,8 @@
     "all_object_byte_counts_sha256_and_git_blob_ids_match": true,
     "packaging_binds_all38_other_objects": true,
     "source_and_destination_paths_unique": true,
-    "this_receipt_excluded_from_its_own_reviewed_manifest": true
+    "this_receipt_excluded_from_its_own_reviewed_manifest": true,
+    "selected_objects_unchanged": true
   },
   "privacy_and_representation": {
     "all39selected_objects_screened": true,
@@ -85,6 +91,16 @@
       "finding": "The release README called the protocol prospective despite an explicitly post-exposure audit.",
       "repair": "Wording now states descriptive protocol fixed before annotation, preserving the post-exposure qualification.",
       "status": "clarified"
+    },
+    {
+      "finding": "API checkout normalized new generated CSV line endings, so the earlier raw-byte manifest did not match the staged Git object; publisher dry-run correctly rejected it.",
+      "repair": "Canonical LF generated CSV preserves all parsed rows; original bytes and rejected attempt remain retained. Only the CSV, wording-resolution record and packaging selected-object entries changed. Manifest and registry have been rebound.",
+      "status": "verified_repaired_candidate_pending_exact_API_and_native_receiving"
+    },
+    {
+      "finding": "Hosted health qualification rejected a Conductor prose line beginning with #30 under markdownlint MD018.",
+      "repair": "The line now starts with Issue #30. This is outside the HF selection; original failure is retained.",
+      "status": "source_repair_observed_hosted_rerun_required"
     }
   ],
   "publication_wiring": {
@@ -102,35 +118,61 @@
     "existing_trusted_publisher_preserved": true
   },
   "mechanical_checks": {
-    "manifest_matches_requested_final_sha256": true,
-    "all39_selected_objects_match_size_sha256_git_blob": true,
-    "all_source_and_HF_destination_paths_unique": true,
-    "packaging_binds_exact38_nonself_objects": true,
-    "all29_reviewed_analysis_files_selected": true,
-    "all4_required_original_metadata_objects_unchanged": true,
-    "required_acknowledgement_complete_after_whitespace_normalization": true,
-    "notice_preserved_in_release_notice": true,
-    "legacy_intake_code_unchanged": true,
-    "registry46_entries_with_only_new_release_appended": true,
-    "registry_exact_manifest_hash_and_T09_owner_no_consumers": true,
-    "all_other_registry_fields_and_scientific_stages_unchanged": true,
-    "all_prior_immutable_entries_unchanged": true,
-    "all6_selected_markdown_files_have_exact_immutable_hashes": true,
-    "wording_resolution_records_current_document_hashes": true,
-    "all_HF_remapped_relative_markdown_links_selected": true,
-    "all_pinned_GitHub_source_links_resolve_at_declared_revision": true,
-    "no_long_private_literal_or80character_window_matches": true,
-    "earlier_scientific_results_sources_freezes_unchanged": true,
-    "release_review_excluded_from_own_manifest": true,
-    "publication_and_native_receiving_not_prematurely_claimed": true
+    "prior_manifest_is_exact_previous_accepted_candidate": true,
+    "prior_public_acceptance_exactly_preserved": true,
+    "current_manifest_matches_repaired_candidate": true,
+    "same39source_and_destination_selections": true,
+    "only_generated_csv_wording_receipt_packaging_changed": true,
+    "csv_original_hash_preserved": true,
+    "csv_new_hash_matches": true,
+    "csv_exact_CRLF_to_LF_only": true,
+    "all51parsed_rows_identical": true,
+    "same17review_selection": true,
+    "all39raw_size_sha256_gitblob_bindings_match": true,
+    "total459975bytes": true,
+    "packaging_exact38other_objects": true,
+    "wording_resolution_current_hashes_match": true,
+    "frozen_protocol_reference_results_and_source_objects_unchanged": true,
+    "registry_exact_repaired_hash_no_consumers": true,
+    "all6selected_markdown_hashes_remain_bound": true,
+    "HF13relative_links_remain_valid": true,
+    "all14pinned_source_links_remain_valid": true,
+    "no_private_long_literal_or80char_windows_selected": true,
+    "api_repair_receipt_matches_manifest_and_CSV": true,
+    "all_new_generated_objects_match_Git_text_filters": true,
+    "unchanged_historical_source_metadata_preserves_exact_existing_blobs": true
   },
   "remaining_content_or_packaging_defects": [],
   "receiving_requirements_outside_this_acceptance": [
+    "Exact repaired API blob read-back and successful publisher dry-run for this manifest before merge readiness.",
     "Actual current-base installed-hook replay and required protected PR checks.",
     "Protected merge and receiving-main strict/assurance acceptance for the actual received commit/tree.",
     "Trusted-main HF publication followed by exact immutable object read-back."
   ],
   "repository_files_mutated_by_reviewer": false,
   "remote_mutations_performed_by_reviewer": false,
-  "clinical_validation_or_deployment_approval": false
+  "clinical_validation_or_deployment_approval": false,
+  "supersedes_public_review_sha256": "8b3e36e229dd18003f9de6675fc0357fb44845983889dd634a73277e9c0c8480",
+  "normalization_delta": {
+    "initial_API_head_not_accepted": "83bd9efcae890f7cbc6be20e4c0443ba790da512",
+    "initial_publisher_dry_run": "failed_size_mismatch",
+    "before_generated_CSV_sha256": "1c3b17971f6f83f9cab78efc26430573e7c9c3b3b9a69d705fb65ad3dc4c60cd",
+    "after_generated_CSV_sha256": "58a46c3021f5679e1b70cd54ce394931c4e8b5e32230ed9281a0d5748e6acb2c",
+    "before_bytes": 7508,
+    "after_bytes": 7456,
+    "CRLF_to_LF_replacements": 52,
+    "parsed_codebook_rows_identical": 51,
+    "review_fields_unchanged": 17,
+    "only_changed_selected_objects": [
+      "research/analyses/irukandji-clinical-information-2026-12-13/clinical-guide-wording-resolution.json",
+      "research/analyses/irukandji-clinical-information-2026-12-13/semantic-codebook.csv",
+      "research/releases/2026-12-13-irukandji-clinical-information/packaging.json"
+    ],
+    "prior_csv_manifest_packaging_and_acceptance_preserved": true,
+    "prior_method_and_source_review_hashes_remain_historical_unchanged": true,
+    "all_new_generated_objects_match_Git_attribute_filtered_blob_ids": true,
+    "historical_source_metadata_policy": "Two original metadata files retain their exact preexisting raw Git blobs despite what current text filters would do on restaging. This repair changes only the new generated codebook, not original source bytes.",
+    "unselected_public_repair_receipt_reviewed": true,
+    "actual_repaired_API_head_and_native_receiving_still_required": true
+  }
 }

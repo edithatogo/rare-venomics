@@ -133,8 +133,8 @@ newly adjudicated by identical-text reuse.
 
 The package retains first-pass disagreement, source-bound adjudication,
 unknowns and documented exclusions. It is a descriptive audit after prior
-source exposure. The earlier frozen sweating comparison and completed issue
-#30 source-care audit remain unchanged. Original workbook properties, complete
+source exposure. The earlier frozen sweating comparison and completed
+Issue #30 source-care audit remain unchanged. Original workbook properties, complete
 notification/encounter histories and an event/person crosswalk remain separate
 source gaps; they do not prevent completion of this received-source resource.
 Protected integration and public-only publication are recorded in the work
