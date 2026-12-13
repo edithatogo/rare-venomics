@@ -1,7 +1,7 @@
 {
   "id": "WP-V01-CLINICAL-INFORMATION-01",
   "objective": "Complete the source-grounded Irukandji clinical guide, all 51-field semantic codebook and reviewed 17-field literal inventory across 1,013 received sting source rows, preserving prior care/report and frozen sweating work.",
-  "status": "review",
+  "status": "received",
   "milestones": [
     "V01.clinical_source_qc",
     "V01.extraction_method",
@@ -83,6 +83,18 @@
       "kind": "execution",
       "path": "research/analyses/irukandji-clinical-information-2026-12-13/provenance-scan-resolution.json",
       "sha256": "7cb20d5e105077d07fe303c0630112512d9f1daa2547c12b0de8676e4d9aa3a0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/dependency-refresh-2026-12-13/pr257-clinical-receiving.json",
+      "sha256": "48e35afab0eaf30426d68b2d89233783301a85d46e59af2023465b5342e51f16",
+      "source_sha": "fa1b895b8935f38b7fd8e7a636b6b58c5dd26ad5"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/dependency-refresh-2026-12-13/pr257-clinical-receiving.json",
+      "sha256": "48e35afab0eaf30426d68b2d89233783301a85d46e59af2023465b5342e51f16",
+      "source_sha": "fa1b895b8935f38b7fd8e7a636b6b58c5dd26ad5"
     }
   ],
   "exclusions": [
@@ -90,6 +102,7 @@
     "No first actual reporter/firstcare/person identity inferred; no reopening completed issue30 or source-specific missing-original requirement as universal blocker.",
     "No independent clinician validation, provider-authenticated model independence, prevalence/incidence/transportability estimate, clinical deployment or clinician workload claim.",
     "No existing scientific milestone status, model runtime, new publisher/consumer, paidcompute or third-party contact.",
-    "Earlier accepted original source reviews, mappings, protocols, prediction outputs and results remain unchanged."
+    "Earlier accepted original source reviews, mappings, protocols, prediction outputs and results remain unchanged.",
+    "PR257 received at fa1b895b8935f38b7fd8e7a636b6b58c5dd26ad5 with identical qualified tree, actual installed-hook and fresh main strict/assurance evidence. The exact clinical release is published_verified at immutable Hub revision 48f963be2bcfd961a115c208ee531a1db8f0a3cc. The broader publisher failure and all scientific limits remain recorded. This next substantive dependency package reconciles that bounded acceptance and releases prior path reservations without changing frozen source, released objects or milestone readiness."
   ]
 }

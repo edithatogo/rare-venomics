@@ -99,7 +99,7 @@ jobs:
           printf '%s  %s\n' '89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d' "$bundle" | sha256sum --check -
       - name: Initialise the pinned read-only analysis
         id: codeql
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           languages: ${{ matrix.language }}
           build-mode: none
@@ -108,7 +108,7 @@ jobs:
           ram: 4096
           threads: 2
       - name: Execute queries without changing provider CodeQL configuration
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           output: ${{ runner.temp }}/codeql-results
           upload: never
@@ -141,7 +141,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.13'
+          version: '0.13.15'
           enable-cache: false
       - name: Qualify the real reviewed metadata plan without publication credentials
         env:

@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01\u2013A08 controls.",
+  "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01\u2013A08 controls. Receive the bounded PR259 dependency refresh with the matching uv contract and reconcile the previously received V01 clinical package.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "maintenance/a01-readback-20261213",
-  "pull_request": null,
+  "branch": "renovate/github-actions",
+  "pull_request": 259,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -156,7 +156,27 @@
         "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
         "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json",
         "conductor/dependencies.json",
-        "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json"
+        "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
+        "scripts/verify.py",
+        "scripts/tests/test_verify.py",
+        "research/ci-plan.md",
+        "research/acquisition-batches/README.md",
+        ".github/actions/acquisition-runtime/action.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/colab-qualification-preflight.yml",
+        ".github/workflows/historical-platform-reference.yml",
+        ".github/workflows/local-qualification.yml",
+        ".github/workflows/native-qc-export-replay.yml",
+        ".github/workflows/native-reference.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/scorecard.yml",
+        ".github/workflows/sesame-rs-exchange-qualification.yml",
+        ".github/workflows/srs01-reader-diagnostics.yml",
+        ".github/workflows/venomics-first-results.yml",
+        ".github/workflows/venomics-vit-results.yml",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-V01-CLINICAL-INFORMATION-01.json",
+        "research/qualification/dependency-refresh-2026-12-13/"
       ]
     }
   ],
@@ -225,6 +245,11 @@
       "path": "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
       "sha256": "b951e2176cce18d44d42c9f45d5775a1072b90911bdadc99664bb7e911cc0ae8",
       "source_sha": "7a4bf3c4948fe259fce5aae6e06c8542a70acc66"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/dependency-refresh-2026-12-13/pr259-uv-contract.json",
+      "sha256": "46d0a5562ba7096a1112f5f085f6c739e4fc4cb2940a34175d6247138d4a497d"
     }
   ],
   "exclusions": [
@@ -237,6 +262,9 @@
     "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
     "After PR214 protected integration at a8f607ce68b3224c5334d812cee1fccf55070a1d, the owner-directed first-results package serially receives only conductor/work-packages.json, conductor/dependencies.json, conductor/tracks.md and research/experiments/pipeline.json. The remaining 99 assurance reservations, all evidence, provider-readback and external obligations remain active. This is a selected scientific increment and does not close assurance.",
     "On 12 December only research/releases/2026-12-11-assurance-metadata/publication-plan.json transfers serially to WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03 for immutable reuse at the already published2d950e9df47000e35efdaa61681150156bc25805. Other assurance ownership and unresolved controls remain active; the original release manifest and objects are unchanged.",
-    "12 December: the existing publication workflow path transfers serially to WP-EVIDENCE-PUBLICATION-05 for the reviewed evidence-preservation step. All remaining assurance reservations and acceptance rules are unchanged."
+    "12 December: the existing publication workflow path transfers serially to WP-EVIDENCE-PUBLICATION-05 for the reviewed evidence-preservation step. All remaining assurance reservations and acceptance rules are unchanged.",
+    "The prior maintenance/a01-readback-20261213 branch context with no pull request is preserved in the dependency refresh receipt. PR259 is only the current bounded receiving increment; active status, existing writers and unfinished Assurance reservations remain.",
+    "Only the previously received V01 clinical-information package is marked received. No A01-A08 completion, canonical scientific milestone change, frozen release edit or unrelated optional qualification is implied.",
+    "PR259 preserves the existing Renovate workflow/action changes, repairs the current uv version contract and retains failed attempts. All existing strict, privacy, coverage, provider and current-base native-hook gates still apply."
   ]
 }

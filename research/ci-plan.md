@@ -7,7 +7,7 @@ decisions and receipts; it is not current setup guidance.
 
 ## One command from the outset
 
-Prerequisites: Git, official rustup, uv **0.13.13** and a complete checkout.
+Prerequisites: Git, official rustup, uv **0.13.15** and a complete checkout.
 First prepare the pinned external privacy tooling and
 [install the native hook](#install-the-native-pre-commit-hook). Deep-history
 verification uses the same three clone-local tooling paths, including when run
@@ -35,7 +35,7 @@ or changed tools fail.
 
 | Tool | Current pin | Source |
 | --- | --- | --- |
-| Development Python / uv | 3.15.2 / 0.13.13 | [Verifier](../scripts/verify.py), [CI](../.github/workflows/ci.yml), [hook](../scripts/hooks.py) |
+| Development Python / uv | 3.15.2 / 0.13.15 | [Verifier](../scripts/verify.py), [CI](../.github/workflows/ci.yml), [hook](../scripts/hooks.py) |
 | Rust | 1.95.0 | [Bootstrap](../scripts/bootstrap.py), [toolchain](../rust-toolchain.toml) |
 | cargo-llvm-cov / cargo-audit | 0.8.7 / 0.23.0 | Bootstrap |
 | Gitleaks / actionlint | 8.30.1 / 1.7.12 | Bootstrap |
