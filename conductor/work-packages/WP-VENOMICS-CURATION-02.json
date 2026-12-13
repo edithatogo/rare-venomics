@@ -1,0 +1,183 @@
+{
+  "id": "WP-VENOMICS-CURATION-02",
+  "objective": "Complete independent clinical, animal and host-response source curation, preserve additional public originals, publish the executed eleven-person VIT benchmark and its independent N2, qualify the separate early-VIT source, and repair observed acquisition failures through the existing bounded pipeline.",
+  "status": "received",
+  "milestones": [
+    "V01.source_metadata",
+    "V01.event_source_bytes",
+    "V01.aggregate_results",
+    "V02.animal_evidence",
+    "T06.toxicology_sources",
+    "T06.host_response_admission",
+    "T06.host_response_results",
+    "T09.hf_publication",
+    "T06.allergy_response_admission",
+    "T06.allergy_response_results"
+  ],
+  "integrator": "root",
+  "branch": "analysis/venomics-vit-results-20261211",
+  "acceptance": [
+    "Private allowlist-only eAtlas version/timing QC yields independently reviewed aggregate receipts; historical workbook and person/event identity holds remain source-specific.",
+    "AIHW/AVIP case-unit and numerator-selector corrections are explicit addenda with exact original values; frozen first results are unchanged.",
+    "Additional animal sources retain specimen/pool/native animal/library/run identity, source rights, complete validated bytes and unresolved abundance/control mappings.",
+    "Remaining T06 platform/control/animal/batch questions are resolved where original evidence permits; 11-pair GSE92866 descriptive analysis requires fresh N0/N1, independent source/method review and immutable freeze before effects.",
+    "Actual bounded results, complete feature family and N2 are independently checked; eligible originals and aggregates publish through the existing trusted manifest pipeline with immutable receiving readback.",
+    "Current-base installed native-hook replay and required strict/privacy/dependency/provider gates, changed-blob verification and receiving-main evidence establish delivery."
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages.json",
+        "conductor/dependencies.json",
+        "conductor/tracks.md",
+        "research/experiments/pipeline.json",
+        "conductor/tracks/v01-toxinology/index.md",
+        "conductor/tracks/v02-comparative-venomics/index.md",
+        "conductor/tracks/t06-toxin/index.md",
+        "research/qualification/venomics-curation-2026-12-11/README.md",
+        "research/qualification/venomics-curation-2026-12-11/previous-results-receiving.json",
+        "research/qualification/venomics-curation-2026-12-11/verification-baseline.json",
+        "research/qualification/venomics-curation-2026-12-11/verification-after.json",
+        "research/qualification/venomics-curation-2026-12-11/evidence-index.json",
+        "research/qualification/venomics-curation-2026-12-11/integration.json",
+        "research/qualification/venomics-curation-2026-12-11/reviews/",
+        "research/qualification/venomics-curation-2026-12-11/v01/",
+        "research/qualification/venomics-curation-2026-12-11/v02/",
+        "research/releases/2026-12-11-venomics-curation/",
+        "research/releases/2026-12-11-venomics-vit-results/",
+        "research/analyses/venomics-vit-pilot-2026-12-11/README.md",
+        "research/analyses/venomics-vit-pilot-2026-12-11/freeze.json",
+        "research/analyses/venomics-vit-pilot-2026-12-11/reviews/",
+        "scripts/venomics_vit_run.py",
+        "scripts/tests/test_venomics_vit_run.py",
+        ".github/workflows/venomics-vit-results.yml",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/tests/test_publisher.py",
+        "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "research/qualification/venomics-curation-2026-12-11/t06/",
+        ".github/opengrep-reviewed-findings.json",
+        "research/releases/2026-12-11-t06-early-vit-originals/",
+        "research/qualification/gse240503-2026-12-11/",
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/tests/test_pipeline.py",
+        ".gitattributes"
+      ]
+    },
+    {
+      "owner": "remaining_t06",
+      "paths": [
+        "research/analyses/venomics-vit-pilot-2026-12-11/t06/",
+        "scripts/venomics_vit_results.py",
+        "scripts/tests/test_venomics_vit_results.py"
+      ]
+    }
+  ],
+  "exclusions": [
+    "Preserve frozen first N1, prior qualified consumers and complete first-results source/history; no retrospective outcome selection.",
+    "Preserve unrelated PR188 and all 99 active assurance reservations. No publisher replacement, new scheduler, source-script execution, paid compute or messages to custodians.",
+    "No public eAtlas event rows/narratives/person linkage or patient-labelled derived response tables; original eligible public assay files retain their source-specific rights and notices.",
+    "Do not treat search-output hits as protein abundances, runs as animals, shared reference sources as clinical pairs, or GSE92866 as natural envenomation/treatment efficacy.",
+    "A trusted-main source/consumer increment may precede the result/N2 release because eligible hosted execution requires actual source receiving. Both are substantive increments of this package; no receipt-only PR.",
+    "T06 source curation transferred from remaining_t06 to the root integrator after the completed source handoff; the author retains only numerical consumer/test and analysis-protocol paths.",
+    "Source/consumer PR217 is received at 768335fe6474e935ce1ab3e185dafd4bc4c64a6f. This continuation adds complete hosted results/N2, separately qualified GSE240503 public source intake, and bounded source-level retries in the existing pipeline after two retained publication failures. The original publisher transport/TLS/hash/size safeguards remain unchanged. Exact SAST source/finding identities require a new independent scan/review; no scanner rule, engine, severity or threshold changes.",
+    "Transport implementation is handed off from transport_repair to root after its 122-test author receipt. Root may integrate exact source-list count expectations; subsequent independent review and full verification are required.",
+    "Preserve the two reviewed GEO scientific metadata CRLF byte streams with exact path-only Git attributes; no global text or privacy scan exclusion. The initial local native failure and subsequent publication selection require separate review.",
+    "The optional generated SVG is withheld from publication after the actual local native privacy failure; existing reviewed PNG, complete aggregate results and plotting source remain unchanged. Preserve the prior manifest review as pre-gate evidence; the repaired public selection requires additive exact review and actual native acceptance without scanner relaxation.",
+    "The bounded package is received at PR218 main8a157bacaa2b7a7f04728c8a6f11e9524f45c644 with 44/44 actual receiving-main Strict checks and all three immutable publications, 240 verified remote objects. Broader source and scientific holds remain. Selected shared paths transfer serially to WP-VENOMICS-SOURCE-FOLLOWTHROUGH-03; historical source, protocol, result and review bytes are preserved."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "research/novelty-priority-protocol.md",
+    "research/agentic-panel-review.md",
+    "research/qualification/venomics-curation-2026-12-11/previous-results-receiving.json"
+  ],
+  "evidence": [
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venomics-curation-2026-12-11/previous-results-receiving.json",
+      "sha256": "f3739930855acd3bf5216813d223ea9e6b1528902ae3ad0d60c3d1ea9a32df1e",
+      "source_sha": "9a2fdc8c91ea3e9e141748a4011129e5a47a37ea"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-curation-2026-12-11/reviews/source-release-review.json",
+      "sha256": "03d328277c00fccc8d8d6e919e6c823cb28b369ce79572f97afbb46b0978d57e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/reviews/scientific-review.json",
+      "sha256": "817138b379d27f703a27bc78fc7b14c7b0c6c6c6a106fad5526066ec0027ad82"
+    },
+    {
+      "kind": "execution",
+      "path": "research/analyses/venomics-vit-pilot-2026-12-11/freeze.json",
+      "sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-curation-2026-12-11/verification-after.json",
+      "sha256": "34a72b01b9091f3592900475d2cfe224b1e79a01a6d610e7012941dc186a38f8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-curation-2026-12-11/evidence-index.json",
+      "sha256": "c71b5f0d9bc36463cb25ba6a52b51cbe6053eff7ef4fbe129a3fd5b0dfb83f93"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-curation-2026-12-11/reviews/source-release-repair-review.json",
+      "sha256": "a391aebcb5460a8e006ae16bc2a132ea3f2f4d694fc6df3df58f343a55b48492"
+    },
+    {
+      "kind": "execution",
+      "path": "research/releases/2026-12-11-venomics-vit-results/N2.json",
+      "sha256": "930b03af99f58f683167f15ecc8808984d914122e5b4c18a35e378f0b9a662c5"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/releases/2026-12-11-venomics-vit-results/reviews/final-release-review.json",
+      "sha256": "8008d96a96089231788ff1569d03a0e9c4eda2c6d3b7084cfa3b7bf97c444f9d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/source-retry-review.json",
+      "sha256": "8bca567a43c674559beb49b6095be9cf65f6d9c69765f9f33a271f290a2a7697"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/early-vit-publisher-sast-review.json",
+      "sha256": "b46cb4d02d2f3524bb695ae39482ce842ffc0b05021427c8a3fbdac60bc37ef1"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/source-independent-checks.json",
+      "sha256": "992e2c7773c543b8c7e3c9a38406f6773eb2e87c4038350aabec95e1aacfc0ad"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/final-source-release-review.json",
+      "sha256": "5d39f170b7ac9a661911e7f8744cec4fd28f2a936e018940f710018b8de5faab"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/gse240503-2026-12-11/reviews/source-byte-fidelity-and-svg-boundary-review.json",
+      "sha256": "dd4576c91ac3ed33895662a161f7b0e26beb61a7020e65c716131d6dd0e8db18"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venomics-source-followthrough-2026-12-12/prior-package-receiving.json",
+      "sha256": "8acb94001b90cf350ade9df37cbef9a3bdb591fa5bc425615e9aa58814e56df0",
+      "source_sha": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/receiving-independent.json",
+      "sha256": "6ecc73b1edfa778099dd98b4e0c86f63b5aec5feba9f79a392fa14342a26cd00",
+      "source_sha": "8a157bacaa2b7a7f04728c8a6f11e9524f45c644"
+    }
+  ],
+  "pull_request": 218
+}
