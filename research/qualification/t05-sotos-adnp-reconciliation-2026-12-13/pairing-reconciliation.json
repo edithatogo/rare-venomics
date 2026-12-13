@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "scope": "T05.01/T05.02 aggregate GEO pairing reconciliation; zero sample IDs emitted",
+  "cohorts": [
+    {
+      "cohort": "Sotos",
+      "parent_gse": "GSE191277",
+      "methylation_gse": "GSE191276",
+      "methylation_gsm_count": 7,
+      "methylation_biosample_count": 0,
+      "rna_gse": "GSE191274",
+      "rna_gsm_count": 25,
+      "rna_biosample_count": 25,
+      "shared_biosample_count": 0,
+      "sample_wise_correlation_admitted": false,
+      "disposition": "Separate modality arms; zero shared BioSample accessions detected; restrict to disease-level confirmation per T05.02."
+    },
+    {
+      "cohort": "ADNP",
+      "parent_gse": null,
+      "methylation_gse": "GSE152427",
+      "methylation_gsm_count": 57,
+      "methylation_biosample_count": 0,
+      "rna_gse": "GSE152421",
+      "rna_gsm_count": 36,
+      "rna_biosample_count": 36,
+      "shared_biosample_count": 0,
+      "sample_wise_correlation_admitted": false,
+      "disposition": "Separate modality arms; zero shared BioSample accessions detected; restrict to disease-level confirmation per T05.02."
+    }
+  ]
+}
