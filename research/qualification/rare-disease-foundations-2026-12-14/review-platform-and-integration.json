@@ -1,0 +1,657 @@
+{
+  "schema_version": 2,
+  "review_id": "rare-disease-foundations-platform-and-integration-2026-12-14",
+  "candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "candidate_identity_note": "Uncommitted candidate reviewed against the named base; exact file SHA-256s below define the reviewed changes.",
+  "candidate_file_sha256": {
+    ".github/workflows/rare-disease-foundations.yml": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+    "artifacts/verification/rare-disease-foundations/exchange-final/receipt.json": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
+    "artifacts/verification/rare-disease-foundations/exchange-final/received/estimates.csv": "fa022c7001a2075cbd45ec815875c30ee655ad7dd3866ecacc968d3a94eec8e6",
+    "artifacts/verification/rare-disease-foundations/exchange-final/received/metadata.json": "d11e622716aea99db3fffe2b9ffcea284c3737dbef874492bdd6f26533f6e738",
+    "research/contracts/epic-platform-reference-v1.json": "90ddbe82887057f1761824b542adf5cf25113618c4553b292e13b15affa7ca05",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+    "scripts/epic_reference.py": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+    "scripts/qualify_rare_disease_foundations.py": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+    "scripts/tests/test_epic_reference.py": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+    "scripts/tests/test_qualify_rare_disease_foundations.py": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612"
+  },
+  "scope": "Independent R03/R06 platform reference and workflow review; independent R04/R06 root fixed synthetic Rust-to-limma integration review. The reviewer's separately authored statistical receiver is excluded.",
+  "execution_mode": "independent_read_only_subagent_review_with_executed_falsification",
+  "reviewers": [
+    {
+      "agent_id": "/root/statistical_receivers",
+      "role_ids": [
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "authorship": "Did not author platform or root integration sources. Authored separate statistical adapter excluded from this review. Root integrator made the reported repairs."
+    }
+  ],
+  "observed_date": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "review_start_file_sha256": {
+    ".github/workflows/rare-disease-foundations.yml": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+    "artifacts/verification/rare-disease-foundations/exchange-final/receipt.json": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
+    "artifacts/verification/rare-disease-foundations/exchange-final/received/estimates.csv": "fa022c7001a2075cbd45ec815875c30ee655ad7dd3866ecacc968d3a94eec8e6",
+    "artifacts/verification/rare-disease-foundations/exchange-final/received/metadata.json": "d11e622716aea99db3fffe2b9ffcea284c3737dbef874492bdd6f26533f6e738",
+    "research/contracts/epic-platform-reference-v1.json": "90ddbe82887057f1761824b542adf5cf25113618c4553b292e13b15affa7ca05",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+    "scripts/epic_reference.py": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+    "scripts/qualify_rare_disease_foundations.py": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+    "scripts/tests/test_epic_reference.py": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+    "scripts/tests/test_qualify_rare_disease_foundations.py": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612"
+  },
+  "review_end_file_sha256": {
+    ".github/workflows/rare-disease-foundations.yml": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+    "artifacts/verification/rare-disease-foundations/exchange-final/receipt.json": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
+    "artifacts/verification/rare-disease-foundations/exchange-final/received/estimates.csv": "fa022c7001a2075cbd45ec815875c30ee655ad7dd3866ecacc968d3a94eec8e6",
+    "artifacts/verification/rare-disease-foundations/exchange-final/received/metadata.json": "d11e622716aea99db3fffe2b9ffcea284c3737dbef874492bdd6f26533f6e738",
+    "research/contracts/epic-platform-reference-v1.json": "90ddbe82887057f1761824b542adf5cf25113618c4553b292e13b15affa7ca05",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+    "scripts/epic_reference.py": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+    "scripts/qualify_rare_disease_foundations.py": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+    "scripts/tests/test_epic_reference.py": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+    "scripts/tests/test_qualify_rare_disease_foundations.py": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612"
+  },
+  "reviewed_files_stable_during_final_verification": true,
+  "historical_review_snapshots": [
+    {
+      "phase": "original_platform_review",
+      "start_file_sha256": {
+        "scripts/epic_reference.py": "1e0f0ced357b9b0c1d66cffd53ec82306c5333b20620950ef6e2251c28d36eea",
+        "scripts/tests/test_epic_reference.py": "547e06736c5ebffa4d345a829ee52abdeea9594b3c82f534c2d45759eae4bc87",
+        "research/contracts/epic-platform-reference-v1.json": "90ddbe82887057f1761824b542adf5cf25113618c4553b292e13b15affa7ca05",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "eda986f0e2b89cdf769cffbe4d78b325f28bb88753c1591453a5d03bcff43173",
+        ".github/workflows/rare-disease-foundations.yml": "e66bf7da808517bf92218bbd8d3c0e9e538b6eecf2129aaaa5d66c916b7ee8ff"
+      },
+      "end_file_sha256": {
+        "scripts/epic_reference.py": "1e0f0ced357b9b0c1d66cffd53ec82306c5333b20620950ef6e2251c28d36eea",
+        "scripts/tests/test_epic_reference.py": "547e06736c5ebffa4d345a829ee52abdeea9594b3c82f534c2d45759eae4bc87",
+        "research/contracts/epic-platform-reference-v1.json": "90ddbe82887057f1761824b542adf5cf25113618c4553b292e13b15affa7ca05",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "eda986f0e2b89cdf769cffbe4d78b325f28bb88753c1591453a5d03bcff43173",
+        ".github/workflows/rare-disease-foundations.yml": "e66bf7da808517bf92218bbd8d3c0e9e538b6eecf2129aaaa5d66c916b7ee8ff"
+      },
+      "stable": true
+    },
+    {
+      "phase": "integration_initial_and_platform_repair_review",
+      "start_file_sha256": {
+        "scripts/epic_reference.py": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+        "scripts/tests/test_epic_reference.py": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+        "scripts/qualify_rare_disease_foundations.py": "f04b10743e2a1ee662af0a64da5d3501cafa8f8d2f77f923f2bafbb6f9b5f032",
+        "scripts/tests/test_qualify_rare_disease_foundations.py": "136d82b51434f76685ccf5bb99ea0b44ff6b3f8fe301594f28717efb8bbb3c3f",
+        ".github/workflows/rare-disease-foundations.yml": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+        "artifacts/verification/rare-disease-foundations/exchange-attempt-02/receipt.json": "1176f41b8851f1a9763c607a3eb774d4c99cf7119af5d346ddabcef6cf526e37"
+      },
+      "end_file_sha256": {
+        "scripts/epic_reference.py": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+        "scripts/tests/test_epic_reference.py": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+        "scripts/qualify_rare_disease_foundations.py": "f04b10743e2a1ee662af0a64da5d3501cafa8f8d2f77f923f2bafbb6f9b5f032",
+        "scripts/tests/test_qualify_rare_disease_foundations.py": "136d82b51434f76685ccf5bb99ea0b44ff6b3f8fe301594f28717efb8bbb3c3f",
+        ".github/workflows/rare-disease-foundations.yml": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+        "artifacts/verification/rare-disease-foundations/exchange-attempt-02/receipt.json": "1176f41b8851f1a9763c607a3eb774d4c99cf7119af5d346ddabcef6cf526e37"
+      },
+      "stable": true
+    }
+  ],
+  "initial_findings": [
+    {
+      "id": "PLAT-R06-001",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Every recorded asset provenance pin should be checked against the bytes received.",
+      "evidence": [
+        "scripts/epic_reference.py:load_contract/fetch_asset/platform_census",
+        "scripts/qualify_preprocessing.py:checked_file",
+        "Independent counterexample replaced EPIC ordering git_blob with forty zeroes; load_contract accepted it."
+      ],
+      "observation": "Per-asset git_blob was checked only for hexadecimal syntax. Download and census verified byte length and SHA-256 but did not compute Git blob identity. Correct SHA-256 paired with incorrect Git metadata was accepted.",
+      "interpretation": "This was a provenance metadata consistency gap, not evidence of incorrect current bytes. Independently checked upstream tree and SHA256SUMS matched all ten current asset blob IDs, byte sizes and SHA-256 values.",
+      "recommended_action": "Compute the Git blob SHA-1 over its standard header and exact bytes in the platform receiving path, preserve SHA-256 verification, and reject correct-SHA256/wrong-git_blob input in a test.",
+      "status": "open"
+    },
+    {
+      "id": "PLAT-R06-002",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Hosted platform qualification should rerun when its acquisition-safety dependency changes.",
+      "evidence": [
+        ".github/workflows/rare-disease-foundations.yml:pull_request.paths/push.paths",
+        "scripts/epic_reference.py imports and hashes acquisition_batch.NoRedirect."
+      ],
+      "observation": "Both workflow path filters omitted scripts/acquisition_batch.py; changes to its actual redirect handler alone would not trigger this workflow.",
+      "interpretation": "The reviewed handler rejected redirects correctly. The gap concerned future automatic requalification.",
+      "recommended_action": "Add scripts/acquisition_batch.py to both pull_request and push path filters.",
+      "status": "open"
+    },
+    {
+      "id": "PLAT-R03-001",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Full array denominators and literal probe lineage must survive canonical grouping and cross-platform comparison.",
+      "evidence": [
+        "scripts/epic_reference.py:platform_census/Group/compare_groups",
+        "scripts/tests/test_epic_reference.py",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json"
+      ],
+      "observation": "All 1,804,243 input rows remained represented. Independent sums of probe-kind, channel, mapping, chromosome, mapQ and extension counts matched each platform total; group dispositions matched each CpG-group denominator; comparison dispositions conserved all 718,960 common groups. Full IDs enter ordered identity/full-row hashes. Duplicate IDs reject; conflicting groups reserve every known occupied anchor; no representative wins a conflict.",
+      "interpretation": "The aggregate evidence conserves declared universes and does not silently promote repeated or conflicted probes to accepted unique anchors. Literal IDs remain bound by ordered hashes while raw annotations are intentionally not redistributed.",
+      "recommended_action": "Preserve complete denominators, conflict precedence and literal-identity hashes; do not treat same_unique_anchor as assay parity.",
+      "status": "resolved"
+    },
+    {
+      "id": "PLAT-R03-002",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Opaque mask lineage and coordinate consistency must not be presented as mask semantic qualification or real-array parity.",
+      "evidence": [
+        "scripts/epic_reference.py:mask_lineage/compare_groups",
+        "research/contracts/epic-platform-reference-v1.json",
+        "Immutable upstream README Git blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b"
+      ],
+      "observation": "The parser checks expected mask signature, required unique tracks, widths and monotonic bounded virtual offsets. It does not decode bits, verify mask row count or recompute extension exclusions. Receipt flags explicitly state those limits. The upstream README confirms positional zero-based strand-specific coordinates and provider M_general exclusions in extension annotations.",
+      "interpretation": "The structural claim is supportable. Mask semantics, real IDAT QC, preprocessing parity and scientific eligibility remain unqualified by this increment.",
+      "recommended_action": "Keep all relevant false flags and require separate mask/array execution before any broader claim.",
+      "status": "held"
+    },
+    {
+      "id": "PLAT-R06-003",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current reference contract and retained receipt must reverse-trace to immutable upstream source.",
+      "evidence": [
+        "GitHub Git commit and recursive tree APIs for revision 678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+        "Immutable upstream README.md",
+        "Immutable upstream EPIC/SHA256SUMS and EPICv2/SHA256SUMS",
+        "research/contracts/epic-platform-reference-v1.json"
+      ],
+      "observation": "Independent network reads confirmed commit-to-tree identity 9824016454a318835fca39ca612bace645e2f655, nontruncated tree, README blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b, all ten Git blob IDs/sizes and all ten SHA-256 values. README Git blob was recomputed from exact fetched bytes. Retained driver and contract hashes matched reviewed files.",
+      "interpretation": "No current provenance or pin mismatch was found; source semantics matched the immutable README.",
+      "recommended_action": "Preserve source identities and bind a new observation to each repaired driver.",
+      "status": "resolved"
+    },
+    {
+      "id": "PLAT-R06-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Acquisition, decompression and retained evidence should remain bounded.",
+      "evidence": [
+        "scripts/epic_reference.py:fetch_asset/table_rows/qualify",
+        "scripts/acquisition_batch.py:NoRedirect",
+        "Independent platform test execution: nine tests passed."
+      ],
+      "observation": "Actual redirect handler refuses redirects. Download requires original URL/status200, declared length when present, exact maximum size and hash; it has deadline checks and bounded socket waits. Gzip parsing caps line length, uncompressed bytes, row count and schema/companion lengths. Temporary downloads are cleaned up; workflow platform artifact is aggregate-only.",
+      "interpretation": "Concrete integrity/resource bounds support the pinned reference workload. These tests do not establish mask decoding or real-array scientific validity.",
+      "recommended_action": "Retain bounds and aggregate-only output; resolve dependency-trigger finding PLAT-R06-002.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-R04-001",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Producer BH6 values must remain distinguishable from receiving BH8 values.",
+      "evidence": [
+        "scripts/qualify_rare_disease_foundations.py:validate_output",
+        "scripts/tests/test_qualify_rare_disease_foundations.py:parser_fixture",
+        "Temporary-copy counterexample using actual exchange-attempt-02 results."
+      ],
+      "observation": "Replacing only producer adj_p_value with independently calculated BH8 values was accepted and labelled producer_adjusted_p_family_size=6. Validator checked only p<=adjusted_p<=1. Parser fixture also had six equal p=.5 with q=.75, which is not BH6.",
+      "interpretation": "Actual retained attempt02 values were correct, but the gate could certify the exact producer/receiving-family confusion it was intended to prevent.",
+      "recommended_action": "Recompute BH6 with the existing BH function, compare producer q values using unchanged matches tolerance, retain separate BH8, correct fixture and add BH8-substitution rejection. Preserve attempt02 and rerun repaired driver to a new destination.",
+      "status": "open"
+    },
+    {
+      "id": "INT-R04-002",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Ordinary coefficient, standard-error and residual-df oracle must be independently correct.",
+      "evidence": [
+        "exchange-attempt-02/input/input_log2.csv",
+        "exchange-attempt-02/received/estimates.csv",
+        "Independent Fraction-based calculations from actual CSV values."
+      ],
+      "observation": "Exact rational arithmetic gave effects 0,1/2,-1,7/4,7/20,4/5; SSE 1/5,1/10,2/5,5/8,1/4,7/25; ordinary SE squared 1/60,1/120,1/30,5/96,1/48,49/1500; residual df6,6,6,6,6,5. Actual values matched. Independent BH6 and BH8 calculations matched original actual outputs.",
+      "interpretation": "Closed-form transport oracle is correct for the fixed fixture including the partially observed feature. It does not independently qualify empirical-Bayes calculations.",
+      "recommended_action": "Retain separate ordinary/moderated fields and the separate existing qualify_limma gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-R06-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Unsupported full-family consumer call must remain an explicit rejection; bounded selection must retain full original statuses and denominator.",
+      "evidence": [
+        "scripts/qualify_rare_disease_foundations.py:execute/fixed_subset",
+        "exchange-attempt-02/full-fixture-rejection.log",
+        "exchange-attempt-02/eligible/selection.json",
+        "exchange-attempt-02/input/cell_status.csv",
+        "exchange-attempt-02/receipt.json"
+      ],
+      "observation": "Full eight-feature call is attempted before selection and must fail with exact pinned positive-residual-df error without a result directory. Log has that error. Selection is exactly first six validated fixed-fixture features, not chosen from results. All64 original status cells remain:47 analysed,8 measured-held,9 missing. Held source values remain recorded while analysis values are NA; platform absence has distinct flag. All14 artifact hashes matched independently.",
+      "interpretation": "This is an explicit traceable fixed-subset transport plus full-family receiving, not production selection or a successful unfiltered eight-row consumer call.",
+      "recommended_action": "Keep rejection log, original statuses, fixed selection, full denominator and production_selection_authorized=false. Preserve prior failed attempts.",
+      "status": "resolved"
+    }
+  ],
+  "findings": [
+    {
+      "id": "PLAT-R06-001",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Every recorded asset provenance pin should be checked against the bytes received.",
+      "evidence": [
+        "scripts/epic_reference.py:load_contract/fetch_asset/platform_census",
+        "scripts/qualify_preprocessing.py:checked_file",
+        "Independent counterexample replaced EPIC ordering git_blob with forty zeroes; load_contract accepted it."
+      ],
+      "observation": "Per-asset git_blob was checked only for hexadecimal syntax. Download and census verified byte length and SHA-256 but did not compute Git blob identity. Correct SHA-256 paired with incorrect Git metadata was accepted.",
+      "interpretation": "This was a provenance metadata consistency gap, not evidence of incorrect current bytes. Independently checked upstream tree and SHA256SUMS matched all ten current asset blob IDs, byte sizes and SHA-256 values.",
+      "recommended_action": "Compute the Git blob SHA-1 over its standard header and exact bytes in the platform receiving path, preserve SHA-256 verification, and reject correct-SHA256/wrong-git_blob input in a test.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "PLAT-R06-001",
+        "source_sha256": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+        "test_sha256": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+        "observation": "checked_asset now computes Git blob identity after size/SHA-256 verification; fetch, census and mask paths all call it. Independent correct-SHA256/wrong-blob literal-byte attack rejected with reference Git blob identity differs; correct blob accepted. Updated nine tests passed.",
+        "actual_reexecution_receipt_sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+        "actual_reexecution_status": "passed_reference_structure_only",
+        "census_unchanged_from_original": true
+      }
+    },
+    {
+      "id": "PLAT-R06-002",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Hosted platform qualification should rerun when its acquisition-safety dependency changes.",
+      "evidence": [
+        ".github/workflows/rare-disease-foundations.yml:pull_request.paths/push.paths",
+        "scripts/epic_reference.py imports and hashes acquisition_batch.NoRedirect."
+      ],
+      "observation": "Both workflow path filters omitted scripts/acquisition_batch.py; changes to its actual redirect handler alone would not trigger this workflow.",
+      "interpretation": "The reviewed handler rejected redirects correctly. The gap concerned future automatic requalification.",
+      "recommended_action": "Add scripts/acquisition_batch.py to both pull_request and push path filters.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "PLAT-R06-002",
+        "workflow_sha256": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+        "observation": "Both PR and push path filters now include scripts/acquisition_batch.py."
+      }
+    },
+    {
+      "id": "PLAT-R03-001",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Full array denominators and literal probe lineage must survive canonical grouping and cross-platform comparison.",
+      "evidence": [
+        "scripts/epic_reference.py:platform_census/Group/compare_groups",
+        "scripts/tests/test_epic_reference.py",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json"
+      ],
+      "observation": "All 1,804,243 input rows remained represented. Independent sums of probe-kind, channel, mapping, chromosome, mapQ and extension counts matched each platform total; group dispositions matched each CpG-group denominator; comparison dispositions conserved all 718,960 common groups. Full IDs enter ordered identity/full-row hashes. Duplicate IDs reject; conflicting groups reserve every known occupied anchor; no representative wins a conflict.",
+      "interpretation": "The aggregate evidence conserves declared universes and does not silently promote repeated or conflicted probes to accepted unique anchors. Literal IDs remain bound by ordered hashes while raw annotations are intentionally not redistributed.",
+      "recommended_action": "Preserve complete denominators, conflict precedence and literal-identity hashes; do not treat same_unique_anchor as assay parity.",
+      "status": "resolved"
+    },
+    {
+      "id": "PLAT-R03-002",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Opaque mask lineage and coordinate consistency must not be presented as mask semantic qualification or real-array parity.",
+      "evidence": [
+        "scripts/epic_reference.py:mask_lineage/compare_groups",
+        "research/contracts/epic-platform-reference-v1.json",
+        "Immutable upstream README Git blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b"
+      ],
+      "observation": "The parser checks expected mask signature, required unique tracks, widths and monotonic bounded virtual offsets. It does not decode bits, verify mask row count or recompute extension exclusions. Receipt flags explicitly state those limits. The upstream README confirms positional zero-based strand-specific coordinates and provider M_general exclusions in extension annotations.",
+      "interpretation": "The structural claim is supportable. Mask semantics, real IDAT QC, preprocessing parity and scientific eligibility remain unqualified by this increment.",
+      "recommended_action": "Keep all relevant false flags and require separate mask/array execution before any broader claim.",
+      "status": "held"
+    },
+    {
+      "id": "PLAT-R06-003",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current reference contract and retained receipt must reverse-trace to immutable upstream source.",
+      "evidence": [
+        "GitHub Git commit and recursive tree APIs for revision 678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+        "Immutable upstream README.md",
+        "Immutable upstream EPIC/SHA256SUMS and EPICv2/SHA256SUMS",
+        "research/contracts/epic-platform-reference-v1.json"
+      ],
+      "observation": "Independent network reads confirmed commit-to-tree identity 9824016454a318835fca39ca612bace645e2f655, nontruncated tree, README blob b859a7ff3266fc490ad71a3a0d14db3639c9ba1b, all ten Git blob IDs/sizes and all ten SHA-256 values. README Git blob was recomputed from exact fetched bytes. Retained driver and contract hashes matched reviewed files.",
+      "interpretation": "No current provenance or pin mismatch was found; source semantics matched the immutable README.",
+      "recommended_action": "Preserve source identities and bind a new observation to each repaired driver.",
+      "status": "resolved"
+    },
+    {
+      "id": "PLAT-R06-004",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Acquisition, decompression and retained evidence should remain bounded.",
+      "evidence": [
+        "scripts/epic_reference.py:fetch_asset/table_rows/qualify",
+        "scripts/acquisition_batch.py:NoRedirect",
+        "Independent platform test execution: nine tests passed."
+      ],
+      "observation": "Actual redirect handler refuses redirects. Download requires original URL/status200, declared length when present, exact maximum size and hash; it has deadline checks and bounded socket waits. Gzip parsing caps line length, uncompressed bytes, row count and schema/companion lengths. Temporary downloads are cleaned up; workflow platform artifact is aggregate-only.",
+      "interpretation": "Concrete integrity/resource bounds support the pinned reference workload. These tests do not establish mask decoding or real-array scientific validity.",
+      "recommended_action": "Retain bounds and aggregate-only output; resolve dependency-trigger finding PLAT-R06-002.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-R04-001",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Producer BH6 values must remain distinguishable from receiving BH8 values.",
+      "evidence": [
+        "scripts/qualify_rare_disease_foundations.py:validate_output",
+        "scripts/tests/test_qualify_rare_disease_foundations.py:parser_fixture",
+        "Temporary-copy counterexample using actual exchange-attempt-02 results."
+      ],
+      "observation": "Replacing only producer adj_p_value with independently calculated BH8 values was accepted and labelled producer_adjusted_p_family_size=6. Validator checked only p<=adjusted_p<=1. Parser fixture also had six equal p=.5 with q=.75, which is not BH6.",
+      "interpretation": "Actual retained attempt02 values were correct, but the gate could certify the exact producer/receiving-family confusion it was intended to prevent.",
+      "recommended_action": "Recompute BH6 with the existing BH function, compare producer q values using unchanged matches tolerance, retain separate BH8, correct fixture and add BH8-substitution rejection. Preserve attempt02 and rerun repaired driver to a new destination.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "INT-R04-001",
+        "source_sha256": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+        "test_sha256": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612",
+        "observation": "Existing benjamini_hochberg computes producer BH6 and existing matches checks adj_p_value. BH8 remains separate. Parser fixture is p=.5/q=.5; dedicated substitution test and exact-negative-consumer-error test added. Independently replayed original attack using temporary copies of final actual output: rejected with producer BH differs from its declared six-feature family. Original final output accepted.",
+        "actual_reexecution_receipt_sha256": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
+        "actual_reexecution_status": "passed_synthetic_interchange_only",
+        "observed_checks": {
+          "actual_estimates_and_metadata_unchanged_from_attempt02": true,
+          "all14_artifact_hashes_match": true,
+          "all_recorded_source_hashes_match": true,
+          "artifact_count": 14,
+          "final_receipt_passed": true,
+          "full_family_size": 8,
+          "original_BH8_attack_rejected": true,
+          "original_final_output_accepted": true,
+          "producer_family_size": 6,
+          "rejection_message": "producer BH differs from its declared six-feature family"
+        }
+      }
+    },
+    {
+      "id": "INT-R04-002",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Ordinary coefficient, standard-error and residual-df oracle must be independently correct.",
+      "evidence": [
+        "exchange-attempt-02/input/input_log2.csv",
+        "exchange-attempt-02/received/estimates.csv",
+        "Independent Fraction-based calculations from actual CSV values."
+      ],
+      "observation": "Exact rational arithmetic gave effects 0,1/2,-1,7/4,7/20,4/5; SSE 1/5,1/10,2/5,5/8,1/4,7/25; ordinary SE squared 1/60,1/120,1/30,5/96,1/48,49/1500; residual df6,6,6,6,6,5. Actual values matched. Independent BH6 and BH8 calculations matched original actual outputs.",
+      "interpretation": "Closed-form transport oracle is correct for the fixed fixture including the partially observed feature. It does not independently qualify empirical-Bayes calculations.",
+      "recommended_action": "Retain separate ordinary/moderated fields and the separate existing qualify_limma gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "INT-R06-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Unsupported full-family consumer call must remain an explicit rejection; bounded selection must retain full original statuses and denominator.",
+      "evidence": [
+        "scripts/qualify_rare_disease_foundations.py:execute/fixed_subset",
+        "exchange-attempt-02/full-fixture-rejection.log",
+        "exchange-attempt-02/eligible/selection.json",
+        "exchange-attempt-02/input/cell_status.csv",
+        "exchange-attempt-02/receipt.json"
+      ],
+      "observation": "Full eight-feature call is attempted before selection and must fail with exact pinned positive-residual-df error without a result directory. Log has that error. Selection is exactly first six validated fixed-fixture features, not chosen from results. All64 original status cells remain:47 analysed,8 measured-held,9 missing. Held source values remain recorded while analysis values are NA; platform absence has distinct flag. All14 artifact hashes matched independently.",
+      "interpretation": "This is an explicit traceable fixed-subset transport plus full-family receiving, not production selection or a successful unfiltered eight-row consumer call.",
+      "recommended_action": "Keep rejection log, original statuses, fixed selection, full denominator and production_selection_authorized=false. Preserve prior failed attempts.",
+      "status": "resolved"
+    }
+  ],
+  "repair_verification": [
+    {
+      "finding_id": "PLAT-R06-001",
+      "source_sha256": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+      "test_sha256": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+      "observation": "checked_asset now computes Git blob identity after size/SHA-256 verification; fetch, census and mask paths all call it. Independent correct-SHA256/wrong-blob literal-byte attack rejected with reference Git blob identity differs; correct blob accepted. Updated nine tests passed.",
+      "actual_reexecution_receipt_sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+      "actual_reexecution_status": "passed_reference_structure_only",
+      "census_unchanged_from_original": true
+    },
+    {
+      "finding_id": "PLAT-R06-002",
+      "workflow_sha256": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+      "observation": "Both PR and push path filters now include scripts/acquisition_batch.py."
+    },
+    {
+      "finding_id": "INT-R04-001",
+      "source_sha256": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+      "test_sha256": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612",
+      "observation": "Existing benjamini_hochberg computes producer BH6 and existing matches checks adj_p_value. BH8 remains separate. Parser fixture is p=.5/q=.5; dedicated substitution test and exact-negative-consumer-error test added. Independently replayed original attack using temporary copies of final actual output: rejected with producer BH differs from its declared six-feature family. Original final output accepted.",
+      "actual_reexecution_receipt_sha256": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
+      "actual_reexecution_status": "passed_synthetic_interchange_only",
+      "observed_checks": {
+        "actual_estimates_and_metadata_unchanged_from_attempt02": true,
+        "all14_artifact_hashes_match": true,
+        "all_recorded_source_hashes_match": true,
+        "artifact_count": 14,
+        "final_receipt_passed": true,
+        "full_family_size": 8,
+        "original_BH8_attack_rejected": true,
+        "original_final_output_accepted": true,
+        "producer_family_size": 6,
+        "rejection_message": "producer BH differs from its declared six-feature family"
+      }
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "id": "PLAT-R06-001",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Every recorded asset provenance pin should be checked against the bytes received.",
+      "evidence": [
+        "scripts/epic_reference.py:load_contract/fetch_asset/platform_census",
+        "scripts/qualify_preprocessing.py:checked_file",
+        "Independent counterexample replaced EPIC ordering git_blob with forty zeroes; load_contract accepted it."
+      ],
+      "observation": "Per-asset git_blob was checked only for hexadecimal syntax. Download and census verified byte length and SHA-256 but did not compute Git blob identity. Correct SHA-256 paired with incorrect Git metadata was accepted.",
+      "interpretation": "This was a provenance metadata consistency gap, not evidence of incorrect current bytes. Independently checked upstream tree and SHA256SUMS matched all ten current asset blob IDs, byte sizes and SHA-256 values.",
+      "recommended_action": "Compute the Git blob SHA-1 over its standard header and exact bytes in the platform receiving path, preserve SHA-256 verification, and reject correct-SHA256/wrong-git_blob input in a test.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "PLAT-R06-001",
+        "source_sha256": "d8e31ad7b8d58722730211351dd417ca4b42657d314202f7a50261697a7d41d2",
+        "test_sha256": "296978a6e57604eb5369b8a1cc70dddf17cf2e8a7cc3b3c727cba996e4295d0d",
+        "observation": "checked_asset now computes Git blob identity after size/SHA-256 verification; fetch, census and mask paths all call it. Independent correct-SHA256/wrong-blob literal-byte attack rejected with reference Git blob identity differs; correct blob accepted. Updated nine tests passed.",
+        "actual_reexecution_receipt_sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684",
+        "actual_reexecution_status": "passed_reference_structure_only",
+        "census_unchanged_from_original": true
+      }
+    },
+    {
+      "id": "PLAT-R06-002",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Hosted platform qualification should rerun when its acquisition-safety dependency changes.",
+      "evidence": [
+        ".github/workflows/rare-disease-foundations.yml:pull_request.paths/push.paths",
+        "scripts/epic_reference.py imports and hashes acquisition_batch.NoRedirect."
+      ],
+      "observation": "Both workflow path filters omitted scripts/acquisition_batch.py; changes to its actual redirect handler alone would not trigger this workflow.",
+      "interpretation": "The reviewed handler rejected redirects correctly. The gap concerned future automatic requalification.",
+      "recommended_action": "Add scripts/acquisition_batch.py to both pull_request and push path filters.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "PLAT-R06-002",
+        "workflow_sha256": "dee264af8839bb59a218b6f54e7382946da52be21a625c3827aae6e165a46135",
+        "observation": "Both PR and push path filters now include scripts/acquisition_batch.py."
+      }
+    },
+    {
+      "id": "INT-R04-001",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Producer BH6 values must remain distinguishable from receiving BH8 values.",
+      "evidence": [
+        "scripts/qualify_rare_disease_foundations.py:validate_output",
+        "scripts/tests/test_qualify_rare_disease_foundations.py:parser_fixture",
+        "Temporary-copy counterexample using actual exchange-attempt-02 results."
+      ],
+      "observation": "Replacing only producer adj_p_value with independently calculated BH8 values was accepted and labelled producer_adjusted_p_family_size=6. Validator checked only p<=adjusted_p<=1. Parser fixture also had six equal p=.5 with q=.75, which is not BH6.",
+      "interpretation": "Actual retained attempt02 values were correct, but the gate could certify the exact producer/receiving-family confusion it was intended to prevent.",
+      "recommended_action": "Recompute BH6 with the existing BH function, compare producer q values using unchanged matches tolerance, retain separate BH8, correct fixture and add BH8-substitution rejection. Preserve attempt02 and rerun repaired driver to a new destination.",
+      "status": "resolved",
+      "initial_status": "open",
+      "repair_observation": {
+        "finding_id": "INT-R04-001",
+        "source_sha256": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+        "test_sha256": "44e5a6a2b71f67f63b065ed40f04936a031df8e75b8ba3f896189d44a29b6612",
+        "observation": "Existing benjamini_hochberg computes producer BH6 and existing matches checks adj_p_value. BH8 remains separate. Parser fixture is p=.5/q=.5; dedicated substitution test and exact-negative-consumer-error test added. Independently replayed original attack using temporary copies of final actual output: rejected with producer BH differs from its declared six-feature family. Original final output accepted.",
+        "actual_reexecution_receipt_sha256": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d",
+        "actual_reexecution_status": "passed_synthetic_interchange_only",
+        "observed_checks": {
+          "actual_estimates_and_metadata_unchanged_from_attempt02": true,
+          "all14_artifact_hashes_match": true,
+          "all_recorded_source_hashes_match": true,
+          "artifact_count": 14,
+          "final_receipt_passed": true,
+          "full_family_size": 8,
+          "original_BH8_attack_rejected": true,
+          "original_final_output_accepted": true,
+          "producer_family_size": 6,
+          "rejection_message": "producer BH differs from its declared six-feature family"
+        }
+      }
+    }
+  ],
+  "strongest_alternative_explanation": "A passing aggregate receipt could reflect correct-looking schemas with unverified provenance metadata, hidden denominator loss or mislabeled multiple-testing adjustments. Independent immutable-source checks, rational arithmetic, complete denominator sums and adversarial mutations tested these alternatives. The initial wrong-Git-blob and BH-family attacks succeeded, triggered repairs, and then rejected on the final candidate.",
+  "attempted_falsification": [
+    {
+      "check": "Incorrect Git blob with otherwise correct payload pins",
+      "initial_result": "accepted unchecked metadata",
+      "final_result": "independent literal-byte attack rejected; correct blob accepted"
+    },
+    {
+      "check": "BH8 substituted into producer adj_p_value on temporary copies of actual outputs",
+      "initial_result": "accepted and incorrectly labelled producer family6",
+      "final_result": "rejected with producer BH differs from its declared six-feature family"
+    },
+    {
+      "check": "Malformed references, redirects, bounds, coordinates, masks, duplicate identities and group conflicts",
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_epic_reference -v",
+      "initial_tests_passed": 9,
+      "final_tests_passed": 9
+    },
+    {
+      "check": "Integration input drift, masks/NA, metadata, values, family integrity, negative consumer result and output preservation",
+      "final_command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_epic_reference scripts.tests.test_qualify_rare_disease_foundations -v",
+      "final_tests_passed": 17,
+      "exit_code": 0
+    },
+    {
+      "check": "Independent ordinary-fit arithmetic",
+      "method": "Fractions parsed from actual input CSV; case-control means, within-group SSE, residual df and pooled ordinary variance; no oracle constants imported",
+      "result": "all six actual ordinary fits matched"
+    },
+    {
+      "check": "Independent actual BH arithmetic",
+      "method": "Sorted actual raw p values, reverse minimum of m*p/rank for m=6 and m=8",
+      "result": "original actual BH6 and BH8 matched; final actual result bytes unchanged"
+    },
+    {
+      "check": "Final actual artifact and source integrity",
+      "result": {
+        "actual_estimates_and_metadata_unchanged_from_attempt02": true,
+        "all14_artifact_hashes_match": true,
+        "all_recorded_source_hashes_match": true,
+        "artifact_count": 14,
+        "final_receipt_passed": true,
+        "full_family_size": 8,
+        "original_BH8_attack_rejected": true,
+        "original_final_output_accepted": true,
+        "producer_family_size": 6,
+        "rejection_message": "producer BH differs from its declared six-feature family"
+      }
+    }
+  ],
+  "decision": {
+    "status": "accept_bounded_engineering_scope_after_repairs",
+    "open_blocking_or_major_findings": [],
+    "open_minor_findings": [],
+    "acceptance_scope": "Pinned reference structure census and fixed synthetic interchange checks only.",
+    "held_claims": [
+      "Mask semantic qualification",
+      "Real-array IDAT/preprocessing parity",
+      "Independent empirical-Bayes numerical qualification within this new transport run",
+      "General production ingestion/selection",
+      "Scientific, clinical and publication admission"
+    ],
+    "scientific_admission": false,
+    "production_ingestion_qualified": false,
+    "hosted_execution_observed": false
+  },
+  "decision_impact": "Two minor platform findings and one major integration finding were retained from their original observations and resolved by exact-source re-verification. No open implementation finding remains in the bounded reviewed scope. Explicit scientific and assay claims remain held; engineering acceptance does not promote them.",
+  "limitations": [
+    "Reviewer did not independently execute the complete 30 MB remote census; independently checked immutable upstream commit/tree/README/SHA256SUMS and inspected the contributor's actual complete census receipts.",
+    "Reviewer did not independently rerun both Rust binaries. Read actual retained inputs, outputs, exact expected rejection logs and receipt; checked every final artifact/source hash and independently recomputed ordinary arithmetic and BH.",
+    "The main helper tests simulate some process/network failures; those tests are not represented as real external executions.",
+    "No hosted GitHub Actions execution was observed by this reviewer.",
+    "Mask bit decoding, mask row counts, extension-mask exclusion recomputation, real IDAT QC and array parity remain explicitly unqualified.",
+    "The existing independent-R empirical-Bayes oracle is a separate qualification gate. This review does not create a new scientific inference claim.",
+    "The source tree's base commit alone does not identify uncommitted code; candidate_file_sha256 and receipt driver/source hashes identify the exact reviewed candidate."
+  ],
+  "evidence": {
+    "panel_contract": "research/contracts/agentic-panel-review-v2.json",
+    "source_repository": "https://github.com/zhou-lab/InfiniumAnnotation",
+    "upstream_revision": "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+    "upstream_tree": "9824016454a318835fca39ca612bace645e2f655",
+    "upstream_tree_truncated": false,
+    "upstream_readme_git_blob": "b859a7ff3266fc490ad71a3a0d14db3639c9ba1b",
+    "upstream_asset_blob_and_size_matches": 10,
+    "upstream_asset_sha256_matches": 10,
+    "upstream_urls": [
+      "https://api.github.com/repos/zhou-lab/InfiniumAnnotation/git/commits/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+      "https://api.github.com/repos/zhou-lab/InfiniumAnnotation/git/trees/9824016454a318835fca39ca612bace645e2f655?recursive=1",
+      "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/README.md",
+      "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/EPIC/SHA256SUMS",
+      "https://raw.githubusercontent.com/zhou-lab/InfiniumAnnotation/678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2/EPICv2/SHA256SUMS"
+    ],
+    "actual_platform_rows": 1804243,
+    "actual_common_groups": 718960,
+    "actual_input_status_counts": {
+      "cells": 64,
+      "analysed": 47,
+      "held_measured": 8,
+      "missing": 9
+    },
+    "actual_producer_features": 6,
+    "actual_receiving_family": 8,
+    "actual_limma_revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+    "python_version": "3.15.2",
+    "commands": [
+      {
+        "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_epic_reference -v",
+        "phase": "initial platform",
+        "exit_code": 0,
+        "tests_passed": 9
+      },
+      {
+        "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_epic_reference scripts.tests.test_qualify_rare_disease_foundations -v",
+        "phase": "pre-integration-repair",
+        "exit_code": 0,
+        "tests_passed": 15
+      },
+      {
+        "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_epic_reference scripts.tests.test_qualify_rare_disease_foundations -v",
+        "phase": "final repaired candidate",
+        "exit_code": 0,
+        "tests_passed": 17
+      }
+    ]
+  }
+}

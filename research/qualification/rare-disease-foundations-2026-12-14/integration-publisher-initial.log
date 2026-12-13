@@ -1,0 +1,354 @@
+test_different_historical_publisher_commit_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_different_historical_publisher_commit_is_rejected) ... ok
+test_full_release_manifest_remains_content_bound (test_metadata_verification.MetadataReadbackContracts.test_full_release_manifest_remains_content_bound) ... ok
+test_metadata_fields_require_declared_json_types (test_metadata_verification.MetadataReadbackContracts.test_metadata_fields_require_declared_json_types) ... ok
+test_missing_remote_object_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_missing_remote_object_is_not_a_verified_subset) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+FAIL
+test_modified_local_metadata_fails_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_modified_local_metadata_fails_before_remote_access) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+FAIL
+test_mutable_hub_reference_and_unreviewed_client_are_rejected (test_metadata_verification.MetadataReadbackContracts.test_mutable_hub_reference_and_unreviewed_client_are_rejected) ... ok
+test_reclassifying_a_baseline_source_as_a_notice_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_reclassifying_a_baseline_source_as_a_notice_is_rejected) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+FAIL
+test_rehashed_local_metadata_cannot_replace_immutable_git_source (test_metadata_verification.MetadataReadbackContracts.test_rehashed_local_metadata_cannot_replace_immutable_git_source) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+FAIL
+test_remote_raw_archive_keeps_metadata_only_acceptance_closed (test_metadata_verification.MetadataReadbackContracts.test_remote_raw_archive_keeps_metadata_only_acceptance_closed) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+FAIL
+test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+
+  test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) (private=True, revision='cccccccccccccccccccccccccccccccccccccccc') ... FAIL
+fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+  test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) (private=False, revision='dddddddddddddddddddddddddddddddddddddddd') ... FAIL
+test_source_origin_revision_must_match_the_frozen_baseline (test_metadata_verification.MetadataReadbackContracts.test_source_origin_revision_must_match_the_frozen_baseline) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+FAIL
+test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+
+  test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='raw_kind') ... FAIL
+fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+  test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='duplicate') ... FAIL
+fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+  test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='boolean_size') ... FAIL
+fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+  test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='negative_size') ... FAIL
+fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+  test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='notice_origin_claim') ... FAIL
+fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+  test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='unknown_origin') ... FAIL
+test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+
+  test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) (include_manifest=False) ... FAIL
+fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+  test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) (include_manifest=True) ... FAIL
+test_wrong_remote_hash_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_wrong_remote_hash_is_not_a_verified_subset) ... fatal: bad object 8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py
+FAIL
+test_bundle_rejects_extra_missing_or_mutated_files_and_source_bindings (test_pipeline.OutputTransportTests.test_bundle_rejects_extra_missing_or_mutated_files_and_source_bindings) ... ok
+test_bundle_snapshots_are_bytes_and_require_current_semantic_validation (test_pipeline.OutputTransportTests.test_bundle_snapshots_are_bytes_and_require_current_semantic_validation) ... ok
+test_cli_can_publish_all_held_bundle_with_no_input_receipts (test_pipeline.OutputTransportTests.test_cli_can_publish_all_held_bundle_with_no_input_receipts) ... ok
+test_failed_attempts_are_retained_separately_without_blocking_retry (test_pipeline.OutputTransportTests.test_failed_attempts_are_retained_separately_without_blocking_retry) ... ok
+test_immutable_output_publication_and_new_source_retry_preserve_original_run (test_pipeline.OutputTransportTests.test_immutable_output_publication_and_new_source_retry_preserve_original_run) ... ok
+test_output_allowlist_rejects_invalid_types_duplicates_paths_and_limits (test_pipeline.OutputTransportTests.test_output_allowlist_rejects_invalid_types_duplicates_paths_and_limits) ... ok
+test_output_dry_run_private_repo_and_failed_readback_receipt (test_pipeline.OutputTransportTests.test_output_dry_run_private_repo_and_failed_readback_receipt) ... ok
+test_output_inventory_rejects_unregistered_paths_and_excessive_batches (test_pipeline.OutputTransportTests.test_output_inventory_rejects_unregistered_paths_and_excessive_batches) ... ok
+test_output_orphans_extra_files_and_partial_commits_fail_closed (test_pipeline.OutputTransportTests.test_output_orphans_extra_files_and_partial_commits_fail_closed) ... ok
+test_output_readback_reuses_single_immutable_inventory (test_pipeline.OutputTransportTests.test_output_readback_reuses_single_immutable_inventory) ... ok
+test_output_remote_hash_identity_and_semantics_are_verified_before_dedup (test_pipeline.OutputTransportTests.test_output_remote_hash_identity_and_semantics_are_verified_before_dedup) ... ok
+test_official_download_is_explicitly_public_and_pinned (test_pipeline.PublicReadTests.test_official_download_is_explicitly_public_and_pinned) ... ok
+test_committed_plan_pins_all_source_manifests_and_tracked_payloads (test_pipeline.RealValidatorTransportTests.test_committed_plan_pins_all_source_manifests_and_tracked_payloads) ... ok
+test_current_and_historical_validation_bind_real_all_held_bundle (test_pipeline.RealValidatorTransportTests.test_current_and_historical_validation_bind_real_all_held_bundle) ... ok
+test_cleanup_cli_is_scoped_to_input_publication (test_pipeline.TransportTests.test_cleanup_cli_is_scoped_to_input_publication) ... ok
+test_cleanup_keeps_no_fetch_and_already_published_cache (test_pipeline.TransportTests.test_cleanup_keeps_no_fetch_and_already_published_cache) ... ok
+test_cleanup_releases_budget_before_the_next_registered_release (test_pipeline.TransportTests.test_cleanup_releases_budget_before_the_next_registered_release) ... ok
+test_cleanup_retains_changed_files_and_symlinks_after_verified_publication (test_pipeline.TransportTests.test_cleanup_retains_changed_files_and_symlinks_after_verified_publication) ... ok
+test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success (test_pipeline.TransportTests.test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success) ... ok
+test_cli_reports_selection_errors_and_does_not_overwrite_sources (test_pipeline.TransportTests.test_cli_reports_selection_errors_and_does_not_overwrite_sources) ... ok
+test_download_rejects_unverified_selection_revision_and_consumer (test_pipeline.TransportTests.test_download_rejects_unverified_selection_revision_and_consumer) ... ok
+test_dry_run_does_not_commit_and_input_mutation_fails_before_commit (test_pipeline.TransportTests.test_dry_run_does_not_commit_and_input_mutation_fails_before_commit) ... ok
+test_external_fetch_uses_the_same_exclusive_bounded_downloader (test_pipeline.TransportTests.test_external_fetch_uses_the_same_exclusive_bounded_downloader) ... ok
+test_external_sources_accept_only_fixed_urls_and_provider_checksums (test_pipeline.TransportTests.test_external_sources_accept_only_fixed_urls_and_provider_checksums) ... ok
+test_hub_throttle_status_is_preserved_at_both_inventory_boundaries (test_pipeline.TransportTests.test_hub_throttle_status_is_preserved_at_both_inventory_boundaries) ... ok
+test_inventory_marks_absent_without_hiding_a_conflict (test_pipeline.TransportTests.test_inventory_marks_absent_without_hiding_a_conflict) ... ok
+test_known_transient_source_errors_retry_once_and_return_created_identity (test_pipeline.TransportTests.test_known_transient_source_errors_retry_once_and_return_created_identity) ... ok
+test_legacy_catalogue_can_only_be_reused_at_a_pinned_revision (test_pipeline.TransportTests.test_legacy_catalogue_can_only_be_reused_at_a_pinned_revision) ... ok
+test_lfs_inventory_uses_declared_hash_without_refetching_archives (test_pipeline.TransportTests.test_lfs_inventory_uses_declared_hash_without_refetching_archives) ... ok
+test_missing_external_source_is_fetched_once_and_regular_blob_is_reverified (test_pipeline.TransportTests.test_missing_external_source_is_fetched_once_and_regular_blob_is_reverified) ... ok
+test_new_release_then_new_source_head_preserves_original_provenance (test_pipeline.TransportTests.test_new_release_then_new_source_head_preserves_original_provenance) ... ok
+test_nontransient_source_errors_do_not_retry_or_expose_details (test_pipeline.TransportTests.test_nontransient_source_errors_do_not_retry_or_expose_details) ... ok
+test_notice_replacement_requires_exact_reviewed_preimage (test_pipeline.TransportTests.test_notice_replacement_requires_exact_reviewed_preimage) ... ok
+test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache (test_pipeline.TransportTests.test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache) ... ok
+test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback (test_pipeline.TransportTests.test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback) ... ok
+test_parent_conflict_private_repo_and_postcommit_failure_are_retained (test_pipeline.TransportTests.test_parent_conflict_private_repo_and_postcommit_failure_are_retained) ... ok
+test_partial_conflict_and_unavailable_input_are_distinct (test_pipeline.TransportTests.test_partial_conflict_and_unavailable_input_are_distinct) ... ok
+test_partial_exact_release_adds_only_missing_paths (test_pipeline.TransportTests.test_partial_exact_release_adds_only_missing_paths) ... ok
+test_post_publication_disk_measurement_failure_preserves_verified_result (test_pipeline.TransportTests.test_post_publication_disk_measurement_failure_preserves_verified_result) ... ok
+test_provenance_and_manifest_conflicts_never_get_rewritten (test_pipeline.TransportTests.test_provenance_and_manifest_conflicts_never_get_rewritten) ... ok
+test_real_bounded_downloader_reports_ownership_for_verified_cleanup (test_pipeline.TransportTests.test_real_bounded_downloader_reports_ownership_for_verified_cleanup) ... ok
+test_registered_plan_rejects_bad_identity_paths_pins_and_consumers (test_pipeline.TransportTests.test_registered_plan_rejects_bad_identity_paths_pins_and_consumers) ... ok
+test_remote_record_bounds_are_checked_before_and_after_download (test_pipeline.TransportTests.test_remote_record_bounds_are_checked_before_and_after_download) ... ok
+test_remote_record_reuses_immutable_metadata_and_checks_bytes (test_pipeline.TransportTests.test_remote_record_reuses_immutable_metadata_and_checks_bytes) ... ok
+test_reviewed_source_files_require_exact_url_size_and_sha256 (test_pipeline.TransportTests.test_reviewed_source_files_require_exact_url_size_and_sha256) ... ok
+test_selected_download_rechecks_remote_and_preserves_existing_exact_files (test_pipeline.TransportTests.test_selected_download_rechecks_remote_and_preserves_existing_exact_files) ... ok
+test_selected_download_uses_verified_release_pin_not_repeated_remote_metadata (test_pipeline.TransportTests.test_selected_download_uses_verified_release_pin_not_repeated_remote_metadata) ... ok
+test_small_non_lfs_download_checks_expected_size_hash_and_blob (test_pipeline.TransportTests.test_small_non_lfs_download_checks_expected_size_hash_and_blob) ... ok
+test_source_checkout_requires_exact_identity_and_clean_tracked_sources (test_pipeline.TransportTests.test_source_checkout_requires_exact_identity_and_clean_tracked_sources) ... ok
+test_source_disk_budget_counts_only_uncached_files_and_retains_them (test_pipeline.TransportTests.test_source_disk_budget_counts_only_uncached_files_and_retains_them) ... ok
+test_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged (test_pipeline.TransportTests.test_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged) ... ok
+test_source_disk_budget_rejects_whole_release_before_any_fetch (test_pipeline.TransportTests.test_source_disk_budget_rejects_whole_release_before_any_fetch) ... ok
+test_source_disk_budget_retains_dry_run_and_failed_publication_cache (test_pipeline.TransportTests.test_source_disk_budget_retains_dry_run_and_failed_publication_cache) ... ok
+test_source_http_failure_is_safe_and_independent_releases_continue (test_pipeline.TransportTests.test_source_http_failure_is_safe_and_independent_releases_continue) ... ok
+test_source_retries_never_overwrite_an_existing_partial_or_mismatched_cache (test_pipeline.TransportTests.test_source_retries_never_overwrite_an_existing_partial_or_mismatched_cache) ... ok
+test_source_retry_exhaustion_retains_all_attempts_and_next_release_continues (test_pipeline.TransportTests.test_source_retry_exhaustion_retains_all_attempts_and_next_release_continues) ... ok
+test_strict_json_and_digests_fail_closed (test_pipeline.TransportTests.test_strict_json_and_digests_fail_closed) ... ok
+test_transient_hub_commit_failure_is_never_retried_by_source_retry (test_pipeline.TransportTests.test_transient_hub_commit_failure_is_never_retried_by_source_retry) ... ok
+test_transient_source_failure_restarts_only_its_own_partial_and_preserves_cleanup (test_pipeline.TransportTests.test_transient_source_failure_restarts_only_its_own_partial_and_preserves_cleanup) ... ok
+test_accepts_only_expected_geo_archive (test_publisher.Contracts.test_accepts_only_expected_geo_archive) ... ok
+test_dry_run_generates_exact_manifest_and_deterministic_provenance (test_publisher.Contracts.test_dry_run_generates_exact_manifest_and_deterministic_provenance) ... ok
+test_early_vit_sources_remain_exact_url_and_checksum_bounded (test_publisher.Contracts.test_early_vit_sources_remain_exact_url_and_checksum_bounded) ... ok
+test_early_vit_supplements_reject_unreviewed_neighbors (test_publisher.Contracts.test_early_vit_supplements_reject_unreviewed_neighbors) ... ok
+test_exact_reviewed_geo_matrix_urls (test_publisher.Contracts.test_exact_reviewed_geo_matrix_urls) ... ok
+test_exact_reviewed_processed_methylation_original_urls (test_publisher.Contracts.test_exact_reviewed_processed_methylation_original_urls) ... ok
+test_exact_reviewed_remaining_small_original_urls (test_publisher.Contracts.test_exact_reviewed_remaining_small_original_urls) ... ok
+test_exact_reviewed_wave7_matrix_urls (test_publisher.Contracts.test_exact_reviewed_wave7_matrix_urls) ... ok
+test_rejects_auto_generated_path_collision (test_publisher.Contracts.test_rejects_auto_generated_path_collision) ... ok
+test_rejects_duplicate_destinations (test_publisher.Contracts.test_rejects_duplicate_destinations) ... ok
+test_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) ... ok
+test_rejects_path_escape_and_aliases (test_publisher.Contracts.test_rejects_path_escape_and_aliases) ... ok
+test_rejects_symlink_source (test_publisher.Contracts.test_rejects_symlink_source) ... ok
+test_rejects_unsupported_source_or_query (test_publisher.Contracts.test_rejects_unsupported_source_or_query) ... ok
+test_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) ... ok
+test_rejects_wrong_hash_and_size (test_publisher.Contracts.test_rejects_wrong_hash_and_size) ... ok
+test_venomics_curation_sources_reject_adjacent_unreviewed_urls (test_publisher.Contracts.test_venomics_curation_sources_reject_adjacent_unreviewed_urls) ... ok
+test_upload_requires_matching_clean_tracked_source (test_publisher.GitSourceContracts.test_upload_requires_matching_clean_tracked_source) ... ok
+test_bad_lfs_hash_cannot_fall_back_to_git_blob (test_publisher.HubContracts.test_bad_lfs_hash_cannot_fall_back_to_git_blob) ... ok
+test_changed_input_between_validation_and_commit_is_rejected (test_publisher.HubContracts.test_changed_input_between_validation_and_commit_is_rejected) ... ok
+test_cli_passes_no_overwrite_to_publisher (test_publisher.HubContracts.test_cli_passes_no_overwrite_to_publisher) ... ok
+test_commit_is_parent_guarded_and_pinned_readback_is_verified (test_publisher.HubContracts.test_commit_is_parent_guarded_and_pinned_readback_is_verified) ... ok
+test_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) ... ok
+test_downloader_reports_only_exclusively_created_source_files (test_publisher.HubContracts.test_downloader_reports_only_exclusively_created_source_files) ... ok
+test_existing_bad_file_is_not_overwritten (test_publisher.HubContracts.test_existing_bad_file_is_not_overwritten) ... ok
+test_failed_download_removes_only_its_partial (test_publisher.HubContracts.test_failed_download_removes_only_its_partial) ... ok
+test_failed_postcheck_retains_observed_commit (test_publisher.HubContracts.test_failed_postcheck_retains_observed_commit) ... ok
+test_manual_publish_can_create_missing_public_repository (test_publisher.HubContracts.test_manual_publish_can_create_missing_public_repository) ... ok
+test_new_release_uses_observed_parent_when_paths_absent (test_publisher.HubContracts.test_new_release_uses_observed_parent_when_paths_absent) ... ok
+test_no_overwrite_exact_existing_release_is_read_only (test_publisher.HubContracts.test_no_overwrite_exact_existing_release_is_read_only) ... ok
+test_no_overwrite_never_creates_missing_target (test_publisher.HubContracts.test_no_overwrite_never_creates_missing_target) ... ok
+test_no_overwrite_rejects_partial_or_mismatching_release (test_publisher.HubContracts.test_no_overwrite_rejects_partial_or_mismatching_release) ... ok
+test_private_target_is_never_changed (test_publisher.HubContracts.test_private_target_is_never_changed) ... ok
+test_source_archive_preparation_preserves_bytes_and_uses_explicit_cache (test_publisher.HubContracts.test_source_archive_preparation_preserves_bytes_and_uses_explicit_cache) ... ok
+test_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks (test_publisher.MetadataVerifierReceiptContract.test_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks) ... ok
+test_download_or_local_io_failure_cannot_produce_a_verified_result (test_publisher.RemoteReadbackContracts.test_download_or_local_io_failure_cannot_produce_a_verified_result) ... ok
+test_download_read_has_a_hard_bound_even_if_cached_size_changes (test_publisher.RemoteReadbackContracts.test_download_read_has_a_hard_bound_even_if_cached_size_changes) ... ok
+test_large_non_lfs_object_is_rejected_even_with_a_known_git_oid (test_publisher.RemoteReadbackContracts.test_large_non_lfs_object_is_rejected_even_with_a_known_git_oid) ... ok
+test_lfs_still_requires_sha256_without_an_ordinary_blob_download (test_publisher.RemoteReadbackContracts.test_lfs_still_requires_sha256_without_an_ordinary_blob_download) ... ok
+test_matching_metadata_does_not_replace_download_hash_or_size_checks (test_publisher.RemoteReadbackContracts.test_matching_metadata_does_not_replace_download_hash_or_size_checks) ... ok
+test_mutable_or_malformed_revision_is_rejected_before_remote_access (test_publisher.RemoteReadbackContracts.test_mutable_or_malformed_revision_is_rejected_before_remote_access) ... ok
+test_regular_git_objects_require_pinned_download_and_sha256 (test_publisher.RemoteReadbackContracts.test_regular_git_objects_require_pinned_download_and_sha256) ... ok
+test_wrong_metadata_is_rejected_before_download (test_publisher.RemoteReadbackContracts.test_wrong_metadata_is_rejected_before_download) ... ok
+test_http_failure_retains_status_without_disclosing_exception_details (test_publisher_receipt.ReceiptInputProtection.test_http_failure_retains_status_without_disclosing_exception_details) ... ok
+test_invalid_manifest_cannot_overwrite_source_with_failure_receipt (test_publisher_receipt.ReceiptInputProtection.test_invalid_manifest_cannot_overwrite_source_with_failure_receipt) ... ok
+test_valid_dry_run_writes_safe_receipt_and_preserves_source (test_publisher_receipt.ReceiptInputProtection.test_valid_dry_run_writes_safe_receipt_and_preserves_source) ... ok
+test_valid_manifest_cannot_overwrite_source_with_failure_receipt (test_publisher_receipt.ReceiptInputProtection.test_valid_manifest_cannot_overwrite_source_with_failure_receipt) ... ok
+test_changed_current_publisher_is_rejected_before_execution (test_verifier_pins.PublisherPins.test_changed_current_publisher_is_rejected_before_execution) ... ok
+test_current_reviewed_implementation_loads (test_verifier_pins.PublisherPins.test_current_reviewed_implementation_loads) ... ok
+test_historical_pin_requires_original_bytes_and_exact_revision (test_verifier_pins.PublisherPins.test_historical_pin_requires_original_bytes_and_exact_revision) ... ok
+test_unavailable_module_loader_never_executes_reviewed_source (test_verifier_pins.PublisherPins.test_unavailable_module_loader_never_executes_reviewed_source) ... ok
+
+======================================================================
+FAIL: test_missing_remote_object_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_missing_remote_object_is_not_a_verified_subset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 306, in test_missing_remote_object_is_not_a_verified_subset
+    self.assert_failure("missing or duplicates")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'missing or duplicates' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_modified_local_metadata_fails_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_modified_local_metadata_fails_before_remote_access)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 177, in test_modified_local_metadata_fails_before_remote_access
+    self.assert_failure("hash/size mismatch", before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'hash/size mismatch' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_reclassifying_a_baseline_source_as_a_notice_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_reclassifying_a_baseline_source_as_a_notice_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 232, in test_reclassifying_a_baseline_source_as_a_notice_is_rejected
+    self.assert_failure("source-origin counts", before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'source-origin counts' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_rehashed_local_metadata_cannot_replace_immutable_git_source (test_metadata_verification.MetadataReadbackContracts.test_rehashed_local_metadata_cannot_replace_immutable_git_source)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 189, in test_rehashed_local_metadata_cannot_replace_immutable_git_source
+    self.assert_failure("immutable Git origin", before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'immutable Git origin' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_remote_raw_archive_keeps_metadata_only_acceptance_closed (test_metadata_verification.MetadataReadbackContracts.test_remote_raw_archive_keeps_metadata_only_acceptance_closed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 317, in test_remote_raw_archive_keeps_metadata_only_acceptance_closed
+    self.assert_failure("raw object present")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'raw object present' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) (private=True, revision='cccccccccccccccccccccccccccccccccccccccc')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 302, in test_remote_readback_requires_public_exact_revision
+    self.assert_failure("public exact Hub revision")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'public exact Hub revision' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) (private=False, revision='dddddddddddddddddddddddddddddddddddddddd')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 302, in test_remote_readback_requires_public_exact_revision
+    self.assert_failure("public exact Hub revision")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'public exact Hub revision' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_source_origin_revision_must_match_the_frozen_baseline (test_metadata_verification.MetadataReadbackContracts.test_source_origin_revision_must_match_the_frozen_baseline)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 225, in test_source_origin_revision_must_match_the_frozen_baseline
+    self.assert_failure("baseline source revision mismatch", before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'baseline source revision mismatch' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='raw_kind')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 287, in test_subset_invariants_reject_invalid_claims_before_remote_access
+    self.assert_failure(expected, before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid or duplicate subset object' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='duplicate')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 287, in test_subset_invariants_reject_invalid_claims_before_remote_access
+    self.assert_failure(expected, before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid or duplicate subset object' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='boolean_size')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 287, in test_subset_invariants_reject_invalid_claims_before_remote_access
+    self.assert_failure(expected, before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid metadata object size' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='negative_size')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 287, in test_subset_invariants_reject_invalid_claims_before_remote_access
+    self.assert_failure(expected, before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'invalid metadata object size' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='notice_origin_claim')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 287, in test_subset_invariants_reject_invalid_claims_before_remote_access
+    self.assert_failure(expected, before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unverified baseline origin' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='unknown_origin')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 287, in test_subset_invariants_reject_invalid_claims_before_remote_access
+    self.assert_failure(expected, before_api=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'unknown notice/source origin' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+======================================================================
+FAIL: test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) (include_manifest=False)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 154, in test_thirteen_real_metadata_objects_and_optional_manifest_verify
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) (include_manifest=True)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 154, in test_thirteen_real_metadata_objects_and_optional_manifest_verify
+    self.assertEqual(code, 0)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^
+AssertionError: 1 != 0
+
+======================================================================
+FAIL: test_wrong_remote_hash_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_wrong_remote_hash_is_not_a_verified_subset)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 313, in test_wrong_remote_hash_is_not_a_verified_subset
+    self.assert_failure("Hub Git blob hash mismatch")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/tests/test_metadata_verification.py", line 145, in assert_failure
+    self.assertIn(expected_message, receipt["failure"]["message"])
+    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'Hub Git blob hash mismatch' not found in 'read-only verification failed; arbitrary exception details withheld'
+
+----------------------------------------------------------------------
+Ran 124 tests in 6.927s
+
+FAILED (failures=17)

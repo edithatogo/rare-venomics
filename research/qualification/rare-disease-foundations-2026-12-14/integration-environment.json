@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "scope": "local_environment_diagnosis_and_bounded_reverification",
+  "candidate_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "original_failures": {
+    "initial-baseline": {
+      "path": "artifacts/verification/initial-baseline/publisher-tests.log",
+      "sha256": "b212b370690741bc9dc2a56bdef709363f765e369678470a8bc9553c8715dd77",
+      "reported_summary": [
+        "Ran 124 tests in 9.549s",
+        "FAILED (failures=17)"
+      ],
+      "missing_historical_publisher_occurrences": 17
+    },
+    "foundations-preintegration": {
+      "path": "artifacts/verification/foundations-preintegration/publisher-tests.log",
+      "sha256": "2e262b7c29a73ce7a35d3c11aeab24fa4422213d95c6518757305960c4552516",
+      "reported_summary": [
+        "Ran 124 tests in 6.927s",
+        "FAILED (failures=17)"
+      ],
+      "missing_historical_publisher_occurrences": 17
+    }
+  },
+  "observed_root_configuration": {
+    "is_shallow": false,
+    "origin_promisor": true,
+    "partial_clone_filter": "blob:none"
+  },
+  "failing_call": {
+    "function": "verify_baseline_publisher",
+    "source": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+    "subprocess": [
+      "git",
+      "-C",
+      "<temporary test clone>",
+      "show",
+      "8cfc85110911a2991301b358e4510e28026d13b8:tools/hf-release/publisher.py"
+    ],
+    "exception_class_from_call_contract": "subprocess.CalledProcessError",
+    "safe_user_message": "read-only verification failed; arbitrary exception details withheld"
+  },
+  "cause": "The retained logs show local test clones could not read the required historical publisher. The main checkout uses a blob:none promisor remote. A direct historical source read in the main checkout preceded the first passing clone; it can lazily fetch a missing promised blob, whereas test clone origins point at the local partial checkout.",
+  "causal_limit": "No pre-read main object-presence snapshot was retained because the first git show can materialize promised objects; the exact hydration event is inferred from that read, promisor configuration and before/after behavior, not a fabricated network trace.",
+  "historical_publisher": {
+    "commit": "8cfc85110911a2991301b358e4510e28026d13b8",
+    "git_blob_sha1": "e033e1d5aafce67fefb257b2a6747cb5eb638c97",
+    "bytes": 18563,
+    "sha256": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+    "expected_hash_matches": true,
+    "readable_without_lazy_fetch_in_main_and_new_test_clone": true
+  },
+  "ten_baseline_metadata_objects_present_and_match": true,
+  "additional_declared_baseline_commit_requirements": [],
+  "repair": {
+    "explicit_fetch_issued": false,
+    "branch_movement": false,
+    "publisher_code_changed": false,
+    "tests_changed": false,
+    "gates_or_error_sanitization_weakened": false,
+    "environment_action": "Historical source read materialized or confirmed the exact required publisher object in the main checkout; subsequent local clones can read it.",
+    "future_bootstrap": "Before offline local-clone tests in a blob:none checkout, materialize the exact immutable historical file and verify its expected digest, or use a complete checkout. A plain commit fetch may leave promised blobs absent; verify the path bytes."
+  },
+  "reverification": {
+    "command": [
+      "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+      "-m",
+      "coverage",
+      "run",
+      "--append",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tools/hf-release/tests",
+      "-v"
+    ],
+    "working_directory": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations",
+    "coverage_file": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/publisher-history-materialized/.coverage",
+    "exit_code": 0,
+    "elapsed_seconds": 7.675630295999781,
+    "summary": [
+      "Ran 124 tests in 6.940s",
+      "OK"
+    ],
+    "log_path": "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/publisher-history-materialized/publisher-tests.log",
+    "log_sha256": "539770139ecc26383277a5592c400d329974bcf55cebd1769b5b15a40f47c46d",
+    "explicit_fetch_issued_by_reviewer": false,
+    "code_or_test_changes": false
+  },
+  "owner_coordination": "No active WP-ASSURANCE code change is needed for this environment repair. Coordinate with that owner only if making a persistent publisher bootstrap/CI change; do not edit publisher source or tests as a workaround.",
+  "source_hashes": {
+    "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "tools/hf-release/tests/test_metadata_verification.py": "2c22bf19a674e8dc3afdca6b54d96c923341916535bf2a757aa413aeeddb6b83",
+    "research/releases/2026-11-22/hub-staging/verify-metadata.py": "a46fc9f2965173e9bf983b70d5bb88bbc1363f4f45354a7e1c43ece3a5b1c5a0"
+  }
+}

@@ -1280,3 +1280,19 @@ scientific admission remain unchanged and held.
 [selected40-fixed-column-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
 [selected40-array-row-failed]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
 [limma-canonical-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/limma-canonical-receiving-2026-12-10.json
+
+## 14 December — observed-value and reference foundation candidate
+
+The consolidated [Rare Disease engineering record][rd-foundations-20261214]
+adds a pinned EPIC/EPICv2 structural census, typed observed-M view, direct
+QCDPB bridge, separate named-CSV transport and explicit measured-locus
+mapping. Its actual limma demonstration checks the unchanged source pin,
+expected full-fixture rejection and declared six-feature ordinary-statistic
+answers while retaining eight-feature receiving denominators.
+
+This is bounded public/synthetic engineering evidence. Real-array C/R/Rust
+parity, opaque mask semantics, production ingestion and source-specific
+scientific admission remain distinct. Existing milestone states, qualified
+backend pin and tolerances are unchanged.
+
+[rd-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md

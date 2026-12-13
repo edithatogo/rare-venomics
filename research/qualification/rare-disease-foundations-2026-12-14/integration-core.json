@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "scope": "optional_static_factor_structure_only",
+  "status": "passed_static_structure_only",
+  "source_receipt_sha256": "e79e3f544382e753543d07a52487f4d722b05fb7f41aabf1d057a58ad6bc39da",
+  "upstream_revision": "7b137f593caa941ee5b12b803ff98759c1d5c90c",
+  "url": "https://github.com/albert-ying/MethylGPT/releases/download/v1.1.2/core.npz",
+  "expected_bytes": 302218214,
+  "expected_sha256": "ed23dcb65b03a3f195f4ca4b1b82a7262e7cb0358f4e20291a3e5ef0560c48c1",
+  "model_execution": false,
+  "scientific_admitted": false,
+  "redistributed": false,
+  "orthogonality_qualified": false,
+  "observed_bytes": 302218214,
+  "observed_sha256": "ed23dcb65b03a3f195f4ca4b1b82a7262e7cb0358f4e20291a3e5ef0560c48c1",
+  "members": {
+    "mu": 49156,
+    "V": 75503616,
+    "lam": 1536,
+    "sigma2": 1
+  },
+  "elapsed_seconds": 26.056,
+  "peak_rss_bytes": 30138368,
+  "inspector_sha256": {
+    "scripts/model_core_preflight.py": "f8ced36494ca7c3ff2ac37ad701e603d02d25e913fa52bd3f055ce7a25d458c7",
+    "scripts/model_eval.py": "5ade926156da3480bce98d0817802f65d63327912eb3916b683c036c662bb607"
+  },
+  "command": "PYTHONPATH=scripts tools/hf-release/.venv/bin/python: model_core_preflight.inspect_core(staged_path, 302218214, ed23dcb65b03a3f195f4ca4b1b82a7262e7cb0358f4e20291a3e5ef0560c48c1)",
+  "temporary_artifact_removed": true
+}

@@ -8,6 +8,9 @@
 
 use std::collections::HashSet;
 
+pub mod observed;
+pub use observed::{MethylationScale, ObservationError, ObservedValuesRef};
+
 /// A structural or ordered-identity error, not a scientific disposition.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ContractError {

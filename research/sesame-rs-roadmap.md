@@ -563,3 +563,18 @@ profile current C/R/Rust stages through their owners, choose smallest reader/ABI
 conformance test and implement SRS-01/SRS-02 with direct predecessor
 comparisons. No full port, GPU benchmark, clinical data processing, statistical
 model fit or new dependency claimed.
+
+## 14 December — bounded foundation implementation candidate
+
+[WP-RD-FOUNDATIONS-01 evidence](qualification/rare-disease-foundations-2026-12-14/README.md)
+records the EPIC/EPICv2 reference census, SRS-09 observed-M/CSV boundary and
+SRS-10 explicit measured-locus mapping implementation. Actual separate-process
+execution keeps limma at `c08c53943a7acb9c6a1152df8d79e27cffe7199b`. The full
+eight-feature synthetic fixture is expected to reject for zero residual df;
+a declared six-feature demonstration retains the full original family and
+all status cells. Producer BH6 and receiving BH8 remain separately checked.
+
+This implements the engineering boundaries and synthetic checks. SRS-08 real
+array preprocessing/masks and SRS-10 matched C/R mapping comparators remain
+separate acceptance work; these batch descriptions are not marked complete.
+No existing scientific route, numerical tolerance or dependency changes.

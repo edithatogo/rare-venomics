@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "status": "passed_synthetic_interchange_only",
+  "scope": "fixed_synthetic_interchange_only",
+  "source_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "source_sha256": {
+    "scripts/qualify_rare_disease_foundations.py": "1fb524b74ab4ac589d1fe882cb5705b7c0b8fcfbb4a1af581a4f8ee4671c9297",
+    "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "scripts/t02_dmr_pathway_harness.py": "c81582e45c505d72d15fdf97d5926568c7ce628997de7adc584437974e4cfacc",
+    "research/contracts/limma-named-v1.json": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48",
+    "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b",
+    "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "3219f810c388351e4cdbe57e62da67cc12373a096082068888350ddeae0f8a94",
+    "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs": "bed9164747fb6307fba789c1b2508c26b6403b4c6871bc089baaad2a5f765819"
+  },
+  "started_at": "2026-12-13T21:21:52.434444+00:00",
+  "rust_toolchain": "1.95.0",
+  "github_run_id": null,
+  "production_ingestion_qualified": false,
+  "scientific_admitted": false,
+  "limma_revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+  "receiving": {
+    "cells": {
+      "cells": 64,
+      "analysed_cells": 47,
+      "held_measured_cells": 8,
+      "missing_cells": 9
+    },
+    "estimable_features": 6,
+    "held_features": 2,
+    "closed_form_comparisons": 24,
+    "producer_adjusted_p_family_size": 6,
+    "producer_adjusted_p_values": [
+      0.9999999999999998,
+      0.006759889621943049,
+      1.8752853614919961e-06,
+      1.0317957059070077e-11,
+      0.0488926733791975,
+      0.00014556511097952253
+    ],
+    "full_family_feature_ids": [
+      "complete_zero",
+      "complete_positive",
+      "complete_negative",
+      "complete_large",
+      "complete_small",
+      "partial_observation",
+      "held_measurement",
+      "absent_on_platform"
+    ],
+    "full_family_bh": {
+      "family_size": 8,
+      "tested_count": 6,
+      "missing_count": 2,
+      "results": [
+        {
+          "index": 0,
+          "disposition": "tested",
+          "p_raw": 0.9999999999999998,
+          "q_bh": 1.0,
+          "rank": 6
+        },
+        {
+          "index": 1,
+          "disposition": "tested",
+          "p_raw": 0.004506593081295366,
+          "q_bh": 0.009013186162590732,
+          "rank": 4
+        },
+        {
+          "index": 2,
+          "disposition": "tested",
+          "p_raw": 6.25095120497332e-07,
+          "q_bh": 2.500380481989328e-06,
+          "rank": 2
+        },
+        {
+          "index": 3,
+          "disposition": "tested",
+          "p_raw": 1.7196595098450129e-12,
+          "q_bh": 1.3757276078760103e-11,
+          "rank": 1
+        },
+        {
+          "index": 4,
+          "disposition": "tested",
+          "p_raw": 0.040743894482664585,
+          "q_bh": 0.06519023117226333,
+          "rank": 5
+        },
+        {
+          "index": 5,
+          "disposition": "tested",
+          "p_raw": 7.278255548976127e-05,
+          "q_bh": 0.00019408681463936337,
+          "rank": 3
+        },
+        {
+          "index": 6,
+          "disposition": "missing_none",
+          "p_raw": null,
+          "q_bh": null,
+          "rank": null
+        },
+        {
+          "index": 7,
+          "disposition": "missing_none",
+          "p_raw": null,
+          "q_bh": null,
+          "rank": null
+        }
+      ]
+    },
+    "held": [
+      {
+        "feature_id": "held_measurement",
+        "reason": "all_observations_qc_held",
+        "estimate": null,
+        "ordinary_se": null,
+        "moderated_se": null,
+        "p_value": null
+      },
+      {
+        "feature_id": "absent_on_platform",
+        "reason": "absent_on_platform",
+        "estimate": null,
+        "ordinary_se": null,
+        "moderated_se": null,
+        "p_value": null
+      }
+    ],
+    "warnings": [],
+    "independent_ebayes_reference": "separate_existing_qualify_limma_gate",
+    "selection": {
+      "scope": "fixed_synthetic_fixture_only",
+      "full_feature_ids": [
+        "complete_zero",
+        "complete_positive",
+        "complete_negative",
+        "complete_large",
+        "complete_small",
+        "partial_observation",
+        "held_measurement",
+        "absent_on_platform"
+      ],
+      "included_feature_ids": [
+        "complete_zero",
+        "complete_positive",
+        "complete_negative",
+        "complete_large",
+        "complete_small",
+        "partial_observation"
+      ],
+      "held_feature_ids": [
+        "held_measurement",
+        "absent_on_platform"
+      ],
+      "rule": "explicit_fixed_fixture_rows_with_positive_residual_df",
+      "all_statuses_retained": "../input/cell_status.csv",
+      "full_input_sha256": {
+        "cell_status.csv": "7eb13b0892a9c7cb5624513b2dbfc2d3fce088642b0c5af6c8967ef80182884c",
+        "contrasts.csv": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+        "design.csv": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+        "input_contract.json": "5a59a0e68eb7ed42dfd87dac9d5bb48fb259c864b3726d60d9a6578b7b135b96",
+        "input_log2.csv": "570692bdedcf204ce7391fec661d4e7658df1706268b44e57e0d68f55fe7cef0"
+      },
+      "production_selection_authorized": false
+    },
+    "full_fixture_expected_rejection": true,
+    "artifacts": {
+      "eligible/contrasts.csv": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+      "eligible/design.csv": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+      "eligible/input_log2.csv": "68b52b62b2d66ab95d97fec3ed3e8c2a07846484b6fe4225f469a23367101429",
+      "eligible/selection.json": "a42f87d625763f393f61729b0a9dc716f174cea2646231ee487a3aa6cdfc3ce5",
+      "full-fixture-rejection.log": "c18e7b157545aa756102727002b70e16841527d5ba367850a21f6f2dbe459711",
+      "input/cell_status.csv": "7eb13b0892a9c7cb5624513b2dbfc2d3fce088642b0c5af6c8967ef80182884c",
+      "input/contrasts.csv": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+      "input/design.csv": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+      "input/input_contract.json": "5a59a0e68eb7ed42dfd87dac9d5bb48fb259c864b3726d60d9a6578b7b135b96",
+      "input/input_log2.csv": "570692bdedcf204ce7391fec661d4e7658df1706268b44e57e0d68f55fe7cef0",
+      "limma-consumer.log": "a38d73f976d5a103217ca0f148e03386729ef425335026ef583e2be88c57142e",
+      "received/estimates.csv": "fa022c7001a2075cbd45ec815875c30ee655ad7dd3866ecacc968d3a94eec8e6",
+      "received/metadata.json": "d11e622716aea99db3fffe2b9ffcea284c3737dbef874492bdd6f26533f6e738",
+      "typed-input.log": "bd593056300df863db12f9016cd15044dc5457cbaad327e2ecb31cb1377d791b"
+    }
+  },
+  "completed_at": "2026-12-13T21:21:52.582424+00:00"
+}
