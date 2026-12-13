@@ -442,6 +442,69 @@ fn run_qcdpb_executes_optional_q_and_c_d_p_qc_b_chain() {
     );
 }
 
+fn assert_same_assay(actual: &PreprocessedAssay, expected: &PreprocessedAssay) {
+    assert_eq!(actual.stages_applied(), expected.stages_applied());
+    assert_eq!(actual.probes(), expected.probes());
+    assert_eq!(actual.flags(), expected.flags());
+    assert_eq!(actual.poobah_masked(), expected.poobah_masked());
+    for i in 0..expected.len() {
+        assert_eq!(actual.corrected_in_band(i), expected.corrected_in_band(i));
+    }
+    for (got, want) in [
+        (actual.detection_pvals(), expected.detection_pvals()),
+        (actual.betas(), expected.betas()),
+        (actual.unmasked_betas(), expected.unmasked_betas()),
+        (actual.m_values(), expected.m_values()),
+        (actual.unmasked_m_values(), expected.unmasked_m_values()),
+    ] {
+        assert!(
+            got.iter()
+                .map(|v| v.to_bits())
+                .eq(want.iter().map(|v| v.to_bits()))
+        );
+    }
+}
+
+#[test]
+fn run_qcdpb_rolls_back_failed_stages_and_retry_matches_clean_run() {
+    let mut clean = PreprocessedAssay::from_raw(&srs07_mixed_raw());
+    clean.apply_quality_mask_by_ids(&["cg_g_high"]).unwrap();
+    let mut retry = clean.clone();
+    let channels = ChannelInferenceOptions::default();
+    for (options, error) in [
+        (
+            QcdpbOptions {
+                pval_threshold: 0.0,
+                ..QcdpbOptions::default()
+            },
+            PreprocessError::InvalidPvalThreshold(0.0),
+        ),
+        (
+            QcdpbOptions {
+                noob_offset: -1.0,
+                ..QcdpbOptions::default()
+            },
+            PreprocessError::InvalidOffset(-1.0),
+        ),
+    ] {
+        assert_eq!(
+            retry.run_qcdpb(&[&["ch_ii_qmask"]], channels, options),
+            Err(error)
+        );
+        assert_same_assay(&retry, &clean);
+    }
+
+    // The failed calls' extra Q mask must not enter the retry's QC denominator.
+    let expected = clean
+        .run_qcdpb(&[], channels, QcdpbOptions::default())
+        .unwrap();
+    let actual = retry
+        .run_qcdpb(&[], channels, QcdpbOptions::default())
+        .unwrap();
+    assert_eq!(actual, expected);
+    assert_same_assay(&retry, &clean);
+}
+
 #[test]
 fn cg_and_flag_serialization_round_trip_and_fail_closed() {
     let vals = [0.25, f64::NAN, -1.5, 0.875];

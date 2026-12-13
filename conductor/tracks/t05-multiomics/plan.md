@@ -265,3 +265,26 @@ security, model execution, source independence and scientific qualification
 remain separate. T05's conditional research plan and status are unchanged.
 
 [rd-t05-core-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/integration-core.json
+
+## T05.01–.02 — interpreting the 13 December BioSample audit
+
+The [historical aggregate receipt](../../../research/qualification/t05-sotos-adnp-reconciliation-2026-12-13/pairing-reconciliation.json)
+reported zero shared BioSample accessions for both cohorts. It found **no**
+methylation accessions across seven Sotos and 57 ADNP GSMs. The RNA arms
+reported 25 and 36 distinct accessions respectively. Neither intersection
+can distinguish missing identifiers from disjoint sets. Treat overlap as
+unknown, not as evidence of independent cohorts. The receipt is unchanged.
+
+[WP-SYNTHETIC-GUARDS-01](../../work-packages/WP-SYNTHETIC-GUARDS-01.json)
+corrects
+future reports in a fresh output directory. Pairing schema v2 counts GSMs
+with identifiers separately from distinct accessions. With incomplete
+coverage in either arm, `shared_biosample_count` is null: observed matches
+are a lower bound (`observed_shared_partial`), and no matches means
+`unknown`. Only when every GSM has an identifier can the reported sets be
+`observed_disjoint` or `observed_shared` with a full count.
+
+These are identifier comparisons, not participant or specimen links. No
+sample-wise inference is admitted. Resolve the source records or separately
+justify a disease-level design under batch A. Synthetic checks do not
+reevaluate sources, admit either modality or change milestone readiness.

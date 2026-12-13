@@ -1,0 +1,46 @@
+{
+  "pr": 266,
+  "base": "1e4f22b0f345c881f647d3d41ab703749da4258f",
+  "head": "23ffb93afed971dc00be3d2875b1392d836fc3a6",
+  "merged": "47d4c0125a817125714b87be985022516a77442c",
+  "tree": "6865a3e45994bedd245016df5f6b4ad069ea4954",
+  "successful_pr_checks": 12,
+  "pr_strict": {
+    "run": 49167353957,
+    "artifact": 16698752161,
+    "digest": "sha256:a73488865104b1751ba6f819c54c09d00f48ad86e825238d95f861fe3d325aba",
+    "passed": 44,
+    "source_tree_sha256": "e418b3d91ce3230e9cc6901fc92e1c433e4679ca77352f0f973c8f602441c2fc",
+    "native_hook": {
+      "base": "1e4f22b0f345c881f647d3d41ab703749da4258f",
+      "candidate": "f28ffdcf439c4350df5a873d9de8f9f2bae89b4a",
+      "tree": "6865a3e45994bedd245016df5f6b4ad069ea4954",
+      "replay_commit": "7e712194b4059136f0be25af86a16227e2f78772",
+      "hook_passed": true
+    }
+  },
+  "main_strict": {
+    "run": 49167941929,
+    "artifact": 16698294558,
+    "digest": "sha256:289bf7bb38101ac4e8fcd6593a1a8b99f13ea5c58fa65d79c43f87563d4b84bd",
+    "passed": 44,
+    "source_tree_sha256": "e418b3d91ce3230e9cc6901fc92e1c433e4679ca77352f0f973c8f602441c2fc"
+  },
+  "successful_main_push_runs": {
+    "FAIR software advisory assessment": 49167941918,
+    "Scorecard supply-chain security": 49167941959,
+    "Strict CI": 49167941929,
+    "Repository assurance qualification": 49167942177
+  },
+  "changed_blobs": {
+    "conductor/tracks/t06-toxin/plan.md": "263f18bd78731f119fdc391c071e25de70168fe8",
+    "conductor/tracks/t06-toxin/reference-resources.md": "2b27a3fcea4acc22d8f92e2e2a57c0f5fa947666",
+    "conductor/work-packages/WP-T06-RIGHTS-01.json": "40592b4b247fae983e900c5e4406d729ebf5d2c0",
+    "research/qualification/t06-reference-reconciliation-2026-12-14/README.md": "cc7f41475b7d72662a1defeea6ad48923bab92e6"
+  },
+  "publisher_push": {
+    "id": 49167941900,
+    "conclusion": "cancelled"
+  },
+  "disposition": "Accept the bounded source crosswalk only. The publisher push was cancelled before jobs; the same-source schedule (49168072183) passed strict-gate and hosted-pipeline, not a substitute publication. No redistribution, clinical or milestone decision."
+}

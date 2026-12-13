@@ -553,8 +553,22 @@ impl PreprocessedAssay {
     }
 
     /// Execute the complete bounded `Q (optional) -> C -> D -> P -> QC -> B`
-    /// preprocessing pipeline.
+    /// preprocessing pipeline. An error leaves the assay unchanged for retry.
+    /// One working copy is held alongside the original and, during QC, the
+    /// independent `D -> B -> P` copy used for beta metrics.
     pub fn run_qcdpb(
+        &mut self,
+        mask_tracks: &[&[&str]],
+        channel_opts: ChannelInferenceOptions,
+        dpb_opts: QcdpbOptions,
+    ) -> Result<QcdpbPipelineReport, PreprocessError> {
+        let mut candidate = self.clone();
+        let report = candidate.apply_qcdpb(mask_tracks, channel_opts, dpb_opts)?;
+        *self = candidate;
+        Ok(report)
+    }
+
+    fn apply_qcdpb(
         &mut self,
         mask_tracks: &[&[&str]],
         channel_opts: ChannelInferenceOptions,

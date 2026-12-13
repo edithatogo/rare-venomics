@@ -249,36 +249,44 @@ def _betacf(a: float, b: float, x: float) -> float:
     raise RuntimeError(f"Incomplete beta continued fraction did not converge for x={x}")
 
 
-def _incomplete_beta(x: float, a: float, b: float) -> float:
-    if x <= 0.0:
-        return 0.0
-    if x >= 1.0:
-        return 1.0
-    log_bt = (
-        math.lgamma(a + b)
-        - math.lgamma(a)
-        - math.lgamma(b)
-        + a * math.log(x)
-        + b * math.log(1.0 - x)
-    )
-    bt = math.exp(log_bt) if log_bt > -745.0 else 0.0
-    if x < (a + 1.0) / (a + b + 2.0):
-        return min(1.0, max(0.0, bt * _betacf(a, b, x) / a))
-    return min(1.0, max(0.0, 1.0 - bt * _betacf(b, a, 1.0 - x) / b))
+def _incomplete_beta(log_x: float, log_y: float, a: float, b: float) -> float:
+    """Evaluate I_x(a, b) given log(x) and log(1-x), retaining tiny beta arguments."""
+    log_bt = math.lgamma(a + b) - math.lgamma(a) - math.lgamma(b) + a * log_x + b * log_y
+    # Only the continued fraction needs the argument itself; its limit at zero is one.
+    y = math.exp(log_y)
+    if y < (b + 1.0) / (a + b + 2.0):
+        log_complement = log_bt + math.log(_betacf(b, a, y)) - math.log(b)
+        return max(0.0, -math.expm1(log_complement))
+    log_p = log_bt + math.log(_betacf(a, b, math.exp(log_x))) - math.log(a)
+    return min(1.0, math.exp(log_p))
 
 
 def student_t_two_sided_p(t_stat: float, df: float) -> float:
-    """Compute exact two-sided Student-t p-value via regularized incomplete beta."""
+    """Compute a two-sided Student-t p-value for 0 < df <= 1,000,000.
+
+    Require representable positive df/2 for the beta shape parameter.
+    Cap df at the synthetic harness's normal-limit benchmark: at extreme df,
+    subtracting nearly equal log-gamma values loses the beta normalization.
+    """
     t_f = _validate_real_number(t_stat, "t_stat")
     df_f = _validate_real_number(df, "df")
     if not math.isfinite(t_f):
         raise ValueError(f"t_stat must be finite, got {t_stat}")
     if not math.isfinite(df_f) or df_f <= 0.0:
         raise ValueError(f"df must be finite and > 0, got {df}")
+    if df_f / 2.0 == 0.0:
+        raise ValueError("Student-t df/2 underflows the beta shape parameter")
+    if df_f > 1_000_000.0:
+        raise ValueError(f"Student-t df exceeds synthetic harness limit of 1000000, got {df}")
     if t_f == 0.0:
         return 1.0
-    x = df_f / (df_f + t_f * t_f)
-    return _incomplete_beta(x, df_f / 2.0, 0.5)
+    # For x = df/(df + t²), form both log arguments without squaring t or
+    # subtracting a rounded x from one. The exponential argument is never positive.
+    log_ratio = 2.0 * math.log(abs(t_f)) - math.log(df_f)
+    normalizer = math.log1p(math.exp(-abs(log_ratio)))
+    log_x = -max(log_ratio, 0.0) - normalizer
+    log_y = min(log_ratio, 0.0) - normalizer
+    return _incomplete_beta(log_x, log_y, df_f / 2.0, 0.5)
 
 
 def _chrom_sort_key(chrom: str) -> tuple[int, int, str]:
@@ -515,6 +523,20 @@ def brown_region_test(
     }
 
 
+def _camera_mean_and_ss(
+    values: Sequence[float], *, require_constant: bool = False
+) -> tuple[float, float]:
+    # Rounding sum(values) / n can create residuals amplified by 1 / (1 - rho).
+    if all(val == values[0] for val in values):
+        return values[0], 0.0
+    if require_constant:
+        raise ValueError(
+            "CAMERA requires constant in-set statistics at mean_inter_gene_corr == 1.0"
+        )
+    mean = sum(values) / len(values)
+    return mean, sum((val - mean) ** 2 for val in values)
+
+
 def camera_competitive_test(
     gene_stats: Sequence[float],
     set_indices: Sequence[int],
@@ -535,7 +557,7 @@ def camera_competitive_test(
         raise ValueError("set_indices must be non-empty")
     seen: set[int] = set()
     for idx in set_indices:
-        if isinstance(idx, bool):
+        if type(idx) is not int:
             raise ValueError(f"set_indices entries must be int, got {idx!r}")
         if idx < 0 or idx >= total_genes:
             raise ValueError(f"set_indices entry {idx} out of range [0, {total_genes})")
@@ -558,18 +580,16 @@ def camera_competitive_test(
         raise ValueError(f"CAMERA VIF must be > 0, got {vif}")
 
     in_set = [clean_stats[i] for i in set_indices]
+    mean_in, ss_in = _camera_mean_and_ss(in_set, require_constant=rho_f == 1.0)
     out_set = [clean_stats[i] for i in range(total_genes) if i not in seen]
-    mean_in = sum(in_set) / m
-    mean_out = sum(out_set) / m2
-    ss_in = sum((val - mean_in) ** 2 for val in in_set)
-    ss_out = sum((val - mean_out) ** 2 for val in out_set)
+    mean_out, ss_out = _camera_mean_and_ss(out_set)
     df_naive = total_genes - 2
     pooled_var_naive = (ss_in + ss_out) / df_naive
-    if pooled_var_naive <= 0.0:
-        raise ValueError("Pooled sample variance must be positive")
+    if not math.isfinite(pooled_var_naive) or pooled_var_naive <= 0.0:
+        raise ValueError("Pooled sample variance must be positive and finite")
     pooled_sd_naive = math.sqrt(pooled_var_naive)
 
-    if abs(1.0 - rho_f) < 1e-12:
+    if rho_f == 1.0:
         if m >= 2 and m2 < 2:
             raise ValueError(
                 "Cannot estimate CAMERA variance when mean_inter_gene_corr == 1.0 "
@@ -581,8 +601,8 @@ def camera_competitive_test(
         ss_in_adj = ss_in / (1.0 - rho_f)
         df_camera = total_genes - 2
         pooled_var_camera = (ss_in_adj + ss_out) / df_camera
-    if pooled_var_camera <= 0.0:
-        raise ValueError("Correlation-adjusted CAMERA pooled variance must be positive")
+    if not math.isfinite(pooled_var_camera) or pooled_var_camera <= 0.0:
+        raise ValueError("Correlation-adjusted CAMERA pooled variance must be positive and finite")
     pooled_sd_camera = math.sqrt(pooled_var_camera)
 
     delta = mean_in - mean_out

@@ -96,8 +96,8 @@ struct LocusGroup<'a> {
 /// records replicate, channel-conflict, and unmeasured audit counts, and
 /// emits `f64::NAN` when no replicate in a locus group has a finite
 /// observation (never imputing synthetic values). Fails closed on slice
-/// length mismatches, blank or repeated full probe identifiers, or an
-/// unrepresentable sum under `MeanObserved`. Different replicate suffixes
+/// length mismatches, blank or repeated full probe identifiers, blank canonical
+/// loci, or an unrepresentable sum under `MeanObserved`. Different replicate suffixes
 /// under the same canonical prefix remain distinct source probes.
 pub fn collapse_replicates(
     probe_ids: &[String],
@@ -129,7 +129,10 @@ pub fn collapse_replicates(
     let mut index_by_prefix: HashMap<&str, usize> = HashMap::with_capacity(probe_ids.len());
 
     for ((probe_id, &channel), &value) in probe_ids.iter().zip(channels).zip(values) {
-        let (prefix, _) = parse_epicv2_prefix(probe_id);
+        let (prefix, suffix) = parse_epicv2_prefix(probe_id);
+        if suffix.is_some() && prefix.trim().is_empty() {
+            return Err(PreprocessError::BlankProbeId);
+        }
         let idx = if let Some(&existing) = index_by_prefix.get(prefix) {
             existing
         } else {

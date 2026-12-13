@@ -1,0 +1,53 @@
+{
+  "work_package": "WP-SYNTHETIC-GUARDS-01",
+  "base": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+  "scope": "Synthetic regression and aggregate reporting only. Not a scientific decision or a replacement for frozen evidence.",
+  "sha256": {
+    "conductor/index.md": "25e186c16cd9b34c146feafe18a31cd775b35df7eb753a749d91fdf66c3a5afa",
+    "conductor/tracks/t03-comparison/plan.md": "a082e9cfa149380aa27a88ba455923c593caf062508a872bb6cdcca18a321ab6",
+    "conductor/tracks/t05-multiomics/plan.md": "583c2ecf409b6b0decab3a0b7a4a88c1e8cb8c73a9746eb197d9aeed209b68ab",
+    "scripts/t02_dmr_pathway_harness.py": "756c170ce8bba6f088098ef8cf22a77cfa41d37e24aa43e7fb6b67a8c199c9e7",
+    "scripts/t05_multiomics_reconcile.py": "d4a4522c58b967f5da14a79785123b5541554f7b06ee0853a1b6ae2a812d1b30",
+    "scripts/tests/test_t02_dmr_pathway_harness.py": "27c2d9eb045178a0804ba984099ff442871507db70d9cc7e5d97ca1b3e28de8b",
+    "scripts/tests/test_t03_shared_controls.py": "952716a7e8c503888e10fbe57c7df9c4533697259c55033169a816457937cb46",
+    "scripts/tests/test_t05_multiomics_reconcile.py": "a8bdae20c31797bff73151622bfa7dbd1dde75a427742a463a45ee719aa7c434",
+    "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "887f84d92a8769874f78f748fecd4f671c67a98b97338b75e7a4ff3725175318",
+    "tools/sesame-rs/crates/meth-preprocess/src/platform.rs": "eb38d07bafff111a3b4df348dc29e9914452de8b6afcc1a1edae8934f6698a4c",
+    "tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs": "07740c384f7c508ba30016be3c77994f02edf442b62f06c6213becfaf030b8d6",
+    "tools/sesame-rs/crates/meth-preprocess/tests/qc_export_srs07.rs": "c148202deab6f6e4f825220a79aaf43cfa1277202661a3be3aa5db5313097909"
+  },
+  "execution": [
+    {
+      "cwd": ".",
+      "python": "uv run --project tools/hf-release --frozen --python 3.15.2 python",
+      "commands": [
+        "-m ruff check scripts",
+        "-m ruff format --check scripts",
+        "-m unittest scripts.tests.test_t02_dmr_pathway_harness scripts.tests.test_t03_cross_disease_meta_harness scripts.tests.test_t03_shared_controls scripts.tests.test_t05_multiomics_reconcile"
+      ],
+      "result": "Ruff passed; 176 already formatted. 43 tests passed; calibration 11/11 twice. Offline fixtures only. Used a physical temporary path, not a symlink."
+    },
+    {
+      "cwd": "tools/sesame-rs",
+      "toolchain": "Homebrew cargo 1.100.1, local supplemental check only",
+      "commands": [
+        "cargo fmt --all -- --check",
+        "cargo test --locked --offline -p meth-preprocess",
+        "cargo test --locked --offline -p meth-preprocess --release"
+      ],
+      "passed_each_profile": 44
+    }
+  ],
+  "review_and_failures": [
+    "Independent numerical review identified artificial residuals from a rounded constant mean, including the complement. Preserve identical values and zero residuals exactly. Reject nonconstant sets at unit correlation; do not round near-unit correlation to one.",
+    "Independent review reproduced a false null at rho=nextafter(1,0) with a singleton complement: scaling by 2^490 changed p from 0.028116589332879065 to 1. Reject nonfinite naive and adjusted pooled variance. Tests cover both failures.",
+    "Use both log beta arguments to retain central deficits and representable tails. Reject underflow of df/2 and df above the one-million synthetic benchmark, rather than extrapolating to unstable normalization at extreme df. Analytical identities and R comparisons are bounded checks, not a general accuracy guarantee. Archived platform-specific results were not rewritten.",
+    "Independent shared-control check: ordinary contrast variances 2/3 and 25/9, not 4/3 and 40/9. R lm/vcov agreement on the two fixtures is not joint export qualification. No production consumer changed.",
+    "Missing records, partial metadata, malformed sample headers, an initial byte order mark and concurrent output creation challenged the overlap report. Prior parsing dropped the first uncovered record in the prefixed fixture. Reject malformed input and exclusive-create conflicts; never infer biological independence.",
+    "Independent review of QC rollback and canonical locus checks found no remaining blocker. The working copy is committed only after the complete transition succeeds; no claim about real platforms or measured speed."
+  ],
+  "limits": [
+    "Local deep attempts did not establish strict acceptance. Toolchain mismatch, history and environment failures and earlier timeouts are not passes. Require actual installed-hook replay and full hosted checks on the current tree; verify main separately.",
+    "The earlier source and science holds remain. This does not replace or edit the independent calibration worktree."
+  ]
+}

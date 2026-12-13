@@ -174,6 +174,26 @@ fn collapse_replicates_fails_closed_on_mismatched_lengths_and_blank_ids() {
 }
 
 #[test]
+fn collapse_replicates_rejects_blank_loci_after_suffix_removal() {
+    for rule in [
+        ReplicateCollapseRule::FirstSource,
+        ReplicateCollapseRule::MeanObserved,
+    ] {
+        for id in ["   _TC21", "\t\u{2003}_BO1"] {
+            assert_eq!(
+                collapse_replicates(
+                    &["cg00000029_BC11".into(), id.into()],
+                    &[ProbeChannel::TypeII; 2],
+                    &[0.2, f64::NAN],
+                    rule,
+                ),
+                Err(PreprocessError::BlankProbeId)
+            );
+        }
+    }
+}
+
+#[test]
 fn collapse_replicates_rejects_duplicate_full_ids_for_both_rules() {
     let ids = vec![
         "cg00000029_TC21".to_string(),

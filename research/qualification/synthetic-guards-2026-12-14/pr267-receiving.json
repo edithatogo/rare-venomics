@@ -1,0 +1,168 @@
+{
+  "pr": 267,
+  "base": "47d4c0125a817125714b87be985022516a77442c",
+  "head": "670ff7784d25cf9d98f66d264e91dbaec46d1bea",
+  "merged": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+  "tree": "ed19bcc16a7f0dbf493e6691c97ce3349aa5d0c0",
+  "successful_pr_checks": 14,
+  "pr_strict": {
+    "run": 49168721838,
+    "artifact": 16699252597,
+    "digest": "sha256:a54fbbe2ed5c332896867e2d54e4566bc64ff2bfd01adb1894fecb6e340c03a6",
+    "passed": 44,
+    "source_tree_sha256": "76b637527ecccfc22884218ddb2f6ff81ecb3bf8a6ffd629340399142ccb06a7",
+    "native_hook": {
+      "base": "47d4c0125a817125714b87be985022516a77442c",
+      "candidate": "d90a755d912874b95819633e4226f68b23944f83",
+      "tree": "ed19bcc16a7f0dbf493e6691c97ce3349aa5d0c0",
+      "replay_commit": "4c0e0deac80698ccb2709fb9294ef4d7670af30f",
+      "hook_passed": true
+    }
+  },
+  "main_strict": {
+    "run": 49169408117,
+    "artifact": 16699780721,
+    "digest": "sha256:25797190a44ad7399e41fd56b168b1c587e75fc854ebcbd17ab147146590b7b3",
+    "passed": 44,
+    "source_tree_sha256": "76b637527ecccfc22884218ddb2f6ff81ecb3bf8a6ffd629340399142ccb06a7"
+  },
+  "successful_main_push_runs": {
+    "FAIR software advisory assessment": 49169408119,
+    "Scorecard supply-chain security": 49169408172,
+    "Rare Disease foundations": 49169408212,
+    "Publish reviewed medallion release": 49169408138,
+    "Strict CI": 49169408117,
+    "Repository assurance qualification": 49169408550
+  },
+  "changed_blobs": {
+    ".github/workflows/rare-disease-foundations.yml": "e83fc962144fb6e6dc16fa5ca3ce40285b4b8a70",
+    "conductor/tracks/t02-kabuki/plan.md": "9d4933343c99ebef90f3becf19592ade32fd2d5f",
+    "conductor/tracks/t03-comparison/plan.md": "c9753729bf57a4d8bc50114a9a2ebaf6146ea48d",
+    "conductor/tracks/t05-multiomics/plan.md": "c74b8f1a7d26a0eba9ab178f8fa0fed623719f04",
+    "conductor/tracks/t07-backend-qualification/plan.md": "703a7857472fd0328555d72584f0bf4fa68d1bbb",
+    "conductor/work-packages/WP-RD-FOUNDATIONS-01.json": "2f72582311de873b573f7396fe2f0e0d97ad6769",
+    "research/contracts/epic-platform-reference-v1.json": "aa58cef2c3364a3f9896cf64a8674ee95b024235",
+    "research/qualification/rare-disease-foundations-2026-12-14/.gitattributes": "a59dc17c365b0fe12d9538165a5b1a080234712a",
+    "research/qualification/rare-disease-foundations-2026-12-14/README.md": "2255983df6329c77ee9d896604ef6b61edadf238",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/contrasts.csv": "52acbe68ca288cedc7a0505966f539164134af96",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/design.csv": "363c05ccf971a403d10a4f2ea3183d878fc4ce6a",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/input_log2.csv": "eb076598b425cf0d6cc4d5ca5b7843022146a796",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/selection.json": "a32ddee96bae20494ada8f1d0bb92bab2b175371",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/full-fixture-rejection.log": "188d0fab48407c7fa83dd25b79b43450ff59ac68",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/cell_status.csv": "73d4c89cacf53f5d0e73ade69ec8ff08a24b0e63",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/contrasts.csv": "52acbe68ca288cedc7a0505966f539164134af96",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/design.csv": "363c05ccf971a403d10a4f2ea3183d878fc4ce6a",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/input_contract.json": "6b68abcab9414e98d41ac478925c9f9401de5992",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/input_log2.csv": "7a22b3ab4657022f29d41d9224d3d61e73077d42",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/limma-consumer.log": "653a53f5d6b06d0dce778bd810b00119f6d07519",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/received/estimates.csv": "078688c25eec869a1f457896b6a08978965b85d9",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/received/metadata.json": "c108278ad552e4407277bd8a5de8aae138a1b09d",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/typed-input.log": "812c84691a36007048fd39f3c8f0869888afc10e",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-core.json": "0d3a0cda8c372752e37c81a4ff5a36762c5eed5e",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-environment.json": "b53da41845918397c54c7911dd29c651e590ef77",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-first-attempt.json": "63c4d853572d9277896b19af00012e0a3d2d1191",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-first-attempt.log": "f567aa4fc4643befbbb162247b3fbb0701e4e99b",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-native-current.json": "649c6288a32367472ac7529dee3065817d65b1da",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-native-hook-first.json": "d72d7b29580d3b4ca5dfc172b243007ee3fdb665",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-publisher-initial.log": "e01e32b1e8b8b3d444db5efaa39ed708ff0c70d9",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-receipt.json": "fddc70ef297ca6098ba1eca4b97de54037c7b301",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-strict-diagnostic.json": "7f40e98fc8abb21ad97e097b693efc26dafbe34d",
+    "research/qualification/rare-disease-foundations-2026-12-14/integration-verification.json": "2d8ab6c517e4dc45290b3c6c54e9b146af65185f",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-initial-receipt.json": "c66a1410874dead47cc3e5fd016ee510356ad85d",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "6ab10f9c29ffafcf99563e39b0891abc58ce254f",
+    "research/qualification/rare-disease-foundations-2026-12-14/review-panel.json": "e4df9b7ef2b0c893f91d0bbce1769e9ce4f256d4",
+    "research/qualification/rare-disease-foundations-2026-12-14/review-platform-and-integration.json": "1830d008b13a16117443990ce57b8c07f34633f7",
+    "research/qualification/rare-disease-foundations-2026-12-14/review-rust.json": "52a79eee69c88a8b6b67039bbb31d82f4e3e94e7",
+    "research/qualification/rare-disease-foundations-2026-12-14/review-statistics.json": "05b95cab7f869f03ea3fd9abd53a6eec4107b603",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json": "e2d20495686597452c029cfcfb5ca18d3d15d282",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json": "0b065f0c45cfe73e335572a08aefa182bdeb9fa8",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md": "088b72778dc2cf8da19a9dda9843682f1769e6a2",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json": "8d5252f24762da1f6528f0883a45a10cb37a7156",
+    "research/sesame-rs-roadmap.md": "b4a17bfa7680f5f3a10a9ea610d3355a8d4f5042",
+    "scripts/epic_reference.py": "f3ea03a5ba6419ec1f78348e4c3c56ad9fe36286",
+    "scripts/qualify_rare_disease_foundations.py": "fad14d2c6a3b63455bd1b8f179b515085679929c",
+    "scripts/rare_disease_receiving.py": "08c63100d59c547dbee10830b039a3abcb18ac3c",
+    "scripts/tests/test_epic_reference.py": "43a5465eb6d87694acb6a89797e97850b53a8a38",
+    "scripts/tests/test_qualify_rare_disease_foundations.py": "96f056b12b730df70e955bc346d060b976e04327",
+    "scripts/tests/test_rare_disease_receiving.py": "b9cb7c1c126009298a8ac329f071c5797299e832",
+    "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs": "2b5546b4a8a0c586354b52e02ef28b9558a0e74e",
+    "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "5a5bd9aa7eca885893a81647345cc30c9c3a94ba",
+    "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "e9220bf8a633e53e15d2b8821428120c11a3d476",
+    "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs": "6a806ded6f70ffa88fd35369e313e5358700e24a",
+    "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs": "1e0ac4593f09f1e349a3fe99e13646be67d6269a",
+    "tools/sesame-rs/crates/meth-preprocess/tests/named_exchange_srs09.rs": "4775d2f7a98c1a8639febd5f748d65c92f1a667f",
+    "tools/sesame-rs/crates/meth-preprocess/tests/observed_preprocess_bridge_srs09.rs": "d6b2c353b7ba673ca04aa237641fe721eeef8aa6",
+    "tools/sesame-rs/crates/meth-types/src/lib.rs": "6806385bc225ed47e8fb55af30198a2fcca5f28f",
+    "tools/sesame-rs/crates/meth-types/src/observed.rs": "14b555d3e7e07c54b8483bb320f5d09bf8f42b1b",
+    "tools/sesame-rs/crates/meth-types/tests/observed_values.rs": "c15c75de957ee1ecfd0bae48f0283f25f0bf3c40"
+  },
+  "publisher_push": {
+    "id": 49169408138,
+    "conclusion": "success"
+  },
+  "workload": [
+    {
+      "source": "670ff7784d25cf9d98f66d264e91dbaec46d1bea",
+      "revision": "d90a755d912874b95819633e4226f68b23944f83",
+      "run": 49168721924,
+      "event": "pull_request",
+      "artifacts": {
+        "rare-disease-synthetic": {
+          "id": 16699585144,
+          "digest": "sha256:6610fa498a056a280ef3751d9295fe7522e9c60f39cbc20a9258ec2d521cf5ab"
+        },
+        "rare-disease-platform": {
+          "id": 16698528982,
+          "digest": "sha256:78de33f15902aa9e464f1e221073423d02bd8ae41c0310430362655555c823a5"
+        }
+      },
+      "platform": "passed_reference_structure_only",
+      "source_sha256": {
+        "scripts/qualify_rare_disease_foundations.py": "2f69b1a435f1dc45e95d4c0b3ba4a6153c629d315fef41cefc723a1da58876a6",
+        "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+        "scripts/t02_dmr_pathway_harness.py": "c81582e45c505d72d15fdf97d5926568c7ce628997de7adc584437974e4cfacc",
+        "research/contracts/limma-named-v1.json": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48",
+        "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "8cb1a7249935e1caa1d83a9829560d501dca2591178465937e9986023b2e7a29",
+        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "3219f810c388351e4cdbe57e62da67cc12373a096082068888350ddeae0f8a94",
+        "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs": "bed9164747fb6307fba789c1b2508c26b6403b4c6871bc089baaad2a5f765819"
+      },
+      "exchange": "passed_synthetic_interchange_only",
+      "fixture_sha256": "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9",
+      "statistical_receipt_sha256": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762",
+      "matches_original_statistics": true
+    },
+    {
+      "source": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+      "revision": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+      "run": 49169408212,
+      "event": "push",
+      "artifacts": {
+        "rare-disease-platform": {
+          "id": 16699236682,
+          "digest": "sha256:d6dccac3ad875e52d13fa5c39ddf8feb8992a4c112c6c05df20151119c269ee8"
+        },
+        "rare-disease-synthetic": {
+          "id": 16699203376,
+          "digest": "sha256:23a3b339b7da7c7b091d4d59434c5bbb1d589279fde7f459e2d5d88fe39898d7"
+        }
+      },
+      "platform": "passed_reference_structure_only",
+      "source_sha256": {
+        "scripts/qualify_rare_disease_foundations.py": "2f69b1a435f1dc45e95d4c0b3ba4a6153c629d315fef41cefc723a1da58876a6",
+        "scripts/qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+        "scripts/t02_dmr_pathway_harness.py": "c81582e45c505d72d15fdf97d5926568c7ce628997de7adc584437974e4cfacc",
+        "research/contracts/limma-named-v1.json": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48",
+        "tools/sesame-rs/crates/meth-types/src/observed.rs": "863e02ff4edf4d439d1b01dd4bc2e87591083772a8590db7533440b56be3dd0b",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs": "8cb1a7249935e1caa1d83a9829560d501dca2591178465937e9986023b2e7a29",
+        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs": "3219f810c388351e4cdbe57e62da67cc12373a096082068888350ddeae0f8a94",
+        "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs": "bed9164747fb6307fba789c1b2508c26b6403b4c6871bc089baaad2a5f765819"
+      },
+      "exchange": "passed_synthetic_interchange_only",
+      "fixture_sha256": "7bd44ba942a83f0a6af676cbf5f7b92684bb43134b5384e1baee64bfed101ec9",
+      "statistical_receipt_sha256": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762",
+      "matches_original_statistics": true
+    }
+  ],
+  "disposition": "Receive only public reference structure and fixed synthetic interfaces. The earlier health job 151252807559 failed MD013. After wrapping tables and binding fixture and source digests, independent review and current hosted workload checks passed. Scientific holds, unsupported masks, model execution and pairing restrictions remain."
+}

@@ -6,6 +6,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -77,21 +78,40 @@ def default_fetcher(url: str, *, timeout: int = 30) -> FetchResult:
     )
 
 
-def parse_geo_soft_biosamples(soft_text: str) -> tuple[int, set[str]]:
-    """Extract aggregate GSM count and unique BioSample accessions without emitting IDs."""
+def parse_geo_soft_biosamples(soft_text: str) -> tuple[int, int, set[str]]:
+    """Count distinct GSMs and covered GSMs separately from distinct BioSamples."""
     gsms: set[str] = set()
+    covered: set[str] = set()
     biosamples: set[str] = set()
-    for line in soft_text.splitlines():
-        if line.startswith("^SAMPLE = "):
-            gsms.add(line.split("=", 1)[1].strip())
-        elif line.startswith("!Sample_relation = BioSample:"):
-            url = line.split("BioSample:", 1)[1].strip()
-            acc = url.rstrip("/").rsplit("/", 1)[-1]
-            if acc:
-                biosamples.add(acc)
+    gsm = None
+    soft_text = soft_text.removeprefix("\ufeff")
+    if "\ufeff" in soft_text or "\ufffd" in soft_text:
+        raise RuntimeError("Invalid GEO SOFT encoding")
+    for raw_line in soft_text.splitlines():
+        line = raw_line.strip()
+        if line.startswith("^"):
+            gsm = None
+            if re.match(r"\^\s*SAMPLE", line, re.IGNORECASE):
+                header = re.fullmatch(r"\^\s*SAMPLE\s*=\s*(GSM[0-9]+)", line)
+                if not header:
+                    raise RuntimeError("Invalid GEO SOFT sample accession")
+                gsm = header[1]
+                gsms.add(gsm)
+        elif gsm and re.match(r"!\s*Sample\s*_\s*relation", line, re.IGNORECASE):
+            if not re.search(r"Bio\s*Sample|SAM(?:N|EA|D)[0-9]", line, re.IGNORECASE):
+                continue
+            relation = re.fullmatch(
+                r"!\s*Sample\s*_\s*relation\s*=\s*Bio\s*Sample\s*:\s*"
+                r"(?:https?://[^/\s?#]+/(?:[^/\s?#]+/)*)?(SAM(?:N|EA|D)[0-9]+)/?",
+                line,
+            )
+            if not relation:
+                raise RuntimeError("Invalid GEO SOFT BioSample relation")
+            covered.add(gsm)
+            biosamples.add(relation[1])
     if not gsms:
         raise RuntimeError("GEO SOFT response contained zero ^SAMPLE records")
-    return len(gsms), biosamples
+    return len(gsms), len(covered), biosamples
 
 
 def _record(provenance: list[ProvenanceRecord], label: str, res: FetchResult) -> None:
@@ -114,6 +134,8 @@ def run_reconciliation(
     fetcher: Fetcher | None = None,
 ) -> dict[str, Any]:
     """Run live T05 GEO aggregate pairing reconciliation and OLS4/Reactome ontology freeze."""
+    if out_dir.exists() or out_dir.is_symlink():
+        raise FileExistsError("Existing output path; select a fresh --out-dir")
     active_fetcher = fetcher or default_fetcher
     provenance: list[ProvenanceRecord] = []
     pair_rows: list[dict[str, Any]] = []
@@ -126,27 +148,37 @@ def run_reconciliation(
         _record(provenance, f"geo_soft:{rna_gse}", r_res)
         if m_res.status != 200 or r_res.status != 200:
             raise RuntimeError(f"GEO fetch failed for {cohort}: {m_res.status}/{r_res.status}")
-        m_cnt, m_bio = parse_geo_soft_biosamples(m_res.body.decode("utf-8", errors="replace"))
-        r_cnt, r_bio = parse_geo_soft_biosamples(r_res.body.decode("utf-8", errors="replace"))
+        m_cnt, m_covered, m_bio = parse_geo_soft_biosamples(
+            m_res.body.decode("utf-8", errors="replace")
+        )
+        r_cnt, r_covered, r_bio = parse_geo_soft_biosamples(
+            r_res.body.decode("utf-8", errors="replace")
+        )
         shared_biosamples = len(m_bio & r_bio)
+        complete = m_covered == m_cnt and r_covered == r_cnt
+        if shared_biosamples:
+            overlap = "observed_shared" if complete else "observed_shared_partial"
+        elif complete:
+            overlap = "observed_disjoint"
+        else:
+            overlap = "unknown"
         pair_rows.append(
             {
                 "cohort": cohort,
                 "parent_gse": parent_gse or None,
                 "methylation_gse": meth_gse,
                 "methylation_gsm_count": m_cnt,
+                "methylation_gsms_with_biosample": m_covered,
                 "methylation_biosample_count": len(m_bio),
                 "rna_gse": rna_gse,
                 "rna_gsm_count": r_cnt,
+                "rna_gsms_with_biosample": r_covered,
                 "rna_biosample_count": len(r_bio),
-                "shared_biosample_count": shared_biosamples,
+                "biosample_overlap": overlap,
+                "observed_shared_biosample_count": shared_biosamples,
+                "shared_biosample_count": shared_biosamples if complete else None,
                 "sample_wise_correlation_admitted": False,
-                "disposition": (
-                    "Separate modality arms; zero shared BioSample accessions detected; "
-                    "restrict to disease-level confirmation per T05.02."
-                    if shared_biosamples == 0
-                    else "Shared BioSample accessions observed; verify biological pairing before joint fit."
-                ),
+                "disposition": "Biological pairing unresolved; no sample-wise inference admitted.",
             }
         )
 
@@ -196,7 +228,7 @@ def run_reconciliation(
             )
 
     pairing_report = {
-        "schema_version": 1,
+        "schema_version": 2,
         "scope": "T05.01/T05.02 aggregate GEO pairing reconciliation; zero sample IDs emitted",
         "cohorts": pair_rows,
     }
@@ -207,33 +239,38 @@ def run_reconciliation(
         "reactome_pathways": reactome_entries,
     }
 
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "pairing-reconciliation.json").write_text(
-        json.dumps(pairing_report, indent=2) + "\n", encoding="utf-8"
-    )
-    (out_dir / "ontology-freeze.json").write_text(
-        json.dumps(ontology_report, indent=2) + "\n", encoding="utf-8"
-    )
-    (out_dir / "provenance.json").write_text(
-        json.dumps({"schema_version": 1, "requests": provenance}, indent=2) + "\n",
-        encoding="utf-8",
-    )
+    out_dir.mkdir(parents=True, exist_ok=False)
+    for filename, report in (
+        ("pairing-reconciliation.json", pairing_report),
+        ("ontology-freeze.json", ontology_report),
+        ("provenance.json", {"schema_version": 1, "requests": provenance}),
+    ):
+        with (out_dir / filename).open("x", encoding="utf-8") as stream:
+            json.dump(report, stream, indent=2)
+            stream.write("\n")
     readme_lines = [
         "# T05 Sotos and ADNP pairing reconciliation and ontology freeze",
         "",
-        "Date: 13 December 2026 (Australia/Brisbane). Scope: T05.01-T05.03",
+        "Scope: T05.01-T05.03",
         "aggregate GEO BioSample overlap check and live EMBL-EBI OLS4 / Reactome",
         "ontology term freeze. No individual sample IDs or cross-modal fits are",
         "published here.",
         "",
         "## Cohort pairing summary",
         "",
-        "| Cohort | Methylation GSMs | RNA-seq GSMs | Shared BioSamples |",
-        "| --- | ---: | ---: | ---: |",
+        "GSM coverage is records with a BioSample accession / total records.",
+        "With incomplete coverage, observed matches are a lower bound and zero",
+        "leaves overlap unknown. Neither shared nor disjoint identifiers establish",
+        "biological pairing or independence. No sample-wise inference is admitted.",
+        "",
+        "| Cohort | Methylation | RNA-seq | Observed shared IDs | BioSample overlap |",
+        "| --- | ---: | ---: | ---: | --- |",
     ]
     for row in pair_rows:
         readme_lines.append(
-            f"| {row['cohort']} | {row['methylation_gsm_count']} | {row['rna_gsm_count']} | {row['shared_biosample_count']} |"
+            f"| {row['cohort']} | {row['methylation_gsms_with_biosample']}/{row['methylation_gsm_count']} "
+            f"| {row['rna_gsms_with_biosample']}/{row['rna_gsm_count']} "
+            f"| {row['observed_shared_biosample_count']} | {row['biosample_overlap']} |"
         )
     readme_lines.extend(
         [
@@ -244,7 +281,8 @@ def run_reconciliation(
             "",
         ]
     )
-    (out_dir / "README.md").write_text("\n".join(readme_lines), encoding="utf-8")
+    with (out_dir / "README.md").open("x", encoding="utf-8") as stream:
+        stream.write("\n".join(readme_lines))
     return {
         "cohorts_audited": len(pair_rows),
         "terms_frozen": len(ols_terms),
