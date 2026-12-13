@@ -597,7 +597,16 @@ impl PreprocessedAssay {
     }
 
     /// Execute the bounded `D -> P -> B` sequence after Stage Q/C.
+    /// Commit only on success so a failed stage cannot bias a later retry.
+    /// The working copy costs one additional assay for the duration of the call.
     pub fn run_dpb(&mut self, options: QcdpbOptions) -> Result<DpbReport, PreprocessError> {
+        let mut candidate = self.clone();
+        let report = candidate.apply_dpb(options)?;
+        *self = candidate;
+        Ok(report)
+    }
+
+    fn apply_dpb(&mut self, options: QcdpbOptions) -> Result<DpbReport, PreprocessError> {
         let dye_bias = match options.dye_bias {
             DyeBiasMethod::Linear => self.dye_bias_corr_linear()?,
             DyeBiasMethod::Nonlinear => self.dye_bias_corr_nonlinear()?,
