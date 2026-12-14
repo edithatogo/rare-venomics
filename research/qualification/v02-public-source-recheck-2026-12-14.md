@@ -49,15 +49,34 @@ Carukia and Morbakka rely on the earlier repository records linked there and
 below. This delivery reuses those records; it does not represent them as newly
 acquired responses.
 
-| Source | Observed outcome | Remaining limitation |
-| --- | --- | --- |
-| Alatina Figshare `3471425.v6` | Fifteen listed originals and the versioned metadata response were received; provider lengths and MD5 values matched, with SHA-256 recorded. | Supplied trees, alignments and annotations have not been analysed or validated by this increment. |
-| Crotalus Figshare deposits | Current metadata still identify the same three version-1 originals; their exact re-receipt matches the received source contract. | Field meaning, feature/row grain, repeated-cell aggregation and zero/non-detection/missingness definitions need source support for a future measurement contract. |
-| PRIDE `PXD043541` | The retained 61-file provider response matches the earlier qualified projection. Thirty search outputs and the separate checksum file were already received. | Thirty instrument RAW files and one database remain source-linked, totalling 16,037,075,105 provider-declared bytes. |
-| Three NCBI projects | RunInfo metadata were received for 8, 5 and 27 runs after three ENA file-report HTTP 500 responses. | Raw reads remain unreceived; run counts are not animal counts, and exact raw-file byte totals remain unknown. |
-| AVID | DataCite collection metadata, the initiative page and NCBI umbrella metadata were received. The data portal returned HTTP 401. | No exact newly released biological payload was established. A Crossref 404 does not invalidate the independently resolved DataCite DOI. |
-| UQ thesis `10.14264/89cc2ac` | Crossref metadata were received; the thesis landing page returned HTTP 403. | Thesis content and its underlying-file inventory remain unreceived. |
-| Carukia life-stage study | The existing source record reports underlying data on request. | No public underlying-file location or new access receipt is established. |
+- **Alatina Figshare `3471425.v6`:** Fifteen listed originals and the versioned
+  metadata response were received; provider lengths and MD5 values matched,
+  with SHA-256 recorded. Supplied trees, alignments and annotations have not
+  been analysed or validated by this increment.
+- **Crotalus Figshare deposits:** Current metadata still identify the same
+  three version-1 originals; their exact re-receipt matches the received source
+  contract. Field meaning, feature/row grain, repeated-cell aggregation and
+  zero/non-detection/missingness definitions need source support for a future
+  measurement contract.
+- **PRIDE `PXD043541`:** The retained 61-file provider response matches the
+  earlier qualified projection. Thirty search outputs and the separate
+  checksum file were already received. Thirty instrument RAW files and one
+  database remain source-linked, totalling 16,037,075,105 provider-declared
+  bytes.
+- **Three NCBI projects:** RunInfo metadata were received for 8, 5 and 27 runs
+  after three ENA file-report HTTP 500 responses. Raw reads remain unreceived;
+  run counts are not animal counts, and exact raw-file byte totals remain
+  unknown.
+- **AVID:** DataCite collection metadata, the initiative page and NCBI umbrella
+  metadata were received. The data portal returned HTTP 401. No exact newly
+  released biological payload was established. A Crossref 404 does not
+  invalidate the independently resolved DataCite DOI.
+- **UQ thesis `10.14264/89cc2ac`:** Crossref metadata were received; the thesis
+  landing page returned HTTP 403. Thesis content and its underlying-file
+  inventory remain unreceived.
+- **Carukia life-stage study:** The existing source record reports underlying
+  data on request. No public underlying-file location or new access receipt is
+  established.
 
 The [Morbakka source audit][morbakka] narrows its remaining questions to the
 paper's exact reference, an unresolved specimen alias and a collection-date

@@ -14,12 +14,21 @@ rights, the expanded data scope and authority to deliver this documentation.
 
 ## Material received on 14 December
 
-| Selection | Files | Bytes | Receiving status |
-| --- | ---: | ---: | --- |
-| Alatina external Figshare `3471425.v6` | 15 | 429,084 | Original documents, trees and alignments received; every provider size and MD5 matched, with SHA-256 recorded on receipt. |
-| Crotalus public source tables | 3 | 369,254 | Exact re-receipt against the existing source contract; the same originals were already received on 13 December. |
-| Provider and bibliographic metadata | 12 | 237,533 | Exact Alatina/Crotalus, AVID, UQ, PRIDE and NCBI responses retained. |
-| **Total** | **30** | **1,035,871** | Original bytes preserved in the private source bundle. |
+| Selection | Files | Bytes |
+| --- | ---: | ---: |
+| Alatina external Figshare `3471425.v6` | 15 | 429,084 |
+| Crotalus public source tables | 3 | 369,254 |
+| Provider and bibliographic metadata | 12 | 237,533 |
+| **Total** | **30** | **1,035,871** |
+
+- **Alatina:** Original documents, trees and alignments were received. Every
+  provider size and MD5 matched, with SHA-256 recorded on receipt.
+- **Crotalus:** Exact re-receipt against the existing source contract. The same
+  originals were already received on 13 December.
+- **Metadata:** Exact Alatina/Crotalus, AVID, UQ, PRIDE and NCBI responses
+  retained.
+
+All original bytes are preserved in the private source bundle.
 
 The Alatina pack had previously been excluded because the provider licence
 fields were null. The owner's confirmation supports current V02 use; the
@@ -44,12 +53,13 @@ that verification is not a failed acquisition. Those originals were not
 downloaded again for this catalogue.
 
 Later receipts cover PRIDE search outputs, the two Chironex 2015 article XMLs,
-the 2018 Bothrops supplements, exact Morbakka PV/TPA versions, Crotalus originals
-and molecular-reference metadata reconciliation. The inventory identifies each
-family's existing record and limits. The older Bothrops supplement-access
-failures and missing-export assessment are historical: [all seven original
-supplements][bothrops-sources], including all three workbooks, were subsequently
-received. Their existing public-release selections remain unchanged.
+the 2018 Bothrops supplements, exact Morbakka PV/TPA versions, Crotalus
+originals and molecular-reference metadata reconciliation. The inventory
+identifies each family's existing record and limits. The older Bothrops
+supplement-access failures and missing-export assessment are historical:
+[all seven original supplements][bothrops-sources], including all three
+workbooks, were subsequently received. Their existing public-release selections
+remain unchanged.
 
 ## Large originals included by source reference
 
@@ -70,13 +80,20 @@ and exact per-file FASTQ/submitted/SRA byte totals remain unknown. RunInfo's
 
 ## Remaining source questions
 
-| Source | Recorded position |
-| --- | --- |
-| AVID | Collection DOI `10.25953/d5am-kb88`, initiative page and NCBI umbrella metadata received. The portal root returned HTTP 401. No exact newly released biological-file identity was established. |
-| UQ thesis `10.14264/89cc2ac` | DOI metadata received. The landing page returned HTTP 403; thesis contents and underlying-file inventory remain unreceived. |
-| Carukia life-stage study | The retained source assessment reports data on request. No public underlying-file location was established, and no contact was made. |
-| Crotalus measurements | Exact originals are available. Field meaning, row uniqueness, aggregation and missingness definitions still need source support. |
-| Morbakka reference context | The exact 702-bp paper reference, remaining specimen-alias/date discrepancies and historical search-ID coverage remain unresolved. |
+- **AVID:** Collection DOI `10.25953/d5am-kb88`, initiative page and NCBI
+  umbrella metadata received. The portal root returned HTTP 401. No exact
+  newly released biological-file identity was established.
+- **UQ thesis `10.14264/89cc2ac`:** DOI metadata received. The landing page
+  returned HTTP 403; thesis contents and underlying-file inventory remain
+  unreceived.
+- **Carukia life-stage study:** The retained source assessment reports data on
+  request. No public underlying-file location was established, and no contact
+  was made.
+- **Crotalus measurements:** Exact originals are available. Field meaning, row
+  uniqueness, aggregation and missingness definitions still need source support.
+- **Morbakka reference context:** The exact 702-bp paper reference, remaining
+  specimen-alias/date discrepancies and historical search-ID coverage remain
+  unresolved.
 
 These limits constrain the claims that depend on them. They do not prevent
 receiving an accurate source catalogue. The inventory routes clinical sources
