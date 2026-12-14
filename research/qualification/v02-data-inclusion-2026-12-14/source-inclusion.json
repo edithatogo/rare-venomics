@@ -1,0 +1,868 @@
+{
+  "schema_version": 1,
+  "record_type": "v02_available_source_catalogue_snapshot",
+  "recorded_on": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "catalogue_base_revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "source_intake_base_revision": "47d4c0125a817125714b87be985022516a77442c",
+  "compilation_basis": "Preserved source receipts and existing repository records. This catalogue does not report a new source acquisition or reproduce the expired local review candidate byte for byte.",
+  "scope": "All nine historical feasibility source entries, thirteen later received source families, and the exact privately preserved 14 December intake. This is not an exhaustive search of every possible venom dataset.",
+  "owner_determination": "research/qualification/v02-owner-rights-2026-12-14.json",
+  "historical_source_register": "historical_register",
+  "historical_source_routes": [
+    {
+      "historical_source_id": "huynh-2003",
+      "historical_owner": "V01",
+      "current_owner": "V01",
+      "current_record": "conductor/tracks/v01-toxinology/index.md",
+      "disposition": "Retain the V01 clinical-source interpretation; this catalogue adds no event-level records or exposure linkage."
+    },
+    {
+      "historical_source_id": "carrette-2013",
+      "historical_owner": "V01",
+      "current_owner": "V01",
+      "current_record": "conductor/tracks/v01-toxinology/index.md",
+      "disposition": "Retain the V01 historical clinical-source and overlap assessment; no new clinical comparator is inferred."
+    },
+    {
+      "historical_source_id": "eatlas-jellyfish-releases",
+      "historical_owner": "V01",
+      "current_owner": "V01",
+      "current_record": "research/analyses/irukandji-clinical-information-2026-12-13/README.md",
+      "disposition": "Use the later V01 receiving and clinical-information records; the November metadata-only disposition is historical."
+    },
+    {
+      "historical_source_id": "carukia-life-stage-2026",
+      "historical_owner": "V02",
+      "current_owner": "V02",
+      "current_record": "conductor/tracks/v02-comparative-venomics/feasibility.md",
+      "disposition": "Underlying files remain data on request; no public file location or new animal/clinical linkage was established."
+    },
+    {
+      "historical_source_id": "uq-carukia-thesis",
+      "historical_owner": "V02",
+      "current_owner": "V02",
+      "current_record": "conductor/tracks/v02-comparative-venomics/feasibility.md",
+      "disposition": "Bibliographic metadata is preserved; thesis contents and underlying-file inventory remain unreceived."
+    },
+    {
+      "historical_source_id": "morbakka-reference",
+      "historical_owner": "V02",
+      "current_owner": "V02",
+      "current_record": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json",
+      "disposition": "Later genome originals and reference receipts supersede the historical metadata-only state; source-specific identity limits remain."
+    },
+    {
+      "historical_source_id": "alatina-transcriptome",
+      "historical_owner": "V02",
+      "current_owner": "V02",
+      "current_record": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json",
+      "disposition": "Later transcriptome and publisher supplements were received; the external Figshare pack is documented separately below."
+    },
+    {
+      "historical_source_id": "bothrops-paired-benchmark",
+      "historical_owner": "V02",
+      "current_owner": "V02",
+      "current_record": "research/releases/2026-12-11-venomics-first-results/N2.md",
+      "disposition": "The selected 14-animal result and its contribution to the same V01-owned 14-pair pilot are received; no additional pair is inferred."
+    },
+    {
+      "historical_source_id": "venomseq-cell-response",
+      "historical_owner": "V01",
+      "current_owner": "T06",
+      "current_record": "conductor/tracks/t06-toxin/index.md",
+      "disposition": "Current policy assigns independent host-response evidence to T06; retain the historical register owner without rewriting it."
+    }
+  ],
+  "received_source_families": [
+    {
+      "source_family": "morbakka",
+      "source_identity": "GCA_003991215.1 / PRJNA494059 / SAMN10219777",
+      "source_record": "initial_intake",
+      "record_selector": {
+        "source_id": "morbakka"
+      },
+      "received_original_objects": 5,
+      "received_original_bytes": 266010667,
+      "preservation_record": "initial_preservation",
+      "disposition": "Previously received originals; existing immutable preservation receipt retained. No re-download for this catalogue."
+    },
+    {
+      "source_family": "alatina-transcriptome",
+      "source_identity": "GEUJ01000000 / PRJNA312373",
+      "source_record": "initial_intake",
+      "record_selector": {
+        "source_id": "alatina-transcriptome"
+      },
+      "received_original_objects": 1,
+      "received_original_bytes": 12522659,
+      "preservation_record": "initial_preservation",
+      "disposition": "Previously received originals; existing immutable preservation receipt retained. No re-download for this catalogue."
+    },
+    {
+      "source_family": "alatina-supplements",
+      "source_identity": "10.1186/s12864-016-2944-3",
+      "source_record": "initial_intake",
+      "record_selector": {
+        "source_id": "alatina-supplements"
+      },
+      "received_original_objects": 10,
+      "received_original_bytes": 17804929,
+      "preservation_record": "initial_preservation",
+      "disposition": "Previously received originals; existing immutable preservation receipt retained. No re-download for this catalogue."
+    },
+    {
+      "source_family": "bothrops-pairs",
+      "source_identity": "10.1371/journal.pntd.0008299 / PMC7302866.1",
+      "source_record": "initial_intake",
+      "record_selector": {
+        "source_id": "bothrops-pairs"
+      },
+      "received_original_objects": 4,
+      "received_original_bytes": 4750496,
+      "preservation_record": "initial_preservation",
+      "disposition": "Previously received originals; existing immutable preservation receipt retained. No re-download for this catalogue."
+    },
+    {
+      "source_family": "chironex-proteome",
+      "source_identity": "10.1371/journal.pone.0047866 / PMC3517583.1",
+      "source_record": "initial_intake",
+      "record_selector": {
+        "source_id": "chironex-proteome"
+      },
+      "received_original_objects": 8,
+      "received_original_bytes": 3847834,
+      "preservation_record": "initial_preservation",
+      "disposition": "Previously received originals; existing immutable preservation receipt retained. No re-download for this catalogue."
+    },
+    {
+      "source_family": "alatina-genome",
+      "source_identity": "GCA_008930755.2 / PRJNA421156 / SAMN08133470 / isolate RG_05287",
+      "source_record": "initial_intake",
+      "record_selector": {
+        "source_id": "alatina-genome"
+      },
+      "received_original_objects": 5,
+      "received_original_bytes": 611084854,
+      "preservation_record": "initial_preservation",
+      "disposition": "Previously received originals; existing immutable preservation receipt retained. No re-download for this catalogue."
+    },
+    {
+      "source_family": "bothrops-pride-search-outputs",
+      "source_identity": "PXD043541",
+      "source_record": "pride_received_objects",
+      "received_original_objects": 31,
+      "received_original_bytes": 288579838,
+      "preservation_record": "later_preservation",
+      "disposition": "Thirty previously received search outputs and a separate checksum file. These are not an admitted quantitative abundance matrix."
+    },
+    {
+      "source_family": "chironex-2015-article-snapshots",
+      "source_identity": "PMC4445812; PMC4379534",
+      "source_record": "chironex_article_snapshots",
+      "received_original_objects": 2,
+      "received_original_bytes": 239163,
+      "preservation_record": "later_preservation",
+      "disposition": "Two exact article XMLs for source context; no additional independent animal cohort is inferred."
+    },
+    {
+      "source_family": "bothrops-2018-publisher-supplements",
+      "source_identity": "10.1016/j.jprot.2018.03.032",
+      "source_record": "bothrops_2018_supplements",
+      "received_original_objects": 7,
+      "received_original_bytes": 3356781,
+      "disposition": "All seven original supplements were subsequently received, including all three workbooks. Earlier access failures and missing-export assessments remain historical; private preservation and source-specific redistribution limits remain."
+    },
+    {
+      "source_family": "morbakka-exact-pv-versions",
+      "source_identity": "PV987722-PV987729; source-version pairs and article context",
+      "source_record": "morbakka_exact_versions",
+      "additional_records": [
+        "morbakka_supplement_context",
+        "morbakka_reference_context"
+      ],
+      "disposition": "Current and historical version receipts and article/supplement context are already received. Exact paper-reference, specimen-alias and collection-date questions remain unresolved."
+    },
+    {
+      "source_family": "morbakka-tpa-reference",
+      "source_identity": "BK067245.1-BK067252.1",
+      "source_record": "bounded_scientific_receiving",
+      "record_selector": "morbakka",
+      "received_original_objects": 1,
+      "received_original_bytes": 62749,
+      "original_sha256": "89a73ef6eb3e2a5ee810d502c8226092af6e6a1b65ae188a9232a952f2085683",
+      "received_accession_versions": 8,
+      "disposition": "Previously received source family. Its catalogued lineage adds no independent animal; prior bounded source QA is not rerun here."
+    },
+    {
+      "source_family": "crotalus-individual-source",
+      "source_identity": "dowell-2025-crotalus-atrox-individual-source",
+      "source_record": "crotalus_source_contract",
+      "received_original_objects": 3,
+      "received_original_bytes": 369254,
+      "disposition": "Three originals were previously received and re-received against those exact pins in the saved bundle. The private reviewed-alias file is not selected for this bundle or public delivery."
+    },
+    {
+      "source_family": "molecular-reference-reconciliation",
+      "source_identity": "Received Morbakka PV/TPA accession-version metadata",
+      "source_record": "molecular_reference_reconciliation",
+      "verified_accession_version_pins": 16,
+      "historical_search_id_coverage_verified": null,
+      "disposition": "All 16 received accession-version pins reconciled in the existing receipt. Original search response IDs were not retained; historical ID coverage remains unknown and is not repaired by a new search."
+    }
+  ],
+  "existing_public_preservation": [
+    {
+      "source_record": "initial_preservation",
+      "release_id": "2026-12-11-v02-animal-originals",
+      "hub_revision": "8d0ca9f1002d91f30ddd22b06895afeb89fb3fc9",
+      "status_as_received": "published_verified",
+      "original_objects": 33,
+      "original_bytes": 916021439,
+      "local_cache_removed_after_verified_preservation": true
+    },
+    {
+      "source_record": "later_preservation",
+      "release_id": "2026-12-11-venomics-curation",
+      "hub_revision": "cd3e4b8104fb4fd76dde1956e14813e4f1287e1f",
+      "status_as_received": "published_verified",
+      "scope": "Existing selected search outputs, source snapshots and metadata. This catalogue does not alter that release."
+    }
+  ],
+  "private_source_bundle": {
+    "file_name": "v02-source-intake-20261214.zip",
+    "size_bytes": 225102,
+    "sha256": "dfedff84b597440e98f3c865604f3f7b79a05c93f6e56a99514642abb1328576",
+    "member_count": 41,
+    "manifest": {
+      "bundle_member": "MANIFEST.json",
+      "size_bytes": 9948,
+      "sha256": "a78add8f8db94a90ede5481157a2dae9f851ad0a1c96121bb06b217d80c8f4a3",
+      "other_members_listed": 40
+    },
+    "disposition": "Preserved private owner bundle. Provider references and hashes are public catalogue metadata; no original file is selected for new public GitHub or Hugging Face release.",
+    "source_objects": 30,
+    "source_object_bytes": 1035871,
+    "selection_counts": [
+      {
+        "selection": "Alatina external Figshare 3471425.v6",
+        "objects": 15,
+        "bytes": 429084,
+        "status": "new_originals_at_the_recorded_intake"
+      },
+      {
+        "selection": "Crotalus exact re-receipt",
+        "objects": 3,
+        "bytes": 369254,
+        "status": "same_originals_as_existing_source_contract"
+      },
+      {
+        "selection": "Provider and bibliographic metadata",
+        "objects": 12,
+        "bytes": 237533,
+        "status": "original_metadata_response_bytes"
+      }
+    ],
+    "receipts": [
+      {
+        "bundle_member": "alatina-receipt-initial.json",
+        "size_bytes": 8759,
+        "sha256": "d6813c2ce7d69eb5b92b8c35913ad3036f2e203306eac1c215272559806ea627"
+      },
+      {
+        "bundle_member": "alatina-receipt.json",
+        "size_bytes": 17029,
+        "sha256": "19b9d8e55b8c2628ffc583b206ffd9ecae1d9f9f9e0050fcffa1985de18c80da"
+      },
+      {
+        "bundle_member": "crotalus-rereceipt.json",
+        "size_bytes": 4551,
+        "sha256": "4ed1bd3b4c062c268aa523d6e7fdbef4c3154572b00f407a4e826977cce911a7"
+      },
+      {
+        "bundle_member": "originals/availability/receipt.json",
+        "size_bytes": 7410,
+        "sha256": "1deea40f2e1c9b271f978a28f8e723441c3c42f0fe0a2ff17a8a803f1b3eb583"
+      },
+      {
+        "bundle_member": "originals/pride/receipt.initial.json",
+        "size_bytes": 837,
+        "sha256": "4578a4ffcf04c9f1caff4aa2ab1969b3babdff1bb9c2be28b3be83f4df3c4bed"
+      },
+      {
+        "bundle_member": "originals/pride/receipt.json",
+        "size_bytes": 4096,
+        "sha256": "123165a33d07121bb3f9b6bef745fd4933e690909b01e3109e0f4f5b4ae20988"
+      },
+      {
+        "bundle_member": "originals/ena/receipt.json",
+        "size_bytes": 5522,
+        "sha256": "0aaf0c81ee174faf2b4174d3d34c52b27184adf16c779b25d86bb49515f67e2d"
+      },
+      {
+        "bundle_member": "originals/ncbi-runinfo/receipt.json",
+        "size_bytes": 8542,
+        "sha256": "823512be17a293a9042febe65ceaa9d10469cce045b4c63eab77e2f5feb77a5a"
+      }
+    ],
+    "independent_integrity_review": {
+      "bundle_member": "independent-integrity-review.json",
+      "size_bytes": 6241,
+      "sha256": "c8f19d0c8d92fcfa22d0c753a0cd5bee606ae8ae29f11a81a42aac48993766da",
+      "status_as_recorded": "accepted",
+      "reviewed_original_files": 18,
+      "reviewed_original_bytes": 798338,
+      "scope": "Opaque-byte identity and metadata consistency only. Reused recorded review; no new scientific or execution-history acceptance."
+    },
+    "objects": [
+      {
+        "bundle_member": "originals/alatina-3471425-v6/6875700_READ_ME_corrected_cnidarian_opsin_tree_Nov_7_2016.txt",
+        "source_url": "https://ndownloader.figshare.com/files/6875700",
+        "role": "new_original_at_intake",
+        "size_bytes": 1202,
+        "sha256": "ac572608a153d9ecc12dbd484d9a7d7012bbfc9f068a333d6ed6920f3a8ca6f0",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:42.780963+00:00",
+        "provider_md5": "e9efaa768578d6387bd83ba371805e24"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/6874698_Cnidops-Oct20-ML-LG-I-G-annotated.tre",
+        "source_url": "https://ndownloader.figshare.com/files/6874698",
+        "role": "new_original_at_intake",
+        "size_bytes": 11788,
+        "sha256": "07fff30867ed9133e6959a3b6449263404437886c44cb45f63c53dae6b7cdd9c",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:42.741864+00:00",
+        "provider_md5": "99de0518cc02751053ce85b9b92b9739"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/6874683_Cnidops_align_for_opsin_tree_oct_20.nex",
+        "source_url": "https://ndownloader.figshare.com/files/6874683",
+        "role": "new_original_at_intake",
+        "size_bytes": 77756,
+        "sha256": "3965e888ee77faccfa429fbfc22b3ca9a34613c6951749708e638bcfb2a08e92",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:42.815169+00:00",
+        "provider_md5": "d76a28f87b618861160c8618702051c5"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5986752_READ_ME_Opsins-to-GPCR_Rhodopsin_Family.txt",
+        "source_url": "https://ndownloader.figshare.com/files/5986752",
+        "role": "new_original_at_intake",
+        "size_bytes": 627,
+        "sha256": "6883a632b87e681db12675bbfc3603575c0379273742affe0ad40d56c342beb6",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:42.729551+00:00",
+        "provider_md5": "0bce60ad28da7585c939eb784069d8f3"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5986755_ML-GPCR_Rhodopsin_Family-M-trim-annotated.tre",
+        "source_url": "https://ndownloader.figshare.com/files/5986755",
+        "role": "new_original_at_intake",
+        "size_bytes": 18035,
+        "sha256": "40ebf0c353ecb0a4dde8d569b917bf21c854c320754f83a636f71160847d37ef",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:50:48.141798+00:00",
+        "provider_md5": "0e46d17431b86a6fa6dd017067baf02b"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5986758_GPCR_Rhodopsin_Family-M.nex",
+        "source_url": "https://ndownloader.figshare.com/files/5986758",
+        "role": "new_original_at_intake",
+        "size_bytes": 168688,
+        "sha256": "98f2eb937aed5b580f42edfa55256d76dbeb9d0fdb266b983fab7e633d58a2fa",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:51.325191+00:00",
+        "provider_md5": "20ed1b9ebd79c97879948583e3746f3e"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465933_J1cryst_Alignment.fasta",
+        "source_url": "https://ndownloader.figshare.com/files/5465933",
+        "role": "new_original_at_intake",
+        "size_bytes": 2570,
+        "sha256": "65883e4fa6f467fdd039db707af05145226e44d51f5e3cb1c3c4ff02eb00cec2",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:51.137350+00:00",
+        "provider_md5": "2b0e12918c39dc8b764b6eff7296e17d"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465939_J2cryst_Alignment.fasta",
+        "source_url": "https://ndownloader.figshare.com/files/5465939",
+        "role": "new_original_at_intake",
+        "size_bytes": 392,
+        "sha256": "b803bfc887591e64d110231b6b54225660c4094e2e96945700431a7412f21b06",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:51.162261+00:00",
+        "provider_md5": "8775681f72da7ea021043c01a6decbda"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465936_J3cryst_Alignment.fasta",
+        "source_url": "https://ndownloader.figshare.com/files/5465936",
+        "role": "new_original_at_intake",
+        "size_bytes": 876,
+        "sha256": "25a0c161d6111a5dfe030a424a8cff2dd6a556362c2afdec7e5cbd9f4ff83d08",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:51.149802+00:00",
+        "provider_md5": "bfe79bbf364aea8b70744bab6ee9de56"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465948_ML-Toxin5-WAG-G-annotated.tre",
+        "source_url": "https://ndownloader.figshare.com/files/5465948",
+        "role": "new_original_at_intake",
+        "size_bytes": 8039,
+        "sha256": "7e5df4c18c7296e7ba3f4df5f158480a27534abea925db200ac0a8bb46120e29",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:59.769011+00:00",
+        "provider_md5": "a137753f4e1606ed1670116d7f594323"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465951_ML-Minicoll4-M-BLOSS62-I-G-F-annotated.tre",
+        "source_url": "https://ndownloader.figshare.com/files/5465951",
+        "role": "new_original_at_intake",
+        "size_bytes": 6715,
+        "sha256": "2cdb0e4638155d20ae781ac36c564112ec898bfccb0fe33752dffa914d74c28f",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:59.729914+00:00",
+        "provider_md5": "2949847893e6f4156832873fac4e97dc"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465954_ML-Vitell-M2-WAG-I-G-F.tre",
+        "source_url": "https://ndownloader.figshare.com/files/5465954",
+        "role": "new_original_at_intake",
+        "size_bytes": 4164,
+        "sha256": "d06409677756f83a0c9fffcd4db605e3a2b7cfb62237586889f53131d0adf922",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:59.724962+00:00",
+        "provider_md5": "5062f0ce634ce7f270711db60dbff9f8"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465972_Minicoll4-M.nex",
+        "source_url": "https://ndownloader.figshare.com/files/5465972",
+        "role": "new_original_at_intake",
+        "size_bytes": 22608,
+        "sha256": "739b466574f63dcb973b07f6e316e33274ef367dbc8ec19f07b418b0ead31d9a",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:52:59.709152+00:00",
+        "provider_md5": "f332f886dc2f7790cb4dc2cc69cbe0e3"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465966_Toxin5-M.nex",
+        "source_url": "https://ndownloader.figshare.com/files/5465966",
+        "role": "new_original_at_intake",
+        "size_bytes": 44490,
+        "sha256": "b984a2fc4c0884a6b10720cd345f56a16364652abeef87ed2694922a32075a4c",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:53:08.625366+00:00",
+        "provider_md5": "6e2fdb9d111dc1a3ded7bc40e3ee6aa8"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/5465963_Vitell2-M.nex",
+        "source_url": "https://ndownloader.figshare.com/files/5465963",
+        "role": "new_original_at_intake",
+        "size_bytes": 61134,
+        "sha256": "e472e4c56b373ff90739e7ae77c785ffa714e4cc06da73637414ad50a257ff5d",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:53:08.645247+00:00",
+        "provider_md5": "7b1742855f8ca4bbac47ee0b85435091"
+      },
+      {
+        "bundle_member": "originals/crotalus-received-pins/48189670_geoSpecimenIDs_venom_petideCoords_EUPcounts.txt",
+        "source_url": "https://ndownloader.figshare.com/files/48189670",
+        "role": "exact_original_rereceipt",
+        "size_bytes": 342844,
+        "sha256": "6c198f89578afd214fd34e27e1279b09acd9724bcfdcebc912367dd9172ae7ac",
+        "receipt_member": "crotalus-rereceipt.json",
+        "received_at_utc": "2026-12-13T21:56:07.205483+00:00",
+        "provider_md5": "b063f63f41ba693b63ff6471f08d4242"
+      },
+      {
+        "bundle_member": "originals/crotalus-received-pins/49838919_specimen_geoIDs_data_Accessions.csv",
+        "source_url": "https://ndownloader.figshare.com/files/49838919",
+        "role": "exact_original_rereceipt",
+        "size_bytes": 580,
+        "sha256": "4ebd6222f0c8dd28d63b14e453ae95abcb0f5563bcd9bdec6a6e14ddb5fe80bb",
+        "receipt_member": "crotalus-rereceipt.json",
+        "received_at_utc": "2026-12-13T21:56:07.133770+00:00",
+        "provider_md5": "b45bf9746dbb0ee41809ae58e9ec0f8e"
+      },
+      {
+        "bundle_member": "originals/crotalus-received-pins/49838970_NCBI_metadata-14633695-processed-ok.csv",
+        "source_url": "https://ndownloader.figshare.com/files/49838970",
+        "role": "exact_original_rereceipt",
+        "size_bytes": 25830,
+        "sha256": "458f29aa008c4c0bde2e037ca99a34462bb7789d6039a2815c21942cbe551d1a",
+        "receipt_member": "crotalus-rereceipt.json",
+        "received_at_utc": "2026-12-13T21:56:07.165945+00:00",
+        "provider_md5": "ca35e0bf4732ac15c17415e271d711f2"
+      },
+      {
+        "bundle_member": "originals/alatina-3471425-v6/provider-metadata.json",
+        "source_url": "https://api.figshare.com/v2/articles/3471425/versions/6",
+        "role": "provider_metadata",
+        "size_bytes": 9009,
+        "sha256": "e7791cd849bbb17c4b3786f6532fe0b9a60f154943f26f4b3e1e97cd7c692810",
+        "receipt_member": "alatina-receipt.json",
+        "received_at_utc": "2026-12-13T21:50:35.705256+00:00"
+      },
+      {
+        "bundle_member": "originals/availability/avid-datacite-10.25953-d5am-kb88.json",
+        "source_url": "https://api.datacite.org/dois/10.25953/d5am-kb88",
+        "role": "provider_or_bibliographic_metadata",
+        "size_bytes": 7378,
+        "sha256": "824d40eda001ce3cd25852ff348049ab6d7926b59b143b13cf98757664bffc6a",
+        "receipt_member": "originals/availability/receipt.json",
+        "received_at_utc": "2026-12-13T21:51:31.096248Z"
+      },
+      {
+        "bundle_member": "originals/availability/avid-initiative.html",
+        "source_url": "https://bioplatforms.com/project/australian-venom-innovation-and-discovery-initiative/",
+        "role": "provider_or_bibliographic_metadata",
+        "size_bytes": 60447,
+        "sha256": "49906a3980e6e7f1bac1831b94a908f0e1b5d8127b131b5ae39cde6c80df9e47",
+        "receipt_member": "originals/availability/receipt.json",
+        "received_at_utc": "2026-12-13T21:51:34.262108Z"
+      },
+      {
+        "bundle_member": "originals/availability/avid-bioproject-PRJNA1288674.html",
+        "source_url": "https://www.ncbi.nlm.nih.gov/bioproject/1288674",
+        "role": "provider_or_bibliographic_metadata",
+        "size_bytes": 56331,
+        "sha256": "1b36ad5fe349252ac296c8ca41703879ba7c2d28a6f84dc472a6d6edd7a2a9ab",
+        "receipt_member": "originals/availability/receipt.json",
+        "received_at_utc": "2026-12-13T21:51:31.996849Z"
+      },
+      {
+        "bundle_member": "originals/availability/uq-thesis-crossref-10.14264-89cc2ac.json",
+        "source_url": "https://api.crossref.org/works/10.14264/89cc2ac",
+        "role": "provider_or_bibliographic_metadata",
+        "size_bytes": 1711,
+        "sha256": "fb674ae34e0268ce80fbbea223931b3f390b46d4a2b3c08ccbabae9c43bbe030",
+        "receipt_member": "originals/availability/receipt.json",
+        "received_at_utc": "2026-12-13T21:51:33.592987Z"
+      },
+      {
+        "bundle_member": "originals/availability/crotalus-26499178-current-metadata.json",
+        "source_url": "https://api.figshare.com/v2/articles/26499178",
+        "role": "provider_or_bibliographic_metadata",
+        "size_bytes": 2795,
+        "sha256": "607637601ce5c4fd75293ae38c9d94d9e1f765427827dd73cb1b9e1805e23a1c",
+        "receipt_member": "originals/availability/receipt.json",
+        "received_at_utc": "2026-12-13T21:51:38.444810Z"
+      },
+      {
+        "bundle_member": "originals/availability/crotalus-27244716-current-metadata.json",
+        "source_url": "https://api.figshare.com/v2/articles/27244716",
+        "role": "provider_or_bibliographic_metadata",
+        "size_bytes": 2531,
+        "sha256": "243ec08360e42ff47d9e7d76a87fa359a9435d05cb8f1a12657c48966ae5bce2",
+        "receipt_member": "originals/availability/receipt.json",
+        "received_at_utc": "2026-12-13T21:51:38.476047Z"
+      },
+      {
+        "bundle_member": "originals/availability/crotalus-27244740-current-metadata.json",
+        "source_url": "https://api.figshare.com/v2/articles/27244740",
+        "role": "provider_or_bibliographic_metadata",
+        "size_bytes": 2355,
+        "sha256": "ad5d22b829dae1f6bf37b79466cf8a80192766f5d0283ce697a97452e75b688c",
+        "receipt_member": "originals/availability/receipt.json",
+        "received_at_utc": "2026-12-13T21:51:38.479295Z"
+      },
+      {
+        "bundle_member": "originals/pride/PXD043541-files-page-0.original.json",
+        "source_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD043541/files?pageSize=200&page=0",
+        "role": "provider_file_inventory",
+        "size_bytes": 72163,
+        "sha256": "efe9dc937fef5705ff985afbf4330628ed197f20194050b1a4b79e60fbcb1b90",
+        "receipt_member": "originals/pride/receipt.json",
+        "received_at_utc": "2026-12-13T21:54:34.130718+00:00"
+      },
+      {
+        "bundle_member": "originals/ncbi-runinfo/PRJNA494059-runinfo.csv",
+        "source_url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA494059",
+        "role": "provider_run_inventory",
+        "size_bytes": 4811,
+        "sha256": "056160a570550bad4ad51d08a5f0557b30bbfecef0b1dcc46d26383e8102ae15",
+        "receipt_member": "originals/ncbi-runinfo/receipt.json",
+        "received_at_utc": "2026-12-13T21:59:06.024308Z"
+      },
+      {
+        "bundle_member": "originals/ncbi-runinfo/PRJNA312373-runinfo.csv",
+        "source_url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA312373",
+        "role": "provider_run_inventory",
+        "size_bytes": 3080,
+        "sha256": "f119474c116d79090c5297a5ceff21edba80db71b5acada01ad294645bd9bfaf",
+        "receipt_member": "originals/ncbi-runinfo/receipt.json",
+        "received_at_utc": "2026-12-13T21:59:05.871023Z"
+      },
+      {
+        "bundle_member": "originals/ncbi-runinfo/PRJNA1142048-runinfo.csv",
+        "source_url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA1142048",
+        "role": "provider_run_inventory",
+        "size_bytes": 14922,
+        "sha256": "4085725d757fc36ce77b0b64bb11808b2deb3f69d9464939fd461786352136c6",
+        "receipt_member": "originals/ncbi-runinfo/receipt.json",
+        "received_at_utc": "2026-12-13T21:59:06.070558Z"
+      }
+    ]
+  },
+  "provider_licence_observations": [
+    {
+      "provider_article_id": 3471425,
+      "version": 6,
+      "licence": {
+        "value": null,
+        "name": null,
+        "url": null
+      }
+    },
+    {
+      "provider_article_id": 26499178,
+      "version": 1,
+      "licence": {
+        "value": null,
+        "name": null,
+        "url": null
+      }
+    },
+    {
+      "provider_article_id": 27244716,
+      "version": 1,
+      "licence": {
+        "value": null,
+        "name": null,
+        "url": null
+      }
+    },
+    {
+      "provider_article_id": 27244740,
+      "version": 1,
+      "licence": {
+        "value": null,
+        "name": null,
+        "url": null
+      }
+    }
+  ],
+  "rights_interpretation": "The owner confirmed current V02 use. Preserve null provider licence values as observed; do not invent a licence identifier or infer a public original-data release from documentation delivery.",
+  "source_linked_inputs": [
+    {
+      "source": "PXD043541",
+      "inventory_record": "pride_file_projection",
+      "inventory_receipt_member": "originals/pride/receipt.json",
+      "provider_file_count": 61,
+      "previously_received_search_outputs": 30,
+      "separately_received_checksum_bytes": 7327,
+      "undownloaded_originals": 31,
+      "provider_declared_undownloaded_bytes": 16037075105,
+      "categories": [
+        {
+          "category": "RAW",
+          "files": 30,
+          "provider_declared_bytes": 16036470964
+        },
+        {
+          "category": "FASTA",
+          "files": 1,
+          "provider_declared_bytes": 604141
+        }
+      ],
+      "observed_comparison": {
+        "matched_file_names": 61,
+        "added_file_names": [],
+        "missing_file_names": [],
+        "metadata_differences": []
+      },
+      "required_for_existing_finite_result": false,
+      "disposition": "Exact file identities, checksums and provider download locations remain in the received inventory. Instrument and database payloads were not downloaded or processed for this intake."
+    },
+    {
+      "source": "NCBI SRA RunInfo",
+      "receipt_member": "originals/ncbi-runinfo/receipt.json",
+      "projects": [
+        {
+          "project": "PRJNA494059",
+          "runs": 8,
+          "source_url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA494059",
+          "metadata_bundle_member": "originals/ncbi-runinfo/PRJNA494059-runinfo.csv",
+          "exact_raw_file_bytes": null
+        },
+        {
+          "project": "PRJNA312373",
+          "runs": 5,
+          "source_url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA312373",
+          "metadata_bundle_member": "originals/ncbi-runinfo/PRJNA312373-runinfo.csv",
+          "exact_raw_file_bytes": null
+        },
+        {
+          "project": "PRJNA1142048",
+          "runs": 27,
+          "source_url": "https://trace.ncbi.nlm.nih.gov/Traces/sra-db-be/runinfo?acc=PRJNA1142048",
+          "metadata_bundle_member": "originals/ncbi-runinfo/PRJNA1142048-runinfo.csv",
+          "exact_raw_file_bytes": null
+        }
+      ],
+      "count_unit": "provider_runs_not_animals",
+      "raw_reads_downloaded": false,
+      "file_size_limit": "RunInfo size_MB was not converted into exact raw-file byte counts. FASTQ/submitted/SRA file inventories and exact byte totals remain unknown.",
+      "preserved_ena_attempts": {
+        "receipt_member": "originals/ena/receipt.json",
+        "project_http_statuses": {
+          "PRJNA494059": 500,
+          "PRJNA312373": 500,
+          "PRJNA1142048": 500
+        },
+        "error_bodies_saved": false,
+        "interpretation": "The original ENA failures remain recorded alongside successful NCBI metadata fallback."
+      }
+    }
+  ],
+  "unresolved_inputs": [
+    {
+      "source": "AVID",
+      "source_url": "https://doi.org/10.25953/d5am-kb88",
+      "receipt_member": "originals/availability/receipt.json",
+      "observed": "Findable DataCite Collection metadata, initiative page and umbrella PRJNA1288674 metadata received; portal root returned HTTP 401.",
+      "unknown": "No exact newly released biological-file identity established.",
+      "qualification": "Collection CC BY 4.0 metadata is not proof of access to every constituent dataset. The NCBI page's additional projects are Bioplatforms siblings, not 24 verified AVID releases."
+    },
+    {
+      "source": "UQ thesis",
+      "source_url": "https://doi.org/10.14264/89cc2ac",
+      "receipt_member": "originals/availability/receipt.json",
+      "observed": "Crossref dissertation metadata received; UQ landing page returned HTTP 403.",
+      "unknown": "Thesis contents and underlying-file inventory unreceived."
+    },
+    {
+      "source": "Carukia life-stage study",
+      "source_url": "https://doi.org/10.1016/j.toxicon.2026.109305",
+      "source_record": "historical_register",
+      "observed": "The retained source assessment reports underlying data on request.",
+      "unknown": "No public underlying-file location established; no author contact made."
+    },
+    {
+      "source": "Crotalus measurements",
+      "source_record": "crotalus_source_contract",
+      "observed": "Exact originals and unchanged version-1 provider metadata retained.",
+      "unknown": "Field meaning, row uniqueness, repeated-measure aggregation and zero/blank/missing definitions still require source support. Current use rights do not resolve these measurement questions."
+    },
+    {
+      "source": "Morbakka reference context",
+      "source_records": [
+        "morbakka_reference_context",
+        "molecular_reference_reconciliation"
+      ],
+      "observed": "Previously received source/reference records remain authoritative.",
+      "unknown": "Exact paper chromosome-8 702-bp reference, remaining specimen-alias and collection-date discrepancies; historical search-ID coverage remains null. No database-wide or feature/subsequence absence is established."
+    }
+  ],
+  "other_source_leads": "Optional structure resources remain identified leads without a selected consuming question; their discovery is not an additional completed source intake.",
+  "preserved_boundaries": {
+    "new_scientific_analysis": false,
+    "source_script_execution": false,
+    "new_clinical_linkage": false,
+    "scientific_admission_or_milestones_changed": false,
+    "new_public_original_data_release": false,
+    "access_changed": false,
+    "third_party_contact": false
+  },
+  "repository_evidence": {
+    "historical_register": {
+      "repository_path": "research/registries/v02-source-feasibility.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "8b90d8196145778c047463064e457e997414128f",
+      "size_bytes": 25631,
+      "sha256": "bdfaf861d5aa8db357bed910ac3f5d4261733cd296b1c61d5a9eacf5e382ce0f"
+    },
+    "initial_intake": {
+      "repository_path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "b40a95662f237f2d3b7bd895c1509058aa97cc33",
+      "size_bytes": 36508,
+      "sha256": "16d701fd91598ee826e8a3f9aac4f54420909090ee7ca89e51db91c43a90f175"
+    },
+    "initial_preservation": {
+      "repository_path": "research/qualification/venomics-source-expansion-2026-12-11/receiving-reconciliation-2026-12-11.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "345f9c99504cd2d21598d0eea9b809eaa74c0d0f",
+      "size_bytes": 18703,
+      "sha256": "6c5ee50fa2631b8d0fdaeae2a47ba333411e55ea2f3d3c8121e2b1e86c145cc2"
+    },
+    "pride_received_objects": {
+      "repository_path": "research/qualification/venomics-curation-2026-12-11/v02/proposed-external-objects.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "e80dbeec3b4155c3b6d998e1ccb400139ae9f0ca",
+      "size_bytes": 33162,
+      "sha256": "93fde4e24ede0ae8413277ac763b361241ce67ff165879bfbdb81c07c0f5c901"
+    },
+    "pride_file_projection": {
+      "repository_path": "research/qualification/venomics-curation-2026-12-11/v02/source-projections/PXD043541-files.projection.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "73f8d3e18371f935b79c2dc3f5c49cc2164b1022",
+      "size_bytes": 52588,
+      "sha256": "84d4207da162d9bb80d51ee4cdb3f6e7a76046071b75980e947e35f2c0382403"
+    },
+    "chironex_article_snapshots": {
+      "repository_path": "research/qualification/venomics-curation-2026-12-11/v02/proposed-frozen-snapshots.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "6ef5712e58d59bfb89ce8ea3a0a43a2ea578c1d5",
+      "size_bytes": 1352,
+      "sha256": "f9f8533b43db7f2179e2202a57c74d6333b0f84b03773c4a0a10340425811e6b"
+    },
+    "later_preservation": {
+      "repository_path": "research/qualification/venomics-source-followthrough-2026-12-12/prior-package-receiving.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "070a78d359a4cbc064cbca847386a3bfa1c3790f",
+      "size_bytes": 109539,
+      "sha256": "8acb94001b90cf350ade9df37cbef9a3bdb591fa5bc425615e9aa58814e56df0"
+    },
+    "bothrops_2018_supplements": {
+      "repository_path": "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/sources.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "44ab2fd03b6ea391888bc92b1c7477579f9a4e20",
+      "size_bytes": 8152,
+      "sha256": "e5b1f7fcf87c87500d4e9ff0a18f25c8a2492b478d3f7e45241a42e27c0b6fbe"
+    },
+    "morbakka_exact_versions": {
+      "repository_path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/metadata-projection.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "c50b37f9a39fc81d5c3f86ba219c10d9f21f03cf",
+      "size_bytes": 4625,
+      "sha256": "604a1ae058f5348c1c923723b1434346294066571bb63b47c0c3714375f98784"
+    },
+    "morbakka_supplement_context": {
+      "repository_path": "research/qualification/venomics-source-followthrough-2026-12-12/v02/supplement-followthrough.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "91085edbf06dad31040420bc206680c68fb5584a",
+      "size_bytes": 3045,
+      "sha256": "622def1623302b99ebcea50a19a604fee4ead4b13dc7067d87d726c5a1ad2110"
+    },
+    "morbakka_reference_context": {
+      "repository_path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/reference-context.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "f7964867dc0d2b523638f61f406e4244259edf64",
+      "size_bytes": 12942,
+      "sha256": "7677cbf8c86f9f720a33942bb80160227d3e61e0501b4ac8fcc5b95ce68f1213"
+    },
+    "bounded_scientific_receiving": {
+      "repository_path": "research/qualification/scientific-use-2026-12-12/receiving.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "4ddce87f4e73f61a1a82d646c6882f46d8203592",
+      "size_bytes": 26048,
+      "sha256": "6591465362eeb97197cb3a5383e59a29ac4f511e81be72d35abf992d53bf0a35"
+    },
+    "crotalus_source_contract": {
+      "repository_path": "research/qualification/v02-crotalus-source-2026-12-13/source-contract.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "92a1cfde91f5a5eb189821397d4ed11fcf571652",
+      "size_bytes": 1921,
+      "sha256": "dc7d4e9e12f8d0e9fd1cfeee598bfa43118ede967513fb7847eb3e35cebed18a"
+    },
+    "molecular_reference_reconciliation": {
+      "repository_path": "research/qualification/v02-molecular-reference-repair-2026-12-13/morbakka-reconciliation.json",
+      "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+      "git_blob": "e5e7f8dcdc31264dd388574017fb6f08d8006bec",
+      "size_bytes": 5735,
+      "sha256": "3cdb82747e8a0baab0176adfa8b0da48dbf08922ac4ee83f34377dad1900c0e9"
+    }
+  }
+}
