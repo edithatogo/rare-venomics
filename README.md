@@ -121,6 +121,9 @@ follow [Conductor](conductor/index.md) and the
    are owner-confirmed. Additional comparisons retain their own evidence
    requirements; these receipts do not establish extra clinical pairs or a
    general species-level effect.
+   The [15 December source-definition review](research/qualification/v02-source-semantics-2026-12-15/README.md)
+   distinguishes Crotalus count and coverage terminology from the unresolved
+   export mapping needed for another comparison.
 
 6. Capability: Literature and publication
 
