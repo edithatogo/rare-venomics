@@ -64,10 +64,25 @@ receipt is retained even if rejection occurs before input acquisition.
 
 ## Historical oracle and receiving criteria
 
-| Lane | Original accepted source | Original successful run | Required scientific outputs |
-| --- | --- | --- | --- |
-| First-results | `17750903c36273f475dd6110828d04b346dcd98e` | [48696921838](https://github.com/edithatogo/rare-venomics/actions/runs/48696921838) | V01 JSON, Bothrops JSON, T06 receipt, full response CSV, full exclusion CSV |
-| VIT | `768335fe6474e935ce1ab3e185dafd4bc4c64a6f` | [48780946213](https://github.com/edithatogo/rare-venomics/actions/runs/48780946213) | Receipt, full 18,487-feature response CSV, empty exclusion CSV |
+- **Lane:** First-results
+
+  **Original accepted source:** `17750903c36273f475dd6110828d04b346dcd98e`
+
+  **Original successful run:**
+  [48696921838](https://github.com/edithatogo/rare-venomics/actions/runs/48696921838)
+
+  **Required scientific outputs:** V01 JSON, Bothrops JSON, T06 receipt, full
+  response CSV, full exclusion CSV
+
+- **Lane:** VIT
+
+  **Original accepted source:** `768335fe6474e935ce1ab3e185dafd4bc4c64a6f`
+
+  **Original successful run:**
+  [48780946213](https://github.com/edithatogo/rare-venomics/actions/runs/48780946213)
+
+  **Required scientific outputs:** Receipt, full 18,487-feature response CSV,
+  empty exclusion CSV
 
 All eight committed payloads were independently compared with the original
 run archives, GitHub artifact sizes/digests and ZIP CRCs. CSV gzip containers

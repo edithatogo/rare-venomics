@@ -35,17 +35,54 @@ the eight scientific output byte checks. `baseline-execution-evidence.json`
 records actual commands, interpreter, source hashes before and after, exits and
 log digests.
 
-| Check | Observed outcome |
-| --- | --- |
-| Original first-results freeze | Byte-identical to original execution source `17750903c36273f475dd6110828d04b346dcd98e`; SHA256 `0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a` |
-| Original VIT freeze | Byte-identical to original execution source `768335fe6474e935ce1ab3e185dafd4bc4c64a6f`; SHA256 `24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016` |
-| Four original N1 protocols | All match their original N1 git histories and freeze digests |
-| Frozen code/evidence | First-results has 33 entries; VIT has 30. Each has exactly four current mismatches: its workflow, `publisher.py`, `pyproject.toml`, and `uv.lock` |
-| Scientific consumers, method helpers and original reviews | Every pinned scientific/evidence path still matches its original freeze |
-| Historical scientific payloads | All five first-results payloads and all three VIT payloads match their original execution inventory size and SHA256, after decoding the four gzip CSV containers |
-| Actual first-results freeze reader | Rejects with `ValueError: qualified code or evidence changed` |
-| Actual VIT freeze reader | Rejects with `ValueError: qualified VIT code or evidence changed` |
-| Existing six-module synthetic baseline | 66 tests passed on the already installed project Python 3.15.2 in 3.175 seconds |
+- **Check:** Original first-results freeze
+
+  **Observed outcome:** Byte-identical to original execution source
+  `17750903c36273f475dd6110828d04b346dcd98e`; SHA256
+  `0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a`
+
+- **Check:** Original VIT freeze
+
+  **Observed outcome:** Byte-identical to original execution source
+  `768335fe6474e935ce1ab3e185dafd4bc4c64a6f`; SHA256
+  `24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016`
+
+- **Check:** Four original N1 protocols
+
+  **Observed outcome:** All match their original N1 git histories and freeze
+  digests
+
+- **Check:** Frozen code/evidence
+
+  **Observed outcome:** First-results has 33 entries; VIT has 30. Each has
+  exactly four current mismatches: its workflow, `publisher.py`,
+  `pyproject.toml`, and `uv.lock`
+
+- **Check:** Scientific consumers, method helpers and original reviews
+
+  **Observed outcome:** Every pinned scientific/evidence path still matches its
+  original freeze
+
+- **Check:** Historical scientific payloads
+
+  **Observed outcome:** All five first-results payloads and all three VIT
+  payloads match their original execution inventory size and SHA256, after
+  decoding the four gzip CSV containers
+
+- **Check:** Actual first-results freeze reader
+
+  **Observed outcome:** Rejects with `ValueError: qualified code or evidence
+  changed`
+
+- **Check:** Actual VIT freeze reader
+
+  **Observed outcome:** Rejects with `ValueError: qualified VIT code or evidence
+  changed`
+
+- **Check:** Existing six-module synthetic baseline
+
+  **Observed outcome:** 66 tests passed on the already installed project Python
+  3.15.2 in 3.175 seconds
 
 The last two observations are jointly decisive: all existing focused tests can
 pass while the actual checkout is rejected. The existing runner tests
@@ -145,19 +182,67 @@ scientific changes would need a separately scoped analysis decision.
 
 ## Decisive verification before acceptance
 
-| Control | Required result |
-| --- | --- |
-| Actual checkout qualification | Both exact current lane freezes pass only with their exact reviewed supplementary bindings; this check runs in normal Strict test discovery |
-| Original freeze substitution | Any byte change rejects, even if a fabricated supplement updates its stated freeze hash |
-| Original science or evidence substitution | Mutation of a protocol, history, scientific consumer/helper, source-manifest pin, original review, or Hub revision rejects even if a supplement proposes the changed digest |
-| Execution delta completeness | Missing/extra paths, wrong old digest, stale new digest, a future unreviewed dependency change and a wrong-lane record reject |
-| New code and review binding | Changed helper/test/review file, missing review, wrong decision or mismatched reviewed scope rejects before acquisition |
-| Path and command controls | Traversal, symlinks and unregistered record/consumer paths reject; remote or manifest fields cannot supply commands or private-output flags |
-| Trusted execution gate | Wrong repository/workflow/ref/event, stale main, failed or absent Strict receipt cannot start source acquisition |
-| Source receiving | All 20 first-results and three VIT fixed source objects retain exact size/SHA256 at the same immutable Hub revision; no source substitution or family shrinkage |
-| Scientific baseline | Existing 66 synthetic tests still pass under the exact Python/dependency runtime; retain their null, rational/Decimal oracle, order/label/offset, malformed-family and privacy checks |
-| Real hosted differential | Compare all eight complete scientific output files to the retained historical bytes; permit differences only in the separate new wrapper/gate/qualification execution metadata |
-| Failure evidence | A qualification failure produces a sanitized code/path/digest diagnostic receipt before downloads; no provider exception text, source rows or private consumer log is uploaded |
+- **Control:** Actual checkout qualification
+
+  **Required result:** Both exact current lane freezes pass only with their
+  exact reviewed supplementary bindings; this check runs in normal Strict test
+  discovery
+
+- **Control:** Original freeze substitution
+
+  **Required result:** Any byte change rejects, even if a fabricated supplement
+  updates its stated freeze hash
+
+- **Control:** Original science or evidence substitution
+
+  **Required result:** Mutation of a protocol, history, scientific
+  consumer/helper, source-manifest pin, original review, or Hub revision rejects
+  even if a supplement proposes the changed digest
+
+- **Control:** Execution delta completeness
+
+  **Required result:** Missing/extra paths, wrong old digest, stale new digest,
+  a future unreviewed dependency change and a wrong-lane record reject
+
+- **Control:** New code and review binding
+
+  **Required result:** Changed helper/test/review file, missing review, wrong
+  decision or mismatched reviewed scope rejects before acquisition
+
+- **Control:** Path and command controls
+
+  **Required result:** Traversal, symlinks and unregistered record/consumer
+  paths reject; remote or manifest fields cannot supply commands or
+  private-output flags
+
+- **Control:** Trusted execution gate
+
+  **Required result:** Wrong repository/workflow/ref/event, stale main, failed
+  or absent Strict receipt cannot start source acquisition
+
+- **Control:** Source receiving
+
+  **Required result:** All 20 first-results and three VIT fixed source objects
+  retain exact size/SHA256 at the same immutable Hub revision; no source
+  substitution or family shrinkage
+
+- **Control:** Scientific baseline
+
+  **Required result:** Existing 66 synthetic tests still pass under the exact
+  Python/dependency runtime; retain their null, rational/Decimal oracle,
+  order/label/offset, malformed-family and privacy checks
+
+- **Control:** Real hosted differential
+
+  **Required result:** Compare all eight complete scientific output files to the
+  retained historical bytes; permit differences only in the separate new
+  wrapper/gate/qualification execution metadata
+
+- **Control:** Failure evidence
+
+  **Required result:** A qualification failure produces a sanitized
+  code/path/digest diagnostic receipt before downloads; no provider exception
+  text, source rows or private consumer log is uploaded
 
 The fixed payload locations are:
 

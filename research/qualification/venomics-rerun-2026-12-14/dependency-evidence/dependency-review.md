@@ -25,10 +25,23 @@ acceptance remain separate.
 
 ## Original qualification identities
 
-| Lane | Successful original source | Original N1 revision | Freeze SHA-256 |
-| --- | --- | --- | --- |
-| first_results | `17750903c36273f475dd6110828d04b346dcd98e` | `ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3` | `0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a` |
-| vit | `768335fe6474e935ce1ab3e185dafd4bc4c64a6f` | `de6fec78eaeb24da8d2e4dc916df235b82d74ff3` | `24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016` |
+- **Lane:** first_results
+
+  **Successful original source:** `17750903c36273f475dd6110828d04b346dcd98e`
+
+  **Original N1 revision:** `ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3`
+
+  **Freeze SHA-256:**
+  `0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a`
+
+- **Lane:** vit
+
+  **Successful original source:** `768335fe6474e935ce1ab3e185dafd4bc4c64a6f`
+
+  **Original N1 revision:** `de6fec78eaeb24da8d2e4dc916df235b82d74ff3`
+
+  **Freeze SHA-256:**
+  `24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016`
 
 Both freeze files are byte-identical to their original successful execution
 sources. All 33 first-results and all 30 VIT code/evidence entries matched at
@@ -39,16 +52,85 @@ manifest remains unchanged. Both lanes retain immutable Hub revision
 
 ## Complete current mismatch matrix
 
-| Lane | Path | Frozen SHA-256 | Current SHA-256 |
-| --- | --- | --- | --- |
-| first_results | `.github/workflows/venomics-first-results.yml` | `ff3d89748fad77ea9e68a56d335b3f8b1376310b738445649d93886f9ae1863e` | `e02b79495d4774570d3cac23474f7297453e2d8c69d47c72c7e77b74a3ae79a1` |
-| first_results | `tools/hf-release/publisher.py` | `090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751` | `de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1` |
-| first_results | `tools/hf-release/pyproject.toml` | `e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47` | `59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972` |
-| first_results | `tools/hf-release/uv.lock` | `eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a` | `6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233` |
-| vit | `.github/workflows/venomics-vit-results.yml` | `6a746d03585b0dab6e911748617354a1313aea7a72bb24aea20b6a466e51fe6d` | `95b5cec32eb95af21e94cb4d0dd189ca6cd5c6f8652f35741054e744f5931b37` |
-| vit | `tools/hf-release/publisher.py` | `6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe` | `de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1` |
-| vit | `tools/hf-release/pyproject.toml` | `e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47` | `59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972` |
-| vit | `tools/hf-release/uv.lock` | `eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a` | `6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233` |
+- **Lane:** first_results
+
+  **Path:** `.github/workflows/venomics-first-results.yml`
+
+  **Frozen SHA-256:**
+  `ff3d89748fad77ea9e68a56d335b3f8b1376310b738445649d93886f9ae1863e`
+
+  **Current SHA-256:**
+  `e02b79495d4774570d3cac23474f7297453e2d8c69d47c72c7e77b74a3ae79a1`
+
+- **Lane:** first_results
+
+  **Path:** `tools/hf-release/publisher.py`
+
+  **Frozen SHA-256:**
+  `090fea7cf335b68a042c7aeb127ce7576d5a6d4e2cff7f54a5458bd01018a751`
+
+  **Current SHA-256:**
+  `de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1`
+
+- **Lane:** first_results
+
+  **Path:** `tools/hf-release/pyproject.toml`
+
+  **Frozen SHA-256:**
+  `e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47`
+
+  **Current SHA-256:**
+  `59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972`
+
+- **Lane:** first_results
+
+  **Path:** `tools/hf-release/uv.lock`
+
+  **Frozen SHA-256:**
+  `eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a`
+
+  **Current SHA-256:**
+  `6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233`
+
+- **Lane:** vit
+
+  **Path:** `.github/workflows/venomics-vit-results.yml`
+
+  **Frozen SHA-256:**
+  `6a746d03585b0dab6e911748617354a1313aea7a72bb24aea20b6a466e51fe6d`
+
+  **Current SHA-256:**
+  `95b5cec32eb95af21e94cb4d0dd189ca6cd5c6f8652f35741054e744f5931b37`
+
+- **Lane:** vit
+
+  **Path:** `tools/hf-release/publisher.py`
+
+  **Frozen SHA-256:**
+  `6b5ed58dad428184a4a4867ee23fc93fee8edaabdc5704043c6a308ffd1ccbbe`
+
+  **Current SHA-256:**
+  `de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1`
+
+- **Lane:** vit
+
+  **Path:** `tools/hf-release/pyproject.toml`
+
+  **Frozen SHA-256:**
+  `e5eb1600387118869f6a60fa19ec3be591acb65d03eb053a3cc0af4dcf8a8c47`
+
+  **Current SHA-256:**
+  `59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972`
+
+- **Lane:** vit
+
+  **Path:** `tools/hf-release/uv.lock`
+
+  **Frozen SHA-256:**
+  `eff88a13687236d03614d7c3288b67850b4cd3a560b8a8c2dd89a328c86d996a`
+
+  **Current SHA-256:**
+  `6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233`
 
 Every other bound code/evidence file still matches. The complete matrix,
 original-source comparisons, Git blob identities, historical commits and
@@ -113,10 +195,31 @@ actual immutable readback is required.
 
 Read-only GitHub observation: 2026-12-14 13:47:50 UTC.
 
-| Lane | Scientific run | Strict CI run | Artifact ID | Artifact SHA-256 |
-| --- | --- | --- | --- | --- |
-| First results | [48696921838](https://github.com/edithatogo/rare-venomics/actions/runs/48696921838) | [48696921855](https://github.com/edithatogo/rare-venomics/actions/runs/48696921855) | 16479199845 | `9491365e656764644fd8b6ad7938d7d28f77826190c469f07a4993571d9f4c5c` |
-| VIT | [48780946213](https://github.com/edithatogo/rare-venomics/actions/runs/48780946213) | [48780946121](https://github.com/edithatogo/rare-venomics/actions/runs/48780946121) | 16521272176 | `a9522dbdd85fb773e60a604739205776b80971632e07555460d964762261a743` |
+- **Lane:** First results
+
+  **Scientific run:**
+  [48696921838](https://github.com/edithatogo/rare-venomics/actions/runs/48696921838)
+
+  **Strict CI run:**
+  [48696921855](https://github.com/edithatogo/rare-venomics/actions/runs/48696921855)
+
+  **Artifact ID:** 16479199845
+
+  **Artifact SHA-256:**
+  `9491365e656764644fd8b6ad7938d7d28f77826190c469f07a4993571d9f4c5c`
+
+- **Lane:** VIT
+
+  **Scientific run:**
+  [48780946213](https://github.com/edithatogo/rare-venomics/actions/runs/48780946213)
+
+  **Strict CI run:**
+  [48780946121](https://github.com/edithatogo/rare-venomics/actions/runs/48780946121)
+
+  **Artifact ID:** 16521272176
+
+  **Artifact SHA-256:**
+  `a9522dbdd85fb773e60a604739205776b80971632e07555460d964762261a743`
 
 GitHub reports all four runs completed successfully on main at their recorded
 exact source revisions. Both artifacts are unexpired; their API digests and
@@ -134,16 +237,77 @@ first-results objects totaling 10,510,423 bytes and 3 VIT objects totaling
 `input-output-bindings.json` records every original input tuple, the exact
 original outputs, their stored payload paths and decompressed identities.
 
-| Lane | Scientific output | Original size (bytes) | Required SHA-256 |
-| --- | --- | ---: | --- |
-| first_results | `bothrops/results.json` | 40,371 | `33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1` |
-| first_results | `t06/excluded-features.csv` | 1,985,043 | `fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5` |
-| first_results | `t06/feature-response.csv` | 12,266,170 | `7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81` |
-| first_results | `t06/receipt.json` | 6,602 | `6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6` |
-| first_results | `v01/results.json` | 25,453 | `9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec` |
-| vit | `excluded-features.csv` | 19 | `50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d` |
-| vit | `feature-response.csv` | 3,738,047 | `a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1` |
-| vit | `receipt.json` | 2,828 | `990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1` |
+- **Lane:** first_results
+
+  **Scientific output:** `bothrops/results.json`
+
+  **Original size (bytes):** 40,371
+
+  **Required SHA-256:**
+  `33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1`
+
+- **Lane:** first_results
+
+  **Scientific output:** `t06/excluded-features.csv`
+
+  **Original size (bytes):** 1,985,043
+
+  **Required SHA-256:**
+  `fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5`
+
+- **Lane:** first_results
+
+  **Scientific output:** `t06/feature-response.csv`
+
+  **Original size (bytes):** 12,266,170
+
+  **Required SHA-256:**
+  `7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81`
+
+- **Lane:** first_results
+
+  **Scientific output:** `t06/receipt.json`
+
+  **Original size (bytes):** 6,602
+
+  **Required SHA-256:**
+  `6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6`
+
+- **Lane:** first_results
+
+  **Scientific output:** `v01/results.json`
+
+  **Original size (bytes):** 25,453
+
+  **Required SHA-256:**
+  `9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec`
+
+- **Lane:** vit
+
+  **Scientific output:** `excluded-features.csv`
+
+  **Original size (bytes):** 19
+
+  **Required SHA-256:**
+  `50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d`
+
+- **Lane:** vit
+
+  **Scientific output:** `feature-response.csv`
+
+  **Original size (bytes):** 3,738,047
+
+  **Required SHA-256:**
+  `a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1`
+
+- **Lane:** vit
+
+  **Scientific output:** `receipt.json`
+
+  **Original size (bytes):** 2,828
+
+  **Required SHA-256:**
+  `990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1`
 
 ## Minimum actual requalification evidence
 
