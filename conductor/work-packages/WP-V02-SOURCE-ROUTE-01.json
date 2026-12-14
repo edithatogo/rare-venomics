@@ -1,0 +1,65 @@
+{
+  "id": "WP-V02-SOURCE-ROUTE-01",
+  "objective": "Qualify the MuseumVenomics publication and archive documentation, record a bounded benchmark-only N0 and live Morbakka publication status, and reconcile the received source-semantics package.",
+  "status": "active",
+  "milestones": [
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "review/v02-source-route-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Bind the final publication, version DOI, concept DOI, repository tag, commit and documentation blobs; distinguish provider-declared archive metadata from unreceived payload verification.",
+    "Preserve source-reported biological units, measurement stages, missingness and conflicting species/exclusion statements without selecting unsupported values.",
+    "Record the bounded N0 benchmark-only decision and overlap with received work; keep scientific admission and N1 separate.",
+    "Record the dated live Crossmark observation while preserving unresolved Crotalus and Morbakka scientific inputs and existing rights decisions.",
+    "Reconcile WP-V02-SOURCE-SEMANTICS-01 using actual PR275 acceptance and receiving evidence before taking over its shared documentation paths.",
+    "Update the README and V02 index, independently review the actual candidate, and verify links, metadata, ownership and current-base hosted native-hook evidence."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v02-comparative-venomics/index.md",
+    "research/qualification/v02-source-route-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "README.md",
+        "conductor/tracks/v02-comparative-venomics/index.md",
+        "conductor/work-packages/WP-V02-SOURCE-SEMANTICS-01.json",
+        "conductor/work-packages/WP-V02-SOURCE-ROUTE-01.json",
+        "research/qualification/v02-source-route-2026-12-15/README.md",
+        "research/qualification/v02-source-route-2026-12-15/assessment.json"
+      ]
+    },
+    {
+      "owner": "v02_morbakka_reference_scope",
+      "paths": [
+        "research/qualification/v02-source-route-2026-12-15/prior-semantics-receiving.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-source-route-2026-12-15/assessment.json",
+      "sha256": "a3301ce7ce6a893f36e93830b39068085517cb20c0b1a810bc22c9460289f393"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v02-source-route-2026-12-15/prior-semantics-receiving.json",
+      "sha256": "2629b4aa93bc2336880f5e1344037ea7c511bbd887ef7c348b2030f2a1bc723a",
+      "source_sha": "98ee6cbe4c07ed72cf703f534d565e7cfed1245b"
+    }
+  ],
+  "exclusions": [
+    "No specimen payload acquisition or processing, biological activity or sequence analysis, experiment planning, clinical-linkage extension or third-party contact.",
+    "No new scientific result, N1 freeze, received biological source family, milestone transition, publication registration or source-data redistribution.",
+    "No changes to existing source contracts, frozen outputs, current-use rights, provider access or competing owners' paths.",
+    "The ZIP checksum and inventory are provider observations; archive byte identity and contents remain unverified.",
+    "Routine PR checks do not confer analysis admission or permission to merge or publish source data."
+  ]
+}

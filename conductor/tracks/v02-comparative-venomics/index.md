@@ -142,3 +142,23 @@ found no correction resolving its existing reference, alias or date gaps.
 `WP-V02-SOURCE-SEMANTICS-01` owns this increment and carries the verified receipt
 of the previous foundation package. Existing scientific milestone meanings
 and completed results remain unchanged.
+
+## Next source route, 15 December 2026
+
+The [MuseumVenomics documentation review](../../../research/qualification/v02-source-route-2026-12-15/README.md)
+connects the final publication to Zenodo version 1.0.0 and the exact author
+repository commit. It records the source's distinct animal, sample and
+literature-profile units, documented measurement stages and remaining prose
+discrepancies. Archive metadata is verified; the biological payload has not
+been acquired or qualified.
+
+The N0 decision is benchmark-only: the paper already addresses its preservation
+and gland–venom questions. A new analysis needs its own qualified inputs and
+N1. Existing received-source findings remain combined with their accepted
+curation and finite-table benchmark. The new live Morbakka Crossmark observation
+resolves publication status only; the Crotalus and Morbakka scientific gaps
+remain explicit.
+
+`WP-V02-SOURCE-ROUTE-01` owns this increment and carries the actual PR275
+receiving evidence. It does not change the source catalogue's received-input
+inventory or scientific milestone states.
