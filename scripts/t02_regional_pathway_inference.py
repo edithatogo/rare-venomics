@@ -79,7 +79,7 @@ def build_probe_list(cpg_effects: Sequence[Mapping[str, Any]]) -> list[dict[str,
 
 
 def run_regional_inference(
-    cpg_effects: Sequence[Mapping],
+    cpg_effects: Sequence[Mapping[str, Any]],
     config: RegionalInferenceConfig = DEFAULT_REGIONAL_CONFIG,
 ) -> tuple[list[RegionBin], list[BrownRegionResult], BHResultSummary]:
     """Run Brown DMR inference on binned CpG effects."""
