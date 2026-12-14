@@ -24,6 +24,7 @@ from typing import Any
 
 import publisher
 import publisher_strict_gate as strict_gate
+import venomics_requalification as requalification
 
 ROOT = Path(__file__).resolve().parents[1]
 ANALYSIS = "research/analyses/venomics-first-results-2026-12-11"
@@ -146,9 +147,6 @@ def read_freeze(root: Path) -> dict[str, Any]:
         )
         if digest(raw) != pin or historic != raw:
             raise ValueError("frozen N1 changed")
-    for name, pin in value["code_and_evidence"].items():
-        if digest(checked_path(root, name).read_bytes()) != pin:
-            raise ValueError("qualified code or evidence changed")
     if not value["independent_reviews"] or any(
         name not in value["code_and_evidence"] for name in value["independent_reviews"]
     ):
@@ -162,6 +160,7 @@ def read_freeze(root: Path) -> dict[str, Any]:
             raise ValueError("source manifest changed")
     if value["hub_revision"] != HUB_REVISION:
         raise ValueError("unreviewed input revision")
+    requalification.validate_bindings(root, "first-results", value)
     return value
 
 
@@ -270,9 +269,15 @@ def output_inventory(output: Path, complete: bool) -> list[dict[str, Any]]:
     ]
 
 
-def run(root: Path, work: Path, output: Path) -> dict[str, Any]:
+def run(
+    root: Path, work: Path, output: Path, qualification_receipt: Path | None = None
+) -> dict[str, Any]:
     started = time.monotonic()
-    freeze = read_freeze(root)
+    freeze = (
+        requalification.preflight(root, "first-results", read_freeze, qualification_receipt)
+        if qualification_receipt is not None
+        else read_freeze(root)
+    )
     validated = output.with_name(output.name + "-validated")
     if (
         work.exists()
@@ -300,6 +305,7 @@ def run(root: Path, work: Path, output: Path) -> dict[str, Any]:
         ).strip(),
         "n1_revision": freeze["n1_revision"],
         "freeze_sha256": digest((root / ANALYSIS / "freeze.json").read_bytes()),
+        "execution_qualification": requalification.identity(root, "first-results"),
         "hub_revision": HUB_REVISION,
         "python": platform.python_version(),
         "platform": platform.platform(),
@@ -336,6 +342,9 @@ def run(root: Path, work: Path, output: Path) -> dict[str, Any]:
         if receipt["failures"]:
             raise ValueError("one or more independent consumers failed; all streams attempted")
         receipt["outputs"] = output_inventory(output, True)
+        receipt["historical_replay"] = requalification.compare_outputs(
+            root, "first-results", output
+        )
         receipt["status"] = "executed_pending_N2"
     except (OSError, ValueError, subprocess.SubprocessError) as error:
         receipt["status"] = "failed"
@@ -378,9 +387,15 @@ def main() -> None:
     parser.add_argument("--output", type=Path)
     parser.add_argument("--gate-source")
     parser.add_argument("--gate-receipt", type=Path)
+    parser.add_argument("--qualification-receipt", type=Path)
     args = parser.parse_args()
     if args.gate_source:
-        if args.gate_receipt is None or args.work is not None or args.output is not None:
+        if (
+            args.gate_receipt is None
+            or args.work is not None
+            or args.output is not None
+            or args.qualification_receipt is not None
+        ):
             parser.error("gate-source requires only gate-receipt")
         gate_receipt: dict[str, Any] = {"status": "failed", "source_revision": args.gate_source}
         try:
@@ -390,7 +405,7 @@ def main() -> None:
         return
     if args.work is None or args.output is None or args.gate_receipt is not None:
         parser.error("work and output required for fixed consumers")
-    receipt = run(ROOT, args.work.absolute(), args.output.absolute())
+    receipt = run(ROOT, args.work.absolute(), args.output.absolute(), args.qualification_receipt)
     print(json.dumps({"status": receipt["status"], "outputs": len(receipt["outputs"])}))
 
 

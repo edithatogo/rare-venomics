@@ -6,6 +6,14 @@ Status: implemented, independently reviewed and accepted on receiving main on
 The [V02 scientific parent](../../tracks/v02-comparative-venomics/index.md)
 remains open; no scientific animal dataset or clinical analysis is admitted.
 
+**14 December 2026 availability note:** The two historical artifact links below
+and their unauthenticated GitHub artifact-metadata endpoints returned HTTP 404
+when checked at 13:47 UTC. Their bytes were not retrieved or reverified. The
+original receiving identities, hashes and observed checks remain historical
+evidence. Later V02 results and current source states are linked from the
+[current track](../../tracks/v02-comparative-venomics/index.md) and
+[public-source review](../../../research/qualification/v02-public-source-recheck-2026-12-14.md).
+
 ## Completed work and decision
 
 The nine-source availability/linkage assessment and four-response offline replay

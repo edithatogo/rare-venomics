@@ -1,0 +1,159 @@
+{
+  "schema_version": 2,
+  "review_id": "venomics-requalification-method-implementation-2026-12-14-final",
+  "candidate_revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "candidate_identity": "Exact uncommitted source/test/workflow/dependency hashes listed in reviewed_sha256; pending record identity and permitted actual-review metadata transitions retained below.",
+  "observed_at_utc": "2026-12-14T14:07:48.100352+00:00",
+  "scope": "Independent exact implementation, original-history, admission, tests, supplemental record and eight-output oracle review for bounded first-results/VIT reruns.",
+  "execution_mode": "Actual separate read-only agent review; 52 independent identity/binding checks and 88 focused synthetic/mutation tests executed on Python 3.15.2; no real scientific source acquisition or hosted execution.",
+  "reviewers": [
+    {
+      "context": "/root/requalification_method_review",
+      "model": "GPT-6 Astra Pro",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independent_of_production_and_test_authors": true,
+      "identity_note": "One actual agent context, not three independent reviewers or human peer review."
+    }
+  ],
+  "reviewed_sha256": {
+    ".github/workflows/venomics-first-results.yml": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+    ".github/workflows/venomics-vit-results.yml": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+    "scripts/tests/test_venomics_first_results.py": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242",
+    "scripts/tests/test_venomics_requalification.py": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+    "scripts/tests/test_venomics_vit_run.py": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe",
+    "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
+    "scripts/venomics_requalification.py": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b",
+    "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
+    "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+    "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+  },
+  "reviewed_support_sha256": {
+    "research/qualification/venomics-rerun-2026-12-14/README.md": "bbe1e6dcc00ce10d42d1c9eeadb6ecfd8b3d28982c121f3f90a76c49a0b53805",
+    "research/qualification/venomics-rerun-2026-12-14/dependency-review.json": "345c9b32de239bbb35e7262b8656fb170a05eba57b67eb137b41b332c8c689c4",
+    "research/qualification/venomics-rerun-2026-12-14/execution-bindings.json": "0bd8ff1321f8b3559b8c484187250f6b44040aa4fb499b0a1080a71d74f005bc",
+    "research/qualification/venomics-rerun-2026-12-14/independent-review.json": "da23184109243e6a367ca57040592275cbc65b7b744253b52ce5e6cee89efca7"
+  },
+  "findings": [
+    {
+      "id": "IMPL-R05-001",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Finite delta includes every changed originally pinned execution-evidence path",
+      "evidence": [
+        "scripts/venomics_requalification.py:LANES",
+        "candidate-focused-review-3.json"
+      ],
+      "observation": "Initial implementation omitted pinned amended runner tests; repaired sets contain exactly six and seven original path changes.",
+      "interpretation": "The complete bound candidate now qualifies its own runner-test deltas without broadening scientific paths.",
+      "recommended_action": "No further change; retain exact maps and actual-root check.",
+      "status": "resolved"
+    },
+    {
+      "id": "IMPL-R06-002",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Historical output oracle cannot be rewritten through compensating supplement hashes",
+      "evidence": [
+        "scripts/venomics_requalification.py:ORIGINAL_EXECUTIONS,historical_outputs,validate_bindings,compare_outputs",
+        "scripts/tests/test_venomics_requalification.py:test_rewritten_historical_payload_with_compensating_hashes_is_rejected",
+        "candidate-focused-review-3.json"
+      ],
+      "observation": "Original execution inventory hashes now independently anchor every required scientific output. Payload+supplement and payload+supplement+execution-inventory substitutions reject.",
+      "interpretation": "Current supplemental declarations cannot replace original scientific expectations.",
+      "recommended_action": "Retain original execution/payload bytes and anchors.",
+      "status": "resolved"
+    },
+    {
+      "id": "IMPL-R06-003",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Failed preflight is diagnosable without disclosing arbitrary input text",
+      "evidence": [
+        "scripts/venomics_requalification.py:preflight",
+        "scripts/tests/test_venomics_requalification.py:test_preflight_preserves_the_repository_owned_safe_rejection_code",
+        "candidate-focused-review-3.json"
+      ],
+      "observation": "Fixed internal QualificationError codes persist; arbitrary exception text is redacted. Failure occurs before acquisition and scientific execution.",
+      "interpretation": "The artifact identifies the qualification boundary while preserving source/privacy restrictions.",
+      "recommended_action": "Use existing workflow receipt paths and upload boundary.",
+      "status": "resolved"
+    },
+    {
+      "id": "IMPL-R04-004",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Final replay comparison covers every scientific output",
+      "evidence": [
+        "scripts/venomics_requalification.py:compare_outputs",
+        "scripts/tests/test_venomics_requalification.py:test_empty_partial_or_excess_historical_maps_cannot_report_identical",
+        "candidate-focused-review-3.json"
+      ],
+      "observation": "Empty, partial and excess oracle maps reject; final comparator iterates the independently anchored complete original inventory.",
+      "interpretation": "No zero-comparison success or selected-output acceptance remains.",
+      "recommended_action": "Require all eight actual hosted output comparisons, without normalization or tolerance relaxation.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "accepted_for_bounded_replay",
+  "decision_impact": "Method role accepts the exact implementation and test code for the existing protected receiving and hosted replay route. No merge, hosted success, scientific novelty, expanded admission or publication is claimed.",
+  "permitted_dependent_metadata_completion": {
+    "precondition": "Record actual accepted method/dependency/scope decisions, preserving their true scopes and independence.",
+    "addendum_status_from": "candidate_pending_review",
+    "addendum_status_to": "reviewed_for_bounded_replay",
+    "panel_decision_from": "pending_candidate_review",
+    "panel_decision_to": "accepted_for_bounded_replay",
+    "allowed_hash_refresh": "Only dependent independent-review/support hashes and review receipt references after those actual decisions; source/test/oracle hashes remain exact."
+  },
+  "required_remaining_checks": [
+    "Both real-root RepositoryQualificationTests after final accepted metadata is recorded.",
+    "Complete current candidate Strict, installed native hook and required hosted checks.",
+    "Protected merge, exact changed-blob receiving-main verification and receiving Strict.",
+    "Both actual main-only hosted workflows with immutable source readback and complete eight-output historical differential."
+  ],
+  "adversarial_findings": [
+    "All four initial implementation findings repaired and verified at the local exact-code/test boundary.",
+    "Compensating scientific-code hash, payload/oracle hash, original-inventory rewrite, missing family, stale review and unsafe diagnostic challenges reject."
+  ],
+  "strongest_alternative_explanation": "Later source/runtime compatibility can explain the failed reruns without implying changed biological evidence. A passing replay can establish only exact execution compatibility; the original finite-source scientific limitations remain.",
+  "attempted_falsification": [
+    {
+      "mode": "actual",
+      "check": "52 independent current binding and oracle checks",
+      "outcome": "All passed; pending record remained fail-closed."
+    },
+    {
+      "mode": "actual",
+      "check": "88 focused existing and new synthetic/mutation tests on Python3.15.2",
+      "outcome": "Passed; exact source hashes unchanged during run."
+    },
+    {
+      "mode": "not_yet_executed",
+      "check": "Final unmocked repository acceptance tests and real hosted replay",
+      "outcome": "Remain mandatory after actual review metadata and normal receiving gates."
+    }
+  ],
+  "limitations": [
+    "This review does not claim the complete repository gate, installed-hook acceptance, hosted execution, transport success or protected receiving.",
+    "Final record decision metadata is intentionally pending during this independent review; only documented actual-review transitions are permitted without changing the reviewed code.",
+    "An earlier log-write failed because /workspace was full. No uncaptured run outcome is claimed; complete repeated evidence is retained in /tmp."
+  ],
+  "evidence": [
+    {
+      "path": "/tmp/venomics-requalification-method-review-20261214/candidate-focused-review-3.json",
+      "sha256": "5cd40295ce88967176d244b74f261c07c141a71025e2e32505c816fc1c81dc83"
+    },
+    {
+      "path": "/tmp/venomics-requalification-method-review-20261214/candidate-focused-review-3.log",
+      "sha256": "7b6bb0fb5015b156f246bcb4bc8e79c8d54cf8f65244eb0cc8a236914d7a1466"
+    },
+    {
+      "path": "/tmp/venomics-requalification-method-review-20261214/implementation-review-accepted.md",
+      "sha256": "7a97d6e4e86127251c0ac604e4aa6907654d867c68112b1ab6a3f5b9014b9ba2"
+    }
+  ]
+}

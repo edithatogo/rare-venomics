@@ -18,6 +18,7 @@ from typing import Any
 
 import publisher
 import publisher_strict_gate as strict_gate
+import venomics_requalification as requalification
 from venomics_first_results import checked_path, digest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -125,9 +126,6 @@ def read_freeze(root: Path) -> dict[str, Any]:
         raise ValueError("frozen VIT protocol changed")
     if not REQUIRED_CODE.issubset(value["code_and_evidence"]):
         raise ValueError("missing fixed consumer binding")
-    for name, pin in value["code_and_evidence"].items():
-        if digest(checked_path(root, name).read_bytes()) != pin:
-            raise ValueError("qualified VIT code or evidence changed")
     reviews = value["independent_reviews"]
     if not reviews or any(name not in value["code_and_evidence"] for name in reviews):
         raise ValueError("missing bound independent review")
@@ -141,6 +139,7 @@ def read_freeze(root: Path) -> dict[str, Any]:
         raise ValueError("source manifest changed")
     if value["hub_revision"] != HUB_REVISION:
         raise ValueError("unreviewed VIT input revision")
+    requalification.validate_bindings(root, "vit", value)
     return value
 
 
@@ -234,8 +233,14 @@ def validate_outputs(output: Path, protocol_sha256: str) -> list[dict[str, Any]]
     ]
 
 
-def run(root: Path, work: Path, output: Path) -> dict[str, Any]:
-    freeze = read_freeze(root)
+def run(
+    root: Path, work: Path, output: Path, qualification_receipt: Path | None = None
+) -> dict[str, Any]:
+    freeze = (
+        requalification.preflight(root, "vit", read_freeze, qualification_receipt)
+        if qualification_receipt is not None
+        else read_freeze(root)
+    )
     for folder in (work, output, output.with_name(output.name + "-validated")):
         if (
             folder.resolve().is_relative_to(root.resolve())
@@ -259,7 +264,9 @@ def run(root: Path, work: Path, output: Path) -> dict[str, Any]:
         ).strip(),
         "n1_revision": freeze["n1_revision"],
         "protocol_sha256": freeze["protocol_sha256"],
+        "execution_qualification": requalification.identity(root, "vit"),
         "hub_revision": HUB_REVISION,
+        "github_run_id": os.environ.get("GITHUB_RUN_ID"),
         "python": sys.version,
         "platform": platform.platform(),
         "command": [
@@ -297,6 +304,7 @@ def run(root: Path, work: Path, output: Path) -> dict[str, Any]:
         if completed.returncode:
             raise ValueError("fixed VIT consumer failed")
         receipt["outputs"] = validate_outputs(output, freeze["protocol_sha256"])
+        receipt["historical_replay"] = requalification.compare_outputs(root, "vit", output)
         for name in OUTPUTS:
             shutil.copyfile(output / name, validated / name)
         receipt["status"] = "passed"
@@ -324,9 +332,16 @@ def main() -> int:
     parser.add_argument("--gate-receipt", type=Path)
     parser.add_argument("--work", type=Path)
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--qualification-receipt", type=Path)
     args = parser.parse_args()
     try:
-        if args.gate_source and args.gate_receipt and not args.work and not args.output:
+        if (
+            args.gate_source
+            and args.gate_receipt
+            and not args.work
+            and not args.output
+            and not args.qualification_receipt
+        ):
             receipt: dict[str, Any] = {
                 "schema_version": 1,
                 "status": "failed",
@@ -343,7 +358,7 @@ def main() -> int:
             finally:
                 args.gate_receipt.write_text(json.dumps(receipt, indent=2) + "\n")
         elif args.work and args.output and not args.gate_source and not args.gate_receipt:
-            run(ROOT, args.work, args.output)
+            run(ROOT, args.work, args.output, args.qualification_receipt)
         else:
             raise ValueError("choose the fixed gate or execution mode")
     except Exception as error:

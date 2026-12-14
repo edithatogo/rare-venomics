@@ -1,0 +1,192 @@
+{
+  "schema_version": 2,
+  "review_id": "venomics-requalification-method-2026-12-14-baseline",
+  "candidate_revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "scope": "Read-only original-freeze, N1, method, admission and execution-requalification design review for the frozen first-results and VIT lanes; no implementation or hosted replay approval.",
+  "execution_mode": "Actual separate read-only agent context; source/history/hash inspection and 66 synthetic tests executed. Proposed mutation and real hosted differential tests are not represented as executed.",
+  "observed_at_utc": "2026-12-14T13:54:06.870212+00:00",
+  "reviewers": [
+    {
+      "context": "/root/requalification_method_review",
+      "model": "GPT-6 Astra Pro",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "independence": "One actual independent agent context; not three reviewers or human peer review."
+    }
+  ],
+  "findings": [
+    {
+      "id": "METH-R06-001",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Current source has qualified execution bindings for both frozen lanes",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/baseline-source-evidence.json",
+          "sha256": "9ccf282f0a51cd456b69a13000a8a6947d2d02e46eaa3547be9088218b6892bc"
+        },
+        {
+          "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/baseline-execution-evidence.json",
+          "sha256": "054a3f4c4c4ccd346d5d59fb49c8059007f8ff610680b220f35098e6e5dd4f62"
+        }
+      ],
+      "observation": "Both actual freeze readers reject current main. Each lane has precisely four frozen-path mismatches: its workflow, publisher.py, pyproject.toml and uv.lock.",
+      "interpretation": "Current source cannot execute under the unmodified frozen-code contract. This is a qualified-execution hold; science/evidence pins remain unchanged.",
+      "recommended_action": "Receive a fixed dated append-only execution requalification that anchors the original freeze, admits only exact reviewed before/after pairs on finite execution paths, and passes exact candidate and hosted qualification.",
+      "status": "open"
+    },
+    {
+      "id": "METH-R05-002",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Routine focused tests detect stale qualification of the actual checkout",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/baseline-execution-evidence.json",
+          "sha256": "054a3f4c4c4ccd346d5d59fb49c8059007f8ff610680b220f35098e6e5dd4f62"
+        },
+        {
+          "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/six-module-synthetic-baseline.log",
+          "sha256": "03e9e52a50ec5a3e4f39001e1fb758841b24f48909aac2fd7610a06b05d25669"
+        }
+      ],
+      "observation": "All 66 existing runner/scientific tests passed on Python 3.15.2 while both actual freeze readers rejected the checkout. Existing runner trust-boundary tests manufacture synthetic freezes.",
+      "interpretation": "Synthetic fixture validity does not establish source-bound readiness or detect real dependency drift.",
+      "recommended_action": "Add an actual-root qualification test to existing Strict discovery alongside new helper-specific malformed-record and scientific-mutation tests.",
+      "status": "open"
+    },
+    {
+      "id": "METH-R06-003",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Preflight qualification failure remains diagnosable in public safe artifacts",
+      "evidence": [
+        {
+          "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+          "path": "scripts/venomics_first_results.py",
+          "function": "run"
+        },
+        {
+          "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+          "path": "scripts/venomics_vit_run.py",
+          "functions": [
+            "run",
+            "main"
+          ]
+        }
+      ],
+      "observation": "Both run functions call read_freeze before creating execution.json; VIT main emits only the exception class.",
+      "interpretation": "A failed qualification can retain a passing Strict prerequisite but omit the source/path mismatch reason and execution-phase failure receipt.",
+      "recommended_action": "Add a separate sanitized preflight/qualification receipt before source acquisition and include it in the existing aggregate artifact boundary; retain controlled error category/path/digests only, not source/provider text or private consumer logs.",
+      "status": "open"
+    },
+    {
+      "id": "METH-R04-004",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Execution requalification cannot substitute new science or retrospectively relabel original results",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/baseline-source-evidence.json",
+          "sha256": "9ccf282f0a51cd456b69a13000a8a6947d2d02e46eaa3547be9088218b6892bc"
+        },
+        {
+          "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+          "path": "research/contracts/pr202-post-freeze-engineering-compatibility-2026-12-10.md"
+        },
+        {
+          "revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+          "path": "conductor/policy/current.md"
+        }
+      ],
+      "observation": "Original protocols/freezes and prospective/prior-knowledge wording are historical records; original execution is already completed. A generic new-hash whitelist or replacement freeze would alter that boundary.",
+      "interpretation": "Only an explicitly later replay qualification is appropriate. Original admission, protocol, source family, statistical family and result chronology remain fixed.",
+      "recommended_action": "Enforce immutable original-freeze digests and a finite execution-only override set. Deny protocol/scientific-consumer/helper/source/review mutations even if a sidecar supplies matching hashes. Test those compensating-hash attempts.",
+      "status": "open"
+    },
+    {
+      "id": "METH-R04-005",
+      "role_id": "R04",
+      "severity": "observation",
+      "claim_or_check": "Original scientific lineage and complete retained output oracle are intact at baseline",
+      "evidence": [
+        {
+          "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/baseline-source-evidence.json",
+          "sha256": "9ccf282f0a51cd456b69a13000a8a6947d2d02e46eaa3547be9088218b6892bc"
+        }
+      ],
+      "observation": "Both original freezes match original execution sources; all four N1 protocols match their original history and pins. All five first-results and three VIT scientific payloads match original output size/SHA256 after decoding gzip CSV containers.",
+      "interpretation": "Exact complete-output differential is available; no new endpoint selection or tolerance relaxation is necessary for this execution-only replay.",
+      "recommended_action": "Retain these original files and compare every complete new scientific payload to their exact bytes; record new execution/gate/qualification metadata separately.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "Fixed-lane append-only design supported; current-source execution and unseen implementation remain held pending exact candidate review, receiving gates and hosted differential evidence.",
+  "limitations": [
+    "No implementation or new requalification helper has been approved by this baseline review.",
+    "No new real scientific effect was calculated and no original source input was downloaded.",
+    "No full repository Strict/native-hook/hosted qualification, protected receiving or publication is claimed.",
+    "Live GitHub artifact verification is delegated to the separate scope/dependency reviewers; this reviewer directly verified committed output bytes and local git history.",
+    "The actual test runtime was installed Python 3.15.2 with the current project dependencies; no uv installation was performed by this reviewer."
+  ],
+  "adversarial_findings": [
+    "Synthetic tests can pass while the real freeze rejects; demonstrated directly.",
+    "A mutable supplement must not authorize its own broadened path set, source changes, prospective relabelling or replacement output oracle.",
+    "Preflight failures must remain failures and have safe diagnosable receipts rather than being hidden behind a passing Strict prerequisite."
+  ],
+  "strongest_alternative_explanation": "The later execution failure is consistent with unqualified transport/runtime or launcher drift, rather than changed biological evidence. Successful replay would qualify compatibility only and would add no biological independence or new scientific admission.",
+  "attempted_falsification": [
+    {
+      "mode": "actual",
+      "check": "Execute both actual read_freeze functions under Python 3.15.2",
+      "outcome": "Both rejected qualified-code/evidence drift."
+    },
+    {
+      "mode": "actual",
+      "check": "Run all six existing runner/scientific test modules against the same source/runtime",
+      "outcome": "66 tests passed, exposing actual-checkout qualification gap."
+    },
+    {
+      "mode": "actual",
+      "check": "Hash all pinned evidence and compare original freeze/N1/history/output identities",
+      "outcome": "Only four execution dependency paths per lane differ; original scientific lineage and eight scientific outputs remain exact."
+    },
+    {
+      "mode": "proposed_unexecuted",
+      "check": "Compensating-hash attacks on frozen protocols/scientific code/source/reviews; wrong/extra/missing delta; path/symlink/lane/review mutation",
+      "outcome": "Must reject before acquisition in repaired candidate."
+    },
+    {
+      "mode": "proposed_unexecuted",
+      "check": "Hosted complete-source replay and eight-output exact differential",
+      "outcome": "Required after receiving source and exact-current-main Strict gate; no outcome claimed."
+    }
+  ],
+  "decision_impact": "Proceed with the narrow engineering implementation and affected review; retain original science and historical records. Do not mark the rerun qualified or delivered until the current complete candidate and actual receiving/hosted evidence pass.",
+  "evidence": [
+    {
+      "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/baseline-source-evidence.json",
+      "sha256": "9ccf282f0a51cd456b69a13000a8a6947d2d02e46eaa3547be9088218b6892bc"
+    },
+    {
+      "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/baseline-execution-evidence.json",
+      "sha256": "054a3f4c4c4ccd346d5d59fb49c8059007f8ff610680b220f35098e6e5dd4f62"
+    },
+    {
+      "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/current-freeze-rejections.log",
+      "sha256": "fdfa6e5f35c1cf06d064d8f53d975d02792ffcb225674cef210678720a8449f1"
+    },
+    {
+      "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/six-module-synthetic-baseline.log",
+      "sha256": "03e9e52a50ec5a3e4f39001e1fb758841b24f48909aac2fd7610a06b05d25669"
+    },
+    {
+      "path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/method-review/method-review.md",
+      "sha256": "720d33a555c46abe965db4e2a30a8e7ec7dba692c8f0e5b00f1658be7b7cf94b",
+      "original_sha256": "ff97387b0b5dd4c4e2ff4a0ef02231fddaa5d2da8b414493753dcdc02dbd9db1"
+    }
+  ]
+}
