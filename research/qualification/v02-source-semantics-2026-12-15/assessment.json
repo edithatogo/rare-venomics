@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "record_type": "primary_source_measurement_clarification",
+  "recorded_on": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "observed_on_utc": "2026-12-14",
+  "reviewed_main": "fc0a6f9d4ce0c069af043a3b4fc18fd477f2b808",
+  "source_id": "dowell-2025-crotalus-atrox-individual-source",
+  "status": "terminology_and_presentation_verified_export_mapping_unresolved",
+  "sources": [
+    {
+      "id": "paper",
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0319316",
+      "doi": "10.1371/journal.pone.0319316",
+      "retrieved_at": "2026-12-14T15:01:21.306890+00:00",
+      "http_status": 200,
+      "size_bytes": 325261,
+      "sha256": "de38c05275ccac4f9f0731f029f177b9eb08f15eec502330c4d090ee2db3dfea",
+      "matches_previously_received_article": true,
+      "locators": [
+        "Materials and methods / Mass spectrometry of total venom",
+        "Figure 2 caption and following Results",
+        "Supporting information / S2-S5 Figs captions"
+      ]
+    },
+    {
+      "id": "scaffold_manual",
+      "url": "https://cdn.proteomesoftware.net/user_guides/scaffold_5_user_guide.pdf",
+      "title": "Scaffold Version 5.0 Users Manual",
+      "document_version": "5.0",
+      "retrieved_on_utc": "2026-12-14",
+      "http_status": 200,
+      "size_bytes": 18830401,
+      "sha256": "fc33d8bfe7becf36eca78e80ae14cda1e6998aba6ebbb7a6f2b4d446b0ea104f",
+      "pdf_pages": 277,
+      "inspected_pages": [
+        148,
+        149,
+        270
+      ],
+      "locators": [
+        "Display pane / Display Options",
+        "Appendix C / Terminology comparison between Scaffold 4 and Scaffold 3"
+      ],
+      "applicability": "Authoritative vendor terminology; not evidence for the study software version, report settings or deposited transformations.",
+      "access_notes": [
+        "Web PDF opening returned an internal tool error.",
+        "One source-review request with a default Python user agent returned HTTP 403.",
+        "Direct retrieval with a named documentation-review client succeeded; root independently reproduced the byte count and SHA-256."
+      ]
+    },
+    {
+      "id": "committed_header",
+      "path": "scripts/v02_crotalus_source.py",
+      "revision": "fc0a6f9d4ce0c069af043a3b4fc18fd477f2b808",
+      "sha256": "9302bcf93bfa743921c45d22ba4694de1ff6fe45b7eb2a889f2e23b94f2737f2",
+      "locator": "PEPTIDE_HEADER and identifier/geography-only qualification",
+      "measurement_values_read": false
+    }
+  ],
+  "verified_claims": [
+    {
+      "id": "exclusive_unique_peptides",
+      "evidence_level": "vendor_term_verified",
+      "deposited_label": "Exclusive.unique.peptide.count",
+      "meaning": "Distinct amino-acid sequences assigned to one protein or protein group, without distinguishing modifications.",
+      "source": "scaffold_manual",
+      "locator": "PDF page 149; Appendix C page 270",
+      "source_export_mapping": "unresolved"
+    },
+    {
+      "id": "exclusive_unique_spectra",
+      "evidence_level": "vendor_term_verified",
+      "deposited_label": "Exclusive.unique.spectrum.count",
+      "meaning": "Exclusive spectra distinguished by amino-acid sequence, charge state or modification; distinct from peptide count and total spectral count.",
+      "source": "scaffold_manual",
+      "locator": "PDF page 149; Appendix C page 270",
+      "source_export_mapping": "unresolved"
+    },
+    {
+      "id": "vendor_coverage",
+      "evidence_level": "vendor_term_verified",
+      "deposited_label": "Percentage.sequence.coverage",
+      "meaning": "The manual defines percentage coverage using detected residues over the protein sequence.",
+      "source": "scaffold_manual",
+      "locator": "PDF page 148",
+      "source_export_mapping": "unresolved"
+    },
+    {
+      "id": "figure_summaries",
+      "evidence_level": "paper_presentation_verified",
+      "meaning": "Figure 2 and S2-S5 describe protein-specimen averages and individual-peptide counts. The displayed domain-restricted coverage excludes shared/conserved and undetected segments. These descriptions do not fully define the deposited-column transformation or averaging denominator.",
+      "source": "paper",
+      "locator": "Figure 2; S2-S5 captions",
+      "source_export_mapping": "unresolved"
+    },
+    {
+      "id": "header_presence",
+      "evidence_level": "committed_schema_verified",
+      "meaning": "The header contains both count labels, coverage, assignment and coordinate fields. The qualifier consumes identifier/geography fields only; the header does not establish row uniqueness or repeated-value semantics.",
+      "source": "committed_header",
+      "locator": "PEPTIDE_HEADER"
+    }
+  ],
+  "live_provider_metadata": [
+    {
+      "article_id": 26499178,
+      "version": 1,
+      "url": "https://api.figshare.com/v2/articles/26499178/versions/1",
+      "retrieved_at": "2026-12-14T15:01:21.888907+00:00",
+      "http_status": 200,
+      "size_bytes": 2797,
+      "sha256": "e383e660c8397bf85f30ddbc016e1b31e8bfd2a7758dbb3c54b6ca9f96bf7ac0",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      },
+      "custom_fields": [],
+      "related_materials": [],
+      "references": []
+    },
+    {
+      "article_id": 27244716,
+      "version": 1,
+      "url": "https://api.figshare.com/v2/articles/27244716/versions/1",
+      "retrieved_at": "2026-12-14T15:01:21.791814+00:00",
+      "http_status": 200,
+      "size_bytes": 2533,
+      "sha256": "811fb587272f576b56a10a61ece3bc12147d8a6ab25b2ff4b13cb8f98a4071b2",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      }
+    },
+    {
+      "article_id": 27244740,
+      "version": 1,
+      "url": "https://api.figshare.com/v2/articles/27244740/versions/1",
+      "retrieved_at": "2026-12-14T15:01:21.801494+00:00",
+      "http_status": 200,
+      "size_bytes": 2357,
+      "sha256": "87e9ff913b70b0b835fd5d4863dd5c486699f27ba470dae64a21f1357b079a09",
+      "license": {
+        "value": null,
+        "name": null,
+        "url": null
+      }
+    },
+    {
+      "article_id": 26499178,
+      "url": "https://api.figshare.com/v2/articles/26499178/versions",
+      "retrieved_at": "2026-12-14T15:01:21.814065+00:00",
+      "http_status": 200,
+      "size_bytes": 83,
+      "sha256": "84f33298fa3d1c04a039e16e77dc7508574d3aa0927a18ca465d3692d17e625e",
+      "versions": [
+        1
+      ]
+    }
+  ],
+  "provider_assessment": {
+    "status": "no_additional_measurement_contract_found",
+    "reviewed_fields": [
+      "description",
+      "custom_fields",
+      "related_materials",
+      "references"
+    ],
+    "finding": "Version 1 descriptions provide broad measurement context but no field dictionary, export mapping, averaging recipe or missing-value convention.",
+    "scope_limit": "This finding concerns the inspected article and versioned metadata, not all possible source materials.",
+    "historical_source_receipts_replaced": false,
+    "current_use_authority_path": "research/qualification/v02-owner-rights-2026-12-14.json",
+    "new_public_redistribution_licence_inferred": false
+  },
+  "unresolved_source_mappings": [
+    {
+      "id": "export_identity",
+      "status": "unresolved",
+      "required_fact": "Exact study software version, report/export type and transformations."
+    },
+    {
+      "id": "row_grain",
+      "status": "unresolved",
+      "required_fact": "Row or feature key, repeated-cell meaning and duplicate treatment."
+    },
+    {
+      "id": "count_to_summary",
+      "status": "unresolved",
+      "required_fact": "Chosen count column, averaging denominator, inclusion criteria and shared-assignment treatment for the proposed comparison."
+    },
+    {
+      "id": "coverage_mapping",
+      "status": "unresolved",
+      "required_fact": "Relationship of the deposited coverage field to the displayed restricted-domain coverage."
+    },
+    {
+      "id": "missingness",
+      "status": "unresolved",
+      "required_fact": "Meaning of absent rows, blank fields, zero counts and non-detection."
+    }
+  ],
+  "morbakka_recheck": {
+    "status": "existing_discrepancies_unresolved",
+    "observed_on_utc": "2026-12-14",
+    "reviewer": "v02_source_definition_triage/morbakka_primary_metadata",
+    "prior_assessment_path": "research/qualification/venomics-evidence-resolution-2026-12-12/morbakka/README.md",
+    "observations": [
+      {
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13112870/",
+        "locator": "Table 1 and specimen/collection paragraph",
+        "finding": "The article retains the 702 bp chromosome 8 reference and its existing specimen/date context."
+      },
+      {
+        "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esummary.fcgi?db=nuccore&id=PV987722,PV987723,PV987724,PV987725,PV987726,PV987727,PV987728,PV987729&retmode=json",
+        "locator": "Accession version and length; voucher/date in aligned subtype and subname metadata fields only",
+        "finding": "Current accession versions retain the existing chromosome 8 length disagreement and voucher/date discrepancy; no new version resolves them."
+      },
+      {
+        "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=biosample&id=49478967&retmode=xml",
+        "locator": "Sample identity, collection date and last update",
+        "finding": "The inspected BioSample record retains its existing sample name and collection date; its inspected fields provide no explicit reconciliation with the GenBank voucher/date values."
+      },
+      {
+        "source": "https://api.crossref.org/works/10.1080/23802359.2026.2657115",
+        "locator": "relation, update-to, updated-by",
+        "finding": "Empty relation and no update-to or updated-by entries."
+      },
+      {
+        "source": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42051935&retmode=xml",
+        "locator": "CommentsCorrections",
+        "finding": "No CommentsCorrections entries."
+      }
+    ],
+    "limitations": [
+      "A bounded negative check does not establish absence of explanatory material elsewhere.",
+      "Crossmark's live status was not verified.",
+      "Metadata were reviewed without retrieving nucleotide sequences."
+    ]
+  },
+  "scientific_boundary": {
+    "analysis_admitted": false,
+    "question_specific_N0_N1_completed": false,
+    "biological_comparison_executed": false,
+    "specimen_measurement_payloads_acquired_or_processed": false,
+    "sequence_or_activity_analysis_executed": false,
+    "clinical_pairs_added": 0,
+    "novelty_claim": false,
+    "milestone_status_changed": false,
+    "frozen_source_contract_changed": false,
+    "public_source_data_release": false
+  },
+  "next_required_evidence": "A question-specific measurement contract must resolve the applicable source mappings before scientific admission; additional acquisitions depend on that named question.",
+  "evidence_retention": {
+    "new_vendor_manual_and_live_provider_response_bytes_added_to_repository": false,
+    "historical_contract_and_article_receipts_preserved": true,
+    "public_record_contents": "Source URLs, locators, retrieval identities, paraphrased findings and explicit unresolved states."
+  }
+}
