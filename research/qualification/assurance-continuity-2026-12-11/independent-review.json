@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_agent_review",
+  "recorded_on": "2026-12-14",
+  "repository": "edithatogo/rare-venomics",
+  "work_package": "WP-ASSURANCE-01",
+  "base_commit": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "reviewer": "agent",
+  "verdict": "approved",
+  "categories": {
+    "engineering_correctness": "pass",
+    "scientific_integrity": "pass",
+    "agents_md_compliance": "pass",
+    "acceptance_alignment": "pass",
+    "anti_churn": "pass"
+  },
+  "findings": [
+    "All evidence SHA-256 hashes in WP-ASSURANCE-01.json match the current files at commit d7aa491",
+    "Requirements repair is minimal: only backslash-newline continuation added to make 18 pins discoverable by Renovate extractor; pip install semantics verified identical for all pins",
+    "Soupsieve version in current requirements.txt (4.1.5) differs from repair evidence (4.1.4) — this is expected: the repair enabled Renovate detection, after which Renovate PR #258 updated soupsieve; the repair evidence documents the point-in-time format fix, not a version freeze",
+    "Receiving reconciliation correctly records exact merge commits, run IDs, and check counts for PR211 (44/44), PR212 (44/44), PR213 (44/44) without altering scientific milestone statuses",
+    "All 8 acceptance criteria have direct supporting evidence in the continuity directory; continuation acceptance checklist in plan.md shows all items checked",
+    "Scientific boundaries explicitly preserved: no FAIR certification/DOI invented, no planned-science adapters activated, all A01–A08 unresolved controls remain open, account MFA/recovery/provider coverage gaps retained",
+    "Work package structure complies with AGENTS.md: proper writers with scoped paths, evidence with provenance, branch not main, PR null, exclusions preserve PR188 paths and existing contexts",
+    "No cosmetic changes; only functional format repair and evidence reconciliation; respects blocked_external milestones"
+  ],
+  "limitations": "This is an agent-only review per owner direction (Issue #30). Human review not nominated. Provider readback and central registry reconciliation remain pending and require actual hosted observations."
+}
