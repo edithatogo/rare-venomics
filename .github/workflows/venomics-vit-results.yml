@@ -6,6 +6,9 @@ on:
     paths:
       - .github/workflows/venomics-vit-results.yml
       - scripts/venomics_vit_run.py
+      - scripts/venomics_first_results.py
+      - scripts/venomics_requalification.py
+      - research/qualification/venomics-rerun-2026-12-14/**
       - scripts/venomics_vit_results.py
       - research/analyses/venomics-vit-pilot-2026-12-11/freeze.json
       - research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json
@@ -61,7 +64,8 @@ jobs:
           umask 077
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             scripts/venomics_vit_run.py \
-            --work "$RUNNER_TEMP/vit-inputs" --output "$RUNNER_TEMP/vit-results"
+            --work "$RUNNER_TEMP/vit-inputs" --output "$RUNNER_TEMP/vit-results" \
+            --qualification-receipt "$RUNNER_TEMP/vit-qualification.json"
       - name: Preserve aggregate results and actual failures
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -70,5 +74,6 @@ jobs:
           path: |
             ${{ runner.temp }}/vit-results-validated/
             ${{ runner.temp }}/vit-strict-gate.json
+            ${{ runner.temp }}/vit-qualification.json
           if-no-files-found: error
           retention-days: 30
