@@ -1,0 +1,64 @@
+{
+  "id": "WP-V02-SOURCE-SEMANTICS-01",
+  "objective": "Clarify Crotalus measurement terminology and primary-source presentation, retain unresolved export mappings, and reconcile the received V02 foundation package.",
+  "status": "active",
+  "milestones": [
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "review/v02-source-semantics-20261215",
+  "pull_request": 275,
+  "acceptance": [
+    "Cite the exact official vendor manual, primary-paper locations and committed header for each supported measurement distinction.",
+    "Separate vendor definitions and paper presentation from unresolved source-specific export, row, aggregation, coverage and missingness mappings.",
+    "Record live versioned provider observations and the bounded Morbakka metadata recheck without replacing historical receipts or inferring a redistribution licence.",
+    "Reconcile WP-V02-FOUNDATION-CLOSEOUT-01 using actual PR272 native-hook, protected acceptance, changed-blob and receiving-main evidence, releasing its completed reservations.",
+    "Update the README and V02 track; independently review the actual candidate, verify links and metadata, and obtain current-base hosted checks and installed native-hook replay before delivery."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v02-comparative-venomics/index.md",
+    "research/qualification/v02-source-semantics-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "README.md",
+        "conductor/tracks/v02-comparative-venomics/index.md",
+        "conductor/work-packages/WP-V02-FOUNDATION-CLOSEOUT-01.json",
+        "conductor/work-packages/WP-V02-SOURCE-SEMANTICS-01.json",
+        "research/qualification/v02-source-semantics-2026-12-15/README.md",
+        "research/qualification/v02-source-semantics-2026-12-15/assessment.json"
+      ]
+    },
+    {
+      "owner": "v02_science_next_scope",
+      "paths": [
+        "research/qualification/v02-source-semantics-2026-12-15/prior-foundation-receiving.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-source-semantics-2026-12-15/assessment.json",
+      "sha256": "f02b8f505c0c960ae3c7bd39c970d0a809b140095020c81ef3f8ab61c9fc9479"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v02-source-semantics-2026-12-15/prior-foundation-receiving.json",
+      "sha256": "8d6d6f43a4f6b785a95d61aaf1e112dc801e18507efe48e5cc175d34e035b43b",
+      "source_sha": "5d3eff46449e1bfb3477f94a3755026a7b770a88"
+    }
+  ],
+  "exclusions": [
+    "No specimen measurement payload acquisition or processing, sequence/activity analysis, experiment planning or clinical-linkage extension.",
+    "No new biological comparison, novelty or question-specific N0/N1 admission; completed V02 milestones retain their historical bounded scope.",
+    "No changes to source contracts, frozen outputs, dependency readiness, rights determinations, source-data releases or provider access.",
+    "No author contact or new public source-data redistribution; software-manual and provider-response bytes are not added to the repository.",
+    "The received PR274 rerun repair and active PR271/PR273 work retain their separate owners and acceptance boundaries."
+  ]
+}
