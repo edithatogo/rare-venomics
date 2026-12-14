@@ -12,7 +12,7 @@ measurement requirements.
 The [13 December extension](../../../research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md)
 now adds four clinical endpoint domains across those same 14 pairs: 52 complete
 comparisons, 52 alternate-representation effects and 728 case omissions. None
-passes the52-test Holm adjustment; no extra pair is inferred from larger
+passes the 52-test Holm adjustment; no extra pair is inferred from larger
 morphology studies or host-response samples. Source, scientific and numerical
 reviews are retained with the unchanged executed outputs.
 
@@ -126,3 +126,19 @@ keeps unavailable inputs and unresolved measurement/reference facts visible.
 The five completed V02 milestones retain their accepted bounded scopes; the
 scientific parent remains open. No new biological analysis is part of this
 documentation increment.
+
+## Measurement definitions, 15 December 2026
+
+The [source-definition review](../../../research/qualification/v02-source-semantics-2026-12-15/README.md)
+distinguishes the Crotalus peptide count, spectrum count and coverage labels
+using the primary paper and official Scaffold documentation. Figure summaries
+add presentation context, but the export's row key, count-to-average mapping
+and missingness rules remain unresolved. The vendor manual does not establish
+the source's software version or export transformation.
+
+This clarification supports the next question-specific measurement contract;
+it admits no new biological comparison. A bounded Morbakka metadata recheck
+found no correction resolving its existing reference, alias or date gaps.
+`WP-V02-SOURCE-SEMANTICS-01` owns this increment and carries the verified receipt
+of the previous foundation package. Existing scientific milestone meanings
+and completed results remain unchanged.
