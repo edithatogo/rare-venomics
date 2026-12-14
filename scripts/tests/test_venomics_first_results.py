@@ -24,6 +24,14 @@ class FrozenConsumerTests(unittest.TestCase):
         self.base = Path(self.temp.name)
         self.root = self.base / "source"
         self.root.mkdir()
+        # Unit fixtures have their own exact freeze identity; real repository
+        # admission and replay are exercised without these mocks in the integration suite.
+        self.enterContext(patch.dict(subject.requalification.ORIGINAL_FREEZES))
+        self.enterContext(
+            patch.object(
+                subject.requalification, "compare_outputs", return_value={"synthetic": True}
+            )
+        )
         self.work = self.base / "inputs"
         self.out = self.base / "aggregate"
         self.raw = b"invented input\n"
@@ -82,7 +90,9 @@ class FrozenConsumerTests(unittest.TestCase):
         path.write_bytes(raw)
 
     def save_freeze(self):
-        self.put(subject.ANALYSIS + "/freeze.json", json.dumps(self.freeze).encode())
+        raw = json.dumps(self.freeze).encode()
+        self.put(subject.ANALYSIS + "/freeze.json", raw)
+        subject.requalification.ORIGINAL_FREEZES["first-results"] = subject.digest(raw)
 
     def git(self, command, **_kwargs):
         if command[1] == "show":
@@ -396,7 +406,7 @@ class FrozenConsumerTests(unittest.TestCase):
             ) as run,
         ):
             subject.main()
-        run.assert_called_once_with(subject.ROOT, self.work, self.out)
+        run.assert_called_once_with(subject.ROOT, self.work, self.out, None)
 
 
 if __name__ == "__main__":

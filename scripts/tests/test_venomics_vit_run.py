@@ -23,6 +23,12 @@ class VitRunnerTest(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name) / "repo"
         self.root.mkdir()
+        self.enterContext(patch.dict(runner.requalification.ORIGINAL_FREEZES))
+        self.enterContext(
+            patch.object(
+                runner.requalification, "compare_outputs", return_value={"synthetic": True}
+            )
+        )
         self.protocol = b'{"test": "synthetic protocol"}\n'
         self.sha = runner.digest(self.protocol)
 
@@ -52,7 +58,9 @@ class VitRunnerTest(unittest.TestCase):
             "manifest_sha256": runner.digest(b"{}"),
             "hub_revision": runner.HUB_REVISION,
         }
-        self.write(runner.ANALYSIS + "/freeze.json", json.dumps(value).encode())
+        raw = json.dumps(value).encode()
+        self.write(runner.ANALYSIS + "/freeze.json", raw)
+        runner.requalification.ORIGINAL_FREEZES["vit"] = runner.digest(raw)
         return value
 
     def test_freeze_accepts_exact_history_and_rejects_changed_protocol(self):
