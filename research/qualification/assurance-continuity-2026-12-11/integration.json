@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "record_type": "integrated_candidate_qualification",
+  "recorded_on": "2026-12-14",
+  "repository": "edithatogo/rare-venomics",
+  "work_package": "WP-ASSURANCE-01",
+  "base_commit": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "branch": "rv-s3/assurance-integrated-e777a1c",
+  "status": "pending_hosted_verification",
+  "preflight": {
+    "privacy_guard": {
+      "gitleaks": "clean",
+      "presidio": "no_supported_identifiers_detected",
+      "status": "passed"
+    },
+    "contracts": "passed",
+    "conductor_validation": "passed",
+    "ruff_check": "passed",
+    "ruff_format": "passed",
+    "actionlint": "passed",
+    "md013": "passed (0 changed .md files)"
+  },
+  "test_suites": {
+    "assurance_metadata": "34 passed",
+    "assurance_fair": "34 passed",
+    "assurance_invariants": "34 passed",
+    "operational_health": "34 passed",
+    "assurance_mutations": "4 passed",
+    "qualify_assurance_mutations": "4 passed",
+    "verify": "16 passed, 1 failed (test environment: privacy checkout revision mismatch)"
+  },
+  "evidence_references": {
+    "independent_review": "research/qualification/assurance-continuity-2026-12-11/independent-review.json",
+    "receiving_reconciliation": "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
+    "requirements_repair": "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json",
+    "main_policy": "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json"
+  },
+  "acceptance_status": {
+    "reconcile_13dec_policy": "evidence_ready",
+    "pr207_verified": "evidence_ready",
+    "assurance_controls_exact_source": "evidence_ready",
+    "native_hook_replay_full_checks": "pending_hosted",
+    "changed_blob_receiving_verification": "pending_hosted",
+    "trusted_publisher_metadata_release": "pending_hosted",
+    "provider_readback": "pending_hosted",
+    "central_registry_reconciliation": "pending_hosted"
+  },
+  "next_steps": [
+    "Open PR on rv-s3/assurance-integrated-e777a1c to trigger hosted installed-hook replay",
+    "Await full Strict/privacy/dependency/Codecov checks on current-base merge tree",
+    "Verify changed-blob and receiving-main evidence",
+    "Confirm trusted publisher bounded metadata release and immutable readback",
+    "Observe provider dashboard readback for 17+1 repaired pins",
+    "Reconcile central registry row using source-bound evidence"
+  ]
+}
