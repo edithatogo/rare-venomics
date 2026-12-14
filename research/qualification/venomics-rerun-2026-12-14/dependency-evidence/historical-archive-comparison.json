@@ -1,0 +1,108 @@
+{
+  "review_base": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "method": "Independent complete byte comparison of successful ZIPs supplied by the separate scope reviewer; no new downloads or computations of scientific effects",
+  "lanes": {
+    "first_results": {
+      "archive_path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/scope-review/artifacts/first-results-success-48696921838.zip",
+      "archive_sha256": "9491365e656764644fd8b6ad7938d7d28f77826190c469f07a4993571d9f4c5c",
+      "archive_size_bytes": 5433357,
+      "matches_live_GitHub_digest": true,
+      "matches_live_GitHub_size": true,
+      "objects": [
+        {
+          "path": "bothrops/results.json",
+          "archive_entry": "venomics-results-validated/bothrops/results.json",
+          "sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+          "size_bytes": 40371,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        },
+        {
+          "path": "t06/excluded-features.csv",
+          "archive_entry": "venomics-results-validated/t06/excluded-features.csv",
+          "sha256": "fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5",
+          "size_bytes": 1985043,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        },
+        {
+          "path": "t06/feature-response.csv",
+          "archive_entry": "venomics-results-validated/t06/feature-response.csv",
+          "sha256": "7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81",
+          "size_bytes": 12266170,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        },
+        {
+          "path": "t06/receipt.json",
+          "archive_entry": "venomics-results-validated/t06/receipt.json",
+          "sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+          "size_bytes": 6602,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        },
+        {
+          "path": "v01/results.json",
+          "archive_entry": "venomics-results-validated/v01/results.json",
+          "sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+          "size_bytes": 25453,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        }
+      ],
+      "crc_ok": true,
+      "archive_files": [
+        "venomics-results-validated/bothrops/results.json",
+        "venomics-results-validated/execution.json",
+        "venomics-results-validated/t06/excluded-features.csv",
+        "venomics-results-validated/t06/feature-response.csv",
+        "venomics-results-validated/t06/receipt.json",
+        "venomics-results-validated/v01/results.json",
+        "venomics-strict-gate.json"
+      ],
+      "complete_payload_comparison_passed": true
+    },
+    "vit": {
+      "archive_path": "/workspace/scratch/457cdfe6c256/requalification-evidence-20261214/scope-review/artifacts/vit-success-48780946213.zip",
+      "archive_sha256": "a9522dbdd85fb773e60a604739205776b80971632e07555460d964762261a743",
+      "archive_size_bytes": 1383365,
+      "matches_live_GitHub_digest": true,
+      "matches_live_GitHub_size": true,
+      "objects": [
+        {
+          "path": "excluded-features.csv",
+          "archive_entry": "vit-results-validated/excluded-features.csv",
+          "sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d",
+          "size_bytes": 19,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        },
+        {
+          "path": "feature-response.csv",
+          "archive_entry": "vit-results-validated/feature-response.csv",
+          "sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1",
+          "size_bytes": 3738047,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        },
+        {
+          "path": "receipt.json",
+          "archive_entry": "vit-results-validated/receipt.json",
+          "sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1",
+          "size_bytes": 2828,
+          "byte_equal_committed_baseline": true,
+          "matches_original_execution_hash_size": true
+        }
+      ],
+      "crc_ok": true,
+      "archive_files": [
+        "vit-results-validated/excluded-features.csv",
+        "vit-results-validated/execution.json",
+        "vit-results-validated/feature-response.csv",
+        "vit-results-validated/receipt.json",
+        "vit-strict-gate.json"
+      ],
+      "complete_payload_comparison_passed": true
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "decision": "accepted_for_bounded_replay",
+  "limits": [
+    "Actual separate agent reviews, not human peer review.",
+    "This retrospective engineering acceptance changes no scientific admission, frozen protocol, original result or publication.",
+    "Current-base installed-hook replay, required app-bound checks, protected merge, receiving-main verification and complete actual20+3 input/5+3 output replay remain mandatory."
+  ],
+  "retained_initial_findings": [
+    {
+      "finding": "Amended runner tests are also in original freeze code_and_evidence.",
+      "resolution": "Add only the respective runner test to its fixed lane execution-evidence change set; all numerical consumer tests remain strict-original."
+    },
+    {
+      "finding": "Supplement-only historical oracle can be redefined with compensating payload/hash changes.",
+      "resolution": "Anchor all output expectations in hard-coded original execution-inventory SHA256; compare the complete five/three output families against that inventory."
+    },
+    {
+      "finding": "Generic preflight diagnostic hides repository-owned rejection category.",
+      "resolution": "Retain only internal fixed QualificationError code; arbitrary exception text is never persisted."
+    },
+    {
+      "finding": "Empty supplement oracle could result in zero final comparisons.",
+      "resolution": "Reject an incomplete oracle family and iterate the complete original execution inventory."
+    }
+  ],
+  "reviewed_sha256": {
+    ".github/workflows/venomics-first-results.yml": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+    ".github/workflows/venomics-vit-results.yml": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+    "scripts/tests/test_venomics_first_results.py": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242",
+    "scripts/tests/test_venomics_requalification.py": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+    "scripts/tests/test_venomics_vit_run.py": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe",
+    "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
+    "scripts/venomics_requalification.py": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b",
+    "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
+    "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+    "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+  },
+  "reviewers": {
+    "dependency": {
+      "decision": "accepted",
+      "evidence": "dependency-review.json",
+      "evidence_sha256": "345c9b32de239bbb35e7262b8656fb170a05eba57b67eb137b41b332c8c689c4",
+      "reviewer": "/root/requalification_dependency_review",
+      "scope": "Original launch/transport delta through d7aa491, including PR264. Current shared dependency hashes rechecked. This reviewer authored new tests and does not approve that code; method reviewer independently accepts it."
+    },
+    "method": {
+      "decision": "accepted",
+      "evidence": "method-evidence/implementation-review-accepted.json",
+      "evidence_sha256": "19dd844b9b9b536ec00a75cba9f2f441aa66798cdf618ab9d506ea81d482cafa",
+      "reviewer": "/root/requalification_method_review",
+      "scope": "Independent actual implementation, all tests including separately authored new tests, original history and eight-output oracle;52 binding checks and88 focused tests."
+    },
+    "scope": {
+      "decision": "accepted",
+      "evidence": "scope-review.json",
+      "evidence_sha256": "419f188d1b78d8eee2b13be7cea49eff6fc9ad2e3626d512b310834eca649e71",
+      "reviewer": "/root/requalification_scope_review",
+      "scope": "Exact workflow gate preservation, ownership transfer, historical science invariance and preflight disclosure."
+    }
+  },
+  "schema_version": 1,
+  "scope": "execution_only_original_science_unchanged"
+}
