@@ -1,24 +1,32 @@
 # A01–A08 execution plan
 
-## Current boundary — 11 December 2026
+## Current boundary — 15 December 2026
 
-WP-ASSURANCE-01 continues the received PR #211 increment on
-`maintenance/assurance-continuity-20261211`, based on accepted main
-`7a4bf3c4948fe259fce5aae6e06c8542a70acc66`. Its prior 98 path reservations
-remain; the shared register returns after the completed PR #212 source/design
-and PR #213 Colab R packages are reconciled as received. Four new evidence
-paths and the register bring the reservation union to 103. The two requirement
-files transfer internally to the receiving integrator for the bounded repair.
+WP-ASSURANCE-01 continues the received PR #299 increment on
+`maintenance/assurance-badges-20261215`. The initial audit base is
+`0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b`; the nonoverlapping PR #306
+source/provenance addition is received at
+`97eb655e0bbd1ce2da9b876cc3253922a46d6591` before qualification. Existing
+reservations, historical evidence and unfinished A01–A08 obligations remain.
 
-The [receiving reconciliation][receiving] records exact source, installed-hook,
-receiving-main, immutable publication and actual manual consumer execution.
-The [continuation evidence][continuity] records the newly observed dependency
-discovery gap and its repair boundary. The [prior assurance evidence][evidence],
-[Renovate observation][renovate] and [Hub refresh][refresh] retain their dated
-source boundaries. [Conductor dependencies](../../dependencies.json)
-remains the sole milestone readiness record. No milestone status or dependency
-edge changes here; scientific source/design acceptance remains distinct from
-scientific admission and result acceptance.
+The [current evidence][badges] records the FAIR operational-failure repair,
+native ALint and RepoHealth qualification, evidence-backed README links, full
+Best Practices import proposal and software-release preparation. These controls
+extend the existing assurance workflow and native upstream tools. External
+account authentication, actual tagged release/deposit, per-file rights mapping
+and broader scientific admission remain separate requirements.
+
+The [prior receiving receipt][badge-prior] verifies PR #299 ancestry and records
+successful Strict, assurance, FAIR-capture and Scorecard runs alongside the
+failed publisher run. It does not turn that failed publication into acceptance.
+The prior [receiving reconciliation][receiving], [continuation evidence][continuity],
+[assurance evidence][evidence], [Renovate observation][renovate] and
+[Hub refresh][refresh] retain their exact source boundaries.
+[Conductor dependencies](../../dependencies.json) remains the sole milestone
+readiness record. No milestone status or dependency edge changes here.
+
+[badges]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
+[badge-prior]: ../../../research/qualification/assurance-badges-2026-12-15/prior-receiving.json
 
 ## A01 — registry policy
 
@@ -52,33 +60,49 @@ is claimed.
 
 ## A03 — universal health
 
-The accepted central six-tool universal-health route and exact consumer
-applicability passed on observed main; retain its pins, immutable-object
-boundaries and actionlint/ShellCheck coverage. The optional alint assessment
-found overlapping controls and could not resolve the exact requested live
-upstream or a verifiable binary. Preserve the redirect/404/clone failures and
-record alint as deferred, not adopted or passed. A checksum, negative canary
-or alint installation is not an outstanding mandatory prerequisite for the
-already-qualified six-tool route. Fresh health and strict execution are still
-required for the integrated candidate; no duplicate lint gate or broad waiver
-is introduced.
+The accepted central six-tool universal-health route remains in place. The
+15 December continuation resolves the earlier ALint identity/download gap:
+`zeropier/alint` is the transferred `asamarts/alint` project. The pinned signed
+v0.24.0 action applies its bundled OSS and GitHub Actions rules unchanged.
+Native warnings remain visible; error findings, analysis failures and invalid
+configuration fail the job. Qualification includes the installed-binary digest
+and five temporary positive/negative controls.
 
-RepoHealth is deferred as an advisory option. No specific implementation,
-version or validated longitudinal score is identified in the baseline.
-The existing A07 run window measures workflow behaviour, not a composite
-project-health score. Do not introduce another gate or claim a tool pass.
+RepoHealth v0.5.3 is added as a checksum-pinned, dated advisory report over a
+complete Git history. Retain the full JSON/Markdown findings and source/date
+identity. Positive/missing README and invalid-path controls qualify its actual
+behaviour. No numerical threshold, custom scoring, exclusions or automatic fixes
+are introduced. Neither tool becomes a new server-required context. Their
+[current source qualification][badges] must record actual hosted outcomes before
+adoption is called received; the earlier deferred observations stay historical.
 
 ## A04 — fair research software
 
 Central advisory FAIR opt-in and the CFF/CodeMeta route are received. Official
-CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question
-review and pyOpenSci component applicability are independently reviewed.
-PR #211 receives the repaired hosted exact-source howfairis 0.14.2 advisory
-assessment at 3/5; the initial HTTP 403 remains a failed historical attempt.
-ARDC i:q1 release-version increment remains explicitly unassessed; immutable
-Git identity is not release-version evidence. No external registry, DOI,
-software-distribution release, FAIR badge or peer-review acceptance is
-invented. Fresh qualification applies to this continuation.
+CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question review
+and pyOpenSci component applicability retain their earlier evidence. The CFF
+remains the single metadata source for a future Zenodo software deposit; its
+author ORCID matches CodeMeta.
+
+The earlier howfairis 0.14.2 capture recorded 3/5. Later runs recorded 1/5
+with incorrect repository/licence negatives. Upstream can produce that pattern
+by catching HTTP errors as negative answers; the original HTTP status was not
+retained.
+A successful capture workflow alone cannot establish a valid FAIR measurement.
+The current repair observes actual HTTP attempts, applies the existing
+read-only GitHub token only to exact repository API requests, distinguishes
+missing licence metadata from service/authentication failures, and rejects an
+unavailable or private repository as a public-assessment success. Bounded retries
+and actual pinned-CLI negative controls retain failed attempts. Only a fresh
+completed assessment can support a new score; prior receipts are unchanged.
+
+The full native `.bestpractices.json` proposal covers the official Passing
+criteria separately from the existing nine-group readiness overview and OSPS
+control map. Unknowns and unmet release/account conditions remain explicit.
+The [release procedure](../../../research/software-release.md) and Unreleased
+changelog prepare a citable version. ARDC release-version evidence remains open
+until an actual tagged release. No external Best Practices award, DOI, FAIR
+certification or peer-review acceptance is inferred from these files.
 
 ## A05 — advanced verification
 

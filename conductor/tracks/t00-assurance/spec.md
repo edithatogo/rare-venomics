@@ -52,3 +52,19 @@ reason to suppress a scanner.
 
 Acceptance is documented per milestone in [plan](plan.md). Archive only bounded
 actual accepted increments.
+
+## 15 December badge continuation
+
+The owner authorises implementation of the audit recommendations within
+WP-ASSURANCE-01. Add ALint and RepoHealth to the existing assurance workflow
+with native tool semantics and bounded qualification. Repair the FAIR capture
+so service/authentication failure cannot masquerade as a completed assessment.
+Link README badges to actual workflows, published Scorecard evidence, the code
+licence and CFF citation. Prepare official Best Practices answers and the
+software release procedure; an import draft is not an awarded badge.
+
+Keep CFF and CodeMeta consistent, retain separate upstream material licences
+and scope numerical reference checks to their actual fixtures. Whole-project
+REUSE conformance, a software-release DOI and an external certification require
+their own completed checks and provider receipts. No numerical score gate or
+additional required human approver is introduced.

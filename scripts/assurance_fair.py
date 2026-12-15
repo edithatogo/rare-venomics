@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import importlib
 import importlib.metadata
 import json
 import os
@@ -12,22 +13,215 @@ import platform
 import re
 import subprocess
 import sys
+import time
+from collections.abc import Callable
 from datetime import UTC, datetime
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
+from urllib.parse import urlsplit
 
 REPOSITORY = "https://github.com/edithatogo/rare-venomics"
+REPOSITORY_API = "https://api.github.com/repos/edithatogo/rare-venomics"
+REPOSITORY_ID = 1467227964
 TOOL_VERSION = "0.14.2"
 CATEGORIES = ("repository", "license", "registry", "citation", "checklist")
-SOURCE_FILES = ("README.md", "CITATION.cff", "codemeta.json", ".howfairis.yml")
+SOURCE_FILES = ("README.md", "LICENSE", "CITATION.cff", "codemeta.json", ".howfairis.yml")
+HTTP_EVIDENCE = "http-evidence.json"
 Record = dict[str, Any]
 
 
-def classify(stdout: str, stderr: str, raw_exit_code: int | None, revision: str) -> Record:
+def request_with_evidence(
+    request: Callable[..., Any],
+    method: str,
+    url: str,
+    *,
+    events: list[Record],
+    token: str,
+    revision: str,
+    **kwargs: Any,
+) -> Any:
+    """Observe actual CLI requests without turning transport errors into findings."""
+    parsed = urlsplit(url)
+    api_path = "/repos/edithatogo/rare-venomics"
+    target_api = (
+        parsed.scheme == "https"
+        and parsed.netloc == "api.github.com"
+        and (parsed.path == api_path or parsed.path.startswith(api_path + "/"))
+    )
+    endpoint = (
+        "repository"
+        if target_api and parsed.path == api_path
+        else "license"
+        if target_api and parsed.path == api_path + "/license"
+        else "target_api"
+        if target_api
+        else "other_http"
+    )
+    if method.upper() != "GET":
+        raise ValueError("FAIR assessment permits only HTTP GET requests")
+    if target_api:
+        # The token never accompanies frontend, raw-content or third-party requests.
+        # Do not forward it through redirects, even within the same hostname.
+        kwargs["allow_redirects"] = False
+        if token:
+            kwargs["headers"] = {
+                **(kwargs.get("headers") or {}),
+                "Authorization": f"Bearer {token}",
+            }
+        if endpoint == "license":
+            kwargs["params"] = {**(kwargs.get("params") or {}), "ref": revision}
+    kwargs["timeout"] = 10
+    for attempt in range(1, 4):
+        event: Record = {
+            "endpoint": endpoint,
+            "attempt": attempt,
+            "authenticated": bool(token and target_api),
+            "status_code": None,
+            "error_type": None,
+            "disposition": "operational_failure",
+        }
+        try:
+            response = request(method, url, **kwargs)
+        except OSError as error:
+            # requests' transport exceptions inherit OSError. Never record their
+            # messages, request headers, response bodies or credential-bearing URLs.
+            event["error_type"] = type(error).__name__
+            event["disposition"] = "retry" if attempt < 3 else "operational_failure"
+            events.append(event)
+            if attempt == 3:
+                raise
+            time.sleep(attempt)
+            continue
+        status = response.status_code
+        event["status_code"] = status
+        retry_after = response.headers.get("Retry-After", "")
+        delay = max(attempt, int(retry_after)) if retry_after.isdigit() else attempt
+        transient = status in (429, 500, 502, 503, 504) or (
+            status == 403 and response.headers.get("X-RateLimit-Remaining") == "0"
+        )
+        # Respect a longer server wait by stopping, not by retrying early.
+        if transient and attempt < 3 and delay <= 5:
+            event["disposition"] = "retry"
+            events.append(event)
+            response.close()
+            time.sleep(delay)
+            continue
+        if 200 <= status < 300:
+            event["disposition"] = "response_received"
+            if endpoint == "repository":
+                try:
+                    metadata = response.json()
+                    public_identity = (
+                        isinstance(metadata, dict)
+                        and cast(Record, metadata).get("id") == REPOSITORY_ID
+                        and cast(Record, metadata).get("private") is False
+                    )
+                except ValueError:
+                    public_identity = False
+                # Authenticated access alone does not prove public access.
+                event["public_repository_identity_verified"] = public_identity
+                if not public_identity:
+                    event["disposition"] = "operational_failure"
+        elif status == 404 and endpoint not in ("repository", "target_api"):
+            # A missing license or optional metadata file is an advisory finding.
+            event["disposition"] = "metadata_absent"
+        events.append(event)
+        return response
+    raise AssertionError("bounded request attempts exhausted")
+
+
+def observe_cli(revision: str, evidence_path: Path) -> int:
+    """Run the installed pinned entrypoint in the child with HTTP observation."""
+    if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
+        raise ValueError("source revision must be an exact lowercase Git SHA")
+    if importlib.metadata.version("howfairis") != TOOL_VERSION:
+        raise ValueError("howfairis version differs from the qualified pin")
+    requests = importlib.import_module("requests")
+    original = requests.sessions.Session.request
+    events: list[Record] = []
+    token = os.environ.pop("FAIR_GITHUB_TOKEN", "")
+
+    def observed(session: Any, method: str, url: str, **kwargs: Any) -> Any:
+        return request_with_evidence(
+            lambda *args, **options: original(session, *args, **options),
+            method,
+            url,
+            events=events,
+            token=token,
+            revision=revision,
+            **kwargs,
+        )
+
+    requests.sessions.Session.request = observed
+    completed, exit_code = False, 2
+    try:
+        entrypoints = [
+            entry
+            for entry in importlib.metadata.distribution("howfairis").entry_points
+            if entry.group == "console_scripts" and entry.name == "howfairis"
+        ]
+        if len(entrypoints) != 1:
+            raise ValueError("expected one installed howfairis console entrypoint")
+        entrypoints[0].load()(
+            args=["--branch", revision, REPOSITORY], prog_name="howfairis", standalone_mode=False
+        )
+        completed, exit_code = True, 0
+    except SystemExit as error:
+        completed = True
+        exit_code = error.code if isinstance(error.code, int) else 2
+    except Exception as error:
+        print(
+            f"qualification runner: observed CLI failed ({type(error).__name__})", file=sys.stderr
+        )
+    finally:
+        requests.sessions.Session.request = original
+        evidence_path.write_text(
+            json.dumps(
+                {
+                    "schema_version": 1,
+                    "source_revision": revision,
+                    "completed": completed,
+                    "cli_exit_code": exit_code,
+                    "requests": events,
+                },
+                indent=2,
+                sort_keys=True,
+            )
+            + "\n"
+        )
+    return exit_code
+
+
+def classify(
+    stdout: str,
+    stderr: str,
+    raw_exit_code: int | None,
+    revision: str,
+    transport: Record | None = None,
+) -> Record:
     """Separate a completed five-part assessment from CLI/transport failures."""
     if re.fullmatch(r"[0-9a-f]{40}", revision) is None:
         raise ValueError("source revision must be an exact lowercase Git SHA")
     errors: list[str] = []
+    if (
+        transport is None
+        or transport.get("schema_version") != 1
+        or transport.get("source_revision") != revision
+        or transport.get("completed") is not True
+        or transport.get("cli_exit_code") != raw_exit_code
+        or not isinstance(transport.get("requests"), list)
+        or not transport["requests"]
+        or any(
+            not isinstance(event, dict)
+            or cast(Record, event).get("disposition")
+            not in ("retry", "response_received", "metadata_absent")
+            for event in transport["requests"]
+        )
+        or transport["requests"][-1].get("disposition") == "retry"
+    ):
+        errors.append(
+            "actual CLI HTTP evidence is missing, incomplete or contains an operational failure"
+        )
     if len(stdout.encode()) > 1024 * 1024 or stderr.strip():
         errors.append("oversized output or nonempty diagnostic stream")
     if re.findall(r"^url: (.+)$", stdout, re.M) != [REPOSITORY]:
@@ -113,7 +307,7 @@ def source_bindings(root: Path, revision: str) -> list[Record]:
 
 
 def run(root: Path, revision: str, output: Path) -> Record:
-    """Run the actual pinned CLI without credentials or automatic badge changes."""
+    """Capture exact-source findings, HTTP evidence and original CLI disposition."""
     root = root.resolve()
     output = output.absolute()
     if output.resolve() != output or output.is_relative_to(root) or output.exists():
@@ -123,13 +317,14 @@ def run(root: Path, revision: str, output: Path) -> Record:
         raise ValueError("howfairis version differs from the qualified pin")
     output.mkdir(parents=True)
     command = [
-        str(Path(sys.executable).with_name("howfairis")),
-        "--branch",
+        sys.executable,
+        "-I",
+        str(Path(__file__).resolve()),
+        "--observe-howfairis",
         revision,
-        REPOSITORY,
     ]
-    # howfairis reads APIKEY_GITHUB/APIKEY_GITLAB; neither is inherited. Requests'
-    # NETRC override points to an absent file so ambient user credentials are not read.
+    # Ambient APIKEY_GITHUB/APIKEY_GITLAB and netrc credentials remain excluded.
+    # Only the explicit read-only workflow token reaches the HTTP observer.
     transport_keys = (
         "HTTP_PROXY",
         "HTTPS_PROXY",
@@ -153,6 +348,9 @@ def run(root: Path, revision: str, output: Path) -> Record:
             "NETRC": str(output / "absent-netrc"),
         }
     )
+    token = os.environ.get("FAIR_GITHUB_TOKEN", "")
+    if token:
+        environment["FAIR_GITHUB_TOKEN"] = token
     started = datetime.now(UTC).isoformat()
     execution_outcome = "process_exited"
     launch_error_type: str | None = None
@@ -181,11 +379,22 @@ def run(root: Path, revision: str, output: Path) -> Record:
         stderr = f"qualification runner: CLI launch failed ({launch_error_type})\n".encode()
         raw_exit_code = None
         execution_outcome = "launch_failed"
+    transport: Record | None = None
+    evidence_path = output / HTTP_EVIDENCE
+    if evidence_path.is_file() and not evidence_path.is_symlink():
+        if evidence_path.stat().st_size <= 1024 * 1024:
+            try:
+                parsed_transport = json.loads(evidence_path.read_text())
+                if isinstance(parsed_transport, dict):
+                    transport = cast(Record, parsed_transport)
+            except (ValueError, UnicodeError):
+                pass
     result = classify(
         stdout.decode("utf-8", "replace"),
         stderr.decode("utf-8", "replace"),
         raw_exit_code,
         revision,
+        transport,
     )
     result.update(
         schema_version=1,
@@ -196,8 +405,10 @@ def run(root: Path, revision: str, output: Path) -> Record:
         source_files=bindings,
         started_at_utc=started,
         completed_at_utc=datetime.now(UTC).isoformat(),
-        command=command[1:],
-        github_or_gitlab_credentials_supplied=False,
+        command=["--branch", revision, REPOSITORY],
+        execution_method="isolated_pinned_console_entrypoint_with_http_observation",
+        github_or_gitlab_credentials_supplied=bool(token),
+        github_api_authentication="explicit_token" if token else "anonymous",
         network_transport_environment_keys=sorted(set(environment) & set(transport_keys)),
         repo_configuration="normal exact-source .howfairis.yml semantics; absence is recorded",
         python_version=platform.python_version(),
@@ -214,11 +425,22 @@ def run(root: Path, revision: str, output: Path) -> Record:
                 "sha256": hashlib.sha256(raw).hexdigest(),
             }
         )
+    if evidence_path.is_file() and not evidence_path.is_symlink():
+        raw = evidence_path.read_bytes()
+        result["artifacts"].append(
+            {
+                "path": HTTP_EVIDENCE,
+                "size_bytes": len(raw),
+                "sha256": hashlib.sha256(raw).hexdigest(),
+            }
+        )
     (output / "assessment.json").write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     return result
 
 
 def main() -> None:
+    if len(sys.argv) == 3 and sys.argv[1] == "--observe-howfairis":
+        raise SystemExit(observe_cli(sys.argv[2], Path(HTTP_EVIDENCE)))
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, required=True)
     parser.add_argument("--source-revision", required=True)

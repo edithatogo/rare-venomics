@@ -1,0 +1,226 @@
+{
+  "author_context": "assurance_evidence",
+  "authored_base": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b",
+  "baseline": {
+    "command": "python -m unittest discover -s scripts/tests -p test_assurance_fair.py -v",
+    "errors": 0,
+    "exit_code": 0,
+    "failures": 0,
+    "interpreter": "existing_read_only_publisher_environment",
+    "python": "3.15.2",
+    "skips": 0,
+    "tests": 10
+  },
+  "boundaries": {
+    "credentials": "Only invented tokens were used in fixtures. Workflow configuration uses its existing contents:read job token, restricted by the observer to exact target-repository API GET requests; secrets and raw response bodies are absent from evidence.",
+    "external_certification": false,
+    "full_strict_or_native_hook_receipt": false,
+    "hosted_receiving": "Required on the integrated current-base candidate and receiving main.",
+    "independent_review": "Required from a separate context; author does not accept its own contribution.",
+    "live_provider_assessment": false,
+    "new_dependency_locks": false,
+    "remote_mutations": false,
+    "repository_or_data_publication": false
+  },
+  "checkout_head_at_record": "97eb655e0bbd1ce2da9b876cc3253922a46d6591",
+  "checks": [
+    {
+      "command": "python -m unittest discover -s scripts/tests -p test_assurance_fair.py -v",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "python": "3.15.2",
+      "skips": 0,
+      "tests": 18
+    },
+    {
+      "cases": [
+        {
+          "accepted_parts": 3,
+          "license_http": 200,
+          "private": false,
+          "repository_http": 200
+        },
+        {
+          "accepted_parts": 2,
+          "license_http": 404,
+          "private": false,
+          "repository_http": 200
+        },
+        {
+          "accepted_parts": null,
+          "license_http": 403,
+          "private": false,
+          "repository_http": 403
+        },
+        {
+          "accepted_parts": null,
+          "license_http": 429,
+          "private": false,
+          "repository_http": 429
+        },
+        {
+          "accepted_parts": null,
+          "license_http": 500,
+          "private": false,
+          "repository_http": 200
+        },
+        {
+          "accepted_parts": null,
+          "license_http": 200,
+          "private": true,
+          "repository_http": 200
+        }
+      ],
+      "command": "python scripts/tests/test_assurance_fair.py --pinned-upstream",
+      "errors": 0,
+      "exit_code": 0,
+      "failures": 0,
+      "network": "All responses are injected at requests.Session.request; the installed howfairis 0.14.2 console entrypoint and HTTPError-catching mixins execute unchanged.",
+      "python": "3.12.16",
+      "skips": 0,
+      "subcases": 6,
+      "tests": 1
+    },
+    {
+      "command": "python -m ruff check scripts/assurance_fair.py scripts/tests/test_assurance_fair.py",
+      "exit_code": 0
+    },
+    {
+      "command": "python -m ruff format --check scripts/assurance_fair.py scripts/tests/test_assurance_fair.py",
+      "exit_code": 0,
+      "files": 2
+    },
+    {
+      "command": "python -m pyright scripts/assurance_fair.py",
+      "errors": 0,
+      "exit_code": 0,
+      "information": 0,
+      "setup_notice": "The project-local venv is absent; verification used the existing read-only publisher environment.",
+      "warnings": 0
+    },
+    {
+      "branches": 80,
+      "command": "python -m coverage run --branch --data-file fair-test.coverage --source assurance_fair -m unittest discover -s scripts/tests -p test_assurance_fair.py",
+      "coverage_display_percent": 95,
+      "exit_code": 0,
+      "missing_statements": 12,
+      "partial_branches": 2,
+      "report_command": "python -m coverage report --data-file fair-test.coverage -m",
+      "statements": 216
+    },
+    {
+      "command": "python -m diff_cover.diff_cover_tool fair-coverage.xml --compare-branch=HEAD --branch-coverage --include=scripts/assurance_fair.py --fail-under=90",
+      "compared_lines": 110,
+      "exit_code": 0,
+      "missing_lines": 4,
+      "reported_percent": 96.4,
+      "threshold_percent": 90
+    },
+    {
+      "command": "git diff --check -- scripts/assurance_fair.py scripts/tests/test_assurance_fair.py .github/workflows/fair-software.yml",
+      "exit_code": 0
+    }
+  ],
+  "pinned_upstream_runtime": {
+    "environment": "New isolated task-private environment",
+    "install_commands": [
+      "uv venv fair-test-env --python 3.12.16",
+      "uv --no-cache pip install --python fair-test-env/bin/python --index-url https://pypi.org/simple --require-hashes --no-deps --only-binary :all: --requirements tools/assurance-fair/build-requirements.txt",
+      "uv --no-cache pip install --python fair-test-env/bin/python --index-url https://pypi.org/simple --require-hashes --no-deps --no-build-isolation --requirements tools/assurance-fair/requirements.txt",
+      "uv pip check --python fair-test-env/bin/python"
+    ],
+    "packages": {
+      "Pygments": "2.21.0",
+      "backoff": "1.11.1",
+      "beautifulsoup4": "4.15.0",
+      "certifi": "2026.11.20",
+      "charset-normalizer": "3.5.3",
+      "click": "7.1.2",
+      "colorama": "0.4.6",
+      "docutils": "0.16",
+      "howfairis": "0.14.2",
+      "idna": "3.21",
+      "ratelimit": "2.2.1",
+      "requests": "2.34.2",
+      "ruamel.yaml": "0.16.13",
+      "setuptools": "84.2.1",
+      "soupsieve": "4.1.5",
+      "typing_extensions": "4.16.0",
+      "urllib3": "2.8.0",
+      "voluptuous": "0.11.7"
+    },
+    "pip_check": "passed",
+    "python": "3.12.16"
+  },
+  "record_type": "scoped_fair_transport_qualification",
+  "recorded_on": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "retained_preparation_failures": [
+    {
+      "failure": "Initial Ruff check found six late-bound loop closure findings in the new tests.",
+      "repair": "Bind each loop variable explicitly in its fixture callable; no lint waiver."
+    },
+    {
+      "failure": "First expanded unit run had one error because the constructed requests.Response fixture had no raw stream when closed during retry.",
+      "repair": "Mark the in-memory fixture content consumed, matching a completed response; production response.close remains unchanged."
+    },
+    {
+      "failure": "Initial Pyright check reported five unknown-type narrowings.",
+      "repair": "Apply explicit Record casts after runtime dictionary validation; no typing suppression."
+    },
+    {
+      "failure": "First actual upstream test attempt failed all six subcases before assessment because its cleared environment omitted a UTF-8 locale.",
+      "repair": "Set LANG=C.UTF-8 in the test environment, matching the real child environment."
+    },
+    {
+      "failure": "Second actual upstream test attempt passed classification but failed two assertions because raw upstream colour sequences surrounded the negative markers.",
+      "repair": "Strip terminal colour sequences only for the two test assertions; raw stdout, production output parsing and failure classification remain unchanged."
+    }
+  ],
+  "schema_version": 1,
+  "scope": "Observe the actual pinned howfairis HTTP requests, preserve its raw output and exit code, and withhold advisory scores after transport failures. No live FAIR score, registration, certification or hosted acceptance is established by this receipt.",
+  "source_files": [
+    {
+      "changed": true,
+      "path": "scripts/assurance_fair.py",
+      "sha256": "5b759105d982f3d990ed987e79b6ca937ef0207a7002bf5cb712c878868ade2c",
+      "size_bytes": 17762
+    },
+    {
+      "changed": true,
+      "path": "scripts/tests/test_assurance_fair.py",
+      "sha256": "b811d6199e9047d79bbedee5f8f37c45b9f90541a8bc9bc6097878f8568c1f69",
+      "size_bytes": 27424
+    },
+    {
+      "changed": true,
+      "path": ".github/workflows/fair-software.yml",
+      "sha256": "29ea1d973ed81a9bb0c03239a53d8960554e9cc41c559a7ffae6570c4c573e75",
+      "size_bytes": 2835
+    },
+    {
+      "changed": false,
+      "path": "tools/assurance-fair/build-requirements.txt",
+      "sha256": "6befe51c44b19df087919e9ee31fa114f257ecc12c5831ea26fb7017990bc11f",
+      "size_bytes": 190
+    },
+    {
+      "changed": false,
+      "path": "tools/assurance-fair/requirements.txt",
+      "sha256": "52054eb3ad043ae0c1c580d48e08728f082c8aec953b030de3e059e4790f3b93",
+      "size_bytes": 2074
+    }
+  ],
+  "verification_runtime": {
+    "ownership": "Existing publisher environment reused read-only; not installed into or modified.",
+    "packages": {
+      "coverage": "7.18.0",
+      "diff-cover": "11.0.5",
+      "pyright": "1.1.414",
+      "requests": "2.34.2",
+      "ruff": "0.15.13"
+    },
+    "python": "3.15.2"
+  }
+}

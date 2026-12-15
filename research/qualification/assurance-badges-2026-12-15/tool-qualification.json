@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "source_baseline": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b",
+  "disposition": "source_reviewed_hosted_qualification_pending",
+  "workflow": ".github/workflows/repository-assurance.yml",
+  "branch_required_check_change": false,
+  "local_binary_execution": {
+    "status": "not_performed",
+    "reason": "Insufficient workspace disk; use bounded hosted qualification.",
+    "receipt": null
+  },
+  "alint": {
+    "canonical_repository": "zeropier/alint",
+    "previous_repository": "asamarts/alint",
+    "repository_id": 1214597864,
+    "both_repository_names_resolved_to_same_id": true,
+    "action_revision": "1fad28781688a54ab2c158e8fe31577298437383",
+    "reviewed_installer_sha256": "a58ce4cd7af4ecfd071970dba7e3b571fb55251bd4e9d68e7d5da4eba0840e2d",
+    "reviewed_installer_bytes": 13088,
+    "binary_version": "0.24.0",
+    "release_source_revision": "3bb0e43d751c1933153d32fd2ed907a0c3a49ca1",
+    "archive": {
+      "url": "https://github.com/zeropier/alint/releases/download/v0.24.0/alint-v0.24.0-x86_64-unknown-linux-musl.tar.gz",
+      "bytes": 10484265,
+      "sha256": "8ce7767b2d3da8dcdb932813b2017968403028c67ef4e31bf31b288171a0d5dd",
+      "digest_basis": "Live GitHub release asset descriptor; local bytes not downloaded."
+    },
+    "signature": {
+      "required": true,
+      "verifier_action_revision": "756fe2d284c7292c4e9b62c8a28f1e5629c59532",
+      "verifier_version": "3.1.4",
+      "issuer": "https://token.actions.githubusercontent.com",
+      "identity": "https://github.com/asamarts/alint/.github/workflows/release.yml@refs/tags/v0.24.0",
+      "status": "hosted_execution_pending"
+    },
+    "configuration": ".alint.yml",
+    "bundled_rulesets": [
+      "alint://bundled/oss-baseline@v1",
+      "alint://bundled/ci/github-actions@v1"
+    ],
+    "bundled_rule_count": 18,
+    "severity": "upstream_native",
+    "untrusted_mode": true,
+    "automatic_fixes": false,
+    "baseline_or_suppression": false,
+    "hosted_controls": [
+      "readme_present_exit_0",
+      "readme_absent_warning_exit_0",
+      "merge_marker_error_exit_1",
+      "malformed_workflow_analysis_failure_exit_1",
+      "invalid_config_exit_2"
+    ],
+    "hosted_receipt": null
+  },
+  "repohealth": {
+    "canonical_repository": "spbuilds/repohealth",
+    "repository_id": 1192357624,
+    "binary_version": "0.5.3",
+    "release_source_revision": "5cfba7f0c7bcb3d6eb56e6a986a946c6d8ac09a7",
+    "archive": {
+      "url": "https://github.com/spbuilds/repohealth/releases/download/v0.5.3/repohealth_0.5.3_linux_amd64.tar.gz",
+      "bytes": 1315503,
+      "sha256": "68a2fee769ae8f3652d503d07508a91ec1cf73c8463b6846d030762f6d2459d2",
+      "digest_basis": "Live GitHub release asset descriptor; local bytes not downloaded."
+    },
+    "check_count": 36,
+    "full_git_history_required": true,
+    "mode": "advisory",
+    "score_threshold": null,
+    "custom_scoring_or_exclusions": false,
+    "configuration_guard": ".repohealthrc.yaml must be absent, including symlinks",
+    "native_file_limit": 100000,
+    "native_file_limit_reached_disposition": "fail",
+    "native_observability_limits": [
+      "Dependency/build directories, hidden files below root and unreadable paths are skipped.",
+      "Source-content reader skips binary files and files larger than 100 KiB.",
+      "Source-content reader reads at most 10000 lines per file."
+    ],
+    "hosted_controls": [
+      "readme_present_DOC-01_full",
+      "readme_absent_DOC-01_none",
+      "nonexistent_path_exit_1"
+    ],
+    "hosted_receipt": null
+  },
+  "acceptance": {
+    "actual_candidate_execution": "pending",
+    "current_base_strict_and_privacy_checks": "pending",
+    "independent_review": "pending",
+    "receiving_main_execution": "pending",
+    "scientific_or_fair_acceptance": "not_established_by_these_tools"
+  }
+}
