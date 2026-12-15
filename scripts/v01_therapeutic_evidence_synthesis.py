@@ -104,7 +104,9 @@ class CorpusOverlapAudit(TypedDict):
     duplicate_report_ids: list[str]
     cross_corpus_overlap_clusters: list[str]
     within_corpus_overlap_clusters: list[str]
+    label_collisions_detected: bool
     overlap_detected: bool
+    qualified_patient_identity_evidence_supplied: bool
     unique_patient_count_admitted: bool
     denominator_policy: str
 
@@ -171,6 +173,7 @@ class InterventionSynthesis(TypedDict):
     abstention_aware_consensus_support: float
     cross_extractor_disagreement: bool
     disagreement_flagged: bool
+    dependence_detected: bool
     uncertainty_flagged: bool
     uncertainty_reasons: list[str]
 
@@ -240,6 +243,12 @@ def _require_nonempty_str(value: object, field_name: str, index: int) -> str:
 def _require_strict_bool(value: object, field_name: str, index: int) -> bool:
     if not isinstance(value, bool):
         raise ValueError(f"Record {index} field {field_name!r} must be a bool")
+    return value
+
+
+def _require_strict_bool_arg(value: object, name: str) -> bool:
+    if not isinstance(value, bool):
+        raise ValueError(f"{name} must be a bool")
     return value
 
 
@@ -412,8 +421,14 @@ def _count_origins(records: Sequence[EvidenceRecord]) -> OriginCounts:
 
 def audit_corpus_overlap_and_denominators(
     records: Sequence[Mapping[str, object]],
+    *,
+    qualified_patient_identity_evidence: bool = False,
 ) -> CorpusOverlapAudit:
     """Detect cross-corpus and duplicate-report overlap and separate denominators."""
+    identity_qualified = _require_strict_bool_arg(
+        qualified_patient_identity_evidence,
+        "qualified_patient_identity_evidence",
+    )
     validated = validate_evidence_records(records)
 
     report_counts: dict[str, int] = {}
@@ -445,11 +460,15 @@ def audit_corpus_overlap_and_denominators(
     )
 
     overlap_detected = bool(duplicate_report_ids or cross_corpus_clusters or within_corpus_clusters)
-    policy = (
-        "overlap_detected_pooled_unique_patient_count_blocked_denominators_separated"
-        if overlap_detected
-        else "disjoint_clusters_verified_raw_and_cluster_denominators_separated"
-    )
+    unique_patient_count_admitted = (not overlap_detected) and identity_qualified
+    if overlap_detected:
+        policy = "overlap_detected_pooled_unique_patient_count_blocked_denominators_separated"
+    elif identity_qualified:
+        policy = "qualified_identity_verified_no_label_collisions_denominators_separated"
+    else:
+        policy = (
+            "no_label_collisions_detected_unique_patient_count_unadmitted_without_identity_evidence"
+        )
 
     return {
         "raw_report_count": len(validated),
@@ -460,8 +479,10 @@ def audit_corpus_overlap_and_denominators(
         "duplicate_report_ids": duplicate_report_ids,
         "cross_corpus_overlap_clusters": cross_corpus_clusters,
         "within_corpus_overlap_clusters": within_corpus_clusters,
+        "label_collisions_detected": overlap_detected,
         "overlap_detected": overlap_detected,
-        "unique_patient_count_admitted": not overlap_detected,
+        "qualified_patient_identity_evidence_supplied": identity_qualified,
+        "unique_patient_count_admitted": unique_patient_count_admitted,
         "denominator_policy": policy,
     }
 
@@ -707,13 +728,7 @@ def synthesize_therapeutic_evidence(
         distinct_clusters = sorted({rec["overlap_cluster_id"] for rec in group})
         distinct_extractors = sorted({rec["extractor_id"] for rec in group})
 
-        cluster_to_corpora: dict[str, set[str]] = {}
-        for rec in group:
-            cid = rec["overlap_cluster_id"]
-            if cid not in cluster_to_corpora:
-                cluster_to_corpora[cid] = set()
-            cluster_to_corpora[cid].add(rec["corpus_id"])
-        has_cross_corpus_overlap = any(len(corpora) > 1 for corpora in cluster_to_corpora.values())
+        intervention_overlap = audit_corpus_overlap_and_denominators(group)
 
         status_counts: dict[str, int] = {status: 0 for status in OUTCOME_STATUS_ORDER}
         report_statuses: dict[str, set[str]] = {}
@@ -777,8 +792,12 @@ def synthesize_therapeutic_evidence(
             uncertainty_reasons.append("low_selective_coverage")
         if len(distinct_clusters) < 2:
             uncertainty_reasons.append("single_cluster_only")
-        if has_cross_corpus_overlap:
+        if intervention_overlap["cross_corpus_overlap_clusters"]:
             uncertainty_reasons.append("cross_corpus_overlap_present")
+        if intervention_overlap["duplicate_report_ids"]:
+            uncertainty_reasons.append("duplicate_report_ids_detected")
+        if intervention_overlap["within_corpus_overlap_clusters"]:
+            uncertainty_reasons.append("within_corpus_overlap_clusters_detected")
 
         uncertainty_flagged = bool(uncertainty_reasons)
         any_disagreement = any_disagreement or disagreement_flagged
@@ -805,6 +824,7 @@ def synthesize_therapeutic_evidence(
             "abstention_aware_consensus_support": abstention_aware_support,
             "cross_extractor_disagreement": cross_extractor_disagreement,
             "disagreement_flagged": disagreement_flagged,
+            "dependence_detected": intervention_overlap["overlap_detected"],
             "uncertainty_flagged": uncertainty_flagged,
             "uncertainty_reasons": uncertainty_reasons,
         }
@@ -1123,6 +1143,10 @@ def run_qualification_suite(seed: int = QUALIFICATION_SEED) -> QualificationSuit
         "well_calibrated_separates_abstention_missing": (
             cal_eval["abstention_rate"] > 0.0 and cal_eval["missingness_rate"] > 0.0
         ),
+        "distinct_labels_do_not_admit_unique_patients": (
+            not cal_eval["overlap_audit"]["overlap_detected"]
+            and not cal_eval["overlap_audit"]["unique_patient_count_admitted"]
+        ),
         "overlap_detected_and_unique_patients_blocked": (
             ovl_summary["overlap_audit"]["overlap_detected"]
             and not ovl_summary["overlap_audit"]["unique_patient_count_admitted"]
@@ -1184,6 +1208,14 @@ def build_method_spec() -> MethodSpecReport:
         "governance_boundaries": [
             "Abstention is never conflated with missingness or observed clinical absence.",
             "Cross-corpus or duplicate-report overlap blocks pooled unique-patient counting.",
+            (
+                "Distinct report or cluster labels alone never admit unique-patient counting "
+                "without independently qualified identity evidence."
+            ),
+            (
+                "Within-corpus duplicate reports and repeated overlap clusters flag synthesis "
+                "uncertainty while preserving raw evidence counts."
+            ),
             "Patient identifiers and clinical dosing advice fail closed at record validation.",
             "Qualification artifacts never promote V01 milestones or admit clinical deployment.",
         ],

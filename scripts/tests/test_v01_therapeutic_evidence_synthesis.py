@@ -179,18 +179,49 @@ class ValidationGuardTests(unittest.TestCase):
 
 
 class OverlapAuditTests(unittest.TestCase):
-    def test_disjoint_corpora_admit_separate_denominators(self) -> None:
+    def test_distinct_labels_keep_unique_patient_count_unadmitted_by_default(self) -> None:
         records = [
             _make_record(report_id="R1", corpus_id="corpus_b", overlap_cluster_id="C1"),
             _make_record(report_id="R2", corpus_id="corpus_a", overlap_cluster_id="C2"),
         ]
         audit = v01.audit_corpus_overlap_and_denominators(records)
         self.assertFalse(audit["overlap_detected"])
-        self.assertTrue(audit["unique_patient_count_admitted"])
+        self.assertFalse(audit["label_collisions_detected"])
+        self.assertFalse(audit["qualified_patient_identity_evidence_supplied"])
+        self.assertFalse(audit["unique_patient_count_admitted"])
         self.assertEqual(audit["raw_report_count"], 2)
         self.assertEqual(audit["distinct_report_count"], 2)
         self.assertEqual(audit["distinct_cluster_count"], 2)
         self.assertEqual(list(audit["corpus_report_counts"].keys()), ["corpus_a", "corpus_b"])
+
+    def test_qualified_patient_identity_flag_admission_and_validation(self) -> None:
+        disjoint = [
+            _make_record(report_id="R1", corpus_id="corpus_a", overlap_cluster_id="C1"),
+            _make_record(report_id="R2", corpus_id="corpus_b", overlap_cluster_id="C2"),
+        ]
+        admitted = v01.audit_corpus_overlap_and_denominators(
+            disjoint, qualified_patient_identity_evidence=True
+        )
+        self.assertFalse(admitted["overlap_detected"])
+        self.assertTrue(admitted["qualified_patient_identity_evidence_supplied"])
+        self.assertTrue(admitted["unique_patient_count_admitted"])
+
+        overlapping = [
+            _make_record(report_id="R1", corpus_id="corpus_a", overlap_cluster_id="SHARED"),
+            _make_record(report_id="R2", corpus_id="corpus_b", overlap_cluster_id="SHARED"),
+        ]
+        blocked = v01.audit_corpus_overlap_and_denominators(
+            overlapping, qualified_patient_identity_evidence=True
+        )
+        self.assertTrue(blocked["overlap_detected"])
+        self.assertFalse(blocked["unique_patient_count_admitted"])
+
+        for bad_flag in (1, 0, "true", None):
+            with self.subTest(bad_flag=bad_flag), self.assertRaises(ValueError):
+                v01.audit_corpus_overlap_and_denominators(
+                    disjoint,
+                    qualified_patient_identity_evidence=bad_flag,  # type: ignore[arg-type]
+                )
 
     def test_cross_corpus_within_corpus_and_duplicate_report_block_unique_patients(self) -> None:
         records = [
@@ -421,6 +452,104 @@ class SynthesisTests(unittest.TestCase):
         indeterminate_arm = syn["interventions"]["explicit_indeterminate"]
         self.assertEqual(indeterminate_arm["consensus_status"], "indeterminate")
         self.assertIn("indeterminate_consensus", indeterminate_arm["uncertainty_reasons"])
+
+    def test_within_corpus_duplicate_and_repeated_cluster_flag_synthesis_uncertainty(self) -> None:
+        exact_counterexample = [
+            _make_record(
+                report_id="R1",
+                corpus_id="A",
+                overlap_cluster_id="K1",
+                extractor_id="ext_1",
+                intervention="duplicated_concordant_arm",
+                field_origin="extracted",
+                outcome_status="beneficial",
+                predicted_prob=0.8,
+                observed_outcome=1,
+            ),
+            _make_record(
+                report_id="R1",
+                corpus_id="A",
+                overlap_cluster_id="K1",
+                extractor_id="ext_1",
+                intervention="duplicated_concordant_arm",
+                field_origin="extracted",
+                outcome_status="beneficial",
+                predicted_prob=0.8,
+                observed_outcome=1,
+            ),
+            _make_record(
+                report_id="R2",
+                corpus_id="A",
+                overlap_cluster_id="K2",
+                extractor_id="ext_1",
+                intervention="duplicated_concordant_arm",
+                field_origin="extracted",
+                outcome_status="beneficial",
+                predicted_prob=0.8,
+                observed_outcome=1,
+            ),
+        ]
+        syn_dup = v01.synthesize_therapeutic_evidence(exact_counterexample)
+        arm = syn_dup["interventions"]["duplicated_concordant_arm"]
+        self.assertTrue(arm["uncertainty_flagged"])
+        self.assertTrue(arm["dependence_detected"])
+        self.assertFalse(arm["disagreement_flagged"])
+        self.assertEqual(arm["total_records"], 3)
+        self.assertEqual(arm["extracted"], 3)
+        self.assertEqual(arm["distinct_clusters"], ["K1", "K2"])
+        self.assertAlmostEqual(arm["abstention_aware_consensus_support"], 1.0)
+        self.assertIn("duplicate_report_ids_detected", arm["uncertainty_reasons"])
+        self.assertIn("within_corpus_overlap_clusters_detected", arm["uncertainty_reasons"])
+
+        within_cluster_only = [
+            _make_record(
+                report_id="R1",
+                corpus_id="A",
+                overlap_cluster_id="K1",
+                intervention="shared_cluster_arm",
+            ),
+            _make_record(
+                report_id="R2",
+                corpus_id="A",
+                overlap_cluster_id="K1",
+                intervention="shared_cluster_arm",
+            ),
+            _make_record(
+                report_id="R3",
+                corpus_id="A",
+                overlap_cluster_id="K2",
+                intervention="shared_cluster_arm",
+            ),
+        ]
+        syn_cluster = v01.synthesize_therapeutic_evidence(within_cluster_only)
+        cluster_arm = syn_cluster["interventions"]["shared_cluster_arm"]
+        self.assertTrue(cluster_arm["uncertainty_flagged"])
+        self.assertTrue(cluster_arm["dependence_detected"])
+        self.assertNotIn("duplicate_report_ids_detected", cluster_arm["uncertainty_reasons"])
+        self.assertIn("within_corpus_overlap_clusters_detected", cluster_arm["uncertainty_reasons"])
+
+        duplicate_report_only = [
+            _make_record(
+                report_id="R1",
+                corpus_id="A",
+                overlap_cluster_id="K1",
+                intervention="duplicate_report_arm",
+            ),
+            _make_record(
+                report_id="R1",
+                corpus_id="A",
+                overlap_cluster_id="K2",
+                intervention="duplicate_report_arm",
+            ),
+        ]
+        syn_report = v01.synthesize_therapeutic_evidence(duplicate_report_only)
+        report_arm = syn_report["interventions"]["duplicate_report_arm"]
+        self.assertTrue(report_arm["uncertainty_flagged"])
+        self.assertTrue(report_arm["dependence_detected"])
+        self.assertIn("duplicate_report_ids_detected", report_arm["uncertainty_reasons"])
+        self.assertNotIn(
+            "within_corpus_overlap_clusters_detected", report_arm["uncertainty_reasons"]
+        )
 
 
 class QualificationSuiteAndCliTests(unittest.TestCase):
