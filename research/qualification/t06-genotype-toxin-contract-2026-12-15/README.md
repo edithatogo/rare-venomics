@@ -45,6 +45,10 @@ Python 3.11+ standard library only.
 | negative_duplicate_json_keys | negative | True |
 | negative_unauthorized_promotion | negative | True |
 | negative_unlinked_execution_attempt | negative | True |
+| negative_closed_schema_per_person_payload | negative | True |
+| negative_unresolved_n0_gate_blocks_exec | negative | True |
+| negative_unpinned_referenced_resource | negative | True |
+| negative_unverified_artifact_rights_hold | negative | True |
 
 ## Contract boundaries
 
@@ -54,6 +58,7 @@ Python 3.11+ standard library only.
 2. All 18 planned toxicology and pharmacogenomics resources retain
    explicit dispositions; held sources never block unrelated
    qualified metadata consumers.
-3. Pre-registered aggregate pathway contrasts remain held while
-   linked human genotype, exposure, outcome, or N1 prerequisites
-   are absent, without promoting T06 milestones or admitting cohorts.
+3. Pre-registered aggregate pathway contrasts enforce a closed
+   schema, require pinned artifacts for every referenced resource,
+   and stay held while linked data, N0/N1 gates, or artifact
+   rights remain unresolved without promoting T06 or cohorts.

@@ -57,13 +57,17 @@ class TestIssue117SafetyGate(unittest.TestCase):
         self.valid_contract = mod.build_valid_preregistration_fixture()
 
     def test_valid_contract_passes_safety_gate(self) -> None:
-        payload = copy.deepcopy(self.valid_contract)
-        payload["meta_tuple"] = (1, None, b"raw-bytes-ignored")
-        result = mod.enforce_issue117_safety_gate(payload, require_contract_flags=True)
+        result = mod.enforce_issue117_safety_gate(self.valid_contract, require_contract_flags=True)
         self.assertTrue(result["safety_gate_passed"])
         self.assertTrue(result["prohibition_1_personal_genotype_blocked"])
         self.assertTrue(result["prohibition_2_clinical_advice_blocked"])
         self.assertTrue(result["prohibition_3_toxin_molecular_blocked"])
+
+        raw_result = mod.enforce_issue117_safety_gate(
+            {"meta_tuple": (1, None, b"raw-bytes-ignored")},
+            require_contract_flags=False,
+        )
+        self.assertTrue(raw_result["safety_gate_passed"])
 
     def test_prohibition_1_personal_genotype_traps(self) -> None:
         bad_agg = copy.deepcopy(self.valid_contract)
@@ -299,19 +303,21 @@ class TestPreregistrationContractValidation(unittest.TestCase):
 
     def test_schema_and_artifact_and_contrast_validation_errors(self) -> None:
         bad = copy.deepcopy(self.contract)
+        bad["schema_version"] = 99
         bad["contract_id"] = ""
         bad["protocol_version"] = "mutable"
         bad["base_revision"] = "short"
         bad["reference_build"] = "GRCh37"
+        bad["narrative_summary"] = ""
         bad["declared_disposition"] = "bogus"
         bad["requested_execution_state"] = "bogus"
-        bad["pinned_artifacts"] = []
-        bad["pathway_contrasts"] = []
+        bad["pinned_artifacts"] = "not-a-list"
+        bad["pathway_contrasts"] = "not-a-list"
         bad["prerequisites"] = "not-a-dict"
         bad["linked_data_status"] = "not-a-dict"
         with self.assertRaises(mod.ContractValidationError) as ctx:
             mod.validate_preregistration_contract(bad, self.portfolio)
-        self.assertGreaterEqual(len(ctx.exception.errors), 10)
+        self.assertGreaterEqual(len(ctx.exception.errors), 12)
 
     def test_detailed_artifact_contrast_and_prereq_item_errors(self) -> None:
         bad = copy.deepcopy(self.contract)
@@ -334,7 +340,7 @@ class TestPreregistrationContractValidation(unittest.TestCase):
             {
                 "artifact_id": "dup-id",
                 "resource_id": "CPIC",
-                "release_version": "2026-10-26",
+                "release_version": "latest",
                 "sha256": "b" * 64,
                 "rights_verified": True,
             },
@@ -403,12 +409,35 @@ class TestPreregistrationContractValidation(unittest.TestCase):
         self.assertIn("invalid HGNC gene symbol", joined)
         self.assertIn("unknown reference resource", joined)
 
+    def _build_satisfied_contract(self) -> dict[str, object]:
+        satisfied = copy.deepcopy(self.contract)
+        prereq = cast(dict[str, object], satisfied["prerequisites"])
+        prereq["n0_gate_status"] = "passed"
+        prereq["n1_gate_status"] = "frozen"
+        linked = cast(dict[str, object], satisfied["linked_data_status"])
+        for key in linked:
+            linked[key] = True
+        satisfied["declared_disposition"] = "admitted_for_execution"
+        satisfied["requested_execution_state"] = "execute_prediction"
+        return satisfied
+
     def test_all_hold_reasons_and_execution_refusal(self) -> None:
         held = copy.deepcopy(self.contract)
         prereq = cast(dict[str, object], held["prerequisites"])
         prereq["v01_clinical_admission_status"] = "held"
         prereq["v02_taxonomy_admission_status"] = "held"
+        prereq["n0_gate_status"] = "held"
         prereq["institutional_gate_status"] = "held"
+        artifacts = cast(list[dict[str, object]], held["pinned_artifacts"])
+        artifacts.append(
+            {
+                "artifact_id": "ctd-metadata-pin-2026-12-15",
+                "resource_id": "CTD",
+                "release_version": "2026-12-15",
+                "sha256": "d" * 64,
+                "rights_verified": False,
+            }
+        )
         contrasts = cast(list[dict[str, object]], held["pathway_contrasts"])
         contrasts[0]["reference_resources_used"] = ["CTD"]
         contrasts[0]["spec_sha256"] = mod.compute_contrast_digest(contrasts[0])
@@ -417,12 +446,117 @@ class TestPreregistrationContractValidation(unittest.TestCase):
         reasons = cast(list[str], res["hold_reasons"])
         self.assertIn("v01_clinical_admission_incomplete", reasons)
         self.assertIn("v02_taxonomy_admission_incomplete", reasons)
+        self.assertIn("n0_gate_unresolved", reasons)
         self.assertIn("institutional_gate_not_cleared", reasons)
         self.assertIn("required_reference_source_held", reasons)
+        self.assertIn("required_artifact_rights_unverified", reasons)
 
         held["declared_disposition"] = "admitted_for_execution"
         with self.assertRaises(mod.ContractValidationError):
             mod.validate_preregistration_contract(held, self.portfolio)
+
+    def test_closed_schema_rejects_per_person_and_unknown_keys(self) -> None:
+        # Codex P2 finding 4937576978 exact payload reproduction
+        per_person = copy.deepcopy(self.contract)
+        per_person["people"] = [{"id": "P1", "diplotype": "CYP2D6 *1/*4"}]
+        with self.assertRaises(mod.SafetyBoundaryError) as ctx:
+            mod.validate_preregistration_contract(per_person, self.portfolio)
+        self.assertEqual(ctx.exception.prohibition, mod.PROHIBITION_PERSONAL_GENOTYPE)
+
+        # Star-allele diplotype inside allowed narrative field also triggers Prohibition 1
+        diplotype_text = copy.deepcopy(self.contract)
+        diplotype_text["narrative_summary"] = "Observed carrier CYP2D6 *1/*4 in pilot."
+        with self.assertRaises(mod.SafetyBoundaryError) as ctx_text:
+            mod.validate_preregistration_contract(diplotype_text, self.portfolio)
+        self.assertEqual(ctx_text.exception.prohibition, mod.PROHIBITION_PERSONAL_GENOTYPE)
+
+        # Arbitrary non-denylisted unknown keys at top level and every nested object
+        unknown_top = copy.deepcopy(self.contract)
+        unknown_top["extra_records"] = [{"uid": "U1", "status": "ok"}]
+        with self.assertRaises(mod.SafetyBoundaryError) as ctx_top:
+            mod.validate_preregistration_contract(unknown_top, self.portfolio)
+        self.assertEqual(ctx_top.exception.prohibition, mod.PROHIBITION_PERSONAL_GENOTYPE)
+        self.assertIn("closed aggregate-only contract schema", str(ctx_top.exception))
+
+        unknown_prereq = copy.deepcopy(self.contract)
+        cast(dict[str, object], unknown_prereq["prerequisites"])["extra_gate"] = "ok"
+        with self.assertRaises(mod.SafetyBoundaryError) as ctx_prereq:
+            mod.validate_preregistration_contract(unknown_prereq, self.portfolio)
+        self.assertIn("root.prerequisites.extra_gate", str(ctx_prereq.exception))
+
+        unknown_linked = copy.deepcopy(self.contract)
+        cast(dict[str, object], unknown_linked["linked_data_status"])["extra_flag"] = False
+        with self.assertRaises(mod.SafetyBoundaryError) as ctx_linked:
+            mod.validate_preregistration_contract(unknown_linked, self.portfolio)
+        self.assertIn("root.linked_data_status.extra_flag", str(ctx_linked.exception))
+
+        unknown_art = copy.deepcopy(self.contract)
+        cast(list[dict[str, object]], unknown_art["pinned_artifacts"])[0]["extra_col"] = "x"
+        with self.assertRaises(mod.SafetyBoundaryError) as ctx_art:
+            mod.validate_preregistration_contract(unknown_art, self.portfolio)
+        self.assertIn("root.pinned_artifacts[0].extra_col", str(ctx_art.exception))
+
+        unknown_contrast = copy.deepcopy(self.contract)
+        cast(list[dict[str, object]], unknown_contrast["pathway_contrasts"])[0]["extra_col"] = "x"
+        with self.assertRaises(mod.SafetyBoundaryError) as ctx_con:
+            mod.validate_preregistration_contract(unknown_contrast, self.portfolio)
+        self.assertIn("root.pathway_contrasts[0].extra_col", str(ctx_con.exception))
+
+    def test_unresolved_n0_gate_keeps_execution_held(self) -> None:
+        # Codex P2 finding 4937576992
+        for unresolved_status in ("held", "not_started"):
+            exec_contract = self._build_satisfied_contract()
+            cast(dict[str, object], exec_contract["prerequisites"])["n0_gate_status"] = (
+                unresolved_status
+            )
+            with self.assertRaises(mod.ContractValidationError) as ctx:
+                mod.validate_preregistration_contract(exec_contract, self.portfolio)
+            self.assertIn("n0_gate_unresolved", ctx.exception.errors)
+
+            held_contract = copy.deepcopy(exec_contract)
+            held_contract["declared_disposition"] = "held_feasibility_gap"
+            held_contract["requested_execution_state"] = "hold_pending_prerequisites"
+            res = mod.validate_preregistration_contract(held_contract, self.portfolio)
+            self.assertTrue(res["valid"])
+            self.assertEqual(res["effective_disposition"], "held_feasibility_gap")
+            self.assertEqual(res["hold_reasons"], ["n0_gate_unresolved"])
+
+    def test_referenced_resource_requires_pinned_artifact(self) -> None:
+        # Codex P2 finding 4937577001: drop Tox-Prot artifact while leaving it referenced
+        for base in (self.contract, self._build_satisfied_contract()):
+            unpinned = copy.deepcopy(base)
+            unpinned["pinned_artifacts"] = [
+                art
+                for art in cast(list[dict[str, object]], unpinned["pinned_artifacts"])
+                if art["resource_id"] != "Tox-Prot"
+            ]
+            with self.assertRaises(mod.ContractValidationError) as ctx:
+                mod.validate_preregistration_contract(unpinned, self.portfolio)
+            joined = "\n".join(ctx.exception.errors)
+            self.assertIn("Tox-Prot", joined)
+            self.assertIn("lacks a pinned artifact", joined)
+
+    def test_unverified_required_artifact_rights_holds_execution(self) -> None:
+        # Codex P2 finding 4937577010: CPIC rights_verified=False valid on held, blocks execution
+        held_unverified = copy.deepcopy(self.contract)
+        cast(list[dict[str, object]], held_unverified["pinned_artifacts"])[0]["rights_verified"] = (
+            False
+        )
+        held_res = mod.validate_preregistration_contract(held_unverified, self.portfolio)
+        self.assertTrue(held_res["valid"])
+        self.assertEqual(held_res["effective_disposition"], "held_feasibility_gap")
+        self.assertIn(
+            "required_artifact_rights_unverified",
+            cast(list[str], held_res["hold_reasons"]),
+        )
+
+        exec_unverified = self._build_satisfied_contract()
+        cast(list[dict[str, object]], exec_unverified["pinned_artifacts"])[0]["rights_verified"] = (
+            False
+        )
+        with self.assertRaises(mod.ContractValidationError) as ctx:
+            mod.validate_preregistration_contract(exec_unverified, self.portfolio)
+        self.assertIn("required_artifact_rights_unverified", ctx.exception.errors)
 
 
 class TestRepoAuditControlsBundleAndCli(unittest.TestCase):
@@ -436,8 +570,8 @@ class TestRepoAuditControlsBundleAndCli(unittest.TestCase):
 
         controls = mod.run_verify_controls()
         self.assertTrue(controls["all_controls_passed"])
-        self.assertEqual(controls["passed_controls"], 14)
-        self.assertEqual(controls["total_controls"], 14)
+        self.assertEqual(controls["passed_controls"], 18)
+        self.assertEqual(controls["total_controls"], 18)
 
     def test_generate_bundle_write_check_force_and_drift(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -458,8 +592,7 @@ class TestRepoAuditControlsBundleAndCli(unittest.TestCase):
             self.assertNotIn(b"\r", readme_raw)
             self.assertTrue(readme_raw.endswith(b"\n"))
             for line in readme_raw.decode("utf-8").splitlines():
-                if not line.lstrip().startswith("|"):
-                    self.assertLessEqual(len(line), 80, f"MD013 violation: {line!r}")
+                self.assertLessEqual(len(line), 80, f"MD013 violation: {line!r}")
 
             # Drift and missing-file check errors
             (out_dir / "README.md").write_text("drifted\n", encoding="utf-8")

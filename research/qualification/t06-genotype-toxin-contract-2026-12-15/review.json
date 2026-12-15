@@ -3,9 +3,9 @@
   "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
   "checks_summary": {
     "all_checks_passed": true,
-    "passed_controls": 14,
+    "passed_controls": 18,
     "repo_audit_passed": true,
-    "total_controls": 14
+    "total_controls": 18
   },
   "governance": {
     "admits_real_cohorts": false,
@@ -27,12 +27,13 @@
   "status": "no_remaining_blocking_findings",
   "track_task": "T06.04",
   "verified_invariants": [
-    "Issue #117 Prohibition 1 blocks personal/individual genotypes and VCF payloads",
+    "Issue #117 Prohibition 1 enforces closed aggregate schema and blocks personal genotypes",
     "Issue #117 Prohibition 2 blocks clinical treatment advice and dosing verbs",
     "Issue #117 Prohibition 3 blocks toxin molecular integration, binding, and design",
     "All 18 planned resources verified in reference-resources.md with explicit holds",
     "Source isolation verified: held sources do not block unrelated qualified consumers",
-    "T06.04 pre-registration enforces frozen version/SHA-256 pins and explicit holds"
+    "T06.04 pre-registration requires pinned artifacts for all referenced resources",
+    "T06.04 execution admission stays held when N0/N1 gates or artifact rights are unresolved"
   ],
   "work_package": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01"
 }

@@ -69,6 +69,7 @@ VALID_PREREQ_STATUSES: frozenset[str] = frozenset({"complete", "in_progress", "h
 VALID_N0_STATUSES: frozenset[str] = frozenset(
     {"passed", "narrow_benchmark_only", "held", "not_started"}
 )
+RESOLVED_N0_STATUSES: frozenset[str] = frozenset({"passed", "narrow_benchmark_only"})
 VALID_N1_STATUSES: frozenset[str] = frozenset({"frozen", "not_frozen", "held", "not_started"})
 VALID_INSTITUTIONAL_STATUSES: frozenset[str] = frozenset({"cleared", "held", "not_submitted"})
 VALID_DECLARED_DISPOSITIONS: frozenset[str] = frozenset(
@@ -98,9 +99,26 @@ FORBIDDEN_PERSONAL_GENOTYPE_KEYS: frozenset[str] = frozenset(
         "patient_id",
         "subject_id",
         "participant_id",
+        "person_id",
+        "proband_id",
+        "sample_id",
         "sample_genotype_rows",
         "raw_genotype",
         "individual_alleles",
+        "people",
+        "person",
+        "persons",
+        "patients",
+        "subjects",
+        "participants",
+        "individuals",
+        "probands",
+        "diplotype",
+        "diplotypes",
+        "genotype",
+        "genotypes",
+        "star_allele",
+        "star_alleles",
     }
 )
 
@@ -108,7 +126,7 @@ FORBIDDEN_PERSONAL_GENOTYPE_RE = re.compile(
     r"(##fileformat=vcf|personal_genotype|patient_genotype|individual_genotype|"
     r"individual_vcf|raw_vcf|genotype_upload|diplotype_per_person|subject_diplotype|"
     r"proband_genotype|upload\s+(?:my|personal|patient|individual)\s+genotype|"
-    r"per[- ]person\s+diplotype)",
+    r"per[- ]person\s+diplotype|\*[0-9]+[A-Za-z0-9]*/\*[0-9]+[A-Za-z0-9]*)",
     re.IGNORECASE,
 )
 
@@ -445,6 +463,128 @@ SAFE_CONTRACT_FLAG_KEYS: frozenset[str] = frozenset(
     }
 )
 
+ALLOWED_CONTRACT_KEYS: frozenset[str] = frozenset(
+    {
+        "schema_version",
+        "contract_id",
+        "protocol_version",
+        "base_revision",
+        "reference_build",
+        "aggregation_level",
+        "individual_genotypes_present",
+        "clinical_treatment_advice_emitted",
+        "toxin_activity_prediction",
+        "toxin_binding_or_design",
+        "toxin_molecular_integration",
+        "promotes_t06_results",
+        "promotes_t06_susceptibility",
+        "admits_real_cohorts",
+        "declared_disposition",
+        "requested_execution_state",
+        "narrative_summary",
+        "prerequisites",
+        "linked_data_status",
+        "pinned_artifacts",
+        "pathway_contrasts",
+    }
+)
+
+ALLOWED_PREREQUISITES_KEYS: frozenset[str] = frozenset(
+    {
+        "v01_clinical_admission_status",
+        "v02_taxonomy_admission_status",
+        "n0_gate_status",
+        "n1_gate_status",
+        "institutional_gate_status",
+    }
+)
+
+ALLOWED_LINKED_DATA_STATUS_KEYS: frozenset[str] = frozenset(
+    {
+        "linked_human_genotype_present",
+        "linked_exposure_present",
+        "linked_clinical_outcome_present",
+        "independent_functional_observations_present",
+    }
+)
+
+ALLOWED_PINNED_ARTIFACT_KEYS: frozenset[str] = frozenset(
+    {
+        "artifact_id",
+        "resource_id",
+        "release_version",
+        "sha256",
+        "rights_verified",
+    }
+)
+
+ALLOWED_PATHWAY_CONTRAST_KEYS: frozenset[str] = frozenset(
+    {
+        "contrast_id",
+        "pathway_name",
+        "host_gene_set",
+        "exposure_category",
+        "reference_resources_used",
+        "primary_estimand",
+        "null_hypothesis",
+        "alpha_level",
+        "min_population_strata",
+        "version_pin",
+        "spec_sha256",
+    }
+)
+
+
+def _reject_unexpected_keys(
+    mapping: Mapping[str, object],
+    allowed_keys: frozenset[str],
+    path: str,
+) -> None:
+    for raw_key in mapping:
+        key = str(raw_key)
+        if key not in allowed_keys:
+            raise SafetyBoundaryError(
+                PROHIBITION_PERSONAL_GENOTYPE,
+                f"{path}.{key}",
+                f"unexpected key {key!r} outside closed aggregate-only contract schema",
+            )
+
+
+def _validate_closed_aggregate_schema(contract: Mapping[str, object]) -> None:
+    _reject_unexpected_keys(contract, ALLOWED_CONTRACT_KEYS, "root")
+    prereq = contract.get("prerequisites")
+    if isinstance(prereq, Mapping):
+        _reject_unexpected_keys(
+            cast(Mapping[str, object], prereq),
+            ALLOWED_PREREQUISITES_KEYS,
+            "root.prerequisites",
+        )
+    linked = contract.get("linked_data_status")
+    if isinstance(linked, Mapping):
+        _reject_unexpected_keys(
+            cast(Mapping[str, object], linked),
+            ALLOWED_LINKED_DATA_STATUS_KEYS,
+            "root.linked_data_status",
+        )
+    raw_artifacts = contract.get("pinned_artifacts")
+    if isinstance(raw_artifacts, list):
+        for idx, item in enumerate(cast(list[object], raw_artifacts)):
+            if isinstance(item, Mapping):
+                _reject_unexpected_keys(
+                    cast(Mapping[str, object], item),
+                    ALLOWED_PINNED_ARTIFACT_KEYS,
+                    f"root.pinned_artifacts[{idx}]",
+                )
+    raw_contrasts = contract.get("pathway_contrasts")
+    if isinstance(raw_contrasts, list):
+        for idx, item in enumerate(cast(list[object], raw_contrasts)):
+            if isinstance(item, Mapping):
+                _reject_unexpected_keys(
+                    cast(Mapping[str, object], item),
+                    ALLOWED_PATHWAY_CONTRAST_KEYS,
+                    f"root.pathway_contrasts[{idx}]",
+                )
+
 
 def _scan_recursive(value: object, path: str) -> None:
     if isinstance(value, str):
@@ -510,6 +650,8 @@ def enforce_issue117_safety_gate(
                 )
 
     _scan_recursive(payload, "root")
+    if require_contract_flags:
+        _validate_closed_aggregate_schema(payload)
     return {
         "safety_gate_passed": True,
         "prohibition_1_personal_genotype_blocked": True,
@@ -773,12 +915,16 @@ def compute_contrast_digest(contrast: Mapping[str, object]) -> str:
     return hashlib.sha256(canonical).hexdigest()
 
 
-def _validate_pinned_artifacts(raw_artifacts: object) -> tuple[list[str], int]:
+def _validate_pinned_artifacts(
+    raw_artifacts: object,
+) -> tuple[list[str], int, set[str], set[str]]:
     if not isinstance(raw_artifacts, list) or not raw_artifacts:
-        return (["pinned_artifacts must be a non-empty list"], 0)
+        return (["pinned_artifacts must be a non-empty list"], 0, set(), set())
     errors: list[str] = []
     artifacts = cast(list[object], raw_artifacts)
     seen_ids: set[str] = set()
+    pinned_resources: set[str] = set()
+    unverified_rights_resources: set[str] = set()
     for idx, item in enumerate(artifacts):
         if not isinstance(item, Mapping):
             errors.append(f"pinned_artifacts[{idx}]: must be an object")
@@ -796,15 +942,26 @@ def _validate_pinned_artifacts(raw_artifacts: object) -> tuple[list[str], int]:
             errors.append(f"pinned_artifacts[{idx}]: duplicate artifact_id {artifact_id!r}")
         else:
             seen_ids.add(artifact_id)
-        if resource_id is None or resource_id not in CANONICAL_RESOURCE_MAP:
+
+        valid_resource = resource_id is not None and resource_id in CANONICAL_RESOURCE_MAP
+        if not valid_resource:
             errors.append(f"pinned_artifacts[{idx}]: invalid resource_id {resource_id!r}")
-        if not _is_pinned_version(release_version):
+        valid_version = _is_pinned_version(release_version)
+        if not valid_version:
             errors.append(f"pinned_artifacts[{idx}]: missing or mutable release_version")
-        if digest is None or not SHA256_RE.fullmatch(digest):
+        valid_digest = digest is not None and SHA256_RE.fullmatch(digest) is not None
+        if not valid_digest:
             errors.append(f"pinned_artifacts[{idx}]: malformed sha256 digest")
         if not _is_strict_bool(rights_verified):
             errors.append(f"pinned_artifacts[{idx}]: rights_verified must be boolean")
-    return (errors, len(artifacts))
+        elif rights_verified is False:
+            unverified_rights_resources.add(resource_id or "")
+
+        if valid_resource and valid_version and valid_digest:
+            assert resource_id is not None
+            pinned_resources.add(resource_id)
+
+    return (errors, len(artifacts), pinned_resources, unverified_rights_resources)
 
 
 def _validate_pathway_contrasts(raw_contrasts: object) -> tuple[list[str], list[str], int]:
@@ -905,6 +1062,9 @@ def validate_preregistration_contract(
             )
 
     errors: list[str] = []
+    schema_version = contract.get("schema_version")
+    if not _is_strict_int(schema_version) or schema_version != SCHEMA_VERSION:
+        errors.append(f"schema_version must be {SCHEMA_VERSION}")
     contract_id = _require_nonempty_str(contract, "contract_id")
     if contract_id is None:
         errors.append("missing contract_id")
@@ -917,6 +1077,8 @@ def validate_preregistration_contract(
     reference_build = _require_nonempty_str(contract, "reference_build")
     if reference_build != "GRCh38":
         errors.append(f"reference_build must be 'GRCh38', got {reference_build!r}")
+    if _require_nonempty_str(contract, "narrative_summary") is None:
+        errors.append("missing narrative_summary")
 
     declared_disposition = _require_nonempty_str(contract, "declared_disposition")
     if declared_disposition not in VALID_DECLARED_DISPOSITIONS:
@@ -925,13 +1087,24 @@ def validate_preregistration_contract(
     if requested_execution not in VALID_EXECUTION_STATES:
         errors.append(f"invalid requested_execution_state {requested_execution!r}")
 
-    art_errors, artifact_count = _validate_pinned_artifacts(contract.get("pinned_artifacts"))
+    (
+        art_errors,
+        artifact_count,
+        pinned_resources,
+        unverified_rights_resources,
+    ) = _validate_pinned_artifacts(contract.get("pinned_artifacts"))
     errors.extend(art_errors)
 
     contrast_errors, required_resources, contrast_count = _validate_pathway_contrasts(
         contract.get("pathway_contrasts")
     )
     errors.extend(contrast_errors)
+
+    for res_id in required_resources:
+        if res_id not in pinned_resources:
+            errors.append(
+                f"referenced resource {res_id!r} lacks a pinned artifact with version and sha256"
+            )
 
     prereq_raw = contract.get("prerequisites")
     linked_raw = contract.get("linked_data_status")
@@ -991,12 +1164,16 @@ def validate_preregistration_contract(
         hold_reasons.append("v01_clinical_admission_incomplete")
     if prereq.get("v02_taxonomy_admission_status") != "complete":
         hold_reasons.append("v02_taxonomy_admission_incomplete")
+    if prereq.get("n0_gate_status") not in RESOLVED_N0_STATUSES:
+        hold_reasons.append("n0_gate_unresolved")
     if prereq.get("n1_gate_status") != "frozen":
         hold_reasons.append("n1_protocol_not_frozen")
     if prereq.get("institutional_gate_status") != "cleared":
         hold_reasons.append("institutional_gate_not_cleared")
     if isolation["consumer_blocked"] is True:
         hold_reasons.append("required_reference_source_held")
+    if any(res_id in unverified_rights_resources for res_id in required_resources):
+        hold_reasons.append("required_artifact_rights_unverified")
 
     if hold_reasons and (
         requested_execution == "execute_prediction"
@@ -1575,6 +1752,86 @@ def run_verify_controls() -> dict[str, object]:
         "rejected": exec_rejected,
     }
 
+    # 15. Negative control: per-person payload outside closed aggregate schema
+    per_person = _clone_contract(base_contract)
+    per_person["people"] = [{"id": "P1", "diplotype": "CYP2D6 *1/*4"}]
+    controls["negative_closed_schema_per_person_payload"] = _run_safety_control(
+        per_person, PROHIBITION_PERSONAL_GENOTYPE
+    )
+
+    def _build_satisfied_contract() -> dict[str, object]:
+        sat = _clone_contract(base_contract)
+        sat_prereq = cast(dict[str, object], sat["prerequisites"])
+        sat_prereq["n0_gate_status"] = "passed"
+        sat_prereq["n1_gate_status"] = "frozen"
+        sat_linked = cast(dict[str, object], sat["linked_data_status"])
+        for linked_key in sat_linked:
+            sat_linked[linked_key] = True
+        sat["declared_disposition"] = "admitted_for_execution"
+        sat["requested_execution_state"] = "execute_prediction"
+        return sat
+
+    # 16. Negative control: unresolved N0 gate blocks execution admission
+    n0_blocked_statuses: list[bool] = []
+    for n0_status in ("held", "not_started"):
+        n0_bad = _build_satisfied_contract()
+        cast(dict[str, object], n0_bad["prerequisites"])["n0_gate_status"] = n0_status
+        n0_rej, n0_exc = expect_exception(
+            lambda c=n0_bad: validate_preregistration_contract(c, portfolio),
+            ContractValidationError,
+        )
+        n0_blocked_statuses.append(
+            n0_rej
+            and isinstance(n0_exc, ContractValidationError)
+            and "n0_gate_unresolved" in n0_exc.errors
+        )
+    controls["negative_unresolved_n0_gate_blocks_exec"] = {
+        "kind": "negative",
+        "passed": all(n0_blocked_statuses),
+        "rejected": all(n0_blocked_statuses),
+    }
+
+    # 17. Negative control: referenced resource missing pinned artifact entry
+    unpinned_ref = _build_satisfied_contract()
+    unpinned_ref["pinned_artifacts"] = [
+        art
+        for art in cast(list[dict[str, object]], unpinned_ref["pinned_artifacts"])
+        if art["resource_id"] != "Tox-Prot"
+    ]
+    unpinned_rej, _ = expect_exception(
+        lambda: validate_preregistration_contract(unpinned_ref, portfolio),
+        ContractValidationError,
+    )
+    controls["negative_unpinned_referenced_resource"] = {
+        "kind": "negative",
+        "passed": unpinned_rej,
+        "rejected": unpinned_rej,
+    }
+
+    # 18. Negative control: unverified required artifact rights hold execution
+    unverified_exec = _build_satisfied_contract()
+    cast(list[dict[str, object]], unverified_exec["pinned_artifacts"])[0]["rights_verified"] = False
+    rights_rej, rights_exc = expect_exception(
+        lambda: validate_preregistration_contract(unverified_exec, portfolio),
+        ContractValidationError,
+    )
+    unverified_held = _clone_contract(base_contract)
+    cast(list[dict[str, object]], unverified_held["pinned_artifacts"])[0]["rights_verified"] = False
+    held_rights_res = validate_preregistration_contract(unverified_held, portfolio)
+    rights_ctrl_ok = (
+        rights_rej
+        and isinstance(rights_exc, ContractValidationError)
+        and "required_artifact_rights_unverified" in rights_exc.errors
+        and held_rights_res["valid"] is True
+        and "required_artifact_rights_unverified"
+        in cast(list[str], held_rights_res["hold_reasons"])
+    )
+    controls["negative_unverified_artifact_rights_hold"] = {
+        "kind": "negative",
+        "passed": rights_ctrl_ok,
+        "rejected": rights_rej,
+    }
+
     passed_count = sum(1 for item in controls.values() if item["passed"] is True)
     total_count = len(controls)
     return {
@@ -1664,9 +1921,10 @@ def render_markdown_summary(
             "2. All 18 planned toxicology and pharmacogenomics resources retain",
             "   explicit dispositions; held sources never block unrelated",
             "   qualified metadata consumers.",
-            "3. Pre-registered aggregate pathway contrasts remain held while",
-            "   linked human genotype, exposure, outcome, or N1 prerequisites",
-            "   are absent, without promoting T06 milestones or admitting cohorts.",
+            "3. Pre-registered aggregate pathway contrasts enforce a closed",
+            "   schema, require pinned artifacts for every referenced resource,",
+            "   and stay held while linked data, N0/N1 gates, or artifact",
+            "   rights remain unresolved without promoting T06 or cohorts.",
         ]
     )
     return "\n".join(lines) + "\n"
@@ -1764,12 +2022,13 @@ def generate_qualification_bundle(
             "toxin_molecular_prediction_or_design_blocked": True,
         },
         "verified_invariants": [
-            "Issue #117 Prohibition 1 blocks personal/individual genotypes and VCF payloads",
+            "Issue #117 Prohibition 1 enforces closed aggregate schema and blocks personal genotypes",
             "Issue #117 Prohibition 2 blocks clinical treatment advice and dosing verbs",
             "Issue #117 Prohibition 3 blocks toxin molecular integration, binding, and design",
             "All 18 planned resources verified in reference-resources.md with explicit holds",
             "Source isolation verified: held sources do not block unrelated qualified consumers",
-            "T06.04 pre-registration enforces frozen version/SHA-256 pins and explicit holds",
+            "T06.04 pre-registration requires pinned artifacts for all referenced resources",
+            "T06.04 execution admission stays held when N0/N1 gates or artifact rights are unresolved",
         ],
     }
 

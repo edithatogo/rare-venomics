@@ -7,6 +7,11 @@
     "all_controls_passed": true,
     "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
     "controls": {
+      "negative_closed_schema_per_person_payload": {
+        "kind": "negative",
+        "observed_prohibition": "prohibition_1_personal_genotype_upload",
+        "passed": true
+      },
       "negative_duplicate_json_keys": {
         "kind": "negative",
         "passed": true,
@@ -71,6 +76,21 @@
         "passed": true,
         "rejected": true
       },
+      "negative_unpinned_referenced_resource": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
+      "negative_unresolved_n0_gate_blocks_exec": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
+      "negative_unverified_artifact_rights_hold": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
       "positive_cross_consumer_hold_isolation": {
         "consumer_status": "unblocked_isolated_from_unrelated_holds",
         "kind": "positive",
@@ -85,12 +105,12 @@
       }
     },
     "issue_ref": 117,
-    "passed_controls": 14,
+    "passed_controls": 18,
     "promotes_t06_results": false,
     "promotes_t06_susceptibility": false,
     "schema_version": 1,
     "seed": 20261215,
-    "total_controls": 14,
+    "total_controls": 18,
     "track_task": "T06.04",
     "work_package": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01"
   },
