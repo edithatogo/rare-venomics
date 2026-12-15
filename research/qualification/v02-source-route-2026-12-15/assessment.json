@@ -1,0 +1,226 @@
+{
+  "schema_version": 1,
+  "record_type": "v02_source_route_review",
+  "recorded_on": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "base_revision": "98ee6cbe4c07ed72cf703f534d565e7cfed1245b",
+  "scope": "Publication, archive metadata and author documentation only. This record neither receives biological payloads nor admits an analysis.",
+  "museumvenomics": {
+    "publication": {
+      "doi": "10.1111/2041-210x.70457",
+      "url": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70457",
+      "published_online": "2026-12-07",
+      "locations": [
+        "Abstract",
+        "Methods 2.1 and 2.3",
+        "Results 3.1",
+        "Data availability statement",
+        "Supporting-information description"
+      ],
+      "archive_doi": "10.5281/zenodo.24184640"
+    },
+    "archive": {
+      "metadata_url": "https://zenodo.org/api/records/24184640",
+      "observed_at": "2026-12-14T21:24:46.648011+00:00",
+      "http_status": 200,
+      "response_bytes": 4989,
+      "response_sha256": "ec8b8cd872bd794483eb322ae3c63aa868d1a921ce896f2bfa62be53b7569111",
+      "version_doi": "10.5281/zenodo.24184640",
+      "concept_doi": "10.5281/zenodo.24184639",
+      "version": "v1.0.0",
+      "publication_date": "2026-11-13",
+      "provider_access": "open",
+      "provider_licence": "cc-zero",
+      "related_repository_tag": "https://github.com/DEsquerre/MuseumVenomics/tree/v1.0.0",
+      "advertised_file": {
+        "name": "DEsquerre/MuseumVenomics-v1.0.0.zip",
+        "bytes": 556010,
+        "provider_checksum": "md5:58a6689ac0e94f601fb0e406173e2452",
+        "downloaded": false,
+        "checksum_independently_verified": false,
+        "contents_verified": false
+      },
+      "interpretation": "The metadata establishes a versioned archive route and its declared repository relationship. It does not verify the ZIP's bytes, contents or equality with the Git tree."
+    },
+    "datacite": {
+      "url": "https://api.datacite.org/dois/10.5281/zenodo.24184640",
+      "observed_at": "2026-12-14T21:24:46.648660+00:00",
+      "http_status": 200,
+      "response_bytes": 11207,
+      "response_sha256": "8b654cc8e82ae658b218e7fecee01368fb22d05a3bd34cb9d50c8db2875856de",
+      "state": "findable",
+      "version": "v1.0.0",
+      "rights_identifier": "cc0-1.0",
+      "related_tag_matches_zenodo": true
+    },
+    "crossref": {
+      "url": "https://api.crossref.org/works/10.1111/2041-210x.70457",
+      "observed_at": "2026-12-14T21:24:46.648981+00:00",
+      "http_status": 200,
+      "response_bytes": 17958,
+      "response_sha256": "4c72824eb42f53f62e5e8ba3d60e1375b1e0b81266d9bcd904b82b8e7d3ca226",
+      "published_online": "2026-12-07",
+      "version_of_record_licence": "http://creativecommons.org/licenses/by-nc-nd/4.0/",
+      "interpretation": "The article and the archive have separately observed licences; neither observation is transferred to another object."
+    },
+    "repository": {
+      "url": "https://github.com/DEsquerre/MuseumVenomics",
+      "tag": "v1.0.0",
+      "tag_commit": "44f7965fc77f019da1f3cba59ebb2effec3739c9",
+      "observed_main_commit": "44f7965fc77f019da1f3cba59ebb2effec3739c9",
+      "commit_date": "2026-11-13T04:32:59Z",
+      "tree": "14f0f80fcf197daeefd0b44aaf047deb7e0b095b",
+      "tree_listing_truncated": false,
+      "documentation": [
+        {
+          "path": "README.md",
+          "git_blob": "d19c41e1fae20814634e55502158314bb238ecf8",
+          "provider_bytes": 7804,
+          "read": true
+        },
+        {
+          "path": "LICENSE",
+          "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "provider_bytes": 7048,
+          "read": true
+        }
+      ],
+      "data_or_analysis_files_read": [],
+      "author_code_executed": false,
+      "readme_archive_placeholder": "https://doi.org/10.5281/zenodo.XXXXXXX",
+      "readme_raw_accession_placeholder": "PXDXXXXXX",
+      "raw_accession": null,
+      "raw_accession_search_scope": "No concrete PXD accession in the inspected README, archive metadata or rendered final article. No claim about all repositories or supplements."
+    },
+    "documentation_findings": [
+      {
+        "id": "MV01",
+        "topic": "Biological units",
+        "observation": "The README reports 61 preserved snakes, 92 analysed sample rows, 413 published profiles and same-individual comparisons in five species.",
+        "disposition": "Author-reported counts with different units, not an independently verified animal total. No row-level pairing, independence or overlap assessment was performed."
+      },
+      {
+        "id": "MV02",
+        "topic": "Species counts",
+        "observation": "The abstract reports 31 elapids and seven viperids; Methods 2.1 reports 34 elapid species and four viperids; Results 3.1 reports 31 hydrophiinae species and seven viperids.",
+        "disposition": "Preserve the conflicting prose. The selected split and any relationship to exclusions remain unresolved."
+      },
+      {
+        "id": "MV03",
+        "topic": "Exclusions",
+        "observation": "Methods 2.3 describes five low-content gland exclusions. The publisher's supporting-information description says nine below-threshold samples. The README describes nine excluded records with mixed reasons.",
+        "disposition": "The prose does not supply one reconciled exclusion account. Do not convert all nine README exclusions into the same threshold failure."
+      },
+      {
+        "id": "MV04",
+        "topic": "Measurement stages",
+        "observation": "The paper describes an all-identified-protein denominator followed by removal of non-venom proteins. The README describes a venom-protein denominator for the processed summary and a later restricted-family renormalisation.",
+        "disposition": "These may be different processing stages, not a demonstrated numerical contradiction. Any future benchmark must select and qualify its actual representation."
+      },
+      {
+        "id": "MV05",
+        "topic": "Missingness",
+        "observation": "The README distinguishes study-summary zeros from unreported literature entries. The publisher's Table S3 description allows blanks for not detected or not reported.",
+        "disposition": "Preserve source- and representation-specific meanings. Do not recode literature blanks as zero or biological absence; the narrower README wording does not resolve each blank."
+      },
+      {
+        "id": "MV06",
+        "topic": "Archive and raw-data links",
+        "observation": "The final publisher and Zenodo/DataCite resolve the archive DOI and version despite the README placeholder. The raw-data accession remains a placeholder in the inspected documentation.",
+        "disposition": "Archive metadata identity is resolved. Raw-data location and archive payload verification remain separate unknowns; raw files are not a universal prerequisite for a processed-output-only question."
+      }
+    ]
+  },
+  "n0": {
+    "gate": "N0",
+    "question": "Can the released MuseumVenomics processed representation support a reproducibility benchmark with its reported biological units, exclusions and measurement denominator preserved?",
+    "decision": "benchmark-only",
+    "current_scope": "Narrow to documentation qualification; no N1 freeze or analysis admission.",
+    "closest_work": {
+      "doi": "10.1111/2041-210x.70457",
+      "overlap": "The source paper already studies preservation age, preserved-gland versus milked-venom concordance and same-individual comparisons."
+    },
+    "novelty": "Replaying those comparisons would be a reproducibility contribution, not a newly discovered preservation or biological effect.",
+    "impact": "The versioned documentation route is useful for a later source-specific reproducibility decision.",
+    "feasibility": "Documentation and declared archive identity are now traceable. Payload integrity, actual row units, exclusion mapping and the selected measurement representation remain unqualified.",
+    "journal_fit": "No standalone manuscript or journal target is selected for this documentation increment. Combine it with the existing provenance and reproducibility work.",
+    "existing_inputs_decision": "combine / benchmark-only",
+    "existing_inputs_basis": "The received Bothrops Table 2 benchmark and V02 curation already address reconstructable units and denominators. No unexecuted independent animal comparison was evidenced in the inspected received-source set.",
+    "existing_evidence": [
+      "research/qualification/scientific-use-2026-12-12/README.md",
+      "research/qualification/venomics-curation-2026-12-11/v02/README.md",
+      "research/qualification/venomics-evidence-resolution-2026-12-12/bothrops/README.md",
+      "research/qualification/v02-data-inclusion-2026-12-14/README.md"
+    ],
+    "search_scope": "Targeted primary-publication and repository documentation review, not a systematic review or a field-wide reporting-quality estimate.",
+    "searches": [
+      {
+        "provider": "web search, independent reviewer",
+        "query": "venomics reproducibility reporting biological replicates individual specimens proteomics minimum information",
+        "result": "Existing metadata/reporting work and source-overlap context; no independently admitted comparison added."
+      },
+      {
+        "provider": "web search, independent reviewer",
+        "query": "venomics metadata FAIR data biological unit venom proteomics reproducibility",
+        "result": "Existing metadata representation work; no new framework warranted."
+      },
+      {
+        "provider": "web system1",
+        "query": "\"10.1111/2041-210X.70457\"",
+        "recency_days": 30,
+        "result": "Final publisher page and its data-availability statement located and opened."
+      },
+      {
+        "provider": "web system1",
+        "query": "\"10.5281/zenodo.24184640\"",
+        "recency_days": 30,
+        "result": "Exact archive subsequently resolved through primary Zenodo and DataCite metadata."
+      }
+    ],
+    "coverage": "Unpaginated targeted search responses and exact-identity follow-up. Search-indexed README text was checked against the immutable live GitHub document; stale wording was not used as a current discrepancy."
+  },
+  "morbakka": {
+    "status": "Publication-status observation resolved; scientific discrepancies unresolved.",
+    "crossmark_url": "https://crossmark.crossref.org/dialog-content?doi=10.1080%2F23802359.2026.2657115&domain=pdf&date_stamp=2026-04-24",
+    "observed_at": "2026-12-14T21:24:46.649241+00:00",
+    "http_status": 200,
+    "response_bytes": 12675,
+    "response_sha256": "de1202198ceb0e1ac8760e0de342a3e28f685ff570e3c8abecc5b0de8df69d89",
+    "displayed_status": "Document is current",
+    "listed_update_entries": 0,
+    "interpretation": "This dated live observation supersedes only the earlier unverified Crossmark observation. It does not reconcile the exact 702-bp reference, voucher aliases or collection date.",
+    "prior_record": "research/qualification/v02-source-semantics-2026-12-15/assessment.json"
+  },
+  "crotalus": {
+    "status": "No source-definition change justified.",
+    "additional_search_scope": [
+      "Exact deposited filename in GitHub code search: three complete matches, all in rare-venomics.",
+      "Primary-paper documentation-link inventory: no study code/archive link surfaced.",
+      "PLOS peer-review-history route: HTTP 404.",
+      "Primary bioRxiv page could not be inspected; indexed references do not establish its contents."
+    ],
+    "unresolved": [
+      "Exact Scaffold version, report/export and transformation",
+      "Row/feature key and repeated-cell/duplicate meaning",
+      "Count-to-average mapping and denominator/inclusion rules",
+      "Whole-sequence versus displayed domain-coverage mapping",
+      "Absent-row, blank, zero and non-detection meaning"
+    ],
+    "interpretation": "A bounded negative documentation search, not proof that no author code or dictionary exists.",
+    "prior_record": "research/qualification/v02-source-semantics-2026-12-15/assessment.json"
+  },
+  "boundaries": {
+    "specimen_payloads_acquired": false,
+    "specimen_payloads_processed": false,
+    "sequence_or_activity_analysis": false,
+    "experiment_planning": false,
+    "clinical_linkage_extended": false,
+    "source_data_published": false,
+    "third_party_contact": false,
+    "current_use_rights": "Existing owner determination retained; rights were not reopened.",
+    "source_catalogue": "MuseumVenomics is a documented external lead, not an added received biological source family.",
+    "milestones": "No changes to the dependency ledger or accepted finite scientific scopes.",
+    "prose_review": "Human prose edit performed directly; Authentext was unavailable and was not run."
+  }
+}
