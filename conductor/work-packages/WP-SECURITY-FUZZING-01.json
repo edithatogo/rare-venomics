@@ -1,13 +1,13 @@
 {
   "id": "WP-SECURITY-FUZZING-01",
-  "objective": "Add an Atheris-compatible fuzzing harness and deterministic corpus test suite covering public T02 and T05 qualification parsers and validators to remediate OpenSSF Scorecard FuzzingID (alert #4).",
+  "objective": "Add an Atheris-compatible fuzzing harness and deterministic corpus test suite covering public T02 and T05 qualification parsers and validators to remediate OpenSSF Scorecard FuzzingID (alert #4). Reconcile the received PR #283 increment and repair decoder-limit and numeric-overflow rejection without hiding target failures. Provider-side alert closure remains unverified.",
   "status": "active",
   "milestones": [
     "A02.security_supply_chain",
     "A05.advanced_verification"
   ],
   "integrator": "root",
-  "branch": "security/fuzzing-harness-20261214",
+  "branch": "review/fuzz-numeric-findings-20261215",
   "pull_request": null,
   "acceptance": [
     "Fuzz harness exercises public validation and parsing entry points on main (T02 regional/pathway config, probe-list, binning, and BH validators; T05 frozen mapping fingerprint, pairing partition, and linear-system solver) without modifying scientific milestones or WP-ASSURANCE-01 paths.",
@@ -26,11 +26,19 @@
         "conductor/work-packages/WP-SECURITY-FUZZING-01.json",
         "fuzz/README.md",
         "fuzz/fuzz_qualification_parsers.py",
-        "scripts/tests/test_fuzz_qualification_parsers.py"
+        "scripts/tests/test_fuzz_qualification_parsers.py",
+        "research/qualification/fuzz-review-repair-2026-12-15/receiving-review.json"
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "receiving",
+      "path": "research/qualification/fuzz-review-repair-2026-12-15/receiving-review.json",
+      "sha256": "d669b9d692862816ba008ba8a3ef5707a8b61751368bdee85201c0317f6b4f0e",
+      "source_sha": "f4b5bae78e53f26b146e61dd05d08e6215971a89"
+    }
+  ],
   "exclusions": [
     "Does not modify WP-ASSURANCE-01 workflows, Ruleset 28329335, conductor/dependencies.json, or scientific milestone statuses.",
     "Does not add external dependencies to pyproject.toml or uv.lock."
