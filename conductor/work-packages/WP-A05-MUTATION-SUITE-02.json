@@ -7,7 +7,7 @@
   ],
   "integrator": "root",
   "branch": "feat/a05-statistical-mutation-audit-20261215",
-  "pull_request": null,
+  "pull_request": 338,
   "acceptance": [
     "Implement pure Python 3.11+ stdlib scripts/a05_statistical_mutation_audit.py seeding 12 unique-anchor (count == 1) in-memory mutations across six Wave 5-7 modules (t03_shared_control_contrasts, t04_negative_transfer_guard, t06_complement_pgx_contract, a08_biocroissant_validator, v01_v02_concordance_audit, t07_sesame_parity_audit) in isolated child processes with pre- and post-run SHA-256 immutability checks and strict timeouts.",
     "Verify synthetic negative controls (verify-controls) proving fail-closed detection of surviving mutants (survived > 0 -> all_killed: false and non-zero exit), missing/ambiguous mutant anchors (count != 1), and strict --overwrite refusal.",
