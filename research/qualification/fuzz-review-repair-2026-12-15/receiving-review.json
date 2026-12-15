@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "package_id": "WP-SECURITY-FUZZING-01",
+  "status": "Original increment received; bounded numeric review follow-up awaiting integrated verification and receiving.",
+  "original_receiving": {
+    "pull_request": 283,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/283",
+    "source_sha": "f4b5bae78e53f26b146e61dd05d08e6215971a89",
+    "receiving_merge_sha": "d828fafcf6a3f29104493a8dd1aef2ece186244e",
+    "merged_by_other_owner_or_process": true,
+    "source_merge_baseline_file_identity": "All files listed below were byte-identical at the original PR head, its receiving merge, and the historical baseline. The receiving merge is an ancestor of that baseline.",
+    "historical_baseline": {
+      "source_sha": "38716898b6de6a1693fdfc964b69924bb8822e09",
+      "strict_run_id": 49454865297,
+      "strict_job_id": 152237207096,
+      "conclusion": "success",
+      "job_completed_at": "2026-12-15T03:30:48Z",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49454865297/job/152237207096"
+    },
+    "verification_scope": "This receipt verifies the original received files on the historical baseline. It does not verify the follow-up or any newer main revision."
+  },
+  "followup": {
+    "branch": "review/fuzz-numeric-findings-20261215",
+    "contribution_parent_sha": "38716898b6de6a1693fdfc964b69924bb8822e09",
+    "commit_sha": null,
+    "received_on_main": false,
+    "files": [
+      {
+        "path": "fuzz/fuzz_qualification_parsers.py",
+        "received_sha256": "24817e481c6be4af5959b7d7f74a1ed91f725e8b8bf0bdbfd4e42b0e6172bc12",
+        "followup_sha256": "60df84ef5f2d9f3112db1c102ceadd17de2f91cc2a32ff4d03f49b53b90a593f",
+        "followup_git_blob": "14c73ec21308919804f7a249417a4bf5f6129004"
+      },
+      {
+        "path": "scripts/tests/test_fuzz_qualification_parsers.py",
+        "received_sha256": "cdbdaff59ee00b5f8c33b695b354613a56d8a6953bc2287c4d1ede102497d365",
+        "followup_sha256": "ae87299959bdc7f8c00b8181c9e22d175caf2949a95f27d7544f79bd3ac5024c",
+        "followup_git_blob": "23901b7750510b1e90085cc36ffd9e775221432b"
+      },
+      {
+        "path": "fuzz/README.md",
+        "received_sha256": "4a8e54ae92ec9e0a5f267a5b7b08ad0bf9eb187cb78ea920da62f0daaca278dd",
+        "followup_sha256": "54b05e44517b9c25bf8163e0d4b8a96f3ced0d0071a5454ae3275a28b778c585",
+        "followup_git_blob": "73ad558829b9db553dc768319136e465424a59d6"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "thread_id": "PRRT_kwDOV3QfPM7ELl1-",
+      "comment_id": 4923771483,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923771483",
+      "repair": "Catch the plain ValueError from a 4301-digit JSON integer only within decoding. Dispatch exceptions retain their existing behavior."
+    },
+    {
+      "thread_id": "PRRT_kwDOV3QfPM7ELl2B",
+      "comment_id": 4923771488,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923771488",
+      "repair": "Reject non-finite or float-unrepresentable numeric adapter inputs, including a 400-digit integer, before target calls. Unexpected target exceptions still propagate."
+    }
+  ],
+  "contribution_verification": {
+    "contributor": "/root/pr_review_279_280",
+    "input_scope": "Synthetic only",
+    "python": "3.15.2",
+    "original_tests": {
+      "passed": 2
+    },
+    "regressions_on_original": {
+      "test_methods": 7,
+      "failures": 18,
+      "errors": 13
+    },
+    "repaired_tests": {
+      "passed": 7,
+      "failures": 0,
+      "errors": 0
+    },
+    "coverage_of_repairs": "Six numeric locations with positive and negative 400-digit integers, both infinities and NaN; representable 0.25 controls; decoder-limit handling; target-overflow and dispatch-ValueError propagation. Existing canonical-enum and instrumentation repairs remain.",
+    "lint": "Ruff check/format and git diff --check passed.",
+    "supplemental_typing": {
+      "tool": "Pyright 1.1.414",
+      "files_checked": 1,
+      "errors": 0,
+      "warnings": 1,
+      "exit_code": 0,
+      "warning": "Optional Atheris source is absent in the canonical Python 3.15.2 environment. This supplemental check is outside the configured CI typing includes; no exemption was added."
+    },
+    "supplemental_coverage": {
+      "statements_covered": 110,
+      "statements_total": 119,
+      "branches_covered": 40,
+      "branches_total": 44,
+      "combined_percent": 92.02453987730061,
+      "branch_percent": 90.9090909090909,
+      "excluded_lines": 0,
+      "scope": "Separate from the required repository CI coverage gate; native entry is evidenced below."
+    },
+    "source_receipt_sha256": "c52616203293c2288e51afb0870ec7daa6d1879f93c05c4aabf9ac0b162c67ac"
+  },
+  "native_smoke": {
+    "actual_execution": true,
+    "python": "3.14.11",
+    "atheris": "3.1.0",
+    "seed": 20261214,
+    "initial_seed_files": 26,
+    "initial_seed_bytes": 11147,
+    "runs": 1000,
+    "exit_code": 0,
+    "instrumented_functions": 3437,
+    "coverage_feedback": [
+      339,
+      346
+    ],
+    "feature_feedback": [
+      401,
+      419
+    ],
+    "input_manifest_sha256": "39c546d2b0181d6067202417521f02b6b83359478d904313e2123bcc4dd1e9d6",
+    "log_sha256": "f139a8101bd40d99a26f47d18d80f2fcd3deaa94fe4ead50d54349f6cb3d874f",
+    "warnings": [
+      "__sanitizer_acquire_crash_state unavailable",
+      "__sanitizer_print_stack_trace unavailable",
+      "__sanitizer_set_death_callback unavailable",
+      "Ignored logging weakref callback TypeError during interpreter shutdown after the completed run."
+    ],
+    "scope": "No target crash observed in this bounded synthetic smoke run. This does not establish exhaustive fuzzing or sanitizer operation.",
+    "command": "python fuzz/fuzz_qualification_parsers.py -atheris_runs=1000 -seed=20261214 -max_len=16384 -timeout=5 <synthetic-corpus-directory>"
+  },
+  "independent_review": {
+    "reviewer": "/root/pr_review_281_282",
+    "kind": "Actual independent agent review; not external peer review.",
+    "verdict": "Accepted all three exact file hashes; no blockers.",
+    "checks": [
+      "All five added targeted test methods passed.",
+      "Independently reproduced the plain decoder ValueError and integer-to-float OverflowError, and confirmed the repaired harness returns normally for both malformed inputs.",
+      "Injected target RuntimeError propagated; numeric target exceptions are not swallowed.",
+      "A mocked Atheris module confirmed instrument_all, Setup, then Fuzz and the callback identity. This review check was mocked, not native execution.",
+      "Inspected narrow error handling, TypeGuard narrowing, unchanged canonical enums, input bounds and expected target rejection handling."
+    ],
+    "unresolved_dissent": []
+  },
+  "provider_alert_closure": {
+    "established": false,
+    "closed_alerts": 0,
+    "reason": "No provider-side closure evidence was obtained; the local harness and bounded native smoke do not close Scorecard alert #4."
+  },
+  "remaining_gates": [
+    "Integrated current-main contract, ownership and full hosted checks.",
+    "Installed native-hook replay on the exact integrated candidate.",
+    "Follow-up receiving commit, changed-blob identity and receiving-main run remain unobserved; no merge is authorized by this receipt."
+  ],
+  "limits": [
+    "No changes to scientific targets, canonical enums, bounded input limits, workflows, access rules or dependency declarations.",
+    "No raw, specimen or patient inputs, biological analysis, scientific promotion, provider closure or publication.",
+    "Original histories, acceptance criteria, exclusions and the retained runtime warnings remain applicable."
+  ]
+}
