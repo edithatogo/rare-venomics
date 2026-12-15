@@ -1,0 +1,192 @@
+{
+  "schema_version": 1,
+  "record_type": "prior_work_package_receiving",
+  "recorded_on": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "work_package": "WP-V02-SOURCE-SEMANTICS-01",
+  "disposition": "received",
+  "basis": "Fresh public PR, Git commit/tree/change-set and run/artifact metadata; exact retained ZIP/member bytes and receipts; actual native-hook and receiving-job evidence. Historical receiving is reconciled with the next substantive package under conductor/workflow.md section 5.",
+  "pull_request": {
+    "number": 275,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/275",
+    "base_revision": "fc0a6f9d4ce0c069af043a3b4fc18fd477f2b808",
+    "reviewed_head": "08ae52fdbff4c1208072669785ce8038542dd5cd",
+    "merged_at": "2026-12-14T20:48:32Z",
+    "merged_by": "edithatogo",
+    "receiving_revision": "98ee6cbe4c07ed72cf703f534d565e7cfed1245b",
+    "receiving_tree": "209670af209851555c6e4c1240b75178221fca3a",
+    "merge_route": "Observed protected integration; initiating operation is not attributed.",
+    "merge_observation": "PR275 records that, after draft readiness, the protected merge request returned HTTP 405, 'Merge already in progress'. Subsequent PR/main reads established the completed merge. This record does not infer auto-merge or attribute initiation."
+  },
+  "native_hook_replay": {
+    "run_id": 49318702751,
+    "job_id": 151755811969,
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49318702751/job/151755811969",
+    "base": "fc0a6f9d4ce0c069af043a3b4fc18fd477f2b808",
+    "candidate": "88f7cb1f8206ed822a96127f8dffdb110f9483c2",
+    "tree": "209670af209851555c6e4c1240b75178221fca3a",
+    "replay_commit": "ef6b801b2228f5c954c45eda3a6b7e051761dc6d",
+    "hook_passed": true,
+    "actual_installation_and_git_commit_observed": true,
+    "receipt_source_revision_explanation": "The job installed the native hook, soft-reset to the base and committed the complete staged candidate. The receipt names that base; its seven staged paths and the actual before/after Git-tree assertions bind the tested candidate.",
+    "standalone_verifier_step": "Skipped on the PR because the installed-hook replay ran full strict verification; receiving push ran the standalone verifier."
+  },
+  "pr_verification": {
+    "run_id": 49318702751,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49318702751",
+    "event": "pull_request",
+    "head_revision": "08ae52fdbff4c1208072669785ce8038542dd5cd",
+    "status": "success",
+    "scope": "full",
+    "quality_level": "strict",
+    "checks_passed": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "referenced_logs_present": 44,
+    "head_check_runs_passed": 12,
+    "required_checks": [
+      {
+        "context": "strict-verification",
+        "app_id": 15368,
+        "status": "success"
+      },
+      {
+        "context": "privacy-and-secrets",
+        "app_id": 15368,
+        "status": "success"
+      },
+      {
+        "context": "dependency-review",
+        "app_id": 15368,
+        "status": "success"
+      },
+      {
+        "context": "codecov/patch",
+        "app_id": 254,
+        "status": "success"
+      }
+    ],
+    "artifact": {
+      "id": 16766944400,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49318702751/artifacts/16766944400",
+      "bytes": 365815,
+      "sha256": "2fe565e24e0fbcee81b5bd4174a6ee0dc3ee0bbc4c779cd0a61de57d6042ca54",
+      "expires_at": "2026-12-28T15:18:03Z",
+      "unique_members": 64,
+      "crc_verified": true,
+      "members": [
+        {
+          "path": "native-hook.json",
+          "bytes": 235,
+          "sha256": "ab63774f8acd54210fc3d1d1ddf00855241a47be345088b6d5819f418565b9d9"
+        },
+        {
+          "path": "native-hook.log",
+          "bytes": 3002,
+          "sha256": "2037069347433c5265637910bdf459c87eb91fb2147cf6ac23f496d74e067939"
+        },
+        {
+          "path": "receipt.json",
+          "bytes": 18598,
+          "sha256": "7f260bb08255a58d6dddc38b03f75ba92b1a3580e2ac00f9ab27321599d02adf"
+        }
+      ]
+    }
+  },
+  "receiving_verification": {
+    "run_id": 49389239310,
+    "job_id": 152008580949,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49389239310",
+    "event": "push",
+    "source_revision": "98ee6cbe4c07ed72cf703f534d565e7cfed1245b",
+    "status": "success",
+    "scope": "full",
+    "quality_level": "strict",
+    "checks_passed": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "dirty_paths": [],
+    "same_check_set_as_pr": true,
+    "referenced_logs_present": 44,
+    "source_tree_sha256": "178141951a3c62048a3ac7decf07d80813f98865f245fe462514dae5ee17efff",
+    "source_tree_sha256_matches_pr": true,
+    "started_at": "2026-12-14T20:49:17.603796+00:00",
+    "completed_at": "2026-12-14T20:53:39.725020+00:00",
+    "elapsed_seconds": 262.121,
+    "privacy_and_secrets": "Passed in receiving job 152008580331.",
+    "dependency_review": "Skipped for the push event; its required PR check passed.",
+    "artifact": {
+      "id": 16807977151,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49389239310/artifacts/16807977151",
+      "bytes": 363587,
+      "sha256": "3ca7af89a8f8b98bff78f12a11c473c77936335d23ca7d703bfdb54e8d4a6e6b",
+      "expires_at": "2026-12-28T20:53:47Z",
+      "unique_members": 62,
+      "crc_verified": true,
+      "receipt": {
+        "path": "receipt.json",
+        "bytes": 18084,
+        "sha256": "d3f26d042bbd9a20a1a1f1d3e5aed6580f31e46f683f9182e1adc702ce7761c3"
+      }
+    }
+  },
+  "changed_blobs": {
+    "count": 7,
+    "verified_at_revision": "98ee6cbe4c07ed72cf703f534d565e7cfed1245b",
+    "method": "The immutable receiving commit has the recorded sole base parent and exactly seven changed paths. The complete 2683-entry Git tree is not truncated; every changed receiving blob matches the PR file list and accepted candidate.",
+    "entries": [
+      {
+        "path": "README.md",
+        "git_blob": "8435c40b862cfba2a96da559fbb5f58a279cc9f6"
+      },
+      {
+        "path": "conductor/tracks/v02-comparative-venomics/index.md",
+        "git_blob": "b79a4b6807c8f9b0035f9a3830456448ea999f55"
+      },
+      {
+        "path": "conductor/work-packages/WP-V02-FOUNDATION-CLOSEOUT-01.json",
+        "git_blob": "9c281a74afd32f8907817ad8792238fabcfb343e"
+      },
+      {
+        "path": "conductor/work-packages/WP-V02-SOURCE-SEMANTICS-01.json",
+        "git_blob": "c4ff5af4a729758c9307a7db8f27c05561e21418"
+      },
+      {
+        "path": "research/qualification/v02-source-semantics-2026-12-15/README.md",
+        "git_blob": "ceb38feba083e77fb59ccdca271e420da227bc30"
+      },
+      {
+        "path": "research/qualification/v02-source-semantics-2026-12-15/assessment.json",
+        "git_blob": "f888336a90575aca3abeed85a08b4f40838cd510"
+      },
+      {
+        "path": "research/qualification/v02-source-semantics-2026-12-15/prior-foundation-receiving.json",
+        "git_blob": "a18590de63ee9fcfa7fe0dbfe2966c4ea53a73d9"
+      }
+    ]
+  },
+  "independent_review": {
+    "record_url": "https://github.com/edithatogo/rare-venomics/pull/275",
+    "premerge_reviewers": [
+      "v02_science_next_scope",
+      "v02_source_definition_triage"
+    ],
+    "premerge_artifact_reviewer": "v02_science_next_scope",
+    "fresh_premerge_acceptance_reviewer": "v02_pr275_acceptance_audit",
+    "review_timing": "PR275 records actual independent scientific/integration and artifact review before draft readiness and observed merge. The contributor did not independently approve its own prior-foundation receipt; root checked that file.",
+    "receiving_reviewer": "v02_pr275_acceptance_audit",
+    "receiving_accepted_at": "2026-12-14T20:56:47Z",
+    "receiving_outcome": "Exact receiving identities, retained artifacts/receipts, CRC/member integrity, all 44 logs and matching check/source-tree sets accepted with no remaining corrective finding.",
+    "github_automated_review": "The separate Codex GitHub review completed at 2026-12-14T20:50:29.101153Z, after merge; it is not represented as pre-merge acceptance.",
+    "current_record_recheck": "v02_morbakka_reference_scope independently rechecked live PR/Git/run/artifact records, exact retained ZIPs and member hashes, actual installed-hook log and both full receipts. Earlier review identities and timing are attributed to the public PR record."
+  },
+  "limits": [
+    "This closes the seven-file documentation/metadata package only. Completed finite scientific scopes and the open V02 parent remain unchanged; no new biological analysis, clinical pair or scientific admission follows.",
+    "Crotalus export identity, row grain, aggregation, coverage mapping and missingness, and Morbakka reference, alias and date questions remain unresolved in this received package.",
+    "Current-use rights, null provider licence observations, unavailable inputs and private source-bundle boundaries retain their separate evidence; this receipt grants no redistribution right.",
+    "Retained exact artifact bytes were reused without redownload. Hosted artifact expiry is explicit; indefinite availability is not claimed.",
+    "The existing publisher and repository-wide acquisition pipeline have separate acceptance boundaries; their execution is not evidence of a source-data release or scientific admission by this package.",
+    "The historical receiving commit is identified explicitly; this record does not claim it remains the current main tip."
+  ]
+}

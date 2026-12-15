@@ -1,0 +1,993 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_archive_qualification",
+  "recorded_on": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "package": "WP-V02-SOURCE-ROUTE-01",
+  "disposition": "Archive and source metadata qualified; no scientific analysis admission",
+  "authority": {
+    "source": "Explicit owner reply in the task conversation",
+    "statement": "Yes—qualify that archive; retain the limits on biological analyses, contact, publication and merging.",
+    "covered_source": "MuseumVenomics v1.0.0, DOI 10.5281/zenodo.24184640",
+    "covered_operations": [
+      "Bounded receipt and integrity qualification of the exact archive",
+      "Sample identities and source-declared exclusion metadata",
+      "Offline structural and identity replay with synthetic software tests",
+      "Documentation and provenance update in the existing draft PR276"
+    ],
+    "current_use_rights": "Owner confirmed; existing determination remains in force",
+    "excluded_operations": [
+      "Biological measurement, activity or sequence analyses",
+      "Execution of author biological analysis code",
+      "Experiment planning",
+      "Clinical-linkage extension",
+      "Acquisition or processing of other specimen sources",
+      "Third-party contact",
+      "Publication or redistribution of source data",
+      "Access changes",
+      "Merging the PR"
+    ]
+  },
+  "acquisition": {
+    "schema_version": 1,
+    "record_type": "bounded_archive_acquisition",
+    "observed_at": "2026-12-15T01:22:59.613115+00:00",
+    "completed_at": "2026-12-15T01:23:12.906955+00:00",
+    "version_doi": "10.5281/zenodo.24184640",
+    "version": "v1.0.0",
+    "provider_licence": "cc-zero",
+    "metadata": {
+      "url": "https://zenodo.org/api/records/24184640",
+      "http_status": 200,
+      "bytes": 4989,
+      "sha256": "ec8b8cd872bd794483eb322ae3c63aa868d1a921ce896f2bfa62be53b7569111"
+    },
+    "archive": {
+      "source_url": "https://zenodo.org/api/records/24184640/files/DEsquerre/MuseumVenomics-v1.0.0.zip/content",
+      "http_status": 200,
+      "filename": "MuseumVenomics-v1.0.0.zip",
+      "bytes": 556010,
+      "provider_md5": "md5:58a6689ac0e94f601fb0e406173e2452",
+      "observed_md5": "58a6689ac0e94f601fb0e406173e2452",
+      "sha256": "3d71fd5471ad502aa14682f8f6162aa82fc5215a4d1b90e084a5d2959bb26b15"
+    },
+    "authority": "User expressly authorised bounded archive qualification, including sample identities and exclusion records; biological analyses, contact, publication and merging remain excluded."
+  },
+  "source_chain": {
+    "publication": {
+      "doi": "10.1111/2041-210x.70457",
+      "url": "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70457",
+      "published_online": "2026-12-07"
+    },
+    "version_doi": "10.5281/zenodo.24184640",
+    "concept_doi": "10.5281/zenodo.24184639",
+    "release": "v1.0.0",
+    "author_repository": "DEsquerre/MuseumVenomics",
+    "author_commit": "44f7965fc77f019da1f3cba59ebb2effec3739c9",
+    "author_tree": "14f0f80fcf197daeefd0b44aaf047deb7e0b095b",
+    "tree_api": "https://api.github.com/repos/DEsquerre/MuseumVenomics/git/trees/14f0f80fcf197daeefd0b44aaf047deb7e0b095b?recursive=1",
+    "tree_response_truncated": false,
+    "comparison": "Every archive regular-file path, byte count and Git blob matches the independently fetched author tree",
+    "rights": {
+      "archive_provider_licence": "cc-zero",
+      "pinned_licence_url": "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/LICENSE",
+      "article_licence_separate": true,
+      "source_payload_in_git": false
+    },
+    "raw_accession_observed": "PXDXXXXXX",
+    "raw_accession_resolved": false
+  },
+  "historical_evidence": {
+    "assessment": {
+      "path": "research/qualification/v02-source-route-2026-12-15/assessment.json",
+      "sha256": "a3301ce7ce6a893f36e93830b39068085517cb20c0b1a810bc22c9460289f393",
+      "unchanged": true,
+      "interpretation": "Its unreceived-payload flags describe the preceding metadata-only review. This later receipt records subsequent authorised acquisition and qualification; other source findings remain scoped to their original observations."
+    },
+    "prior_receiving": {
+      "path": "research/qualification/v02-source-route-2026-12-15/prior-semantics-receiving.json",
+      "sha256": "2629b4aa93bc2336880f5e1344037ea7c511bbd887ef7c348b2030f2a1bc723a",
+      "receiving_commit": "98ee6cbe4c07ed72cf703f534d565e7cfed1245b"
+    }
+  },
+  "static_source_review": [
+    {
+      "id": "MV-A01",
+      "topic": "Pair evidence tier",
+      "source": "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R#L41-L58",
+      "selector_source": "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R#L246-L250",
+      "observation": "The author declares five same-individual pair mappings; its selector checks exactly one matching sample label. Metadata agreement corroborates the record mapping, while physical identity remains author asserted.",
+      "remaining_unknown": "The inspected metadata and documentation do not establish a universal animal, pooling or independent-replicate identifier."
+    },
+    {
+      "id": "MV-A02",
+      "topic": "Omission and replacement scope",
+      "source": "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/README.md#L73-L80",
+      "observation": "Nine omitted labels combine a labelling concern, a six-record low-content/divergent-profile group, and two same-gland replacements. The two retained _v records remain coded FrozenEthanolGland.",
+      "remaining_unknown": "Exact identifier accounting does not reconcile the publisher five-versus-nine below-threshold descriptions or assign per-record threshold reasons."
+    },
+    {
+      "id": "MV-A03",
+      "topic": "Analysis-specific exclusions",
+      "sources": [
+        "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R#L49-L58",
+        "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R#L338-L346",
+        "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R#L416-L422",
+        "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/README.md#L90-L93"
+      ],
+      "observation": "The four viper gland labels are excluded from the age comparison and one literature label from the stated PCA. They remain in the source tables; no global deletion was applied by this qualification."
+    },
+    {
+      "id": "MV-A04",
+      "topic": "Source-count denominators",
+      "source_assessment_finding": "MV02",
+      "observation": "The metadata locates 31/7 family-level taxon-label counts in the 60 gland-coded summary rows, and 34/4 in the 84 shared all-form summary rows. Strict preserved-form records instead comprise 55 rows with 29/4 labels.",
+      "remaining_unknown": "These selections do not identify the intended collection-stage denominator or reconcile the claimed 61 preserved snakes. No inspected subfamily field establishes Hydrophiinae."
+    },
+    {
+      "id": "MV-A05",
+      "topic": "Missing-value semantics",
+      "sources": [
+        "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R#L113-L122",
+        "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/README.md#L84-L99"
+      ],
+      "source_assessment_finding": "MV05",
+      "observation": "Static source inspection shows selected missing values converted to zero for both study and literature representations. This implementation does not reconcile unreported versus undetected source meanings.",
+      "operation_performed": "Text inspection only; no numerical cells interpreted or recoded."
+    },
+    {
+      "id": "MV-A06",
+      "topic": "Comparison-selector scope",
+      "source": "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R#L172-L196",
+      "observation": "The anchor requires MilkedVenom, but the species/genus candidate predicates do not require every comparator to be gland-coded.",
+      "remaining_unknown": "The predicates alone do not establish universal gland-versus-venom comparisons or biological independence. No comparison values were calculated."
+    },
+    {
+      "id": "MV-A07",
+      "topic": "Upstream construction and coverage",
+      "sources": [
+        "https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/README.md#L35-L43",
+        "https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70457"
+      ],
+      "publication_location": "Methods 2.3; supporting-information description",
+      "observation": "The pinned eight-file tree contains no upstream Python build script, separate specimen table or exclusion ledger. The eight summary-only records are the four authored viper pairs and have no exact sample-label counterparts in the archived MassSpec table.",
+      "remaining_unknown": "Their upstream numerical provenance within this version is unresolved. This is not a claim about all external supplements or other possible sources; no external specimen supplement was acquired."
+    }
+  ],
+  "independent_metadata_review": {
+    "method": "Separate read-only agent context; not a human review or simulated multi-role panel",
+    "reviewer": "v02_archive_science_review",
+    "model": "Inherited execution model; exact provider identifier not exposed in this receipt",
+    "input": "A private allowlisted metadata-only projection of the exact archive, excluding measurements, annotation values, dates and lengths",
+    "input_sha256": "f6e0d70e0fbf6160bf204bd819d9dbe7ff57f214a8103dcfaa48599ac753caf8",
+    "review_working_record_sha256": "501022c64b9eefd23af507cce1af58542033ae28aec5477f61336e79b18225fd",
+    "review_working_record_bytes": 55230,
+    "retention": "Full working projection/review is private; aggregate reviewed findings are supplied here and in the README",
+    "observations": [
+      "84 shared, nine MassSpec-only and eight summary-only full sample labels",
+      "All ten authored pair members match uniquely with consistent taxon and form labels",
+      "All nine omissions preserve suffixes; both _v replacements retain the original FrozenEthanolGland category",
+      "Four shared-row metadata differences remain literal",
+      "The two published taxon splits occur in different record selections without settling physical animal counts",
+      "413 literature collection strings equal Reference; 182 distinct strings identify publication labels, not demonstrated animals"
+    ],
+    "strongest_alternative_explanation": "Record-set selections and source transformations can account for the different literal counts without demonstrating an independent animal denominator or a numerical error.",
+    "attempted_falsification": "Independently recomputed exact full-label intersections, unique selector cardinalities, form/taxon agreement, suffix-specific absence/presence, all-form versus gland-form taxon counts and literal shared-field differences from the approved projection.",
+    "decision_impact": "Accept bounded record-identity and coverage claims; retain unresolved physical independence, measurement provenance and manuscript denominators.",
+    "limitations": [
+      "Archive bytes and original full CSV widths were separately verified by the integrator/replay, not recomputed from the reduced reviewer projection",
+      "This metadata review does not attest software test coverage or hosted candidate acceptance"
+    ]
+  },
+  "scientific_disposition": {
+    "n0": "benchmark-only",
+    "new_biological_result": false,
+    "n1_freeze": false,
+    "analysis_admitted": false,
+    "milestone_transition": false,
+    "raw_inputs_are_not_universal_prerequisite": "A future question confined to qualified processed outputs need not consume unresolved raw data.",
+    "other_sources": "Earlier Crotalus export-definition and Morbakka reference/alias/date gaps remain unresolved; this archive qualification does not change their evidence or rights status."
+  },
+  "qualification": {
+    "analysis_admitted": false,
+    "archive": {
+      "author_commit": "44f7965fc77f019da1f3cba59ebb2effec3739c9",
+      "author_git_tree": "14f0f80fcf197daeefd0b44aaf047deb7e0b095b",
+      "bounds": {
+        "expanded_bytes": 16777216,
+        "member_bytes": 4194304,
+        "members": 16
+      },
+      "bytes": 556010,
+      "crc_all_regular_files": "passed",
+      "directory_entries": 1,
+      "entries": 9,
+      "expanded_bytes": 3408395,
+      "member_set_matches_pinned_git_tree": true,
+      "members": [
+        {
+          "bytes": 66,
+          "git_blob": "dfe0770424b2a19faf507a501ebfc23be8f54e7b",
+          "path": ".gitattributes",
+          "sha256": "1a1dbe176bc233b499d35a57db7513f2941c99ab9759f177830c9149be99005b"
+        },
+        {
+          "bytes": 7048,
+          "git_blob": "0e259d42c996742e9e3cba14c677129b2c1b6311",
+          "path": "LICENSE",
+          "sha256": "a2010f343487d3f7618affe54f789f5487602331c0a8d03f49e9a7c547cf0499"
+        },
+        {
+          "bytes": 2831947,
+          "git_blob": "9be69ffb79b12d43b7b4efd2c001df67274560e3",
+          "path": "MassSpecData.csv",
+          "sha256": "2a4cf15f7bef407695f044a83b44cf26204001529331ab094cb1ae5f0de78b62"
+        },
+        {
+          "bytes": 34000,
+          "git_blob": "085443effb59a53e5b95b0d64cb88ca6fe496632",
+          "path": "MuseumVenomics_analysis.R",
+          "sha256": "a356ca93fc9d80f68a49167fac44bebb13f4f62d115f8bdc7e479a75c8e481b4"
+        },
+        {
+          "bytes": 201488,
+          "git_blob": "fbb65aabe37f61b98bcf1a1868edeca5abffad1c",
+          "path": "PublishedProteomes.csv",
+          "sha256": "67d0a1683ca0be279c3e7a075ca7a7c366995af8e8698a676e53a38b0dc1c7c8"
+        },
+        {
+          "bytes": 7804,
+          "git_blob": "d19c41e1fae20814634e55502158314bb238ecf8",
+          "path": "README.md",
+          "sha256": "451d91383a84d58b7a8a5d2c8bde8dabb86b828c4f76cdfea87d7de606cc0841"
+        },
+        {
+          "bytes": 29455,
+          "git_blob": "804533ade4f7a431c85653bd6b603ee3fd17c6a7",
+          "path": "SummaryResults_ThisStudy.csv",
+          "sha256": "e587097539842fcc03cb5eae0e7bc100b4f9485a7872065e63b9c76779e5a81a"
+        },
+        {
+          "bytes": 296587,
+          "git_blob": "71fba147bcebcaa1791572a7f274039b7defeb0b",
+          "path": "squamates_Title_Science2024_ultrametric_constrained.tre",
+          "sha256": "269f8f0c8da3e950d6d4b8c40e4247d35b336d2c17cd21e8e596f73e93e54abe"
+        }
+      ],
+      "provider_md5": "58a6689ac0e94f601fb0e406173e2452",
+      "regular_files": 8,
+      "sha256": "3d71fd5471ad502aa14682f8f6162aa82fc5215a4d1b90e084a5d2959bb26b15"
+    },
+    "author_code_executed": false,
+    "biological_analysis_performed": false,
+    "declared_pairs": [
+      {
+        "declared_species": "Pseudechis australis",
+        "exact_taxon_and_form_agreement": true,
+        "gland_id": "DEVC_146",
+        "massspec_full_label_presence": {
+          "gland": true,
+          "venom": true
+        },
+        "same_individual_status": "author-declared; not independent animal proof",
+        "summary_matches_per_id": 1,
+        "venom_id": "DEVC_145"
+      },
+      {
+        "declared_species": "Agkistrodon contortrix",
+        "exact_taxon_and_form_agreement": true,
+        "gland_id": "DEVC_333",
+        "massspec_full_label_presence": {
+          "gland": false,
+          "venom": false
+        },
+        "same_individual_status": "author-declared; not independent animal proof",
+        "summary_matches_per_id": 1,
+        "venom_id": "DEVC_331"
+      },
+      {
+        "declared_species": "Agkistrodon piscivorus",
+        "exact_taxon_and_form_agreement": true,
+        "gland_id": "DEVC_321",
+        "massspec_full_label_presence": {
+          "gland": false,
+          "venom": false
+        },
+        "same_individual_status": "author-declared; not independent animal proof",
+        "summary_matches_per_id": 1,
+        "venom_id": "DEVC_319"
+      },
+      {
+        "declared_species": "Crotalus atrox",
+        "exact_taxon_and_form_agreement": true,
+        "gland_id": "DEVC_330",
+        "massspec_full_label_presence": {
+          "gland": false,
+          "venom": false
+        },
+        "same_individual_status": "author-declared; not independent animal proof",
+        "summary_matches_per_id": 1,
+        "venom_id": "DEVC_328"
+      },
+      {
+        "declared_species": "Sistrurus miliarius",
+        "exact_taxon_and_form_agreement": true,
+        "gland_id": "DEVC_312",
+        "massspec_full_label_presence": {
+          "gland": false,
+          "venom": false
+        },
+        "same_individual_status": "author-declared; not independent animal proof",
+        "summary_matches_per_id": 1,
+        "venom_id": "DEVC_310"
+      }
+    ],
+    "exclusions": {
+      "age_analysis_only_ids": [
+        "DEVC_333",
+        "DEVC_321",
+        "DEVC_330",
+        "DEVC_312"
+      ],
+      "age_excluded_ids_still_in_summary": 4,
+      "all_omitted_ids_absent_from_summary": true,
+      "all_omitted_ids_present_once_in_massspec": true,
+      "exclusions_applied_to_input_tables": false,
+      "pca_excluded_profiles_still_in_literature": 1,
+      "pca_only_literature_labels": [
+        "Vanuopadath et al. 2022"
+      ],
+      "readme_omitted_ids": [
+        "DEVC_015",
+        "DEVC_016",
+        "DEVC_048",
+        "DEVC_054",
+        "DEVC_087",
+        "DEVC_095",
+        "DEVC_096",
+        "DEVC_020_g",
+        "DEVC_021_g"
+      ],
+      "readme_reason_groups": {
+        "labelling_concern": [
+          "DEVC_015"
+        ],
+        "low_content_and_or_divergent_profile": [
+          "DEVC_016",
+          "DEVC_048",
+          "DEVC_054",
+          "DEVC_087",
+          "DEVC_095",
+          "DEVC_096"
+        ],
+        "same_gland_replacement": [
+          "DEVC_020_g",
+          "DEVC_021_g"
+        ]
+      },
+      "reason_limit": "README statements, not independently recomputed QC failures",
+      "same_gland_replacements": [
+        {
+          "omitted_id": "DEVC_020_g",
+          "retained_form_literal": "FrozenEthanolGland",
+          "retained_id": "DEVC_020_v",
+          "same_gland_status": "README-declared replacement"
+        },
+        {
+          "omitted_id": "DEVC_021_g",
+          "retained_form_literal": "FrozenEthanolGland",
+          "retained_id": "DEVC_021_v",
+          "same_gland_status": "README-declared replacement"
+        }
+      ],
+      "suffixes_preserved": true
+    },
+    "execution": {
+      "helper_sha256": {
+        "v02_crotalus_source.py": "9302bcf93bfa743921c45d22ba4694de1ff6fe45b7eb2a889f2e23b94f2737f2",
+        "venomics_metadata.py": "3f2208df4c001432a7b037717f9eea39595d9a7438e12d71e7af37060e0b2f51"
+      },
+      "python": "3.15.2",
+      "script_sha256": "003644909d9b00b9cba27b91afc86025e091b5ade0dbbd9c27134bc8887a1153"
+    },
+    "limits": [
+      "Counts describe source representations and literal labels, not independent animals.",
+      "Quantitative cells are tokenized for CSV shape only; no values are interpreted.",
+      "Phylogeny, licence and attribute members are hashed only.",
+      "Pair and exclusion declarations are read as text; author analyses are not replayed."
+    ],
+    "physical_animal_count": null,
+    "publication_performed": false,
+    "schema_version": 1,
+    "scope": "Pinned archive identity and allowlisted source metadata",
+    "summary_massspec_join": {
+      "compared_metadata_fields": [
+        [
+          "D.E.Venom.Collection.Number",
+          "D E Venom Collection Number"
+        ],
+        [
+          "Family",
+          "Family"
+        ],
+        [
+          "Genus",
+          "Genus"
+        ],
+        [
+          "Species",
+          "Species"
+        ],
+        [
+          "Form_short",
+          "Form_short"
+        ]
+      ],
+      "complete_massspec_only_set_equals_readme_omissions": true,
+      "complete_summary_only_set_equals_absent_declared_pair_members": true,
+      "join": "exact full sample label; no normalization",
+      "massspec_only_labels": 9,
+      "shared_labels": 84,
+      "shared_metadata_differences": [
+        {
+          "massspec_field": "Species",
+          "massspec_literal": "stephensi",
+          "sample": "iBAQ DEVC_023",
+          "summary_field": "Species",
+          "summary_literal": "stephensii"
+        },
+        {
+          "massspec_field": "Species",
+          "massspec_literal": "stephensi",
+          "sample": "iBAQ DEVC_103",
+          "summary_field": "Species",
+          "summary_literal": "stephensii"
+        },
+        {
+          "massspec_field": "Species",
+          "massspec_literal": "stephensi",
+          "sample": "iBAQ DEVC_105",
+          "summary_field": "Species",
+          "summary_literal": "stephensii"
+        },
+        {
+          "massspec_field": "D E Venom Collection Number",
+          "massspec_literal": "DEVC 146  (X)",
+          "sample": "iBAQ DEVC_146_X",
+          "summary_field": "D.E.Venom.Collection.Number",
+          "summary_literal": "DEVC 146 (X)"
+        }
+      ],
+      "summary_only_labels": 8
+    },
+    "summary_selections": {
+      "both_gland_forms": {
+        "distinct_genus_literals": 19,
+        "distinct_genus_space_species_keys": 38,
+        "distinct_species2_literals": 38,
+        "family_form_breakdown": [
+          {
+            "distinct_genus_literals": 1,
+            "distinct_genus_space_species_keys": 2,
+            "distinct_species2_literals": 2,
+            "family_literal": "Elapidae",
+            "form_literal": "FrozenEthanolGland",
+            "rows": 2,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 14,
+            "distinct_genus_space_species_keys": 29,
+            "distinct_species2_literals": 29,
+            "family_literal": "Elapidae",
+            "form_literal": "PreservedFixedGland",
+            "rows": 51,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 2,
+            "distinct_genus_space_species_keys": 3,
+            "distinct_species2_literals": 3,
+            "family_literal": "Viperidae",
+            "form_literal": "FrozenEthanolGland",
+            "rows": 3,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 3,
+            "distinct_genus_space_species_keys": 4,
+            "distinct_species2_literals": 4,
+            "family_literal": "Viperidae",
+            "form_literal": "PreservedFixedGland",
+            "rows": 4,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          }
+        ],
+        "family_label_counts": {
+          "Elapidae": 53,
+          "Viperidae": 7
+        },
+        "rows": 60,
+        "species2_vs_genus_space_species_mismatch_rows": 0
+      },
+      "full_summary": {
+        "distinct_genus_literals": 21,
+        "distinct_genus_space_species_keys": 42,
+        "distinct_species2_literals": 42,
+        "family_form_breakdown": [
+          {
+            "distinct_genus_literals": 1,
+            "distinct_genus_space_species_keys": 2,
+            "distinct_species2_literals": 2,
+            "family_literal": "Elapidae",
+            "form_literal": "FrozenEthanolGland",
+            "rows": 2,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 13,
+            "distinct_genus_space_species_keys": 23,
+            "distinct_species2_literals": 23,
+            "family_literal": "Elapidae",
+            "form_literal": "MilkedVenom",
+            "rows": 24,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 14,
+            "distinct_genus_space_species_keys": 29,
+            "distinct_species2_literals": 29,
+            "family_literal": "Elapidae",
+            "form_literal": "PreservedFixedGland",
+            "rows": 51,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 2,
+            "distinct_genus_space_species_keys": 3,
+            "distinct_species2_literals": 3,
+            "family_literal": "Viperidae",
+            "form_literal": "FrozenEthanolGland",
+            "rows": 3,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 4,
+            "distinct_genus_space_species_keys": 8,
+            "distinct_species2_literals": 8,
+            "family_literal": "Viperidae",
+            "form_literal": "MilkedVenom",
+            "rows": 8,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 3,
+            "distinct_genus_space_species_keys": 4,
+            "distinct_species2_literals": 4,
+            "family_literal": "Viperidae",
+            "form_literal": "PreservedFixedGland",
+            "rows": 4,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          }
+        ],
+        "family_label_counts": {
+          "Elapidae": 77,
+          "Viperidae": 15
+        },
+        "rows": 92,
+        "species2_vs_genus_space_species_mismatch_rows": 0
+      },
+      "preserved_fixed_gland_only": {
+        "distinct_genus_literals": 17,
+        "distinct_genus_space_species_keys": 33,
+        "distinct_species2_literals": 33,
+        "family_form_breakdown": [
+          {
+            "distinct_genus_literals": 14,
+            "distinct_genus_space_species_keys": 29,
+            "distinct_species2_literals": 29,
+            "family_literal": "Elapidae",
+            "form_literal": "PreservedFixedGland",
+            "rows": 51,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 3,
+            "distinct_genus_space_species_keys": 4,
+            "distinct_species2_literals": 4,
+            "family_literal": "Viperidae",
+            "form_literal": "PreservedFixedGland",
+            "rows": 4,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          }
+        ],
+        "family_label_counts": {
+          "Elapidae": 51,
+          "Viperidae": 4
+        },
+        "rows": 55,
+        "species2_vs_genus_space_species_mismatch_rows": 0
+      },
+      "shared_full_label_summary_all_forms": {
+        "distinct_genus_literals": 20,
+        "distinct_genus_space_species_keys": 38,
+        "distinct_species2_literals": 38,
+        "family_form_breakdown": [
+          {
+            "distinct_genus_literals": 1,
+            "distinct_genus_space_species_keys": 2,
+            "distinct_species2_literals": 2,
+            "family_literal": "Elapidae",
+            "form_literal": "FrozenEthanolGland",
+            "rows": 2,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 13,
+            "distinct_genus_space_species_keys": 23,
+            "distinct_species2_literals": 23,
+            "family_literal": "Elapidae",
+            "form_literal": "MilkedVenom",
+            "rows": 24,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 14,
+            "distinct_genus_space_species_keys": 29,
+            "distinct_species2_literals": 29,
+            "family_literal": "Elapidae",
+            "form_literal": "PreservedFixedGland",
+            "rows": 51,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 2,
+            "distinct_genus_space_species_keys": 3,
+            "distinct_species2_literals": 3,
+            "family_literal": "Viperidae",
+            "form_literal": "FrozenEthanolGland",
+            "rows": 3,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          },
+          {
+            "distinct_genus_literals": 3,
+            "distinct_genus_space_species_keys": 4,
+            "distinct_species2_literals": 4,
+            "family_literal": "Viperidae",
+            "form_literal": "MilkedVenom",
+            "rows": 4,
+            "species2_vs_genus_space_species_mismatch_rows": 0
+          }
+        ],
+        "family_label_counts": {
+          "Elapidae": 77,
+          "Viperidae": 7
+        },
+        "rows": 84,
+        "species2_vs_genus_space_species_mismatch_rows": 0
+      }
+    },
+    "tables": {
+      "MassSpecData.csv": {
+        "annotation_rows": 7,
+        "collection_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 93,
+          "repeated_literal_groups": 0,
+          "rows_beyond_first_occurrence": 0
+        },
+        "column_count": 7649,
+        "consumed_column_indices_zero_based": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "consumed_metadata_fields": [
+          "Fasta headers",
+          "D E Venom Collection Number",
+          "Family",
+          "Genus",
+          "Species",
+          "Form_short"
+        ],
+        "data_rows_including_annotations": 100,
+        "delimiter": ",",
+        "encoding": "utf-8-sig",
+        "form_label_counts": {
+          "FrozenEthanolGland": 9,
+          "MilkedVenom": 28,
+          "PreservedFixedGland": 56
+        },
+        "rectangular_csv": true,
+        "representation_counts": {
+          "distinct_genus_literals": 20,
+          "distinct_genus_space_species_keys": 39,
+          "family_form_breakdown": [
+            {
+              "distinct_genus_literals": 1,
+              "distinct_genus_space_species_keys": 2,
+              "family_literal": "Elapidae",
+              "form_literal": "FrozenEthanolGland",
+              "rows": 2
+            },
+            {
+              "distinct_genus_literals": 13,
+              "distinct_genus_space_species_keys": 23,
+              "family_literal": "Elapidae",
+              "form_literal": "MilkedVenom",
+              "rows": 24
+            },
+            {
+              "distinct_genus_literals": 15,
+              "distinct_genus_space_species_keys": 30,
+              "family_literal": "Elapidae",
+              "form_literal": "PreservedFixedGland",
+              "rows": 56
+            },
+            {
+              "distinct_genus_literals": 3,
+              "distinct_genus_space_species_keys": 5,
+              "family_literal": "Viperidae",
+              "form_literal": "FrozenEthanolGland",
+              "rows": 7
+            },
+            {
+              "distinct_genus_literals": 3,
+              "distinct_genus_space_species_keys": 4,
+              "family_literal": "Viperidae",
+              "form_literal": "MilkedVenom",
+              "rows": 4
+            }
+          ],
+          "family_label_counts": {
+            "Elapidae": 82,
+            "Viperidae": 11
+          },
+          "rows": 93
+        },
+        "sample_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 93,
+          "repeated_literal_groups": 0,
+          "rows_beyond_first_occurrence": 0
+        },
+        "sample_or_profile_rows": 93,
+        "uninterpreted_columns": 7643
+      },
+      "PublishedProteomes.csv": {
+        "all_collection_labels_equal_reference_literals": true,
+        "annotation_rows": 0,
+        "collection_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 182,
+          "repeated_literal_groups": 89,
+          "rows_beyond_first_occurrence": 231
+        },
+        "column_count": 60,
+        "consumed_column_indices_zero_based": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          7,
+          58,
+          59
+        ],
+        "consumed_metadata_fields": [
+          "Sample",
+          "D.E.Venom.Collection.Number",
+          "Family",
+          "Genus",
+          "Species",
+          "Species2",
+          "Form_short",
+          "Reference",
+          "DOI"
+        ],
+        "data_rows_including_annotations": 413,
+        "delimiter": ",",
+        "doi_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 182,
+          "repeated_literal_groups": 89,
+          "rows_beyond_first_occurrence": 231
+        },
+        "encoding": "utf-8-sig",
+        "form_label_counts": {
+          "PublishedProteome": 413
+        },
+        "rectangular_csv": true,
+        "reference_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 182,
+          "repeated_literal_groups": 89,
+          "rows_beyond_first_occurrence": 231
+        },
+        "representation_counts": {
+          "distinct_genus_literals": 50,
+          "distinct_genus_space_species_keys": 204,
+          "distinct_species2_literals": 220,
+          "family_form_breakdown": [
+            {
+              "distinct_genus_literals": 21,
+              "distinct_genus_space_species_keys": 90,
+              "distinct_species2_literals": 90,
+              "family_literal": "Elapidae",
+              "form_literal": "PublishedProteome",
+              "rows": 199,
+              "species2_vs_genus_space_species_mismatch_rows": 0
+            },
+            {
+              "distinct_genus_literals": 29,
+              "distinct_genus_space_species_keys": 114,
+              "distinct_species2_literals": 130,
+              "family_literal": "Viperidae",
+              "form_literal": "PublishedProteome",
+              "rows": 214,
+              "species2_vs_genus_space_species_mismatch_rows": 44
+            }
+          ],
+          "family_label_counts": {
+            "Elapidae": 199,
+            "Viperidae": 214
+          },
+          "rows": 413,
+          "species2_vs_genus_space_species_mismatch_rows": 44
+        },
+        "sample_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 413,
+          "repeated_literal_groups": 0,
+          "rows_beyond_first_occurrence": 0
+        },
+        "sample_or_profile_rows": 413,
+        "uninterpreted_columns": 51
+      },
+      "SummaryResults_ThisStudy.csv": {
+        "annotation_rows": 0,
+        "collection_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 92,
+          "repeated_literal_groups": 0,
+          "rows_beyond_first_occurrence": 0
+        },
+        "column_count": 36,
+        "consumed_column_indices_zero_based": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "consumed_metadata_fields": [
+          "Sample",
+          "D.E.Venom.Collection.Number",
+          "Family",
+          "Genus",
+          "Species",
+          "Species2",
+          "Form_short"
+        ],
+        "data_rows_including_annotations": 92,
+        "delimiter": ",",
+        "encoding": "utf-8-sig",
+        "form_label_counts": {
+          "FrozenEthanolGland": 5,
+          "MilkedVenom": 32,
+          "PreservedFixedGland": 55
+        },
+        "rectangular_csv": true,
+        "representation_counts": {
+          "distinct_genus_literals": 21,
+          "distinct_genus_space_species_keys": 42,
+          "distinct_species2_literals": 42,
+          "family_form_breakdown": [
+            {
+              "distinct_genus_literals": 1,
+              "distinct_genus_space_species_keys": 2,
+              "distinct_species2_literals": 2,
+              "family_literal": "Elapidae",
+              "form_literal": "FrozenEthanolGland",
+              "rows": 2,
+              "species2_vs_genus_space_species_mismatch_rows": 0
+            },
+            {
+              "distinct_genus_literals": 13,
+              "distinct_genus_space_species_keys": 23,
+              "distinct_species2_literals": 23,
+              "family_literal": "Elapidae",
+              "form_literal": "MilkedVenom",
+              "rows": 24,
+              "species2_vs_genus_space_species_mismatch_rows": 0
+            },
+            {
+              "distinct_genus_literals": 14,
+              "distinct_genus_space_species_keys": 29,
+              "distinct_species2_literals": 29,
+              "family_literal": "Elapidae",
+              "form_literal": "PreservedFixedGland",
+              "rows": 51,
+              "species2_vs_genus_space_species_mismatch_rows": 0
+            },
+            {
+              "distinct_genus_literals": 2,
+              "distinct_genus_space_species_keys": 3,
+              "distinct_species2_literals": 3,
+              "family_literal": "Viperidae",
+              "form_literal": "FrozenEthanolGland",
+              "rows": 3,
+              "species2_vs_genus_space_species_mismatch_rows": 0
+            },
+            {
+              "distinct_genus_literals": 4,
+              "distinct_genus_space_species_keys": 8,
+              "distinct_species2_literals": 8,
+              "family_literal": "Viperidae",
+              "form_literal": "MilkedVenom",
+              "rows": 8,
+              "species2_vs_genus_space_species_mismatch_rows": 0
+            },
+            {
+              "distinct_genus_literals": 3,
+              "distinct_genus_space_species_keys": 4,
+              "distinct_species2_literals": 4,
+              "family_literal": "Viperidae",
+              "form_literal": "PreservedFixedGland",
+              "rows": 4,
+              "species2_vs_genus_space_species_mismatch_rows": 0
+            }
+          ],
+          "family_label_counts": {
+            "Elapidae": 77,
+            "Viperidae": 15
+          },
+          "rows": 92,
+          "species2_vs_genus_space_species_mismatch_rows": 0
+        },
+        "sample_label_counts": {
+          "blank_rows": 0,
+          "distinct_literals": 92,
+          "repeated_literal_groups": 0,
+          "rows_beyond_first_occurrence": 0
+        },
+        "sample_or_profile_rows": 92,
+        "uninterpreted_columns": 29
+      }
+    }
+  },
+  "replay_execution": {
+    "started_at": "2026-12-15T01:47:50.577672+00:00",
+    "completed_at": "2026-12-15T01:47:50.795493+00:00",
+    "exit_code": 0,
+    "command": [
+      "uv",
+      "run",
+      "--project",
+      "tools/hf-release",
+      "--frozen",
+      "--python",
+      "3.15.2",
+      "python",
+      "scripts/v02_museumvenomics_archive.py",
+      "--archive",
+      "<private-exact-archive-path>",
+      "--output",
+      "<fresh-private-qualification-path>"
+    ],
+    "working_tree_head": "a66634b4d266994010fe3da57e98b2a01f8abffd",
+    "working_tree_has_uncommitted_extension": true,
+    "source_binding": "Exact replay and helper SHA-256 values are in qualification.execution; this is not a whole-candidate CI receipt.",
+    "computed_json_bytes": 24312,
+    "computed_json_sha256": "e259731e4bc7c38db5767d0afde58fdaa58f7bb4a4c8c2af7a62b06e6ab2fdf8",
+    "numerical_measurement_values_interpreted": false,
+    "contributor_output_byte_equal": true
+  }
+}
