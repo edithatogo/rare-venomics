@@ -1,13 +1,13 @@
 {
   "id": "WP-T03-CROSS-DISEASE-INFERENCE-01",
   "objective": "Implement the offline T03 (E4) cross-disease signed-effect transfer, divergence, equivalence-margin classification, reciprocal dosage symmetry, shared-control dependence guard, and matched-holdout molecular versus ontology ablation framework using Python standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T03.results"
   ],
   "integrator": "root",
   "branch": "science/t03-cross-disease-inference-20261214",
-  "pull_request": null,
+  "pull_request": 280,
   "acceptance": [
     "Enforce the T03.01-T03.02 contract: reject invalid effect/SE rows, flag and block shared-control or pooled-parental cohorts from being treated as independent external replication.",
     "Classify region-level cross-disease contrasts into shared_concordant, disease_divergent, or unresolved_insufficient_evidence using prespecified equivalence margins and two one-sided intervals so nonsignificance is never reported as equivalence.",
@@ -33,7 +33,20 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "994edb6d27c98cab4fe2ac30cf4a183c8f255ff8"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "81f94d999d0f35146c32a05b004b3ca8bf8a3f9e"
+    }
+  ],
   "exclusions": [
     "Offline synthetic method qualification only; does not admit private or external GSE74432/GSE191276/GSE66552 cohorts, does not freeze an N1 protocol, and does not promote T03.results or modify conductor/dependencies.json or conductor/tracks.md.",
     "Preserves scripts/t03_cross_disease_meta_harness.py and all active work-package paths; adds zero third-party Python or Rust dependencies."

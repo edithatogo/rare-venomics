@@ -1,13 +1,13 @@
 {
   "id": "WP-A05-FUZZ-PARSERS-02",
   "objective": "Add a disjoint Atheris-compatible fuzzing harness and deterministic corpus test suite covering untrusted T02 regional inference, T04 hierarchical effect-row calibration, and V02 MuseumVenomics archive metadata and manifest parsers on main to expand A05 advanced verification coverage.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A05.advanced_verification"
   ],
   "integrator": "root",
   "branch": "security/a05-fuzz-parsers-02-20261215",
-  "pull_request": null,
+  "pull_request": 293,
   "acceptance": [
     "Fuzz harness exercises three pure offline target parsers on main (T02 regional inference pipeline, T04 hierarchical effect-row validator and normal-normal/selective fitters, and V02 MuseumVenomics CSV metadata, R pair-declaration, and README exclusion parsers) with payload-size, nesting-depth, and numeric-representability bounds.",
     "Strict expected-exception allowlist catches only documented validation and parse rejections and never suppresses unexpected AttributeError, ZeroDivisionError, or OverflowError crashes.",
@@ -29,7 +29,20 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "7221bd95ebd1566f2df5b19882baa3656683d108"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "dab3717fc8255fc9b67b7a5f4cccc877b7e61981"
+    }
+  ],
   "exclusions": [
     "Does not modify fuzz/fuzz_qualification_parsers.py, conductor/work-packages/WP-SECURITY-FUZZING-01.json, or any existing file on main.",
     "Does not add external dependencies to pyproject.toml or uv.lock."
