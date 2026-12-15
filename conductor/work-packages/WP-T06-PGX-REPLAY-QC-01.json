@@ -10,7 +10,7 @@
         "Aggregate pinned simple CPIC/PGx reference rows deterministically with explicit source_id, source_version, and SHA-256 content digests while strictly segregating literal_only_held guidance records from replayable simple rows.",
         "Enforce all Issue #117 safety boundaries: reject any personal genotype upload marker, clinical recommendation payload, or toxin activity/binding prediction flag.",
         "Implement the GSE240503 early-VIT assay/subject QC contract preserving distinct person versus repeated-assay denominators, detecting duplicate subject-timepoint assays, missingness threshold breaches, and batch-by-timepoint confounding via Cramer's V and complete-separation checks.",
-        "Pass deterministic synthetic PGx replay and early-VIT QC scenarios, deterministic CLI artifact generation with overwrite refusal, strict typing, lint, contract validation, and at least 95 percent branch coverage without adding third-party dependencies.",
+        "Pass deterministic synthetic PGx replay and early-VIT QC scenarios, deterministic CLI artifact generation with overwrite refusal, strict typing, lint, contract validation, and at least 95 percent branch coverage without adding third-party dependencies."
     ],
     "context": [
         "AGENTS.md",
@@ -18,7 +18,7 @@
         "conductor/tracks/t06-toxin/spec.md",
         "conductor/tracks/t06-toxin/plan.md",
         "scripts/t06_clinpgx_portfolio_audit.py",
-        "scripts/t06_vit_day7_benchmark.py",
+        "scripts/t06_vit_day7_benchmark.py"
     ],
     "writers": [
         {
@@ -26,13 +26,13 @@
             "paths": [
                 "conductor/work-packages/WP-T06-PGX-REPLAY-QC-01.json",
                 "scripts/t06_pgx_replay_qc.py",
-                "scripts/tests/test_t06_pgx_replay_qc.py",
-            ],
+                "scripts/tests/test_t06_pgx_replay_qc.py"
+            ]
         }
     ],
     "evidence": [],
     "exclusions": [
         "Offline synthetic qualification harness only; performs no network downloads, no rights-held bulk acquisition, no personal genotype upload, no clinical advice, and no toxin molecular activity or binding prediction.",
-        "Does not promote T06.pgx_reference or T06.toxicology_sources in conductor/dependencies.json or modify any existing T06 scripts or active packages.",
-    ],
+        "Does not promote T06.pgx_reference or T06.toxicology_sources in conductor/dependencies.json or modify any existing T06 scripts or active packages."
+    ]
 }
