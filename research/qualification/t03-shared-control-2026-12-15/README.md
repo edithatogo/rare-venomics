@@ -1,7 +1,7 @@
 # T03 Shared-Control Joint Contrast Qualification
 
 Work package: `WP-T03-SHARED-CONTROL-01` (T03.03 and T03.04 prep).
-Base commit on `main`: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`.
+Base commit on `main`: `a0f3156a75c1a152396c6d9c504043e5a50db42b`.
 
 ## Scope and Governance Boundary
 
