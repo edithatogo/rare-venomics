@@ -544,5 +544,79 @@
       "existing_scanner_configuration": true
     },
     "qualification": "The bounded prose/handoff delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification."
+  },
+  "a07_native_spelling_repair": {
+    "failed_source_revision": "8b2f970bcd451ce14d549788093c8733af918a04",
+    "inherited_main_revision": "9c209573f868c1458823fddcd939bb2e7b72a376",
+    "inspected_current_main": "1712e3e4bbe2f9d6b80313873b1f202a9f994286",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49568856714/job/152628525852",
+      "native_markdown_files_passed": 447,
+      "native_spelling_exit_code": 2,
+      "findings": 4,
+      "description": "The native spelling checker rejects four uses of a short weekday alias in the received A07 cron helper."
+    },
+    "repair": "Rename the four local weekday aliases to days_of_week in _cron_matches_day. Whole-module AST equality after normalizing this local name and absence of a name collision verify that program structure and behavior are preserved.",
+    "original_blobs": {
+      "scripts/a07_ops_telemetry_audit.py": "d91135df8c54e201760fb67a570a58dc801fd56b",
+      "research/qualification/a07-ops-telemetry-2026-12-15/review.json": "30d753bd43022eb00e03708d42b37786cecc7198",
+      "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json": "880e125cda5ae05647ed49a3c5d0e761a2093b6a"
+    },
+    "original_source": {
+      "bytes": 51082,
+      "sha256": "df71cee777bda2615b899df43177c551c01c07305c361af503011e941d144a20"
+    },
+    "repaired_source": {
+      "bytes": 51114,
+      "sha256": "079d706029da2194d4728a3e25543919316515142c7c0766ce0d466453745803",
+      "git_blob": "d93518ff6e169fa7904e4e4d6f3c12fcb9f1a9d8"
+    },
+    "changed_file_sha256": {
+      "scripts/a07_ops_telemetry_audit.py": "079d706029da2194d4728a3e25543919316515142c7c0766ce0d466453745803",
+      "research/qualification/a07-ops-telemetry-2026-12-15/review.json": "e89b58b730b1e20ebf7abf8293cb14187607aa47f4d0bb679f45c780626a9d28",
+      "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json": "990cec6f93ffd75e788c1900430e59429534025f6401bfc688c61e6d4107940d"
+    },
+    "ownership": "For PR329 only, the A07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. A07's remaining three reservations, active status, branch, acceptance boundary, historical inputs, telemetry conclusions and timestamp-proxy limitations remain unchanged.",
+    "native_controls": {
+      "tool": "typos-cli 1.36.2",
+      "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+      "config_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "receipt_sha256": "79b411b409e99d68fa94ac2c3526b33d0e042bc924b88bd490c80728991a3f46",
+      "baseline_exit_code": 2,
+      "baseline_findings": 4,
+      "corrected_exit_code": 0,
+      "corrected_findings": 0,
+      "all_stderr_empty": true,
+      "all_controls_passed": true,
+      "execution": "Independent native tests on temporary full source copies; integrator read and hash-checked the actual receipt."
+    },
+    "validation": {
+      "python": "3.15.2",
+      "baseline_module_tests": {
+        "passed": 15,
+        "failed": 0
+      },
+      "after_repair_module_tests": {
+        "passed": 15,
+        "failed": 0
+      },
+      "pythonwarnings_error": true,
+      "ruff_check": "passed",
+      "ruff_format_check": "passed",
+      "pyright": "0 errors, 0 warnings, no informational messages; the initial local configured-venv path notice was retained",
+      "whole_module_ast_equal_after_local_name_normalization": true
+    },
+    "preserved": {
+      "execution_receipt_sha256": "b291ba4be3977bfced27122b18f971ef20fe4b61fdcc1ac38e5f7ba40b50131a",
+      "receipt_has_no_auditor_source_hash": true,
+      "historical_source_and_input_digests": true,
+      "unit_tests_and_readme": true,
+      "remaining_a07_reservations": 3,
+      "a07_active_status_and_prior_pr": true,
+      "telemetry_conclusions_and_timestamp_proxy_limits": true,
+      "scientific_admission_and_milestones": true,
+      "scanner_configuration": true
+    },
+    "qualification": "The bounded source and handoff delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification."
   }
 }
