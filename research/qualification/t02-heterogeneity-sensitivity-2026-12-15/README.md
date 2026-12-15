@@ -12,7 +12,7 @@ harness. It does not admit real cohorts or promote `T02.results`.
 - Admits real cohorts: False.
 - Promotes T02.results: False.
 
-| Scenario | Passed | Cohorts | Regions | Robust | Fragile | Unstable | Unresolved | Held | Imbalanced Cohorts |
+| Scen. | Pass | Coh. | Reg. | Robust | Fragile | Unst. | Unres. | Held | Imb. |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | concordant_balanced_replication | True | 3 | 5 | 2 | 0 | 0 | 2 | 1 | 0 |
 | heterogeneous_fe_only_fragility | True | 3 | 3 | 1 | 1 | 0 | 1 | 0 | 0 |
