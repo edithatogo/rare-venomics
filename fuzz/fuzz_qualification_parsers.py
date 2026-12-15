@@ -31,12 +31,10 @@ _MAPPING_KEYS = (
     "tissue_context",
     "ontology_version",
 )
-_VALID_MODALITIES = {"methylation_only", "ontology_only", "both"}
-_VALID_PAIRING = {"paired", "unpaired"}
 
 
 def _is_finite_number(value: object) -> bool:
-    return isinstance(value, (int, float)) and not isinstance(value, bool)
+    return isinstance(value, int | float) and not isinstance(value, bool)
 
 
 def _fuzz_dict_validators(payload: dict[str, Any]) -> None:
@@ -52,12 +50,16 @@ def _fuzz_dict_validators(payload: dict[str, Any]) -> None:
     matrix = payload.get("matrix")
     rhs = payload.get("rhs")
     if isinstance(matrix, list) and isinstance(rhs, list) and 0 < len(rhs) <= 8:
-        if len(matrix) == len(rhs) and all(
-            isinstance(row, list)
-            and len(row) == len(rhs)
-            and all(_is_finite_number(v) for v in row)
-            for row in matrix
-        ) and all(_is_finite_number(v) for v in rhs):
+        if (
+            len(matrix) == len(rhs)
+            and all(
+                isinstance(row, list)
+                and len(row) == len(rhs)
+                and all(_is_finite_number(v) for v in row)
+                for row in matrix
+            )
+            and all(_is_finite_number(v) for v in rhs)
+        ):
             num_matrix = [[float(v) for v in row] for row in matrix]
             num_rhs = [float(v) for v in rhs]
             try:
@@ -100,13 +102,17 @@ def _fuzz_t05_list_validators(items: list[Any]) -> None:
                     {key: str(row[key]) for key in _MAPPING_KEYS},
                 )
             )
+        modality = row.get("modality_present")
+        pairing = row.get("pairing_status")
         if (
             isinstance(row.get("record_id"), str)
             and isinstance(row.get("participant_id"), str)
             and (row.get("family_id") is None or isinstance(row.get("family_id"), str))
             and isinstance(row.get("disease_label"), str)
-            and row.get("modality_present") in _VALID_MODALITIES
-            and row.get("pairing_status") in _VALID_PAIRING
+            and isinstance(modality, str)
+            and modality in t05_base.VALID_MODALITIES
+            and isinstance(pairing, str)
+            and pairing in t05_base.VALID_PAIRING_STATUSES
             and isinstance(row.get("methylation_features"), list)
             and all(_is_finite_number(v) for v in row["methylation_features"][:16])
             and isinstance(row.get("ontology_features"), list)
@@ -125,8 +131,8 @@ def _fuzz_t05_list_validators(items: list[Any]) -> None:
                         "participant_id": row["participant_id"],
                         "family_id": row.get("family_id"),
                         "disease_label": row["disease_label"],
-                        "modality_present": row["modality_present"],
-                        "pairing_status": row["pairing_status"],
+                        "modality_present": modality,
+                        "pairing_status": pairing,
                         "methylation_features": [
                             float(v) for v in row["methylation_features"][:16]
                         ],
@@ -169,6 +175,7 @@ def main() -> None:
     """Launch coverage-guided fuzzing with Atheris when invoked directly."""
     import atheris
 
+    atheris.instrument_all()
     atheris.Setup(sys.argv, fuzz_one_input)
     atheris.Fuzz()
 
