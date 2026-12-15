@@ -1,7 +1,7 @@
 # A02 Supply-Chain Offline Audit Qualification
 
 Work package: `WP-A02-SUPPLY-CHAIN-AUDIT-01` (`A02.security_supply_chain`).
-Source revision: `2043a51896f6999103bee2c1982a0547680291d9` (`2043a51896f6`).
+Source revision: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2` (`c7cbd9c0992c`).
 Audit date: `2026-12-15`.
 Promotion state: `promotes_a02: false`, `admits_real_cohorts: false`.
 
@@ -57,7 +57,7 @@ Lockfile SHA-256 digests:
 ```sh
 python3 scripts/a02_supply_chain_audit.py \
   --repo-root . \
-  --source-revision 2043a51896f6999103bee2c1982a0547680291d9 \
+  --source-revision c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 \
   --output research/qualification/a02-supply-chain-audit-2026-12-15
 ```
 

@@ -326,6 +326,132 @@ class WorkflowNegativeControlTests(unittest.TestCase):
             self.assertEqual(summary["harden_runner_jobs"], 1)
             self.assertEqual(summary["checkout_persist_credentials_false"], 1)
 
+    def test_flow_mapping_steps_detected_and_validated(self) -> None:
+        # Direct helper checks for flow entry/mapping parser edge cases.
+        self.assertEqual(audit._parse_flow_mapping("{}"), {})
+        self.assertEqual(
+            audit._parse_flow_mapping('{uses: "a/b@v1", note: "x, \\"y\\"", tag: \'z,w\',}'),
+            {"uses": '"a/b@v1"', "note": r'"x, \"y\""', "tag": "'z,w'"},
+        )
+        self.assertEqual(
+            audit._parse_flow_mapping('{"uses":"actions/checkout@v4","env":{"LIST":[1,2]}}'),
+            {"uses": '"actions/checkout@v4"', "env": '{"LIST":[1,2]}'},
+        )
+        self.assertEqual(
+            audit._split_flow_entry(r'"k\"1": "v"'),
+            (r"k\"1", '"v"'),
+        )
+        self.assertEqual(
+            audit._split_flow_entry("'k1': 'v'"),
+            ("k1", "'v'"),
+        )
+        for malformed in (
+            "not-braced",
+            "{unclosed: 1",
+            "{uses: 'unclosed}",
+            '{uses: "unclosed}',
+            "{uses: a}}",
+            "{env: [1]]}",
+            "{env: [1}",
+            "{, uses: a}",
+            "{no-colon}",
+            "{http://example.com}",
+            "{: empty-key}",
+            "{{nested: key}: val}",
+            "{[list]: val}",
+        ):
+            self.assertIsNone(audit._parse_flow_mapping(malformed), malformed)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            wf_dir = root / ".github" / "workflows"
+            wf_dir.mkdir(parents=True)
+
+            # Unpinned flow step detects BOTH unpinned_action_ref and missing persist-credentials.
+            wf_bad = wf_dir / "flow-bad.yml"
+            wf_bad.write_text(
+                "name: Flow Bad\n"
+                "permissions:\n"
+                "  contents: read\n"
+                "jobs:\n"
+                "  check:\n"
+                "    runs-on: ubuntu-24.04\n"
+                "    steps:\n"
+                f"      - {{uses: step-security/harden-runner@{VALID_SHA}}}\n"
+                "      - {uses: actions/checkout@v4}\n",
+                encoding="utf-8",
+            )
+            summary_bad, findings_bad = audit.audit_workflow_file(root, wf_bad)
+            codes_bad = [f.code for f in findings_bad]
+            self.assertEqual(
+                codes_bad,
+                ["unpinned_action_ref", "checkout_persist_credentials_not_false"],
+            )
+            self.assertEqual(summary_bad["external_action_refs"], 2)
+            self.assertEqual(summary_bad["pinned_external_action_refs"], 1)
+            self.assertEqual(summary_bad["checkout_steps"], 1)
+            self.assertEqual(summary_bad["checkout_persist_credentials_false"], 0)
+
+            # Properly pinned & hardened flow steps produce a clean audit.
+            wf_good = wf_dir / "flow-good.yml"
+            wf_good.write_text(
+                "name: Flow Good\n"
+                "permissions:\n"
+                "  contents: read\n"
+                "jobs:\n"
+                "  check:\n"
+                "    runs-on: ubuntu-24.04\n"
+                "    steps:\n"
+                f"      - {{uses: step-security/harden-runner@{VALID_SHA}, "
+                "with: {egress-policy: audit}}\n"
+                f"      - {{name: \"Checkout, repo\", uses: 'actions/checkout@{VALID_SHA_B}', "
+                "with: {persist-credentials: false, fetch-depth: 0}}\n"
+                "      -\n"
+                f"        {{uses: actions/checkout@{VALID_SHA_B}, "
+                "with: {persist-credentials: 'false'}}\n"
+                f"      - uses: actions/checkout@{VALID_SHA_B}\n"
+                "        with: {persist-credentials: false}\n"
+                '      - {run: "echo ok"}\n'
+                "      - {}\n"
+                "      - run: echo ok\n"
+                "        with: ~\n",
+                encoding="utf-8",
+            )
+            summary_good, findings_good = audit.audit_workflow_file(root, wf_good)
+            self.assertEqual(findings_good, [])
+            self.assertEqual(summary_good["harden_runner_jobs"], 1)
+            self.assertEqual(summary_good["external_action_refs"], 4)
+            self.assertEqual(summary_good["pinned_external_action_refs"], 4)
+            self.assertEqual(summary_good["checkout_steps"], 3)
+            self.assertEqual(summary_good["checkout_persist_credentials_false"], 3)
+
+            # Unsupported / malformed flow syntax fails closed instead of silently passing.
+            wf_unsup = wf_dir / "flow-unsupported.yml"
+            wf_unsup.write_text(
+                "name: Flow Unsupported\n"
+                "permissions:\n"
+                "  contents: read\n"
+                "jobs:\n"
+                "  inline-job: {runs-on: ubuntu-24.04}\n"
+                "  inline-steps:\n"
+                "    runs-on: ubuntu-24.04\n"
+                "    steps: [{uses: actions/checkout@v4}]\n"
+                "  malformed-steps:\n"
+                "    runs-on: ubuntu-24.04\n"
+                "    steps:\n"
+                f"      - {{uses: step-security/harden-runner@{VALID_SHA}}}\n"
+                "      - {uses: actions/checkout@v4\n"
+                f"      - {{uses: actions/checkout@{VALID_SHA}, with: bad-scalar}}\n"
+                f"      - {{uses: actions/checkout@{VALID_SHA}, with:}}\n"
+                f"      - uses: actions/checkout@{VALID_SHA}\n"
+                "        with: {persist-credentials: false\n",
+                encoding="utf-8",
+            )
+            _, findings_unsup = audit.audit_workflow_file(root, wf_unsup)
+            codes_unsup = [f.code for f in findings_unsup]
+            self.assertEqual(codes_unsup.count("unsupported_flow_syntax"), 5)
+            self.assertGreaterEqual(codes_unsup.count("checkout_persist_credentials_not_false"), 3)
+
     def test_missing_workflows_directory_flagged(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -447,6 +573,97 @@ class LockfileNegativeControlTests(unittest.TestCase):
             self.assertEqual(f_cg, [])
             self.assertEqual(rep_cg["external_package_count"], 1)
             self.assertEqual(rep_cg["hashed_external_package_count"], 0)
+
+    def test_ecosystem_specific_version_validation_rejects_floating_strings(self) -> None:
+        # Direct unit checks for Cargo SemVer vs PEP 440 concrete versions.
+        for valid_cargo in (
+            "0.1.0",
+            "1.2.3",
+            "0.11.1+wasi-snapshot-preview1",
+            "1.0.0-alpha.1",
+            "1.0.0-0.3.7",
+            "1.0.0-rc.1+build.42",
+        ):
+            self.assertTrue(audit._is_valid_pinned_version("rust-cargo", valid_cargo), valid_cargo)
+        for invalid_cargo in (
+            "",
+            "latest",
+            "main",
+            "1.x",
+            "1.2.x",
+            "1.0",
+            "01.0.0",
+            "1.0.0-01",
+            "1.0.0-",
+            "1.0.0+",
+            "^1.2.3",
+            "1.0.0+" + ("a" * 130),
+        ):
+            self.assertFalse(
+                audit._is_valid_pinned_version("rust-cargo", invalid_cargo), invalid_cargo
+            )
+
+        for valid_uv in (
+            "1.0",
+            "26.3",
+            "1.2.3",
+            "1!2.0.0",
+            "1.0a1",
+            "1.0.rc2",
+            "1.0.post1",
+            "1.0-1",
+            "1.0.dev0",
+            "1.0.0+local.1",
+        ):
+            self.assertTrue(audit._is_valid_pinned_version("python-uv", valid_uv), valid_uv)
+        for invalid_uv in (
+            "",
+            "latest",
+            "main",
+            "1.x",
+            "1.*",
+            ">=1.0",
+            "v1.0.0",
+            "1.0.0-",
+            "1.0.0a.",
+            "1.0.0+",
+            "1.0.0+" + ("a" * 130),
+        ):
+            self.assertFalse(audit._is_valid_pinned_version("python-uv", invalid_uv), invalid_uv)
+
+        self.assertFalse(audit._is_valid_pinned_version("unknown-ecosystem", "1.0.0"))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cargo_bad = root / "Cargo.lock"
+            cargo_bad.write_text(
+                "version = 4\n\n"
+                '[[package]]\nname = "crate-latest"\nversion = "latest"\n\n'
+                '[[package]]\nname = "crate-main"\nversion = "main"\n\n'
+                '[[package]]\nname = "crate-wild"\nversion = "1.x"\n\n'
+                '[[package]]\nname = "crate-short"\nversion = "1.0"\n',
+                encoding="utf-8",
+            )
+            rep_c, f_c = audit.audit_lockfile(root, "Cargo.lock", "rust-cargo")
+            self.assertEqual([f.code for f in f_c], ["lockfile_unpinned_package"])
+            self.assertFalse(rep_c["valid_lockfile"])
+            self.assertEqual(
+                rep_c["invalid_packages"],
+                ["crate-latest", "crate-main", "crate-wild", "crate-short"],
+            )
+
+            uv_bad = root / "uv.lock"
+            uv_bad.write_text(
+                "version = 1\n\n"
+                '[[package]]\nname = "pkg-latest"\nversion = "latest"\n\n'
+                '[[package]]\nname = "pkg-main"\nversion = "main"\n\n'
+                '[[package]]\nname = "pkg-wild"\nversion = "1.x"\n',
+                encoding="utf-8",
+            )
+            rep_u, f_u = audit.audit_lockfile(root, "uv.lock", "python-uv")
+            self.assertEqual([f.code for f in f_u], ["lockfile_unpinned_package"])
+            self.assertFalse(rep_u["valid_lockfile"])
+            self.assertEqual(rep_u["invalid_packages"], ["pkg-latest", "pkg-main", "pkg-wild"])
 
 
 class CliAndArtifactBundleTests(unittest.TestCase):

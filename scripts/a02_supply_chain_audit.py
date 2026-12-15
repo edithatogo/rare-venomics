@@ -19,7 +19,22 @@ MILESTONE_ID: Final[str] = "A02.security_supply_chain"
 DEFAULT_AUDIT_DATE: Final[str] = "2026-12-15"
 
 HEX_SHA_40_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9a-f]{40}$")
-VERSION_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9A-Za-z][0-9A-Za-z._+-]{0,63}$")
+MAX_VERSION_LENGTH: Final[int] = 128
+CARGO_SEMVER_RE: Final[re.Pattern[str]] = re.compile(
+    r"^(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)\.(?:0|[1-9][0-9]*)"
+    r"(?:-(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*)"
+    r"(?:\.(?:0|[1-9][0-9]*|[0-9]*[A-Za-z-][0-9A-Za-z-]*))*)?"
+    r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$"
+)
+PEP440_VERSION_RE: Final[re.Pattern[str]] = re.compile(
+    r"^(?:[0-9]+!)?"
+    r"[0-9]+(?:\.[0-9]+)*"
+    r"(?:[-_.]?(?:alpha|beta|preview|pre|rc|a|b|c)(?:[-_.]?[0-9]+)?)?"
+    r"(?:(?:-[0-9]+)|(?:[-_.]?(?:post|rev|r)(?:[-_.]?[0-9]+)?))?"
+    r"(?:[-_.]?dev(?:[-_.]?[0-9]+)?)?"
+    r"(?:\+[0-9A-Za-z]+(?:[._-][0-9A-Za-z]+)*)?$",
+    re.IGNORECASE,
+)
 BLOCK_SCALAR_RE: Final[re.Pattern[str]] = re.compile(r"^[|>][+-]?[1-9]?$")
 
 DEFAULT_LOCKFILES: Final[tuple[tuple[str, str], ...]] = (
@@ -61,6 +76,10 @@ def _empty_step_list() -> list[_StepRecord]:
     return []
 
 
+def _empty_flow_error_list() -> list[tuple[int, str]]:
+    return []
+
+
 @dataclass
 class _StepRecord:
     line: int
@@ -69,6 +88,8 @@ class _StepRecord:
     uses_line: int | None = None
     uses_value: str | None = None
     with_inputs: dict[str, str] = field(default_factory=_empty_str_dict)
+    unsupported_flow_line: int | None = None
+    unsupported_flow_detail: str | None = None
 
 
 @dataclass
@@ -83,6 +104,7 @@ class _JobRecord:
     reusable_uses_line: int | None = None
     reusable_uses_value: str | None = None
     steps: list[_StepRecord] = field(default_factory=_empty_step_list)
+    unsupported_flow_entries: list[tuple[int, str]] = field(default_factory=_empty_flow_error_list)
 
 
 @dataclass(frozen=True)
@@ -156,6 +178,144 @@ def _classify_permissions_value(value: str) -> tuple[str, bool]:
     return (scalar.lower(), False)
 
 
+def _split_flow_entry(entry: str) -> tuple[str, str] | None:
+    """Split one YAML flow mapping 'key: value' entry in linear time."""
+    in_single = False
+    in_double = False
+    escaped = False
+    for idx, ch in enumerate(entry):
+        if in_double:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_double = False
+        elif in_single:
+            if ch == "'":
+                in_single = False
+        else:
+            if ch == '"':
+                in_double = True
+            elif ch == "'":
+                in_single = True
+            elif ch in ("{", "["):
+                return None
+            elif ch == ":":
+                raw_key = entry[:idx].strip()
+                raw_val = entry[idx + 1 :]
+                key_quoted = (
+                    len(raw_key) >= 2 and raw_key[0] == raw_key[-1] and raw_key[0] in ("'", '"')
+                )
+                if key_quoted or not raw_val or raw_val[0].isspace():
+                    clean_key = _unquote_yaml_scalar(raw_key)
+                    if not clean_key:
+                        return None
+                    return clean_key, raw_val.strip()
+    return None
+
+
+def _parse_flow_mapping(text: str) -> dict[str, str] | None:
+    """Parse a single-line YAML flow mapping '{k: v, ...}' in linear time."""
+    if not (text.startswith("{") and text.endswith("}")):
+        return None
+    inner = text[1:-1].strip()
+    if not inner:
+        return {}
+
+    parts: list[str] = []
+    start = 0
+    in_single = False
+    in_double = False
+    escaped = False
+    brace_depth = 0
+    bracket_depth = 0
+
+    for idx, ch in enumerate(inner):
+        if in_double:
+            if escaped:
+                escaped = False
+            elif ch == "\\":
+                escaped = True
+            elif ch == '"':
+                in_double = False
+        elif in_single:
+            if ch == "'":
+                in_single = False
+        else:
+            if ch == '"':
+                in_double = True
+            elif ch == "'":
+                in_single = True
+            elif ch == "{":
+                brace_depth += 1
+            elif ch == "}":
+                brace_depth -= 1
+                if brace_depth < 0:
+                    return None
+            elif ch == "[":
+                bracket_depth += 1
+            elif ch == "]":
+                bracket_depth -= 1
+                if bracket_depth < 0:
+                    return None
+            elif ch == "," and brace_depth == 0 and bracket_depth == 0:
+                parts.append(inner[start:idx].strip())
+                start = idx + 1
+
+    if in_single or in_double or brace_depth != 0 or bracket_depth != 0:
+        return None
+    tail = inner[start:].strip()
+    if tail:
+        parts.append(tail)
+
+    mapping: dict[str, str] = {}
+    for part in parts:
+        if not part:
+            return None
+        parsed = _split_flow_entry(part)
+        if parsed is None:
+            return None
+        mapping[parsed[0]] = parsed[1]
+    return mapping
+
+
+def _apply_step_with_flow(step: _StepRecord, line_no: int, val: str) -> None:
+    """Parse an inline YAML flow mapping for a step's 'with' field."""
+    parsed_with = _parse_flow_mapping(val)
+    if parsed_with is None:
+        step.unsupported_flow_line = line_no
+        step.unsupported_flow_detail = (
+            f"Unsupported or malformed YAML flow mapping in step 'with' field: {val!r}."
+        )
+        return
+    for with_key, with_val in parsed_with.items():
+        step.with_inputs[with_key] = _unquote_yaml_scalar(with_val)
+
+
+def _apply_flow_step(step: _StepRecord, line_no: int, text: str) -> None:
+    """Parse a flow-style workflow step '{uses: ..., with: {...}}' or fail closed."""
+    parsed_step = _parse_flow_mapping(text)
+    if parsed_step is None:
+        step.unsupported_flow_line = line_no
+        step.unsupported_flow_detail = (
+            f"Unsupported or malformed YAML flow mapping in workflow step: {text!r}."
+        )
+        return
+    if "uses" in parsed_step:
+        step.uses_line = line_no
+        step.uses_value = _unquote_yaml_scalar(parsed_step["uses"])
+    if "with" in parsed_step:
+        with_val = parsed_step["with"]
+        if with_val.startswith("{"):
+            _apply_step_with_flow(step, line_no, with_val)
+        elif with_val:
+            step.unsupported_flow_line = line_no
+            step.unsupported_flow_detail = (
+                f"Unsupported non-mapping 'with' value in flow-style step: {with_val!r}."
+            )
+
+
 def _apply_step_field(
     step: _StepRecord,
     line_no: int,
@@ -171,8 +331,12 @@ def _apply_step_field(
         step.uses_line = line_no
         step.uses_value = _unquote_yaml_scalar(val)
         return (False, None, None)
-    if key == "with" and val == "":
-        return (True, field_indent, None)
+    if key == "with":
+        if val == "":
+            return (True, field_indent, None)
+        if val.startswith("{"):
+            _apply_step_with_flow(step, line_no, val)
+        return (False, None, None)
     if _is_block_scalar(val):
         return (False, None, field_indent)
     return (False, None, None)
@@ -259,6 +423,13 @@ def _parse_workflow_yaml(text: str) -> _ParsedWorkflow:
             entry = _split_mapping_entry(stripped)
             if entry is not None:
                 current_job = _JobRecord(name=entry[0], line=line_no, indent=indent)
+                if entry[1]:
+                    current_job.unsupported_flow_entries.append(
+                        (
+                            line_no,
+                            f"Unsupported inline value for job '{entry[0]}': {entry[1]!r}.",
+                        )
+                    )
                 jobs.append(current_job)
                 job_prop_indent = None
                 in_job_permissions = False
@@ -301,11 +472,14 @@ def _parse_workflow_yaml(text: str) -> _ParsedWorkflow:
                     current_step = _StepRecord(line=line_no, indent=indent, key_indent=key_col)
                     current_job.steps.append(current_step)
                     if remainder and key_col is not None:
-                        entry = _split_mapping_entry(remainder)
-                        if entry is not None:
-                            in_step_with, with_indent, block_indent = _apply_step_field(
-                                current_step, line_no, key_col, entry[0], entry[1]
-                            )
+                        if remainder.startswith("{"):
+                            _apply_flow_step(current_step, line_no, remainder)
+                        else:
+                            entry = _split_mapping_entry(remainder)
+                            if entry is not None:
+                                in_step_with, with_indent, block_indent = _apply_step_field(
+                                    current_step, line_no, key_col, entry[0], entry[1]
+                                )
                     continue
 
                 if current_step is not None:
@@ -322,6 +496,9 @@ def _parse_workflow_yaml(text: str) -> _ParsedWorkflow:
 
                     if current_step.key_indent is None:
                         current_step.key_indent = indent
+                        if stripped.startswith("{"):
+                            _apply_flow_step(current_step, line_no, stripped)
+                            continue
                     entry = _split_mapping_entry(stripped)
                     if entry is not None:
                         if indent == current_step.key_indent:
@@ -357,6 +534,13 @@ def _parse_workflow_yaml(text: str) -> _ParsedWorkflow:
                 current_step = None
                 in_step_with = False
                 with_indent = None
+                if val and val != "[]":
+                    current_job.unsupported_flow_entries.append(
+                        (
+                            line_no,
+                            f"Unsupported inline flow sequence for 'steps': {val!r}.",
+                        )
+                    )
             elif _is_block_scalar(val):
                 block_indent = indent
         elif _is_block_scalar(val):
@@ -519,7 +703,32 @@ def audit_workflow_file(
             else:
                 local_uses_count += 1
 
+        for flow_line, flow_detail in job.unsupported_flow_entries:
+            findings.append(
+                AuditFinding(
+                    code="unsupported_flow_syntax",
+                    severity="high",
+                    category="workflow_pinning",
+                    path=rel_path,
+                    line=flow_line,
+                    subject=f"job:{job.name}",
+                    detail=flow_detail,
+                )
+            )
+
         for step in job.steps:
+            if step.unsupported_flow_line is not None and step.unsupported_flow_detail is not None:
+                findings.append(
+                    AuditFinding(
+                        code="unsupported_flow_syntax",
+                        severity="high",
+                        category="workflow_pinning",
+                        path=rel_path,
+                        line=step.unsupported_flow_line,
+                        subject=f"job:{job.name}",
+                        detail=step.unsupported_flow_detail,
+                    )
+                )
             if step.uses_value is None or step.uses_line is None:
                 continue
             is_ext, is_pinned = _check_uses_reference(
@@ -625,6 +834,17 @@ def audit_workflow_file(
         "jobs": job_summaries,
     }
     return summary, findings
+
+
+def _is_valid_pinned_version(ecosystem: str, version: str) -> bool:
+    """Validate a concrete resolved package version using ecosystem-specific syntax."""
+    if not version or len(version) > MAX_VERSION_LENGTH:
+        return False
+    if ecosystem == "rust-cargo":
+        return CARGO_SEMVER_RE.fullmatch(version) is not None
+    if ecosystem == "python-uv":
+        return PEP440_VERSION_RE.fullmatch(version) is not None
+    return False
 
 
 def _package_has_hash(ecosystem: str, pkg: dict[str, object]) -> bool:
@@ -816,7 +1036,7 @@ def audit_lockfile(
             not isinstance(name, str)
             or not name.strip()
             or not isinstance(version, str)
-            or VERSION_RE.fullmatch(version) is None
+            or not _is_valid_pinned_version(ecosystem, version)
         ):
             label = name if isinstance(name, str) and name.strip() else f"index:{idx}"
             invalid_packages.append(label)

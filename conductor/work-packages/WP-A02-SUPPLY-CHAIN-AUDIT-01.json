@@ -7,11 +7,11 @@
   ],
   "integrator": "root",
   "branch": "feat/a02-supply-chain-audit-20261215",
-  "pull_request": null,
+  "pull_request": 326,
   "acceptance": [
     "Pure Python 3.11+ stdlib scripts/a02_supply_chain_audit.py scans all .github/workflows/*.yml files offline for 40-char lowercase hex SHA pinning on external uses references, explicit top-level and job-level permissions without write-all, step-security/harden-runner presence per step-based job, and persist-credentials: false on actions/checkout steps using linear-time parsing.",
     "Verifies tools/hf-release/uv.lock, tools/catalogue/Cargo.lock, and tools/sesame-rs/Cargo.lock exist, are non-empty, parse valid pinned package versions, and records exact SHA-256 digests with promotes_a02: false and admits_real_cohorts: false.",
-    "Generates research/qualification/a02-supply-chain-audit-2026-12-15/ (receipt.json, review.json, README.md) bound to main commit 2043a51896f6999103bee2c1982a0547680291d9 with MD013/MD022/MD047 compliance.",
+    "Generates research/qualification/a02-supply-chain-audit-2026-12-15/ (receipt.json, review.json, README.md) bound to main commit c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 with MD013/MD022/MD047 compliance.",
     "Passes scripts/check_contracts.py, scripts/work_package_receiving_audit.py --check, scripts/repo_context.py conflicts WP-A02-SUPPLY-CHAIN-AUDIT-01, ruff check/format, strict pyright, and PYTHONWARNINGS=error unittest with >=98% branch coverage."
   ],
   "context": [
@@ -37,20 +37,20 @@
     {
       "kind": "execution",
       "path": "research/qualification/a02-supply-chain-audit-2026-12-15/receipt.json",
-      "sha256": "692226a2a9ea5ba367e9a3d433fa39e227390ed33f3c9f99f2654a2e74eae4ef",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "196365b379047cc40a0e544d171cdf54125eb82101689ec25a29f72ead2afb6e",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
       "kind": "execution",
       "path": "research/qualification/a02-supply-chain-audit-2026-12-15/review.json",
-      "sha256": "c9b4fb0498f6559b099669f40f1104eb8aa079c5c2b9c949a45566c37e78ce68",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "7f488907fa385d18039ec1b483d4a444223578dc8fc2f338ccafa14c7d451209",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
       "kind": "execution",
       "path": "research/qualification/a02-supply-chain-audit-2026-12-15/README.md",
-      "sha256": "d1722d4b6e9fb4ba671d24376dde20ba4e6d0a161cba90b101c1077a9e1a505a",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "5be6e7e59b4c5785df643d8613e041c85fdaf39f52b9e5649e7988a0254f7ad9",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     }
   ],
   "exclusions": [
