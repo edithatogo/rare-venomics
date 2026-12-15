@@ -1,0 +1,73 @@
+{
+  "id": "WP-A05-MUTATION-SUITE-02",
+  "objective": "Expand A05.advanced_verification with a deterministic, fail-closed in-memory fault-seeding mutation audit covering 12 statistical and safety invariants across six production Wave 5-7 verification harnesses without mutating production bytes on disk.",
+  "status": "active",
+  "milestones": [
+    "A05.advanced_verification"
+  ],
+  "integrator": "root",
+  "branch": "feat/a05-statistical-mutation-audit-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Implement pure Python 3.11+ stdlib scripts/a05_statistical_mutation_audit.py seeding 12 unique-anchor (count == 1) in-memory mutations across six Wave 5-7 modules (t03_shared_control_contrasts, t04_negative_transfer_guard, t06_complement_pgx_contract, a08_biocroissant_validator, v01_v02_concordance_audit, t07_sesame_parity_audit) in isolated child processes with pre- and post-run SHA-256 immutability checks and strict timeouts.",
+    "Verify synthetic negative controls (verify-controls) proving fail-closed detection of surviving mutants (survived > 0 -> all_killed: false and non-zero exit), missing/ambiguous mutant anchors (count != 1), and strict --overwrite refusal.",
+    "Achieve >=98% branch coverage in scripts/tests/test_a05_statistical_mutation_audit.py under PYTHONWARNINGS=error, keep full 12-mutant suite execution under 15s, and emit deterministic non-promoting qualification artifacts (promotes_a05: false, promotes_milestones: false) bound to main acff81187f583a468b25f25f383148b44ec2cdd0.",
+    "Pass scripts/repo_context.py bootstrap, ruff check/format, pyright strict, scripts/check_contracts.py, scripts/work_package_receiving_audit.py --check, and git diff --check while touching strictly the six disjoint owned files."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "scripts/tests/qualify_assurance_mutations.py",
+    "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json",
+    "research/qualification/a05-statistical-mutation-audit-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A05-MUTATION-SUITE-02.json",
+        "scripts/a05_statistical_mutation_audit.py",
+        "scripts/tests/test_a05_statistical_mutation_audit.py",
+        "research/qualification/a05-statistical-mutation-audit-2026-12-15/README.md",
+        "research/qualification/a05-statistical-mutation-audit-2026-12-15/receipt.json",
+        "research/qualification/a05-statistical-mutation-audit-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/a05-statistical-mutation-audit-2026-12-15/receipt.json",
+      "sha256": "df1086264df899472d09ceb390d394224d75e537071ac2dab7db1d176b4dec36",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/a05-statistical-mutation-audit-2026-12-15/review.json",
+      "sha256": "a3db1687aab8d4cf7156be90705f8deecbd3360a2ccbfc9821075ee006a3497e",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/a05-statistical-mutation-audit-2026-12-15/README.md",
+      "sha256": "f2efdb7392c0cd451eb8cf6f03f72ca96997f017ba3899a3e1e675077e1089fc",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/a05_statistical_mutation_audit.py",
+      "sha256": "856fa412767e7d7f919027cecfd99731d701ee217741b8692cedb45c9b0b3c4a",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_a05_statistical_mutation_audit.py",
+      "sha256": "8ee0bf1af58be6583ffdda1eec51fa31c43e8c53084e73cfe364ae9a3141f217",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    }
+  ],
+  "exclusions": [
+    "Strictly disjoint owned paths; does not touch any existing file on main, research/releases/**, conductor/dependencies.json, or conductor/tracks.md.",
+    "Offline read-only in-memory fault seeding only; does not mutate production files on disk, promote A05.advanced_verification or any milestone, admit real cohorts, or add third-party Python dependencies."
+  ]
+}
