@@ -1074,7 +1074,7 @@ def _run_fe_fragile_scenario(rng: random.Random) -> ScenarioOutcome:
     }
     return {
         "scenario_id": "heterogeneous_fe_only_fragility",
-        "description": "High heterogeneity causing FE-significant but RE-nonsignificant fragility",
+        "description": "High heterogeneity causing FE-significant but RE-non-significant fragility",
         "passed": all(checks.values()),
         "checks": checks,
         "report": report,
