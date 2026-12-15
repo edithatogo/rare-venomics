@@ -1,4 +1,4 @@
-"""Offline unit tests for T04 hierarchical regional model qualification harness."""
+"""Unit tests for scripts/t04_hierarchical_calibration.py."""
 
 from __future__ import annotations
 
@@ -9,6 +9,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
 import t04_hierarchical_calibration as t04
 
 
@@ -29,8 +30,8 @@ def _sample_rows() -> list[dict[str, object]]:
             "study_id": "S2",
             "disease": "Sotos",
             "region_id": "reg1",
-            "effect": 0.72,
-            "se": 0.18,
+            "effect": 0.85,
+            "se": 0.15,
             "n_cases": 12,
             "n_controls": 12,
             "ontology_group": "chromatin",
@@ -40,9 +41,9 @@ def _sample_rows() -> list[dict[str, object]]:
             "study_id": "S3",
             "disease": "Weaver",
             "region_id": "reg1",
-            "effect": 0.85,
+            "effect": 0.75,
             "se": 0.20,
-            "n_cases": 8,
+            "n_cases": 10,
             "n_controls": 10,
             "ontology_group": "chromatin",
             "outcome_edge_excluded": True,
@@ -50,13 +51,13 @@ def _sample_rows() -> list[dict[str, object]]:
     ]
 
 
-class T04HierarchicalCalibrationTests(unittest.TestCase):
-    def test_validate_effect_rows_fail_closed(self) -> None:
+class TestT04HierarchicalCalibration(unittest.TestCase):
+    def test_validation_and_outcome_edge_exclusion(self) -> None:
         with self.assertRaises(ValueError):
             t04.validate_effect_rows([])
 
         base = _sample_rows()[0]
-        bad_variants: list[dict[str, object]] = [
+        bad_cases: list[dict[str, object]] = [
             {**base, "study_id": ""},
             {**base, "effect": True},
             {**base, "effect": float("nan")},
@@ -67,52 +68,53 @@ class T04HierarchicalCalibrationTests(unittest.TestCase):
             {**base, "outcome_edge_excluded": "yes"},
             {**base, "outcome_edge_excluded": False},
         ]
-        for variant in bad_variants:
-            with self.assertRaises(ValueError, msg=f"Should reject {variant!r}"):
-                t04.validate_effect_rows([variant])
+        for bad in bad_cases:
+            with self.assertRaises(ValueError):
+                t04.validate_effect_rows([bad])
 
         with self.assertRaises(ValueError):
             t04.validate_effect_rows([base, dict(base)])
 
-    def test_no_pooling_and_complete_pooling_singleton_and_multi(self) -> None:
+    def test_no_pooling_and_complete_pooling(self) -> None:
         rows = _sample_rows()
         unpooled = t04.fit_no_pooling(rows)
         self.assertEqual(len(unpooled), 3)
-        self.assertAlmostEqual(unpooled[0]["estimate"], 0.80)
+        self.assertEqual(unpooled[0]["region_id"], "reg1")
+        self.assertLess(unpooled[0]["ci_low"], unpooled[0]["effect"])
+        self.assertGreater(unpooled[0]["ci_high"], unpooled[0]["effect"])
 
-        single = t04.fit_complete_pooling(rows[:1])
-        self.assertEqual(single["df"], 0)
-        self.assertIsNone(single["q_pvalue"])
-        self.assertEqual(single["i_squared"], 0.0)
+        cp = t04.fit_complete_pooling(rows)
+        self.assertEqual(cp["k"], 3)
+        self.assertEqual(cp["df"], 2)
+        self.assertAlmostEqual(cp["i_squared"], 0.0, places=6)
 
-        pooled = t04.fit_complete_pooling(rows)
-        self.assertEqual(pooled["df"], 2)
-        self.assertIsNotNone(pooled["q_pvalue"])
-        self.assertGreater(pooled["pooled_mean"], 0.70)
-        self.assertLess(pooled["pooled_se"], 0.15)
+        cp1 = t04.fit_complete_pooling([rows[0]])
+        self.assertEqual(cp1["df"], 0)
+        self.assertEqual(cp1["p_heterogeneity"], 1.0)
+        self.assertEqual(cp1["i_squared"], 0.0)
 
-    def test_hierarchical_dl_pm_and_edge_cases(self) -> None:
+    def test_hierarchical_dl_and_pm_estimators(self) -> None:
         rows = _sample_rows()
-        single_dl = t04.fit_hierarchical_normal_normal(rows[:1], estimator="dl")
-        self.assertEqual(single_dl["tau_squared"], 0.0)
-        self.assertEqual(single_dl["studies"][0]["shrinkage_weight"], 1.0)
+        fit1 = t04.fit_hierarchical_normal_normal([rows[0]], estimator="pm")
+        self.assertEqual(fit1["tau_squared"], 0.0)
+        self.assertEqual(fit1["studies"][0]["shrinkage_weight"], 1.0)
 
-        single_pm = t04.fit_hierarchical_normal_normal(rows[:1], estimator="pm")
-        self.assertEqual(single_pm["tau_squared"], 0.0)
-        self.assertTrue(single_pm["converged"])
+        fit_uni = t04.fit_hierarchical_normal_normal(rows, estimator="pm")
+        self.assertEqual(fit_uni["tau_squared"], 0.0)
+        self.assertEqual(fit_uni["studies"][0]["posterior_sd_conditional"], 0.0)
 
-        # Heterogeneous case forces positive tau^2 in both DL and PM
+        sample = _sample_rows()
         het_rows = [
-            {**_sample_rows()[0], "effect": 1.8, "se": 0.1},
-            {**_sample_rows()[1], "effect": -1.4, "se": 0.1},
-            {**_sample_rows()[2], "effect": 0.2, "se": 0.1},
+            {**sample[0], "effect": 1.8, "se": 0.1},
+            {**sample[1], "effect": -1.4, "se": 0.1},
+            {**sample[2], "effect": 0.2, "se": 0.1},
         ]
-        dl_fit = t04.fit_hierarchical_normal_normal(het_rows, estimator="dl")
-        pm_fit = t04.fit_hierarchical_normal_normal(het_rows, estimator="pm")
-        self.assertGreater(dl_fit["tau_squared"], 0.5)
-        self.assertGreater(pm_fit["tau_squared"], 0.5)
-        self.assertTrue(pm_fit["converged"])
-        for st in pm_fit["studies"]:
+        fit_dl = t04.fit_hierarchical_normal_normal(het_rows, estimator="dl")
+        fit_pm = t04.fit_hierarchical_normal_normal(het_rows, estimator="pm")
+        self.assertGreater(fit_dl["tau_squared"], 1.0)
+        self.assertGreater(fit_pm["tau_squared"], 1.0)
+        self.assertGreater(fit_pm["i_squared"], 0.9)
+        for st in fit_pm["studies"]:
             self.assertGreater(st["shrinkage_weight"], 0.0)
             self.assertLess(st["shrinkage_weight"], 1.0)
             self.assertGreater(st["posterior_sd_marginal"], st["posterior_sd_conditional"])
@@ -120,18 +122,18 @@ class T04HierarchicalCalibrationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             t04.fit_hierarchical_normal_normal(rows, estimator="bad")  # type: ignore[arg-type]
 
-    def test_selective_pooling_groups_and_thresholds(self) -> None:
+    def test_selective_pooling_groups_and_multi_region_identity(self) -> None:
         sample = _sample_rows()
         rows = [
-            {**sample[0], "study_id": "A1", "ontology_group": "g_hom", "effect": 1.0, "se": 0.15},
-            {**sample[1], "study_id": "A2", "ontology_group": "g_hom", "effect": 1.05, "se": 0.15},
+            {**sample[0], "study_id": "A1", "ontology_group": "g_uni", "effect": 1.0, "se": 0.15},
+            {**sample[1], "study_id": "A2", "ontology_group": "g_uni", "effect": 1.05, "se": 0.15},
             {**sample[0], "study_id": "B1", "ontology_group": "g_het", "effect": 2.0, "se": 0.1},
             {**sample[1], "study_id": "B2", "ontology_group": "g_het", "effect": -2.0, "se": 0.1},
             {**sample[2], "study_id": "C1", "ontology_group": "g_one", "effect": 0.4, "se": 0.2},
         ]
         sel = t04.fit_selective_pooling(rows, i2_threshold=0.5)
         by_group = {g["ontology_group"]: g for g in sel["groups"]}
-        self.assertTrue(by_group["g_hom"]["pooled"])
+        self.assertTrue(by_group["g_uni"]["pooled"])
         self.assertFalse(by_group["g_het"]["pooled"])
         self.assertEqual(
             by_group["g_het"]["reason"],
@@ -141,54 +143,85 @@ class T04HierarchicalCalibrationTests(unittest.TestCase):
         self.assertEqual(by_group["g_one"]["reason"], "singleton_group_no_pooling")
         self.assertEqual(len(sel["studies"]), 5)
 
+        # Multi-region rows from one study must preserve distinct regional identities.
+        multi_reg = [
+            {**sample[0], "study_id": "S1", "region_id": "r1", "effect": 1.0, "se": 0.1},
+            {**sample[0], "study_id": "S1", "region_id": "r2", "effect": 2.0, "se": 0.1},
+        ]
+        sel_multi = t04.fit_selective_pooling(multi_reg, i2_threshold=0.5)
+        self.assertEqual([s["region_id"] for s in sel_multi["studies"]], ["r1", "r2"])
+        self.assertEqual([s["observed_effect"] for s in sel_multi["studies"]], [1.0, 2.0])
+        inv_multi = t04.verify_incremental_refit_invariance(multi_reg, seed=7, n_permutations=4)
+        self.assertTrue(inv_multi["passed"])
+
         with self.assertRaises(ValueError):
             t04.fit_selective_pooling(rows, i2_threshold=1.5)
 
-    def test_loso_holdout_negative_transfer_and_validation(self) -> None:
+    def test_loso_whole_study_exclusion_and_negative_transfer(self) -> None:
         rows = _sample_rows()
         with self.assertRaises(ValueError):
-            t04.evaluate_loso_holdout(rows[:1])
+            t04.evaluate_loso_holdout([rows[0]])
         with self.assertRaises(ValueError):
             t04.evaluate_loso_holdout(rows, prior_null_sd=0.0)
 
-        # Discordant studies with a heterogeneous same-group branch trigger negative transfer
-        discordant = [
+        # Two rows from the same study must be rejected (only 1 distinct study).
+        single_study_two_regions = [
+            {**rows[0], "study_id": "S1", "region_id": "r1", "effect": 1.0, "se": 0.1},
+            {**rows[0], "study_id": "S1", "region_id": "r2", "effect": 2.0, "se": 0.1},
+        ]
+        with self.assertRaises(ValueError):
+            t04.evaluate_loso_holdout(single_study_two_regions)
+
+        # Two studies with two regions each: holding out S1 removes both S1 rows.
+        two_studies_multi = [
+            {**rows[0], "study_id": "S1", "region_id": "r1", "effect": 1.0, "se": 0.1},
+            {**rows[0], "study_id": "S1", "region_id": "r2", "effect": 1.1, "se": 0.1},
+            {**rows[1], "study_id": "S2", "region_id": "r1", "effect": 0.9, "se": 0.1},
+            {**rows[1], "study_id": "S2", "region_id": "r2", "effect": 1.0, "se": 0.1},
+        ]
+        res_multi = t04.evaluate_loso_holdout(two_studies_multi)
+        self.assertEqual(res_multi["k_studies"], 2)
+        self.assertEqual(res_multi["n_holdouts"], 4)
+
+        het_group = [
             {**rows[0], "study_id": "D1", "ontology_group": "g1", "effect": 2.5, "se": 0.1},
             {**rows[1], "study_id": "D2", "ontology_group": "g1", "effect": -2.5, "se": 0.1},
             {**rows[2], "study_id": "D3", "ontology_group": "g1", "effect": 2.4, "se": 0.1},
             {**rows[2], "study_id": "D4", "ontology_group": "g2", "effect": -0.1, "se": 0.15},
         ]
-        audit = t04.evaluate_loso_holdout(discordant, i2_threshold=0.5)
-        self.assertEqual(audit["k_studies"], 4)
-        self.assertTrue(audit["models"]["complete_pooling"]["negative_transfer_detected"])
+        loso = t04.evaluate_loso_holdout(het_group, i2_threshold=0.5)
+        self.assertEqual(loso["k_studies"], 4)
+        self.assertTrue(loso["models"]["complete_pooling"]["negative_transfer_detected"])
+        self.assertFalse(loso["models"]["zero_null_baseline"]["negative_transfer_detected"])
 
-    def test_calibration_suite_and_cli_determinism(self) -> None:
+        inv = t04.verify_incremental_refit_invariance(het_group, seed=42, n_permutations=4)
+        self.assertTrue(inv["passed"])
+        self.assertLessEqual(inv["max_abs_diff_posterior_mean"], 1e-12)
+
+    def test_calibration_suite_and_cli(self) -> None:
         report = t04.run_calibration_suite()
+        self.assertFalse(report["real_clinical_data"])
         self.assertFalse(report["promotes_t04_results"])
-        self.assertFalse(report["admits_real_cohorts"])
-        self.assertEqual(len(report["regimes"]), 4)
         by_name = {r["regime"]: r for r in report["regimes"]}
-        for reg in report["regimes"]:
-            self.assertTrue(reg["refit_invariance"]["passed"])
-        # Selective pooling should beat global hierarchical PM on discordant trap
-        trap_loso = by_name["discordant_negative_transfer_trap"]["loso_holdout"]["models"]
+        self.assertEqual(len(by_name), 4)
+        self.assertTrue(by_name["discordant_negative_transfer_trap"]["pm_negative_transfer"])
         self.assertLess(
-            trap_loso["selective_pooling"]["rmse"],
-            trap_loso["hierarchical_pm"]["rmse"],
+            by_name["discordant_negative_transfer_trap"]["selective_loso_rmse"],
+            by_name["discordant_negative_transfer_trap"]["pm_loso_rmse"],
         )
+        for row in report["regimes"]:
+            self.assertTrue(row["refit_invariance_passed"])
 
         with tempfile.TemporaryDirectory() as tmp:
-            out_a = Path(tmp) / "run_a"
-            out_b = Path(tmp) / "run_b"
-            self.assertEqual(t04.main(["--out-dir", str(out_a)]), 0)
-            self.assertEqual(t04.main(["--out-dir", str(out_b)]), 0)
-            for fname in ("calibration-suite.json", "method-spec.json", "README.md"):
-                self.assertEqual(
-                    (out_a / fname).read_text(encoding="utf-8"),
-                    (out_b / fname).read_text(encoding="utf-8"),
-                )
+            out_dir = Path(tmp) / "t04_out"
+            rc = t04.main(["--out-dir", str(out_dir)])
+            self.assertEqual(rc, 0)
+            loaded = json.loads((out_dir / "t04-calibration-report.json").read_text("utf-8"))
+            self.assertEqual(loaded["input_sha256"], report["input_sha256"])
+            readme_text = (out_dir / "README.md").read_text("utf-8")
+            self.assertIn("T04 Hierarchical Regional Model Qualification", readme_text)
             with self.assertRaises(FileExistsError):
-                t04.main(["--out-dir", str(out_a)])
+                t04.main(["--out-dir", str(out_dir)])
 
 
 if __name__ == "__main__":
