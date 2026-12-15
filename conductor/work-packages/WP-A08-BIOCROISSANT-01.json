@@ -1,0 +1,76 @@
+{
+  "id": "WP-A08-BIOCROISSANT-01",
+  "objective": "Deliver an offline MLCommons Croissant 1.0 and BioCroissant metadata validator and biological-rights projection checker with fail-closed diagnostics, comprehensive unit tests, and deterministic qualification artifacts while retaining non-admission and non-promotion boundaries.",
+  "status": "active",
+  "milestones": [
+    "A08.hub_assurance"
+  ],
+  "integrator": "root",
+  "branch": "feat/a08-biocroissant-validator-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Implement pure Python 3.11+ stdlib scripts/a08_biocroissant_validator.py validating Croissant 1.0/1.1 JSON-LD context, conformsTo, distribution FileObject/FileSet digests and sizes, recordSet/Field source refs, and BioCroissant biological and rights-separation boundaries fail-closed.",
+    "Emit deterministic JSON qualification receipts binding exact SHA-256 digests of inspected repository Croissant projections with explicit admits_real_cohorts == false and promotes_a08 == false.",
+    "Achieve >= 98% branch coverage in scripts/tests/test_a08_biocroissant_validator.py under PYTHONWARNINGS=error covering positive projections, negative-control fault injection, and CLI overwrite refusal.",
+    "Pass scripts/check_contracts.py, scripts/work_package_receiving_audit.py --check, scripts/repo_context.py conflicts WP-A08-BIOCROISSANT-01, ruff check/format, pyright strict, MD013/MD022/MD047, and git diff --check while touching only disjoint owned paths."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "scripts/assurance_metadata.py",
+    "research/releases/2026-12-11-assurance-metadata/croissant.json",
+    "research/qualification/assurance-2026-12-11/fair-hub-refresh34-croissant-validation.json",
+    "research/qualification/a08-biocroissant-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A08-BIOCROISSANT-01.json",
+        "scripts/a08_biocroissant_validator.py",
+        "scripts/tests/test_a08_biocroissant_validator.py",
+        "research/qualification/a08-biocroissant-2026-12-15/README.md",
+        "research/qualification/a08-biocroissant-2026-12-15/receipt.json",
+        "research/qualification/a08-biocroissant-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/a08_biocroissant_validator.py",
+      "sha256": "34ef15b25e6305708f5bba1f4b610d1b89fbfe1c4a7535689f3e27f3ca137e78",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_a08_biocroissant_validator.py",
+      "sha256": "5c546b6371842d2897ebbc6c1c94130e42c90fa414820132f20cf8904c28d947",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a08-biocroissant-2026-12-15/receipt.json",
+      "sha256": "eec6bdce4a8aac468d0c2f29a3fc5084cde0be2fd4a2ade58807d6d420f4f035",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a08-biocroissant-2026-12-15/review.json",
+      "sha256": "4dd65ef911f707d68e082e481c36a65f6dd6438243475c73c39f5d4834ed6b50",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a08-biocroissant-2026-12-15/README.md",
+      "sha256": "874450de573734a66d8b8e28a7eeadd5df08b3e9961fc58edfe4ba6ee107fd27",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    }
+  ],
+  "exclusions": [
+    "Strictly disjoint from conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, and research/releases/**.",
+    "Does not promote A08.hub_assurance or any other milestone in conductor/dependencies.json.",
+    "Does not admit real cohorts, perform network calls, or publish metadata to Hugging Face.",
+    "Zero third-party Python runtime dependencies added; pure Python 3.11+ stdlib only."
+  ]
+}

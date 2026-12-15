@@ -1,0 +1,221 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-A08-BIOCROISSANT-01",
+  "milestone": "A08.hub_assurance",
+  "validator": "a08_biocroissant_validator",
+  "recorded_date": "2026-12-15",
+  "source_sha": "2043a51896f6999103bee2c1982a0547680291d9",
+  "offline_only": true,
+  "network_transport_used": false,
+  "promotes_a08": false,
+  "admits_real_cohorts": false,
+  "overall_passed": true,
+  "inputs": {
+    "research/releases/2026-12-11-assurance-metadata/croissant.json": {
+      "sha256": "eb28d984e2538ca063d15eda1a5f462ea60758ee17641dd37d8e63365760cd6b",
+      "size_bytes": 28952
+    },
+    "research/releases/2026-12-11-assurance-metadata/release-inventory.json": {
+      "sha256": "a341a56fc82fca757355aa2ded33b6ff521014d132d406fd2ed6c9a1e4ced34e",
+      "size_bytes": 21941
+    },
+    "scripts/assurance_metadata.py": {
+      "sha256": "9efa42524a9e0ba6911180e8b8c2834bfab236d4cef69c4a2c5a6ae0e41909f0",
+      "size_bytes": 7331
+    }
+  },
+  "repo_croissant_core_audit": {
+    "valid": true,
+    "mode": "croissant-core",
+    "conforms_to": [
+      "http://mlcommons.org/croissant/1.1"
+    ],
+    "distribution_count": 0,
+    "recordset_count": 1,
+    "field_count": 8,
+    "inline_row_count": 34,
+    "biocroissant_checked": false,
+    "admits_real_cohorts": null,
+    "promotes_a08": null,
+    "error_count": 0,
+    "findings": []
+  },
+  "repo_croissant_strict_gap_audit": {
+    "expected_fail_closed": true,
+    "observed_fail_closed": true,
+    "report": {
+      "valid": false,
+      "mode": "strict-biocroissant",
+      "conforms_to": [
+        "http://mlcommons.org/croissant/1.1"
+      ],
+      "distribution_count": 0,
+      "recordset_count": 1,
+      "field_count": 8,
+      "inline_row_count": 34,
+      "biocroissant_checked": true,
+      "admits_real_cohorts": null,
+      "promotes_a08": null,
+      "error_count": 7,
+      "findings": [
+        {
+          "code": "missing_required_key",
+          "path": "version",
+          "message": "Required Croissant metadata field 'version' is missing or empty."
+        },
+        {
+          "code": "missing_biocroissant_organism",
+          "path": "organism",
+          "message": "BioCroissant requires an organism object with scientificName and ncbiTaxonId."
+        },
+        {
+          "code": "missing_biocroissant_assay_type",
+          "path": "assayType",
+          "message": "BioCroissant requires a non-empty assayType string or ontology object."
+        },
+        {
+          "code": "missing_biocroissant_protocol_reference",
+          "path": "protocolReference",
+          "message": "BioCroissant requires a non-empty protocolReference."
+        },
+        {
+          "code": "missing_rights_boundary",
+          "path": "rightsBoundary",
+          "message": "BioCroissant requires a rightsBoundary separating code and dataset rights."
+        },
+        {
+          "code": "missing_boundary_flag",
+          "path": "admits_real_cohorts",
+          "message": "BioCroissant requires explicit boolean admits_real_cohorts == false."
+        },
+        {
+          "code": "missing_boundary_flag",
+          "path": "promotes_a08",
+          "message": "BioCroissant requires explicit boolean promotes_a08 == false."
+        }
+      ]
+    }
+  },
+  "repo_biocroissant_projection_audit": {
+    "projection_sha256": "550f91021747e1373717e96300872fd70f66abbf08c361cb03bb2650ce611388",
+    "report": {
+      "valid": true,
+      "mode": "strict-biocroissant",
+      "conforms_to": [
+        "http://mlcommons.org/croissant/1.0",
+        "http://mlcommons.org/croissant/1.1"
+      ],
+      "distribution_count": 3,
+      "recordset_count": 2,
+      "field_count": 10,
+      "inline_row_count": 34,
+      "biocroissant_checked": true,
+      "admits_real_cohorts": false,
+      "promotes_a08": false,
+      "error_count": 0,
+      "findings": []
+    }
+  },
+  "synthetic_biocroissant_fixture_audit": {
+    "fixture_sha256": "fece1c258c0d397d8b3f8d9b23a55d9e5e56c1963fe1ee82818812ca7e140895",
+    "report": {
+      "valid": true,
+      "mode": "strict-biocroissant",
+      "conforms_to": [
+        "http://mlcommons.org/croissant/1.0"
+      ],
+      "distribution_count": 3,
+      "recordset_count": 1,
+      "field_count": 2,
+      "inline_row_count": 0,
+      "biocroissant_checked": true,
+      "admits_real_cohorts": false,
+      "promotes_a08": false,
+      "error_count": 0,
+      "findings": []
+    }
+  },
+  "negative_controls": [
+    {
+      "case": "missing_required_license",
+      "expected_code": "missing_required_key",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "missing_required_key"
+      ]
+    },
+    {
+      "case": "invalid_fileobject_sha256",
+      "expected_code": "invalid_sha256",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "invalid_sha256"
+      ]
+    },
+    {
+      "case": "non_positive_content_size",
+      "expected_code": "invalid_content_size",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "invalid_content_size"
+      ]
+    },
+    {
+      "case": "conflated_top_level_license",
+      "expected_code": "conflated_redistribution_rights",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "conflated_redistribution_rights"
+      ]
+    },
+    {
+      "case": "conflated_rights_boundary_flag",
+      "expected_code": "conflated_redistribution_rights",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "conflated_redistribution_rights"
+      ]
+    },
+    {
+      "case": "broken_recordset_source_ref",
+      "expected_code": "broken_recordset_source_ref",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "broken_recordset_source_ref"
+      ]
+    },
+    {
+      "case": "invalid_ncbi_taxon_id",
+      "expected_code": "invalid_ncbi_taxon_id",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "invalid_ncbi_taxon_id"
+      ]
+    },
+    {
+      "case": "forbidden_real_cohort_admission",
+      "expected_code": "real_cohort_admission_forbidden",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "real_cohort_admission_forbidden"
+      ]
+    },
+    {
+      "case": "forbidden_a08_promotion",
+      "expected_code": "a08_promotion_forbidden",
+      "rejected": true,
+      "expected_code_observed": true,
+      "observed_codes": [
+        "a08_promotion_forbidden"
+      ]
+    }
+  ]
+}
