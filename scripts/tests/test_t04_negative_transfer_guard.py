@@ -467,6 +467,204 @@ class TestAblationsAndNegativeTransferDetector(unittest.TestCase):
             "rmse_degraded_vs_unpooled_baseline", full_arm["negative_transfer_reasons"]
         )
 
+    def test_multi_region_stratification_isolates_baselines_and_neighbors(self) -> None:
+        r1_rows: list[dict[str, object]] = [
+            {
+                "study_id": "S1",
+                "disease": "D1",
+                "entity_id": "E1",
+                "region_id": "R1",
+                "effect": 1.0,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+            {
+                "study_id": "S2",
+                "disease": "D2",
+                "entity_id": "E2",
+                "region_id": "R1",
+                "effect": 1.0,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+        ]
+        r2_rows: list[dict[str, object]] = [
+            {
+                "study_id": "S1",
+                "disease": "D1",
+                "entity_id": "E1",
+                "region_id": "R2",
+                "effect": -1.0,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+            {
+                "study_id": "S2",
+                "disease": "D2",
+                "entity_id": "E2",
+                "region_id": "R2",
+                "effect": -1.0,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+        ]
+        single_region = guard.run_source_removal_ablation(
+            "single_region_r1",
+            r1_rows,
+            _valid_sources(),
+            _valid_nodes(),
+            _valid_edges(),
+            expected_negative_transfer=True,
+        )
+        multi_region = guard.run_source_removal_ablation(
+            "multi_region_r1_r2",
+            [*r1_rows, *r2_rows],
+            _valid_sources(),
+            _valid_nodes(),
+            _valid_edges(),
+            expected_negative_transfer=True,
+        )
+
+        for arm_name in (
+            "complete_pooling_baseline",
+            "data_only_hierarchical_baseline",
+            "full_prior",
+        ):
+            r1_single = {p["study_id"]: p for p in single_region["arms"][arm_name]["predictions"]}
+            r1_multi = {
+                p["study_id"]: p
+                for p in multi_region["arms"][arm_name]["predictions"]
+                if p["region_id"] == "R1"
+            }
+            r2_multi = {
+                p["study_id"]: p
+                for p in multi_region["arms"][arm_name]["predictions"]
+                if p["region_id"] == "R2"
+            }
+            self.assertEqual(set(r1_multi), {"S1", "S2"})
+            self.assertEqual(set(r2_multi), {"S1", "S2"})
+            for sid in ("S1", "S2"):
+                self.assertAlmostEqual(
+                    r1_multi[sid]["pred_mean"], r1_single[sid]["pred_mean"], places=12
+                )
+                self.assertAlmostEqual(
+                    r1_multi[sid]["pred_sd"], r1_single[sid]["pred_sd"], places=12
+                )
+                self.assertEqual(
+                    r1_multi[sid]["linked_training_studies"],
+                    r1_single[sid]["linked_training_studies"],
+                )
+            if arm_name == "complete_pooling_baseline":
+                for sid in ("S1", "S2"):
+                    self.assertAlmostEqual(r1_multi[sid]["pred_mean"], 1.0, places=12)
+                    self.assertAlmostEqual(r2_multi[sid]["pred_mean"], -1.0, places=12)
+            elif arm_name == "full_prior":
+                for sid in ("S1", "S2"):
+                    self.assertGreater(r1_multi[sid]["pred_mean"], 0.5)
+                    self.assertLess(r2_multi[sid]["pred_mean"], -0.5)
+                    self.assertEqual(r1_multi[sid]["linked_training_studies"], 1)
+                    self.assertEqual(r2_multi[sid]["linked_training_studies"], 1)
+
+        # Orphan region present in only one study must fail closed
+        orphan_rows = [
+            *r1_rows,
+            {
+                "study_id": "S1",
+                "disease": "D1",
+                "entity_id": "E1",
+                "region_id": "R_ORPHAN",
+                "effect": 0.5,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+        ]
+        with self.assertRaises(ValueError):
+            guard.run_source_removal_ablation(
+                "orphan_region",
+                orphan_rows,
+                _valid_sources(),
+                _valid_nodes(),
+                _valid_edges(),
+                expected_negative_transfer=False,
+            )
+
+    def test_negative_transfer_triggered_against_simple_baselines_all_equal_one(self) -> None:
+        rows: list[dict[str, object]] = [
+            {
+                "study_id": "S1",
+                "disease": "D1",
+                "entity_id": "E1",
+                "region_id": "R1",
+                "effect": 1.0,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+            {
+                "study_id": "S2",
+                "disease": "D2",
+                "entity_id": "E2",
+                "region_id": "R1",
+                "effect": 1.0,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+            {
+                "study_id": "S3",
+                "disease": "D3",
+                "entity_id": "E_UNLINKED",
+                "region_id": "R1",
+                "effect": 1.0,
+                "se": 0.15,
+                "n_cases": 15,
+                "n_controls": 15,
+            },
+        ]
+        report = guard.run_source_removal_ablation(
+            "all_equal_one_simple_baseline_dominance",
+            rows,
+            _valid_sources(),
+            _valid_nodes(),
+            _valid_edges(),
+            expected_negative_transfer=True,
+        )
+        full_arm = report["arms"]["full_prior"]
+        self.assertLess(full_arm["delta_rmse_vs_unpooled"], 0.0)
+        self.assertGreater(full_arm["delta_lps_vs_unpooled"], 0.0)
+        self.assertGreater(full_arm["delta_rmse_vs_complete_pooling"], 0.0)
+        self.assertLess(full_arm["delta_lps_vs_complete_pooling"], 0.0)
+        self.assertGreater(full_arm["delta_rmse_vs_data_only"], 0.0)
+        self.assertLess(full_arm["delta_lps_vs_data_only"], 0.0)
+        self.assertTrue(full_arm["negative_transfer_detected"])
+        self.assertTrue(report["negative_transfer_detected"])
+        self.assertTrue(report["guard_check_passed"])
+        self.assertNotIn(
+            "rmse_degraded_vs_unpooled_baseline", full_arm["negative_transfer_reasons"]
+        )
+        self.assertNotIn("lps_degraded_vs_unpooled_baseline", full_arm["negative_transfer_reasons"])
+        self.assertIn(
+            "rmse_degraded_vs_complete_pooling_baseline",
+            full_arm["negative_transfer_reasons"],
+        )
+        self.assertIn(
+            "lps_degraded_vs_complete_pooling_baseline",
+            full_arm["negative_transfer_reasons"],
+        )
+        self.assertIn(
+            "rmse_degraded_vs_data_only_hierarchical_baseline",
+            full_arm["negative_transfer_reasons"],
+        )
+        self.assertIn(
+            "lps_degraded_vs_data_only_hierarchical_baseline",
+            full_arm["negative_transfer_reasons"],
+        )
+
     def test_full_suite_determinism_and_regime_separation(self) -> None:
         rep1 = guard.run_negative_transfer_guard_suite(seed=20261215)
         rep2 = guard.run_negative_transfer_guard_suite(seed=20261215)

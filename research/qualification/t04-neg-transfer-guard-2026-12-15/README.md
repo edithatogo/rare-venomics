@@ -9,7 +9,7 @@ against unpooled and simple pooling baselines.
 ## Governance and Provenance
 
 - Work package: `WP-T04-NEG-TRANSFER-GUARD-01`
-- Base revision: `2043a51896f6999103bee2c1982a0547680291d9`
+- Base revision: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`
 - Deterministic seed: `20261215`
 - All synthetic checks passed: `True`
 - Admits real cohorts: `False`

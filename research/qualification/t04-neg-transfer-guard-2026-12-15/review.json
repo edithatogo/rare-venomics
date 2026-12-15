@@ -9,23 +9,23 @@
     "T04.06"
   ],
   "branch": "feat/t04-neg-transfer-guard-20261215",
-  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
   "admits_real_cohorts": false,
   "promotes_t04": false,
   "promotes_t04_results": false,
   "review_scope": "Offline synthetic qualification of version-bound ontology/regulatory outcome-edge exclusion guards, leave-one-source-out prior ablations, and formal negative-transfer detection.",
   "status": "offline_synthetic_checks_passed_awaiting_receiving",
   "files": {
-    "scripts/t04_negative_transfer_guard.py": "f68e91f135030680b114518917ffb5379af5e5ab76f8a63401d2b9b7c71d0fab",
-    "scripts/tests/test_t04_negative_transfer_guard.py": "67c7bfdd511389a6c26dc44dd8df9cb38e39243ec5fd71b6e029ea4f9b74d6fd",
-    "research/qualification/t04-neg-transfer-guard-2026-12-15/receipt.json": "d2efb281f396aa4299040957067d7811bb15896aca10cb70e36603d49cccee99",
-    "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md": "df1b66f4786054c776307b46f8c7b4ea17839afc43ed80315520a96ada2e159f"
+    "scripts/t04_negative_transfer_guard.py": "d00db0e8014d6703586d1407ff404d9b96ed18464f845ca1a2fef1303788e9bd",
+    "scripts/tests/test_t04_negative_transfer_guard.py": "45abc135f9fd44f0a9e12d03c99f6352fe9208c2e281e98fac5a82614bee20c2",
+    "research/qualification/t04-neg-transfer-guard-2026-12-15/receipt.json": "5e69c7c50fea507b9c591812713298db7742f5c871b01b6be7099827fe8b858c",
+    "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md": "5088081aaaf132af5eb97607057947e0aa3d3d8843ea6d4fdaa6270f74650ed0"
   },
   "verification": {
     "python_version": "3.12.16",
     "stdlib_only": true,
     "pythonwarnings_error": true,
-    "unittest_count": 11,
+    "unittest_count": 13,
     "unittest_passed": true,
     "statement_coverage_pct": 100.0,
     "branch_coverage_pct": 100.0,

@@ -25,7 +25,7 @@ from typing import Literal, TypedDict, cast
 DEFAULT_SEED: int = 20261215
 Z_95: float = 1.959963984540054
 ALLOWED_PRIOR_SOURCES: tuple[str, ...] = ("go", "reactome", "regulatory")
-BASE_MAIN_REVISION: str = "2043a51896f6999103bee2c1982a0547680291d9"
+BASE_MAIN_REVISION: str = "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
 WORK_PACKAGE_ID: str = "WP-T04-NEG-TRANSFER-GUARD-01"
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 
@@ -110,6 +110,7 @@ class HoldoutPredictionRecord(TypedDict):
     study_id: str
     disease: str
     entity_id: str
+    region_id: str
     observed_effect: float
     observed_se: float
     pred_mean: float
@@ -682,6 +683,7 @@ def _predict_record(
         "study_id": held["study_id"],
         "disease": held["disease"],
         "entity_id": held["entity_id"],
+        "region_id": held["region_id"],
         "observed_effect": obs,
         "observed_se": held["se"],
         "pred_mean": pred_mean,
@@ -704,7 +706,7 @@ def _evaluate_arm_holdout(
     prior_null_sd: float,
     single_neighbor_tau_sd: float,
 ) -> tuple[list[HoldoutPredictionRecord], float, float, float, float, float]:
-    """Run whole-study holdout predictions for a single baseline or ablation arm."""
+    """Run region-stratified whole-study holdout predictions for a single arm."""
     unique_studies = sorted({row["study_id"] for row in rows})
     affinities = (
         _build_entity_affinities(edges, frozenset(active_sources))
@@ -717,39 +719,49 @@ def _evaluate_arm_holdout(
     for held_study in unique_studies:
         held_rows = [row for row in rows if row["study_id"] == held_study]
         excluded_overlaps = {row["overlap_group"] for row in held_rows}
-        train_rows = [
+        independent_train_rows = [
             row
             for row in rows
             if row["study_id"] != held_study and row["overlap_group"] not in excluded_overlaps
         ]
-        if not train_rows:
-            raise ValueError(
-                f"Holdout study {held_study} has no independent training studies after "
-                "excluding overlapping participant/control groups"
-            )
-
-        train_effects = [row["effect"] for row in train_rows]
-        train_ses = [row["se"] for row in train_rows]
-
-        cp_weights = [1.0 / (s * s) for s in train_ses]
-        cp_sum_w = sum(cp_weights)
-        cp_mean = sum(w * y for w, y in zip(cp_weights, train_effects, strict=True)) / cp_sum_w
-        cp_var = 1.0 / cp_sum_w
-
-        tau2_global = _tau_squared_paule_mandel(train_effects, train_ses)
-        re_weights = [1.0 / (s * s + tau2_global) for s in train_ses]
-        re_sum_w = sum(re_weights)
-        re_mean = sum(w * y for w, y in zip(re_weights, train_effects, strict=True)) / re_sum_w
-        re_var_mu = 1.0 / re_sum_w
-        re_shrink = re_sum_w / (re_sum_w + lambda_null)
+        region_train_map: dict[str, list[StudyEffectRow]] = {}
+        for tr in independent_train_rows:
+            region_train_map.setdefault(tr["region_id"], []).append(tr)
 
         for held in held_rows:
+            region_id = held["region_id"]
+            train_rows = region_train_map.get(region_id, [])
+            if not train_rows:
+                raise ValueError(
+                    f"Holdout study {held_study} in region {region_id} has no independent "
+                    "training studies in the matching region after excluding overlapping "
+                    "participant/control groups"
+                )
+
             obs_var = held["se"] ** 2
             if mode == "unpooled":
                 rec = _predict_record(held, 0.0, obs_var + prior_null_sd * prior_null_sd, 0, 0.0)
             elif mode == "complete_pooling":
+                train_effects = [row["effect"] for row in train_rows]
+                train_ses = [row["se"] for row in train_rows]
+                cp_weights = [1.0 / (s * s) for s in train_ses]
+                cp_sum_w = sum(cp_weights)
+                cp_mean = (
+                    sum(w * y for w, y in zip(cp_weights, train_effects, strict=True)) / cp_sum_w
+                )
+                cp_var = 1.0 / cp_sum_w
                 rec = _predict_record(held, cp_mean, obs_var + cp_var, len(train_rows), 1.0)
             elif mode == "data_only":
+                train_effects = [row["effect"] for row in train_rows]
+                train_ses = [row["se"] for row in train_rows]
+                tau2_global = _tau_squared_paule_mandel(train_effects, train_ses)
+                re_weights = [1.0 / (s * s + tau2_global) for s in train_ses]
+                re_sum_w = sum(re_weights)
+                re_mean = (
+                    sum(w * y for w, y in zip(re_weights, train_effects, strict=True)) / re_sum_w
+                )
+                re_var_mu = 1.0 / re_sum_w
+                re_shrink = re_sum_w / (re_sum_w + lambda_null)
                 rec = _predict_record(
                     held,
                     re_mean,
@@ -896,18 +908,31 @@ def run_source_removal_ablation(
     data_lps = raw_results["data_only_hierarchical_baseline"][5]
 
     arms_out: dict[str, ArmEvaluationMetrics] = {}
-    for arm_name, _, _, _ in arm_specs:
+    for arm_name, _, _, mode in arm_specs:
         active_sources, dropped_source, preds, rmse, mae, mean_lps, cov95, linked_frac = (
             raw_results[arm_name]
         )
         delta_rmse_unpooled = rmse - unpooled_rmse
         delta_lps_unpooled = mean_lps - unpooled_lps
+        delta_rmse_cp = rmse - cp_rmse
+        delta_lps_cp = mean_lps - cp_lps
+        delta_rmse_data_only = rmse - data_rmse
+        delta_lps_data_only = mean_lps - data_lps
         reasons: list[str] = []
         if arm_name not in ("unpooled_baseline", "no_prior_baseline"):
             if delta_rmse_unpooled > neg_transfer_tol:
                 reasons.append("rmse_degraded_vs_unpooled_baseline")
             if delta_lps_unpooled < -neg_transfer_tol:
                 reasons.append("lps_degraded_vs_unpooled_baseline")
+        if mode == "prior_shrinkage" and arm_name != "no_prior_baseline":
+            if delta_rmse_cp > neg_transfer_tol:
+                reasons.append("rmse_degraded_vs_complete_pooling_baseline")
+            if delta_lps_cp < -neg_transfer_tol:
+                reasons.append("lps_degraded_vs_complete_pooling_baseline")
+            if delta_rmse_data_only > neg_transfer_tol:
+                reasons.append("rmse_degraded_vs_data_only_hierarchical_baseline")
+            if delta_lps_data_only < -neg_transfer_tol:
+                reasons.append("lps_degraded_vs_data_only_hierarchical_baseline")
         neg_detected = len(reasons) > 0
         arms_out[arm_name] = {
             "arm": arm_name,
@@ -921,10 +946,10 @@ def run_source_removal_ablation(
             "coverage_95": cov95,
             "delta_rmse_vs_unpooled": delta_rmse_unpooled,
             "delta_lps_vs_unpooled": delta_lps_unpooled,
-            "delta_rmse_vs_complete_pooling": rmse - cp_rmse,
-            "delta_lps_vs_complete_pooling": mean_lps - cp_lps,
-            "delta_rmse_vs_data_only": rmse - data_rmse,
-            "delta_lps_vs_data_only": mean_lps - data_lps,
+            "delta_rmse_vs_complete_pooling": delta_rmse_cp,
+            "delta_lps_vs_complete_pooling": delta_lps_cp,
+            "delta_rmse_vs_data_only": delta_rmse_data_only,
+            "delta_lps_vs_data_only": delta_lps_data_only,
             "negative_transfer_detected": neg_detected,
             "negative_transfer_reasons": reasons,
             "predictions": preds,
