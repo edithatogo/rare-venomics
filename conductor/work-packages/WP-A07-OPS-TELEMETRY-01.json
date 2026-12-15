@@ -25,12 +25,9 @@
     {
       "owner": "root",
       "paths": [
-        "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json",
-        "scripts/a07_ops_telemetry_audit.py",
         "scripts/tests/test_a07_ops_telemetry_audit.py",
         "research/qualification/a07-ops-telemetry-2026-12-15/README.md",
-        "research/qualification/a07-ops-telemetry-2026-12-15/receipt.json",
-        "research/qualification/a07-ops-telemetry-2026-12-15/review.json"
+        "research/qualification/a07-ops-telemetry-2026-12-15/receipt.json"
       ]
     }
   ],
@@ -44,7 +41,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/a07-ops-telemetry-2026-12-15/review.json",
-      "sha256": "a6927e35c6c3f6e0cc4ad0f37b5bda5d73f941493dfbecc73e585b64e635a897",
+      "sha256": "e89b58b730b1e20ebf7abf8293cb14187607aa47f4d0bb679f45c780626a9d28",
       "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
@@ -68,6 +65,7 @@
   ],
   "exclusions": [
     "Strictly disjoint owned paths; does not touch conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
-    "Offline read-only analysis only; does not promote A07.operational_maturity, admit real cohorts, query live APIs, or add third-party Python dependencies."
+    "Offline read-only analysis only; does not promote A07.operational_maturity, admit real cohorts, query live APIs, or add third-party Python dependencies.",
+    "For PR329 only, the A07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. A07's remaining three reservations, branch, acceptance boundary, historical inputs, telemetry conclusions and timestamp-proxy limitations remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved."
   ]
 }
