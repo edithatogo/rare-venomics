@@ -46,10 +46,13 @@ required human approvals; the existing four app-bound checks, current-base
 enforcement and review-thread resolution remain in force. No account setting
 or additional maintainer is invented to improve a score.
 
-OpenSSF Best Practices is a separate self-assessment. The
+OpenSSF Best Practices is a separate self-assessment. The registered
+[project 18196](https://www.bestpractices.dev/en/projects/18196/passing) is in
+progress; Passing has not been achieved. The
 [native import draft](../.bestpractices.json) and
 [criterion-level evidence](qualification/badge-readiness-2026-12-15/README.md)
-prepare that assessment without claiming a registered or achieved badge.
+retain the source-bound answers and unresolved criteria. The README badge
+displays the provider's actual status.
 The existing [Security Baseline assessment](security-assurance.md) is also
 separate; unverified account and applicable release conditions remain open.
 
@@ -88,3 +91,8 @@ The [release guide](software-release.md) records the remaining versioned release
 archive-rights, external account and DOI steps. Prepared metadata is not a
 published release or DOI. Existing trusted metadata attestations retain their
 exact subject and workflow scope; no SLSA level is asserted.
+
+Zenodo's GitHub connection is enabled for this repository after the owner's
+authorization, and its saved settings show ON. No software release or DOI has
+been created. Review the archive's source-specific rights and release metadata
+before publishing the first tagged release, which will trigger preservation.
