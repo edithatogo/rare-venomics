@@ -5,14 +5,18 @@
   "repository": "edithatogo/rare-venomics",
   "receiving_package": "WP-PARALLEL-RECEIVING-01",
   "base_main_commit": "e4eed0753cee97957403a3cc6b535d2a18627923",
-  "reconciled_count": 14,
+  "reconciled_count": 13,
   "retained_active_packages": [
     "WP-ASSURANCE-01",
     "WP-RD-NATIVE-PARITY-01",
+    "WP-T02-REGIONAL-PATHWAY-01",
     "WP-VENOMICS-RERUN-01"
   ],
+  "retained_active_notes": {
+    "WP-T02-REGIONAL-PATHWAY-01": "Kept active because PR #273 and PR #298 delivered synthetic calibration only; discovery-cohort covariance qualification, actual GSE97362/GSE116300 execution, independent inference-cell receiving, and N2 searches remain open acceptance criteria."
+  },
   "empirical_milestone_promotion": false,
-  "notes": "Reconciles 14 completed, merged parallel qualification and review work packages into received status using verified GitHub PR heads, squash-merge commits, and strict-verification runs. No real-data empirical milestones in conductor/dependencies.json are promoted.",
+  "notes": "Reconciles 13 completed, merged parallel qualification and review work packages into received status using verified GitHub PR heads, squash-merge commits, and strict-verification runs. Keeps WP-T02-REGIONAL-PATHWAY-01 active alongside WP-ASSURANCE-01, WP-RD-NATIVE-PARITY-01, and WP-VENOMICS-RERUN-01. No real-data empirical milestones in conductor/dependencies.json are promoted.",
   "packages": [
     {
       "work_package": "WP-A05-FUZZ-PARSERS-02",
@@ -63,32 +67,6 @@
       "related_pull_requests": [
         283,
         289
-      ]
-    },
-    {
-      "work_package": "WP-T02-REGIONAL-PATHWAY-01",
-      "disposition": "received",
-      "final_pull_request": 298,
-      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/298",
-      "branch": "science/t02-regional-pathway-inference-20261214",
-      "accepted_head_sha": "057814cfb5359fb83f8034030164a465777b167b",
-      "receiving_commit_sha": "e4eed0753cee97957403a3cc6b535d2a18627923",
-      "merged_at": "2026-12-15T06:55:04Z",
-      "head_strict_verification": {
-        "id": 152326743408,
-        "status": "completed",
-        "conclusion": "success",
-        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49481768194/job/152326743408"
-      },
-      "receiving_main_strict_verification": {
-        "id": 152331967503,
-        "status": "completed",
-        "conclusion": "success",
-        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49483333937/job/152331967503"
-      },
-      "related_pull_requests": [
-        273,
-        298
       ]
     },
     {

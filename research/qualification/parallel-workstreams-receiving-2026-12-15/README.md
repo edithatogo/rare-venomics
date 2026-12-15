@@ -1,7 +1,7 @@
 # Parallel Workstreams Receiving Reconciliation (2026-12-15)
 
 This bundle records source-bound acceptance and receiving metadata for
-14 completed Conductor work packages merged into `main` through commit
+13 completed Conductor work packages merged into `main` through commit
 `e4eed0753cee`, paired with the reusable audit script in
 `scripts/work_package_receiving_audit.py`.
 
@@ -9,8 +9,12 @@ This bundle records source-bound acceptance and receiving metadata for
 
 - Offline synthetic qualification packages remain non-promoting.
 - No milestone status in `conductor/dependencies.json` is changed.
-- Ongoing packages `WP-ASSURANCE-01`, `WP-RD-NATIVE-PARITY-01`, and
-  `WP-VENOMICS-RERUN-01` remain `active` with reservations intact.
+- Ongoing packages `WP-ASSURANCE-01`, `WP-RD-NATIVE-PARITY-01`,
+  `WP-T02-REGIONAL-PATHWAY-01`, and `WP-VENOMICS-RERUN-01` remain
+  `active` with reservations intact.
+- `WP-T02-REGIONAL-PATHWAY-01` stays `active` because PR #273 and
+  PR #298 delivered synthetic calibration only, while real-cohort
+  GSE97362/GSE116300 execution and N2 searches remain open.
 - For `WP-V02-SOURCE-ROUTE-01` (PR #276, `5ed17de3`), the standalone
   main push run was cancelled by concurrency when PR #284 (`ccdfc375`)
   merged immediately afterward; `ccdfc375` preserved all PR #276 files
@@ -22,7 +26,6 @@ This bundle records source-bound acceptance and receiving metadata for
 | --- | ---: | --- | --- |
 | `WP-A05-FUZZ-PARSERS-02` | #293 | `7221bd95` | `dab3717f` |
 | `WP-SECURITY-FUZZING-01` | #289 | `431dcd90` | `24c32d0a` |
-| `WP-T02-REGIONAL-PATHWAY-01` | #298 | `057814cf` | `e4eed075` |
 | `WP-T02-SENSITIVITY-AUDIT-01` | #294 | `1ab8fcaf` | `3ee100cf` |
 | `WP-T03-CROSS-DISEASE-INFERENCE-01` | #280 | `994edb6d` | `81f94d99` |
 | `WP-T04-HIERARCHICAL-CALIBRATION-01` | #288 | `d9e38991` | `2d5345e3` |
