@@ -12,19 +12,19 @@ harness. It does not admit real cohorts or promote `T02.results`.
 - Admits real cohorts: False.
 - Promotes T02.results: False.
 
-### Scenario results
+| Scenario | Passed | Cohorts | Regions | Robust |
+| --- | --- | ---: | ---: | ---: |
+| concordant_balanced_replication | True | 3 | 5 | 2 |
+| heterogeneous_fe_only_fragility | True | 3 | 3 | 1 |
+| loco_outlier_sign_flip | True | 3 | 3 | 1 |
+| covariate_imbalance_audit | True | 3 | 2 | 1 |
 
-**concordant_balanced_replication**:
-Pass=True, Coh=3, Reg=5, Rob=2, Fra=0, Uns=0, Unr=2, Held=1, Imb=0
-
-**heterogeneous_fe_only_fragility**:
-Pass=True, Coh=3, Reg=3, Rob=1, Fra=1, Uns=0, Unr=1, Held=0, Imb=0
-
-**loco_outlier_sign_flip**:
-Pass=True, Coh=3, Reg=3, Rob=1, Fra=0, Uns=2, Unr=0, Held=0, Imb=0
-
-**covariate_imbalance_audit**:
-Pass=True, Coh=3, Reg=2, Rob=1, Fra=0, Uns=0, Unr=1, Held=0, Imb=2
+| Scenario | Fragile | Unstable | Unresolved | Held | Imbalanced Cohorts |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| concordant_balanced_replication | 0 | 0 | 2 | 1 | 0 |
+| heterogeneous_fe_only_fragility | 1 | 0 | 1 | 0 | 0 |
+| loco_outlier_sign_flip | 0 | 2 | 0 | 0 | 0 |
+| covariate_imbalance_audit | 0 | 0 | 1 | 0 | 2 |
 
 ## Governance boundary
 

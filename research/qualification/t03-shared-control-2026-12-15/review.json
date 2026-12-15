@@ -25,7 +25,7 @@
     "all_qualification_checks_passed": true
   },
   "key_findings": [
-    "Shared-control covariance Sigma_ij = sigma_0^2 / n_0 produces opposite-direction variance mis-calibration under naive independence assumptions: sum (mirror-symmetry) contrasts underestimate variance (ratio 1.7143; naive Type-I error 0.1600 vs exact-t 0.0485 in Welch null, and 0.1545 vs 0.0500 in mirror null), while difference (divergence) contrasts overestimate variance (ratio 0.2857; naive Type-I error 0.0020 vs exact-t 0.0455).",
+    "Shared-control covariance Sigma_ij = sigma_0^2 / n_0 produces opposite-direction variance miscalibration under naive independence assumptions: sum (mirror-symmetry) contrasts underestimate variance (ratio 1.7143; naive Type-I error 0.1600 vs exact-t 0.0485 in Welch null, and 0.1545 vs 0.0500 in mirror null), while difference (divergence) contrasts overestimate variance (ratio 0.2857; naive Type-I error 0.0020 vs exact-t 0.0455).",
     "In pooled variance mode, the Cholesky-solved joint Hotelling-style F statistic matches classical one-way ANOVA F identically and maintains nominal Type-I error (0.0505 vs naive Wald 0.0745); in Welch mode, finite-df joint F inference is explicitly held as welch_omnibus_held (p_hotelling_f_exact=null) while retaining asymptotic exact-covariance chi-square and qualified pairwise Welch-Satterthwaite t tests.",
     "Full-family Benjamini-Hochberg adjustment retains the complete family_size denominator without pre-filtering (60/55/5 in the reciprocal panel; 12/10/2 in the 3-arm panel) and enforces exact finite-df Student-t confidence limits against explicit symmetry margins rather than normal critical values or equating nonsignificance with mirror symmetry."
   ],

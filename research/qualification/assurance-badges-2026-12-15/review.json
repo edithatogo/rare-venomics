@@ -380,5 +380,346 @@
       },
       "final_integrator_delta": "Bind manifest to newly assigned PR317 and retain this review and independently verified PR316 main FAIR artifact. All other reviewed files unchanged. Fresh final-head hosted acceptance remains mandatory."
     }
+  },
+  "integration_format_repair": {
+    "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+    "branch": "maintenance/assurance-format-repair-20261215",
+    "prior_candidate": "cc6fe74f3b2fe1e9125183cb06de0729f3fb088f",
+    "pr317_receiving": {
+      "source_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+      "tree_sha": "6f06079cb6f173d18b5fc1a52f32a59012cee49e",
+      "matches_accepted_tree": true,
+      "changed_blobs": 13,
+      "receiving_run_status": "Pending actual hosted read-back at this preparation; no all-assurance pass is asserted."
+    },
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49545480924/job/152545512677",
+      "job_id": 152545512677,
+      "status": "failed",
+      "finding": "Native markdownlint MD013: the T02 qualification README table header added by PR318 has 112 characters; the configured limit is 80.",
+      "original_readme_blob": "248345c9e0cff2caf9ce6d1e1e015f2d5948ce4a",
+      "cause": "The renderer creates a ten-column header, while the existing generated-README MD013 test skips every table line."
+    },
+    "repair": "Split the renderer and emitted README into two tables joined by unchanged scenario names, retaining every full column label and value. Remove the table-line exception from the existing MD013 assertion.",
+    "files": {
+      "scripts/t02_heterogeneity_sensitivity.py": "909702ab0501026d812d883c8da9075f02c63f2d6536a6b72b38494423981b7a",
+      "scripts/tests/test_t02_heterogeneity_sensitivity.py": "52d919a94b8c847275676765144723ae7cda15745cb540707a758b65d2ccbe1a",
+      "research/qualification/t02-heterogeneity-sensitivity-2026-12-15/README.md": "5cd01b61efef96c3f7dd3009bc2261530ea1a1b1166e75591f104759b7c45e5f"
+    },
+    "ownership": "The T02 sensitivity package is received. Eleven other open PRs were inspected and none touches these repair paths or the thirteen registration paths. Root reserves only the renderer, its existing test and the mutable qualification README for this bounded presentation repair. All other T02 scope remains received and unchanged.",
+    "validation": {
+      "python": "3.15.2",
+      "baseline_module_tests": {
+        "passed": 26,
+        "failed": 0
+      },
+      "strengthened_test_before_fix": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "finding": "112 not less than or equal to 80"
+      },
+      "after_repair_module_tests": {
+        "passed": 26,
+        "failed": 0
+      },
+      "ruff_check": "passed",
+      "ruff_format_check": "passed",
+      "pyright": "0 errors, 0 warnings, no informational messages; an initial local configured-venv path notice was retained",
+      "readme_matches_generator": true,
+      "readme_max_line_length": 74,
+      "unchanged_json_git_blobs": {
+        "method-spec.json": "c4bb8350d2c1aad9a2600b4597e744fc8f2b20a8",
+        "t02-heterogeneity-sensitivity.json": "1f3e49dcd33486442c535ab59bdbbdd2ab159a9d"
+      }
+    },
+    "acceptance": "Independent review, exact current-base installed-hook replay, all required provider checks, applicable native assurance and receiving-main verification remain required for this follow-up. No numerical logic, policy threshold or scientific milestone changes.",
+    "followup_health_repair": {
+      "source_revision": "34e31a338ad176a509450648495cc1a70c9f5995",
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49548114697/job/152554732178",
+      "status": "failed",
+      "observation": "Native Markdown lint passed. The spelling checker then rejected a literal noun copied from the Pyright summary in this review record.",
+      "repair": "Paraphrase the summary as no informational messages and refresh the manifest evidence hash. Original Pyright stdout and the failed source/job remain historical evidence. No rule suppression, analyzer setting, renderer, test or qualification output changes."
+    }
+  },
+  "concordance_identifier_repair": {
+    "failed_source_revision": "08b5156219995277a72c4cc673157679ed1cb413",
+    "failed_source_tree": "1ad82796fefb7473e5d4aef38e528c8419877581",
+    "inherited_main_revision": "c2f5f09849fced58a6fb0253ab2f4c05d900dd11",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49554961881/job/152578929576",
+      "native_markdown_files_passed": 440,
+      "native_spelling_exit_code": 2,
+      "false_positive_count": 3,
+      "finding": "The native spelling checker rejects three valid uppercase ISO 3166-1 alpha2 literals in the concordance country-code set received in PR320."
+    },
+    "source_verification": {
+      "primary_source": "https://unstats.un.org/unsd/methodology/m49/overview/",
+      "column": "ISO-alpha2 Code",
+      "countries_or_areas": [
+        "Bosnia and Herzegovina",
+        "Faroe Islands",
+        "Pitcairn"
+      ],
+      "verified_identifiers": 3,
+      "source_script": "scripts/v01_v02_concordance_audit.py",
+      "source_script_blob": "b536dff59119bf31026ca5ee7b0ce8e116f6ee28",
+      "source_and_249_country_values_unchanged": true
+    },
+    "repair": {
+      "path": "_typos.toml",
+      "original_blob": "62a711123aee7a52bf115f61376ca8a272856fb3",
+      "sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "mechanism": "One exact-basename native type with three finite case-sensitive extend-identifiers entries. All previous configuration is preserved; no word mapping, ignore regex or file exclusion is added.",
+      "basename": "v01_v02_concordance_audit.py"
+    },
+    "ownership": "All six previously reserving packages are received on the inspected main revision. Other open PRs have no overlap with _typos.toml, this review or WP-ASSURANCE-01. Root reserves the configuration in this existing active assurance package for the bounded native dictionary correction.",
+    "baseline_native_hook": {
+      "artifact_id": 16887411505,
+      "archive_bytes": 411108,
+      "archive_sha256": "b5594b0323eba933de22dc4511aa07d62b68d1964f3ef6e87eb49bac3e8ecea7",
+      "base_revision": "c2f5f09849fced58a6fb0253ab2f4c05d900dd11",
+      "replay_commit": "b93f42111c3439fb80fc062c3402b055eb318e86",
+      "checks_passed": 44,
+      "checks_failed": 0,
+      "exclusions": [],
+      "scope": "Actual downloaded archive on the failed-health source; not evidence for the new repair."
+    },
+    "main_reconciliation": {
+      "main_revision": "542851d452a8efa8cc272871ecdef3b9e2ac001b",
+      "pull_request": 321,
+      "overlapping_path": "research/qualification/t02-heterogeneity-sensitivity-2026-12-15/README.md",
+      "incoming_blob": "33bec233b57708f065dfecb9e351bdabeb3fd24a",
+      "incoming_change": "The received change abbreviates only the table header; its generator is unchanged.",
+      "resolution": "Retain the independently reviewed split-table renderer, strengthened test and matching README. This preserves every full label and value and the incoming line-length correction. The six new A08 files are preserved unchanged."
+    },
+    "controls": "Native positive and negative controls are pending at this preparation; no result is inferred from configuration parsing.",
+    "acceptance": "Fresh exact current-base installed-hook replay, all required provider checks, native repository health, independent review and receiving-main verification remain required. Scientific and wider assurance conditions are unchanged."
+  },
+  "t03_native_spelling_repair": {
+    "failed_source_revision": "e15729d096680b3d6ad2a01d12d7a547fcc8ced5",
+    "inherited_main_revision": "7ea11bbd88cf6d769efd96d6492fdf948ee808b7",
+    "inspected_current_main": "294086e1b6ae78685912a78edf042e32a84488d1",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49563376555/job/152608911560",
+      "native_markdown_files_passed": 444,
+      "native_spelling_exit_code": 2,
+      "findings": 2,
+      "description": "Two hyphenated calibration terms in the received T03 manifest and review are rejected by the native spelling checker."
+    },
+    "repair": "Use the joined forms miscalibrate and miscalibration, preserving every scientific statement, numerical value and artifact digest. Refresh the modified review digest in its existing manifest.",
+    "original_blobs": {
+      "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json": "42d962a5b196df7ff1c57d8688f015bc4cb60761",
+      "research/qualification/t03-shared-control-2026-12-15/review.json": "3d82e3432913e38b620cb8e9cd6ae46065eec094"
+    },
+    "changed_file_sha256": {
+      "research/qualification/t03-shared-control-2026-12-15/review.json": "0802b5b99fbebdd3d7c6911fd9a7e3046a472f2c466d7a64e2674f558eb2ba0d",
+      "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json": "81bc16130d2c4e331bbe651a91c9330058e3a099f47a6044e68476796790b558"
+    },
+    "ownership": "For PR329 only, the T03 manifest edit reservation and qualification review.json transfer serially to root in WP-ASSURANCE-01 for the native spelling repair and review-digest refresh. T03's remaining four reservations, active status, branch, acceptance boundary, scientific conclusions and unresolved cohort-admission conditions remain unchanged.",
+    "native_controls": {
+      "tool": "typos-cli 1.36.2",
+      "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+      "config_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "receipt_sha256": "792699ddd0557d364f8cf28a80b6cb10f4f201a51088355351f212f1e8914ff3",
+      "baseline_exit_codes": [
+        2,
+        2
+      ],
+      "corrected_exit_codes": [
+        0,
+        0
+      ],
+      "all_stderr_empty": true,
+      "all_controls_passed": true,
+      "execution": "Independent native tests on temporary copies of each full source file; integrator read and hash-checked the actual receipt."
+    },
+    "preserved": {
+      "scientific_code_and_tests": true,
+      "numeric_statements_and_artifact_digests": true,
+      "original_source_and_review_decision": true,
+      "t03_active_status_and_prior_pr": true,
+      "remaining_t03_reservations": 4,
+      "cohort_admission_and_scientific_milestones": true,
+      "existing_scanner_configuration": true
+    },
+    "qualification": "The bounded prose/handoff delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification."
+  },
+  "a07_native_spelling_repair": {
+    "failed_source_revision": "8b2f970bcd451ce14d549788093c8733af918a04",
+    "inherited_main_revision": "9c209573f868c1458823fddcd939bb2e7b72a376",
+    "inspected_current_main": "1712e3e4bbe2f9d6b80313873b1f202a9f994286",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49568856714/job/152628525852",
+      "native_markdown_files_passed": 447,
+      "native_spelling_exit_code": 2,
+      "findings": 4,
+      "description": "The native spelling checker rejects four uses of a short weekday alias in the received A07 cron helper."
+    },
+    "repair": "Rename the four local weekday aliases to days_of_week in _cron_matches_day. Whole-module AST equality after normalizing this local name and absence of a name collision verify that program structure and behavior are preserved.",
+    "original_blobs": {
+      "scripts/a07_ops_telemetry_audit.py": "d91135df8c54e201760fb67a570a58dc801fd56b",
+      "research/qualification/a07-ops-telemetry-2026-12-15/review.json": "30d753bd43022eb00e03708d42b37786cecc7198",
+      "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json": "880e125cda5ae05647ed49a3c5d0e761a2093b6a"
+    },
+    "original_source": {
+      "bytes": 51082,
+      "sha256": "df71cee777bda2615b899df43177c551c01c07305c361af503011e941d144a20"
+    },
+    "repaired_source": {
+      "bytes": 51114,
+      "sha256": "079d706029da2194d4728a3e25543919316515142c7c0766ce0d466453745803",
+      "git_blob": "d93518ff6e169fa7904e4e4d6f3c12fcb9f1a9d8"
+    },
+    "changed_file_sha256": {
+      "scripts/a07_ops_telemetry_audit.py": "079d706029da2194d4728a3e25543919316515142c7c0766ce0d466453745803",
+      "research/qualification/a07-ops-telemetry-2026-12-15/review.json": "e89b58b730b1e20ebf7abf8293cb14187607aa47f4d0bb679f45c780626a9d28",
+      "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json": "990cec6f93ffd75e788c1900430e59429534025f6401bfc688c61e6d4107940d"
+    },
+    "ownership": "For PR329 only, the A07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. A07's remaining three reservations, active status, branch, acceptance boundary, historical inputs, telemetry conclusions and timestamp-proxy limitations remain unchanged.",
+    "native_controls": {
+      "tool": "typos-cli 1.36.2",
+      "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+      "config_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "receipt_sha256": "79b411b409e99d68fa94ac2c3526b33d0e042bc924b88bd490c80728991a3f46",
+      "baseline_exit_code": 2,
+      "baseline_findings": 4,
+      "corrected_exit_code": 0,
+      "corrected_findings": 0,
+      "all_stderr_empty": true,
+      "all_controls_passed": true,
+      "execution": "Independent native tests on temporary full source copies; integrator read and hash-checked the actual receipt."
+    },
+    "validation": {
+      "python": "3.15.2",
+      "baseline_module_tests": {
+        "passed": 15,
+        "failed": 0
+      },
+      "after_repair_module_tests": {
+        "passed": 15,
+        "failed": 0
+      },
+      "pythonwarnings_error": true,
+      "ruff_check": "passed",
+      "ruff_format_check": "passed",
+      "pyright": "0 errors, 0 warnings, no informational messages; the initial local configured-venv path notice was retained",
+      "whole_module_ast_equal_after_local_name_normalization": true
+    },
+    "preserved": {
+      "execution_receipt_sha256": "b291ba4be3977bfced27122b18f971ef20fe4b61fdcc1ac38e5f7ba40b50131a",
+      "receipt_has_no_auditor_source_hash": true,
+      "historical_source_and_input_digests": true,
+      "unit_tests_and_readme": true,
+      "remaining_a07_reservations": 3,
+      "a07_active_status_and_prior_pr": true,
+      "telemetry_conclusions_and_timestamp_proxy_limits": true,
+      "scientific_admission_and_milestones": true,
+      "scanner_configuration": true
+    },
+    "qualification": "The bounded source and handoff delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification.",
+    "independent_review": {
+      "reviewer": "quality_tool_identity",
+      "source_revision": "7a7ef63c33c796ba8a0044c128ddb863c213fc34",
+      "status": "no_blocking_findings",
+      "final_five_native_receipt_sha256": "8b50e1a8e6e980525a2e801c72e445867263a4e4738e941d49c9eb6d0bb345fa",
+      "native_exit_code": 0,
+      "stdout_empty": true,
+      "stderr_empty": true,
+      "file_hashes_unchanged": true,
+      "scope": "Five-file A07 repair before the later PR333 manifest reconciliation; its separate inherited T07 health failure remains failed."
+    }
+  },
+  "t07_native_spelling_repair": {
+    "failed_source_revision": "7a7ef63c33c796ba8a0044c128ddb863c213fc34",
+    "inherited_main_revision": "1712e3e4bbe2f9d6b80313873b1f202a9f994286",
+    "inspected_current_main": "d6d2798bf3f722a8af50cc76a75101f4ea1d47ca",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49571994846/job/152639744975",
+      "native_markdown_files_passed": 448,
+      "native_spelling_exit_code": 2,
+      "findings": 23,
+      "description": "The native spelling checker rejects an abbreviated mismatch component in six local names in the received T07 auditor."
+    },
+    "repair": "Expand the six local mismatch aliases to explicit mismatch names across 23 uses and apply the native project formatter. Whole-module AST equality after normalizing these names, absence of collisions and dynamic local-namespace access, and identical literal output keys verify preserved program structure and behavior.",
+    "original_source": {
+      "bytes": 59386,
+      "sha256": "24657318ef74a4f7ed970f6b6942c37d76a44152997351cf100204c4b7969046",
+      "git_blob": "fe9e337a720d66e80347a4371d9ca20897b01811"
+    },
+    "repaired_source": {
+      "bytes": 59601,
+      "sha256": "dc4897e627b09739260e0cd032f497174da62a343cf63cb9ed51396e4de103ad",
+      "git_blob": "53f5fae1731ba654392dc0275d112b51d2023cf4"
+    },
+    "changed_file_sha256": {
+      "scripts/t07_sesame_parity_audit.py": "dc4897e627b09739260e0cd032f497174da62a343cf63cb9ed51396e4de103ad",
+      "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json": "34872030e2a18edddc6e435986e1a68984d1c41afe016315f1c11d2152f0be12",
+      "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json": "ff135f7732ea3450e2f23602d0f715c9c390ad45dc2b7f3c2c46391b30f83b74"
+    },
+    "ownership": "For PR329 only, the T07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. The historical directory reservation is narrowed to its unchanged README and receipt; T07 retains those files and its test file. Its branch, prior PR, frozen tolerances, scientific admission and Rust-replacement boundaries remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved.",
+    "native_controls": {
+      "tool": "typos-cli 1.36.2",
+      "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+      "config_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "receipt_sha256": "e68571035e22d91a283e5cf1af0392de4c8ad554c35c582550714d0725fece03",
+      "baseline_exit_code": 2,
+      "baseline_findings": 23,
+      "corrected_exit_code": 0,
+      "corrected_findings": 0,
+      "all_stderr_empty": true,
+      "all_controls_passed": true,
+      "execution": "Independent native tests on temporary full source copies with the same native project formatting; integrator read and hash-checked the actual receipt."
+    },
+    "validation": {
+      "python": "3.15.2",
+      "baseline_module_tests": {
+        "passed": 17,
+        "failed": 0
+      },
+      "after_repair_module_tests": {
+        "passed": 17,
+        "failed": 0
+      },
+      "pythonwarnings_error": true,
+      "ruff_check": "passed",
+      "ruff_format_check": "passed",
+      "pyright": "0 errors, 0 warnings, no informational messages; the initial local configured-venv path notice was retained",
+      "whole_module_ast_equal_after_local_name_normalization": true,
+      "identifier_replacements": 23,
+      "identifier_names": 6
+    },
+    "preserved": {
+      "execution_receipt_sha256": "74998f0de537919a996591a581fbc7279ed0caa1d6295dcd6b9e8bf7af5440d8",
+      "receipt_has_no_auditor_source_hash": true,
+      "historical_source_and_five_input_digests": true,
+      "unit_tests_and_readme": true,
+      "remaining_t07_reservations": 3,
+      "received_status_and_wave7_evidence": true,
+      "scientific_admission_and_rust_replacement_boundaries": true,
+      "frozen_tolerances_and_six_stage_checks": true,
+      "scanner_configuration": true
+    },
+    "qualification": "The bounded source and reconciled manifest delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification."
+  },
+  "wave7_manifest_reconciliation": {
+    "receiving_pull_request": 333,
+    "received_main_revision": "d6d2798bf3f722a8af50cc76a75101f4ea1d47ca",
+    "received_main_tree": "3815ded99d8c499cfbd7fd68955320e0f01d7d24",
+    "reason": "PR333 landed during repair qualification and records the T03, A07 and T07 packages as received. Preserve those statuses and exact added acceptance/receiving references while retaining this PR329 repair and source/review-digest refresh. Earlier repair records remain bound to their original preparation and control identities.",
+    "manifest_sha256": {
+      "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json": "71af036e8ef2fa67c688548ca1cb0d56394727987f2cd1d3c485dda644f66f0f",
+      "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json": "5d145e57cfb1f98dbab0ca7ee383f07185c0091fc20c4d187b7b85a1b7a749c0",
+      "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json": "ff135f7732ea3450e2f23602d0f715c9c390ad45dc2b7f3c2c46391b30f83b74"
+    },
+    "all_three_statuses": "received",
+    "all_six_added_evidence_entries_preserved": true,
+    "unchanged_receiving_record": {
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f"
+    },
+    "all_other_incoming_paths_preserved": true,
+    "wider_assurance_package_remains_active": true,
+    "scientific_milestones_unchanged": true
   }
 }
