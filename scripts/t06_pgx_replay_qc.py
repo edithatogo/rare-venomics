@@ -74,6 +74,7 @@ class VitQcQualificationResult(TypedDict):
     high_missingness_assays: list[str]
     cramers_v_batch_timepoint: float
     complete_batch_separation: bool
+    subject_adjusted_batch_confounded: bool
     disposition: Literal[
         "admitted_qc_clean",
         "held_duplicate_subject_timepoint",
@@ -304,6 +305,49 @@ def _cramers_v_and_separation(
     return cramers_v, complete_sep
 
 
+def _is_subject_adjusted_confounded(
+    subjects: Sequence[str],
+    batches: Sequence[str],
+    timepoints: Sequence[str],
+) -> bool:
+    """Check whether any non-baseline timepoint contrast is collinear with subject + batch."""
+    u_times = sorted(set(timepoints))
+    if len(u_times) < 2:
+        return False
+    n = len(timepoints)
+    u_subjects = sorted(set(subjects))
+    u_batches = sorted(set(batches))
+
+    cols: list[list[float]] = []
+    for subj in u_subjects:
+        cols.append([1.0 if s == subj else 0.0 for s in subjects])
+    for batch in u_batches:
+        cols.append([1.0 if b == batch else 0.0 for b in batches])
+
+    basis: list[list[float]] = []
+    for col in cols:
+        vec = list(col)
+        for q in basis:
+            dot = sum(a * b for a, b in zip(q, vec, strict=True))
+            vec = [v - dot * qi for v, qi in zip(vec, q, strict=True)]
+        norm = math.sqrt(sum(v * v for v in vec))
+        if norm > 1e-9:
+            basis.append([v / norm for v in vec])
+
+    for tp in u_times[1:]:
+        vec = [1.0 if t == tp else 0.0 for t in timepoints]
+        mean_v = sum(vec) / n
+        var_v = sum((v - mean_v) ** 2 for v in vec)
+        rem = list(vec)
+        for q in basis:
+            dot = sum(a * b for a, b in zip(q, rem, strict=True))
+            rem = [v - dot * qi for v, qi in zip(rem, q, strict=True)]
+        res_sq = sum(v * v for v in rem)
+        if res_sq <= 1e-9 * var_v:
+            return True
+    return False
+
+
 def evaluate_vit_qc(
     records: Sequence[Mapping[str, object]],
     *,
@@ -336,6 +380,11 @@ def evaluate_vit_qc(
         [r["batch_id"] for r in clean],
         [r["timepoint"] for r in clean],
     )
+    subj_adj_confounded = _is_subject_adjusted_confounded(
+        [r["subject_id"] for r in clean],
+        [r["batch_id"] for r in clean],
+        [r["timepoint"] for r in clean],
+    )
 
     if dup_st:
         disposition: Literal[
@@ -346,7 +395,7 @@ def evaluate_vit_qc(
         ] = "held_duplicate_subject_timepoint"
     elif low_lib or high_miss:
         disposition = "held_missingness_or_depth_exceeded"
-    elif complete_sep or cramers_v > max_cramers_v:
+    elif complete_sep or cramers_v > max_cramers_v or subj_adj_confounded:
         disposition = "held_batch_confounded"
     else:
         disposition = "admitted_qc_clean"
@@ -361,6 +410,7 @@ def evaluate_vit_qc(
         "high_missingness_assays": high_miss,
         "cramers_v_batch_timepoint": cramers_v,
         "complete_batch_separation": complete_sep,
+        "subject_adjusted_batch_confounded": subj_adj_confounded,
         "disposition": disposition,
     }
 

@@ -145,5 +145,35 @@ class T06PgxReplayQcTests(unittest.TestCase):
                 t06.main(["--out-dir", str(out_a)])
 
 
+    def test_subject_adjusted_batch_confounding_detected_when_marginal_v_low(self) -> None:
+        shifted_rows: list[dict[str, object]] = []
+        for idx in range(20):
+            shifted_rows.append(
+                {
+                    "assay_id": f"A_s{idx:02d}_d0",
+                    "subject_id": f"P{idx:02d}",
+                    "timepoint": "day0",
+                    "batch_id": f"B{idx:02d}",
+                    "library_size": 500_000,
+                    "missing_fraction": 0.02,
+                }
+            )
+            shifted_rows.append(
+                {
+                    "assay_id": f"A_s{idx:02d}_d7",
+                    "subject_id": f"P{idx:02d}",
+                    "timepoint": "day7",
+                    "batch_id": f"B{idx + 1:02d}",
+                    "library_size": 500_000,
+                    "missing_fraction": 0.02,
+                }
+            )
+        qc = t06.evaluate_vit_qc(shifted_rows)
+        self.assertLess(qc["cramers_v_batch_timepoint"], 0.35)
+        self.assertFalse(qc["complete_batch_separation"])
+        self.assertTrue(qc["subject_adjusted_batch_confounded"])
+        self.assertEqual(qc["disposition"], "held_batch_confounded")
+
+
 if __name__ == "__main__":
     unittest.main()
