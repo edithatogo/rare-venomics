@@ -37,8 +37,8 @@
       "reviewed_fragment_sha256": "b632c2dee3d837e8a8b3b98a1136e42f66081d1b933fbb3a3080aa3fdcd62046",
       "files": {
         ".alint.yml": "69c0fad22b7a0085f5d1278e0aa3e638b101ea1fbe08021489940b1fd04bcd6e",
-        ".github/workflows/repository-assurance.yml": "c3613b52fabe01f9efcbd7484219781136bdcbc2bfeae74292f18c7d08fc215c",
-        "research/qualification/assurance-badges-2026-12-15/tool-qualification.md": "1090b58564fda3818b62edb75f4e59e8637bb4d87551c4b3961a48dd495f0551",
+        ".github/workflows/repository-assurance.yml": "6a96565c4099762857cd846ac3ffca2054518fdfd4b7e4450f70ae0104bd267a",
+        "research/qualification/assurance-badges-2026-12-15/tool-qualification.md": "5c6f3dd22d24ae66ae30c035fac998b5f30c17b6748270608eb0cf0e2817d72f",
         "research/qualification/assurance-badges-2026-12-15/tool-qualification.json": "e00b77e4fc340a9ad141b1330e6935a88ee64826faf41e0504ddf5353e65ccc3"
       },
       "findings": [
@@ -61,11 +61,11 @@
         ".bestpractices.json": "2f661f931940732c76d296fd3888e9a3028b291ba244aa344d181caff590e986",
         "CHANGELOG.md": "707f6376e21a5594d64798a4884277c9312c02472e57aa3c2df7befa61ab6074",
         "research/software-release.md": "41aa62cc99b81f70573b696388bce59ad3c2798866357783a71684669575d53a",
-        "research/qualification/badge-readiness-2026-12-15/README.md": "9acc632b1e196f5c31303668059031e59da6c33910147bfb8ecef84b6e1e815a",
+        "research/qualification/badge-readiness-2026-12-15/README.md": "274356520aa3d868a0af7026cb987d413d6d32ebef50e1423e9c259c3832bcc8",
         "research/qualification/badge-readiness-2026-12-15/openssf-passing-assessment.json": "3cf0c179c9c1483564cc641ba07ff6ed9b9a777a2aee96dea78a5166c675fdb9",
         "research/qualification/badge-readiness-2026-12-15/licensing-inventory.json": "422faf2cfe14ad30511a754c0fbf293a4d4b77351daad92d0fe92c8ed11e91d2",
-        "research/qualification/badge-readiness-2026-12-15/reuse-and-release-rights.md": "50e58f86bcf5a4634c1c2e7261f70b98c2f10f971bfc66788ebeab44a3b4f230",
-        "research/qualification/badge-readiness-2026-12-15/validation.json": "5a9d5823984e90d425cc1b5c5ea783b2e95d9db4c63749367fbfb1ebb6d07d17"
+        "research/qualification/badge-readiness-2026-12-15/reuse-and-release-rights.md": "80706236831531cbe14e565c3ab02322270871314c312a704d85c8be23e662d3",
+        "research/qualification/badge-readiness-2026-12-15/validation.json": "c4faa2ad028c5d9e3bb7391aed9a40b065df75f5e7f6090f08f9fc0c59cc8af4"
       },
       "observations": {
         "official_passing_criteria": 67,
@@ -154,5 +154,231 @@
     "change": "Only ALint version assertion includes official source/build suffix.",
     "independent_reviewer": "quality_tool_identity",
     "disposition": "Exact hosted output confirmed; signature enforcement, native rules/exits, archive comparison and five controls unchanged."
+  },
+  "external_services": {
+    "observed_at_utc": "2026-12-15T12:32:15.460395+00:00",
+    "source": "Authenticated maintainer browser, visible native provider forms and saved project readback",
+    "openssf_best_practices": {
+      "project_id": 18196,
+      "url": "https://www.bestpractices.dev/en/projects/18196/passing",
+      "registration": "created_and_saved",
+      "badge_status": "in_progress",
+      "passing_achieved": false,
+      "answer_import": "All nine native URL-proposal groups saved through provider UI; saved public view expanded and all 67 criterion statuses read back.",
+      "policy_criteria_pending_main": [],
+      "candidate_counts_are_provider_counts": false,
+      "saved_criteria": 67,
+      "saved_status_counts": {
+        "Met": 37,
+        "Unmet": 4,
+        "N/A": 2,
+        "Unknown": 24
+      },
+      "provider_progress_percent": 61,
+      "policy_criteria_saved_met": [
+        "test_policy",
+        "tests_documented_added"
+      ],
+      "policy_source_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+      "policy_source_blob": "afc305f976d0e98ebdf7da398dacb3ccc14f0b3d",
+      "policy_source_sha256": "eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5",
+      "counts_independently_read_back": true,
+      "observed_at_utc": "2026-12-15T12:39:38.709542+00:00"
+    },
+    "zenodo": {
+      "signed_in": true,
+      "requested_scope": "public_repo",
+      "owner_approved_requested_scope": true,
+      "permission_granted": true,
+      "repository_enabled": true,
+      "observed_ui": "After fresh catalogue sync, target was OFF. Enabled its Header checkbox; reloaded page shows disable checkbox checked, ON, and first release still awaited.",
+      "doi_created": false,
+      "release_published": false,
+      "initial_attempt": {
+        "permission_granted": false,
+        "repository_enabled": false,
+        "observed_ui": "GitHub authorization button disabled while organization sections remained Loading after two normal Sync now attempts."
+      },
+      "permission_grant_basis": "Owner reported completion of approved GitHub public_repo authorization; subsequent authenticated native repository sync and activation succeeded.",
+      "repository_id": 1467227964,
+      "settings_url": "https://zenodo.org/account/settings/vcs/github/repository/1467227964",
+      "saved_state_confirmed_after_reload": true,
+      "observed_at_utc": "2026-12-15T12:43:36.120888+00:00"
+    }
+  },
+  "hosted_attempts_after_initial": [
+    {
+      "candidate": "bbcf3e099733722de3732042646d776b6af43e3e",
+      "merge_revision": "939219ff95f8ddd08513da2db6b70d8cb473b6b3",
+      "fair": {
+        "run": 49536077184,
+        "job": 152512582672,
+        "status": "success",
+        "recommendations_met": 3,
+        "recommendations_total": 5,
+        "artifact": 16876154062,
+        "sha256": "ba2a13eb148c0f05d61a1696921d5c924172632a6b0f7c8cede3a692f6d9a944"
+      },
+      "assurance": {
+        "run": 49536077901,
+        "jobs_passed": 8,
+        "jobs_failed": 1,
+        "alint": "success",
+        "alint_notes": 13,
+        "repohealth": "success",
+        "repohealth_score": 72,
+        "repohealth_files_analyzed": 2508,
+        "failure": "Universal health Markdown MD013/MD022 only"
+      },
+      "strict": {
+        "run": 49536077173,
+        "job": 152512789118,
+        "native_checks_passed": 43,
+        "native_checks_failed": 1,
+        "failure": "contracts: tool-qualification.md MD013",
+        "artifact": 16876984657,
+        "sha256": "51f4303768285e715ee269a877016607e80c791cd6071155add5c508ac387e64"
+      }
+    },
+    {
+      "candidate": "67b7143061daae0c629b9c654d832688d1af76c6",
+      "base_revision": "22e93d4bb9c97790a9e1f3ae058fbed8c04a5733",
+      "merge_revision": "df44799235638aae1c2f9477d90f67d97f0880fb",
+      "source": "Independent assurance_evidence review of live GitHub run/job/check records",
+      "assurance_run": 49538936406,
+      "assurance_jobs_passed": 9,
+      "fair_run": 49538935647,
+      "fair_status": "success",
+      "strict_run": 49538935660,
+      "strict_job": 152522799643,
+      "native_checks_passed": 44,
+      "native_checks_failed": 0,
+      "strict_artifact": 16879327596,
+      "strict_artifact_sha256": "5d5f87433e3e7d28ad2bd1c46046c77b6da45eef407761a00828368071283b25",
+      "codecov_patch_check": 152527406652,
+      "codecov_app_id": 254,
+      "required_checks_status": "all_four_success",
+      "limit": "Prior candidate only; subsequent provider-registration/evidence edits require fresh exact-source qualification."
+    }
+  ],
+  "formatting_reconciliation": {
+    "remote_bot_commits": [
+      "af3af1c5858e45f7ec34e1dd8eaa3fe89b7f3a95",
+      "faa2583d0a6386a40429bea087551fdf47765ba5"
+    ],
+    "retained_fix": "Separate received at and50f7642 commit token in WP-ASSURANCE-01",
+    "local_delta": "Retain line wrapping, preserve criterion/rights semantics, remove duplicated version and binary hash phrase in tool-qualification.md.",
+    "independent_reviewers": [
+      "assurance_evidence",
+      "quality_tool_identity"
+    ]
+  },
+  "pr316_receiving": {
+    "pull_request": 316,
+    "merged_at_utc": "2026-12-15T12:30:07Z",
+    "head_revision": "67b7143061daae0c629b9c654d832688d1af76c6",
+    "main_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+    "tree_sha": "21c2d9a2a849140425fe1691518d1038086a6f55",
+    "entire_tree_equal": true,
+    "all_29_changed_blobs_equal": true,
+    "independent_reviewer": "quality_tool_identity",
+    "assurance_run": 49540317535,
+    "alint": {
+      "job": 152527481351,
+      "status": "success",
+      "notes": 13,
+      "native_controls": "passed",
+      "artifact": 16878874367,
+      "artifact_sha256": "29091760cc1e84d4b3e1b56a9d299f42060164e0789830e8a4cbc816b04b71eb"
+    },
+    "repohealth": {
+      "job": 152527481901,
+      "status": "success",
+      "score": 72,
+      "max_score": 100,
+      "grade": "B-",
+      "checks": 36,
+      "files_analyzed": 2518,
+      "native_controls": "passed",
+      "artifact": 16879123980,
+      "artifact_sha256": "cdbfcc08e23ace501683edac6bd7b2b5b5d217bbe166abfdd62f02aad665955d"
+    },
+    "universal_health": {
+      "job": 152527481629,
+      "status": "success"
+    },
+    "strict": {
+      "run": 49540316895,
+      "job": 152527479854,
+      "status": "success",
+      "privacy_job": 152527479333,
+      "privacy_status": "success",
+      "pr_only_hook_and_dependency_steps": "correctly skipped on main push; exact candidate hook evidence retained above",
+      "artifact": 16880157747,
+      "artifact_sha256": "bc305d1130faf937090cde01fa3d5a0c620aecd06742595578bbbd38d33df497",
+      "checks_passed": 44,
+      "checks_failed": 0,
+      "clean_worktree": true,
+      "source_tree_sha256": "d90a2a008e0f01283dd880e635c43f90369613e33c31db0dfb4740398a17abe1"
+    },
+    "limit": "Receiving of PR316 implementation; following registration badge update requires its own current-base qualification.",
+    "native_hook": {
+      "candidate_merge": "df44799235638aae1c2f9477d90f67d97f0880fb",
+      "base": "22e93d4bb9c97790a9e1f3ae058fbed8c04a5733",
+      "tree_sha": "21c2d9a2a849140425fe1691518d1038086a6f55",
+      "replay_commit": "370b4ca75f2e690886f7d1188ecac127aa7989c3",
+      "hook_passed": true,
+      "checks_passed": 44,
+      "checks_failed": 0,
+      "source_tree_sha256": "d90a2a008e0f01283dd880e635c43f90369613e33c31db0dfb4740398a17abe1",
+      "artifact": 16879327596,
+      "artifact_sha256": "5d5f87433e3e7d28ad2bd1c46046c77b6da45eef407761a00828368071283b25"
+    },
+    "fair": {
+      "run": 49540316863,
+      "job": 152527478395,
+      "status": "assessment_completed_advisory",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9",
+      "recommendations_met": 3,
+      "recommendations_total": 5,
+      "parts": {
+        "repository": true,
+        "license": true,
+        "registry": false,
+        "citation": true,
+        "checklist": false
+      },
+      "http_observations": 11,
+      "http_errors": 0,
+      "stderr_bytes": 0,
+      "original_cli_exit": 1,
+      "artifact": 16879049131,
+      "artifact_bytes": 2737,
+      "artifact_sha256": "a6af8a31fa02ed7b3451bb136445944187a4fd9c8ac667d40a974b8d1352a73f",
+      "independent_reviewer": "assurance_evidence",
+      "certification_claimed": false
+    }
+  },
+  "registration_followup": {
+    "reason": "PR316 merged while the separately authenticated external registration was being completed; this follow-up publishes the real registered badge and provider/receiving evidence.",
+    "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+    "branch": "maintenance/registered-assurance-badges-20261215",
+    "acceptance": "Fresh protected current-base checks and receiving verification required for this follow-up.",
+    "pull_request": 317,
+    "independent_review": {
+      "reviewer": "quality_tool_identity",
+      "status": "no_blocking_findings",
+      "source_revision": "d03388b25e59919ccc4c32fa98a7eabfd0748cea",
+      "tree_sha": "5ce703377f60c095b7a3c7ee43b3551f6a74301e",
+      "scope": "All 13 published changed files: real OpenSSF in-progress badge, saved assessment, owner-authorized Zenodo ON readback, source-specific release limits, retained failure history and bounded Conductor continuation. Eleven documentation/manifest Git blobs matched the local candidate; two remaining formatting patches independently inspected.",
+      "files": {
+        "README.md": "c83ec2831cf7e9cda5ea4570faf992752cb9235388ebb372df10648c9d044748",
+        "research/software-assurance.md": "04a96f86f5d3ec2722e577d7a705f6f567aa06c0acbe9fb676ca07fb4cf3a45c",
+        "research/qualification/assurance-badges-2026-12-15/README.md": "df1b95a7f6405521798ef459fc01ef27e90f708d2d206a85042e97e23a74d119",
+        "conductor/tracks/t00-assurance/plan.md": "948a4815fd8c410cdd215f0565271814ae0a0553d8d244eec26fe2372d4705bd",
+        "conductor/tracks/t00-assurance/index.md": "e117d9d45d7925152fde6f870692742e1ca40468586a64a1f0faa0b690542c6f"
+      },
+      "final_integrator_delta": "Bind manifest to newly assigned PR317 and retain this review and independently verified PR316 main FAIR artifact. All other reviewed files unchanged. Fresh final-head hosted acceptance remains mandatory."
+    }
   }
 }
