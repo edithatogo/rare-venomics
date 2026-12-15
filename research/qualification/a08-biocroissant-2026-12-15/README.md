@@ -2,7 +2,7 @@
 
 Work package: `WP-A08-BIOCROISSANT-01`.
 Milestone: `A08.hub_assurance` (not promoted).
-Base main commit: `2043a51896f6999103bee2c1982a0547680291d9`.
+Base main commit: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`.
 Recorded date: `2026-12-15`.
 
 This bundle records offline qualification for the MLCommons Croissant 1.0
@@ -44,7 +44,7 @@ Run the offline validator against a clean output file:
 ```sh
 python3 scripts/a08_biocroissant_validator.py \
   --repo-root . \
-  --source-sha 2043a51896f6999103bee2c1982a0547680291d9 \
+  --source-sha c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 \
   --output /tmp/a08-biocroissant-receipt.json
 ```
 

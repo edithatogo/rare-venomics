@@ -18,7 +18,7 @@ SCHEMA_VERSION = 1
 WORK_PACKAGE_ID = "WP-A08-BIOCROISSANT-01"
 MILESTONE_ID = "A08.hub_assurance"
 VALIDATOR_NAME = "a08_biocroissant_validator"
-DEFAULT_SOURCE_SHA = "2043a51896f6999103bee2c1982a0547680291d9"
+DEFAULT_SOURCE_SHA = "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
 RECORDED_DATE = "2026-12-15"
 
 REPO_CROISSANT_REL = "research/releases/2026-12-11-assurance-metadata/croissant.json"
@@ -77,6 +77,48 @@ REQUIRED_CONTEXT_STRINGS: dict[str, tuple[str, ...]] = {
     "conformsTo": ("dct:conformsTo",),
     "recordSet": ("cr:recordSet",),
     "field": ("cr:field",),
+}
+DATA_TYPE_CONTEXT_BINDINGS: tuple[str, ...] = (
+    "cr:dataType",
+    "http://mlcommons.org/croissant/dataType",
+    "https://mlcommons.org/croissant/dataType",
+)
+SOURCE_CONTEXT_BINDINGS: dict[str, tuple[str, ...]] = {
+    "source": (
+        "cr:source",
+        "http://mlcommons.org/croissant/source",
+        "https://mlcommons.org/croissant/source",
+    ),
+    "fileObject": (
+        "cr:fileObject",
+        "http://mlcommons.org/croissant/fileObject",
+        "https://mlcommons.org/croissant/fileObject",
+    ),
+    "fileSet": (
+        "cr:fileSet",
+        "http://mlcommons.org/croissant/fileSet",
+        "https://mlcommons.org/croissant/fileSet",
+    ),
+    "extract": (
+        "cr:extract",
+        "http://mlcommons.org/croissant/extract",
+        "https://mlcommons.org/croissant/extract",
+    ),
+    "containedIn": (
+        "cr:containedIn",
+        "http://mlcommons.org/croissant/containedIn",
+        "https://mlcommons.org/croissant/containedIn",
+    ),
+    "includes": (
+        "cr:includes",
+        "http://mlcommons.org/croissant/includes",
+        "https://mlcommons.org/croissant/includes",
+    ),
+    "references": (
+        "cr:references",
+        "http://mlcommons.org/croissant/references",
+        "https://mlcommons.org/croissant/references",
+    ),
 }
 CODE_ONLY_LICENSE_TOKENS: tuple[str, ...] = (
     "apache-2.0",
@@ -214,6 +256,38 @@ def _has_conflated_rights(value: str) -> bool:
     return any(phrase in lowered for phrase in CONFLATED_RIGHTS_PHRASES)
 
 
+def _matches_context_binding(value: object, allowed: tuple[str, ...]) -> bool:
+    if isinstance(value, str):
+        return value in allowed
+    if _is_str_dict(value):
+        term_id = value.get("@id")
+        return isinstance(term_id, str) and term_id in allowed
+    return False
+
+
+def _require_context_binding(
+    context: Mapping[str, Any] | None,
+    term: str,
+    reported_terms: set[str],
+    findings: list[ValidationFinding],
+) -> bool:
+    if context is None:
+        return False
+    allowed = SOURCE_CONTEXT_BINDINGS[term]
+    if _matches_context_binding(context.get(term), allowed):
+        return True
+    if term not in reported_terms:
+        reported_terms.add(term)
+        findings.append(
+            ValidationFinding(
+                "invalid_context_term",
+                f"@context.{term}",
+                f"Missing or invalid Croissant @context binding for {term}.",
+            )
+        )
+    return False
+
+
 def _validate_context_and_header(
     doc: Mapping[str, Any],
     findings: list[ValidationFinding],
@@ -250,10 +324,7 @@ def _validate_context_and_header(
                         f"Missing or invalid Croissant @context binding for {key}.",
                     )
                 )
-        data_type_ctx = context.get("dataType")
-        valid_dt_ctx = data_type_ctx == "cr:dataType" or (
-            _is_str_dict(data_type_ctx) and data_type_ctx.get("@id") == "cr:dataType"
-        )
+        valid_dt_ctx = _matches_context_binding(context.get("dataType"), DATA_TYPE_CONTEXT_BINDINGS)
         if not valid_dt_ctx:
             findings.append(
                 ValidationFinding(
@@ -320,6 +391,8 @@ def _validate_context_and_header(
 
 def _validate_distribution(
     doc: Mapping[str, Any],
+    context: Mapping[str, Any] | None,
+    reported_context_terms: set[str],
     findings: list[ValidationFinding],
 ) -> tuple[dict[str, str], int]:
     if "distribution" not in doc:
@@ -353,7 +426,7 @@ def _validate_distribution(
             continue
 
         entry_type = entry.get("@type")
-        if entry_type not in {"cr:FileObject", "cr:FileSet"}:
+        if not isinstance(entry_type, str) or entry_type not in {"cr:FileObject", "cr:FileSet"}:
             findings.append(
                 ValidationFinding(
                     "invalid_distribution_type",
@@ -362,6 +435,10 @@ def _validate_distribution(
                 )
             )
             continue
+
+        for ctx_term in ("containedIn", "includes"):
+            if ctx_term in entry:
+                _require_context_binding(context, ctx_term, reported_context_terms, findings)
 
         entry_id = entry.get("@id")
         if not _is_nonempty_str(entry_id):
@@ -381,7 +458,7 @@ def _validate_distribution(
                 )
             )
         else:
-            dist_types[entry_id] = str(entry_type)
+            dist_types[entry_id] = entry_type
 
         if not _is_nonempty_str(entry.get("name")):
             findings.append(
@@ -495,8 +572,11 @@ def _validate_field_source(
     source_raw: object,
     prefix: str,
     dist_types: Mapping[str, str],
+    context: Mapping[str, Any] | None,
+    reported_context_terms: set[str],
     findings: list[ValidationFinding],
 ) -> bool:
+    source_ctx_ok = _require_context_binding(context, "source", reported_context_terms, findings)
     if _is_str_dict(source_raw):
         sources: list[object] = [source_raw]
     elif isinstance(source_raw, list) and source_raw:
@@ -523,6 +603,12 @@ def _validate_field_source(
                 )
             )
             continue
+        entry_ctx_ok = source_ctx_ok
+        for ctx_term in ("fileObject", "fileSet", "extract"):
+            if ctx_term in src and not _require_context_binding(
+                context, ctx_term, reported_context_terms, findings
+            ):
+                entry_ctx_ok = False
         file_object_ref = _extract_ref_id(src.get("fileObject"))
         file_set_ref = _extract_ref_id(src.get("fileSet"))
         if (file_object_ref is None and file_set_ref is None) or (
@@ -567,7 +653,8 @@ def _validate_field_source(
                     )
                 )
                 continue
-        valid_any = True
+        if entry_ctx_ok:
+            valid_any = True
     return valid_any
 
 
@@ -608,30 +695,45 @@ def _validate_inline_data(
                     "Inline row keys do not match declared cr:Field @id set.",
                 )
             )
-        rights_cell = row.get("releases/rights")
-        if _is_nonempty_str(rights_cell) and _has_conflated_rights(rights_cell):
-            findings.append(
-                ValidationFinding(
-                    "conflated_redistribution_rights",
-                    f"{row_path}.releases/rights",
-                    "Inline release row conflates dataset redistribution rights.",
+        if "releases/rights" in row:
+            rights_cell = row.get("releases/rights")
+            if not _is_nonempty_str(rights_cell):
+                findings.append(
+                    ValidationFinding(
+                        "missing_rights_boundary",
+                        f"{row_path}.releases/rights",
+                        "Inline release row releases/rights must be a non-empty string.",
+                    )
                 )
-            )
-        admission_cell = row.get("releases/scientific_admission")
-        if _is_nonempty_str(admission_cell) and "not established" not in admission_cell.lower():
-            findings.append(
-                ValidationFinding(
-                    "real_cohort_admission_forbidden",
-                    f"{row_path}.releases/scientific_admission",
-                    "Inline release row must preserve non-established scientific admission.",
+            elif _has_conflated_rights(rights_cell):
+                findings.append(
+                    ValidationFinding(
+                        "conflated_redistribution_rights",
+                        f"{row_path}.releases/rights",
+                        "Inline release row conflates dataset redistribution rights.",
+                    )
                 )
-            )
+        if "releases/scientific_admission" in row:
+            admission_cell = row.get("releases/scientific_admission")
+            if (
+                not _is_nonempty_str(admission_cell)
+                or "not established" not in admission_cell.lower()
+            ):
+                findings.append(
+                    ValidationFinding(
+                        "real_cohort_admission_forbidden",
+                        f"{row_path}.releases/scientific_admission",
+                        "Inline release row must preserve non-established scientific admission.",
+                    )
+                )
     return len(rows)
 
 
 def _validate_recordsets(
     doc: Mapping[str, Any],
     dist_types: Mapping[str, str],
+    context: Mapping[str, Any] | None,
+    reported_context_terms: set[str],
     findings: list[ValidationFinding],
 ) -> tuple[int, int, int]:
     rs_raw = doc.get("recordSet")
@@ -790,10 +892,18 @@ def _validate_recordsets(
                 )
 
             if "source" in field:
-                if _validate_field_source(field.get("source"), f_prefix, dist_types, findings):
+                if _validate_field_source(
+                    field.get("source"),
+                    f_prefix,
+                    dist_types,
+                    context,
+                    reported_context_terms,
+                    findings,
+                ):
                     has_valid_source = True
 
             if "references" in field:
+                _require_context_binding(context, "references", reported_context_terms, findings)
                 ref_raw = field.get("references")
                 target_field: str | None = None
                 if _is_str_dict(ref_raw):
@@ -1044,9 +1154,17 @@ def validate_croissant_document(
             findings=tuple(findings),
         )
 
+    context_raw = document.get("@context")
+    context_map: Mapping[str, Any] | None = context_raw if _is_str_dict(context_raw) else None
+    reported_context_terms: set[str] = set()
+
     conforms_to = _validate_context_and_header(document, findings, require_version=require_version)
-    dist_types, dist_count = _validate_distribution(document, findings)
-    rs_count, field_count, inline_rows = _validate_recordsets(document, dist_types, findings)
+    dist_types, dist_count = _validate_distribution(
+        document, context_map, reported_context_terms, findings
+    )
+    rs_count, field_count, inline_rows = _validate_recordsets(
+        document, dist_types, context_map, reported_context_terms, findings
+    )
 
     admits_val: bool | None = None
     promotes_val: bool | None = None

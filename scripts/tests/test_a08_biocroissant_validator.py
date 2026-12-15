@@ -369,6 +369,135 @@ class CroissantAndBioCroissantValidationTests(unittest.TestCase):
             <= codes2
         )
 
+    def test_source_and_distribution_context_binding_regressions(self) -> None:
+        # Expanded JSON-LD object and full URI bindings are accepted.
+        expanded = copy.deepcopy(self.fixture)
+        expanded["@context"]["source"] = {"@id": "cr:source"}
+        expanded["@context"]["fileObject"] = "http://mlcommons.org/croissant/fileObject"
+        expanded["@context"]["fileSet"] = "https://mlcommons.org/croissant/fileSet"
+        expanded["@context"]["extract"] = {"@id": "https://mlcommons.org/croissant/extract"}
+        expanded_report = validator.validate_croissant_document(expanded)
+        self.assertTrue(expanded_report.valid, expanded_report.to_dict())
+
+        # Missing or rebound source/fileObject/fileSet/extract/containedIn/includes fail closed.
+        for term in ("source", "fileObject", "fileSet", "extract", "containedIn", "includes"):
+            removed = copy.deepcopy(self.fixture)
+            del removed["@context"][term]
+            rep_removed = validator.validate_croissant_document(removed)
+            self.assertFalse(rep_removed.valid, term)
+            self.assertIn("invalid_context_term", _codes(rep_removed), term)
+            self.assertIn(
+                f"@context.{term}",
+                {item.path for item in rep_removed.findings},
+                term,
+            )
+
+            rebound = copy.deepcopy(self.fixture)
+            rebound["@context"][term] = f"https://example.org/not-{term}"
+            rep_rebound = validator.validate_croissant_document(rebound)
+            self.assertFalse(rep_rebound.valid, term)
+            self.assertIn("invalid_context_term", _codes(rep_rebound), term)
+
+        # Removing source refuses to certify field sources (triggers missing source too).
+        no_source_ctx = copy.deepcopy(self.fixture)
+        no_source_ctx["@context"]["source"] = 123
+        rep_bad_type = validator.validate_croissant_document(no_source_ctx)
+        self.assertFalse(rep_bad_type.valid)
+        self.assertTrue(
+            {"invalid_context_term", "recordset_missing_data_or_source"} <= _codes(rep_bad_type)
+        )
+
+        # Rebinding references fails closed when field references are used.
+        ref_doc = copy.deepcopy(self.fixture)
+        ref_doc["recordSet"][0]["field"][1]["references"] = {"field": {"@id": "assays/sample_id"}}
+        self.assertTrue(validator.validate_croissant_document(ref_doc).valid)
+        ref_doc["@context"]["references"] = {"@id": "https://example.org/not-references"}
+        rep_ref = validator.validate_croissant_document(ref_doc)
+        self.assertFalse(rep_ref.valid)
+        self.assertIn("@context.references", {item.path for item in rep_ref.findings})
+
+    def test_non_string_distribution_type_returns_finding_without_type_error(self) -> None:
+        for bad_type in ([], {}, None, 42):
+            mutated = copy.deepcopy(self.fixture)
+            mutated["distribution"][0]["@type"] = bad_type
+            report = validator.validate_croissant_document(mutated)
+            self.assertFalse(report.valid)
+            self.assertIn("invalid_distribution_type", _codes(report))
+            self.assertIn("distribution[0].@type", {item.path for item in report.findings})
+
+        with tempfile.TemporaryDirectory() as tmp:
+            bad_path = Path(tmp) / "bad_dist_type.json"
+            out_path = Path(tmp) / "bad_dist_receipt.json"
+            bad_doc = copy.deepcopy(self.fixture)
+            bad_doc["distribution"][0]["@type"] = []
+            bad_path.write_text(json.dumps(bad_doc), encoding="utf-8")
+            rc = validator.main(
+                ["--input", str(bad_path), "--mode", "strict", "--output", str(out_path)]
+            )
+            self.assertEqual(rc, 1)
+            receipt = json.loads(out_path.read_text(encoding="utf-8"))
+            self.assertFalse(receipt["overall_passed"])
+            self.assertIn(
+                "invalid_distribution_type",
+                {item["code"] for item in receipt["report"]["findings"]},
+            )
+
+    def test_inline_boundary_assertions_reject_empty_and_non_string_values(self) -> None:
+        croissant_path = REPO_ROOT / validator.REPO_CROISSANT_REL
+        inventory_path = REPO_ROOT / validator.REPO_INVENTORY_REL
+        repo_doc = json.loads(croissant_path.read_text(encoding="utf-8"))
+        projected = validator.project_repo_croissant_to_biocroissant(
+            repo_doc,
+            croissant_sha256=validator.sha256_file(croissant_path),
+            inventory_sha256=validator.sha256_file(inventory_path),
+            croissant_size_bytes=croissant_path.stat().st_size,
+            inventory_size_bytes=inventory_path.stat().st_size,
+        )
+        self.assertTrue(validator.validate_croissant_document(projected).valid)
+
+        for bad_rights in (["Apache-2.0"], None, "", "   ", 123):
+            mutated = copy.deepcopy(projected)
+            mutated["recordSet"][0]["data"][0]["releases/rights"] = bad_rights
+            rep = validator.validate_croissant_document(mutated)
+            self.assertFalse(rep.valid, repr(bad_rights))
+            self.assertIn("missing_rights_boundary", _codes(rep))
+            self.assertIn(
+                "recordSet[0].data[0].releases/rights",
+                {item.path for item in rep.findings},
+            )
+
+        for bad_admission in (True, "", "   ", None, ["not established"]):
+            mutated = copy.deepcopy(projected)
+            mutated["recordSet"][0]["data"][0]["releases/scientific_admission"] = bad_admission
+            rep = validator.validate_croissant_document(mutated)
+            self.assertFalse(rep.valid, repr(bad_admission))
+            self.assertIn("real_cohort_admission_forbidden", _codes(rep))
+            self.assertIn(
+                "recordSet[0].data[0].releases/scientific_admission",
+                {item.path for item in rep.findings},
+            )
+
+        # Generic inline RecordSet without release boundary columns passes cleanly.
+        generic_inline = copy.deepcopy(self.fixture)
+        generic_inline["recordSet"].append(
+            {
+                "@type": "cr:RecordSet",
+                "@id": "notes",
+                "name": "notes",
+                "field": [
+                    {
+                        "@type": "cr:Field",
+                        "@id": "notes/label",
+                        "name": "label",
+                        "dataType": "sc:Text",
+                    }
+                ],
+                "data": [{"notes/label": "synthetic-note"}],
+            }
+        )
+        rep_generic = validator.validate_croissant_document(generic_inline)
+        self.assertTrue(rep_generic.valid, rep_generic.to_dict())
+
 
 class RepoQualificationAndCLITests(unittest.TestCase):
     def test_repo_qualification_passes_and_preserves_boundaries(self) -> None:
