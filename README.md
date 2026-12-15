@@ -4,6 +4,7 @@
 [![Codecov](https://codecov.io/gh/edithatogo/rare-venomics/graph/badge.svg)](https://app.codecov.io/gh/edithatogo/rare-venomics)
 [![Repository assurance](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics/badge)](https://scorecard.dev/viewer/?uri=github.com/edithatogo/rare-venomics)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18196/badge)](https://www.bestpractices.dev/projects/18196)
 [![Code licence: Apache-2.0](https://img.shields.io/badge/code_licence-Apache--2.0-blue)](LICENSE)
 [![Cite this software](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
 
@@ -259,8 +260,11 @@ their stated scope; they do not establish scientific or clinical validity.
 [FAIR software assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
 reports the five software recommendations separately. Missing recommendations
 remain advisory findings; failed API observations invalidate the assessment.
-The [OpenSSF Best Practices draft](.bestpractices.json) records proposed answers
-and evidence, with unverified criteria left explicit. It is not an awarded badge.
+The [OpenSSF Best Practices entry][best-practices] is registered and in progress.
+The [source-bound assessment](.bestpractices.json) records proposed answers and
+evidence, with unverified criteria left explicit. Passing has not been achieved.
+
+[best-practices]: https://www.bestpractices.dev/en/projects/18196/passing
 
 [Reference fixture checks](https://github.com/edithatogo/rare-venomics/actions/workflows/native-reference.yml)
 qualify named technical and synthetic inputs when their selected paths change.

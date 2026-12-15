@@ -52,6 +52,9 @@ PR #299 and consolidates FAIR HTTP-failure handling, native ALint and RepoHealth
 evidence-backed README badges, complete Best Practices preparation and a
 citable software-release procedure. [Current evidence and acceptance](../../../research/qualification/assurance-badges-2026-12-15/README.md)
 retain actual local failures and require fresh hosted native-hook, protected
-checks and receiving-main verification. Account authentication, external award,
-archive DOI, per-file REUSE rights mapping and wider A01–A08 obligations remain
-open until their own evidence exists.
+checks and receiving-main verification. PR #316 is received at
+`2043a51896f6999103bee2c1982a0547680291d9`, with the qualified tree and actual
+main checks verified. The bounded follow-up publishes registered OpenSSF
+project 18196's in-progress badge and provider evidence. Passing, an archive
+DOI, per-file REUSE rights mapping and wider A01–A08 obligations remain open
+until their own evidence exists.
