@@ -10,7 +10,7 @@
   "pull_request": 323,
   "acceptance": [
     "Implement exact shared-control contrast variance-covariance matrix Sigma with off-diagonal Cov(delta_i, delta_j) = sigma_0^2 / n_0 under both Welch and pooled variance modes, exact Cholesky-solved joint Wald chi-square and Hotelling-style F omnibus tests, and exact linear contrast tests (sum for mirror-symmetry and difference for divergence) in pure Python 3.11+ stdlib.",
-    "Demonstrate on deterministic seeded synthetic null and mirror-dosage regimes that naive independence-assuming SEs mis-calibrate variance in opposite directions on sum and difference contrasts when n_0 is shared while covariance-adjusted tests stay calibrated.",
+    "Demonstrate on deterministic seeded synthetic null and mirror-dosage regimes that naive independence-assuming SEs miscalibrate variance in opposite directions on sum and difference contrasts when n_0 is shared while covariance-adjusted tests stay calibrated.",
     "Apply full-family Benjamini-Hochberg adjustment across all tested loci without pre-filtering, preserve full-family and missingness denominators, enforce explicit symmetry-margin intervals, and emit admits_real_cohorts=false and promotes_t03=false.",
     "Pass unittest under PYTHONWARNINGS=error with at least 98 percent branch coverage, ruff lint and format checks, strict pyright typing, MD013/MD022/MD047 Markdown checks, repo_context validation, check_contracts.py, and work_package_receiving_audit.py --check."
   ],
@@ -25,12 +25,10 @@
     {
       "owner": "root",
       "paths": [
-        "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json",
         "scripts/t03_shared_control_contrasts.py",
         "scripts/tests/test_t03_shared_control_contrasts.py",
         "research/qualification/t03-shared-control-2026-12-15/README.md",
-        "research/qualification/t03-shared-control-2026-12-15/receipt.json",
-        "research/qualification/t03-shared-control-2026-12-15/review.json"
+        "research/qualification/t03-shared-control-2026-12-15/receipt.json"
       ]
     }
   ],
@@ -49,12 +47,13 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t03-shared-control-2026-12-15/review.json",
-      "sha256": "c921241102771a8452cbfa6ed840b689f4af72d9eb88f121d984993c28d48df4",
+      "sha256": "0802b5b99fbebdd3d7c6911fd9a7e3046a472f2c466d7a64e2674f558eb2ba0d",
       "source_sha": "a0f3156a75c1a152396c6d9c504043e5a50db42b"
     }
   ],
   "exclusions": [
     "Offline synthetic method qualification only (admits_real_cohorts=false, promotes_t03=false); does not ingest or admit real GSE66552/GSE74432/GSE191276 cohorts, freeze an N1 protocol, or modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
-    "Disjoint from all existing files on main and all active work-package reservations; adds zero third-party Python or Rust dependencies."
+    "Disjoint from all existing files on main and all active work-package reservations; adds zero third-party Python or Rust dependencies.",
+    "For PR329 only, the T03 manifest edit reservation and qualification review.json transfer serially to root in WP-ASSURANCE-01 for the native spelling repair and review-digest refresh. T03's remaining four reservations, active status, branch, acceptance boundary, scientific conclusions and unresolved cohort-admission conditions remain unchanged."
   ]
 }

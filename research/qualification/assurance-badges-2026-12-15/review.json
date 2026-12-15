@@ -495,5 +495,54 @@
     },
     "controls": "Native positive and negative controls are pending at this preparation; no result is inferred from configuration parsing.",
     "acceptance": "Fresh exact current-base installed-hook replay, all required provider checks, native repository health, independent review and receiving-main verification remain required. Scientific and wider assurance conditions are unchanged."
+  },
+  "t03_native_spelling_repair": {
+    "failed_source_revision": "e15729d096680b3d6ad2a01d12d7a547fcc8ced5",
+    "inherited_main_revision": "7ea11bbd88cf6d769efd96d6492fdf948ee808b7",
+    "inspected_current_main": "294086e1b6ae78685912a78edf042e32a84488d1",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49563376555/job/152608911560",
+      "native_markdown_files_passed": 444,
+      "native_spelling_exit_code": 2,
+      "findings": 2,
+      "description": "Two hyphenated calibration terms in the received T03 manifest and review are rejected by the native spelling checker."
+    },
+    "repair": "Use the joined forms miscalibrate and miscalibration, preserving every scientific statement, numerical value and artifact digest. Refresh the modified review digest in its existing manifest.",
+    "original_blobs": {
+      "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json": "42d962a5b196df7ff1c57d8688f015bc4cb60761",
+      "research/qualification/t03-shared-control-2026-12-15/review.json": "3d82e3432913e38b620cb8e9cd6ae46065eec094"
+    },
+    "changed_file_sha256": {
+      "research/qualification/t03-shared-control-2026-12-15/review.json": "0802b5b99fbebdd3d7c6911fd9a7e3046a472f2c466d7a64e2674f558eb2ba0d",
+      "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json": "81bc16130d2c4e331bbe651a91c9330058e3a099f47a6044e68476796790b558"
+    },
+    "ownership": "For PR329 only, the T03 manifest edit reservation and qualification review.json transfer serially to root in WP-ASSURANCE-01 for the native spelling repair and review-digest refresh. T03's remaining four reservations, active status, branch, acceptance boundary, scientific conclusions and unresolved cohort-admission conditions remain unchanged.",
+    "native_controls": {
+      "tool": "typos-cli 1.36.2",
+      "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+      "config_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "receipt_sha256": "792699ddd0557d364f8cf28a80b6cb10f4f201a51088355351f212f1e8914ff3",
+      "baseline_exit_codes": [
+        2,
+        2
+      ],
+      "corrected_exit_codes": [
+        0,
+        0
+      ],
+      "all_stderr_empty": true,
+      "all_controls_passed": true,
+      "execution": "Independent native tests on temporary copies of each full source file; integrator read and hash-checked the actual receipt."
+    },
+    "preserved": {
+      "scientific_code_and_tests": true,
+      "numeric_statements_and_artifact_digests": true,
+      "original_source_and_review_decision": true,
+      "t03_active_status_and_prior_pr": true,
+      "remaining_t03_reservations": 4,
+      "cohort_admission_and_scientific_milestones": true,
+      "existing_scanner_configuration": true
+    },
+    "qualification": "The bounded prose/handoff delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification."
   }
 }
