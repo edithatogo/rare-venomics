@@ -1,13 +1,13 @@
 {
   "id": "WP-T06-KINETIC-IDENTIFIABILITY-01",
   "objective": "Implement the offline Track T06.03 analytic complement-cascade mass-balance conservation and parameter-identifiability qualification fixture enforcing Issue #117 safety boundaries using Python standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T06.results"
   ],
   "integrator": "root",
   "branch": "science/t06-kinetic-identifiability-20261215",
-  "pull_request": null,
+  "pull_request": 307,
   "acceptance": [
     "Enforce strict Issue #117 safety guards fail-closed, rejecting any personal genotype, clinical treatment advice, or toxin molecular activity, binding, or design prediction payload.",
     "Implement the bounded synthetic 2-stage complement cleavage ODE fixture (C3 -> C3a + C3b and C3b -> iC3b) via both exact closed-form analytical solution and fixed-step RK4 integrator, verifying numerical agreement and exact moiety conservation (C3 + C3b + iC3b == C3_0 and C3 + C3a == C3_0) within 1e-10.",
@@ -49,6 +49,18 @@
       "kind": "implementation",
       "path": "research/qualification/t06-kinetic-identifiability-2026-12-15/t06-kinetic-identifiability.json",
       "sha256": "b1bddaf35efc1f78acdab74d2002fb2ed3540ebd211995570b704f28ff85e260"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "ce90a5067e1a1782ee85f29350c2105703bda67d"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "4b5ef7cc9f1fd9bd2607c23b1da29ae14f44e2e8"
     }
   ],
   "exclusions": [

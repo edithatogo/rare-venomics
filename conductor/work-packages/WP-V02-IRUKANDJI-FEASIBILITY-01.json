@@ -1,13 +1,13 @@
 {
   "id": "WP-V02-IRUKANDJI-FEASIBILITY-01",
   "objective": "Implement the offline V02.animal_evidence Irukandji taxonomic-synonym deduplication, Darwin Core specimen-event linkage completeness, and exact two-proportion comparator power and minimum-detectable risk difference (MDE) feasibility qualification harness using Python 3.11+ standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V02.animal_evidence"
   ],
   "integrator": "root",
   "branch": "science/v02-irukandji-feasibility-20261215",
-  "pull_request": null,
+  "pull_request": 309,
   "acceptance": [
     "Fail-closed specimen-event linkage validator enforces record_id, reported_taxon, life_stage, material_entity_id, occurrence_id, event_id, voucher_or_genetic_verified, clinical_outcome_linked, and outcome_severe with duplicate-ID rejection and repeated-material-entity consistency checks.",
     "Historical synonym canonicalization maps Alatina moseri and Alatina mordens to Alatina alata while preserving raw reported_taxon literals verbatim, blocking synonym pseudo-arm inflation, separating voucher/genetic species identifications from genus-only assignments (Morbakka sp.), and keeping Darwin Core materialEntityID distinct from occurrenceID and eventID.",
@@ -50,6 +50,18 @@
       "kind": "implementation",
       "path": "research/qualification/v02-irukandji-feasibility-2026-12-15/v02-irukandji-feasibility.json",
       "sha256": "1b4c7dac6f23a0a8286cfd7ad988b8db351cbd7519528376040a2e112ac5edb9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "d230c218b71a16a848b1501882e0e41deb60e91e"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "2671d9ebb5c4449e8145346aff5f7691069d07df"
     }
   ],
   "exclusions": [
