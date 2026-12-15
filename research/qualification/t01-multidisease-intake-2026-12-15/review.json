@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T01-MULTIDISEASE-INTAKE-01",
+  "milestone": "T01.analysis_admission",
+  "target_subtasks": [
+    "T01.01b",
+    "T01.02b",
+    "T01.08b"
+  ],
+  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "scope": "offline_synthetic_qualification_only",
+  "review_status": "no_blocking_findings",
+  "receipt_sha256": "9a81ace41baabcb0a45fe747ed1e031aa971e19cd8f44d42f21b3c134a866f20",
+  "admits_real_cohorts": false,
+  "promotes_t01": false,
+  "verified_invariants": [
+    "T01.01b cohort registry enforces ontology IDs, platforms, tissues, builds, and rights.",
+    "T01.02b deduplicates participant-to-assay mappings and blocks silent stratum mixing.",
+    "T01.08b requires pinned releases, SHA-256 digests, provenance, and 1:N disambiguation.",
+    "Synthetic suite keeps admits_real_cohorts=false and promotes_t01=false."
+  ],
+  "scenario_outcomes": [
+    {
+      "scenario": "clean_multidisease_admission_eligible",
+      "scenario_kind": "clean_positive_control",
+      "expected_disposition": "admission_eligible_synthetic",
+      "observed_disposition": "admission_eligible_synthetic",
+      "required_defect_codes": [],
+      "check_passed": true
+    },
+    {
+      "scenario": "adversarial_duplicate_participant_leakage",
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "cross_study_participant_overlap",
+        "shared_control_pool_overlap",
+        "within_cohort_participant_duplication"
+      ],
+      "check_passed": true
+    },
+    {
+      "scenario": "adversarial_tissue_platform_mismatch",
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "genome_build_mismatch",
+        "silent_platform_mixing",
+        "silent_tissue_mixing"
+      ],
+      "check_passed": true
+    },
+    {
+      "scenario": "adversarial_unversioned_orphadata_row",
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "invalid_release_sha256",
+        "non_independent_orphadata_xref",
+        "unqualified_ontology_crosswalk",
+        "unversioned_ontology_mapping"
+      ],
+      "check_passed": true
+    },
+    {
+      "scenario": "adversarial_missing_rights_clearance",
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "missing_rights_clearance",
+        "prohibited_redistribution"
+      ],
+      "check_passed": true
+    }
+  ],
+  "limits": "Offline synthetic qualification only; real cohort admission, external Orphadata or MedGen byte transfers, and milestone status changes remain out of scope."
+}
