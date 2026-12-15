@@ -1,0 +1,158 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-15T12:03:54.411388+00:00",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 316,
+  "base_revision": "cdc034eefbfb8074ae1a3685e4a87864e4205439",
+  "initial_candidate": "d5547501695fe90fccca27699084060995fe78f2",
+  "review_kind": "Actual independently scoped assistant review contexts; no human approval or provider certification inferred.",
+  "reviews": [
+    {
+      "reviewer": "badge_standards",
+      "scope": "FAIR runner, workflow, tests and actual pinned upstream entrypoint/mixins",
+      "status": "no_remaining_blocking_findings",
+      "files": {
+        "scripts/assurance_fair.py": "f122b3dd0b4eee8306ec3aed341f9c068f2978ab1cf2e77ea0c40fbdc88e864b",
+        "scripts/tests/test_assurance_fair.py": "90abba40c80f229f7ad2d758f7c9812222539c45eb1c91247228aa0104354a24",
+        ".github/workflows/fair-software.yml": "29ea1d973ed81a9bb0c03239a53d8960554e9cc41c559a7ffae6570c4c573e75"
+      },
+      "independent_execution": {
+        "python": "3.12.16",
+        "howfairis": "0.14.2",
+        "unit_tests_passed": 18,
+        "actual_cli_scenarios_passed": 6
+      },
+      "findings": [
+        {
+          "issue": "Nonnumeric Retry-After could retry before an HTTP-date wait.",
+          "disposition": "Repaired and independently replayed: nonempty unparsed values stop without retry; numeric short waits remain bounded."
+        }
+      ],
+      "limits": "Offline transport mocks exercise the real installed CLI. Live service and full hosted acceptance remain separate."
+    },
+    {
+      "reviewer": "assurance_evidence",
+      "scope": "ALint/Cosign native action and installer, RepoHealth source/CLI/config/scanner and qualification workflow fragment",
+      "status": "no_remaining_blocking_findings",
+      "reviewed_fragment_sha256": "b632c2dee3d837e8a8b3b98a1136e42f66081d1b933fbb3a3080aa3fdcd62046",
+      "files": {
+        ".alint.yml": "69c0fad22b7a0085f5d1278e0aa3e638b101ea1fbe08021489940b1fd04bcd6e",
+        ".github/workflows/repository-assurance.yml": "6a96565c4099762857cd846ac3ffca2054518fdfd4b7e4450f70ae0104bd267a",
+        "research/qualification/assurance-badges-2026-12-15/tool-qualification.md": "5c6f3dd22d24ae66ae30c035fac998b5f30c17b6748270608eb0cf0e2817d72f",
+        "research/qualification/assurance-badges-2026-12-15/tool-qualification.json": "e00b77e4fc340a9ad141b1330e6935a88ee64826faf41e0504ddf5353e65ccc3"
+      },
+      "findings": [
+        {
+          "issue": "Native auto-loaded RepoHealth configuration could contradict no-exclusions evidence.",
+          "disposition": "Explicit file and symlink absence checks."
+        },
+        {
+          "issue": "The native 100,000-file truncation can warn while exiting 0.",
+          "disposition": "Reject missing, nonnumeric, negative or 100,000-plus counts; retain both stderr streams and native read/skip limits."
+        }
+      ],
+      "limits": "Signature verification, source scans and native fixtures require actual hosted execution."
+    },
+    {
+      "reviewer": "quality_tool_identity",
+      "scope": "Best Practices proposal, release/citation procedure and mixed-rights inventory",
+      "status": "no_remaining_blocking_findings",
+      "files": {
+        ".bestpractices.json": "2f661f931940732c76d296fd3888e9a3028b291ba244aa344d181caff590e986",
+        "CHANGELOG.md": "707f6376e21a5594d64798a4884277c9312c02472e57aa3c2df7befa61ab6074",
+        "research/software-release.md": "41aa62cc99b81f70573b696388bce59ad3c2798866357783a71684669575d53a",
+        "research/qualification/badge-readiness-2026-12-15/README.md": "274356520aa3d868a0af7026cb987d413d6d32ebef50e1423e9c259c3832bcc8",
+        "research/qualification/badge-readiness-2026-12-15/openssf-passing-assessment.json": "3cf0c179c9c1483564cc641ba07ff6ed9b9a777a2aee96dea78a5166c675fdb9",
+        "research/qualification/badge-readiness-2026-12-15/licensing-inventory.json": "422faf2cfe14ad30511a754c0fbf293a4d4b77351daad92d0fe92c8ed11e91d2",
+        "research/qualification/badge-readiness-2026-12-15/reuse-and-release-rights.md": "80706236831531cbe14e565c3ab02322270871314c312a704d85c8be23e662d3",
+        "research/qualification/badge-readiness-2026-12-15/validation.json": "c4faa2ad028c5d9e3bb7391aed9a40b065df75f5e7f6090f08f9fc0c59cc8af4"
+      },
+      "observations": {
+        "official_passing_criteria": 67,
+        "proposed_met": 37,
+        "unmet": 4,
+        "not_applicable": 2,
+        "unknown": 24,
+        "baseline_entries": 2489,
+        "detailed_blob_records_verified": 403,
+        "summary_only_entries": 2086
+      },
+      "findings": [
+        {
+          "issue": "Inventory wording implied every file had detailed evidence.",
+          "disposition": "Distinguishes full entry totals from 403 detailed records and 2,086 summary-only records."
+        },
+        {
+          "issue": "Research code needed a separate explicit review partition.",
+          "disposition": "All 32 research-code paths added as detailed records and remain rights-review scope."
+        }
+      ],
+      "limits": "No invented external award, release, DOI, REUSE lint result or hosting acceptance."
+    }
+  ],
+  "integrator_checks": {
+    "fair_and_metadata_unit_tests_passed": 25,
+    "ruff": "passed",
+    "cff_schema": "official pinned 1.2.0 schema valid",
+    "cff_schema_sha256": "0b8d22140da702d766df318dcff3a91af2f39521298dcf36d76315fd99cc169b",
+    "cff_codemeta_orcid_consistent": true,
+    "work_package_validation": "passed",
+    "local_ownership_conflicts": "none reported; remote overlaps separately inspected",
+    "workflow_yaml_and_constant_bash_syntax": "passed",
+    "full_local_baseline": "failed before verifier; see baseline.json",
+    "native_hook_installation": "missing scanner prerequisites; see baseline.json"
+  },
+  "provider_rules_observed": {
+    "ruleset_id": 28329335,
+    "enforcement": "active",
+    "bypass_actors": 0,
+    "current_user_can_bypass": "never",
+    "required_approvals": 0,
+    "required_thread_resolution": true,
+    "strict_current_base_checks": true,
+    "checks": {
+      "strict-verification": 15368,
+      "privacy-and-secrets": 15368,
+      "dependency-review": 15368,
+      "codecov/patch": 254
+    }
+  },
+  "receiving_requirements": [
+    "Actual installed-hook replay on exact current-base merge tree",
+    "Full required and applicable assurance checks",
+    "Protected integration without bypass",
+    "Changed-blob and receiving-main workflow verification"
+  ],
+  "acceptance_limit": "This review does not satisfy unexecuted hosted or external account/release/rights conditions and changes no scientific milestone.",
+  "preparation_repairs": [
+    "Work-package validation rejected the unsupported review evidence kind; changed it to the native implementation kind before staging.",
+    "Initial hosted ALint signature verification and source scan succeeded, but the qualification expected only the version number. The pinned binary also reports source/build date; the assertion is corrected to the observed full value, independently confirmed by quality_tool_identity. Digest and native controls remain required."
+  ],
+  "initial_hosted_observations": {
+    "head_revision": "d5547501695fe90fccca27699084060995fe78f2",
+    "health_merge_revision": "3f83dbc1e49d26d8e140104b81ac9e46e157b9b7",
+    "assurance_run": 49535096837,
+    "alint_job": 152509191903,
+    "alint_qualification": "failed_version_string_assertion_after_signed_source_scan",
+    "alint_notes": 13,
+    "alint_errors": 0,
+    "repohealth_job": 152509192019,
+    "repohealth_qualification": "success",
+    "repohealth_score": 72,
+    "repohealth_max_score": 100,
+    "repohealth_files_analyzed": 2507,
+    "fair_source_revision": "d5547501695fe90fccca27699084060995fe78f2",
+    "fair_run": 49535096097,
+    "fair_job": 152509189523,
+    "fair_status": "assessment_completed_advisory",
+    "fair_parts": 3,
+    "final_candidate_acceptance": "requires fresh updated-source runs"
+  },
+  "reviewed_health_delta": {
+    "path": ".github/workflows/repository-assurance.yml",
+    "sha256": "c3613b52fabe01f9efcbd7484219781136bdcbc2bfeae74292f18c7d08fc215c",
+    "change": "Only ALint version assertion includes official source/build suffix.",
+    "independent_reviewer": "quality_tool_identity",
+    "disposition": "Exact hosted output confirmed; signature enforcement, native rules/exits, archive comparison and five controls unchanged."
+  }
+}

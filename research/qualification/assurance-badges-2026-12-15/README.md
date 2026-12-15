@@ -5,7 +5,9 @@ This is the bounded badge continuation of
 The initial inspected source is
 `0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b`. The nonoverlapping T03 provenance
 increment is received at `97eb655e0bbd1ce2da9b876cc3253922a46d6591` before
-candidate integration. Wider A01–A08 and scientific milestones remain open.
+candidate integration. PR #305's nonoverlapping T06 changes are then received
+at `cdc034eefbfb8074ae1a3685e4a87864e4205439` for the updated candidate.
+Wider A01–A08 and scientific milestones remain open.
 
 ## Changes and evidence
 
@@ -44,6 +46,10 @@ ALint and RepoHealth are added to the existing assurance workflow. Their initial
 source review is not a claim of binary execution; preserve the real hosted
 artifacts and any failed qualification attempts. The four existing server-required
 contexts and the zero-required-human-approval policy stay as configured.
+
+[Independent scoped reviews](review.json) record actual separate reviewers,
+source hashes, attempted falsification and repaired findings. The conservative
+Retry-After repair was independently replayed; unparsed dates stop retries.
 
 ## External outcomes
 

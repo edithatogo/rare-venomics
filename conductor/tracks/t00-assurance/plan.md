@@ -6,7 +6,9 @@ WP-ASSURANCE-01 continues the received PR #299 increment on
 `maintenance/assurance-badges-20261215`. The initial audit base is
 `0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b`; the nonoverlapping PR #306
 source/provenance addition is received at
-`97eb655e0bbd1ce2da9b876cc3253922a46d6591` before qualification. Existing
+`97eb655e0bbd1ce2da9b876cc3253922a46d6591` before qualification. The updated
+candidate also receives PR #305's nonoverlapping T06 changes at
+`cdc034eefbfb8074ae1a3685e4a87864e4205439`. Existing
 reservations, historical evidence and unfinished A01–A08 obligations remain.
 
 The [current evidence][badges] records the FAIR operational-failure repair,

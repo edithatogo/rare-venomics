@@ -210,11 +210,17 @@ class HttpObservationTests(unittest.TestCase):
         self.assertEqual(len(self.events), 3)
         self.assertEqual(self.events[-1]["disposition"], "operational_failure")
         self.assertEqual(sleep.call_count, 2)
-        self.events = []
-        with patch.object(fair.time, "sleep") as sleep:
-            self.request(lambda *args, **kw: response(429, headers={"Retry-After": "60"}))
-        self.assertEqual(len(self.events), 1)
-        sleep.assert_not_called()
+        for retry_after in ("60", "Wed, 16 Dec 2026 12:00:00 GMT", "invalid"):
+            self.events = []
+            with patch.object(fair.time, "sleep") as sleep:
+                self.request(
+                    lambda *args, retry_after=retry_after, **kw: response(
+                        429, headers={"Retry-After": retry_after}
+                    )
+                )
+            self.assertEqual(len(self.events), 1)
+            self.assertEqual(self.events[-1]["disposition"], "operational_failure")
+            sleep.assert_not_called()
 
     def test_failures_do_not_become_absent_metadata_or_public_repository(self) -> None:
         for status in (301, 401, 403, 404, 422):

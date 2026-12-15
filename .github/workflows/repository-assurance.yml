@@ -81,7 +81,7 @@ jobs:
           set -euo pipefail
           evidence="$RUNNER_TEMP/alint-evidence"
           alint_bin="$RUNNER_TEMP/alint-bin/alint"
-          test "$("$alint_bin" --version)" = 'alint 0.24.0'
+          test "$("$alint_bin" --version)" = 'alint 0.24.0 (3bb0e43d751c, built 2026-12-02)'
           qualification_dir=$(mktemp -d "$RUNNER_TEMP/alint-qualification.XXXXXX")
           trap 'rm -rf -- "$qualification_dir"' EXIT
           archive="$qualification_dir/alint.tar.gz"
@@ -194,8 +194,8 @@ jobs:
           "$tool_dir/repohealth" . --format json > "$evidence/report.json" 2> "$evidence/report.stderr"
           jq -e '.version == "0.5.3" and (.checks | length) == 36
             and .max_score == 100 and .score >= 0 and .score <= 100
-            and (.files_analyzed | type) == "number"
-            and .files_analyzed >= 0 and .files_analyzed < 100000' "$evidence/report.json" > /dev/null
+            and (.files_analyzed | type) == "number" and .files_analyzed >= 0
+            and .files_analyzed < 100000' "$evidence/report.json" > /dev/null
           "$tool_dir/repohealth" . --format markdown 2> "$evidence/report-markdown.stderr" \
             | tee "$evidence/report.md" >> "$GITHUB_STEP_SUMMARY"
 

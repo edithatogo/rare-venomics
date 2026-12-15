@@ -95,12 +95,13 @@ def request_with_evidence(
         status = response.status_code
         event["status_code"] = status
         retry_after = response.headers.get("Retry-After", "")
+        retry_wait_known = not retry_after or retry_after.isdigit()
         delay = max(attempt, int(retry_after)) if retry_after.isdigit() else attempt
         transient = status in (429, 500, 502, 503, 504) or (
             status == 403 and response.headers.get("X-RateLimit-Remaining") == "0"
         )
-        # Respect a longer server wait by stopping, not by retrying early.
-        if transient and attempt < 3 and delay <= 5:
+        # Stop for a longer or unparsed server wait instead of retrying early.
+        if transient and attempt < 3 and retry_wait_known and delay <= 5:
             event["disposition"] = "retry"
             events.append(event)
             response.close()

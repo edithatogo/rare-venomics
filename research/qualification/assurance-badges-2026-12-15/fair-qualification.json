@@ -22,7 +22,7 @@
     "remote_mutations": false,
     "repository_or_data_publication": false
   },
-  "checkout_head_at_record": "97eb655e0bbd1ce2da9b876cc3253922a46d6591",
+  "checkout_head_at_record": "cdc034eefbfb8074ae1a3685e4a87864e4205439",
   "checks": [
     {
       "command": "python -m unittest discover -s scripts/tests -p test_assurance_fair.py -v",
@@ -107,11 +107,11 @@
       "missing_statements": 12,
       "partial_branches": 2,
       "report_command": "python -m coverage report --data-file fair-test.coverage -m",
-      "statements": 216
+      "statements": 217
     },
     {
       "command": "python -m diff_cover.diff_cover_tool fair-coverage.xml --compare-branch=HEAD --branch-coverage --include=scripts/assurance_fair.py --fail-under=90",
-      "compared_lines": 110,
+      "compared_lines": 111,
       "exit_code": 0,
       "missing_lines": 4,
       "reported_percent": 96.4,
@@ -178,20 +178,28 @@
       "repair": "Strip terminal colour sequences only for the two test assertions; raw stdout, production output parsing and failure classification remain unchanged."
     }
   ],
+  "review_followup": {
+    "finding": "Independent review identified that a nonnumeric Retry-After header could be ignored while the comment promised no early retry.",
+    "independent_rereview": "Requested separately; author does not accept its own repair.",
+    "new_validation_failures": 0,
+    "regression": "Extended the existing long-delay case with an HTTP-date and malformed header; all three require one operational-failure event and no sleep.",
+    "repair": "Nonempty nonnumeric Retry-After values now stop retries conservatively, including HTTP-date and malformed values; numeric delays retain the existing five-second bound.",
+    "replay": "All 18 unit tests and the six actual pinned-upstream subcases passed after repair. Ruff lint/format, Pyright, branch coverage, changed-line coverage and whitespace checks were repeated successfully."
+  },
   "schema_version": 1,
   "scope": "Observe the actual pinned howfairis HTTP requests, preserve its raw output and exit code, and withhold advisory scores after transport failures. No live FAIR score, registration, certification or hosted acceptance is established by this receipt.",
   "source_files": [
     {
       "changed": true,
       "path": "scripts/assurance_fair.py",
-      "sha256": "5b759105d982f3d990ed987e79b6ca937ef0207a7002bf5cb712c878868ade2c",
-      "size_bytes": 17762
+      "sha256": "f122b3dd0b4eee8306ec3aed341f9c068f2978ab1cf2e77ea0c40fbdc88e864b",
+      "size_bytes": 17855
     },
     {
       "changed": true,
       "path": "scripts/tests/test_assurance_fair.py",
-      "sha256": "b811d6199e9047d79bbedee5f8f37c45b9f90541a8bc9bc6097878f8568c1f69",
-      "size_bytes": 27424
+      "sha256": "90abba40c80f229f7ad2d758f7c9812222539c45eb1c91247228aa0104354a24",
+      "size_bytes": 27723
     },
     {
       "changed": true,
