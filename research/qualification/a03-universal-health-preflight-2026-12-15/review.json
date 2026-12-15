@@ -1,0 +1,306 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
+  "milestone": "A03.universal_health",
+  "review_date": "2026-12-15",
+  "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+  "review_kind": "Deterministic offline automated self-audit; no human approval inferred.",
+  "independent_human_review": false,
+  "promotes_a03": false,
+  "promotes_milestones": false,
+  "receipt_binding": {
+    "path": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json",
+    "sha256": "4b0340f7143d3af7ed07700a8a3778a07fc0839bfd69abbcf6d601c79ee09c50"
+  },
+  "disposition": "real_mutable_findings_recorded_without_relabeling",
+  "finding_count": 34,
+  "findings_by_code": {
+    "crlf_line_ending": 11,
+    "invalid_utf8": 1,
+    "json_syntax_error": 2,
+    "missing_eof_newline": 20
+  },
+  "gitattributes_non_text_exemptions": [
+    "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+    "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+    "research/qualification/venomics-curation-2026-12-11/t06/source-snapshots/GSE334138-raw-images.pdf"
+  ],
+  "recorded_findings": [
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/analyses/venomics-clinical-completion-2026-12-13/bothrops-complete-family.csv",
+      "line": 1,
+      "detail": "File contains 53 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/input_log2.csv",
+      "line": 1,
+      "detail": "File contains 7 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL22841.scientific.soft.txt",
+      "line": 1,
+      "detail": "File contains 18567 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL31258.scientific.soft.txt",
+      "line": 1,
+      "detail": "File contains 975 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL33158.scientific.soft.txt",
+      "line": 1,
+      "detail": "File contains 865 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL36322.scientific.soft.txt",
+      "line": 1,
+      "detail": "File contains 795 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/original-metadata.xml",
+      "line": 1,
+      "detail": "File contains 1118 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/animals.csv",
+      "line": 1,
+      "detail": "File contains 6 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/file-index.csv",
+      "line": 1,
+      "detail": "File contains 62 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/morbakka-libraries.csv",
+      "line": 1,
+      "detail": "File contains 9 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "crlf_line_ending",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venomics-curation-2026-12-11/v02/rna-libraries.csv",
+      "line": 1,
+      "detail": "File contains 11 CRLF line ending(s) (first at line 1)."
+    },
+    {
+      "code": "invalid_utf8",
+      "severity": "error",
+      "category": "encoding",
+      "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+      "line": null,
+      "detail": "Invalid UTF-8 byte sequence at offset 182: invalid start byte."
+    },
+    {
+      "code": "json_syntax_error",
+      "severity": "error",
+      "category": "json",
+      "path": "research/qualification/t02-regional-pathway-inference-2026-12-14/regional-receipt.json",
+      "line": null,
+      "detail": "Invalid JSON: Non-standard JSON constant: NaN."
+    },
+    {
+      "code": "json_syntax_error",
+      "severity": "error",
+      "category": "json",
+      "path": "research/qualification/t02-regional-pathway-inference-2026-12-14/transfer-receipt.json",
+      "line": null,
+      "detail": "Invalid JSON: Non-standard JSON constant: NaN."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+      "line": 59,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/focused-coverage.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/received/metadata.json",
+      "line": 62,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/coverage.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/0ad08966368ad3558337bc71548d79bc2e09d35eeae3e9d118a8f4f93b366822.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/106043fcd1b37d4a69a09f21e9b0258c8469045d3d3cacf9884a3a687dee5f42.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/b26df127522639acadaa7a7eb1790a17391ac91f32d4928d3d84435e38680ebe.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/b765a490fcbba13d8e0ced4765535b38d050d66a104edf0a5bfe09da0f711660.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/d047abfa5aa9c5512fce87377a4416e2d5549225f4546488d4ba18a8f272fc95.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/eaa3893aab3b2a1a77ea780019933212fd6393a98f801f06d6b3ec5cced7e4bd.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/eb66bd1209c13db8593f43e0dc6b204fde34de82d3c9a08199c47b8bf1182ea2.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/ed672ae4e403c30eeca63d2627b7c4c5aa6cf2e969a5cfc56b8cf87779054088.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/efd8a621b007092a3eea7aa42cd31814383355012ee51cb313623e872e587f3d.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t02-regional-covariance-2026-12-13/snapshots/f713979327caa2ae65ee15aff49c6e8ae90e891380301de90f908d2469cb3b35.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/528b732d5e3610ba1f3dc6ecdc075469e3efd40df3408f2dd8ce774c28491655.json",
+      "line": 20,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/a6966756b4e2368e36b7c71a475017ba497375d6948e9409398c7bd9a450a70c.json",
+      "line": 5,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/b11fe4e2e349864640bdc3391902aefa997d57c7027ff23717902f01fa68f949.json",
+      "line": 10,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/snapshots/e560caf5581f7874c431f6882170372043d51d5fa85f1fe45291f9ddec06aef3.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/v01-agent-review-2026-12-13/patch-coverage.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    },
+    {
+      "code": "missing_eof_newline",
+      "severity": "error",
+      "category": "line_endings",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/python-patch-coverage.json",
+      "line": 1,
+      "detail": "Non-empty text file is missing trailing EOF newline (\\n)."
+    }
+  ],
+  "limits": [
+    "Offline static preflight only; live CI and repository-assurance gates remain separate.",
+    "Recorded mutable findings are preserved verbatim without mutating existing main files."
+  ]
+}
