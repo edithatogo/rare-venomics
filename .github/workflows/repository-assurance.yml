@@ -71,6 +71,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      security-events: write
     env:
       # Qualify all analysed code, including on pull requests.
       CODEQL_ACTION_DIFF_INFORMED_QUERIES: 'false'
@@ -107,11 +108,11 @@ jobs:
           queries: security-extended
           ram: 4096
           threads: 2
-      - name: Execute queries without changing provider CodeQL configuration
+      - name: Execute CodeQL queries and upload SARIF on trusted refs
         uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           output: ${{ runner.temp }}/codeql-results
-          upload: never
+          upload: ${{ (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && 'always' || 'never' }}
           upload-database: 'false'
           wait-for-processing: 'false'
       - name: Preserve actual query results and diagnostic coverage
