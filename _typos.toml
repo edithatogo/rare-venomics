@@ -353,3 +353,10 @@ extend-glob = [
 ]
 [type.assurance_retained_certifi.extend-identifiers]
 'certifi' = 'certifi'
+
+# Literal filename suffix in the pinned MuseumVenomics v1.0.0 archive.
+# Preserve the author's exact member path in the replay and its receipt.
+[type.museumvenomics_archive_identity]
+extend-glob = ['v02_museumvenomics_archive.py', 'archive-qualification.json']
+[type.museumvenomics_archive_identity.extend-identifiers]
+'tre' = 'tre'
