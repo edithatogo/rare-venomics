@@ -1,0 +1,59 @@
+{
+  "id": "WP-V02-IRUKANDJI-FEASIBILITY-01",
+  "objective": "Implement the offline V02.animal_evidence Irukandji taxonomic-synonym deduplication, Darwin Core specimen-event linkage completeness, and exact two-proportion comparator power and minimum-detectable risk difference (MDE) feasibility qualification harness using Python 3.11+ standard library only.",
+  "status": "active",
+  "milestones": [
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "science/v02-irukandji-feasibility-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Fail-closed specimen-event linkage validator enforces record_id, reported_taxon, life_stage, material_entity_id, occurrence_id, event_id, voucher_or_genetic_verified, clinical_outcome_linked, and outcome_severe with duplicate-ID rejection and repeated-material-entity consistency checks.",
+    "Historical synonym canonicalization maps Alatina moseri and Alatina mordens to Alatina alata while preserving raw reported_taxon literals verbatim, blocking synonym pseudo-arm inflation, separating voucher/genetic species identifications from genus-only assignments (Morbakka sp.), and keeping Darwin Core materialEntityID distinct from occurrenceID and eventID.",
+    "Exact two-proportion Fisher-binomial power and directional minimum-detectable risk difference (MDE) audit across identified_species and adult versus medusa/larval life-stage comparator arms explicitly emits held_unlinked_specimen_event or held_insufficient_comparator_evidence when linkage or power criteria fail.",
+    "Deterministic offline qualification suite (seed=20261215) and CLI write v02-irukandji-feasibility.json, method-spec.json, and MD013-compliant README.md with strict existing-path overwrite refusal while preserving promotes_v02_milestones=False and admits_clinical_linkage=False.",
+    "Pass contract checks, work-package conflict checks, ruff lint and format, pyright strict typing, typos checks, unittest under PYTHONWARNINGS=error, and at least 96 percent branch coverage without adding third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v02-comparative-venomics/spec.md",
+    "conductor/tracks/v02-comparative-venomics/plan.md",
+    "research/qualification/v02-taxonomic-reconciliation-2026-11-30.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-V02-IRUKANDJI-FEASIBILITY-01.json",
+        "scripts/v02_irukandji_feasibility.py",
+        "scripts/tests/test_v02_irukandji_feasibility.py",
+        "research/qualification/v02-irukandji-feasibility-2026-12-15/README.md",
+        "research/qualification/v02-irukandji-feasibility-2026-12-15/method-spec.json",
+        "research/qualification/v02-irukandji-feasibility-2026-12-15/v02-irukandji-feasibility.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v02-irukandji-feasibility-2026-12-15/README.md",
+      "sha256": "fa96a91795b6291cb8519b47bc60ab051622a50870cd0dbc926f8be8f6b5b579"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v02-irukandji-feasibility-2026-12-15/method-spec.json",
+      "sha256": "958c5884ac011eb83f8567f3ba34b73bfce3e0a22cdd1ba95a8c52834f7fcbfc"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v02-irukandji-feasibility-2026-12-15/v02-irukandji-feasibility.json",
+      "sha256": "4c67e21fc050603b2eaa0c07129ca3f5ed3d516e1c8b318e42d37e052f55cb43"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not acquire animal specimens or clinical records, does not admit clinical linkage, and does not promote V02.animal_evidence or any other V02/V01 milestone.",
+    "Does not modify any existing file on main, conductor/dependencies.json, historical receipts, or other active work-package paths; adds zero third-party Python or Rust dependencies."
+  ]
+}

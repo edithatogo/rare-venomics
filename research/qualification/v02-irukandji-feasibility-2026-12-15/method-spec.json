@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V02-IRUKANDJI-FEASIBILITY-01",
+  "milestones": [
+    "V02.animal_evidence"
+  ],
+  "scope": "offline_synthetic_qualification_only; promotes_v02_milestones=False; admits_clinical_linkage=False",
+  "promotes_v02_milestones": false,
+  "admits_clinical_linkage": false,
+  "record_schema": [
+    "clinical_outcome_linked",
+    "event_id",
+    "life_stage",
+    "material_entity_id",
+    "occurrence_id",
+    "outcome_severe",
+    "record_id",
+    "reported_taxon",
+    "voucher_or_genetic_verified"
+  ],
+  "life_stages": [
+    "adult",
+    "medusa",
+    "larval",
+    "polyp",
+    "unknown"
+  ],
+  "comparator_modes": [
+    "identified_species",
+    "life_stage"
+  ],
+  "historical_synonyms": {
+    "Alatina moseri": {
+      "canonical_taxon": "Alatina alata",
+      "reported_aphia_id": 289382,
+      "canonical_aphia_id": 289378,
+      "worms_disposition": "unaccepted_junior_synonym"
+    },
+    "Alatina mordens": {
+      "canonical_taxon": "Alatina alata",
+      "reported_aphia_id": 289381,
+      "canonical_aphia_id": 289378,
+      "worms_disposition": "unaccepted_synonym_via_a_moseri"
+    }
+  },
+  "darwin_core_rules": {
+    "distinct_triad": [
+      "material_entity_id",
+      "occurrence_id",
+      "event_id"
+    ],
+    "material_entity_distinct_from_occurrence_and_event": true,
+    "independent_unit_deduplication_key": "material_entity_id",
+    "min_linkage_completeness": 0.8
+  },
+  "power_model": {
+    "test_family": "exact_two_sided_fisher_irwin_product_binomial",
+    "exact_mde_method": "bisection_over_exact_fisher_rejection_region",
+    "max_exact_total_n": 1000,
+    "default_alpha": 0.05,
+    "default_target_power": 0.8,
+    "default_baseline_severe_rate": 0.2,
+    "default_target_risk_difference": 0.25,
+    "default_max_acceptable_mde": 0.25
+  },
+  "dispositions": [
+    "held_unlinked_specimen_event",
+    "held_insufficient_comparator_evidence",
+    "admitted_comparator_feasible"
+  ]
+}
