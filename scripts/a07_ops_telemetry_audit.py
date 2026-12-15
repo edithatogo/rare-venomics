@@ -646,10 +646,10 @@ def audit_workflow_file(
 def _cron_matches_day(parsed: dict[str, Any], dom: int, dow: int) -> bool:
     """Return True if a parsed 5-field cron expression matches (dom, dow)."""
     doms = cast(list[int], parsed["days_of_month"])
-    dows = cast(list[int], parsed["days_of_week"])
-    if len(doms) < 31 and len(dows) < 7:
-        return dom in doms or dow in dows
-    return dom in doms and dow in dows
+    days_of_week = cast(list[int], parsed["days_of_week"])
+    if len(doms) < 31 and len(days_of_week) < 7:
+        return dom in doms or dow in days_of_week
+    return dom in doms and dow in days_of_week
 
 
 def _calendars_can_overlap(first: dict[str, Any], second: dict[str, Any]) -> bool:

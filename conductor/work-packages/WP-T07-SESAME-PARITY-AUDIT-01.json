@@ -27,10 +27,9 @@
     {
       "owner": "root",
       "paths": [
-        "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json",
-        "scripts/t07_sesame_parity_audit.py",
         "scripts/tests/test_t07_sesame_parity_audit.py",
-        "research/qualification/t07-sesame-parity-audit-2026-12-15/"
+        "research/qualification/t07-sesame-parity-audit-2026-12-15/README.md",
+        "research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json"
       ]
     }
   ],
@@ -38,7 +37,7 @@
     {
       "kind": "implementation",
       "path": "scripts/t07_sesame_parity_audit.py",
-      "sha256": "24657318ef74a4f7ed970f6b6942c37d76a44152997351cf100204c4b7969046"
+      "sha256": "dc4897e627b09739260e0cd032f497174da62a343cf63cb9ed51396e4de103ad"
     },
     {
       "kind": "implementation",
@@ -54,7 +53,7 @@
     {
       "kind": "acceptance",
       "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json",
-      "sha256": "8cad37cba8f6dd8726da161fd8c1f07dd01d118087d0434b8890bf2cd10ea55a",
+      "sha256": "34872030e2a18edddc6e435986e1a68984d1c41afe016315f1c11d2152f0be12",
       "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
     },
     {
@@ -79,6 +78,7 @@
   "exclusions": [
     "Does not promote T07.technical_preprocessing, admit real cohorts, or authorize Rust replacement of the C/R reference backend.",
     "Read-only audit only; does not modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, tools/sesame-rs/**, research/releases/**, or retained files under research/qualification/rare-disease-foundations-2026-12-14/.",
-    "Preserves all disjoint ownership boundaries of active work packages."
+    "Preserves all disjoint ownership boundaries of active work packages.",
+    "For PR329 only, the T07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. The historical directory reservation is narrowed to its unchanged README and receipt; T07 retains those files and its test file. Its branch, prior PR, frozen tolerances, scientific admission and Rust-replacement boundaries remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved."
   ]
 }
