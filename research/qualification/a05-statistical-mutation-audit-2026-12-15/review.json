@@ -1,0 +1,82 @@
+{
+  "admits_real_cohorts": false,
+  "audited_artifacts": {
+    "harness_script": {
+      "bytes": 50939,
+      "path": "scripts/a05_statistical_mutation_audit.py",
+      "sha256": "ebb4e74e865b95ccbe2d5d5810bbde24bf5e7157a61387eeac1b95d6d9354b11"
+    },
+    "readme": {
+      "bytes": 3904,
+      "path": "research/qualification/a05-statistical-mutation-audit-2026-12-15/README.md",
+      "sha256": "044b8ef71cc49177e8223edca15d30480ca3ff331ba612127865b37647c7cf9c"
+    },
+    "receipt": {
+      "bytes": 14830,
+      "path": "research/qualification/a05-statistical-mutation-audit-2026-12-15/receipt.json",
+      "sha256": "98f98925a7a3cb3c9f19daf9fb6964af753e474cbec1c23b71d7fa41233a6374"
+    },
+    "unit_tests": {
+      "bytes": 20666,
+      "path": "scripts/tests/test_a05_statistical_mutation_audit.py",
+      "sha256": "761c97c5de12b5ff3f667c8554737081310e8a0910dbf5d34f0c7c6b2c30cdee"
+    }
+  },
+  "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "branch": "feat/a05-statistical-mutation-audit-20261215",
+  "disposition": "ready_for_hosted_ci_and_independent_review",
+  "limits": [
+    "Targeted 12-mutant invariant suite across 6 Wave 5-7 modules; not exhaustive AST mutation.",
+    "Offline synthetic invariant probes only; no real cohorts or live APIs executed.",
+    "Does not promote A05.advanced_verification or any milestone in conductor/dependencies.json.",
+    "Hosted CI checks, Ruff, Pyright strict, and independent review remain required."
+  ],
+  "milestone": "A05.advanced_verification",
+  "observed_mutation_summary": {
+    "all_bytes_unchanged": true,
+    "all_killed": true,
+    "errored": 0,
+    "execution_mode": "isolated_subprocess_in_memory",
+    "kill_rate": 1.0,
+    "killed": 12,
+    "survived": 0,
+    "target_module_count": 6,
+    "target_modules": [
+      "scripts/a08_biocroissant_validator.py",
+      "scripts/t03_shared_control_contrasts.py",
+      "scripts/t04_negative_transfer_guard.py",
+      "scripts/t06_complement_pgx_contract.py",
+      "scripts/t07_sesame_parity_audit.py",
+      "scripts/v01_v02_concordance_audit.py"
+    ],
+    "total_elapsed_ms": 3513.413,
+    "total_mutants": 12
+  },
+  "promotes_a05": false,
+  "promotes_milestones": false,
+  "recorded_date_utc": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "review_kind": "Offline automated self-verification and honesty-boundary review; no human approval, hosted CI execution, or milestone promotion inferred.",
+  "schema_version": 1,
+  "verification_summary": {
+    "branch_coverage_percent": 100.0,
+    "combined_coverage_percent": 100.0,
+    "negative_controls_verified": [
+      "surviving_mutant_flagged",
+      "missing_anchor_count_zero_rejected",
+      "ambiguous_anchor_count_two_rejected",
+      "strict_overwrite_refusal",
+      "path_escape_and_missing_target_rejected",
+      "baseline_probe_failure_not_credited_as_kill",
+      "unexpected_exception_classified_as_error",
+      "disk_byte_tamper_detected_fail_closed",
+      "child_timeout_and_invalid_json_fail_closed",
+      "isolated_custom_spec_reusing_mutant_id_survives"
+    ],
+    "python_stdlib_only": true,
+    "pythonwarnings_error_clean": true,
+    "statement_coverage_percent": 100.0,
+    "unittest_cases_passed": 14
+  },
+  "work_package": "WP-A05-MUTATION-SUITE-02"
+}

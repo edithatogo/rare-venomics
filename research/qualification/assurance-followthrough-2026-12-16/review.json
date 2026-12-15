@@ -1419,7 +1419,7 @@
   },
   "limits": [
     "Actual installed native hook/full candidate checks and protected receiving remain required.",
-    "The actual hosted R/BLAS sanitizer execution and current CodeQL SARIF remain required.",
+    "The original actual R/BLAS runs failed before loading the instrumented helper; the pinned setup repair requires a new hosted run. Current CodeQL retains all seven immutable offline-test findings.",
     "A reviewed source archive is not a published release or DOI.",
     "Historical sanitizer and final quality review receipts retain the original crypto report digest; the final reconciliation independently verifies its sole python_disposition update and the new digest. Historical mock-repair bindings describe the rejected attempt, not the restored candidate."
   ],
@@ -1481,5 +1481,225 @@
     },
     "direct_owner_confirmations": "Recorded in qualification.json from the owner answers on 16 December 2026. No simulated personal qualification or private history.",
     "final_gate": "The exact API-staged candidate still requires hosted installed-hook commit replay and protected receiving; earlier local and scoped reviews retain their actual source limits."
+  },
+  "hosted_failure_reconciliation": {
+    "source_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+    "initial_strict_native_replay": {
+      "run_id": 49673120654,
+      "artifact_id": 16941274209,
+      "receipt_sha256": "2ec8bae0d7e8e08c88decd0752258a5d460d49bb42117604841bd361e2ae8bcb",
+      "native_hook_receipt_sha256": "65e42a9afccf12435fdf386b6c808da833b84949dbde02675c43db5427d66074",
+      "status": "passed",
+      "checks_passed": 44,
+      "verification_scope": "full",
+      "source_tree_sha256": "e0be3d0f383c938d9da16ab2c259fbd9c6035887f20183f236cdc3a94a47f6cd",
+      "failed_checks": [],
+      "native_hook": {
+        "base": "9c37b75adde32431664aa82a349d778319daf04e",
+        "candidate": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+        "tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+        "replay_commit": "0fa2833fbbf3c826d099daad8ffffd5e5cf5a03a",
+        "hook_passed": true
+      },
+      "coverage_base_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "official_owner_device_accepted": false
+    },
+    "reviewed_repairs": [
+      {
+        "filename": "rare-venomics-source-guide-wrap-review.json",
+        "size_bytes": 2650,
+        "sha256": "4e12827f9edd53d8221d90479ccbc94a154b332f566ac6b01db6ea06208e62bc",
+        "observation": {
+          "schema_version": 1,
+          "assessment_date": "2026-12-16",
+          "reviewer": "release_rights",
+          "repository": "edithatogo/rare-venomics",
+          "purpose": "Repair three MD013 findings in the unreleased source guide after preserving original PR343 hosted archive evidence.",
+          "changed_paths": [
+            "SOFTWARE_RELEASE.md",
+            "software-release-manifest.json"
+          ],
+          "change": "Replaced the four executable/input table rows with wrapped bullets retaining every input requirement. The three reported overlong rows were prose table rows, not shell command blocks.",
+          "guide": {
+            "bytes": 5859,
+            "sha256": "f79ee0b242c4c1d4395f573e0859f5de805999b677891f5bb6a74444567fcef1"
+          },
+          "manifest": {
+            "bytes": 8398,
+            "sha256": "db68c6e7137e941ba5a101aeb54dc67e13f1874a8649161e7efb28e758d39c62",
+            "file_count": 28
+          },
+          "validations": [
+            {
+              "command": [
+                "python3",
+                "scripts/software_release.py",
+                "refresh"
+              ],
+              "exit_code": 0
+            },
+            {
+              "command": [
+                "python3",
+                "scripts/software_release.py",
+                "check-tree"
+              ],
+              "exit_code": 0
+            },
+            {
+              "command": [
+                "git",
+                "diff",
+                "--check",
+                "--",
+                "SOFTWARE_RELEASE.md",
+                "software-release-manifest.json"
+              ],
+              "exit_code": 0
+            },
+            {
+              "check": "Ordered allowlist, rights and modes match original hosted manifest",
+              "passed": true
+            },
+            {
+              "check": "Only SOFTWARE_RELEASE.md selected-member identity changed",
+              "passed": true
+            },
+            {
+              "check": "Every fenced command block is byte-identical to original hosted source.zip",
+              "passed": true
+            }
+          ],
+          "markdown_linter": {
+            "available": false,
+            "checks": [
+              "command -v markdownlint-cli2",
+              "rg file inventory under tools, artifacts and /opt/codex"
+            ],
+            "claim": "No local markdownlint execution claimed; full hosted check remains required."
+          },
+          "preserved_prior_execution_receipt": "/tmp/rare-venomics-pr343-assurance-execution.json",
+          "old_pr_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+          "old_tested_merge": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+          "old_tested_tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+          "old_manifest_sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895",
+          "limits": [
+            "Earlier hosted source-preview pass remains valid only for the original archive bytes.",
+            "Fresh exact-candidate native, hosted and receiving checks remain under root integration.",
+            "No tests, hosted reruns, commits, external changes, tag or release actions performed in this documentation repair."
+          ]
+        }
+      },
+      {
+        "filename": "statmod-setup-repair.json",
+        "size_bytes": 767,
+        "sha256": "03830d2720d0c5abadc65ff19940d81ba96e24598939c3e6c9f9cab9422a5c38",
+        "observation": {
+          "path": ".github/workflows/native-method-qualification.yml",
+          "prior_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+          "old_sha256": "4094c6319881b70f88a89cfb1b35b4cf249b6a3a145df4dc7180e821bc5a6c5a",
+          "new_sha256": "0cd2c6f1295522d5c6f04211e7fa55a08c93b60ea1580e2f501488ce1b055dcf",
+          "official_statmod_source": {
+            "url": "https://cran.r-project.org/src/contrib/Archive/statmod/statmod_1.5.2.tar.gz",
+            "bytes": 93227,
+            "sha256": "5f83d82043c5e26f1048fc0139580da1b7e40becf95fb4cb26ed3afcd46a581d",
+            "description_version": "1.5.2"
+          },
+          "container_shell_syntax_exit": 0,
+          "native_R_installation_executed_locally": false,
+          "hosted_rerun_requested": false,
+          "prior_failed_run_retained": 49673120866,
+          "diagnostic_R_C_sources_unchanged": true
+        }
+      },
+      {
+        "filename": "availability-repair-validation.json",
+        "size_bytes": 1437,
+        "sha256": "ab275eee6f2c034d197b1ab9c0eb0e206ebd22c4d9f00fdddb2eaaf0b529cf4d",
+        "observation": {
+          "observed_utc": "2026-12-15T23:39:43.255844+00:00",
+          "workflow_path": ".github/workflows/native-method-qualification.yml",
+          "old_sha256_before_availability_repair": "0cd2c6f1295522d5c6f04211e7fa55a08c93b60ea1580e2f501488ce1b055dcf",
+          "new_sha256": "a3c99aad367c34fa409a0dab8a6a44401d79ef6450787021f79700b3e6dc3f4a",
+          "artifact_id": 16289190101,
+          "archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+          "unique_member_assertion": 102,
+          "original_selected_member_hashes_preserved": true,
+          "all_other_sesame_job_bytes_preserved": true,
+          "diagnostic_R_C_sources_changed": false,
+          "actionlint_exit": 0,
+          "workflow_bash_bodies_syntax_checked": 7,
+          "inner_blas_bash_syntax_exit": 0,
+          "git_diff_check_exit": 0,
+          "preserved_receipts": [
+            {
+              "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/assurance-pr343/native/hosted-native-review.json",
+              "bytes": 57528,
+              "sha256": "94ec395875414b7514450252ae7ec7c16572446678aa24b79193e10225b40c05"
+            },
+            {
+              "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/assurance-pr343/native/retained-native-availability.json",
+              "bytes": 1723,
+              "sha256": "8de78787d7682bf530e5603a688fc7c846ab8573cd6cfb6211f3d39eced1ac76"
+            }
+          ],
+          "replacement_expires_utc": "2026-12-23T13:16:03Z",
+          "durable_archive_solved": false,
+          "hosted_replay_pending": true,
+          "pushed": false,
+          "rerun_requested": false
+        }
+      },
+      {
+        "filename": "retained-native-availability.json",
+        "size_bytes": 1723,
+        "sha256": "8de78787d7682bf530e5603a688fc7c846ab8573cd6cfb6211f3d39eced1ac76",
+        "observation": {
+          "artifact": {
+            "id": 16289190101,
+            "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+            "size_in_bytes": 53089906,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101/zip",
+            "expired": false,
+            "created_at": "2026-12-09T13:16:09Z",
+            "expires_at": "2026-12-23T13:16:03Z",
+            "updated_at": "2026-12-09T13:16:09Z",
+            "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+            "workflow_run": {
+              "id": 48306234909,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "main",
+              "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5"
+            }
+          },
+          "observed_archive_bytes": 53089906,
+          "observed_archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+          "unique_members": 102,
+          "all_crc_valid": true,
+          "selected_exact_old_reference_members": {
+            "technical-cohort-qc-denominator.txt": {
+              "bytes": 4498626,
+              "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"
+            },
+            "technical-control-correction-probes.tsv.gz": {
+              "bytes": 14101677,
+              "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"
+            }
+          },
+          "old_run_current_artifact_list": [],
+          "original_recorded_expiry_utc": "2026-12-13T09:08:57Z",
+          "durable_public_locator_established": false,
+          "replacement_available_now": true,
+          "new_expiry_utc": "2026-12-23T13:16:03Z",
+          "scope": "Read-only verification; no workflow mutation for replacement; no payload changed or new data created."
+        }
+      }
+    ],
+    "initial_hosted_native_review_sha256": "94ec395875414b7514450252ae7ec7c16572446678aa24b79193e10225b40c05",
+    "initial_hosted_assurance_review_sha256": "f2b431ec425282ee6c0ff2d9c8215eaf990a04ad48164b550321b15109d4d5b2",
+    "public_reporting_recovered_receipt_sha256": "a4e9bb734d18b5fba67f65bf40b7886bac5e61e0020ac65be0013fd345024e68",
+    "acceptance": "The old hosted passing checks do not qualify the amended tree. Original native failures and immutable CodeQL findings are retained; current-base hosted replay and receiving remain required."
   }
 }

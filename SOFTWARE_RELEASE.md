@@ -40,12 +40,13 @@ The [component guide](tools/catalogue/README.md) documents schemas and bounds.
 Built executables are under `tools/catalogue/target/debug/`; each accepts
 `--help`:
 
-| Executable | Caller-supplied inputs |
-| --- | --- |
-| `rare-omics-catalogue` | Accession register, output and response-cache directories |
-| `sample-contract` | Local sample declaration JSON |
-| `ontology-context` | Assay JSONL, disease TSV, mapping JSON, optional HGNC JSON |
-| `pgx-reference` | Qualified reference JSON, SHA-256, version and lookup/replay arguments |
+- `rare-omics-catalogue`: accession register, output and response-cache
+  directories.
+- `sample-contract`: local sample declaration JSON.
+- `ontology-context`: assay JSONL, disease TSV, mapping JSON, optional HGNC
+  JSON.
+- `pgx-reference`: qualified reference JSON, SHA-256, version and
+  lookup/replay arguments.
 
 Use explicit paths to qualified inputs. Historical examples of assay catalogues,
 mapping registries and cached responses require the full repository and their

@@ -1582,13 +1582,13 @@
     "implementation_not_a_membership_claim": true,
     "recommended_registry": "Research Software Directory",
     "official_access_guidance": "https://research-software-directory.org/documentation/users/getting-access/",
-    "access_requirement": "ORCID sign-in enabled on request or participating SURFconext institution",
+    "access_requirement": "ORCID sign-in enabled on request or participating institution",
     "external_contact_sent": false,
     "owner_email_instruction": "Keep the request prepared; do not send",
     "email_sent": false
   },
   "limitations": [
-    "Exact final candidate requires independent review, actual native-hook/full hosted checks and receiving-main verification.",
+    "Original hosted candidate passed all 44 strict checks, protected checks and several scoped jobs. The amended current-base candidate still requires actual full hosted checks, independent review and receiving-main verification.",
     "The source preview must pass exact member verification and extracted build/tests before release/tag/Zenodo publication.",
     "Personal knowledge, private response/remediation history and unobserved registry membership are not inferred.",
     "No whole-repository REUSE, software-distribution SLSA level, clinical validation or scientific milestone promotion is claimed."
@@ -3285,7 +3285,3754 @@
     "route": "repository-authorized API staging with mandatory hosted installed-hook commit replay",
     "last_local_native_commit": "50cfcdfea0a7f99efb4b542bfbe177e4c33d1b51",
     "last_local_native_tree": "14b1ac2af794246b54085c699a0717a28cf04a4e",
-    "later_changes": "Direct owner attestations, RSD do-not-send disposition, and two installed dependency version transcription corrections with evidence bindings; runtime code unchanged.",
+    "later_changes": "Direct owner attestations and report transcription corrections were actually replayed in the first hosted candidate. This later revision repairs five Markdown findings, pins the unchanged BLAS diagnostic statmod 1.5.2 setup, restores exact original SeSAMe inputs through an available verified artifact, records actual initial hosted outcomes and public-report audit, and integrates disjoint main changes. It requires a new exact-tree hosted replay.",
     "acceptance_requirement": "Actual current-base hosted full native-hook replay, all protected checks, scoped jobs, unchanged tree identity and receiving-main verification. Prior local receipts do not qualify a later changed tree."
+  },
+  "hosted_pr343_initial": {
+    "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+    "base_sha": "9c37b75adde32431664aa82a349d778319daf04e",
+    "merge_sha": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+    "tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+    "status": "protected checks passed; shared Markdown health and three native jobs failed; later repairs require their own hosted execution",
+    "strict": {
+      "run_id": 49673120654,
+      "artifact_id": 16941274209,
+      "receipt_sha256": "2ec8bae0d7e8e08c88decd0752258a5d460d49bb42117604841bd361e2ae8bcb",
+      "native_hook_receipt_sha256": "65e42a9afccf12435fdf386b6c808da833b84949dbde02675c43db5427d66074",
+      "status": "passed",
+      "checks_passed": 44,
+      "verification_scope": "full",
+      "source_tree_sha256": "e0be3d0f383c938d9da16ab2c259fbd9c6035887f20183f236cdc3a94a47f6cd",
+      "failed_checks": [],
+      "native_hook": {
+        "base": "9c37b75adde32431664aa82a349d778319daf04e",
+        "candidate": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+        "tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+        "replay_commit": "0fa2833fbbf3c826d099daad8ffffd5e5cf5a03a",
+        "hook_passed": true
+      },
+      "coverage_base_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "official_owner_device_accepted": false
+    },
+    "fair": {
+      "artifacts": [
+        {
+          "path": "stdout.log",
+          "sha256": "c57d17c4a0af3e73b86e9dd4576a3ee05a19e6b3378ccf7df895c9b6f2280c9b",
+          "size_bytes": 1059
+        },
+        {
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        },
+        {
+          "path": "http-evidence.json",
+          "sha256": "ee1a8e24a3f69a926adfcc22baf390603adf034c8c0e5a078f0d8449e84502d4",
+          "size_bytes": 2259
+        }
+      ],
+      "badge_call_to_action": "missing_badge",
+      "calculated_parts": 4,
+      "categories": {
+        "checklist": true,
+        "citation": true,
+        "license": true,
+        "registry": false,
+        "repository": true
+      },
+      "certification": false,
+      "command": [
+        "--branch",
+        "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+        "https://github.com/edithatogo/rare-venomics"
+      ],
+      "completed_at_utc": "2026-12-15T23:23:03.511030+00:00",
+      "environment": {
+        "Pygments": "2.21.0",
+        "backoff": "1.11.1",
+        "beautifulsoup4": "4.15.0",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
+        "click": "7.1.2",
+        "colorama": "0.4.6",
+        "docutils": "0.16",
+        "howfairis": "0.14.2",
+        "idna": "3.21",
+        "ratelimit": "2.2.1",
+        "requests": "2.34.2",
+        "ruamel.yaml": "0.16.13",
+        "setuptools": "84.2.1",
+        "soupsieve": "4.1.5",
+        "typing_extensions": "4.16.0",
+        "urllib3": "2.8.0",
+        "voluptuous": "0.11.7"
+      },
+      "errors": [],
+      "execution_method": "isolated_pinned_console_entrypoint_with_http_observation",
+      "execution_outcome": "process_exited",
+      "github_api_authentication": "explicit_token",
+      "github_or_gitlab_credentials_supplied": true,
+      "launch_error_type": null,
+      "network_transport_environment_keys": [],
+      "owner_acceptance": false,
+      "possible_parts": 5,
+      "python_version": "3.12.16",
+      "raw_exit_code": 1,
+      "registry_acceptance": false,
+      "repo_configuration": "normal exact-source .howfairis.yml semantics; absence is recorded",
+      "repository": "https://github.com/edithatogo/rare-venomics",
+      "runner_sha256": "09a0ae786757dafc3e16dffe1aba5b534c73156618f5bf54692e5271e34d8495",
+      "schema_version": 1,
+      "source_files": [
+        {
+          "path": "README.md",
+          "present": true,
+          "sha256": "eba88956a25479519dadaf146bd8a0630ef1e39a8bfeead1dd56ac2ecdd003e5",
+          "size_bytes": 17263
+        },
+        {
+          "path": "LICENSE",
+          "present": true,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size_bytes": 11358
+        },
+        {
+          "path": "CITATION.cff",
+          "present": true,
+          "sha256": "fcfb7d103c4c1bda509e44062ed67d11e78bfbdd6c0ad089a69a5c3a7dcc368e",
+          "size_bytes": 977
+        },
+        {
+          "path": "codemeta.json",
+          "present": true,
+          "sha256": "360ed8a9a57300c6aa0835679f8e925caf83991023683e03a8355625896ab424",
+          "size_bytes": 1235
+        },
+        {
+          "path": ".howfairis.yml",
+          "present": false
+        }
+      ],
+      "source_revision": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+      "started_at_utc": "2026-12-15T23:23:00.891727+00:00",
+      "status": "assessment_completed_advisory",
+      "tool": "howfairis",
+      "tool_source_identity": {
+        "archive_hash_present_in_installation_metadata": false,
+        "checklist_module_sha256": "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9",
+        "direct_source_url": "https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz",
+        "expected_archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+        "revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+        "scope": "Installed direct-source URL and changed checklist module verified; whole-archive integrity is enforced by the workflow's hash-locked installation."
+      },
+      "tool_source_revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+      "tool_version": "0.14.2"
+    },
+    "codeql": {
+      "python": {
+        "artifact_id": 16942193323,
+        "sarif_sha256": "3cf6eec1ce48b533e5c1c8af44b40d9d01e06ce244468142d2554744453be707",
+        "execution_successful": true,
+        "findings": [
+          {
+            "rule_id": "py/incomplete-url-substring-sanitization",
+            "native_level": "warning",
+            "native_security_severity": "7.8",
+            "locations": [
+              {
+                "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "start_line": 33
+              }
+            ]
+          },
+          {
+            "rule_id": "py/incomplete-url-substring-sanitization",
+            "native_level": "warning",
+            "native_security_severity": "7.8",
+            "locations": [
+              {
+                "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "start_line": 51
+              }
+            ]
+          },
+          {
+            "rule_id": "py/incomplete-url-substring-sanitization",
+            "native_level": "warning",
+            "native_security_severity": "7.8",
+            "locations": [
+              {
+                "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "start_line": 57
+              }
+            ]
+          },
+          {
+            "rule_id": "py/incomplete-url-substring-sanitization",
+            "native_level": "warning",
+            "native_security_severity": "7.8",
+            "locations": [
+              {
+                "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "start_line": 136
+              }
+            ]
+          },
+          {
+            "rule_id": "py/incomplete-url-substring-sanitization",
+            "native_level": "warning",
+            "native_security_severity": "7.8",
+            "locations": [
+              {
+                "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                "start_line": 136
+              }
+            ]
+          },
+          {
+            "rule_id": "py/incomplete-url-substring-sanitization",
+            "native_level": "warning",
+            "native_security_severity": "7.8",
+            "locations": [
+              {
+                "path": "scripts/tests/test_v02_molecular_reference.py",
+                "start_line": 75
+              }
+            ]
+          },
+          {
+            "rule_id": "py/incomplete-url-substring-sanitization",
+            "native_level": "warning",
+            "native_security_severity": "7.8",
+            "locations": [
+              {
+                "path": "scripts/tests/test_v02_molecular_reference.py",
+                "start_line": 95
+              }
+            ]
+          }
+        ],
+        "findings_count": 7
+      },
+      "actions": {
+        "artifact_id": 16942621000,
+        "sarif_sha256": "4544ca46df9373e8dbfda33f585221172cd05e3ce75fe786fa64ae06056151c9",
+        "execution_successful": true,
+        "findings": [],
+        "findings_count": 0
+      },
+      "rust": {
+        "artifact_id": 16942062835,
+        "sarif_sha256": "383a313fb001c427b71f55ee2a49dd3c71abaeea79446725c588faf2deb21450",
+        "execution_successful": true,
+        "findings": [],
+        "findings_count": 0
+      }
+    },
+    "grype": {
+      "blocking_matches": 0,
+      "coverage_claim": "identified package versions; not completeness, reachability or exploitability",
+      "database": {
+        "built": "2026-12-15T06:25:18Z",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-15T00:24:49Z_1797315918.tar.zst?checksum=sha256%3A12fa62a9471914b1380ed63adce1fa09f16b3d7fdbe176120aea25fa204e164f",
+        "path": "/home/runner/work/_temp/grype-tools-xqsb1p7q/db/6/vulnerability.db",
+        "schemaVersion": "v6.1.10",
+        "valid": true
+      },
+      "database_age_hours": 16.985,
+      "database_sha256": "43fdae4dcd256598cbbcf7c5c0078ed62a389420ce4f6fe79d138beab84d87a5",
+      "finished_at": "2026-12-15T23:24:27.655055+00:00",
+      "grype": {
+        "archive_sha256": "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538",
+        "binary_sha256": "322a7839c1c9f6c1b6ac0aa6b61a7d94139b7f24780b82a05b63caab56d4286b",
+        "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz",
+        "version": "0.122.1"
+      },
+      "identified_packages": 50,
+      "input": {
+        "kind": "sbom",
+        "original_filename": "publisher-runtime.cyclonedx.json",
+        "sha256": "752ee068cb1303b732a05d377dbc9d20c0b1cfc1f8829ef0ae2757c8137706c4"
+      },
+      "matches": 0,
+      "mode": "enforce",
+      "outcome": "pass",
+      "report_sha256": "8f0fd4cf4e3d3c1e21e3abdcb5e2fa2a9db08285bd6e2954ee89f2628dab4cba",
+      "repository": "edithatogo/rare-venomics",
+      "run_attempt": "1",
+      "run_id": "49673121013",
+      "scanner_exit_code": 0,
+      "schema_version": 1,
+      "severities": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0,
+        "negligible": 0,
+        "unknown": 0
+      },
+      "severity_cutoff": "critical",
+      "source_role": "build-source",
+      "source_sha": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+      "started_at": "2026-12-15T23:23:09.358966+00:00",
+      "unmatchable_components": []
+    },
+    "verified_artifact_archives": [
+      {
+        "id": 16941274209,
+        "path": "artifacts/assurance-pr343/downloads/16941274209.zip",
+        "sha256": "a95ffc4fb305cfd7d4ad96ba913e5548d637bc2ad94363f8f6b51651edfd2213",
+        "size_bytes": 431686
+      },
+      {
+        "id": 16941682407,
+        "path": "artifacts/assurance-pr343/downloads/16941682407.zip",
+        "sha256": "4502fbaadc33e758a6ce3d5d4648097eb90629defc7f9452247e590408b3a690",
+        "size_bytes": 2976
+      },
+      {
+        "id": 16942193323,
+        "path": "artifacts/assurance-pr343/downloads/16942193323.zip",
+        "sha256": "52bc934726c2fa5b1d9c081c258a36fffa4b1dd697eae75b96b15aaae8d91476",
+        "size_bytes": 52004
+      },
+      {
+        "id": 16942621000,
+        "path": "artifacts/assurance-pr343/downloads/16942621000.zip",
+        "sha256": "a8121127b4d4fb208069560d4882debef8e9da49eb79001ce36d0b34a842d79c",
+        "size_bytes": 19950
+      },
+      {
+        "id": 16942062835,
+        "path": "artifacts/assurance-pr343/downloads/16942062835.zip",
+        "sha256": "4a77a1f72cbe3ca0ce8a7261e5b44799cfb7a3e3acb106ab190541e5ca26229a",
+        "size_bytes": 24533
+      },
+      {
+        "id": 16942323067,
+        "path": "artifacts/assurance-pr343/downloads/16942323067.zip",
+        "sha256": "99f207d8ced99dd3b50f2c8b45d57dd5c3b9561f977840d25e3e4bbe4c69a36d",
+        "size_bytes": 28808
+      }
+    ],
+    "assurance_jobs_review": {
+      "filename": "rare-venomics-pr343-assurance-execution.json",
+      "size_bytes": 37903,
+      "sha256": "f2b431ec425282ee6c0ff2d9c8215eaf990a04ad48164b550321b15109d4d5b2",
+      "observation": {
+        "schema_version": 1,
+        "assessment_date": "2026-12-16",
+        "user_timezone": "Australia/Brisbane",
+        "observer": "release_rights",
+        "repository": "edithatogo/rare-venomics",
+        "pull_request": 343,
+        "run_id": 49673121013,
+        "run_attempt": 1,
+        "event": "pull_request",
+        "status": "three_assigned_jobs_passed_at_original_pr343_candidate",
+        "pr_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+        "pr_base": "9c37b75adde32431664aa82a349d778319daf04e",
+        "tested_merge_commit": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+        "tested_tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+        "merge_parents": [
+          "9c37b75adde32431664aa82a349d778319daf04e",
+          "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+        ],
+        "jobs": [
+          {
+            "id": 153002261901,
+            "name": "ALint repository structure",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673121013,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Install release signature verifier",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Record the source and evaluation date",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Check source with signed ALint and native finding severities",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Bind the binary digest and qualify native failure handling",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Preserve ALint findings and qualification evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              },
+              {
+                "name": "Post Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              }
+            ]
+          },
+          {
+            "id": 153002261981,
+            "name": "Source archive and extracted catalogue qualification",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673121013,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify the exact source archive before extraction",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Build and test the complete extracted catalogue component",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve archive membership and extracted execution evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 153002262075,
+            "name": "RepoHealth advisory report",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673121013,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Qualify RepoHealth and preserve the dated advisory reports",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Preserve the full RepoHealth report and qualification evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Harden the runner (Audit all outbound calls)",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "name": "source_archive",
+            "artifact_id": 16942327883,
+            "path": "/tmp/pr343-assurance-observation/pr343-software-source-preview.zip",
+            "bytes": 85189,
+            "sha256": "2401b86143e4ef245496daae0653a2de7b7f0a386d1ee413256a3d3538cae9cd",
+            "github_digest_matches": true,
+            "members": [
+              {
+                "path": "archive-verification.json",
+                "bytes": 581,
+                "sha256": "803028fa05d1b157329c066c993d1ec60e86d17db0806bd905b8a7872f413de8"
+              },
+              {
+                "path": "software-release-manifest.json",
+                "bytes": 8398,
+                "sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895"
+              },
+              {
+                "path": "context.json",
+                "bytes": 309,
+                "sha256": "a3095bb40ea93f0bc2d54977e3444bdb4c77fad780d35a16c8cf9c779a76f39b"
+              },
+              {
+                "path": "build.log",
+                "bytes": 8099,
+                "sha256": "ded31ef46a55312e9bf8d4fb6f93e1dd89ec7a8d1d602f8cef1f779dcb65e639"
+              },
+              {
+                "path": "source.zip",
+                "bytes": 82841,
+                "sha256": "80912b1ea55130113badeb54ad57e1e1876d5b57496c0bb4f64533ac8c933470"
+              },
+              {
+                "path": "tests.log",
+                "bytes": 4410,
+                "sha256": "43c03392452f628937d553582e65918686f8a2dfaef1883f102fb68787bc640a"
+              },
+              {
+                "path": "toolchain.log",
+                "bytes": 257,
+                "sha256": "5f75ffd1584354e30e6c4ead246d2a4807422b220697104064d8a7c296b79d22"
+              }
+            ]
+          },
+          {
+            "name": "alint_archive",
+            "artifact_id": 16942053364,
+            "path": "/tmp/pr343-assurance-observation/pr343-alint.zip",
+            "bytes": 46884,
+            "sha256": "913c7cdb71cd28f55b4f336a2f80f6e65f2cf3707de16a9c445818e336689d29",
+            "github_digest_matches": true,
+            "members": [
+              {
+                "path": "alint-QVeFie.sarif",
+                "bytes": 124006,
+                "sha256": "cffac9ddfe64d225fe73bcdbc5cf9ea2a9cc5030e9ef5db99e6494d52f2531b3"
+              },
+              {
+                "path": "alint-evidence/context.json",
+                "bytes": 315,
+                "sha256": "072dc59afb0e081f72b1f0bdf601589d99315586562be53ed401177fc9fd819c"
+              },
+              {
+                "path": "alint-evidence/binary.sha256",
+                "bytes": 106,
+                "sha256": "5d46a36261eaecd54e762d024e81499b18828f265776b21aeb37caccecb07b8d"
+              },
+              {
+                "path": "alint-evidence/invalid-configuration.exit",
+                "bytes": 2,
+                "sha256": "53c234e5e8472b6ac51c1ae1cab3fe06fad053beb8ebfd8977b010655bfdd3c3"
+              },
+              {
+                "path": "alint-evidence/invalid-configuration.json",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "alint-evidence/invalid-configuration.stderr",
+                "bytes": 201,
+                "sha256": "fb1f45e75d7e5581d9f9178f75c0931fbe5772eae57acef0030e06117173f862"
+              },
+              {
+                "path": "alint-evidence/malformed-workflow.exit",
+                "bytes": 2,
+                "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+              },
+              {
+                "path": "alint-evidence/malformed-workflow.json",
+                "bytes": 666,
+                "sha256": "d36cf0863daa8fed0789134f9be171f1362026097fe89cc52ee4a716ef7e6ac2"
+              },
+              {
+                "path": "alint-evidence/malformed-workflow.stderr",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "alint-evidence/merge-marker-error.json",
+                "bytes": 608,
+                "sha256": "05e11f0820af88e6ea075e0a37da523a792880e2d5148f9e8cd6123dd692338b"
+              },
+              {
+                "path": "alint-evidence/merge-marker-error.stderr",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "alint-evidence/merge-marker-error.exit",
+                "bytes": 2,
+                "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+              },
+              {
+                "path": "alint-evidence/readme-present.exit",
+                "bytes": 2,
+                "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+              },
+              {
+                "path": "alint-evidence/qualification.json",
+                "bytes": 231,
+                "sha256": "7d5d4c28d58af6ff351dba803f5455e9e35fceb68880806d35260b91450b0d5e"
+              },
+              {
+                "path": "alint-evidence/readme-present.json",
+                "bytes": 482,
+                "sha256": "d3a9ebba730f881fb1e6c4106637a4d714ace27f29b7411ba9dc850935fac015"
+              },
+              {
+                "path": "alint-evidence/readme-present.stderr",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "alint-evidence/readme-warning.exit",
+                "bytes": 2,
+                "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+              },
+              {
+                "path": "alint-evidence/readme-warning.json",
+                "bytes": 614,
+                "sha256": "c99dc7add0d8d9a93466f2f1197c5de816cfe4dd67adc71f6ff684ddb243da8a"
+              },
+              {
+                "path": "alint-evidence/readme-warning.stderr",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "alint-evidence/version.txt",
+                "bytes": 46,
+                "sha256": "1b601ce3f129379f5d342b5e366aee2b158d8823317cb38146c21206e06a076f"
+              }
+            ]
+          },
+          {
+            "name": "repohealth_archive",
+            "artifact_id": 16942722019,
+            "path": "/tmp/pr343-assurance-observation/pr343-repohealth.zip",
+            "bytes": 9241,
+            "sha256": "7ba1070c645ec0187b2ed305dea184a9cf54103fcee2387ad59644f71272bd1a",
+            "github_digest_matches": true,
+            "members": [
+              {
+                "path": "nonexistent-path.exit",
+                "bytes": 2,
+                "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+              },
+              {
+                "path": "context.json",
+                "bytes": 245,
+                "sha256": "cca2efc5b46d8be4529e2c228feeb36ecb3bffad435d9f8d14f2e5503c5b5dd3"
+              },
+              {
+                "path": "binary.sha256",
+                "bytes": 119,
+                "sha256": "47cb8c2fe2856808222f6e129f9ae14ad888a14581d011f6b1a13d2616ca6fd7"
+              },
+              {
+                "path": "nonexistent-path.stderr",
+                "bytes": 604,
+                "sha256": "f522e6c998295fcf74be6f63168033c22efb332502f840b8acd1cd6c0373ac02"
+              },
+              {
+                "path": "nonexistent-path.stdout",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "qualification.json",
+                "bytes": 143,
+                "sha256": "359c1402bd5788844c199e3be3b0004e13ba3728454a2fa044cfb6105e779260"
+              },
+              {
+                "path": "readme-present.json",
+                "bytes": 12878,
+                "sha256": "d32406f866b751312e1fe68dc1a7e70eddcb276b2004b72aef9f824b27ad8040"
+              },
+              {
+                "path": "readme-absent.json",
+                "bytes": 13004,
+                "sha256": "cab4d905d53c7eeb03d32e09a0f54444143208d697d407271e0757e0840c3733"
+              },
+              {
+                "path": "report-markdown.stderr",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "report.json",
+                "bytes": 11640,
+                "sha256": "c2e92e1ab95910aa7b89013074938021bc2d17f3230b788aa06df0db087b2135"
+              },
+              {
+                "path": "report.md",
+                "bytes": 1789,
+                "sha256": "2ad953ebe3ab473d01c7f5f14cb6a917b2607d3747fc1e191228b242b6a63bcf"
+              },
+              {
+                "path": "report.stderr",
+                "bytes": 0,
+                "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+              },
+              {
+                "path": "version.txt",
+                "bytes": 25,
+                "sha256": "09fc8ad9dce0626aad2821df5403c6cb0ea5049bd47198c366caf62b30a1fec0"
+              }
+            ]
+          }
+        ],
+        "source_preview": {
+          "context": {
+            "source_revision": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "source_tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+            "observed_at": "2026-12-15T23:22:59Z",
+            "archive_route": "git archive with reviewed export-ignore attributes",
+            "publication_executed": false,
+            "scientific_admission": false
+          },
+          "hosted_verification": {
+            "schema_version": 1,
+            "status": "verified",
+            "version": "0.1.0-alpha.1",
+            "scope": "Catalogue toolkit source preview with all catalogue tests and two attributed reference projections; no full research snapshot or scientific admission.",
+            "file_count": 28,
+            "manifest_bytes": 8398,
+            "manifest_sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895",
+            "archive_bytes": 82841,
+            "archive_sha256": "80912b1ea55130113badeb54ad57e1e1876d5b57496c0bb4f64533ac8c933470",
+            "source_commit_verified": false,
+            "rights_or_scientific_admission_verified": false
+          },
+          "independent_archive_verification_equal": true,
+          "independent_verification_command": [
+            "python3",
+            "scripts/software_release.py",
+            "check-zip",
+            "--archive",
+            "/tmp/pr343-assurance-observation/source-preview/source.zip"
+          ],
+          "independent_verification_exit_code": 0,
+          "zip_comment_matches_merge_commit": true,
+          "build_all_bins": "passed in hosted job; Finished dev profile in 47.36s",
+          "tests_passed": 30,
+          "tests_failed": 0,
+          "tests_ignored": 0,
+          "tests_filtered_out": 0,
+          "toolchain_log": "info: syncing channel updates for 1.95.0-x86_64-unknown-linux-gnu\ninfo: latest update on 2026-04-16 for version 1.95.0 (59807616e 2026-04-14)\ninfo: downloading 3 components\n\n  1.95.0-x86_64-unknown-linux-gnu installed - rustc 1.95.0 (59807616e 2026-04-14)\n\n",
+          "no_local_build_or_test_rerun": true
+        },
+        "alint": {
+          "context": {
+            "source_revision": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "observed_at": "2026-12-15T23:23:03Z",
+            "action_revision": "1fad28781688a54ab2c158e8fe31577298437383",
+            "version": "0.24.0",
+            "severity": "upstream_native",
+            "untrusted": true,
+            "automatic_fixes": false,
+            "baseline_or_suppression": false
+          },
+          "version": "alint 0.24.0 (3bb0e43d751c, built 2026-12-02)",
+          "binary_sha256": "a63801774d0fc1de4c1aec5c4b8ba0decbab3719295c11a5934f66b610886bc2",
+          "qualification": {
+            "native_positive_control": true,
+            "advisory_warning_preserved": true,
+            "error_finding_fails": true,
+            "analysis_failure_fails": true,
+            "invalid_configuration_fails": true,
+            "installed_binary_matches_pinned_archive": true
+          },
+          "as_of": "2026-12-15",
+          "finding_count": 11,
+          "native_levels": {
+            "note": 11
+          },
+          "native_rules": {
+            "oss-final-newline": 2,
+            "oss-no-trailing-whitespace": 9
+          },
+          "findings": [
+            {
+              "rule_id": "oss-final-newline",
+              "native_level": "note",
+              "message": "file does not end with a newline",
+              "locations": [
+                {
+                  "path": "research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt",
+                  "region": null
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-final-newline",
+              "native_level": "note",
+              "message": "file does not end with a newline",
+              "locations": [
+                {
+                  "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+                  "region": null
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 1",
+              "locations": [
+                {
+                  "path": "research/qualification/publisher-hardening-2026-12-07/publisher-baseline-regressions.txt",
+                  "region": {
+                    "startLine": 1,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 1",
+              "locations": [
+                {
+                  "path": "research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt",
+                  "region": {
+                    "startLine": 1,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 75",
+              "locations": [
+                {
+                  "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL22841.scientific.soft.txt",
+                  "region": {
+                    "startLine": 75,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 184",
+              "locations": [
+                {
+                  "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL31258.scientific.soft.txt",
+                  "region": {
+                    "startLine": 184,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 93",
+              "locations": [
+                {
+                  "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL33158.scientific.soft.txt",
+                  "region": {
+                    "startLine": 93,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 31",
+              "locations": [
+                {
+                  "path": "research/qualification/venomics-curation-2026-12-11/t06/source-projections/GPL36322.scientific.soft.txt",
+                  "region": {
+                    "startLine": 31,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 9",
+              "locations": [
+                {
+                  "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
+                  "region": {
+                    "startLine": 9,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 6",
+              "locations": [
+                {
+                  "path": "research/releases/2026-12-09-native-method-diagnostics/payloads/rust-18/session-info.txt",
+                  "region": {
+                    "startLine": 6,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            },
+            {
+              "rule_id": "oss-no-trailing-whitespace",
+              "native_level": "note",
+              "message": "trailing whitespace on line 6",
+              "locations": [
+                {
+                  "path": "research/releases/2026-12-09-native-method-diagnostics/payloads/rust-22/session-info.txt",
+                  "region": {
+                    "startLine": 6,
+                    "startColumn": 1
+                  }
+                }
+              ]
+            }
+          ],
+          "disposition": "Native informational findings retained without suppression or automatic fixes. These paths are preserved research/source/export evidence; this observation does not authorise changing them."
+        },
+        "repohealth": {
+          "context": {
+            "source_revision": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "observed_at": "2026-12-15T23:23:00Z",
+            "version": "0.5.3",
+            "full_history": true,
+            "mode": "advisory",
+            "score_threshold": null,
+            "custom_scoring_or_exclusions": false
+          },
+          "version": "repohealth version 0.5.3",
+          "binary_sha256": "906a3a7350950368c5118252d74e0c368b59d66166b3fc8a92c12f66c36704ff",
+          "qualification": {
+            "readme_present_detected": true,
+            "readme_absent_detected": true,
+            "nonexistent_path_fails": true,
+            "archive_checksum_verified": true
+          },
+          "score": 75,
+          "max_score": 100,
+          "raw_max": 96,
+          "grade": "B",
+          "timestamp": "2026-12-15T23:23:00Z",
+          "files_analyzed": 2603,
+          "native_check_count": 36,
+          "native_status_counts": {
+            "full": 24,
+            "partial": 3,
+            "none": 7,
+            "skipped": 2
+          },
+          "categories": [
+            {
+              "name": "docs",
+              "label": "Documentation",
+              "score": 14,
+              "max_score": 15
+            },
+            {
+              "name": "tests",
+              "label": "Testing",
+              "score": 16,
+              "max_score": 20
+            },
+            {
+              "name": "cicd",
+              "label": "CI/CD",
+              "score": 13,
+              "max_score": 15
+            },
+            {
+              "name": "deps",
+              "label": "Dependencies",
+              "score": 3,
+              "max_score": 9
+            },
+            {
+              "name": "security",
+              "label": "Security",
+              "score": 7,
+              "max_score": 10
+            },
+            {
+              "name": "stats",
+              "label": "Code Statistics",
+              "score": 3,
+              "max_score": 5
+            },
+            {
+              "name": "activity",
+              "label": "Activity",
+              "score": 9,
+              "max_score": 15
+            },
+            {
+              "name": "todo",
+              "label": "TODO / Technical Debt",
+              "score": 7,
+              "max_score": 7
+            }
+          ],
+          "checks": [
+            {
+              "id": "DOC-01",
+              "category": "docs",
+              "name": "README exists",
+              "status": "full",
+              "points": 4,
+              "max_points": 4,
+              "details": "README.md found",
+              "suggestion": ""
+            },
+            {
+              "id": "DOC-02",
+              "category": "docs",
+              "name": "README has content",
+              "status": "partial",
+              "points": 1,
+              "max_points": 2,
+              "details": "README has content but lacks key sections",
+              "suggestion": "Expand README with installation, usage, and example sections"
+            },
+            {
+              "id": "DOC-03",
+              "category": "docs",
+              "name": "LICENSE exists",
+              "status": "full",
+              "points": 3,
+              "max_points": 3,
+              "details": "LICENSE found",
+              "suggestion": ""
+            },
+            {
+              "id": "DOC-04",
+              "category": "docs",
+              "name": "CONTRIBUTING exists",
+              "status": "full",
+              "points": 2,
+              "max_points": 2,
+              "details": "CONTRIBUTING.md found",
+              "suggestion": ""
+            },
+            {
+              "id": "DOC-05",
+              "category": "docs",
+              "name": "CODE_OF_CONDUCT exists",
+              "status": "full",
+              "points": 1,
+              "max_points": 1,
+              "details": "CODE_OF_CONDUCT.md found",
+              "suggestion": ""
+            },
+            {
+              "id": "DOC-06",
+              "category": "docs",
+              "name": "SECURITY.md exists",
+              "status": "full",
+              "points": 2,
+              "max_points": 2,
+              "details": "SECURITY.md found",
+              "suggestion": ""
+            },
+            {
+              "id": "DOC-07",
+              "category": "docs",
+              "name": "CHANGELOG exists",
+              "status": "full",
+              "points": 1,
+              "max_points": 1,
+              "details": "CHANGELOG.md found",
+              "suggestion": ""
+            },
+            {
+              "id": "TST-01",
+              "category": "tests",
+              "name": "Test files detected",
+              "status": "full",
+              "points": 8,
+              "max_points": 8,
+              "details": "146 test files",
+              "suggestion": ""
+            },
+            {
+              "id": "TST-02",
+              "category": "tests",
+              "name": "Test directory exists",
+              "status": "full",
+              "points": 2,
+              "max_points": 2,
+              "details": "scripts/tests/",
+              "suggestion": ""
+            },
+            {
+              "id": "TST-03",
+              "category": "tests",
+              "name": "Test framework configured",
+              "status": "none",
+              "points": 0,
+              "max_points": 4,
+              "details": "No test framework configuration found",
+              "suggestion": "Configure a test framework for your project"
+            },
+            {
+              "id": "TST-04",
+              "category": "tests",
+              "name": "Coverage config exists",
+              "status": "full",
+              "points": 3,
+              "max_points": 3,
+              "details": "codecov.yml",
+              "suggestion": ""
+            },
+            {
+              "id": "TST-05",
+              "category": "tests",
+              "name": "Test-to-source ratio",
+              "status": "full",
+              "points": 3,
+              "max_points": 3,
+              "details": "146 test files / 227 source files (64%)",
+              "suggestion": ""
+            },
+            {
+              "id": "CI-01",
+              "category": "cicd",
+              "name": "CI configuration exists",
+              "status": "full",
+              "points": 6,
+              "max_points": 6,
+              "details": "GitHub Actions",
+              "suggestion": ""
+            },
+            {
+              "id": "CI-02",
+              "category": "cicd",
+              "name": "CI runs tests",
+              "status": "full",
+              "points": 4,
+              "max_points": 4,
+              "details": "Test command found in CI",
+              "suggestion": ""
+            },
+            {
+              "id": "CI-03",
+              "category": "cicd",
+              "name": "CI runs linter",
+              "status": "full",
+              "points": 3,
+              "max_points": 3,
+              "details": "Linter found in CI",
+              "suggestion": ""
+            },
+            {
+              "id": "CI-04",
+              "category": "cicd",
+              "name": "CI runs build",
+              "status": "none",
+              "points": 0,
+              "max_points": 2,
+              "details": "No build command found in CI configuration",
+              "suggestion": "Add a build step to your CI pipeline"
+            },
+            {
+              "id": "DEP-01",
+              "category": "deps",
+              "name": "Lockfile exists",
+              "status": "none",
+              "points": 0,
+              "max_points": 4,
+              "details": "No lockfile found",
+              "suggestion": "Commit a lockfile to ensure reproducible dependency installs"
+            },
+            {
+              "id": "DEP-02",
+              "category": "deps",
+              "name": "Package manager detected",
+              "status": "full",
+              "points": 2,
+              "max_points": 2,
+              "details": "pyproject.toml found",
+              "suggestion": ""
+            },
+            {
+              "id": "DEP-03",
+              "category": "deps",
+              "name": "Lockfile freshness",
+              "status": "skipped",
+              "points": 0,
+              "max_points": 2,
+              "details": "No lockfile found",
+              "suggestion": ""
+            },
+            {
+              "id": "DEP-05",
+              "category": "deps",
+              "name": "Dependency count",
+              "status": "skipped",
+              "points": 0,
+              "max_points": 1,
+              "details": "Could not parse dependency manifest",
+              "suggestion": ""
+            },
+            {
+              "id": "SEC-02",
+              "category": "security",
+              "name": "No secrets in repo",
+              "status": "full",
+              "points": 4,
+              "max_points": 4,
+              "details": "No secret patterns detected in source files",
+              "suggestion": ""
+            },
+            {
+              "id": "SEC-03",
+              "category": "security",
+              "name": ".gitignore covers secrets",
+              "status": "partial",
+              "points": 1,
+              "max_points": 2,
+              "details": ".gitignore covers some but not all secret patterns",
+              "suggestion": "Add .env, *.pem, *.key, and credentials entries to .gitignore"
+            },
+            {
+              "id": "SEC-04",
+              "category": "security",
+              "name": "Dependency pinning",
+              "status": "none",
+              "points": 0,
+              "max_points": 2,
+              "details": "No lockfile found — dependency versions are not pinned",
+              "suggestion": "Commit a lockfile to pin dependency versions for reproducible builds"
+            },
+            {
+              "id": "SEC-05",
+              "category": "security",
+              "name": "Branch protection indicators",
+              "status": "full",
+              "points": 2,
+              "max_points": 2,
+              "details": ".github/CODEOWNERS found",
+              "suggestion": ""
+            },
+            {
+              "id": "STAT-01",
+              "category": "stats",
+              "name": "Source files exist",
+              "status": "full",
+              "points": 1,
+              "max_points": 1,
+              "details": "227 source files",
+              "suggestion": ""
+            },
+            {
+              "id": "STAT-02",
+              "category": "stats",
+              "name": "Language diversity",
+              "status": "full",
+              "points": 1,
+              "max_points": 1,
+              "details": "5 languages",
+              "suggestion": ""
+            },
+            {
+              "id": "STAT-03",
+              "category": "stats",
+              "name": "Comment ratio",
+              "status": "none",
+              "points": 0,
+              "max_points": 2,
+              "details": "0% comment ratio",
+              "suggestion": "Add comments to explain non-obvious code (currently <5%)"
+            },
+            {
+              "id": "STAT-04",
+              "category": "stats",
+              "name": "No vendor bloat",
+              "status": "full",
+              "points": 1,
+              "max_points": 1,
+              "details": "No vendor bloat detected",
+              "suggestion": ""
+            },
+            {
+              "id": "ACT-01",
+              "category": "activity",
+              "name": "Recent commit",
+              "status": "full",
+              "points": 5,
+              "max_points": 5,
+              "details": "today",
+              "suggestion": ""
+            },
+            {
+              "id": "ACT-02",
+              "category": "activity",
+              "name": "Commit frequency",
+              "status": "full",
+              "points": 3,
+              "max_points": 3,
+              "details": "719 commits in last 6 months",
+              "suggestion": ""
+            },
+            {
+              "id": "ACT-03",
+              "category": "activity",
+              "name": "Contributors",
+              "status": "partial",
+              "points": 1,
+              "max_points": 3,
+              "details": "5 contributors",
+              "suggestion": "Increase contributor count to improve bus factor"
+            },
+            {
+              "id": "ACT-04",
+              "category": "activity",
+              "name": "Release exists",
+              "status": "none",
+              "points": 0,
+              "max_points": 2,
+              "details": "No release tags found",
+              "suggestion": "Tag releases to make versioning visible (e.g. v1.0.0)"
+            },
+            {
+              "id": "ACT-05",
+              "category": "activity",
+              "name": "Bus factor",
+              "status": "none",
+              "points": 0,
+              "max_points": 2,
+              "details": "bus factor 1",
+              "suggestion": "Only 1 contributor holds >10% of commits — high bus factor risk"
+            },
+            {
+              "id": "TODO-01",
+              "category": "todo",
+              "name": "TODO/FIXME count",
+              "status": "full",
+              "points": 3,
+              "max_points": 3,
+              "details": "0 TODO/FIXME markers found",
+              "suggestion": ""
+            },
+            {
+              "id": "TODO-02",
+              "category": "todo",
+              "name": "TODO density per KLOC",
+              "status": "full",
+              "points": 2,
+              "max_points": 2,
+              "details": "0.0 TODO/FIXME markers per KLOC",
+              "suggestion": ""
+            },
+            {
+              "id": "TODO-03",
+              "category": "todo",
+              "name": "No critical TODO markers",
+              "status": "full",
+              "points": 2,
+              "max_points": 2,
+              "details": "No critical TODO markers found",
+              "suggestion": ""
+            }
+          ],
+          "suggestions": [
+            {
+              "check_id": "DEP-01",
+              "impact": 4,
+              "message": "Commit a lockfile to ensure reproducible dependency installs"
+            },
+            {
+              "check_id": "TST-03",
+              "impact": 4,
+              "message": "Configure a test framework for your project"
+            },
+            {
+              "check_id": "ACT-03",
+              "impact": 2,
+              "message": "Increase contributor count to improve bus factor"
+            },
+            {
+              "check_id": "ACT-04",
+              "impact": 2,
+              "message": "Tag releases to make versioning visible (e.g. v1.0.0)"
+            },
+            {
+              "check_id": "ACT-05",
+              "impact": 2,
+              "message": "Only 1 contributor holds >10% of commits — high bus factor risk"
+            },
+            {
+              "check_id": "CI-04",
+              "impact": 2,
+              "message": "Add a build step to your CI pipeline"
+            },
+            {
+              "check_id": "SEC-04",
+              "impact": 2,
+              "message": "Commit a lockfile to pin dependency versions for reproducible builds"
+            },
+            {
+              "check_id": "STAT-03",
+              "impact": 2,
+              "message": "Add comments to explain non-obvious code (currently <5%)"
+            },
+            {
+              "check_id": "DOC-02",
+              "impact": 1,
+              "message": "Expand README with installation, usage, and example sections"
+            },
+            {
+              "check_id": "SEC-03",
+              "impact": 1,
+              "message": "Add .env, *.pem, *.key, and credentials entries to .gitignore"
+            }
+          ],
+          "interpretation": "Unmodified native advisory report. Its root-level detection reports absent lockfiles/test framework/build commands even though component lockfiles and real test/build executions exist. The output is retained, not re-scored. Native no-secret-pattern and CODEOWNERS indicators are not substitutes for actual privacy scans or provider branch-protection readback."
+        },
+        "decoded_job_logs": [
+          {
+            "path": "/tmp/pr343-assurance-observation/source_log.txt",
+            "bytes": 68872,
+            "sha256": "af5ac0d3acc9b1a95109b152e1bc6352116019074162cbff2f81a2fcd521abe9"
+          },
+          {
+            "path": "/tmp/pr343-assurance-observation/alint_log.txt",
+            "bytes": 84396,
+            "sha256": "21d6a166d460ee140f0f76d37165797c542a161dece5493882457b7580d7c288"
+          },
+          {
+            "path": "/tmp/pr343-assurance-observation/repohealth_log.txt",
+            "bytes": 49222,
+            "sha256": "15b999087e281e66b6a51c477349e65ec6da4af910f61e7269877ee918b9503b"
+          }
+        ],
+        "other_observed_failure": {
+          "job_id": 153002261702,
+          "name": "Universal repository health qualification",
+          "conclusion": "failure",
+          "reported_to_root": true,
+          "disposition": "Root separately diagnosed new Markdown findings. No whole-run or receiving success is claimed."
+        },
+        "limitations": [
+          "This receipt binds the original PR343 head/merge/tree. Any guide or manifest amendment requires fresh candidate evidence.",
+          "The downloaded source.zip was generated inside the hosted workflow using git archive. It is not the separate public GitHub source-download ZIP required before publication.",
+          "This is PR execution evidence, not receiving-main acceptance, tag/release publication, Zenodo ingestion, a DOI, source-rights adjudication or scientific admission.",
+          "ALint as-of date and native report times are retained in UTC (2026-12-15); the user-facing assessment date is 2026-12-16 in Australia/Brisbane.",
+          "Executor recovery removed the first local temporary copies. The same connector-materialized artifact bytes were downloaded again and independently matched GitHub API sizes and SHA256 digests."
+        ],
+        "mutations_or_reruns_executed": false
+      }
+    },
+    "native_jobs_review": {
+      "filename": "hosted-native-review.json",
+      "size_bytes": 57528,
+      "sha256": "94ec395875414b7514450252ae7ec7c16572446678aa24b79193e10225b40c05",
+      "observation": {
+        "observed_at_utc": "2026-12-15T23:35:28.741475+00:00",
+        "repository": "edithatogo/rare-venomics",
+        "pr": 343,
+        "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+        "base_sha": "9c37b75adde32431664aa82a349d778319daf04e",
+        "executed_merge_sha": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+        "head_and_merge_tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+        "tree_equality_verified_from_git_objects": true,
+        "source_files": {
+          ".github/workflows/rare-disease-foundations.yml": {
+            "head_sha256": "ab67eb84c9d7ab01cd7cdb1c7020772779efc90ae8f119d37a5dce9eaba5135d",
+            "unchanged_from_base": false
+          },
+          ".github/workflows/native-method-qualification.yml": {
+            "head_sha256": "4094c6319881b70f88a89cfb1b35b4cf249b6a3a145df4dc7180e821bc5a6c5a",
+            "unchanged_from_base": false
+          },
+          ".github/workflows/srs01-reader-diagnostics.yml": {
+            "head_sha256": "fb9553cbbcc67ae1134662bcb47a8202501dd47bf5d2973abb9c2d732774ac09",
+            "unchanged_from_base": false
+          },
+          "scripts/epic_reference.py": {
+            "head_sha256": "151a4d40a4790ae50f5c096dd3d5feb0bd11cb1612d726690592dcee568eb279",
+            "unchanged_from_base": false
+          },
+          "scripts/qualify_mapping_comparators.py": {
+            "head_sha256": "74e9da63d0a57fe8ab8355744774bb3c3cf6e991f7d9dde64ecf8f017fd3fc53",
+            "unchanged_from_base": false
+          },
+          "scripts/tests/idat_reader_compare.py": {
+            "head_sha256": "00103c25c1fcdc3a4c94aa07498358d0bbcd78f3df7b309f6ad2d6b2e5c1f858",
+            "unchanged_from_base": false
+          },
+          "scripts/tests/sanitizer_control.c": {
+            "head_sha256": "3ae6f4868c63ee6bcfd7ce13a5243193fe22a41220749cbe6c9349267f4307e9",
+            "unchanged_from_base": false
+          },
+          "scripts/tests/epic_native_reference.c": {
+            "head_sha256": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067",
+            "unchanged_from_base": true
+          },
+          "scripts/tests/mapping_reference.c": {
+            "head_sha256": "1ce488441cdc7acbeebb5836d04d501e6d363856dbd734ac9889f5ae7f115fac",
+            "unchanged_from_base": true
+          },
+          "scripts/tests/srs01_c_dump.c": {
+            "head_sha256": "9d8fd60146502b771d3a17013d2ad6f93a275927560a3a329c8aa047b3b8260c",
+            "unchanged_from_base": true
+          },
+          "scripts/tests/technical_array_reference.c": {
+            "head_sha256": "292d4c2f74543dde43a7b31b3e326f8991ec6392bc7962cb23d0639acdb079e0",
+            "unchanged_from_base": true
+          },
+          "scripts/tests/test_qc_missing_signal.c": {
+            "head_sha256": "e7f95b76fefb2cd82b42348c766f501068d450811bc63ca670ad8df843217312",
+            "unchanged_from_base": true
+          },
+          "scripts/tests/blas_rounding_state.c": {
+            "head_sha256": "eee64f4a0068136fd464668cb835df2b93b71fa316885721a86a385f2cf012cb",
+            "unchanged_from_base": true
+          },
+          "scripts/tests/qualify_blas_rounding.R": {
+            "head_sha256": "71e66900c3a692428c6acef92f24cc756ad30a363f297d046dc133f018827050",
+            "unchanged_from_base": true
+          }
+        },
+        "jobs": [
+          {
+            "id": 153002259351,
+            "name": "platform-references",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120593,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Build the unchanged pinned native reference reader",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Compile the technical-array native API adapter",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Verify all pinned EPIC and EPICv2 references",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Exercise all native technical-array stages with the frozen public cell-line inputs",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Retain aggregate reference evidence",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 18
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 19
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 20
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 21
+              }
+            ]
+          },
+          {
+            "id": 153002259741,
+            "name": "synthetic-integration",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120593,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Install prescribed toolchain",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Execute typed observed-M interchange with the unchanged limma pin",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Receive frozen regional, pathway and cross-study synthetic families",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Prepare the pinned C and R mapping references",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Check the isolated technical R adapter syntax",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Compare exact synthetic mapping rules with unchanged C and R",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Retain synthetic inputs, outputs and receiving results",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 22
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 23
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 24
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 25
+              }
+            ]
+          },
+          {
+            "id": 153002259845,
+            "name": "blas-rounding-observation (18)",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 49673120866,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Prepare observed invented rows and record actual CPU capability",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Observe actual R coefficients under two explicitly selected BLAS cores",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 6
+              },
+              {
+                "name": "Receive separate observations without changing full-scale acceptance",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 7
+              },
+              {
+                "name": "Preserve exact selected inputs and both actual BLAS observations",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 153002260137,
+            "name": "sesame-full",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 49673120866,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run pinned C CLI on the unrelated author fixture and compare to retained corrected oracle",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 5
+              },
+              {
+                "name": "Preserve nonclinical fixture diagnostics",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          },
+          {
+            "id": 153002260324,
+            "name": "sequencing-smoke",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120866,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run release-pinned RADMeth on invented balanced count families, no clinical input",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Retain invented input, output and limitations",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          },
+          {
+            "id": 153002260373,
+            "name": "array-integrity",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120866,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Verify every channel in the two previously public HM450 archives, no cohort data joins",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Preserve aggregate integrity result only",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              }
+            ]
+          },
+          {
+            "id": 153002260381,
+            "name": "rust-named-scale (18)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120866,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Compare actual whole-family Rust exchange with isolated pinned native R oracle on invented data",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Retain complete synthetic exchange bytes for independent replay",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve invented-data diagnostics and measured comparison",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 153002260400,
+            "name": "rust-named-scale (22)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120866,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Compare actual whole-family Rust exchange with isolated pinned native R oracle on invented data",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Retain complete synthetic exchange bytes for independent replay",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Preserve invented-data diagnostics and measured comparison",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              }
+            ]
+          },
+          {
+            "id": 153002260417,
+            "name": "blas-rounding-observation (22)",
+            "status": "completed",
+            "conclusion": "failure",
+            "run_id": 49673120866,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Prepare observed invented rows and record actual CPU capability",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Observe actual R coefficients under two explicitly selected BLAS cores",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 6
+              },
+              {
+                "name": "Receive separate observations without changing full-scale acceptance",
+                "status": "completed",
+                "conclusion": "failure",
+                "number": 7
+              },
+              {
+                "name": "Preserve exact selected inputs and both actual BLAS observations",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 16
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 17
+              }
+            ]
+          },
+          {
+            "id": 153002259276,
+            "name": "reader (cyanea)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120506,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Prepare exact candidate and isolated interpreter",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Exact C numeric reader translation units and public headers",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 7
+              },
+              {
+                "name": "Prove sanitizer detection and preserve startup failures",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 8
+              },
+              {
+                "name": "Instrument the existing synthetic missing-signal C regression",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 9
+              },
+              {
+                "name": "Pinned R SeSAMe numeric reference on valid invented files only",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 10
+              },
+              {
+                "name": "Unmodified pinned Cyanea numeric parser on valid plain fixtures",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Reproduce all directory permutations and test one isolated Cyanea repair",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 12
+              },
+              {
+                "name": "Test metadata length correction against independent known answers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Compare complete RunInfo with independent invented records",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              },
+              {
+                "name": "Preserve invented fixture inputs and actual diagnostic outcomes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 28
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 29
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              }
+            ]
+          },
+          {
+            "id": 153002259620,
+            "name": "reader (c)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120506,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Prepare exact candidate and isolated interpreter",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Exact C numeric reader translation units and public headers",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Prove sanitizer detection and preserve startup failures",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Instrument the existing synthetic missing-signal C regression",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 9
+              },
+              {
+                "name": "Pinned R SeSAMe numeric reference on valid invented files only",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 10
+              },
+              {
+                "name": "Unmodified pinned Cyanea numeric parser on valid plain fixtures",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 11
+              },
+              {
+                "name": "Reproduce all directory permutations and test one isolated Cyanea repair",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 12
+              },
+              {
+                "name": "Test metadata length correction against independent known answers",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 13
+              },
+              {
+                "name": "Compare complete RunInfo with independent invented records",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 14
+              },
+              {
+                "name": "Preserve invented fixture inputs and actual diagnostic outcomes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 28
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 29
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              }
+            ]
+          },
+          {
+            "id": 153002259983,
+            "name": "reader (r)",
+            "status": "completed",
+            "conclusion": "success",
+            "run_id": 49673120506,
+            "logs_url": null,
+            "steps": [
+              {
+                "name": "Set up job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 1
+              },
+              {
+                "name": "Pre Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 2
+              },
+              {
+                "name": "Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 3
+              },
+              {
+                "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 4
+              },
+              {
+                "name": "Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 5
+              },
+              {
+                "name": "Prepare exact candidate and isolated interpreter",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 6
+              },
+              {
+                "name": "Exact C numeric reader translation units and public headers",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 7
+              },
+              {
+                "name": "Prove sanitizer detection and preserve startup failures",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 8
+              },
+              {
+                "name": "Instrument the existing synthetic missing-signal C regression",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 9
+              },
+              {
+                "name": "Pinned R SeSAMe numeric reference on valid invented files only",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 10
+              },
+              {
+                "name": "Unmodified pinned Cyanea numeric parser on valid plain fixtures",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 11
+              },
+              {
+                "name": "Reproduce all directory permutations and test one isolated Cyanea repair",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 12
+              },
+              {
+                "name": "Test metadata length correction against independent known answers",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 13
+              },
+              {
+                "name": "Compare complete RunInfo with independent invented records",
+                "status": "completed",
+                "conclusion": "skipped",
+                "number": 14
+              },
+              {
+                "name": "Preserve invented fixture inputs and actual diagnostic outcomes",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 15
+              },
+              {
+                "name": "Post Run astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 28
+              },
+              {
+                "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 29
+              },
+              {
+                "name": "Post Run step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 30
+              },
+              {
+                "name": "Complete job",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 31
+              }
+            ]
+          }
+        ],
+        "verified_artifacts": [
+          {
+            "id": 16943485347,
+            "name": "rare-disease-synthetic-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 34613,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16943485347",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16943485347/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:23:56Z",
+            "expires_at": "2026-12-29T23:23:56Z",
+            "updated_at": "2026-12-15T23:23:56Z",
+            "digest": "sha256:67d0916617c77c1a4a3704729951f312111f37ff010bc6ab48b19c76d65074a8",
+            "workflow_run": {
+              "id": 49673120593,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16943485347.zip",
+            "observed_sha256": "67d0916617c77c1a4a3704729951f312111f37ff010bc6ab48b19c76d65074a8",
+            "observed_bytes": 34613
+          },
+          {
+            "id": 16941278332,
+            "name": "rare-disease-platform-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 16882,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941278332",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941278332/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:24:27Z",
+            "expires_at": "2026-12-29T23:24:26Z",
+            "updated_at": "2026-12-15T23:24:27Z",
+            "digest": "sha256:d063a1fd16e31b83ac02be2fd165d572238b7cfbfb6c6d33d05052a4a8af2a87",
+            "workflow_run": {
+              "id": 49673120593,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16941278332.zip",
+            "observed_sha256": "d063a1fd16e31b83ac02be2fd165d572238b7cfbfb6c6d33d05052a4a8af2a87",
+            "observed_bytes": 16882
+          },
+          {
+            "id": 16942780885,
+            "name": "blas-rounding-observation-22-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 44686,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942780885",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942780885/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:23:41Z",
+            "expires_at": "2026-12-29T23:23:39Z",
+            "updated_at": "2026-12-15T23:23:41Z",
+            "digest": "sha256:1a34a2c1e0afe219996991cdfb95bd500b348d3c60d18c7ea401f0443000af17",
+            "workflow_run": {
+              "id": 49673120866,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16942780885.zip",
+            "observed_sha256": "1a34a2c1e0afe219996991cdfb95bd500b348d3c60d18c7ea401f0443000af17",
+            "observed_bytes": 44686
+          },
+          {
+            "id": 16942412448,
+            "name": "radmeth-invented-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 2103,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942412448",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942412448/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:22:58Z",
+            "expires_at": "2026-12-29T23:22:57Z",
+            "updated_at": "2026-12-15T23:22:58Z",
+            "digest": "sha256:47487bd3cf011de343dce11c8a35b90b33ea0de7a212a7be050af3f271de6df4",
+            "workflow_run": {
+              "id": 49673120866,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16942412448.zip",
+            "observed_sha256": "47487bd3cf011de343dce11c8a35b90b33ea0de7a212a7be050af3f271de6df4",
+            "observed_bytes": 2103
+          },
+          {
+            "id": 16941652611,
+            "name": "blas-rounding-observation-18-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 8699,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941652611",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941652611/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:23:43Z",
+            "expires_at": "2026-12-29T23:23:42Z",
+            "updated_at": "2026-12-15T23:23:43Z",
+            "digest": "sha256:e8349be0e47065acb443266edf8fcf82b1242c49ebe4d7aabb6f5c8b876f9dfd",
+            "workflow_run": {
+              "id": 49673120866,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16941652611.zip",
+            "observed_sha256": "e8349be0e47065acb443266edf8fcf82b1242c49ebe4d7aabb6f5c8b876f9dfd",
+            "observed_bytes": 8699
+          },
+          {
+            "id": 16941622846,
+            "name": "rust-named-scale-22-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 90531620,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941622846",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941622846/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:25:08Z",
+            "expires_at": "2026-12-29T23:25:06Z",
+            "updated_at": "2026-12-15T23:25:08Z",
+            "digest": "sha256:64ba2b3c5b053181a24ac08cea40910aa85698f246cbb96210b9750e7ee22e65",
+            "workflow_run": {
+              "id": 49673120866,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16941622846.zip",
+            "observed_sha256": "64ba2b3c5b053181a24ac08cea40910aa85698f246cbb96210b9750e7ee22e65",
+            "observed_bytes": 90531620
+          },
+          {
+            "id": 16941622818,
+            "name": "hm450-integrity-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 687,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941622818",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941622818/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:24:54Z",
+            "expires_at": "2026-12-29T23:24:53Z",
+            "updated_at": "2026-12-15T23:24:54Z",
+            "digest": "sha256:c48dc7ce7c47ef2df71851bfc619bde4c7c9381cc73a18cabf3addb08c2a0ba2",
+            "workflow_run": {
+              "id": 49673120866,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16941622818.zip",
+            "observed_sha256": "c48dc7ce7c47ef2df71851bfc619bde4c7c9381cc73a18cabf3addb08c2a0ba2",
+            "observed_bytes": 687
+          },
+          {
+            "id": 16941138840,
+            "name": "rust-named-scale-18-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 86995794,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941138840",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16941138840/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:24:50Z",
+            "expires_at": "2026-12-29T23:24:49Z",
+            "updated_at": "2026-12-15T23:24:50Z",
+            "digest": "sha256:165790175be321aac3e5b4083eaf1d6ff8ed891cc13d88e073444d1c4ff7d09e",
+            "workflow_run": {
+              "id": 49673120866,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16941138840.zip",
+            "observed_sha256": "165790175be321aac3e5b4083eaf1d6ff8ed891cc13d88e073444d1c4ff7d09e",
+            "observed_bytes": 86995794
+          },
+          {
+            "id": 16942876842,
+            "name": "srs01-cyanea-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 439335,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942876842",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942876842/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:23:18Z",
+            "expires_at": "2026-12-29T23:23:17Z",
+            "updated_at": "2026-12-15T23:23:18Z",
+            "digest": "sha256:1e87e23173b31afcec56594212409674b99acde7c699b39eecfedabbcd9d2ecd",
+            "workflow_run": {
+              "id": 49673120506,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16942876842.zip",
+            "observed_sha256": "1e87e23173b31afcec56594212409674b99acde7c699b39eecfedabbcd9d2ecd",
+            "observed_bytes": 439335
+          },
+          {
+            "id": 16942577305,
+            "name": "srs01-c-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 40460,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942577305",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942577305/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:23:02Z",
+            "expires_at": "2026-12-29T23:23:01Z",
+            "updated_at": "2026-12-15T23:23:02Z",
+            "digest": "sha256:7867f97a7facd1256448b14cda35fc4206dc065ca7b50377d28064b3f14da245",
+            "workflow_run": {
+              "id": 49673120506,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16942577305.zip",
+            "observed_sha256": "7867f97a7facd1256448b14cda35fc4206dc065ca7b50377d28064b3f14da245",
+            "observed_bytes": 40460
+          },
+          {
+            "id": 16942067872,
+            "name": "srs01-r-4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+            "size_in_bytes": 33789,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942067872",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16942067872/zip",
+            "expired": false,
+            "created_at": "2026-12-15T23:27:26Z",
+            "expires_at": "2026-12-29T23:27:24Z",
+            "updated_at": "2026-12-15T23:27:26Z",
+            "digest": "sha256:4b62470f525dee81ec2542b7f4f0f60d62f4bef048eb1feafbee9bd6adaeb90c",
+            "workflow_run": {
+              "id": 49673120506,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "maintenance/assurance-followthrough-20261216",
+              "head_sha": "8cc6609632c2514c536fe0a4f6643b26ecaf8410"
+            },
+            "local_archive": "/tmp/rare-venomics-pr343-native/16942067872.zip",
+            "observed_sha256": "4b62470f525dee81ec2542b7f4f0f60d62f4bef048eb1feafbee9bd6adaeb90c",
+            "observed_bytes": 33789
+          }
+        ],
+        "receipt_files": [
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16943485347/statistical-receipt.json",
+            "bytes": 38881,
+            "sha256": "559b19d1dce2c4231bba7e8fc87a343082128277f28679e5a3cf2a63c8490328"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16943485347/mapping-comparison/receipt.json",
+            "bytes": 10088,
+            "sha256": "a44959b10586c2efdd14430d3ea30015f288d7b61fddf5f4a242c6da78788f79"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16943485347/exchange/receipt.json",
+            "bytes": 7042,
+            "sha256": "d4441b152bd0c2772075a485ae82eb2455c140c6d743b04cceed6ae9d191bf4d"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16941278332/technical-memory-receipt.json",
+            "bytes": 2671,
+            "sha256": "1ae961b0b8b3bcd254671c5961caa7dbed55aea7b3c5f98eae04813aafebc25e"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16941278332/receipt.json",
+            "bytes": 45824,
+            "sha256": "b91469561171edb5f2d70943e96f71263c3e38d62bdf37dd7ac383572889d066"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942780885/receipt.json",
+            "bytes": 2949,
+            "sha256": "0a59282190fc14baf73286a06da4be0cbbdb71baab998d70155f2a765d08fb73"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942412448/receipt.json",
+            "bytes": 1956,
+            "sha256": "16f0737e7fc926144c50b4b8f8da5550197429a4a9beb8e0b8202e48f1fac4e2"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16941652611/receipt.json",
+            "bytes": 2945,
+            "sha256": "b38cf23d1c243520ceb719c274e72534ebc8a042118d5d1bcb3681a949884467"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16941622846/receipt.json",
+            "bytes": 1535,
+            "sha256": "1df5ed82ebf883f4ab33ba5204848513f1e7a9a465dae2a68c267763030906c4"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16941622818/receipt.json",
+            "bytes": 1229,
+            "sha256": "5d7879b44f956f20ccec66030dd0acb458f70fd2e70485627e1e446ba3c221a8"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16941138840/receipt.json",
+            "bytes": 1536,
+            "sha256": "3928a72a19596b52153be9850ab8aec7922c98ac8613d56170b2d88fc9e3ee0a"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/runinfo-receipt.json",
+            "bytes": 2028,
+            "sha256": "44458ef141a7149c485f178439384afb16056f9bfe16990f6f55f4009b773e42"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/metadata-receipt.json",
+            "bytes": 5608,
+            "sha256": "1a863abb0684b68a4b813f1d2add31a5a44ab93479c6e45f5d4a48b2716a7462"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/runinfo-repaired-numeric/receipt.json",
+            "bytes": 9315,
+            "sha256": "c830b7f0e03fa1c55425af731bd8096c238d0fb59685dec426833ce2e6bc95f6"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/runinfo-repaired-directory/receipt.json",
+            "bytes": 86568,
+            "sha256": "836992f52f1eddc36ad9ffef4d468cf4b319854a823d73c78abd1ee89b4f5299"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/repaired-observations/receipt.json",
+            "bytes": 9311,
+            "sha256": "fa229004a8a8213d59d074a43fc62d051d6201d76630f7f444c5f10b4e01d4f9"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/observations/receipt.json",
+            "bytes": 9106,
+            "sha256": "6bfc450172859efd1dfd42e2e7474ca83f3b25e364ff8c3ec3c9237a7551742e"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/metadata-repaired-numeric/receipt.json",
+            "bytes": 9310,
+            "sha256": "7ce43d3fcdd7e86d5903208dbcb3c13c97be60d408b3e20cf409b268932a0fb4"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/metadata-repaired-directory/receipt.json",
+            "bytes": 86576,
+            "sha256": "0115aabc6f587c82deffc90dfc3c0e9d37212262050aec904e276f5a7b135a62"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/directory-before/receipt.json",
+            "bytes": 64111,
+            "sha256": "bc508db2c3c757acac78a41fab4317056db651a73e9e5bd97a9bd75938b963c5"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942876842/directory-after/receipt.json",
+            "bytes": 86554,
+            "sha256": "94ce18494a477150dda1aa8ad6386c0649d3ce5979d42f916dae3bf5b974b830"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942577305/sanitizer-controls/receipt.json",
+            "bytes": 2704,
+            "sha256": "9f3f39cc7881ce07863ee3183347ccb0eaa2c7c0fadc52a52344b4462c6fb605"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942577305/observations/receipt.json",
+            "bytes": 15545,
+            "sha256": "ac9c3939d0ed66365627c7e2bb7c865067f6ff615aca504ab1f1f5d2c0a87156"
+          },
+          {
+            "path": "/tmp/rare-venomics-pr343-native/16942067872/observations/receipt.json",
+            "bytes": 9992,
+            "sha256": "62ba76d794971d437f7a065ff0c7825f9d8698df19a65010201ea26eea9ce39b"
+          }
+        ],
+        "independent_checks": {
+          "mapping_artifacts_verified": 15,
+          "mapping_source_files_verified": 19,
+          "mapping_c_r_exact_cells": 22,
+          "mapping_rust_keys": [
+            "first_finite",
+            "first_source_row",
+            "mean_observed"
+          ],
+          "mapping_c_r_cells_match_rust": 22,
+          "srs_c_streams_verified": 48,
+          "srs_c_inputs_verified": 24,
+          "srs_c_unexpected_accept": [
+            "duplicate_mean.idat",
+            "offset_into_header.idat",
+            "overlap_fields.idat",
+            "duplicate_address.idat"
+          ],
+          "sanitizer_control_streams_verified": 10,
+          "sanitizer_control_results": [
+            {
+              "case": "address-safe",
+              "exit": 0,
+              "expected_observed": true
+            },
+            {
+              "case": "address-address",
+              "exit": 86,
+              "expected_observed": true
+            },
+            {
+              "case": "address-startup",
+              "exit": -6,
+              "expected_observed": true
+            },
+            {
+              "case": "undefined-safe",
+              "exit": 0,
+              "expected_observed": true
+            },
+            {
+              "case": "undefined-undefined",
+              "exit": 87,
+              "expected_observed": true
+            }
+          ],
+          "actual_asan_detection": true,
+          "actual_ubsan_detection": true,
+          "actual_startup_failure": true,
+          "epic_all_commands_passed": true,
+          "epic_empty_native_stderr": true,
+          "technical_output_hashes_reported_exact": 14,
+          "technical_exit_codes": [
+            0,
+            0
+          ],
+          "technical_output_hashes_independently_matched_frozen_c": 14
+        },
+        "five_c_helpers_executed": [
+          "epic_native_reference.c",
+          "mapping_reference.c",
+          "srs01_c_dump.c",
+          "technical_array_reference.c",
+          "test_qc_missing_signal.c"
+        ],
+        "blas": {
+          "compiled_but_helper_not_loaded": true,
+          "samples": [
+            18,
+            22
+          ],
+          "supported_profiles": [
+            "Haswell",
+            "Cooperlake"
+          ],
+          "all_profile_exits": 1,
+          "first_failure": "as.character(packageVersion(\"statmod\")) == \"1.5.2\" is not TRUE",
+          "actual_installed_statmod": "1.5.3",
+          "first_failure_precedes_dyn_load": true,
+          "C_helper_source_unchanged": true,
+          "actual_shared_object_sha256": "06d96ccaa516e0735cf43f8a3eca20771e44c892cc5dab0178a8688c4e8d794a",
+          "actual_libasan_sha256": "936ffe52a061956e109a810d671bd339f99ce5175e1b97fae49c2af8540ea0a8",
+          "first_failed_run": 49673120866,
+          "setup_repair": {
+            "path": ".github/workflows/native-method-qualification.yml",
+            "prior_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+            "old_sha256": "4094c6319881b70f88a89cfb1b35b4cf249b6a3a145df4dc7180e821bc5a6c5a",
+            "new_sha256": "0cd2c6f1295522d5c6f04211e7fa55a08c93b60ea1580e2f501488ce1b055dcf",
+            "official_statmod_source": {
+              "url": "https://cran.r-project.org/src/contrib/Archive/statmod/statmod_1.5.2.tar.gz",
+              "bytes": 93227,
+              "sha256": "5f83d82043c5e26f1048fc0139580da1b7e40becf95fb4cb26ed3afcd46a581d",
+              "description_version": "1.5.2"
+            },
+            "container_shell_syntax_exit": 0,
+            "native_R_installation_executed_locally": false,
+            "hosted_rerun_requested": false,
+            "prior_failed_run_retained": 49673120866,
+            "diagnostic_R_C_sources_unchanged": true
+          },
+          "repair_validation": {
+            "actionlint_exit": 0,
+            "git_diff_check_exit": 0,
+            "inner_bash_syntax_exit": 0,
+            "R_installation_not_run_locally": true,
+            "hosted_replay_pending": true
+          }
+        },
+        "sesame_full": {
+          "first_failure": "gh artifact15303996739 ZIP returned HTTP404 before any native build/reference execution",
+          "downstream_upload_failure": "No files found in artifacts/sesame-full",
+          "job_block_unchanged_from_base": true,
+          "job_block_sha256": "8535b26a41659a3bd674240c0bbe2e89d554ec9270e757c7c48a37aa5bd73e59",
+          "original_recorded_expiry_utc": "2026-12-13T09:08:57Z",
+          "current_original_run_artifact_list": [],
+          "classification": "Pre-existing expired/unavailable retained input; no evidence of a new permission regression",
+          "historical_prior_same_failure": "research/qualification/dependency-refresh-2026-12-13/pr259-uv-contract.json",
+          "retained_alternative_receipt": "/tmp/rare-venomics-pr343-native/retained-native-availability.json",
+          "replacement_not_implemented": true
+        },
+        "other_native_results": {
+          "rust22": {
+            "rows": 408966,
+            "t_mismatches": 761,
+            "all_existing_tolerances_met": false,
+            "actual_statmod": "1.5.3"
+          },
+          "rust18": {
+            "rows": 408966,
+            "t_mismatches": 20,
+            "all_existing_tolerances_met": false,
+            "actual_statmod": "1.5.3"
+          },
+          "srs_r": {
+            "numeric_match": 11,
+            "not_run_scope": 13,
+            "reader_qualified": false
+          },
+          "srs_cyanea": {
+            "original_numeric_match": 9,
+            "original_unexpected_reject": 1,
+            "not_run_scope": 14,
+            "patched_numeric_match": 10,
+            "directory_permutations_exact_after": 120,
+            "reader_qualified": false
+          },
+          "array_integrity": {
+            "pairs": 279,
+            "fully_crc_checked_channels": 558,
+            "scientific_admission": false
+          },
+          "radmeth": {
+            "all_four_smoke_expectations_met": true,
+            "numerical_qualification_claimed": false
+          }
+        },
+        "limits": [
+          "No leak detection",
+          "YAME/htslib remain uninstrumented",
+          "No full program, scientific, production, or reader qualification",
+          "No changed acceptance tolerances",
+          "No reexecution or rerun requested; repository edit limited to statmod setup in native workflow"
+        ]
+      }
+    },
+    "shared_health_failure": {
+      "run_id": 49673121013,
+      "job_id": 153002261702,
+      "errors": [
+        {
+          "path": "research/qualification/assurance-followthrough-2026-12-16/README.md",
+          "rule": "MD034",
+          "count": 2
+        },
+        {
+          "path": "SOFTWARE_RELEASE.md",
+          "rule": "MD013",
+          "count": 3
+        }
+      ],
+      "status": "failed; five native Markdown errors preserved",
+      "repair": "Markdown autolinks and wrapped usage bullets; all fenced commands unchanged; allowlist unchanged, guide identity refreshed"
+    },
+    "scope": "Original PR candidate observations only; no receiving-main, subsequent-tree, scientific, release or DOI acceptance."
+  },
+  "public_reporting_audit": {
+    "filename": "assessment-recovered.json",
+    "size_bytes": 14390,
+    "sha256": "a4e9bb734d18b5fba67f65bf40b7886bac5e61e0020ac65be0013fd345024e68",
+    "observation": {
+      "schema_version": 2,
+      "audit_id": "rare-venomics-public-reporting-history-2026-12-16-recovered",
+      "assessment_date": "2026-12-16",
+      "timezone": "Australia/Brisbane",
+      "source_observation_utc": "2026-12-15T23:23:10Z",
+      "repository": "edithatogo/rare-venomics",
+      "recovery": {
+        "method": "Reconstructed a new receipt from surviving functions.store GitHub connector/web tool results and the retained conclusions in this conversation. Recovered all five issue bodies and 178 normalized comments without refetching.",
+        "original_receipt_path": "/tmp/rare-venomics-public-reporting-audit/assessment.json",
+        "original_receipt_bytes_available": false,
+        "original_receipt_previous_reported_sha256": "2308ff8c4bd399688d97ef87d77b1f95026960ce11507e9ba1e9c6b63380543b",
+        "same_bytes_or_hash_claimed": false,
+        "new_network_fetches_for_recovery": 0,
+        "upstream_source_text": "Recovered from pinned primary tool result; saved as UTF-8 with a final newline. Current artifact digest is given in the artifact list."
+      },
+      "scope": "Bounded read-only current public non-PR issue/comment enumeration, public advisory retrieval attempts, and primary OpenSSF criterion review. No source, settings or account mutations; no comments/messages sent to others; no broad tests.",
+      "actual_source_observations": {
+        "search_query": "repo:edithatogo/rare-venomics is:issue",
+        "search_states": "all; no open/closed state restriction",
+        "total_count": 5,
+        "incomplete_results": false,
+        "page1_count": 5,
+        "page2_count": 0,
+        "all_comment_pages_fetched": true,
+        "comment_count": 178,
+        "all_comment_counts_match_issue_metadata": true,
+        "nonbot_issue_authors": [
+          "edithatogo"
+        ],
+        "all_comment_authors": [
+          "edithatogo"
+        ],
+        "automated_dashboard_author": "renovate[bot]",
+        "repository_created_at": "2026-11-22T05:00:42Z",
+        "has_discussions": false
+      },
+      "issue_observations": [
+        {
+          "number": 15,
+          "url": "https://github.com/edithatogo/rare-venomics/issues/15",
+          "title": "T01/T02/T07: first-science readiness, cohort admission and N1 preparation",
+          "author": "edithatogo",
+          "created_at": "2026-11-24T01:35:03Z",
+          "updated_at": "2026-12-13T07:29:25Z",
+          "state": "open",
+          "comments_expected": 130,
+          "comments_recovered": 130,
+          "comment_authors": [
+            "edithatogo"
+          ],
+          "descriptive_classification": "Owner research-readiness and cohort/protocol planning",
+          "substantive_followup": {
+            "url": "https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7126189672",
+            "created_at": "2026-11-24T08:29:02Z",
+            "elapsed_seconds_from_issue_creation": 24839
+          }
+        },
+        {
+          "number": 18,
+          "url": "https://github.com/edithatogo/rare-venomics/issues/18",
+          "title": "Dependency Dashboard",
+          "author": "renovate[bot]",
+          "created_at": "2026-11-24T11:30:21Z",
+          "updated_at": "2026-12-15T12:31:41Z",
+          "state": "open",
+          "comments_expected": 0,
+          "comments_recovered": 0,
+          "comment_authors": [],
+          "descriptive_classification": "Renovate dependency inventory/update-approval dashboard",
+          "substantive_followup": null
+        },
+        {
+          "number": 30,
+          "url": "https://github.com/edithatogo/rare-venomics/issues/30",
+          "title": "V01 — Toxinology stream: Irukandji source reconciliation and incremental clinical information",
+          "author": "edithatogo",
+          "created_at": "2026-11-25T12:13:38Z",
+          "updated_at": "2026-12-13T01:06:46Z",
+          "state": "closed",
+          "comments_expected": 18,
+          "comments_recovered": 18,
+          "comment_authors": [
+            "edithatogo"
+          ],
+          "descriptive_classification": "Owner V01 feature/source-reconciliation tracker with operational-failure updates",
+          "substantive_followup": {
+            "url": "https://github.com/edithatogo/rare-venomics/issues/30#issuecomment-7205933391",
+            "created_at": "2026-11-26T23:51:47Z",
+            "elapsed_seconds_from_issue_creation": 128289
+          }
+        },
+        {
+          "number": 117,
+          "url": "https://github.com/edithatogo/rare-venomics/issues/117",
+          "title": "T06: plan and qualify full ClinPGx ecosystem and clinical toxicology reference portfolio",
+          "author": "edithatogo",
+          "created_at": "2026-12-06T08:57:21Z",
+          "updated_at": "2026-12-13T06:43:41Z",
+          "state": "open",
+          "comments_expected": 21,
+          "comments_recovered": 21,
+          "comment_authors": [
+            "edithatogo"
+          ],
+          "descriptive_classification": "Owner reference-portfolio planning request",
+          "substantive_followup": {
+            "url": "https://github.com/edithatogo/rare-venomics/issues/117#issuecomment-7454952331",
+            "created_at": "2026-12-06T09:13:12Z",
+            "elapsed_seconds_from_issue_creation": 951
+          }
+        },
+        {
+          "number": 183,
+          "url": "https://github.com/edithatogo/rare-venomics/issues/183",
+          "title": "T00: complete postmerge assurance remediation and receiving qualification",
+          "author": "edithatogo",
+          "created_at": "2026-12-09T13:26:53Z",
+          "updated_at": "2026-12-12T06:30:00Z",
+          "state": "closed",
+          "comments_expected": 9,
+          "comments_recovered": 9,
+          "comment_authors": [
+            "edithatogo"
+          ],
+          "descriptive_classification": "Owner T00 bug/assurance-remediation tracker",
+          "substantive_followup": {
+            "url": "https://github.com/edithatogo/rare-venomics/issues/183#issuecomment-7553278283",
+            "created_at": "2026-12-09T13:53:49Z",
+            "elapsed_seconds_from_issue_creation": 1616
+          }
+        }
+      ],
+      "descriptive_response_counts": {
+        "owner_created_nonbot_trackers": 4,
+        "trackers_with_substantive_followup": 4,
+        "owner_planning_feature_trackers_with_followup": "3 of 3 (#15, #30, #117), with mixed operational content in #30",
+        "owner_bug_assurance_tracker_with_followup": "1 of 1 (#183)",
+        "external_account_issue_or_comment_authors_observed": 0,
+        "criterion_report_denominators": null,
+        "criterion_response_percentages": null,
+        "interpretation": "Observed maintainer activity only. Long edited work logs may contain multiple reports, owner-authored trackers are not automatically external requests, and no 0/0 percentage or criterion majority is certified."
+      },
+      "window_interpretation": {
+        "official_phrase": "last 2-12 months (inclusive)",
+        "authoritative_disambiguation_found": false,
+        "selectable_two_to_twelve_month_lookback": "All five current issues fall within either a two-month or twelve-month lookback ending 16 December 2026.",
+        "conditional_older_only_probe": "An explicit query for 16 December 2025 through 16 October 2026 returned zero, but this is not asserted to be the normative denominator.",
+        "correction": "The earlier claim that the newest two months must be excluded was withdrawn. Repository age is context only; no minimum-age requirement or vacuous pass is inferred.",
+        "upstream_question": "https://github.com/ossf/best-practices-badge/issues/3094 is open with no comments and does not resolve the new-project/N/A question."
+      },
+      "owner_private_history_confirmation": {
+        "origin": "Owner testimony relayed by root during this session, not an independent private-channel audit.",
+        "no_private_vulnerability_reports_last_six_months": true,
+        "no_critical_findings_last_six_months": true,
+        "public_absence_inferred": false
+      },
+      "public_security_assessment": {
+        "evidence_url": "https://github.com/edithatogo/rare-venomics/issues/183",
+        "observation": "Current public body records workflow trigger-design findings, scoped OpenGrep findings and chrono/paste dependency-advisory holds. This does not prove each diagnostic is an exploitable vulnerability, but it prevents assuming an empty security-related report history from absent labels.",
+        "response_clock_limit": "#183 is a followup to earlier work; its 26-minute-56-second owner followup does not establish the initial response interval for every underlying vulnerability report.",
+        "public_advisory_api": "https://api.github.com/repos/edithatogo/rare-venomics/security-advisories?state=published&per_page=100&page=1",
+        "api_result": "Unsupported connector endpoint; INVALID_ARGUMENT, not an empty list.",
+        "public_advisory_page": "https://github.com/edithatogo/rare-venomics/security/advisories",
+        "web_result": "Unavailable through the web retrieval tool, not an empty inventory.",
+        "advisory_inventory_complete": false
+      },
+      "criterion_dispositions": [
+        {
+          "criterion": "report_responses",
+          "required_level": "MUST",
+          "summary": "Acknowledge more than half of bug reports within the stated period; a fix is not required.",
+          "na_allowed_in_primary_schema": false,
+          "proposed_status": "?",
+          "reason": "Window interpretation and genuine report denominator are unresolved; no automatic zero-report pass or N/A."
+        },
+        {
+          "criterion": "enhancement_responses",
+          "required_level": "SHOULD",
+          "summary": "Respond to more than half of enhancement requests in the stated period; rejection or merits discussion can count.",
+          "na_allowed_in_primary_schema": false,
+          "proposed_status": "?",
+          "reason": "Three owner feature/planning threads have followup, but they are not certified eligible external-request counts."
+        },
+        {
+          "criterion": "vulnerability_report_response",
+          "required_level": "MUST",
+          "summary": "Initial response within 14 days for reports received during the preceding six months; N/A when no vulnerabilities were reported.",
+          "na_allowed_in_primary_schema": true,
+          "proposed_status": "?",
+          "reason": "Zero private reports is owner-confirmed, but zero qualifying public reports and their response chronology are not established."
+        },
+        {
+          "criterion": "vulnerabilities_fixed_60_days",
+          "required_level": "MUST",
+          "summary": "No medium-or-higher vulnerability may remain unpatched over 60 days after public disclosure; patch-and-release evidence is required.",
+          "na_allowed_in_primary_schema": false,
+          "proposed_status": "?",
+          "reason": "No exhaustive applicable-vulnerability, disclosure and release chronology; repository age or successful scans cannot substitute."
+        }
+      ],
+      "recommendation": "Keep these four statuses unknown for now. Their optional updates need not hold PR343. Root may inspect the actual public advisory UI during hosted CI; no refetch of the issue corpus is needed solely because the original temporary receipt was lost.",
+      "primary_sources": [
+        "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true",
+        "https://github.com/ossf/best-practices-badge/blob/ec0a6922e30f64ed4cafd65db31073bba67754b2/criteria/criteria.yml",
+        "https://github.com/ossf/best-practices-badge/issues/3094",
+        "https://github.com/ossf/best-practices-badge/issues/197#issuecomment-176450164"
+      ],
+      "limitations": [
+        "Enumeration covers currently returned non-PR issues/comments, not deleted content, historical body edits, all PR reviews, external reporting channels or unavailable provider alerts.",
+        "Content classification is descriptive and body-based, not inferred from labels or repository age.",
+        "No all-scanners-clean, all-vulnerabilities-fixed, no-public-reports, N/A or measured majority claim is made."
+      ],
+      "artifacts": [
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/conditional-window-probe.json",
+          "size_bytes": 370,
+          "sha256": "e0a04e5f5daa050bb1bb5e94b5b02739a9dd1a95f88e99aa53d199a069c85b5c"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/issue-117.json",
+          "size_bytes": 44099,
+          "sha256": "edf28439c7ab965ca7f2180e9c4fa89f12287da83415bec723afbf0568744478"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/issue-15.json",
+          "size_bytes": 447313,
+          "sha256": "126c6cbbca4fde6f04d2a5e19ce187770d98adb1a3eef2a4c6a6511d9b5820cf"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/issue-18.json",
+          "size_bytes": 27946,
+          "sha256": "b0cbfe3749ed8f963e548b64a5d037b0f5ccdcb2717cb9ae9d78b067b15d65ff"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/issue-183.json",
+          "size_bytes": 31202,
+          "sha256": "f1ff8f1d1d1fbcecc60d8ee6e89df497490f02d8eaa7548c32f0986c328dfd67"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/issue-30.json",
+          "size_bytes": 99411,
+          "sha256": "13bf0a8d37ee83bbf96081ea069dbabb07cf1cec9961e72b8f8761d8a23d02ec"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/issue-search-page1.json",
+          "size_bytes": 117589,
+          "sha256": "4521f472a2af5c6645eb190bf45369cf66013577d180fb5f1054bd320d927aa2"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/issue-search-page2.json",
+          "size_bytes": 260,
+          "sha256": "dcea3a7fd8629fb8004c354728b50dc127ddea9748f6030afc350c3b6a4a7370"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/public-advisory-api-unavailable.json",
+          "size_bytes": 563,
+          "sha256": "b33bb2dbf1222046fc0195dfc79c3a5481cf7cb16055240ee098a3f633cf12d1"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/public-advisory-web-unavailable.json",
+          "size_bytes": 396,
+          "sha256": "4c8cf7a9e238dfba414f4094620f065ae260bc887ec011c1f95a3a1cd01e8db1"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/repository.json",
+          "size_bytes": 6796,
+          "sha256": "a1889997c7c28b26d5be18a2316ea3a1474e48cc3f0b0fd7c252f2e514e27d97"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/upstream-criteria.yml",
+          "size_bytes": 79159,
+          "sha256": "ca39078ee02032152210f0816add8b096a78d5c6d2f31f90e1de948ec190b1b9"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/upstream-new-project-question.json",
+          "size_bytes": 3088,
+          "sha256": "bf4fcc6309a97d5ae5b5ba1e552a2572c1f2547cab499a67e1f0ad07ed3c3286"
+        },
+        {
+          "path": "artifacts/assurance-pr343/public-reporting/upstream-response-intent.json",
+          "size_bytes": 3294,
+          "sha256": "fe0dec299ce75af1529ddbd4b027554cf2a8a1b048b5d0f76946b73e94e68ce8"
+        }
+      ],
+      "tracked_edits": false,
+      "external_mutations": false,
+      "broad_tests_run": false
+    }
+  },
+  "hosted_failure_repairs": {
+    "status": "implemented; combined actual hosted replay pending",
+    "receipts": [
+      {
+        "filename": "rare-venomics-source-guide-wrap-review.json",
+        "size_bytes": 2650,
+        "sha256": "4e12827f9edd53d8221d90479ccbc94a154b332f566ac6b01db6ea06208e62bc",
+        "observation": {
+          "schema_version": 1,
+          "assessment_date": "2026-12-16",
+          "reviewer": "release_rights",
+          "repository": "edithatogo/rare-venomics",
+          "purpose": "Repair three MD013 findings in the unreleased source guide after preserving original PR343 hosted archive evidence.",
+          "changed_paths": [
+            "SOFTWARE_RELEASE.md",
+            "software-release-manifest.json"
+          ],
+          "change": "Replaced the four executable/input table rows with wrapped bullets retaining every input requirement. The three reported overlong rows were prose table rows, not shell command blocks.",
+          "guide": {
+            "bytes": 5859,
+            "sha256": "f79ee0b242c4c1d4395f573e0859f5de805999b677891f5bb6a74444567fcef1"
+          },
+          "manifest": {
+            "bytes": 8398,
+            "sha256": "db68c6e7137e941ba5a101aeb54dc67e13f1874a8649161e7efb28e758d39c62",
+            "file_count": 28
+          },
+          "validations": [
+            {
+              "command": [
+                "python3",
+                "scripts/software_release.py",
+                "refresh"
+              ],
+              "exit_code": 0
+            },
+            {
+              "command": [
+                "python3",
+                "scripts/software_release.py",
+                "check-tree"
+              ],
+              "exit_code": 0
+            },
+            {
+              "command": [
+                "git",
+                "diff",
+                "--check",
+                "--",
+                "SOFTWARE_RELEASE.md",
+                "software-release-manifest.json"
+              ],
+              "exit_code": 0
+            },
+            {
+              "check": "Ordered allowlist, rights and modes match original hosted manifest",
+              "passed": true
+            },
+            {
+              "check": "Only SOFTWARE_RELEASE.md selected-member identity changed",
+              "passed": true
+            },
+            {
+              "check": "Every fenced command block is byte-identical to original hosted source.zip",
+              "passed": true
+            }
+          ],
+          "markdown_linter": {
+            "available": false,
+            "checks": [
+              "command -v markdownlint-cli2",
+              "rg file inventory under tools, artifacts and /opt/codex"
+            ],
+            "claim": "No local markdownlint execution claimed; full hosted check remains required."
+          },
+          "preserved_prior_execution_receipt": "/tmp/rare-venomics-pr343-assurance-execution.json",
+          "old_pr_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+          "old_tested_merge": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+          "old_tested_tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+          "old_manifest_sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895",
+          "limits": [
+            "Earlier hosted source-preview pass remains valid only for the original archive bytes.",
+            "Fresh exact-candidate native, hosted and receiving checks remain under root integration.",
+            "No tests, hosted reruns, commits, external changes, tag or release actions performed in this documentation repair."
+          ]
+        }
+      },
+      {
+        "filename": "statmod-setup-repair.json",
+        "size_bytes": 767,
+        "sha256": "03830d2720d0c5abadc65ff19940d81ba96e24598939c3e6c9f9cab9422a5c38",
+        "observation": {
+          "path": ".github/workflows/native-method-qualification.yml",
+          "prior_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+          "old_sha256": "4094c6319881b70f88a89cfb1b35b4cf249b6a3a145df4dc7180e821bc5a6c5a",
+          "new_sha256": "0cd2c6f1295522d5c6f04211e7fa55a08c93b60ea1580e2f501488ce1b055dcf",
+          "official_statmod_source": {
+            "url": "https://cran.r-project.org/src/contrib/Archive/statmod/statmod_1.5.2.tar.gz",
+            "bytes": 93227,
+            "sha256": "5f83d82043c5e26f1048fc0139580da1b7e40becf95fb4cb26ed3afcd46a581d",
+            "description_version": "1.5.2"
+          },
+          "container_shell_syntax_exit": 0,
+          "native_R_installation_executed_locally": false,
+          "hosted_rerun_requested": false,
+          "prior_failed_run_retained": 49673120866,
+          "diagnostic_R_C_sources_unchanged": true
+        }
+      },
+      {
+        "filename": "availability-repair-validation.json",
+        "size_bytes": 1437,
+        "sha256": "ab275eee6f2c034d197b1ab9c0eb0e206ebd22c4d9f00fdddb2eaaf0b529cf4d",
+        "observation": {
+          "observed_utc": "2026-12-15T23:39:43.255844+00:00",
+          "workflow_path": ".github/workflows/native-method-qualification.yml",
+          "old_sha256_before_availability_repair": "0cd2c6f1295522d5c6f04211e7fa55a08c93b60ea1580e2f501488ce1b055dcf",
+          "new_sha256": "a3c99aad367c34fa409a0dab8a6a44401d79ef6450787021f79700b3e6dc3f4a",
+          "artifact_id": 16289190101,
+          "archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+          "unique_member_assertion": 102,
+          "original_selected_member_hashes_preserved": true,
+          "all_other_sesame_job_bytes_preserved": true,
+          "diagnostic_R_C_sources_changed": false,
+          "actionlint_exit": 0,
+          "workflow_bash_bodies_syntax_checked": 7,
+          "inner_blas_bash_syntax_exit": 0,
+          "git_diff_check_exit": 0,
+          "preserved_receipts": [
+            {
+              "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/assurance-pr343/native/hosted-native-review.json",
+              "bytes": 57528,
+              "sha256": "94ec395875414b7514450252ae7ec7c16572446678aa24b79193e10225b40c05"
+            },
+            {
+              "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/assurance-pr343/native/retained-native-availability.json",
+              "bytes": 1723,
+              "sha256": "8de78787d7682bf530e5603a688fc7c846ab8573cd6cfb6211f3d39eced1ac76"
+            }
+          ],
+          "replacement_expires_utc": "2026-12-23T13:16:03Z",
+          "durable_archive_solved": false,
+          "hosted_replay_pending": true,
+          "pushed": false,
+          "rerun_requested": false
+        }
+      },
+      {
+        "filename": "retained-native-availability.json",
+        "size_bytes": 1723,
+        "sha256": "8de78787d7682bf530e5603a688fc7c846ab8573cd6cfb6211f3d39eced1ac76",
+        "observation": {
+          "artifact": {
+            "id": 16289190101,
+            "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+            "size_in_bytes": 53089906,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101/zip",
+            "expired": false,
+            "created_at": "2026-12-09T13:16:09Z",
+            "expires_at": "2026-12-23T13:16:03Z",
+            "updated_at": "2026-12-09T13:16:09Z",
+            "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+            "workflow_run": {
+              "id": 48306234909,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "main",
+              "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5"
+            }
+          },
+          "observed_archive_bytes": 53089906,
+          "observed_archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+          "unique_members": 102,
+          "all_crc_valid": true,
+          "selected_exact_old_reference_members": {
+            "technical-cohort-qc-denominator.txt": {
+              "bytes": 4498626,
+              "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"
+            },
+            "technical-control-correction-probes.tsv.gz": {
+              "bytes": 14101677,
+              "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"
+            }
+          },
+          "old_run_current_artifact_list": [],
+          "original_recorded_expiry_utc": "2026-12-13T09:08:57Z",
+          "durable_public_locator_established": false,
+          "replacement_available_now": true,
+          "new_expiry_utc": "2026-12-23T13:16:03Z",
+          "scope": "Read-only verification; no workflow mutation for replacement; no payload changed or new data created."
+        }
+      }
+    ],
+    "all_original_numerical_acceptance_preserved": true,
+    "retained_native_artifact_expiry_utc": "2026-12-23T13:16:03Z",
+    "durable_artifact_locator_solved": false
+  },
+  "current_base_integration": {
+    "previous_main": "9c37b75adde32431664aa82a349d778319daf04e",
+    "incoming_main": "7990812601aeccee23a62c691e444f80178de062",
+    "changed_paths": [
+      "A\tconductor/work-packages/WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01.json",
+      "A\tconductor/work-packages/WP-A05-MUTATION-SUITE-02.json",
+      "A\tresearch/qualification/a03-universal-health-preflight-2026-12-15/README.md",
+      "A\tresearch/qualification/a03-universal-health-preflight-2026-12-15/receipt.json",
+      "A\tresearch/qualification/a03-universal-health-preflight-2026-12-15/review.json",
+      "A\tresearch/qualification/a05-statistical-mutation-audit-2026-12-15/README.md",
+      "A\tresearch/qualification/a05-statistical-mutation-audit-2026-12-15/receipt.json",
+      "A\tresearch/qualification/a05-statistical-mutation-audit-2026-12-15/review.json",
+      "A\tscripts/a03_universal_health_preflight.py",
+      "A\tscripts/a05_statistical_mutation_audit.py",
+      "A\tscripts/tests/test_a03_universal_health_preflight.py",
+      "A\tscripts/tests/test_a05_statistical_mutation_audit.py"
+    ],
+    "scope": "12 disjoint files added on main, retained byte-for-byte",
+    "patch_sha256": "bc4f5d03b26ea07b50abf587a91b8d5dbf1be36b7373e298171d9b8fbfa9c024"
   }
 }
