@@ -284,6 +284,12 @@ def _require_positive_scalar(value: object, name: str) -> float:
     return numeric
 
 
+def _require_finite_scalar(value: float, label: str) -> float:
+    if not math.isfinite(value):
+        raise ValueError(f"Non-finite {label}: {value!r}")
+    return value
+
+
 def enforce_issue_117_safety_guards(payload: Mapping[str, object]) -> None:
     """Reject any Issue #117 forbidden safety flags or payload keys fail-closed."""
     violations: list[str] = []
@@ -441,6 +447,11 @@ def solve_complement_analytical(
             c3b = c3_0 * (k1 / diff_k) * (exp_k1 - exp_k2)
             ic3b = c3_0 * (1.0 - (k2 * exp_k1 - k1 * exp_k2) / diff_k)
 
+        c3 = _require_finite_scalar(c3, "analytical concentration C3")
+        c3a = _require_finite_scalar(c3a, "analytical concentration C3a")
+        c3b = _require_finite_scalar(c3b, "analytical concentration C3b")
+        ic3b = _require_finite_scalar(ic3b, "analytical concentration iC3b")
+
         trajectory.append(
             {
                 "time_min": t,
@@ -546,6 +557,13 @@ def solve_complement_rk4(
             dt = span / float(n_steps)
             for _ in range(n_steps):
                 state = _rk4_step(state, dt, k1, k2)
+                if not (
+                    math.isfinite(state[0])
+                    and math.isfinite(state[1])
+                    and math.isfinite(state[2])
+                    and math.isfinite(state[3])
+                ):
+                    raise ValueError("RK4 integration produced non-finite complement state")
             total_substeps += n_steps
             current_t = target_t
         trajectory.append(
@@ -594,15 +612,28 @@ def verify_ode_and_mass_balance(
 
     for ana_row, rk4_row in zip(analytical, rk4_traj, strict=True):
         for sp in ALL_COMPLEMENT_SPECIES:
-            a_val = ana_row[sp]
-            r_val = rk4_row[sp]
-            max_ode_disc = max(max_ode_disc, abs(a_val - r_val))
+            a_val = _require_finite_scalar(ana_row[sp], f"analytical concentration {sp}")
+            r_val = _require_finite_scalar(rk4_row[sp], f"RK4 concentration {sp}")
+            ode_disc = _require_finite_scalar(abs(a_val - r_val), f"ODE discrepancy for {sp}")
+            max_ode_disc = max(max_ode_disc, ode_disc)
             min_conc = min(min_conc, a_val, r_val)
 
-        ana_c3b_err = abs((ana_row["C3"] + ana_row["C3b"] + ana_row["iC3b"]) - c3_0)
-        ana_c3a_err = abs((ana_row["C3"] + ana_row["C3a"]) - c3_0)
-        rk4_c3b_err = abs((rk4_row["C3"] + rk4_row["C3b"] + rk4_row["iC3b"]) - c3_0)
-        rk4_c3a_err = abs((rk4_row["C3"] + rk4_row["C3a"]) - c3_0)
+        ana_c3b_err = _require_finite_scalar(
+            abs((ana_row["C3"] + ana_row["C3b"] + ana_row["iC3b"]) - c3_0),
+            "analytical C3b moiety error",
+        )
+        ana_c3a_err = _require_finite_scalar(
+            abs((ana_row["C3"] + ana_row["C3a"]) - c3_0),
+            "analytical C3a moiety error",
+        )
+        rk4_c3b_err = _require_finite_scalar(
+            abs((rk4_row["C3"] + rk4_row["C3b"] + rk4_row["iC3b"]) - c3_0),
+            "RK4 C3b moiety error",
+        )
+        rk4_c3a_err = _require_finite_scalar(
+            abs((rk4_row["C3"] + rk4_row["C3a"]) - c3_0),
+            "RK4 C3a moiety error",
+        )
 
         max_ana_c3b_err = max(max_ana_c3b_err, ana_c3b_err)
         max_ana_c3a_err = max(max_ana_c3a_err, ana_c3a_err)

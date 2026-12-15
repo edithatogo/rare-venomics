@@ -207,6 +207,89 @@ class T06ComplementOdeAndConservationTests(unittest.TestCase):
                 step_size=1e-5,
             )
 
+    def test_non_finite_rk4_overflow_and_audit_metrics_rejected_fail_closed(self) -> None:
+        overflow_raw = _fixture(
+            k1_cleavage=1000.0,
+            k2_inactivation=500.0,
+            rk4_step_size=0.005,
+            timepoints_min=[0.0, 48.0],
+        )
+        overflow_spec = t06.validate_fixture_spec(overflow_raw)
+
+        with self.assertRaises(ValueError):
+            t06.solve_complement_rk4(
+                overflow_spec["timepoints_min"],
+                c3_initial=overflow_spec["c3_initial"],
+                k1_cleavage=overflow_spec["k1_cleavage"],
+                k2_inactivation=overflow_spec["k2_inactivation"],
+                step_size=overflow_spec["rk4_step_size"],
+            )
+        with self.assertRaises(ValueError):
+            t06.verify_ode_and_mass_balance(overflow_spec)
+        with self.assertRaises(ValueError):
+            t06.evaluate_kinetic_identifiability(overflow_raw)
+
+        # Analytical overflow (inf * 0.0 -> nan in confluent branch) fails closed
+        with self.assertRaises(ValueError):
+            t06.solve_complement_analytical(
+                [0.0, 10.0],
+                c3_initial=6.0,
+                k1_cleavage=1e308,
+                k2_inactivation=1e308,
+            )
+
+        # Directly verify audit-layer rejection of non-finite RK4/analytical states and errors
+        finite_spec = t06.validate_fixture_spec(_fixture(timepoints_min=[0.0, 48.0]))
+        nan_rk4: list[t06.ComplementState] = [
+            {"time_min": 0.0, "C3": 6.0, "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+            {
+                "time_min": 48.0,
+                "C3": float("nan"),
+                "C3a": float("nan"),
+                "C3b": float("nan"),
+                "iC3b": float("nan"),
+            },
+        ]
+        with patch.object(t06, "solve_complement_rk4", return_value=(nan_rk4, 9600)):
+            with self.assertRaises(ValueError):
+                t06.verify_ode_and_mass_balance(finite_spec)
+
+        inf_ana: list[t06.ComplementState] = [
+            {"time_min": 0.0, "C3": 6.0, "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+            {"time_min": 48.0, "C3": float("inf"), "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+        ]
+        with patch.object(t06, "solve_complement_analytical", return_value=inf_ana):
+            with self.assertRaises(ValueError):
+                t06.verify_ode_and_mass_balance(finite_spec)
+
+        # Finite states whose derived discrepancy/moiety sum overflows to inf fail closed
+        huge = 1e308
+        huge_ana: list[t06.ComplementState] = [
+            {"time_min": 0.0, "C3": 6.0, "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+            {"time_min": 48.0, "C3": huge, "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+        ]
+        huge_rk4_neg: list[t06.ComplementState] = [
+            {"time_min": 0.0, "C3": 6.0, "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+            {"time_min": 48.0, "C3": -huge, "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+        ]
+        with (
+            patch.object(t06, "solve_complement_analytical", return_value=huge_ana),
+            patch.object(t06, "solve_complement_rk4", return_value=(huge_rk4_neg, 9600)),
+        ):
+            with self.assertRaises(ValueError):
+                t06.verify_ode_and_mass_balance(finite_spec)
+
+        huge_moiety_rk4: list[t06.ComplementState] = [
+            {"time_min": 0.0, "C3": 6.0, "C3a": 0.0, "C3b": 0.0, "iC3b": 0.0},
+            {"time_min": 48.0, "C3": huge, "C3a": huge, "C3b": 0.0, "iC3b": 0.0},
+        ]
+        with (
+            patch.object(t06, "solve_complement_analytical", return_value=huge_moiety_rk4),
+            patch.object(t06, "solve_complement_rk4", return_value=(huge_moiety_rk4, 9600)),
+        ):
+            with self.assertRaises(ValueError):
+                t06.verify_ode_and_mass_balance(finite_spec)
+
 
 class T06JacobiEigenAndFisherTests(unittest.TestCase):
     def test_jacobi_1x1_and_diagonal_and_dense_symmetric(self) -> None:
