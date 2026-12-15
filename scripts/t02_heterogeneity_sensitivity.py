@@ -1295,7 +1295,7 @@ def build_method_spec(
 
 
 def render_readme(suite: QualificationSuiteReport) -> str:
-    """Render an MD013-compliant (<= 80 char prose) qualification summary README."""
+    """Render an MD013-compliant qualification summary, including its tables."""
     lines = [
         "# T02 Multi-Cohort Heterogeneity and Sensitivity Audit Qualification",
         "",
@@ -1311,20 +1311,30 @@ def render_readme(suite: QualificationSuiteReport) -> str:
         f"- Admits real cohorts: {suite['admits_real_cohorts']}.",
         f"- Promotes T02.results: {suite['promotes_t02_results']}.",
         "",
-        (
-            "| Scenario | Passed | Cohorts | Regions | Robust | Fragile | Unstable "
-            "| Unresolved | Held | Imbalanced Cohorts |"
-        ),
-        "| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+        "| Scenario | Passed | Cohorts | Regions | Robust |",
+        "| --- | --- | ---: | ---: | ---: |",
     ]
+    for name, outcome in suite["scenarios"].items():
+        report = outcome["report"]
+        counts = report["status_counts"]
+        lines.append(
+            f"| {name} | {outcome['passed']} | {report['total_cohorts']} "
+            f"| {report['total_regions']} | {counts['robust_replicated']} |"
+        )
+    lines.extend(
+        [
+            "",
+            "| Scenario | Fragile | Unstable | Unresolved | Held | Imbalanced Cohorts |",
+            "| --- | ---: | ---: | ---: | ---: | ---: |",
+        ]
+    )
     for name, outcome in suite["scenarios"].items():
         report = outcome["report"]
         counts = report["status_counts"]
         imbalanced_count = len(report["covariate_balance"]["any_imbalanced_cohorts"])
         lines.append(
-            f"| {name} | {outcome['passed']} | {report['total_cohorts']} "
-            f"| {report['total_regions']} | {counts['robust_replicated']} "
-            f"| {counts['fe_only_fragile']} | {counts['heterogeneous_or_loco_unstable']} "
+            f"| {name} | {counts['fe_only_fragile']} "
+            f"| {counts['heterogeneous_or_loco_unstable']} "
             f"| {counts['unresolved']} | {counts['held_insufficient_cohorts']} "
             f"| {imbalanced_count} |"
         )

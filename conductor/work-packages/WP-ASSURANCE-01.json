@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "maintenance/registered-assurance-badges-20261215",
-  "pull_request": 317,
+  "branch": "maintenance/assurance-format-repair-20261215",
+  "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -200,7 +200,10 @@
         "research/qualification/assurance-badges-2026-12-15/review.json",
         "CONTRIBUTING.md",
         "CITATION.cff",
-        "codemeta.json"
+        "codemeta.json",
+        "scripts/t02_heterogeneity_sensitivity.py",
+        "scripts/tests/test_t02_heterogeneity_sensitivity.py",
+        "research/qualification/t02-heterogeneity-sensitivity-2026-12-15/README.md"
       ]
     },
     {
@@ -325,7 +328,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/assurance-badges-2026-12-15/review.json",
-      "sha256": "fdb912c4c5faa741f0355cbc29c45c5e6cea83586b36d593e2e1f853ea944565"
+      "sha256": "55fbf8082cccf1ee4f59f32180626b43dd05dd1ce1f60c3f7836a5cff714fcd0"
     },
     {
       "kind": "execution",
@@ -359,6 +362,7 @@
     "15 December 2026: for PR299 only, the two work-package manifest edit reservations (WP-ASSURANCE-01.json and WP-VENOMICS-RERUN-01.json) return serially to root in the existing active Assurance package for the bounded shared CI repair. All rerun runtime/test/evidence reservations, active status, branch, acceptance and unresolved execution conditions are unchanged. This metadata handoff does not run or complete the rerun package, promote science, publish, or authorise merging.",
     "15 December badge continuation: PR299 is received at 50f7642a46caf6fab8bfaf7283911b0e28517426; prior receiving results include a failed publisher run and do not close A01-A08. CONTRIBUTING.md transfers internally from the inactive supply_chain writer to root for an explicit automated-test contribution policy. The existing FAIR writer owns its workflow and new execution receipt. This continuation keeps the native CITATION.cff as the single archival metadata source; no redundant Zenodo metadata override is added. External registration and deposit still require actual account authentication and receipts.",
     "15 December external badge continuation: the owner signed in to Best Practices and Zenodo and approved Zenodo public_repo OAuth scope. OpenSSF project18196 is registered and in progress; its dynamic badge reports the actual provider state, not Passing. GitHub authorization remains disabled at the recorded observation, so Zenodo permission grant, repository activation and DOI are not claimed. These specific owner-authorized setup steps supersede the earlier no-third-party-submission exclusion only for this assessment and integration; all release, rights and scientific limits remain.",
-    "PR316 is received at 2043a51896f6999103bee2c1982a0547680291d9 with an identical qualified tree and all 29 changed blobs. The current bounded continuation publishes the newly registered OpenSSF18196 badge and actual provider evidence; it is not a replacement implementation or an Assurance/scientific completion. The new candidate retains independent review, current-base native-hook and hosted receiving obligations. The owner-authorized Zenodo public-repository integration is now enabled and its saved ON state verified after reload; no tagged software release or DOI was created."
+    "PR316 is received at 2043a51896f6999103bee2c1982a0547680291d9 with an identical qualified tree and all 29 changed blobs. The current bounded continuation publishes the newly registered OpenSSF18196 badge and actual provider evidence; it is not a replacement implementation or an Assurance/scientific completion. The new candidate retains independent review, current-base native-hook and hosted receiving obligations. The owner-authorized Zenodo public-repository integration is now enabled and its saved ON state verified after reload; no tagged software release or DOI was created.",
+    "PR317 is merged at c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 with its thirteen reviewed blobs preserved, but its inherited T02 Markdown health failure remains failed. This continuation reserves the received T02 renderer, its existing tests and mutable qualification README only for the native MD013 presentation repair. All numerical JSON bytes, full labels and values, scientific logic and milestone boundaries are preserved. The failed health job and red/green regression evidence remain in the existing review record. Independent review and fresh full current-base verification apply; all wider A01-A08 obligations remain active."
   ]
 }

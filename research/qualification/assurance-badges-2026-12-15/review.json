@@ -380,5 +380,59 @@
       },
       "final_integrator_delta": "Bind manifest to newly assigned PR317 and retain this review and independently verified PR316 main FAIR artifact. All other reviewed files unchanged. Fresh final-head hosted acceptance remains mandatory."
     }
+  },
+  "integration_format_repair": {
+    "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+    "branch": "maintenance/assurance-format-repair-20261215",
+    "prior_candidate": "cc6fe74f3b2fe1e9125183cb06de0729f3fb088f",
+    "pr317_receiving": {
+      "source_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+      "tree_sha": "6f06079cb6f173d18b5fc1a52f32a59012cee49e",
+      "matches_accepted_tree": true,
+      "changed_blobs": 13,
+      "receiving_run_status": "Pending actual hosted read-back at this preparation; no all-assurance pass is asserted."
+    },
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49545480924/job/152545512677",
+      "job_id": 152545512677,
+      "status": "failed",
+      "finding": "Native markdownlint MD013: the T02 qualification README table header added by PR318 has 112 characters; the configured limit is 80.",
+      "original_readme_blob": "248345c9e0cff2caf9ce6d1e1e015f2d5948ce4a",
+      "cause": "The renderer creates a ten-column header, while the existing generated-README MD013 test skips every table line."
+    },
+    "repair": "Split the renderer and emitted README into two tables joined by unchanged scenario names, retaining every full column label and value. Remove the table-line exception from the existing MD013 assertion.",
+    "files": {
+      "scripts/t02_heterogeneity_sensitivity.py": "909702ab0501026d812d883c8da9075f02c63f2d6536a6b72b38494423981b7a",
+      "scripts/tests/test_t02_heterogeneity_sensitivity.py": "52d919a94b8c847275676765144723ae7cda15745cb540707a758b65d2ccbe1a",
+      "research/qualification/t02-heterogeneity-sensitivity-2026-12-15/README.md": "5cd01b61efef96c3f7dd3009bc2261530ea1a1b1166e75591f104759b7c45e5f"
+    },
+    "ownership": "The T02 sensitivity package is received. Eleven other open PRs were inspected and none touches these repair paths or the thirteen registration paths. Root reserves only the renderer, its existing test and the mutable qualification README for this bounded presentation repair. All other T02 scope remains received and unchanged.",
+    "validation": {
+      "python": "3.15.2",
+      "baseline_module_tests": {
+        "passed": 26,
+        "failed": 0
+      },
+      "strengthened_test_before_fix": {
+        "passed": 0,
+        "failed": 1,
+        "exit_code": 1,
+        "finding": "112 not less than or equal to 80"
+      },
+      "after_repair_module_tests": {
+        "passed": 26,
+        "failed": 0
+      },
+      "ruff_check": "passed",
+      "ruff_format_check": "passed",
+      "pyright": "0 errors, 0 warnings, 0 informations; an initial local configured-venv path notice was retained",
+      "readme_matches_generator": true,
+      "readme_max_line_length": 74,
+      "unchanged_json_git_blobs": {
+        "method-spec.json": "c4bb8350d2c1aad9a2600b4597e744fc8f2b20a8",
+        "t02-heterogeneity-sensitivity.json": "1f3e49dcd33486442c535ab59bdbbdd2ab159a9d"
+      }
+    },
+    "acceptance": "Independent review, exact current-base installed-hook replay, all required provider checks, applicable native assurance and receiving-main verification remain required for this follow-up. No numerical logic, policy threshold or scientific milestone changes."
   }
 }
