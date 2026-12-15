@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-V01-SOURCE-METADATA-AUDIT-01",
+  "repository": "edithatogo/rare-venomics",
+  "branch": "feat/v01-source-metadata-audit-20261215",
+  "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "scope": "Offline V01.source_metadata repository audit and synthetic verification controls; read-only over tracked artifacts with no milestone promotion.",
+  "promotes_v01_source_metadata": false,
+  "promotes_v01_event_source_bytes": false,
+  "admits_event_rows": false,
+  "admits_clinical_inference": false,
+  "all_checks_passed": true,
+  "repo_audit": {
+    "schema_version": 1,
+    "work_package_id": "WP-V01-SOURCE-METADATA-AUDIT-01",
+    "repository": "edithatogo/rare-venomics",
+    "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "scope": "Read-only offline audit of tracked research/qualification/v01* and venomics-* JSON artifacts; no existing files modified and no milestones promoted.",
+    "promotes_v01_source_metadata": false,
+    "promotes_v01_event_source_bytes": false,
+    "admits_event_rows": false,
+    "admits_clinical_inference": false,
+    "audit_passed": true,
+    "scanned_prefixes": [
+      "v01",
+      "venomics-"
+    ],
+    "excluded_dirs": [
+      "v01-source-metadata-audit-2026-12-15"
+    ],
+    "scanned_file_count": 317,
+    "json_parse_or_duplicate_key_errors": 0,
+    "identifier_summary": {
+      "doi_occurrences": 553,
+      "unique_dois": 399,
+      "invalid_dois": 0,
+      "pmid_occurrences": 201,
+      "unique_pmids": 160,
+      "invalid_pmids": 0,
+      "pmcid_occurrences": 178,
+      "unique_pmcids": 160,
+      "invalid_pmcids": 0,
+      "sha256_occurrences": 6686,
+      "unique_sha256s": 2168,
+      "invalid_sha256s": 0,
+      "cross_file_bibliographic_conflicts": 0
+    },
+    "boundary_flag_summary": {
+      "checked_flag_occurrences": 47,
+      "violations_count": 0,
+      "flag_counts": {
+        "admits_clinical_deployment": 6,
+        "admits_real_cohorts": 8,
+        "clinical_inference_admitted": 7,
+        "original_logo_bearing_workbook_published": 1,
+        "promotes_v01": 8,
+        "promotes_v01_milestones": 6,
+        "promotes_v02": 8,
+        "public_release_approved": 3
+      }
+    },
+    "finding_count": 0,
+    "findings": []
+  },
+  "verification_controls": {
+    "schema_version": 1,
+    "work_package_id": "WP-V01-SOURCE-METADATA-AUDIT-01",
+    "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "scope": "Offline synthetic verification controls for V01.source_metadata; no real clinical rows or empirical cohorts accessed.",
+    "promotes_v01_source_metadata": false,
+    "promotes_v01_event_source_bytes": false,
+    "admits_event_rows": false,
+    "admits_clinical_inference": false,
+    "all_controls_passed": true,
+    "control_count": 8,
+    "controls_passed_count": 8,
+    "controls": {
+      "positive_valid_normalized_records": {
+        "description": "Valid V01 records with URL/scheme DOIs, integer/string PMIDs, lowercase PMCID, SHA-256 digests, and held restricted record.",
+        "expected_disposition": "qualified_v01_source_metadata",
+        "observed_disposition": "qualified_v01_source_metadata",
+        "required_finding_codes": [],
+        "observed_finding_codes": [],
+        "finding_count": 0,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "passed",
+          "disposition": "qualified_v01_source_metadata",
+          "audit_passed": true,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "record_count": 3,
+          "normalized_identifier_counts": {
+            "unique_dois": 3,
+            "unique_pmids": 2,
+            "unique_pmcids": 1,
+            "valid_sha256s": 2
+          },
+          "finding_count": 0,
+          "findings": [],
+          "normalized_records": [
+            {
+              "source_id": "V01-CTL-001",
+              "citation_key": "little1998irukandji",
+              "doi": "10.5694/j.1326-5377.1998.tb123443.x",
+              "pmid": "9887916",
+              "pmcid": "PMC13630295",
+              "pub_year": 1998,
+              "rights_disposition": "public_metadata_only",
+              "byte_digest_sha256": "050f3d7db35de7792dc42e0861f4ada3a21b2147a19248ab0a11ffb3df78789b"
+            },
+            {
+              "source_id": "V01-CTL-002",
+              "citation_key": "huynh2003carukia",
+              "doi": "10.5694/j.1326-5377.2003.tb05041.x",
+              "pmid": "12492390",
+              "pmcid": null,
+              "pub_year": 2003,
+              "rights_disposition": "cc_by_3_0_au_attribution",
+              "byte_digest_sha256": "a6ff1d4eb517d73a2f5dc61defa2f9e9df5e9d09455ee101d60a99dfe15d6762"
+            },
+            {
+              "source_id": "V01-CTL-003",
+              "citation_key": "aihw2022workbook",
+              "doi": "10.1093/jamia/ocag136",
+              "pmid": null,
+              "pmcid": null,
+              "pub_year": 2022,
+              "rights_disposition": "logo_bearing_restricted",
+              "byte_digest_sha256": null
+            }
+          ]
+        }
+      },
+      "negative_malformed_identifiers": {
+        "description": "Rejects malformed DOI prefix/whitespace, leading-zero PMID, leading-zero PMCID, and uppercase SHA-256.",
+        "expected_disposition": "held_invalid_identifier_or_schema",
+        "observed_disposition": "held_invalid_identifier_or_schema",
+        "required_finding_codes": [
+          "invalid_doi",
+          "invalid_pmcid",
+          "invalid_pmid",
+          "invalid_sha256"
+        ],
+        "observed_finding_codes": [
+          "invalid_doi",
+          "invalid_pmcid",
+          "invalid_pmid",
+          "invalid_sha256"
+        ],
+        "finding_count": 4,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "failed",
+          "disposition": "held_invalid_identifier_or_schema",
+          "audit_passed": false,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "record_count": 1,
+          "normalized_identifier_counts": {
+            "unique_dois": 0,
+            "unique_pmids": 0,
+            "unique_pmcids": 0,
+            "valid_sha256s": 0
+          },
+          "finding_count": 4,
+          "findings": [
+            {
+              "code": "invalid_doi",
+              "record_id": "V01-NEG-ID-01",
+              "field": "doi",
+              "detail": "DOI contains whitespace or empty body"
+            },
+            {
+              "code": "invalid_pmid",
+              "record_id": "V01-NEG-ID-01",
+              "field": "pmid",
+              "detail": "malformed PMID: '012345'"
+            },
+            {
+              "code": "invalid_pmcid",
+              "record_id": "V01-NEG-ID-01",
+              "field": "pmcid",
+              "detail": "malformed PMCID: 'PMC00123'"
+            },
+            {
+              "code": "invalid_sha256",
+              "record_id": "V01-NEG-ID-01",
+              "field": "byte_digest_sha256",
+              "detail": "malformed SHA-256 digest: 'ABCDEFABCDEFABCDEFABCDEFABCDEFABCDEFABCDEFABCDEFABCDEFABCDEF1234'"
+            }
+          ],
+          "normalized_records": [
+            {
+              "source_id": "V01-NEG-ID-01",
+              "citation_key": "bad_identifiers_1",
+              "doi": null,
+              "pmid": null,
+              "pmcid": null,
+              "pub_year": 2025,
+              "rights_disposition": "public_metadata_only",
+              "byte_digest_sha256": null
+            }
+          ]
+        }
+      },
+      "negative_duplicate_id_conflict": {
+        "description": "Detects canonicalized duplicate DOI and PMID mapped to conflicting titles and publication years.",
+        "expected_disposition": "held_identifier_conflict",
+        "observed_disposition": "held_identifier_conflict",
+        "required_finding_codes": [
+          "conflicting_duplicate_doi",
+          "conflicting_duplicate_pmid"
+        ],
+        "observed_finding_codes": [
+          "conflicting_duplicate_doi",
+          "conflicting_duplicate_pmid"
+        ],
+        "finding_count": 2,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "failed",
+          "disposition": "held_identifier_conflict",
+          "audit_passed": false,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "record_count": 2,
+          "normalized_identifier_counts": {
+            "unique_dois": 1,
+            "unique_pmids": 1,
+            "unique_pmcids": 0,
+            "valid_sha256s": 0
+          },
+          "finding_count": 2,
+          "findings": [
+            {
+              "code": "conflicting_duplicate_doi",
+              "record_id": "V01-NEG-DUP-01, V01-NEG-DUP-02",
+              "field": "doi",
+              "detail": "canonical DOI '10.1016/j.toxicon.2026.109305' maps to conflicting title/year metadata"
+            },
+            {
+              "code": "conflicting_duplicate_pmid",
+              "record_id": "V01-NEG-DUP-01, V01-NEG-DUP-02",
+              "field": "pmid",
+              "detail": "canonical PMID '42731606' maps to conflicting title/year metadata"
+            }
+          ],
+          "normalized_records": [
+            {
+              "source_id": "V01-NEG-DUP-01",
+              "citation_key": "dup_record_a",
+              "doi": "10.1016/j.toxicon.2026.109305",
+              "pmid": "42731606",
+              "pmcid": null,
+              "pub_year": 2020,
+              "rights_disposition": "public_metadata_only",
+              "byte_digest_sha256": null
+            },
+            {
+              "source_id": "V01-NEG-DUP-02",
+              "citation_key": "dup_record_b",
+              "doi": "10.1016/j.toxicon.2026.109305",
+              "pmid": "42731606",
+              "pmcid": null,
+              "pub_year": 2026,
+              "rights_disposition": "public_metadata_only",
+              "byte_digest_sha256": null
+            }
+          ]
+        }
+      },
+      "negative_retracted_record_promotion": {
+        "description": "Refuses public release or clinical inference admission on retracted or withdrawn records.",
+        "expected_disposition": "held_retraction_boundary_violation",
+        "observed_disposition": "held_retraction_boundary_violation",
+        "required_finding_codes": [
+          "retraction_clinical_admission_violation",
+          "retraction_public_admission_violation"
+        ],
+        "observed_finding_codes": [
+          "retraction_clinical_admission_violation",
+          "retraction_public_admission_violation"
+        ],
+        "finding_count": 2,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "failed",
+          "disposition": "held_retraction_boundary_violation",
+          "audit_passed": false,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "record_count": 2,
+          "normalized_identifier_counts": {
+            "unique_dois": 1,
+            "unique_pmids": 0,
+            "unique_pmcids": 0,
+            "valid_sha256s": 0
+          },
+          "finding_count": 2,
+          "findings": [
+            {
+              "code": "retraction_public_admission_violation",
+              "record_id": "V01-NEG-RET-01",
+              "field": "public_release_admitted",
+              "detail": "retracted, withdrawn, or hold-flagged record cannot be admitted for public release"
+            },
+            {
+              "code": "retraction_clinical_admission_violation",
+              "record_id": "V01-NEG-RET-02",
+              "field": "clinical_inference_admitted",
+              "detail": "retracted, withdrawn, or hold-flagged record cannot be admitted for clinical inference"
+            }
+          ],
+          "normalized_records": [
+            {
+              "source_id": "V01-NEG-RET-01",
+              "citation_key": "retracted_study_1",
+              "doi": "10.1000/retracted.001",
+              "pmid": null,
+              "pmcid": null,
+              "pub_year": 2021,
+              "rights_disposition": "public_metadata_only",
+              "byte_digest_sha256": null
+            },
+            {
+              "source_id": "V01-NEG-RET-02",
+              "citation_key": "withdrawn_study_2",
+              "doi": null,
+              "pmid": null,
+              "pmcid": null,
+              "pub_year": 2022,
+              "rights_disposition": "public_metadata_only",
+              "byte_digest_sha256": null
+            }
+          ]
+        }
+      },
+      "negative_private_logo_rights_violation": {
+        "description": "Refuses public release admission on private-only or logo-bearing restricted source records.",
+        "expected_disposition": "held_rights_boundary_violation",
+        "observed_disposition": "held_rights_boundary_violation",
+        "required_finding_codes": [
+          "rights_public_admission_violation"
+        ],
+        "observed_finding_codes": [
+          "rights_public_admission_violation"
+        ],
+        "finding_count": 1,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "failed",
+          "disposition": "held_rights_boundary_violation",
+          "audit_passed": false,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "record_count": 1,
+          "normalized_identifier_counts": {
+            "unique_dois": 0,
+            "unique_pmids": 0,
+            "unique_pmcids": 0,
+            "valid_sha256s": 0
+          },
+          "finding_count": 1,
+          "findings": [
+            {
+              "code": "rights_public_admission_violation",
+              "record_id": "V01-NEG-RTS-01",
+              "field": "public_release_admitted",
+              "detail": "private-only, logo-bearing, or restricted-rights record cannot be admitted for public release"
+            }
+          ],
+          "normalized_records": [
+            {
+              "source_id": "V01-NEG-RTS-01",
+              "citation_key": "logo_workbook_leak",
+              "doi": null,
+              "pmid": null,
+              "pmcid": null,
+              "pub_year": 2022,
+              "rights_disposition": "logo_bearing_restricted",
+              "byte_digest_sha256": null
+            }
+          ]
+        }
+      },
+      "negative_missing_provenance_and_digest": {
+        "description": "Rejects missing citation_key, rights_disposition, pub_year, and missing SHA-256 when immutable bytes are claimed.",
+        "expected_disposition": "held_invalid_identifier_or_schema",
+        "observed_disposition": "held_invalid_identifier_or_schema",
+        "required_finding_codes": [
+          "missing_claimed_sha256",
+          "missing_provenance_field"
+        ],
+        "observed_finding_codes": [
+          "missing_claimed_sha256",
+          "missing_provenance_field"
+        ],
+        "finding_count": 4,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "failed",
+          "disposition": "held_invalid_identifier_or_schema",
+          "audit_passed": false,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "record_count": 1,
+          "normalized_identifier_counts": {
+            "unique_dois": 0,
+            "unique_pmids": 0,
+            "unique_pmcids": 0,
+            "valid_sha256s": 0
+          },
+          "finding_count": 4,
+          "findings": [
+            {
+              "code": "missing_provenance_field",
+              "record_id": "V01-NEG-SCH-01",
+              "field": "citation_key",
+              "detail": "required non-empty string field 'citation_key' is missing or blank"
+            },
+            {
+              "code": "missing_provenance_field",
+              "record_id": "V01-NEG-SCH-01",
+              "field": "rights_disposition",
+              "detail": "required non-empty string field 'rights_disposition' is missing or blank"
+            },
+            {
+              "code": "missing_provenance_field",
+              "record_id": "V01-NEG-SCH-01",
+              "field": "pub_year",
+              "detail": "required field 'pub_year' is missing"
+            },
+            {
+              "code": "missing_claimed_sha256",
+              "record_id": "V01-NEG-SCH-01",
+              "field": "byte_digest_sha256",
+              "detail": "record claims immutable bytes without a valid SHA-256 digest"
+            }
+          ],
+          "normalized_records": [
+            {
+              "source_id": "V01-NEG-SCH-01",
+              "citation_key": null,
+              "doi": null,
+              "pmid": null,
+              "pmcid": null,
+              "pub_year": null,
+              "rights_disposition": null,
+              "byte_digest_sha256": null
+            }
+          ]
+        }
+      },
+      "negative_duplicate_json_key_rejection": {
+        "description": "Strict JSON parser fails closed when duplicate object keys appear in metadata payloads.",
+        "expected_disposition": "held_duplicate_json_key",
+        "observed_disposition": "held_duplicate_json_key",
+        "required_finding_codes": [
+          "duplicate_json_key"
+        ],
+        "observed_finding_codes": [
+          "duplicate_json_key"
+        ],
+        "finding_count": 1,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "failed",
+          "disposition": "held_duplicate_json_key",
+          "audit_passed": false,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "finding_count": 1,
+          "findings": [
+            {
+              "code": "duplicate_json_key",
+              "record_id": "<synthetic-json>",
+              "field": "source_id",
+              "detail": "duplicate JSON key: source_id"
+            }
+          ]
+        }
+      },
+      "negative_non_promotion_boundary_violation": {
+        "description": "Refuses milestone promotion, event-row admission, or clinical inference admission flags.",
+        "expected_disposition": "held_non_promotion_violation",
+        "observed_disposition": "held_non_promotion_violation",
+        "required_finding_codes": [
+          "clinical_inference_boundary_violation",
+          "non_promotion_boundary_violation"
+        ],
+        "observed_finding_codes": [
+          "clinical_inference_boundary_violation",
+          "non_promotion_boundary_violation"
+        ],
+        "finding_count": 4,
+        "passed": true,
+        "audit": {
+          "schema_version": 1,
+          "status": "failed",
+          "disposition": "held_non_promotion_violation",
+          "audit_passed": false,
+          "promotes_v01_source_metadata": false,
+          "promotes_v01_event_source_bytes": false,
+          "admits_event_rows": false,
+          "admits_clinical_inference": false,
+          "record_count": 1,
+          "normalized_identifier_counts": {
+            "unique_dois": 0,
+            "unique_pmids": 0,
+            "unique_pmcids": 0,
+            "valid_sha256s": 0
+          },
+          "finding_count": 4,
+          "findings": [
+            {
+              "code": "non_promotion_boundary_violation",
+              "record_id": "<batch>",
+              "field": "promotes_v01_event_source_bytes",
+              "detail": "boundary flag promotes_v01_event_source_bytes must remain False"
+            },
+            {
+              "code": "non_promotion_boundary_violation",
+              "record_id": "<batch>",
+              "field": "admits_event_rows",
+              "detail": "boundary flag admits_event_rows must remain False"
+            },
+            {
+              "code": "non_promotion_boundary_violation",
+              "record_id": "V01-NEG-PRM-01",
+              "field": "promotes_v01_source_metadata",
+              "detail": "record boundary flag promotes_v01_source_metadata must remain False"
+            },
+            {
+              "code": "clinical_inference_boundary_violation",
+              "record_id": "V01-NEG-PRM-01",
+              "field": "clinical_inference_admitted",
+              "detail": "V01.source_metadata records cannot admit clinical inference"
+            }
+          ],
+          "normalized_records": [
+            {
+              "source_id": "V01-NEG-PRM-01",
+              "citation_key": "illegal_promotion",
+              "doi": null,
+              "pmid": null,
+              "pmcid": null,
+              "pub_year": 2026,
+              "rights_disposition": "public_metadata_only",
+              "byte_digest_sha256": null
+            }
+          ]
+        }
+      }
+    }
+  }
+}
