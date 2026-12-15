@@ -131,8 +131,10 @@ After a real release is ingested:
 If the required Zenodo account is not connected or authenticated, the
 precise missing capability is a maintainer-authorized Zenodo session and
 repository enablement, not permission to rerun repository checks. This
-preparation did not establish such a session or attempt registration,
-deposition or publication.
+initial local preparation did not establish such a session or attempt
+registration, deposition or publication. For subsequent account access and
+current service state, consult the
+[receiving review](qualification/assurance-badges-2026-12-15/review.json).
 
 ## Public badge meanings
 
