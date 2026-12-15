@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""T03 (E4) cross-disease regional transfer, divergence, dosage, and ablation harness.
+"""T03 (E4) cross-disease transfer, equivalence, reciprocal dosage, and ontology ablation harness.
 
-Scope: offline synthetic qualification implementing T03.01-T03.04 methodological
-guards (shared-control dependence blocking, equivalence-margin classification so
-nonsignificance is not equivalence, reciprocal dosage symmetry, and matched-null /
-ontology ablations). Does not admit external cohorts or promote T03.results.
+Scope: offline synthetic qualification implementing T03.01-T03.04 methodological guards
+(Wald contrast with margin interval support and full-family BH prior to classification,
+shared-control and pooled-parental dependence blocking, locked-family missing-region
+retention, reciprocal deletion/duplication mirror testing, and ontology-prior ridge
+ablation). Does not admit real external cohorts or promote T03.results.
 """
 
 from __future__ import annotations
@@ -25,7 +26,7 @@ Z_95 = 1.959963984540054
 
 
 class DiseaseRegionEffect(TypedDict):
-    """Validated region-level disease-minus-control contrast."""
+    """Validated disease-level regional summary estimate."""
 
     study_id: str
     disease: str
@@ -38,22 +39,28 @@ class DiseaseRegionEffect(TypedDict):
     ontology_score: float
 
 
+ContrastLabel = Literal[
+    "shared_concordant",
+    "disease_divergent",
+    "unresolved_insufficient_evidence",
+    "held_dependence_blocked",
+    "held_unmatched_region",
+]
+
+
 class ContrastClassification(TypedDict):
     region_id: str
-    reference_disease: str
-    comparator_disease: str
-    reference_effect: float
-    comparator_effect: float
-    difference: float
-    difference_se: float
-    diff_ci_low: float
-    diff_ci_high: float
-    p_difference: float
-    classification: Literal[
-        "shared_concordant",
-        "disease_divergent",
-        "unresolved_insufficient_evidence",
-    ]
+    reference_disease: str | None
+    comparator_disease: str | None
+    reference_effect: float | None
+    comparator_effect: float | None
+    difference: float | None
+    difference_se: float | None
+    diff_ci_low: float | None
+    diff_ci_high: float | None
+    p_difference: float | None
+    q_bh: float | None
+    classification: ContrastLabel
 
 
 class CrossDiseaseComparisonResult(TypedDict):
@@ -62,34 +69,42 @@ class CrossDiseaseComparisonResult(TypedDict):
     shared_control_pools: list[str]
     pooled_parental_studies: list[str]
     equivalence_margin: float
+    bh_alpha: float
     n_regions: int
     counts: dict[str, int]
     bh_summary: BHResultSummary
     regions: list[ContrastClassification]
 
 
+DosageLabel = Literal[
+    "reciprocal_mirror",
+    "same_direction_concordant",
+    "asymmetric_dosage",
+    "unresolved",
+    "held_unmatched_region",
+]
+
+
 class ReciprocalDosageRegion(TypedDict):
     region_id: str
-    deletion_effect: float
-    deletion_se: float
-    duplication_effect: float
-    duplication_se: float
-    opposite_sign: bool
-    sum_effect: float
-    sum_se: float
-    p_asymmetry: float
-    classification: Literal[
-        "reciprocal_mirror",
-        "same_direction_concordant",
-        "asymmetric_dosage",
-        "unresolved",
-    ]
+    deletion_effect: float | None
+    deletion_se: float | None
+    duplication_effect: float | None
+    duplication_se: float | None
+    opposite_sign: bool | None
+    sum_effect: float | None
+    sum_se: float | None
+    p_asymmetry: float | None
+    q_bh: float | None
+    classification: DosageLabel
 
 
 class ReciprocalDosageSummary(TypedDict):
     n_regions: int
+    tested_regions: int
     opposite_sign_count: int
     opposite_sign_fraction: float
+    bh_alpha: float
     counts: dict[str, int]
     bh_summary: BHResultSummary
     regions: list[ReciprocalDosageRegion]
@@ -137,47 +152,57 @@ def _require_nonempty_str(value: object, label: str) -> str:
 
 def _require_finite_float(value: object, label: str) -> float:
     if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{label} must be a finite real number; got {value!r}")
-    numeric = float(value)
-    if not math.isfinite(numeric):
+        raise ValueError(f"{label} must be a finite float; got {value!r}")
+    num = float(value)
+    if not math.isfinite(num):
         raise ValueError(f"{label} must be finite; got {value!r}")
-    return numeric
+    return num
 
 
-def _two_sided_normal_p(z_stat: float) -> float:
-    return math.erfc(abs(z_stat) / math.sqrt(2.0))
+def _upper_tail_normal_p(z_stat: float) -> float:
+    """Upper-tail standard normal probability P(Z >= z_stat)."""
+    return min(1.0, max(1e-300, 0.5 * math.erfc(z_stat / math.sqrt(2.0))))
+
+
+def _two_sided_margin_p(estimate: float, se: float, margin: float) -> float:
+    """Two-sided p-value for H0: |theta| <= margin matching the 95% CI boundary."""
+    excess_z = (abs(estimate) - margin) / se
+    return min(1.0, max(1e-300, math.erfc(excess_z / math.sqrt(2.0))))
 
 
 def validate_disease_rows(
     rows: Sequence[Mapping[str, object]],
 ) -> list[DiseaseRegionEffect]:
-    """Validate region-level contrast rows and reject duplicate (study, disease, region)."""
+    """Validate regional summary rows for T03 cross-disease comparison."""
     if not rows:
-        raise ValueError("At least one DiseaseRegionEffect row is required")
+        raise ValueError("Disease regional table must be non-empty")
     clean: list[DiseaseRegionEffect] = []
     seen: set[tuple[str, str, str]] = set()
     for idx, row in enumerate(rows):
         study_id = _require_nonempty_str(row.get("study_id"), f"rows[{idx}].study_id")
         disease = _require_nonempty_str(row.get("disease"), f"rows[{idx}].disease")
         region_id = _require_nonempty_str(row.get("region_id"), f"rows[{idx}].region_id")
+        key = (study_id, disease, region_id)
+        if key in seen:
+            raise ValueError(f"Duplicate (study_id, disease, region_id): {key}")
+        seen.add(key)
+
         effect = _require_finite_float(row.get("effect"), f"rows[{idx}].effect")
         se = _require_finite_float(row.get("se"), f"rows[{idx}].se")
         if se <= 0.0:
-            raise ValueError(f"rows[{idx}].se must be strictly positive; got {se}")
-        control_pool_id = _require_nonempty_str(
+            raise ValueError(f"rows[{idx}].se must be > 0; got {se}")
+        control_pool = _require_nonempty_str(
             row.get("control_pool_id"), f"rows[{idx}].control_pool_id"
         )
-        is_pooled = row.get("is_pooled_parental", False)
-        if not isinstance(is_pooled, bool):
-            raise ValueError(f"rows[{idx}].is_pooled_parental must be a bool")
+        pooled_parental = row.get("is_pooled_parental")
+        if not isinstance(pooled_parental, bool):
+            raise ValueError(
+                f"rows[{idx}].is_pooled_parental must be bool; got {pooled_parental!r}"
+            )
         density_bin = _require_nonempty_str(
             row.get("probe_density_bin"), f"rows[{idx}].probe_density_bin"
         )
         ont_score = _require_finite_float(row.get("ontology_score"), f"rows[{idx}].ontology_score")
-        key = (study_id, disease, region_id)
-        if key in seen:
-            raise ValueError(f"Duplicate (study_id, disease, region_id) entry: {key}")
-        seen.add(key)
         clean.append(
             {
                 "study_id": study_id,
@@ -185,13 +210,27 @@ def validate_disease_rows(
                 "region_id": region_id,
                 "effect": effect,
                 "se": se,
-                "control_pool_id": control_pool_id,
-                "is_pooled_parental": is_pooled,
+                "control_pool_id": control_pool,
+                "is_pooled_parental": pooled_parental,
                 "probe_density_bin": density_bin,
                 "ontology_score": ont_score,
             }
         )
     return clean
+
+
+def _unique_region_map(
+    rows: Sequence[DiseaseRegionEffect],
+    label: str,
+) -> dict[str, DiseaseRegionEffect]:
+    """Require one unambiguous estimate per region_id within a single contrast arm."""
+    mapping: dict[str, DiseaseRegionEffect] = {}
+    for row in rows:
+        rid = row["region_id"]
+        if rid in mapping:
+            raise ValueError(f"Ambiguous duplicate region_id in {label}: {rid}")
+        mapping[rid] = row
+    return mapping
 
 
 def compare_cross_disease_regions(
@@ -200,15 +239,25 @@ def compare_cross_disease_regions(
     *,
     equivalence_margin: float = 0.25,
     min_shared_effect: float = 0.20,
+    bh_alpha: float = 0.05,
 ) -> CrossDiseaseComparisonResult:
-    """Compare reference versus comparator disease effects with dependence & equivalence guards."""
+    """Compare reference vs comparator disease effects with dependence, margin, and BH guards."""
     if not math.isfinite(equivalence_margin) or equivalence_margin <= 0.0:
         raise ValueError(f"equivalence_margin must be positive; got {equivalence_margin}")
     if not math.isfinite(min_shared_effect) or min_shared_effect <= 0.0:
         raise ValueError(f"min_shared_effect must be positive; got {min_shared_effect}")
+    if not math.isfinite(bh_alpha) or bh_alpha <= 0.0 or bh_alpha > 1.0:
+        raise ValueError(f"bh_alpha must be in (0, 1]; got {bh_alpha}")
 
     ref_clean = validate_disease_rows(reference_rows)
     cmp_clean = validate_disease_rows(comparator_rows)
+    ref_by_region = _unique_region_map(ref_clean, "reference_rows")
+    cmp_by_region = _unique_region_map(cmp_clean, "comparator_rows")
+
+    all_regions = sorted(set(ref_by_region) | set(cmp_by_region))
+    overlap = set(ref_by_region) & set(cmp_by_region)
+    if not overlap:
+        raise ValueError("No overlapping regions between reference and comparator tables")
 
     ref_pools = {r["control_pool_id"] for r in ref_clean}
     cmp_pools = {r["control_pool_id"] for r in cmp_clean}
@@ -227,75 +276,167 @@ def compare_cross_disease_regions(
         admitted = True
         reason = "independent_control_pools_verified"
 
-    ref_by_region = {r["region_id"]: r for r in ref_clean}
-    cmp_by_region = {r["region_id"]: r for r in cmp_clean}
-    common_regions = sorted(set(ref_by_region) & set(cmp_by_region))
-    if not common_regions:
-        raise ValueError("No overlapping regions between reference and comparator tables")
-
-    regions_out: list[ContrastClassification] = []
-    pvals: list[float | None] = []
     counts: dict[str, int] = {
         "shared_concordant": 0,
         "disease_divergent": 0,
         "unresolved_insufficient_evidence": 0,
+        "held_dependence_blocked": 0,
+        "held_unmatched_region": 0,
     }
 
-    for region_id in common_regions:
-        ref_r = ref_by_region[region_id]
-        cmp_r = cmp_by_region[region_id]
+    p_div_family: list[float | None] = []
+    p_shared_family: list[float | None] = []
+    staged: list[dict[str, object]] = []
+
+    for region_id in all_regions:
+        ref_r = ref_by_region.get(region_id)
+        cmp_r = cmp_by_region.get(region_id)
+        if not admitted:
+            p_div_family.append(None)
+            p_shared_family.append(None)
+            staged.append({"region_id": region_id, "ref": ref_r, "cmp": cmp_r, "held": "dep"})
+            continue
+        if ref_r is None or cmp_r is None:
+            p_div_family.append(None)
+            p_shared_family.append(None)
+            staged.append({"region_id": region_id, "ref": ref_r, "cmp": cmp_r, "held": "unmatched"})
+            continue
+
         diff = cmp_r["effect"] - ref_r["effect"]
         diff_se = math.hypot(ref_r["se"], cmp_r["se"])
         half = Z_95 * diff_se
         ci_low = diff - half
         ci_high = diff + half
-        p_diff = _two_sided_normal_p(diff / diff_se)
+        p_div = _two_sided_margin_p(diff, diff_se, equivalence_margin)
 
         same_sign = (ref_r["effect"] * cmp_r["effect"]) > 0.0
-        ref_nonzero = abs(ref_r["effect"]) - Z_95 * ref_r["se"] >= min_shared_effect
-        cmp_nonzero = abs(cmp_r["effect"]) - Z_95 * cmp_r["se"] >= min_shared_effect
-        diff_within_eq = ci_low >= -equivalence_margin and ci_high <= equivalence_margin
-        diff_outside_zero = ci_low > 0.0 or ci_high < 0.0
+        p_tost = max(
+            _upper_tail_normal_p((equivalence_margin - diff) / diff_se),
+            _upper_tail_normal_p((diff + equivalence_margin) / diff_se),
+        )
+        p_ref_arm = _upper_tail_normal_p((abs(ref_r["effect"]) - min_shared_effect) / ref_r["se"])
+        p_cmp_arm = _upper_tail_normal_p((abs(cmp_r["effect"]) - min_shared_effect) / cmp_r["se"])
+        p_shared = min(1.0, 2.0 * max(p_tost, p_ref_arm, p_cmp_arm)) if same_sign else 1.0
 
-        if diff_outside_zero and abs(diff) > equivalence_margin:
-            label: Literal[
-                "shared_concordant",
-                "disease_divergent",
-                "unresolved_insufficient_evidence",
-            ] = "disease_divergent"
-        elif same_sign and ref_nonzero and cmp_nonzero and diff_within_eq:
+        p_div_family.append(p_div)
+        p_shared_family.append(p_shared)
+        staged.append(
+            {
+                "region_id": region_id,
+                "ref": ref_r,
+                "cmp": cmp_r,
+                "held": None,
+                "diff": diff,
+                "diff_se": diff_se,
+                "ci_low": ci_low,
+                "ci_high": ci_high,
+                "p_div": p_div,
+                "same_sign": same_sign,
+            }
+        )
+
+    bh_div = benjamini_hochberg(p_div_family)
+    bh_shared = benjamini_hochberg(p_shared_family)
+
+    regions_out: list[ContrastClassification] = []
+    for idx, item in enumerate(staged):
+        region_id = str(item["region_id"])
+        ref_r = item["ref"]
+        cmp_r = item["cmp"]
+        held = item["held"]
+        ref_dis = ref_r["disease"] if isinstance(ref_r, dict) else None
+        cmp_dis = cmp_r["disease"] if isinstance(cmp_r, dict) else None
+        ref_eff = float(ref_r["effect"]) if isinstance(ref_r, dict) else None
+        cmp_eff = float(cmp_r["effect"]) if isinstance(cmp_r, dict) else None
+
+        if held == "dep":
+            label: ContrastLabel = "held_dependence_blocked"
+            counts[label] += 1
+            regions_out.append(
+                {
+                    "region_id": region_id,
+                    "reference_disease": ref_dis,
+                    "comparator_disease": cmp_dis,
+                    "reference_effect": ref_eff,
+                    "comparator_effect": cmp_eff,
+                    "difference": None,
+                    "difference_se": None,
+                    "diff_ci_low": None,
+                    "diff_ci_high": None,
+                    "p_difference": None,
+                    "q_bh": None,
+                    "classification": label,
+                }
+            )
+            continue
+
+        if held == "unmatched":
+            label = "held_unmatched_region"
+            counts[label] += 1
+            regions_out.append(
+                {
+                    "region_id": region_id,
+                    "reference_disease": ref_dis,
+                    "comparator_disease": cmp_dis,
+                    "reference_effect": ref_eff,
+                    "comparator_effect": cmp_eff,
+                    "difference": None,
+                    "difference_se": None,
+                    "diff_ci_low": None,
+                    "diff_ci_high": None,
+                    "p_difference": None,
+                    "q_bh": None,
+                    "classification": label,
+                }
+            )
+            continue
+
+        diff = float(item["diff"])  # type: ignore[arg-type]
+        diff_se = float(item["diff_se"])  # type: ignore[arg-type]
+        ci_low = float(item["ci_low"])  # type: ignore[arg-type]
+        ci_high = float(item["ci_high"])  # type: ignore[arg-type]
+        p_div = float(item["p_div"])  # type: ignore[arg-type]
+        q_div = bh_div["results"][idx]["q_bh"]
+        q_sh = bh_shared["results"][idx]["q_bh"]
+
+        ci_beyond_margin = ci_low > equivalence_margin or ci_high < -equivalence_margin
+        ci_within_margin = ci_low >= -equivalence_margin and ci_high <= equivalence_margin
+
+        if ci_beyond_margin and q_div is not None and q_div <= bh_alpha:
+            label = "disease_divergent"
+        elif ci_within_margin and q_sh is not None and q_sh <= bh_alpha:
             label = "shared_concordant"
         else:
             label = "unresolved_insufficient_evidence"
 
         counts[label] += 1
-        pvals.append(p_diff)
         regions_out.append(
             {
                 "region_id": region_id,
-                "reference_disease": ref_r["disease"],
-                "comparator_disease": cmp_r["disease"],
-                "reference_effect": ref_r["effect"],
-                "comparator_effect": cmp_r["effect"],
+                "reference_disease": ref_dis,
+                "comparator_disease": cmp_dis,
+                "reference_effect": ref_eff,
+                "comparator_effect": cmp_eff,
                 "difference": diff,
                 "difference_se": diff_se,
                 "diff_ci_low": ci_low,
                 "diff_ci_high": ci_high,
-                "p_difference": p_diff,
+                "p_difference": p_div,
+                "q_bh": q_div,
                 "classification": label,
             }
         )
 
-    bh = benjamini_hochberg(pvals)
     return {
         "independent_replication_admitted": admitted,
         "independence_reason": reason,
         "shared_control_pools": shared_pools,
         "pooled_parental_studies": pooled_parental,
         "equivalence_margin": equivalence_margin,
+        "bh_alpha": bh_alpha,
         "n_regions": len(regions_out),
         "counts": counts,
-        "bh_summary": bh,
+        "bh_summary": bh_div,
         "regions": regions_out,
     }
 
@@ -306,39 +447,128 @@ def evaluate_reciprocal_dosage(
     *,
     symmetry_margin: float = 0.25,
     min_effect: float = 0.20,
+    bh_alpha: float = 0.05,
 ) -> ReciprocalDosageSummary:
-    """Evaluate T03.03 deletion versus duplication opposite-sign mirroring & symmetry."""
+    """Evaluate T03.03 deletion vs duplication mirroring with full-family BH control."""
+    if not math.isfinite(bh_alpha) or bh_alpha <= 0.0 or bh_alpha > 1.0:
+        raise ValueError(f"bh_alpha must be in (0, 1]; got {bh_alpha}")
     del_clean = validate_disease_rows(deletion_rows)
     dup_clean = validate_disease_rows(duplication_rows)
-    del_map = {r["region_id"]: r for r in del_clean}
-    dup_map = {r["region_id"]: r for r in dup_clean}
-    common = sorted(set(del_map) & set(dup_map))
-    if not common:
+    del_map = _unique_region_map(del_clean, "deletion_rows")
+    dup_map = _unique_region_map(dup_clean, "duplication_rows")
+
+    all_regions = sorted(set(del_map) | set(dup_map))
+    if not (set(del_map) & set(dup_map)):
         raise ValueError("No overlapping regions for reciprocal dosage evaluation")
 
-    regions_out: list[ReciprocalDosageRegion] = []
-    pvals: list[float | None] = []
-    counts: dict[str, int] = {
-        "reciprocal_mirror": 0,
-        "same_direction_concordant": 0,
-        "asymmetric_dosage": 0,
-        "unresolved": 0,
-    }
+    p_asym_family: list[float | None] = []
+    p_mirror_family: list[float | None] = []
+    p_same_family: list[float | None] = []
+    staged: list[dict[str, object]] = []
     opp_count = 0
+    tested_count = 0
 
-    for region_id in common:
-        d_row = del_map[region_id]
-        u_row = dup_map[region_id]
+    for region_id in all_regions:
+        d_row = del_map.get(region_id)
+        u_row = dup_map.get(region_id)
+        if d_row is None or u_row is None:
+            p_asym_family.append(None)
+            p_mirror_family.append(None)
+            p_same_family.append(None)
+            staged.append({"region_id": region_id, "d_row": d_row, "u_row": u_row, "held": True})
+            continue
+
+        tested_count += 1
         opposite = (d_row["effect"] * u_row["effect"]) < 0.0
         if opposite:
             opp_count += 1
         sum_eff = d_row["effect"] + u_row["effect"]
         sum_se = math.hypot(d_row["se"], u_row["se"])
-        p_asym = _two_sided_normal_p(sum_eff / sum_se)
-        d_sig = abs(d_row["effect"]) - Z_95 * d_row["se"] >= min_effect
-        u_sig = abs(u_row["effect"]) - Z_95 * u_row["se"] >= min_effect
         sum_low = sum_eff - Z_95 * sum_se
         sum_high = sum_eff + Z_95 * sum_se
+
+        p_asym = _two_sided_margin_p(sum_eff, sum_se, symmetry_margin)
+        p_d = _upper_tail_normal_p((abs(d_row["effect"]) - min_effect) / d_row["se"])
+        p_u = _upper_tail_normal_p((abs(u_row["effect"]) - min_effect) / u_row["se"])
+        p_sym = max(
+            _upper_tail_normal_p((symmetry_margin - sum_eff) / sum_se),
+            _upper_tail_normal_p((sum_eff + symmetry_margin) / sum_se),
+        )
+        p_mirror = min(1.0, 2.0 * max(p_d, p_u, p_sym)) if opposite else 1.0
+        p_same = min(1.0, 2.0 * max(p_d, p_u)) if not opposite else 1.0
+
+        p_asym_family.append(p_asym)
+        p_mirror_family.append(p_mirror)
+        p_same_family.append(p_same)
+        staged.append(
+            {
+                "region_id": region_id,
+                "d_row": d_row,
+                "u_row": u_row,
+                "held": False,
+                "opposite": opposite,
+                "sum_eff": sum_eff,
+                "sum_se": sum_se,
+                "sum_low": sum_low,
+                "sum_high": sum_high,
+                "p_asym": p_asym,
+                "d_sig": abs(d_row["effect"]) - Z_95 * d_row["se"] >= min_effect,
+                "u_sig": abs(u_row["effect"]) - Z_95 * u_row["se"] >= min_effect,
+            }
+        )
+
+    bh_asym = benjamini_hochberg(p_asym_family)
+    bh_mirror = benjamini_hochberg(p_mirror_family)
+    bh_same = benjamini_hochberg(p_same_family)
+
+    counts: dict[str, int] = {
+        "reciprocal_mirror": 0,
+        "same_direction_concordant": 0,
+        "asymmetric_dosage": 0,
+        "unresolved": 0,
+        "held_unmatched_region": 0,
+    }
+    regions_out: list[ReciprocalDosageRegion] = []
+
+    for idx, item in enumerate(staged):
+        region_id = str(item["region_id"])
+        d_row = item["d_row"]
+        u_row = item["u_row"]
+        if item["held"]:
+            cls: DosageLabel = "held_unmatched_region"
+            counts[cls] += 1
+            regions_out.append(
+                {
+                    "region_id": region_id,
+                    "deletion_effect": float(d_row["effect"]) if isinstance(d_row, dict) else None,
+                    "deletion_se": float(d_row["se"]) if isinstance(d_row, dict) else None,
+                    "duplication_effect": (
+                        float(u_row["effect"]) if isinstance(u_row, dict) else None
+                    ),
+                    "duplication_se": float(u_row["se"]) if isinstance(u_row, dict) else None,
+                    "opposite_sign": None,
+                    "sum_effect": None,
+                    "sum_se": None,
+                    "p_asymmetry": None,
+                    "q_bh": None,
+                    "classification": cls,
+                }
+            )
+            continue
+
+        assert isinstance(d_row, dict) and isinstance(u_row, dict)
+        opposite = bool(item["opposite"])
+        sum_eff = float(item["sum_eff"])  # type: ignore[arg-type]
+        sum_se = float(item["sum_se"])  # type: ignore[arg-type]
+        sum_low = float(item["sum_low"])  # type: ignore[arg-type]
+        sum_high = float(item["sum_high"])  # type: ignore[arg-type]
+        p_asym = float(item["p_asym"])  # type: ignore[arg-type]
+        d_sig = bool(item["d_sig"])
+        u_sig = bool(item["u_sig"])
+
+        q_asym = bh_asym["results"][idx]["q_bh"]
+        q_mir = bh_mirror["results"][idx]["q_bh"]
+        q_sam = bh_same["results"][idx]["q_bh"]
 
         if (
             opposite
@@ -346,63 +576,67 @@ def evaluate_reciprocal_dosage(
             and u_sig
             and sum_low >= -symmetry_margin
             and sum_high <= symmetry_margin
+            and q_mir is not None
+            and q_mir <= bh_alpha
         ):
-            cls: Literal[
-                "reciprocal_mirror",
-                "same_direction_concordant",
-                "asymmetric_dosage",
-                "unresolved",
-            ] = "reciprocal_mirror"
-        elif (not opposite) and d_sig and u_sig:
+            cls = "reciprocal_mirror"
+        elif (not opposite) and d_sig and u_sig and q_sam is not None and q_sam <= bh_alpha:
             cls = "same_direction_concordant"
-        elif (sum_low > symmetry_margin or sum_high < -symmetry_margin) and (d_sig or u_sig):
+        elif (
+            (sum_low > symmetry_margin or sum_high < -symmetry_margin)
+            and (d_sig or u_sig)
+            and q_asym is not None
+            and q_asym <= bh_alpha
+        ):
             cls = "asymmetric_dosage"
         else:
             cls = "unresolved"
 
         counts[cls] += 1
-        pvals.append(p_asym)
         regions_out.append(
             {
                 "region_id": region_id,
-                "deletion_effect": d_row["effect"],
-                "deletion_se": d_row["se"],
-                "duplication_effect": u_row["effect"],
-                "duplication_se": u_row["se"],
+                "deletion_effect": float(d_row["effect"]),
+                "deletion_se": float(d_row["se"]),
+                "duplication_effect": float(u_row["effect"]),
+                "duplication_se": float(u_row["se"]),
                 "opposite_sign": opposite,
                 "sum_effect": sum_eff,
                 "sum_se": sum_se,
                 "p_asymmetry": p_asym,
+                "q_bh": q_asym,
                 "classification": cls,
             }
         )
 
     return {
         "n_regions": len(regions_out),
+        "tested_regions": tested_count,
         "opposite_sign_count": opp_count,
-        "opposite_sign_fraction": opp_count / len(regions_out),
+        "opposite_sign_fraction": opp_count / tested_count,
+        "bh_alpha": bh_alpha,
         "counts": counts,
-        "bh_summary": benjamini_hochberg(pvals),
+        "bh_summary": bh_asym,
         "regions": regions_out,
     }
 
 
 def _solve_linear_system(matrix: list[list[float]], rhs: list[float]) -> list[float]:
     n = len(rhs)
-    aug = [row[:] + [val] for row, val in zip(matrix, rhs, strict=True)]
+    aug = [row[:] + [rhs[i]] for i, row in enumerate(matrix)]
     for col in range(n):
         pivot = max(range(col, n), key=lambda r: abs(aug[r][col]))
         aug[col], aug[pivot] = aug[pivot], aug[col]
         diag = aug[col][col]
         if abs(diag) < 1e-12:
-            raise ValueError("Singular normal equations matrix")
-        for c in range(col, n + 1):
-            aug[col][c] /= diag
+            raise ValueError("Singular design matrix in ridge regression")
+        for j in range(col, n + 1):
+            aug[col][j] /= diag
         for r in range(n):
             if r != col:
                 factor = aug[r][col]
-                for c in range(col, n + 1):
-                    aug[r][c] -= factor * aug[col][c]
+                for j in range(col, n + 1):
+                    aug[r][j] -= factor * aug[col][j]
     return [aug[i][n] for i in range(n)]
 
 
@@ -413,10 +647,11 @@ def _fit_predict_ridge(
     *,
     ridge_alpha: float = 1e-2,
 ) -> list[float]:
-    if not x_train[0]:
+    n_feat = len(x_train[0]) if x_train else 0
+    if n_feat == 0:
         mean_y = sum(y_train) / len(y_train)
         return [mean_y for _ in x_test]
-    p = len(x_train[0]) + 1
+    p = n_feat + 1
     xtx = [[0.0] * p for _ in range(p)]
     xty = [0.0] * p
     for row, target in zip(x_train, y_train, strict=True):
@@ -443,8 +678,8 @@ def run_ontology_ablation(
         raise ValueError(f"n_folds must be >= 2; got {n_folds}")
     ref_clean = validate_disease_rows(reference_rows)
     cmp_clean = validate_disease_rows(comparator_rows)
-    ref_map = {r["region_id"]: r for r in ref_clean}
-    cmp_map = {r["region_id"]: r for r in cmp_clean}
+    ref_map = _unique_region_map(ref_clean, "reference_rows")
+    cmp_map = _unique_region_map(cmp_clean, "comparator_rows")
     common = sorted(set(ref_map) & set(cmp_map))
     if len(common) < n_folds:
         raise ValueError(f"Need at least {n_folds} overlapping regions; got {len(common)}")
@@ -565,9 +800,7 @@ def _build_synthetic_scenarios(
         return ref_rows, cmp_rows
 
     s1_r, s1_c = make_pair("SYN_KAB", "Kabuki", "pool_k", "SYN_SOT", "Sotos", "pool_s", "shared")
-    s2_r, s2_c = make_pair(
-        "SYN_SOT", "Sotos", "pool_s", "SYN_WEA", "Weaver", "pool_w", "divergent"
-    )
+    s2_r, s2_c = make_pair("SYN_SOT", "Sotos", "pool_s", "SYN_WEA", "Weaver", "pool_w", "divergent")
     s3_r, s3_c = make_pair(
         "SYN_DEL", "7q11_del", "pool_d", "SYN_DUP", "7q11_dup", "pool_u", "reciprocal"
     )
@@ -626,12 +859,13 @@ def render_readme(report: QualificationReport) -> str:
         "",
         "## Synthetic Scenario Summary",
         "",
-        "| Scenario | Independent | Shared | Divergent | Unresolved | Ont Gain |",
+        "| Scenario | Independent | Shared | Divergent | Held | Ont Gain |",
         "| --- | --- | ---: | ---: | ---: | --- |",
     ]
     for item in report["scenarios"]:
         cmp = item["comparison"]
         cnt = cmp["counts"]
+        held = cnt["held_dependence_blocked"] + cnt["held_unmatched_region"]
         ont_gain = (
             str(item["ablation"]["ontology_adds_predictive_value"])
             if item["ablation"] is not None
@@ -640,7 +874,7 @@ def render_readme(report: QualificationReport) -> str:
         lines.append(
             f"| {item['scenario']} | {cmp['independent_replication_admitted']} "
             f"| {cnt['shared_concordant']} | {cnt['disease_divergent']} "
-            f"| {cnt['unresolved_insufficient_evidence']} | {ont_gain} |"
+            f"| {held} | {ont_gain} |"
         )
     lines.append("")
     return "\n".join(lines)

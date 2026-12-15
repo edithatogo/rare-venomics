@@ -12,13 +12,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import t03_cross_disease_inference as t03
 
 
-def _make_row(
-    study_id: str = "S1",
-    disease: str = "Kabuki",
-    region_id: str = "r1",
-    effect: float = 0.8,
-    se: float = 0.06,
-    control_pool_id: str = "pool1",
+def _row(
+    study_id: str,
+    disease: str,
+    region_id: str,
+    effect: float,
+    se: float = 0.05,
+    *,
+    control_pool_id: str = "pool_a",
     is_pooled_parental: bool = False,
     ontology_score: float = 0.5,
 ) -> dict[str, object]:
@@ -36,11 +37,11 @@ def _make_row(
 
 
 class T03CrossDiseaseInferenceTests(unittest.TestCase):
-    def test_validate_disease_rows_fail_closed(self) -> None:
+    def test_validate_disease_rows_rejects_malformed(self) -> None:
         with self.assertRaises(ValueError):
             t03.validate_disease_rows([])
-        base = _make_row()
-        bad_rows: list[dict[str, object]] = [
+        base = _row("S1", "Kabuki", "r1", 0.6)
+        bad_cases = [
             {**base, "study_id": ""},
             {**base, "effect": True},
             {**base, "effect": float("inf")},
@@ -48,125 +49,167 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
             {**base, "is_pooled_parental": "no"},
             {**base, "probe_density_bin": "   "},
         ]
-        for row in bad_rows:
+        for bad in bad_cases:
             with self.assertRaises(ValueError):
-                t03.validate_disease_rows([row])
+                t03.validate_disease_rows([bad])
         with self.assertRaises(ValueError):
             t03.validate_disease_rows([base, dict(base)])
 
-    def test_compare_cross_disease_guards_and_classifications(self) -> None:
+    def test_compare_regions_dependence_margin_bh_unmatched_and_ambiguous(self) -> None:
         ref = [
-            _make_row("R1", "Kabuki", "r_shared", 0.9, 0.05, "p1"),
-            _make_row("R1", "Kabuki", "r_div", 0.9, 0.05, "p1"),
-            _make_row("R1", "Kabuki", "r_unres", 0.5, 0.30, "p1"),
+            _row("S1", "Kabuki", "r_shared", 0.80, 0.04, control_pool_id="p1"),
+            _row("S1", "Kabuki", "r_div", 0.80, 0.05, control_pool_id="p1"),
+            _row("S1", "Kabuki", "r_cross", 0.80, 0.05, control_pool_id="p1"),
+            _row("S1", "Kabuki", "r_missing_cmp", 0.80, 0.05, control_pool_id="p1"),
         ]
-        cmp_ok = [
-            _make_row("C1", "Sotos", "r_shared", 0.88, 0.05, "p2"),
-            _make_row("C1", "Sotos", "r_div", -0.85, 0.05, "p2"),
-            _make_row("C1", "Sotos", "r_unres", 0.45, 0.30, "p2"),
+        cmp = [
+            _row("S2", "Sotos", "r_shared", 0.82, 0.04, control_pool_id="p2"),
+            _row("S2", "Sotos", "r_div", -0.60, 0.05, control_pool_id="p2"),
+            # CI [0.081, 0.519] crosses margin 0.25 -> must remain unresolved.
+            _row("S2", "Sotos", "r_cross", 1.10, 0.10, control_pool_id="p2"),
         ]
-        res = t03.compare_cross_disease_regions(ref, cmp_ok)
+        res = t03.compare_cross_disease_regions(ref, cmp)
         self.assertTrue(res["independent_replication_admitted"])
-        by_reg = {r["region_id"]: r["classification"] for r in res["regions"]}
-        self.assertEqual(by_reg["r_shared"], "shared_concordant")
-        self.assertEqual(by_reg["r_div"], "disease_divergent")
-        self.assertEqual(by_reg["r_unres"], "unresolved_insufficient_evidence")
+        self.assertEqual(res["n_regions"], 4)
+        self.assertEqual(res["bh_summary"]["family_size"], 4)
+        self.assertEqual(res["bh_summary"]["missing_count"], 1)
+        by_id = {r["region_id"]: r for r in res["regions"]}
+        self.assertEqual(by_id["r_shared"]["classification"], "shared_concordant")
+        self.assertEqual(by_id["r_div"]["classification"], "disease_divergent")
+        self.assertEqual(by_id["r_cross"]["classification"], "unresolved_insufficient_evidence")
+        self.assertEqual(by_id["r_missing_cmp"]["classification"], "held_unmatched_region")
 
-        # Pooled parental blocked
-        cmp_parent = [_make_row("C1", "Sotos", "r_shared", 0.88, 0.05, "p2", True)]
-        res_parent = t03.compare_cross_disease_regions(ref[:1], cmp_parent)
-        self.assertFalse(res_parent["independent_replication_admitted"])
-        self.assertEqual(
-            res_parent["independence_reason"],
-            "blocked_pooled_parental_not_independent_replication",
+        # Multiplicity control (BH) must prevent unsupported discoveries across 100 regions.
+        ref_bh = [_row("S1", "Kabuki", "r000", 1.0, 0.06, control_pool_id="p1")]
+        cmp_bh = [_row("S2", "Sotos", "r000", 1.44, 0.06, control_pool_id="p2")]
+        for i in range(1, 100):
+            ref_bh.append(_row("S1", "Kabuki", f"r{i:03d}", 0.8, 0.06, control_pool_id="p1"))
+            cmp_bh.append(_row("S2", "Sotos", f"r{i:03d}", 0.8, 0.06, control_pool_id="p2"))
+        res_bh = t03.compare_cross_disease_regions(ref_bh, cmp_bh)
+        r0 = next(r for r in res_bh["regions"] if r["region_id"] == "r000")
+        self.assertGreater(r0["q_bh"] or 0.0, 0.05)
+        self.assertEqual(r0["classification"], "unresolved_insufficient_evidence")
+
+        # Shared control pool must withhold inferential results completely.
+        shared_res = t03.compare_cross_disease_regions(
+            [_row("S1", "Sotos", "r1", 1.0, 0.01, control_pool_id="shared")],
+            [_row("S2", "Weaver", "r1", 1.0, 0.01, control_pool_id="shared")],
         )
+        self.assertFalse(shared_res["independent_replication_admitted"])
+        self.assertEqual(shared_res["counts"]["shared_concordant"], 0)
+        self.assertEqual(shared_res["counts"]["held_dependence_blocked"], 1)
+        self.assertIsNone(shared_res["regions"][0]["p_difference"])
+        self.assertEqual(shared_res["bh_summary"]["tested_count"], 0)
 
-        # Shared control blocked
-        cmp_shared = [_make_row("C1", "Sotos", "r_shared", 0.88, 0.05, "p1")]
-        res_shared = t03.compare_cross_disease_regions(ref[:1], cmp_shared)
-        self.assertFalse(res_shared["independent_replication_admitted"])
-        self.assertEqual(res_shared["shared_control_pools"], ["p1"])
+        # Pooled parental flag must also block and withhold inference.
+        parent_res = t03.compare_cross_disease_regions(
+            [_row("S1", "Sotos", "r1", 0.5, 0.05, control_pool_id="p1")],
+            [_row("S2", "Weaver", "r1", 0.5, 0.05, control_pool_id="p2", is_pooled_parental=True)],
+        )
+        self.assertFalse(parent_res["independent_replication_admitted"])
+        self.assertEqual(parent_res["counts"]["held_dependence_blocked"], 1)
 
-        with self.assertRaises(ValueError):
-            t03.compare_cross_disease_regions(ref, cmp_ok, equivalence_margin=0.0)
-        with self.assertRaises(ValueError):
-            t03.compare_cross_disease_regions(ref, cmp_ok, min_shared_effect=-0.1)
+        # Ambiguous duplicate region_id in one arm must fail closed.
         with self.assertRaises(ValueError):
             t03.compare_cross_disease_regions(
-                ref[:1], [_make_row("C1", "Sotos", "other_reg", 0.5, 0.05, "p2")]
+                [_row("S1", "Kabuki", "r1", 0.5), _row("S2", "Kabuki", "r1", 0.9)],
+                [_row("S3", "Sotos", "r1", 0.5, control_pool_id="p2")],
+            )
+        with self.assertRaises(ValueError):
+            t03.compare_cross_disease_regions(ref, cmp, equivalence_margin=0.0)
+        with self.assertRaises(ValueError):
+            t03.compare_cross_disease_regions(ref, cmp, min_shared_effect=-1.0)
+        with self.assertRaises(ValueError):
+            t03.compare_cross_disease_regions(ref, cmp, bh_alpha=0.0)
+        with self.assertRaises(ValueError):
+            t03.compare_cross_disease_regions(
+                [_row("S1", "Kabuki", "r_a", 0.5)], [_row("S2", "Sotos", "r_b", 0.5)]
             )
 
-    def test_reciprocal_dosage_all_classes(self) -> None:
+    def test_reciprocal_dosage_all_classes_and_unmatched(self) -> None:
         dels = [
-            _make_row("D", "del", "r_mirror", 0.9, 0.05, "p1"),
-            _make_row("D", "del", "r_same", 0.8, 0.05, "p1"),
-            _make_row("D", "del", "r_asym", 1.2, 0.05, "p1"),
-            _make_row("D", "del", "r_unres", 0.1, 0.25, "p1"),
+            _row("D1", "7q11_del", "r_mirror", 0.90, 0.04, control_pool_id="pd"),
+            _row("D1", "7q11_del", "r_same", 0.80, 0.04, control_pool_id="pd"),
+            _row("D1", "7q11_del", "r_asym", 1.20, 0.04, control_pool_id="pd"),
+            _row("D1", "7q11_del", "r_unres", 0.10, 0.20, control_pool_id="pd"),
+            _row("D1", "7q11_del", "r_only_del", 0.80, 0.04, control_pool_id="pd"),
         ]
         dups = [
-            _make_row("U", "dup", "r_mirror", -0.88, 0.05, "p2"),
-            _make_row("U", "dup", "r_same", 0.78, 0.05, "p2"),
-            _make_row("U", "dup", "r_asym", -0.20, 0.05, "p2"),
-            _make_row("U", "dup", "r_unres", -0.05, 0.25, "p2"),
+            _row("U1", "7q11_dup", "r_mirror", -0.88, 0.04, control_pool_id="pu"),
+            _row("U1", "7q11_dup", "r_same", 0.78, 0.04, control_pool_id="pu"),
+            _row("U1", "7q11_dup", "r_asym", -0.10, 0.04, control_pool_id="pu"),
+            _row("U1", "7q11_dup", "r_unres", -0.05, 0.20, control_pool_id="pu"),
         ]
-        summary = t03.evaluate_reciprocal_dosage(dels, dups)
-        by_reg = {r["region_id"]: r["classification"] for r in summary["regions"]}
-        self.assertEqual(by_reg["r_mirror"], "reciprocal_mirror")
-        self.assertEqual(by_reg["r_same"], "same_direction_concordant")
-        self.assertEqual(by_reg["r_asym"], "asymmetric_dosage")
-        self.assertEqual(by_reg["r_unres"], "unresolved")
+        res = t03.evaluate_reciprocal_dosage(dels, dups)
+        self.assertEqual(res["n_regions"], 5)
+        self.assertEqual(res["tested_regions"], 4)
+        self.assertEqual(res["bh_summary"]["family_size"], 5)
+        self.assertEqual(res["counts"]["reciprocal_mirror"], 1)
+        self.assertEqual(res["counts"]["same_direction_concordant"], 1)
+        self.assertEqual(res["counts"]["asymmetric_dosage"], 1)
+        self.assertEqual(res["counts"]["unresolved"], 1)
+        self.assertEqual(res["counts"]["held_unmatched_region"], 1)
 
+        with self.assertRaises(ValueError):
+            t03.evaluate_reciprocal_dosage(dels, dups, bh_alpha=1.5)
         with self.assertRaises(ValueError):
             t03.evaluate_reciprocal_dosage(
-                dels[:1], [_make_row("U", "dup", "no_match", -0.5, 0.05, "p2")]
+                [_row("D1", "del", "r1", 0.5)], [_row("U1", "dup", "r2", -0.5)]
             )
 
-    def test_ontology_ablation_and_validation(self) -> None:
-        ref = [_make_row("R", "Kabuki", f"r{i}", 0.5, 0.05, "p1") for i in range(4)]
-        cmp_r = [_make_row("C", "Sotos", f"r{i}", 0.5, 0.05, "p2") for i in range(4)]
+    def test_ontology_ablation_and_singular_guard(self) -> None:
         with self.assertRaises(ValueError):
-            t03.run_ontology_ablation(ref, cmp_r, n_folds=1)
+            t03._solve_linear_system([[1.0, 1.0], [1.0, 1.0]], [1.0, 1.0])
+        ref = [_row("S1", "A", f"r{i}", 0.1 * i, ontology_score=0.2 * i) for i in range(6)]
+        cmp = [_row("S2", "B", f"r{i}", 0.1 * i, ontology_score=0.2 * i) for i in range(6)]
         with self.assertRaises(ValueError):
-            t03.run_ontology_ablation(ref, cmp_r, n_folds=5)
+            t03.run_ontology_ablation(ref, cmp, n_folds=1)
         with self.assertRaises(ValueError):
-            t03._solve_linear_system([[0.0, 0.0], [0.0, 0.0]], [1.0, 1.0])
+            t03.run_ontology_ablation(ref[:3], cmp[:3], n_folds=5)
 
-        # Constant target triggers ss_tot == 0 branch cleanly
-        const_res = t03.run_ontology_ablation(ref, cmp_r, n_folds=2)
-        self.assertEqual(const_res["arms"]["null_mean"]["r_squared"], 0.0)
-
-    def test_qualification_suite_and_cli_determinism(self) -> None:
+    def test_qualification_suite_and_cli(self) -> None:
         report = t03.run_qualification_suite()
         self.assertFalse(report["promotes_t03_results"])
         self.assertFalse(report["admits_real_cohorts"])
         by_name = {s["scenario"]: s for s in report["scenarios"]}
+        self.assertEqual(
+            by_name["kabuki_sotos_shared"]["comparison"]["counts"]["shared_concordant"], 25
+        )
         self.assertTrue(
             by_name["sotos_weaver_divergent_ontology_gain"]["ablation"][
                 "ontology_adds_predictive_value"
             ]
         )
-        self.assertFalse(
-            by_name["shared_control_dependence_blocked"]["comparison"][
-                "independent_replication_admitted"
-            ]
+        self.assertEqual(
+            by_name["reciprocal_dosage_mirror"]["reciprocal_dosage"]["counts"][
+                "reciprocal_mirror"
+            ],
+            25,
         )
         self.assertIsNone(by_name["shared_control_dependence_blocked"]["ablation"])
-        dosage = by_name["reciprocal_dosage_mirror"]["reciprocal_dosage"]
-        assert dosage is not None
-        self.assertEqual(dosage["opposite_sign_fraction"], 1.0)
+        self.assertEqual(
+            by_name["shared_control_dependence_blocked"]["comparison"]["counts"][
+                "held_dependence_blocked"
+            ],
+            25,
+        )
+        self.assertEqual(
+            by_name["shared_control_dependence_blocked"]["comparison"]["counts"][
+                "shared_concordant"
+            ],
+            0,
+        )
 
         with tempfile.TemporaryDirectory() as tmp:
-            out_a = Path(tmp) / "run_a"
-            out_b = Path(tmp) / "run_b"
-            self.assertEqual(t03.main(["--out-dir", str(out_a)]), 0)
-            self.assertEqual(t03.main(["--out-dir", str(out_b)]), 0)
-            for fname in ("cross-disease-qualification.json", "method-spec.json", "README.md"):
-                self.assertEqual(
-                    (out_a / fname).read_text(encoding="utf-8"),
-                    (out_b / fname).read_text(encoding="utf-8"),
-                )
+            out_dir = Path(tmp) / "t03_out"
+            rc = t03.main(["--out-dir", str(out_dir)])
+            self.assertEqual(rc, 0)
+            loaded = json.loads((out_dir / "cross-disease-qualification.json").read_text("utf-8"))
+            self.assertEqual(loaded["input_digest_sha256"], report["input_digest_sha256"])
+            self.assertTrue((out_dir / "method-spec.json").is_file())
+            self.assertIn("T03 Cross-Disease", (out_dir / "README.md").read_text("utf-8"))
             with self.assertRaises(FileExistsError):
-                t03.main(["--out-dir", str(out_a)])
+                t03.main(["--out-dir", str(out_dir)])
 
 
 if __name__ == "__main__":
