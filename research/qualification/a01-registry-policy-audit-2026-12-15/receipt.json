@@ -1,0 +1,403 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A01-REGISTRY-POLICY-AUDIT-01",
+  "milestone": "A01.registry_policy",
+  "audit_date": "2026-12-15",
+  "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "offline_only": true,
+  "promotes_a01": false,
+  "promotes_milestones": false,
+  "audit_passed": true,
+  "audit_status": "passed",
+  "summary": {
+    "governance_files_checked": 10,
+    "governance_files_passed": 10,
+    "milestones_validated": 71,
+    "dependency_edges": 114,
+    "dag_acyclic": true,
+    "guarded_milestones_checked": 15,
+    "guarded_milestones_non_promoted": 15,
+    "ruleset_provided": true,
+    "ruleset_passed": true,
+    "synthetic_controls_total": 15,
+    "synthetic_controls_passed": 15,
+    "total_findings": 0,
+    "findings_by_code": {}
+  },
+  "findings": [],
+  "governance_files": [
+    {
+      "path": "AGENTS.md",
+      "kind": "text",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 4493,
+      "sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107",
+      "required_markers": [
+        "# ",
+        "conductor/policy/current.md",
+        "conductor/dependencies.json",
+        "work package"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "SECURITY.md",
+      "kind": "text",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 2722,
+      "sha256": "d983536a717400b4c8b225ada069c1d6f6059d30f5af47e7c60aa5eb7f0b7308",
+      "required_markers": [
+        "# ",
+        "vulnerability",
+        "CONTRIBUTING.md"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "kind": "text",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 3366,
+      "sha256": "eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5",
+      "required_markers": [
+        "# ",
+        "AGENTS.md",
+        "SECURITY.md"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "security-insights.yml",
+      "kind": "text",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 3598,
+      "sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4",
+      "required_markers": [
+        "header:",
+        "schema-version:",
+        "project:",
+        "repository:",
+        "vulnerability-reporting:"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": ".bestpractices.json",
+      "kind": "json",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 24322,
+      "sha256": "2f661f931940732c76d296fd3888e9a3028b291ba244aa344d181caff590e986",
+      "required_markers": [
+        "name",
+        "repo_url",
+        "license"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "CITATION.cff",
+      "kind": "text",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 377,
+      "sha256": "efa93a052af72a31bf4bc5146f55ac6b1975de78465eff0115969047c875b39b",
+      "required_markers": [
+        "cff-version:",
+        "title:",
+        "authors:",
+        "repository-code:",
+        "license:"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "codemeta.json",
+      "kind": "json",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 687,
+      "sha256": "5847a578039388f5ae82edf030b79d3379e6d10d7f2d665d9e985c86df26c695",
+      "required_markers": [
+        "@context",
+        "@type",
+        "name",
+        "codeRepository",
+        "license",
+        "author"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "conductor/policy/current.md",
+      "kind": "text",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 10427,
+      "sha256": "497e40a334be7512a20cc51fac26ac48c2e1a17d09fee3c4196a0b327b46b520",
+      "required_markers": [
+        "# ",
+        "AGENTS.md",
+        "dependencies.json"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "conductor/workflow.md",
+      "kind": "text",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 8569,
+      "sha256": "2bc69d93c512258380fa9f79bd46e4543106cfe4b6c120fecf982aa4246f5797",
+      "required_markers": [
+        "# ",
+        "work-packages.json",
+        "dependencies.json"
+      ],
+      "missing_markers": [],
+      "passed": true
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "kind": "json",
+      "present": true,
+      "non_empty": true,
+      "size_bytes": 99855,
+      "sha256": "6ba2d1f8da6e772abd3e0213b863c21fa1fbdc329950650a9b2ce3ad6766cabc",
+      "required_markers": [
+        "schema_version",
+        "milestones"
+      ],
+      "missing_markers": [],
+      "passed": true
+    }
+  ],
+  "dependency_dag": {
+    "path": "conductor/dependencies.json",
+    "sha256": "6ba2d1f8da6e772abd3e0213b863c21fa1fbdc329950650a9b2ce3ad6766cabc",
+    "milestone_count": 71,
+    "edge_count": 114,
+    "status_counts": {
+      "blocked_external": 2,
+      "complete": 43,
+      "conditional": 12,
+      "in_progress": 12,
+      "not_observed": 1,
+      "planned": 1
+    },
+    "dag_acyclic": true,
+    "topological_order_count": 71,
+    "cyclic_or_blocked_milestones": [],
+    "guarded_empirical_milestones": {
+      "T02.results": "in_progress",
+      "T03.results": "planned",
+      "T04.results": "conditional",
+      "T05.regulatory_model_eval": "conditional",
+      "T05.results": "conditional",
+      "T05.structure_context": "conditional",
+      "T06.clinical_susceptibility_feasibility": "conditional",
+      "T06.pgx_benchmark": "conditional",
+      "T06.pgx_reference": "in_progress",
+      "T06.toxicology_sources": "in_progress",
+      "V01.extraction_method": "conditional",
+      "V01.model_reference": "conditional",
+      "V01.model_successor": "conditional",
+      "V01.model_synthesis": "conditional",
+      "V01.therapeutic_evidence_model": "conditional"
+    },
+    "passed": true
+  },
+  "ruleset_audit": {
+    "provided": true,
+    "source": "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
+    "enforcement": "active",
+    "bypass_count": 0,
+    "solo_maintainer_lockout_safe": true,
+    "required_approving_review_count": 0,
+    "require_code_owner_review": false,
+    "require_last_push_approval": false,
+    "required_review_thread_resolution": true,
+    "strict_required_status_checks_policy": true,
+    "observed_status_check_contexts": [
+      "codecov/patch",
+      "dependency-review",
+      "privacy-and-secrets",
+      "strict-verification"
+    ],
+    "observed_status_check_providers": {
+      "codecov/patch": [
+        254
+      ],
+      "dependency-review": [
+        15368
+      ],
+      "privacy-and-secrets": [
+        15368
+      ],
+      "strict-verification": [
+        15368
+      ]
+    },
+    "missing_status_check_contexts": [],
+    "mismatched_status_check_providers": [],
+    "passed": true,
+    "sha256": "cadbaede6f8a54cd8da4a981c6d9567c29e888fce558970e0cdbd08bb714cd90"
+  },
+  "synthetic_controls": {
+    "schema_version": 1,
+    "work_package_id": "WP-A01-REGISTRY-POLICY-AUDIT-01",
+    "milestone": "A01.registry_policy",
+    "promotes_a01": false,
+    "promotes_milestones": false,
+    "controls_total": 15,
+    "controls_passed": 15,
+    "all_passed": true,
+    "cases": [
+      {
+        "name": "positive_valid_repo_and_ruleset",
+        "kind": "positive",
+        "expected_code": null,
+        "observed_codes": [],
+        "passed": true
+      },
+      {
+        "name": "negative_lockout_approving_reviews",
+        "kind": "negative",
+        "expected_code": "solo_maintainer_lockout",
+        "observed_codes": [
+          "solo_maintainer_lockout"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_lockout_code_owner_review",
+        "kind": "negative",
+        "expected_code": "solo_maintainer_lockout",
+        "observed_codes": [
+          "solo_maintainer_lockout"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_lockout_last_push_approval",
+        "kind": "negative",
+        "expected_code": "solo_maintainer_lockout",
+        "observed_codes": [
+          "solo_maintainer_lockout"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_multi_rule_lockout",
+        "kind": "negative",
+        "expected_code": "solo_maintainer_lockout",
+        "observed_codes": [
+          "solo_maintainer_lockout"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_missing_required_context",
+        "kind": "negative",
+        "expected_code": "missing_required_status_check",
+        "observed_codes": [
+          "missing_required_status_check"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_wrong_status_check_provider",
+        "kind": "negative",
+        "expected_code": "status_check_provider_mismatch",
+        "observed_codes": [
+          "status_check_provider_mismatch"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_missing_status_check_provider",
+        "kind": "negative",
+        "expected_code": "status_check_provider_mismatch",
+        "observed_codes": [
+          "status_check_provider_mismatch"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_strict_checks_disabled",
+        "kind": "negative",
+        "expected_code": "strict_status_checks_disabled",
+        "observed_codes": [
+          "strict_status_checks_disabled"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_thread_resolution_disabled",
+        "kind": "negative",
+        "expected_code": "review_thread_resolution_disabled",
+        "observed_codes": [
+          "review_thread_resolution_disabled"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_dag_cycle",
+        "kind": "negative",
+        "expected_code": "dependency_cycle_detected",
+        "observed_codes": [
+          "dependency_cycle_detected"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_dangling_dependency",
+        "kind": "negative",
+        "expected_code": "dangling_dependency_reference",
+        "observed_codes": [
+          "dangling_dependency_reference"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_unauthorized_promotion",
+        "kind": "negative",
+        "expected_code": "unauthorized_empirical_promotion",
+        "observed_codes": [
+          "unauthorized_empirical_promotion"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_missing_governance_file",
+        "kind": "negative",
+        "expected_code": "missing_governance_file",
+        "observed_codes": [
+          "missing_governance_file"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_duplicate_json_key",
+        "kind": "negative",
+        "expected_code": "duplicate_json_key",
+        "observed_codes": [
+          "duplicate_json_key"
+        ],
+        "passed": true
+      }
+    ]
+  }
+}
