@@ -1,0 +1,39 @@
+{
+  "id": "WP-T04-INCREMENTAL-REFIT-01",
+  "objective": "Implement an offline Python standard-library qualification harness for T04.06-T04.07 covering fail-closed study-region effect validation, analytic normal-normal empirical Bayes regional posteriors, exact incremental joint-refit versus conjugate sequential updating and naive equal-weight wave pooling drift detection, prior-scale sensitivity sweeps, and leave-one-study-out (LOSO) influence auditing without admitting real cohorts or promoting T04.results.",
+  "status": "active",
+  "milestones": [
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t04-incremental-refit-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Validate (study_id, region_id, effect, se, cohort_batch_id) rows fail-closed, rejecting empty inputs, non-finite values, booleans passed as numbers, non-positive standard errors, and duplicate (study_id, region_id) keys.",
+    "Compute analytic normal-normal empirical-Bayes regional posteriors (pooled mean mu_hat, posterior mean theta_hat, posterior variance post_var, shrinkage factor B_i, and 95 percent credible intervals) under positive prior scale tau_prior.",
+    "Verify T04.07 incremental joint-refit invariance by matching full joint refits over studies_wave1 plus studies_wave2 against exact conjugate sequential updating within tolerance while flagging naive equal-weight wave-summary pooling drift.",
+    "Execute T04.06 prior-scale sensitivity sweeps across tau_prior grids and per-study leave-one-study-out (LOSO) refits reporting max absolute posterior shift, sign-flip count, interval-exclusion stability, most influential study, and stability status.",
+    "Provide deterministic CLI artifact generation (t04-incremental-refit-sensitivity.json, method-spec.json, and README.md) with overwrite refusal, strict typing, lint, contract validation, and at least 96 percent branch coverage using stdlib only."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t04-hierarchical/spec.md",
+    "conductor/tracks/t04-hierarchical/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T04-INCREMENTAL-REFIT-01.json",
+        "scripts/t04_incremental_refit_sensitivity.py",
+        "scripts/tests/test_t04_incremental_refit_sensitivity.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Offline synthetic qualification only; does not ingest or admit real clinical cohorts, does not activate E5 on patient data, and does not promote T04.results or modify conductor/dependencies.json or conductor/tracks.md.",
+    "Disjoint from scripts/t04_hierarchical_calibration.py and all existing work-package paths; adds zero third-party Python or Rust dependencies."
+  ]
+}
