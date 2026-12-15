@@ -7,7 +7,7 @@
   ],
   "integrator": "root",
   "branch": "science/t04-incremental-refit-20261215",
-  "pull_request": null,
+  "pull_request": 296,
   "acceptance": [
     "Validate (study_id, region_id, effect, se, cohort_batch_id) rows fail-closed, rejecting empty inputs, non-finite values, booleans passed as numbers, non-positive standard errors, and duplicate (study_id, region_id) keys.",
     "Compute analytic normal-normal empirical-Bayes regional posteriors (pooled mean mu_hat, posterior mean theta_hat, posterior variance post_var, shrinkage factor B_i, and 95 percent credible intervals) under positive prior scale tau_prior.",
