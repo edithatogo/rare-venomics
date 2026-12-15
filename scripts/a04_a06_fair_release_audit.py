@@ -1,0 +1,938 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Offline FAIR research software metadata and release-manifest assurance audit."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import re
+import sys
+import tomllib
+from collections import Counter
+from dataclasses import dataclass
+from pathlib import Path
+from typing import Any, cast
+
+WORK_PACKAGE_ID = "WP-A04-A06-FAIR-RELEASE-01"
+MILESTONES: tuple[str, str] = ("A04.fair_research_software", "A06.release_assurance")
+EXPECTED_LICENSE = "Apache-2.0"
+EXPECTED_REPOSITORY_URL = "https://github.com/edithatogo/rare-venomics"
+EXPECTED_TITLE = "Rare Venomics"
+SPDX_SCAN_LINE_LIMIT = 15
+
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+DOI_RE = re.compile(r"(?<![0-9A-Za-z])10\.\d{4,9}/[A-Za-z0-9._;()/-]+")
+SPDX_HEADER_RE = re.compile(r"SPDX-License-Identifier:[ \t]*([A-Za-z0-9.+()-]+)")
+SPDX_URL_RE = re.compile(r"^https?://spdx\.org/licenses/([A-Za-z0-9.+-]+?)(?:\.html|\.json)?$")
+CFF_KV_RE = re.compile(r"^([A-Za-z0-9_-]+):[ \t]*(.*)$")
+INTERNAL_REPOS: tuple[str, ...] = (
+    "edithatogo/rare-venomics",
+    "edithatogo/rare-omics-atlas",
+)
+
+
+@dataclass(frozen=True)
+class AuditFinding:
+    """Single deterministic finding detected during the FAIR and release audit."""
+
+    code: str
+    scope: str
+    path: str
+    detail: str
+
+    def to_dict(self) -> dict[str, str]:
+        return {
+            "code": self.code,
+            "scope": self.scope,
+            "path": self.path,
+            "detail": self.detail,
+        }
+
+
+def _sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as handle:
+        for chunk in iter(lambda: handle.read(65536), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _normalize_url(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip().rstrip("/")
+    return cleaned if cleaned else None
+
+
+def _normalize_license(value: str | None) -> str | None:
+    if value is None:
+        return None
+    cleaned = value.strip()
+    if not cleaned:
+        return None
+    match = SPDX_URL_RE.fullmatch(cleaned)
+    if match is not None:
+        return match.group(1)
+    return cleaned
+
+
+def _parse_cff_scalars(text: str) -> dict[str, str]:
+    """Parse top-level scalar key-value pairs from a CITATION.cff document."""
+    scalars: dict[str, str] = {}
+    for line in text.splitlines():
+        if not line or line[0] in (" ", "\t", "#"):
+            continue
+        match = CFF_KV_RE.match(line)
+        if match is None:
+            continue
+        key = match.group(1)
+        raw_val = match.group(2).strip()
+        if len(raw_val) >= 2 and raw_val[0] == raw_val[-1] and raw_val[0] in ("'", '"'):
+            raw_val = raw_val[1:-1]
+        scalars[key] = raw_val
+    return scalars
+
+
+def _find_dois(text: str) -> list[str]:
+    return sorted(set(DOI_RE.findall(text)))
+
+
+def _as_dict(value: object) -> dict[str, Any] | None:
+    if isinstance(value, dict):
+        return cast(dict[str, Any], value)
+    return None
+
+
+def _as_str(value: object) -> str | None:
+    if isinstance(value, str):
+        stripped = value.strip()
+        return stripped if stripped else None
+    return None
+
+
+def _audit_citation_cff(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    rel = "CITATION.cff"
+    path = repo_root / rel
+    if not path.is_file():
+        findings.append(AuditFinding("missing_metadata_file", "metadata", rel, "file not found"))
+        return {"exists": False}
+
+    text = path.read_text(encoding="utf-8")
+    scalars = _parse_cff_scalars(text)
+    license_id = _normalize_license(scalars.get("license"))
+    repo_code = _normalize_url(scalars.get("repository-code"))
+    url = _normalize_url(scalars.get("url"))
+    title = _as_str(scalars.get("title"))
+    dois = _find_dois(text)
+    explicit_doi = _as_str(scalars.get("doi"))
+    if explicit_doi is not None and explicit_doi not in dois:
+        dois = sorted({*dois, explicit_doi})
+
+    if license_id != EXPECTED_LICENSE:
+        findings.append(
+            AuditFinding(
+                "license_mismatch",
+                "metadata",
+                rel,
+                f"expected {EXPECTED_LICENSE}, got {license_id!r}",
+            )
+        )
+    if repo_code != EXPECTED_REPOSITORY_URL or url != EXPECTED_REPOSITORY_URL:
+        findings.append(
+            AuditFinding(
+                "repository_url_mismatch",
+                "metadata",
+                rel,
+                f"repository-code={repo_code!r}, url={url!r}",
+            )
+        )
+    if title != EXPECTED_TITLE:
+        findings.append(
+            AuditFinding(
+                "title_name_mismatch",
+                "metadata",
+                rel,
+                f"expected title {EXPECTED_TITLE!r}, got {title!r}",
+            )
+        )
+    if dois:
+        findings.append(
+            AuditFinding(
+                "fabricated_or_unverified_doi",
+                "metadata",
+                rel,
+                f"unexpected DOI present before archival release: {', '.join(dois)}",
+            )
+        )
+
+    return {
+        "exists": True,
+        "sha256": _sha256_file(path),
+        "cff_version": _as_str(scalars.get("cff-version")),
+        "title": title,
+        "license": license_id,
+        "repository_code": repo_code,
+        "url": url,
+        "dois_detected": dois,
+    }
+
+
+def _audit_codemeta(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    rel = "codemeta.json"
+    path = repo_root / rel
+    if not path.is_file():
+        findings.append(AuditFinding("missing_metadata_file", "metadata", rel, "file not found"))
+        return {"exists": False}
+
+    text = path.read_text(encoding="utf-8")
+    try:
+        parsed: object = json.loads(text)
+    except json.JSONDecodeError as exc:
+        findings.append(
+            AuditFinding("invalid_metadata_file", "metadata", rel, f"invalid JSON: {exc.msg}")
+        )
+        return {"exists": True, "valid_json": False}
+
+    data = _as_dict(parsed)
+    if data is None:
+        findings.append(
+            AuditFinding("invalid_metadata_file", "metadata", rel, "root must be a JSON object")
+        )
+        return {"exists": True, "valid_json": False}
+
+    raw_license = _as_str(data.get("license"))
+    license_id = _normalize_license(raw_license)
+    code_repo = _normalize_url(_as_str(data.get("codeRepository")))
+    url = _normalize_url(_as_str(data.get("url")))
+    name = _as_str(data.get("name"))
+    dois = _find_dois(text)
+    for key in ("doi", "identifier"):
+        val = _as_str(data.get(key))
+        if val is not None and val not in dois:
+            dois = sorted({*dois, val})
+
+    if license_id != EXPECTED_LICENSE:
+        findings.append(
+            AuditFinding(
+                "license_mismatch",
+                "metadata",
+                rel,
+                f"expected {EXPECTED_LICENSE}, got {license_id!r}",
+            )
+        )
+    if code_repo != EXPECTED_REPOSITORY_URL or url != EXPECTED_REPOSITORY_URL:
+        findings.append(
+            AuditFinding(
+                "repository_url_mismatch",
+                "metadata",
+                rel,
+                f"codeRepository={code_repo!r}, url={url!r}",
+            )
+        )
+    if name != EXPECTED_TITLE:
+        findings.append(
+            AuditFinding(
+                "title_name_mismatch",
+                "metadata",
+                rel,
+                f"expected name {EXPECTED_TITLE!r}, got {name!r}",
+            )
+        )
+    if dois:
+        findings.append(
+            AuditFinding(
+                "fabricated_or_unverified_doi",
+                "metadata",
+                rel,
+                f"unexpected DOI/identifier present before archival release: {', '.join(dois)}",
+            )
+        )
+
+    return {
+        "exists": True,
+        "valid_json": True,
+        "sha256": _sha256_file(path),
+        "name": name,
+        "license_raw": raw_license,
+        "license": license_id,
+        "code_repository": code_repo,
+        "url": url,
+        "dois_detected": dois,
+    }
+
+
+def _load_toml(
+    repo_root: Path, rel: str, findings: list[AuditFinding]
+) -> tuple[dict[str, Any] | None, str | None]:
+    path = repo_root / rel
+    if not path.is_file():
+        findings.append(AuditFinding("missing_metadata_file", "metadata", rel, "file not found"))
+        return None, None
+    try:
+        parsed = tomllib.loads(path.read_text(encoding="utf-8"))
+    except tomllib.TOMLDecodeError as exc:
+        findings.append(
+            AuditFinding("invalid_metadata_file", "metadata", rel, f"invalid TOML: {exc}")
+        )
+        return None, None
+    return parsed, _sha256_file(path)
+
+
+def _audit_hf_pyproject(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    rel = "tools/hf-release/pyproject.toml"
+    data, digest = _load_toml(repo_root, rel, findings)
+    if data is None:
+        return {"exists": (repo_root / rel).is_file()}
+
+    project = _as_dict(data.get("project")) or {}
+    name = _as_str(project.get("name"))
+    raw_lic = project.get("license")
+    lic_dict = _as_dict(raw_lic)
+    license_id = _normalize_license(
+        _as_str(lic_dict.get("text")) if lic_dict is not None else _as_str(raw_lic)
+    )
+    version = _as_str(project.get("version"))
+
+    if license_id != EXPECTED_LICENSE:
+        findings.append(
+            AuditFinding(
+                "license_mismatch",
+                "metadata",
+                rel,
+                f"expected {EXPECTED_LICENSE}, got {license_id!r}",
+            )
+        )
+    if name is None:
+        findings.append(
+            AuditFinding("title_name_mismatch", "metadata", rel, "missing project.name")
+        )
+
+    return {
+        "exists": True,
+        "sha256": digest,
+        "name": name,
+        "version": version,
+        "license": license_id,
+    }
+
+
+def _audit_catalogue_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    rel = "tools/catalogue/Cargo.toml"
+    data, digest = _load_toml(repo_root, rel, findings)
+    if data is None:
+        return {"exists": (repo_root / rel).is_file()}
+
+    package = _as_dict(data.get("package")) or {}
+    name = _as_str(package.get("name"))
+    license_id = _normalize_license(_as_str(package.get("license")))
+    version = _as_str(package.get("version"))
+    publish = package.get("publish")
+
+    if license_id != EXPECTED_LICENSE:
+        findings.append(
+            AuditFinding(
+                "license_mismatch",
+                "metadata",
+                rel,
+                f"expected {EXPECTED_LICENSE}, got {license_id!r}",
+            )
+        )
+    if name is None:
+        findings.append(
+            AuditFinding("title_name_mismatch", "metadata", rel, "missing package.name")
+        )
+
+    return {
+        "exists": True,
+        "sha256": digest,
+        "name": name,
+        "version": version,
+        "license": license_id,
+        "publish": publish,
+    }
+
+
+def _audit_sesame_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    rel = "tools/sesame-rs/Cargo.toml"
+    data, digest = _load_toml(repo_root, rel, findings)
+    if data is None:
+        return {"exists": (repo_root / rel).is_file()}
+
+    workspace = _as_dict(data.get("workspace")) or {}
+    ws_pkg = _as_dict(workspace.get("package")) or {}
+    license_id = _normalize_license(_as_str(ws_pkg.get("license")))
+    version = _as_str(ws_pkg.get("version"))
+    publish = ws_pkg.get("publish")
+    raw_members = workspace.get("members")
+    members = (
+        [item for item in cast(list[object], raw_members) if isinstance(item, str)]
+        if isinstance(raw_members, list)
+        else []
+    )
+
+    if license_id != EXPECTED_LICENSE:
+        findings.append(
+            AuditFinding(
+                "license_mismatch",
+                "metadata",
+                rel,
+                f"expected {EXPECTED_LICENSE}, got {license_id!r}",
+            )
+        )
+    if not members:
+        findings.append(
+            AuditFinding("title_name_mismatch", "metadata", rel, "missing workspace.members")
+        )
+
+    member_records: list[dict[str, Any]] = []
+    for member in sorted(members):
+        member_rel = f"tools/sesame-rs/{member}/Cargo.toml"
+        m_data, m_digest = _load_toml(repo_root, member_rel, findings)
+        if m_data is None:
+            member_records.append({"member": member, "exists": (repo_root / member_rel).is_file()})
+            continue
+        m_pkg = _as_dict(m_data.get("package")) or {}
+        m_name = _as_str(m_pkg.get("name"))
+        m_lic_raw = m_pkg.get("license")
+        m_lic_dict = _as_dict(m_lic_raw)
+        if m_lic_dict is not None and m_lic_dict.get("workspace") is True:
+            resolved_lic = license_id
+            inherited = True
+        else:
+            resolved_lic = _normalize_license(_as_str(m_lic_raw))
+            inherited = False
+        if resolved_lic != EXPECTED_LICENSE:
+            findings.append(
+                AuditFinding(
+                    "license_mismatch",
+                    "metadata",
+                    member_rel,
+                    f"expected {EXPECTED_LICENSE}, got {resolved_lic!r}",
+                )
+            )
+        member_records.append(
+            {
+                "member": member,
+                "exists": True,
+                "sha256": m_digest,
+                "name": m_name,
+                "license": resolved_lic,
+                "license_inherited_from_workspace": inherited,
+            }
+        )
+
+    return {
+        "exists": True,
+        "sha256": digest,
+        "version": version,
+        "license": license_id,
+        "publish": publish,
+        "members": member_records,
+    }
+
+
+def _audit_rights_boundary(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    readme_path = repo_root / "README.md"
+    dataset_rights_path = repo_root / "research" / "dataset-rights.md"
+    software_release_path = repo_root / "research" / "software-release.md"
+
+    readme_exists = readme_path.is_file()
+    readme_lower = readme_path.read_text(encoding="utf-8").lower() if readme_exists else ""
+    mentions_apache = "apache-2.0" in readme_lower or "apache license" in readme_lower
+    mentions_separation = "does not relicense" in readme_lower or "separate rights" in readme_lower
+    dataset_rights_exists = dataset_rights_path.is_file()
+    software_release_exists = software_release_path.is_file()
+
+    boundary_ok = (
+        readme_exists and mentions_apache and mentions_separation and dataset_rights_exists
+    )
+    if not boundary_ok:
+        findings.append(
+            AuditFinding(
+                "missing_rights_boundary",
+                "metadata",
+                "README.md",
+                "code-vs-dataset rights boundary statement or research/dataset-rights.md missing",
+            )
+        )
+
+    return {
+        "rights_boundary_documented": boundary_ok,
+        "readme_exists": readme_exists,
+        "readme_mentions_code_license": mentions_apache,
+        "readme_separates_dataset_rights": mentions_separation,
+        "dataset_rights_doc_exists": dataset_rights_exists,
+        "software_release_doc_exists": software_release_exists,
+    }
+
+
+def audit_metadata_consistency(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    """Cross-check software metadata consistency, DOI non-fabrication, and rights boundary."""
+    citation = _audit_citation_cff(repo_root, findings)
+    codemeta = _audit_codemeta(repo_root, findings)
+    hf_pyproject = _audit_hf_pyproject(repo_root, findings)
+    catalogue_cargo = _audit_catalogue_cargo(repo_root, findings)
+    sesame_cargo = _audit_sesame_cargo(repo_root, findings)
+    rights_boundary = _audit_rights_boundary(repo_root, findings)
+
+    metadata_findings = [item for item in findings if item.scope == "metadata"]
+    return {
+        "expected_license": EXPECTED_LICENSE,
+        "expected_repository_url": EXPECTED_REPOSITORY_URL,
+        "expected_title": EXPECTED_TITLE,
+        "doi_non_fabrication_passed": not any(
+            item.code == "fabricated_or_unverified_doi" for item in metadata_findings
+        ),
+        "all_licenses_consistent": not any(
+            item.code in ("license_mismatch", "missing_metadata_file", "invalid_metadata_file")
+            for item in metadata_findings
+        ),
+        "citation_cff": citation,
+        "codemeta_json": codemeta,
+        "hf_release_pyproject": hf_pyproject,
+        "catalogue_cargo": catalogue_cargo,
+        "sesame_rs_cargo": sesame_cargo,
+        "rights_boundary": rights_boundary,
+    }
+
+
+def _scan_spdx_headers(files: list[Path]) -> dict[str, Any]:
+    with_header = 0
+    ids: Counter[str] = Counter()
+    for path in files:
+        head_lines = path.read_text(encoding="utf-8", errors="replace").splitlines()[
+            :SPDX_SCAN_LINE_LIMIT
+        ]
+        found_in_file: str | None = None
+        for line in head_lines:
+            match = SPDX_HEADER_RE.search(line)
+            if match is not None:
+                found_in_file = match.group(1)
+                break
+        if found_in_file is not None:
+            with_header += 1
+            ids[found_in_file] += 1
+    total = len(files)
+    without_header = total - with_header
+    ratio = round(with_header / total, 6) if total > 0 else 0.0
+    return {
+        "total": total,
+        "with_spdx_header": with_header,
+        "without_spdx_header": without_header,
+        "coverage_ratio": ratio,
+        "spdx_identifiers": dict(sorted(ids.items())),
+    }
+
+
+def audit_spdx_and_licenses(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    """Audit root license files and report honest SPDX header coverage without fabrication."""
+    license_path = repo_root / "LICENSE"
+    license_exists = license_path.is_file()
+    license_is_apache2 = False
+    license_sha256: str | None = None
+    license_size: int | None = None
+    if license_exists:
+        raw = license_path.read_bytes()
+        license_size = len(raw)
+        license_sha256 = hashlib.sha256(raw).hexdigest()
+        text = raw.decode("utf-8", errors="replace")
+        license_is_apache2 = "Apache License" in text and "Version 2.0" in text
+    if not license_exists or not license_is_apache2:
+        findings.append(
+            AuditFinding(
+                "missing_or_invalid_license_file",
+                "licensing",
+                "LICENSE",
+                "root LICENSE file is missing or does not contain Apache License Version 2.0",
+            )
+        )
+
+    notice_path = repo_root / "NOTICE"
+    notice_exists = notice_path.is_file()
+    notice_info: dict[str, Any] = {"exists": notice_exists}
+    if notice_exists:
+        notice_info["size_bytes"] = notice_path.stat().st_size
+        notice_info["sha256"] = _sha256_file(notice_path)
+
+    licenses_dir = repo_root / "LICENSES"
+    licenses_dir_exists = licenses_dir.is_dir()
+    licenses_dir_files = (
+        sorted(p.name for p in licenses_dir.iterdir() if p.is_file()) if licenses_dir_exists else []
+    )
+
+    scripts_dir = repo_root / "scripts"
+    py_files = (
+        sorted(p for p in scripts_dir.glob("*.py") if p.is_file()) if scripts_dir.is_dir() else []
+    )
+    tools_dir = repo_root / "tools"
+    rs_files = (
+        sorted(p for p in tools_dir.rglob("*.rs") if p.is_file()) if tools_dir.is_dir() else []
+    )
+
+    py_cov = _scan_spdx_headers(py_files)
+    rs_cov = _scan_spdx_headers(rs_files)
+    total_scanned = int(py_cov["total"]) + int(rs_cov["total"])
+    total_with_header = int(py_cov["with_spdx_header"]) + int(rs_cov["with_spdx_header"])
+    full_coverage = total_scanned > 0 and total_with_header == total_scanned
+
+    return {
+        "root_license": {
+            "exists": license_exists,
+            "is_apache_2_0": license_is_apache2,
+            "size_bytes": license_size,
+            "sha256": license_sha256,
+        },
+        "root_notice": notice_info,
+        "licenses_directory": {
+            "exists": licenses_dir_exists,
+            "files": licenses_dir_files,
+        },
+        "scripts_py": py_cov,
+        "tools_rs": rs_cov,
+        "full_spdx_header_coverage": full_coverage,
+        "spdx_compliance_fabricated": False,
+    }
+
+
+def _resolve_local_path(
+    repo_root_resolved: Path, manifest_dir: Path, raw_path: str
+) -> tuple[Path | None, bool]:
+    if Path(raw_path).is_absolute():
+        return None, True
+    for base in (repo_root_resolved, manifest_dir):
+        candidate = (base / raw_path).resolve()
+        if not candidate.is_relative_to(repo_root_resolved):
+            return None, True
+        if candidate.is_file():
+            return candidate, False
+    return None, False
+
+
+def _verify_local_object(
+    rel_manifest: str,
+    local_file: Path,
+    repo_root_resolved: Path,
+    obj: dict[str, Any],
+    findings: list[AuditFinding],
+) -> bool:
+    raw = local_file.read_bytes()
+    actual_size = len(raw)
+    actual_sha = hashlib.sha256(raw).hexdigest()
+    local_rel = local_file.relative_to(repo_root_resolved).as_posix()
+
+    exp_size = obj.get("size_bytes")
+    size_ok = True
+    if exp_size is not None:
+        if isinstance(exp_size, bool) or not isinstance(exp_size, int) or exp_size != actual_size:
+            size_ok = False
+            findings.append(
+                AuditFinding(
+                    "release_file_size_mismatch",
+                    "releases",
+                    rel_manifest,
+                    f"{local_rel}: expected size_bytes={exp_size!r}, observed {actual_size}",
+                )
+            )
+
+    exp_sha = obj.get("sha256")
+    sha_ok = True
+    if exp_sha is not None:
+        if (
+            not isinstance(exp_sha, str)
+            or SHA256_RE.fullmatch(exp_sha) is None
+            or exp_sha != actual_sha
+        ):
+            sha_ok = False
+            findings.append(
+                AuditFinding(
+                    "release_file_sha256_mismatch",
+                    "releases",
+                    rel_manifest,
+                    f"{local_rel}: expected sha256={exp_sha!r}, observed {actual_sha}",
+                )
+            )
+
+    return size_ok and sha_ok
+
+
+def audit_release_manifests(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+    """Read-only verify all manifest JSON files under research/releases/**."""
+    releases_dir = repo_root / "research" / "releases"
+    repo_root_resolved = repo_root.resolve()
+    if not releases_dir.is_dir():
+        return {
+            "releases_dir_exists": False,
+            "manifests_checked": 0,
+            "manifests_valid_json": 0,
+            "manifests_invalid": 0,
+            "total_entries": 0,
+            "verified_local_entries": 0,
+            "local_integrity_mismatches": 0,
+            "missing_local_references": 0,
+            "external_or_remote_entries": 0,
+            "external_breakdown": {
+                "external_remote": 0,
+                "external_retained_artifact": 0,
+                "external_upstream_file": 0,
+            },
+            "manifests": [],
+        }
+
+    manifest_paths = sorted(p for p in releases_dir.rglob("*manifest*.json") if p.is_file())
+    manifests_valid = 0
+    manifests_invalid = 0
+    total_entries = 0
+    verified_local = 0
+    local_mismatches = 0
+    missing_local = 0
+    ext_counts: Counter[str] = Counter()
+    manifest_summaries: list[dict[str, Any]] = []
+
+    for manifest_path in manifest_paths:
+        rel_manifest = manifest_path.relative_to(repo_root).as_posix()
+        manifest_sha = _sha256_file(manifest_path)
+        try:
+            parsed: object = json.loads(manifest_path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError as exc:
+            manifests_invalid += 1
+            findings.append(
+                AuditFinding(
+                    "invalid_release_manifest",
+                    "releases",
+                    rel_manifest,
+                    f"invalid JSON: {exc.msg}",
+                )
+            )
+            manifest_summaries.append(
+                {"path": rel_manifest, "manifest_sha256": manifest_sha, "valid_json": False}
+            )
+            continue
+
+        data = _as_dict(parsed)
+        if data is None or not isinstance(data.get("objects"), list):
+            manifests_invalid += 1
+            findings.append(
+                AuditFinding(
+                    "invalid_release_manifest",
+                    "releases",
+                    rel_manifest,
+                    "manifest must be a JSON object containing an objects list",
+                )
+            )
+            manifest_summaries.append(
+                {"path": rel_manifest, "manifest_sha256": manifest_sha, "valid_json": False}
+            )
+            continue
+
+        manifests_valid += 1
+        objects = cast(list[object], data["objects"])
+        has_source_artifact = "source_artifact" in data or "source_artifacts" in data
+        source_repo = _as_str(data.get("source_repository")) or ""
+        is_external_source_repo = bool(source_repo) and not any(
+            marker in source_repo for marker in INTERNAL_REPOS
+        )
+
+        m_verified = 0
+        m_mismatch = 0
+        m_missing = 0
+        m_external = 0
+
+        for idx, raw_obj in enumerate(objects):
+            total_entries += 1
+            obj = _as_dict(raw_obj)
+            if obj is None:
+                m_mismatch += 1
+                local_mismatches += 1
+                findings.append(
+                    AuditFinding(
+                        "invalid_manifest_object",
+                        "releases",
+                        rel_manifest,
+                        f"objects[{idx}] is not a JSON object",
+                    )
+                )
+                continue
+
+            local_file: Path | None = None
+            escaped = False
+            for key in ("source_path", "source_file", "local_path"):
+                candidate_str = _as_str(obj.get(key))
+                if candidate_str is None:
+                    continue
+                found, did_escape = _resolve_local_path(
+                    repo_root_resolved, manifest_path.parent.resolve(), candidate_str
+                )
+                if did_escape:
+                    escaped = True
+                    findings.append(
+                        AuditFinding(
+                            "unsafe_manifest_path",
+                            "releases",
+                            rel_manifest,
+                            f"objects[{idx}].{key}={candidate_str!r} escapes repository root",
+                        )
+                    )
+                    break
+                if found is not None:
+                    local_file = found
+                    break
+
+            if escaped:
+                m_mismatch += 1
+                local_mismatches += 1
+                continue
+
+            if local_file is not None:
+                if _verify_local_object(
+                    rel_manifest, local_file, repo_root_resolved, obj, findings
+                ):
+                    m_verified += 1
+                    verified_local += 1
+                else:
+                    m_mismatch += 1
+                    local_mismatches += 1
+                continue
+
+            kind = _as_str(obj.get("kind")) or ""
+            if (
+                _as_str(obj.get("source_url")) is not None
+                or _as_str(obj.get("cache_path")) is not None
+            ):
+                m_external += 1
+                ext_counts["external_remote"] += 1
+            elif kind == "retained_artifact" and has_source_artifact:
+                m_external += 1
+                ext_counts["external_retained_artifact"] += 1
+            elif _as_str(obj.get("source_file")) is not None and is_external_source_repo:
+                m_external += 1
+                ext_counts["external_upstream_file"] += 1
+            else:
+                m_missing += 1
+                missing_local += 1
+                ref = (
+                    _as_str(obj.get("source_path"))
+                    or _as_str(obj.get("source_file"))
+                    or _as_str(obj.get("local_path"))
+                    or f"objects[{idx}]"
+                )
+                findings.append(
+                    AuditFinding(
+                        "missing_release_file",
+                        "releases",
+                        rel_manifest,
+                        f"referenced local file not found: {ref}",
+                    )
+                )
+
+        manifest_summaries.append(
+            {
+                "path": rel_manifest,
+                "release_id": _as_str(data.get("release_id")),
+                "manifest_sha256": manifest_sha,
+                "valid_json": True,
+                "object_count": len(objects),
+                "verified_local": m_verified,
+                "external_or_remote": m_external,
+                "local_integrity_mismatches": m_mismatch,
+                "missing_local_references": m_missing,
+            }
+        )
+
+    external_total = sum(ext_counts.values())
+    return {
+        "releases_dir_exists": True,
+        "manifests_checked": len(manifest_paths),
+        "manifests_valid_json": manifests_valid,
+        "manifests_invalid": manifests_invalid,
+        "total_entries": total_entries,
+        "verified_local_entries": verified_local,
+        "local_integrity_mismatches": local_mismatches,
+        "missing_local_references": missing_local,
+        "external_or_remote_entries": external_total,
+        "external_breakdown": {
+            "external_remote": ext_counts["external_remote"],
+            "external_retained_artifact": ext_counts["external_retained_artifact"],
+            "external_upstream_file": ext_counts["external_upstream_file"],
+        },
+        "manifests": manifest_summaries,
+    }
+
+
+def run_audit(repo_root: Path, *, source_revision: str = "unspecified") -> dict[str, Any]:
+    """Execute the complete read-only FAIR software and release-manifest audit."""
+    findings: list[AuditFinding] = []
+    metadata_section = audit_metadata_consistency(repo_root, findings)
+    spdx_section = audit_spdx_and_licenses(repo_root, findings)
+    releases_section = audit_release_manifests(repo_root, findings)
+
+    return {
+        "schema_version": 1,
+        "work_package": WORK_PACKAGE_ID,
+        "milestones": list(MILESTONES),
+        "source_revision": source_revision,
+        "promotes_a04": False,
+        "promotes_a06": False,
+        "admits_real_cohorts": False,
+        "all_checks_passed": len(findings) == 0,
+        "metadata_consistency": metadata_section,
+        "spdx_and_licenses": spdx_section,
+        "release_manifests": releases_section,
+        "findings": [item.to_dict() for item in findings],
+    }
+
+
+def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Read-only FAIR research software metadata and release-manifest audit."
+    )
+    parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=Path(__file__).resolve().parents[1],
+        help="Repository root directory to audit.",
+    )
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=None,
+        help="Optional output path for deterministic receipt JSON.",
+    )
+    parser.add_argument(
+        "--source-revision",
+        type=str,
+        default="unspecified",
+        help="Exact Git source revision recorded in the receipt.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow overwriting an existing --output file.",
+    )
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Exit with status 1 when any audit finding is reported.",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = parse_args(argv)
+    receipt = run_audit(args.repo_root, source_revision=args.source_revision)
+    rendered = json.dumps(receipt, indent=2) + "\n"
+    if args.output is not None:
+        if args.output.exists() and not args.force:
+            raise FileExistsError(f"Refusing to overwrite existing output: {args.output}")
+        args.output.parent.mkdir(parents=True, exist_ok=True)
+        args.output.write_text(rendered, encoding="utf-8")
+    else:
+        print(rendered, end="")
+    if args.check and not receipt["all_checks_passed"]:
+        return 1
+    return 0
+
+
+if __name__ == "__main__":  # pragma: no cover
+    sys.exit(main())

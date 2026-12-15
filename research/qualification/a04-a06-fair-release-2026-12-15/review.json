@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-A04-A06-FAIR-RELEASE-01",
+  "milestones": [
+    "A04.fair_research_software",
+    "A06.release_assurance"
+  ],
+  "assessment_date": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "branch": "feat/a04-a06-fair-release-audit-20261215",
+  "promotes_a04": false,
+  "promotes_a06": false,
+  "admits_real_cohorts": false,
+  "review_kind": "Offline automated FAIR software metadata, SPDX header honesty, and read-only release-manifest verification; no human approval, external badge certification, or milestone promotion inferred.",
+  "status": "no_blocking_findings",
+  "reviewed_files": {
+    "scripts/a04_a06_fair_release_audit.py": "12b40c040e4ef0f1b182fd04c97ecb1c63704deb745783c9e84a719daba730fa",
+    "scripts/tests/test_a04_a06_fair_release_audit.py": "88d5efd0e9a2447fa9569ac427017505f521cc7cfe4bcda33f84808edd5a21cc",
+    "research/qualification/a04-a06-fair-release-2026-12-15/receipt.json": "b73d225c4f5b54ef17e6d3cd327da91e581d0ce363b54890882926fe5ceba633"
+  },
+  "observed_metrics": {
+    "all_checks_passed": true,
+    "findings_count": 0,
+    "metadata_licenses_consistent": true,
+    "doi_non_fabrication_passed": true,
+    "rights_boundary_documented": true,
+    "root_license_apache_2_0": true,
+    "root_notice_exists": false,
+    "licenses_directory_exists": false,
+    "scripts_py_total": 97,
+    "scripts_py_with_spdx_header": 1,
+    "tools_rs_total": 36,
+    "tools_rs_with_spdx_header": 0,
+    "full_spdx_header_coverage": false,
+    "manifests_checked": 51,
+    "manifests_valid_json": 51,
+    "manifests_invalid": 0,
+    "release_entries_total": 824,
+    "release_entries_verified_local": 551,
+    "release_entries_local_integrity_mismatches": 0,
+    "release_entries_missing_local": 0,
+    "release_entries_external_or_remote": 273,
+    "release_external_breakdown": {
+      "external_remote": 259,
+      "external_retained_artifact": 12,
+      "external_upstream_file": 2
+    }
+  },
+  "verification_gates": {
+    "python_warnings_error_unittest": "8 tests passed",
+    "branch_coverage_percent": 100.0,
+    "statements_covered": "433/433",
+    "branches_covered": "146/146",
+    "ruff_check_0_15_13": "passed",
+    "ruff_format_check_0_15_13": "passed",
+    "pyright_strict_1_1_414": "0 errors, 0 warnings",
+    "receipt_byte_determinism": "verified_identical"
+  },
+  "negative_controls_verified": [
+    "license_mismatch across CITATION.cff, codemeta.json, pyproject.toml, and Cargo.toml",
+    "repository_url_mismatch and title_name_mismatch across CITATION.cff and codemeta.json",
+    "fabricated_or_unverified_doi detection in CITATION.cff and codemeta.json",
+    "missing_metadata_file and invalid_metadata_file for JSON and TOML inputs",
+    "missing_rights_boundary and missing_or_invalid_license_file detection",
+    "release_file_size_mismatch and release_file_sha256_mismatch on mutated local payloads",
+    "missing_release_file, unsafe_manifest_path traversal, and invalid_release_manifest",
+    "CLI overwrite refusal without --force and exit code 1 under --check on injected faults"
+  ],
+  "non_goals_and_limits": [
+    "Does not promote A04.fair_research_software or A06.release_assurance.",
+    "Does not admit real cohorts or alter conductor/dependencies.json or conductor/tracks.md.",
+    "Does not mutate any file under research/releases/** or .github/workflows/**.",
+    "Does not claim full REUSE/SPDX header coverage; exact repository counts are reported.",
+    "Does not re-verify external or remote Hub blobs over the network."
+  ]
+}

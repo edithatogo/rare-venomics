@@ -1,0 +1,710 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-A04-A06-FAIR-RELEASE-01",
+  "milestones": [
+    "A04.fair_research_software",
+    "A06.release_assurance"
+  ],
+  "source_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "promotes_a04": false,
+  "promotes_a06": false,
+  "admits_real_cohorts": false,
+  "all_checks_passed": true,
+  "metadata_consistency": {
+    "expected_license": "Apache-2.0",
+    "expected_repository_url": "https://github.com/edithatogo/rare-venomics",
+    "expected_title": "Rare Venomics",
+    "doi_non_fabrication_passed": true,
+    "all_licenses_consistent": true,
+    "citation_cff": {
+      "exists": true,
+      "sha256": "efa93a052af72a31bf4bc5146f55ac6b1975de78465eff0115969047c875b39b",
+      "cff_version": "1.2.0",
+      "title": "Rare Venomics",
+      "license": "Apache-2.0",
+      "repository_code": "https://github.com/edithatogo/rare-venomics",
+      "url": "https://github.com/edithatogo/rare-venomics",
+      "dois_detected": []
+    },
+    "codemeta_json": {
+      "exists": true,
+      "valid_json": true,
+      "sha256": "5847a578039388f5ae82edf030b79d3379e6d10d7f2d665d9e985c86df26c695",
+      "name": "Rare Venomics",
+      "license_raw": "https://spdx.org/licenses/Apache-2.0.html",
+      "license": "Apache-2.0",
+      "code_repository": "https://github.com/edithatogo/rare-venomics",
+      "url": "https://github.com/edithatogo/rare-venomics",
+      "dois_detected": []
+    },
+    "hf_release_pyproject": {
+      "exists": true,
+      "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+      "name": "rare-omics-hf-release",
+      "version": "0.1.0",
+      "license": "Apache-2.0"
+    },
+    "catalogue_cargo": {
+      "exists": true,
+      "sha256": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+      "name": "rare-omics-catalogue",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "publish": false
+    },
+    "sesame_rs_cargo": {
+      "exists": true,
+      "sha256": "80f4424a13dd9a8f7aed7739de2429a87d306275e7b3db09bd9a8c8c305e5905",
+      "version": "0.1.0",
+      "license": "Apache-2.0",
+      "publish": false,
+      "members": [
+        {
+          "member": "crates/meth-io",
+          "exists": true,
+          "sha256": "2211a3baf7cc1b6332525ca707e5e8de48ac1404a69f49aa155c42432ebf640a",
+          "name": "meth-io",
+          "license": "Apache-2.0",
+          "license_inherited_from_workspace": true
+        },
+        {
+          "member": "crates/meth-preprocess",
+          "exists": true,
+          "sha256": "8f1a1c6fe55b5b799b3238935a6799d0c34e1a229e479a0358e53fe00fbcb6f7",
+          "name": "meth-preprocess",
+          "license": "Apache-2.0",
+          "license_inherited_from_workspace": true
+        },
+        {
+          "member": "crates/meth-types",
+          "exists": true,
+          "sha256": "c837273dfa46924ec5d6ccf2495d806cb39442bbc45cb5ece19ed05fb6db6f6e",
+          "name": "meth-types",
+          "license": "Apache-2.0",
+          "license_inherited_from_workspace": true
+        }
+      ]
+    },
+    "rights_boundary": {
+      "rights_boundary_documented": true,
+      "readme_exists": true,
+      "readme_mentions_code_license": true,
+      "readme_separates_dataset_rights": true,
+      "dataset_rights_doc_exists": true,
+      "software_release_doc_exists": true
+    }
+  },
+  "spdx_and_licenses": {
+    "root_license": {
+      "exists": true,
+      "is_apache_2_0": true,
+      "size_bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    "root_notice": {
+      "exists": false
+    },
+    "licenses_directory": {
+      "exists": false,
+      "files": []
+    },
+    "scripts_py": {
+      "total": 97,
+      "with_spdx_header": 1,
+      "without_spdx_header": 96,
+      "coverage_ratio": 0.010309,
+      "spdx_identifiers": {
+        "Apache-2.0": 1
+      }
+    },
+    "tools_rs": {
+      "total": 36,
+      "with_spdx_header": 0,
+      "without_spdx_header": 36,
+      "coverage_ratio": 0.0,
+      "spdx_identifiers": {}
+    },
+    "full_spdx_header_coverage": false,
+    "spdx_compliance_fabricated": false
+  },
+  "release_manifests": {
+    "releases_dir_exists": true,
+    "manifests_checked": 51,
+    "manifests_valid_json": 51,
+    "manifests_invalid": 0,
+    "total_entries": 824,
+    "verified_local_entries": 551,
+    "local_integrity_mismatches": 0,
+    "missing_local_references": 0,
+    "external_or_remote_entries": 273,
+    "external_breakdown": {
+      "external_remote": 259,
+      "external_retained_artifact": 12,
+      "external_upstream_file": 2
+    },
+    "manifests": [
+      {
+        "path": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+        "release_id": null,
+        "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+        "valid_json": true,
+        "object_count": 13,
+        "verified_local": 13,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-11-22/manifest.json",
+        "release_id": "2026-11-22",
+        "manifest_sha256": "6954bacc70ec1adb19e2104def524b837c3abcb84bfceb24426cda9815744a52",
+        "valid_json": true,
+        "object_count": 16,
+        "verified_local": 13,
+        "external_or_remote": 3,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-11-25-v01/manifest.json",
+        "release_id": "2026-11-25-v01",
+        "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+        "valid_json": true,
+        "object_count": 4,
+        "verified_local": 4,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-06-cpic-change-history/source-manifest.json",
+        "release_id": "2026-12-06-cpic-change-history",
+        "manifest_sha256": "f95b6ae4f1cec4b5e3fc4dbaee6e82bbd30f7e0c220607154589be8ec7a6538a",
+        "valid_json": true,
+        "object_count": 2,
+        "verified_local": 0,
+        "external_or_remote": 2,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-acquisition-notices/manifest.json",
+        "release_id": "2026-12-08-acquisition-notices",
+        "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 3,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-catalogue-35/manifest.json",
+        "release_id": "2026-12-08-catalogue-35",
+        "manifest_sha256": "5cd1b32671eaaa4b54a298bb353213996c5ae6f9141c560ca21e5bc8e6c98894",
+        "valid_json": true,
+        "object_count": 6,
+        "verified_local": 0,
+        "external_or_remote": 6,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-catalogue-refresh/manifest.json",
+        "release_id": "2026-12-08-catalogue-refresh",
+        "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+        "valid_json": true,
+        "object_count": 7,
+        "verified_local": 7,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-cellosaurus-reference/manifest.json",
+        "release_id": "2026-12-08-cellosaurus-reference",
+        "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+        "valid_json": true,
+        "object_count": 2,
+        "verified_local": 2,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-cpic-change-history/manifest.json",
+        "release_id": "2026-12-08-cpic-change-history",
+        "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 1,
+        "external_or_remote": 2,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-cpic-diplotypes/manifest.json",
+        "release_id": "2026-12-08-cpic-diplotypes",
+        "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+        "valid_json": true,
+        "object_count": 16,
+        "verified_local": 1,
+        "external_or_remote": 15,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-geo-originals/manifest.json",
+        "release_id": "2026-12-08-geo-originals",
+        "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+        "valid_json": true,
+        "object_count": 4,
+        "verified_local": 1,
+        "external_or_remote": 3,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-lysosomal-additional/manifest.json",
+        "release_id": "2026-12-08-lysosomal-additional",
+        "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+        "valid_json": true,
+        "object_count": 6,
+        "verified_local": 1,
+        "external_or_remote": 5,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-lysosomal-engineered/manifest.json",
+        "release_id": "2026-12-08-lysosomal-engineered",
+        "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+        "valid_json": true,
+        "object_count": 14,
+        "verified_local": 1,
+        "external_or_remote": 13,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+        "release_id": "2026-12-08-methylation-matrices-wave2",
+        "manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+        "valid_json": true,
+        "object_count": 13,
+        "verified_local": 2,
+        "external_or_remote": 11,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+        "release_id": "2026-12-08-methylation-originals-wave1",
+        "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+        "valid_json": true,
+        "object_count": 4,
+        "verified_local": 2,
+        "external_or_remote": 2,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-methylation-reference-leads/manifest.json",
+        "release_id": "2026-12-08-methylation-reference-leads",
+        "manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
+        "valid_json": true,
+        "object_count": 6,
+        "verified_local": 6,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-pipeline-notices/manifest.json",
+        "release_id": "2026-12-08-pipeline-notices",
+        "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 3,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-plos-supplements/manifest.json",
+        "release_id": "2026-12-08-plos-supplements",
+        "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 1,
+        "external_or_remote": 2,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+        "release_id": "2026-12-08-reconciliation-notices",
+        "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 3,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-skin-supplement/manifest.json",
+        "release_id": "2026-12-08-skin-supplement",
+        "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+        "valid_json": true,
+        "object_count": 2,
+        "verified_local": 1,
+        "external_or_remote": 1,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-t07-synthetic/manifest.json",
+        "release_id": "2026-12-08-t07-synthetic",
+        "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+        "valid_json": true,
+        "object_count": 30,
+        "verified_local": 30,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-08-venomseq-originals/manifest.json",
+        "release_id": "2026-12-08-venomseq-originals",
+        "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 1,
+        "external_or_remote": 2,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+        "release_id": "2026-12-09-methylation-originals-wave3",
+        "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+        "valid_json": true,
+        "object_count": 6,
+        "verified_local": 2,
+        "external_or_remote": 4,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+        "valid_json": true,
+        "object_count": 11,
+        "verified_local": 2,
+        "external_or_remote": 9,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-09-native-method-diagnostics/manifest.json",
+        "release_id": "2026-12-09-native-method-diagnostics",
+        "manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+        "valid_json": true,
+        "object_count": 20,
+        "verified_local": 20,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+        "release_id": "2026-12-10-kabuki-neural-chip-original",
+        "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+        "valid_json": true,
+        "object_count": 2,
+        "verified_local": 1,
+        "external_or_remote": 1,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+        "release_id": "2026-12-10-methylation-matrices-wave7",
+        "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+        "valid_json": true,
+        "object_count": 4,
+        "verified_local": 2,
+        "external_or_remote": 2,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+        "release_id": "2026-12-10-methylation-originals-wave5",
+        "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 2,
+        "external_or_remote": 1,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+        "release_id": "2026-12-10-methylation-originals-wave6",
+        "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 2,
+        "external_or_remote": 1,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+        "release_id": "2026-12-10-methylation-processed-originals",
+        "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+        "valid_json": true,
+        "object_count": 16,
+        "verified_local": 2,
+        "external_or_remote": 14,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+        "valid_json": true,
+        "object_count": 5,
+        "verified_local": 1,
+        "external_or_remote": 4,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+        "valid_json": true,
+        "object_count": 8,
+        "verified_local": 1,
+        "external_or_remote": 7,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+        "release_id": "2026-12-10-v01-aihw-animals",
+        "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+        "valid_json": true,
+        "object_count": 3,
+        "verified_local": 3,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-assurance-metadata/manifest.json",
+        "release_id": "2026-12-11-assurance-metadata",
+        "manifest_sha256": "76560d15344decfc637dbaec2bf942b05dc77223e2ba0cd35880d34472a74f48",
+        "valid_json": true,
+        "object_count": 4,
+        "verified_local": 4,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-t06-early-vit-originals/manifest.json",
+        "release_id": "2026-12-11-t06-early-vit-originals",
+        "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+        "valid_json": true,
+        "object_count": 32,
+        "verified_local": 29,
+        "external_or_remote": 3,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+        "release_id": "2026-12-11-t06-response-originals",
+        "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+        "valid_json": true,
+        "object_count": 15,
+        "verified_local": 1,
+        "external_or_remote": 14,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+        "release_id": "2026-12-11-v01-public-sources",
+        "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+        "valid_json": true,
+        "object_count": 15,
+        "verified_local": 2,
+        "external_or_remote": 13,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+        "release_id": "2026-12-11-v02-animal-originals",
+        "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+        "valid_json": true,
+        "object_count": 34,
+        "verified_local": 1,
+        "external_or_remote": 33,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-venomics-curation/manifest.json",
+        "release_id": "2026-12-11-venomics-curation",
+        "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+        "valid_json": true,
+        "object_count": 164,
+        "verified_local": 73,
+        "external_or_remote": 91,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-venomics-first-results/manifest.json",
+        "release_id": "2026-12-11-venomics-first-results",
+        "manifest_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+        "valid_json": true,
+        "object_count": 23,
+        "verified_local": 23,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-venomics-notices/manifest.json",
+        "release_id": "2026-12-11-venomics-notices",
+        "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+        "valid_json": true,
+        "object_count": 2,
+        "verified_local": 2,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-11-venomics-vit-results/manifest.json",
+        "release_id": "2026-12-11-venomics-vit-results",
+        "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+        "valid_json": true,
+        "object_count": 38,
+        "verified_local": 38,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-12-limma-replay-evidence/manifest.json",
+        "release_id": "2026-12-12-limma-replay-evidence",
+        "manifest_sha256": "94905dd3936e18739e59d9a867cb5bdfd62e3fb7099569ed7a780bbfd9c00614",
+        "valid_json": true,
+        "object_count": 14,
+        "verified_local": 8,
+        "external_or_remote": 6,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+        "release_id": "2026-12-12-venomics-evidence-resolution",
+        "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+        "valid_json": true,
+        "object_count": 48,
+        "verified_local": 48,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-12-venomics-source-followthrough/manifest.json",
+        "release_id": "2026-12-12-venomics-source-followthrough",
+        "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+        "valid_json": true,
+        "object_count": 25,
+        "verified_local": 22,
+        "external_or_remote": 3,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-13-irukandji-clinical-information/manifest.json",
+        "release_id": "2026-12-13-irukandji-clinical-information",
+        "manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+        "valid_json": true,
+        "object_count": 39,
+        "verified_local": 39,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-13-pgx-source-adjudication/manifest.json",
+        "release_id": "2026-12-13-pgx-source-adjudication",
+        "manifest_sha256": "c12dd30d3f72763af2979317cf7ec20824b912bbff671f32085733e4549d9020",
+        "valid_json": true,
+        "object_count": 23,
+        "verified_local": 23,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-13-v02-crotalus-source/manifest.json",
+        "release_id": "2026-12-13-v02-crotalus-source",
+        "manifest_sha256": "6f0352344af1530659d65fc25c7f3fbf0c40a20dfddfcd644544c27e6e51f4b6",
+        "valid_json": true,
+        "object_count": 21,
+        "verified_local": 21,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+        "release_id": "2026-12-13-v02-molecular-reference",
+        "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+        "valid_json": true,
+        "object_count": 10,
+        "verified_local": 10,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+        "release_id": "2026-12-13-venom-source-contracts",
+        "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+        "valid_json": true,
+        "object_count": 22,
+        "verified_local": 22,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      },
+      {
+        "path": "research/releases/2026-12-13-venomics-clinical-completion/manifest.json",
+        "release_id": "2026-12-13-venomics-clinical-completion",
+        "manifest_sha256": "926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46",
+        "valid_json": true,
+        "object_count": 51,
+        "verified_local": 51,
+        "external_or_remote": 0,
+        "local_integrity_mismatches": 0,
+        "missing_local_references": 0
+      }
+    ]
+  },
+  "findings": []
+}
