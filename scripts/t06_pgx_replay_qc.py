@@ -136,9 +136,7 @@ def validate_pgx_rows(rows: Sequence[Mapping[str, object]]) -> list[PgxReference
         if row_kind_raw not in ("simple_reference", "literal_only_guidance"):
             raise ValueError(f"rows[{idx}].row_kind invalid: {row_kind_raw!r}")
         row_kind: Literal["simple_reference", "literal_only_guidance"] = (
-            "simple_reference"
-            if row_kind_raw == "simple_reference"
-            else "literal_only_guidance"
+            "simple_reference" if row_kind_raw == "simple_reference" else "literal_only_guidance"
         )
 
         has_geno = _require_bool(
