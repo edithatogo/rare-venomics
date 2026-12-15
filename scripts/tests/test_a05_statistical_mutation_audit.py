@@ -271,6 +271,15 @@ class TestA05StatisticalMutationAudit(unittest.TestCase):
         )
         with self.assertRaises(KeyError):
             audit.run_mutation_suite(ROOT, specs=[bad_spec], isolate_subprocesses=False)
+        with self.assertRaises(KeyError):
+            audit.run_mutation_suite(ROOT, specs=[bad_spec], isolate_subprocesses=True)
+        with self.assertRaises(ValueError):
+            audit.run_mutation_suite(
+                ROOT,
+                specs=[audit.DEFAULT_MUTANTS[0]],
+                probes=audit.PROBE_REGISTRY,
+                isolate_subprocesses=True,
+            )
 
     def test_cli_subcommands_and_overwrite_refusal(self) -> None:
         # child subcommand: valid and unknown
@@ -354,6 +363,114 @@ class TestA05StatisticalMutationAudit(unittest.TestCase):
                     ),
                     0,
                 )
+
+    def test_isolated_mode_executes_exact_custom_spec_reusing_mutant_id(self) -> None:
+        """Reproduce Codex P2 counterexample: custom spec reusing canonical mutant_id."""
+        base = audit.DEFAULT_MUTANTS[0]
+        harmless_spec = audit.MutantSpec(
+            mutant_id=base.mutant_id,
+            target_path=base.target_path,
+            invariant_category=base.invariant_category,
+            description="Harmless comment mutation reusing canonical mutant_id.",
+            before=base.before,
+            after=base.before + "  # harmless comment",
+            probe_name=base.probe_name,
+        )
+        receipt = audit.run_mutation_suite(
+            ROOT,
+            source_revision=audit.DEFAULT_BASE_REVISION,
+            specs=[harmless_spec],
+            isolate_subprocesses=True,
+            timeout_seconds=15.0,
+        )
+        self.assertEqual(receipt["execution_mode"], "isolated_subprocess_in_memory")
+        self.assertEqual(receipt["total_mutants"], 1)
+        self.assertEqual(receipt["killed"], 0)
+        self.assertEqual(receipt["survived"], 1)
+        self.assertEqual(receipt["errored"], 0)
+        self.assertFalse(receipt["all_killed"])
+        self.assertEqual(receipt["status"], "failed")
+        self.assertTrue(receipt["all_bytes_unchanged"])
+        row = receipt["mutants"][0]
+        self.assertEqual(row["mutant_id"], base.mutant_id)
+        self.assertEqual(row["status"], "survived")
+        self.assertFalse(row["mutant_killed"])
+        self.assertTrue(row["baseline_passed"])
+        self.assertEqual(row["anchor_match_count"], 1)
+
+    def test_mutant_spec_json_validation_and_child_cli(self) -> None:
+        base = audit.DEFAULT_MUTANTS[0]
+        valid_payload = json.dumps(audit._mutant_spec_to_dict(base), sort_keys=True)
+        parsed = audit._parse_mutant_spec_json(valid_payload)
+        self.assertEqual(parsed, base)
+
+        with self.assertRaises(ValueError):
+            audit._parse_mutant_spec_json("not-json")
+        with self.assertRaises(ValueError):
+            audit._parse_mutant_spec_json("[1, 2, 3]")
+        with self.assertRaises(ValueError):
+            audit._parse_mutant_spec_json('{"mutant_id": "x"}')
+        bad_field_dict = dict(audit._mutant_spec_to_dict(base))
+        bad_field_payload = json.dumps({**bad_field_dict, "after": 123})
+        with self.assertRaises(ValueError):
+            audit._parse_mutant_spec_json(bad_field_payload)
+
+        out = io.StringIO()
+        with redirect_stdout(out):
+            rc_spec = audit.main(
+                [
+                    "child",
+                    "--repo-root",
+                    str(ROOT),
+                    "--mutant-spec-json",
+                    valid_payload,
+                ]
+            )
+        self.assertEqual(rc_spec, 0)
+        self.assertEqual(json.loads(out.getvalue())["status"], "killed")
+
+        err_bad = io.StringIO()
+        with redirect_stderr(err_bad):
+            rc_bad_json = audit.main(
+                [
+                    "child",
+                    "--repo-root",
+                    str(ROOT),
+                    "--mutant-spec-json",
+                    "{bad-json",
+                ]
+            )
+        self.assertEqual(rc_bad_json, 2)
+
+        bad_probe_payload = json.dumps({**bad_field_dict, "probe_name": "no_such_probe"})
+        err_probe = io.StringIO()
+        with redirect_stderr(err_probe):
+            rc_bad_probe = audit.main(
+                [
+                    "child",
+                    "--repo-root",
+                    str(ROOT),
+                    "--mutant-spec-json",
+                    bad_probe_payload,
+                ]
+            )
+        self.assertEqual(rc_bad_probe, 2)
+
+    def test_render_qualification_readme_md013_and_structure(self) -> None:
+        receipt = audit.run_mutation_suite(
+            ROOT,
+            source_revision=audit.DEFAULT_BASE_REVISION,
+            isolate_subprocesses=False,
+        )
+        readme = audit.render_qualification_readme(receipt, observed_date="2026-12-15")
+        self.assertNotIn("\r", readme)
+        self.assertTrue(readme.endswith("\n"))
+        self.assertFalse(readme.endswith("\n\n"))
+        lines = readme.splitlines()
+        self.assertLessEqual(max(len(line) for line in lines), 80)
+        self.assertFalse(any("||" in line for line in lines))
+        for spec in audit.DEFAULT_MUTANTS:
+            self.assertIn(f"`{spec.mutant_id}`", readme)
 
 
 if __name__ == "__main__":

@@ -652,6 +652,65 @@ def evaluate_mutant_in_process(
     }
 
 
+_MUTANT_SPEC_FIELDS: tuple[str, ...] = (
+    "mutant_id",
+    "target_path",
+    "invariant_category",
+    "description",
+    "before",
+    "after",
+    "probe_name",
+)
+
+_MODULE_SHORT_KEYS: dict[str, str] = {
+    "scripts/a08_biocroissant_validator.py": "a08",
+    "scripts/t03_shared_control_contrasts.py": "t03",
+    "scripts/t04_negative_transfer_guard.py": "t04",
+    "scripts/t06_complement_pgx_contract.py": "t06",
+    "scripts/t07_sesame_parity_audit.py": "t07",
+    "scripts/v01_v02_concordance_audit.py": "v01_v02",
+}
+
+
+def _mutant_spec_to_dict(spec: MutantSpec) -> dict[str, str]:
+    return {
+        "mutant_id": spec.mutant_id,
+        "target_path": spec.target_path,
+        "invariant_category": spec.invariant_category,
+        "description": spec.description,
+        "before": spec.before,
+        "after": spec.after,
+        "probe_name": spec.probe_name,
+    }
+
+
+def _parse_mutant_spec_json(raw: str) -> MutantSpec:
+    try:
+        decoded: object = json.loads(raw)
+    except json.JSONDecodeError as exc:
+        raise ValueError(f"Invalid mutant spec JSON: {exc}") from exc
+    if not isinstance(decoded, dict):
+        raise ValueError("Mutant spec JSON must decode to an object")
+    data = cast(dict[str, object], decoded)
+    if set(data.keys()) != set(_MUTANT_SPEC_FIELDS):
+        raise ValueError("Mutant spec JSON keys do not match MutantSpec schema")
+    values: dict[str, str] = {}
+    for field in _MUTANT_SPEC_FIELDS:
+        val = data[field]
+        if not isinstance(val, str):
+            raise ValueError(f"Mutant spec field {field!r} must be a string")
+        values[field] = val
+    return MutantSpec(
+        mutant_id=values["mutant_id"],
+        target_path=values["target_path"],
+        invariant_category=values["invariant_category"],
+        description=values["description"],
+        before=values["before"],
+        after=values["after"],
+        probe_name=values["probe_name"],
+    )
+
+
 def _parse_child_payload(raw_stdout: str) -> MutantResult | None:
     try:
         decoded: object = json.loads(raw_stdout)
@@ -693,8 +752,8 @@ def execute_mutant_isolated(
         "child",
         "--repo-root",
         str(repo_root.resolve()),
-        "--mutant-id",
-        spec.mutant_id,
+        "--mutant-spec-json",
+        json.dumps(_mutant_spec_to_dict(spec), sort_keys=True),
     ]
     try:
         proc = subprocess.run(
@@ -798,6 +857,9 @@ def run_mutation_suite(
     if not specs:
         raise ValueError("Mutation suite requires at least one MutantSpec")
 
+    if isolate_subprocesses and probes is not None:
+        raise ValueError("Custom probes mapping requires isolate_subprocesses=False")
+
     probe_map = PROBE_REGISTRY if probes is None else probes
     target_modules = sorted({spec.target_path for spec in specs})
     source_before = {
@@ -807,11 +869,11 @@ def run_mutation_suite(
     suite_start = time.monotonic()
     results: list[MutantResult] = []
     for spec in specs:
+        if spec.probe_name not in probe_map:
+            raise KeyError(f"Unknown probe {spec.probe_name!r} for mutant {spec.mutant_id!r}")
         if isolate_subprocesses:
             res = execute_mutant_isolated(repo_root, spec, timeout_seconds=timeout_seconds)
         else:
-            if spec.probe_name not in probe_map:
-                raise KeyError(f"Unknown probe {spec.probe_name!r} for mutant {spec.mutant_id!r}")
             res = evaluate_mutant_in_process(repo_root, spec, probe_map[spec.probe_name])
         results.append(res)
 
@@ -883,6 +945,104 @@ def write_json_output(
     raw = (json.dumps(payload, indent=2, sort_keys=True) + "\n").encode("utf-8")
     output_path.write_bytes(raw)
     return sha256_bytes(raw)
+
+
+def render_qualification_readme(
+    receipt: SuiteReceipt,
+    *,
+    observed_date: str = "2026-12-15",
+) -> str:
+    """Render the qualification README with every line strictly <= 80 characters."""
+    bytes_flag = str(receipt["all_bytes_unchanged"]).lower()
+    module_lines = [
+        f"- `{_MODULE_SHORT_KEYS.get(rel, Path(rel).stem)}`: `{rel}`"
+        for rel in receipt["target_modules"]
+    ]
+    table_rows = [
+        f"| `{row['mutant_id']}` "
+        f"| `{_MODULE_SHORT_KEYS.get(row['target_path'], Path(row['target_path']).stem)}` "
+        f"| `{row['status']}` | {row['elapsed_ms']:.1f} |"
+        for row in receipt["mutants"]
+    ]
+    lines = [
+        "# A05 Statistical and Safety Invariant Mutation Audit",
+        "",
+        f"Base revision: `{receipt['source_revision']}`.",
+        f"Work package: `{receipt['work_package']}`.",
+        f"Milestone: `{receipt['milestone']}`.",
+        f"Observed date: `{observed_date}`.",
+        "",
+        "This qualification bundle records a deterministic, fail-closed in-memory",
+        "fault-seeding mutation audit across six production Wave 5-7 verification",
+        "harnesses. It preserves explicit non-promotion boundaries:",
+        "`promotes_a05` is `false`, `promotes_milestones` is `false`, and",
+        "`admits_real_cohorts` is `false`.",
+        "",
+        "## Artifacts",
+        "",
+        "- [receipt.json](receipt.json): isolated subprocess mutation audit receipt",
+        "  binding pre- and post-run SHA-256 digests of all six target modules.",
+        "- [review.json](review.json): offline self-verification record with file",
+        "  SHA-256 digests, branch coverage, and synthetic negative controls.",
+        "- [mutation harness](../../../scripts/a05_statistical_mutation_audit.py):",
+        "  pure Python 3.11+ standard-library in-memory mutation harness.",
+        "- [unit tests](../../../scripts/tests/test_a05_statistical_mutation_audit.py):",
+        "  offline unittest and branch-coverage suite.",
+        "",
+        "## Mutation Kill Summary",
+        "",
+        f"Executed {receipt['total_mutants']} targeted in-memory mutants across",
+        f"{len(receipt['target_modules'])} Wave 5-7 modules in",
+        f"{receipt['total_elapsed_ms']:.1f} ms "
+        f"({receipt['killed']}/{receipt['total_mutants']} killed, "
+        f"{receipt['survived']} survived,",
+        f"{receipt['errored']} errored, `all_bytes_unchanged: {bytes_flag}`).",
+        "",
+        "Target module keys:",
+        "",
+        *module_lines,
+        "",
+        "| Mutant | Key | Status | Time (ms) |",
+        "| --- | --- | --- | ---: |",
+        *table_rows,
+        "",
+        "## Synthetic Negative Controls",
+        "",
+        "All three fail-closed negative controls passed in isolated temporary",
+        "directories without modifying repository files:",
+        "",
+        "- Surviving mutant detection: `survived: 1`, `all_killed: false`,",
+        "  non-zero exit code `1`.",
+        "- Invalid anchor counts: missing (`count == 0`) and ambiguous",
+        "  (`count == 2`) anchors rejected with `errored: 2`, `all_killed: false`.",
+        "- Strict `--overwrite` refusal: existing output files refused without",
+        "  `--overwrite` with original bytes preserved; `--overwrite` succeeds.",
+        "",
+        "## Deterministic Reproduction",
+        "",
+        "Run against a fresh output path (existing files are refused unless",
+        "`--overwrite` is passed):",
+        "",
+        "```sh",
+        "python3 scripts/a05_statistical_mutation_audit.py run \\",
+        "  --repo-root . \\",
+        f"  --source-revision {receipt['source_revision']} \\",
+        "  --output /tmp/a05-statistical-mutation-receipt.json",
+        "python3 scripts/a05_statistical_mutation_audit.py verify-controls",
+        "```",
+        "",
+        "## Honesty Boundary and Non-Goals",
+        "",
+        "- Mutations are compiled strictly in child-process memory; production",
+        "  target files on disk are never written and are SHA-256 verified before",
+        "  and after every mutant.",
+        "- Targeted 12-mutant invariant coverage is not exhaustive AST mutation",
+        "  testing and executes no real cohorts or external APIs.",
+        "- `promotes_a05: false`, `promotes_milestones: false`, and",
+        "  `admits_real_cohorts: false`; `conductor/dependencies.json` and",
+        "  `conductor/tracks.md` remain untouched.",
+    ]
+    return "\n".join(lines) + "\n"
 
 
 def _synthetic_control_probe(mod: types.ModuleType) -> None:
@@ -1083,7 +1243,17 @@ def parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
         help="Internal isolated child runner for a single mutant specification.",
     )
     child_p.add_argument("--repo-root", type=Path, required=True)
-    child_p.add_argument("--mutant-id", required=True)
+    child_spec_group = child_p.add_mutually_exclusive_group(required=True)
+    child_spec_group.add_argument(
+        "--mutant-spec-json",
+        default=None,
+        help="Exact JSON-serialized MutantSpec payload executed verbatim by the child.",
+    )
+    child_spec_group.add_argument(
+        "--mutant-id",
+        default=None,
+        help="Canonical mutant_id from DEFAULT_MUTANTS.",
+    )
 
     return parser.parse_args(argv)
 
@@ -1092,11 +1262,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     """CLI entry point returning 0 on verified pass and non-zero on failure."""
     args = parse_args(argv)
     if args.command == "child":
-        mutant_id = str(args.mutant_id)
-        if mutant_id not in MUTANT_BY_ID:
-            print(f"Unknown mutant_id: {mutant_id}", file=sys.stderr)
+        if args.mutant_spec_json is not None:
+            try:
+                spec = _parse_mutant_spec_json(str(args.mutant_spec_json))
+            except ValueError as exc:
+                print(str(exc), file=sys.stderr)
+                return 2
+        else:
+            mutant_id = str(args.mutant_id)
+            if mutant_id not in MUTANT_BY_ID:
+                print(f"Unknown mutant_id: {mutant_id}", file=sys.stderr)
+                return 2
+            spec = MUTANT_BY_ID[mutant_id]
+        if spec.probe_name not in PROBE_REGISTRY:
+            print(f"Unknown probe_name: {spec.probe_name}", file=sys.stderr)
             return 2
-        spec = MUTANT_BY_ID[mutant_id]
         result = evaluate_mutant_in_process(args.repo_root, spec, PROBE_REGISTRY[spec.probe_name])
         print(json.dumps(result, sort_keys=True))
         return 0

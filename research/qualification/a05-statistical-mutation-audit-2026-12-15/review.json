@@ -2,24 +2,24 @@
   "admits_real_cohorts": false,
   "audited_artifacts": {
     "harness_script": {
-      "bytes": 43539,
+      "bytes": 50939,
       "path": "scripts/a05_statistical_mutation_audit.py",
-      "sha256": "856fa412767e7d7f919027cecfd99731d701ee217741b8692cedb45c9b0b3c4a"
+      "sha256": "ebb4e74e865b95ccbe2d5d5810bbde24bf5e7157a61387eeac1b95d6d9354b11"
     },
     "readme": {
       "bytes": 3904,
       "path": "research/qualification/a05-statistical-mutation-audit-2026-12-15/README.md",
-      "sha256": "f2efdb7392c0cd451eb8cf6f03f72ca96997f017ba3899a3e1e675077e1089fc"
+      "sha256": "044b8ef71cc49177e8223edca15d30480ca3ff331ba612127865b37647c7cf9c"
     },
     "receipt": {
-      "bytes": 14829,
+      "bytes": 14830,
       "path": "research/qualification/a05-statistical-mutation-audit-2026-12-15/receipt.json",
-      "sha256": "df1086264df899472d09ceb390d394224d75e537071ac2dab7db1d176b4dec36"
+      "sha256": "98f98925a7a3cb3c9f19daf9fb6964af753e474cbec1c23b71d7fa41233a6374"
     },
     "unit_tests": {
-      "bytes": 15835,
+      "bytes": 20666,
       "path": "scripts/tests/test_a05_statistical_mutation_audit.py",
-      "sha256": "8ee0bf1af58be6583ffdda1eec51fa31c43e8c53084e73cfe364ae9a3141f217"
+      "sha256": "761c97c5de12b5ff3f667c8554737081310e8a0910dbf5d34f0c7c6b2c30cdee"
     }
   },
   "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
@@ -49,7 +49,7 @@
       "scripts/t07_sesame_parity_audit.py",
       "scripts/v01_v02_concordance_audit.py"
     ],
-    "total_elapsed_ms": 3327.009,
+    "total_elapsed_ms": 3513.413,
     "total_mutants": 12
   },
   "promotes_a05": false,
@@ -70,12 +70,13 @@
       "baseline_probe_failure_not_credited_as_kill",
       "unexpected_exception_classified_as_error",
       "disk_byte_tamper_detected_fail_closed",
-      "child_timeout_and_invalid_json_fail_closed"
+      "child_timeout_and_invalid_json_fail_closed",
+      "isolated_custom_spec_reusing_mutant_id_survives"
     ],
     "python_stdlib_only": true,
     "pythonwarnings_error_clean": true,
     "statement_coverage_percent": 100.0,
-    "unittest_cases_passed": 11
+    "unittest_cases_passed": 14
   },
   "work_package": "WP-A05-MUTATION-SUITE-02"
 }
