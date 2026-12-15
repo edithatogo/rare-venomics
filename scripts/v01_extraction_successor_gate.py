@@ -133,6 +133,15 @@ class GateThresholds(TypedDict):
     bh_alpha: float
 
 
+class AllNegativeFieldFPStatus(TypedDict):
+    annotated_negative_count: int
+    ref_fp: int
+    succ_fp: int
+    fp_delta: int
+    ref_had_fp: bool
+    succ_had_fp: bool
+
+
 class GateEvaluationResult(TypedDict):
     schema_version: int
     scope: str
@@ -147,6 +156,9 @@ class GateEvaluationResult(TypedDict):
     successor_metadata: ExtractorMetadata
     dataset_sha256: str
     thresholds: GateThresholds
+    macro_f1_shared_support_fields: list[str]
+    excluded_all_negative_fields: list[str]
+    all_negative_fp_summary: dict[str, AllNegativeFieldFPStatus]
     reference_macro_f1: float | None
     successor_macro_f1: float | None
     macro_f1_delta: float | None
@@ -484,13 +496,6 @@ def _compute_arm_metrics(
     }
 
 
-def _mean_defined(values: Sequence[float | None]) -> float | None:
-    defined = [val for val in values if val is not None]
-    if not defined:
-        return None
-    return sum(defined) / len(defined)
-
-
 def evaluate_successor_gate(
     rows: Sequence[Mapping[str, object]],
     reference_metadata: Mapping[str, object],
@@ -559,8 +564,11 @@ def evaluate_successor_gate(
     significant_fields: list[str] = []
     improved_significant_fields: list[str] = []
     critical_recall_regressions: list[str] = []
-    ref_f1_list: list[float | None] = []
-    succ_f1_list: list[float | None] = []
+    macro_f1_shared_support_fields: list[str] = []
+    excluded_all_negative_fields: list[str] = []
+    all_negative_fp_summary: dict[str, AllNegativeFieldFPStatus] = {}
+    shared_ref_f1: list[float] = []
+    shared_succ_f1: list[float] = []
 
     total_rows = len(validated["rows"])
     total_ref_errors = 0
@@ -585,8 +593,21 @@ def evaluate_successor_gate(
 
         ref_f1 = ref_metrics["f1"]
         succ_f1 = succ_metrics["f1"]
-        ref_f1_list.append(ref_f1)
-        succ_f1_list.append(succ_f1)
+        positive_gold_count = ref_metrics["tp"] + ref_metrics["fn"]
+        if positive_gold_count > 0 and ref_f1 is not None and succ_f1 is not None:
+            macro_f1_shared_support_fields.append(field)
+            shared_ref_f1.append(ref_f1)
+            shared_succ_f1.append(succ_f1)
+        else:
+            excluded_all_negative_fields.append(field)
+            all_negative_fp_summary[field] = {
+                "annotated_negative_count": ref_metrics["annotated_count"],
+                "ref_fp": ref_metrics["fp"],
+                "succ_fp": succ_metrics["fp"],
+                "fp_delta": succ_metrics["fp"] - ref_metrics["fp"],
+                "ref_had_fp": ref_metrics["fp"] > 0,
+                "succ_had_fp": succ_metrics["fp"] > 0,
+            }
         f1_delta = succ_f1 - ref_f1 if (ref_f1 is not None and succ_f1 is not None) else None
 
         ref_recall = ref_metrics["recall"]
@@ -624,10 +645,12 @@ def evaluate_successor_gate(
             "successor_improved_significant": improved_sig,
         }
 
-    ref_macro_f1 = _mean_defined(ref_f1_list)
-    succ_macro_f1 = _mean_defined(succ_f1_list)
+    ref_macro_f1: float | None = None
+    succ_macro_f1: float | None = None
     macro_f1_delta: float | None = None
-    if ref_macro_f1 is not None and succ_macro_f1 is not None:
+    if macro_f1_shared_support_fields:
+        ref_macro_f1 = sum(shared_ref_f1) / len(shared_ref_f1)
+        succ_macro_f1 = sum(shared_succ_f1) / len(shared_succ_f1)
         macro_f1_delta = succ_macro_f1 - ref_macro_f1
 
     ref_err_rate = total_ref_errors / total_rows
@@ -695,6 +718,9 @@ def evaluate_successor_gate(
             "max_error_increase": max_err_inc,
             "bh_alpha": alpha,
         },
+        "macro_f1_shared_support_fields": macro_f1_shared_support_fields,
+        "excluded_all_negative_fields": excluded_all_negative_fields,
+        "all_negative_fp_summary": all_negative_fp_summary,
         "reference_macro_f1": ref_macro_f1,
         "successor_macro_f1": succ_macro_f1,
         "macro_f1_delta": macro_f1_delta,
@@ -867,6 +893,10 @@ def build_method_spec() -> MethodSpec:
         "statistical_tests": {
             "paired_discordance": "exact two-sided binomial McNemar test",
             "multiplicity_control": "full-family Benjamini-Hochberg FDR across all fields",
+            "macro_f1_support": (
+                "identical prespecified positive-gold support (tp + fn > 0) for both arms; "
+                "all-negative or unannotated fields excluded and audited separately"
+            ),
         },
     }
 

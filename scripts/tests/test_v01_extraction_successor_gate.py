@@ -316,6 +316,108 @@ class V01GateEvaluationTests(unittest.TestCase):
         self.assertEqual(result["critical_recall_regressions"], ["critical_shock"])
         self.assertGreaterEqual(len(result["blocking_reasons"]), 2)
 
+    def test_paired_macro_f1_blocks_all_negative_denominator_distortion(self) -> None:
+        """Reproduce two-field counterexample: A drops 0.5->6/13 while all-neg B goes 0->None."""
+        ref_meta = _make_meta("ref-v1", "ref-prompt")
+        succ_meta = _make_meta("succ-v2", "succ-prompt")
+        rows: list[gate.PairedExtractionRow] = []
+
+        # 68 paired documents:
+        # Field A (standard_clinical): 18 present + 50 absent.
+        #   Reference: TP=18, FN=0, FP=36, TN=14 -> F1 = 36 / 72 = 0.500000
+        #   Successor: TP=6, FN=12, FP=2, TN=48  -> F1 = 12 / 26 = 0.461538...
+        #   Paired correctness on A: ref_only=12, succ_only=34 (p_mcnemar ~ 0.0016, q_bh < 0.05)
+        # Field B (administrative): 68 absent (all-negative, zero positive gold support).
+        #   Reference: FP=3, TN=65 -> F1 = 0.0
+        #   Successor: FP=0, TN=68 -> F1 = None
+        for idx in range(68):
+            doc_id = f"DOC-{idx + 1:03d}"
+            if idx < 18:
+                a_gold: gate.GoldLabel = "present"
+                a_ref: gate.PredictionLabel = "present"
+                a_succ: gate.PredictionLabel = "present" if idx < 6 else "absent"
+            else:
+                abs_idx = idx - 18
+                a_gold = "absent"
+                a_ref = "present" if abs_idx < 36 else "absent"
+                a_succ = "present" if abs_idx < 2 else "absent"
+
+            rows.append(
+                _make_row(
+                    doc_id,
+                    "field_a",
+                    severity_tier="standard_clinical",
+                    gold_label=a_gold,
+                    ref_pred=a_ref,
+                    succ_pred=a_succ,
+                )
+            )
+            rows.append(
+                _make_row(
+                    doc_id,
+                    "field_b",
+                    severity_tier="administrative",
+                    gold_label="absent",
+                    ref_pred="present" if idx < 3 else "absent",
+                    succ_pred="absent",
+                )
+            )
+
+        result = gate.evaluate_successor_gate(rows, ref_meta, succ_meta)
+        field_a = result["fields"]["field_a"]
+        field_b = result["fields"]["field_b"]
+
+        self.assertAlmostEqual(cast(float, field_a["reference"]["f1"]), 0.5, places=6)
+        self.assertAlmostEqual(cast(float, field_a["successor"]["f1"]), 6.0 / 13.0, places=6)
+        self.assertTrue(field_a["successor_improved_significant"])
+        self.assertEqual(field_b["reference"]["f1"], 0.0)
+        self.assertIsNone(field_b["successor"]["f1"])
+
+        self.assertEqual(result["macro_f1_shared_support_fields"], ["field_a"])
+        self.assertEqual(result["excluded_all_negative_fields"], ["field_b"])
+        self.assertEqual(
+            result["all_negative_fp_summary"]["field_b"],
+            {
+                "annotated_negative_count": 68,
+                "ref_fp": 3,
+                "succ_fp": 0,
+                "fp_delta": -3,
+                "ref_had_fp": True,
+                "succ_had_fp": False,
+            },
+        )
+        self.assertAlmostEqual(cast(float, result["reference_macro_f1"]), 0.5, places=6)
+        self.assertAlmostEqual(cast(float, result["successor_macro_f1"]), 6.0 / 13.0, places=6)
+        self.assertIsNotNone(result["macro_f1_delta"])
+        self.assertLess(cast(float, result["macro_f1_delta"]), 0.0)
+        self.assertEqual(result["disposition"], "held_unimproved_or_inconclusive")
+        self.assertNotEqual(result["disposition"], "admitted_successor_qualified")
+
+    def test_zero_shared_positive_support_holds_even_with_all_negative_fp_fix(self) -> None:
+        ref_meta = _make_meta("ref-v1", "ref-prompt")
+        succ_meta = _make_meta("succ-v2", "succ-prompt")
+        rows = [
+            _make_row(
+                f"DOC-{idx + 1:02d}",
+                "all_neg_only",
+                severity_tier="administrative",
+                gold_label="absent",
+                ref_pred="present" if idx < 15 else "absent",
+                succ_pred="absent",
+            )
+            for idx in range(25)
+        ]
+        result = gate.evaluate_successor_gate(rows, ref_meta, succ_meta)
+        self.assertEqual(result["macro_f1_shared_support_fields"], [])
+        self.assertEqual(result["excluded_all_negative_fields"], ["all_neg_only"])
+        self.assertEqual(result["all_negative_fp_summary"]["all_neg_only"]["ref_fp"], 15)
+        self.assertEqual(result["all_negative_fp_summary"]["all_neg_only"]["succ_fp"], 0)
+        self.assertTrue(result["fields"]["all_neg_only"]["successor_improved_significant"])
+        self.assertIsNone(result["reference_macro_f1"])
+        self.assertIsNone(result["successor_macro_f1"])
+        self.assertIsNone(result["macro_f1_delta"])
+        self.assertEqual(result["disposition"], "held_unimproved_or_inconclusive")
+
     def test_qualification_suite_covers_all_four_dispositions_and_bh_export(self) -> None:
         suite_a = gate.run_qualification_suite(seed=20261215)
         suite_b = gate.run_qualification_suite(seed=20261215)
