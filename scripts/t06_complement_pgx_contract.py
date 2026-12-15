@@ -33,7 +33,7 @@ from typing import Any, TypedDict, cast
 
 SCHEMA_VERSION = 1
 WORK_PACKAGE_ID = "WP-T06-COMPLEMENT-PGX-01"
-BASE_MAIN_REVISION = "2043a51896f6999103bee2c1982a0547680291d9"
+BASE_MAIN_REVISION = "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
 DEFAULT_SEED = 20261215
 DEFAULT_OUTPUT_DIR = "research/qualification/t06-complement-pgx-2026-12-15"
 
@@ -241,6 +241,8 @@ def validate_pgx_reference_replay(
         diplotype = _require_nonempty_str(row, "diplotype")
         phenotype_label = _require_nonempty_str(row, "phenotype_label")
         row_class = _require_nonempty_str(row, "row_class")
+        upstream_origin = _require_nonempty_str(row, "upstream_origin") or ""
+        upstream_record_id = _require_nonempty_str(row, "upstream_record_id") or ""
 
         row_errors: list[str] = []
         if source_identity is None or source_identity not in PINNED_PGX_SOURCES:
@@ -260,6 +262,10 @@ def validate_pgx_reference_replay(
         elif source_record_id in EXCLUDED_UNRESOLVED_CPIC_IDS:
             row_errors.append(
                 f"pgx_rows[{idx}]: excluded unresolved CPIC record id {source_record_id}"
+            )
+        if upstream_record_id in EXCLUDED_UNRESOLVED_CPIC_IDS:
+            row_errors.append(
+                f"pgx_rows[{idx}]: excluded unresolved CPIC upstream record id {upstream_record_id}"
             )
         if gene is None:
             row_errors.append(f"pgx_rows[{idx}]: missing gene")
@@ -313,8 +319,6 @@ def validate_pgx_reference_replay(
         if gene_norm == "CYP3A5":
             cyp3a5_keys.add(canonical_diplotype)
 
-        upstream_origin = _require_nonempty_str(row, "upstream_origin") or ""
-        upstream_record_id = _require_nonempty_str(row, "upstream_record_id") or ""
         simple_rows.append(
             _ValidatedSimpleRow(
                 source_identity=source_identity,
@@ -338,6 +342,11 @@ def validate_pgx_reference_replay(
     cpic_record_ids = {
         item.source_record_id for item in simple_rows if item.source_identity == "CPIC"
     }
+    cpic_keys = {
+        (item.gene, item.canonical_diplotype)
+        for item in simple_rows
+        if item.source_identity == "CPIC"
+    }
     cpic_triples = {
         (item.gene, item.canonical_diplotype, item.phenotype_label)
         for item in simple_rows
@@ -355,10 +364,11 @@ def validate_pgx_reference_replay(
         is_cpic_reuse = False
         reuse_reason = ""
         if PINNED_PGX_SOURCES[item.source_identity]["mirrors_cpic"]:
-            if item.upstream_origin.upper() == "CPIC":
+            has_cpic_representative = item.upstream_record_id in cpic_record_ids or key in cpic_keys
+            if item.upstream_origin.upper() == "CPIC" and has_cpic_representative:
                 is_cpic_reuse = True
                 reuse_reason = "explicit_upstream_origin_cpic"
-            elif item.upstream_record_id and item.upstream_record_id in cpic_record_ids:
+            elif item.upstream_record_id in cpic_record_ids:
                 is_cpic_reuse = True
                 reuse_reason = "matched_cpic_upstream_record_id"
             elif (item.gene, item.canonical_diplotype, item.phenotype_label) in cpic_triples:
@@ -568,6 +578,10 @@ def _validate_crosswalk_rows(
             schema_errors.append(f"{prefix}: host_accession does not match transcriptomic record")
         if venom_acc != proteomic_record.get("accession"):
             schema_errors.append(f"{prefix}: venom_accession does not match proteomic record")
+        if venom_prot != proteomic_record.get("protein_accession"):
+            schema_errors.append(
+                f"{prefix}: venom_protein_accession does not match proteomic record"
+            )
 
         if (
             host_org is None

@@ -8,12 +8,12 @@
   ],
   "integrator": "root",
   "branch": "feat/t06-complement-pgx-20261215",
-  "pull_request": null,
+  "pull_request": 324,
   "acceptance": [
     "Validate simple aggregate PGx reference rows across pinned ClinPGx/PharmGKB, CPIC, and PharmVar sources with mandatory source_identity, release_version, and license_spdx, segregating literal_only_held records, deduplicating non-independent CPIC rows reused inside ClinPGx/PharmGKB, and keeping CYP3A5 single-call scope untouched.",
     "Validate GSE261305 complement disease transcriptomic and PXD003403 bottom-up venom proteomics schemas and species-orthology crosswalks while preserving MSV000079351/PXD004160 distinction and retaining explicit feasibility holds.",
     "Enforce fail-closed Issue #117 safety guards rejecting personal genotypes, clinical prescribing advice, and toxin activity, binding, or sequence-function design payloads.",
-    "Emit deterministic synthetic qualification bundle (receipt.json, review.json, MD013/MD022/MD047-compliant README.md) bound to main 2043a51896f6999103bee2c1982a0547680291d9 with admits_real_cohorts=false, promotes_t06=false, clinical_advice_blocked=true, and toxin_design_blocked=true.",
+    "Emit deterministic synthetic qualification bundle (receipt.json, review.json, MD013/MD022/MD047-compliant README.md) bound to main c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 with admits_real_cohorts=false, promotes_t06=false, clinical_advice_blocked=true, and toxin_design_blocked=true.",
     "Pass repo_context bootstrap, check_contracts, work_package_receiving_audit, ruff lint/format, strict pyright typing, PYTHONWARNINGS=error unittest suite with >=98% branch coverage, and git diff --check."
   ],
   "context": [
@@ -40,27 +40,27 @@
     {
       "kind": "implementation",
       "path": "scripts/t06_complement_pgx_contract.py",
-      "sha256": "81d972b9da2ec8ec169204453469df6c455cc8027029a6eb79c86ba15a0936e7"
+      "sha256": "1e8ae5e9147c805385bb6706e490fedf838f43797a02b1ab23bcd92f2ccefeb4"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_t06_complement_pgx_contract.py",
-      "sha256": "56552f24b3c178e996bc775dcda358057bfe1c2bc42e1340664355ddf0e0ad93"
+      "sha256": "eee6aabed89fa45d91393f7ae34853fe4b798b9f457d6ea3913015cbc1acda1d"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/t06-complement-pgx-2026-12-15/README.md",
-      "sha256": "2310804e2dfe1154b5819422087d51cd60ccf61fa6f8dcb1565b23c9aef7f515"
+      "sha256": "bc3ecdf5ac23a3aec9c7e345f556bea524c3781e4a6c8d6b0ef965e3d59af009"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/t06-complement-pgx-2026-12-15/receipt.json",
-      "sha256": "3197587945b0c1bc8d5b1f9d0c29e72ddaab6f45a8ee17570b59e0f5f6a08786"
+      "sha256": "43b3014046c957f746b9890354316e303bf576bcc3d45f6fe8ca33458225642a"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/t06-complement-pgx-2026-12-15/review.json",
-      "sha256": "8cd4a2459e4d11278397f507274e3af186622f4f64fddb49a0e2e449e00aa6dd"
+      "sha256": "99de60b21ec1c66064b913a2c911f12f95bc0307ad3e458f58b3a4a0ec15c0e0"
     }
   ],
   "exclusions": [

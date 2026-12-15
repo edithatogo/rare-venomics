@@ -285,6 +285,47 @@ class TestPgxReferenceReplay(unittest.TestCase):
         self.assertIn("Non-simple or malformed diplotype", joined)
         self.assertIn("duplicate within-source key", joined)
 
+    def test_unresolved_cpic_upstream_record_id_fails_closed(self) -> None:
+        rows = [
+            _make_pgx_row(
+                source_identity="ClinPGx/PharmGKB",
+                release_version="2026-12-10-zip",
+                license_spdx="CC-BY-SA-4.0",
+                source_record_id="clinpgx-mirror-1405723",
+                gene="NUDT15",
+                diplotype="*1/*3",
+                phenotype_label="Intermediate Metabolizer",
+                upstream_origin="CPIC",
+                upstream_record_id="1405723",
+            )
+        ]
+        result = mod.validate_pgx_reference_replay(rows)
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["disposition"], "rejected_pgx_contract")
+        joined = "\n".join(result["errors"])  # type: ignore[arg-type]
+        self.assertIn("excluded unresolved CPIC upstream record id 1405723", joined)
+
+    def test_standalone_clinpgx_cpic_mirror_retains_representative(self) -> None:
+        rows = [
+            _make_pgx_row(
+                source_identity="ClinPGx/PharmGKB",
+                release_version="2026-12-10-zip",
+                license_spdx="CC-BY-SA-4.0",
+                source_record_id="clinpgx-standalone-cpic-mirror",
+                gene="NUDT15",
+                diplotype="*1/*3",
+                phenotype_label="Intermediate Metabolizer",
+                upstream_origin="CPIC",
+            )
+        ]
+        result = mod.validate_pgx_reference_replay(rows)
+        self.assertTrue(result["valid"])
+        self.assertEqual(result["disposition"], "qualified_aggregate_replay")
+        self.assertEqual(result["simple_row_count"], 1)
+        self.assertEqual(result["effective_independent_replicates"], 1)
+        self.assertEqual(result["non_independent_clinpgx_cpic_deduplicated_count"], 0)
+        self.assertEqual(len(result["independent_rows"]), 1)  # type: ignore[arg-type]
+
     def test_cyp3a5_exceeding_bounded_21_keys_fails(self) -> None:
         rows = [
             _make_pgx_row(
@@ -427,6 +468,17 @@ class TestComplementProteomicsPreflight(unittest.TestCase):
             [_make_crosswalk(venom_organism="Homo sapiens", venom_taxon_id=9606)],
         )
         self.assertEqual(same_tax["disposition"], "rejected_species_crosswalk_mismatch")
+
+    def test_crosswalk_mismatched_venom_protein_accession_fails_closed(self) -> None:
+        result = mod.validate_complement_proteomics_preflight(
+            _make_gse(),
+            _make_pxd(protein_accession="I2C090"),
+            [_make_crosswalk(venom_protein_accession="P01024")],
+        )
+        self.assertFalse(result["valid"])
+        self.assertEqual(result["disposition"], "rejected_schema_violation")
+        joined = "\n".join(result["schema_errors"])  # type: ignore[arg-type]
+        self.assertIn("venom_protein_accession does not match proteomic record", joined)
 
     def test_preflight_fail_closed_on_safety_violation(self) -> None:
         with self.assertRaises(mod.SafetyBoundaryViolation):

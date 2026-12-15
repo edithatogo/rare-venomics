@@ -7,7 +7,7 @@ Offline synthetic qualification for `WP-T06-COMPLEMENT-PGX-01` covering
 ## Governance summary
 
 - Work package: `WP-T06-COMPLEMENT-PGX-01`
-- Base revision: `2043a51896f6999103bee2c1982a0547680291d9`
+- Base revision: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`
 - Seed: `20261215`
 - All checks passed: `True`
 - Admits real cohorts: `False`
