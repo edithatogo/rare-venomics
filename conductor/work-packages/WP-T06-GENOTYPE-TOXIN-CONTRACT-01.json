@@ -1,0 +1,72 @@
+{
+  "id": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01",
+  "objective": "Implement the offline Track T06.04 and Issue #117 aggregate population-level genotype-by-toxin pathway pre-registration, 18-resource ClinPGx and clinical toxicology portfolio version-pin and source-isolation validator, and fail-closed three-prohibition safety-boundary contract using Python 3.11+ standard library only.",
+  "status": "active",
+  "milestones": [
+    "T06.results",
+    "T06.toxicology_sources",
+    "T06.clinical_susceptibility_feasibility"
+  ],
+  "integrator": "root",
+  "branch": "feat/t06-genotype-toxin-contract-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Enforce the exact Issue #117 three-prohibition safety gate fail-closed: reject personal/individual genotype uploads or per-person diplotype/VCF rows, reject clinical treatment advice or dosing/prescribing recommendation verbs/flags, and reject toxin molecular data integration, activity/binding/interaction prediction, sequence-function modeling, or molecular design.",
+    "Parse and cross-check conductor/tracks/t06-toxin/reference-resources.md read-only to verify all 18 Issue #117 planned resources have explicit non-empty disposition, rights, and scope records and enforce cross-consumer source isolation so held sources do not block unrelated qualified consumers.",
+    "Validate aggregate population-level T06.04 pathway pre-registration contracts with frozen version pins, SHA-256 digest pins, V01/V02 admission prerequisites, N0/N1 gate status, explicit holds when linked genotype/exposure/outcome data are absent, and non-promotion invariants (promotes_t06_results=false, promotes_t06_susceptibility=false, admits_real_cohorts=false).",
+    "Emit deterministic qualification bundle (README.md, receipt.json, review.json) under research/qualification/t06-genotype-toxin-contract-2026-12-15/ bound to main acff81187f583a468b25f25f383148b44ec2cdd0 with strict duplicate-key JSON checks and MD013/MD022/MD047-compliant Markdown.",
+    "Pass repo_context bootstrap and conflicts, check_contracts, work_package_receiving_audit --check, ruff check/format, strict pyright, and PYTHONWARNINGS=error unittest suite with >=98% branch coverage."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t06-toxin/spec.md",
+    "conductor/tracks/t06-toxin/plan.md",
+    "conductor/tracks/t06-toxin/reference-resources.md",
+    "research/qualification/t06-reference-reconciliation-2026-12-14/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T06-GENOTYPE-TOXIN-CONTRACT-01.json",
+        "scripts/t06_genotype_toxin_contract.py",
+        "scripts/tests/test_t06_genotype_toxin_contract.py",
+        "research/qualification/t06-genotype-toxin-contract-2026-12-15/README.md",
+        "research/qualification/t06-genotype-toxin-contract-2026-12-15/receipt.json",
+        "research/qualification/t06-genotype-toxin-contract-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t06_genotype_toxin_contract.py",
+      "sha256": "74cf426ea4b82ce3a9cd67a0874739e71053449e2dcb44ed93248820aa5ad597"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t06_genotype_toxin_contract.py",
+      "sha256": "c45961d5fb26a079a3fbfa97a63139a9f14b3fa7426c30a88b9aebdc6bff394b"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-genotype-toxin-contract-2026-12-15/README.md",
+      "sha256": "3a447407648a74830194380be2ddd1d67967d4bbebecf910a7794afdbf83f552"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-genotype-toxin-contract-2026-12-15/receipt.json",
+      "sha256": "5e1e79e573bd9704efa5a6f76c44e3c4b3b40dae04df17ec8340a0f19f2723d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-genotype-toxin-contract-2026-12-15/review.json",
+      "sha256": "06d832cbce329bdee09575c27399a1d5f32e065a376a48c52a3e5bfc4b29a1c0"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification and read-only audit contract only; does not admit real cohorts, ingest personal genotypes, emit clinical treatment or dosing advice, integrate toxin molecular data or predict toxin activity/binding/design, or promote T06.results, T06.toxicology_sources, or T06.clinical_susceptibility_feasibility.",
+    "Does not modify conductor/dependencies.json, conductor/tracks.md, conductor/tracks/t06-toxin/reference-resources.md, existing work packages, tools/hf-release/**, or research/releases/**; adds zero third-party dependencies."
+  ]
+}

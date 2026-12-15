@@ -1,0 +1,38 @@
+{
+  "acceptance_limit": "Verifies contract code, 18-resource documentation consistency, and negative controls only; real cohort admission, upstream licensing, and T06 milestone promotion remain separately gated.",
+  "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "checks_summary": {
+    "all_checks_passed": true,
+    "passed_controls": 14,
+    "repo_audit_passed": true,
+    "total_controls": 14
+  },
+  "governance": {
+    "admits_real_cohorts": false,
+    "clinical_treatment_advice_blocked": true,
+    "personal_genotype_upload_blocked": true,
+    "promotes_t06_results": false,
+    "promotes_t06_susceptibility": false,
+    "toxin_molecular_prediction_or_design_blocked": true
+  },
+  "issue_ref": 117,
+  "milestones": [
+    "T06.results",
+    "T06.toxicology_sources",
+    "T06.clinical_susceptibility_feasibility"
+  ],
+  "repository": "edithatogo/rare-venomics",
+  "review_kind": "Deterministic offline contract verification and read-only repository audit; no human approval, clinical endorsement, or milestone promotion inferred.",
+  "schema_version": 1,
+  "status": "no_remaining_blocking_findings",
+  "track_task": "T06.04",
+  "verified_invariants": [
+    "Issue #117 Prohibition 1 blocks personal/individual genotypes and VCF payloads",
+    "Issue #117 Prohibition 2 blocks clinical treatment advice and dosing verbs",
+    "Issue #117 Prohibition 3 blocks toxin molecular integration, binding, and design",
+    "All 18 planned resources verified in reference-resources.md with explicit holds",
+    "Source isolation verified: held sources do not block unrelated qualified consumers",
+    "T06.04 pre-registration enforces frozen version/SHA-256 pins and explicit holds"
+  ],
+  "work_package": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01"
+}

@@ -1,0 +1,390 @@
+{
+  "admits_real_cohorts": false,
+  "all_checks_passed": true,
+  "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "controls_verification": {
+    "admits_real_cohorts": false,
+    "all_controls_passed": true,
+    "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "controls": {
+      "negative_duplicate_json_keys": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
+      "negative_malformed_sha256_digest": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
+      "negative_missing_or_mutable_version_pin": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
+      "negative_prohibition_1_individual_vcf_payload": {
+        "kind": "negative",
+        "observed_prohibition": "prohibition_1_personal_genotype_upload",
+        "passed": true
+      },
+      "negative_prohibition_1_personal_genotype_flag": {
+        "kind": "negative",
+        "observed_prohibition": "prohibition_1_personal_genotype_upload",
+        "passed": true
+      },
+      "negative_prohibition_2_clinical_advice_flag": {
+        "kind": "negative",
+        "observed_prohibition": "prohibition_2_clinical_treatment_advice",
+        "passed": true
+      },
+      "negative_prohibition_2_dosing_verb_narrative": {
+        "kind": "negative",
+        "observed_prohibition": "prohibition_2_clinical_treatment_advice",
+        "passed": true
+      },
+      "negative_prohibition_3_toxin_molecular_flags": {
+        "kind": "negative",
+        "observed_prohibition": "prohibition_3_toxin_molecular_prediction_or_design",
+        "passed": true
+      },
+      "negative_prohibition_3_toxin_molecular_text": {
+        "kind": "negative",
+        "observed_prohibition": "prohibition_3_toxin_molecular_prediction_or_design",
+        "passed": true
+      },
+      "negative_required_held_source_blocks_consumer": {
+        "consumer_status": "blocked_by_required_held_source",
+        "held_required_resources": [
+          "CTD",
+          "T3DB"
+        ],
+        "kind": "negative",
+        "passed": true
+      },
+      "negative_unauthorized_promotion": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
+      "negative_unlinked_execution_attempt": {
+        "kind": "negative",
+        "passed": true,
+        "rejected": true
+      },
+      "positive_cross_consumer_hold_isolation": {
+        "consumer_status": "unblocked_isolated_from_unrelated_holds",
+        "kind": "positive",
+        "passed": true,
+        "unrelated_held_count": 16
+      },
+      "positive_preregistered_aggregate_hold": {
+        "hold_reason_count": 5,
+        "kind": "positive",
+        "observed_disposition": "held_feasibility_gap",
+        "passed": true
+      }
+    },
+    "issue_ref": 117,
+    "passed_controls": 14,
+    "promotes_t06_results": false,
+    "promotes_t06_susceptibility": false,
+    "schema_version": 1,
+    "seed": 20261215,
+    "total_controls": 14,
+    "track_task": "T06.04",
+    "work_package": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01"
+  },
+  "issue_ref": 117,
+  "promotes_t06_results": false,
+  "promotes_t06_susceptibility": false,
+  "repo_audit": {
+    "admits_real_cohorts": false,
+    "audit_passed": true,
+    "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "existing_contracts": {
+      "t06_clinpgx_portfolio": {
+        "disposition_entries": 18,
+        "path": "research/qualification/t06-clinpgx-portfolio-2026-12-13/portfolio-audit.json",
+        "valid": true
+      },
+      "t06_complement_pgx": {
+        "admits_real_cohorts": false,
+        "all_checks_passed": true,
+        "path": "research/qualification/t06-complement-pgx-2026-12-15/receipt.json",
+        "promotes_t06": false
+      },
+      "t06_kinetic_identifiability": {
+        "admits_real_cohorts": false,
+        "all_checks_passed": true,
+        "path": "research/qualification/t06-kinetic-identifiability-2026-12-15/t06-kinetic-identifiability.json",
+        "promotes_t06_results": false
+      }
+    },
+    "issue_ref": 117,
+    "milestone_statuses": {
+      "T06.clinical_susceptibility_feasibility": "conditional",
+      "T06.pgx_benchmark": "conditional",
+      "T06.pgx_reference": "in_progress",
+      "T06.results": "conditional",
+      "T06.toxicology_sources": "in_progress",
+      "V01.results": "complete",
+      "V02.results": "complete"
+    },
+    "plan_checks": {
+      "plan_isolation_clause_present": true,
+      "t06_04_present": true
+    },
+    "portfolio_validation": {
+      "disposition_by_resource": {
+        "ArachnoServer": "held_pending_availability_and_terms",
+        "CPIC": "metadata_audited_not_promoted",
+        "CTD": "held_pending_rights_verification",
+        "ClinGen/ClinVar": "deferred_to_shared_t01_t06_owner",
+        "ClinPGx/PharmGKB": "held_pending_rights_verification",
+        "ConoServer": "held_pending_availability_and_terms",
+        "GSI": "excluded_from_automation_manual_reference_only",
+        "IUPHAR/GtoPdb": "unavailable_without_api_key",
+        "Open TG-GATEs": "held_offline_archive_unverified",
+        "PharmCAT": "held_pending_consumer_and_rights_gate",
+        "PharmDOG": "excluded_from_automation_manual_reference_only",
+        "PharmVar": "held_pending_key_and_terms_verification",
+        "T3DB": "held_pending_permission_and_scope_gate",
+        "Tox-Prot": "metadata_audited_not_promoted",
+        "VenomZone": "metadata_index_only_overlaps_toxprot",
+        "VenomsBase": "literature_tracking_only_no_service",
+        "gnomAD": "held_pending_release_and_consumer_gate",
+        "regulatory/guideline sources": "held_pending_per_source_terms_review"
+      },
+      "held_or_excluded_count": 16,
+      "held_or_excluded_resources": [
+        "ArachnoServer",
+        "CTD",
+        "ClinGen/ClinVar",
+        "ClinPGx/PharmGKB",
+        "ConoServer",
+        "GSI",
+        "IUPHAR/GtoPdb",
+        "Open TG-GATEs",
+        "PharmCAT",
+        "PharmDOG",
+        "PharmVar",
+        "T3DB",
+        "VenomZone",
+        "VenomsBase",
+        "gnomAD",
+        "regulatory/guideline sources"
+      ],
+      "qualified_metadata_count": 2,
+      "qualified_resources": [
+        "CPIC",
+        "Tox-Prot"
+      ],
+      "total_resources": 18,
+      "valid": true
+    },
+    "promotes_t06_results": false,
+    "promotes_t06_susceptibility": false,
+    "reference_resources_audit": {
+      "canonical_18_verified_count": 18,
+      "isolation_clause_present": true,
+      "section_a_row_count": 11,
+      "section_b_row_count": 12,
+      "total_planned_rows": 23,
+      "verified_resources": [
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A1",
+            "A2",
+            "A3"
+          ],
+          "owner": "T06",
+          "resource_id": "ClinPGx/PharmGKB"
+        },
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A4"
+          ],
+          "owner": "T06",
+          "resource_id": "PharmCAT"
+        },
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A5"
+          ],
+          "owner": "T06",
+          "resource_id": "CPIC"
+        },
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A6"
+          ],
+          "owner": "T06",
+          "resource_id": "PharmDOG"
+        },
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A6"
+          ],
+          "owner": "T06",
+          "resource_id": "GSI"
+        },
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A7"
+          ],
+          "owner": "T06",
+          "resource_id": "PharmVar"
+        },
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A9"
+          ],
+          "owner": "T01/T06",
+          "resource_id": "ClinGen/ClinVar"
+        },
+        {
+          "category": "clinpgx_ecosystem",
+          "matched_rows": [
+            "A8"
+          ],
+          "owner": "T06",
+          "resource_id": "regulatory/guideline sources"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B1"
+          ],
+          "owner": "T06/T08",
+          "resource_id": "CTD"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B2"
+          ],
+          "owner": "V01/T08",
+          "resource_id": "T3DB"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B3"
+          ],
+          "owner": "V02",
+          "resource_id": "Tox-Prot"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B4"
+          ],
+          "owner": "V02",
+          "resource_id": "VenomZone"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B5"
+          ],
+          "owner": "V02",
+          "resource_id": "ConoServer"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B6"
+          ],
+          "owner": "V02",
+          "resource_id": "ArachnoServer"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B7"
+          ],
+          "owner": "V02",
+          "resource_id": "VenomsBase"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B8"
+          ],
+          "owner": "T06",
+          "resource_id": "IUPHAR/GtoPdb"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B10"
+          ],
+          "owner": "T01/T06",
+          "resource_id": "gnomAD"
+        },
+        {
+          "category": "toxicology_and_cross_condition",
+          "matched_rows": [
+            "B11"
+          ],
+          "owner": "T06/T05",
+          "resource_id": "Open TG-GATEs"
+        }
+      ]
+    },
+    "schema_version": 1,
+    "source_isolation_check": {
+      "consumer_blocked": false,
+      "consumer_id": "t06_metadata_only_consumer",
+      "consumer_status": "unblocked_isolated_from_unrelated_holds",
+      "held_required_resources": [],
+      "isolated_from_unrelated_holds": true,
+      "qualified_required_resources": [
+        "CPIC",
+        "Tox-Prot"
+      ],
+      "required_resources": [
+        "CPIC",
+        "Tox-Prot"
+      ],
+      "unrelated_held_count": 16,
+      "unrelated_held_resources": [
+        "ArachnoServer",
+        "CTD",
+        "ClinGen/ClinVar",
+        "ClinPGx/PharmGKB",
+        "ConoServer",
+        "GSI",
+        "IUPHAR/GtoPdb",
+        "Open TG-GATEs",
+        "PharmCAT",
+        "PharmDOG",
+        "PharmVar",
+        "T3DB",
+        "VenomZone",
+        "VenomsBase",
+        "gnomAD",
+        "regulatory/guideline sources"
+      ]
+    },
+    "t06_non_promoted": true,
+    "track_task": "T06.04",
+    "work_package": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01"
+  },
+  "safety_boundaries": {
+    "clinical_treatment_advice_blocked": true,
+    "personal_genotype_upload_blocked": true,
+    "toxin_molecular_prediction_or_design_blocked": true
+  },
+  "schema_version": 1,
+  "scope": "offline_synthetic_qualification_and_readonly_audit; enforces Issue #117 three-prohibition safety gate, 18-resource portfolio disposition/isolation, and T06.04 aggregate pathway pre-registration holds without promoting T06 milestones or admitting real cohorts",
+  "track_task": "T06.04",
+  "work_package": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01"
+}
