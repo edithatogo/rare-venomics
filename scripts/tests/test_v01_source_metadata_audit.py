@@ -219,6 +219,14 @@ class TestMetadataRecordAuditor(unittest.TestCase):
         )
         self.assertEqual(res_conf["disposition"], "held_identifier_conflict")
 
+        # Same title, year, and DOI but conflicting PMIDs must be flagged as conflicting
+        xwalk_a = _base_record(source_id="XW-1", doi="10.1000/xwalk", pmid="123", pmcid="")
+        xwalk_b = _base_record(source_id="XW-2", doi="10.1000/xwalk", pmid="456", pmcid="")
+        res_xwalk = audit.audit_metadata_records([xwalk_a, xwalk_b])
+        xwalk_codes = {item["code"] for item in res_xwalk["findings"]}
+        self.assertIn("conflicting_duplicate_doi", xwalk_codes)
+        self.assertEqual(res_xwalk["disposition"], "held_identifier_conflict")
+
     def test_retraction_rights_and_non_promotion_boundaries(self) -> None:
         # Retracted + public & clinical admission
         rec_ret = _base_record(
@@ -369,6 +377,191 @@ class TestRepositoryAuditorAndControls(unittest.TestCase):
                 <= codes
             )
 
+    def test_repo_audit_flags_invalidly_typed_identifiers_and_boundary_flags(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            qual = root / "research" / "qualification"
+            qual.mkdir(parents=True)
+
+            # Exact Codex P2 counterexample payload
+            (qual / "v01-codex-typed.json").write_text(
+                json.dumps(
+                    {
+                        "doi": 123,
+                        "pmid": True,
+                        "sha256": False,
+                        "admits_clinical_inference": "true",
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            report = audit.audit_repository(root)
+            self.assertFalse(report["audit_passed"])
+            self.assertEqual(report["finding_count"], 4)
+            findings_by_field = {item["field"]: item["code"] for item in report["findings"]}
+            self.assertEqual(
+                findings_by_field,
+                {
+                    "doi": "invalid_doi",
+                    "pmid": "invalid_pmid",
+                    "sha256": "invalid_sha256",
+                    "admits_clinical_inference": "invalid_repo_boundary_flag",
+                },
+            )
+            self.assertEqual(report["identifier_summary"]["invalid_dois"], 1)
+            self.assertEqual(report["identifier_summary"]["invalid_pmids"], 1)
+            self.assertEqual(report["identifier_summary"]["invalid_sha256s"], 1)
+            self.assertEqual(report["boundary_flag_summary"]["violations_count"], 1)
+
+            # Additional invalid types: pmcid int, pmids non-list, boundary flags, *_sha256 map bad digest
+            (qual / "v01-extra-typed.json").write_text(
+                json.dumps(
+                    {
+                        "pmcid": 999,
+                        "pmids": "12345",
+                        "admits_event_rows": 1,
+                        "public_release_admitted": "true",
+                        "artifact_sha256": {
+                            "ok.py": _make_sha("ok"),
+                            "bad.py": False,
+                        },
+                        "matches_selected_sha256": True,
+                        "download_sha256": 5,
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            report2 = audit.audit_repository(root)
+            self.assertFalse(report2["audit_passed"])
+            extra_fields = {
+                item["field"]: item["code"]
+                for item in report2["findings"]
+                if item["record_id"].endswith("v01-extra-typed.json")
+            }
+            self.assertEqual(
+                extra_fields,
+                {
+                    "pmcid": "invalid_pmcid",
+                    "pmids": "invalid_pmid",
+                    "admits_event_rows": "invalid_repo_boundary_flag",
+                    "public_release_admitted": "invalid_repo_boundary_flag",
+                    "artifact_sha256.bad.py": "invalid_sha256",
+                },
+            )
+
+        # Intentional None / empty optional identifiers must still pass cleanly
+        with tempfile.TemporaryDirectory() as tmp_null:
+            root_null = Path(tmp_null)
+            qual_null = root_null / "research" / "qualification"
+            qual_null.mkdir(parents=True)
+            (qual_null / "v01-optional-nulls.json").write_text(
+                json.dumps(
+                    {
+                        "doi": None,
+                        "pmid": None,
+                        "pmcid": "",
+                        "sha256": None,
+                        "pmids": None,
+                        "source_pmcid": "PMC12345",
+                        "admits_clinical_inference": False,
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            null_report = audit.audit_repository(root_null)
+            self.assertTrue(null_report["audit_passed"])
+            self.assertEqual(null_report["finding_count"], 0)
+
+    def test_repo_audit_detects_cross_identifier_bibliographic_conflicts(self) -> None:
+        # Exact Codex P2 counterexample: identical title, year, DOI, different PMIDs
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            qual = root / "research" / "qualification"
+            qual.mkdir(parents=True)
+            (qual / "v01-rec-a.json").write_text(
+                json.dumps(
+                    {
+                        "title": "Example Study",
+                        "year": 2025,
+                        "doi": "10.1000/example",
+                        "pmid": "123",
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            (qual / "v01-rec-b.json").write_text(
+                json.dumps(
+                    {
+                        "title": "Example Study",
+                        "year": 2025,
+                        "doi": "10.1000/example",
+                        "pmid": "456",
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            report = audit.audit_repository(root)
+            self.assertFalse(report["audit_passed"])
+            self.assertEqual(report["identifier_summary"]["cross_file_bibliographic_conflicts"], 1)
+            codes = {item["code"] for item in report["findings"]}
+            self.assertIn("repo_conflicting_doi", codes)
+
+        # Same PMID linked to two distinct DOIs and PMCIDs, including title-less crosswalks
+        with tempfile.TemporaryDirectory() as tmp2:
+            root2 = Path(tmp2)
+            qual2 = root2 / "research" / "qualification"
+            qual2.mkdir(parents=True)
+            (qual2 / "v01-pmid-a.json").write_text(
+                json.dumps({"pmid": "777", "doi": "10.1000/one", "pmcid": "PMC111"}) + "\n",
+                encoding="utf-8",
+            )
+            (qual2 / "v01-pmid-b.json").write_text(
+                json.dumps({"pmid": 777, "doi": "10.1000/two", "pmcid": "PMC222"}) + "\n",
+                encoding="utf-8",
+            )
+            report2 = audit.audit_repository(root2)
+            self.assertFalse(report2["audit_passed"])
+            codes2 = {item["code"] for item in report2["findings"]}
+            self.assertIn("repo_conflicting_pmid", codes2)
+
+        # Consistent repeated citations and optional secondary ID omission must pass
+        with tempfile.TemporaryDirectory() as tmp3:
+            root3 = Path(tmp3)
+            qual3 = root3 / "research" / "qualification"
+            qual3.mkdir(parents=True)
+            (qual3 / "v01-consistent-a.json").write_text(
+                json.dumps(
+                    {
+                        "title": "Consistent Study",
+                        "year": 2024,
+                        "doi": "https://doi.org/10.1000/CONSISTENT",
+                        "pmid": "999",
+                        "pmcid": "PMC999",
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            (qual3 / "v01-consistent-b.json").write_text(
+                json.dumps(
+                    {
+                        "title": "Consistent Study",
+                        "year": "2024",
+                        "doi": "10.1000/consistent",
+                    }
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            report3 = audit.audit_repository(root3)
+            self.assertTrue(report3["audit_passed"])
+            self.assertEqual(report3["identifier_summary"]["cross_file_bibliographic_conflicts"], 0)
+
     def test_real_repository_audit_passes(self) -> None:
         report = audit.audit_repository(REPO_ROOT)
         self.assertTrue(report["audit_passed"])
@@ -398,17 +591,26 @@ class TestMarkdownReviewAndCLI(unittest.TestCase):
         self.assertFalse(markdown_text.endswith("\n\n"))
         lines = markdown_text.splitlines()
         for idx, line in enumerate(lines, 1):
-            if not line.lstrip().startswith("|"):
-                self.assertLessEqual(
-                    len(line),
-                    80,
-                    msg=f"MD013 line {idx} exceeds 80 chars: {line!r}",
-                )
+            self.assertLessEqual(
+                len(line),
+                80,
+                msg=f"MD013 line {idx} exceeds 80 chars ({len(line)}): {line!r}",
+            )
             if line.startswith("#"):
                 if idx > 1:
                     self.assertEqual(lines[idx - 2], "", msg=f"MD022 blank line before line {idx}")
                 if idx < len(lines):
                     self.assertEqual(lines[idx], "", msg=f"MD022 blank line after line {idx}")
+            if line.startswith("- "):
+                if idx > 1 and not lines[idx - 2].startswith("- "):
+                    self.assertEqual(lines[idx - 2], "", msg=f"MD032 blank line before line {idx}")
+                if idx < len(lines) and not lines[idx].startswith("- "):
+                    self.assertEqual(lines[idx], "", msg=f"MD032 blank line after line {idx}")
+            if line.startswith("|"):
+                if idx > 1 and not lines[idx - 2].startswith("|"):
+                    self.assertEqual(lines[idx - 2], "", msg=f"MD058 blank line before line {idx}")
+                if idx < len(lines) and not lines[idx].startswith("|"):
+                    self.assertEqual(lines[idx], "", msg=f"MD058 blank line after line {idx}")
 
     def test_markdown_render_all_payload_modes(self) -> None:
         repo_payload = audit.audit_repository(REPO_ROOT)
@@ -555,6 +757,15 @@ class TestMarkdownReviewAndCLI(unittest.TestCase):
                 )
             self.assertTrue(json.loads(buf_qual.getvalue())["all_checks_passed"])
             self.assertTrue(standalone_review.is_file())
+
+            # qualify stdout mode with no --output-dir/--output-review (review_path is None)
+            buf_qual_plain = io.StringIO()
+            with contextlib.redirect_stdout(buf_qual_plain):
+                self.assertEqual(
+                    audit.main(["qualify", "--repo-root", str(root), "--check"]),
+                    0,
+                )
+            self.assertTrue(json.loads(buf_qual_plain.getvalue())["all_checks_passed"])
 
             # Inject a repo error and verify --check returns 1 for audit-repo and qualify
             (qual / "v01-bad.json").write_text('{"doi": "not-valid"}\n', encoding="utf-8")

@@ -24,7 +24,7 @@ synthetic verification controls.
 | DOI occurrences / unique / invalid | 553 / 399 / 0 |
 | PMID occurrences / unique / invalid | 201 / 160 / 0 |
 | PMCID occurrences / unique / invalid | 178 / 160 / 0 |
-| SHA-256 occurrences / unique / invalid | 6686 / 2168 / 0 |
+| SHA-256 occurrences / unique / invalid | 6954 / 2268 / 0 |
 | Cross-file bibliographic conflicts | 0 |
 | Boundary flags checked / violations | 47 / 0 |
 | Total findings | 0 |
@@ -35,23 +35,26 @@ synthetic verification controls.
 - Controls passed: 8.
 - All controls passed: True.
 
-|| Control | Expected | Findings | Passed ||
-|| --- | --- | --- | --- ||
-|| `positive_valid_normalized_records` | `qualified_v01_source_metadata` | 0 | True ||
-|| `negative_malformed_identifiers` | `held_invalid_id_or_schema` | 4 | True ||
-|| `negative_duplicate_id_conflict` | `held_identifier_conflict` | 2 | True ||
-|| `negative_retracted_record_promotion` | `held_retraction_boundary` | 2 | True ||
-|| `negative_private_logo_rights_violation` | `held_rights_boundary` | 1 | True ||
-|| `negative_missing_provenance_and_digest` | `held_invalid_id_or_schema` | 4 | True ||
-|| `negative_duplicate_json_key_rejection` | `held_duplicate_json_key` | 1 | True ||
-|| `negative_non_promotion_boundary_violation` | `held_non_promotion` | 4 | True ||
+| Control | Disposition | Findings | Passed |
+| --- | --- | --- | --- |
+| `positive_valid_normalized_records` | `qualified` | 0 | True |
+| `negative_malformed_identifiers` | `invalid_schema` | 4 | True |
+| `negative_duplicate_id_conflict` | `id_conflict` | 2 | True |
+| `negative_retracted_record_promotion` | `retraction` | 2 | True |
+| `negative_private_logo_rights_violation` | `rights` | 1 | True |
+| `negative_missing_provenance_and_digest` | `invalid_schema` | 4 | True |
+| `negative_duplicate_json_key_rejection` | `dup_key` | 1 | True |
+| `negative_non_promotion_boundary_violation` | `non_promo` | 4 | True |
 
-*Disposition abbreviations:*
-- `qualified_v01_source_metadata` = qualified V01 source metadata
-- `held_invalid_id_or_schema` = held invalid identifier or schema
-- `held_retraction_boundary` = held retraction boundary violation
-- `held_rights_boundary` = held rights boundary violation
-- `held_non_promotion` = held non-promotion violation
+### Disposition codes
+
+- `qualified`: `qualified_v01_source_metadata`
+- `invalid_schema`: `held_invalid_identifier_or_schema`
+- `id_conflict`: `held_identifier_conflict`
+- `retraction`: `held_retraction_boundary_violation`
+- `rights`: `held_rights_boundary_violation`
+- `dup_key`: `held_duplicate_json_key`
+- `non_promo`: `held_non_promotion_violation`
 
 ## Governance boundary
 

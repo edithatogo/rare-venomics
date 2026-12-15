@@ -98,6 +98,16 @@ DOI_FIELD_NAMES = frozenset({"doi", "canonical_doi", "source_doi"})
 PMID_FIELD_NAMES = frozenset({"pmid", "pubmed_id", "from_pmid", "to_pmid", "canonical_pmid"})
 PMCID_FIELD_NAMES = frozenset({"pmcid", "pmc_id", "canonical_pmcid"})
 SHA256_FIELD_NAMES = frozenset({"sha256", "byte_digest_sha256", "content_sha256"})
+SHA256_NON_DIGEST_KEYS = frozenset({"download_sha256", "lfs_sha256", "lfs_metadata_sha256"})
+DISPOSITION_SHORT_CODES: dict[str, str] = {
+    "qualified_v01_source_metadata": "qualified",
+    "held_invalid_identifier_or_schema": "invalid_schema",
+    "held_identifier_conflict": "id_conflict",
+    "held_retraction_boundary_violation": "retraction",
+    "held_rights_boundary_violation": "rights",
+    "held_duplicate_json_key": "dup_key",
+    "held_non_promotion_violation": "non_promo",
+}
 
 NON_PROMOTION_FINDING_CODES = frozenset(
     {
@@ -363,7 +373,10 @@ def audit_metadata_records(
                 )
 
     seen_source_ids: set[str] = set()
-    id_index: dict[str, dict[str, list[tuple[str, str, int | None]]]] = {
+    id_index: dict[
+        str,
+        dict[str, list[tuple[str, str, int | None, str | None, str | None, str | None]]],
+    ] = {
         "doi": {},
         "pmid": {},
         "pmcid": {},
@@ -560,12 +573,13 @@ def audit_metadata_records(
             )
 
         norm_title = _normalize_title(title) if title is not None else ""
+        index_entry = (record_id, norm_title, pub_year, norm_doi, norm_pmid, norm_pmcid)
         if norm_doi is not None:
-            id_index["doi"].setdefault(norm_doi, []).append((record_id, norm_title, pub_year))
+            id_index["doi"].setdefault(norm_doi, []).append(index_entry)
         if norm_pmid is not None:
-            id_index["pmid"].setdefault(norm_pmid, []).append((record_id, norm_title, pub_year))
+            id_index["pmid"].setdefault(norm_pmid, []).append(index_entry)
         if norm_pmcid is not None:
-            id_index["pmcid"].setdefault(norm_pmcid, []).append((record_id, norm_title, pub_year))
+            id_index["pmcid"].setdefault(norm_pmcid, []).append(index_entry)
 
         normalized_records.append(
             {
@@ -584,15 +598,27 @@ def audit_metadata_records(
         for canonical_id, entries in sorted(mapping.items()):
             if len(entries) <= 1:
                 continue
-            signatures = {(entry_title, entry_year) for _, entry_title, entry_year in entries}
-            involved = ", ".join(entry_id for entry_id, _, _ in entries)
-            if len(signatures) > 1:
+            has_conflict = any(
+                len({val for val in values if val}) > 1
+                for values in (
+                    [entry[1] for entry in entries],
+                    [entry[2] for entry in entries],
+                    [entry[3] for entry in entries],
+                    [entry[4] for entry in entries],
+                    [entry[5] for entry in entries],
+                )
+            )
+            involved = ", ".join(entry[0] for entry in entries)
+            if has_conflict:
                 findings.append(
                     AuditFinding(
                         f"conflicting_duplicate_{id_kind}",
                         involved,
                         id_kind,
-                        f"canonical {id_kind.upper()} {canonical_id!r} maps to conflicting title/year metadata",
+                        (
+                            f"canonical {id_kind.upper()} {canonical_id!r} maps to "
+                            "conflicting title/year/identifier metadata"
+                        ),
                     )
                 )
             else:
@@ -670,9 +696,17 @@ def _is_pmcid_key(key_lower: str) -> bool:
 
 
 def _is_sha256_key(key_lower: str) -> bool:
+    if key_lower.startswith(("_", "matches_", "match_", "has_", "is_")):
+        return False
+    if key_lower in SHA256_NON_DIGEST_KEYS:
+        return False
     if key_lower.endswith(("_count", "_present", "_verified", "_match", "_matches")):
         return False
     return key_lower in SHA256_FIELD_NAMES or key_lower.endswith("_sha256")
+
+
+def _is_absent_optional_value(value: Any) -> bool:
+    return value is None or value == ""
 
 
 def audit_repository(
@@ -700,7 +734,7 @@ def audit_repository(
     unique_sha256s: set[str] = set()
     boundary_flag_counts: Counter[str] = Counter()
     boundary_flag_violations = 0
-    bib_by_id: dict[str, dict[str, set[tuple[str, str]]]] = {
+    bib_by_id: dict[str, dict[str, dict[str, set[str]]]] = {
         "doi": {},
         "pmid": {},
         "pmcid": {},
@@ -727,14 +761,30 @@ def audit_repository(
             if isinstance(raw_year, (str, int)) and not isinstance(raw_year, bool)
             else ""
         )
+        node_dois: set[str] = set()
+        node_pmids: set[str] = set()
+        node_pmcids: set[str] = set()
 
         for key, value in mapping.items():
             key_lower = key.lower()
             field_path = f"{path_prefix}.{key}" if path_prefix else key
 
-            if key_lower in FORBIDDEN_TRUE_REPO_FLAGS and isinstance(value, bool):
+            if key_lower in FORBIDDEN_TRUE_REPO_FLAGS:
                 boundary_flag_counts[key_lower] += 1
-                if value is True:
+                if not isinstance(value, bool):
+                    boundary_flag_violations += 1
+                    findings.append(
+                        AuditFinding(
+                            "invalid_repo_boundary_flag",
+                            rel,
+                            field_path,
+                            (
+                                f"forbidden promotion/admission flag {key_lower!r} "
+                                f"must be boolean False, got {type(value).__name__}"
+                            ),
+                        )
+                    )
+                elif value is True:
                     boundary_flag_violations += 1
                     findings.append(
                         AuditFinding(
@@ -745,64 +795,117 @@ def audit_repository(
                         )
                     )
 
-            if key_lower == "pmids" and isinstance(value, list):
-                for idx, item in enumerate(cast(list[Any], value)):
+            if key_lower == "pmids":
+                if isinstance(value, list):
+                    for idx, item in enumerate(cast(list[Any], value)):
+                        pmid_occurrences += 1
+                        try:
+                            unique_pmids.add(normalize_pmid(item))
+                        except ValueError as exc:
+                            invalid_pmids += 1
+                            findings.append(
+                                AuditFinding("invalid_pmid", rel, f"{field_path}[{idx}]", str(exc))
+                            )
+                    continue
+                if value is not None:
+                    pmid_occurrences += 1
+                    invalid_pmids += 1
+                    findings.append(
+                        AuditFinding(
+                            "invalid_pmid",
+                            rel,
+                            field_path,
+                            f"pmids must be a list of valid PMIDs, got {type(value).__name__}",
+                        )
+                    )
+            elif _is_doi_key(key_lower):
+                if not _is_absent_optional_value(value):
+                    doi_occurrences += 1
+                    try:
+                        norm = normalize_doi(value)
+                        unique_dois.add(norm)
+                        if key_lower in {"doi", "canonical_doi"}:
+                            node_dois.add(norm)
+                    except ValueError as exc:
+                        invalid_dois += 1
+                        findings.append(AuditFinding("invalid_doi", rel, field_path, str(exc)))
+            elif _is_pmid_key(key_lower):
+                if not _is_absent_optional_value(value):
                     pmid_occurrences += 1
                     try:
-                        unique_pmids.add(normalize_pmid(item))
+                        norm = normalize_pmid(value)
+                        unique_pmids.add(norm)
+                        if key_lower in {"pmid", "pubmed_id", "canonical_pmid"}:
+                            node_pmids.add(norm)
                     except ValueError as exc:
                         invalid_pmids += 1
-                        findings.append(
-                            AuditFinding("invalid_pmid", rel, f"{field_path}[{idx}]", str(exc))
-                        )
-                continue
-
-            is_bib_record = bool(title_str) and "files" not in mapping
-            if _is_doi_key(key_lower) and isinstance(value, str) and value.strip():
-                doi_occurrences += 1
-                try:
-                    norm = normalize_doi(value)
-                    unique_dois.add(norm)
-                    if is_bib_record and key_lower in {"doi", "canonical_doi"}:
-                        bib_by_id["doi"].setdefault(norm, set()).add((title_str, year_str))
-                except ValueError as exc:
-                    invalid_dois += 1
-                    findings.append(AuditFinding("invalid_doi", rel, field_path, str(exc)))
-            elif (
-                _is_pmid_key(key_lower)
-                and isinstance(value, (str, int))
-                and not isinstance(value, bool)
-                and str(value).strip()
-            ):
-                pmid_occurrences += 1
-                try:
-                    norm = normalize_pmid(value)
-                    unique_pmids.add(norm)
-                    if is_bib_record and key_lower in {"pmid", "pubmed_id", "canonical_pmid"}:
-                        bib_by_id["pmid"].setdefault(norm, set()).add((title_str, year_str))
-                except ValueError as exc:
-                    invalid_pmids += 1
-                    findings.append(AuditFinding("invalid_pmid", rel, field_path, str(exc)))
-            elif _is_pmcid_key(key_lower) and isinstance(value, str) and value.strip():
-                pmcid_occurrences += 1
-                try:
-                    norm = normalize_pmcid(value)
-                    unique_pmcids.add(norm)
-                    if is_bib_record and key_lower in {"pmcid", "pmc_id", "canonical_pmcid"}:
-                        bib_by_id["pmcid"].setdefault(norm, set()).add((title_str, year_str))
-                except ValueError as exc:
-                    invalid_pmcids += 1
-                    findings.append(AuditFinding("invalid_pmcid", rel, field_path, str(exc)))
-            elif _is_sha256_key(key_lower) and isinstance(value, str) and value.strip():
-                sha256_occurrences += 1
-                try:
-                    unique_sha256s.add(normalize_sha256(value))
-                except ValueError as exc:
-                    invalid_sha256s += 1
-                    findings.append(AuditFinding("invalid_sha256", rel, field_path, str(exc)))
+                        findings.append(AuditFinding("invalid_pmid", rel, field_path, str(exc)))
+            elif _is_pmcid_key(key_lower):
+                if not _is_absent_optional_value(value):
+                    pmcid_occurrences += 1
+                    try:
+                        norm = normalize_pmcid(value)
+                        unique_pmcids.add(norm)
+                        if key_lower in {"pmcid", "pmc_id", "canonical_pmcid"}:
+                            node_pmcids.add(norm)
+                    except ValueError as exc:
+                        invalid_pmcids += 1
+                        findings.append(AuditFinding("invalid_pmcid", rel, field_path, str(exc)))
+            elif _is_sha256_key(key_lower):
+                if key_lower not in SHA256_FIELD_NAMES and isinstance(value, dict):
+                    for digest_key, digest_val in cast(dict[str, Any], value).items():
+                        sha256_occurrences += 1
+                        try:
+                            unique_sha256s.add(normalize_sha256(digest_val))
+                        except ValueError as exc:
+                            invalid_sha256s += 1
+                            findings.append(
+                                AuditFinding(
+                                    "invalid_sha256",
+                                    rel,
+                                    f"{field_path}.{digest_key}",
+                                    str(exc),
+                                )
+                            )
+                    continue
+                if not _is_absent_optional_value(value):
+                    sha256_occurrences += 1
+                    try:
+                        unique_sha256s.add(normalize_sha256(value))
+                    except ValueError as exc:
+                        invalid_sha256s += 1
+                        findings.append(AuditFinding("invalid_sha256", rel, field_path, str(exc)))
 
             if isinstance(value, (dict, list)):
                 inspect_node(rel, value, field_path)
+
+        is_bib_record = "files" not in mapping and (
+            bool(title_str) or (len(node_dois) + len(node_pmids) + len(node_pmcids) >= 2)
+        )
+        if is_bib_record:
+            for id_kind, id_values in (
+                ("doi", node_dois),
+                ("pmid", node_pmids),
+                ("pmcid", node_pmcids),
+            ):
+                for norm_id in id_values:
+                    bucket = bib_by_id[id_kind].setdefault(
+                        norm_id,
+                        {
+                            "titles": set(),
+                            "years": set(),
+                            "dois": set(),
+                            "pmids": set(),
+                            "pmcids": set(),
+                        },
+                    )
+                    if title_str:
+                        bucket["titles"].add(title_str)
+                    if year_str:
+                        bucket["years"].add(year_str)
+                    bucket["dois"].update(node_dois)
+                    bucket["pmids"].update(node_pmids)
+                    bucket["pmcids"].update(node_pmcids)
 
     for path in files:
         rel = path.relative_to(root).as_posix()
@@ -818,17 +921,24 @@ def audit_repository(
 
     cross_file_conflicts = 0
     for id_kind, mapping in bib_by_id.items():
-        for canonical_id, title_year_pairs in sorted(mapping.items()):
-            titles = {pair[0] for pair in title_year_pairs}
-            years = {pair[1] for pair in title_year_pairs if pair[1]}
-            if len(titles) > 1 or len(years) > 1:
+        for canonical_id, attrs in sorted(mapping.items()):
+            conflict_axes = [
+                axis
+                for axis in ("titles", "years", "dois", "pmids", "pmcids")
+                if len(attrs[axis]) > 1
+            ]
+            if conflict_axes:
                 cross_file_conflicts += 1
+                axes_str = ", ".join(conflict_axes)
                 findings.append(
                     AuditFinding(
                         f"repo_conflicting_{id_kind}",
                         canonical_id,
                         id_kind,
-                        f"canonical {id_kind.upper()} maps to multiple titles/years across repo files",
+                        (
+                            f"canonical {id_kind.upper()} maps to conflicting "
+                            f"{axes_str} across repo files"
+                        ),
                     )
                 )
 
@@ -1274,15 +1384,24 @@ def _render_controls_section(controls_payload: Mapping[str, Any]) -> list[str]:
         f"- Controls passed: {controls_payload['controls_passed_count']}.",
         f"- All controls passed: {controls_payload['all_controls_passed']}.",
         "",
-        "| Control | Expected disposition | Findings | Passed |",
+        "| Control | Disposition | Findings | Passed |",
         "| --- | --- | --- | --- |",
     ]
     for name, entry in controls.items():
+        disp = str(entry["expected_disposition"])
+        short_disp = DISPOSITION_SHORT_CODES.get(disp, disp)
         lines.append(
-            f"| `{name}` | `{entry['expected_disposition']}` | "
-            f"{entry['finding_count']} | {entry['passed']} |"
+            f"| `{name}` | `{short_disp}` | {entry['finding_count']} | {entry['passed']} |"
         )
-    lines.append("")
+    lines.extend(
+        [
+            "",
+            "### Disposition codes",
+            "",
+            *[f"- `{short}`: `{full}`" for full, short in DISPOSITION_SHORT_CODES.items()],
+            "",
+        ]
+    )
     return lines
 
 
