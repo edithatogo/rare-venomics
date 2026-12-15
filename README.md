@@ -124,6 +124,12 @@ follow [Conductor](conductor/index.md) and the
    The [15 December source-definition review](research/qualification/v02-source-semantics-2026-12-15/README.md)
    distinguishes Crotalus count and coverage terminology from the unresolved
    export mapping needed for another comparison.
+   The [MuseumVenomics qualification](research/qualification/v02-source-route-2026-12-15/README.md)
+   verifies the exact released archive and reconciles its sample labels,
+   documented exclusions and five authored pairs. Eight summary records have
+   no counterpart in the archived protein-level table. Animal independence,
+   parts of the measurement provenance and source count discrepancies remain
+   unresolved; the N0 decision remains benchmark-only.
 
 6. Capability: Literature and publication
 
