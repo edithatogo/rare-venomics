@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "scope": "T02 regional (Brown DMR) and pathway (CAMERA) inference methods",
+  "regional_method": {
+    "name": "Brown correlated Fisher combined p-value with AR(1) covariance",
+    "reference": "Kost & McDermott (2002), Brown (1975)",
+    "binning": "1000 bp max gap, minimum 3 probes per bin, no imputation",
+    "ar1_rho": 0.5,
+    "bh_alpha": 0.05,
+    "multiplicity": "Full-family Benjamini-Hochberg across all bins"
+  },
+  "pathway_method": {
+    "name": "CAMERA variance inflation factor adjusted competitive test",
+    "reference": "Wu & Smyth (2012)",
+    "mean_inter_gene_corr": 0.1,
+    "bh_alpha": 0.05,
+    "correlation": "Fixed mean inter-gene correlation, estimated from data",
+    "multiplicity": "Full-family Benjamini-Hochberg across all pathways"
+  },
+  "frozen_protocol": "86911df6",
+  "requires_cohort_admission": true
+}
