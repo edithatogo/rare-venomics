@@ -294,6 +294,82 @@ class T02RegionalPathwayInferenceTests(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=f"case {idx}: {payload!r}"):
                     t02.load_inference_config(bad_path)
 
+    def test_load_committed_frozen_config_artifact(self) -> None:
+        repo_root = Path(__file__).resolve().parents[2]
+        artifact_path = (
+            repo_root
+            / "research"
+            / "qualification"
+            / "t02-regional-pathway-inference-2026-12-14"
+            / "inference-config.json"
+        )
+        self.assertTrue(artifact_path.is_file())
+        reg, path = t02.load_inference_config(artifact_path)
+        self.assertEqual(reg, t02.DEFAULT_REGIONAL_CONFIG)
+        self.assertEqual(path, t02.DEFAULT_PATHWAY_CONFIG)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "re_freeze"
+            captured = io.StringIO()
+            with contextlib.redirect_stdout(captured):
+                rc = t02.main(["freeze", "--config", str(artifact_path), "--out-dir", str(out_dir)])
+            self.assertEqual(rc, 0)
+            re_frozen = out_dir / "inference-config.json"
+            raw = json.loads(re_frozen.read_text(encoding="utf-8"))
+            self.assertEqual(raw["schema_version"], 1)
+            self.assertEqual(raw["config_origin"], "supplied_config")
+            self.assertEqual(t02.load_inference_config(re_frozen), (reg, path))
+
+    def test_load_inference_config_validates_metadata_envelope(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            valid_cases: list[dict[str, object]] = [
+                {
+                    "schema_version": 1,
+                    "scope": "T02 regional/pathway inference configuration freeze",
+                    "config_origin": "defaults",
+                    "regional": {"ar1_rho": 0.6},
+                    "pathway": {"mean_inter_gene_corr": 0.2},
+                },
+                {"schema_version": 1, "regional": {"bin_max_gap_bp": 750}},
+                {"scope": "custom freeze"},
+                {"config_origin": "supplied_config"},
+            ]
+            for idx, payload in enumerate(valid_cases):
+                ok_path = Path(tmp) / f"ok_{idx}.json"
+                ok_path.write_text(json.dumps(payload), encoding="utf-8")
+                reg, path = t02.load_inference_config(ok_path)
+                self.assertIn("ar1_rho", reg)
+                self.assertIn("mean_inter_gene_corr", path)
+
+            bad_envelope_cases: list[dict[str, object]] = [
+                {"schema_version": True},
+                {"schema_version": False},
+                {"schema_version": 0},
+                {"schema_version": 2},
+                {"schema_version": 1.0},
+                {"schema_version": "1"},
+                {"schema_version": None},
+                {"scope": ""},
+                {"scope": "   "},
+                {"scope": 123},
+                {"scope": None},
+                {"config_origin": ""},
+                {"config_origin": "   "},
+                {"config_origin": ["defaults"]},
+                {"config_origin": None},
+                {
+                    "schema_version": 1,
+                    "scope": "T02 regional/pathway inference configuration freeze",
+                    "config_origin": "defaults",
+                    "unexpected_key": "rejected",
+                },
+            ]
+            for idx, payload in enumerate(bad_envelope_cases):
+                bad_path = Path(tmp) / f"bad_env_{idx}.json"
+                bad_path.write_text(json.dumps(payload), encoding="utf-8")
+                with self.assertRaises(ValueError, msg=f"envelope case {idx}: {payload!r}"):
+                    t02.load_inference_config(bad_path)
+
     def test_cli_freezes_config_and_spec(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "freeze"
