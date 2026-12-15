@@ -1,0 +1,37 @@
+{
+  "id": "WP-A05-FUZZ-PARSERS-02",
+  "objective": "Add a disjoint Atheris-compatible fuzzing harness and deterministic corpus test suite covering untrusted T02 regional inference, T04 hierarchical effect-row calibration, and V02 MuseumVenomics archive metadata and manifest parsers on main to expand A05 advanced verification coverage.",
+  "status": "active",
+  "milestones": [
+    "A05.advanced_verification"
+  ],
+  "integrator": "root",
+  "branch": "security/a05-fuzz-parsers-02-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Fuzz harness exercises three pure offline target parsers on main (T02 regional inference pipeline, T04 hierarchical effect-row validator and normal-normal/selective fitters, and V02 MuseumVenomics CSV metadata, R pair-declaration, and README exclusion parsers) with payload-size, nesting-depth, and numeric-representability bounds.",
+    "Strict expected-exception allowlist catches only documented validation and parse rejections and never suppresses unexpected AttributeError, ZeroDivisionError, or OverflowError crashes.",
+    "Deterministic corpus and 400+ mutation unittest suite passes offline with at least 96% branch coverage on fuzz/fuzz_intake_and_manifest_parsers.py, and local contract and work-package conflict checks pass cleanly."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t00-assurance/spec.md",
+    "conductor/tracks/t00-assurance/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A05-FUZZ-PARSERS-02.json",
+        "fuzz/fuzz_intake_and_manifest_parsers.py",
+        "scripts/tests/test_fuzz_intake_and_manifest_parsers.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Does not modify fuzz/fuzz_qualification_parsers.py, conductor/work-packages/WP-SECURITY-FUZZING-01.json, or any existing file on main.",
+    "Does not add external dependencies to pyproject.toml or uv.lock."
+  ]
+}
