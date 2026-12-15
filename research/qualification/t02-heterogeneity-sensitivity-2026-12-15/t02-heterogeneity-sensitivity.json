@@ -1,0 +1,1345 @@
+{
+  "schema_version": 1,
+  "scope": "offline_synthetic_qualification_only; does not admit real cohorts or promote T02.results",
+  "admits_real_cohorts": false,
+  "promotes_t02_results": false,
+  "seed": 20261215,
+  "all_checks_passed": true,
+  "scenarios": {
+    "concordant_balanced_replication": {
+      "scenario_id": "concordant_balanced_replication",
+      "description": "Balanced multi-cohort replication with null and single-cohort held regions",
+      "passed": true,
+      "checks": {
+        "no_imbalanced_cohorts": true,
+        "robust_pos_replicated": true,
+        "robust_neg_replicated": true,
+        "null_regions_unresolved": true,
+        "single_cohort_held": true,
+        "full_bh_families_exported": true
+      },
+      "report": {
+        "alpha": 0.05,
+        "max_i_squared": 50.0,
+        "max_abs_smd": 0.25,
+        "total_cohorts": 3,
+        "total_regions": 5,
+        "tested_regions": 4,
+        "held_regions": 1,
+        "status_counts": {
+          "robust_replicated": 2,
+          "heterogeneous_or_loco_unstable": 0,
+          "fe_only_fragile": 0,
+          "unresolved": 2,
+          "held_insufficient_cohorts": 1
+        },
+        "covariate_balance": {
+          "max_abs_smd": 0.25,
+          "cohort_count": 3,
+          "age_imbalanced_cohorts": [],
+          "sex_imbalanced_cohorts": [],
+          "any_imbalanced_cohorts": [],
+          "cohorts": [
+            {
+              "cohort_id": "COH_ALPHA",
+              "mean_age_cases": 8.4,
+              "sd_age_cases": 3.1,
+              "mean_age_controls": 8.2,
+              "sd_age_controls": 3.0,
+              "age_pooled_sd": 3.050409808533929,
+              "age_smd": 0.06556496095720463,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.5,
+              "prop_female_controls": 0.48,
+              "sex_risk_diff": 0.020000000000000018,
+              "sex_smd": 0.040016009606404515,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            },
+            {
+              "cohort_id": "COH_BETA",
+              "mean_age_cases": 9.1,
+              "sd_age_cases": 3.4,
+              "mean_age_controls": 9.3,
+              "sd_age_controls": 3.2,
+              "age_pooled_sd": 3.3015148038438356,
+              "age_smd": -0.06057825328153859,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.45,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": -0.04999999999999999,
+              "sex_smd": -0.10025094142341708,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            },
+            {
+              "cohort_id": "COH_GAMMA",
+              "mean_age_cases": 7.8,
+              "sd_age_cases": 2.9,
+              "mean_age_controls": 7.9,
+              "sd_age_controls": 2.8,
+              "age_pooled_sd": 2.850438562747845,
+              "age_smd": -0.03508232077228136,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.55,
+              "prop_female_controls": 0.52,
+              "sex_risk_diff": 0.030000000000000027,
+              "sex_smd": 0.06017476057701361,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            }
+          ]
+        },
+        "bh_fe_summary": {
+          "family": "fixed_effect",
+          "alpha": 0.05,
+          "family_size": 5,
+          "tested_count": 4,
+          "held_count": 1,
+          "significant_count": 2,
+          "results": [
+            {
+              "region_id": "REG_HELD_SINGLE",
+              "disposition": "held",
+              "p_raw": null,
+              "q_bh": null,
+              "rank": null
+            },
+            {
+              "region_id": "REG_ROBUST_NEG",
+              "disposition": "tested",
+              "p_raw": 8.008466992053545e-18,
+              "q_bh": 2.0021167480133862e-17,
+              "rank": 2
+            },
+            {
+              "region_id": "REG_ROBUST_POS",
+              "disposition": "tested",
+              "p_raw": 3.2784774549188855e-21,
+              "q_bh": 1.639238727459443e-20,
+              "rank": 1
+            },
+            {
+              "region_id": "REG_UNRESOLVED_A",
+              "disposition": "tested",
+              "p_raw": 0.7938690776858033,
+              "q_bh": 1.0,
+              "rank": 3
+            },
+            {
+              "region_id": "REG_UNRESOLVED_B",
+              "disposition": "tested",
+              "p_raw": 0.8134490021925147,
+              "q_bh": 1.0,
+              "rank": 4
+            }
+          ]
+        },
+        "bh_re_summary": {
+          "family": "random_effects",
+          "alpha": 0.05,
+          "family_size": 5,
+          "tested_count": 4,
+          "held_count": 1,
+          "significant_count": 2,
+          "results": [
+            {
+              "region_id": "REG_HELD_SINGLE",
+              "disposition": "held",
+              "p_raw": null,
+              "q_bh": null,
+              "rank": null
+            },
+            {
+              "region_id": "REG_ROBUST_NEG",
+              "disposition": "tested",
+              "p_raw": 8.008466992053545e-18,
+              "q_bh": 2.0021167480133862e-17,
+              "rank": 2
+            },
+            {
+              "region_id": "REG_ROBUST_POS",
+              "disposition": "tested",
+              "p_raw": 3.2784774549188855e-21,
+              "q_bh": 1.639238727459443e-20,
+              "rank": 1
+            },
+            {
+              "region_id": "REG_UNRESOLVED_A",
+              "disposition": "tested",
+              "p_raw": 0.7938690776858033,
+              "q_bh": 1.0,
+              "rank": 3
+            },
+            {
+              "region_id": "REG_UNRESOLVED_B",
+              "disposition": "tested",
+              "p_raw": 0.8134490021925147,
+              "q_bh": 1.0,
+              "rank": 4
+            }
+          ]
+        },
+        "regions": [
+          {
+            "region_id": "REG_HELD_SINGLE",
+            "cohort_count": 1,
+            "cohort_ids": [
+              "COH_ALPHA"
+            ],
+            "status": "held_insufficient_cohorts",
+            "fe_effect": null,
+            "fe_se": null,
+            "fe_z": null,
+            "fe_p": null,
+            "fe_q_bh": null,
+            "re_effect": null,
+            "re_se": null,
+            "re_z": null,
+            "re_p": null,
+            "re_q_bh": null,
+            "cochran_q": null,
+            "df": null,
+            "q_p_value": null,
+            "i_squared": null,
+            "tau_squared": null,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": false,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": null,
+            "most_influential_cohort": null,
+            "loco_estimates": []
+          },
+          {
+            "region_id": "REG_ROBUST_NEG",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_ALPHA",
+              "COH_BETA",
+              "COH_GAMMA"
+            ],
+            "status": "robust_replicated",
+            "fe_effect": -0.7414236193380868,
+            "fe_se": 0.08621735635630284,
+            "fe_z": -8.599470578453728,
+            "fe_p": 8.008466992053545e-18,
+            "fe_q_bh": 2.0021167480133862e-17,
+            "re_effect": -0.7414236193380868,
+            "re_se": 0.08621735635630284,
+            "re_z": -8.599470578453728,
+            "re_p": 8.008466992053545e-18,
+            "re_q_bh": 2.0021167480133862e-17,
+            "cochran_q": 0.1532462082221123,
+            "df": 2,
+            "q_p_value": 0.9262388834557604,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.02126222666731903,
+            "most_influential_cohort": "COH_GAMMA",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_ALPHA",
+                "remaining_cohorts": 2,
+                "fe_effect": -0.7426631708790372,
+                "re_effect": -0.7426631708790372,
+                "abs_shift_from_re": 0.0012395515409504565,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_BETA",
+                "remaining_cohorts": 2,
+                "fe_effect": -0.72165502453959,
+                "re_effect": -0.72165502453959,
+                "abs_shift_from_re": 0.019768594798496797,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_GAMMA",
+                "remaining_cohorts": 2,
+                "fe_effect": -0.7626858460054058,
+                "re_effect": -0.7626858460054058,
+                "abs_shift_from_re": 0.02126222666731903,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_ROBUST_POS",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_ALPHA",
+              "COH_BETA",
+              "COH_GAMMA"
+            ],
+            "status": "robust_replicated",
+            "fe_effect": 0.8150513370759228,
+            "fe_se": 0.08621735635630284,
+            "fe_z": 9.453448487884879,
+            "fe_p": 3.2784774549188855e-21,
+            "fe_q_bh": 1.639238727459443e-20,
+            "re_effect": 0.8150513370759228,
+            "re_se": 0.08621735635630284,
+            "re_z": 9.453448487884879,
+            "re_p": 3.2784774549188855e-21,
+            "re_q_bh": 1.639238727459443e-20,
+            "cochran_q": 0.10370900191844538,
+            "df": 2,
+            "q_p_value": 0.949467003331517,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.017352076952697026,
+            "most_influential_cohort": "COH_BETA",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_ALPHA",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.8127297826158498,
+                "re_effect": 0.8127297826158498,
+                "abs_shift_from_re": 0.002321554460072983,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_BETA",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.8324034140286198,
+                "re_effect": 0.8324034140286198,
+                "abs_shift_from_re": 0.017352076952697026,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_GAMMA",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.8007082610867283,
+                "re_effect": 0.8007082610867283,
+                "abs_shift_from_re": 0.014343075989194487,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_UNRESOLVED_A",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_ALPHA",
+              "COH_BETA",
+              "COH_GAMMA"
+            ],
+            "status": "unresolved",
+            "fe_effect": 0.037653567166538324,
+            "fe_se": 0.14410656570427569,
+            "fe_z": 0.26128974056468773,
+            "fe_p": 0.7938690776858033,
+            "fe_q_bh": 1.0,
+            "re_effect": 0.037653567166538324,
+            "re_se": 0.14410656570427569,
+            "re_z": 0.26128974056468773,
+            "re_p": 0.7938690776858033,
+            "re_q_bh": 1.0,
+            "cochran_q": 0.006570857578978918,
+            "df": 2,
+            "q_p_value": 0.9967199623260178,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.008407344734710942,
+            "most_influential_cohort": "COH_BETA",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_ALPHA",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.035462203278973294,
+                "re_effect": 0.035462203278973294,
+                "abs_shift_from_re": 0.00219136388756503,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_BETA",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.046060911901249266,
+                "re_effect": 0.046060911901249266,
+                "abs_shift_from_re": 0.008407344734710942,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_GAMMA",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.03200551238243446,
+                "re_effect": 0.03200551238243446,
+                "abs_shift_from_re": 0.005648054784103865,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_UNRESOLVED_B",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_ALPHA",
+              "COH_BETA",
+              "COH_GAMMA"
+            ],
+            "status": "unresolved",
+            "fe_effect": -0.029911402935751747,
+            "fe_se": 0.1267545370988607,
+            "fe_z": -0.235978952867168,
+            "fe_p": 0.8134490021925147,
+            "fe_q_bh": 1.0,
+            "re_effect": -0.029911402935751747,
+            "re_se": 0.1267545370988607,
+            "re_z": -0.235978952867168,
+            "re_p": 0.8134490021925147,
+            "re_q_bh": 1.0,
+            "cochran_q": 0.009791928082148028,
+            "df": 2,
+            "q_p_value": 0.9951160016550344,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.007925810536415352,
+            "most_influential_cohort": "COH_BETA",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_ALPHA",
+                "remaining_cohorts": 2,
+                "fe_effect": -0.02824913768520757,
+                "re_effect": -0.02824913768520757,
+                "abs_shift_from_re": 0.0016622652505441787,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_BETA",
+                "remaining_cohorts": 2,
+                "fe_effect": -0.0378372134721671,
+                "re_effect": -0.0378372134721671,
+                "abs_shift_from_re": 0.007925810536415352,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_GAMMA",
+                "remaining_cohorts": 2,
+                "fe_effect": -0.02297684258111942,
+                "re_effect": -0.02297684258111942,
+                "abs_shift_from_re": 0.006934560354632326,
+                "sign_flipped": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "heterogeneous_fe_only_fragility": {
+      "scenario_id": "heterogeneous_fe_only_fragility",
+      "description": "High heterogeneity causing FE-significant but RE-non-significant fragility",
+      "passed": true,
+      "checks": {
+        "fragile_classified_fe_only": true,
+        "fragile_fe_re_discordant": true,
+        "fragile_high_i_squared": true,
+        "fragile_positive_tau_squared": true,
+        "robust_control_retained": true
+      },
+      "report": {
+        "alpha": 0.05,
+        "max_i_squared": 50.0,
+        "max_abs_smd": 0.25,
+        "total_cohorts": 3,
+        "total_regions": 3,
+        "tested_regions": 3,
+        "held_regions": 0,
+        "status_counts": {
+          "robust_replicated": 1,
+          "heterogeneous_or_loco_unstable": 0,
+          "fe_only_fragile": 1,
+          "unresolved": 1,
+          "held_insufficient_cohorts": 0
+        },
+        "covariate_balance": {
+          "max_abs_smd": 0.25,
+          "cohort_count": 3,
+          "age_imbalanced_cohorts": [],
+          "sex_imbalanced_cohorts": [],
+          "any_imbalanced_cohorts": [],
+          "cohorts": [
+            {
+              "cohort_id": "COH_1",
+              "mean_age_cases": 8.0,
+              "sd_age_cases": 3.0,
+              "mean_age_controls": 8.1,
+              "sd_age_controls": 3.0,
+              "age_pooled_sd": 3.0,
+              "age_smd": -0.033333333333333215,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.5,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": 0.0,
+              "sex_smd": 0.0,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            },
+            {
+              "cohort_id": "COH_2",
+              "mean_age_cases": 8.0,
+              "sd_age_cases": 3.0,
+              "mean_age_controls": 8.1,
+              "sd_age_controls": 3.0,
+              "age_pooled_sd": 3.0,
+              "age_smd": -0.033333333333333215,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.5,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": 0.0,
+              "sex_smd": 0.0,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            },
+            {
+              "cohort_id": "COH_3",
+              "mean_age_cases": 8.0,
+              "sd_age_cases": 3.0,
+              "mean_age_controls": 8.1,
+              "sd_age_controls": 3.0,
+              "age_pooled_sd": 3.0,
+              "age_smd": -0.033333333333333215,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.5,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": 0.0,
+              "sex_smd": 0.0,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            }
+          ]
+        },
+        "bh_fe_summary": {
+          "family": "fixed_effect",
+          "alpha": 0.05,
+          "family_size": 3,
+          "tested_count": 3,
+          "held_count": 0,
+          "significant_count": 2,
+          "results": [
+            {
+              "region_id": "REG_FE_FRAGILE",
+              "disposition": "tested",
+              "p_raw": 9.381653935191491e-08,
+              "q_bh": 1.4072480902787237e-07,
+              "rank": 2
+            },
+            {
+              "region_id": "REG_NULL_CTRL",
+              "disposition": "tested",
+              "p_raw": 0.8468178186575551,
+              "q_bh": 0.8468178186575551,
+              "rank": 3
+            },
+            {
+              "region_id": "REG_ROBUST_CTRL",
+              "disposition": "tested",
+              "p_raw": 3.887565636239404e-20,
+              "q_bh": 1.1662696908718213e-19,
+              "rank": 1
+            }
+          ]
+        },
+        "bh_re_summary": {
+          "family": "random_effects",
+          "alpha": 0.05,
+          "family_size": 3,
+          "tested_count": 3,
+          "held_count": 0,
+          "significant_count": 1,
+          "results": [
+            {
+              "region_id": "REG_FE_FRAGILE",
+              "disposition": "tested",
+              "p_raw": 0.20123082563870814,
+              "q_bh": 0.30184623845806224,
+              "rank": 2
+            },
+            {
+              "region_id": "REG_NULL_CTRL",
+              "disposition": "tested",
+              "p_raw": 0.8468178186575551,
+              "q_bh": 0.8468178186575551,
+              "rank": 3
+            },
+            {
+              "region_id": "REG_ROBUST_CTRL",
+              "disposition": "tested",
+              "p_raw": 3.887565636239404e-20,
+              "q_bh": 1.1662696908718213e-19,
+              "rank": 1
+            }
+          ]
+        },
+        "regions": [
+          {
+            "region_id": "REG_FE_FRAGILE",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_1",
+              "COH_2",
+              "COH_3"
+            ],
+            "status": "fe_only_fragile",
+            "fe_effect": 0.36984902103720346,
+            "fe_se": 0.06928203230275509,
+            "fe_z": 5.338310796383724,
+            "fe_p": 9.381653935191491e-08,
+            "fe_q_bh": 1.4072480902787237e-07,
+            "re_effect": 0.36984902103720346,
+            "re_se": 0.2893847844155967,
+            "re_z": 1.2780527552065384,
+            "re_p": 0.20123082563870814,
+            "re_q_bh": 0.30184623845806224,
+            "cochran_q": 34.893147271358885,
+            "df": 2,
+            "q_p_value": 2.64880106222735e-08,
+            "i_squared": 94.26821551966553,
+            "tau_squared": 0.23683066035378403,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": true,
+            "fe_re_discordant": true,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.28851226998344975,
+            "most_influential_cohort": "COH_1",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_1",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.0813367510537537,
+                "re_effect": 0.0813367510537537,
+                "abs_shift_from_re": 0.28851226998344975,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_2",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.4946586231710189,
+                "re_effect": 0.49465862317101894,
+                "abs_shift_from_re": 0.12480960213381548,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_3",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.5335516888868377,
+                "re_effect": 0.5335516888868377,
+                "abs_shift_from_re": 0.16370266784963422,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_NULL_CTRL",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_1",
+              "COH_2",
+              "COH_3"
+            ],
+            "status": "unresolved",
+            "fe_effect": 0.026721352968901758,
+            "fe_se": 0.13832343250700876,
+            "fe_z": 0.19318023334584183,
+            "fe_p": 0.8468178186575551,
+            "fe_q_bh": 0.8468178186575551,
+            "re_effect": 0.026721352968901758,
+            "re_se": 0.13832343250700876,
+            "re_z": 0.19318023334584183,
+            "re_p": 0.8468178186575551,
+            "re_q_bh": 0.8468178186575551,
+            "cochran_q": 0.005396984718006621,
+            "df": 2,
+            "q_p_value": 0.997305145298703,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.006473093956823248,
+            "most_influential_cohort": "COH_2",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_1",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.025295892513905606,
+                "re_effect": 0.025295892513905606,
+                "abs_shift_from_re": 0.0014254604549961518,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_2",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.033194446925725006,
+                "re_effect": 0.033194446925725006,
+                "abs_shift_from_re": 0.006473093956823248,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_3",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.021176239732053934,
+                "re_effect": 0.021176239732053934,
+                "abs_shift_from_re": 0.005545113236847823,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_ROBUST_CTRL",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_1",
+              "COH_2",
+              "COH_3"
+            ],
+            "status": "robust_replicated",
+            "fe_effect": 0.7594018925708061,
+            "fe_se": 0.08262339491328655,
+            "fe_z": 9.191124298000588,
+            "fe_p": 3.887565636239404e-20,
+            "fe_q_bh": 1.1662696908718213e-19,
+            "re_effect": 0.7594018925708061,
+            "re_se": 0.08262339491328655,
+            "re_z": 9.191124298000588,
+            "re_p": 3.887565636239404e-20,
+            "re_q_bh": 1.1662696908718213e-19,
+            "cochran_q": 0.13045908515484742,
+            "df": 2,
+            "q_p_value": 0.9368523911816973,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.01847046225808313,
+            "most_influential_cohort": "COH_3",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_1",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.7594596717705143,
+                "re_effect": 0.7594596717705143,
+                "abs_shift_from_re": 5.777919970817447e-05,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_2",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.7766279804987528,
+                "re_effect": 0.7766279804987528,
+                "abs_shift_from_re": 0.017226087927946665,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_3",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.740931430312723,
+                "re_effect": 0.740931430312723,
+                "abs_shift_from_re": 0.01847046225808313,
+                "sign_flipped": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "loco_outlier_sign_flip": {
+      "scenario_id": "loco_outlier_sign_flip",
+      "description": "Single-cohort outlier driving LOCO sign flip and instability classification",
+      "passed": true,
+      "checks": {
+        "loco_flip_detected": true,
+        "outlier_most_influential": true,
+        "loco_region_unstable": true,
+        "opposing_pair_unstable": true,
+        "stable_reference_replicated": true
+      },
+      "report": {
+        "alpha": 0.05,
+        "max_i_squared": 50.0,
+        "max_abs_smd": 0.25,
+        "total_cohorts": 3,
+        "total_regions": 3,
+        "tested_regions": 3,
+        "held_regions": 0,
+        "status_counts": {
+          "robust_replicated": 1,
+          "heterogeneous_or_loco_unstable": 2,
+          "fe_only_fragile": 0,
+          "unresolved": 0,
+          "held_insufficient_cohorts": 0
+        },
+        "covariate_balance": {
+          "max_abs_smd": 0.25,
+          "cohort_count": 3,
+          "age_imbalanced_cohorts": [],
+          "sex_imbalanced_cohorts": [],
+          "any_imbalanced_cohorts": [],
+          "cohorts": [
+            {
+              "cohort_id": "COH_OUTLIER",
+              "mean_age_cases": 10.0,
+              "sd_age_cases": 3.5,
+              "mean_age_controls": 9.8,
+              "sd_age_controls": 3.4,
+              "age_pooled_sd": 3.4503622998172236,
+              "age_smd": 0.05796492733838238,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.48,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": -0.020000000000000018,
+              "sex_smd": -0.040016009606404515,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            },
+            {
+              "cohort_id": "COH_REP_A",
+              "mean_age_cases": 10.0,
+              "sd_age_cases": 3.5,
+              "mean_age_controls": 9.8,
+              "sd_age_controls": 3.4,
+              "age_pooled_sd": 3.4503622998172236,
+              "age_smd": 0.05796492733838238,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.48,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": -0.020000000000000018,
+              "sex_smd": -0.040016009606404515,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            },
+            {
+              "cohort_id": "COH_REP_B",
+              "mean_age_cases": 10.0,
+              "sd_age_cases": 3.5,
+              "mean_age_controls": 9.8,
+              "sd_age_controls": 3.4,
+              "age_pooled_sd": 3.4503622998172236,
+              "age_smd": 0.05796492733838238,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.48,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": -0.020000000000000018,
+              "sex_smd": -0.040016009606404515,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            }
+          ]
+        },
+        "bh_fe_summary": {
+          "family": "fixed_effect",
+          "alpha": 0.05,
+          "family_size": 3,
+          "tested_count": 3,
+          "held_count": 0,
+          "significant_count": 2,
+          "results": [
+            {
+              "region_id": "REG_LOCO_FLIP",
+              "disposition": "tested",
+              "p_raw": 0.0006206548421013623,
+              "q_bh": 0.0009309822631520435,
+              "rank": 2
+            },
+            {
+              "region_id": "REG_OPPOSING_PAIR",
+              "disposition": "tested",
+              "p_raw": 0.8845896600867369,
+              "q_bh": 0.8845896600867369,
+              "rank": 3
+            },
+            {
+              "region_id": "REG_STABLE_REF",
+              "disposition": "tested",
+              "p_raw": 1.583813945625252e-17,
+              "q_bh": 4.7514418368757564e-17,
+              "rank": 1
+            }
+          ]
+        },
+        "bh_re_summary": {
+          "family": "random_effects",
+          "alpha": 0.05,
+          "family_size": 3,
+          "tested_count": 3,
+          "held_count": 0,
+          "significant_count": 1,
+          "results": [
+            {
+              "region_id": "REG_LOCO_FLIP",
+              "disposition": "tested",
+              "p_raw": 0.6192091838482822,
+              "q_bh": 0.9288137757724233,
+              "rank": 2
+            },
+            {
+              "region_id": "REG_OPPOSING_PAIR",
+              "disposition": "tested",
+              "p_raw": 0.9853117438727906,
+              "q_bh": 0.9853117438727906,
+              "rank": 3
+            },
+            {
+              "region_id": "REG_STABLE_REF",
+              "disposition": "tested",
+              "p_raw": 1.583813945625252e-17,
+              "q_bh": 4.7514418368757564e-17,
+              "rank": 1
+            }
+          ]
+        },
+        "regions": [
+          {
+            "region_id": "REG_LOCO_FLIP",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_OUTLIER",
+              "COH_REP_A",
+              "COH_REP_B"
+            ],
+            "status": "heterogeneous_or_loco_unstable",
+            "fe_effect": 0.2950723351899856,
+            "fe_se": 0.08621735635630284,
+            "fe_z": 3.4224238327439114,
+            "fe_p": 0.0006206548421013623,
+            "fe_q_bh": 0.0009309822631520435,
+            "re_effect": 0.23460696049973714,
+            "re_se": 0.47207331542420217,
+            "re_z": 0.49697145090465616,
+            "re_p": 0.6192091838482822,
+            "re_q_bh": 0.9288137757724233,
+            "cochran_q": 59.59215724090739,
+            "df": 2,
+            "q_p_value": 1.147433361465013e-13,
+            "i_squared": 96.6438536669938,
+            "tau_squared": 0.6460019551787334,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": true,
+            "fe_re_discordant": true,
+            "loco_evaluated": true,
+            "loco_sign_flip": true,
+            "loco_max_abs_shift": 0.45971881211182386,
+            "most_influential_cohort": "COH_OUTLIER",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_OUTLIER",
+                "remaining_cohorts": 2,
+                "fe_effect": -0.22511185161208674,
+                "re_effect": -0.22511185161208674,
+                "abs_shift_from_re": 0.45971881211182386,
+                "sign_flipped": true
+              },
+              {
+                "omitted_cohort_id": "COH_REP_A",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.5572009002229196,
+                "re_effect": 0.4692132433437717,
+                "abs_shift_from_re": 0.23460628284403454,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_REP_B",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.5027475999159247,
+                "re_effect": 0.4561734630304557,
+                "abs_shift_from_re": 0.22156650253071855,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_OPPOSING_PAIR",
+            "cohort_count": 2,
+            "cohort_ids": [
+              "COH_OUTLIER",
+              "COH_REP_A"
+            ],
+            "status": "heterogeneous_or_loco_unstable",
+            "fe_effect": 0.015395856116491595,
+            "fe_se": 0.10606601717798213,
+            "fe_z": 0.1451535234952479,
+            "fe_p": 0.8845896600867369,
+            "fe_q_bh": 0.8845896600867369,
+            "re_effect": 0.015395856116491637,
+            "re_se": 0.8362750428849731,
+            "re_z": 0.01841003895486247,
+            "re_p": 0.9853117438727906,
+            "re_q_bh": 0.9853117438727906,
+            "cochran_q": 62.16497309797899,
+            "df": 1,
+            "q_p_value": 3.1585629162089255e-15,
+            "i_squared": 98.39137708879261,
+            "tau_squared": 1.3762118947045272,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": true,
+            "loco_max_abs_shift": 0.8362750428849731,
+            "most_influential_cohort": "COH_OUTLIER",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_OUTLIER",
+                "remaining_cohorts": 1,
+                "fe_effect": -0.8208791867684815,
+                "re_effect": -0.8208791867684815,
+                "abs_shift_from_re": 0.8362750428849731,
+                "sign_flipped": true
+              },
+              {
+                "omitted_cohort_id": "COH_REP_A",
+                "remaining_cohorts": 1,
+                "fe_effect": 0.8516708990014648,
+                "re_effect": 0.8516708990014648,
+                "abs_shift_from_re": 0.8362750428849731,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_STABLE_REF",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_OUTLIER",
+              "COH_REP_A",
+              "COH_REP_B"
+            ],
+            "status": "robust_replicated",
+            "fe_effect": 0.7040218665795172,
+            "fe_se": 0.08262339491328655,
+            "fe_z": 8.520853776565218,
+            "fe_p": 1.583813945625252e-17,
+            "fe_q_bh": 4.7514418368757564e-17,
+            "re_effect": 0.7040218665795172,
+            "re_se": 0.08262339491328655,
+            "re_z": 8.520853776565218,
+            "re_p": 1.583813945625252e-17,
+            "re_q_bh": 4.7514418368757564e-17,
+            "cochran_q": 0.05302529869055147,
+            "df": 2,
+            "q_p_value": 0.9738357253732929,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.013300282506409689,
+            "most_influential_cohort": "COH_REP_B",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_OUTLIER",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.707690431288912,
+                "re_effect": 0.707690431288912,
+                "abs_shift_from_re": 0.003668564709394806,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_REP_A",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.713032873674058,
+                "re_effect": 0.713032873674058,
+                "abs_shift_from_re": 0.009011007094540835,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_REP_B",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.6907215840731075,
+                "re_effect": 0.6907215840731075,
+                "abs_shift_from_re": 0.013300282506409689,
+                "sign_flipped": false
+              }
+            ]
+          }
+        ]
+      }
+    },
+    "covariate_imbalance_audit": {
+      "scenario_id": "covariate_imbalance_audit",
+      "description": "Case-control age and sex SMD imbalance flagging across cohorts",
+      "passed": true,
+      "checks": {
+        "age_skew_flagged": true,
+        "sex_skew_flagged": true,
+        "any_imbalanced_exact": true,
+        "balanced_cohort_clear": true
+      },
+      "report": {
+        "alpha": 0.05,
+        "max_i_squared": 50.0,
+        "max_abs_smd": 0.25,
+        "total_cohorts": 3,
+        "total_regions": 2,
+        "tested_regions": 2,
+        "held_regions": 0,
+        "status_counts": {
+          "robust_replicated": 1,
+          "heterogeneous_or_loco_unstable": 0,
+          "fe_only_fragile": 0,
+          "unresolved": 1,
+          "held_insufficient_cohorts": 0
+        },
+        "covariate_balance": {
+          "max_abs_smd": 0.25,
+          "cohort_count": 3,
+          "age_imbalanced_cohorts": [
+            "COH_AGE_SKEW"
+          ],
+          "sex_imbalanced_cohorts": [
+            "COH_SEX_SKEW"
+          ],
+          "any_imbalanced_cohorts": [
+            "COH_AGE_SKEW",
+            "COH_SEX_SKEW"
+          ],
+          "cohorts": [
+            {
+              "cohort_id": "COH_AGE_SKEW",
+              "mean_age_cases": 13.5,
+              "sd_age_cases": 2.4,
+              "mean_age_controls": 6.2,
+              "sd_age_controls": 2.3,
+              "age_pooled_sd": 2.3505318547086316,
+              "age_smd": 3.1056800976240746,
+              "age_imbalanced": true,
+              "prop_female_cases": 0.48,
+              "prop_female_controls": 0.5,
+              "sex_risk_diff": -0.020000000000000018,
+              "sex_smd": -0.040016009606404515,
+              "sex_imbalanced": false,
+              "any_imbalanced": true
+            },
+            {
+              "cohort_id": "COH_BALANCED",
+              "mean_age_cases": 8.0,
+              "sd_age_cases": 2.5,
+              "mean_age_controls": 8.1,
+              "sd_age_controls": 2.6,
+              "age_pooled_sd": 2.55049014897137,
+              "age_smd": -0.03920814986889102,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.5,
+              "prop_female_controls": 0.52,
+              "sex_risk_diff": -0.020000000000000018,
+              "sex_smd": -0.040016009606404515,
+              "sex_imbalanced": false,
+              "any_imbalanced": false
+            },
+            {
+              "cohort_id": "COH_SEX_SKEW",
+              "mean_age_cases": 9.0,
+              "sd_age_cases": 2.8,
+              "mean_age_controls": 9.1,
+              "sd_age_controls": 2.9,
+              "age_pooled_sd": 2.850438562747845,
+              "age_smd": -0.035082320772281045,
+              "age_imbalanced": false,
+              "prop_female_cases": 0.85,
+              "prop_female_controls": 0.35,
+              "sex_risk_diff": 0.5,
+              "sex_smd": 1.1867816581938535,
+              "sex_imbalanced": true,
+              "any_imbalanced": true
+            }
+          ]
+        },
+        "bh_fe_summary": {
+          "family": "fixed_effect",
+          "alpha": 0.05,
+          "family_size": 2,
+          "tested_count": 2,
+          "held_count": 0,
+          "significant_count": 1,
+          "results": [
+            {
+              "region_id": "REG_COV_ROBUST",
+              "disposition": "tested",
+              "p_raw": 1.6073194704060813e-19,
+              "q_bh": 3.2146389408121626e-19,
+              "rank": 1
+            },
+            {
+              "region_id": "REG_COV_UNRESOLVED",
+              "disposition": "tested",
+              "p_raw": 0.8108744463711334,
+              "q_bh": 0.8108744463711334,
+              "rank": 2
+            }
+          ]
+        },
+        "bh_re_summary": {
+          "family": "random_effects",
+          "alpha": 0.05,
+          "family_size": 2,
+          "tested_count": 2,
+          "held_count": 0,
+          "significant_count": 1,
+          "results": [
+            {
+              "region_id": "REG_COV_ROBUST",
+              "disposition": "tested",
+              "p_raw": 1.6073194704060813e-19,
+              "q_bh": 3.2146389408121626e-19,
+              "rank": 1
+            },
+            {
+              "region_id": "REG_COV_UNRESOLVED",
+              "disposition": "tested",
+              "p_raw": 0.8108744463711334,
+              "q_bh": 0.8108744463711334,
+              "rank": 2
+            }
+          ]
+        },
+        "regions": [
+          {
+            "region_id": "REG_COV_ROBUST",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_AGE_SKEW",
+              "COH_BALANCED",
+              "COH_SEX_SKEW"
+            ],
+            "status": "robust_replicated",
+            "fe_effect": 0.7466843788226156,
+            "fe_se": 0.08262339491328655,
+            "fe_z": 9.037202835906982,
+            "fe_p": 1.6073194704060813e-19,
+            "fe_q_bh": 3.2146389408121626e-19,
+            "re_effect": 0.7466843788226156,
+            "re_se": 0.08262339491328655,
+            "re_z": 9.037202835906982,
+            "re_p": 1.6073194704060813e-19,
+            "re_q_bh": 3.2146389408121626e-19,
+            "cochran_q": 0.061951715764977114,
+            "df": 2,
+            "q_p_value": 0.9694989785517634,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.012698735273936723,
+            "most_influential_cohort": "COH_SEX_SKEW",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_AGE_SKEW",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.7585791602656015,
+                "re_effect": 0.7585791602656015,
+                "abs_shift_from_re": 0.011894781442985836,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_BALANCED",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.7466689771622448,
+                "re_effect": 0.7466689771622448,
+                "abs_shift_from_re": 1.5401660370839565e-05,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_SEX_SKEW",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.7339856435486789,
+                "re_effect": 0.7339856435486789,
+                "abs_shift_from_re": 0.012698735273936723,
+                "sign_flipped": false
+              }
+            ]
+          },
+          {
+            "region_id": "REG_COV_UNRESOLVED",
+            "cohort_count": 3,
+            "cohort_ids": [
+              "COH_AGE_SKEW",
+              "COH_BALANCED",
+              "COH_SEX_SKEW"
+            ],
+            "status": "unresolved",
+            "fe_effect": 0.0340601666587519,
+            "fe_se": 0.14233363359611473,
+            "fe_z": 0.2392980899750011,
+            "fe_p": 0.8108744463711334,
+            "fe_q_bh": 0.8108744463711334,
+            "re_effect": 0.0340601666587519,
+            "re_se": 0.14233363359611473,
+            "re_z": 0.2392980899750011,
+            "re_p": 0.8108744463711334,
+            "re_q_bh": 0.8108744463711334,
+            "cochran_q": 0.007897789300059752,
+            "df": 2,
+            "q_p_value": 0.9960588919815474,
+            "i_squared": 0.0,
+            "tau_squared": 0.0,
+            "fe_re_sign_discordant": false,
+            "fe_re_significance_discordant": false,
+            "fe_re_discordant": false,
+            "loco_evaluated": true,
+            "loco_sign_flip": false,
+            "loco_max_abs_shift": 0.008833473463782,
+            "most_influential_cohort": "COH_AGE_SKEW",
+            "loco_estimates": [
+              {
+                "omitted_cohort_id": "COH_AGE_SKEW",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.0428936401225339,
+                "re_effect": 0.0428936401225339,
+                "abs_shift_from_re": 0.008833473463782,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_BALANCED",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.02742801302284496,
+                "re_effect": 0.02742801302284496,
+                "abs_shift_from_re": 0.006632153635906943,
+                "sign_flipped": false
+              },
+              {
+                "omitted_cohort_id": "COH_SEX_SKEW",
+                "remaining_cohorts": 2,
+                "fe_effect": 0.032219246664120245,
+                "re_effect": 0.032219246664120245,
+                "abs_shift_from_re": 0.0018409199946316582,
+                "sign_flipped": false
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}
