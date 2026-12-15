@@ -345,6 +345,8 @@ def _is_subject_adjusted_confounded(
         res_sq = sum(v * v for v in rem)
         if res_sq <= 1e-9 * var_v:
             return True
+        res_norm = math.sqrt(res_sq)
+        basis.append([v / res_norm for v in rem])
     return False
 
 

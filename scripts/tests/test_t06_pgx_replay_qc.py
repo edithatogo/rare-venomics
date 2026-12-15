@@ -173,6 +173,36 @@ class T06PgxReplayQcTests(unittest.TestCase):
         self.assertTrue(qc["subject_adjusted_batch_confounded"])
         self.assertEqual(qc["disposition"], "held_batch_confounded")
 
+    def test_joint_three_timepoint_confounding_detected_when_marginals_estimable(self) -> None:
+        three_tp_rows: list[dict[str, object]] = []
+        for idx in range(20):
+            three_tp_rows.append(
+                {
+                    "assay_id": f"T3_s{idx:02d}_d0",
+                    "subject_id": f"P{idx:02d}",
+                    "timepoint": "day0",
+                    "batch_id": f"B{idx:02d}",
+                    "library_size": 500_000,
+                    "missing_fraction": 0.02,
+                }
+            )
+            for tp in ("day7", "day14"):
+                three_tp_rows.append(
+                    {
+                        "assay_id": f"T3_s{idx:02d}_{tp}",
+                        "subject_id": f"P{idx:02d}",
+                        "timepoint": tp,
+                        "batch_id": f"B{idx + 1:02d}",
+                        "library_size": 500_000,
+                        "missing_fraction": 0.02,
+                    }
+                )
+        qc = t06.evaluate_vit_qc(three_tp_rows)
+        self.assertLess(qc["cramers_v_batch_timepoint"], 0.35)
+        self.assertFalse(qc["complete_batch_separation"])
+        self.assertTrue(qc["subject_adjusted_batch_confounded"])
+        self.assertEqual(qc["disposition"], "held_batch_confounded")
+
 
 if __name__ == "__main__":
     unittest.main()
