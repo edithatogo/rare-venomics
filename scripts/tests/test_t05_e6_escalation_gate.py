@@ -448,6 +448,172 @@ class TestEscalationGateAndGovernance(unittest.TestCase):
         self.assertEqual(res["t05_05_disposition"], "stop_e6")
         self.assertEqual(mod._fmt_optional(None), "null")
 
+    def test_unequal_fold_sizes_deterioration_not_qualified_as_gain(self) -> None:
+        """Regression test for Simpson's-like sign reversal across unequal fold sizes.
+
+        12 disjoint folds with y_true=0 and se=1: 11 singleton folds worsen
+        (pred_e4_e5=1, pred_e6=2) while one 1,000-record fold improves
+        (pred_e4_e5=2, pred_e6=1). Pooled RMSE and log-score improve, but the
+        tested fold-level estimands worsen with two-sided q=26/4096 (~0.00635)
+        and one-sided improvement p=4095/4096 (~0.99976).
+        """
+        rows: list[dict[str, object]] = []
+        for f_idx in range(11):
+            rows.append(
+                _make_record(
+                    f"single_{f_idx:02d}",
+                    f"fold_{f_idx:02d}",
+                    [f"unit_s_{f_idx:02d}"],
+                    y_true=0.0,
+                    pred_e4_e5=1.0,
+                    pred_e6=2.0,
+                    se_e4_e5=1.0,
+                    se_e6=1.0,
+                )
+            )
+        for obs_idx in range(1000):
+            rows.append(
+                _make_record(
+                    f"large_{obs_idx:04d}",
+                    "fold_11",
+                    [f"unit_l_{obs_idx:04d}"],
+                    y_true=0.0,
+                    pred_e4_e5=2.0,
+                    pred_e6=1.0,
+                    se_e4_e5=1.0,
+                    se_e6=1.0,
+                )
+            )
+        res = mod.evaluate_escalation_gate(
+            [
+                {
+                    "contrast_id": "c_unequal_deterioration",
+                    "endpoint_name": "Unequal-fold Simpson reversal",
+                    "hold_status": "evaluable",
+                    "records": rows,
+                }
+            ],
+            _approved_governance(),
+        )
+        c0 = res["contrasts"][0]
+        assert c0["delta_rmse"] is not None
+        assert c0["delta_log_score"] is not None
+        assert c0["mean_fold_delta_rmse"] is not None
+        assert c0["mean_fold_delta_log_score"] is not None
+        assert c0["rmse_sign_flip"] is not None
+        assert c0["log_score_sign_flip"] is not None
+        # Pooled observation-level metrics appear improved while fold estimands worsen
+        self.assertLess(c0["delta_rmse"], 0.0)
+        self.assertGreater(c0["delta_log_score"], 0.0)
+        self.assertAlmostEqual(c0["mean_fold_delta_rmse"], 10.0 / 12.0, places=12)
+        self.assertAlmostEqual(c0["mean_fold_delta_log_score"], -1.25, places=12)
+        self.assertAlmostEqual(c0["q_bh_gate"], 26.0 / 4096.0, places=12)
+        self.assertAlmostEqual(
+            c0["rmse_sign_flip"]["p_value_one_sided_improvement"], 4095.0 / 4096.0, places=12
+        )
+        self.assertAlmostEqual(
+            c0["log_score_sign_flip"]["p_value_one_sided_improvement"], 4095.0 / 4096.0, places=12
+        )
+        self.assertTrue(c0["negative_transfer_detected"])
+        self.assertFalse(c0["bh_significant_incremental_gain"])
+        self.assertFalse(c0["supporting_directional_gain"])
+        self.assertEqual(res["escalation_gate_status"], "held_negative_transfer")
+        self.assertFalse(res["escalation_permitted"])
+        self.assertFalse(res["statistically_qualified_incremental_gain"])
+        self.assertEqual(res["t05_05_disposition"], "stop_e6")
+
+        # Non-significant fold-level deterioration with pooled improvement must also not
+        # qualify or become supporting evidence (8 folds: 7 singleton worsen, 1 large improves)
+        rows_nonsig: list[dict[str, object]] = [
+            _make_record(
+                f"ns_single_{f_idx:02d}",
+                f"fold_{f_idx:02d}",
+                [f"ns_u_{f_idx:02d}"],
+                y_true=0.0,
+                pred_e4_e5=1.0,
+                pred_e6=2.0,
+                se_e4_e5=1.0,
+                se_e6=1.0,
+            )
+            for f_idx in range(7)
+        ] + [
+            _make_record(
+                f"ns_large_{obs_idx:04d}",
+                "fold_07",
+                [f"ns_l_{obs_idx:04d}"],
+                y_true=0.0,
+                pred_e4_e5=2.0,
+                pred_e6=1.0,
+                se_e4_e5=1.0,
+                se_e6=1.0,
+            )
+            for obs_idx in range(1000)
+        ]
+        res_ns = mod.evaluate_escalation_gate(
+            [
+                {
+                    "contrast_id": "c_unequal_nonsig",
+                    "endpoint_name": "Non-significant unequal-fold reversal",
+                    "hold_status": "evaluable",
+                    "records": rows_nonsig,
+                }
+            ],
+            _approved_governance(),
+        )
+        c_ns = res_ns["contrasts"][0]
+        self.assertFalse(c_ns["negative_transfer_detected"])
+        self.assertFalse(c_ns["bh_significant_incremental_gain"])
+        self.assertFalse(c_ns["supporting_directional_gain"])
+        self.assertEqual(res_ns["escalation_gate_status"], "held_insufficient_incremental_gain")
+        self.assertFalse(res_ns["escalation_permitted"])
+        self.assertEqual(res_ns["t05_05_disposition"], "stop_e6")
+
+        # Mirror-image reversal: fold-level improves significantly while pooled mildly degrades
+        # must neither qualify escalation nor falsely trigger BH-significant negative transfer
+        rows_mirror: list[dict[str, object]] = [
+            _make_record(
+                f"mir_single_{f_idx:02d}",
+                f"fold_{f_idx:02d}",
+                [f"mir_u_{f_idx:02d}"],
+                y_true=0.0,
+                pred_e4_e5=2.0,
+                pred_e6=1.0,
+                se_e4_e5=1.0,
+                se_e6=1.0,
+            )
+            for f_idx in range(11)
+        ] + [
+            _make_record(
+                f"mir_large_{obs_idx:04d}",
+                "fold_11",
+                [f"mir_l_{obs_idx:04d}"],
+                y_true=0.0,
+                pred_e4_e5=1.0,
+                pred_e6=1.01,
+                se_e4_e5=1.0,
+                se_e6=1.0,
+            )
+            for obs_idx in range(1000)
+        ]
+        res_mir = mod.evaluate_escalation_gate(
+            [
+                {
+                    "contrast_id": "c_unequal_mirror",
+                    "endpoint_name": "Mirror unequal-fold reversal",
+                    "hold_status": "evaluable",
+                    "records": rows_mirror,
+                }
+            ],
+            _approved_governance(),
+        )
+        c_mir = res_mir["contrasts"][0]
+        self.assertFalse(c_mir["negative_transfer_detected"])
+        self.assertFalse(c_mir["bh_significant_incremental_gain"])
+        self.assertFalse(c_mir["supporting_directional_gain"])
+        self.assertEqual(res_mir["escalation_gate_status"], "held_insufficient_incremental_gain")
+        self.assertFalse(res_mir["escalation_permitted"])
+        self.assertEqual(res_mir["t05_05_disposition"], "stop_e6")
+
 
 class TestQualificationSuiteAndArtifacts(unittest.TestCase):
     def test_qualification_suite_deterministic_and_non_promoting(self) -> None:

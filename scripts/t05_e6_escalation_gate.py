@@ -939,23 +939,44 @@ def evaluate_escalation_gate(
         delta_rmse = item["delta_rmse"]
         rel_rmse = item["relative_rmse_improvement"]
         delta_log = item["delta_log_score"]
-        assert delta_rmse is not None and delta_log is not None
+        mean_fold_delta_rmse = item["mean_fold_delta_rmse"]
+        mean_fold_delta_log = item["mean_fold_delta_log_score"]
+        rmse_sf = item["rmse_sign_flip"]
+        log_sf = item["log_score_sign_flip"]
+        assert (
+            delta_rmse is not None
+            and delta_log is not None
+            and mean_fold_delta_rmse is not None
+            and mean_fold_delta_log is not None
+            and rmse_sf is not None
+            and log_sf is not None
+        )
 
         neg_transfer = (
             (rel_rmse is not None and rel_rmse < -max_rel_deg - FLOAT_TOLERANCE)
             or (delta_log < -max_log_deg - FLOAT_TOLERANCE)
-            or (delta_rmse > FLOAT_TOLERANCE and q_rmse <= alpha + FLOAT_TOLERANCE)
-            or (delta_log < -FLOAT_TOLERANCE and q_log <= alpha + FLOAT_TOLERANCE)
+            or (mean_fold_delta_rmse > FLOAT_TOLERANCE and q_rmse <= alpha + FLOAT_TOLERANCE)
+            or (mean_fold_delta_log < -FLOAT_TOLERANCE and q_log <= alpha + FLOAT_TOLERANCE)
         )
         item["negative_transfer_detected"] = neg_transfer
         if neg_transfer:
             negative_ids.append(item["contrast_id"])
             continue
 
+        pooled_directional_improvement = (
+            delta_rmse < -FLOAT_TOLERANCE and delta_log > FLOAT_TOLERANCE
+        )
+        fold_directional_improvement = (
+            mean_fold_delta_rmse < -FLOAT_TOLERANCE and mean_fold_delta_log > FLOAT_TOLERANCE
+        )
         qualified = (
             rel_rmse is not None
+            and pooled_directional_improvement
             and rel_rmse >= min_rel_rmse - FLOAT_TOLERANCE
             and delta_log >= min_log_gain - FLOAT_TOLERANCE
+            and fold_directional_improvement
+            and rmse_sf["p_value_one_sided_improvement"] <= alpha + FLOAT_TOLERANCE
+            and log_sf["p_value_one_sided_improvement"] <= alpha + FLOAT_TOLERANCE
             and q_gate <= alpha + FLOAT_TOLERANCE
         )
         item["bh_significant_incremental_gain"] = qualified
@@ -965,8 +986,10 @@ def evaluate_escalation_gate(
 
         supporting = (
             rel_rmse is not None
+            and pooled_directional_improvement
             and rel_rmse >= supp_rmse - FLOAT_TOLERANCE
             and delta_log >= supp_log - FLOAT_TOLERANCE
+            and fold_directional_improvement
         )
         item["supporting_directional_gain"] = supporting
         if supporting:
@@ -1374,7 +1397,10 @@ def build_method_spec() -> MethodSpec:
             ),
             "paired_fold_inference": (
                 "Two-sided paired sign-flip permutation test over fold deltas "
-                "(exact enumeration for <= 12 folds; seeded Monte Carlo above 12)"
+                "(exact enumeration for <= 12 folds; seeded Monte Carlo above 12), "
+                "requiring improvement in both the tested fold-level estimand "
+                "(mean fold delta and one-sided improvement direction) and pooled "
+                "OOF metrics for qualification"
             ),
             "multiplicity_control": (
                 "Full-family Benjamini-Hochberg FDR across all prespecified "
