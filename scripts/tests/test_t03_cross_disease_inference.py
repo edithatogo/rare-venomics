@@ -157,6 +157,64 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
                 [_row("D1", "del", "r1", 0.5)], [_row("U1", "dup", "r2", -0.5)]
             )
 
+    def test_reciprocal_dosage_withholds_dependent_families(self) -> None:
+        cases = [
+            ("shared_control", "pd", False, False),
+            ("pooled_deletion", "pu", True, False),
+            ("pooled_duplication", "pu", False, True),
+        ]
+        for name, dup_pool, del_pooled, dup_pooled in cases:
+            with self.subTest(case=name):
+                dels = [
+                    _row(
+                        "D1",
+                        "del",
+                        "r_shared",
+                        1.0,
+                        0.01,
+                        control_pool_id="pd",
+                        is_pooled_parental=del_pooled,
+                    ),
+                    _row("D1", "del", "r_only_del", 0.8, control_pool_id="pd"),
+                ]
+                dups = [
+                    _row(
+                        "U1",
+                        "dup",
+                        "r_shared",
+                        -1.0,
+                        0.01,
+                        control_pool_id=dup_pool,
+                        is_pooled_parental=dup_pooled,
+                    ),
+                    _row("U1", "dup", "r_only_dup", -0.8, control_pool_id=dup_pool),
+                ]
+                res = t03.evaluate_reciprocal_dosage(dels, dups)
+                self.assertEqual(res["tested_regions"], 0)
+                self.assertFalse(res["independent_replication_admitted"])
+                self.assertEqual(res["n_regions"], 3)
+                self.assertEqual(res["counts"]["held_dependence_blocked"], 3)
+                self.assertEqual(sum(res["counts"].values()), 3)
+                self.assertEqual(res["opposite_sign_count"], 0)
+                self.assertIsNone(res["opposite_sign_fraction"])
+                self.assertEqual(res["bh_summary"]["family_size"], 3)
+                self.assertEqual(res["bh_summary"]["tested_count"], 0)
+                self.assertEqual(res["bh_summary"]["missing_count"], 3)
+                expected_parental = ["D1"] if del_pooled else ["U1"] if dup_pooled else []
+                self.assertEqual(res["pooled_parental_studies"], expected_parental)
+                self.assertEqual(
+                    res["shared_control_pools"], ["pd"] if name == "shared_control" else []
+                )
+                for result in res["regions"]:
+                    self.assertEqual(result["classification"], "held_dependence_blocked")
+                    for field in ("opposite_sign", "sum_effect", "sum_se", "p_asymmetry", "q_bh"):
+                        self.assertIsNone(result[field])
+                by_id = {result["region_id"]: result for result in res["regions"]}
+                self.assertEqual(by_id["r_shared"]["deletion_effect"], 1.0)
+                self.assertEqual(by_id["r_shared"]["duplication_effect"], -1.0)
+                self.assertIsNone(by_id["r_only_del"]["duplication_effect"])
+                self.assertIsNone(by_id["r_only_dup"]["deletion_effect"])
+
     def test_ontology_ablation_and_singular_guard(self) -> None:
         with self.assertRaises(ValueError):
             t03._solve_linear_system([[1.0, 1.0], [1.0, 1.0]], [1.0, 1.0])

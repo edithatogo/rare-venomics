@@ -81,6 +81,7 @@ DosageLabel = Literal[
     "same_direction_concordant",
     "asymmetric_dosage",
     "unresolved",
+    "held_dependence_blocked",
     "held_unmatched_region",
 ]
 
@@ -100,10 +101,14 @@ class ReciprocalDosageRegion(TypedDict):
 
 
 class ReciprocalDosageSummary(TypedDict):
+    independent_replication_admitted: bool
+    independence_reason: str
+    shared_control_pools: list[str]
+    pooled_parental_studies: list[str]
     n_regions: int
     tested_regions: int
     opposite_sign_count: int
-    opposite_sign_fraction: float
+    opposite_sign_fraction: float | None
     bh_alpha: float
     counts: dict[str, int]
     bh_summary: BHResultSummary
@@ -233,6 +238,27 @@ def _unique_region_map(
     return mapping
 
 
+def _independence_status(
+    reference_rows: Sequence[DiseaseRegionEffect],
+    comparator_rows: Sequence[DiseaseRegionEffect],
+) -> tuple[bool, str, list[str], list[str]]:
+    """Apply the same source-dependence guard to both contrast consumers."""
+    shared_pools = sorted(
+        {r["control_pool_id"] for r in reference_rows}
+        & {r["control_pool_id"] for r in comparator_rows}
+    )
+    pooled_parental = sorted(
+        {r["study_id"] for r in (*reference_rows, *comparator_rows) if r["is_pooled_parental"]}
+    )
+    if pooled_parental:
+        reason = "blocked_pooled_parental_not_independent_replication"
+    elif shared_pools:
+        reason = "blocked_shared_control_pool_requires_joint_design"
+    else:
+        reason = "independent_control_pools_verified"
+    return not (pooled_parental or shared_pools), reason, shared_pools, pooled_parental
+
+
 def compare_cross_disease_regions(
     reference_rows: Sequence[Mapping[str, object]],
     comparator_rows: Sequence[Mapping[str, object]],
@@ -259,22 +285,7 @@ def compare_cross_disease_regions(
     if not overlap:
         raise ValueError("No overlapping regions between reference and comparator tables")
 
-    ref_pools = {r["control_pool_id"] for r in ref_clean}
-    cmp_pools = {r["control_pool_id"] for r in cmp_clean}
-    shared_pools = sorted(ref_pools & cmp_pools)
-    pooled_parental = sorted(
-        {r["study_id"] for r in (*ref_clean, *cmp_clean) if r["is_pooled_parental"]}
-    )
-
-    if pooled_parental:
-        admitted = False
-        reason = "blocked_pooled_parental_not_independent_replication"
-    elif shared_pools:
-        admitted = False
-        reason = "blocked_shared_control_pool_requires_joint_design"
-    else:
-        admitted = True
-        reason = "independent_control_pools_verified"
+    admitted, reason, shared_pools, pooled_parental = _independence_status(ref_clean, cmp_clean)
 
     counts: dict[str, int] = {
         "shared_concordant": 0,
@@ -461,6 +472,7 @@ def evaluate_reciprocal_dosage(
     if not (set(del_map) & set(dup_map)):
         raise ValueError("No overlapping regions for reciprocal dosage evaluation")
 
+    admitted, reason, shared_pools, pooled_parental = _independence_status(del_clean, dup_clean)
     p_asym_family: list[float | None] = []
     p_mirror_family: list[float | None] = []
     p_same_family: list[float | None] = []
@@ -471,7 +483,7 @@ def evaluate_reciprocal_dosage(
     for region_id in all_regions:
         d_row = del_map.get(region_id)
         u_row = dup_map.get(region_id)
-        if d_row is None or u_row is None:
+        if not admitted or d_row is None or u_row is None:
             p_asym_family.append(None)
             p_mirror_family.append(None)
             p_same_family.append(None)
@@ -526,6 +538,7 @@ def evaluate_reciprocal_dosage(
         "same_direction_concordant": 0,
         "asymmetric_dosage": 0,
         "unresolved": 0,
+        "held_dependence_blocked": 0,
         "held_unmatched_region": 0,
     }
     regions_out: list[ReciprocalDosageRegion] = []
@@ -535,7 +548,9 @@ def evaluate_reciprocal_dosage(
         d_row: DiseaseRegionEffect | None = item["d_row"]  # type: ignore[assignment]
         u_row: DiseaseRegionEffect | None = item["u_row"]  # type: ignore[assignment]
         if item["held"]:
-            cls: DosageLabel = "held_unmatched_region"
+            cls: DosageLabel = (
+                "held_dependence_blocked" if not admitted else "held_unmatched_region"
+            )
             counts[cls] += 1
             regions_out.append(
                 {
@@ -608,10 +623,14 @@ def evaluate_reciprocal_dosage(
         )
 
     return {
+        "independent_replication_admitted": admitted,
+        "independence_reason": reason,
+        "shared_control_pools": shared_pools,
+        "pooled_parental_studies": pooled_parental,
         "n_regions": len(regions_out),
         "tested_regions": tested_count,
         "opposite_sign_count": opp_count,
-        "opposite_sign_fraction": opp_count / tested_count,
+        "opposite_sign_fraction": opp_count / tested_count if tested_count else None,
         "bh_alpha": bh_alpha,
         "counts": counts,
         "bh_summary": bh_asym,
