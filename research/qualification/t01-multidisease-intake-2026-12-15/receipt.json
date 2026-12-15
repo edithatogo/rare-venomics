@@ -1,0 +1,1155 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T01-MULTIDISEASE-INTAKE-01",
+  "milestone": "T01.analysis_admission",
+  "target_subtasks": [
+    "T01.01b",
+    "T01.02b",
+    "T01.08b"
+  ],
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+  "seed": 20261215,
+  "scope": "offline_synthetic_qualification_only",
+  "admits_real_cohorts": false,
+  "promotes_t01": false,
+  "all_checks_passed": true,
+  "scenario_count": 5,
+  "passed_scenario_count": 5,
+  "scenarios": {
+    "clean_multidisease_admission_eligible": {
+      "scenario_kind": "clean_positive_control",
+      "expected_disposition": "admission_eligible_synthetic",
+      "observed_disposition": "admission_eligible_synthetic",
+      "required_defect_codes": [],
+      "observed_defect_codes": [],
+      "check_passed": true,
+      "result": {
+        "disposition": "admission_eligible_synthetic",
+        "admits_real_cohorts": false,
+        "promotes_t01": false,
+        "cohort_count": 3,
+        "eligible_cohort_count": 3,
+        "held_cohort_count": 0,
+        "all_defect_codes": [],
+        "cohort_registry_defects": [],
+        "cohort_decisions": [
+          {
+            "cohort_id": "SYN_KABUKI_HM450",
+            "study_accession": "GSE990001",
+            "disease_label": "Kabuki syndrome 1",
+            "disease_ontology_id": "MONDO:0007843",
+            "gene_mechanism": "KMT2D_LOF",
+            "platform": "HM450",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "admission_eligible_synthetic",
+            "defect_codes": []
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC",
+            "study_accession": "GSE990002",
+            "disease_label": "Sotos syndrome",
+            "disease_ontology_id": "MONDO:0019349",
+            "gene_mechanism": "NSD1_LOF",
+            "platform": "EPIC",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "admission_eligible_synthetic",
+            "defect_codes": []
+          },
+          {
+            "cohort_id": "SYN_TBRS_EPICV2",
+            "study_accession": "GSE990003",
+            "disease_label": "Tatton-Brown-Rahman overgrowth syndrome",
+            "disease_ontology_id": "MONDO:0014382",
+            "gene_mechanism": "DNMT3A_LOF",
+            "platform": "EPICv2",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 5,
+            "declared_controls": 5,
+            "deduplicated_cases": 5,
+            "deduplicated_controls": 5,
+            "disposition": "admission_eligible_synthetic",
+            "defect_codes": []
+          }
+        ],
+        "participant_assay_qualification": {
+          "mapping_qualified": true,
+          "total_assays": 35,
+          "total_unique_participants": 34,
+          "disease_hpo_separated": true,
+          "cross_study_participant_overlaps": [],
+          "shared_control_participants": [],
+          "shared_control_pools": [],
+          "cohort_summaries": {
+            "SYN_KABUKI_HM450": {
+              "total_assays": 13,
+              "technical_replicates": 1,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "HM450"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Kabuki syndrome 1",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "KMT2D_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            },
+            "SYN_SOTOS_EPIC": {
+              "total_assays": 12,
+              "technical_replicates": 0,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "EPIC"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Sotos syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "NSD1_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            },
+            "SYN_TBRS_EPICV2": {
+              "total_assays": 10,
+              "technical_replicates": 0,
+              "unique_participants": 10,
+              "unique_cases": 5,
+              "unique_controls": 5,
+              "observed_platforms": [
+                "EPICv2"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Tatton-Brown-Rahman overgrowth syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "DNMT3A_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            }
+          },
+          "defect_codes": [],
+          "defects": []
+        },
+        "ontology_crosswalk_qualification": {
+          "crosswalk_qualified": true,
+          "total_rows": 6,
+          "qualified_rows": 6,
+          "unversioned_mapping_count": 0,
+          "unmapped_row_count": 0,
+          "obsolete_row_count": 1,
+          "disambiguated_1_to_n_count": 2,
+          "pinned_releases": {
+            "MONDO": [
+              "2026-07-06"
+            ],
+            "MedGen": [
+              "2026-08-01"
+            ],
+            "Orphadata": [
+              "2026-07-01"
+            ]
+          },
+          "qualified_ontology_ids": [
+            "CUI:C0796004",
+            "MONDO:0007843",
+            "MONDO:0010465",
+            "MONDO:0014382",
+            "MONDO:0019349",
+            "ORPHA:2322",
+            "ORPHA:404443",
+            "ORPHA:821"
+          ],
+          "unqualified_ontology_ids": [],
+          "defect_codes": [],
+          "defects": []
+        }
+      }
+    },
+    "adversarial_duplicate_participant_leakage": {
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "cross_study_participant_overlap",
+        "shared_control_pool_overlap",
+        "within_cohort_participant_duplication"
+      ],
+      "observed_defect_codes": [
+        "cross_study_participant_overlap",
+        "shared_control_pool_overlap",
+        "within_cohort_participant_duplication"
+      ],
+      "check_passed": true,
+      "result": {
+        "disposition": "held_defects_detected",
+        "admits_real_cohorts": false,
+        "promotes_t01": false,
+        "cohort_count": 3,
+        "eligible_cohort_count": 1,
+        "held_cohort_count": 2,
+        "all_defect_codes": [
+          "cross_study_participant_overlap",
+          "shared_control_pool_overlap",
+          "within_cohort_participant_duplication"
+        ],
+        "cohort_registry_defects": [],
+        "cohort_decisions": [
+          {
+            "cohort_id": "SYN_KABUKI_HM450",
+            "study_accession": "GSE990001",
+            "disease_label": "Kabuki syndrome 1",
+            "disease_ontology_id": "MONDO:0007843",
+            "gene_mechanism": "KMT2D_LOF",
+            "platform": "HM450",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "cross_study_participant_overlap",
+              "shared_control_pool_overlap",
+              "within_cohort_participant_duplication"
+            ]
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC",
+            "study_accession": "GSE990002",
+            "disease_label": "Sotos syndrome",
+            "disease_ontology_id": "MONDO:0019349",
+            "gene_mechanism": "NSD1_LOF",
+            "platform": "EPIC",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "cross_study_participant_overlap",
+              "shared_control_pool_overlap"
+            ]
+          },
+          {
+            "cohort_id": "SYN_TBRS_EPICV2",
+            "study_accession": "GSE990003",
+            "disease_label": "Tatton-Brown-Rahman overgrowth syndrome",
+            "disease_ontology_id": "MONDO:0014382",
+            "gene_mechanism": "DNMT3A_LOF",
+            "platform": "EPICv2",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 5,
+            "declared_controls": 5,
+            "deduplicated_cases": 5,
+            "deduplicated_controls": 5,
+            "disposition": "admission_eligible_synthetic",
+            "defect_codes": []
+          }
+        ],
+        "participant_assay_qualification": {
+          "mapping_qualified": false,
+          "total_assays": 36,
+          "total_unique_participants": 33,
+          "disease_hpo_separated": true,
+          "cross_study_participant_overlaps": [
+            {
+              "participant_id": "SYN_KABUKI_HM450_P_CTRL_01",
+              "cohorts": [
+                "SYN_KABUKI_HM450",
+                "SYN_SOTOS_EPIC"
+              ],
+              "assay_ids": [
+                "SYN_KABUKI_HM450_CTRL_A01",
+                "SYN_SOTOS_EPIC_CTRL_A01"
+              ]
+            }
+          ],
+          "shared_control_participants": [
+            {
+              "participant_id": "SYN_KABUKI_HM450_P_CTRL_01",
+              "cohorts": [
+                "SYN_KABUKI_HM450",
+                "SYN_SOTOS_EPIC"
+              ]
+            }
+          ],
+          "shared_control_pools": [
+            {
+              "pool_id": "POOL_SHARED_BLOOD_CTRL",
+              "cohorts": [
+                "SYN_KABUKI_HM450",
+                "SYN_SOTOS_EPIC"
+              ]
+            }
+          ],
+          "cohort_summaries": {
+            "SYN_KABUKI_HM450": {
+              "total_assays": 14,
+              "technical_replicates": 1,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "HM450"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Kabuki syndrome 1",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "KMT2D_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": [
+                "cross_study_participant_overlap",
+                "shared_control_pool_overlap",
+                "within_cohort_participant_duplication"
+              ]
+            },
+            "SYN_SOTOS_EPIC": {
+              "total_assays": 12,
+              "technical_replicates": 0,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "EPIC"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Sotos syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "NSD1_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": [
+                "cross_study_participant_overlap",
+                "shared_control_pool_overlap"
+              ]
+            },
+            "SYN_TBRS_EPICV2": {
+              "total_assays": 10,
+              "technical_replicates": 0,
+              "unique_participants": 10,
+              "unique_cases": 5,
+              "unique_controls": 5,
+              "observed_platforms": [
+                "EPICv2"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Tatton-Brown-Rahman overgrowth syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "DNMT3A_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            }
+          },
+          "defect_codes": [
+            "cross_study_participant_overlap",
+            "shared_control_pool_overlap",
+            "within_cohort_participant_duplication"
+          ],
+          "defects": [
+            {
+              "code": "within_cohort_participant_duplication",
+              "cohort_id": "SYN_KABUKI_HM450",
+              "detail": "participant SYN_KABUKI_HM450_P_CASE_02 appears 2 times"
+            },
+            {
+              "code": "cross_study_participant_overlap",
+              "cohort_id": "SYN_KABUKI_HM450,SYN_SOTOS_EPIC",
+              "detail": "participant SYN_KABUKI_HM450_P_CTRL_01 shared across ['SYN_KABUKI_HM450', 'SYN_SOTOS_EPIC']"
+            },
+            {
+              "code": "shared_control_pool_overlap",
+              "cohort_id": "SYN_KABUKI_HM450,SYN_SOTOS_EPIC",
+              "detail": "control participant SYN_KABUKI_HM450_P_CTRL_01 reused across cohorts"
+            },
+            {
+              "code": "shared_control_pool_overlap",
+              "cohort_id": "SYN_KABUKI_HM450,SYN_SOTOS_EPIC",
+              "detail": "control pool POOL_SHARED_BLOOD_CTRL shared across ['SYN_KABUKI_HM450', 'SYN_SOTOS_EPIC']"
+            }
+          ]
+        },
+        "ontology_crosswalk_qualification": {
+          "crosswalk_qualified": true,
+          "total_rows": 6,
+          "qualified_rows": 6,
+          "unversioned_mapping_count": 0,
+          "unmapped_row_count": 0,
+          "obsolete_row_count": 1,
+          "disambiguated_1_to_n_count": 2,
+          "pinned_releases": {
+            "MONDO": [
+              "2026-07-06"
+            ],
+            "MedGen": [
+              "2026-08-01"
+            ],
+            "Orphadata": [
+              "2026-07-01"
+            ]
+          },
+          "qualified_ontology_ids": [
+            "CUI:C0796004",
+            "MONDO:0007843",
+            "MONDO:0010465",
+            "MONDO:0014382",
+            "MONDO:0019349",
+            "ORPHA:2322",
+            "ORPHA:404443",
+            "ORPHA:821"
+          ],
+          "unqualified_ontology_ids": [],
+          "defect_codes": [],
+          "defects": []
+        }
+      }
+    },
+    "adversarial_tissue_platform_mismatch": {
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "genome_build_mismatch",
+        "silent_platform_mixing",
+        "silent_tissue_mixing"
+      ],
+      "observed_defect_codes": [
+        "genome_build_mismatch",
+        "silent_platform_mixing",
+        "silent_tissue_mixing"
+      ],
+      "check_passed": true,
+      "result": {
+        "disposition": "held_defects_detected",
+        "admits_real_cohorts": false,
+        "promotes_t01": false,
+        "cohort_count": 3,
+        "eligible_cohort_count": 0,
+        "held_cohort_count": 3,
+        "all_defect_codes": [
+          "genome_build_mismatch",
+          "silent_platform_mixing",
+          "silent_tissue_mixing"
+        ],
+        "cohort_registry_defects": [],
+        "cohort_decisions": [
+          {
+            "cohort_id": "SYN_KABUKI_HM450",
+            "study_accession": "GSE990001",
+            "disease_label": "Kabuki syndrome 1",
+            "disease_ontology_id": "MONDO:0007843",
+            "gene_mechanism": "KMT2D_LOF",
+            "platform": "HM450",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "silent_platform_mixing"
+            ]
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC",
+            "study_accession": "GSE990002",
+            "disease_label": "Sotos syndrome",
+            "disease_ontology_id": "MONDO:0019349",
+            "gene_mechanism": "NSD1_LOF",
+            "platform": "EPIC",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "silent_tissue_mixing"
+            ]
+          },
+          {
+            "cohort_id": "SYN_TBRS_EPICV2",
+            "study_accession": "GSE990003",
+            "disease_label": "Tatton-Brown-Rahman overgrowth syndrome",
+            "disease_ontology_id": "MONDO:0014382",
+            "gene_mechanism": "DNMT3A_LOF",
+            "platform": "EPICv2",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 5,
+            "declared_controls": 5,
+            "deduplicated_cases": 5,
+            "deduplicated_controls": 5,
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "genome_build_mismatch"
+            ]
+          }
+        ],
+        "participant_assay_qualification": {
+          "mapping_qualified": false,
+          "total_assays": 35,
+          "total_unique_participants": 34,
+          "disease_hpo_separated": true,
+          "cross_study_participant_overlaps": [],
+          "shared_control_participants": [],
+          "shared_control_pools": [],
+          "cohort_summaries": {
+            "SYN_KABUKI_HM450": {
+              "total_assays": 13,
+              "technical_replicates": 1,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "EPIC",
+                "HM450"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Kabuki syndrome 1",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "KMT2D_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": [
+                "silent_platform_mixing"
+              ]
+            },
+            "SYN_SOTOS_EPIC": {
+              "total_assays": 12,
+              "technical_replicates": 0,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "EPIC"
+              ],
+              "observed_tissues": [
+                "saliva",
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Sotos syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "NSD1_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": [
+                "silent_tissue_mixing"
+              ]
+            },
+            "SYN_TBRS_EPICV2": {
+              "total_assays": 10,
+              "technical_replicates": 0,
+              "unique_participants": 10,
+              "unique_cases": 5,
+              "unique_controls": 5,
+              "observed_platforms": [
+                "EPICv2"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh37",
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Tatton-Brown-Rahman overgrowth syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "DNMT3A_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": [
+                "genome_build_mismatch"
+              ]
+            }
+          },
+          "defect_codes": [
+            "genome_build_mismatch",
+            "silent_platform_mixing",
+            "silent_tissue_mixing"
+          ],
+          "defects": [
+            {
+              "code": "silent_platform_mixing",
+              "cohort_id": "SYN_KABUKI_HM450",
+              "detail": "SYN_KABUKI_HM450_CASE_A01 has platform EPIC != HM450"
+            },
+            {
+              "code": "silent_tissue_mixing",
+              "cohort_id": "SYN_SOTOS_EPIC",
+              "detail": "SYN_SOTOS_EPIC_CASE_A01 has tissue saliva != whole_blood"
+            },
+            {
+              "code": "genome_build_mismatch",
+              "cohort_id": "SYN_TBRS_EPICV2",
+              "detail": "SYN_TBRS_EPICV2_CASE_A01 has build GRCh37 != GRCh38"
+            }
+          ]
+        },
+        "ontology_crosswalk_qualification": {
+          "crosswalk_qualified": true,
+          "total_rows": 6,
+          "qualified_rows": 6,
+          "unversioned_mapping_count": 0,
+          "unmapped_row_count": 0,
+          "obsolete_row_count": 1,
+          "disambiguated_1_to_n_count": 2,
+          "pinned_releases": {
+            "MONDO": [
+              "2026-07-06"
+            ],
+            "MedGen": [
+              "2026-08-01"
+            ],
+            "Orphadata": [
+              "2026-07-01"
+            ]
+          },
+          "qualified_ontology_ids": [
+            "CUI:C0796004",
+            "MONDO:0007843",
+            "MONDO:0010465",
+            "MONDO:0014382",
+            "MONDO:0019349",
+            "ORPHA:2322",
+            "ORPHA:404443",
+            "ORPHA:821"
+          ],
+          "unqualified_ontology_ids": [],
+          "defect_codes": [],
+          "defects": []
+        }
+      }
+    },
+    "adversarial_unversioned_orphadata_row": {
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "invalid_release_sha256",
+        "non_independent_orphadata_xref",
+        "unqualified_ontology_crosswalk",
+        "unversioned_ontology_mapping"
+      ],
+      "observed_defect_codes": [
+        "invalid_release_sha256",
+        "non_independent_orphadata_xref",
+        "unqualified_ontology_crosswalk",
+        "unversioned_ontology_mapping"
+      ],
+      "check_passed": true,
+      "result": {
+        "disposition": "held_defects_detected",
+        "admits_real_cohorts": false,
+        "promotes_t01": false,
+        "cohort_count": 3,
+        "eligible_cohort_count": 0,
+        "held_cohort_count": 3,
+        "all_defect_codes": [
+          "invalid_release_sha256",
+          "non_independent_orphadata_xref",
+          "unqualified_ontology_crosswalk",
+          "unversioned_ontology_mapping"
+        ],
+        "cohort_registry_defects": [
+          {
+            "code": "unqualified_ontology_crosswalk",
+            "cohort_id": "SYN_SOTOS_EPIC"
+          }
+        ],
+        "cohort_decisions": [
+          {
+            "cohort_id": "SYN_KABUKI_HM450",
+            "study_accession": "GSE990001",
+            "disease_label": "Kabuki syndrome 1",
+            "disease_ontology_id": "MONDO:0007843",
+            "gene_mechanism": "KMT2D_LOF",
+            "platform": "HM450",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "held_defects_detected",
+            "defect_codes": []
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC",
+            "study_accession": "GSE990002",
+            "disease_label": "Sotos syndrome",
+            "disease_ontology_id": "MONDO:0019349",
+            "gene_mechanism": "NSD1_LOF",
+            "platform": "EPIC",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "unqualified_ontology_crosswalk"
+            ]
+          },
+          {
+            "cohort_id": "SYN_TBRS_EPICV2",
+            "study_accession": "GSE990003",
+            "disease_label": "Tatton-Brown-Rahman overgrowth syndrome",
+            "disease_ontology_id": "MONDO:0014382",
+            "gene_mechanism": "DNMT3A_LOF",
+            "platform": "EPICv2",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 5,
+            "declared_controls": 5,
+            "deduplicated_cases": 5,
+            "deduplicated_controls": 5,
+            "disposition": "held_defects_detected",
+            "defect_codes": []
+          }
+        ],
+        "participant_assay_qualification": {
+          "mapping_qualified": true,
+          "total_assays": 35,
+          "total_unique_participants": 34,
+          "disease_hpo_separated": true,
+          "cross_study_participant_overlaps": [],
+          "shared_control_participants": [],
+          "shared_control_pools": [],
+          "cohort_summaries": {
+            "SYN_KABUKI_HM450": {
+              "total_assays": 13,
+              "technical_replicates": 1,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "HM450"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Kabuki syndrome 1",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "KMT2D_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            },
+            "SYN_SOTOS_EPIC": {
+              "total_assays": 12,
+              "technical_replicates": 0,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "EPIC"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Sotos syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "NSD1_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            },
+            "SYN_TBRS_EPICV2": {
+              "total_assays": 10,
+              "technical_replicates": 0,
+              "unique_participants": 10,
+              "unique_cases": 5,
+              "unique_controls": 5,
+              "observed_platforms": [
+                "EPICv2"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Tatton-Brown-Rahman overgrowth syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "DNMT3A_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            }
+          },
+          "defect_codes": [],
+          "defects": []
+        },
+        "ontology_crosswalk_qualification": {
+          "crosswalk_qualified": false,
+          "total_rows": 6,
+          "qualified_rows": 5,
+          "unversioned_mapping_count": 1,
+          "unmapped_row_count": 0,
+          "obsolete_row_count": 1,
+          "disambiguated_1_to_n_count": 2,
+          "pinned_releases": {
+            "MONDO": [
+              "2026-07-06"
+            ],
+            "MedGen": [
+              "2026-08-01"
+            ],
+            "Orphadata": [
+              "2026-07-01"
+            ]
+          },
+          "qualified_ontology_ids": [
+            "CUI:C0796004",
+            "MONDO:0007843",
+            "MONDO:0010465",
+            "MONDO:0014382",
+            "ORPHA:2322",
+            "ORPHA:404443"
+          ],
+          "unqualified_ontology_ids": [
+            "MONDO:0019349",
+            "ORPHA:821"
+          ],
+          "defect_codes": [
+            "invalid_release_sha256",
+            "non_independent_orphadata_xref",
+            "unversioned_ontology_mapping"
+          ],
+          "defects": [
+            {
+              "code": "unversioned_ontology_mapping",
+              "row_id": "CW_ORPHA_SOTOS",
+              "source_id": "ORPHA:821"
+            },
+            {
+              "code": "invalid_release_sha256",
+              "row_id": "CW_ORPHA_SOTOS",
+              "source_id": "ORPHA:821"
+            },
+            {
+              "code": "non_independent_orphadata_xref",
+              "row_id": "CW_ORPHA_SOTOS",
+              "source_id": "ORPHA:821"
+            }
+          ]
+        }
+      }
+    },
+    "adversarial_missing_rights_clearance": {
+      "scenario_kind": "adversarial_fault_injection",
+      "expected_disposition": "held_defects_detected",
+      "observed_disposition": "held_defects_detected",
+      "required_defect_codes": [
+        "missing_rights_clearance",
+        "prohibited_redistribution"
+      ],
+      "observed_defect_codes": [
+        "missing_rights_clearance",
+        "prohibited_redistribution"
+      ],
+      "check_passed": true,
+      "result": {
+        "disposition": "held_defects_detected",
+        "admits_real_cohorts": false,
+        "promotes_t01": false,
+        "cohort_count": 3,
+        "eligible_cohort_count": 2,
+        "held_cohort_count": 1,
+        "all_defect_codes": [
+          "missing_rights_clearance",
+          "prohibited_redistribution"
+        ],
+        "cohort_registry_defects": [
+          {
+            "code": "missing_rights_clearance",
+            "cohort_id": "SYN_TBRS_EPICV2"
+          },
+          {
+            "code": "prohibited_redistribution",
+            "cohort_id": "SYN_TBRS_EPICV2"
+          }
+        ],
+        "cohort_decisions": [
+          {
+            "cohort_id": "SYN_KABUKI_HM450",
+            "study_accession": "GSE990001",
+            "disease_label": "Kabuki syndrome 1",
+            "disease_ontology_id": "MONDO:0007843",
+            "gene_mechanism": "KMT2D_LOF",
+            "platform": "HM450",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "admission_eligible_synthetic",
+            "defect_codes": []
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC",
+            "study_accession": "GSE990002",
+            "disease_label": "Sotos syndrome",
+            "disease_ontology_id": "MONDO:0019349",
+            "gene_mechanism": "NSD1_LOF",
+            "platform": "EPIC",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 6,
+            "declared_controls": 6,
+            "deduplicated_cases": 6,
+            "deduplicated_controls": 6,
+            "disposition": "admission_eligible_synthetic",
+            "defect_codes": []
+          },
+          {
+            "cohort_id": "SYN_TBRS_EPICV2",
+            "study_accession": "GSE990003",
+            "disease_label": "Tatton-Brown-Rahman overgrowth syndrome",
+            "disease_ontology_id": "MONDO:0014382",
+            "gene_mechanism": "DNMT3A_LOF",
+            "platform": "EPICv2",
+            "tissue_compartment": "whole_blood",
+            "genome_build": "GRCh38",
+            "declared_cases": 5,
+            "declared_controls": 5,
+            "deduplicated_cases": 5,
+            "deduplicated_controls": 5,
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "missing_rights_clearance",
+              "prohibited_redistribution"
+            ]
+          }
+        ],
+        "participant_assay_qualification": {
+          "mapping_qualified": true,
+          "total_assays": 35,
+          "total_unique_participants": 34,
+          "disease_hpo_separated": true,
+          "cross_study_participant_overlaps": [],
+          "shared_control_participants": [],
+          "shared_control_pools": [],
+          "cohort_summaries": {
+            "SYN_KABUKI_HM450": {
+              "total_assays": 13,
+              "technical_replicates": 1,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "HM450"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Kabuki syndrome 1",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "KMT2D_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            },
+            "SYN_SOTOS_EPIC": {
+              "total_assays": 12,
+              "technical_replicates": 0,
+              "unique_participants": 12,
+              "unique_cases": 6,
+              "unique_controls": 6,
+              "observed_platforms": [
+                "EPIC"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Sotos syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "NSD1_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            },
+            "SYN_TBRS_EPICV2": {
+              "total_assays": 10,
+              "technical_replicates": 0,
+              "unique_participants": 10,
+              "unique_cases": 5,
+              "unique_controls": 5,
+              "observed_platforms": [
+                "EPICv2"
+              ],
+              "observed_tissues": [
+                "whole_blood"
+              ],
+              "observed_builds": [
+                "GRCh38"
+              ],
+              "preserved_diagnoses": [
+                "Tatton-Brown-Rahman overgrowth syndrome",
+                "unaffected_native_control"
+              ],
+              "preserved_mechanisms": [
+                "DNMT3A_LOF",
+                "reference_wildtype"
+              ],
+              "defect_codes": []
+            }
+          },
+          "defect_codes": [],
+          "defects": []
+        },
+        "ontology_crosswalk_qualification": {
+          "crosswalk_qualified": true,
+          "total_rows": 6,
+          "qualified_rows": 6,
+          "unversioned_mapping_count": 0,
+          "unmapped_row_count": 0,
+          "obsolete_row_count": 1,
+          "disambiguated_1_to_n_count": 2,
+          "pinned_releases": {
+            "MONDO": [
+              "2026-07-06"
+            ],
+            "MedGen": [
+              "2026-08-01"
+            ],
+            "Orphadata": [
+              "2026-07-01"
+            ]
+          },
+          "qualified_ontology_ids": [
+            "CUI:C0796004",
+            "MONDO:0007843",
+            "MONDO:0010465",
+            "MONDO:0014382",
+            "MONDO:0019349",
+            "ORPHA:2322",
+            "ORPHA:404443",
+            "ORPHA:821"
+          ],
+          "unqualified_ontology_ids": [],
+          "defect_codes": [],
+          "defects": []
+        }
+      }
+    }
+  }
+}

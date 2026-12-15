@@ -1,0 +1,72 @@
+{
+  "id": "WP-T07-SESAME-PARITY-AUDIT-01",
+  "objective": "Provide an offline, read-only parity and tolerance-envelope auditor companion to WP-RD-NATIVE-PARITY-01 verifying six-stage SeSAMe comparisons (raw, Q, QC, QCD, QCDP, QCDPB), anti-masking boundaries, SRS-09 positive residual-df guards, and SRS-10 mapping disposition accounting without promoting T07 or admitting real cohorts.",
+  "status": "active",
+  "milestones": [
+    "T07.technical_preprocessing"
+  ],
+  "integrator": "root",
+  "branch": "feat/t07-sesame-parity-audit-20261215",
+  "pull_request": 328,
+  "acceptance": [
+    "Parse retained WP-RD-NATIVE-PARITY-01 technical-array contract and receipt plus synthetic six-stage fixtures, verifying frozen tolerances, recorded max/RMS deviations, non-zero matched probe counts, and honest held/passed status across raw, Q, QC, QCD, QCDP, and QCDPB.",
+    "Enforce the anti-masking boundary by failing closed when any stage with a tolerance breach is labeled passed or qualified, when any stage is silently dropped from the six-stage family, when matched probe counts are zero, or when an unqualified Rust stage claims replacement of the C/R reference backend.",
+    "Verify SRS-09 positive residual-df guard (df > 0) and SRS-10 mapping disposition accounting on retained qualification artifacts and negative-control fault injections.",
+    "Achieve >=98% branch coverage in scripts/tests/test_t07_sesame_parity_audit.py under PYTHONWARNINGS=error, emit deterministic non-promoting qualification receipts bound to main 2043a51896f6999103bee2c1982a0547680291d9, and pass all contract, receiving-audit, lint, type, and diff gates."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receipt.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/receipt.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json",
+        "scripts/t07_sesame_parity_audit.py",
+        "scripts/tests/test_t07_sesame_parity_audit.py",
+        "research/qualification/t07-sesame-parity-audit-2026-12-15/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t07_sesame_parity_audit.py",
+      "sha256": "24657318ef74a4f7ed970f6b6942c37d76a44152997351cf100204c4b7969046"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t07_sesame_parity_audit.py",
+      "sha256": "e75a6828e79046dc1ae031826baceee67a60a989d5f2233422d8b9c126722876"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json",
+      "sha256": "74998f0de537919a996591a581fbc7279ed0caa1d6295dcd6b9e8bf7af5440d8",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json",
+      "sha256": "8cad37cba8f6dd8726da161fd8c1f07dd01d118087d0434b8890bf2cd10ea55a",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/README.md",
+      "sha256": "96d28f0fc4c418af2fd09acc39bbde18ebd0323f8c0056ffcc8a92d45140df05",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    }
+  ],
+  "exclusions": [
+    "Does not promote T07.technical_preprocessing, admit real cohorts, or authorize Rust replacement of the C/R reference backend.",
+    "Read-only audit only; does not modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, tools/sesame-rs/**, research/releases/**, or retained files under research/qualification/rare-disease-foundations-2026-12-14/.",
+    "Preserves all disjoint ownership boundaries of active work packages."
+  ]
+}
