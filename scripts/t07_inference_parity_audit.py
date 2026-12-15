@@ -4,16 +4,19 @@
 Implements an exact pure-Python (stdlib-only) limma-equivalent moderated
 empirical-Bayes reference engine (OLS via column-pivoted Householder QR,
 Smyth 2004 fitFDist prior estimation with finite and infinite d0 handling,
-exact Student-t p-values, and full-family Benjamini-Hochberg FDR retaining
-held/missing probes in the multiplicity denominator), a fail-closed parity
-comparator against configurable tolerance envelopes, and a deterministic
-offline qualification suite.
+limma::eBayes pooled residual-df capping df_total = min(df_residual + d0,
+df_pooled), exact Student-t p-values, and full-family Benjamini-Hochberg FDR
+retaining held/missing probes in the multiplicity denominator), a fail-closed
+parity comparator validating all active/held inference fields against
+configurable tolerance envelopes, and a deterministic offline qualification
+suite anchored to pinned native R/Bioconductor limma oracle fixtures.
 """
 
 from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import math
 import random
@@ -30,6 +33,15 @@ MILESTONE_ID = "T07.selected_backend"
 BASE_REVISION = "acff81187f583a468b25f25f383148b44ec2cdd0"
 BRANCH_NAME = "feat/t07-inference-parity-20261215"
 DEFAULT_SEED = 20261215
+
+DEFAULT_LIMMA_FIXTURES_PATH = (
+    Path(__file__).resolve().parent.parent
+    / "research"
+    / "qualification"
+    / "t07-inference-parity-2026-12-15"
+    / "limma_reference_fixtures.json"
+)
+EXPECTED_LIMMA_FIXTURES_SHA256 = "d1c3681de83ae94df50c06b22add194f061626cef0c99f6b1d8e0f3f76572d1d"
 
 ACTIVE_STATUS = "active"
 HELD_STATUS = "held"
@@ -70,8 +82,12 @@ class ParityViolation:
 class ParityTolerances:
     """Configurable fail-closed tolerance envelope for engine parity."""
 
+    max_abs_df_residual: float = 0.0
     max_abs_logfc: float = 1e-10
+    max_abs_stdev_unscaled: float = 1e-10
+    max_abs_s2_residual: float = 1e-10
     max_abs_s2_post: float = 1e-10
+    max_abs_df_total: float = 1e-8
     max_abs_t: float = 1e-8
     max_abs_p: float = 1e-8
     max_abs_q: float = 1e-8
@@ -86,8 +102,12 @@ class ParityTolerances:
     def validate(self) -> None:
         """Fail closed if any tolerance threshold is invalid."""
         non_neg = (
+            ("max_abs_df_residual", self.max_abs_df_residual),
             ("max_abs_logfc", self.max_abs_logfc),
+            ("max_abs_stdev_unscaled", self.max_abs_stdev_unscaled),
+            ("max_abs_s2_residual", self.max_abs_s2_residual),
             ("max_abs_s2_post", self.max_abs_s2_post),
+            ("max_abs_df_total", self.max_abs_df_total),
             ("max_abs_t", self.max_abs_t),
             ("max_abs_p", self.max_abs_p),
             ("max_abs_q", self.max_abs_q),
@@ -113,10 +133,14 @@ class ParityTolerances:
         return {
             "alpha": self.alpha,
             "d0_rel_error": self.d0_rel_error,
+            "max_abs_df_residual": self.max_abs_df_residual,
+            "max_abs_df_total": self.max_abs_df_total,
             "max_abs_logfc": self.max_abs_logfc,
             "max_abs_p": self.max_abs_p,
             "max_abs_q": self.max_abs_q,
             "max_abs_s2_post": self.max_abs_s2_post,
+            "max_abs_s2_residual": self.max_abs_s2_residual,
+            "max_abs_stdev_unscaled": self.max_abs_stdev_unscaled,
             "max_abs_t": self.max_abs_t,
             "min_rejection_jaccard": self.min_rejection_jaccard,
             "min_spearman_t": self.min_spearman_t,
@@ -166,9 +190,7 @@ class ProbeInferenceRow:
     def to_dict(self) -> dict[str, Any]:
         return {
             "df_residual": self.df_residual,
-            "df_total": (
-                None if self.df_total is None else _encode_pos_float_or_inf(self.df_total)
-            ),
+            "df_total": self.df_total,
             "feature_id": self.feature_id,
             "hold_reason": self.hold_reason,
             "logfc": self.logfc,
@@ -210,6 +232,21 @@ class EngineResult:
             "prior": self.prior.to_dict(),
             "schema_version": SCHEMA_VERSION,
         }
+
+
+@dataclass(frozen=True)
+class _ActiveRowValues:
+    """Validated numeric fields for one active probe inference record."""
+
+    df_residual: float
+    logfc: float
+    stdev_unscaled: float
+    s2_residual: float
+    s2_post: float
+    df_total: float
+    t_stat: float
+    p_value: float
+    q_bh: float
 
 
 def _is_finite_real(value: Any) -> TypeGuard[int | float]:
@@ -403,8 +440,16 @@ def student_t_two_sided_pvalue(t_stat: float, df: float) -> float:
         return math.erfc(abs(t_stat) / math.sqrt(2.0))
     if t_stat == 0.0:
         return 1.0
-    x = df / (df + t_stat * t_stat)
-    return regularized_incomplete_beta(x, 0.5 * df, 0.5)
+    t2 = t_stat * t_stat
+    denom = df + t2
+    x = df / denom
+    a = 0.5 * df
+    b = 0.5
+    if x < (a + 1.0) / (a + b + 2.0):
+        return regularized_incomplete_beta(x, a, b)
+    # Use exact y = t^2 / (df + t^2) to avoid cancellation in 1 - df / (df + t^2)
+    y = t2 / denom
+    return min(1.0, max(0.0, 1.0 - regularized_incomplete_beta(y, b, a)))
 
 
 # ---------------------------------------------------------------------------
@@ -748,6 +793,8 @@ def fit_moderated_linear_model(
         )
 
     prior = fit_f_dist(active_s2, active_df)
+    # Match limma::eBayes: df.total = pmin(df.residual + df.prior, sum(df.residual))
+    df_pooled = sum(active_df)
     active_pvalues: list[tuple[str, float]] = []
     for row_idx in active_indices:
         row = staged_rows[row_idx]
@@ -755,10 +802,10 @@ def fit_moderated_linear_model(
         s2_g_f = float(row["s2_residual"])
         if prior.d0_is_infinite:
             s2_post = prior.s0_sq
-            df_total = math.inf
+            df_total = df_pooled
         else:
             s2_post = (prior.d0 * prior.s0_sq + df_g_f * s2_g_f) / (prior.d0 + df_g_f)
-            df_total = prior.d0 + df_g_f
+            df_total = min(prior.d0 + df_g_f, df_pooled)
         t_stat = float(row["logfc"]) / (float(row["stdev_unscaled"]) * math.sqrt(s2_post))
         p_val = student_t_two_sided_pvalue(t_stat, df_total)
         row["s2_post"] = s2_post
@@ -976,12 +1023,11 @@ def _validate_active_row_fields(
     side: str,
     fid: str,
     violations: list[ParityViolation],
-) -> tuple[float, float, float, float, float] | None:
-    """Validate finite active probe metrics and return (logfc, s2_post, t, p, q)."""
-    required = ("logfc", "s2_post", "t_stat", "p_value", "q_bh")
+) -> _ActiveRowValues | None:
+    """Validate all finite active probe inference fields and numeric domains."""
     vals: dict[str, float] = {}
     ok = True
-    for field in required:
+    for field in NUMERIC_FEATURE_FIELDS:
         raw = row.get(field)
         if not _is_finite_real(raw):
             violations.append(
@@ -995,29 +1041,77 @@ def _validate_active_row_fields(
         else:
             vals[field] = float(raw)
 
-    if ok:
-        if vals["s2_post"] <= 0.0:
+    if "df_residual" in vals and (
+        vals["df_residual"] <= 0.0 or not vals["df_residual"].is_integer()
+    ):
+        violations.append(
+            ParityViolation(
+                "invalid_df_residual",
+                f"{side}.{fid}.df_residual",
+                f"df_residual must be a positive integer, got {vals['df_residual']!r}",
+            )
+        )
+        ok = False
+    if "stdev_unscaled" in vals and vals["stdev_unscaled"] <= 0.0:
+        violations.append(
+            ParityViolation(
+                "non_positive_stdev_unscaled",
+                f"{side}.{fid}.stdev_unscaled",
+                f"stdev_unscaled must be > 0, got {vals['stdev_unscaled']!r}",
+            )
+        )
+        ok = False
+    if "s2_residual" in vals and vals["s2_residual"] < 0.0:
+        violations.append(
+            ParityViolation(
+                "negative_s2_residual",
+                f"{side}.{fid}.s2_residual",
+                f"s2_residual must be >= 0, got {vals['s2_residual']!r}",
+            )
+        )
+        ok = False
+    if "s2_post" in vals and vals["s2_post"] <= 0.0:
+        violations.append(
+            ParityViolation(
+                "non_positive_s2_post",
+                f"{side}.{fid}.s2_post",
+                f"s2_post must be > 0, got {vals['s2_post']!r}",
+            )
+        )
+        ok = False
+    if "df_total" in vals and vals["df_total"] <= 0.0:
+        violations.append(
+            ParityViolation(
+                "non_positive_df_total",
+                f"{side}.{fid}.df_total",
+                f"df_total must be finite and > 0, got {vals['df_total']!r}",
+            )
+        )
+        ok = False
+    for prob_field in ("p_value", "q_bh"):
+        if prob_field in vals and not (0.0 <= vals[prob_field] <= 1.0):
             violations.append(
                 ParityViolation(
-                    "non_positive_s2_post",
-                    f"{side}.{fid}.s2_post",
-                    f"s2_post must be > 0, got {vals['s2_post']!r}",
+                    "invalid_probability",
+                    f"{side}.{fid}.{prob_field}",
+                    f"{prob_field} must lie in [0, 1], got {vals[prob_field]!r}",
                 )
             )
             ok = False
-        for prob_field in ("p_value", "q_bh"):
-            if not (0.0 <= vals[prob_field] <= 1.0):
-                violations.append(
-                    ParityViolation(
-                        "invalid_probability",
-                        f"{side}.{fid}.{prob_field}",
-                        f"{prob_field} must lie in [0, 1], got {vals[prob_field]!r}",
-                    )
-                )
-                ok = False
+
     if not ok:
         return None
-    return (vals["logfc"], vals["s2_post"], vals["t_stat"], vals["p_value"], vals["q_bh"])
+    return _ActiveRowValues(
+        df_residual=vals["df_residual"],
+        logfc=vals["logfc"],
+        stdev_unscaled=vals["stdev_unscaled"],
+        s2_residual=vals["s2_residual"],
+        s2_post=vals["s2_post"],
+        df_total=vals["df_total"],
+        t_stat=vals["t_stat"],
+        p_value=vals["p_value"],
+        q_bh=vals["q_bh"],
+    )
 
 
 def _validate_held_row_fields(
@@ -1026,7 +1120,16 @@ def _validate_held_row_fields(
     fid: str,
     violations: list[ParityViolation],
 ) -> None:
-    """Ensure held probes carry null inference metrics (no fabricated values)."""
+    """Ensure held probes carry null inference metrics and an explicit hold_reason."""
+    hold_reason = row.get("hold_reason")
+    if not isinstance(hold_reason, str) or not hold_reason.strip():
+        violations.append(
+            ParityViolation(
+                "missing_hold_reason",
+                f"{side}.{fid}.hold_reason",
+                f"Held probe must carry non-empty hold_reason, got {hold_reason!r}",
+            )
+        )
     for field in NUMERIC_FEATURE_FIELDS:
         if row.get(field) is not None:
             violations.append(
@@ -1118,11 +1221,7 @@ def compare_engine_outputs(
             failing_metrics.append("s0_sq_rel_error")
 
     matched_ids = sorted(ref_ids & cand_ids)
-    matched_active: list[
-        tuple[
-            str, tuple[float, float, float, float, float], tuple[float, float, float, float, float]
-        ]
-    ] = []
+    matched_active: list[tuple[str, _ActiveRowValues, _ActiveRowValues]] = []
     matched_held_count = 0
 
     for fid in matched_ids:
@@ -1168,8 +1267,12 @@ def compare_engine_outputs(
         if r_vals is not None and c_vals is not None:
             matched_active.append((fid, r_vals, c_vals))
 
+    max_abs_df_residual: float | None = None
     max_abs_logfc: float | None = None
+    max_abs_stdev_unscaled: float | None = None
+    max_abs_s2_residual: float | None = None
     max_abs_s2_post: float | None = None
+    max_abs_df_total: float | None = None
     max_abs_t: float | None = None
     max_abs_p: float | None = None
     max_abs_q: float | None = None
@@ -1183,16 +1286,22 @@ def compare_engine_outputs(
     effective_top_k = 0
 
     if matched_active:
-        max_abs_logfc = max(abs(c[0] - r[0]) for _, r, c in matched_active)
-        max_abs_s2_post = max(abs(c[1] - r[1]) for _, r, c in matched_active)
-        max_abs_t = max(abs(c[2] - r[2]) for _, r, c in matched_active)
-        max_abs_p = max(abs(c[3] - r[3]) for _, r, c in matched_active)
-        max_abs_q = max(abs(c[4] - r[4]) for _, r, c in matched_active)
+        max_abs_df_residual = max(abs(c.df_residual - r.df_residual) for _, r, c in matched_active)
+        max_abs_logfc = max(abs(c.logfc - r.logfc) for _, r, c in matched_active)
+        max_abs_stdev_unscaled = max(
+            abs(c.stdev_unscaled - r.stdev_unscaled) for _, r, c in matched_active
+        )
+        max_abs_s2_residual = max(abs(c.s2_residual - r.s2_residual) for _, r, c in matched_active)
+        max_abs_s2_post = max(abs(c.s2_post - r.s2_post) for _, r, c in matched_active)
+        max_abs_df_total = max(abs(c.df_total - r.df_total) for _, r, c in matched_active)
+        max_abs_t = max(abs(c.t_stat - r.t_stat) for _, r, c in matched_active)
+        max_abs_p = max(abs(c.p_value - r.p_value) for _, r, c in matched_active)
+        max_abs_q = max(abs(c.q_bh - r.q_bh) for _, r, c in matched_active)
 
-        ref_ts = [r[2] for _, r, _ in matched_active]
-        cand_ts = [c[2] for _, _, c in matched_active]
-        ref_ps = [r[3] for _, r, _ in matched_active]
-        cand_ps = [c[3] for _, _, c in matched_active]
+        ref_ts = [r.t_stat for _, r, _ in matched_active]
+        cand_ts = [c.t_stat for _, _, c in matched_active]
+        ref_ps = [r.p_value for _, r, _ in matched_active]
+        cand_ps = [c.p_value for _, _, c in matched_active]
         spearman_t = spearman_correlation(ref_ts, cand_ts)
         spearman_p = spearman_correlation(ref_ps, cand_ps)
 
@@ -1200,19 +1309,21 @@ def compare_engine_outputs(
         ref_top = {
             fid
             for fid, _, _ in sorted(
-                matched_active, key=lambda item: (item[1][3], -abs(item[1][2]), item[0])
+                matched_active,
+                key=lambda item: (item[1].p_value, -abs(item[1].t_stat), item[0]),
             )[:effective_top_k]
         }
         cand_top = {
             fid
             for fid, _, _ in sorted(
-                matched_active, key=lambda item: (item[2][3], -abs(item[2][2]), item[0])
+                matched_active,
+                key=lambda item: (item[2].p_value, -abs(item[2].t_stat), item[0]),
             )[:effective_top_k]
         }
         top_k_concordance = float(len(ref_top & cand_top)) / float(effective_top_k)
 
-        ref_rej = {fid for fid, r, _ in matched_active if r[4] <= tol.alpha}
-        cand_rej = {fid for fid, _, c in matched_active if c[4] <= tol.alpha}
+        ref_rej = {fid for fid, r, _ in matched_active if r.q_bh <= tol.alpha}
+        cand_rej = {fid for fid, _, c in matched_active if c.q_bh <= tol.alpha}
         ref_rejected_count = len(ref_rej)
         cand_rejected_count = len(cand_rej)
         union_rej = ref_rej | cand_rej
@@ -1222,8 +1333,12 @@ def compare_engine_outputs(
         )
 
         threshold_checks: tuple[tuple[str, float, float, bool], ...] = (
+            ("max_abs_df_residual", max_abs_df_residual, tol.max_abs_df_residual, True),
             ("max_abs_logfc", max_abs_logfc, tol.max_abs_logfc, True),
+            ("max_abs_stdev_unscaled", max_abs_stdev_unscaled, tol.max_abs_stdev_unscaled, True),
+            ("max_abs_s2_residual", max_abs_s2_residual, tol.max_abs_s2_residual, True),
             ("max_abs_s2_post", max_abs_s2_post, tol.max_abs_s2_post, True),
+            ("max_abs_df_total", max_abs_df_total, tol.max_abs_df_total, True),
             ("max_abs_t", max_abs_t, tol.max_abs_t, True),
             ("max_abs_p", max_abs_p, tol.max_abs_p, True),
             ("max_abs_q", max_abs_q, tol.max_abs_q, True),
@@ -1258,10 +1373,14 @@ def compare_engine_outputs(
         "matched_held_count": matched_held_count,
         "metrics": {
             "d0_rel_error": d0_rel_err,
+            "max_abs_df_residual": max_abs_df_residual,
+            "max_abs_df_total": max_abs_df_total,
             "max_abs_logfc": max_abs_logfc,
             "max_abs_p": max_abs_p,
             "max_abs_q": max_abs_q,
             "max_abs_s2_post": max_abs_s2_post,
+            "max_abs_s2_residual": max_abs_s2_residual,
+            "max_abs_stdev_unscaled": max_abs_stdev_unscaled,
             "max_abs_t": max_abs_t,
             "rejection_jaccard_at_alpha": rejection_jaccard,
             "s0_sq_rel_error": s0_sq_rel_err,
@@ -1285,7 +1404,7 @@ def compare_engine_outputs(
 
 
 # ---------------------------------------------------------------------------
-# Deterministic Synthetic Cohort Generators & Offline Qualification Suite
+# Deterministic Synthetic Cohort Generators & Pinned Native-limma Fixtures
 # ---------------------------------------------------------------------------
 
 
@@ -1371,7 +1490,7 @@ def _generate_homogeneous_infinite_d0_dataset(
     full_qr = _qr_decompose(design)
 
     for g in range(n_probes):
-        fid = f"cg_hom_{g + 1:04d}"
+        fid = f"cg_constvar_{g + 1:04d}"
         raw_eps = [rng.gauss(0.0, 1.0) for _ in range(n_samples)]
         # Project raw noise orthogonal to design column space and normalize residual variance
         beta_eps, s2_eps, _ = _solve_ols_and_contrast_se(full_qr, design, raw_eps, contrast)
@@ -1381,7 +1500,9 @@ def _generate_homogeneous_infinite_d0_dataset(
         target_s2 = 0.25 * (1.0 + 0.02 * ((g % 5) - 2))
         scale = math.sqrt(target_s2 / max(s2_eps, 1e-12))
 
-        beta_case = 0.85 if g < 8 else 0.0
+        beta_case = (
+            (0.85 - 0.02 * g) if g < 8 else (0.006 * (g - 7) * (1.0 if g % 2 == 0 else -1.0))
+        )
         row: list[float | None] = [
             0.2 * design[i][0]
             + beta_case * design[i][1]
@@ -1393,6 +1514,53 @@ def _generate_homogeneous_infinite_d0_dataset(
         features.append((fid, row))
 
     return sample_ids, design, contrast, features
+
+
+def _canonical_input_sha256(
+    sample_ids: Sequence[str],
+    design: Sequence[Sequence[float]],
+    contrast: Sequence[float],
+    features: Sequence[tuple[str, Sequence[float | None]]],
+) -> str:
+    """Compute canonical SHA-256 digest of a synthetic cohort input specification."""
+    payload = {
+        "contrast": list(contrast),
+        "design": [list(row) for row in design],
+        "features": [[fid, list(vals)] for fid, vals in features],
+        "sample_ids": list(sample_ids),
+    }
+    raw = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode(
+        "utf-8"
+    )
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _load_pinned_limma_fixtures(
+    fixtures_path: Path,
+    expected_sha256: str | None,
+) -> tuple[dict[str, Any], str]:
+    """Load and SHA-256-verify pinned native R limma oracle reference fixtures."""
+    if not fixtures_path.is_file():
+        raise ValueError(f"Pinned native limma fixture file not found: {fixtures_path}")
+    raw_bytes = fixtures_path.read_bytes()
+    observed_sha256 = hashlib.sha256(raw_bytes).hexdigest()
+    if expected_sha256 is not None and observed_sha256 != expected_sha256:
+        raise ValueError(
+            f"Pinned native limma fixture SHA-256 mismatch: observed={observed_sha256}, "
+            f"expected={expected_sha256}"
+        )
+    parsed: object = json.loads(raw_bytes.decode("utf-8"))
+    if not isinstance(parsed, dict):
+        raise ValueError(f"Expected JSON object in pinned limma fixtures: {fixtures_path}")
+    doc = cast(dict[str, Any], parsed)
+    fixtures_raw = doc.get("fixtures")
+    if not isinstance(fixtures_raw, dict):
+        raise ValueError("Pinned limma fixtures missing 'fixtures' object")
+    fixtures_map = cast(dict[str, Any], fixtures_raw)
+    for key in ("heterogeneous_finite_d0", "homogeneous_constvar_infinite_d0"):
+        if not isinstance(fixtures_map.get(key), dict):
+            raise ValueError(f"Pinned limma fixtures missing required fixture {key!r}")
+    return doc, observed_sha256
 
 
 def _make_unmoderated_candidate(ref_dict: dict[str, Any]) -> dict[str, Any]:
@@ -1437,35 +1605,80 @@ def _make_shrunk_bh_candidate(ref_dict: dict[str, Any]) -> dict[str, Any]:
     return cand
 
 
+def _make_uncapped_infinite_df_candidate(ref_dict: dict[str, Any]) -> dict[str, Any]:
+    """Construct candidate omitting pooled-df cap when d0 = inf (normal-tail bug control)."""
+    cand = copy.deepcopy(ref_dict)
+    cand["engine_name"] = "candidate_uncapped_infinite_df_total"
+    active_ps: list[tuple[str, float]] = []
+    for row in cast(list[dict[str, Any]], cand["features"]):
+        if row["status"] != ACTIVE_STATUS:
+            continue
+        p_norm = student_t_two_sided_pvalue(float(row["t_stat"]), math.inf)
+        row["df_total"] = "inf"
+        row["p_value"] = p_norm
+        active_ps.append((str(row["feature_id"]), p_norm))
+    q_map = benjamini_hochberg_full_family(active_ps, n_family=int(cand["n_total"]))
+    for row in cast(list[dict[str, Any]], cand["features"]):
+        if row["status"] == ACTIVE_STATUS:
+            row["q_bh"] = q_map[str(row["feature_id"])]
+    return cand
+
+
 def run_qualification_suite(
     seed: int = DEFAULT_SEED,
     tolerances: ParityTolerances | None = None,
+    *,
+    fixtures_path: Path | None = None,
+    expected_fixtures_sha256: str | None = EXPECTED_LIMMA_FIXTURES_SHA256,
 ) -> dict[str, Any]:
-    """Run deterministic offline T07.04 inference parity positive & negative controls."""
+    """Run deterministic offline T07.04 parity qualification against pinned native limma."""
     tol = tolerances if tolerances is not None else ParityTolerances()
     tol.validate()
 
+    resolved_fixtures = DEFAULT_LIMMA_FIXTURES_PATH if fixtures_path is None else fixtures_path
+    fixture_doc, observed_fixtures_sha = _load_pinned_limma_fixtures(
+        resolved_fixtures,
+        expected_fixtures_sha256,
+    )
+    if fixture_doc.get("seed") != seed:
+        raise ValueError(
+            f"Qualification seed ({seed}) does not match pinned native limma fixture seed "
+            f"({fixture_doc.get('seed')!r})"
+        )
+
+    fixtures_map = cast(dict[str, dict[str, Any]], fixture_doc["fixtures"])
+    fixture_het = fixtures_map["heterogeneous_finite_d0"]
+    fixture_constvar = fixtures_map["homogeneous_constvar_infinite_d0"]
+
     # Dataset 1: Heterogeneous prior (d0 < inf) + missingness + 4 held probes
     sids_het, design_het, contrast_het, feats_het = _generate_heterogeneous_dataset(seed=seed)
-    ref_het = fit_moderated_linear_model(
+    het_input_sha = _canonical_input_sha256(sids_het, design_het, contrast_het, feats_het)
+    if het_input_sha != fixture_het.get("input_sha256"):
+        raise ValueError(
+            f"Heterogeneous input SHA-256 ({het_input_sha}) does not match pinned native "
+            f"limma fixture ({fixture_het.get('input_sha256')!r})"
+        )
+    py_het = fit_moderated_linear_model(
         sids_het, design_het, contrast_het, feats_het, design_sample_ids=sids_het
     )
-    ref_het_dict = ref_het.to_dict()
-
-    # Positive Control 1: Exact parity on heterogeneous prior (d0 < inf)
-    cand_exact = copy.deepcopy(ref_het_dict)
-    cand_exact["engine_name"] = "candidate_exact_parity"
-    pc_exact = compare_engine_outputs(ref_het_dict, cand_exact, tol)
-    pc_exact_ok = (
-        pc_exact["parity_qualified"]
-        and not ref_het.prior.d0_is_infinite
-        and pc_exact["metrics"]["max_abs_logfc"] == 0.0
-        and pc_exact["metrics"]["max_abs_t"] == 0.0
-        and pc_exact["metrics"]["max_abs_q"] == 0.0
+    py_het_dict = py_het.to_dict()
+    oracle_het = cast(dict[str, Any], fixture_het["reference_output"])
+    het_df_pooled = sum(
+        int(row.df_residual)
+        for row in py_het.features
+        if row.status == ACTIVE_STATUS and row.df_residual is not None
     )
 
-    # Positive Control 2: Small within-tolerance numerical perturbation
-    cand_perturb = copy.deepcopy(ref_het_dict)
+    # Positive Control 1: Independent native R limma oracle parity on heterogeneous prior
+    pc_het = compare_engine_outputs(oracle_het, py_het_dict, tol)
+    pc_het_ok = (
+        pc_het["parity_qualified"]
+        and not py_het.prior.d0_is_infinite
+        and het_df_pooled == int(fixture_het["df_pooled"])
+    )
+
+    # Positive Control 2: Comparator perturbation control (within tolerance)
+    cand_perturb = copy.deepcopy(py_het_dict)
     cand_perturb["engine_name"] = "candidate_small_perturbation"
     cand_perturb["prior"]["d0"] = float(cand_perturb["prior"]["d0"]) * (1.0 + 1e-11)
     cand_perturb["prior"]["s0_sq"] = float(cand_perturb["prior"]["s0_sq"]) * (1.0 - 1e-11)
@@ -1474,82 +1687,113 @@ def run_qualification_suite(
             continue
         sign = 1.0 if idx % 2 == 0 else -1.0
         row["logfc"] = float(row["logfc"]) + sign * 1e-12
+        row["stdev_unscaled"] = float(row["stdev_unscaled"]) + 1e-12
+        row["s2_residual"] = float(row["s2_residual"]) + 1e-12
         row["s2_post"] = float(row["s2_post"]) + 1e-12
+        row["df_total"] = float(row["df_total"]) + 1e-10
         row["t_stat"] = float(row["t_stat"]) + sign * 1e-11
         row["p_value"] = min(1.0, max(0.0, float(row["p_value"]) + 1e-11))
         row["q_bh"] = min(1.0, max(0.0, float(row["q_bh"]) + 1e-11))
-    pc_perturb = compare_engine_outputs(ref_het_dict, cand_perturb, tol)
+    pc_perturb = compare_engine_outputs(py_het_dict, cand_perturb, tol)
     pc_perturb_ok = (
         pc_perturb["parity_qualified"]
         and float(pc_perturb["metrics"]["max_abs_t"]) > 0.0
         and float(pc_perturb["metrics"]["max_abs_t"]) <= tol.max_abs_t
     )
 
-    # Positive Control 3: Homogeneous constant-variance d0 = inf boundary
-    sids_hom, design_hom, contrast_hom, feats_hom = _generate_homogeneous_infinite_d0_dataset(
-        seed=seed
+    # Dataset 2: Homogeneous constant-variance d0 = inf boundary (df_total capped at df_pooled)
+    sids_constvar, design_constvar, contrast_constvar, feats_constvar = (
+        _generate_homogeneous_infinite_d0_dataset(seed=seed)
     )
-    ref_hom = fit_moderated_linear_model(
-        sids_hom, design_hom, contrast_hom, feats_hom, design_sample_ids=sids_hom
+    constvar_input_sha = _canonical_input_sha256(
+        sids_constvar, design_constvar, contrast_constvar, feats_constvar
     )
-    ref_hom_dict = ref_hom.to_dict()
-    cand_hom = copy.deepcopy(ref_hom_dict)
-    cand_hom["engine_name"] = "candidate_homogeneous_inf_d0"
-    pc_hom = compare_engine_outputs(ref_hom_dict, cand_hom, tol)
-    pc_hom_ok = (
-        pc_hom["parity_qualified"]
-        and ref_hom.prior.d0_is_infinite
-        and pc_hom["reference_d0"] == "inf"
-        and pc_hom["metrics"]["d0_rel_error"] == 0.0
+    if constvar_input_sha != fixture_constvar.get("input_sha256"):
+        raise ValueError(
+            f"Constant-variance input SHA-256 ({constvar_input_sha}) does not match pinned "
+            f"native limma fixture ({fixture_constvar.get('input_sha256')!r})"
+        )
+    py_constvar = fit_moderated_linear_model(
+        sids_constvar,
+        design_constvar,
+        contrast_constvar,
+        feats_constvar,
+        design_sample_ids=sids_constvar,
+    )
+    py_constvar_dict = py_constvar.to_dict()
+    oracle_constvar = cast(dict[str, Any], fixture_constvar["reference_output"])
+    constvar_df_pooled = int(fixture_constvar["df_pooled"])
+
+    # Positive Control 3: Independent native R limma oracle parity on d0 = inf boundary
+    pc_constvar = compare_engine_outputs(oracle_constvar, py_constvar_dict, tol)
+    all_constvar_df_capped = all(
+        row.df_total == float(constvar_df_pooled)
+        for row in py_constvar.features
+        if row.status == ACTIVE_STATUS
+    )
+    pc_constvar_ok = (
+        pc_constvar["parity_qualified"]
+        and py_constvar.prior.d0_is_infinite
+        and pc_constvar["reference_d0"] == "inf"
+        and pc_constvar["candidate_d0"] == "inf"
+        and pc_constvar["metrics"]["d0_rel_error"] == 0.0
+        and all_constvar_df_capped
     )
 
     # Positive Control 4: Held/missing probes retained in BH denominator (no shrinkage)
     held_reasons = sorted(
         {
             row.hold_reason
-            for row in ref_het.features
+            for row in py_het.features
             if row.status == HELD_STATUS and row.hold_reason
         }
     )
     bh_retained_ok = (
-        ref_het.n_held == 4
-        and ref_het.n_active == 56
-        and ref_het.bh_denominator == ref_het.n_total == 60
+        py_het.n_held == 4
+        and py_het.n_active == 56
+        and py_het.bh_denominator == py_het.n_total == 60
         and held_reasons == [HOLD_INSUFFICIENT_DF, HOLD_RANK_DEFICIENT]
-        and pc_exact["parity_qualified"]
+        and pc_het["parity_qualified"]
     )
 
     positive_controls: dict[str, dict[str, Any]] = {
-        "exact_parity_heterogeneous_prior": {
-            "comparison": pc_exact,
-            "d0": _encode_pos_float_or_inf(ref_het.prior.d0),
-            "d0_is_infinite": ref_het.prior.d0_is_infinite,
-            "passed": pc_exact_ok,
-            "s0_sq": ref_het.prior.s0_sq,
+        "comparator_control_small_perturbation_within_tolerance": {
+            "comparison": pc_perturb,
+            "control_kind": "comparator_perturbation_control",
+            "passed": pc_perturb_ok,
         },
         "held_missing_probes_bh_denominator_retention": {
-            "bh_denominator": ref_het.bh_denominator,
+            "bh_denominator": py_het.bh_denominator,
+            "control_kind": "native_limma_oracle_qualification",
             "held_reasons": held_reasons,
-            "n_active": ref_het.n_active,
-            "n_held": ref_het.n_held,
-            "n_total": ref_het.n_total,
+            "n_active": py_het.n_active,
+            "n_held": py_het.n_held,
+            "n_total": py_het.n_total,
             "passed": bh_retained_ok,
         },
-        "homogeneous_constant_variance_infinite_d0": {
-            "comparison": pc_hom,
-            "d0": _encode_pos_float_or_inf(ref_hom.prior.d0),
-            "d0_is_infinite": ref_hom.prior.d0_is_infinite,
-            "passed": pc_hom_ok,
-            "s0_sq": ref_hom.prior.s0_sq,
+        "native_limma_parity_heterogeneous_prior": {
+            "comparison": pc_het,
+            "control_kind": "native_limma_oracle_qualification",
+            "d0": _encode_pos_float_or_inf(py_het.prior.d0),
+            "d0_is_infinite": py_het.prior.d0_is_infinite,
+            "df_pooled": het_df_pooled,
+            "passed": pc_het_ok,
+            "s0_sq": py_het.prior.s0_sq,
         },
-        "small_perturbation_within_tolerance": {
-            "comparison": pc_perturb,
-            "passed": pc_perturb_ok,
+        "native_limma_parity_homogeneous_infinite_d0": {
+            "comparison": pc_constvar,
+            "control_kind": "native_limma_oracle_qualification",
+            "d0": _encode_pos_float_or_inf(py_constvar.prior.d0),
+            "d0_is_infinite": py_constvar.prior.d0_is_infinite,
+            "df_pooled": constvar_df_pooled,
+            "df_total_capped_at_df_pooled": all_constvar_df_capped,
+            "passed": pc_constvar_ok,
+            "s0_sq": py_constvar.prior.s0_sq,
         },
     }
 
     # Negative Control 1: logFC drift breach
-    cand_logfc_drift = copy.deepcopy(ref_het_dict)
+    cand_logfc_drift = copy.deepcopy(py_het_dict)
     cand_logfc_drift["engine_name"] = "candidate_logfc_drift"
     first_active = next(
         row
@@ -1557,23 +1801,24 @@ def run_qualification_suite(
         if row["status"] == ACTIVE_STATUS
     )
     first_active["logfc"] = float(first_active["logfc"]) + 1e-3
-    nc_logfc = compare_engine_outputs(ref_het_dict, cand_logfc_drift, tol)
+    nc_logfc = compare_engine_outputs(oracle_het, cand_logfc_drift, tol)
     nc_logfc_ok = (not nc_logfc["parity_qualified"]) and (
         "max_abs_logfc" in nc_logfc["failing_metrics"]
     )
 
     # Negative Control 2: Unmoderated ordinary t-stat drift
-    cand_unmod = _make_unmoderated_candidate(ref_het_dict)
-    nc_unmod = compare_engine_outputs(ref_het_dict, cand_unmod, tol)
+    cand_unmod = _make_unmoderated_candidate(py_het_dict)
+    nc_unmod = compare_engine_outputs(oracle_het, cand_unmod, tol)
     nc_unmod_ok = (
         (not nc_unmod["parity_qualified"])
         and ("max_abs_t" in nc_unmod["failing_metrics"])
         and ("max_abs_s2_post" in nc_unmod["failing_metrics"])
+        and ("max_abs_df_total" in nc_unmod["failing_metrics"])
     )
 
     # Negative Control 3: Shrunk BH denominator omitting held probes
-    cand_shrunk_bh = _make_shrunk_bh_candidate(ref_het_dict)
-    nc_shrunk_bh = compare_engine_outputs(ref_het_dict, cand_shrunk_bh, tol)
+    cand_shrunk_bh = _make_shrunk_bh_candidate(py_het_dict)
+    nc_shrunk_bh = compare_engine_outputs(oracle_het, cand_shrunk_bh, tol)
     nc_shrunk_bh_ok = (
         (not nc_shrunk_bh["parity_qualified"])
         and ("bh_denominator" in nc_shrunk_bh["failing_metrics"])
@@ -1593,7 +1838,7 @@ def run_qualification_suite(
         rank_error_detail = str(exc)
 
     # Negative Control 5: Silent held -> active coercion rejected
-    cand_coerced = copy.deepcopy(ref_het_dict)
+    cand_coerced = copy.deepcopy(py_het_dict)
     cand_coerced["engine_name"] = "candidate_held_to_active_coercion"
     first_held = next(
         row
@@ -1615,30 +1860,64 @@ def run_qualification_suite(
             "q_bh": 1.0,
         }
     )
-    nc_coerced = compare_engine_outputs(ref_het_dict, cand_coerced, tol)
+    nc_coerced = compare_engine_outputs(oracle_het, cand_coerced, tol)
     nc_coerced_codes = {v["code"] for v in nc_coerced["violations"]}
     nc_coerced_ok = (not nc_coerced["parity_qualified"]) and ("status_mismatch" in nc_coerced_codes)
 
     # Negative Control 6: Duplicate feature_id rejected
-    cand_dup = copy.deepcopy(ref_het_dict)
+    cand_dup = copy.deepcopy(py_het_dict)
     cand_dup["engine_name"] = "candidate_duplicate_feature_id"
     dup_features = cast(list[dict[str, Any]], cand_dup["features"])
     dup_features.append(copy.deepcopy(dup_features[0]))
-    nc_dup = compare_engine_outputs(ref_het_dict, cand_dup, tol)
+    nc_dup = compare_engine_outputs(oracle_het, cand_dup, tol)
     nc_dup_codes = {v["code"] for v in nc_dup["violations"]}
     nc_dup_ok = (not nc_dup["parity_qualified"]) and ("duplicate_feature_id" in nc_dup_codes)
 
     # Negative Control 7: Mismatched feature_id rejected
-    cand_mismatch = copy.deepcopy(ref_het_dict)
+    cand_mismatch = copy.deepcopy(py_het_dict)
     cand_mismatch["engine_name"] = "candidate_mismatched_feature_id"
     cast(list[dict[str, Any]], cand_mismatch["features"])[0]["feature_id"] = "cg_unmatched_999"
-    nc_mismatch = compare_engine_outputs(ref_het_dict, cand_mismatch, tol)
+    nc_mismatch = compare_engine_outputs(oracle_het, cand_mismatch, tol)
     nc_mismatch_codes = {v["code"] for v in nc_mismatch["violations"]}
     nc_mismatch_ok = (not nc_mismatch["parity_qualified"]) and (
         "feature_id_mismatch" in nc_mismatch_codes
     )
 
+    # Negative Control 8: Corrupt active uncertainty/df fields rejected fail-closed
+    cand_corrupt = copy.deepcopy(py_het_dict)
+    cand_corrupt["engine_name"] = "candidate_corrupt_uncertainty_df"
+    for row in cast(list[dict[str, Any]], cand_corrupt["features"]):
+        if row["status"] == ACTIVE_STATUS:
+            row["df_total"] = -1.0
+            row["df_residual"] = None
+            row["s2_residual"] = -1.0
+            row["stdev_unscaled"] = None
+    nc_corrupt = compare_engine_outputs(oracle_het, cand_corrupt, tol)
+    nc_corrupt_codes = {v["code"] for v in nc_corrupt["violations"]}
+    nc_corrupt_ok = (not nc_corrupt["parity_qualified"]) and (
+        {
+            "non_positive_df_total",
+            "non_finite_active_value",
+            "negative_s2_residual",
+        }
+        <= nc_corrupt_codes
+    )
+
+    # Negative Control 9: Uncapped infinite df_total (normal-tail bug) rejected against native limma
+    cand_uncapped = _make_uncapped_infinite_df_candidate(py_constvar_dict)
+    nc_uncapped = compare_engine_outputs(oracle_constvar, cand_uncapped, tol)
+    nc_uncapped_codes = {v["code"] for v in nc_uncapped["violations"]}
+    nc_uncapped_ok = (not nc_uncapped["parity_qualified"]) and (
+        "non_finite_active_value" in nc_uncapped_codes
+    )
+
     negative_controls: dict[str, dict[str, Any]] = {
+        "corrupt_uncertainty_and_df_fields": {
+            "disposition": nc_corrupt["disposition"],
+            "expected_rejection": True,
+            "rejected_as_expected": nc_corrupt_ok,
+            "violation_codes": sorted(nc_corrupt_codes),
+        },
         "duplicate_feature_id": {
             "disposition": nc_dup["disposition"],
             "expected_rejection": True,
@@ -1678,6 +1957,12 @@ def run_qualification_suite(
             "rejected_as_expected": nc_coerced_ok,
             "violation_codes": sorted(nc_coerced_codes),
         },
+        "uncapped_infinite_df_total_drift": {
+            "disposition": nc_uncapped["disposition"],
+            "expected_rejection": True,
+            "rejected_as_expected": nc_uncapped_ok,
+            "violation_codes": sorted(nc_uncapped_codes),
+        },
         "unmoderated_t_stat_drift": {
             "disposition": nc_unmod["disposition"],
             "expected_rejection": True,
@@ -1704,6 +1989,11 @@ def run_qualification_suite(
             "all_negative_controls_passed": all_negative_passed,
             "control_count": len(negative_controls),
             "controls": negative_controls,
+        },
+        "oracle_reference": {
+            "fixtures_filename": resolved_fixtures.name,
+            "fixtures_sha256": observed_fixtures_sha,
+            "oracle_runtime": fixture_doc.get("oracle_runtime"),
         },
         "positive_controls": {
             "all_positive_controls_passed": all_positive_passed,

@@ -18,63 +18,85 @@ existing files on `main` untouched, and does not modify
 `conductor/dependencies.json`, `conductor/tracks.md`, or
 `research/releases/**`.
 
-## Reference Engine and Parity Comparator
+## Reference Engine, Native Oracle, and Parity Comparator
 
-The pure-Python reference engine implements:
+The pure-Python engine and comparator implement:
 
 - Full-rank design validation and per-probe OLS via column-pivoted
   Householder QR, holding probes with `df_g <= 0` or rank-deficient
-  observed design submatrices.
+  observed design submatrices before empirical-Bayes moderation.
 - Smyth (2004) `limma::fitFDist` empirical-Bayes prior estimation
   (`d0`, `s0^2`) using pure-Python `digamma`, `trigamma`, `tetragamma`,
   and safeguarded Newton-bisection `inv_trigamma`, handling both finite
   `d0` and the exact `d0 = inf` boundary (`s2_post = s0^2`).
-- Exact two-sided Student-t p-values via regularized incomplete beta
-  for finite `df_total = d0 + df_g` and `erfc(|t|/sqrt(2))` when
-  `df_total = inf`.
+- Exact `limma::eBayes` pooled degrees-of-freedom cap
+  `df_total = min(df_residual + d0, df_pooled)` in both finite-`d0` and
+  infinite-`d0` regimes, paired with exact two-sided Student-t p-values.
 - Full-family Benjamini-Hochberg FDR retaining held/missing probes in
   `N_family` so missing probes never shrink the multiplicity denominator.
+- Independent SHA-256-pinned native R 4.5.3 / `limma` 3.68.5 oracle
+  fixtures (`limma_reference_fixtures.json`) generated via
+  `limma::lmFit` + `limma::contrasts.fit` +
+  `limma::eBayes(trend=FALSE, robust=FALSE, legacy=TRUE)`.
 - Fail-closed parity comparator enforcing `feature_id` bijection,
-  active/held status invariance, finite active values, prior error
-  bounds, Spearman and top-K rank concordance, and `alpha = 0.05`
+  active/held status invariance, required presence and valid numeric
+  domains on all 9 active inference fields (`df_residual`, `logfc`,
+  `stdev_unscaled`, `s2_residual`, `s2_post`, `df_total`, `t_stat`,
+  `p_value`, `q_bh`), null-metric + `hold_reason` checks on held rows,
+  prior error bounds, Spearman/top-K concordance, and `alpha = 0.05`
   rejection-set Jaccard overlap.
 
 ## Offline Qualification Results (`seed = 20261215`)
 
 ### Positive Controls (4/4 Passed)
 
-- `exact_parity_heterogeneous_prior`: finite prior `d0 = 4.988154`,
-  `s0^2 = 0.109872` across 56 active and 4 held probes (14 BH rejections
-  at `alpha = 0.05`); `0.0` errors, Spearman `1.0`, top-10 `1.0`,
-  Jaccard `1.0` (`parity_qualified`).
-- `small_perturbation_within_tolerance`: bounded drift (`max_abs_logfc`
-  and `max_abs_s2_post` = `1e-12`; `max_abs_t`, `max_abs_p`, `max_abs_q`,
-  `d0_rel_error`, `s0_sq_rel_error` = `1e-11`) stays `parity_qualified`.
-- `homogeneous_constant_variance_infinite_d0`: hits exact `d0 = inf`
-  boundary (`s0^2 = 0.25`, 40 active probes, 8 BH rejections) with `0.0`
-  deviation across all metrics (`parity_qualified`).
-- `held_missing_probes_bh_denominator_retention`: verifies 4 held probes
-  (`insufficient_residual_df` and `rank_deficient_observed_design`) stay
-  in `bh_denominator = 60` (`n_active = 56`, `n_total = 60`).
+- `native_limma_parity_heterogeneous_prior`: Python engine vs pinned
+  native R 4.5.3 / `limma` 3.68.5 oracle on finite prior
+  `d0 = 4.988154`, `s0^2 = 0.109872`, `df_pooled = 1106` across 56
+  active and 4 held probes (14 BH rejections at `alpha = 0.05`);
+  `max_abs_logfc = 4.44e-16`, `max_abs_df_total = 7.11e-15`,
+  `max_abs_t = 7.11e-15`, `max_abs_p = 3.75e-15`,
+  `max_abs_q = 9.38e-15`, Spearman `1.0`, top-10 `1.0`, Jaccard `1.0`.
+- `native_limma_parity_homogeneous_infinite_d0`: Python engine vs
+  pinned native R 4.5.3 / `limma` 3.68.5 oracle at exact `d0 = inf`
+  (`s0^2 = 0.25`, 40 active probes, `df_total = df_pooled = 800`, 8 BH
+  rejections, probe 1 `p = 3.464930e-05`); `max_abs_df_total = 0.0`,
+  `max_abs_logfc = 3.33e-16`, `max_abs_t = 2.22e-15`,
+  `max_abs_p = 1.85e-13`, `max_abs_q = 6.99e-15`, Spearman `1.0`,
+  top-10 `1.0`, Jaccard `1.0`.
+- `comparator_control_small_perturbation_within_tolerance`: comparator
+  perturbation control verifying bounded drift (`1e-12` to `1e-10`)
+  remains `parity_qualified`.
+- `held_missing_probes_bh_denominator_retention`: verifies 4 held
+  probes (`insufficient_residual_df`, `rank_deficient_observed_design`)
+  stay in `bh_denominator = 60` (`n_active = 56`, `n_total = 60`).
 
-### Negative Controls (7/7 Rejected Fail-Closed)
+### Negative Controls (9/9 Rejected Fail-Closed)
 
 - `logfc_drift_breach`: `+1e-3` logFC shift rejected (`max_abs_logfc`).
-- `unmoderated_t_stat_drift`: ordinary t-stat (`max_abs_t = 1.3555`,
-  `max_abs_s2_post = 0.1454`) rejected.
+- `unmoderated_t_stat_drift`: ordinary t-stat rejected
+  (`max_abs_t`, `max_abs_s2_post`, `max_abs_df_total`).
 - `shrunk_bh_denominator_omitting_held_probes`: `bh_denominator = 56`
-  vs `60` (`max_abs_q = 0.06528`) rejected.
+  vs `60` rejected (`bh_denominator`, `max_abs_q`).
 - `rank_deficient_design`: collinear design rejected (`rank=3 < p=4`).
 - `silent_held_to_active_coercion`: rejected (`status_mismatch`).
 - `duplicate_feature_id`: rejected (`duplicate_feature_id`).
 - `mismatched_feature_id`: rejected (`feature_id_mismatch`).
+- `corrupt_uncertainty_and_df_fields`: corrupt `df_total = -1`,
+  `df_residual = null`, `s2_residual = -1`, `stdev_unscaled = null`
+  rejected (`non_positive_df_total`, `non_finite_active_value`,
+  `negative_s2_residual`).
+- `uncapped_infinite_df_total_drift`: uncapped `df_total = "inf"`
+  normal-tail drift rejected against native `limma` oracle.
 
 ## Artifacts and Verification
 
 - Harness CLI: `scripts/t07_inference_parity_audit.py`
 - Unit tests: `scripts/tests/test_t07_inference_parity_audit.py`
-  (18 tests passing under `PYTHONWARNINGS=error`, 100.00% branch
-  coverage across 871 statements and 304 branches).
+  (21 tests passing under `PYTHONWARNINGS=error`, 100.00% branch
+  coverage across 989 statements and 344 branches).
+- Pinned native oracle: [limma_reference_fixtures.json](
+  limma_reference_fixtures.json)
 - Machine receipt: [receipt.json](receipt.json)
 - Structured review: [review.json](review.json)
 

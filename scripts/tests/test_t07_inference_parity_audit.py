@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import contextlib
 import copy
+import hashlib
 import io
 import json
 import math
@@ -107,7 +108,7 @@ class TestSpecialFunctions(unittest.TestCase):
 
 
 class TestCoreEngineAndValidation(unittest.TestCase):
-    """Test QR decomposition, fitFDist, BH FDR, and fail-closed model validation."""
+    """Test QR decomposition, fitFDist, df_pooled capping, BH FDR, and input guards."""
 
     def test_qr_zero_and_pivoted_matrices(self) -> None:
         zero_qr = mod._qr_decompose([[0.0, 0.0], [0.0, 0.0]])
@@ -132,6 +133,48 @@ class TestCoreEngineAndValidation(unittest.TestCase):
             mod.fit_f_dist([-0.1, 0.2], [5.0, 5.0])
         with self.assertRaises(ValueError):
             mod.fit_f_dist([0.1, 0.2], [0.0, 5.0])
+
+    def test_df_total_pooled_cap_infinite_and_finite_d0(self) -> None:
+        # Infinite d0 constant-variance fixture: df_pooled = 40 * 20 = 800
+        sids_cv, design_cv, contrast_cv, feats_cv = mod._generate_homogeneous_infinite_d0_dataset(
+            seed=mod.DEFAULT_SEED
+        )
+        res_cv = mod.fit_moderated_linear_model(
+            sids_cv, design_cv, contrast_cv, feats_cv, design_sample_ids=sids_cv
+        )
+        self.assertTrue(res_cv.prior.d0_is_infinite)
+        for row in res_cv.features:
+            self.assertEqual(row.df_total, 800.0)
+        # Probe 1 must match capped Student-t(df=800) p-value (~3.464930e-05), not normal tail
+        probe0 = res_cv.features[0]
+        self.assertEqual(probe0.feature_id, "cg_constvar_0001")
+        self.assertIsNotNone(probe0.p_value)
+        self.assertAlmostEqual(float(probe0.p_value or 0.0), 3.464929856069681e-05, delta=1e-12)
+
+        # Finite d0 where df_residual + d0 > df_pooled must also cap df_total at df_pooled
+        sids, design, contrast = mod._build_synthetic_design(8)
+        full_qr = mod._qr_decompose(design)
+        # Construct 3 active probes (df_residual = 4 each -> df_pooled = 12) whose log-variance
+        # spread slightly exceeds trigamma(2), yielding a large finite d0 > 12.
+        raw_eps = [1.0, -1.0, 0.5, -0.5, -0.7, 0.7, -0.2, 0.2]
+        beta_eps, s2_eps, _ = mod._solve_ols_and_contrast_se(full_qr, design, raw_eps, contrast)
+        orth = [raw_eps[i] - sum(design[i][j] * beta_eps[j] for j in range(4)) for i in range(8)]
+        # log(s2) variance for [s, s*exp(a), s*exp(-a)] is a^2; trigamma(2) ~= 0.644934
+        # Choosing a = sqrt(0.66) yields ev ~= 0.015 -> d0 ~= 133 >> df_pooled = 12
+        a = math.sqrt(0.66)
+        targets = [1.0, math.exp(a), math.exp(-a)]
+        feats_finite_cap: list[tuple[str, list[float | None]]] = []
+        for idx, target_s2 in enumerate(targets):
+            scale = math.sqrt(target_s2 / s2_eps)
+            vals: list[float | None] = [design[i][1] * 0.5 + orth[i] * scale for i in range(8)]
+            feats_finite_cap.append((f"p_cap_{idx}", vals))
+        res_cap = mod.fit_moderated_linear_model(
+            sids, design, contrast, feats_finite_cap, design_sample_ids=sids
+        )
+        self.assertFalse(res_cap.prior.d0_is_infinite)
+        self.assertGreater(res_cap.prior.d0 + 4.0, 12.0)
+        for row in res_cap.features:
+            self.assertEqual(row.df_total, 12.0)
 
     def test_benjamini_hochberg_full_family(self) -> None:
         self.assertEqual(mod.benjamini_hochberg_full_family([], 5), {})
@@ -226,6 +269,8 @@ class TestParityComparator(unittest.TestCase):
         with self.assertRaises(ValueError):
             mod.ParityTolerances(max_abs_logfc=-1e-5).validate()
         with self.assertRaises(ValueError):
+            mod.ParityTolerances(max_abs_df_total=-1.0).validate()
+        with self.assertRaises(ValueError):
             mod.ParityTolerances(min_spearman_t=1.5).validate()
         with self.assertRaises(ValueError):
             mod.ParityTolerances(alpha=0.0).validate()
@@ -309,9 +354,16 @@ class TestParityComparator(unittest.TestCase):
         cand_feats[3]["s2_post"] = 0.0
         # Out-of-bounds p_value on candidate[4]
         cand_feats[4]["p_value"] = 1.5
-        # Held probe carrying non-null metric on candidate
+        # Invalid df_residual (non-integer), non-positive stdev_unscaled, negative s2_residual,
+        # and non-positive df_total on active rows
+        cand_feats[5]["df_residual"] = 18.5
+        cand_feats[6]["stdev_unscaled"] = 0.0
+        cand_feats[7]["s2_residual"] = -1.0
+        cand_feats[8]["df_total"] = -1.0
+        # Held probe carrying non-null metric and missing hold_reason on candidate
         for row in cand_feats:
             if row["status"] == mod.HELD_STATUS:
+                row["hold_reason"] = None
                 row["logfc"] = 0.01
                 break
 
@@ -323,10 +375,69 @@ class TestParityComparator(unittest.TestCase):
                 "non_finite_active_value",
                 "non_positive_s2_post",
                 "invalid_probability",
+                "invalid_df_residual",
+                "non_positive_stdev_unscaled",
+                "negative_s2_residual",
+                "non_positive_df_total",
+                "missing_hold_reason",
                 "held_probe_non_null_metric",
             }
             <= codes
         )
+
+    def test_corrupt_and_drifted_uncertainty_df_fields_fail_closed(self) -> None:
+        # Individual corruption cases explicitly required to fail closed
+        cases: list[tuple[str, Any, str]] = [
+            ("df_total", -1.0, "non_positive_df_total"),
+            ("df_residual", None, "non_finite_active_value"),
+            ("s2_residual", -1.0, "negative_s2_residual"),
+            ("stdev_unscaled", None, "non_finite_active_value"),
+        ]
+        for field, bad_val, expected_code in cases:
+            cand = copy.deepcopy(self.ref_dict)
+            for row in cast(list[dict[str, Any]], cand["features"]):
+                if row["status"] == mod.ACTIVE_STATUS:
+                    row[field] = bad_val
+            out = mod.compare_engine_outputs(self.ref_dict, cand)
+            self.assertFalse(out["parity_qualified"], msg=f"Failed to reject {field}={bad_val!r}")
+            codes = {v["code"] for v in out["violations"]}
+            self.assertIn(expected_code, codes)
+
+        # Combined corruption on all active rows (exact Codex P2 repro)
+        cand_all = copy.deepcopy(self.ref_dict)
+        for row in cast(list[dict[str, Any]], cand_all["features"]):
+            if row["status"] == mod.ACTIVE_STATUS:
+                row["df_total"] = -1
+                row["df_residual"] = None
+                row["s2_residual"] = -1
+                row["stdev_unscaled"] = None
+        out_all = mod.compare_engine_outputs(self.ref_dict, cand_all)
+        self.assertFalse(out_all["parity_qualified"])
+        self.assertEqual(out_all["disposition"], "parity_failed")
+
+        # Domain-valid but drifted values on each of the 4 fields must breach parity tolerances
+        drift_cases: list[tuple[str, float, str]] = [
+            ("df_residual", 1.0, "max_abs_df_residual"),
+            ("df_total", 1e-3, "max_abs_df_total"),
+            ("s2_residual", 1e-3, "max_abs_s2_residual"),
+            ("stdev_unscaled", 1e-3, "max_abs_stdev_unscaled"),
+        ]
+        for field, delta, metric_name in drift_cases:
+            cand_drift = copy.deepcopy(self.ref_dict)
+            first_active = next(
+                row
+                for row in cast(list[dict[str, Any]], cand_drift["features"])
+                if row["status"] == mod.ACTIVE_STATUS
+            )
+            first_active[field] = float(first_active[field]) + delta
+            out_drift = mod.compare_engine_outputs(self.ref_dict, cand_drift)
+            self.assertFalse(out_drift["parity_qualified"])
+            self.assertIn(metric_name, out_drift["failing_metrics"])
+
+        # Exercise _make_uncapped_infinite_df_candidate on a payload that also has held probes
+        uncapped_with_held = mod._make_uncapped_infinite_df_candidate(self.ref_dict)
+        out_uncapped = mod.compare_engine_outputs(self.ref_dict, uncapped_with_held)
+        self.assertFalse(out_uncapped["parity_qualified"])
 
     def test_empty_rejection_sets_and_rank_discordance(self) -> None:
         # Force all q_bh = 1.0 to exercise empty rejection set (Jaccard = 1.0)
@@ -357,7 +468,7 @@ class TestParityComparator(unittest.TestCase):
 
 
 class TestQualificationSuiteAndCLI(unittest.TestCase):
-    """Test deterministic qualification suite and qualify/compare CLI subcommands."""
+    """Test pinned native-limma qualification suite and qualify/compare CLI subcommands."""
 
     def test_qualification_suite_deterministic_and_non_promoting(self) -> None:
         run1 = mod.run_qualification_suite(seed=mod.DEFAULT_SEED)
@@ -373,7 +484,105 @@ class TestQualificationSuiteAndCLI(unittest.TestCase):
         self.assertTrue(run1["positive_controls"]["all_positive_controls_passed"])
         self.assertEqual(run1["positive_controls"]["control_count"], 4)
         self.assertTrue(run1["negative_controls"]["all_negative_controls_passed"])
-        self.assertEqual(run1["negative_controls"]["control_count"], 7)
+        self.assertEqual(run1["negative_controls"]["control_count"], 9)
+
+        # Verify tight parity (<= 1e-12) against pinned native R limma oracle on both fixtures
+        pc_controls = run1["positive_controls"]["controls"]
+        for key in (
+            "native_limma_parity_heterogeneous_prior",
+            "native_limma_parity_homogeneous_infinite_d0",
+        ):
+            metrics = pc_controls[key]["comparison"]["metrics"]
+            for m_key in (
+                "max_abs_df_residual",
+                "max_abs_logfc",
+                "max_abs_stdev_unscaled",
+                "max_abs_s2_residual",
+                "max_abs_s2_post",
+                "max_abs_df_total",
+                "max_abs_t",
+                "max_abs_p",
+                "max_abs_q",
+                "d0_rel_error",
+                "s0_sq_rel_error",
+            ):
+                self.assertLessEqual(float(metrics[m_key]), 1e-12, msg=f"{key}.{m_key}")
+
+    def test_pinned_limma_fixture_validation_and_drift_detection(self) -> None:
+        base_doc = json.loads(mod.DEFAULT_LIMMA_FIXTURES_PATH.read_text(encoding="utf-8"))
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            root = Path(tmpdir)
+            missing_path = root / "missing.json"
+            with self.assertRaises(ValueError):
+                mod.run_qualification_suite(fixtures_path=missing_path)
+
+            # SHA-256 pin mismatch fails closed
+            with self.assertRaises(ValueError):
+                mod.run_qualification_suite(expected_fixtures_sha256="0" * 64)
+
+            # Non-object JSON fails closed
+            not_obj = root / "not_obj.json"
+            not_obj.write_text("[1, 2]", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                mod._load_pinned_limma_fixtures(not_obj, None)
+
+            # Missing fixtures key fails closed
+            no_fix = root / "no_fix.json"
+            no_fix.write_text('{"seed": 20261215}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                mod._load_pinned_limma_fixtures(no_fix, None)
+
+            # Missing one fixture entry fails closed
+            half_fix = root / "half_fix.json"
+            half_fix.write_text('{"fixtures": {"heterogeneous_finite_d0": {}}}', encoding="utf-8")
+            with self.assertRaises(ValueError):
+                mod._load_pinned_limma_fixtures(half_fix, None)
+
+            # Seed mismatch fails closed
+            with self.assertRaises(ValueError):
+                mod.run_qualification_suite(seed=mod.DEFAULT_SEED + 1)
+
+            # Heterogeneous input SHA mismatch fails closed
+            bad_het_sha_doc = copy.deepcopy(base_doc)
+            bad_het_sha_doc["fixtures"]["heterogeneous_finite_d0"]["input_sha256"] = "0" * 64
+            bad_het_sha_path = root / "bad_het_sha.json"
+            bad_het_sha_path.write_text(json.dumps(bad_het_sha_doc), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                mod.run_qualification_suite(
+                    fixtures_path=bad_het_sha_path, expected_fixtures_sha256=None
+                )
+
+            # Constant-variance input SHA mismatch fails closed
+            bad_cv_sha_doc = copy.deepcopy(base_doc)
+            bad_cv_sha_doc["fixtures"]["homogeneous_constvar_infinite_d0"]["input_sha256"] = (
+                "0" * 64
+            )
+            bad_cv_sha_path = root / "bad_cv_sha.json"
+            bad_cv_sha_path.write_text(json.dumps(bad_cv_sha_doc), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                mod.run_qualification_suite(
+                    fixtures_path=bad_cv_sha_path, expected_fixtures_sha256=None
+                )
+
+            # Drifted native limma oracle (simulating Python engine drift) MUST fail qualification
+            drifted_doc = copy.deepcopy(base_doc)
+            drifted_doc["fixtures"]["heterogeneous_finite_d0"]["reference_output"]["features"][0][
+                "p_value"
+            ] = 0.5
+            drifted_path = root / "drifted_oracle.json"
+            raw_drifted = json.dumps(drifted_doc).encode("utf-8")
+            drifted_path.write_bytes(raw_drifted)
+            drifted_sha = hashlib.sha256(raw_drifted).hexdigest()
+            drifted_report = mod.run_qualification_suite(
+                fixtures_path=drifted_path, expected_fixtures_sha256=drifted_sha
+            )
+            self.assertFalse(drifted_report["qualification_passed"])
+            self.assertFalse(
+                drifted_report["positive_controls"]["controls"][
+                    "native_limma_parity_heterogeneous_prior"
+                ]["passed"]
+            )
 
     def test_cli_qualify_and_overwrite_refusal(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

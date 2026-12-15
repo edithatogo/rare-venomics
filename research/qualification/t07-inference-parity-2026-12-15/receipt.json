@@ -5,10 +5,14 @@
   "default_tolerances": {
     "alpha": 0.05,
     "d0_rel_error": 1e-08,
+    "max_abs_df_residual": 0.0,
+    "max_abs_df_total": 1e-08,
     "max_abs_logfc": 1e-10,
     "max_abs_p": 1e-08,
     "max_abs_q": 1e-08,
     "max_abs_s2_post": 1e-10,
+    "max_abs_s2_residual": 1e-10,
+    "max_abs_stdev_unscaled": 1e-10,
     "max_abs_t": 1e-08,
     "min_rejection_jaccard": 1.0,
     "min_spearman_t": 0.999999,
@@ -19,8 +23,19 @@
   "milestone": "T07.selected_backend",
   "negative_controls": {
     "all_negative_controls_passed": true,
-    "control_count": 7,
+    "control_count": 9,
     "controls": {
+      "corrupt_uncertainty_and_df_fields": {
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "rejected_as_expected": true,
+        "violation_codes": [
+          "negative_s2_residual",
+          "no_matched_active_probes",
+          "non_finite_active_value",
+          "non_positive_df_total"
+        ]
+      },
       "duplicate_feature_id": {
         "disposition": "parity_failed",
         "expected_rejection": true,
@@ -59,7 +74,7 @@
           "bh_denominator",
           "max_abs_q"
         ],
-        "max_abs_q": 0.06527625784216351,
+        "max_abs_q": 0.0652762578421624,
         "reference_bh_denominator": 60,
         "rejected_as_expected": true
       },
@@ -71,148 +86,47 @@
           "status_mismatch"
         ]
       },
+      "uncapped_infinite_df_total_drift": {
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "rejected_as_expected": true,
+        "violation_codes": [
+          "no_matched_active_probes",
+          "non_finite_active_value"
+        ]
+      },
       "unmoderated_t_stat_drift": {
         "disposition": "parity_failed",
         "expected_rejection": true,
         "failing_metrics": [
+          "max_abs_df_total",
           "max_abs_p",
           "max_abs_q",
           "max_abs_s2_post",
           "max_abs_t",
           "spearman_t"
         ],
-        "max_abs_s2_post": 0.14539964121400162,
-        "max_abs_t": 1.3555240514920808,
+        "max_abs_s2_post": 0.1453996412140014,
+        "max_abs_t": 1.3555240514920825,
         "rejected_as_expected": true
       }
+    }
+  },
+  "oracle_reference": {
+    "fixtures_filename": "limma_reference_fixtures.json",
+    "fixtures_sha256": "d1c3681de83ae94df50c06b22add194f061626cef0c99f6b1d8e0f3f76572d1d",
+    "oracle_runtime": {
+      "active_probe_pre_filter": "Exclude probes with df_residual <= 0 or rank-deficient observed design prior to limma::lmFit + limma::eBayes; retain held probes in full-family BH n_total.",
+      "limma_version": "3.68.5",
+      "method": "limma::lmFit + limma::contrasts.fit + limma::eBayes(trend=FALSE, robust=FALSE, legacy=TRUE) + stats::p.adjust(method='BH', n=n_total)",
+      "r_version": "R version 4.5.3 (2026-03-11)"
     }
   },
   "positive_controls": {
     "all_positive_controls_passed": true,
     "control_count": 4,
     "controls": {
-      "exact_parity_heterogeneous_prior": {
-        "comparison": {
-          "alpha": 0.05,
-          "candidate_bh_denominator": 60,
-          "candidate_d0": 4.988153651791678,
-          "candidate_s0_sq": 0.10987169128398877,
-          "disposition": "parity_qualified",
-          "effective_top_k": 10,
-          "failing_metrics": [],
-          "matched_active_count": 56,
-          "matched_held_count": 4,
-          "metrics": {
-            "d0_rel_error": 0.0,
-            "max_abs_logfc": 0.0,
-            "max_abs_p": 0.0,
-            "max_abs_q": 0.0,
-            "max_abs_s2_post": 0.0,
-            "max_abs_t": 0.0,
-            "rejection_jaccard_at_alpha": 1.0,
-            "s0_sq_rel_error": 0.0,
-            "spearman_p": 1.0,
-            "spearman_t": 1.0,
-            "top_k_concordance": 1.0
-          },
-          "parity_qualified": true,
-          "reference_bh_denominator": 60,
-          "reference_d0": 4.988153651791678,
-          "reference_s0_sq": 0.10987169128398877,
-          "rejection_counts": {
-            "candidate_rejected": 14,
-            "mismatch_count": 0,
-            "reference_rejected": 14
-          },
-          "tolerances": {
-            "alpha": 0.05,
-            "d0_rel_error": 1e-08,
-            "max_abs_logfc": 1e-10,
-            "max_abs_p": 1e-08,
-            "max_abs_q": 1e-08,
-            "max_abs_s2_post": 1e-10,
-            "max_abs_t": 1e-08,
-            "min_rejection_jaccard": 1.0,
-            "min_spearman_t": 0.999999,
-            "min_top_k_concordance": 1.0,
-            "s0_sq_rel_error": 1e-08,
-            "top_k": 10
-          },
-          "violation_count": 0,
-          "violations": []
-        },
-        "d0": 4.988153651791678,
-        "d0_is_infinite": false,
-        "passed": true,
-        "s0_sq": 0.10987169128398877
-      },
-      "held_missing_probes_bh_denominator_retention": {
-        "bh_denominator": 60,
-        "held_reasons": [
-          "insufficient_residual_df",
-          "rank_deficient_observed_design"
-        ],
-        "n_active": 56,
-        "n_held": 4,
-        "n_total": 60,
-        "passed": true
-      },
-      "homogeneous_constant_variance_infinite_d0": {
-        "comparison": {
-          "alpha": 0.05,
-          "candidate_bh_denominator": 40,
-          "candidate_d0": "inf",
-          "candidate_s0_sq": 0.25,
-          "disposition": "parity_qualified",
-          "effective_top_k": 10,
-          "failing_metrics": [],
-          "matched_active_count": 40,
-          "matched_held_count": 0,
-          "metrics": {
-            "d0_rel_error": 0.0,
-            "max_abs_logfc": 0.0,
-            "max_abs_p": 0.0,
-            "max_abs_q": 0.0,
-            "max_abs_s2_post": 0.0,
-            "max_abs_t": 0.0,
-            "rejection_jaccard_at_alpha": 1.0,
-            "s0_sq_rel_error": 0.0,
-            "spearman_p": 1.0,
-            "spearman_t": 1.0,
-            "top_k_concordance": 1.0
-          },
-          "parity_qualified": true,
-          "reference_bh_denominator": 40,
-          "reference_d0": "inf",
-          "reference_s0_sq": 0.25,
-          "rejection_counts": {
-            "candidate_rejected": 8,
-            "mismatch_count": 0,
-            "reference_rejected": 8
-          },
-          "tolerances": {
-            "alpha": 0.05,
-            "d0_rel_error": 1e-08,
-            "max_abs_logfc": 1e-10,
-            "max_abs_p": 1e-08,
-            "max_abs_q": 1e-08,
-            "max_abs_s2_post": 1e-10,
-            "max_abs_t": 1e-08,
-            "min_rejection_jaccard": 1.0,
-            "min_spearman_t": 0.999999,
-            "min_top_k_concordance": 1.0,
-            "s0_sq_rel_error": 1e-08,
-            "top_k": 10
-          },
-          "violation_count": 0,
-          "violations": []
-        },
-        "d0": "inf",
-        "d0_is_infinite": true,
-        "passed": true,
-        "s0_sq": 0.25
-      },
-      "small_perturbation_within_tolerance": {
+      "comparator_control_small_perturbation_within_tolerance": {
         "comparison": {
           "alpha": 0.05,
           "candidate_bh_denominator": 60,
@@ -225,10 +139,14 @@
           "matched_held_count": 4,
           "metrics": {
             "d0_rel_error": 1.0000068139296698e-11,
+            "max_abs_df_residual": 0.0,
+            "max_abs_df_total": 9.99982319171977e-11,
             "max_abs_logfc": 1.000088900582341e-12,
             "max_abs_p": 1.000000082740371e-11,
             "max_abs_q": 1.000000082740371e-11,
             "max_abs_s2_post": 1.0000056338554941e-12,
+            "max_abs_s2_residual": 1.0000056338554941e-12,
+            "max_abs_stdev_unscaled": 9.999778782798785e-13,
             "max_abs_t": 1.000000082740371e-11,
             "rejection_jaccard_at_alpha": 1.0,
             "s0_sq_rel_error": 1.000001297597747e-11,
@@ -248,10 +166,14 @@
           "tolerances": {
             "alpha": 0.05,
             "d0_rel_error": 1e-08,
+            "max_abs_df_residual": 0.0,
+            "max_abs_df_total": 1e-08,
             "max_abs_logfc": 1e-10,
             "max_abs_p": 1e-08,
             "max_abs_q": 1e-08,
             "max_abs_s2_post": 1e-10,
+            "max_abs_s2_residual": 1e-10,
+            "max_abs_stdev_unscaled": 1e-10,
             "max_abs_t": 1e-08,
             "min_rejection_jaccard": 1.0,
             "min_spearman_t": 0.999999,
@@ -262,7 +184,151 @@
           "violation_count": 0,
           "violations": []
         },
+        "control_kind": "comparator_perturbation_control",
         "passed": true
+      },
+      "held_missing_probes_bh_denominator_retention": {
+        "bh_denominator": 60,
+        "control_kind": "native_limma_oracle_qualification",
+        "held_reasons": [
+          "insufficient_residual_df",
+          "rank_deficient_observed_design"
+        ],
+        "n_active": 56,
+        "n_held": 4,
+        "n_total": 60,
+        "passed": true
+      },
+      "native_limma_parity_heterogeneous_prior": {
+        "comparison": {
+          "alpha": 0.05,
+          "candidate_bh_denominator": 60,
+          "candidate_d0": 4.988153651791678,
+          "candidate_s0_sq": 0.10987169128398877,
+          "disposition": "parity_qualified",
+          "effective_top_k": 10,
+          "failing_metrics": [],
+          "matched_active_count": 56,
+          "matched_held_count": 4,
+          "metrics": {
+            "d0_rel_error": 1.9586330531723208e-15,
+            "max_abs_df_residual": 0.0,
+            "max_abs_df_total": 7.105427357601002e-15,
+            "max_abs_logfc": 4.440892098500626e-16,
+            "max_abs_p": 3.747002708109903e-15,
+            "max_abs_q": 9.381384558082573e-15,
+            "max_abs_s2_post": 3.885780586188048e-16,
+            "max_abs_s2_residual": 3.3306690738754696e-16,
+            "max_abs_stdev_unscaled": 0.0,
+            "max_abs_t": 7.105427357601002e-15,
+            "rejection_jaccard_at_alpha": 1.0,
+            "s0_sq_rel_error": 8.841632773596674e-16,
+            "spearman_p": 1.0,
+            "spearman_t": 1.0,
+            "top_k_concordance": 1.0
+          },
+          "parity_qualified": true,
+          "reference_bh_denominator": 60,
+          "reference_d0": 4.988153651791668,
+          "reference_s0_sq": 0.10987169128398887,
+          "rejection_counts": {
+            "candidate_rejected": 14,
+            "mismatch_count": 0,
+            "reference_rejected": 14
+          },
+          "tolerances": {
+            "alpha": 0.05,
+            "d0_rel_error": 1e-08,
+            "max_abs_df_residual": 0.0,
+            "max_abs_df_total": 1e-08,
+            "max_abs_logfc": 1e-10,
+            "max_abs_p": 1e-08,
+            "max_abs_q": 1e-08,
+            "max_abs_s2_post": 1e-10,
+            "max_abs_s2_residual": 1e-10,
+            "max_abs_stdev_unscaled": 1e-10,
+            "max_abs_t": 1e-08,
+            "min_rejection_jaccard": 1.0,
+            "min_spearman_t": 0.999999,
+            "min_top_k_concordance": 1.0,
+            "s0_sq_rel_error": 1e-08,
+            "top_k": 10
+          },
+          "violation_count": 0,
+          "violations": []
+        },
+        "control_kind": "native_limma_oracle_qualification",
+        "d0": 4.988153651791678,
+        "d0_is_infinite": false,
+        "df_pooled": 1106,
+        "passed": true,
+        "s0_sq": 0.10987169128398877
+      },
+      "native_limma_parity_homogeneous_infinite_d0": {
+        "comparison": {
+          "alpha": 0.05,
+          "candidate_bh_denominator": 40,
+          "candidate_d0": "inf",
+          "candidate_s0_sq": 0.25,
+          "disposition": "parity_qualified",
+          "effective_top_k": 10,
+          "failing_metrics": [],
+          "matched_active_count": 40,
+          "matched_held_count": 0,
+          "metrics": {
+            "d0_rel_error": 0.0,
+            "max_abs_df_residual": 0.0,
+            "max_abs_df_total": 0.0,
+            "max_abs_logfc": 3.3306690738754696e-16,
+            "max_abs_p": 1.8485213360008856e-13,
+            "max_abs_q": 6.994405055138486e-15,
+            "max_abs_s2_post": 2.7755575615628914e-17,
+            "max_abs_s2_residual": 1.1102230246251565e-16,
+            "max_abs_stdev_unscaled": 0.0,
+            "max_abs_t": 2.220446049250313e-15,
+            "rejection_jaccard_at_alpha": 1.0,
+            "s0_sq_rel_error": 1.1102230246251568e-16,
+            "spearman_p": 1.0,
+            "spearman_t": 1.0,
+            "top_k_concordance": 1.0
+          },
+          "parity_qualified": true,
+          "reference_bh_denominator": 40,
+          "reference_d0": "inf",
+          "reference_s0_sq": 0.24999999999999997,
+          "rejection_counts": {
+            "candidate_rejected": 8,
+            "mismatch_count": 0,
+            "reference_rejected": 8
+          },
+          "tolerances": {
+            "alpha": 0.05,
+            "d0_rel_error": 1e-08,
+            "max_abs_df_residual": 0.0,
+            "max_abs_df_total": 1e-08,
+            "max_abs_logfc": 1e-10,
+            "max_abs_p": 1e-08,
+            "max_abs_q": 1e-08,
+            "max_abs_s2_post": 1e-10,
+            "max_abs_s2_residual": 1e-10,
+            "max_abs_stdev_unscaled": 1e-10,
+            "max_abs_t": 1e-08,
+            "min_rejection_jaccard": 1.0,
+            "min_spearman_t": 0.999999,
+            "min_top_k_concordance": 1.0,
+            "s0_sq_rel_error": 1e-08,
+            "top_k": 10
+          },
+          "violation_count": 0,
+          "violations": []
+        },
+        "control_kind": "native_limma_oracle_qualification",
+        "d0": "inf",
+        "d0_is_infinite": true,
+        "df_pooled": 800,
+        "df_total_capped_at_df_pooled": true,
+        "passed": true,
+        "s0_sq": 0.25
       }
     }
   },

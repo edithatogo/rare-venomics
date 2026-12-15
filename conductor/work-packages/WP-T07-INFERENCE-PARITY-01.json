@@ -10,9 +10,9 @@
   "branch": "feat/t07-inference-parity-20261215",
   "pull_request": 337,
   "acceptance": [
-    "Implement an exact pure-Python stdlib limma-equivalent moderated empirical-Bayes reference engine (column-pivoted QR OLS with rank/df validation, Smyth 2004 fitFDist prior estimation for finite and infinite d0, exact two-sided Student-t p-values, and full-family BH FDR retaining held/missing probes in N_family).",
-    "Provide a fail-closed parity comparator enforcing strict feature_id bijection, active/held status invariance, finite active metrics, prior relative error bounds, Spearman/top-K rank concordance, and alpha=0.05 rejection-set Jaccard overlap against configurable tolerances.",
-    "Deliver deterministic qualify and compare CLI subcommands (seed=20261215) with overwrite refusal, passing all positive controls (exact parity, small-perturbation parity, finite d0, infinite d0 boundary, held-probe BH retention) and rejecting all negative controls.",
+    "Implement an exact pure-Python stdlib limma-equivalent moderated empirical-Bayes reference engine (column-pivoted QR OLS with rank/df validation, Smyth 2004 fitFDist prior estimation for finite and infinite d0, limma::eBayes pooled-df capping df_total = min(df_residual + d0, df_pooled), exact two-sided Student-t p-values, and full-family BH FDR retaining held/missing probes in N_family).",
+    "Provide a fail-closed parity comparator enforcing strict feature_id bijection, active/held status invariance, presence/domain/parity checks across all 9 active inference fields (including df_total, df_residual, s2_residual, stdev_unscaled), prior relative error bounds, Spearman/top-K rank concordance, and alpha=0.05 rejection-set Jaccard overlap against configurable tolerances.",
+    "Deliver deterministic qualify and compare CLI subcommands (seed=20261215) with overwrite refusal, qualifying the Python engine against independent SHA-256-pinned native R/Bioconductor limma oracle fixtures across finite-d0 and infinite-d0 benchmarks while passing comparator perturbation and 9 fail-closed negative controls.",
     "Achieve >=98% branch coverage in scripts/tests/test_t07_inference_parity_audit.py under PYTHONWARNINGS=error with zero ruff/pyright errors, MD013 compliance, contract checks, and receiving-audit integrity."
   ],
   "context": [
@@ -37,35 +37,41 @@
     {
       "kind": "implementation",
       "path": "scripts/t07_inference_parity_audit.py",
-      "sha256": "a98fa6c1821745e78c71324ce14c470486024ac3fdc7e192d4dc2d5bd385e63b"
+      "sha256": "3821c8c35e003c370e0b74e3ee47ea13462ad578b5dea29e3ab4dc572c657aab"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_t07_inference_parity_audit.py",
-      "sha256": "716a1b9d62fb5d6afce9d4ff84831a30179a27e93239728da8e6f13b7a2deb27"
+      "sha256": "7ff388e08e5d2b75f64b853edeea13c1fbc84218cc4506a080f66db774bf1005"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json",
+      "sha256": "d1c3681de83ae94df50c06b22add194f061626cef0c99f6b1d8e0f3f76572d1d",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
     },
     {
       "kind": "acceptance",
       "path": "research/qualification/t07-inference-parity-2026-12-15/receipt.json",
-      "sha256": "91b8c59ea8f817079e8dd8ba79c4e8360a0279c9a6bfcdf07d6ee19340f3f3ce",
+      "sha256": "ac92131bcc933b325695919b701302e249fc213e24e918abd8073a6bed39f77b",
       "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
     },
     {
       "kind": "acceptance",
       "path": "research/qualification/t07-inference-parity-2026-12-15/review.json",
-      "sha256": "952fe8e0e9e4bc00f5b88ab0766d1e6b39d4040ee88fd8f8dc85767efdf3fc11",
+      "sha256": "33c511d3e7e562942f70ccce9a8e9cc8dab9c3eded822e4890136243372a6787",
       "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
     },
     {
       "kind": "acceptance",
       "path": "research/qualification/t07-inference-parity-2026-12-15/README.md",
-      "sha256": "809c195935731f8b6f76a2c7be82e63f382ae7609a5530bec88724ff112eba8f",
+      "sha256": "f0317d96cd65ec650cd274c48d05370e792565fae12b6102523ced79628a529c",
       "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
     }
   ],
   "exclusions": [
     "Non-promoting offline synthetic qualification only (promotes_t07=false, promotes_milestones=false, admits_real_cohorts=false); does not promote T07.selected_backend or any other milestone, nor admit real cohorts.",
-    "Touches only the 6 disjoint WP-T07-INFERENCE-PARITY-01 files; does not modify any existing file on main, immutable research/releases/**, conductor/dependencies.json, or conductor/tracks.md.",
+    "Touches only the 7 disjoint WP-T07-INFERENCE-PARITY-01 files; does not modify any existing file on main, immutable research/releases/**, conductor/dependencies.json, or conductor/tracks.md.",
     "Pure Python 3.11+ standard library only; introduces zero third-party dependencies."
   ]
 }
