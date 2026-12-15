@@ -1,0 +1,41 @@
+{
+  "id": "WP-T05-CROSS-MODAL-BASELINES-01",
+  "objective": "Implement the offline T05 (E6) cross-modal methylation-expression baseline, participant/family holdout leakage guard, frozen mapping provenance fingerprint, and matched-holdout molecular versus ontology ablation qualification harness using Python standard library only.",
+  "status": "active",
+  "milestones": [
+    "T05.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t05-cross-modal-baselines-20261214",
+  "pull_request": null,
+  "acceptance": [
+    "Explicitly partition genuinely paired multi-modal participants from independent unpaired or unresolved cohorts; fail closed on missing or duplicate identifiers, non-finite values, contradictory pairing claims, or invalid modality labels.",
+    "Enforce deterministic family-grouped K-fold holdout splitting with participant_id fallback and an explicit post-split assertion blocking any participant or family leakage across training and test folds.",
+    "Compute a deterministic SHA-256 provenance fingerprint over the frozen (gene_id, transcript_id, genome_build, tissue_context, ontology_version) mapping table prior to fitting any baseline model.",
+    "Evaluate null_mean_baseline, molecular_only, ontology_only, and combined_molecular_ontology pure-stdlib Ridge baselines on identical participant/family holdout folds with out-of-fold RMSE, R-squared, Pearson r, tie-aware Spearman rho, paired fold deltas, and explicit ontology gain and negative-transfer flags.",
+    "Pass all four synthetic qualification scenarios, deterministic artifact generation with existing-path overwrite refusal, strict typing, lint, contract validation, and at least 95 percent branch coverage without adding third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t05-multiomics/spec.md",
+    "conductor/tracks/t05-multiomics/plan.md",
+    "scripts/t05_multiomics_reconcile.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T05-CROSS-MODAL-BASELINES-01.json",
+        "scripts/t05_cross_modal_baselines.py",
+        "scripts/tests/test_t05_cross_modal_baselines.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not access, ingest, or admit private or public patient-level cohorts and does not promote T05.results or alter conductor/dependencies.json or conductor/tracks.md.",
+    "No sample-wise correlation is computed or admitted from unpaired or unresolved cohorts; associations remain non-causal without separate perturbation evidence and governance approval.",
+    "Does not modify scripts/t05_multiomics_reconcile.py, historical receipts, or any active work-package paths; adds zero third-party Python or Rust dependencies."
+  ]
+}
