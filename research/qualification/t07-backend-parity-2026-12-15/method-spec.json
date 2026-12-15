@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T07-BACKEND-PARITY-01",
+  "track": "T07.04",
+  "milestones": [
+    "T07.selected_backend",
+    "T00.strict_code"
+  ],
+  "scope": "offline_synthetic_qualification_only; promotes_t07_results=False; admits_real_cohorts=False",
+  "promotes_t07_results": false,
+  "admits_real_cohorts": false,
+  "required_summary_columns": [
+    "feature_id",
+    "effect",
+    "ordinary_se",
+    "moderated_se",
+    "df_total",
+    "p_value",
+    "q_bh"
+  ],
+  "dispositions": [
+    "parity_qualified",
+    "held_tolerance_exceeded",
+    "held_fdr_boundary_discordance",
+    "held_universe_mismatch"
+  ],
+  "default_thresholds": {
+    "alpha": 0.05,
+    "rel_floor": 1e-12,
+    "abs_tol": {
+      "effect": 1e-06,
+      "ordinary_se": 1e-06,
+      "moderated_se": 1e-06,
+      "df_total": 1e-06,
+      "p_value": 1e-06,
+      "q_bh": 1e-06
+    },
+    "rel_tol": {
+      "effect": 1e-05,
+      "ordinary_se": 1e-05,
+      "moderated_se": 1e-05,
+      "df_total": 1e-06,
+      "p_value": 0.0001,
+      "q_bh": 0.0001
+    },
+    "max_moderation_ratio_abs_diff": 1e-06,
+    "max_moderation_ratio_rel_diff": 1e-05,
+    "max_bh_internal_abs_diff": 1e-09,
+    "min_spearman_p_value": 0.9999,
+    "min_spearman_effect": 0.9999,
+    "min_sign_concordance": 1.0,
+    "min_bh_jaccard": 1.0,
+    "max_bh_mismatch_count": 0
+  },
+  "validation_invariants": {
+    "feature_universe": "Identical unique feature_id sets required; mismatched universes fail closed as held_universe_mismatch with zero silent feature dropping.",
+    "numeric_hygiene": "Finite real numbers only (booleans, NaN, and Inf rejected); strict positive ordinary_se, moderated_se, and df_total; probabilities p_value and q_bh in [0, 1].",
+    "blinded_provenance": "Both backends must declare blinded_comparison=True and matching protocol_sha256 and matrix_sha256 digests.",
+    "no_hidden_fallback": "fallback_to_candidate_permitted is always False; any held disposition retains the reference backend only."
+  },
+  "statistical_methods": {
+    "per_metric_diffs": "Exact max_abs_diff and floor-stabilized max_rel_diff across all six summary columns (effect, ordinary_se, moderated_se, df_total, p_value, q_bh).",
+    "global_moderation": "Pairwise shrinkage ratio moderated_se/ordinary_se parity and df_total parity detecting per-chunk moderation drift.",
+    "rank_and_sign": "Tie-aware midrank Spearman rank correlation across p_value and effect vectors plus exact effect sign-concordance fraction.",
+    "bh_concordance": "Full-family Benjamini-Hochberg recomputation check, exported and recomputed significance-set Jaccard index and symmetric-difference mismatch count at prespecified alpha, plus per-backend exported-versus-recomputed classification agreement at alpha."
+  }
+}
