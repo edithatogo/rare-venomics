@@ -49,6 +49,7 @@ Centered vs. non-centered log-Jacobian parity max abs error:
 | Reversibility err | 1.110e-16 | 6.939e-18 |
 | Grad max abs err | 2.035e-11 | 3.625e-11 |
 | Hessian max abs err | 9.172e-07 | 1.147e-06 |
+| Derivative audit passed | True | True |
 
 ### high_information_data_dominated
 
@@ -66,6 +67,7 @@ Centered vs. non-centered log-Jacobian parity max abs error:
 | Reversibility err | 0.000e+00 | 0.000e+00 |
 | Grad max abs err | 5.800e-12 | 4.737e-12 |
 | Hessian max abs err | 1.157e-07 | 1.104e-05 |
+| Derivative audit passed | True | True |
 
 ## Governance Boundary
 

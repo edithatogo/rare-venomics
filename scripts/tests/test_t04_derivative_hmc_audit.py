@@ -10,6 +10,7 @@ import runpy
 import sys
 import tempfile
 import unittest
+from collections.abc import Callable, Mapping, Sequence
 from contextlib import redirect_stdout
 from pathlib import Path
 from typing import Any, cast
@@ -348,6 +349,7 @@ class TestFunnelRegimesAndSuite(unittest.TestCase):
             "reversibility_max_err": 1e-14,
             "grad_max_abs_err": 1e-10,
             "hessian_max_abs_err": 1e-6,
+            "derivative_audit_passed": True,
         }
         base_ncp: audit.RegimeParameterizationDiagnostics = {
             **base_cp,
@@ -403,6 +405,93 @@ class TestFunnelRegimesAndSuite(unittest.TestCase):
         self.assertGreater(
             high["centered"]["acceptance_rate"], high["non_centered"]["acceptance_rate"]
         )
+        self.assertTrue(low["centered"]["derivative_audit_passed"])
+        self.assertTrue(low["non_centered"]["derivative_audit_passed"])
+        self.assertTrue(high["centered"]["derivative_audit_passed"])
+        self.assertTrue(high["non_centered"]["derivative_audit_passed"])
+
+    def test_funnel_derivative_fault_injection_fails_qualification_and_cli_check(self) -> None:
+        real_audit_derivatives = audit.audit_derivatives
+
+        def _make_fault_audit(
+            fail_slot: int,
+        ) -> tuple[
+            Callable[
+                [
+                    audit.Parameterization,
+                    Sequence[float],
+                    Sequence[float],
+                    Mapping[str, object],
+                    Sequence[Sequence[float]],
+                ],
+                audit.DerivativeAuditReport,
+            ],
+            list[int],
+        ]:
+            seen = [0]
+
+            def _wrapped(
+                parameterization: audit.Parameterization,
+                effects: Sequence[float],
+                sigmas: Sequence[float],
+                hyperpriors: Mapping[str, object],
+                test_points: Sequence[Sequence[float]],
+            ) -> audit.DerivativeAuditReport:
+                result = real_audit_derivatives(
+                    parameterization,
+                    effects,
+                    sigmas,
+                    hyperpriors,
+                    test_points,
+                )
+                if len(test_points) == 1:
+                    is_target = seen[0] == fail_slot
+                    seen[0] += 1
+                    if is_target:
+                        return {**result, "passed": False}
+                return result
+
+            return _wrapped, seen
+
+        cases: list[tuple[int, str, audit.Parameterization, str]] = [
+            (0, "low_information_neals_funnel", "centered", "high_information_data_dominated"),
+            (1, "low_information_neals_funnel", "non_centered", "high_information_data_dominated"),
+            (2, "high_information_data_dominated", "centered", "low_information_neals_funnel"),
+            (3, "high_information_data_dominated", "non_centered", "low_information_neals_funnel"),
+        ]
+
+        for target_slot, target_regime, target_param, other_regime in cases:
+            wrapped, seen = _make_fault_audit(target_slot)
+            with self.subTest(regime=target_regime, parameterization=target_param):
+                with mock.patch.object(audit, "audit_derivatives", side_effect=wrapped):
+                    report = audit.run_qualification_suite(seed=audit.QUALIFICATION_SEED)
+
+                self.assertEqual(seen[0], 4)
+                self.assertTrue(report["derivative_audits"]["centered"]["passed"])
+                self.assertTrue(report["derivative_audits"]["non_centered"]["passed"])
+                self.assertFalse(report["all_checks_passed"])
+
+                regimes = {r["regime"]: r for r in report["funnel_regimes"]}
+                failing_reg = regimes[target_regime]
+                other_param: audit.Parameterization = (
+                    "non_centered" if target_param == "centered" else "centered"
+                )
+                self.assertFalse(failing_reg[target_param]["derivative_audit_passed"])
+                self.assertTrue(failing_reg[other_param]["derivative_audit_passed"])
+                self.assertFalse(failing_reg["passed"])
+                self.assertTrue(regimes[other_regime]["passed"])
+
+        # Fault-injected funnel derivative failure must also fail CLI --check with exit code 1.
+        cli_wrapped, cli_seen = _make_fault_audit(0)
+        cli_buf = io.StringIO()
+        with (
+            mock.patch.object(audit, "audit_derivatives", side_effect=cli_wrapped),
+            redirect_stdout(cli_buf),
+        ):
+            rc = audit.main(["--check"])
+        self.assertEqual(cli_seen[0], 4)
+        self.assertEqual(rc, 1)
+        self.assertFalse(json.loads(cli_buf.getvalue())["all_checks_passed"])
 
 
 class TestCLIAndMarkdownCompliance(unittest.TestCase):
@@ -440,13 +529,11 @@ class TestCLIAndMarkdownCompliance(unittest.TestCase):
             self.assertTrue(parsed["all_checks_passed"])
 
             raw_md = out_md.read_text(encoding="utf-8")
+            self.assertNotIn("\r", raw_md)
             self.assertTrue(raw_md.endswith("\n"))
             self.assertFalse(raw_md.endswith("\n\n"))
             for line_no, line in enumerate(raw_md.splitlines(), 1):
-                if not line.lstrip().startswith("|"):
-                    self.assertLessEqual(
-                        len(line), 80, f"MD013 violation on line {line_no}: {line!r}"
-                    )
+                self.assertLessEqual(len(line), 80, f"MD013 violation on line {line_no}: {line!r}")
 
             # Overwrite refused by default.
             with self.assertRaises(FileExistsError):

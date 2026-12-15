@@ -175,6 +175,7 @@ class RegimeParameterizationDiagnostics(TypedDict):
     reversibility_max_err: float
     grad_max_abs_err: float
     hessian_max_abs_err: float
+    derivative_audit_passed: bool
 
 
 class FunnelRegimeReport(TypedDict):
@@ -1136,6 +1137,7 @@ def run_hmc_diagnostics(
         "reversibility_max_err": rev_audit["reversibility_max_err"],
         "grad_max_abs_err": deriv_audit["grad_max_abs_err"],
         "hessian_max_abs_err": deriv_audit["hessian_max_abs_err"],
+        "derivative_audit_passed": bool(deriv_audit["passed"]),
     }
 
 
@@ -1219,6 +1221,8 @@ def _build_funnel_regimes(seed: int) -> tuple[list[FunnelRegimeReport], dict[str
         and low_cp["divergence_count"] > 0
         and low_ncp["reversibility_max_err"] <= DEFAULT_REVERSIBILITY_TOL
         and low_cp["reversibility_max_err"] <= DEFAULT_REVERSIBILITY_TOL
+        and low_cp["derivative_audit_passed"]
+        and low_ncp["derivative_audit_passed"]
     )
 
     # Regime 2: High-information data-dominated likelihood (sigma_k << tau).
@@ -1267,6 +1271,8 @@ def _build_funnel_regimes(seed: int) -> tuple[list[FunnelRegimeReport], dict[str
         and high_ncp["divergence_count"] > 0
         and high_cp["reversibility_max_err"] <= DEFAULT_REVERSIBILITY_TOL
         and high_ncp["reversibility_max_err"] <= DEFAULT_REVERSIBILITY_TOL
+        and high_cp["derivative_audit_passed"]
+        and high_ncp["derivative_audit_passed"]
     )
 
     regimes: list[FunnelRegimeReport] = [
@@ -1546,6 +1552,10 @@ def render_readme(report: QualificationReport) -> str:
                 (
                     f"| Hessian max abs err | {cp['hessian_max_abs_err']:.3e} | "
                     f"{ncp['hessian_max_abs_err']:.3e} |"
+                ),
+                (
+                    f"| Derivative audit passed | {cp['derivative_audit_passed']} | "
+                    f"{ncp['derivative_audit_passed']} |"
                 ),
             ]
         )
