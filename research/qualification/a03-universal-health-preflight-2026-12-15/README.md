@@ -1,7 +1,7 @@
 # A03 Universal Health Offline Preflight Qualification
 
 Work package: `WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01` (`A03.universal_health`).
-Source revision: `acff81187f583a468b25f25f383148b44ec2cdd0` (`acff8118`).
+Source revision: `9c37b75adde32431664aa82a349d778319daf04e` (`9c37b75a`).
 Audit date: `2026-12-15`.
 Promotion state: `promotes_a03: false`, `promotes_milestones: false`.
 
@@ -14,17 +14,17 @@ Promotion state: `promotes_a03: false`, `promotes_milestones: false`.
 
 | Metric | Value |
 | --- | ---: |
-| Tracked entries inspected | 2588 |
-| Mutable text files scanned | 2336 |
-| JSON files scanned | 1225 |
-| Mutable Markdown files scanned | 401 |
+| Tracked entries inspected | 2594 |
+| Mutable text files scanned | 2342 |
+| JSON files scanned | 1228 |
+| Mutable Markdown files scanned | 402 |
 | Workflow YAML files scanned | 36 |
 | Skipped immutable releases | 247 |
 | Skipped immutable Markdown | 58 |
 | Skipped .gitattributes -text | 3 |
 | Skipped binary or gzip | 1 |
 | Skipped symlinks or gitlinks | 1 |
-| Recorded findings | 32 |
+| Recorded findings | 34 |
 
 ## Findings by Code
 
@@ -32,6 +32,7 @@ Promotion state: `promotes_a03: false`, `promotes_milestones: false`.
 | --- | ---: |
 | `crlf_line_ending` | 11 |
 | `invalid_utf8` | 1 |
+| `json_syntax_error` | 2 |
 | `missing_eof_newline` | 20 |
 
 ## Recorded Findings
@@ -51,6 +52,8 @@ Real mutable findings observed on `main` are preserved verbatim in
   `research/qualification/venomics-curation-2026-12-11/v02/`
 - `invalid_utf8` (1 file(s)):
   `research/qualification/venomics-curation-2026-12-11/v01/`
+- `json_syntax_error` (2 file(s)):
+  `research/qualification/t02-regional-pathway-inference-2026-12-14/`
 - `missing_eof_newline`:
   `conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json:59`
 - `missing_eof_newline` (1 file(s)):

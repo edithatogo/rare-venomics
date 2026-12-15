@@ -14,7 +14,7 @@ import tempfile
 from collections import Counter
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Final, cast
+from typing import Any, Final, NoReturn, cast
 
 SCHEMA_VERSION: Final[int] = 1
 WORK_PACKAGE_ID: Final[str] = "WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01"
@@ -56,11 +56,14 @@ BINARY_EXTENSIONS: Final[frozenset[str]] = frozenset(
 )
 GZIP_MAGIC: Final[bytes] = b"\x1f\x8b"
 
-LINK_REF_DEF_RE: Final[re.Pattern[str]] = re.compile(r"^\s{0,3}\[[^\]]+\]:\s+\S+$")
+LINK_REF_DEF_RE: Final[re.Pattern[str]] = re.compile(
+    r"^\s{0,3}\[([^\]]+)\]:\s*<?([^>\s]+)>?(?:\s+.*)?$"
+)
 ATX_HEADING_RE: Final[re.Pattern[str]] = re.compile(r"^\s{0,3}#{1,6}(?:\s|$)")
 FENCE_RE: Final[re.Pattern[str]] = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
 INLINE_CODE_RE: Final[re.Pattern[str]] = re.compile(r"`[^`]*`")
 MD_LINK_RE: Final[re.Pattern[str]] = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
+MD_REF_LINK_RE: Final[re.Pattern[str]] = re.compile(r"\[([^\]]+)\]\[([^\]]*)\]")
 URI_SCHEME_RE: Final[re.Pattern[str]] = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*:")
 WHITESPACE_AFTER_LIMIT_RE: Final[re.Pattern[str]] = re.compile(r"\s\S")
 
@@ -100,6 +103,11 @@ class RepoConfig:
 
 def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
+
+
+def _reject_json_constant(value: str) -> NoReturn:
+    """Reject non-standard JSON numeric constants (NaN, Infinity, -Infinity)."""
+    raise ValueError(f"Non-standard JSON constant: {value}")
 
 
 def _detect_source_revision(repo_root: Path, explicit: str | None) -> str:
@@ -165,7 +173,10 @@ def _load_immutable_markdown(repo_root: Path) -> dict[str, str]:
     declaration = repo_root / IMMUTABLE_MARKDOWN_PATH
     if not declaration.is_file() or declaration.is_symlink():
         return {}
-    raw: object = json.loads(declaration.read_text(encoding="utf-8"))
+    raw: object = json.loads(
+        declaration.read_text(encoding="utf-8"),
+        parse_constant=_reject_json_constant,
+    )
     if not isinstance(raw, dict):
         raise ValueError(f"Expected JSON object in {IMMUTABLE_MARKDOWN_PATH}")
     files_obj: object = cast(dict[str, Any], raw).get("files", [])
@@ -191,7 +202,10 @@ def _load_markdownlint_config(repo_root: Path) -> tuple[int, tuple[str, ...], li
     cfg_path = repo_root / ".markdownlint.json"
     if cfg_path.is_file() and not cfg_path.is_symlink():
         sources.append(".markdownlint.json")
-        parsed: object = json.loads(cfg_path.read_text(encoding="utf-8"))
+        parsed: object = json.loads(
+            cfg_path.read_text(encoding="utf-8"),
+            parse_constant=_reject_json_constant,
+        )
         if isinstance(parsed, dict):
             md013 = cast(dict[str, Any], parsed).get("MD013")
             if isinstance(md013, dict):
@@ -244,7 +258,7 @@ def _matches_any_pattern(rel_path: str, patterns: tuple[str, ...]) -> bool:
 
 
 def _parse_json_reject_duplicates(text: str, rel_path: str) -> list[HealthFinding]:
-    """Strictly parse JSON and reject duplicate object keys at any nesting level."""
+    """Strictly parse JSON, rejecting non-standard constants and duplicate object keys."""
     duplicates: list[str] = []
 
     def _pairs_hook(pairs: list[tuple[str, Any]]) -> dict[str, Any]:
@@ -258,7 +272,11 @@ def _parse_json_reject_duplicates(text: str, rel_path: str) -> list[HealthFindin
         return result
 
     try:
-        json.loads(text, object_pairs_hook=_pairs_hook)
+        json.loads(
+            text,
+            object_pairs_hook=_pairs_hook,
+            parse_constant=_reject_json_constant,
+        )
     except json.JSONDecodeError as exc:
         return [
             HealthFinding(
@@ -268,6 +286,17 @@ def _parse_json_reject_duplicates(text: str, rel_path: str) -> list[HealthFindin
                 path=rel_path,
                 line=exc.lineno,
                 detail=f"Invalid JSON at line {exc.lineno}, column {exc.colno}: {exc.msg}.",
+            )
+        ]
+    except ValueError as exc:
+        return [
+            HealthFinding(
+                code="json_syntax_error",
+                severity="error",
+                category="json",
+                path=rel_path,
+                line=None,
+                detail=f"Invalid JSON: {exc}.",
             )
         ]
 
@@ -299,6 +328,44 @@ def _extract_local_link_target(raw_destination: str) -> str | None:
     if not target or URI_SCHEME_RE.match(target):
         return None
     return target
+
+
+def _normalize_md_ref_label(label: str) -> str:
+    """Normalize a Markdown reference link label per CommonMark matching rules."""
+    return " ".join(label.strip().split()).casefold()
+
+
+def _validate_local_markdown_target(
+    raw_destination: str,
+    rel_path: str,
+    line_no: int,
+    file_path: Path,
+    repo_root_resolved: Path,
+) -> HealthFinding | None:
+    """Validate that a local relative Markdown link target stays inside the repo and exists."""
+    target = _extract_local_link_target(raw_destination)
+    if target is None:
+        return None
+    resolved = (file_path.parent / target).resolve()
+    if not resolved.is_relative_to(repo_root_resolved):
+        return HealthFinding(
+            code="md_link_path_traversal",
+            severity="error",
+            category="markdown",
+            path=rel_path,
+            line=line_no,
+            detail=f"Relative Markdown link {target!r} escapes repository root.",
+        )
+    if not resolved.exists():
+        return HealthFinding(
+            code="md_broken_local_link",
+            severity="error",
+            category="markdown",
+            path=rel_path,
+            line=line_no,
+            detail=f"Broken local Markdown link target {target!r}.",
+        )
+    return None
 
 
 def _check_markdown_file(
@@ -343,6 +410,8 @@ def _check_markdown_file(
     in_fence = False
     fence_char = ""
     fence_len = 0
+    ref_defs: dict[str, str] = {}
+    ref_usages: list[tuple[int, str]] = []
 
     for idx, line in enumerate(lines):
         line_no = idx + 1
@@ -385,6 +454,8 @@ def _check_markdown_file(
                     )
                 )
 
+        ref_def_match = LINK_REF_DEF_RE.match(line)
+
         # MD013: line length outside fenced code blocks, tables, link refs, and bare URLs.
         stripped = line.strip()
         is_bare_url = (
@@ -393,7 +464,7 @@ def _check_markdown_file(
         )
         if (
             not line.lstrip().startswith("|")
-            and not LINK_REF_DEF_RE.match(line)
+            and ref_def_match is None
             and not is_bare_url
             and len(line) > md013_limit
             and WHITESPACE_AFTER_LIMIT_RE.search(line[md013_limit:]) is not None
@@ -409,35 +480,40 @@ def _check_markdown_file(
                 )
             )
 
-        # Local relative Markdown links (outside inline code spans).
+        # Reference-style Markdown link definitions (validated directly).
+        if ref_def_match is not None:
+            norm_label = _normalize_md_ref_label(ref_def_match.group(1))
+            raw_dest = ref_def_match.group(2)
+            ref_defs.setdefault(norm_label, raw_dest)
+            finding = _validate_local_markdown_target(
+                raw_dest, rel_path, line_no, file_path, repo_root_resolved
+            )
+            if finding is not None:
+                findings.append(finding)
+            continue
+
+        # Inline and reference-style Markdown links (outside inline code spans).
         scrubbed = INLINE_CODE_RE.sub("", line)
         for match in MD_LINK_RE.finditer(scrubbed):
-            target = _extract_local_link_target(match.group(1))
-            if target is None:
-                continue
-            resolved = (file_path.parent / target).resolve()
-            if not resolved.is_relative_to(repo_root_resolved):
-                findings.append(
-                    HealthFinding(
-                        code="md_link_path_traversal",
-                        severity="error",
-                        category="markdown",
-                        path=rel_path,
-                        line=line_no,
-                        detail=f"Relative Markdown link {target!r} escapes repository root.",
-                    )
-                )
-            elif not resolved.exists():
-                findings.append(
-                    HealthFinding(
-                        code="md_broken_local_link",
-                        severity="error",
-                        category="markdown",
-                        path=rel_path,
-                        line=line_no,
-                        detail=f"Broken local Markdown link target {target!r}.",
-                    )
-                )
+            finding = _validate_local_markdown_target(
+                match.group(1), rel_path, line_no, file_path, repo_root_resolved
+            )
+            if finding is not None:
+                findings.append(finding)
+        for ref_match in MD_REF_LINK_RE.finditer(scrubbed):
+            ref_label = _normalize_md_ref_label(ref_match.group(2) or ref_match.group(1))
+            ref_usages.append((line_no, ref_label))
+
+    # Validate resolved reference-style Markdown link usages.
+    for usage_line_no, ref_label in ref_usages:
+        raw_dest = ref_defs.get(ref_label)
+        if raw_dest is None:
+            continue
+        finding = _validate_local_markdown_target(
+            raw_dest, rel_path, usage_line_no, file_path, repo_root_resolved
+        )
+        if finding is not None:
+            findings.append(finding)
 
     return findings
 
@@ -886,7 +962,11 @@ def _write_clean_fixture_repo(root: Path) -> None:
         encoding="utf-8",
     )
     (root / "README.md").write_text(
-        "# Demo\n\nSee [guide](docs/guide.md) and [anchor](#demo).\n",
+        "# Demo\n\n"
+        "See [guide](docs/guide.md), [ref-guide][guide-doc],\n"
+        "[guide-collapsed][], and [anchor](#demo).\n\n"
+        "[guide-doc]: docs/guide.md\n"
+        '[guide-collapsed]: <docs/guide.md#guide> "Guide"\n',
         encoding="utf-8",
     )
     (root / "config.json").write_text('{"alpha": 1, "beta": true}\n', encoding="utf-8")
@@ -985,6 +1065,24 @@ def run_control_suite() -> dict[str, Any]:
                 b'{"k": }\n',
             ),
             (
+                "negative_json_nan",
+                "json_syntax_error",
+                "config.json",
+                b'{"val": NaN}\n',
+            ),
+            (
+                "negative_json_infinity",
+                "json_syntax_error",
+                "config.json",
+                b'{"val": Infinity}\n',
+            ),
+            (
+                "negative_json_neg_infinity",
+                "json_syntax_error",
+                "config.json",
+                b'{"val": -Infinity}\n',
+            ),
+            (
                 "negative_md013_overflow",
                 "md013_line_length",
                 "README.md",
@@ -1013,6 +1111,18 @@ def run_control_suite() -> dict[str, Any]:
                 "md_link_path_traversal",
                 "README.md",
                 b"# Demo\n\nSee [escape](../../../etc/hosts).\n",
+            ),
+            (
+                "negative_md_broken_ref_link",
+                "md_broken_local_link",
+                "README.md",
+                b"# Demo\n\nSee [missing][ref].\n\n[ref]: docs/nope.md\n",
+            ),
+            (
+                "negative_md_ref_link_path_traversal",
+                "md_link_path_traversal",
+                "README.md",
+                b"# Demo\n\nSee [escape][].\n\n[escape]: ../../../etc/hosts\n",
             ),
             (
                 "negative_workflow_trailing_whitespace",

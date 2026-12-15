@@ -37,10 +37,15 @@ def _make_clean_repo(root: Path) -> None:
         "# Project\n\n"
         "See [guide](docs/guide.md), [angle](<docs/guide.md#top>),\n"
         '[title](docs/guide.md "Guide"), [empty](),\n'
-        "[ext](https://example.com/a), and [anchor](#project).\n\n"
-        "Inline code `[ignored](missing.md)` should not fail.\n\n"
+        "[ref-guide][Guide  Ref], [guide-collapsed][],\n"
+        "[plain][unlinked-ref], [ext](https://example.com/a),\n"
+        "and [anchor](#project).\n\n"
+        "Inline code `[ignored](missing.md)` and `[x][bad]` are skipped.\n\n"
         "https://example.com/" + ("a" * 80) + "\n\n"
-        "[ref-def]: https://example.com/" + ("b" * 80) + "\n\n"
+        "[ref-def]: https://example.com/" + ("b" * 80) + "\n"
+        "[guide ref]: docs/guide.md\n"
+        '[guide-collapsed]: <docs/guide.md#top> "Guide"\n'
+        "[anchor-ref]: #project\n\n"
         "| Col1 | Col2 |\n"
         "| --- | --- |\n"
         "| " + ("x" * 90) + " | y |\n\n"
@@ -48,6 +53,7 @@ def _make_clean_repo(root: Path) -> None:
         "# Not a heading inside backtick fence\n"
         "~~~not-a-closer\n" + ("longword " * 15).strip() + "\n"
         "[bad](missing.md)\n"
+        "[fenced-ref]: missing.md\n"
         "```\n\n"
         "~~~\n"
         "# Inside tilde fence\n"
@@ -164,6 +170,27 @@ class TestA03UniversalHealthPreflight(unittest.TestCase):
                 {"json_duplicate_key": 1, "json_syntax_error": 1},
             )
 
+    def test_negative_json_non_standard_constants(self) -> None:
+        for label, payload in (
+            ("NaN", '{"metric": NaN}\n'),
+            ("Infinity", '{"nested": [Infinity]}\n'),
+            ("-Infinity", '{"nested": {"bound": -Infinity}}\n'),
+        ):
+            with self.subTest(constant=label), tempfile.TemporaryDirectory() as tmp:
+                repo = Path(tmp) / "repo"
+                _make_clean_repo(repo)
+                (repo / "const.json").write_text(payload, encoding="utf-8")
+                receipt = preflight.audit_repository(repo)
+                self.assertEqual(receipt["audit_status"], "findings_recorded")
+                self.assertEqual(
+                    receipt["summary"]["findings_by_code"],
+                    {"json_syntax_error": 1},
+                )
+                finding = receipt["findings"][0]
+                self.assertEqual(finding["path"], "const.json")
+                self.assertIsNone(finding["line"])
+                self.assertIn(f"Non-standard JSON constant: {label}", finding["detail"])
+
     def test_negative_markdown_rules_and_links(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             repo = Path(tmp) / "repo"
@@ -193,6 +220,72 @@ class TestA03UniversalHealthPreflight(unittest.TestCase):
             self.assertEqual(by_code["md013_line_length"], 1)
             self.assertEqual(by_code["md_broken_local_link"], 1)
             self.assertEqual(by_code["md_link_path_traversal"], 1)
+
+    def test_markdown_reference_links_valid_broken_and_traversal(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = Path(tmp) / "repo"
+            _make_clean_repo(repo)
+            # Valid conductor/index.md-style reference links resolve with zero findings.
+            (repo / "conductor").mkdir()
+            (repo / "conductor" / "index.md").write_text(
+                "# Index\n\n"
+                "The [Guide][clinical-info] and [guide-self][] are valid.\n\n"
+                "[clinical-info]: ../docs/guide.md\n"
+                "[guide-self]: ../docs/guide.md#guide\n",
+                encoding="utf-8",
+            )
+            clean_receipt = preflight.audit_repository(repo)
+            self.assertEqual(clean_receipt["audit_status"], "passed")
+            self.assertEqual(clean_receipt["summary"]["finding_count"], 0)
+
+            # Broken reference definition with usage and unused broken definition.
+            (repo / "docs" / "broken_ref.md").write_text(
+                "# Broken Ref\n\n"
+                "See [guide][ref] and [orphan].\n\n"
+                "[ref]: missing.md\n"
+                "[unused]: also-missing.md\n",
+                encoding="utf-8",
+            )
+            # Traversal reference definition with collapsed usage and unused traversal def.
+            (repo / "docs" / "traversal_ref.md").write_text(
+                "# Traversal Ref\n\n"
+                "See [escape][].\n\n"
+                "[escape]: ../../outside.md\n"
+                "[unused-escape]: ../../../etc/hosts\n",
+                encoding="utf-8",
+            )
+            receipt = preflight.audit_repository(repo)
+            self.assertEqual(receipt["audit_status"], "findings_recorded")
+            self.assertEqual(
+                receipt["summary"]["findings_by_code"],
+                {"md_broken_local_link": 3, "md_link_path_traversal": 3},
+            )
+            broken_lines = sorted(
+                (f["path"], f["line"])
+                for f in receipt["findings"]
+                if f["code"] == "md_broken_local_link"
+            )
+            self.assertEqual(
+                broken_lines,
+                [
+                    ("docs/broken_ref.md", 3),
+                    ("docs/broken_ref.md", 5),
+                    ("docs/broken_ref.md", 6),
+                ],
+            )
+            traversal_lines = sorted(
+                (f["path"], f["line"])
+                for f in receipt["findings"]
+                if f["code"] == "md_link_path_traversal"
+            )
+            self.assertEqual(
+                traversal_lines,
+                [
+                    ("docs/traversal_ref.md", 3),
+                    ("docs/traversal_ref.md", 5),
+                    ("docs/traversal_ref.md", 6),
+                ],
+            )
 
     def test_negative_workflow_trailing_whitespace(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -3,20 +3,21 @@
   "work_package_id": "WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
   "milestone": "A03.universal_health",
   "review_date": "2026-12-15",
-  "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
   "review_kind": "Deterministic offline automated self-audit; no human approval inferred.",
   "independent_human_review": false,
   "promotes_a03": false,
   "promotes_milestones": false,
   "receipt_binding": {
     "path": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json",
-    "sha256": "260c7962c1dc4a68030f24f36a0227a750092dd02449e6756302a11588d74342"
+    "sha256": "4b0340f7143d3af7ed07700a8a3778a07fc0839bfd69abbcf6d601c79ee09c50"
   },
   "disposition": "real_mutable_findings_recorded_without_relabeling",
-  "finding_count": 32,
+  "finding_count": 34,
   "findings_by_code": {
     "crlf_line_ending": 11,
     "invalid_utf8": 1,
+    "json_syntax_error": 2,
     "missing_eof_newline": 20
   },
   "gitattributes_non_text_exemptions": [
@@ -120,6 +121,22 @@
       "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
       "line": null,
       "detail": "Invalid UTF-8 byte sequence at offset 182: invalid start byte."
+    },
+    {
+      "code": "json_syntax_error",
+      "severity": "error",
+      "category": "json",
+      "path": "research/qualification/t02-regional-pathway-inference-2026-12-14/regional-receipt.json",
+      "line": null,
+      "detail": "Invalid JSON: Non-standard JSON constant: NaN."
+    },
+    {
+      "code": "json_syntax_error",
+      "severity": "error",
+      "category": "json",
+      "path": "research/qualification/t02-regional-pathway-inference-2026-12-14/transfer-receipt.json",
+      "line": null,
+      "detail": "Invalid JSON: Non-standard JSON constant: NaN."
     },
     {
       "code": "missing_eof_newline",

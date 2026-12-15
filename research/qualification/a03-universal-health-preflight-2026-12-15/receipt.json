@@ -3,7 +3,7 @@
   "work_package_id": "WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
   "milestone": "A03.universal_health",
   "audit_date": "2026-12-15",
-  "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
   "enumeration_method": "git_ls_files",
   "offline_only": true,
   "promotes_a03": false,
@@ -18,20 +18,21 @@
   ],
   "md013_limit": 80,
   "summary": {
-    "total_tracked_entries": 2588,
-    "mutable_text_files_scanned": 2336,
-    "json_files_scanned": 1225,
-    "markdown_files_scanned": 401,
+    "total_tracked_entries": 2594,
+    "mutable_text_files_scanned": 2342,
+    "json_files_scanned": 1228,
+    "markdown_files_scanned": 402,
     "workflow_files_scanned": 36,
     "skipped_symlinks_or_gitlinks": 1,
     "skipped_immutable_releases": 247,
     "skipped_gitattributes_non_text": 3,
     "skipped_binary_or_gzip": 1,
     "skipped_immutable_markdown": 58,
-    "finding_count": 32,
+    "finding_count": 34,
     "findings_by_code": {
       "crlf_line_ending": 11,
       "invalid_utf8": 1,
+      "json_syntax_error": 2,
       "missing_eof_newline": 20
     }
   },
@@ -136,6 +137,22 @@
       "path": "research/qualification/venomics-curation-2026-12-11/v01/expanded-accompanying-metadata.txt",
       "line": null,
       "detail": "Invalid UTF-8 byte sequence at offset 182: invalid start byte."
+    },
+    {
+      "code": "json_syntax_error",
+      "severity": "error",
+      "category": "json",
+      "path": "research/qualification/t02-regional-pathway-inference-2026-12-14/regional-receipt.json",
+      "line": null,
+      "detail": "Invalid JSON: Non-standard JSON constant: NaN."
+    },
+    {
+      "code": "json_syntax_error",
+      "severity": "error",
+      "category": "json",
+      "path": "research/qualification/t02-regional-pathway-inference-2026-12-14/transfer-receipt.json",
+      "line": null,
+      "detail": "Invalid JSON: Non-standard JSON constant: NaN."
     },
     {
       "code": "missing_eof_newline",

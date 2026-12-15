@@ -9,9 +9,9 @@
   "branch": "feat/a03-universal-health-preflight-20261215",
   "pull_request": 334,
   "acceptance": [
-    "Pure Python 3.11+ stdlib scripts/a03_universal_health_preflight.py scans mutable tracked text files offline (skipping research/releases/**, binary/gzip files, .gitattributes -text exemptions, and SHA-256-verified immutable Markdown exemptions) for missing EOF newlines, CRLF line endings, NUL bytes, invalid UTF-8, strict JSON syntax and duplicate keys, MD013/MD022/MD047, broken or traversing local Markdown links, and workflow YAML trailing whitespace.",
+    "Pure Python 3.11+ stdlib scripts/a03_universal_health_preflight.py scans mutable tracked text files offline (skipping research/releases/**, binary/gzip files, .gitattributes -text exemptions, and SHA-256-verified immutable Markdown exemptions) for missing EOF newlines, CRLF line endings, NUL bytes, invalid UTF-8, strict JSON syntax, non-standard numeric constants (NaN/Infinity/-Infinity), and duplicate keys, MD013/MD022/MD047, broken or traversing inline and reference-style local Markdown links, and workflow YAML trailing whitespace.",
     "Provides fail-closed audit-repo and verify-controls CLI subcommands with strict overwrite refusal when --overwrite is omitted and explicit promotes_a03: false and promotes_milestones: false flags.",
-    "Generates research/qualification/a03-universal-health-preflight-2026-12-15/ (receipt.json, review.json, README.md) bound to main commit acff81187f583a468b25f25f383148b44ec2cdd0 with strict <=80 chars/line MD013, MD022, and MD047 compliance and verbatim preservation of real main findings.",
+    "Generates research/qualification/a03-universal-health-preflight-2026-12-15/ (receipt.json, review.json, README.md) bound to main commit 9c37b75adde32431664aa82a349d778319daf04e with strict <=80 chars/line MD013, MD022, and MD047 compliance and verbatim preservation of real main findings.",
     "Passes scripts/repo_context.py bootstrap and conflicts, scripts/check_contracts.py, scripts/work_package_receiving_audit.py --check, ruff check/format, strict pyright (0 errors, 0 warnings), and PYTHONWARNINGS=error unittest with >=98% branch coverage."
   ],
   "context": [
@@ -37,20 +37,20 @@
     {
       "kind": "execution",
       "path": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json",
-      "sha256": "260c7962c1dc4a68030f24f36a0227a750092dd02449e6756302a11588d74342",
-      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+      "sha256": "4b0340f7143d3af7ed07700a8a3778a07fc0839bfd69abbcf6d601c79ee09c50",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
     },
     {
       "kind": "execution",
       "path": "research/qualification/a03-universal-health-preflight-2026-12-15/review.json",
-      "sha256": "c652c87721fe7087258e93f3b3ede0af34665d6b08a7220bb4a9fc09aecf137f",
-      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+      "sha256": "2606ce81d5d94aa95c3e33165c37bb4a538615728f27a2faebd94e1e1c022165",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
     },
     {
       "kind": "execution",
       "path": "research/qualification/a03-universal-health-preflight-2026-12-15/README.md",
-      "sha256": "f8bdac43a7156ab28b8e9463c0d93499b618f62418dd6051961aa6da9cda7aa5",
-      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+      "sha256": "da2e27d2316e935a51b4a9dc4ebed618049c7d375d1db3424bafa26285d731be",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
     }
   ],
   "exclusions": [
