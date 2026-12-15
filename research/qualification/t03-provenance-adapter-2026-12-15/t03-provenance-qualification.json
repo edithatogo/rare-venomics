@@ -1,0 +1,2035 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T03-PROVENANCE-ADAPTER-01",
+  "milestones": [
+    "T03.results"
+  ],
+  "seed": 20261215,
+  "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+  "promotes_t03_results": false,
+  "admits_real_cohorts": false,
+  "all_checks_passed": true,
+  "scenarios": {
+    "clean_independent_concordant": {
+      "scenario_name": "clean_independent_concordant",
+      "description": "Disjoint blood cohorts with compatible Illumina arrays, high common-probe coverage, and strong shared concordance supporting P1 extension.",
+      "expected_disposition": "p1_extension",
+      "observed_disposition": "p1_extension",
+      "expected_independent_cohorts": [
+        "SYN_KABUKI_REF_01",
+        "SYN_SOTOS_IND_01"
+      ],
+      "observed_independent_cohorts": [
+        "SYN_KABUKI_REF_01",
+        "SYN_SOTOS_IND_01"
+      ],
+      "expected_blocked_cohorts": [],
+      "observed_blocked_cohorts": [],
+      "blocked_independent_invariant_ok": true,
+      "check_passed": true,
+      "provenance_graph": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "thresholds": {
+          "min_cases_per_arm": 5,
+          "min_controls_per_arm": 5,
+          "min_common_probe_coverage": 0.7,
+          "reference_tissue": "whole_blood",
+          "compatible_platforms": [
+            "Illumina450K",
+            "IlluminaEPIC"
+          ]
+        },
+        "cohort_nodes": [
+          "SYN_KABUKI_REF_01",
+          "SYN_SOTOS_IND_01"
+        ],
+        "participant_nodes": [
+          "KAB_CASE_b678_001",
+          "KAB_CASE_b678_002",
+          "KAB_CASE_b678_003",
+          "KAB_CASE_b678_004",
+          "KAB_CASE_b678_005",
+          "KAB_CASE_b678_006",
+          "KAB_CASE_b678_007",
+          "KAB_CASE_b678_008",
+          "KAB_CASE_b678_009",
+          "KAB_CASE_b678_010",
+          "KAB_CASE_b678_011",
+          "KAB_CASE_b678_012",
+          "KAB_CASE_b678_013",
+          "KAB_CASE_b678_014",
+          "KAB_CTRL_3d93_001",
+          "KAB_CTRL_3d93_002",
+          "KAB_CTRL_3d93_003",
+          "KAB_CTRL_3d93_004",
+          "KAB_CTRL_3d93_005",
+          "KAB_CTRL_3d93_006",
+          "KAB_CTRL_3d93_007",
+          "KAB_CTRL_3d93_008",
+          "KAB_CTRL_3d93_009",
+          "KAB_CTRL_3d93_010",
+          "KAB_CTRL_3d93_011",
+          "KAB_CTRL_3d93_012",
+          "KAB_CTRL_3d93_013",
+          "KAB_CTRL_3d93_014",
+          "KAB_CTRL_3d93_015",
+          "KAB_CTRL_3d93_016",
+          "SOT_CASE_f862_001",
+          "SOT_CASE_f862_002",
+          "SOT_CASE_f862_003",
+          "SOT_CASE_f862_004",
+          "SOT_CASE_f862_005",
+          "SOT_CASE_f862_006",
+          "SOT_CASE_f862_007",
+          "SOT_CASE_f862_008",
+          "SOT_CASE_f862_009",
+          "SOT_CASE_f862_010",
+          "SOT_CASE_f862_011",
+          "SOT_CASE_f862_012",
+          "SOT_CTRL_8917_001",
+          "SOT_CTRL_8917_002",
+          "SOT_CTRL_8917_003",
+          "SOT_CTRL_8917_004",
+          "SOT_CTRL_8917_005",
+          "SOT_CTRL_8917_006",
+          "SOT_CTRL_8917_007",
+          "SOT_CTRL_8917_008",
+          "SOT_CTRL_8917_009",
+          "SOT_CTRL_8917_010",
+          "SOT_CTRL_8917_011",
+          "SOT_CTRL_8917_012",
+          "SOT_CTRL_8917_013",
+          "SOT_CTRL_8917_014"
+        ],
+        "bipartite_edges": [
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_004",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_005",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_006",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_007",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_008",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_009",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_010",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_011",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_012",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_013",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CASE_b678_014",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_004",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_005",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_006",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_007",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_008",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_009",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_010",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_011",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_012",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_013",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_014",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_015",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "participant_id": "KAB_CTRL_3d93_016",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_004",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_005",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_006",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_007",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_008",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_009",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_010",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_011",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CASE_f862_012",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_004",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_005",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_006",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_007",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_008",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_009",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_010",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_011",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_012",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_013",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "participant_id": "SOT_CTRL_8917_014",
+            "role": "control"
+          }
+        ],
+        "participant_overlaps": [],
+        "cohort_overlap_edges": [],
+        "dependency_components": [
+          [
+            "SYN_KABUKI_REF_01"
+          ],
+          [
+            "SYN_SOTOS_IND_01"
+          ]
+        ],
+        "cohort_assessments": [
+          {
+            "cohort_id": "SYN_KABUKI_REF_01",
+            "disease_label": "Kabuki_KMT2D",
+            "platform": "Illumina450K",
+            "tissue": "whole_blood",
+            "n_cases": 14,
+            "n_controls": 16,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 380000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.844444,
+            "shared_control_partners": [],
+            "shared_participant_partners": [],
+            "blocking_reasons": [],
+            "admitted_as_independent_replication": true,
+            "requires_joint_model": false,
+            "replication_label": "independent_external_replication"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_IND_01",
+            "disease_label": "Sotos_NSD1",
+            "platform": "IlluminaEPIC",
+            "tissue": "whole_blood",
+            "n_cases": 12,
+            "n_controls": 14,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 375000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.833333,
+            "shared_control_partners": [],
+            "shared_participant_partners": [],
+            "blocking_reasons": [],
+            "admitted_as_independent_replication": true,
+            "requires_joint_model": false,
+            "replication_label": "independent_external_replication"
+          }
+        ],
+        "independent_cohort_ids": [
+          "SYN_KABUKI_REF_01",
+          "SYN_SOTOS_IND_01"
+        ],
+        "joint_model_required_cohort_ids": [],
+        "blocked_cohort_ids": [],
+        "summary": {
+          "n_cohorts": 2,
+          "n_participants": 56,
+          "n_bipartite_edges": 56,
+          "n_shared_control_participants": 0,
+          "n_total_overlapping_participants": 0,
+          "n_cohort_overlap_edges": 0,
+          "n_dependency_components": 2,
+          "n_independent_cohorts": 2,
+          "n_joint_model_required_cohorts": 0,
+          "n_blocked_cohorts": 0
+        }
+      },
+      "n2_decision": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "disposition": "p1_extension",
+        "decision_reason": "independent_shared_concordance_supports_p1_extension",
+        "e5_e6_handoff_eligible": false,
+        "n_independent_cohorts": 2,
+        "n_joint_model_cohorts": 0,
+        "n_blocked_cohorts": 0,
+        "n_tested_regions": 20,
+        "n_shared_concordant": 10,
+        "n_disease_divergent": 2,
+        "n_unresolved": 8,
+        "concordant_fraction": 0.5,
+        "divergent_fraction": 0.1,
+        "reference_region_coverage": 0.85,
+        "coverage_gate_passed": true,
+        "independent_provenance_gate_passed": true,
+        "joint_covariance_gate_passed": true,
+        "blocking_notes": []
+      }
+    },
+    "shared_control_overlap": {
+      "scenario_name": "shared_control_overlap",
+      "description": "GSE74432-style Sotos and Weaver blood arms sharing identical controls; blocked from independent external replication and held to supporting context.",
+      "expected_disposition": "supporting_context_only",
+      "observed_disposition": "supporting_context_only",
+      "expected_independent_cohorts": [],
+      "observed_independent_cohorts": [],
+      "expected_blocked_cohorts": [
+        "SYN_GSE74432_SOTOS",
+        "SYN_GSE74432_WEAVER"
+      ],
+      "observed_blocked_cohorts": [
+        "SYN_GSE74432_SOTOS",
+        "SYN_GSE74432_WEAVER"
+      ],
+      "blocked_independent_invariant_ok": true,
+      "check_passed": true,
+      "provenance_graph": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "thresholds": {
+          "min_cases_per_arm": 5,
+          "min_controls_per_arm": 5,
+          "min_common_probe_coverage": 0.7,
+          "reference_tissue": "whole_blood",
+          "compatible_platforms": [
+            "Illumina450K",
+            "IlluminaEPIC"
+          ]
+        },
+        "cohort_nodes": [
+          "SYN_GSE74432_SOTOS",
+          "SYN_GSE74432_WEAVER"
+        ],
+        "participant_nodes": [
+          "G74_SOT_CASE_4482_001",
+          "G74_SOT_CASE_4482_002",
+          "G74_SOT_CASE_4482_003",
+          "G74_SOT_CASE_4482_004",
+          "G74_SOT_CASE_4482_005",
+          "G74_SOT_CASE_4482_006",
+          "G74_SOT_CASE_4482_007",
+          "G74_SOT_CASE_4482_008",
+          "G74_SOT_CASE_4482_009",
+          "G74_SOT_CASE_4482_010",
+          "G74_SOT_CASE_4482_011",
+          "G74_SOT_CASE_4482_012",
+          "G74_SOT_CASE_4482_013",
+          "G74_SOT_CASE_4482_014",
+          "G74_SOT_CASE_4482_015",
+          "G74_SOT_CASE_4482_016",
+          "G74_WEA_CASE_763f_001",
+          "G74_WEA_CASE_763f_002",
+          "G74_WEA_CASE_763f_003",
+          "G74_WEA_CASE_763f_004",
+          "G74_WEA_CASE_763f_005",
+          "G74_WEA_CASE_763f_006",
+          "G74_WEA_CASE_763f_007",
+          "G74_WEA_CASE_763f_008",
+          "SHARED_BLOOD_CTRL_a8b6_001",
+          "SHARED_BLOOD_CTRL_a8b6_002",
+          "SHARED_BLOOD_CTRL_a8b6_003",
+          "SHARED_BLOOD_CTRL_a8b6_004",
+          "SHARED_BLOOD_CTRL_a8b6_005",
+          "SHARED_BLOOD_CTRL_a8b6_006",
+          "SHARED_BLOOD_CTRL_a8b6_007",
+          "SHARED_BLOOD_CTRL_a8b6_008",
+          "SHARED_BLOOD_CTRL_a8b6_009",
+          "SHARED_BLOOD_CTRL_a8b6_010",
+          "SHARED_BLOOD_CTRL_a8b6_011",
+          "SHARED_BLOOD_CTRL_a8b6_012",
+          "SHARED_BLOOD_CTRL_a8b6_013",
+          "SHARED_BLOOD_CTRL_a8b6_014",
+          "SHARED_BLOOD_CTRL_a8b6_015",
+          "SHARED_BLOOD_CTRL_a8b6_016",
+          "SHARED_BLOOD_CTRL_a8b6_017",
+          "SHARED_BLOOD_CTRL_a8b6_018",
+          "SHARED_BLOOD_CTRL_a8b6_019",
+          "SHARED_BLOOD_CTRL_a8b6_020"
+        ],
+        "bipartite_edges": [
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_004",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_005",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_006",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_007",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_008",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_009",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_010",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_011",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_012",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_013",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_014",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_015",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "G74_SOT_CASE_4482_016",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_004",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_005",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_006",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_007",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_008",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_009",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_010",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_011",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_012",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_013",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_014",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_015",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_016",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_017",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_018",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_019",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_020",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_004",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_005",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_006",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_007",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "G74_WEA_CASE_763f_008",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_004",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_005",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_006",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_007",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_008",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_009",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_010",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_011",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_012",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_013",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_014",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_015",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_016",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_017",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_018",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_019",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_020",
+            "role": "control"
+          }
+        ],
+        "participant_overlaps": [
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_001",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_002",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_003",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_004",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_005",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_006",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_007",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_008",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_009",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_010",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_011",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_012",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_013",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_014",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_015",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_016",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_017",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_018",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_019",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          },
+          {
+            "participant_id": "SHARED_BLOOD_CTRL_a8b6_020",
+            "cohorts": [
+              "SYN_GSE74432_SOTOS",
+              "SYN_GSE74432_WEAVER"
+            ],
+            "roles_by_cohort": {
+              "SYN_GSE74432_SOTOS": "control",
+              "SYN_GSE74432_WEAVER": "control"
+            },
+            "overlap_kind": "shared_control"
+          }
+        ],
+        "cohort_overlap_edges": [
+          {
+            "cohort_a": "SYN_GSE74432_SOTOS",
+            "cohort_b": "SYN_GSE74432_WEAVER",
+            "shared_control_ids": [
+              "SHARED_BLOOD_CTRL_a8b6_001",
+              "SHARED_BLOOD_CTRL_a8b6_002",
+              "SHARED_BLOOD_CTRL_a8b6_003",
+              "SHARED_BLOOD_CTRL_a8b6_004",
+              "SHARED_BLOOD_CTRL_a8b6_005",
+              "SHARED_BLOOD_CTRL_a8b6_006",
+              "SHARED_BLOOD_CTRL_a8b6_007",
+              "SHARED_BLOOD_CTRL_a8b6_008",
+              "SHARED_BLOOD_CTRL_a8b6_009",
+              "SHARED_BLOOD_CTRL_a8b6_010",
+              "SHARED_BLOOD_CTRL_a8b6_011",
+              "SHARED_BLOOD_CTRL_a8b6_012",
+              "SHARED_BLOOD_CTRL_a8b6_013",
+              "SHARED_BLOOD_CTRL_a8b6_014",
+              "SHARED_BLOOD_CTRL_a8b6_015",
+              "SHARED_BLOOD_CTRL_a8b6_016",
+              "SHARED_BLOOD_CTRL_a8b6_017",
+              "SHARED_BLOOD_CTRL_a8b6_018",
+              "SHARED_BLOOD_CTRL_a8b6_019",
+              "SHARED_BLOOD_CTRL_a8b6_020"
+            ],
+            "shared_case_ids": [],
+            "cross_role_ids": [],
+            "total_shared_participants": 20
+          }
+        ],
+        "dependency_components": [
+          [
+            "SYN_GSE74432_SOTOS",
+            "SYN_GSE74432_WEAVER"
+          ]
+        ],
+        "cohort_assessments": [
+          {
+            "cohort_id": "SYN_GSE74432_SOTOS",
+            "disease_label": "Sotos_NSD1",
+            "platform": "Illumina450K",
+            "tissue": "whole_blood",
+            "n_cases": 16,
+            "n_controls": 20,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 390000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.866667,
+            "shared_control_partners": [
+              "SYN_GSE74432_WEAVER"
+            ],
+            "shared_participant_partners": [
+              "SYN_GSE74432_WEAVER"
+            ],
+            "blocking_reasons": [
+              "shared_control_overlap"
+            ],
+            "admitted_as_independent_replication": false,
+            "requires_joint_model": true,
+            "replication_label": "shared_control_joint_model_required"
+          },
+          {
+            "cohort_id": "SYN_GSE74432_WEAVER",
+            "disease_label": "Weaver_EZH2",
+            "platform": "Illumina450K",
+            "tissue": "whole_blood",
+            "n_cases": 8,
+            "n_controls": 20,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 390000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.866667,
+            "shared_control_partners": [
+              "SYN_GSE74432_SOTOS"
+            ],
+            "shared_participant_partners": [
+              "SYN_GSE74432_SOTOS"
+            ],
+            "blocking_reasons": [
+              "shared_control_overlap"
+            ],
+            "admitted_as_independent_replication": false,
+            "requires_joint_model": true,
+            "replication_label": "shared_control_joint_model_required"
+          }
+        ],
+        "independent_cohort_ids": [],
+        "joint_model_required_cohort_ids": [
+          "SYN_GSE74432_SOTOS",
+          "SYN_GSE74432_WEAVER"
+        ],
+        "blocked_cohort_ids": [
+          "SYN_GSE74432_SOTOS",
+          "SYN_GSE74432_WEAVER"
+        ],
+        "summary": {
+          "n_cohorts": 2,
+          "n_participants": 44,
+          "n_bipartite_edges": 64,
+          "n_shared_control_participants": 20,
+          "n_total_overlapping_participants": 20,
+          "n_cohort_overlap_edges": 1,
+          "n_dependency_components": 1,
+          "n_independent_cohorts": 0,
+          "n_joint_model_required_cohorts": 2,
+          "n_blocked_cohorts": 2
+        }
+      },
+      "n2_decision": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "disposition": "supporting_context_only",
+        "decision_reason": "shared_control_joint_contrast_lacks_independent_replication",
+        "e5_e6_handoff_eligible": false,
+        "n_independent_cohorts": 0,
+        "n_joint_model_cohorts": 2,
+        "n_blocked_cohorts": 2,
+        "n_tested_regions": 20,
+        "n_shared_concordant": 8,
+        "n_disease_divergent": 4,
+        "n_unresolved": 8,
+        "concordant_fraction": 0.4,
+        "divergent_fraction": 0.2,
+        "reference_region_coverage": 0.86,
+        "coverage_gate_passed": true,
+        "independent_provenance_gate_passed": false,
+        "joint_covariance_gate_passed": true,
+        "blocking_notes": [
+          "no_independent_external_replication_cohort_verified"
+        ]
+      }
+    },
+    "small_arm_and_assay_defects": {
+      "scenario_name": "small_arm_and_assay_defects",
+      "description": "Two TBRS cases without native controls, three EPIC Sotos cases with pooled parental DNA, and a low-coverage fibroblast arm; held at hold_or_stop.",
+      "expected_disposition": "hold_or_stop",
+      "observed_disposition": "hold_or_stop",
+      "expected_independent_cohorts": [],
+      "observed_independent_cohorts": [],
+      "expected_blocked_cohorts": [
+        "SYN_FIBRO_LOWCOV_01",
+        "SYN_SOTOS_EPIC_POOL",
+        "SYN_TBRS_SMALL_01"
+      ],
+      "observed_blocked_cohorts": [
+        "SYN_FIBRO_LOWCOV_01",
+        "SYN_SOTOS_EPIC_POOL",
+        "SYN_TBRS_SMALL_01"
+      ],
+      "blocked_independent_invariant_ok": true,
+      "check_passed": true,
+      "provenance_graph": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "thresholds": {
+          "min_cases_per_arm": 5,
+          "min_controls_per_arm": 5,
+          "min_common_probe_coverage": 0.7,
+          "reference_tissue": "whole_blood",
+          "compatible_platforms": [
+            "Illumina450K",
+            "IlluminaEPIC"
+          ]
+        },
+        "cohort_nodes": [
+          "SYN_FIBRO_LOWCOV_01",
+          "SYN_SOTOS_EPIC_POOL",
+          "SYN_TBRS_SMALL_01"
+        ],
+        "participant_nodes": [
+          "EPIC_SOT_CASE_844d_001",
+          "EPIC_SOT_CASE_844d_002",
+          "EPIC_SOT_CASE_844d_003",
+          "EPIC_SOT_CTRL_2f93_001",
+          "EPIC_SOT_CTRL_2f93_002",
+          "EPIC_SOT_CTRL_2f93_003",
+          "FIB_CASE_908e_001",
+          "FIB_CASE_908e_002",
+          "FIB_CASE_908e_003",
+          "FIB_CASE_908e_004",
+          "FIB_CASE_908e_005",
+          "FIB_CASE_908e_006",
+          "FIB_CTRL_172d_001",
+          "FIB_CTRL_172d_002",
+          "FIB_CTRL_172d_003",
+          "FIB_CTRL_172d_004",
+          "FIB_CTRL_172d_005",
+          "FIB_CTRL_172d_006",
+          "TBRS_CASE_21dc_001",
+          "TBRS_CASE_21dc_002"
+        ],
+        "bipartite_edges": [
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CASE_908e_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CASE_908e_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CASE_908e_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CASE_908e_004",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CASE_908e_005",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CASE_908e_006",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CTRL_172d_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CTRL_172d_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CTRL_172d_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CTRL_172d_004",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CTRL_172d_005",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "participant_id": "FIB_CTRL_172d_006",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC_POOL",
+            "participant_id": "EPIC_SOT_CASE_844d_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC_POOL",
+            "participant_id": "EPIC_SOT_CASE_844d_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC_POOL",
+            "participant_id": "EPIC_SOT_CASE_844d_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC_POOL",
+            "participant_id": "EPIC_SOT_CTRL_2f93_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC_POOL",
+            "participant_id": "EPIC_SOT_CTRL_2f93_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC_POOL",
+            "participant_id": "EPIC_SOT_CTRL_2f93_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_TBRS_SMALL_01",
+            "participant_id": "TBRS_CASE_21dc_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_TBRS_SMALL_01",
+            "participant_id": "TBRS_CASE_21dc_002",
+            "role": "case"
+          }
+        ],
+        "participant_overlaps": [],
+        "cohort_overlap_edges": [],
+        "dependency_components": [
+          [
+            "SYN_FIBRO_LOWCOV_01"
+          ],
+          [
+            "SYN_SOTOS_EPIC_POOL"
+          ],
+          [
+            "SYN_TBRS_SMALL_01"
+          ]
+        ],
+        "cohort_assessments": [
+          {
+            "cohort_id": "SYN_FIBRO_LOWCOV_01",
+            "disease_label": "Weaver_EZH2",
+            "platform": "TargetedBisulfite",
+            "tissue": "dermal_fibroblast",
+            "n_cases": 6,
+            "n_controls": 6,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 120000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.266667,
+            "shared_control_partners": [],
+            "shared_participant_partners": [],
+            "blocking_reasons": [
+              "incompatible_tissue",
+              "incompatible_platform",
+              "low_common_probe_coverage"
+            ],
+            "admitted_as_independent_replication": false,
+            "requires_joint_model": false,
+            "replication_label": "blocked_ineligible"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EPIC_POOL",
+            "disease_label": "Sotos_NSD1",
+            "platform": "IlluminaEPIC",
+            "tissue": "whole_blood",
+            "n_cases": 3,
+            "n_controls": 3,
+            "pooled_control": true,
+            "parental_pool": true,
+            "common_probe_count": 365000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.811111,
+            "shared_control_partners": [],
+            "shared_participant_partners": [],
+            "blocking_reasons": [
+              "pooled_control_assay",
+              "pooled_parental_dna",
+              "insufficient_case_arm",
+              "insufficient_control_arm"
+            ],
+            "admitted_as_independent_replication": false,
+            "requires_joint_model": false,
+            "replication_label": "corroborative_or_descriptive_only"
+          },
+          {
+            "cohort_id": "SYN_TBRS_SMALL_01",
+            "disease_label": "TBRS_DNMT3A",
+            "platform": "IlluminaEPIC",
+            "tissue": "whole_blood",
+            "n_cases": 2,
+            "n_controls": 0,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 360000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.8,
+            "shared_control_partners": [],
+            "shared_participant_partners": [],
+            "blocking_reasons": [
+              "insufficient_case_arm",
+              "missing_native_controls"
+            ],
+            "admitted_as_independent_replication": false,
+            "requires_joint_model": false,
+            "replication_label": "corroborative_or_descriptive_only"
+          }
+        ],
+        "independent_cohort_ids": [],
+        "joint_model_required_cohort_ids": [],
+        "blocked_cohort_ids": [
+          "SYN_FIBRO_LOWCOV_01",
+          "SYN_SOTOS_EPIC_POOL",
+          "SYN_TBRS_SMALL_01"
+        ],
+        "summary": {
+          "n_cohorts": 3,
+          "n_participants": 20,
+          "n_bipartite_edges": 20,
+          "n_shared_control_participants": 0,
+          "n_total_overlapping_participants": 0,
+          "n_cohort_overlap_edges": 0,
+          "n_dependency_components": 3,
+          "n_independent_cohorts": 0,
+          "n_joint_model_required_cohorts": 0,
+          "n_blocked_cohorts": 3
+        }
+      },
+      "n2_decision": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "disposition": "hold_or_stop",
+        "decision_reason": "insufficient_region_coverage_or_tested_family",
+        "e5_e6_handoff_eligible": false,
+        "n_independent_cohorts": 0,
+        "n_joint_model_cohorts": 0,
+        "n_blocked_cohorts": 3,
+        "n_tested_regions": 6,
+        "n_shared_concordant": 1,
+        "n_disease_divergent": 0,
+        "n_unresolved": 5,
+        "concordant_fraction": 0.166667,
+        "divergent_fraction": 0.0,
+        "reference_region_coverage": 0.28,
+        "coverage_gate_passed": false,
+        "independent_provenance_gate_passed": false,
+        "joint_covariance_gate_passed": true,
+        "blocking_notes": [
+          "reference_region_coverage_or_tested_family_below_threshold",
+          "no_independent_external_replication_cohort_verified"
+        ]
+      }
+    },
+    "divergent_distinct_transfer": {
+      "scenario_name": "divergent_distinct_transfer",
+      "description": "Two disjoint independent comparator cohorts with high coverage, distinct shared and disease-divergent signal, and E5/E6 readiness routing to P2.",
+      "expected_disposition": "p2_combined_e5_e6",
+      "observed_disposition": "p2_combined_e5_e6",
+      "expected_independent_cohorts": [
+        "SYN_SOTOS_EXT_02",
+        "SYN_WEAVER_EXT_02"
+      ],
+      "observed_independent_cohorts": [
+        "SYN_SOTOS_EXT_02",
+        "SYN_WEAVER_EXT_02"
+      ],
+      "expected_blocked_cohorts": [],
+      "observed_blocked_cohorts": [],
+      "blocked_independent_invariant_ok": true,
+      "check_passed": true,
+      "provenance_graph": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "thresholds": {
+          "min_cases_per_arm": 5,
+          "min_controls_per_arm": 5,
+          "min_common_probe_coverage": 0.7,
+          "reference_tissue": "whole_blood",
+          "compatible_platforms": [
+            "Illumina450K",
+            "IlluminaEPIC"
+          ]
+        },
+        "cohort_nodes": [
+          "SYN_SOTOS_EXT_02",
+          "SYN_WEAVER_EXT_02"
+        ],
+        "participant_nodes": [
+          "EXT_SOT_CASE_7f4e_001",
+          "EXT_SOT_CASE_7f4e_002",
+          "EXT_SOT_CASE_7f4e_003",
+          "EXT_SOT_CASE_7f4e_004",
+          "EXT_SOT_CASE_7f4e_005",
+          "EXT_SOT_CASE_7f4e_006",
+          "EXT_SOT_CASE_7f4e_007",
+          "EXT_SOT_CASE_7f4e_008",
+          "EXT_SOT_CASE_7f4e_009",
+          "EXT_SOT_CASE_7f4e_010",
+          "EXT_SOT_CASE_7f4e_011",
+          "EXT_SOT_CASE_7f4e_012",
+          "EXT_SOT_CASE_7f4e_013",
+          "EXT_SOT_CASE_7f4e_014",
+          "EXT_SOT_CASE_7f4e_015",
+          "EXT_SOT_CTRL_37e8_001",
+          "EXT_SOT_CTRL_37e8_002",
+          "EXT_SOT_CTRL_37e8_003",
+          "EXT_SOT_CTRL_37e8_004",
+          "EXT_SOT_CTRL_37e8_005",
+          "EXT_SOT_CTRL_37e8_006",
+          "EXT_SOT_CTRL_37e8_007",
+          "EXT_SOT_CTRL_37e8_008",
+          "EXT_SOT_CTRL_37e8_009",
+          "EXT_SOT_CTRL_37e8_010",
+          "EXT_SOT_CTRL_37e8_011",
+          "EXT_SOT_CTRL_37e8_012",
+          "EXT_SOT_CTRL_37e8_013",
+          "EXT_SOT_CTRL_37e8_014",
+          "EXT_SOT_CTRL_37e8_015",
+          "EXT_SOT_CTRL_37e8_016",
+          "EXT_SOT_CTRL_37e8_017",
+          "EXT_SOT_CTRL_37e8_018",
+          "EXT_WEA_CASE_d2cd_001",
+          "EXT_WEA_CASE_d2cd_002",
+          "EXT_WEA_CASE_d2cd_003",
+          "EXT_WEA_CASE_d2cd_004",
+          "EXT_WEA_CASE_d2cd_005",
+          "EXT_WEA_CASE_d2cd_006",
+          "EXT_WEA_CASE_d2cd_007",
+          "EXT_WEA_CASE_d2cd_008",
+          "EXT_WEA_CASE_d2cd_009",
+          "EXT_WEA_CASE_d2cd_010",
+          "EXT_WEA_CTRL_f68a_001",
+          "EXT_WEA_CTRL_f68a_002",
+          "EXT_WEA_CTRL_f68a_003",
+          "EXT_WEA_CTRL_f68a_004",
+          "EXT_WEA_CTRL_f68a_005",
+          "EXT_WEA_CTRL_f68a_006",
+          "EXT_WEA_CTRL_f68a_007",
+          "EXT_WEA_CTRL_f68a_008",
+          "EXT_WEA_CTRL_f68a_009",
+          "EXT_WEA_CTRL_f68a_010",
+          "EXT_WEA_CTRL_f68a_011",
+          "EXT_WEA_CTRL_f68a_012",
+          "EXT_WEA_CTRL_f68a_013",
+          "EXT_WEA_CTRL_f68a_014"
+        ],
+        "bipartite_edges": [
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_004",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_005",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_006",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_007",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_008",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_009",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_010",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_011",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_012",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_013",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_014",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CASE_7f4e_015",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_004",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_005",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_006",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_007",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_008",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_009",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_010",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_011",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_012",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_013",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_014",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_015",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_016",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_017",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "participant_id": "EXT_SOT_CTRL_37e8_018",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_001",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_002",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_003",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_004",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_005",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_006",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_007",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_008",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_009",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CASE_d2cd_010",
+            "role": "case"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_001",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_002",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_003",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_004",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_005",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_006",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_007",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_008",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_009",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_010",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_011",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_012",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_013",
+            "role": "control"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "participant_id": "EXT_WEA_CTRL_f68a_014",
+            "role": "control"
+          }
+        ],
+        "participant_overlaps": [],
+        "cohort_overlap_edges": [],
+        "dependency_components": [
+          [
+            "SYN_SOTOS_EXT_02"
+          ],
+          [
+            "SYN_WEAVER_EXT_02"
+          ]
+        ],
+        "cohort_assessments": [
+          {
+            "cohort_id": "SYN_SOTOS_EXT_02",
+            "disease_label": "Sotos_NSD1",
+            "platform": "Illumina450K",
+            "tissue": "whole_blood",
+            "n_cases": 15,
+            "n_controls": 18,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 395000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.877778,
+            "shared_control_partners": [],
+            "shared_participant_partners": [],
+            "blocking_reasons": [],
+            "admitted_as_independent_replication": true,
+            "requires_joint_model": false,
+            "replication_label": "independent_external_replication"
+          },
+          {
+            "cohort_id": "SYN_WEAVER_EXT_02",
+            "disease_label": "Weaver_EZH2",
+            "platform": "IlluminaEPIC",
+            "tissue": "whole_blood",
+            "n_cases": 10,
+            "n_controls": 14,
+            "pooled_control": false,
+            "parental_pool": false,
+            "common_probe_count": 385000,
+            "total_probe_count": 450000,
+            "common_probe_coverage": 0.855556,
+            "shared_control_partners": [],
+            "shared_participant_partners": [],
+            "blocking_reasons": [],
+            "admitted_as_independent_replication": true,
+            "requires_joint_model": false,
+            "replication_label": "independent_external_replication"
+          }
+        ],
+        "independent_cohort_ids": [
+          "SYN_SOTOS_EXT_02",
+          "SYN_WEAVER_EXT_02"
+        ],
+        "joint_model_required_cohort_ids": [],
+        "blocked_cohort_ids": [],
+        "summary": {
+          "n_cohorts": 2,
+          "n_participants": 57,
+          "n_bipartite_edges": 57,
+          "n_shared_control_participants": 0,
+          "n_total_overlapping_participants": 0,
+          "n_cohort_overlap_edges": 0,
+          "n_dependency_components": 2,
+          "n_independent_cohorts": 2,
+          "n_joint_model_required_cohorts": 0,
+          "n_blocked_cohorts": 0
+        }
+      },
+      "n2_decision": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+        "promotes_t03_results": false,
+        "admits_real_cohorts": false,
+        "disposition": "p2_combined_e5_e6",
+        "decision_reason": "distinct_cross_disease_transfer_and_divergence_verified",
+        "e5_e6_handoff_eligible": true,
+        "n_independent_cohorts": 2,
+        "n_joint_model_cohorts": 0,
+        "n_blocked_cohorts": 0,
+        "n_tested_regions": 24,
+        "n_shared_concordant": 7,
+        "n_disease_divergent": 9,
+        "n_unresolved": 8,
+        "concordant_fraction": 0.291667,
+        "divergent_fraction": 0.375,
+        "reference_region_coverage": 0.88,
+        "coverage_gate_passed": true,
+        "independent_provenance_gate_passed": true,
+        "joint_covariance_gate_passed": true,
+        "blocking_notes": []
+      }
+    }
+  }
+}
