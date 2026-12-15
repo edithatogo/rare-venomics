@@ -1,0 +1,857 @@
+{
+  "schema_version": 1,
+  "scope": "offline_synthetic_qualification_only; promotes_t02_results=False; admits_real_cohorts=False",
+  "seed": 20261215,
+  "promotes_t02_results": false,
+  "admits_real_cohorts": false,
+  "all_checks_passed": true,
+  "scenarios": {
+    "balanced_concordant_pass": {
+      "expected_disposition": "pass_covariate_adjusted",
+      "observed_disposition": "pass_covariate_adjusted",
+      "check_passed": true,
+      "invariant_checks": {
+        "disposition_matches": true,
+        "non_promoting": true,
+        "fwl_exact": true,
+        "high_platform_ccc": true,
+        "low_case_vif": true
+      },
+      "audit": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t02_results=False; admits_real_cohorts=False",
+        "promotes_t02_results": false,
+        "admits_real_cohorts": false,
+        "reference_schema_mirror": "GSE86829_HM450_vs_GSE86831_EPIC_synthetic_only",
+        "record_count": 64,
+        "specimen_pair_count": 32,
+        "dataset_sha256": "c07898784ef82766163ad770492c2207c2d204f26f000f1b937f0847accb3f24",
+        "thresholds": {
+          "min_ccc": 0.9,
+          "max_abs_bias": 0.25,
+          "min_age_ccc": 0.9,
+          "max_age_abs_bias": 1.5,
+          "max_vif": 5.0,
+          "max_abs_smd": 0.5
+        },
+        "disposition": "pass_covariate_adjusted",
+        "platform_concordance_passed": true,
+        "collinearity_passed": true,
+        "blocking_reasons": [],
+        "probe_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 0.1685319375,
+          "mean_epic": 0.174728,
+          "sd_hm450": 0.5605706077999071,
+          "sd_epic": 0.5665646129912024,
+          "ccc": 0.996847551164283,
+          "pearson_r": 0.9969661274366813,
+          "bias": 0.006196062499999993,
+          "sd_diff": 0.04430621549270813,
+          "mad": 0.03404068749999999,
+          "median_abs_diff": 0.02667750000000002,
+          "rmse": 0.04404641754941597,
+          "bland_altman_loa_lower": -0.08064411986570794,
+          "bland_altman_loa_upper": 0.09303624486570791
+        },
+        "epigenetic_age_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 10.62009696875,
+          "mean_epic": 10.63770240625,
+          "sd_hm450": 4.7913612814591735,
+          "sd_epic": 4.771874075393689,
+          "ccc": 0.9993105678645476,
+          "pearson_r": 0.9993258588376572,
+          "bias": 0.017605437499999974,
+          "sd_diff": 0.17665381905533403,
+          "mad": 0.1441228750000001,
+          "median_abs_diff": 0.12179550000000017,
+          "rmse": 0.17476074458545465,
+          "bland_altman_loa_lower": -0.32863604784845474,
+          "bland_altman_loa_upper": 0.3638469228484547
+        },
+        "covariate_diagnostics": {
+          "specimen_count": 32,
+          "case_count": 16,
+          "control_count": 16,
+          "mean_raw_age_diff": 0.16352156249999977,
+          "dropped_reference_cell_type": "Gran",
+          "design_terms": [
+            "intercept",
+            "case_status",
+            "chronological_age",
+            "age_acceleration",
+            "Bcell",
+            "CD4T",
+            "CD8T",
+            "Mono",
+            "NK"
+          ],
+          "design_full_rank": true,
+          "covariate_balance": [
+            {
+              "covariate": "age_acceleration",
+              "mean_cases": 0.055809788623006645,
+              "sd_cases": 0.4642640210551844,
+              "mean_controls": -0.055809788623005924,
+              "sd_controls": 0.4671439381787797,
+              "pooled_sd": 0.4657062057904684,
+              "smd": 0.23967809717406408,
+              "imbalanced": false
+            },
+            {
+              "covariate": "chronological_age",
+              "mean_cases": 10.4379375,
+              "sd_cases": 4.749216923925459,
+              "mean_controls": 10.49281875,
+              "sd_controls": 4.814094664935281,
+              "pooled_sd": 4.781765826212025,
+              "smd": -0.01147719315303122,
+              "imbalanced": false
+            },
+            {
+              "covariate": "epigenetic_age",
+              "mean_cases": 10.656951625,
+              "sd_cases": 4.830699400520362,
+              "mean_controls": 10.60084775,
+              "sd_controls": 4.888632779630467,
+              "pooled_sd": 4.859752419221852,
+              "smd": 0.011544595312734718,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Bcell",
+              "mean_cases": 0.07746921875,
+              "sd_cases": 0.009209444905401466,
+              "mean_controls": 0.08185609375,
+              "sd_controls": 0.012091728047469408,
+              "pooled_sd": 0.010747645384910673,
+              "smd": -0.4081707986159481,
+              "imbalanced": false
+            },
+            {
+              "covariate": "CD4T",
+              "mean_cases": 0.1787465625,
+              "sd_cases": 0.01695881267844244,
+              "mean_controls": 0.1810611875,
+              "sd_controls": 0.014237429833453087,
+              "pooled_sd": 0.015657358265764375,
+              "smd": -0.14782985486517444,
+              "imbalanced": false
+            },
+            {
+              "covariate": "CD8T",
+              "mean_cases": 0.1028920625,
+              "sd_cases": 0.011744039469556464,
+              "mean_controls": 0.09318340625,
+              "sd_controls": 0.010852131357815924,
+              "pooled_sd": 0.011306883259099117,
+              "smd": 0.858650083097572,
+              "imbalanced": true
+            },
+            {
+              "covariate": "Gran",
+              "mean_cases": 0.5017863124999999,
+              "sd_cases": 0.023541021983532622,
+              "mean_controls": 0.4976111875,
+              "sd_controls": 0.019451753610643083,
+              "pooled_sd": 0.021593406801131827,
+              "smd": 0.1933518429236977,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Mono",
+              "mean_cases": 0.08079790625,
+              "sd_cases": 0.009670961274555821,
+              "mean_controls": 0.08208415625,
+              "sd_controls": 0.009962310079693277,
+              "pooled_sd": 0.009817716488520043,
+              "smd": -0.13101315377196196,
+              "imbalanced": false
+            },
+            {
+              "covariate": "NK",
+              "mean_cases": 0.0583079375,
+              "sd_cases": 0.010610560363579607,
+              "mean_controls": 0.06420396875,
+              "sd_controls": 0.007217498916911939,
+              "pooled_sd": 0.009074036638806116,
+              "smd": -0.6497693898198497,
+              "imbalanced": true
+            }
+          ],
+          "max_abs_smd_observed": 0.858650083097572,
+          "imbalanced_covariates": [
+            "CD8T",
+            "NK"
+          ],
+          "vif_by_term": {
+            "case_status": 1.47430682833748,
+            "chronological_age": 1.3674512243006507,
+            "age_acceleration": 1.3681243368354683,
+            "Bcell": 1.1834135179297,
+            "CD4T": 1.3115361216402863,
+            "CD8T": 1.7295906070070255,
+            "Mono": 1.4711027746639722,
+            "NK": 1.4966286771016755
+          },
+          "case_vif": 1.47430682833748,
+          "max_vif_observed": 1.7295906070070255,
+          "collinear_terms": [],
+          "unadjusted_case_effect": 0.955865375,
+          "unadjusted_se": 0.10249995837800667,
+          "adjusted_case_effect": 0.9415259376204786,
+          "adjusted_se": 0.05214628147591751,
+          "adjusted_t_stat": 18.055476075610482,
+          "adjusted_z_p": 7.144329374802208e-73,
+          "residual_df": 23,
+          "r_squared_adjusted_model": 0.9654790952525825,
+          "fwl_case_effect": 0.9415259376204789,
+          "fwl_consistency_abs_diff": 2.220446049250313e-16,
+          "naive_residualized_case_effect": 0.638622788366382,
+          "se_inflation_ratio": 0.5087444161060898,
+          "effect_attenuation_ratio": 0.9849984759835857
+        }
+      }
+    },
+    "collinear_cell_age_overadjustment": {
+      "expected_disposition": "held_collinear_overadjustment",
+      "observed_disposition": "held_collinear_overadjustment",
+      "check_passed": true,
+      "invariant_checks": {
+        "disposition_matches": true,
+        "non_promoting": true,
+        "fwl_exact": true,
+        "platform_passed": true,
+        "high_case_vif": true
+      },
+      "audit": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t02_results=False; admits_real_cohorts=False",
+        "promotes_t02_results": false,
+        "admits_real_cohorts": false,
+        "reference_schema_mirror": "GSE86829_HM450_vs_GSE86831_EPIC_synthetic_only",
+        "record_count": 64,
+        "specimen_pair_count": 32,
+        "dataset_sha256": "5114d82547eb28a19ee1c2d2b62698bf1eb7214a5ffc6d13870bff1fa2c5702d",
+        "thresholds": {
+          "min_ccc": 0.9,
+          "max_abs_bias": 0.25,
+          "min_age_ccc": 0.9,
+          "max_age_abs_bias": 1.5,
+          "max_vif": 5.0,
+          "max_abs_smd": 0.5
+        },
+        "disposition": "held_collinear_overadjustment",
+        "platform_concordance_passed": true,
+        "collinearity_passed": false,
+        "blocking_reasons": [
+          "VIF threshold exceeded (max_vif=5.00) for terms: case_status, age_acceleration, Bcell, CD4T, CD8T"
+        ],
+        "probe_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 0.18722149999999999,
+          "mean_epic": 0.205961625,
+          "sd_hm450": 0.7036956648227433,
+          "sd_epic": 0.7059213154896437,
+          "ccc": 0.9985319676903224,
+          "pearson_r": 0.9989013006952391,
+          "bias": 0.018740125000000003,
+          "sd_diff": 0.0331137367731376,
+          "mad": 0.030954000000000006,
+          "median_abs_diff": 0.026846999999999982,
+          "rmse": 0.03759581907273733,
+          "bland_altman_loa_lower": -0.046162799075349696,
+          "bland_altman_loa_upper": 0.0836430490753497
+        },
+        "epigenetic_age_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 11.74907109375,
+          "mean_epic": 11.78022946875,
+          "sd_hm450": 4.775923938047964,
+          "sd_epic": 4.780060363652137,
+          "ccc": 0.9990813796047525,
+          "pearson_r": 0.9991036829569114,
+          "bias": 0.031158374999999836,
+          "sd_diff": 0.20234011107821692,
+          "mad": 0.15058518749999983,
+          "median_abs_diff": 0.10358749999999883,
+          "rmse": 0.201576145331144,
+          "bland_altman_loa_lower": -0.3654282427133053,
+          "bland_altman_loa_upper": 0.427744992713305
+        },
+        "covariate_diagnostics": {
+          "specimen_count": 32,
+          "case_count": 16,
+          "control_count": 16,
+          "mean_raw_age_diff": 1.26682215625,
+          "dropped_reference_cell_type": "Gran",
+          "design_terms": [
+            "intercept",
+            "case_status",
+            "chronological_age",
+            "age_acceleration",
+            "Bcell",
+            "CD4T",
+            "CD8T",
+            "Mono",
+            "NK"
+          ],
+          "design_full_rank": true,
+          "covariate_balance": [
+            {
+              "covariate": "age_acceleration",
+              "mean_cases": 1.1423214860188393,
+              "sd_cases": 0.3211949152710241,
+              "mean_controls": -1.1423214860188415,
+              "sd_controls": 0.35983700638348504,
+              "pooled_sd": 0.34106366323531784,
+              "smd": 6.698582166055564,
+              "imbalanced": true
+            },
+            {
+              "covariate": "chronological_age",
+              "mean_cases": 10.50815,
+              "sd_cases": 4.722020783661729,
+              "mean_controls": 10.487506250000001,
+              "sd_controls": 4.75016651321737,
+              "pooled_sd": 4.736114556502249,
+              "smd": 0.004358794483055242,
+              "imbalanced": false
+            },
+            {
+              "covariate": "epigenetic_age",
+              "mean_cases": 12.917210593750001,
+              "sd_cases": 4.718547776644022,
+              "mean_controls": 10.61208996875,
+              "sd_controls": 4.696873208465374,
+              "pooled_sd": 4.707722966407012,
+              "smd": 0.4896466171541303,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Bcell",
+              "mean_cases": 0.0635230625,
+              "sd_cases": 0.007118430929343443,
+              "mean_controls": 0.10043993749999999,
+              "sd_controls": 0.010758274821232568,
+              "pooled_sd": 0.009121746982486413,
+              "smd": -4.047127712583972,
+              "imbalanced": true
+            },
+            {
+              "covariate": "CD4T",
+              "mean_cases": 0.13982159375,
+              "sd_cases": 0.014202151390099019,
+              "mean_controls": 0.22252265625,
+              "sd_controls": 0.011916005660061804,
+              "pooled_sd": 0.013109010164728617,
+              "smd": -6.308719076480485,
+              "imbalanced": true
+            },
+            {
+              "covariate": "CD8T",
+              "mean_cases": 0.07807003125,
+              "sd_cases": 0.010733424868867577,
+              "mean_controls": 0.1179626875,
+              "sd_controls": 0.00934283545089498,
+              "pooled_sd": 0.010062181266458206,
+              "smd": -3.9646131582801263,
+              "imbalanced": true
+            },
+            {
+              "covariate": "Gran",
+              "mean_cases": 0.57746509375,
+              "sd_cases": 0.01952950314884188,
+              "mean_controls": 0.41871971875,
+              "sd_controls": 0.015047353031866604,
+              "pooled_sd": 0.017433076700718236,
+              "smd": 9.105987297896746,
+              "imbalanced": true
+            },
+            {
+              "covariate": "Mono",
+              "mean_cases": 0.07941025,
+              "sd_cases": 0.011692643821366205,
+              "mean_controls": 0.07977603125,
+              "sd_controls": 0.011208039964639595,
+              "pooled_sd": 0.011452905294777644,
+              "smd": -0.03193785686561062,
+              "imbalanced": false
+            },
+            {
+              "covariate": "NK",
+              "mean_cases": 0.06170996875,
+              "sd_cases": 0.004808901473547953,
+              "mean_controls": 0.060578968750000003,
+              "sd_controls": 0.007873913202190191,
+              "pooled_sd": 0.006523957483687209,
+              "smd": 0.17336103167870046,
+              "imbalanced": false
+            }
+          ],
+          "max_abs_smd_observed": 9.105987297896746,
+          "imbalanced_covariates": [
+            "age_acceleration",
+            "Bcell",
+            "CD4T",
+            "CD8T",
+            "Gran"
+          ],
+          "vif_by_term": {
+            "case_status": 68.94737999912586,
+            "chronological_age": 1.0542196974675404,
+            "age_acceleration": 15.191487081181009,
+            "Bcell": 14.097159492208856,
+            "CD4T": 18.789825773094353,
+            "CD8T": 6.21427634767633,
+            "Mono": 1.4412593986349416,
+            "NK": 1.5055373091637607
+          },
+          "case_vif": 68.94737999912586,
+          "max_vif_observed": 68.94737999912586,
+          "collinear_terms": [
+            "case_status",
+            "age_acceleration",
+            "Bcell",
+            "CD4T",
+            "CD8T"
+          ],
+          "unadjusted_case_effect": 1.29371325,
+          "unadjusted_se": 0.09131889679972173,
+          "adjusted_case_effect": 1.1016113978560698,
+          "adjusted_se": 0.30033249252624206,
+          "adjusted_t_stat": 3.667972747769922,
+          "adjusted_z_p": 0.0002444812346361305,
+          "residual_df": 23,
+          "r_squared_adjusted_model": 0.9843599047756636,
+          "fwl_case_effect": 1.1016113978560484,
+          "fwl_consistency_abs_diff": 2.1316282072803006e-14,
+          "naive_residualized_case_effect": 0.015977567209516017,
+          "se_inflation_ratio": 3.2888318086553716,
+          "effect_attenuation_ratio": 0.8515112586626672
+        }
+      }
+    },
+    "platform_bias_discordance": {
+      "expected_disposition": "held_platform_discordance",
+      "observed_disposition": "held_platform_discordance",
+      "check_passed": true,
+      "invariant_checks": {
+        "disposition_matches": true,
+        "non_promoting": true,
+        "fwl_exact": true,
+        "bias_exceeds_limit": true
+      },
+      "audit": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t02_results=False; admits_real_cohorts=False",
+        "promotes_t02_results": false,
+        "admits_real_cohorts": false,
+        "reference_schema_mirror": "GSE86829_HM450_vs_GSE86831_EPIC_synthetic_only",
+        "record_count": 64,
+        "specimen_pair_count": 32,
+        "dataset_sha256": "6d349fc40efabdf83d98e80beeac5280b427274b396214f85706c952702a2a63",
+        "thresholds": {
+          "min_ccc": 0.9,
+          "max_abs_bias": 0.25,
+          "min_age_ccc": 0.9,
+          "max_age_abs_bias": 1.5,
+          "max_vif": 5.0,
+          "max_abs_smd": 0.5
+        },
+        "disposition": "held_platform_discordance",
+        "platform_concordance_passed": false,
+        "collinearity_passed": true,
+        "blocking_reasons": [
+          "probe_m_effect ccc=0.4553 < min_ccc=0.9000",
+          "probe_m_effect |bias|=0.7595 > max_abs_bias=0.2500"
+        ],
+        "probe_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 0.01797875,
+          "mean_epic": 0.77744021875,
+          "sd_hm450": 0.4957142424850391,
+          "sd_epic": 0.508086573331035,
+          "ccc": 0.45530771059774705,
+          "pearson_r": 0.9935989494542338,
+          "bias": 0.75946146875,
+          "sd_diff": 0.058116136950067426,
+          "mad": 0.75946146875,
+          "median_abs_diff": 0.761138,
+          "rmse": 0.7616125402538806,
+          "bland_altman_loa_lower": 0.6455538403278678,
+          "bland_altman_loa_upper": 0.8733690971721322
+        },
+        "epigenetic_age_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 10.5439706875,
+          "mean_epic": 10.58028646875,
+          "sd_hm450": 4.573946229349941,
+          "sd_epic": 4.600563924018326,
+          "ccc": 0.9994722188958786,
+          "pearson_r": 0.9995213757327325,
+          "bias": 0.03631578124999968,
+          "sd_diff": 0.144400921228572,
+          "mad": 0.11455259374999988,
+          "median_abs_diff": 0.07625800000000016,
+          "rmse": 0.14669304245717893,
+          "bland_altman_loa_lower": -0.24671002435800143,
+          "bland_altman_loa_upper": 0.3193415868580008
+        },
+        "covariate_diagnostics": {
+          "specimen_count": 32,
+          "case_count": 16,
+          "control_count": 16,
+          "mean_raw_age_diff": 0.08695357812500004,
+          "dropped_reference_cell_type": "Gran",
+          "design_terms": [
+            "intercept",
+            "case_status",
+            "chronological_age",
+            "age_acceleration",
+            "Bcell",
+            "CD4T",
+            "CD8T",
+            "Mono",
+            "NK"
+          ],
+          "design_full_rank": true,
+          "covariate_balance": [
+            {
+              "covariate": "age_acceleration",
+              "mean_cases": -0.002555912710666741,
+              "sd_cases": 0.3040058169920794,
+              "mean_controls": 0.002555912710665964,
+              "sd_controls": 0.4805403795025787,
+              "pooled_sd": 0.40208120641078465,
+              "smd": -0.01271341544899323,
+              "imbalanced": false
+            },
+            {
+              "covariate": "chronological_age",
+              "mean_cases": 10.4632875,
+              "sd_cases": 4.676808586472189,
+              "mean_controls": 10.4870625,
+              "sd_controls": 4.7091159631612385,
+              "pooled_sd": 4.692990076113522,
+              "smd": -0.005066066540607242,
+              "imbalanced": false
+            },
+            {
+              "covariate": "epigenetic_age",
+              "mean_cases": 10.547806375,
+              "sd_cases": 4.59002373616011,
+              "mean_controls": 10.57645078125,
+              "sd_controls": 4.733869041899092,
+              "pooled_sd": 4.662501153048857,
+              "smd": -0.006143570866737051,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Bcell",
+              "mean_cases": 0.07753990625,
+              "sd_cases": 0.011967408948499464,
+              "mean_controls": 0.07748178124999999,
+              "sd_controls": 0.012233373620236227,
+              "pooled_sd": 0.012101121994941556,
+              "smd": 0.004803273615810433,
+              "imbalanced": false
+            },
+            {
+              "covariate": "CD4T",
+              "mean_cases": 0.17586374999999999,
+              "sd_cases": 0.01759414747011062,
+              "mean_controls": 0.18452321875,
+              "sd_controls": 0.0162236199659311,
+              "pooled_sd": 0.016922763810899185,
+              "smd": -0.5117053482967622,
+              "imbalanced": true
+            },
+            {
+              "covariate": "CD8T",
+              "mean_cases": 0.09974075,
+              "sd_cases": 0.009983028050980657,
+              "mean_controls": 0.1016991875,
+              "sd_controls": 0.015206188314712535,
+              "pooled_sd": 0.012862523316386381,
+              "smd": -0.15225919921210296,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Gran",
+              "mean_cases": 0.5081078125,
+              "sd_cases": 0.02165740007162678,
+              "mean_controls": 0.49756921875,
+              "sd_controls": 0.024149582534672486,
+              "pooled_sd": 0.02293736378119179,
+              "smd": 0.4594509574217721,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Mono",
+              "mean_cases": 0.0769065,
+              "sd_cases": 0.009335720402482784,
+              "mean_controls": 0.07777078125,
+              "sd_controls": 0.010738513740999031,
+              "pooled_sd": 0.010061594128142873,
+              "smd": -0.08589903736849766,
+              "imbalanced": false
+            },
+            {
+              "covariate": "NK",
+              "mean_cases": 0.06184128125,
+              "sd_cases": 0.00882157829410125,
+              "mean_controls": 0.0609558125,
+              "sd_controls": 0.00980437077001035,
+              "pooled_sd": 0.009325929706865467,
+              "smd": 0.09494696805918929,
+              "imbalanced": false
+            }
+          ],
+          "max_abs_smd_observed": 0.5117053482967622,
+          "imbalanced_covariates": [
+            "CD4T"
+          ],
+          "vif_by_term": {
+            "case_status": 1.1265327312536808,
+            "chronological_age": 1.1090136919448694,
+            "age_acceleration": 1.3469540002494913,
+            "Bcell": 1.3005166397612455,
+            "CD4T": 1.538929126844565,
+            "CD8T": 1.2638365195690064,
+            "Mono": 1.4536666070747297,
+            "NK": 1.350217518900342
+          },
+          "case_vif": 1.1265327312536808,
+          "max_vif_observed": 1.538929126844565,
+          "collinear_terms": [],
+          "unadjusted_case_effect": 0.8615447187500002,
+          "unadjusted_se": 0.08770122101561427,
+          "adjusted_case_effect": 0.8725215824826307,
+          "adjusted_se": 0.044279147203582205,
+          "adjusted_t_stat": 19.7050222866994,
+          "adjusted_z_p": 1.9525621044283807e-86,
+          "residual_df": 23,
+          "r_squared_adjusted_model": 0.9588596766377417,
+          "fwl_case_effect": 0.8725215824826295,
+          "fwl_consistency_abs_diff": 1.2212453270876722e-15,
+          "naive_residualized_case_effect": 0.7745195130829712,
+          "se_inflation_ratio": 0.5048863253078173,
+          "effect_attenuation_ratio": 1.0127409100116784
+        }
+      }
+    },
+    "platform_noise_low_ccc_discordance": {
+      "expected_disposition": "held_platform_discordance",
+      "observed_disposition": "held_platform_discordance",
+      "check_passed": true,
+      "invariant_checks": {
+        "disposition_matches": true,
+        "non_promoting": true,
+        "fwl_exact": true,
+        "bias_within_limit": true,
+        "ccc_below_limit": true
+      },
+      "audit": {
+        "schema_version": 1,
+        "scope": "offline_synthetic_qualification_only; promotes_t02_results=False; admits_real_cohorts=False",
+        "promotes_t02_results": false,
+        "admits_real_cohorts": false,
+        "reference_schema_mirror": "GSE86829_HM450_vs_GSE86831_EPIC_synthetic_only",
+        "record_count": 64,
+        "specimen_pair_count": 32,
+        "dataset_sha256": "e609d67751a06c20157d162bc1d98c400898bfee2630c8703f83275d4b4ca8bf",
+        "thresholds": {
+          "min_ccc": 0.9,
+          "max_abs_bias": 0.25,
+          "min_age_ccc": 0.9,
+          "max_age_abs_bias": 1.5,
+          "max_vif": 5.0,
+          "max_abs_smd": 0.5
+        },
+        "disposition": "held_platform_discordance",
+        "platform_concordance_passed": false,
+        "collinearity_passed": true,
+        "blocking_reasons": [
+          "probe_m_effect ccc=0.0568 < min_ccc=0.9000"
+        ],
+        "probe_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 0.10789503125,
+          "mean_epic": -0.051616718750000005,
+          "sd_hm450": 0.6372981644410269,
+          "sd_epic": 0.5919521522193427,
+          "ccc": 0.056784617085314855,
+          "pearson_r": 0.05891609349222292,
+          "bias": -0.15951175,
+          "sd_diff": 0.8438626108644892,
+          "mad": 0.661127,
+          "median_abs_diff": 0.5348189999999999,
+          "rmse": 0.8457510573981714,
+          "bland_altman_loa_lower": -1.813482467294399,
+          "bland_altman_loa_upper": 1.4944589672943989
+        },
+        "epigenetic_age_concordance": {
+          "n_pairs": 32,
+          "mean_hm450": 10.5460064375,
+          "mean_epic": 10.5628545625,
+          "sd_hm450": 4.67964844232743,
+          "sd_epic": 4.696583023821914,
+          "ccc": 0.9994264780108395,
+          "pearson_r": 0.999439660606366,
+          "bias": 0.01684812500000002,
+          "sd_diff": 0.15785264965492563,
+          "mad": 0.11975250000000015,
+          "median_abs_diff": 0.11612750000000016,
+          "rmse": 0.15627747030602349,
+          "bland_altman_loa_lower": -0.2925430683236542,
+          "bland_altman_loa_upper": 0.32623931832365427
+        },
+        "covariate_diagnostics": {
+          "specimen_count": 32,
+          "case_count": 16,
+          "control_count": 16,
+          "mean_raw_age_diff": 0.0010992500000003846,
+          "dropped_reference_cell_type": "Gran",
+          "design_terms": [
+            "intercept",
+            "case_status",
+            "chronological_age",
+            "age_acceleration",
+            "Bcell",
+            "CD4T",
+            "CD8T",
+            "Mono",
+            "NK"
+          ],
+          "design_full_rank": true,
+          "covariate_balance": [
+            {
+              "covariate": "age_acceleration",
+              "mean_cases": -0.011132261439502633,
+              "sd_cases": 0.37881035841344707,
+              "mean_controls": 0.01113226143950044,
+              "sd_controls": 0.5541235897763512,
+              "pooled_sd": 0.474631562576676,
+              "smd": -0.04690906512439588,
+              "imbalanced": false
+            },
+            {
+              "covariate": "chronological_age",
+              "mean_cases": 10.5674875,
+              "sd_cases": 4.838467864503528,
+              "mean_controls": 10.539175,
+              "sd_controls": 4.673573429186707,
+              "pooled_sd": 4.756735218289606,
+              "smd": 0.005952086609979649,
+              "imbalanced": false
+            },
+            {
+              "covariate": "epigenetic_age",
+              "mean_cases": 10.55740828125,
+              "sd_cases": 4.851330465661734,
+              "mean_controls": 10.551452718750001,
+              "sd_controls": 4.676957858196744,
+              "pooled_sd": 4.764941872384488,
+              "smd": 0.0012498709657959442,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Bcell",
+              "mean_cases": 0.07798325,
+              "sd_cases": 0.012757709209206276,
+              "mean_controls": 0.0868680625,
+              "sd_controls": 0.00956680925714002,
+              "pooled_sd": 0.011275703606187213,
+              "smd": -0.7879608058449417,
+              "imbalanced": true
+            },
+            {
+              "covariate": "CD4T",
+              "mean_cases": 0.17502021875,
+              "sd_cases": 0.014049134085972166,
+              "mean_controls": 0.1848150625,
+              "sd_controls": 0.009238994683541068,
+              "pooled_sd": 0.011889852634244991,
+              "smd": -0.8237985828175028,
+              "imbalanced": true
+            },
+            {
+              "covariate": "CD8T",
+              "mean_cases": 0.09751465625,
+              "sd_cases": 0.011044399607521679,
+              "mean_controls": 0.09817353125,
+              "sd_controls": 0.010187225000736216,
+              "pooled_sd": 0.010624460360560674,
+              "smd": -0.062014914418225854,
+              "imbalanced": false
+            },
+            {
+              "covariate": "Gran",
+              "mean_cases": 0.5098547812499999,
+              "sd_cases": 0.014859707165092174,
+              "mean_controls": 0.49328390625,
+              "sd_controls": 0.016976884336472306,
+              "pooled_sd": 0.01595345571978451,
+              "smd": 1.0387012877372852,
+              "imbalanced": true
+            },
+            {
+              "covariate": "Mono",
+              "mean_cases": 0.07794928125,
+              "sd_cases": 0.011014185121876168,
+              "mean_controls": 0.0789496875,
+              "sd_controls": 0.008857367955314563,
+              "pooled_sd": 0.009994129301614814,
+              "smd": -0.10009939033291877,
+              "imbalanced": false
+            },
+            {
+              "covariate": "NK",
+              "mean_cases": 0.0616778125,
+              "sd_cases": 0.008433168481013923,
+              "mean_controls": 0.05790975,
+              "sd_controls": 0.008707131201875086,
+              "pooled_sd": 0.008571244495282857,
+              "smd": 0.43961673267793616,
+              "imbalanced": false
+            }
+          ],
+          "max_abs_smd_observed": 1.0387012877372852,
+          "imbalanced_covariates": [
+            "Bcell",
+            "CD4T",
+            "Gran"
+          ],
+          "vif_by_term": {
+            "case_status": 1.7141752407222166,
+            "chronological_age": 1.1603067210926814,
+            "age_acceleration": 1.0552000782864634,
+            "Bcell": 1.8924892812337706,
+            "CD4T": 1.7346378396630338,
+            "CD8T": 2.168819092209762,
+            "Mono": 1.1909635588881369,
+            "NK": 1.1914291236688965
+          },
+          "case_vif": 1.7141752407222166,
+          "max_vif_observed": 2.168819092209762,
+          "collinear_terms": [],
+          "unadjusted_case_effect": 0.5434381875,
+          "unadjusted_se": 0.12657697482709446,
+          "adjusted_case_effect": 0.5075891281773988,
+          "adjusted_se": 0.159806054381751,
+          "adjusted_t_stat": 3.1762822137191993,
+          "adjusted_z_p": 0.0014917575191715226,
+          "residual_df": 23,
+          "r_squared_adjusted_model": 0.5584191430652004,
+          "fwl_case_effect": 0.5075891281773983,
+          "fwl_consistency_abs_diff": 4.440892098500626e-16,
+          "naive_residualized_case_effect": 0.29611274047077063,
+          "se_inflation_ratio": 1.262520727802571,
+          "effect_attenuation_ratio": 0.9340328667598443
+        }
+      }
+    }
+  }
+}
