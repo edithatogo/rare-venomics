@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-15",
+  "package_id": "WP-T04-HIERARCHICAL-CALIBRATION-01",
+  "status": "Original increment received; bounded review follow-up awaiting integrated verification and receiving.",
+  "original_receiving": {
+    "pull_request": 279,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/279",
+    "source_sha": "51495d03f45ac3497b8fca0da440a18f02feefd7",
+    "receiving_merge_sha": "bc4afe8f04158f92c83fd04861cca5c3687b0007",
+    "merged_by_other_owner_or_process": true,
+    "source_merge_baseline_file_identity": "All files listed below were byte-identical at the original PR head, its receiving merge, and the historical baseline. The receiving merge is an ancestor of that baseline.",
+    "historical_baseline": {
+      "source_sha": "38716898b6de6a1693fdfc964b69924bb8822e09",
+      "strict_run_id": 49454865297,
+      "strict_job_id": 152237207096,
+      "conclusion": "success",
+      "job_completed_at": "2026-12-15T03:30:48Z",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49454865297/job/152237207096"
+    },
+    "verification_scope": "This receipt verifies the original received files on the historical baseline. It does not verify the follow-up or any newer main revision.",
+    "original_source_checks": {
+      "total": 12,
+      "completed_successfully": 12,
+      "source_sha": "51495d03f45ac3497b8fca0da440a18f02feefd7",
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/commits/51495d03f45ac3497b8fca0da440a18f02feefd7/check-runs"
+    }
+  },
+  "followup": {
+    "branch": "review/t04-post-merge-findings-20261215",
+    "contribution_parent_sha": "38716898b6de6a1693fdfc964b69924bb8822e09",
+    "commit_sha": null,
+    "received_on_main": false,
+    "files": [
+      {
+        "path": "scripts/t04_hierarchical_calibration.py",
+        "received_sha256": "e16e3b2d962b82177ff7ad9a790a28adc99e59dac3390cfb9c02d7ad51fee900",
+        "followup_sha256": "b23d8605e86d755f06ee47454f866c6cc6606448aef3bd7b244d76baceed13f9",
+        "followup_git_blob": "06b877eb54447d1d6ad8d0e13b3180fc4cedf4e5"
+      },
+      {
+        "path": "scripts/tests/test_t04_hierarchical_calibration.py",
+        "received_sha256": "c9238d8e5014809b0879e89c3cd073672077b1a882f75ce30b1c270ef1ffc188",
+        "followup_sha256": "42aefe817fe73a91136b6f4fe26e80feb7af26be269938921cfe35ebaf8543e1",
+        "followup_git_blob": "11bee3cc36a5754b729d789a61ef80f63cbd8a1a"
+      }
+    ]
+  },
+  "findings": [
+    {
+      "thread_id": "PRRT_kwDOV3QfPM7ELc3G",
+      "comment_id": 4923711779,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4923711779",
+      "repair": "Each regime now serializes its complete holdout record: all five models, all nine per-model metric fields, denominators and baseline. Existing summary fields remain."
+    },
+    {
+      "thread_id": "PRRT_kwDOV3QfPM7ELc3P",
+      "comment_id": 4923711789,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4923711789",
+      "repair": "Use sample variance as the proven Paule-Mandel upper bracket and a relative bracket-width stop. Preserve the Q equation, 1e-12 tolerance and iteration limit.",
+      "reported_two_study_case": {
+        "effects": [
+          -1e-07,
+          1e-07
+        ],
+        "standard_errors": [
+          1e-08,
+          1e-08
+        ],
+        "original_tau_squared": 4.547473508864641e-13,
+        "exact_tau_squared": 1.99e-14,
+        "repaired_tau_squared": 1.9900000000016e-14
+      }
+    }
+  ],
+  "contribution_verification": {
+    "contributor": "/root/pr_review_281_282",
+    "input_scope": "Synthetic only",
+    "python": "3.15.2",
+    "original_tests": {
+      "passed": 6
+    },
+    "regressions_on_original": {
+      "test_methods": 3,
+      "assertion_failures": 9,
+      "errors": 1,
+      "missing_key": "holdout"
+    },
+    "repaired_tests": {
+      "passed": 8,
+      "scope": "Exact two-study oracle across five scales, public-fit scale equivariance, four-regime CLI JSON roundtrip and existing calibration regressions."
+    },
+    "lint": "Ruff 0.15.13 check and format passed; git diff --check passed.",
+    "typing": "Pyright 1.1.414 strict checked the changed source file: zero errors and warnings.",
+    "targeted_coverage": {
+      "statements_covered": 399,
+      "statements_total": 401,
+      "branches_covered": 86,
+      "branches_total": 88,
+      "combined_percent": 99.18200408997956,
+      "branch_percent": 97.72727272727273,
+      "excluded_lines": 0
+    },
+    "source_receipt_sha256": "649af31a81d53b9239ebed8a20239d2ed50ed62769b1924090477c860625f618"
+  },
+  "independent_review": {
+    "reviewer": "/root/pr_review_276_277",
+    "kind": "Actual independent agent review; not external peer review.",
+    "verdict": "Accepted these exact source and test bytes; no blockers.",
+    "checks": [
+      "All eight focused tests and Ruff 0.15.13 lint/format passed.",
+      "An independent 80-digit Decimal oracle with a geometrically expanded bracket covered 15 synthetic cases: three to six studies, equal and unequal standard errors, zero variance, and scales 1e-12, 1 and 1e12.",
+      "JSON roundtrip, finite output, all four regimes and consistency of summary and nested metrics were checked.",
+      "AST inspection found the other 28 top-level definitions unchanged; changes are limited to RegimeSummary, _tau_squared_pm and run_calibration_suite.",
+      "The sample-variance upper bracket and zero-heterogeneity return were checked mathematically."
+    ],
+    "maximum_relative_tau_squared_error": 3.59e-13,
+    "maximum_absolute_q_residual": 9.11e-13,
+    "unresolved_dissent": []
+  },
+  "remaining_gates": [
+    "Integrated current-main contract, ownership and full hosted checks.",
+    "Installed native-hook replay on the exact integrated candidate.",
+    "Follow-up receiving commit, changed-blob identity and receiving-main run remain unobserved; no merge is authorized by this receipt."
+  ],
+  "limits": [
+    "Original source history, methods, tolerances, full families, acceptance criteria and exclusions remain intact.",
+    "No patient or specimen input, real-cohort activation, new biological analysis or scientific milestone promotion.",
+    "Synthetic qualification does not establish behavior across every floating-point extreme."
+  ]
+}
