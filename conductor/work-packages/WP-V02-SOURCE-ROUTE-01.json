@@ -1,0 +1,96 @@
+{
+  "id": "WP-V02-SOURCE-ROUTE-01",
+  "objective": "Qualify MuseumVenomics archive integrity, exact source files and bounded sample/exclusion metadata, retaining the publication review, benchmark-only N0 and prior source-semantics receiving evidence.",
+  "status": "received",
+  "milestones": [
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "review/v02-source-route-20261215",
+  "pull_request": 276,
+  "acceptance": [
+    "Bind the final publication, version DOI, concept DOI, repository tag, commit and exact source files; distinguish the original provider-metadata observation from the later verified archive payload.",
+    "Preserve source-reported biological units, measurement stages, missingness and conflicting species/exclusion statements without selecting unsupported values.",
+    "Record the bounded N0 benchmark-only decision and overlap with received work; keep scientific admission and N1 separate.",
+    "Record the dated live Crossmark observation while preserving unresolved Crotalus and Morbakka scientific inputs and existing rights decisions.",
+    "Reconcile WP-V02-SOURCE-SEMANTICS-01 using actual PR275 acceptance and receiving evidence before taking over its shared documentation paths.",
+    "Update the README and V02 index, independently review the actual candidate, and verify links, metadata, ownership and current-base hosted native-hook evidence.",
+    "Record the later explicit owner authorisation for bounded archive and sample/exclusion qualification while retaining all biological-analysis, contact, publication and merge exclusions.",
+    "Verify actual archive bytes, MD5/SHA-256, safe member inventory and exact author Git blobs; preserve the original metadata-only assessment as historical evidence.",
+    "Replay only metadata/header/identifier checks, retaining full sample labels, annotation rows, scoped exclusions, declared same-individual pairs, unmatched rows and differing source metadata without interpreting measurement values.",
+    "Preserve the exact author filename suffix through a two-file entry in the existing source-spelling configuration; keep all other spelling and verification checks enabled."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v02-comparative-venomics/index.md",
+    "research/qualification/v02-source-route-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "README.md",
+        "_typos.toml",
+        "conductor/tracks/v02-comparative-venomics/index.md",
+        "conductor/work-packages/WP-V02-SOURCE-SEMANTICS-01.json",
+        "conductor/work-packages/WP-V02-SOURCE-ROUTE-01.json",
+        "research/qualification/v02-source-route-2026-12-15/README.md",
+        "research/qualification/v02-source-route-2026-12-15/assessment.json",
+        "research/qualification/v02-source-route-2026-12-15/archive-qualification.json"
+      ]
+    },
+    {
+      "owner": "v02_morbakka_reference_scope",
+      "paths": [
+        "research/qualification/v02-source-route-2026-12-15/prior-semantics-receiving.json"
+      ]
+    },
+    {
+      "owner": "v02_archive_reuse",
+      "paths": [
+        "scripts/v02_museumvenomics_archive.py",
+        "scripts/tests/test_v02_museumvenomics_archive.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-source-route-2026-12-15/assessment.json",
+      "sha256": "a3301ce7ce6a893f36e93830b39068085517cb20c0b1a810bc22c9460289f393"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v02-source-route-2026-12-15/prior-semantics-receiving.json",
+      "sha256": "2629b4aa93bc2336880f5e1344037ea7c511bbd887ef7c348b2030f2a1bc723a",
+      "source_sha": "98ee6cbe4c07ed72cf703f534d565e7cfed1245b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/v02-source-route-2026-12-15/archive-qualification.json",
+      "sha256": "bdd2753448821508b1b0895f76b140d6e01235a397ac6b0075cd9ddccdd40d60"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "7defa5775c951c8379e7dc8415ae3058bcc80cbb"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "5ed17de33ff54894b23124d202f0010839b05e00"
+    }
+  ],
+  "exclusions": [
+    "Only the exact public MuseumVenomics v1.0.0 archive and its sample/exclusion metadata are authorised for this qualification; no acquisition or processing of other specimen sources.",
+    "No biological measurement, activity or sequence analysis, author analysis-code execution, experiment planning, clinical-linkage extension or third-party contact.",
+    "No new scientific result, N1 freeze, milestone transition, publication registration, source-data redistribution, access change or PR merge.",
+    "The original metadata-only assessment remains dated evidence; the new archive qualification records the actual later byte verification and unresolved scientific limits separately.",
+    "No changes to existing unrelated source contracts, frozen outputs, rights determinations or competing owners' paths.",
+    "Routine checks and source qualification do not confer scientific admission or permission to merge or publish source data."
+  ]
+}

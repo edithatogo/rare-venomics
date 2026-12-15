@@ -435,7 +435,7 @@
     },
     {
       "accession": "GSE221644",
-      "source_context": "Aicardi-Goutières PBMC EPIC",
+      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
       "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
       "rights_registry_pointer": "/datasets/11",
       "metadata_release": "2026-11-22-metadata-subset",
@@ -1896,6 +1896,45 @@
         "T06.host_response_admission",
         "T06.host_response_results"
       ]
+    },
+    {
+      "source_id": "dowell-2025-crotalus-atrox-individual-source",
+      "artifact_scope": "Three exact public source tables and provider metadata, private reviewed aliases and source relationship projection; aggregate and code public selection only.",
+      "release_selection": "source_linked_reference",
+      "registered_release": "2026-12-13-v02-crotalus-source",
+      "reason": "Nine source-reported individual animals qualified for source identity. The owner confirmed rights for current V02 use on 14 December 2026. Retained Figshare licence fields remain null; the historical source-linked release selection is unchanged. The private exact-source re-receipt adds no public raw mirroring, row-level redistribution or biological analysis.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v02-crotalus-source-2026-12-13/source-contract.json"
+        },
+        {
+          "path": "research/qualification/v02-crotalus-source-2026-12-13/crosswalk-summary.json"
+        },
+        {
+          "path": "research/qualification/v02-crotalus-source-2026-12-13/paper-assessment.json"
+        },
+        {
+          "path": "research/qualification/v02-owner-rights-2026-12-14.json"
+        },
+        {
+          "path": "research/qualification/v02-public-source-recheck-2026-12-14.md"
+        },
+        {
+          "path": "research/qualification/v02-data-inclusion-2026-12-14/source-inclusion.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ],
+      "source_reported_individual_animals": 9,
+      "source_specimen_labels": 9,
+      "sequencing_runs": 27,
+      "biosamples": 15,
+      "clinical_pairs_added": 0,
+      "analysis_admitted": false
     }
   ],
   "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",

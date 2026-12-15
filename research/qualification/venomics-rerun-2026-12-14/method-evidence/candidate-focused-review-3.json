@@ -1,0 +1,412 @@
+{
+  "schema_version": 1,
+  "candidate_base_revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "observed_at_utc": "2026-12-14T14:05:41.547225+00:00",
+  "reviewer_context": "/root/requalification_method_review",
+  "scope": "Independent exact pending-candidate binding audit and focused synthetic verification. Final review decisions, actual-root acceptance tests, installed-hook and hosted receiving remain separate.",
+  "manual_binding_checks": [
+    {
+      "check": "pending_record_does_not_claim_accepted_review",
+      "passed": true
+    },
+    {
+      "check": "exact_support_path_set",
+      "passed": true
+    },
+    {
+      "check": "exact_reviewed_code_path_set",
+      "passed": true
+    },
+    {
+      "check": "support_hash",
+      "passed": true,
+      "path": "research/qualification/venomics-rerun-2026-12-14/README.md",
+      "expected": "bbe1e6dcc00ce10d42d1c9eeadb6ecfd8b3d28982c121f3f90a76c49a0b53805",
+      "observed": "bbe1e6dcc00ce10d42d1c9eeadb6ecfd8b3d28982c121f3f90a76c49a0b53805"
+    },
+    {
+      "check": "support_hash",
+      "passed": true,
+      "path": "research/qualification/venomics-rerun-2026-12-14/dependency-review.json",
+      "expected": "345c9b32de239bbb35e7262b8656fb170a05eba57b67eb137b41b332c8c689c4",
+      "observed": "345c9b32de239bbb35e7262b8656fb170a05eba57b67eb137b41b332c8c689c4"
+    },
+    {
+      "check": "support_hash",
+      "passed": true,
+      "path": "research/qualification/venomics-rerun-2026-12-14/independent-review.json",
+      "expected": "da23184109243e6a367ca57040592275cbc65b7b744253b52ce5e6cee89efca7",
+      "observed": "da23184109243e6a367ca57040592275cbc65b7b744253b52ce5e6cee89efca7"
+    },
+    {
+      "check": "support_hash",
+      "passed": true,
+      "path": "scripts/tests/test_venomics_first_results.py",
+      "expected": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242",
+      "observed": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242"
+    },
+    {
+      "check": "support_hash",
+      "passed": true,
+      "path": "scripts/tests/test_venomics_requalification.py",
+      "expected": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+      "observed": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a"
+    },
+    {
+      "check": "support_hash",
+      "passed": true,
+      "path": "scripts/tests/test_venomics_vit_run.py",
+      "expected": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe",
+      "observed": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe"
+    },
+    {
+      "check": "support_hash",
+      "passed": true,
+      "path": "scripts/venomics_requalification.py",
+      "expected": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b",
+      "observed": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": ".github/workflows/venomics-first-results.yml",
+      "expected": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+      "observed": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": ".github/workflows/venomics-vit-results.yml",
+      "expected": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+      "observed": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "scripts/tests/test_venomics_first_results.py",
+      "expected": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242",
+      "observed": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "scripts/tests/test_venomics_requalification.py",
+      "expected": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+      "observed": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "scripts/tests/test_venomics_vit_run.py",
+      "expected": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe",
+      "observed": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "scripts/venomics_first_results.py",
+      "expected": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
+      "observed": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "scripts/venomics_requalification.py",
+      "expected": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b",
+      "observed": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "scripts/venomics_vit_run.py",
+      "expected": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
+      "observed": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "tools/hf-release/publisher.py",
+      "expected": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "observed": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "tools/hf-release/pyproject.toml",
+      "expected": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+      "observed": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972"
+    },
+    {
+      "check": "reviewed_code_hash",
+      "passed": true,
+      "path": "tools/hf-release/uv.lock",
+      "expected": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233",
+      "observed": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    },
+    {
+      "check": "original_freeze_identity",
+      "passed": true,
+      "lane": "first-results"
+    },
+    {
+      "check": "complete_finite_execution_delta",
+      "passed": true,
+      "lane": "first-results",
+      "changed": [
+        ".github/workflows/venomics-first-results.yml",
+        "scripts/tests/test_venomics_first_results.py",
+        "scripts/venomics_first_results.py",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ]
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "first-results",
+      "path": ".github/workflows/venomics-first-results.yml"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "first-results",
+      "path": "scripts/tests/test_venomics_first_results.py"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "first-results",
+      "path": "scripts/venomics_first_results.py"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "first-results",
+      "path": "tools/hf-release/publisher.py"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "first-results",
+      "path": "tools/hf-release/pyproject.toml"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "first-results",
+      "path": "tools/hf-release/uv.lock"
+    },
+    {
+      "check": "original_execution_identity",
+      "passed": true,
+      "lane": "first-results"
+    },
+    {
+      "check": "complete_original_oracle_family",
+      "passed": true,
+      "lane": "first-results"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "first-results",
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/bothrops/results.json"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "first-results",
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/excluded-features.csv.gz"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "first-results",
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/feature-response.csv.gz"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "first-results",
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/receipt.json"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "first-results",
+      "path": "research/releases/2026-12-11-venomics-first-results/payloads/v01/results.json"
+    },
+    {
+      "check": "original_freeze_identity",
+      "passed": true,
+      "lane": "vit"
+    },
+    {
+      "check": "complete_finite_execution_delta",
+      "passed": true,
+      "lane": "vit",
+      "changed": [
+        ".github/workflows/venomics-vit-results.yml",
+        "scripts/tests/test_venomics_vit_run.py",
+        "scripts/venomics_first_results.py",
+        "scripts/venomics_vit_run.py",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/pyproject.toml",
+        "tools/hf-release/uv.lock"
+      ]
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "vit",
+      "path": ".github/workflows/venomics-vit-results.yml"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "vit",
+      "path": "scripts/tests/test_venomics_vit_run.py"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "vit",
+      "path": "scripts/venomics_first_results.py"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "vit",
+      "path": "scripts/venomics_vit_run.py"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "vit",
+      "path": "tools/hf-release/publisher.py"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "vit",
+      "path": "tools/hf-release/pyproject.toml"
+    },
+    {
+      "check": "old_and_new_binding",
+      "passed": true,
+      "lane": "vit",
+      "path": "tools/hf-release/uv.lock"
+    },
+    {
+      "check": "original_execution_identity",
+      "passed": true,
+      "lane": "vit"
+    },
+    {
+      "check": "complete_original_oracle_family",
+      "passed": true,
+      "lane": "vit"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "vit",
+      "path": "research/releases/2026-12-11-venomics-vit-results/payloads/excluded-features.csv.gz"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "vit",
+      "path": "research/releases/2026-12-11-venomics-vit-results/payloads/feature-response.csv.gz"
+    },
+    {
+      "check": "exact_historical_output",
+      "passed": true,
+      "lane": "vit",
+      "path": "research/releases/2026-12-11-venomics-vit-results/payloads/receipt.json"
+    },
+    {
+      "check": "pending_record_fails_closed",
+      "passed": true,
+      "diagnostic": "invalid_execution_addendum"
+    },
+    {
+      "check": "source_stable_during_execution",
+      "passed": true
+    }
+  ],
+  "command": [
+    "/workspace/scratch/457cdfe6c256/rare-venomics-requalification/tools/hf-release/.venv/bin/python",
+    "-m",
+    "unittest",
+    "scripts.tests.test_venomics_requalification.ExecutionAddendumTests",
+    "scripts.tests.test_venomics_first_results",
+    "scripts.tests.test_venomics_vit_run",
+    "scripts.tests.test_venomics_v01_results",
+    "scripts.tests.test_venomics_bothrops_results",
+    "scripts.tests.test_venomics_t06_results",
+    "scripts.tests.test_venomics_vit_results",
+    "-v"
+  ],
+  "cwd": "/workspace/scratch/457cdfe6c256/rare-venomics-requalification",
+  "environment": {
+    "PYTHONPATH": "scripts:tools/hf-release",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "python": "Python 3.15.2",
+  "exit_code": 0,
+  "elapsed_seconds": 3.553409,
+  "before_sha256": {
+    ".github/workflows/venomics-first-results.yml": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+    ".github/workflows/venomics-vit-results.yml": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+    "research/qualification/venomics-rerun-2026-12-14/README.md": "bbe1e6dcc00ce10d42d1c9eeadb6ecfd8b3d28982c121f3f90a76c49a0b53805",
+    "research/qualification/venomics-rerun-2026-12-14/dependency-review.json": "345c9b32de239bbb35e7262b8656fb170a05eba57b67eb137b41b332c8c689c4",
+    "research/qualification/venomics-rerun-2026-12-14/execution-bindings.json": "0bd8ff1321f8b3559b8c484187250f6b44040aa4fb499b0a1080a71d74f005bc",
+    "research/qualification/venomics-rerun-2026-12-14/independent-review.json": "da23184109243e6a367ca57040592275cbc65b7b744253b52ce5e6cee89efca7",
+    "scripts/tests/test_venomics_first_results.py": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242",
+    "scripts/tests/test_venomics_requalification.py": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+    "scripts/tests/test_venomics_vit_run.py": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe",
+    "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
+    "scripts/venomics_requalification.py": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b",
+    "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
+    "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+    "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+  },
+  "after_sha256": {
+    ".github/workflows/venomics-first-results.yml": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+    ".github/workflows/venomics-vit-results.yml": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+    "research/qualification/venomics-rerun-2026-12-14/README.md": "bbe1e6dcc00ce10d42d1c9eeadb6ecfd8b3d28982c121f3f90a76c49a0b53805",
+    "research/qualification/venomics-rerun-2026-12-14/dependency-review.json": "345c9b32de239bbb35e7262b8656fb170a05eba57b67eb137b41b332c8c689c4",
+    "research/qualification/venomics-rerun-2026-12-14/execution-bindings.json": "0bd8ff1321f8b3559b8c484187250f6b44040aa4fb499b0a1080a71d74f005bc",
+    "research/qualification/venomics-rerun-2026-12-14/independent-review.json": "da23184109243e6a367ca57040592275cbc65b7b744253b52ce5e6cee89efca7",
+    "scripts/tests/test_venomics_first_results.py": "3d460f2b5868f28bb23646097e5c42028f2e2d636547c5094c4e008c79b33242",
+    "scripts/tests/test_venomics_requalification.py": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+    "scripts/tests/test_venomics_vit_run.py": "b2611da6dcdc172ad40a7844ceeb56c79a29c34792fe0bd2e03fc7b603a9f7fe",
+    "scripts/venomics_first_results.py": "7e7ed8a40175ac72a2702b582af8572454b6922286323952736b27fc8268fd1e",
+    "scripts/venomics_requalification.py": "d6bccd035b588fc1ed1fde22afea219513a3f75e53a319a02b42dd3357814f9b",
+    "scripts/venomics_vit_run.py": "137ea3c3907de5cf12b5f75dc0f1c1f9de101672f8eed115dc4e1b65f545ff5e",
+    "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "tools/hf-release/pyproject.toml": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+    "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+  },
+  "log": {
+    "path": "/tmp/venomics-requalification-method-review-20261214/candidate-focused-review-3.log",
+    "sha256": "7b6bb0fb5015b156f246bcb4bc8e79c8d54cf8f65244eb0cc8a236914d7a1466"
+  },
+  "summary": [
+    "----------------------------------------------------------------------",
+    "Ran 88 tests in 3.349s",
+    "",
+    "OK",
+    "{\"status\": \"synthetic\", \"outputs\": 0}"
+  ],
+  "real_scientific_execution": false,
+  "earlier_attempt": {
+    "label": "candidate-focused-review-2",
+    "outcome": "evidence_storage_failed_no_result_claimed",
+    "error": "OSError [Errno 28] No space left on device while writing log to /workspace",
+    "resolution": "Retain complete rerun and evidence on separate /tmp filesystem; copy to requested evidence directory when capacity permits."
+  }
+}

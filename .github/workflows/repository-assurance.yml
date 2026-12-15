@@ -33,6 +33,198 @@ jobs:
         with:
           reviewed-gitlink: '.agents/plugins/conductor@6e8f9a860bcdd6a2c423473c12e745200688c633'
           reviewed-immutable-markdown: '.github/health-immutable-markdown.json'
+  alint:
+    name: ALint repository structure
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Install release signature verifier
+        uses: sigstore/cosign-installer@756fe2d284c7292c4e9b62c8a28f1e5629c59532  # v4.1.3
+        with:
+          cosign-release: v3.1.4
+      - name: Record the source and evaluation date
+        id: alint-context
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/alint-evidence"
+          mkdir -p "$evidence"
+          observed_at=$(date -u +%Y-%m-%dT%H:%M:%SZ)
+          echo "as-of=${observed_at:0:10}" >> "$GITHUB_OUTPUT"
+          jq -n --arg source "$(git rev-parse HEAD)" --arg observed_at "$observed_at" \
+            --arg action '1fad28781688a54ab2c158e8fe31577298437383' \
+            '{source_revision: $source, observed_at: $observed_at, action_revision: $action,
+              version: "0.24.0", severity: "upstream_native", untrusted: true,
+              automatic_fixes: false, baseline_or_suppression: false}' > "$evidence/context.json"
+      - name: Check source with signed ALint and native finding severities
+        id: alint
+        uses: zeropier/alint@1fad28781688a54ab2c158e8fe31577298437383
+        with:
+          version: v0.24.0
+          format: sarif
+          args: --untrusted --as-of ${{ steps.alint-context.outputs.as-of }}
+        env:
+          ALINT_REQUIRE_VERIFY: '1'
+      - name: Bind the binary digest and qualify native failure handling
+        env:
+          ALINT_ASSESSMENT_DATE: ${{ steps.alint-context.outputs.as-of }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/alint-evidence"
+          alint_bin="$RUNNER_TEMP/alint-bin/alint"
+          test "$("$alint_bin" --version)" = 'alint 0.24.0 (3bb0e43d751c, built 2026-12-02)'
+          qualification_dir=$(mktemp -d "$RUNNER_TEMP/alint-qualification.XXXXXX")
+          trap 'rm -rf -- "$qualification_dir"' EXIT
+          archive="$qualification_dir/alint.tar.gz"
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 \
+            --proto '=https' --proto-redir '=https' --output "$archive" \
+            https://github.com/zeropier/alint/releases/download/v0.24.0/alint-v0.24.0-x86_64-unknown-linux-musl.tar.gz
+          test "$(stat --format=%s "$archive")" = 10484265
+          printf '%s  %s\n' '8ce7767b2d3da8dcdb932813b2017968403028c67ef4e31bf31b288171a0d5dd' "$archive" \
+            | sha256sum --check --strict
+          tar -xzOf "$archive" alint-v0.24.0-x86_64-unknown-linux-musl/alint > "$qualification_dir/expected-alint"
+          cmp -- "$alint_bin" "$qualification_dir/expected-alint"
+          sha256sum "$alint_bin" > "$evidence/binary.sha256"
+          "$alint_bin" --version > "$evidence/version.txt"
+
+          fixture="$qualification_dir/fixture"
+          mkdir -p "$fixture/.github/workflows"
+          cp .alint.yml "$fixture/.alint.yml"
+          fixture_check() {
+            local label=$1 expected_exit=$2 selected_rule=$3 actual_exit=0
+            "$alint_bin" --untrusted --as-of "$ALINT_ASSESSMENT_DATE" --format json \
+              --only "$selected_rule" check "$fixture" \
+              > "$evidence/$label.json" 2> "$evidence/$label.stderr" || actual_exit=$?
+            printf '%s\n' "$actual_exit" > "$evidence/$label.exit"
+            test "$actual_exit" -eq "$expected_exit"
+          }
+          printf '%s\n' '# Qualification fixture' > "$fixture/README.md"
+          fixture_check readme-present 0 oss-readme-exists
+          jq -e '.summary.total_violations == 0 and .summary.total_analysis_failures == 0
+            and (.results | length) == 1 and .results[0].id == "oss-readme-exists"
+            and .results[0].passed' "$evidence/readme-present.json" > /dev/null
+
+          rm "$fixture/README.md"
+          fixture_check readme-warning 0 oss-readme-exists
+          jq -e '.summary.total_violations > 0 and .summary.total_analysis_failures == 0
+            and .results[0].id == "oss-readme-exists" and .results[0].level == "warning"
+            and (.results[0].violations | length) > 0' "$evidence/readme-warning.json" > /dev/null
+
+          printf '%s\n' '<<<<<<< fixture' > "$fixture/conflict.md"
+          fixture_check merge-marker-error 1 oss-no-merge-conflict-markers
+          jq -e '.summary.has_errors and .summary.total_violations > 0
+            and .summary.total_analysis_failures == 0
+            and .results[0].id == "oss-no-merge-conflict-markers" and .results[0].level == "error"' \
+            "$evidence/merge-marker-error.json" > /dev/null
+
+          printf '%s\n' 'name: [' > "$fixture/.github/workflows/invalid.yml"
+          fixture_check malformed-workflow 1 gha-workflow-has-name
+          jq -e '.summary.total_analysis_failures > 0
+            and any(.results[].analysis_failures[]; .kind == "resource_parse")' \
+            "$evidence/malformed-workflow.json" > /dev/null
+
+          printf '%s\n' 'version: [' > "$fixture/.alint.yml"
+          fixture_check invalid-configuration 2 oss-readme-exists
+          jq -n '{native_positive_control: true, advisory_warning_preserved: true,
+            error_finding_fails: true, analysis_failure_fails: true,
+            invalid_configuration_fails: true, installed_binary_matches_pinned_archive: true}' \
+            > "$evidence/qualification.json"
+          printf '%s\n' 'ALint retained native findings; signed binary and five temporary controls qualified.' \
+            >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve ALint findings and qualification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: alint-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/alint-*.sarif
+            ${{ runner.temp }}/alint-evidence
+          if-no-files-found: error
+          retention-days: 30
+
+  repohealth:
+    name: RepoHealth advisory report
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          submodules: false
+      - name: Qualify RepoHealth and preserve the dated advisory reports
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse --is-shallow-repository)" = false
+          test ! -e .repohealthrc.yaml
+          test ! -L .repohealthrc.yaml
+          evidence="$RUNNER_TEMP/repohealth-evidence"
+          mkdir -p "$evidence"
+          tool_dir=$(mktemp -d "$RUNNER_TEMP/repohealth.XXXXXX")
+          trap 'rm -rf -- "$tool_dir"' EXIT
+          curl --fail --silent --show-error --location --retry 2 --max-time 120 \
+            --proto '=https' --proto-redir '=https' --output "$tool_dir/tool.tgz" \
+            https://github.com/spbuilds/repohealth/releases/download/v0.5.3/repohealth_0.5.3_linux_amd64.tar.gz
+          test "$(stat --format=%s "$tool_dir/tool.tgz")" = 1315503
+          printf '%s  %s\n' '68a2fee769ae8f3652d503d07508a91ec1cf73c8463b6846d030762f6d2459d2' "$tool_dir/tool.tgz" \
+            | sha256sum --check --strict
+          tar -xzOf "$tool_dir/tool.tgz" repohealth > "$tool_dir/repohealth"
+          chmod 0755 "$tool_dir/repohealth"
+          "$tool_dir/repohealth" --version > "$evidence/version.txt"
+          sha256sum "$tool_dir/repohealth" > "$evidence/binary.sha256"
+          jq -n --arg source "$(git rev-parse HEAD)" --arg observed_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{source_revision: $source, observed_at: $observed_at, version: "0.5.3",
+              full_history: true, mode: "advisory", score_threshold: null,
+              custom_scoring_or_exclusions: false}' > "$evidence/context.json"
+
+          "$tool_dir/repohealth" . --format json > "$evidence/report.json" 2> "$evidence/report.stderr"
+          jq -e '.version == "0.5.3" and (.checks | length) == 36
+            and .max_score == 100 and .score >= 0 and .score <= 100
+            and (.files_analyzed | type) == "number" and .files_analyzed >= 0
+            and .files_analyzed < 100000' "$evidence/report.json" > /dev/null
+          "$tool_dir/repohealth" . --format markdown 2> "$evidence/report-markdown.stderr" \
+            | tee "$evidence/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+          fixture="$tool_dir/fixture"
+          mkdir "$fixture"
+          printf '%s\n' '# Qualification fixture' > "$fixture/README.md"
+          "$tool_dir/repohealth" "$fixture" --format json > "$evidence/readme-present.json"
+          jq -e 'any(.checks[]; .id == "DOC-01" and .status == "full" and .points == 4)' \
+            "$evidence/readme-present.json" > /dev/null
+          rm "$fixture/README.md"
+          "$tool_dir/repohealth" "$fixture" --format json > "$evidence/readme-absent.json"
+          jq -e 'any(.checks[]; .id == "DOC-01" and .status == "none" and .points == 0)' \
+            "$evidence/readme-absent.json" > /dev/null
+          actual_exit=0
+          "$tool_dir/repohealth" "$fixture/nonexistent" --format json \
+            > "$evidence/nonexistent-path.stdout" 2> "$evidence/nonexistent-path.stderr" || actual_exit=$?
+          printf '%s\n' "$actual_exit" > "$evidence/nonexistent-path.exit"
+          test "$actual_exit" -eq 1
+          jq -n '{readme_present_detected: true, readme_absent_detected: true,
+            nonexistent_path_fails: true, archive_checksum_verified: true}' > "$evidence/qualification.json"
+      - name: Preserve the full RepoHealth report and qualification evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: repohealth-${{ github.sha }}
+          path: ${{ runner.temp }}/repohealth-evidence
+          if-no-files-found: error
+          retention-days: 30
+
   zizmor:
     name: Workflow security qualification
     runs-on: ubuntu-24.04
@@ -71,6 +263,7 @@ jobs:
     permissions:
       contents: read
       actions: read
+      security-events: write
     env:
       # Qualify all analysed code, including on pull requests.
       CODEQL_ACTION_DIFF_INFORMED_QUERIES: 'false'
@@ -99,7 +292,7 @@ jobs:
           printf '%s  %s\n' '89824352b54c92eaff54dfcd27cfada6cb579a4c09d6668eba01a32d5a63745d' "$bundle" | sha256sum --check -
       - name: Initialise the pinned read-only analysis
         id: codeql
-        uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+        uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           languages: ${{ matrix.language }}
           build-mode: none
@@ -107,11 +300,11 @@ jobs:
           queries: security-extended
           ram: 4096
           threads: 2
-      - name: Execute queries without changing provider CodeQL configuration
-        uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934  # v4.39.5
+      - name: Execute CodeQL queries and upload SARIF on trusted refs
+        uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3  # v4.39.6
         with:
           output: ${{ runner.temp }}/codeql-results
-          upload: never
+          upload: ${{ (github.event_name == 'push' || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository)) && 'always' || 'never' }}
           upload-database: 'false'
           wait-for-processing: 'false'
       - name: Preserve actual query results and diagnostic coverage
@@ -141,7 +334,7 @@ jobs:
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
         with:
-          version: '0.13.13'
+          version: '0.13.15'
           enable-cache: false
       - name: Qualify the real reviewed metadata plan without publication credentials
         env:

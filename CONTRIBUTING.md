@@ -39,7 +39,10 @@ afterward. Install and use the native commit hook as documented; API staging
 requires an actual hosted installed-hook replay on the current-base merge
 tree. A missing tool, failure, stale receipt or skipped check is not a pass.
 Keep meaningful regression tests, full numerical families and existing
-coverage thresholds. Use exact locks and retain command outcomes in the PR.
+coverage thresholds. New major functionality must include automated tests that
+exercise that functionality. Changes to existing behaviour must retain or add
+meaningful regression coverage. Use exact locks and retain command outcomes in
+the PR.
 
 Protected integration needs current required checks, independent candidate
 review and receiving-main verification. This is a sole-maintainer project;

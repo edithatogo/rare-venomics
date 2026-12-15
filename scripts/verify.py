@@ -202,7 +202,7 @@ def main() -> int:
     common = ["--manifest-path", MANIFEST, "--locked", "--all-features"]
     check("rust-version", ["rustc", f"+{RUST}", "--version", "--verbose"], f"rustc {RUST} ")
     check("python-version", [python, "--version"], "Python 3.15.2")
-    check("uv-version", ["uv", "--version"], "uv 0.13.13 ")
+    check("uv-version", ["uv", "--version"], "uv 0.13.15 ")
     for tool, version in CARGO_TOOLS.items():
         command = (
             [*cargo, "llvm-cov", "--version"] if tool == "cargo-llvm-cov" else [tool, "--version"]
@@ -249,18 +249,7 @@ def main() -> int:
     check("python-types", [python, "-m", "pyright"])
     check(
         "harness-tests",
-        [
-            python,
-            "-m",
-            "coverage",
-            "run",
-            "-m",
-            "unittest",
-            "discover",
-            "-s",
-            "scripts/tests",
-            "-v",
-        ],
+        [python, "scripts/run_harness_tests.py"],
     )
     check(
         "publisher-tests",

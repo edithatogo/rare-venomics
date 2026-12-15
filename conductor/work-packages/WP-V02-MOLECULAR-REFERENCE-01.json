@@ -1,7 +1,7 @@
 {
   "id": "WP-V02-MOLECULAR-REFERENCE-01",
   "objective": "Repair the received PR235 molecular-reference audit, preserving the external merge and adding the reviewed complete16-accession source reconciliation and bounded claims.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V02.animal_evidence",
     "T09.hf_publication"
@@ -107,6 +107,18 @@
       "kind": "execution",
       "path": "research/qualification/v02-molecular-reference-repair-2026-12-13/intervening-main-source-check.json",
       "sha256": "0a3ef145537666a3617e5884de973955151fb5ab144e6adbf71175517ded8e68"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/pr241-receiving.json",
+      "sha256": "ddadd69d0cde59a5044c59e0e387faf8df0784d58df90ad08525592aa3f98be9",
+      "source_sha": "773ef60b935503f61aeda56c67ab11a3d5234c90"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/pr241-receiving.json",
+      "sha256": "ddadd69d0cde59a5044c59e0e387faf8df0784d58df90ad08525592aa3f98be9",
+      "source_sha": "773ef60b935503f61aeda56c67ab11a3d5234c90"
     }
   ],
   "exclusions": [

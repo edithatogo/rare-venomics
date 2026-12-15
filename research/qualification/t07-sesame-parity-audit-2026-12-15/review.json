@@ -1,0 +1,83 @@
+{
+  "admits_real_cohorts": false,
+  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "branch": "feat/t07-sesame-parity-audit-20261215",
+  "companion_work_package": "WP-RD-NATIVE-PARITY-01",
+  "decision": "audit_passed_non_promoting_held_boundary_verified",
+  "limitations": [
+    "Offline read-only audit of retained WP-RD-NATIVE-PARITY-01 artifacts and synthetic fixtures only.",
+    "Does not execute C, R, or Rust preprocessing binaries or modify tools/sesame-rs.",
+    "Retained technical-array receipt.json records max absolute and relative errors without RMS fields; RMS deviations are reported as null for retained records and computed explicitly on synthetic stage fixtures.",
+    "Does not promote T07.technical_preprocessing, admit real cohorts, or authorize Rust replacement of the C/R reference backend."
+  ],
+  "local_verification": {
+    "branch_coverage_percent": 99.61,
+    "pyright_strict": "passed_0_errors",
+    "pythonwarnings": "error",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "tests_passed": 17,
+    "unittest_suite": "scripts/tests/test_t07_sesame_parity_audit.py"
+  },
+  "milestone": "T07.technical_preprocessing",
+  "promotes_t07": false,
+  "pull_request": 328,
+  "read_only_inputs_sha256": {
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/receipt.json": "62d492b1f69ef3ca6f36fd50d7ab03c3a247663151cce0e4ff5a829d754c0671",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receipt.json": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77"
+  },
+  "repository": "edithatogo/rare-venomics",
+  "review_kind": "Offline automated parity and anti-masking qualification audit; no human approval, milestone promotion, or cohort admission inferred.",
+  "reviewed_artifacts": {
+    "research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json": "74998f0de537919a996591a581fbc7279ed0caa1d6295dcd6b9e8bf7af5440d8",
+    "scripts/t07_sesame_parity_audit.py": "dc4897e627b09739260e0cd032f497174da62a343cf63cb9ed51396e4de103ad",
+    "scripts/tests/test_t07_sesame_parity_audit.py": "e75a6828e79046dc1ae031826baceee67a60a989d5f2233422d8b9c126722876"
+  },
+  "rust_replacement_authorized": false,
+  "schema_version": 1,
+  "verified_invariants": {
+    "all_negative_controls_passed": true,
+    "anti_masking_boundary": "Fails closed on tolerance breach masked as passed or qualified, silently dropped stage, zero matched probes, or unqualified Rust stage claiming replacement of C/R reference backend.",
+    "frozen_tolerances": {
+      "absolute_tolerance": 1e-12,
+      "exact_stages": [
+        "raw",
+        "Q",
+        "QC"
+      ],
+      "relative_tolerance": 1e-12,
+      "tolerant_stages": [
+        "QCD",
+        "QCDP",
+        "QCDPB"
+      ]
+    },
+    "negative_controls_rejected": 6,
+    "six_stage_completeness": [
+      "raw",
+      "Q",
+      "QC",
+      "QCD",
+      "QCDP",
+      "QCDPB"
+    ],
+    "srs09_residual_df_guard": {
+      "min_tested_residual_df": 6.0,
+      "requires_positive_df": true,
+      "retained_held_count": 3,
+      "retained_model_count": 7,
+      "retained_tested_count": 4
+    },
+    "srs10_mapping_disposition_accounting": {
+      "epic_group_conservation_ok": true,
+      "epicv2_group_conservation_ok": true,
+      "mapping_fixture_legacy_divergences": 1,
+      "mapping_fixture_targets": 6,
+      "platform_common_cpg_groups": 718960
+    }
+  },
+  "work_package_id": "WP-T07-SESAME-PARITY-AUDIT-01"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "WP-T06-SUSCEPTIBILITY-FEASIBILITY-01",
+  "objective": "Implement the offline T06 susceptibility feasibility and pharmacogenomics governance qualification harness enforcing Issue #117 safety boundaries, 11 December 2026 species and exposure separation rules, and analytic case-control genetic-association power and identifiability checks using Python standard library only.",
+  "status": "received",
+  "milestones": [
+    "T06.pgx_benchmark",
+    "T06.clinical_susceptibility_feasibility"
+  ],
+  "integrator": "root",
+  "branch": "science/t06-susceptibility-feasibility-20261215",
+  "pull_request": 291,
+  "acceptance": [
+    "Fail-closed study-arm validator enforces host_organism, exposure_class, linkage booleans, positive case/control counts, valid minor allele frequency, ancestry strata count, batch-confounding flag, unique study/arm identifiers, and strict Issue #117 safety guards rejecting personal genotypes, clinical advice, and toxin activity predictions.",
+    "Species and exposure separation audit blocks cross-species pooling, non-patient cohorts, venom immunotherapy/allergy versus toxic envenomation conflation, and unlinked genotype-exposure-outcome records with explicit blocking reasons.",
+    "Analytic multiplicative/allelic case-control power and minimum-detectable odds ratio calculator applies Bonferroni adjustment across tested variants and enforces batch-confounding and population-stratification identifiability checks before assigning feasibility dispositions.",
+    "Offline qualification suite and CLI deterministically write t06-susceptibility-feasibility.json, method-spec.json, and README.md with strict existing-path overwrite refusal while preserving safety boundaries and leaving T06 milestones unpromoted.",
+    "Pass contract checks, work-package conflict checks, strict typing, lint, formatting, unit tests, and at least 96 percent branch coverage without adding third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t06-toxin/spec.md",
+    "conductor/tracks/t06-toxin/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T06-SUSCEPTIBILITY-FEASIBILITY-01.json",
+        "scripts/t06_susceptibility_feasibility.py",
+        "scripts/tests/test_t06_susceptibility_feasibility.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "4a30392dad8d5c0948e405eaaa65df5b3c689a25"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "46805615c35d0654f2011d800f8873bbe10e64a1"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not ingest personal genotypes, admit clinical cohorts, or promote T06.pgx_benchmark, T06.clinical_susceptibility_feasibility, or T06.results.",
+    "Never generates clinical treatment advice or toxin activity, binding, or sequence-function predictions; preserves 11 December 2026 species and exposure separation boundaries and the separate VenomSeq protocol.",
+    "Does not modify any existing files on main, historical receipts, or other active work-package paths; adds zero third-party dependencies."
+  ]
+}

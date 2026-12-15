@@ -1,0 +1,127 @@
+{
+  "id": "WP-RD-NATIVE-PARITY-01",
+  "objective": "Receive native EPIC mask semantics, explicit C/R/Rust mapping and complete public technical-array stage measurements with honest backend qualification boundaries",
+  "status": "active",
+  "milestones": [
+    "T00.strict_code",
+    "T07.technical_preprocessing"
+  ],
+  "integrator": "root",
+  "branch": "feat/rare-disease-native-reference-20261214",
+  "pull_request": 269,
+  "acceptance": [
+    "Decode all ten pinned platform assets through exact unchanged native C/YAME APIs; verify full ordered rows, all49 mask tracks, Q/general-mask distinctions and extension/coordinate receiving.",
+    "Add explicit first-source-row-including-missing mapping without changing existing first-finite or mean semantics; compare unchanged pinned C/R/Rust rules across complete synthetic target families and retained source lineage.",
+    "Execute unchanged C/R and existing experimental Rust raw,Q,QC,QCD,QCDP,QCDPB on exactly two source-qualified public GM12878 technical arrays. Bind all source/input/runtime/output identities, freeze complete-family tolerances before comparison, preserve every mismatch and keep unqualified Rust stages held.",
+    "Independently review exact source/evidence, complete installed-hook and all current hosted gates, verify exact receiving-main blobs/checks, and reconcile received PR267 with this substantive package."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "research/contracts/epic-platform-reference-v1.json",
+    "research/qualification/t07-reference-2026-11-23/reference-sources.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json"
+  ],
+  "writers": [
+    {
+      "owner": "platform_reference",
+      "paths": [
+        "scripts/epic_reference.py",
+        "scripts/tests/test_epic_reference.py",
+        "research/contracts/epic-platform-reference-v1.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-native-first-receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-fixture-source-audit.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-rust.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-mapping-comparators.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-technical-references.json",
+        "scripts/tests/epic_native_reference.c"
+      ]
+    },
+    {
+      "owner": "rust_exchange",
+      "paths": [
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_mapping.rs",
+        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-statistics.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-native-platform.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-technical-comparison.json"
+      ]
+    },
+    {
+      "owner": "statistical_receivers",
+      "paths": [
+        "scripts/qualify_mapping_comparators.py",
+        "scripts/qualify_technical_arrays.py",
+        "scripts/tests/mapping_reference.c",
+        "scripts/tests/mapping_reference.R",
+        "scripts/tests/technical_array_reference.R",
+        "scripts/tests/test_qualify_mapping_comparators.py",
+        "scripts/tests/test_qualify_technical_arrays.py",
+        "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-platform-and-integration.json"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-RD-FOUNDATIONS-01.json",
+        "conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
+        ".github/workflows/rare-disease-foundations.yml",
+        "scripts/tests/technical_array_reference.c",
+        "research/sesame-rs-roadmap.md",
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "research/qualification/rare-disease-foundations-2026-12-14/README.md",
+        "research/qualification/rare-disease-foundations-2026-12-14/pr267-receiving.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-panel.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-verification.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/",
+        "research/qualification/rare-disease-foundations-2026-12-14/native-verification.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-panel-pr267.json",
+        "conductor/work-packages/WP-SYNTHETIC-GUARDS-01.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/pr268-receiving.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json",
+      "sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+      "sha256": "321ede0369287c408aa2212518f23d646e69bf700252d2c823ef1c04d579e1c1"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/current-main-e777/receipt.json",
+      "sha256": "e46163d1db36c2a49155b5273e87347f273171839719c7522e9007d5350a3394"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receipt.json",
+      "sha256": "70ca1df2706873663ab463a8de4759db49ffb101e8b0554403cad1d8eb9fbf77"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/review-panel.json",
+      "sha256": "a2bf6c438bd53ec1bb850643765b4a3d12c570e3d0583d95887ee100cb64ea78"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/native-verification.json",
+      "sha256": "6fc5da965bd3dbeba66999d35a808738d95eefb937fffbfd6aa283a458f66b67"
+    }
+  ],
+  "exclusions": [
+    "No participant clinical cohort, disease fit, scientific admission or N1/N2 changes. Public cell-line arrays are technical fixtures, not independent donors.",
+    "No change to original numerical methods, producer pins or tolerances; no hidden replacement of failed Rust values. Keep specialist C/R reference/fallback separate from optional Rust replacement.",
+    "No raw input or per-probe output redistribution, new paid services, visibility/access changes or third-party contact. Preserve all unrelated package ownership."
+  ]
+}

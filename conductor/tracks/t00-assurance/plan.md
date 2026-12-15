@@ -1,24 +1,37 @@
 # A01–A08 execution plan
 
-## Current boundary — 11 December 2026
+## Current boundary — 15 December 2026
 
-WP-ASSURANCE-01 continues the received PR #211 increment on
-`maintenance/assurance-continuity-20261211`, based on accepted main
-`7a4bf3c4948fe259fce5aae6e06c8542a70acc66`. Its prior 98 path reservations
-remain; the shared register returns after the completed PR #212 source/design
-and PR #213 Colab R packages are reconciled as received. Four new evidence
-paths and the register bring the reservation union to 103. The two requirement
-files transfer internally to the receiving integrator for the bounded repair.
+WP-ASSURANCE-01 received the badge implementation in PR #316 at
+`2043a51896f6999103bee2c1982a0547680291d9`. The current bounded follow-up on
+`maintenance/registered-assurance-badges-20261215` publishes the real OpenSSF
+registration badge and reconciles its provider evidence. The initial audit is
+`0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b`; the nonoverlapping PR #306
+source/provenance addition is received at
+`97eb655e0bbd1ce2da9b876cc3253922a46d6591` before qualification. The updated
+candidate also receives PR #305's nonoverlapping T06 changes at
+`cdc034eefbfb8074ae1a3685e4a87864e4205439`. Existing
+reservations, historical evidence and unfinished A01–A08 obligations remain.
 
-The [receiving reconciliation][receiving] records exact source, installed-hook,
-receiving-main, immutable publication and actual manual consumer execution.
-The [continuation evidence][continuity] records the newly observed dependency
-discovery gap and its repair boundary. The [prior assurance evidence][evidence],
-[Renovate observation][renovate] and [Hub refresh][refresh] retain their dated
-source boundaries. [Conductor dependencies](../../dependencies.json)
-remains the sole milestone readiness record. No milestone status or dependency
-edge changes here; scientific source/design acceptance remains distinct from
-scientific admission and result acceptance.
+The [current evidence][badges] records the FAIR operational-failure repair,
+native ALint and RepoHealth qualification, evidence-backed README links, full
+Best Practices import proposal and software-release preparation. These controls
+extend the existing assurance workflow and native upstream tools. The owner
+has signed in to Best Practices and Zenodo. Best Practices project 18196 is
+registered and in progress; actual tagged release/deposit, per-file rights
+mapping and broader scientific admission remain separate requirements.
+
+The [prior receiving receipt][badge-prior] verifies PR #299 ancestry and records
+successful Strict, assurance, FAIR-capture and Scorecard runs alongside the
+failed publisher run. It does not turn that failed publication into acceptance.
+The prior [receiving reconciliation][receiving], [continuation evidence][continuity],
+[assurance evidence][evidence], [Renovate observation][renovate] and
+[Hub refresh][refresh] retain their exact source boundaries.
+[Conductor dependencies](../../dependencies.json) remains the sole milestone
+readiness record. No milestone status or dependency edge changes here.
+
+[badges]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
+[badge-prior]: ../../../research/qualification/assurance-badges-2026-12-15/prior-receiving.json
 
 ## A01 — registry policy
 
@@ -52,28 +65,49 @@ is claimed.
 
 ## A03 — universal health
 
-The accepted central six-tool universal-health route and exact consumer
-applicability passed on observed main; retain its pins, immutable-object
-boundaries and actionlint/ShellCheck coverage. The optional alint assessment
-found overlapping controls and could not resolve the exact requested live
-upstream or a verifiable binary. Preserve the redirect/404/clone failures and
-record alint as deferred, not adopted or passed. A checksum, negative canary
-or alint installation is not an outstanding mandatory prerequisite for the
-already-qualified six-tool route. Fresh health and strict execution are still
-required for the integrated candidate; no duplicate lint gate or broad waiver
-is introduced.
+The accepted central six-tool universal-health route remains in place. The
+15 December continuation resolves the earlier ALint identity/download gap:
+`zeropier/alint` is the transferred `asamarts/alint` project. The pinned signed
+v0.24.0 action applies its bundled OSS and GitHub Actions rules unchanged.
+Native warnings remain visible; error findings, analysis failures and invalid
+configuration fail the job. Qualification includes the installed-binary digest
+and five temporary positive/negative controls.
+
+RepoHealth v0.5.3 is added as a checksum-pinned, dated advisory report over a
+complete Git history. Retain the full JSON/Markdown findings and source/date
+identity. Positive/missing README and invalid-path controls qualify its actual
+behaviour. No numerical threshold, custom scoring, exclusions or automatic fixes
+are introduced. Neither tool becomes a new server-required context. Their
+[current source qualification][badges] must record actual hosted outcomes before
+adoption is called received; the earlier deferred observations stay historical.
 
 ## A04 — fair research software
 
 Central advisory FAIR opt-in and the CFF/CodeMeta route are received. Official
-CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question
-review and pyOpenSci component applicability are independently reviewed.
-PR #211 receives the repaired hosted exact-source howfairis 0.14.2 advisory
-assessment at 3/5; the initial HTTP 403 remains a failed historical attempt.
-ARDC i:q1 release-version increment remains explicitly unassessed; immutable
-Git identity is not release-version evidence. No external registry, DOI,
-software-distribution release, FAIR badge or peer-review acceptance is
-invented. Fresh qualification applies to this continuation.
+CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question review
+and pyOpenSci component applicability retain their earlier evidence. The CFF
+remains the single metadata source for a future Zenodo software deposit; its
+author ORCID matches CodeMeta.
+
+The earlier howfairis 0.14.2 capture recorded 3/5. Later runs recorded 1/5
+with incorrect repository/licence negatives. Upstream can produce that pattern
+by catching HTTP errors as negative answers; the original HTTP status was not
+retained.
+A successful capture workflow alone cannot establish a valid FAIR measurement.
+The current repair observes actual HTTP attempts, applies the existing
+read-only GitHub token only to exact repository API requests, distinguishes
+missing licence metadata from service/authentication failures, and rejects an
+unavailable or private repository as a public-assessment success. Bounded retries
+and actual pinned-CLI negative controls retain failed attempts. Only a fresh
+completed assessment can support a new score; prior receipts are unchanged.
+
+The full native `.bestpractices.json` proposal covers the official Passing
+criteria separately from the existing nine-group readiness overview and OSPS
+control map. Unknowns and unmet release/account conditions remain explicit.
+The [release procedure](../../../research/software-release.md) and Unreleased
+changelog prepare a citable version. ARDC release-version evidence remains open
+until an actual tagged release. No external Best Practices award, DOI, FAIR
+certification or peer-review acceptance is inferred from these files.
 
 ## A05 — advanced verification
 
@@ -89,6 +123,13 @@ production bytes remain unchanged. Offline post-commit readback failure/retry
 qualification is not a live provider outage or rollback. No new property or
 mutation framework is required. The current continuation still needs its own
 integrated qualification and receiving evidence.
+
+The [14 December offline replay][mutations] binds the unchanged scripts at
+`cac228d`. The first baseline failed the archive path guard. With a physical
+temporary directory the ten baseline tests passed and all eleven faults
+were detected. Neither attempt changes the production safeguards.
+
+[mutations]: ../../../research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json
 
 ## A06 — release assurance
 
@@ -115,14 +156,16 @@ distinct from queue CPU and incident MTTR. PR #211 removes duplicate
 Dependabot after actual merged Renovate updates and shared-policy inheritance
 were verified. Dashboard #18 updated at 2026-12-10T23:54:11Z after removal and
 reflects the changed FAIR, publisher and assurance workflows: 34 applicable
-Actions paths, 39 dependency files and 231 declarations. It omits the two
-newly added FAIR requirements files with 17+1 same-line hash pins. The current
-continuation repairs their formatting with preserved pip requirements and
-bounded pinned-extractor evidence; integrated qualification, actual receiving
-and provider discovery readback remain pending. The separate central registry
-row still records migration held and requires reconciliation. Preserve
-historical holds, source observations, HTTP 429 history, existing schedules
-and incomplete storage samples; no new scheduler or estate-wide claim.
+Actions paths, 39 dependency files and 231 declarations. That observation omitted
+the two FAIR requirements files. PR #214 repaired discovery. Central PR #423
+received the consumer row at `ea335c0cead1` on 12 December. A separate
+[13 December readback][provider] matches all 17 runtime pins and the build
+pin at `cac228d` after the PR #258 update. These observations supersede
+only the earlier discovery and registry gaps. Preserve prior failures,
+HTTP 429 history, schedules and incomplete storage samples. No estate-wide
+coverage or acceptance of failed scientific jobs is implied.
+
+[provider]: ../../../research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json
 
 ## A08 — Hub assurance
 
@@ -135,7 +178,14 @@ publisher and independently verifies six objects at Hub revision
 verification. The 34 offline records and exact PR209 V01/V02/T06/LOINC notices
 remain preserved, as does the guarded 9,428-byte README preimage and prior
 immutable notice. Dated native provider observations of 245 safe, seven
-unscanned, 19 queued and two unknown paths remain real coverage gaps.
+unscanned, 19 queued and two unknown paths are preserved. The [follow-up
+at the same revision][scan] matched all 28 outstanding object identities.
+Both unknowns now report safe; 26 remain queued. Antivirus sub-results
+cannot substitute for the aggregate disposition. The other 245 were not
+rechecked.
+
+[scan]: ../../../research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
+
 BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
 activation, new source rights and new scientific admission are not claimed.
 Unobserved provider coverage and the current continuation remain open.
@@ -157,8 +207,8 @@ Unobserved provider coverage and the current continuation remain open.
   current-base installed-hook, full Strict, privacy, dependency, coverage
   and applicable assurance checks, changed-blob readback and actual
   receiving-main evidence.
-- [ ] Observe the repaired 17+1 pins through the actual provider dashboard.
-- [ ] Reconcile this consumer's central registry row using that source-bound
+- [x] Observe the repaired 17+1 pins through the actual provider dashboard.
+- [x] Reconcile this consumer's central registry row using that source-bound
   evidence and the central repository's own review and receiving gates.
 
 Root's separate [repair receipt][repair] records actual identical pip
@@ -176,8 +226,8 @@ The 11 December snapshot lacked collaborator evidence and recorded disabled
 thread resolution. The A01 readback above supersedes those observations.
 Account MFA, recovery readiness and applicable external release controls
 remain unverified. The dated
-Hub observations of seven unscanned, 19 queued and two unknown paths remain
-coverage gaps. Optional alint, BioCroissant and external certification limits
+Hub observations are preserved; 26 follow-up paths remain queued.
+Optional alint, BioCroissant and external certification limits
 are preserved. No new publisher, scheduler, allocator, token, paid service,
 required check or human approval count is introduced.
 

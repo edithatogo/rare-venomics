@@ -455,3 +455,18 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
+## 14 December — regional/pathway receiver foundation candidate
+
+The consolidated [foundation record][rd-t02-foundations-20261214] adds a
+synthetic receiver for frozen full regional/pathway families using the
+existing Brown/CAMERA/BH implementations and retained native fixture. It
+keeps five regions (two tested, three held) and three pathways (two tested,
+one held), explicit nulls and the original multiplicity denominators.
+
+This is engineering integration, not a new Kabuki analysis. The completed
+selected CpG and descriptive regional results remain unchanged. Broader
+T02 results, real covariance/calibration, freeze and admission requirements
+retain their existing status.
+
+[rd-t02-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md

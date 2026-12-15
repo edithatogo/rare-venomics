@@ -1,3 +1,8 @@
+# Retain the exact Pyright diagnostic summary in both validation receipts.
+[type.venom_source_pyright]
+extend-glob = ['focused-validation-initial.json', 'focused-validation.json']
+extend-ignore-re = ['0 errors, 0 warnings, 0 informations']
+
 [default.extend-identifiers]
 "unparseable" = "unparseable"
 "ACI" = "ACI"
@@ -329,3 +334,37 @@ extend-glob = [
 extend-glob = ['independent-review.json']
 [type.venomics_molecular_review_hash.extend-identifiers]
 'SHA256228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc' = 'SHA256228849cdd2eb906bfe20524821bf14f24396c0c0642ab365b50ba5a373cf07fc'
+
+[type.t02_retained_reactome_snapshot]
+extend-glob = ['ed672ae4e403c30eeca63d2627b7c4c5aa6cf2e969a5cfc56b8cf87779054088.json']
+[type.t02_retained_reactome_snapshot.extend-words]
+'occuring' = 'occuring'
+'WNT' = 'WNT'
+'Wnt' = 'Wnt'
+
+# Assurance evidence files preserve the exact PyPI package name "certifi".
+[type.assurance_retained_certifi]
+extend-glob = [
+  'requirements-repair.json',
+  'fair-hub-croissant-validation.json',
+  'fair-cli-capture-qualification.json',
+  'fair-hub-howfairis-environment.json',
+  'fair-hub-refresh34-croissant-validation.json',
+]
+[type.assurance_retained_certifi.extend-identifiers]
+'certifi' = 'certifi'
+
+# Literal filename suffix in the pinned MuseumVenomics v1.0.0 archive.
+# Preserve the author's exact member path in the replay and its receipt.
+[type.museumvenomics_archive_identity]
+extend-glob = ['v02_museumvenomics_archive.py', 'archive-qualification.json']
+[type.museumvenomics_archive_identity.extend-identifiers]
+'tre' = 'tre'
+
+# Official ISO 3166-1 identifiers in the concordance country-code set.
+[type.concordance_iso_country_codes]
+extend-glob = ['v01_v02_concordance_audit.py']
+[type.concordance_iso_country_codes.extend-identifiers]
+'BA' = 'BA'
+'FO' = 'FO'
+'PN' = 'PN'

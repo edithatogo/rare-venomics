@@ -1,0 +1,227 @@
+{
+  "schema": "v01-independent-invented-implementation-probes-v1",
+  "created_at_utc": "2026-12-13T12:16:32.076476+00:00",
+  "implementation_sha256": "049fcf691ec9b197e2bc16874aefd2b488a935b3a36a399a33051539ada6012a",
+  "probe_code_sha256": "252a9c9b530a06e57a47e7623d81c12a28e60360349788eab1a1380d81b1d413",
+  "source": "invented fixtures only",
+  "reviewer_outputs_inspected": false,
+  "passed": 16,
+  "total": 18,
+  "results": [
+    {
+      "probe": "clean_summary_blank_distinction_and_public_sentinel",
+      "expected_reject": false,
+      "outcome": "accepted",
+      "pass": true,
+      "observation": {
+        "coverage_and_privacy": "passed",
+        "zero_unit_field_in_field_unit_status": false
+      }
+    },
+    {
+      "probe": "source_byte_change",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "source identity mismatch"
+    },
+    {
+      "probe": "missing_decision",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "incomplete review inventory"
+    },
+    {
+      "probe": "duplicate_decision",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "duplicate or unknown review unit"
+    },
+    {
+      "probe": "unknown_unit",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "duplicate or unknown review unit"
+    },
+    {
+      "probe": "bool_offset",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid literal evidence span"
+    },
+    {
+      "probe": "out_of_bounds_offset",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid literal evidence span"
+    },
+    {
+      "probe": "wrong_substring",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid literal evidence span"
+    },
+    {
+      "probe": "unsupported_domain",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "unsupported fact category"
+    },
+    {
+      "probe": "duplicate_fact_different_note",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "duplicate fact"
+    },
+    {
+      "probe": "nonclinical_status_with_fact",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid cell decision"
+    },
+    {
+      "probe": "packet_binding_change",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "review binding mismatch"
+    },
+    {
+      "probe": "context_promoted",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "multiple_dependence_groups",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "duplicate_source_key",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid source occurrence inventory"
+    },
+    {
+      "probe": "cross_field_occurrence",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "cross-field occurrence"
+    },
+    {
+      "probe": "unbound_occurrence_changed_to_blank",
+      "expected_reject": true,
+      "outcome": "accepted",
+      "pass": false,
+      "observation": {
+        "changed_occurrence_file_accepted": true,
+        "event_comment_cell_counts": {
+          "clinical_content": 2,
+          "blank": 1
+        },
+        "all_units_still_present": true,
+        "original_event_comment_nonblank": 3
+      }
+    },
+    {
+      "probe": "bool_dependence_group",
+      "expected_reject": true,
+      "outcome": "accepted",
+      "pass": false,
+      "observation": {
+        "schema": "v01-reviewed-clinical-literal-summary-v1",
+        "packet_sha256": "7ec092b34c349dcd00aa8ed4fcaa3ad6fd8b5bdd3a94041e4105c0137ec82ae1",
+        "review_sha256": "14c49253b009a0673bf31e52bf57d6aea6770a73c407183e9165b796bc1356b2",
+        "source_records": 3,
+        "review_units": 3,
+        "field_unit_status": {
+          "EVENT_COMMENTS": {
+            "clinical_content": 2
+          },
+          "PATIENT_COMMENTS": {
+            "clinical_content": 1
+          }
+        },
+        "field_source_cell_status": {
+          "BLOOD_PRESSURE": {
+            "blank": 3
+          },
+          "EVENT_COMMENTS": {
+            "clinical_content": 3
+          },
+          "PATIENT_COMMENTS": {
+            "blank": 2,
+            "clinical_content": 1
+          }
+        },
+        "domain_assertion_scope_counts": [
+          {
+            "domain": "pain",
+            "assertion": "affirmed",
+            "scope": "cell_statement",
+            "subject": "unspecified",
+            "temporality": "unspecified",
+            "distinct_literal_units": 1,
+            "source_cells": 1,
+            "source_records_containing_literal": 1
+          },
+          {
+            "domain": "sweating",
+            "assertion": "affirmed",
+            "scope": "cell_statement",
+            "subject": "unspecified",
+            "temporality": "unspecified",
+            "distinct_literal_units": 1,
+            "source_cells": 2,
+            "source_records_containing_literal": 2
+          },
+          {
+            "domain": "sweating",
+            "assertion": "negated",
+            "scope": "cell_statement",
+            "subject": "unspecified",
+            "temporality": "unspecified",
+            "distinct_literal_units": 1,
+            "source_cells": 1,
+            "source_records_containing_literal": 1
+          }
+        ],
+        "occurrence_context_reviewed": false,
+        "dependence_groups": 1,
+        "clinical_prevalence_estimated": false,
+        "independent_clinical_validation": false,
+        "human_workload_estimated": false
+      }
+    }
+  ]
+}

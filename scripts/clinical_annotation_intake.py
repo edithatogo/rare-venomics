@@ -62,6 +62,9 @@ MAPPING_FIELDS = {
     "uncertainty",
     "seconds",
 }
+MAPPING_V3_SCHEMA = "v01-source-mapping-v3"
+MAPPING_V3_FIELDS = MAPPING_FIELDS - {"report_id"} | {"report_associations"}
+REPORT_ASSOCIATION_FIELDS = {"report_id", "relationship", "basis", "uncertainty"}
 
 
 def _record(value: object, keys: set[str] | None = None) -> Record:
@@ -241,6 +244,7 @@ def prepare_packet(
     expected_protocol_sha256: str,
     expected_instructions_sha256: str,
     review_kind: str = "agent",
+    mapping_version: int | None = None,
 ) -> Record:
     """Create blank private forms; never run an extractor or infer linkage.
 
@@ -249,6 +253,8 @@ def prepare_packet(
     selection, text normalization or an invented structured null observation.
     """
     packet_schema = _schema("annotation-packet", review_kind)
+    if mapping_version is not None and (type(mapping_version) is not int or mapping_version != 3):
+        raise ValueError("unsupported mapping version")
     source = compare_presence(
         protocol_path,
         original_csv,
@@ -348,8 +354,10 @@ def prepare_packet(
         ],
         "units": labels,
     }
-    mapping = {
-        "schema": _schema("source-mapping", review_kind),
+    mapping: Record = {
+        "schema": MAPPING_V3_SCHEMA
+        if mapping_version == 3
+        else _schema("source-mapping", review_kind),
         "packet_sha256": packet_hash,
         "reviewer": reviewer,
         "locked": False,
@@ -370,6 +378,10 @@ def prepare_packet(
             for d in documents
         ],
     }
+    if mapping_version == 3:
+        for unit in mapping["units"]:
+            del unit["report_id"]
+            unit["report_associations"] = []
     adjudication = {
         "schema": _schema("adjudication", review_kind),
         "packet_sha256": packet_hash,
@@ -498,23 +510,81 @@ def _labels(
     return rows
 
 
+def _report_associations(row: Record) -> list[Record]:
+    """Validate supplied citations and possible matches without resolving event identity."""
+    raw = row["report_associations"]
+    if not isinstance(raw, list):
+        raise ValueError("report associations must be an explicit list")
+    associations: list[Record] = []
+    seen: set[str] = set()
+    for item in cast(list[object], raw):
+        association = _record(item, REPORT_ASSOCIATION_FIELDS)
+        report_id = _text(association["report_id"])
+        if report_id in seen:
+            raise ValueError("duplicate report association")
+        seen.add(report_id)
+        _text(association["basis"])
+        relationship = association["relationship"]
+        if not isinstance(relationship, str) or relationship not in {
+            "supplied_citation",
+            "possible_report",
+        }:
+            raise ValueError("unsupported report relationship")
+        if not isinstance(association["uncertainty"], str):
+            raise ValueError("report association uncertainty must be text")
+        if relationship == "possible_report":
+            _text(association["uncertainty"])
+        associations.append(association)
+    if not associations:
+        _text(row["uncertainty"])
+    return associations
+
+
+def _check_mapping_components(
+    rows: dict[str, Record], identities: dict[str, dict[str, set[str]]]
+) -> None:
+    """Retain excluded bridges when checking conservative dependence components."""
+    parents = {identity: identity for identity in rows}
+
+    def root(identity: str) -> str:
+        while parents[identity] != identity:
+            parents[identity] = parents[parents[identity]]
+            identity = parents[identity]
+        return identity
+
+    owners: dict[tuple[str, str], str] = {}
+    for identity, known in identities.items():
+        for kind, values in known.items():
+            for value in values:
+                previous = owners.setdefault((kind, value), identity)
+                parents[root(identity)] = root(previous)
+    component_groups: dict[str, str] = {}
+    for identity, row in rows.items():
+        if row["status"] == "admitted":
+            group = row["group_id"]
+            if component_groups.setdefault(root(identity), group) != group:
+                raise ValueError("known or possibly related documents cross groups")
+
+
 def _mapping(
     value: Record, documents: dict[str, Record], packet_hash: str, review_kind: str
 ) -> dict[str, Record]:
     _record(value, {"schema", "packet_sha256", "reviewer", "locked", "units"})
+    v3 = value["schema"] == MAPPING_V3_SCHEMA
     if (
-        value["schema"] != _schema("source-mapping", review_kind)
+        value["schema"] not in (_schema("source-mapping", review_kind), MAPPING_V3_SCHEMA)
         or value["packet_sha256"] != packet_hash
     ):
         raise ValueError("mapping packet mismatch")
     _identity(value["reviewer"], review_kind)
     if value["locked"] is not True:
         raise ValueError("mapping and partitions must be locked")
-    rows = _rows(value["units"], MAPPING_FIELDS)
+    rows = _rows(value["units"], MAPPING_V3_FIELDS if v3 else MAPPING_FIELDS)
     if rows.keys() != documents.keys():
         raise ValueError("incomplete mapping inventory")
     groups: dict[tuple[str, str], str] = {}
     partitions: dict[str, str] = {}
+    identities: dict[str, dict[str, set[str]]] = {}
     for identity, row in rows.items():
         _unit_seconds(row["seconds"], review_kind)
         _text(row["reason"])
@@ -522,6 +592,14 @@ def _mapping(
             raise ValueError("mapping uncertainty must be text")
         if not isinstance(row["status"], str) or row["status"] not in {"admitted", "excluded"}:
             raise ValueError("unresolved source grouping")
+        associations = _report_associations(row) if v3 else []
+        known: dict[str, set[str]] = {"source_key": {_text(documents[identity]["source_key"])}}
+        if v3:
+            known["report_id"] = {association["report_id"] for association in associations}
+            for key in ("event_id", "person_id"):
+                if row[key] is not None:
+                    known[key] = {_text(row[key])}
+            identities[identity] = known
         if row["status"] == "excluded":
             continue
         group = _text(row["group_id"])
@@ -538,17 +616,28 @@ def _mapping(
             _text(row["uncertainty"])
         if partitions.setdefault(group, partition) != partition:
             raise ValueError("group crosses partitions")
-        known = {"source_key": documents[identity]["source_key"]}
-        for key in ("report_id", "event_id", "person_id"):
-            if row[key] is not None:
-                known[key] = _text(row[key])
-        for key, source_identity in known.items():
-            if groups.setdefault((key, source_identity), group) != group:
-                raise ValueError("known related documents cross groups")
+        if not v3:
+            for key in ("report_id", "event_id", "person_id"):
+                if row[key] is not None:
+                    known[key] = {_text(row[key])}
+        for key, source_identities in known.items():
+            for source_identity in source_identities:
+                if groups.setdefault((key, source_identity), group) != group:
+                    raise ValueError("known related documents cross groups")
         if row["group_basis"] == "reviewed_event" and row["event_id"] is None:
             raise ValueError("reviewed event basis lacks event evidence")
-        if row["group_basis"] == "reviewed_report" and row["report_id"] is None:
+        has_report = (
+            any(item["relationship"] == "supplied_citation" for item in associations)
+            if v3
+            else row["report_id"] is not None
+        )
+        if row["group_basis"] == "reviewed_report" and not has_report:
             raise ValueError("reviewed report basis lacks report evidence")
+        if v3 and any(item["relationship"] == "possible_report" for item in associations):
+            if row["group_basis"] != "conservative_possible_overlap":
+                raise ValueError("possible report membership requires conservative grouping")
+    if v3:
+        _check_mapping_components(rows, identities)
     return rows
 
 
@@ -734,6 +823,12 @@ def main(argv: list[str] | None = None) -> int:
         prepare.add_argument("--" + name, type=Path, required=True)
     for name in ("protocol-sha256", "instructions-sha256"):
         prepare.add_argument("--" + name, required=True)
+    prepare.add_argument(
+        "--mapping-version",
+        type=int,
+        choices=(3,),
+        help="Opt in to multiple report associations; default preserves the legacy review-kind schema.",
+    )
     receive = commands.add_parser("receive")
     for name in ("packet", "first-pass-a", "first-pass-b", "mapping", "adjudication"):
         receive.add_argument("--" + name, type=Path, required=True)
@@ -753,6 +848,7 @@ def main(argv: list[str] | None = None) -> int:
                 expected_protocol_sha256=args.protocol_sha256,
                 expected_instructions_sha256=args.instructions_sha256,
                 review_kind=args.review_kind,
+                mapping_version=args.mapping_version,
             )
         else:
             result = receive_reference(

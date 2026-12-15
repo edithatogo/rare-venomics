@@ -7,7 +7,7 @@ decisions and receipts; it is not current setup guidance.
 
 ## One command from the outset
 
-Prerequisites: Git, official rustup, uv **0.13.13** and a complete checkout.
+Prerequisites: Git, official rustup, uv **0.13.15** and a complete checkout.
 First prepare the pinned external privacy tooling and
 [install the native hook](#install-the-native-pre-commit-hook). Deep-history
 verification uses the same three clone-local tooling paths, including when run
@@ -35,7 +35,7 @@ or changed tools fail.
 
 | Tool | Current pin | Source |
 | --- | --- | --- |
-| Development Python / uv | 3.15.2 / 0.13.13 | [Verifier](../scripts/verify.py), [CI](../.github/workflows/ci.yml), [hook](../scripts/hooks.py) |
+| Development Python / uv | 3.15.2 / 0.13.15 | [Verifier](../scripts/verify.py), [CI](../.github/workflows/ci.yml), [hook](../scripts/hooks.py) |
 | Rust | 1.95.0 | [Bootstrap](../scripts/bootstrap.py), [toolchain](../rust-toolchain.toml) |
 | cargo-llvm-cov / cargo-audit | 0.8.7 / 0.23.0 | Bootstrap |
 | Gitleaks / actionlint | 8.30.1 / 1.7.12 | Bootstrap |
@@ -71,6 +71,16 @@ profile exists. Its required checks cover:
 - Current-source Gitleaks over tracked and nonignored untracked files. `--deep`
   rejects shallow history and includes reachable merge changes with external
   diff/text conversion disabled.
+
+The [harness runner](../scripts/run_harness_tests.py) keeps shared unittest
+discovery and runs the frozen `test_t06_toxicology_reference_audit` and
+`test_v02_molecular_reference` modules in separate processes. All three groups
+append coverage sequentially and run even after another group fails. Their
+combined exit status remains the single `harness-tests` gate; stdout, stderr,
+discovery failures and `PYTHONWARNINGS=error` are preserved. Isolation prevents
+legacy finalizers from contaminating another module's captured stderr. It does
+not repair frozen response cleanup or suppress its remaining resource warnings.
+Publisher checks, release pins and privacy assertions remain unchanged.
 
 Gitleaks defaults cannot be waived by config, ignores or inline comments.
 Hash symlinks without following them; snapshot scans exclude their targets.
@@ -137,12 +147,20 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf`, preserving commit-range/full-history
-semantics, value-free findings and coverage-gap reporting. This pin incorporates
-central PR #408's eight additional exact reviewed nonsecret receipt-label
-identities, which apply only to historical findings. Current-source and actual
-staged-candidate scans remain strict; published receipt projections must be
-independently clean. Retain original proof bytes and failed gate receipts.
+`d1a6c81e3ceff099f4a0916576312db376ae9bc3`, preserving commit-range/full-history
+semantics, value-free findings and coverage-gap reporting. This pin preserves
+central PR #408's eight exact reviewed receipt-label identities and adds
+[central PR #442](https://github.com/edithatogo/repository-standards/pull/442)'s
+three independently verified public provenance identities introduced during
+clinical PR #257. Its fixed synthetic regression fixture was received through
+[central PR #445](https://github.com/edithatogo/repository-standards/pull/445).
+These exact admissions apply only to historical findings.
+Current-source and actual staged-candidate scans remain strict; the clinical
+receipt uses neutral provenance fields and passes the actual staged scan with
+no findings. Original proof bytes and failed gate receipts remain preserved.
+The consumer adopts the privacy scanner only; the central repository's separate
+offline-image and Conductor qualification failures remain recorded and
+unqualified for those distinct capabilities.
 
 Codecov OIDC upload failures propagate. Use the canonical
 [rare-venomics repository](https://app.codecov.io/gh/edithatogo/rare-venomics),
@@ -154,7 +172,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/d1a6c81e3ceff099f4a0916576312db376ae9bc3/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh

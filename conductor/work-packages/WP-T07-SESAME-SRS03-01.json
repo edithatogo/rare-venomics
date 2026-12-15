@@ -1,7 +1,7 @@
 {
   "id": "WP-T07-SESAME-SRS03-01",
   "objective": "Implement the bounded SeSAMe.rs SRS-03 Q (qualityMask) and C (inferInfiniumIChannel) preprocessing stages in a new dependency-free meth-preprocess workspace member, reconcile prior merged WP-V01-AGENT-REVIEW-01 receiving evidence, and preserve all numerical and scientific holds.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T07.hm450_raw_q",
     "T07.technical_preprocessing",
@@ -9,7 +9,7 @@
   ],
   "integrator": "root",
   "branch": "feat/t07-sesame-srs03-qc",
-  "pull_request": null,
+  "pull_request": 231,
   "acceptance": [
     "Add workspace member crates/meth-preprocess (#![forbid(unsafe_code)], Apache-2.0) depending only on workspace meth-types and meth-io with zero new external crate dependencies in tools/sesame-rs/Cargo.lock.",
     "Implement observation-preserving PreprocessedAssay retaining raw four-channel observations (mg, mr, ug, ur), manifest_channel, independent CellFlags, separate masked and unmasked beta planes and zero-copy DenseRef views.",
@@ -38,6 +38,18 @@
     }
   ],
   "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/sesame-rs-srs03-receiving-2026-12-13.json",
+      "sha256": "5acac96f73c893124db889b97a9013965265f58f2a140a9f46a759c1a938e64c",
+      "source_sha": "768a253bab1f0ff30775c706d70abd292f0eb7e2"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/sesame-rs-srs03-receiving-2026-12-13.json",
+      "sha256": "5acac96f73c893124db889b97a9013965265f58f2a140a9f46a759c1a938e64c",
+      "source_sha": "8148182c006aa9624d3cad9d13e9a5050166017b"
+    },
     {
       "kind": "implementation",
       "path": "research/qualification/sesame-rs-srs03-qc-2026-12-12.md",

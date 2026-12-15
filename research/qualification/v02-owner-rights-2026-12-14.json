@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "record_type": "owner_v02_current_use_determination",
+  "recorded_on": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "reviewed_main": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "owner_determination": {
+    "statement": "Complete the open work. I have rights.",
+    "evidence_source": "Explicit repository-owner instruction in the current conversation.",
+    "status": "owner_confirmed",
+    "scope": "Current V02 research use of the available useful sources identified in the source-inclusion catalogue.",
+    "independent_licence_documents_inspected": false,
+    "new_licence_identifier_inferred": false,
+    "provider_licence_observations_changed": false
+  },
+  "source_inclusion_direction": {
+    "statement": "Yes, this should include all available useful data.",
+    "evidence_source": "Subsequent explicit repository-owner instruction in the same conversation.",
+    "scope": "Useful available V02 originals, source metadata, integrity checks and source-catalogue reconciliation.",
+    "effect_on_earlier_scope": "Supersedes the earlier acquisition exclusion for this source-preservation scope; it does not admit biological analysis."
+  },
+  "repository_delivery_direction": {
+    "statement": "Proceed with your recommendations, completing as much as possible.",
+    "evidence_source": "Owner response to the specific recommendation to submit this existing V02 documentation package as one PR and merge after required checks and review.",
+    "scope": "Public repository documentation and provenance correction, protected PR delivery and receiving verification.",
+    "supersedes_earlier_no_publication_or_merge": "For this documentation package only.",
+    "private_source_bundle_publication_authorised": false,
+    "biological_analysis_authorised": false
+  },
+  "affected_sources": [
+    {
+      "source_id": "dowell-2025-crotalus-atrox-individual-source",
+      "contract_path": "research/qualification/v02-crotalus-source-2026-12-13/source-contract.json",
+      "registered_release": "2026-12-13-v02-crotalus-source",
+      "provider_observation": "The retained Figshare metadata have null licence fields. Those provider observations and the historical source-linked release selection remain unchanged.",
+      "current_use": "owner_confirmed",
+      "source_receipt": "Three public originals were re-received against the already recorded source-contract hashes; no new animal cohort or analysis was created."
+    },
+    {
+      "source_id": "alatina-external-figshare-3471425-v6",
+      "provider_url": "https://api.figshare.com/v2/articles/3471425/versions/6",
+      "doi": "10.6084/m9.figshare.3471425.v6",
+      "provider_observation": "The retained versioned metadata have null licence value, name and URL fields.",
+      "current_use": "owner_confirmed",
+      "source_receipt": "All fifteen provider-listed originals were received into the private source bundle; supplied alignments, trees and annotations were not analysed."
+    }
+  ],
+  "separation": {
+    "current_use_rights_blocker": false,
+    "source_access_and_integrity_still_required": true,
+    "scientific_admission_changed": false,
+    "scientific_milestone_status_changed": false,
+    "existing_release_selection_changed": false,
+    "new_data_redistribution_licence_inferred": false
+  },
+  "retained_limits": [
+    "No new toxin or venom activity/sequence analysis, experiment planning or clinical-linkage extension.",
+    "No public source-data release, access change or third-party contact in this increment.",
+    "Missing source definitions, unavailable inputs and unresolved reference identities remain explicit; rights confirmation does not supply those facts.",
+    "Historical source snapshots, receipts, frozen results and release objects remain unchanged."
+  ],
+  "related_records": [
+    "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+    "research/qualification/v02-data-inclusion-2026-12-14/source-inclusion.json",
+    "research/qualification/v02-public-source-recheck-2026-12-14.md"
+  ]
+}

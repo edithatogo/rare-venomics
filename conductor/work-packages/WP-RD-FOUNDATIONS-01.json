@@ -1,0 +1,145 @@
+{
+  "id": "WP-RD-FOUNDATIONS-01",
+  "objective": "Qualify the remaining Rare Disease engineering foundations with public platform references and fixed synthetic interchange and statistical receivers",
+  "status": "received",
+  "milestones": [
+    "T00.strict_code",
+    "T07.technical_preprocessing",
+    "T07.synthetic_consumer"
+  ],
+  "integrator": "root",
+  "branch": "feat/rare-disease-foundations-20261214",
+  "pull_request": 267,
+  "acceptance": [
+    "Verify ten immutable EPIC/EPICv2 reference assets without rehosting raw references; conserve full probe and locus denominators and record unsupported mask decoding explicitly.",
+    "Reject latent/imputed and wrong-scale input at the named observed-M boundary; preserve flags, held cells, full probe identities and explicit replicate policy.",
+    "Receive fixed synthetic regional/pathway and cross-study artifacts with frozen full families, explicit standard errors and fail-closed independence declarations; retain all held/null outcomes.",
+    "Execute actual pinned-source interoperability, targeted adversarial checks, independent review and the complete strict native-hook suite. Keep hosted receiving and any unsupported scientific gate distinct."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "research/contracts/limma-named-v1.json",
+    "scripts/qualify_preprocessing.py",
+    "scripts/qualify_limma.py",
+    "scripts/named_artifact_receiving.py",
+    "scripts/t02_dmr_pathway_harness.py",
+    "scripts/t03_cross_disease_meta_harness.py"
+  ],
+  "writers": [
+    {
+      "owner": "platform_reference",
+      "paths": [
+        "scripts/epic_reference.py",
+        "scripts/tests/test_epic_reference.py",
+        "research/contracts/epic-platform-reference-v1.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/platform-initial-receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-rust.json"
+      ]
+    },
+    {
+      "owner": "rust_exchange",
+      "paths": [
+        "tools/sesame-rs/crates/meth-types/src/observed.rs",
+        "tools/sesame-rs/crates/meth-types/src/lib.rs",
+        "tools/sesame-rs/crates/meth-types/tests/observed_values.rs",
+        "tools/sesame-rs/crates/meth-preprocess/src/exchange.rs",
+        "tools/sesame-rs/crates/meth-preprocess/src/mapping.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/named_exchange_srs09.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
+        "tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/observed_preprocess_bridge_srs09.rs",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-statistics.json"
+      ]
+    },
+    {
+      "owner": "statistical_receivers",
+      "paths": [
+        "scripts/rare_disease_receiving.py",
+        "scripts/tests/test_rare_disease_receiving.py",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-platform-and-integration.json"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-RD-FOUNDATIONS-01.json",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+        ".github/workflows/rare-disease-foundations.yml",
+        "scripts/qualify_rare_disease_foundations.py",
+        "scripts/tests/test_qualify_rare_disease_foundations.py",
+        "research/qualification/rare-disease-foundations-2026-12-14/README.md",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-receipt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-verification.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/review-panel.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-core.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-first-attempt.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-first-attempt.log",
+        "research/sesame-rs-roadmap.md",
+        "conductor/tracks/t07-backend-qualification/plan.md",
+        "conductor/tracks/t02-kabuki/plan.md",
+        "conductor/tracks/t03-comparison/plan.md",
+        "conductor/tracks/t05-multiomics/plan.md",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-environment.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-strict-diagnostic.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-publisher-initial.log",
+        "research/qualification/rare-disease-foundations-2026-12-14/.gitattributes",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-native-hook-first.json",
+        "research/qualification/rare-disease-foundations-2026-12-14/integration-native-current.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json",
+      "sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/integration-receipt.json",
+      "sha256": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json",
+      "sha256": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/review-panel-pr267.json",
+      "sha256": "bb51724df9c97793f1d982368979e0d693f0dd97bf1ad9343be162437a57274c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/integration-native-current.json",
+      "sha256": "83ba6ee8e0f352f9cbb967c8eb73e751e4a5bdeb454e0b6264574a2ceb34ca5a"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/synthetic-guards-2026-12-14/pr267-receiving.json",
+      "sha256": "0ab351891136c2b8cfd955f5111ae619994ec30fd53fd9f71ceec2305f45984e",
+      "source_sha": "aedbc0362141223de8bdc2fa500c41b71a154d5f"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/synthetic-guards-2026-12-14/pr267-receiving.json",
+      "sha256": "0ab351891136c2b8cfd955f5111ae619994ec30fd53fd9f71ceec2305f45984e",
+      "source_sha": "aedbc0362141223de8bdc2fa500c41b71a154d5f"
+    }
+  ],
+  "exclusions": [
+    "No participant-level input or new scientific fits, admission, N1/N2 decisions, clinical conclusions or experiment plans.",
+    "No default limma source-pin change or tolerance loosening. No dependency-graph completion claims from synthetic results.",
+    "Preserve active WP-ASSURANCE-01 and Renovate-owned paths. No reference redistribution, paid compute, access or visibility changes.",
+    "Receive only public reference structure and fixed synthetic interfaces. The earlier health job 151252807559 failed MD013. After wrapping tables and binding fixture and source digests, independent review and current hosted workload checks passed. Scientific holds, unsupported masks, model execution and pairing restrictions remain.",
+    "PR268 already received this package. Its closure and source-bound evidence remain; the original structural platform receipt and original panel index are preserved byte-for-byte under historical snapshot paths while WP-RD-NATIVE-PARITY-01 advances those two current files. No scientific readiness change."
+  ]
+}

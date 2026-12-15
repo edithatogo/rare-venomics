@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T07:02:30.429716+00:00",
+  "reviewer": "/root/sync_review_srs08",
+  "review_type": "actual separate-agent engineering review; no clinical/scientific reviewer claim",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 254,
+  "source_head": "693b51868742741ab84131921e670c7697ef10b1",
+  "base": "e265698e1ffd7081a9ea57c66979079c6158f0ae",
+  "changed_files": [
+    {
+      "path": "research/qualification/sesame-rs-srs08-epic-2026-12-13.md",
+      "bytes": 1728,
+      "git_blob": "53e574db11def8280f96bf1099567b6b7cf382a0",
+      "sha256": "f5a1ec74a11f90273864c10a8bdb79e8b3b29ed013247dd105eb45186ae9ad5d"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+      "bytes": 20819,
+      "git_blob": "a6575cad3c71a693aedc4d548b5bea10d16902bb",
+      "sha256": "9097941af0c335420cc5685c9482ce6541d7fdb56baff5b3b6c94357892e040e"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+      "bytes": 6435,
+      "git_blob": "073e3936ef0c31cf5f66b366c4c50afb6c2dbe75",
+      "sha256": "dead4138858add019ce815f20ca15a7552c994fc0f6d38b4368164918460332a"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs",
+      "bytes": 5348,
+      "git_blob": "5a016faed633986b908f29489a2bfb8cebf8021a",
+      "sha256": "bb16039d98ea86d3acb60fdac1b2085a69b269c7c69b8b297155d6136ec318ec"
+    }
+  ],
+  "source_scope": {
+    "changed_files_count": 4,
+    "external_dependencies_added": 0,
+    "scientific_admission": false,
+    "actual_real_array_comparator": "not_run",
+    "full_srs08_acceptance": "not_claimed"
+  },
+  "native_targeted_test": {
+    "command": [
+      "cargo",
+      "+1.95.0",
+      "test",
+      "--manifest-path",
+      "tools/sesame-rs/Cargo.toml",
+      "--locked",
+      "-p",
+      "meth-preprocess",
+      "--test",
+      "platform_srs08"
+    ],
+    "status": "unavailable",
+    "reason": "cargo executable absent",
+    "error_type": "FileNotFoundError",
+    "passed": false
+  },
+  "independent_arithmetic_probe": {
+    "python_version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]",
+    "method": "Explicit binary64 accumulator follows the two pinned source arithmetic statements; exact Fraction mean is independent expected oracle. This is a source-level numerical counterexample, not native Rust test execution.",
+    "cases": [
+      {
+        "name": "positive_overflow",
+        "values": [
+          "0x1.fffffffffffffp+1023",
+          "0x1.fffffffffffffp+1023"
+        ],
+        "naive_result": "inf",
+        "exact_mean_rounded_to_f64": "0x1.fffffffffffffp+1023",
+        "same_result": false,
+        "finite_input_count": 2,
+        "native_rust_execution": false
+      },
+      {
+        "name": "balanced_overflow",
+        "values": [
+          "0x1.fffffffffffffp+1023",
+          "0x1.fffffffffffffp+1023",
+          "-0x1.fffffffffffffp+1023",
+          "-0x1.fffffffffffffp+1023"
+        ],
+        "naive_result": "inf",
+        "exact_mean_rounded_to_f64": "0x0.0p+0",
+        "same_result": false,
+        "finite_input_count": 4,
+        "native_rust_execution": false
+      },
+      {
+        "name": "ordinary_replicates",
+        "values": [
+          "0x1.999999999999ap-3",
+          "0x1.999999999999ap-1"
+        ],
+        "naive_result": "0x1.0000000000000p-1",
+        "exact_mean_rounded_to_f64": "0x1.0000000000000p-1",
+        "same_result": true,
+        "finite_input_count": 2,
+        "native_rust_execution": false
+      },
+      {
+        "name": "repeated_full_identifier",
+        "values": [
+          "0x1.999999999999ap-3",
+          "0x1.999999999999ap-3",
+          "0x1.999999999999ap-1"
+        ],
+        "naive_result": "0x1.999999999999bp-2",
+        "exact_mean_rounded_to_f64": "0x1.999999999999ap-2",
+        "same_result": false,
+        "finite_input_count": 3,
+        "native_rust_execution": false
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "SRS08-R1",
+      "severity": "P2",
+      "status": "repair_requested",
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+      "lines": [
+        151,
+        172
+      ],
+      "claim": "MeanObserved returns nonfinite output from finite inputs despite a representable exact mean.",
+      "fix": "Use a stable finite mean or fail closed on arithmetic overflow; do not invent a biological value threshold."
+    },
+    {
+      "id": "SRS08-R2",
+      "severity": "P2",
+      "status": "repair_requested",
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+      "lines": [
+        103,
+        141
+      ],
+      "claim": "Repeated identical source probe IDs are counted as independent replicate observations, changing a distinct-design mean from 0.5 to 0.4 for values .2,.2,.8.",
+      "fix": "Reject duplicate full probe IDs while retaining different replicate suffixes under one canonical locus."
+    },
+    {
+      "id": "SRS08-A1",
+      "severity": "advisory",
+      "status": "not_a_merge_requirement",
+      "claim": "Regex accepts nonstandard TC1/TC99 suffixes. The broad syntax is explicitly documented, so stricter nomenclature would need a separately specified contract rather than silent reinterpretation.",
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10916044/"
+    },
+    {
+      "id": "SRS08-G1",
+      "severity": "integration",
+      "status": "sent_to_integrator",
+      "claim": "No SRS-08 work-package record at reviewed head; closest meth-preprocess package SRS-03 is already received.",
+      "fix": "Integrator to reconcile ownership and bounded package scope in the current candidate."
+    }
+  ],
+  "initial_review_threads": 0,
+  "initial_review_submissions": 0,
+  "remote_mutations_by_reviewer": 0,
+  "production_edits_by_reviewer": 0,
+  "source_references": [
+    {
+      "url": "https://bioconductor.org/packages/devel/bioc/vignettes/sesame/inst/doc/sesame.html",
+      "retrieved": "2026-12-13",
+      "scope": "collapseToPfx documented as beta-reading derived view; no generic-input boundedness supplied by new API."
+    },
+    {
+      "url": "https://zhou-lab.github.io/sesame-docs/dev/supplemental.html#replicate-probes",
+      "retrieved": "2026-12-13",
+      "scope": "original suffixed probe identities and derived cg-prefix collapse remain distinct."
+    }
+  ]
+}

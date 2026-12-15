@@ -12,7 +12,7 @@ measurement requirements.
 The [13 December extension](../../../research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md)
 now adds four clinical endpoint domains across those same 14 pairs: 52 complete
 comparisons, 52 alternate-representation effects and 728 case omissions. None
-passes the52-test Holm adjustment; no extra pair is inferred from larger
+passes the 52-test Holm adjustment; no extra pair is inferred from larger
 morphology studies or host-response samples. Source, scientific and numerical
 reviews are retained with the unchanged executed outputs.
 
@@ -87,3 +87,88 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
+## Nine-animal source qualification, 13 December 2026
+
+The [Crotalus source package](../../../research/qualification/v02-crotalus-source-2026-12-13/README.md)
+qualifies nine source-reported individual animals and the complete received
+specimen/assay crosswalk. Nine specimen labels map to 27 runs and 15 BioSamples;
+eight have sequencing accessions and one has none supplied. Blank assay cells
+remain unknown. The wider collection's count discrepancy remains separate.
+
+This is an independent animal-source increment under
+`WP-V02-CROTALUS-SOURCE-01`, with no new clinical pair or biological comparison.
+At the 13 December receipt, only source-linked metadata, aggregate QA and code
+entered the existing publisher; null Figshare licence fields held raw mirroring.
+The later owner determination below records current-use rights separately from
+that unchanged provider observation and historical release selection. Further processed-value
+analysis needs a question-specific N0/N1 and measurement contract. Existing
+scientific dependency states and the 14-pair results remain unchanged.
+
+## Foundation documentation and useful sources, 14 December 2026
+
+The [owner determination](../../../research/qualification/v02-owner-rights-2026-12-14.json)
+records confirmed rights, the request to include useful available data and the
+subsequent authority to deliver this documentation package through a reviewed
+PR. It does not change the provider's licence fields or publish the private
+source bundle.
+
+The [source catalogue](../../../research/qualification/v02-data-inclusion-2026-12-14/README.md)
+connects the nine historical feasibility entries and thirteen later received
+source families. The retained private intake contains fifteen Alatina
+supplements, three exact Crotalus re-receipts and twelve metadata responses.
+Larger PRIDE objects and NCBI raw reads remain explicitly source-linked. Source
+counts and run counts do not add independently identified animals or clinical
+pairs.
+
+The [public-source review](../../../research/qualification/v02-public-source-recheck-2026-12-14.md)
+keeps unavailable inputs and unresolved measurement/reference facts visible.
+The five completed V02 milestones retain their accepted bounded scopes; the
+scientific parent remains open. No new biological analysis is part of this
+documentation increment.
+
+## Measurement definitions, 15 December 2026
+
+The [source-definition review](../../../research/qualification/v02-source-semantics-2026-12-15/README.md)
+distinguishes the Crotalus peptide count, spectrum count and coverage labels
+using the primary paper and official Scaffold documentation. Figure summaries
+add presentation context, but the export's row key, count-to-average mapping
+and missingness rules remain unresolved. The vendor manual does not establish
+the source's software version or export transformation.
+
+This clarification supports the next question-specific measurement contract;
+it admits no new biological comparison. A bounded Morbakka metadata recheck
+found no correction resolving its existing reference, alias or date gaps.
+`WP-V02-SOURCE-SEMANTICS-01` owns this increment and carries the verified receipt
+of the previous foundation package. Existing scientific milestone meanings
+and completed results remain unchanged.
+
+## MuseumVenomics archive qualification, 15 December 2026
+
+The [MuseumVenomics qualification](../../../research/qualification/v02-source-route-2026-12-15/README.md)
+connects the final publication, Zenodo version 1.0.0 and exact author commit.
+After explicit owner authorisation, the archive was received and its eight
+files matched to that Git tree. The metadata replay reconciles 93 protein-table
+sample rows, nine documented omissions and eight summary-only additions with
+the 92-row study summary. All five authored pairs resolve uniquely; the four
+viper pairs account for the eight additions. This establishes record identity
+and coverage, while physical same-individual relationships remain source claims.
+
+The qualification retains suffixes, scoped exclusions and four literal
+metadata differences. It locates the conflicting family-level taxon counts in
+different metadata selections without claiming to resolve the manuscript's
+animal denominator. The original metadata-only assessment remains dated
+evidence; the later archive receipt records what was actually acquired and
+checked. No numerical measurements or author analyses were evaluated.
+
+The N0 decision is benchmark-only: the paper already addresses its preservation
+and gland–venom questions. A new analysis needs its own qualified inputs and
+N1. Existing received-source findings remain combined with their accepted
+curation and finite-table benchmark. The new live Morbakka Crossmark observation
+resolves publication status only; the Crotalus and Morbakka scientific gaps
+remain explicit.
+
+`WP-V02-SOURCE-ROUTE-01` owns this increment and carries the actual PR275
+receiving evidence. The earlier source catalogue remains a dated inventory;
+the new receipt supplies this archive's subsequent provenance. Source files
+remain outside Git, and scientific milestone states are unchanged.

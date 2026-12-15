@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "decision": "PASS within the reviewed source-integrity scope",
+  "blocking_findings": [],
+  "test_cases": {
+    "focused_unittests": 10,
+    "independent_adversarial_cases": 36,
+    "all_passed": true
+  },
+  "immutable_received_outputs": [
+    {
+      "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+      "sha256": "d4cb7fbe4e37ec13e4ea79d2c9b5679ce5c3e9942382879ebb4f8443d55fd912",
+      "unchanged_from_pinned_main": true
+    },
+    {
+      "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/provenance.json",
+      "sha256": "43d626cb896b3951584047a0e7777731b0bb09c9a1beddf61a03652b19338677",
+      "unchanged_from_pinned_main": true
+    },
+    {
+      "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/vit-synthetic-controls-receipt.json",
+      "sha256": "ac10a826a7aef3f3cab307ef07ab0c12fb60d378d3d35399eab9e9a0edcda371",
+      "unchanged_from_pinned_main": true
+    }
+  ],
+  "behaviors_verified": [
+    "canonical counts reject coercion and missing values",
+    "provider malformed/error responses reject before output creation",
+    "response bytes bind to observed digest",
+    "request/status/time identity checks reject invalid fixtures",
+    "primary-gene and synonym-only candidates remain separate",
+    "wrong-species and unreviewed identities remain excluded from primary human reviewed accession list",
+    "concurrent output creation is rejected without overwriting existing bytes",
+    "parent-link changes before output phase reject without writing into redirected target",
+    "late write failure propagates and completed README/provenance remain absent"
+  ],
+  "limitations": [
+    "Offline synthetic verification only; no new live-source snapshot or independent source acquisition claimed.",
+    "Late filesystem failure can leave a partial new output directory; the helper raises and does not emit its completed README/provenance. No all-or-nothing transaction guarantee is claimed.",
+    "Coverage module is unavailable in this review interpreter; no numerical coverage percentage claimed. Root retains responsibility for native gate/CI evidence."
+  ],
+  "scope_exclusions": [
+    "No Day7 biological effects run",
+    "No new labels or clinical actionability",
+    "No changes to original received scientific outputs",
+    "No production edits by reviewer"
+  ]
+}

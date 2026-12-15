@@ -207,6 +207,7 @@ class AgentReferenceEvalTests(unittest.TestCase):
         different_first_pass_models: bool = False,
         single_eval_group: bool = False,
         no_dev_or_excluded: bool = False,
+        mapping_v3: bool = False,
         output_name: str = "received",
     ) -> tuple[Path, str]:
         a = json.loads(self.packet_paths["first_pass_a"].read_text(encoding="utf-8"))
@@ -360,6 +361,32 @@ class AgentReferenceEvalTests(unittest.TestCase):
                     seconds=None,
                 )
 
+        if mapping_v3:
+            mapping["schema"] = "v01-source-mapping-v3"
+            for row in mapping["units"]:
+                report = row.pop("report_id")
+                row["report_associations"] = (
+                    []
+                    if report is None
+                    else [
+                        {
+                            "report_id": report,
+                            "relationship": "supplied_citation",
+                            "basis": "Invented supplied citation.",
+                            "uncertainty": "External report unverified.",
+                        },
+                        {
+                            "report_id": report + "-possible",
+                            "relationship": "possible_report",
+                            "basis": "Invented possible overlap.",
+                            "uncertainty": "Candidate report not resolved.",
+                        },
+                    ]
+                )
+                row["uncertainty"] = row["uncertainty"] or "Report identity unresolved."
+                if report is not None:
+                    row["group_basis"] = "conservative_possible_overlap"
+
         run_dir = self.root / f"inputs-{output_name}"
         run_dir.mkdir()
         packet_copy = run_dir / "private-index.json"
@@ -424,6 +451,63 @@ class AgentReferenceEvalTests(unittest.TestCase):
             expected_reference_sha256=ref_sha,
             expected_rules_sha256=self.rules_sha256,
         )
+
+    def test_malformed_preserved_schema_returns_generic_cli_failure(self) -> None:
+        for i, schema in enumerate(([], {"PRIVATE-schema": "value"})):
+            dst, ref = self._clone_received(f"schema-shape-{i}")
+            mapping = json.loads((dst / "mapping.json").read_text())
+            mapping["schema"] = schema
+            ref["input_sha256"]["mapping"] = write_json(dst / "mapping.json", mapping)
+            ref_sha = write_json(dst / "agent-reference.json", ref)
+            output = self._next_output()
+            stdout, stderr = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+                code = main(
+                    [
+                        "--received-dir",
+                        str(dst),
+                        "--reference-sha256",
+                        ref_sha,
+                        "--rules",
+                        str(self.rules_path),
+                        "--rules-sha256",
+                        self.rules_sha256,
+                        "--output-dir",
+                        str(output),
+                    ]
+                )
+            self.assertEqual(code, 1)
+            self.assertEqual(json.loads(stdout.getvalue())["status"], "failed")
+            self.assertNotIn("PRIVATE", stdout.getvalue() + stderr.getvalue())
+            self.assertFalse(output.exists())
+
+    def test_v3_mapping_is_received_and_evaluated_with_exact_adjudication_binding(self) -> None:
+        received, reference_sha = self._receive_default(mapping_v3=True, output_name="received-v3")
+        result = evaluate_agent_reference(
+            received,
+            self.rules_path,
+            self._next_output(),
+            expected_reference_sha256=reference_sha,
+            expected_rules_sha256=self.rules_sha256,
+        )
+        self.assertIsInstance(result, dict)
+        mapping = json.loads((received / "mapping.json").read_text())
+        self.assertEqual(mapping["schema"], "v01-source-mapping-v3")
+        self.assertTrue(any(len(row["report_associations"]) == 2 for row in mapping["units"]))
+        # A fresh outer pin cannot substitute for adjudication of the exact mapping bytes.
+        mapping["units"][0]["uncertainty"] = "Changed after adjudication."
+        mapping_sha = write_json(received / "mapping.json", mapping)
+        ref = json.loads((received / "agent-reference.json").read_text())
+        ref["input_sha256"]["mapping"] = mapping_sha
+        ref_sha = write_json(received / "agent-reference.json", ref)
+        with self.assertRaisesRegex(ValueError, "adjudication hash bindings"):
+            evaluate_agent_reference(
+                received,
+                self.rules_path,
+                self._next_output(),
+                expected_reference_sha256=ref_sha,
+                expected_rules_sha256=self.rules_sha256,
+            )
 
     def test_end_to_end_agent_reference_evaluation_and_privacy(self) -> None:
         out_dir = self._next_output()

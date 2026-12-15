@@ -1,0 +1,142 @@
+{
+  "schema": "independent-v02-crotalus-scientific-source-acceptance-v1",
+  "reviewer_id": "/root/next_v01_review",
+  "observed_at_utc": "2026-12-13T05:52:51.215407+00:00",
+  "decision": "accepted_source_interpretation_and_repaired_public_claims_with_scientific_analysis_not_admitted",
+  "blocking_findings": [],
+  "reviewed_public_sha256": {
+    "README.md": "d77137c545bfa9133c49254079a5c48fcb713c3747904dca11c145a88aaba829",
+    "paper-assessment.json": "23f786f2c2e5406cb782846450dd8064cad682a9387d71c5849174d8a5aa2e3f",
+    "source-contract.json": "dc7d4e9e12f8d0e9fd1cfeee598bfa43118ede967513fb7847eb3e35cebed18a",
+    "initial-table-only-assessment.json": "a942fe68e66045b67f9acfa2f36285d29d1db69d4789b1132226954ee3837acc"
+  },
+  "candidate_implementation_sha256_informational_only": "9302bcf93bfa743921c45d22ba4694de1ff6fe45b7eb2a889f2e23b94f2737f2",
+  "implementation_review_owner": "Separate V02 reviewer; this acceptance covers scientific/source claims rather than the complete implementation.",
+  "initial_finding_and_repair": {
+    "finding": "The initial README incorrectly said that one specimen was present only in the peptide table.",
+    "source_check": "All nine specimens also have rows in the accession crosswalk; one row has no sequencing accession in any of its four assay cells.",
+    "required_repair": "Distinguish absent sequencing accessions from absence of a source row.",
+    "observed_final_wording": "One specimen appears in the peptide table and accession crosswalk but has no sequencing accession supplied.",
+    "status": "repaired_and_verified",
+    "initial_readme_whole_file_hash_observed": false,
+    "note": "Initial wording is preserved as an observed review finding; no unobserved initial full-file hash is invented."
+  },
+  "source_assessment": {
+    "source_reported_individual_adult_animals": 9,
+    "sequencing_linked_source_animals": 8,
+    "without_supplied_sequencing_accession": 1,
+    "with_rna_metadata": 7,
+    "with_dna_metadata": 8,
+    "with_rna_and_dna_metadata": 7,
+    "run_count": 27,
+    "biosample_count": 15,
+    "counts_are_distinct_units": true,
+    "wider_collection_27_versus_results_sentence_21_remains_unresolved": true,
+    "wider_collection_not_counted_as_27_proteomic_profiles": true,
+    "original_table_only_null_animal_count_retained": true,
+    "article_cc_by_4_0_confirmed_from_received_primary_html": true,
+    "all_three_received_figshare_v1_data_license_objects_null": true,
+    "null_license_is_unresolved_not_prohibition": true,
+    "raw_source_mirroring_or_public_row_export_approved": false,
+    "additional_clinical_pairs": 0,
+    "novelty_claim": false
+  },
+  "question_specific_measurement_gates": [
+    {
+      "question": "Source identity/cardinality",
+      "status": "qualified at source-reported level",
+      "remaining": "Retain uncertainty and source versions; no biological hypothesis test is implied."
+    },
+    {
+      "question": "Descriptive nine-animal published-export comparison",
+      "status": "not yet admitted",
+      "remaining": "Freeze the question, measurement fields, row/protein aggregation, handling of shared peptides and nondetection, comparable specimen/assay scale and error interpretation. Published exports can support a bounded question without a blanket raw-MS requirement."
+    },
+    {
+      "question": "RNA/DNA-linked comparison",
+      "status": "not yet admitted",
+      "remaining": "Use the actually linked subset and qualify the relevant molecular measurements; eight DNA-linked and seven RNA-plus-DNA animals are distinct coverage counts."
+    },
+    {
+      "question": "Raw-MS reprocessing or injection/batch-adjusted claim",
+      "status": "additional inputs needed",
+      "remaining": "Requires the consumed raw files, run-to-specimen/aliquot/replicate mapping and applicable acquisition/search/QC details."
+    },
+    {
+      "question": "Population/genotype or broader antibody-assay inference",
+      "status": "additional qualification needed",
+      "remaining": "Address geographic/source dependence and relevant recruitment/overlap; reconcile the wider cohort and antibody measurements where consumed. Genetic unrelatedness is not a universal source-identity gate."
+    },
+    {
+      "question": "Clinical linkage",
+      "status": "not supplied",
+      "remaining": "No paired human envenomation outcomes are present; add zero clinical pairs."
+    }
+  ],
+  "publication_scope_review": {
+    "reviewed": "README and paper assessment describe publication of code, invented fixtures and aggregate/source metadata only.",
+    "raw_aliases_assay_rows_sequences_measurements_excluded": true,
+    "release_manifest_reviewed": false,
+    "limit": "This is claim/scope review; any later exact release manifest still needs its own byte selection and privacy checks."
+  },
+  "qualification_v2": {
+    "crosswalk_summary_sha256": "de9ceaef8a356166ff1fd9108f55cf27fa70f3eaa98257c0c84698561c06304a",
+    "private_projection_sha256": "6a72d0b5526007a7567f863754cbeca0ce7a8f5b1f31bb4b8dd4f8aedcc40ce6",
+    "execution_receipt_sha256": "9696b4ee144ba386eaf1fd9e0436f3bef8651350edeee3271ca3c04ffdcfec6b",
+    "summary_and_projection_byte_identical_to_v1": true
+  },
+  "independent_evidence": {
+    "source_interpretation_review_sha256": "64a87e6375cdf17256b9c63563f4d8b4866120b645c14da9164d9542d491de1d",
+    "independent_check_code_sha256": "9c6805cf4f0ac5d2876d5d13e4de7445e58f30f24075288fb19fb4ef6543402b",
+    "public_factual_assessment_sha256": "acd36d8f032dd042d32a81e83ee86f1aef98adc058eef3fc114b0d60156b29b3",
+    "exact_command": [
+      "python",
+      "/mnt/data/rare-venomics-crotalus-private-20261213/scientific-review/check_source_interpretation.py"
+    ],
+    "exit_code": 0
+  },
+  "citations": [
+    {
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0319316#sec002",
+      "location": "Materials and methods: Animals and biological materials; Mass spectrometry of total venom",
+      "supports": "Individual-animal source description, nine-animal MS scope, broader material counts and measurement limits"
+    },
+    {
+      "url": "https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0319316#sec012",
+      "location": "Results opening and Figure 2",
+      "supports": "Adult status and nine-specimen proteomic scope"
+    },
+    {
+      "url": "https://doi.org/10.1371/journal.pone.0319316.g005",
+      "location": "Figure 5 and preceding Results paragraph",
+      "supports": "Wider antibody-assay scope and 27-versus-21 textual discrepancy"
+    },
+    {
+      "url": "https://doi.org/10.1371/journal.pone.0319316",
+      "location": "Copyright; Data Availability",
+      "supports": "Article CC BY 4.0 and explicit links to the three deposits"
+    },
+    {
+      "url": "https://doi.org/10.6084/m9.figshare.26499178.v1",
+      "location": "Received version 1 metadata and peptide table",
+      "supports": "Nine specimen labels and null version-specific data-license fields"
+    },
+    {
+      "url": "https://doi.org/10.6084/m9.figshare.27244716.v1",
+      "location": "Received version 1 metadata and two-header accession table",
+      "supports": "Specimen/assay crosswalk and unfilled cells"
+    },
+    {
+      "url": "https://doi.org/10.6084/m9.figshare.27244740.v1",
+      "location": "Received version 1 metadata and submission table",
+      "supports": "Run/BioSample cardinalities; not a fresh SRA live-status check"
+    }
+  ],
+  "limits": [
+    "Source-reported individual animals do not imply genetic unrelatedness, random or IID sampling, independent collection events, or one technical injection per animal.",
+    "No blanket genetic-unrelatedness or raw-MS prerequisite is imposed for metadata qualification or every bounded descriptive comparison.",
+    "Any actual biological analysis still needs its finite question, N0/N1 and consumed-measurement contract; required raw/technical/QC evidence follows that question.",
+    "No new source acquisition, primary-provider live-status verification, raw upload, author contact, biological analysis or clinical linkage was performed in this review."
+  ],
+  "production_edits": false
+}

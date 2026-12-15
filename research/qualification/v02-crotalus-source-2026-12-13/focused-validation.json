@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "kind": "Actual focused checks; no hosted or scientific acceptance implied",
+  "files": [
+    {
+      "path": "scripts/v02_crotalus_source.py",
+      "sha256": "9302bcf93bfa743921c45d22ba4694de1ff6fe45b7eb2a889f2e23b94f2737f2",
+      "size_bytes": 20482
+    },
+    {
+      "path": "scripts/tests/test_v02_crotalus_source.py",
+      "sha256": "f36b1e5ac227e998930103608b67d93e53f31b7551a3fefb1c759f491537726a",
+      "size_bytes": 21328
+    },
+    {
+      "path": "scripts/venomics_metadata.py",
+      "sha256": "3f2208df4c001432a7b037717f9eea39595d9a7438e12d71e7af37060e0b2f51",
+      "size_bytes": 9896
+    }
+  ],
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_v02_crotalus_source.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.175,
+      "stdout": "",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-crotalus/pyproject.toml\ntest_alias_schema_and_collisions (test_v02_crotalus_source.SourceTests.test_alias_schema_and_collisions) ... ok\ntest_cardinality_unknowns_and_explicit_alias (test_v02_crotalus_source.SourceTests.test_cardinality_unknowns_and_explicit_alias) ... ok\ntest_completed_private_output_and_cli_do_not_print_rows (test_v02_crotalus_source.SourceTests.test_completed_private_output_and_cli_do_not_print_rows) ... ok\ntest_contract_shape_roles_and_source_size (test_v02_crotalus_source.SourceTests.test_contract_shape_roles_and_source_size) ... ok\ntest_crosswalk_conflicts_and_no_automatic_normalization (test_v02_crotalus_source.SourceTests.test_crosswalk_conflicts_and_no_automatic_normalization) ... ok\ntest_each_pinned_input_rejects_changed_bytes (test_v02_crotalus_source.SourceTests.test_each_pinned_input_rejects_changed_bytes) ... ok\ntest_incomplete_or_ambiguous_tables (test_v02_crotalus_source.SourceTests.test_incomplete_or_ambiguous_tables) ... ok\ntest_late_output_failure_has_no_completion_receipt (test_v02_crotalus_source.SourceTests.test_late_output_failure_has_no_completion_receipt) ... ok\ntest_output_rejection_precedes_input_processing (test_v02_crotalus_source.SourceTests.test_output_rejection_precedes_input_processing) ... ok\ntest_permutations_preserve_cardinalities (test_v02_crotalus_source.SourceTests.test_permutations_preserve_cardinalities) ... ok\ntest_private_rows_excluded_from_aggregate (test_v02_crotalus_source.SourceTests.test_private_rows_excluded_from_aggregate) ... ok\ntest_provider_identity_and_license_evidence (test_v02_crotalus_source.SourceTests.test_provider_identity_and_license_evidence) ... ok\ntest_receipt_finalization_failure_has_no_completed_receipt (test_v02_crotalus_source.SourceTests.test_receipt_finalization_failure_has_no_completed_receipt) ... ok\ntest_run_membership_assay_and_biosample_fail_closed (test_v02_crotalus_source.SourceTests.test_run_membership_assay_and_biosample_fail_closed) ... ok\ntest_source_links_missing_files_and_empty_sources_rejected (test_v02_crotalus_source.SourceTests.test_source_links_missing_files_and_empty_sources_rejected) ... ok\n\n----------------------------------------------------------------------\nRan 15 tests in 0.019s\n\nOK\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "ruff",
+        "check",
+        "scripts/v02_crotalus_source.py",
+        "scripts/tests/test_v02_crotalus_source.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.049,
+      "stdout": "All checks passed!\n",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-crotalus/pyproject.toml\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/v02_crotalus_source.py",
+        "scripts/tests/test_v02_crotalus_source.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.02,
+      "stdout": "2 files already formatted\n",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-crotalus/pyproject.toml\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "pyright",
+        "scripts/v02_crotalus_source.py",
+        "scripts/tests/test_v02_crotalus_source.py"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.106,
+      "stdout": "0 errors, 0 warnings, 0 informations\n",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-crotalus/pyproject.toml\n"
+    }
+  ],
+  "all_passed": true,
+  "initial_attempts": "Initial missing test import path was corrected to the existing test-loader convention. Independent initial receipt-finalization defect and its failing output are retained separately."
+}

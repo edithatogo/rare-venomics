@@ -1,5 +1,11 @@
 # T06 cross-condition clinical reference resources — planning assessment
 
+**14 December 2026 update:** Use the [row-by-row rights and receiving
+reconciliation](../../../research/qualification/t06-reference-reconciliation-2026-12-14/README.md)
+for subsequent evidence, including the exact ClinPGx archive and the two
+CPIC releases. Statements about missing transfers, unverified terms or no API
+calls below describe the original review, not the later receipts.
+
 Reviewed 6 December 2026 for
 [issue #117](https://github.com/edithatogo/rare-venomics/issues/117). Owner
 requests inclusion of **every previously proposed resource** in the assessment,

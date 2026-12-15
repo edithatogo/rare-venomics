@@ -1,0 +1,784 @@
+{
+  "schema_version": 1,
+  "quality_level": "strict",
+  "status": "passed",
+  "started_at": "2026-12-13T21:32:08.856851+00:00",
+  "source_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "coverage_base_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "source_tree_sha256": "928b376ce034c8d3906bf67017729b3443ca26903cb728acc5debe84186feffe",
+  "dirty_paths": [
+    "A  .github/workflows/rare-disease-foundations.yml",
+    "M  conductor/tracks/t02-kabuki/plan.md",
+    "M  conductor/tracks/t03-comparison/plan.md",
+    "M  conductor/tracks/t05-multiomics/plan.md",
+    "M  conductor/tracks/t07-backend-qualification/plan.md",
+    "A  conductor/work-packages/WP-RD-FOUNDATIONS-01.json",
+    "A  research/contracts/epic-platform-reference-v1.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/README.md",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/contrasts.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/design.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/input_log2.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/eligible/selection.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/full-fixture-rejection.log",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/cell_status.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/contrasts.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/design.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/input_contract.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/input/input_log2.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/limma-consumer.log",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/received/estimates.csv",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/received/metadata.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-artifacts/typed-input.log",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-core.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-environment.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-first-attempt.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-first-attempt.log",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-publisher-initial.log",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-receipt.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-strict-diagnostic.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/integration-verification.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/platform-initial-receipt.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/review-panel.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/review-platform-and-integration.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/review-rust.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/review-statistics.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/statistical-fixture.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+    "A  research/qualification/rare-disease-foundations-2026-12-14/statistical-verification.json",
+    "M  research/sesame-rs-roadmap.md",
+    "A  scripts/epic_reference.py",
+    "A  scripts/qualify_rare_disease_foundations.py",
+    "A  scripts/rare_disease_receiving.py",
+    "A  scripts/tests/test_epic_reference.py",
+    "A  scripts/tests/test_qualify_rare_disease_foundations.py",
+    "A  scripts/tests/test_rare_disease_receiving.py",
+    "A  tools/sesame-rs/crates/meth-preprocess/examples/export_named_input.rs",
+    "A  tools/sesame-rs/crates/meth-preprocess/src/exchange.rs",
+    "M  tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+    "A  tools/sesame-rs/crates/meth-preprocess/src/mapping.rs",
+    "A  tools/sesame-rs/crates/meth-preprocess/tests/measured_mapping_srs10.rs",
+    "A  tools/sesame-rs/crates/meth-preprocess/tests/named_exchange_srs09.rs",
+    "A  tools/sesame-rs/crates/meth-preprocess/tests/observed_preprocess_bridge_srs09.rs",
+    "M  tools/sesame-rs/crates/meth-types/src/lib.rs",
+    "A  tools/sesame-rs/crates/meth-types/src/observed.rs",
+    "A  tools/sesame-rs/crates/meth-types/tests/observed_values.rs"
+  ],
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "architecture": "x86_64",
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "official_owner_device_accepted": false,
+  "github_run_id": null,
+  "github_workflow_ref": null,
+  "runner_name": null,
+  "peak_rss_bytes": null,
+  "limitations": [
+    "Code gates do not establish scientific or owner-device acceptance.",
+    "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+    "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+  ],
+  "verification_scope": "full",
+  "not_applicable_checks": [],
+  "checks": [
+    {
+      "name": "rust-version",
+      "command": [
+        "rustc",
+        "+1.95.0",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.081,
+      "log": "rust-version.log"
+    },
+    {
+      "name": "python-version",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.004,
+      "log": "python-version.log"
+    },
+    {
+      "name": "uv-version",
+      "command": [
+        "uv",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.012,
+      "log": "uv-version.log"
+    },
+    {
+      "name": "cargo-llvm-cov-version",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.052,
+      "log": "cargo-llvm-cov-version.log"
+    },
+    {
+      "name": "cargo-audit-version",
+      "command": [
+        "cargo-audit",
+        "--version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.008,
+      "log": "cargo-audit-version.log"
+    },
+    {
+      "name": "gitleaks-version",
+      "command": [
+        "gitleaks",
+        "version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.801,
+      "log": "gitleaks-version.log"
+    },
+    {
+      "name": "actionlint-version",
+      "command": [
+        "actionlint",
+        "-version"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.014,
+      "log": "actionlint-version.log"
+    },
+    {
+      "name": "diff",
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.007,
+      "log": "diff.log"
+    },
+    {
+      "name": "python-lock",
+      "command": [
+        "uv",
+        "lock",
+        "--check",
+        "--project",
+        "tools/hf-release"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.021,
+      "log": "python-lock.log"
+    },
+    {
+      "name": "contracts",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.61,
+      "log": "contracts.log"
+    },
+    {
+      "name": "workflow-lint",
+      "command": [
+        "actionlint",
+        "-shellcheck="
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.034,
+      "log": "workflow-lint.log"
+    },
+    {
+      "name": "rust-format",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.15,
+      "log": "rust-format.log"
+    },
+    {
+      "name": "rust-clippy",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.495,
+      "log": "rust-clippy.log"
+    },
+    {
+      "name": "rust-test-debug",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.919,
+      "log": "rust-test-debug.log"
+    },
+    {
+      "name": "rust-test-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--release"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.798,
+      "log": "rust-test-release.log"
+    },
+    {
+      "name": "rust-doctests",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--doc"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.475,
+      "log": "rust-doctests.log"
+    },
+    {
+      "name": "rust-docs",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "doc",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--no-deps"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.14,
+      "log": "rust-docs.log"
+    },
+    {
+      "name": "sesame-rust-format",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--all",
+        "--",
+        "--check"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.126,
+      "log": "sesame-rust-format.log"
+    },
+    {
+      "name": "sesame-rust-clippy",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--",
+        "-D",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.093,
+      "log": "sesame-rust-clippy.log"
+    },
+    {
+      "name": "sesame-rust-test-debug",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.245,
+      "log": "sesame-rust-test-debug.log"
+    },
+    {
+      "name": "sesame-rust-test-release",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--release"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.139,
+      "log": "sesame-rust-test-release.log"
+    },
+    {
+      "name": "sesame-rust-doctests",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "test",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--doc"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.15,
+      "log": "sesame-rust-doctests.log"
+    },
+    {
+      "name": "sesame-rust-docs",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "doc",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--no-deps"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.031,
+      "log": "sesame-rust-docs.log"
+    },
+    {
+      "name": "python-lint",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.07,
+      "log": "python-lint.log"
+    },
+    {
+      "name": "python-format",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "ruff",
+        "format",
+        "--check",
+        "."
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.056,
+      "log": "python-format.log"
+    },
+    {
+      "name": "python-types",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "pyright"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 11.793,
+      "log": "python-types.log"
+    },
+    {
+      "name": "harness-tests",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 57.569,
+      "log": "harness-tests.log"
+    },
+    {
+      "name": "publisher-tests",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 7.562,
+      "log": "publisher-tests.log"
+    },
+    {
+      "name": "limma-consumer-contract",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "run",
+        "--append",
+        "scripts/qualify_limma.py",
+        "--output",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.544,
+      "log": "limma-consumer-contract.log"
+    },
+    {
+      "name": "python-coverage",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "xml",
+        "-o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/python-coverage.xml"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.603,
+      "log": "python-coverage.log"
+    },
+    {
+      "name": "python-coverage-summary",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "coverage",
+        "report"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.342,
+      "log": "python-coverage-summary.log"
+    },
+    {
+      "name": "rust-coverage",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--all-features",
+        "--all-targets",
+        "--lcov",
+        "--output-path",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/rust-lcov.info"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 10.897,
+      "log": "rust-coverage.log"
+    },
+    {
+      "name": "rust-advisories",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "audit",
+        "--file",
+        "tools/catalogue/Cargo.lock",
+        "--deny",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 9.72,
+      "log": "rust-advisories.log"
+    },
+    {
+      "name": "rust-coverage-xml",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "report",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--cobertura",
+        "--output-path",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/rust-coverage.xml"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.163,
+      "log": "rust-coverage-xml.log"
+    },
+    {
+      "name": "sesame-rust-coverage",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--workspace",
+        "--no-default-features",
+        "--all-targets",
+        "--lcov",
+        "--output-path",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/sesame-rust-lcov.info"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 6.728,
+      "log": "sesame-rust-coverage.log"
+    },
+    {
+      "name": "sesame-rust-advisories",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "audit",
+        "--file",
+        "tools/sesame-rs/Cargo.lock",
+        "--deny",
+        "warnings"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 7.073,
+      "log": "sesame-rust-advisories.log"
+    },
+    {
+      "name": "sesame-rust-coverage-xml",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "report",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--cobertura",
+        "--output-path",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/sesame-rust-coverage.xml"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.187,
+      "log": "sesame-rust-coverage-xml.log"
+    },
+    {
+      "name": "sesame-rust-dependency-inventory",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--manifest-path",
+        "tools/sesame-rs/Cargo.toml",
+        "--locked",
+        "--no-default-features",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.025,
+      "log": "sesame-rust-dependency-inventory.log"
+    },
+    {
+      "name": "patch-coverage",
+      "command": [
+        "diff-cover",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/python-coverage.xml",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/rust-coverage.xml",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/sesame-rust-coverage.xml",
+        "--compare-branch",
+        "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+        "--include-untracked",
+        "--branch-coverage",
+        "--fail-under",
+        "90"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.245,
+      "log": "patch-coverage.log"
+    },
+    {
+      "name": "python-advisories",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-m",
+        "pip_audit",
+        "--strict",
+        "--progress-spinner",
+        "off",
+        "--format",
+        "cyclonedx-json",
+        "--output",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/latest/python-sbom.json"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 1.011,
+      "log": "python-advisories.log"
+    },
+    {
+      "name": "rust-dependency-inventory",
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "metadata",
+        "--manifest-path",
+        "tools/catalogue/Cargo.toml",
+        "--locked",
+        "--format-version",
+        "1"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.257,
+      "log": "rust-dependency-inventory.log"
+    },
+    {
+      "name": "source-secrets",
+      "command": [
+        "gitleaks",
+        "dir",
+        "/tmp/atlas-source-scan-x16icifn/source",
+        "--no-banner",
+        "--redact=100",
+        "--config",
+        "/tmp/atlas-source-scan-x16icifn/default.toml",
+        "--gitleaks-ignore-path",
+        "/tmp/atlas-source-scan-x16icifn/empty-ignore",
+        "--ignore-gitleaks-allow"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 2.276,
+      "log": "source-secrets.log"
+    },
+    {
+      "name": "complete-history",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "-c",
+        "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.033,
+      "log": "complete-history.log"
+    },
+    {
+      "name": "history-secrets",
+      "command": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/tools/hf-release/.venv/bin/python",
+        "scripts/hooks.py",
+        "scan-history"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 6.105,
+      "log": "history-secrets.log"
+    }
+  ],
+  "failed_checks": [],
+  "elapsed_seconds": 131.43,
+  "completed_at": "2026-12-13T21:34:20.286465+00:00"
+}

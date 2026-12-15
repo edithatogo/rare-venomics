@@ -1,0 +1,63 @@
+{
+  "schema": "v01-clinical-inventory-implementation-acceptance-v1",
+  "created_at_utc": "2026-12-13T12:22:28.947506+00:00",
+  "reviewer": "/root/irukandji_method_review",
+  "review_kind": "independent_agent_static_review_and_invented_boundary_probes",
+  "decision": "accepted_for_declared_cell_documentation_inventory_and_pinned_receiving",
+  "implementation_path": "/workspace/scratch/457cdfe6c256/rare-venomics-clinical/scripts/v01_clinical_inventory.py",
+  "implementation_sha256": "9f62f0feee975e3d38f5916266ab74c8ca849009e670e0b65aa6f058d31dcfaa",
+  "live_sha256_at_acceptance": "9f62f0feee975e3d38f5916266ab74c8ca849009e670e0b65aa6f058d31dcfaa",
+  "snapshot_path": "/workspace/scratch/457cdfe6c256/clinical-evidence-20261213/method-review/implementation-repaired-under-review.py",
+  "prior_findings_receipt": "implementation-review-initial.json",
+  "findings_resolved": {
+    "I1": "summarize requires expected frozen occurrence digest; receive reads freeze/protocol/packet/occurrences/review through existing pinned-byte reader. Changed repeated occurrence now rejects before reporting altered count.",
+    "I2": "Exact type is int required for dependence_groups; true cannot stand in for one.",
+    "I3": "Canonical review digest is explicitly canonical_review_sha256; actual raw input hashes appear separately in input_bindings.",
+    "I4": "All declared source fields initialized in zero-unit field status map.",
+    "I5": "domain_by_source_field identifies field,domain,assertion,scope,subject,temporality with distinct literal/source-cell/source-row denominators."
+  },
+  "independent_probes": {
+    "receipt": "implementation-probes-repaired.json",
+    "receipt_sha256": "45d68747d92172e2882716ff7749f7394722494a18ba45f1f3f7f764337f830c",
+    "probe_code": "implementation-probes-repaired.py",
+    "passed": 22,
+    "total": 22,
+    "fixtures": "invented only",
+    "reviewer_annotation_outputs_inspected": false,
+    "repinned_mutated_candidate": false,
+    "verified_buffer_check": "Receiving retained verified original occurrence buffer after deliberately changed disk file; did not reread unverified bytes."
+  },
+  "actual_frozen_input_hash_verification": {
+    "packet.json": {
+      "expected_sha256": "0ae2c9c2d266867b34c0e6984e295588585f26eea14ed0919ba8d3a491a68a6c",
+      "actual_sha256": "0ae2c9c2d266867b34c0e6984e295588585f26eea14ed0919ba8d3a491a68a6c"
+    },
+    "occurrences.json": {
+      "expected_sha256": "83523352ecb0b04dd702a968a806ff9c1b1e71c876eda70e21f315f84fc76504",
+      "actual_sha256": "83523352ecb0b04dd702a968a806ff9c1b1e71c876eda70e21f315f84fc76504"
+    },
+    "coverage.json": {
+      "expected_sha256": "2b649a32d292ff7d124c961caf5b6f8a9dd07d2181b1776e7d8f54073dc809ec",
+      "actual_sha256": "2b649a32d292ff7d124c961caf5b6f8a9dd07d2181b1776e7d8f54073dc809ec"
+    }
+  },
+  "real_preparation_or_semantic_analysis_rerun": false,
+  "codebook_review": {
+    "csv_sha256": "1c3b17971f6f83f9cab78efc26430573e7c9c3b3b9a69d705fb65ad3dc4c60cd",
+    "rows": 51,
+    "all_51_source_headers_exact": true,
+    "selected_new_review_fields_match_protocol": true,
+    "readme_path": "research/analyses/irukandji-clinical-information-2026-12-13/semantic-codebook.md",
+    "interpretation": "Complete codebook for51headers; new literal annotation17fields. Other context/care/source fields retain prior full-field audit; no new normalized demographic resource claimed."
+  },
+  "limits": [
+    "Acceptance is of implementation for its declared mechanical/source-literal scope, not semantic correctness of unseen actual labels.",
+    "Final public aggregate/results/disclosure need their own review once produced.",
+    "The root owns actual final preparation-hash reconciliation and full repository/native/hosted gates.",
+    "Do not sum per-field source-record coverage to obtain a global unique-record denominator; compute union using private occurrences.",
+    "No clinical accuracy, confirmed patient cohort, independently sampled event count, new heldout performance or human-workload result."
+  ],
+  "production_edits": false,
+  "remote_mutations": false,
+  "hosted_or_repository_workflows_executed": false
+}

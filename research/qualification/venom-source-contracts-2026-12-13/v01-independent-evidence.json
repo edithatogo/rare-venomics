@@ -1,0 +1,25 @@
+{
+  "schema": "independent-v01-candidate-review-evidence-v1",
+  "reviewer_id": "/root/next_v01_review",
+  "observed_at_utc": "2026-12-13T05:21:43.510780+00:00",
+  "decision": "accepted_bounded_engineering_scope",
+  "live_source_and_tests_still_match_snapshot": true,
+  "evidence_sha256": {
+    "review.md": "c90ea5851aa79f48ad7c4e4671ace798dd9ab17aa63676f26e92173a52d62f21",
+    "actual-projection-review.json": "138988910a34fc25b8fd43891e155782a4262b219609b1b7b5185ac587424368",
+    "adversarial_probe.py": "956bf60b9f8c494c093581ebbfbcd0aa3da1488d2ab22e1e589d134f82c7ca44",
+    "adversarial-result.json": "fc45bbb2e09cacebac3bbdf559e4b3bec21086ab7659f4d583eea90ba62c231a",
+    "verify_actual_projection.py": "55daa17e26a927f05baca48a08d6ea645c3f0470866dd25aee90a9af841dc38f",
+    "candidate-source-identities.json": "620eaa0d4d6a1a0c6df80ad5a1191a18237b66ac5d3a4e8d8285bb789c23efb7",
+    "existing-tests.json": "f3b47627a3d29de45036e6f8822ec0b620fe003abcd46b7fc374b68e11964cc6",
+    "test_clinical_annotation_intake.py.log": "1318882f9d045cc67b1d767ac4a1acbb793ee011e171bab0afecd2331c31ada0",
+    "test_v01_agent_reference_eval.py.log": "ad0e84b9be074f61b73ed91dfcfbb22e2bb5ee36542be580760bd3e872c301e9"
+  },
+  "commands": [
+    "python /mnt/data/rare-venomics-continuation-review-20261213/v01/candidate-review-2/adversarial_probe.py",
+    "python /mnt/data/rare-venomics-continuation-review-20261213/v01/candidate-review-2/verify_actual_projection.py"
+  ],
+  "test_commands_recorded_in": "existing-tests.json",
+  "production_edits": false,
+  "remote_writes": false
+}

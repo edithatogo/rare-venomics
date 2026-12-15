@@ -1,0 +1,69 @@
+{
+  "id": "WP-VENOMICS-RERUN-01",
+  "objective": "Requalify the frozen first-results and VIT execution dependencies while preserving original science, and demonstrate exact immutable-input/historical-output reproduction through the existing trusted workflows.",
+  "status": "active",
+  "milestones": [
+    "V01.results",
+    "V02.results",
+    "T06.host_response_results",
+    "T06.allergy_response_results"
+  ],
+  "integrator": "root",
+  "branch": "fix/venomics-rerun-requalification-20261214",
+  "acceptance": [
+    "Original freezes, N1, source manifests, numerical consumers, full output families and historical results remain unchanged.",
+    "Finite fixed-lane execution before/after hashes and independent candidate review replace no scientific admission. Unknown, scientific or stale changes fail closed; normal Strict tests include the actual repository freezes.",
+    "Current-base installed-hook replay, four app-bound required checks, protected integration and fresh receiving-main verification precede actual fixed workflow execution.",
+    "The original20+3 immutable source objects pass current-runtime readback; all5+3 complete scientific outputs exactly match immutable historical inventories. Sanitized qualification failures and all old failed attempts remain retained."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "research/ci-plan.md",
+    "research/qualification/venomics-rerun-2026-12-14/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        ".github/workflows/venomics-first-results.yml",
+        ".github/workflows/venomics-vit-results.yml",
+        "research/qualification/venomics-rerun-2026-12-14/",
+        "scripts/tests/test_venomics_first_results.py",
+        "scripts/tests/test_venomics_vit_run.py",
+        "scripts/venomics_first_results.py",
+        "scripts/venomics_requalification.py",
+        "scripts/venomics_vit_run.py"
+      ]
+    },
+    {
+      "owner": "requalification_dependency_review",
+      "paths": [
+        "scripts/tests/test_venomics_requalification.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-rerun-2026-12-14/verification-baseline.json",
+      "sha256": "0e9de5017123ac5e6c8275a2692e0af9755d28439c19187e47329fb5c7005da6",
+      "source_sha": "d7aa49126004b4923cb9938175731fd422752b6d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venomics-rerun-2026-12-14/verification-receipt-2026-12-15.json",
+      "sha256": "11aab6b283b0636f2bbd581da9fa3b39a6aa55019e3daa098e9f6b9b2b9c16cf",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    }
+  ],
+  "exclusions": [
+    "Distinct reproducibility repair; received RESULTS-01 and CURATION-02, all historical freezes/results and milestone statuses remain unchanged.",
+    "PR271 and all untransferred Assurance reservations remain with the existing integrator; no verifier, publisher, dependency graph or CI policy edits.",
+    "No new source family, biological question, perturbation, causal/clinical admission, participant-labelled public output, paid compute, external communication or publication replacement.",
+    "Actual post-merge observations stay in this PR and CI; no receipt-only successor PR is needed.",
+    "15 December 2026: for PR299 only, the two work-package manifest edit reservations (WP-ASSURANCE-01.json and WP-VENOMICS-RERUN-01.json) return serially to root in the existing active Assurance package for the bounded shared CI repair. All rerun runtime/test/evidence reservations, active status, branch, acceptance and unresolved execution conditions are unchanged. This metadata handoff does not run or complete the rerun package, promote science, publish, or authorise merging."
+  ],
+  "pull_request": 304
+}

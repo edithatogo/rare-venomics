@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-13T05:22:38.393244+00:00",
+  "code_sha256": {
+    "scripts/clinical_annotation_intake.py": "b5538c3c088720c25e734f837baef83d63970958eb19012ca76332ff7be57eff",
+    "scripts/v01_agent_reference_eval.py": "8b32915fe9f5aa0230392cc04de2c16611f5ccff0204bccc36b65f5c7e07a451",
+    "scripts/t06_toxicology_reference_audit.py": "65fd28996aee50c96154a763fd47d91cb10c2bda0505dd8c6d36e2c88d87721a",
+    "scripts/tests/test_clinical_annotation_intake.py": "173c66afe44116261d743c8dde5eed0b4b76e600657e126c9a99e6860f17efc8",
+    "scripts/tests/test_v01_agent_reference_eval.py": "8c7c45f556942dd1b7afc03879b0c6cf462ae391474dcdb3c24b5ee51838cd3b",
+    "scripts/tests/test_t06_toxicology_reference_audit.py": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62"
+  },
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_clinical_annotation_intake.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.395664,
+      "stdout": "",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-continuation/pyproject.toml\n----------------------------------------------------------------------\nRan 36 tests in 0.121s\n\nOK\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_v01_agent_reference_eval.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.371552,
+      "stdout": "",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-continuation/pyproject.toml\n----------------------------------------------------------------------\nRan 13 tests in 0.116s\n\nOK\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_t06_toxicology_reference_audit.py",
+        "-q"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.39108,
+      "stdout": "{\n  \"genes_audited\": 12,\n  \"requests_logged\": 29,\n  \"out_dir\": \"out\"\n}\n",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-continuation/pyproject.toml\n----------------------------------------------------------------------\nRan 10 tests in 0.067s\n\nOK\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "ruff",
+        "check",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/v01_agent_reference_eval.py",
+        "scripts/t06_toxicology_reference_audit.py",
+        "scripts/tests/test_clinical_annotation_intake.py",
+        "scripts/tests/test_v01_agent_reference_eval.py",
+        "scripts/tests/test_t06_toxicology_reference_audit.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.226382,
+      "stdout": "All checks passed!\n",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-continuation/pyproject.toml\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "ruff",
+        "format",
+        "--check",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/v01_agent_reference_eval.py",
+        "scripts/t06_toxicology_reference_audit.py",
+        "scripts/tests/test_clinical_annotation_intake.py",
+        "scripts/tests/test_v01_agent_reference_eval.py",
+        "scripts/tests/test_t06_toxicology_reference_audit.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.051093,
+      "stdout": "6 files already formatted\n",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-continuation/pyproject.toml\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "pyright",
+        "scripts/clinical_annotation_intake.py",
+        "scripts/v01_agent_reference_eval.py",
+        "scripts/t06_toxicology_reference_audit.py"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 1.884842,
+      "stdout": "0 errors, 0 warnings, 0 informations\n",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-continuation/pyproject.toml\n"
+    },
+    {
+      "command": [
+        "uv",
+        "run",
+        "--project",
+        "tools/hf-release",
+        "--frozen",
+        "--python",
+        "3.15.2",
+        "python",
+        "scripts/repo_context.py",
+        "validate"
+      ],
+      "returncode": 1,
+      "elapsed_seconds": 0.202786,
+      "stdout": "",
+      "stderr": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/457cdfe6c256/rare-venomics-continuation/pyproject.toml\nContext resolution failed: Work-package validate failed: {\n  \"errors\": [\n    \"WP-V02-MOLECULAR-REFERENCE-01: received package needs source-bound acceptance and receiving evidence\"\n  ]\n}\n"
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.008203,
+      "stdout": "",
+      "stderr": ""
+    }
+  ],
+  "all_passed": false,
+  "interpretation": "Focused invented fixture and contract verification; not full native CI, clinical validation or a new live source snapshot."
+}

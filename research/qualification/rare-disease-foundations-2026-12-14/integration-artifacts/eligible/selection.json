@@ -1,0 +1,35 @@
+{
+  "scope": "fixed_synthetic_fixture_only",
+  "full_feature_ids": [
+    "complete_zero",
+    "complete_positive",
+    "complete_negative",
+    "complete_large",
+    "complete_small",
+    "partial_observation",
+    "held_measurement",
+    "absent_on_platform"
+  ],
+  "included_feature_ids": [
+    "complete_zero",
+    "complete_positive",
+    "complete_negative",
+    "complete_large",
+    "complete_small",
+    "partial_observation"
+  ],
+  "held_feature_ids": [
+    "held_measurement",
+    "absent_on_platform"
+  ],
+  "rule": "explicit_fixed_fixture_rows_with_positive_residual_df",
+  "all_statuses_retained": "../input/cell_status.csv",
+  "full_input_sha256": {
+    "cell_status.csv": "7eb13b0892a9c7cb5624513b2dbfc2d3fce088642b0c5af6c8967ef80182884c",
+    "contrasts.csv": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+    "design.csv": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+    "input_contract.json": "5a59a0e68eb7ed42dfd87dac9d5bb48fb259c864b3726d60d9a6578b7b135b96",
+    "input_log2.csv": "570692bdedcf204ce7391fec661d4e7658df1706268b44e57e0d68f55fe7cef0"
+  },
+  "production_selection_authorized": false
+}

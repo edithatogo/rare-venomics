@@ -1,0 +1,198 @@
+{
+  "schema": "v01-independent-invented-implementation-probes-v2",
+  "created_at_utc": "2026-12-13T12:20:35.586166+00:00",
+  "implementation_snapshot": "/workspace/scratch/457cdfe6c256/clinical-evidence-20261213/method-review/implementation-repaired-under-review.py",
+  "implementation_sha256": "9f62f0feee975e3d38f5916266ab74c8ca849009e670e0b65aa6f058d31dcfaa",
+  "live_implementation_sha256_at_completion": "9f62f0feee975e3d38f5916266ab74c8ca849009e670e0b65aa6f058d31dcfaa",
+  "probe_code_sha256": "c4a1a8682bb621a71981e5b8df49c3b1e200ea2154b09f4a990ffe361f09fa15",
+  "source": "invented fixtures only",
+  "reviewer_outputs_inspected": false,
+  "passed": 22,
+  "total": 22,
+  "results": [
+    {
+      "probe": "clean_summary_blank_distinction_and_public_sentinel",
+      "expected_reject": false,
+      "outcome": "accepted",
+      "pass": true,
+      "observation": {
+        "coverage_and_privacy": "passed",
+        "zero_unit_field_in_field_unit_status": true
+      }
+    },
+    {
+      "probe": "source_byte_change",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "source identity mismatch"
+    },
+    {
+      "probe": "missing_decision",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "incomplete review inventory"
+    },
+    {
+      "probe": "duplicate_decision",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "duplicate or unknown review unit"
+    },
+    {
+      "probe": "unknown_unit",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "duplicate or unknown review unit"
+    },
+    {
+      "probe": "bool_offset",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid literal evidence span"
+    },
+    {
+      "probe": "out_of_bounds_offset",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid literal evidence span"
+    },
+    {
+      "probe": "wrong_substring",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid literal evidence span"
+    },
+    {
+      "probe": "unsupported_domain",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "unsupported fact category"
+    },
+    {
+      "probe": "duplicate_fact_different_note",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "duplicate fact"
+    },
+    {
+      "probe": "nonclinical_status_with_fact",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "invalid cell decision"
+    },
+    {
+      "probe": "packet_binding_change",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "review binding mismatch"
+    },
+    {
+      "probe": "context_promoted",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "multiple_dependence_groups",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "duplicate_source_key",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "cross_field_occurrence",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "unbound_occurrence_changed_to_blank",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "bool_dependence_group",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "occurrence binding mismatch"
+    },
+    {
+      "probe": "pinned_receiving_raw_review_vs_canonical_hash",
+      "expected_reject": false,
+      "outcome": "accepted",
+      "pass": true,
+      "observation": {
+        "raw_review_binding": "passed",
+        "canonical_distinct": "passed",
+        "all_fields_preserved": "passed",
+        "off_header_table_present": "passed",
+        "privacy_sentinel": "passed"
+      }
+    },
+    {
+      "probe": "receiving_rejects_changed_occurrences_without_repinning",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "artifact checksum mismatch"
+    },
+    {
+      "probe": "receiving_rejects_changed_raw_review_without_repinning",
+      "expected_reject": true,
+      "outcome": "rejected",
+      "pass": true,
+      "exception": "ValueError",
+      "message": "artifact checksum mismatch"
+    },
+    {
+      "probe": "receiving_uses_verified_buffer_despite_subsequent_disk_change",
+      "expected_reject": false,
+      "outcome": "accepted",
+      "pass": true,
+      "observation": {
+        "counts_from_original_verified_buffer": "passed"
+      }
+    }
+  ]
+}

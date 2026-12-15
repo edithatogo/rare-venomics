@@ -1,0 +1,50 @@
+{
+  "schema": "independent-v01-v3-additive-projection-review-v1",
+  "reviewer_id": "/root/next_v01_review",
+  "observed_at_utc": "2026-12-13T05:20:48.143670+00:00",
+  "decision": "accepted_as_additive_representation_with_no_new_clinical_reference",
+  "code_sha256": {
+    "scripts/clinical_annotation_intake.py": "b5538c3c088720c25e734f837baef83d63970958eb19012ca76332ff7be57eff",
+    "scripts/v01_agent_reference_eval.py": "8b32915fe9f5aa0230392cc04de2c16611f5ccff0204bccc36b65f5c7e07a451"
+  },
+  "reviewed_artifact_sha256": {
+    "mapping-v3.private.json": "7ea6816a46f69826ee44d5631f8e5859896f279d35c929f9eebbd4ee3e780d16",
+    "aggregate-validation.json": "83419eece6fca8b1e26c916b9a2111ef6870689635a57ffa0ea4383825ba5460",
+    "serialize_mapping_v3.py": "f0f47ac41b7e8876b551a51348a08e890b8d649f9a03ab9915acf2610db0fa5f",
+    "historical-input-integrity.private.json": "53b83fadf9807f973a20324cfba88491fb909760a56b7f6ac6f40139b4e88205"
+  },
+  "mapping_bytes": 1449190,
+  "documents": 861,
+  "association_count_distribution": {
+    "0": 32,
+    "1": 820,
+    "2": 7,
+    "3": 2
+  },
+  "supplied_citation_associations": 840,
+  "original_report_identity_levels_by_association": {
+    "cited_document": 839,
+    "supplied_message": 1
+  },
+  "multi_report_documents": 9,
+  "multi_report_associations": 20,
+  "possible_report_associations_added": 0,
+  "every_association_set_matches_reviewed_rich_mapping_and_citation_registry": true,
+  "all_nonreport_unit_fields_and_top_level_provenance_unchanged": true,
+  "all_prior_uncertainty_preserved": true,
+  "all_external_report_identities_unresolved": true,
+  "all_event_and_person_ids_remain_null": true,
+  "evaluation_documents": 861,
+  "dependence_groups": 1,
+  "historical_files_matching_supplied_preservation_manifest": 184,
+  "known_preexisting_source_hashes_unchanged": true,
+  "historical_manifest_limitation": "Reviewer verified current bytes against the producer's before/after manifest and previously observed source hashes; reviewer did not independently observe all 184 files before serialization.",
+  "original_reviewer_declaration_interpretation": "Provenance of already reviewed associations; not a new review or new adjudication of the serialized mapping.",
+  "initial_receipt_retained_without_rewriting": true,
+  "initial_receipt_evaluator_hash_differs_because_validation_predated_guard_repair": true,
+  "actual_narratives_or_labels_inspected": false,
+  "clinical_extraction_or_evaluation_run": false,
+  "historical_adjudication_rebound": false,
+  "new_scientific_claims": false,
+  "production_or_source_files_modified_by_reviewer": false
+}

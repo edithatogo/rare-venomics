@@ -1,0 +1,106 @@
+{
+  "fixture_only": true,
+  "clinical_evaluation_run": false,
+  "checks": {
+    "mixed_identity_excluded_chain_valid_and_namespaces_distinct": {
+      "accepted": true
+    },
+    "split_group_and_partition": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "known or possibly related documents cross groups"
+    },
+    "split_group_only": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "known or possibly related documents cross groups"
+    },
+    "split_partition_only": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "group crosses partitions"
+    },
+    "permuted_chain_rejections": {
+      "cases": 24,
+      "unexpected": []
+    },
+    "association_nonobject": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "unexpected object fields"
+    },
+    "excluded_association_missing_basis": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "unexpected object fields"
+    },
+    "excluded_candidate_blank_uncertainty": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "nonblank text required"
+    },
+    "report_id_boolean": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "nonblank text required"
+    },
+    "association_dict_instead_of_array": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "report associations must be an explicit list"
+    },
+    "excluded_event_list": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "nonblank text required"
+    },
+    "unsupported_mapping_schema": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "mapping packet mismatch"
+    },
+    "wrong_packet_pin": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "mapping packet mismatch"
+    },
+    "missing_reviewer_provenance": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "unexpected object fields"
+    },
+    "empty_reviewer_session": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "nonblank text required"
+    },
+    "nonfinite_elapsed": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "observed elapsed seconds required"
+    },
+    "v3_downstream_baseline": {
+      "accepted": true
+    },
+    "downstream_original_bytes_binding": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "artifact checksum mismatch"
+    },
+    "downstream_adjudication_binding_after_outer_repin": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "preserved adjudication hash bindings mismatch"
+    },
+    "downstream_malformed_schema": {
+      "accepted": false,
+      "exception_type": "ValueError",
+      "error": "preserved intake schema mismatch"
+    },
+    "downstream_malformed_schema_cli": {
+      "return_code": 1,
+      "stdout": "{\"reason\": \"private_evaluation_input_or_output_validation_failed\", \"schema\": \"v01-agent-reference-evaluation-v1\", \"status\": \"failed\"}\n",
+      "stderr": ""
+    }
+  }
+}

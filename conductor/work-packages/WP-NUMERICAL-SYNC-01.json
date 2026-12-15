@@ -1,0 +1,122 @@
+{
+  "id": "WP-NUMERICAL-SYNC-01",
+  "objective": "Repair the numerical and source-identity defects found while receiving PR251/254, preserve both external merges and independent reviews, and synchronize prior package evidence and current scope.",
+  "status": "received",
+  "milestones": [
+    "T03.results",
+    "T07.technical_preprocessing",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "fix/numerical-contracts-sync-20261213",
+  "pull_request": 255,
+  "acceptance": [
+    "Reject unconverged Paule-Mandel and unsupported nonfinite arithmetic; preserve analytically tested DL scale invariance and the complete synthetic calibration family.",
+    "Reject repeated full probe IDs and unrepresentable MeanObserved sums while retaining FirstSource behavior, valid distinct suffixes and unknown observations.",
+    "Preserve independent initial counterexamples and exact repaired-file reviews for both methods, original commits/results and failed local toolchain attempts.",
+    "Reconcile the bounded PR247/248/249 packages using actual installed-hook, receiving-main, source-preservation and publication evidence; correct stale narrative scope without changing canonical milestone readiness.",
+    "Require exact-current-base installed native-hook replay, all existing protected coverage/privacy/provider checks, complete changed-blob readback and successful receiving-main verification."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks.md",
+    "research/qualification/t03-cross-disease-meta-2026-12-13/integration-history.md",
+    "research/qualification/t03-cross-disease-meta-2026-12-13/review-repair.md",
+    "research/qualification/sesame-rs-srs08-epic-2026-12-13.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/t03_cross_disease_meta_harness.py",
+        "scripts/tests/test_t03_cross_disease_meta_harness.py",
+        "tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+        "tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs",
+        "research/qualification/t03-cross-disease-meta-2026-12-13/",
+        "research/qualification/sesame-rs-srs08-epic-2026-12-13.md",
+        "research/qualification/sesame-rs-srs08-review-2026-12-13/",
+        "conductor/index.md",
+        "conductor/work-packages/WP-NUMERICAL-SYNC-01.json",
+        "conductor/work-packages/WP-V02-CROTALUS-SOURCE-01.json",
+        "conductor/work-packages/WP-T02-FREEZE-ATOMIC-01.json",
+        "conductor/work-packages/WP-T07-DPB-ATOMIC-01.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/local-baseline-attempt.json",
+      "sha256": "7db6528a1afe9bc8ebd9c91c14dff6a61867e04a527f3c270b1943d34fe58637"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/local-post-change-attempt.json",
+      "sha256": "2efcb8f955117672555420e62c91c7cb4a3186861e40d40ada8d852217483bb5"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/initial-review.json",
+      "sha256": "d9af5fe9c2edc17abc34f828513a94796c99f3e86535e5416d2537e4cd40f2c1"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/final-numerical-review.json",
+      "sha256": "f30653413179106f98d2f072f57e493d4eb3c86a85f3dc861c8d03bf50e88c24"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/local-baseline-attempt.json",
+      "sha256": "bb0c5b0f35561b7514683d31ff5a64662ca878e179354c0f494001c4cfc13d3b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/local-post-change-attempt.json",
+      "sha256": "80d86d277745356bd632a0b351f1b64ee482c49070e909164ca7b85f4f0598a8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/initial-review.json",
+      "sha256": "619b7db60e53633c4d5d79393aea021a8993bef8caeb9b5617e4b643a5265e9d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/repair-review.json",
+      "sha256": "594a702e6915a45817df63167e87e51bb23998ffa5ac88be63af2e2903f9a66f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/native-failed-attempt.json",
+      "sha256": "df98369233cc2ac07894a9fd783acfc791889ad53fb80803fa313753236f64b4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/sesame-rs-srs08-review-2026-12-13/native-lint-repair-review.json",
+      "sha256": "dc5c3f0aec86cbd8dc88ef87d43fa16bc23f4ed06d67c96cd3d17c62350065bc"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/pr255-receiving.json",
+      "sha256": "298133bc145c7c6ff91acdd4f90ed201c79d3d185f0f72036ba32a027c51a1d1",
+      "source_sha": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/analyses/irukandji-clinical-information-2026-12-13/pr255-receiving.json",
+      "sha256": "298133bc145c7c6ff91acdd4f90ed201c79d3d185f0f72036ba32a027c51a1d1",
+      "source_sha": "9f8f4367863d90bac7d8c4351d54bba4e1eb73d8"
+    }
+  ],
+  "exclusions": [
+    "No canonical scientific milestone, dependency, frozen study, result-family, numerical tolerance, source-rights or publisher-consumer changes.",
+    "Synthetic meta-analysis does not promote T03.results; distinct declared control IDs do not establish biological independence.",
+    "No real-IDAT EPIC/EPICv2 parity, completed platform comparator or clinical deployment is claimed; MeanObserved explicitly retains its intermediate-sum numerical-range limit.",
+    "No new external dependencies, infrastructure, paid compute, journal submission or third-party contact.",
+    "Both externally merged original PRs and all failed/cancelled execution evidence remain preserved.",
+    "Received PR255 at9f8f436 with actual44/44Strict/native-hook and receiving-main verification, preserved failed attempts and immutable HF reuse. Routine postmerge receipt reconciled by this substantive V01 successor; release reservations, scientific readiness unchanged."
+  ]
+}

@@ -70,6 +70,15 @@ Current delivery policy is in [workflow.md](workflow.md), domain rules in
 -
   [7 December engineering acceptance review](../research/qualification/engineering-acceptance-2026-12-07.md)
 
+## Current clinical information resource
+
+The [Irukandji clinical guide and eAtlas documentation inventory][clinical-info]
+connect primary clinical sources, the 51-field codebook, the new 17-field
+literal review, and the preserved report/care and sweating comparisons.
+Scientific readiness remains in the existing dependency registry.
+
+[clinical-info]: ../research/analyses/irukandji-clinical-information-2026-12-13/README.md
+
 ## Scientific streams
 
 - **Rare Disease (Rare Omics Atlas):** existing T01–T05 and applicable T07
@@ -77,7 +86,7 @@ Current delivery policy is in [workflow.md](workflow.md), domain rules in
 - **Clinical Toxinology:** [V01 source reconciliation, clinical information
   extraction and research opportunities](tracks/v01-toxinology/index.md),
   tracked by
-  [issue #30](https://github.com/edithatogo/rare-omics-atlas/issues/30). V01
+  [issue #30](https://github.com/edithatogo/rare-venomics/issues/30). V01
   retains human events, clinical outcomes and their source ownership.
 - **Comparative Venomics:** [V02 animal variation, venom evidence and clinical
   linkage](tracks/v02-comparative-venomics/index.md). The [29 November
@@ -85,8 +94,12 @@ Current delivery policy is in [workflow.md](workflow.md), domain rules in
   records the available evidence, source corrections and a decision to narrow
   source work while holding the proposed clinical comparison. The bounded
   metadata replay and assessment are [accepted and
-  archived](archive/v02_source_feasibility_20261129/index.md). Animal evidence
-  and clinical association analyses remain unadmitted. The
+  archived](archive/v02_source_feasibility_20261129/index.md). Current
+  [milestone scopes](dependencies.json) record completed, frozen finite-study
+  results for the selected 14-animal Bothrops profiles and the same V01-owned
+  14-pair clinical pilot. Additional sources and new contrasts retain their own
+  admission requirements; no additional matched clinical pairs are established.
+  The
   11 December direction adds independent `V02.animal_results` alongside the
   existing linked clinical endpoint.
 - **Cross-stream:** existing [T06](tracks/t06-toxin/index.md) now also owns

@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "engine": "C",
+  "started_utc": "2026-12-13T22:20:31.701336+00:00",
+  "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+  "commands": [
+    {
+      "argv": [
+        "cc",
+        "-std=c11",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/include",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/technical_array_reference.c",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cache.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/calibrate.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cbs.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cgwrite.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cnv.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/collapse.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/deidentify.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/describe.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/dml.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/idat.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/impute.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/index.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/liftover.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/mask.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/numerics.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/prep.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/qc.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/region.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/sigdf.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/util.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/vcf.o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/libyame.a",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/htslib/libhts.a",
+        "-lpthread",
+        "-lz",
+        "-lm",
+        "-lrt",
+        "-lcurl",
+        "-o",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/technical-reference"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 0.366,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/technical-reference",
+        "EPIC",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.ordering.tsv.gz",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPIC/EPIC.hg38.mask.cm",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Grn.idat",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPIC/200144450018_R04C01_Red.idat",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/EPIC"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 11.677,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/technical-reference",
+        "EPICv2",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.ordering.tsv.gz",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/assets/EPICv2/EPICv2.hg38.mask.cm",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/gm12878-technical-inputs/EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+        "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/verification/rare-disease-foundations/technical-array-execution/C/EPICv2"
+      ],
+      "returncode": 0,
+      "elapsed_seconds": 12.08,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "source_files": {
+    "scripts/tests/technical_array_reference.c": "292d4c2f74543dde43a7b31b3e326f8991ec6392bc7962cb23d0639acdb079e0"
+  },
+  "inputs": {
+    "EPIC/200144450018_R04C01_Grn.idat": {
+      "bytes": 13687019,
+      "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+    },
+    "EPIC/200144450018_R04C01_Red.idat": {
+      "bytes": 13687019,
+      "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+    },
+    "assets/EPIC/EPIC.ordering.tsv.gz": {
+      "bytes": 7756734,
+      "sha256": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f"
+    },
+    "assets/EPIC/EPIC.hg38.coord.tsv.gz": {
+      "bytes": 5505138,
+      "sha256": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7"
+    },
+    "assets/EPIC/EPIC.hg38.mask.cm": {
+      "bytes": 365760,
+      "sha256": "28a4d03b714fe84fb64985fd9ed4826c51f7d619e9361d249bbce80e3f0d447e"
+    },
+    "assets/EPIC/EPIC.hg38.mask.cm.idx": {
+      "bytes": 733,
+      "sha256": "bf0ba81485964e805f2c6652e5e1d336c895185c4391f500f23deba7eaa8e593"
+    },
+    "assets/EPIC/EPIC.typeI_ext.tsv.gz": {
+      "bytes": 91446,
+      "sha256": "e2ecbe9c7bc7610a298427bf623b9c5f881ab40aa7d47e89bf103d8d1222a4db"
+    },
+    "assets/EPIC/Q.tsv": {
+      "bytes": 11283196,
+      "sha256": "395c2358710bc4b881021a48cc003aacd03ba650ec5dc8bf0b417ccbd3c6629e"
+    },
+    "assets/EPIC/mask-tracks.tsv.gz": {
+      "bytes": 3396751,
+      "sha256": "a808e4ea5236828c62a0c174f86d49ddff61d794222dd366898fb49bac116679"
+    },
+    "EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz": {
+      "bytes": 7558621,
+      "sha256": "1b990d4be7d43371f8bc214b18d7e1deb0f4762e0e3db4bb415f6257812eecce"
+    },
+    "EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz": {
+      "bytes": 7668808,
+      "sha256": "a6d21ab179f9a60929f7372edea644a9940b5d03e861dc50cf0be9165acff0a4"
+    },
+    "assets/EPICv2/EPICv2.ordering.tsv.gz": {
+      "bytes": 8546436,
+      "sha256": "52f8c45dc9d90c59367e020489a295b4b0c4f434e20930c44fe6cc079ba2de7d"
+    },
+    "assets/EPICv2/EPICv2.hg38.coord.tsv.gz": {
+      "bytes": 5728827,
+      "sha256": "6c2213eff46a14a1cb414f60b2f12ec25bfce949c2419498a919c316aa9be12e"
+    },
+    "assets/EPICv2/EPICv2.hg38.mask.cm": {
+      "bytes": 301037,
+      "sha256": "7463ce67bb26904e8ef236f1befffbac8db1c2e4ac07fc3d6d7eb2b8072782d0"
+    },
+    "assets/EPICv2/EPICv2.hg38.mask.cm.idx": {
+      "bytes": 760,
+      "sha256": "00b94541b3c8083d65e861ca1ccae1dc9a1093172591ea9c4dc539f3eadd290e"
+    },
+    "assets/EPICv2/EPICv2.typeI_ext.tsv.gz": {
+      "bytes": 89958,
+      "sha256": "4872dab7ec1e8db7ed99c24a3990137478bdd8b659ea60f821230eb352692938"
+    },
+    "assets/EPICv2/Q.tsv": {
+      "bytes": 16914697,
+      "sha256": "b373a666af58790e6d8a89118bdf47885749b0dc1b1cf19c8619fb1908a3d98e"
+    },
+    "assets/EPICv2/mask-tracks.tsv.gz": {
+      "bytes": 3910671,
+      "sha256": "b35d5cd0eaaad55b5291e81c221c89f017de13c6e12917167a65e5326be02a0e"
+    }
+  },
+  "outputs": {
+    "EPIC": {
+      "Q.tsv": {
+        "bytes": 57885723,
+        "sha256": "c41b71ca0408e0e34959931a1b83b169e7985e50596cd7b4fa7e252c174c300e"
+      },
+      "QC.tsv": {
+        "bytes": 57886060,
+        "sha256": "5ebbf9aaf3ffd0baed9577102986e032469dc4d3a87c989ffbea82b725ea0266"
+      },
+      "QCD.tsv": {
+        "bytes": 64441880,
+        "sha256": "8ec11441f82a80fa562e923b6d9ebca6cf15c5c09e1e96f3b12849f465e168f7"
+      },
+      "QCDP.tsv": {
+        "bytes": 78512706,
+        "sha256": "47d1e15cbe68f43d083b3ae98609e9e7e6872a896cb49ab91fd2aff3f494c95d"
+      },
+      "QCDPB.tsv": {
+        "bytes": 95040611,
+        "sha256": "27deafc3eddecf65494c637b71d12682c781b767911ea687665004628ab8c9fc"
+      },
+      "native-status.tsv": {
+        "bytes": 150,
+        "sha256": "29843717464afed3afc6f8d04fb6899aedabdf50859c4bb50d486c4178045aba"
+      },
+      "raw.tsv": {
+        "bytes": 58615701,
+        "sha256": "9d37af8edefae873d668536424e368fecf92a2aad540ce1c28149349730e860e"
+      }
+    },
+    "EPICv2": {
+      "Q.tsv": {
+        "bytes": 67623784,
+        "sha256": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c"
+      },
+      "QC.tsv": {
+        "bytes": 67623958,
+        "sha256": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512"
+      },
+      "QCD.tsv": {
+        "bytes": 71824767,
+        "sha256": "d5e05a1f695f3a3db688ef2633dc53bd83fbbf6bf11f2d2ef374a4efbb2e3ecc"
+      },
+      "QCDP.tsv": {
+        "bytes": 89086143,
+        "sha256": "86ea84c1780b9f5cd0dabc3413c7ff4e846f77c820f60d8e1a0985a6492376bb"
+      },
+      "QCDPB.tsv": {
+        "bytes": 111451320,
+        "sha256": "37256a62af8e35540d3ad024029b811548df6c3187e21cae198847be7bd86394"
+      },
+      "native-status.tsv": {
+        "bytes": 126,
+        "sha256": "a728e4fd94ae3ea19e3de17de72b138e49075b46d960657ccfc05e6b414143de"
+      },
+      "raw.tsv": {
+        "bytes": 68167028,
+        "sha256": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985"
+      }
+    }
+  },
+  "native_object_hashes": {
+    "src/cache.o": "e821e8ab9b26bd58285a62fd7e260bebe9ff3f6daccde33c85f4cfbcca63d254",
+    "src/calibrate.o": "f848beadda292f3153cb7feaa0412011511e8bc27bd2b63e65f526eaac517707",
+    "src/cbs.o": "cd3a75fd5a63bd1cdb62b24b65b42ce22a7900117a6a2649396e006c28655956",
+    "src/cgwrite.o": "71d933fb522b00697bf45b3b6f4e449d41cd8f41cf3fab534631f5c5962b0453",
+    "src/cnv.o": "7630bb3f607afbc395291cec4d0b9a545f84243e3f66ef058cdc46c89fff63e0",
+    "src/collapse.o": "aba6c692e10496b7fda45279976680f4c3c5b57f5ad03f680376b641a8aa192a",
+    "src/deidentify.o": "41ffa319c3e2a0e1d2f99764f8e97ca2a89e6153ae2da18fb65008b7273ff006",
+    "src/describe.o": "04a5f09032f0760a8d0bb5bf11a81e7c48403d09132ac7aba3794750d23070be",
+    "src/dml.o": "07e3a9e9dbc2731cbbc87db9b1a46c217ac986ddfd456af02a10a325de7be4b9",
+    "src/idat.o": "b3c429e22ebca05ecd85552918005e67ff465781884067405b398f03637b359b",
+    "src/impute.o": "003610421db7dc33fba8dda5feda234f158e3b59951b52b43246f3d2f05c357d",
+    "src/index.o": "4352b7dc582ecb03ab25635f169b4a9e718e6c72d5242374b88ccfc29a2ebe71",
+    "src/liftover.o": "562f02a2b4f84045eb0d1e4c13db34a376919b4aea12e8c52959d55f13be4f01",
+    "src/mask.o": "acc4db806df1f23d17833f83f0887f220da80d90f71e62d7cf6ea9f38a15558e",
+    "src/numerics.o": "2c97811147349a64c4ff2eedf46dca51de10f094b0114c8b9ac3c9efab7637da",
+    "src/prep.o": "f7dc2f80b33507b305ad20fd833c0f598d13fbbbf927584db735857a8fe3dd1d",
+    "src/qc.o": "f49996c124f60bc355860b165d722bba459034ab058847991f367f5d6471bc2d",
+    "src/region.o": "8be77d28245d77e5503adf73a15f5e356ee8e909aed2f0cc34a949f1ace42dcd",
+    "src/sigdf.o": "4b86569a75af352482bf14ad67224f13fbde96c996c270b76070e87f820dad8c",
+    "src/util.o": "a7ef9fb0ce8a097b3538e80a0958523ff8168833bb18e61ffc89f83103d2d093",
+    "src/vcf.o": "f1c2da2a7c4226511d60bc6ad980703e1bd9d0a3c77d3e2adfd3da64cb88a818",
+    "YAME/libyame.a": "e9765d5e9f7928ac4a43ce14c2dd4c30d750dcab7efc3a0c18c282f6063505a0",
+    "YAME/htslib/libhts.a": "53c2f5763f0806e5ade3a925283e14beddcf3de938046082b60789ea1167a17d"
+  },
+  "binary_sha256": "c7c427a9d9923337b9a6cc6cb187fec1455c59069cf6ebc237ff59ea09b3bb6b",
+  "completed_utc": "2026-12-13T22:20:58.013126+00:00",
+  "status": "executed_complete_outputs_not_yet_compared"
+}

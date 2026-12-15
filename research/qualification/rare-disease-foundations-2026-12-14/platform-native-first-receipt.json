@@ -1,0 +1,55 @@
+{
+  "contract_id": "epic-platform-reference-v1",
+  "contract_sha256": "830edd2cb15b962c4946ace2a069483f2ccffdb5468668e7872dab64fea604d8",
+  "driver_sha256": "07260010b7c39f29e6336b3b01d300228c276e041b0d2c61a34089b31d6118ef",
+  "elapsed_seconds": 0.097,
+  "error": "[Errno 2] No such file or directory: '/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/src/cdata.c'",
+  "error_type": "FileNotFoundError",
+  "generated_utc": "2026-12-13T21:57:08.498878+00:00",
+  "helper_sha256": {
+    "acquisition_batch.py": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+    "qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "qualify_preprocessing.py": "ee46f6ad3753c7fdcd0d17fef51901e6da26d302f1be6b9be8edcd7381490cd5"
+  },
+  "limits": {
+    "max_decompressed_table_bytes": 134217728,
+    "max_line_bytes": 512,
+    "max_object_bytes": 9000000,
+    "max_rows": 1000000,
+    "max_socket_block_seconds": 30,
+    "native_output_file_bytes": 134217728,
+    "native_process_cpu_seconds": 120,
+    "native_process_memory_bytes": 1073741824,
+    "native_process_wall_seconds": 180,
+    "object_deadline_seconds": 120
+  },
+  "mask_semantics_qualified": false,
+  "native_execution": {
+    "build_command": [
+      "make",
+      "-j2",
+      "sesame"
+    ],
+    "build_requirement": "caller builds clean pinned checkout with the unchanged upstream Makefile",
+    "driver_source_sha256": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067",
+    "license": "LicenseRef-CHOP-Academic-BSD-2-Clause; academic/nonprofit research use; commercial use/transfers require separate inquiry. No native source or binary redistribution in this receipt.",
+    "license_sha256": {
+      "LICENSE": "00d1fbe63b05234f14d29c1730b2f3cb5ca289356bafafec86df13a003acf339",
+      "YAME/LICENSE": "0b8d869d4e4a947ef4abe301f0317b9762b6d5918bf5811d0e51a92c4d0efe7f"
+    },
+    "source_repository": "https://github.com/zhou-lab/sesame.git",
+    "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+    "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d"
+  },
+  "native_mask_receiving_qualified": false,
+  "peak_rss_kib": 24572,
+  "platforms": {},
+  "python": "3.15.2",
+  "raw_reference_files_retained": false,
+  "real_array_parity_accepted": false,
+  "reference_revision": "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+  "schema_version": 1,
+  "scientific_admitted": false,
+  "source_revision": "d37b1833ccb3193bdebddc4f06d0362b88eb5787",
+  "status": "failed"
+}

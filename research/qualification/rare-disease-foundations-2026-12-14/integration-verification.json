@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "scope": "rare_disease_foundation_local_verification",
+  "base_commit": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+  "observed_date": "2026-12-14",
+  "timezone": "Australia/Brisbane",
+  "scientific_admitted": false,
+  "initial_baseline": {
+    "status": "failed",
+    "checks": 48,
+    "failed_checks": [
+      "rust-version",
+      "uv-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "contracts",
+      "workflow-lint",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "sesame-rust-format",
+      "sesame-rust-clippy",
+      "sesame-rust-test-debug",
+      "sesame-rust-test-release",
+      "sesame-rust-doctests",
+      "sesame-rust-docs",
+      "harness-tests",
+      "publisher-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "sesame-rust-coverage",
+      "sesame-rust-advisories",
+      "sesame-rust-coverage-xml",
+      "sesame-rust-dependency-inventory",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "source-secrets",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml",
+      "artifact-sesame-rust-lcov.info",
+      "artifact-sesame-rust-coverage.xml"
+    ],
+    "note": "Preserved initial strict failure before toolchain installation and hook configuration; not an acceptance receipt."
+  },
+  "targeted": {
+    "new_rust_tests": 20,
+    "new_python_tests": 34,
+    "python_test_groups": {
+      "epic_reference": 9,
+      "rare_disease_receiving": 17,
+      "qualify_rare_disease_foundations": 8
+    },
+    "independent_statistical_combined_tests": 52,
+    "status": "passed",
+    "evidence": "discipline review reports and retained actual workload receipts"
+  },
+  "native_hook": {
+    "status": "actual_installed_hook_commit_passed",
+    "configured_path": ".githooks",
+    "privacy_revision": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+    "candidate_local_commit": "d37b1833ccb3193bdebddc4f06d0362b88eb5787",
+    "git_tree": "ee129751aafdf0b338c686416832e583b681233d",
+    "complete_staged_candidate": true,
+    "strict_checks": 44,
+    "coverage_base_revision": "1e4f22b0f345c881f647d3d41ab703749da4258f",
+    "receipt": "integration-native-current.json"
+  },
+  "full_strict": {
+    "status": "passed_44_of_44",
+    "receipt": "integration-native-current.json",
+    "candidate_local_commit": "d37b1833ccb3193bdebddc4f06d0362b88eb5787",
+    "source_tree_sha256": "6b19adf9104a78f71f486b8b364a12df834617e4c1e89779a3d979831da42f7f",
+    "changed_code_coverage_percent": 99,
+    "coverage_base_revision": "1e4f22b0f345c881f647d3d41ab703749da4258f"
+  },
+  "provider_checks": {
+    "status": "pending_current_head",
+    "required_contexts": [
+      "strict-verification",
+      "privacy-and-secrets",
+      "dependency-review",
+      "codecov/patch"
+    ],
+    "additional_workload_jobs": [
+      "platform-references",
+      "synthetic-integration"
+    ]
+  },
+  "source_pins": {
+    "limma": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+    "InfiniumAnnotation": "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+    "MethylGPT": "7b137f593caa941ee5b12b803ff98759c1d5c90c"
+  },
+  "workload_receipts": [
+    {
+      "path": "platform-structural-receipt.json",
+      "sha256": "0ebefe3b5c49f66c6d0b3216cf1c98d69626511f9016673938dee9473fb48684"
+    },
+    {
+      "path": "integration-receipt.json",
+      "sha256": "8efd35cdb1ebe6d4b9c8d118a89cfabf9ca6e72ff542f226c2066e9bc9514a7d"
+    },
+    {
+      "path": "integration-first-attempt.json",
+      "sha256": "1bded7dbd716c9bb716a9e924a677d7ea8f83a62de62adcfcb74c87bca69c2fa"
+    },
+    {
+      "path": "integration-core.json",
+      "sha256": "20c97dc78663963d11ad2261b5bc351a88ec318f3542f870b84172108f9c8278"
+    },
+    {
+      "path": "statistical-receipt.json",
+      "sha256": "619e36f19c828964016a580c158a6e238e5b3f65bd1df4a276233b7c5a894762"
+    },
+    {
+      "path": "statistical-verification.json",
+      "sha256": "caea72c113e8d0274156e8c9a929a95ce3791984cf11287c40bcbd0608437495"
+    }
+  ],
+  "publisher_environment_repair": {
+    "status": "passed_after_exact_source_object_materialization",
+    "tests": 124,
+    "diagnosis": "integration-environment.json",
+    "publisher_or_test_code_changed": false
+  },
+  "artifact_receiving_repair": {
+    "finding": "INT-R06-002",
+    "observation": "Git text=auto normalized one retained eligible/input_log2.csv from375CRLFbytes to368LFbytes when staging, while the receipt correctly bound the original375bytes.",
+    "scope": "artifact_persistence_only",
+    "first_candidate_artifact_receiving": "held",
+    "repair": "Evidence-local Git attributes preserve exact integration-artifact bytes. No source values, consumer output, reference pin or tolerance changes. The one CRLF CSV declares cr-at-eol while retaining ordinary blank-at-eol, blank-at-eof and space-before-tab checks.",
+    "staged_verification": {
+      "status": "passed",
+      "artifacts": 14,
+      "sha256": {
+        "eligible/contrasts.csv": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+        "eligible/design.csv": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+        "eligible/input_log2.csv": "68b52b62b2d66ab95d97fec3ed3e8c2a07846484b6fe4225f469a23367101429",
+        "eligible/selection.json": "a42f87d625763f393f61729b0a9dc716f174cea2646231ee487a3aa6cdfc3ce5",
+        "full-fixture-rejection.log": "c18e7b157545aa756102727002b70e16841527d5ba367850a21f6f2dbe459711",
+        "input/cell_status.csv": "7eb13b0892a9c7cb5624513b2dbfc2d3fce088642b0c5af6c8967ef80182884c",
+        "input/contrasts.csv": "9e825902af249721a5d90783966527ee34bbbf2f70fc6ccb47485681ef65dddb",
+        "input/design.csv": "1c277d84efc85a60b59fcdc5de42adb28cbfff4fba3f1c79e5c5d8ebb1f4006f",
+        "input/input_contract.json": "5a59a0e68eb7ed42dfd87dac9d5bb48fb259c864b3726d60d9a6578b7b135b96",
+        "input/input_log2.csv": "570692bdedcf204ce7391fec661d4e7658df1706268b44e57e0d68f55fe7cef0",
+        "limma-consumer.log": "a38d73f976d5a103217ca0f148e03386729ef425335026ef583e2be88c57142e",
+        "received/estimates.csv": "fa022c7001a2075cbd45ec815875c30ee655ad7dd3866ecacc968d3a94eec8e6",
+        "received/metadata.json": "d11e622716aea99db3fffe2b9ffcea284c3737dbef874492bdd6f26533f6e738",
+        "typed-input.log": "bd593056300df863db12f9016cd15044dc5457cbaad327e2ecb31cb1377d791b"
+      }
+    }
+  },
+  "current_receiving_base": "47d4c0125a817125714b87be985022516a77442c",
+  "receiving_base_change": {
+    "source": "main PR265",
+    "changed_paths": [
+      "conductor/dependencies.json",
+      "conductor/tracks/t00-assurance/plan.md",
+      "conductor/work-packages/WP-ASSURANCE-01.json",
+      "research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json",
+      "research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json",
+      "research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json"
+    ],
+    "implementation_overlap": false,
+    "fresh_native_hook_commit_required": false,
+    "native_hook_passed_commit": "d37b1833ccb3193bdebddc4f06d0362b88eb5787"
+  },
+  "later_receiving_base_change": {
+    "source": "main PR266",
+    "base_commit": "47d4c0125a817125714b87be985022516a77442c",
+    "changed_paths": [
+      "conductor/tracks/t06-toxin/plan.md",
+      "conductor/tracks/t06-toxin/reference-resources.md",
+      "conductor/work-packages/WP-T06-RIGHTS-01.json",
+      "research/qualification/t06-reference-reconciliation-2026-12-14/README.md"
+    ],
+    "implementation_overlap": false,
+    "receiving_route": "authorised API staging; exact current-base installed-hook replay and hosted checks required",
+    "hosted_receiving_status": "pending"
+  },
+  "hosted_documentation_repair": {
+    "status": "external_fix_received_hosted_recheck_pending",
+    "failed_run": 49168260008,
+    "failed_job": 151252807559,
+    "observed_head": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+    "failure": "Central universal-health Markdown MD013 rejected long table rows in two new notes, while local contracts allow tables.",
+    "repair": "Reformatted those tables as wrapped lists, preserving statements, implementation references and limits. No linter configuration changed.",
+    "files": [
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/README.md",
+        "before_sha256": "b253957d876e8d71c9bb01c875bdf7585f780e38e16fdce6da3dd3755a2fdf0f",
+        "after_sha256": "841111b7a40603dd3e6a46d165de007a77e9a9091695187534e6d6e08d6b59b0",
+        "received_sha256": "02b127d4e12f4f9dcb99c1a7e97d339f75f972cd032e46fac956643781129a16"
+      },
+      {
+        "path": "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+        "before_sha256": "86f0405fe5bab7a7cec8e7b96f6500332ee640ab913196e74fe6ef43a3786595",
+        "after_sha256": "8a7db23f1d497d8f9ce9696d1228a87013c3f84f1c816035977bfcc0563a9fa6",
+        "received_sha256": "876545b885281992dd899acb27c64a26377fac8f2ef9e42c851144ee5e20749c"
+      }
+    ],
+    "received_remote_commit": "670ff7784d25cf9d98f66d264e91dbaec46d1bea"
+  },
+  "concurrent_remote_receiving": {
+    "remote_commit": "670ff7784d25cf9d98f66d264e91dbaec46d1bea",
+    "parent": "a188047bcb47d2dd3cc453ca87961c7e0878d668",
+    "paths": [
+      ".github/workflows/rare-disease-foundations.yml",
+      "research/qualification/rare-disease-foundations-2026-12-14/README.md",
+      "research/qualification/rare-disease-foundations-2026-12-14/statistical-receiving.md",
+      "scripts/qualify_rare_disease_foundations.py",
+      "scripts/tests/test_qualify_rare_disease_foundations.py",
+      "scripts/tests/test_rare_disease_receiving.py"
+    ],
+    "received_exact_bytes": true,
+    "semantics": "Preserved external fixture pin, crate-root source identity and equivalent Markdown wrapping; subsequent mask/mapping work remains local and unpushed."
+  },
+  "initial_package_receiving": {
+    "status": "received",
+    "head": "670ff7784d25cf9d98f66d264e91dbaec46d1bea",
+    "main": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+    "receipt": "pr267-receiving.json",
+    "sha256": "5db24b34fe00608d0a3a0466ae7296d0d92265551cf4c154f596255143c8d460",
+    "current_head_checks_success": 14,
+    "main_strict_passed": 44,
+    "main_strict_total": 44,
+    "earlier_failure_and_local_receipts": "retained unchanged; prior pending statuses are historical observations superseded only for initial PR267"
+  },
+  "native_followup": {
+    "package": "WP-RD-NATIVE-PARITY-01",
+    "base": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+    "acceptance": "separate current-source checks required; initial PR267 CI does not qualify later code"
+  },
+  "native_followup_precommit_snapshot": {
+    "path": "native-verification.json",
+    "sha256": "6fc5da965bd3dbeba66999d35a808738d95eefb937fffbfd6aa283a458f66b67",
+    "candidate_base_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+    "qualification_scope": "Pre-commit verification observations for the complete bounded native-reference and technical-array diagnostic package",
+    "historical_records_preserved": true
+  }
+}

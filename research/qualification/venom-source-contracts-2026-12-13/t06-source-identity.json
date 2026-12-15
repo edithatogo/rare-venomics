@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "reviewed_at_utc": "2026-12-13T05:20:49.760793+00:00",
+  "historical_reference": {
+    "path": "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/toxicology-pgx-reference.json",
+    "sha256": "d4cb7fbe4e37ec13e4ea79d2c9b5679ce5c3e9942382879ebb4f8443d55fd912"
+  },
+  "finding": {
+    "accession": "Q9BQ89",
+    "primary_gene": "FAM110A",
+    "synonym": "F10",
+    "historical_query_gene": "F10",
+    "primary_gene_anchor_supported": false
+  },
+  "sources": [
+    {
+      "url": "https://www.uniprot.org/entry/Q9BQ89",
+      "retrieval": "Official-domain web-search retrieval of entry fields; primary gene FAM110A and synonym F10 explicitly present."
+    },
+    {
+      "url": "https://www.reactome.org/content/detail/interactor/Q9BQ89",
+      "retrieval": "Official-domain web-search retrieval; interactor Q9BQ89 includes FAM110A and F10 aliases."
+    }
+  ],
+  "query_receipts": [
+    {
+      "query": "site.uniprot.org Q9BQ89 FAM110A F10",
+      "provider": "web search, system1",
+      "scope": "uniprot.org"
+    },
+    {
+      "query": "site.reactome.org/content/detail/interactor/Q9BQ89 F10",
+      "provider": "web search, system1",
+      "scope": "reactome.org"
+    }
+  ],
+  "limits": [
+    "Search-retrieved primary source metadata; no byte-pinned original UniProt API response recovered by this review.",
+    "No replacement live reference snapshot, full pathway adjudication, clinical inference or retrospective modification of historical JSON."
+  ]
+}

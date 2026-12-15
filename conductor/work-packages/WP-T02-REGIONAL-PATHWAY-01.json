@@ -1,0 +1,59 @@
+{
+  "id": "WP-T02-REGIONAL-PATHWAY-01",
+  "objective": "Define and receive the inferential regional (DMR) and pathway (CAMERA) analyses for the admitted Kabuki cohorts under the frozen protocol 86911df6, building on the completed CpG work and synthetic calibration foundations.",
+  "status": "active",
+  "milestones": [
+    "T02.results",
+    "T07.selected_backend"
+  ],
+  "integrator": "root",
+  "branch": "science/t02-regional-pathway-inference-20261214",
+  "pull_request": 298,
+  "acceptance": [
+    "Freeze the regional estimand (Brown DMR with AR(1) covariance), pathway estimand (CAMERA competitive test), and their multiplicity rules (full-family BH) before any replication effects are inspected.",
+    "Qualify the covariance calibration (Brown/Kost-McDermott AR(1)) and inter-gene correlation estimation on the admitted discovery cohort; retain synthetic null calibration as methodological evidence.",
+    "Execute the regional and pathway analyses on the admitted GSE97362 11+11 discovery and GSE116300 9+9 replication cohorts using the frozen native backend (exact main 7007811e).",
+    "Independently receive all regional and pathway inference cells, preserving denominators, missingness, direction, multiplicity, uncertainty, and null/held results.",
+    "Actual N2 searches and bounded interpretation received after results without changing N1; wider P1 claims retain separate criteria.",
+    "One integrated current-base candidate passes required local native-hook, strict, privacy, dependency, and provider checks; changed blobs and exact receiving-main verified before package delivery claimed."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t02-kabuki/spec.md",
+    "conductor/tracks/t02-kabuki/plan.md",
+    "conductor/tracks/t07-backend-qualification/n1.md",
+    "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+    "research/qualification/t02-regional-covariance-2026-12-13/covariance-calibration.json",
+    "research/qualification/t02-dmr-pathway-harness-2026-12-13/calibration-suite.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "regional_pathway_spec",
+      "paths": [
+        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+        "scripts/t02_regional_pathway_inference.py",
+        "scripts/tests/test_t02_regional_pathway_inference.py"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "research/qualification/t02-regional-pathway-inference-2026-12-14/README.md",
+        "research/qualification/t02-regional-pathway-inference-2026-12-14/regional-receipt.json",
+        "research/qualification/t02-regional-pathway-inference-2026-12-14/pathway-receipt.json",
+        "research/qualification/t02-regional-pathway-inference-2026-12-14/transfer-receipt.json",
+        "research/qualification/t02-regional-pathway-inference-2026-12-14/receiving-main-reconciliation.json"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "No new cohort admission, clinical inference, diagnostic classifier, or journal submission authorized by this package.",
+    "Preserve frozen protocol 86911df6, original CpG admission, and all historical failed-attempt records.",
+    "Regional/pathway inference requires its own cohort admission gate; synthetic calibration does not substitute for real covariance estimation.",
+    "Do not edit independently owned PR188 numerical/backend paths or the frozen source checkout used for actual scientific execution.",
+    "Do not mark this package received until exact integrated-candidate and receiving-main gates have passed; scientific execution and repository delivery remain distinct."
+  ]
+}

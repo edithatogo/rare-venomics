@@ -1,0 +1,48 @@
+{
+  "id": "WP-T02-FREEZE-ATOMIC-01",
+  "objective": "Preserve T02 evidence on failure and verify archived calibration offline",
+  "status": "received",
+  "milestones": [
+    "T02.results",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "fix/t02-preserve-freeze",
+  "pull_request": 248,
+  "acceptance": [
+    "Require a fresh --out-dir. Stage the full result before rename. Reject URL or digest mismatches and require reviewed human primary gene matches. Replay ten archived responses and reproduce the three JSON outputs and all snapshot bytes. Cross-check all twelve scenarios by exact rational lag multiplicities. No new network acquisition or regional inference.",
+    "Require exact current-base hook replay, Strict, provider checks and receiving-main verification."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "scripts/t02_regional_covariance_audit.py",
+    "scripts/tests/test_t02_regional_covariance_audit.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/t02_regional_covariance_audit.py",
+        "scripts/tests/test_t02_regional_covariance_audit.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/prior-package-receiving-recommendations.json",
+      "sha256": "1bcaeb58ab2b0904f5573132c0416de5bbc4d51f902f2df85df16503e0499207",
+      "source_sha": "5c6187309e8336a48fa6877f7652285b3edf0197"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t03-cross-disease-meta-2026-12-13/prior-package-receiving-recommendations.json",
+      "sha256": "1bcaeb58ab2b0904f5573132c0416de5bbc4d51f902f2df85df16503e0499207",
+      "source_sha": "9649347761c5a1e3f32eb5caa56d1dec2ddb9b20"
+    }
+  ],
+  "exclusions": [
+    "Preserve all historical evidence, scientific decisions, milestones and dependency edges. No participant data or external publication changes."
+  ]
+}

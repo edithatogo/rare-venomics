@@ -1,0 +1,32 @@
+{
+  "schema": "independent-clinical-final-reference-review-public-summary-v1",
+  "at_utc": "2026-12-13T12:53:15.482601+00:00",
+  "status": "corrections_required_before_final_reference_acceptance",
+  "reference_v1_sha256": "423c778c31df1fa4d8d94c0a994cab1868b6a2030b4330c11dd0c1a678cc3d39",
+  "semantic_units_inspected": 250,
+  "inventory_units": 757,
+  "scope_counts": {
+    "all_explicit_subjects_and_acute_future_hypothetical": 54,
+    "all_syndrome_taxon_specimen": 78,
+    "all_treatment": 75,
+    "all_protective_equipment": 51,
+    "remaining_negated_facts": 30,
+    "unknown_unresolvable_and_nonclinical_dedicated_cells": 11
+  },
+  "distinct_literal_units_requiring_correction": 4,
+  "correction_categories": [
+    "unsupported event-time anchor",
+    "protective role inferred from nonspecific clothing",
+    "syndrome category assigned to a bare ambiguous organism label"
+  ],
+  "assembler_correction": "Use verified input buffers for profile assembly after pinned receipt.",
+  "independent_integration_checks_passed": 16,
+  "independent_integration_checks_total": 16,
+  "private_full_review_sha256": "32ada5747a73191ecc28ee9d98d1e3073a9a8059e6df7091a003a89d3b8a624f",
+  "limits": [
+    "A targeted adversarial semantic review does not independently reannotate all 757 units or establish clinical truth.",
+    "Agents share a model family; clinician validation, provider-authenticated independence, per-unit human effort and heldout generalization are not claimed.",
+    "Exact literal compression preserves cell-level meaning only. Occurrence context, actual people/events, original reporter and first actual care remain separate from these labels.",
+    "Finite-source documentation totals are neither disease prevalence nor treatment-effect, classifier-accuracy or novelty estimates."
+  ]
+}

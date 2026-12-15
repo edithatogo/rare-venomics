@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "record_type": "prior_work_package_receiving",
+  "recorded_on": "2026-12-15",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "work_package": "WP-V02-FOUNDATION-CLOSEOUT-01",
+  "disposition": "received",
+  "basis": "Fresh public PR, run and artifact metadata; exact retained artifact bytes and members; immutable Git receiving objects.",
+  "pull_request": {
+    "number": 272,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/272",
+    "base_revision": "d7aa49126004b4923cb9938175731fd422752b6d",
+    "reviewed_head": "36f4acad7c7d5867e1d6a4b0f6b566523c7a0444",
+    "merged_at": "2026-12-14T14:26:19Z",
+    "merge_method": "squash",
+    "merge_route": "GitHub auto-merge",
+    "merged_by": "edithatogo",
+    "receiving_revision": "5d3eff46449e1bfb3477f94a3755026a7b770a88",
+    "receiving_tree": "5dbb0f959d33a785fa0e3db654904d3c6d0734cc"
+  },
+  "native_hook_replay": {
+    "run_id": 49307262656,
+    "job_id": 151714966173,
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49307262656/job/151714966173",
+    "base": "d7aa49126004b4923cb9938175731fd422752b6d",
+    "candidate": "f372c72c3d6b6c34df4acab819ec2e49077c4f1f",
+    "tree": "5dbb0f959d33a785fa0e3db654904d3c6d0734cc",
+    "replay_commit": "6534a12fcb02f8eaef2b02e9ab8fbb2fe13b8fcc",
+    "hook_passed": true,
+    "actual_installation_and_git_commit_observed": true,
+    "receipt_source_revision_explanation": "The workflow soft-resets to the base and commits the complete staged candidate through the installed hook. Its receipt names that base; the staged nine-path inventory and native-hook tree checks bind the tested candidate."
+  },
+  "pr_verification": {
+    "run_id": 49307262656,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49307262656",
+    "event": "pull_request",
+    "head_revision": "36f4acad7c7d5867e1d6a4b0f6b566523c7a0444",
+    "status": "success",
+    "scope": "full",
+    "quality_level": "strict",
+    "checks_passed": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "artifact": {
+      "id": 16763405182,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49307262656/artifacts/16763405182",
+      "bytes": 364920,
+      "sha256": "463f060793f94bf50a916831f1c4bb38cba5642fabfced60df88e448e51cc282",
+      "expires_at": "2026-12-28T14:26:05Z",
+      "members": [
+        {
+          "path": "native-hook.json",
+          "bytes": 235,
+          "sha256": "78975116d65620b8f003ff27a7b5817000c75a9a8af9b4cc1d8f57514522d5f5"
+        },
+        {
+          "path": "native-hook.log",
+          "bytes": 4254,
+          "sha256": "faad57a7a5fd3a17d15f4ba8cf3ef15f37c289fdae91e57f3646dd0bedf5f865"
+        },
+        {
+          "path": "receipt.json",
+          "bytes": 18704,
+          "sha256": "449fa1c1dc0c2050330bd296f87ee534d2f1f789cd7016c6ed99be194e4624fc"
+        }
+      ]
+    }
+  },
+  "receiving_verification": {
+    "run_id": 49308820097,
+    "job_id": 151720500148,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49308820097",
+    "event": "push",
+    "source_revision": "5d3eff46449e1bfb3477f94a3755026a7b770a88",
+    "status": "success",
+    "scope": "full",
+    "quality_level": "strict",
+    "checks_passed": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "dirty_paths": [],
+    "same_check_set_as_pr": true,
+    "source_tree_sha256": "f702f68bad433ce105e645e0a545dc221b5afb66eeca09e7e23dc2596875690d",
+    "source_tree_sha256_matches_pr": true,
+    "artifact": {
+      "id": 16764275352,
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49308820097/artifacts/16764275352",
+      "bytes": 362664,
+      "sha256": "86b0a17e87dfaad56f4598efe8446971666b73cc825cc366708a31589820e463",
+      "expires_at": "2026-12-28T14:32:43Z",
+      "receipt": {
+        "path": "receipt.json",
+        "bytes": 18087,
+        "sha256": "4ceeb87b410da57710e041142167ffdf124e175915db90cdc0df78f6d7461e41"
+      }
+    }
+  },
+  "changed_blobs": {
+    "count": 9,
+    "verified_at_revision": "5d3eff46449e1bfb3477f94a3755026a7b770a88",
+    "method": "Git diff-tree establishes the complete nine-path change set; every receiving Git blob identity matches the published PR record.",
+    "entries": [
+      {
+        "path": "README.md",
+        "git_blob": "d13f6548e3d27a0df65d379cc509d1093d7b5ac7"
+      },
+      {
+        "path": "conductor/archive/v02_source_feasibility_20261129/index.md",
+        "git_blob": "9c307d862a4e06c0d3e12979359883f167f52ca4"
+      },
+      {
+        "path": "conductor/tracks/v02-comparative-venomics/index.md",
+        "git_blob": "b41f2c29b3d12cb2c414a1a50a5ddf8c62523fd3"
+      },
+      {
+        "path": "conductor/work-packages/WP-V02-FOUNDATION-CLOSEOUT-01.json",
+        "git_blob": "b57d7c63c83943d732e6be0cd0da96b5c0e05a2c"
+      },
+      {
+        "path": "research/experiments/source-dispositions.json",
+        "git_blob": "6196c564b306c875b1c9d5add4f3cba12e696623"
+      },
+      {
+        "path": "research/qualification/v02-data-inclusion-2026-12-14/README.md",
+        "git_blob": "ea8117fb7c1c78718f133c0d8bad6079b645c597"
+      },
+      {
+        "path": "research/qualification/v02-data-inclusion-2026-12-14/source-inclusion.json",
+        "git_blob": "dfe3fc11114acfe3f200495a0b4c5d24717a0001"
+      },
+      {
+        "path": "research/qualification/v02-owner-rights-2026-12-14.json",
+        "git_blob": "9f8540e1e8d9964c19fa4e841bc0a38b3e26801b"
+      },
+      {
+        "path": "research/qualification/v02-public-source-recheck-2026-12-14.md",
+        "git_blob": "4163c1cfb094d88abff6912b1056aacd043ea33c"
+      }
+    ]
+  },
+  "independent_review": {
+    "record_url": "https://github.com/edithatogo/rare-venomics/pull/272",
+    "artifact_reviewer": "v02_current_ownership",
+    "artifact_review_timing": "After automatic merge; not a pre-merge artifact approval.",
+    "recorded_outcome": "Candidate and receiving artifacts accepted, exact replay and receiving trees verified, full check sets passed.",
+    "current_record_recheck": "v02_science_next_scope rechecked the public metadata, retained ZIP/member hashes, actual installed-hook log and immutable Git receiving objects."
+  },
+  "limits": [
+    "This reconciles the completed documentation and provenance package; it does not expand the bounded scientific milestone scopes or admit another analysis.",
+    "The original source catalogue, private source bundle and historical failed attempts retain their separate evidence and limitations.",
+    "Artifact expiry is retained; this record does not promise indefinite artifact availability.",
+    "The repository-wide acquisition and publishing pipeline has its own acceptance boundary and is not evidence for this package's scientific admission."
+  ]
+}

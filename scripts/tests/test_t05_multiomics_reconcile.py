@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -46,7 +47,7 @@ class T05ReconcileTests(unittest.TestCase):
                 for _, query, obo_id in t05.OLS_QUERIES
             ]
             return make_result(url, json.dumps({"response": {"docs": docs}}).encode("utf-8"))
-        if "reactome.org" in url:
+        if urllib.parse.urlparse(url).hostname == "reactome.org":
             return make_result(
                 url,
                 json.dumps(
@@ -73,8 +74,166 @@ class T05ReconcileTests(unittest.TestCase):
             pairing = json.loads(
                 (out_dir / "pairing-reconciliation.json").read_text(encoding="utf-8")
             )
-            self.assertEqual(pairing["cohorts"][0]["shared_biosample_count"], 0)
-            self.assertEqual(pairing["cohorts"][1]["shared_biosample_count"], 1)
+            self.assertEqual(pairing["schema_version"], 2)
+            for row, count, state in zip(
+                pairing["cohorts"], (0, 1), ("observed_disjoint", "observed_shared"), strict=True
+            ):
+                self.assertEqual(row["shared_biosample_count"], count)
+                self.assertEqual(row["observed_shared_biosample_count"], count)
+                self.assertEqual(row["biosample_overlap"], state)
+                self.assertIs(row["sample_wise_correlation_admitted"], False)
+                self.assertIn(state, (out_dir / "README.md").read_text(encoding="utf-8"))
+
+    def test_missing_and_partial_biosample_coverage(self):
+        relation = "!Sample_relation = BioSample: "
+        missing = "  ^SAMPLE =GSM7\n!Sample_relation = SRA: SRX7\n"
+        partial = f"^SAMPLE = GSM8\n{relation}SAMN11\n{relation}SAMN12\n{missing}"
+        shared = "\t^SAMPLE=\tGSM9\n  !Sample_relation= BioSample \t:SAMN11 \n"
+        other = f"^SAMPLE = GSM10\n{relation}SAMN13\n"
+        for meth, rna, coverage, count, state in (
+            (missing, shared, "0/1 | 1/1", 0, "unknown"),
+            (shared, missing, "1/1 | 0/1", 0, "unknown"),
+            (missing, missing, "0/1 | 0/1", 0, "unknown"),
+            (partial, other, "1/2 | 1/1", 0, "unknown"),
+            (shared, partial, "1/1 | 1/2", 1, "observed_shared_partial"),
+        ):
+            with self.subTest(coverage=coverage), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                out = root / "out"
+
+                def fetch(url: str, m: str = meth, r: str = rna) -> t05.FetchResult:
+                    if "GSE191276" in url:
+                        return make_result(url, m.encode())
+                    if "GSE191274" in url:
+                        return make_result(url, r.encode())
+                    return self._fake_fetcher(url)
+
+                t05.run_reconciliation(root, out_dir=out, fetcher=fetch)
+                report = (out / "pairing-reconciliation.json").read_text(encoding="utf-8")
+                row = json.loads(report)["cohorts"][0]
+                self.assertEqual(row["biosample_overlap"], state)
+                self.assertEqual(row["observed_shared_biosample_count"], count)
+                self.assertIsNone(row["shared_biosample_count"])
+                self.assertIs(row["sample_wise_correlation_admitted"], False)
+                readme = (out / "README.md").read_text(encoding="utf-8")
+                self.assertIn(f"| Sotos | {coverage} | {count} | {state} |", readme)
+                self.assertNotRegex(report + readme, r"GSM[0-9]|SAMN[0-9]")
+
+    def test_coverage_counts_distinct_gsms_not_relations(self):
+        relation = "!Sample_relation = BioSample: SAMN1\n"
+        text = (
+            f"^SAMPLE = GSM1\n{relation}{relation}^SAMPLE = GSM1\n{relation}"
+            f"^SAMPLE = GSM2\n{relation}^SAMPLE = GSM3\n^SERIES = GSE1\n{relation}"
+        )
+        self.assertEqual(t05.parse_geo_soft_biosamples(text), (3, 2, {"SAMN1"}))
+        with self.assertRaisesRegex(RuntimeError, "Invalid GEO SOFT sample"):
+            t05.parse_geo_soft_biosamples("^SAMPLE = invalid")
+
+    def test_utf8_signature_cannot_hide_an_uncovered_record(self):
+        covered = "^SAMPLE = GSM2\n!Sample_relation = BioSample: SAMN1\n"
+        text = "\ufeff^SAMPLE = GSM1\n" + covered
+        self.assertEqual(t05.parse_geo_soft_biosamples(text), (2, 1, {"SAMN1"}))
+        for prefix in ("\ufeff", "\ufffd"):
+            with self.subTest(prefix=prefix), self.assertRaisesRegex(RuntimeError, "encoding"):
+                t05.parse_geo_soft_biosamples(covered + prefix + "^SAMPLE = GSM3")
+
+    def test_second_relation_with_varied_whitespace_is_counted(self):
+        text = (
+            "^SAMPLE = GSM1\n!Sample_relation = BioSample: SAMN1\n"
+            "  !Sample_relation\t=BioSample : https://example.invalid/biosample/SAMN2/ \n"
+            "^SAMPLE =GSM2\n"
+        )
+        self.assertEqual(t05.parse_geo_soft_biosamples(text), (2, 1, {"SAMN1", "SAMN2"}))
+
+    def test_malformed_records_cannot_hide_behind_covered_gsm(self):
+        covered = "^SAMPLE = GSM1\n!Sample_relation = BioSample: SAMN1\n"
+        for malformed in (
+            "^SAMPLE =",
+            "  ^SAMPLE",
+            "^SAMPLE GSM2",
+            "\t^SAMPLE=GSM2 extra",
+            "!Sample_relation = BioSample:",
+            "!Sample_relation = BioSample: not-an-accession",
+            "!Sample_relation BioSample: SAMN2",
+            "!Sample_relation = BioSample SAMN2",
+            "!Sample_relation = SAMN2",
+            "  !Sample_relation=BioSample: SAMN2 SAMN3",
+            "!Sample_relation = BioSample: SAMN2/SAMN3",
+        ):
+            with self.subTest(malformed=malformed):
+                with self.assertRaisesRegex(RuntimeError, "Invalid GEO SOFT") as error:
+                    t05.parse_geo_soft_biosamples(covered + malformed)
+                self.assertNotRegex(str(error.exception), r"GSM[0-9]|SAMN[0-9]")
+
+    def test_historical_receipt_not_replaced(self):
+        with tempfile.TemporaryDirectory() as folder:
+            receipt = Path(folder) / t05.OUT_DIR_DEFAULT / "pairing-reconciliation.json"
+            receipt.parent.mkdir(parents=True)
+            receipt.write_bytes(b"original")
+            with patch.object(t05, "default_fetcher") as fetch, self.assertRaises(FileExistsError):
+                t05.main(["--root", folder])
+            fetch.assert_not_called()
+            self.assertEqual(receipt.read_bytes(), b"original")
+
+    def test_existing_output_paths_rejected_before_fetch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            empty = root / "empty"
+            empty.mkdir()
+            existing = root / "existing"
+            existing.mkdir()
+            readme = existing / "README.md"
+            readme.write_bytes(b"original")
+            dangling = root / "dangling"
+            dangling.symlink_to(root / "absent", target_is_directory=True)
+            for path in (empty, existing, readme, dangling):
+                with self.subTest(path=path), patch.object(t05, "default_fetcher") as fetch:
+                    with self.assertRaises(FileExistsError):
+                        t05.run_reconciliation(root, out_dir=path)
+                    fetch.assert_not_called()
+            self.assertEqual(readme.read_bytes(), b"original")
+
+    def test_output_created_during_fetch_not_reused(self):
+        for with_receipt in (False, True):
+            with self.subTest(with_receipt=with_receipt), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                out = root / "out"
+                receipt = out / "pairing-reconciliation.json"
+
+                def fetch(
+                    url: str, target: Path = receipt, create: bool = with_receipt
+                ) -> t05.FetchResult:
+                    if urllib.parse.urlparse(url).hostname == "reactome.org":
+                        target.parent.mkdir()
+                        if create:
+                            target.write_bytes(b"original")
+                    return self._fake_fetcher(url)
+
+                with self.assertRaises(FileExistsError):
+                    t05.run_reconciliation(root, out_dir=out, fetcher=fetch)
+                self.assertEqual(list(out.iterdir()), [receipt] if with_receipt else [])
+                if with_receipt:
+                    self.assertEqual(receipt.read_bytes(), b"original")
+
+    def test_files_created_after_mkdir_not_replaced(self):
+        mkdir = Path.mkdir
+        for name in (
+            "pairing-reconciliation.json",
+            "ontology-freeze.json",
+            "provenance.json",
+            "README.md",
+        ):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                out = root / "out"
+
+                def race(path: Path, *args, filename: str = name, **kwargs):
+                    mkdir(path, *args, **kwargs)
+                    (path / filename).write_bytes(b"original")
+
+                with patch.object(Path, "mkdir", race), self.assertRaises(FileExistsError):
+                    t05.run_reconciliation(root, out_dir=out, fetcher=self._fake_fetcher)
+                self.assertEqual((out / name).read_bytes(), b"original")
 
     def test_rejects_empty_geo_soft_and_unmatched_ols_and_http_errors(self):
         with tempfile.TemporaryDirectory() as folder:

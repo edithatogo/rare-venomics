@@ -1,0 +1,377 @@
+{
+  "schema_version": 1,
+  "package": "WP-SYNTHETIC-GUARDS-01",
+  "status": "received",
+  "pull_request": 268,
+  "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/268",
+  "accepted_head": "700617057598d9f79d702bc124b4f3b5ac5a301b",
+  "receiving_commit": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+  "merged_at": "2026-12-13T22:12:24Z",
+  "accepted_and_receiving_tree": "9d5bc8d757395d4c2289ee2e5c869fe0d8e56a5e",
+  "merge_performed_by_current_integrator": false,
+  "native_hook": {
+    "base": "aedbc0362141223de8bdc2fa500c41b71a154d5f",
+    "candidate": "7ee1b066540fd3d218a9ba2817b1fc5e67dd3687",
+    "tree": "9d5bc8d757395d4c2289ee2e5c869fe0d8e56a5e",
+    "replay_commit": "b8f26ae53b9d9ed4d41d0484e9e034025b973afa",
+    "hook_passed": true,
+    "run_id": 49170258567,
+    "artifact_id": 16700140670,
+    "strict_checks": 44,
+    "downloaded_zip_sha256": "fd101cea7c348e87f72cc43c991ea1392fd29e3eb39fe12b798bab3d0e5276a5"
+  },
+  "receiving_strict": {
+    "run_id": 49170912206,
+    "artifact_id": 16699793716,
+    "status": "passed",
+    "checks": 44,
+    "dirty_paths": [],
+    "source_revision": "e777a1ceee6973081394f72423eabaff21bd8f6b",
+    "source_tree_sha256": "1c37b9332f00dab489e7a35996aa8e67337650db410a33cc88dcdfb318b043aa",
+    "downloaded_zip_sha256": "eed02d78c8100cb2e63856cb4e6076b0bf0bece6bfc6ceeb6bea03c948e40614",
+    "receipt_sha256": "69a148bd3e321e210144d725be14b6b73025598427d383e402bca8c973c378f3"
+  },
+  "accepted_head_checks": [
+    {
+      "id": 151261089216,
+      "name": "codecov/patch",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/runs/151261089216"
+    },
+    {
+      "id": 151259156304,
+      "name": "CodeQL qualification (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258983/job/151259156304"
+    },
+    {
+      "id": 151259156277,
+      "name": "Python SAST qualification / OpenGrep SAST (Python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258983/job/151259156277"
+    },
+    {
+      "id": 151259156234,
+      "name": "CodeQL qualification (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258983/job/151259156234"
+    },
+    {
+      "id": 151259156169,
+      "name": "Release inventory and Grype qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258983/job/151259156169"
+    },
+    {
+      "id": 151259156149,
+      "name": "Universal repository health qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258983/job/151259156149"
+    },
+    {
+      "id": 151259156120,
+      "name": "CodeQL qualification (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258983/job/151259156120"
+    },
+    {
+      "id": 151259155975,
+      "name": "Workflow security qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258983/job/151259155975"
+    },
+    {
+      "id": 151259154823,
+      "name": "synthetic-integration",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258714/job/151259154823"
+    },
+    {
+      "id": 151259154480,
+      "name": "platform-references",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258714/job/151259154480"
+    },
+    {
+      "id": 151259154189,
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258567/job/151259154189"
+    },
+    {
+      "id": 151259154131,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258567/job/151259154131"
+    },
+    {
+      "id": 151259153821,
+      "name": "strict-verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258567/job/151259153821"
+    },
+    {
+      "id": 151259153792,
+      "name": "FAIR software metadata (advisory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170258664/job/151259153792"
+    }
+  ],
+  "receiving_main_checks": [
+    {
+      "id": 151263473299,
+      "name": "verify-assurance-release",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912215/job/151263473299"
+    },
+    {
+      "id": 151263367736,
+      "name": "hosted-pipeline",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912215/job/151263367736"
+    },
+    {
+      "id": 151263367563,
+      "name": "hosted-estate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912215/job/151263367563"
+    },
+    {
+      "id": 151263367512,
+      "name": "hosted-v01",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912215/job/151263367512"
+    },
+    {
+      "id": 151263367510,
+      "name": "hosted-assurance",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912215/job/151263367510"
+    },
+    {
+      "id": 151261258241,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912215/job/151261258241"
+    },
+    {
+      "id": 151261258202,
+      "name": "Python SAST qualification / OpenGrep SAST (Python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912492/job/151261258202"
+    },
+    {
+      "id": 151261258034,
+      "name": "Workflow security qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912492/job/151261258034"
+    },
+    {
+      "id": 151261258028,
+      "name": "CodeQL qualification (actions)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912492/job/151261258028"
+    },
+    {
+      "id": 151261257992,
+      "name": "Universal repository health qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912492/job/151261257992"
+    },
+    {
+      "id": 151261257902,
+      "name": "Release inventory and Grype qualification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912492/job/151261257902"
+    },
+    {
+      "id": 151261257839,
+      "name": "CodeQL qualification (rust)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912492/job/151261257839"
+    },
+    {
+      "id": 151261257654,
+      "name": "CodeQL qualification (python)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912492/job/151261257654"
+    },
+    {
+      "id": 151261257569,
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912206/job/151261257569"
+    },
+    {
+      "id": 151261256653,
+      "name": "synthetic-integration",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912241/job/151261256653"
+    },
+    {
+      "id": 151261256583,
+      "name": "privacy-and-secrets",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912206/job/151261256583"
+    },
+    {
+      "id": 151261256346,
+      "name": "strict-verification",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912206/job/151261256346"
+    },
+    {
+      "id": 151261256335,
+      "name": "platform-references",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912241/job/151261256335"
+    },
+    {
+      "id": 151261256174,
+      "name": "strict-gate",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912215/job/151261256174"
+    },
+    {
+      "id": 151261256136,
+      "name": "analysis",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912202/job/151261256136"
+    },
+    {
+      "id": 151261255906,
+      "name": "FAIR software metadata (advisory)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49170912159/job/151261255906"
+    }
+  ],
+  "changed_blobs": [
+    {
+      "path": "conductor/index.md",
+      "sha": "0807d2b6e6331a6ec53864dbf68434c059a7cc42",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t03-comparison/plan.md",
+      "sha": "78a53a938e3155925300ccb9dda1848336064c15",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/tracks/t05-multiomics/plan.md",
+      "sha": "fd0bfaf4db934e1bb1bae693e1785ae73294675f",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-RD-FOUNDATIONS-01.json",
+      "sha": "bdd6b576074ceb50d893913c4a382f873da480ca",
+      "status": "modified"
+    },
+    {
+      "path": "conductor/work-packages/WP-SYNTHETIC-GUARDS-01.json",
+      "sha": "a1d20cc221c42ba4dc2e471658bb56e1fe765fa3",
+      "status": "added"
+    },
+    {
+      "path": "conductor/work-packages/WP-T06-RIGHTS-01.json",
+      "sha": "dd011287b238c4dde859b856f7059b1fd675dd1f",
+      "status": "modified"
+    },
+    {
+      "path": "research/qualification/synthetic-guards-2026-12-14/pr266-receiving.json",
+      "sha": "eee59f19e351c15f9148ca555720a5b39b0bd690",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/synthetic-guards-2026-12-14/pr267-receiving.json",
+      "sha": "0887c8f3cfe182427000dea1632afe4b9c53238b",
+      "status": "added"
+    },
+    {
+      "path": "research/qualification/synthetic-guards-2026-12-14/qualification.json",
+      "sha": "a1c23d9abc34e01d4772ab322dec62fcfaa8bc25",
+      "status": "added"
+    },
+    {
+      "path": "scripts/t02_dmr_pathway_harness.py",
+      "sha": "fafee5b37894937f46b6171dd6fc673e1eb99c88",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/t05_multiomics_reconcile.py",
+      "sha": "866d0bb73f2d3d1fcf9c8bf3b5ea53764b6124f8",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/test_t02_dmr_pathway_harness.py",
+      "sha": "06d63b805f69fde78c085b00ee27cca7f81aa242",
+      "status": "modified"
+    },
+    {
+      "path": "scripts/tests/test_t03_shared_controls.py",
+      "sha": "4972abc4986ae2918a356fccbdcf769805417ddc",
+      "status": "added"
+    },
+    {
+      "path": "scripts/tests/test_t05_multiomics_reconcile.py",
+      "sha": "b2d402d0fe53c3e6304e917b882d7327625f952a",
+      "status": "modified"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
+      "sha": "46a404d432508e03f317648cf7c4ba0447e5266c",
+      "status": "modified"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/src/platform.rs",
+      "sha": "d3a258b114ced04b400fae0cb5c6c067e1f01423",
+      "status": "modified"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/tests/platform_srs08.rs",
+      "sha": "edfe8b746bbf91473370910de36efc30ee09de49",
+      "status": "modified"
+    },
+    {
+      "path": "tools/sesame-rs/crates/meth-preprocess/tests/qc_export_srs07.rs",
+      "sha": "90ed674e5dbf1817eef18dad4d71f734f302b3fa",
+      "status": "modified"
+    }
+  ],
+  "scope": "Preserve externally merged numerical, transaction and identifier guards. Close only their engineering work package and release accepted reservations for substantive native-reference receiving. No scientific milestone promotion.",
+  "current_candidate_handling": "All external source blobs are preserved. The prior foundation package closure is preserved with its original platform and panel evidence moved to exact-byte historical snapshot paths. Rust and mapping references are re-executed on the new base; earlier source-bound evidence remains historical."
+}

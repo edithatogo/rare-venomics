@@ -1,0 +1,84 @@
+{
+  "id": "WP-T07-SESAME-PARITY-AUDIT-01",
+  "objective": "Provide an offline, read-only parity and tolerance-envelope auditor companion to WP-RD-NATIVE-PARITY-01 verifying six-stage SeSAMe comparisons (raw, Q, QC, QCD, QCDP, QCDPB), anti-masking boundaries, SRS-09 positive residual-df guards, and SRS-10 mapping disposition accounting without promoting T07 or admitting real cohorts.",
+  "status": "received",
+  "milestones": [
+    "T07.technical_preprocessing"
+  ],
+  "integrator": "root",
+  "branch": "feat/t07-sesame-parity-audit-20261215",
+  "pull_request": 328,
+  "acceptance": [
+    "Parse retained WP-RD-NATIVE-PARITY-01 technical-array contract and receipt plus synthetic six-stage fixtures, verifying frozen tolerances, recorded max/RMS deviations, non-zero matched probe counts, and honest held/passed status across raw, Q, QC, QCD, QCDP, and QCDPB.",
+    "Enforce the anti-masking boundary by failing closed when any stage with a tolerance breach is labeled passed or qualified, when any stage is silently dropped from the six-stage family, when matched probe counts are zero, or when an unqualified Rust stage claims replacement of the C/R reference backend.",
+    "Verify SRS-09 positive residual-df guard (df > 0) and SRS-10 mapping disposition accounting on retained qualification artifacts and negative-control fault injections.",
+    "Achieve >=98% branch coverage in scripts/tests/test_t07_sesame_parity_audit.py under PYTHONWARNINGS=error, emit deterministic non-promoting qualification receipts bound to main 2043a51896f6999103bee2c1982a0547680291d9, and pass all contract, receiving-audit, lint, type, and diff gates."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/contract.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/receipt.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/receipt.json",
+    "research/qualification/rare-disease-foundations-2026-12-14/statistical-receipt.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/tests/test_t07_sesame_parity_audit.py",
+        "research/qualification/t07-sesame-parity-audit-2026-12-15/README.md",
+        "research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t07_sesame_parity_audit.py",
+      "sha256": "dc4897e627b09739260e0cd032f497174da62a343cf63cb9ed51396e4de103ad"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t07_sesame_parity_audit.py",
+      "sha256": "e75a6828e79046dc1ae031826baceee67a60a989d5f2233422d8b9c126722876"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/receipt.json",
+      "sha256": "74998f0de537919a996591a581fbc7279ed0caa1d6295dcd6b9e8bf7af5440d8",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json",
+      "sha256": "34872030e2a18edddc6e435986e1a68984d1c41afe016315f1c11d2152f0be12",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/README.md",
+      "sha256": "96d28f0fc4c418af2fd09acc39bbde18ebd0323f8c0056ffcc8a92d45140df05",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "ca3ad73cc652165ba8e56311c84a695038d6eb6b"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "1712e3e4bbe2f9d6b80313873b1f202a9f994286"
+    }
+  ],
+  "exclusions": [
+    "Does not promote T07.technical_preprocessing, admit real cohorts, or authorize Rust replacement of the C/R reference backend.",
+    "Read-only audit only; does not modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, tools/sesame-rs/**, research/releases/**, or retained files under research/qualification/rare-disease-foundations-2026-12-14/.",
+    "Preserves all disjoint ownership boundaries of active work packages.",
+    "For PR329 only, the T07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. The historical directory reservation is narrowed to its unchanged README and receipt; T07 retains those files and its test file. Its branch, prior PR, frozen tolerances, scientific admission and Rust-replacement boundaries remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved."
+  ]
+}

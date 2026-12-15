@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "observation": "Initial root focused run before type/lint repair",
+  "tests": {
+    "intake": 36,
+    "evaluator": 12,
+    "t06": 10,
+    "all_passed": true
+  },
+  "ruff": {
+    "status": "failed",
+    "B023_unbound_loop_variable_reports": 9,
+    "repair": "Bind loop fixtures as function defaults."
+  },
+  "pyright": {
+    "status": "failed",
+    "errors": [
+      "mapping units inferred as unknown/noniterable from heterogeneous dictionary (two reports)",
+      "unnecessary isinstance bytes check (one report)"
+    ],
+    "repair": "Annotate mapping as existing Record type and use exact response body type check."
+  },
+  "later_review_failure": "Unhashable preserved schema caused TypeError; preserved independent probe result and repaired with str guard plus list/dict CLI regressions."
+}

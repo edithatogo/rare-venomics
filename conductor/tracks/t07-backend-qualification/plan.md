@@ -1280,3 +1280,48 @@ scientific admission remain unchanged and held.
 [selected40-fixed-column-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
 [selected40-array-row-failed]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
 [limma-canonical-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/limma-canonical-receiving-2026-12-10.json
+
+## 14 December — observed-value and reference foundation candidate
+
+The consolidated [Rare Disease engineering record][rd-foundations-20261214]
+adds a pinned EPIC/EPICv2 structural census, typed observed-M view, direct
+QCDPB bridge, separate named-CSV transport and explicit measured-locus
+mapping. Its actual limma demonstration checks the unchanged source pin,
+expected full-fixture rejection and declared six-feature ordinary-statistic
+answers while retaining eight-feature receiving denominators.
+
+This is bounded public/synthetic engineering evidence. Real-array C/R/Rust
+parity, opaque mask semantics, production ingestion and source-specific
+scientific admission remain distinct. Existing milestone states, qualified
+backend pin and tolerances are unchanged.
+
+[rd-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md
+
+## 14 December — native mask, mapping and technical-array receiving
+
+PR #267 is received at `aedbc0362141223de8bdc2fa500c41b71a154d5f` with
+exact accepted-tree identity and 44/44 receiving-main checks. The substantive
+`WP-RD-NATIVE-PARITY-01` follow-up releases the prior package reservations
+and adds the native reference and mapping work described in the
+[foundation record][rd-foundations-20261214].
+
+The unchanged C/YAME reference now receives all 1,804,243 EPIC/EPICv2 rows
+and all 49 mask tracks. The matched synthetic C/R/Rust first-row and mean
+mapping rules pass, while the original first-finite policy remains explicit.
+Full-ID ambiguity, absent targets, protected holds and source lineage remain.
+
+Two public GM12878 cell-line technical arrays supply complete raw/Q/C/D/P/B
+stage exports from unchanged C/R and the existing Rust implementation.
+The frozen comparison retains every probe and all failed criteria. Native C
+assumes sorted IDAT addresses; the selected EPIC source exposes an actual
+lookup failure. The original failed native outputs remain evidence, and a
+separate predeclared R/Rust diagnostic distinguishes reference lookup from
+Rust method differences. No backend promotion or scientific fit follows.
+See the exact contracts, executions and aggregate receiving under
+[technical-array-comparison][rd-technical-20261214].
+
+All original methods, producer pins, tolerances and scientific milestones
+remain unchanged. C/R and Rust acceptance is recorded by platform and stage;
+a successful diagnostic process is never full numerical qualification.
+
+[rd-technical-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/

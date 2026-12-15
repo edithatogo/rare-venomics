@@ -23,7 +23,7 @@ Both existing workflow callers use the same [acquisition action][action] and
 same-repository/current-main restrictions, read-only permissions, runner
 classes, job timeouts and aggregate-only artifact retention. The new
 implementation and plan paths also trigger their relevant qualification lanes.
-The shared action pins the repository's existing uv 0.13.13 and Python 3.15.2
+The shared action pins the repository's existing uv 0.13.15 and Python 3.15.2
 versions; the runner uses only the standard library and does not install the
 publisher's dependency set. No scheduler, publication identity, credential,
 research consumer or new workflow is introduced.

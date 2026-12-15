@@ -1,0 +1,207 @@
+{
+  "schema_version": 1,
+  "contract_id": "rare-disease-technical-arrays-v1",
+  "frozen_utc": "2026-12-13T22:19:20.749608+00:00",
+  "scope": "Two fixed established public GM12878 cell-line technical arrays, one per platform; complete stage qualification only. No participant cohort or scientific effect estimate.",
+  "source_audit_sha256": "19c158dd9a2531e350ddf4e7c73d02ca84ae7e851e34203c2a7748ad20fca373",
+  "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+  "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+  "r_source_revision": "8b1fcfaed89b28e0def8b031a81611a0a770053c",
+  "r_source_manifest": "research/qualification/t07-reference-2026-11-23/reference-sources.json",
+  "r_source_manifest_sha256": "e32fd18e262f821380a681b0a078dce1d0ac3394555e937706b9178b27cb903b",
+  "r_execution": "Unchanged original R source functions with explicit pinned annotation-cache adapter and serial preprocessCore; not a fully installed sesame package.",
+  "stages": [
+    "raw",
+    "Q",
+    "QC",
+    "QCD",
+    "QCDP",
+    "QCDPB"
+  ],
+  "pairs": [
+    [
+      "C",
+      "R"
+    ],
+    [
+      "C",
+      "Rust"
+    ]
+  ],
+  "header": [
+    "probe_id",
+    "channel",
+    "methylated",
+    "unmethylated",
+    "beta",
+    "unmasked_beta",
+    "detection_p",
+    "mask"
+  ],
+  "rust_extra_header": [
+    "flags"
+  ],
+  "platforms": {
+    "EPIC": {
+      "rows": 866553,
+      "barcode": "200144450018",
+      "raw_objects": {
+        "200144450018_R04C01_Grn.idat": {
+          "path": "EPIC/200144450018_R04C01_Grn.idat",
+          "bytes": 13687019,
+          "sha256": "0d1afea73898f7abb4cd1502797debdb779cbda357c45ea88fafb9b0ef95806b"
+        },
+        "200144450018_R04C01_Red.idat": {
+          "path": "EPIC/200144450018_R04C01_Red.idat",
+          "bytes": 13687019,
+          "sha256": "8d645a52271a8b2007cdfceec2eeda9669568cd83c76ff12152df54fed95b64e"
+        }
+      },
+      "assets": {
+        "ordering": {
+          "path": "assets/EPIC/EPIC.ordering.tsv.gz",
+          "bytes": 7756734,
+          "sha256": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f"
+        },
+        "coordinates": {
+          "path": "assets/EPIC/EPIC.hg38.coord.tsv.gz",
+          "bytes": 5505138,
+          "sha256": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7"
+        },
+        "mask": {
+          "path": "assets/EPIC/EPIC.hg38.mask.cm",
+          "bytes": 365760,
+          "sha256": "28a4d03b714fe84fb64985fd9ed4826c51f7d619e9361d249bbce80e3f0d447e"
+        },
+        "mask_index": {
+          "path": "assets/EPIC/EPIC.hg38.mask.cm.idx",
+          "bytes": 733,
+          "sha256": "bf0ba81485964e805f2c6652e5e1d336c895185c4391f500f23deba7eaa8e593"
+        },
+        "extension": {
+          "path": "assets/EPIC/EPIC.typeI_ext.tsv.gz",
+          "bytes": 91446,
+          "sha256": "e2ecbe9c7bc7610a298427bf623b9c5f881ab40aa7d47e89bf103d8d1222a4db"
+        },
+        "quality": {
+          "path": "assets/EPIC/Q.tsv",
+          "bytes": 11283196,
+          "sha256": "395c2358710bc4b881021a48cc003aacd03ba650ec5dc8bf0b417ccbd3c6629e"
+        },
+        "all_tracks": {
+          "path": "assets/EPIC/mask-tracks.tsv.gz",
+          "bytes": 3396751,
+          "sha256": "a808e4ea5236828c62a0c174f86d49ddff61d794222dd366898fb49bac116679"
+        }
+      }
+    },
+    "EPICv2": {
+      "rows": 937690,
+      "barcode": "206909630040",
+      "raw_objects": {
+        "GSM7139627_206909630040_R03C01_Grn.idat.gz": {
+          "path": "EPICv2/GSM7139627_206909630040_R03C01_Grn.idat.gz",
+          "bytes": 7558621,
+          "sha256": "1b990d4be7d43371f8bc214b18d7e1deb0f4762e0e3db4bb415f6257812eecce"
+        },
+        "GSM7139627_206909630040_R03C01_Red.idat.gz": {
+          "path": "EPICv2/GSM7139627_206909630040_R03C01_Red.idat.gz",
+          "bytes": 7668808,
+          "sha256": "a6d21ab179f9a60929f7372edea644a9940b5d03e861dc50cf0be9165acff0a4"
+        }
+      },
+      "assets": {
+        "ordering": {
+          "path": "assets/EPICv2/EPICv2.ordering.tsv.gz",
+          "bytes": 8546436,
+          "sha256": "52f8c45dc9d90c59367e020489a295b4b0c4f434e20930c44fe6cc079ba2de7d"
+        },
+        "coordinates": {
+          "path": "assets/EPICv2/EPICv2.hg38.coord.tsv.gz",
+          "bytes": 5728827,
+          "sha256": "6c2213eff46a14a1cb414f60b2f12ec25bfce949c2419498a919c316aa9be12e"
+        },
+        "mask": {
+          "path": "assets/EPICv2/EPICv2.hg38.mask.cm",
+          "bytes": 301037,
+          "sha256": "7463ce67bb26904e8ef236f1befffbac8db1c2e4ac07fc3d6d7eb2b8072782d0"
+        },
+        "mask_index": {
+          "path": "assets/EPICv2/EPICv2.hg38.mask.cm.idx",
+          "bytes": 760,
+          "sha256": "00b94541b3c8083d65e861ca1ccae1dc9a1093172591ea9c4dc539f3eadd290e"
+        },
+        "extension": {
+          "path": "assets/EPICv2/EPICv2.typeI_ext.tsv.gz",
+          "bytes": 89958,
+          "sha256": "4872dab7ec1e8db7ed99c24a3990137478bdd8b659ea60f821230eb352692938"
+        },
+        "quality": {
+          "path": "assets/EPICv2/Q.tsv",
+          "bytes": 16914697,
+          "sha256": "b373a666af58790e6d8a89118bdf47885749b0dc1b1cf19c8619fb1908a3d98e"
+        },
+        "all_tracks": {
+          "path": "assets/EPICv2/mask-tracks.tsv.gz",
+          "bytes": 3910671,
+          "sha256": "b35d5cd0eaaad55b5291e81c221c89f017de13c6e12917167a65e5326be02a0e"
+        }
+      }
+    }
+  },
+  "parameters": {
+    "min_beads": 0,
+    "quality": "native named five-track union",
+    "channel_switch_failed": false,
+    "channel_mask_failed": false,
+    "dye": "nonlinear",
+    "pval_threshold": 0.05,
+    "p_combine_negative": true,
+    "b_combine_negative": true,
+    "noob_offset": 15,
+    "background": "native backgroundMask track union; explicit same tracks supplied to R",
+    "pval_stage": "calculated on QCD, retained through QCDP and QCDPB"
+  },
+  "comparison": {
+    "identity": "Every full literal ID in exact pinned ordering; reject missing, duplicated, reordered or surplus rows. No intersections.",
+    "discrete": "Exact channels and binary masks; retain Rust-only flags separately.",
+    "missingness": "NA is the only accepted missing encoding; any unequal NA position fails parity. Reject nonfinite numeric strings.",
+    "numeric_fields": [
+      "methylated",
+      "unmethylated",
+      "beta",
+      "unmasked_beta",
+      "detection_p"
+    ],
+    "exact_stages": [
+      "raw",
+      "Q",
+      "QC"
+    ],
+    "tolerant_stages": [
+      "QCD",
+      "QCDP",
+      "QCDPB"
+    ],
+    "absolute_tolerance": 1e-12,
+    "relative_tolerance": 1e-12,
+    "relative_error": "abs(a-b)/max(abs(a),abs(b)); both zero => 0",
+    "rule": "Pass each finite pair if exact at an exact stage; otherwise abs(a-b)<=1e-12 OR relative_error<=1e-12. No historical sample-specific residual allowances.",
+    "all_row_counts_required": true,
+    "post_hoc_tolerance_change_allowed": false
+  },
+  "limits": {
+    "max_stage_bytes": 536870912,
+    "max_stage_line_bytes": 4096,
+    "max_stage_rows": 937690,
+    "max_command_seconds": 900,
+    "max_stage_output_total_bytes": 12884901888
+  },
+  "acceptance": {
+    "execution": "All fixed source-bound runs complete and outputs validate against full platform identities.",
+    "parity": "Each implementation/pair/stage is accepted only if every prescribed field and row meets its unchanged criterion. Numerical mismatch is an explicit held qualification, not a schema success or full backend approval.",
+    "rust_fallback": "Retain qualified C/R fallback and hold non-equivalent Rust stages. No core algorithm changes or input/covariate manipulation.",
+    "science": false,
+    "raw_rehosting": false
+  }
+}

@@ -1,0 +1,1258 @@
+{
+  "comparison": {
+    "EPIC_cpg_groups": 862927,
+    "EPIC_only": 143967,
+    "EPICv2_cpg_groups": 926858,
+    "EPICv2_only": 207898,
+    "anchor_universe": "all explicit hg38 contigs; zero-based start plus strand; no mapQ or mask filtering",
+    "common_cpg_groups": 718960,
+    "disposition_precedence": [
+      "unavailable",
+      "replicate_conflict",
+      "coordinate_conflict",
+      "strand_conflict",
+      "channel_conflict",
+      "duplicate_anchor",
+      "same_unique_anchor"
+    ],
+    "dispositions": {
+      "channel_conflict": 1,
+      "coordinate_conflict": 10,
+      "duplicate_anchor": 3,
+      "replicate_conflict": 110,
+      "same_unique_anchor": 718830,
+      "strand_conflict": 6,
+      "unavailable": 0
+    },
+    "duplicate_anchor_policy": "different CpG groups occupying the same chromosome/start, including conflicting groups and regardless of strand; repeat members at one position do not inflate this count",
+    "masks_applied": false,
+    "replicates_collapsed": false,
+    "scientific_admitted": false
+  },
+  "contract_id": "epic-platform-reference-v1",
+  "contract_sha256": "830edd2cb15b962c4946ace2a069483f2ccffdb5468668e7872dab64fea604d8",
+  "driver_sha256": "f9edeadd3091190eb39f6801c63183643827849f05eda4409ada3435ac9fedff",
+  "elapsed_seconds": 117.235,
+  "generated_utc": "2026-12-13T22:00:09.721336+00:00",
+  "helper_sha256": {
+    "acquisition_batch.py": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+    "qualify_limma.py": "66f827035684b7ab665ad7f02cb82467820994e7d350867d57a851feaf7de765",
+    "qualify_preprocessing.py": "ee46f6ad3753c7fdcd0d17fef51901e6da26d302f1be6b9be8edcd7381490cd5"
+  },
+  "limits": {
+    "max_decompressed_table_bytes": 134217728,
+    "max_line_bytes": 512,
+    "max_object_bytes": 9000000,
+    "max_rows": 1000000,
+    "max_socket_block_seconds": 30,
+    "native_output_file_bytes": 134217728,
+    "native_process_cpu_seconds": 120,
+    "native_process_memory_bytes": 1073741824,
+    "native_process_wall_seconds": 180,
+    "object_deadline_seconds": 120
+  },
+  "mask_semantics_qualified": false,
+  "native_execution": {
+    "adapter_binary_sha256": "c5cf169b83c51404d844ac65db4f33a5c42c2c23a2f45b0a931b231c45ec996e",
+    "binary_sha256": {
+      "sesame": "f6b6f67cba5a97310bf4bc6d444bfc6f30f9f6e060678476170cbee5675838dc",
+      "yame": "8df7936d10216f83d38948fa734aed25401f49d896ab6821d4d4a09f147ddc3d"
+    },
+    "build_command": [
+      "make",
+      "-j2",
+      "sesame"
+    ],
+    "build_requirement": "caller builds clean pinned checkout with the unchanged upstream Makefile",
+    "commands": [
+      {
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/yame-config",
+          "--libs"
+        ],
+        "elapsed_seconds": 0.008,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 276,
+        "stdout_sha256": "bb032d4e8b13377a9645a8386f2ba5d63e38566eb463ab7c75a5a67faeb23955"
+      },
+      {
+        "command": [
+          "/usr/bin/cc",
+          "-O2",
+          "-std=c11",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/include",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/scripts/tests/epic_native_reference.c",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cache.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/calibrate.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cbs.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cgwrite.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/cnv.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/collapse.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/deidentify.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/describe.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/dml.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/idat.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/impute.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/index.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/liftover.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/mask.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/numerics.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/prep.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/qc.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/region.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/sigdf.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/util.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/src/vcf.o",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/libyame.a",
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/htslib/libhts.a",
+          "-lpthread",
+          "-lz",
+          "-lm",
+          "-lrt",
+          "-lcurl",
+          "-o",
+          "/tmp/epic-reference-gowf0gz3/epic-native-reference"
+        ],
+        "elapsed_seconds": 0.244,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 0,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/yame",
+          "unpack",
+          "-C",
+          "-c",
+          "-s",
+          "65536",
+          "/tmp/epic-reference-gowf0gz3/EPIC.hg38.mask.cm",
+          "M_1baseSwitchSNP_AFR_1pt",
+          "M_1baseSwitchSNP_AMR_1pt",
+          "M_1baseSwitchSNP_EAS_1pt",
+          "M_1baseSwitchSNP_EUR_1pt",
+          "M_1baseSwitchSNP_SAS_1pt",
+          "M_1baseSwitchSNPcommon_1pt",
+          "M_1baseSwitchSNPcommon_5pt",
+          "M_2extBase_SNP_AFR_1pt",
+          "M_2extBase_SNP_AMR_1pt",
+          "M_2extBase_SNP_EAS_1pt",
+          "M_2extBase_SNP_EUR_1pt",
+          "M_2extBase_SNP_SAS_1pt",
+          "M_2extBase_SNPcommon_1pt",
+          "M_2extBase_SNPcommon_5pt",
+          "M_SNP_AFR_1pt",
+          "M_SNP_AMR_1pt",
+          "M_SNP_EAS_1pt",
+          "M_SNP_EUR_1pt",
+          "M_SNP_SAS_1pt",
+          "M_SNPcommon_1pt",
+          "M_SNPcommon_5pt",
+          "M_general",
+          "M_mapping",
+          "M_nonuniq"
+        ],
+        "elapsed_seconds": 0.352,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 41595020,
+        "stdout_sha256": "966eaacb835d76a47e142cdaf292a1cf62de55ffb17fc1e3e63dc3c91d44973e"
+      },
+      {
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/sesame",
+          "describe-probe",
+          "--platform",
+          "/tmp/epic-reference-gowf0gz3/EPIC.ordering.tsv.gz",
+          "--with",
+          "M,U,col",
+          "--all",
+          "/tmp/epic-reference-gowf0gz3/EPIC.hg38.mask.cm"
+        ],
+        "elapsed_seconds": 1.085,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 64012205,
+        "stdout_sha256": "84bf0da92b7d5801b76c7646b6fec6cab9a8c8fad5a3f86d10cdf15217135c70"
+      },
+      {
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/sesame",
+          "describe-probe",
+          "--platform",
+          "/tmp/epic-reference-gowf0gz3/EPIC.ordering.tsv.gz",
+          "--with",
+          "M,U,col",
+          "/tmp/epic-reference-gowf0gz3/EPIC.hg38.coord.tsv.gz"
+        ],
+        "elapsed_seconds": 1.02,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 39415902,
+        "stdout_sha256": "6b7180d580641781133f773065e2c8883af6bee3ed11589fa3faa68c600fcf96"
+      },
+      {
+        "command": [
+          "/tmp/epic-reference-gowf0gz3/epic-native-reference",
+          "EPIC",
+          "/tmp/epic-reference-gowf0gz3/EPIC.ordering.tsv.gz",
+          "/tmp/epic-reference-gowf0gz3/EPIC.hg38.mask.cm",
+          "/tmp/epic-reference-gowf0gz3/EPIC.typeI_ext.tsv.gz",
+          "866553"
+        ],
+        "elapsed_seconds": 0.426,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 13016311,
+        "stdout_sha256": "a4fa65ae0788f06e39d474d999e92d71765c9cf93fbbd5f763b0f6d5deeaf2e1"
+      },
+      {
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/YAME/yame",
+          "unpack",
+          "-C",
+          "-c",
+          "-s",
+          "65536",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.hg38.mask.cm",
+          "M_1baseSwitchSNP_AFR_1pt",
+          "M_1baseSwitchSNP_AMR_1pt",
+          "M_1baseSwitchSNP_EAS_1pt",
+          "M_1baseSwitchSNP_EUR_1pt",
+          "M_1baseSwitchSNP_SAS_1pt",
+          "M_1baseSwitchSNPcommon_1pt",
+          "M_1baseSwitchSNPcommon_5pt",
+          "M_2extBase_SNP_AFR_1pt",
+          "M_2extBase_SNP_AMR_1pt",
+          "M_2extBase_SNP_EAS_1pt",
+          "M_2extBase_SNP_EUR_1pt",
+          "M_2extBase_SNP_SAS_1pt",
+          "M_2extBase_SNPcommon_1pt",
+          "M_2extBase_SNPcommon_5pt",
+          "M_SNP_AFR_1pt",
+          "M_SNP_AMR_1pt",
+          "M_SNP_EAS_1pt",
+          "M_SNP_EUR_1pt",
+          "M_SNP_SAS_1pt",
+          "M_SNPcommon_1pt",
+          "M_SNPcommon_5pt",
+          "M_general",
+          "M_mapping",
+          "M_nonuniq",
+          "M_uncorr_titration"
+        ],
+        "elapsed_seconds": 0.5,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 46884995,
+        "stdout_sha256": "953612f9c3af0b443dbe913db7f9af403cde7b57f35d0a45d5773f911bd67781"
+      },
+      {
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/sesame",
+          "describe-probe",
+          "--platform",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.ordering.tsv.gz",
+          "--with",
+          "M,U,col",
+          "--all",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.hg38.mask.cm"
+        ],
+        "elapsed_seconds": 1.183,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 75704531,
+        "stdout_sha256": "66d439baf604eb16868d72cc31c2fc2d28544a81c7fe953bb60a8e596cc6b078"
+      },
+      {
+        "command": [
+          "/workspace/scratch/03a6da80ac0c/rare-disease-foundations/artifacts/integration/sesame-foundations-native/sesame",
+          "describe-probe",
+          "--platform",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.ordering.tsv.gz",
+          "--with",
+          "M,U,col",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.hg38.coord.tsv.gz"
+        ],
+        "elapsed_seconds": 0.935,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 47225125,
+        "stdout_sha256": "0cbc8263fb62a44e46e93b2bdf3f11fe72e4f46d2241d61a48dd7460309cbe25"
+      },
+      {
+        "command": [
+          "/tmp/epic-reference-gowf0gz3/epic-native-reference",
+          "EPICv2",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.ordering.tsv.gz",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.hg38.mask.cm",
+          "/tmp/epic-reference-gowf0gz3/EPICv2.typeI_ext.tsv.gz",
+          "937690"
+        ],
+        "elapsed_seconds": 0.515,
+        "returncode": 0,
+        "status": "passed",
+        "stderr_bytes": 0,
+        "stderr_excerpt": "",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stdout_bytes": 18790086,
+        "stdout_sha256": "f088ca6330864ceb004fd22642ccd5ff5c031262adf3c4edb3e8888205dd0f51"
+      }
+    ],
+    "compiler_path": "/usr/bin/cc",
+    "driver_source_sha256": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067",
+    "license": "LicenseRef-CHOP-Academic-BSD-2-Clause; academic/nonprofit research use; commercial use/transfers require separate inquiry. No native source or binary redistribution in this receipt.",
+    "license_sha256": {
+      "LICENSE": "00d1fbe63b05234f14d29c1730b2f3cb5ca289356bafafec86df13a003acf339",
+      "YAME/LICENSE": "0b8d869d4e4a947ef4abe301f0317b9762b6d5918bf5811d0e51a92c4d0efe7f"
+    },
+    "linked_object_sha256": {
+      "cache.o": "e821e8ab9b26bd58285a62fd7e260bebe9ff3f6daccde33c85f4cfbcca63d254",
+      "calibrate.o": "f848beadda292f3153cb7feaa0412011511e8bc27bd2b63e65f526eaac517707",
+      "cbs.o": "cd3a75fd5a63bd1cdb62b24b65b42ce22a7900117a6a2649396e006c28655956",
+      "cgwrite.o": "71d933fb522b00697bf45b3b6f4e449d41cd8f41cf3fab534631f5c5962b0453",
+      "cnv.o": "7630bb3f607afbc395291cec4d0b9a545f84243e3f66ef058cdc46c89fff63e0",
+      "collapse.o": "aba6c692e10496b7fda45279976680f4c3c5b57f5ad03f680376b641a8aa192a",
+      "deidentify.o": "41ffa319c3e2a0e1d2f99764f8e97ca2a89e6153ae2da18fb65008b7273ff006",
+      "describe.o": "04a5f09032f0760a8d0bb5bf11a81e7c48403d09132ac7aba3794750d23070be",
+      "dml.o": "07e3a9e9dbc2731cbbc87db9b1a46c217ac986ddfd456af02a10a325de7be4b9",
+      "idat.o": "b3c429e22ebca05ecd85552918005e67ff465781884067405b398f03637b359b",
+      "impute.o": "003610421db7dc33fba8dda5feda234f158e3b59951b52b43246f3d2f05c357d",
+      "index.o": "4352b7dc582ecb03ab25635f169b4a9e718e6c72d5242374b88ccfc29a2ebe71",
+      "liftover.o": "562f02a2b4f84045eb0d1e4c13db34a376919b4aea12e8c52959d55f13be4f01",
+      "mask.o": "acc4db806df1f23d17833f83f0887f220da80d90f71e62d7cf6ea9f38a15558e",
+      "numerics.o": "2c97811147349a64c4ff2eedf46dca51de10f094b0114c8b9ac3c9efab7637da",
+      "prep.o": "f7dc2f80b33507b305ad20fd833c0f598d13fbbbf927584db735857a8fe3dd1d",
+      "qc.o": "f49996c124f60bc355860b165d722bba459034ab058847991f367f5d6471bc2d",
+      "region.o": "8be77d28245d77e5503adf73a15f5e356ee8e909aed2f0cc34a949f1ace42dcd",
+      "sigdf.o": "4b86569a75af352482bf14ad67224f13fbde96c996c270b76070e87f820dad8c",
+      "util.o": "a7ef9fb0ce8a097b3538e80a0958523ff8168833bb18e61ffc89f83103d2d093",
+      "vcf.o": "f1c2da2a7c4226511d60bc6ad980703e1bd9d0a3c77d3e2adfd3da64cb88a818"
+    },
+    "source_file_sha256": {
+      "Makefile": "03010e01f79863dd17823069c5b539c4d237c304dabb2c9556e9237b8f258d8a",
+      "YAME/Makefile": "d2a19bc8577107ae954431a28435ee7eab74edfd05952c170e3aceb1cfed4e17",
+      "YAME/src/cdata.h": "40f853f3ddcbb1101d1a880d21851a1c9269914e5ed7bbd2ff395b0f6d71505f",
+      "YAME/src/unpack.c": "07e8d0b80e64ae465d4f14ab18e296033010a5c0044de806f3baf1c1bb9bad08",
+      "include/sesame.h": "10f9d307bf9e1b6c13d4ab9648483ceba0ca8acf2d5bda1837b1968163d54d89",
+      "src/describe.c": "e8fc08fb323934fa83c6472991c0e624ace1489578fadc9d4ba46cfe51e5a6b0",
+      "src/index.c": "b454eda931dba900887f80f69b53c3c5a73f5f5c49e6378c5a28014c1916629f",
+      "src/mask.c": "b51d9338ad379bfc55340aedcdd15ad414ace9e36beeb22ba448877463d51bfa",
+      "src/qc.c": "60dab45d4ff517d8c3773eb658c16f9f284e003186aadc16b91a7965081533fd"
+    },
+    "source_repository": "https://github.com/zhou-lab/sesame.git",
+    "source_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+    "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d"
+  },
+  "native_mask_receiving_qualified": true,
+  "peak_rss_kib": 923072,
+  "platforms": {
+    "EPIC": {
+      "channels": {
+        "2": 724395,
+        "G": 49940,
+        "R": 92218
+      },
+      "chromosomes": {
+        "NA": 649,
+        "chr1": 81966,
+        "chr10": 42126,
+        "chr11": 48885,
+        "chr12": 44628,
+        "chr13": 21050,
+        "chr14": 29541,
+        "chr14_GL000009v2_random": 15,
+        "chr14_GL000194v1_random": 2,
+        "chr14_KI270726v1_random": 1,
+        "chr15": 28744,
+        "chr16": 37882,
+        "chr16_KI270728v1_random": 27,
+        "chr17": 44439,
+        "chr17_KI270857v1_alt": 1,
+        "chr18": 14891,
+        "chr19": 38542,
+        "chr19_GL949746v1_alt": 2,
+        "chr19_GL949747v2_alt": 1,
+        "chr19_GL949753v2_alt": 1,
+        "chr19_KI270887v1_alt": 1,
+        "chr19_KI270938v1_alt": 1,
+        "chr1_KI270706v1_random": 20,
+        "chr1_KI270711v1_random": 2,
+        "chr1_KI270712v1_random": 6,
+        "chr1_KI270713v1_random": 3,
+        "chr1_KI270714v1_random": 3,
+        "chr2": 64783,
+        "chr20": 22976,
+        "chr21": 10307,
+        "chr22": 18353,
+        "chr22_KI270731v1_random": 4,
+        "chr22_KI270733v1_random": 2,
+        "chr22_KI270734v1_random": 6,
+        "chr22_KI270737v1_random": 1,
+        "chr22_KI270879v1_alt": 17,
+        "chr22_KI270928v1_alt": 1,
+        "chr2_KI270715v1_random": 3,
+        "chr2_KI270716v1_random": 3,
+        "chr3": 48901,
+        "chr4": 36747,
+        "chr4_GL000008v2_random": 15,
+        "chr5": 44724,
+        "chr6": 54406,
+        "chr7": 47556,
+        "chr8": 38454,
+        "chr8_KI270821v1_alt": 1,
+        "chr9": 26172,
+        "chrM": 10,
+        "chrUn_GL000195v1": 1,
+        "chrUn_GL000213v1": 12,
+        "chrUn_GL000214v1": 4,
+        "chrUn_GL000218v1": 2,
+        "chrUn_GL000219v1": 2,
+        "chrUn_GL000220v1": 2,
+        "chrUn_KI270442v1": 1,
+        "chrUn_KI270742v1": 10,
+        "chrUn_KI270743v1": 3,
+        "chrUn_KI270744v1": 1,
+        "chrUn_KI270746v1": 1,
+        "chrUn_KI270748v1": 2,
+        "chrUn_KI270751v1": 2,
+        "chrUn_KI270754v1": 1,
+        "chrX": 19097,
+        "chrY": 541
+      },
+      "distinct_full_ids": 866553,
+      "distinct_recognized_cpg_groups": 862927,
+      "extension": {
+        ".": 800881,
+        "C": 49196,
+        "T": 16476
+      },
+      "full_probe_rows": 866553,
+      "group_conflict_flags": {
+        "channel_conflict": 0,
+        "coordinate_conflict": 0,
+        "strand_conflict": 0,
+        "unavailable": 14
+      },
+      "group_disposition_precedence": [
+        "unavailable",
+        "coordinate_conflict",
+        "strand_conflict",
+        "channel_conflict",
+        "consistent"
+      ],
+      "group_dispositions": {
+        "consistent": 862913,
+        "unavailable": 14
+      },
+      "input_sha256": {
+        "coordinates": "08904e7dd06f0df739951eec6b672723021f2a25d704ead436145eff650703e7",
+        "extension": "e2ecbe9c7bc7610a298427bf623b9c5f881ab40aa7d47e89bf103d8d1222a4db",
+        "mask": "28a4d03b714fe84fb64985fd9ed4826c51f7d619e9361d249bbce80e3f0d447e",
+        "mask_index": "bf0ba81485964e805f2c6652e5e1d336c895185c4391f500f23deba7eaa8e593",
+        "ordering": "e54769206e73cd5e7b320b0e0a1cbef946217ebb1e41ac9046ddf57ef140de7f"
+      },
+      "mapQ": {
+        "0": 8767,
+        "1": 2360,
+        "10": 290,
+        "11": 1825,
+        "12": 211,
+        "13": 1265,
+        "14": 944,
+        "15": 1211,
+        "16": 3503,
+        "17": 140,
+        "18": 3685,
+        "19": 121,
+        "2": 713,
+        "20": 1801,
+        "21": 1,
+        "22": 1960,
+        "24": 2,
+        "25": 1,
+        "26": 4,
+        "27": 1,
+        "28": 3349,
+        "29": 10,
+        "3": 1559,
+        "30": 1,
+        "31": 2,
+        "32": 6953,
+        "33": 1,
+        "34": 14,
+        "35": 4501,
+        "36": 6,
+        "37": 10,
+        "38": 1,
+        "39": 3760,
+        "4": 2454,
+        "40": 4,
+        "41": 3,
+        "42": 5584,
+        "43": 2,
+        "45": 13,
+        "46": 4732,
+        "48": 6,
+        "49": 9,
+        "5": 980,
+        "50": 4502,
+        "51": 11,
+        "52": 8,
+        "53": 5893,
+        "54": 2,
+        "55": 2,
+        "56": 16,
+        "57": 6356,
+        "58": 1,
+        "59": 15,
+        "6": 5273,
+        "60": 774236,
+        "7": 535,
+        "8": 5040,
+        "9": 1255,
+        "NA": 649
+      },
+      "mapping": {
+        "autosomal": 846073,
+        "other_contig": 19831,
+        "unmapped": 649
+      },
+      "mask_lineage": {
+        "extension_lineage": "provider extension file excludes M_general-masked probes",
+        "extension_mask_exclusion_recomputed": true,
+        "index_structure_qualified": true,
+        "mask_bits_decoded": true,
+        "mask_row_count_checked": true,
+        "mask_semantics_qualified": false,
+        "masks_applied": false,
+        "native_mask_receiving_qualified": true,
+        "offset_encoding": "BGZF virtual offset (compressed byte offset << 16 | block offset)",
+        "track_count": 24,
+        "tracks": [
+          "M_1baseSwitchSNP_AFR_1pt",
+          "M_1baseSwitchSNP_AMR_1pt",
+          "M_1baseSwitchSNP_EAS_1pt",
+          "M_1baseSwitchSNP_EUR_1pt",
+          "M_1baseSwitchSNP_SAS_1pt",
+          "M_1baseSwitchSNPcommon_1pt",
+          "M_1baseSwitchSNPcommon_5pt",
+          "M_2extBase_SNP_AFR_1pt",
+          "M_2extBase_SNP_AMR_1pt",
+          "M_2extBase_SNP_EAS_1pt",
+          "M_2extBase_SNP_EUR_1pt",
+          "M_2extBase_SNP_SAS_1pt",
+          "M_2extBase_SNPcommon_1pt",
+          "M_2extBase_SNPcommon_5pt",
+          "M_SNP_AFR_1pt",
+          "M_SNP_AMR_1pt",
+          "M_SNP_EAS_1pt",
+          "M_SNP_EUR_1pt",
+          "M_SNP_SAS_1pt",
+          "M_SNPcommon_1pt",
+          "M_SNPcommon_5pt",
+          "M_general",
+          "M_mapping",
+          "M_nonuniq"
+        ]
+      },
+      "native_reference": {
+        "Q_equals_M_general": true,
+        "Q_vs_M_general": {
+          "M_general_only": 0,
+          "Q_only": 0,
+          "both": 44339,
+          "neither": 822214
+        },
+        "bit_hash_encoding": "ASCII 0 or 1 followed by LF for each ordering row",
+        "extension_codes": {
+          "0": 800881,
+          "1": 49196,
+          "2": 16476
+        },
+        "extension_mask_exclusion_recomputed": true,
+        "full_lineage_columns": [
+          "Probe_ID",
+          "M",
+          "U",
+          "col",
+          "CpG_chrm",
+          "CpG_beg",
+          "strand",
+          "mapQ",
+          "ext",
+          "M_1baseSwitchSNP_AFR_1pt",
+          "M_1baseSwitchSNP_AMR_1pt",
+          "M_1baseSwitchSNP_EAS_1pt",
+          "M_1baseSwitchSNP_EUR_1pt",
+          "M_1baseSwitchSNP_SAS_1pt",
+          "M_1baseSwitchSNPcommon_1pt",
+          "M_1baseSwitchSNPcommon_5pt",
+          "M_2extBase_SNP_AFR_1pt",
+          "M_2extBase_SNP_AMR_1pt",
+          "M_2extBase_SNP_EAS_1pt",
+          "M_2extBase_SNP_EUR_1pt",
+          "M_2extBase_SNP_SAS_1pt",
+          "M_2extBase_SNPcommon_1pt",
+          "M_2extBase_SNPcommon_5pt",
+          "M_SNP_AFR_1pt",
+          "M_SNP_AMR_1pt",
+          "M_SNP_EAS_1pt",
+          "M_SNP_EUR_1pt",
+          "M_SNP_SAS_1pt",
+          "M_SNPcommon_1pt",
+          "M_SNPcommon_5pt",
+          "M_general",
+          "M_mapping",
+          "M_nonuniq",
+          "Q"
+        ],
+        "full_probe_rows": 866553,
+        "limitation": "SeSAMe and YAME share the pinned codec. This tests native positional receiving and Q selection, not an independent decoder, R-mask concordance or array preprocessing.",
+        "mask_bits_decoded": true,
+        "mask_row_count_checked": true,
+        "mask_semantics_qualified": false,
+        "masks_applied_to_array": false,
+        "native_Q": {
+          "matches_yame_selected_track_union": true,
+          "ordered_bits_sha256": "c50d17b1c007956461971fb37e1823a29160b8154ae98b5fa9b5306e155dcbb3",
+          "rows": 866553,
+          "set_rows": 44339,
+          "tracks": [
+            "M_1baseSwitchSNPcommon_5pt",
+            "M_2extBase_SNPcommon_5pt",
+            "M_mapping",
+            "M_nonuniq",
+            "M_SNPcommon_5pt"
+          ]
+        },
+        "native_mask_receiving_qualified": true,
+        "native_ordering_coordinates_extension_received": true,
+        "ordered_full_reference_and_mask_sha256": "73b1a5cc5d40766c38de1e861b3c8314ef60f11bec16ae8b2cf0dcbbf8c74384",
+        "real_array_parity_accepted": false,
+        "scientific_admitted": false,
+        "status": "passed_native_reference_receiving_only",
+        "track_count": 24,
+        "tracks": {
+          "M_1baseSwitchSNP_AFR_1pt": {
+            "ordered_bits_sha256": "dbeb287d1936dc8b69121cff99a94f2d74e1ace488e9413fb285eaf64112c462",
+            "rows": 866553,
+            "set_rows": 445
+          },
+          "M_1baseSwitchSNP_AMR_1pt": {
+            "ordered_bits_sha256": "c47b319e4716200badb569c6c898a279c684c2bad6ac96bc7b7a41695e54f43e",
+            "rows": 866553,
+            "set_rows": 297
+          },
+          "M_1baseSwitchSNP_EAS_1pt": {
+            "ordered_bits_sha256": "9eeba1140eb1e04a20f2f9cfc3dfe53bf87c204aa24016369caba528d32fb08c",
+            "rows": 866553,
+            "set_rows": 228
+          },
+          "M_1baseSwitchSNP_EUR_1pt": {
+            "ordered_bits_sha256": "b678d5234e163cded2b8720df45d165669bb5a377eb19c056676ca98f9fe5663",
+            "rows": 866553,
+            "set_rows": 259
+          },
+          "M_1baseSwitchSNP_SAS_1pt": {
+            "ordered_bits_sha256": "5c5bb28c26ed658eba49f1178db500db12b222b6305e34586f8944098fb87c46",
+            "rows": 866553,
+            "set_rows": 266
+          },
+          "M_1baseSwitchSNPcommon_1pt": {
+            "ordered_bits_sha256": "7917ad320af74f8d0a717115ca73b35d3c848c94e3823c41d5217b26d88479cc",
+            "rows": 866553,
+            "set_rows": 365
+          },
+          "M_1baseSwitchSNPcommon_5pt": {
+            "ordered_bits_sha256": "22d2f259b90b96b92208a3a15eac7c164b2ab2ab3a2b574850a7f4c1221c7584",
+            "rows": 866553,
+            "set_rows": 177
+          },
+          "M_2extBase_SNP_AFR_1pt": {
+            "ordered_bits_sha256": "002878e9ed0d3921a238d08d714d420beab4cbc72e32fe67585b2db336940f92",
+            "rows": 866553,
+            "set_rows": 20640
+          },
+          "M_2extBase_SNP_AMR_1pt": {
+            "ordered_bits_sha256": "df49c8faefaecc24689024f7132d7cd8627d315928a9ea744007b48fe93f6a72",
+            "rows": 866553,
+            "set_rows": 9802
+          },
+          "M_2extBase_SNP_EAS_1pt": {
+            "ordered_bits_sha256": "7720cf1dd925cf57f64a9fc953da17fea7a02c0423563ebc5188f54cc42546e3",
+            "rows": 866553,
+            "set_rows": 8010
+          },
+          "M_2extBase_SNP_EUR_1pt": {
+            "ordered_bits_sha256": "bb31b938da09be63b3f077da963ec17e71c6a5ee056bc89582ed62b183dc6c7b",
+            "rows": 866553,
+            "set_rows": 8887
+          },
+          "M_2extBase_SNP_SAS_1pt": {
+            "ordered_bits_sha256": "c50d08f86c012748ab983a4167144058b22c3ae9530bfa97d2374b730a44738a",
+            "rows": 866553,
+            "set_rows": 9357
+          },
+          "M_2extBase_SNPcommon_1pt": {
+            "ordered_bits_sha256": "a3f56875918332382cc51c9e85e7c7c8ad34872ebf82b776e2898fdb6954841b",
+            "rows": 866553,
+            "set_rows": 13299
+          },
+          "M_2extBase_SNPcommon_5pt": {
+            "ordered_bits_sha256": "96c79448060999edef270a50c6a7617cd6d78e221505d49740fff1056519ce1b",
+            "rows": 866553,
+            "set_rows": 5233
+          },
+          "M_SNP_AFR_1pt": {
+            "ordered_bits_sha256": "6cbd6b4cc660a72ab2ae41451a964779845d99382aa45ce43f0f1dba9c1bfcce",
+            "rows": 866553,
+            "set_rows": 35420
+          },
+          "M_SNP_AMR_1pt": {
+            "ordered_bits_sha256": "6a6f8c2bc86a9d9ad9fcf01bd7fe08657ba54b9f987aca5921570cb133b08c2d",
+            "rows": 866553,
+            "set_rows": 18629
+          },
+          "M_SNP_EAS_1pt": {
+            "ordered_bits_sha256": "f84a80c16635ee31dc757fe70b300cd835ccb96535ea9b376c3d49288541ccb0",
+            "rows": 866553,
+            "set_rows": 15281
+          },
+          "M_SNP_EUR_1pt": {
+            "ordered_bits_sha256": "d330af6d8e1e33f29796edabef62f779dfb32c16fe8d77063a84de8c0d679301",
+            "rows": 866553,
+            "set_rows": 17076
+          },
+          "M_SNP_SAS_1pt": {
+            "ordered_bits_sha256": "1e92470bd5cca0daacc2db356b22d4cc66d31a9115c6f2e3407d7d17bc5c5acd",
+            "rows": 866553,
+            "set_rows": 17780
+          },
+          "M_SNPcommon_1pt": {
+            "ordered_bits_sha256": "57fbbde80a4f5302c42e702b5d1eb64d3bafa0ff64e6a351094071faf749e77c",
+            "rows": 866553,
+            "set_rows": 24370
+          },
+          "M_SNPcommon_5pt": {
+            "ordered_bits_sha256": "b536b3504a91ae941448ae1ce4297e64480abced5a3348675ff7743bbfddf7ba",
+            "rows": 866553,
+            "set_rows": 10861
+          },
+          "M_general": {
+            "ordered_bits_sha256": "c50d17b1c007956461971fb37e1823a29160b8154ae98b5fa9b5306e155dcbb3",
+            "rows": 866553,
+            "set_rows": 44339
+          },
+          "M_mapping": {
+            "ordered_bits_sha256": "cc9fd806485c09e7df33376a270c227504f45a66feb78137ed7c6b9e49121493",
+            "rows": 866553,
+            "set_rows": 428
+          },
+          "M_nonuniq": {
+            "ordered_bits_sha256": "0b80d5d256f452a4c8344a48ef05d640cf28cd0a9983132cbcc24455a045029f",
+            "rows": 866553,
+            "set_rows": 28833
+          }
+        }
+      },
+      "ordered_full_ids_sha256": "3b534fac880814912d705ff7961d3497916dbdb1ac859a54809d971825ad608a",
+      "ordered_full_row_lineage_sha256": "fc8c6021b0a1ab95b483f4df9422e11a4dbffd6dc790357bf1b9299495480b50",
+      "probe_kinds": {
+        "ch": 2932,
+        "other": 635,
+        "recognized_cpg": 862927,
+        "rs": 59
+      },
+      "replicate_extra_rows": 0,
+      "replicate_groups": 0,
+      "row_lineage_columns": [
+        "Probe_ID",
+        "M",
+        "U",
+        "col",
+        "recognized_cpg_id",
+        "CpG_chrm",
+        "CpG_beg",
+        "strand",
+        "mapQ",
+        "ext"
+      ]
+    },
+    "EPICv2": {
+      "channels": {
+        "2": 809395,
+        "G": 45692,
+        "R": 82603
+      },
+      "chromosomes": {
+        "NA": 636,
+        "chr1": 87681,
+        "chr10": 45243,
+        "chr11": 52375,
+        "chr12": 48456,
+        "chr13": 23017,
+        "chr14": 31758,
+        "chr14_GL000009v2_random": 5,
+        "chr14_GL000194v1_random": 5,
+        "chr14_GL000225v1_random": 4,
+        "chr14_KI270726v1_random": 1,
+        "chr15": 30704,
+        "chr15_KI270727v1_random": 8,
+        "chr16": 39382,
+        "chr16_KI270728v1_random": 11,
+        "chr17": 47923,
+        "chr18": 17415,
+        "chr19": 40159,
+        "chr1_KI270706v1_random": 3,
+        "chr1_KI270711v1_random": 2,
+        "chr1_KI270712v1_random": 2,
+        "chr1_KI270713v1_random": 1,
+        "chr2": 69655,
+        "chr20": 26194,
+        "chr21": 11404,
+        "chr22": 20203,
+        "chr22_KI270731v1_random": 1,
+        "chr22_KI270733v1_random": 5,
+        "chr22_KI270734v1_random": 2,
+        "chr22_KI270879v1_alt": 1,
+        "chr3": 53126,
+        "chr3_GL000221v1_random": 4,
+        "chr4": 39313,
+        "chr4_GL000008v2_random": 3,
+        "chr5": 47343,
+        "chr6": 56088,
+        "chr7": 49146,
+        "chr8": 41648,
+        "chr9": 33768,
+        "chr9_KI270719v1_random": 2,
+        "chrM": 10,
+        "chrUn_GL000213v1": 4,
+        "chrUn_GL000214v1": 1,
+        "chrUn_GL000216v2": 2,
+        "chrUn_GL000218v1": 4,
+        "chrUn_GL000219v1": 1,
+        "chrUn_GL000220v1": 4,
+        "chrUn_KI270442v1": 1,
+        "chrUn_KI270741v1": 2,
+        "chrUn_KI270742v1": 1,
+        "chrUn_KI270743v1": 4,
+        "chrUn_KI270744v1": 2,
+        "chrUn_KI270745v1": 2,
+        "chrUn_KI270747v1": 1,
+        "chrUn_KI270748v1": 1,
+        "chrUn_KI270749v1": 1,
+        "chrUn_KI270750v1": 1,
+        "chrUn_KI270751v1": 1,
+        "chrX": 23595,
+        "chrY": 1355
+      },
+      "distinct_full_ids": 937690,
+      "distinct_recognized_cpg_groups": 926858,
+      "extension": {
+        ".": 875618,
+        "C": 46344,
+        "T": 15728
+      },
+      "full_probe_rows": 937690,
+      "group_conflict_flags": {
+        "channel_conflict": 97,
+        "coordinate_conflict": 25,
+        "strand_conflict": 45,
+        "unavailable": 1
+      },
+      "group_disposition_precedence": [
+        "unavailable",
+        "coordinate_conflict",
+        "strand_conflict",
+        "channel_conflict",
+        "consistent"
+      ],
+      "group_dispositions": {
+        "channel_conflict": 77,
+        "consistent": 926723,
+        "coordinate_conflict": 25,
+        "strand_conflict": 32,
+        "unavailable": 1
+      },
+      "input_sha256": {
+        "coordinates": "6c2213eff46a14a1cb414f60b2f12ec25bfce949c2419498a919c316aa9be12e",
+        "extension": "4872dab7ec1e8db7ed99c24a3990137478bdd8b659ea60f821230eb352692938",
+        "mask": "7463ce67bb26904e8ef236f1befffbac8db1c2e4ac07fc3d6d7eb2b8072782d0",
+        "mask_index": "00b94541b3c8083d65e861ca1ccae1dc9a1093172591ea9c4dc539f3eadd290e",
+        "ordering": "52f8c45dc9d90c59367e020489a295b4b0c4f434e20930c44fe6cc079ba2de7d"
+      },
+      "mapQ": {
+        "0": 12878,
+        "1": 1499,
+        "10": 268,
+        "11": 1003,
+        "12": 217,
+        "13": 911,
+        "14": 683,
+        "15": 816,
+        "16": 1709,
+        "17": 82,
+        "18": 1814,
+        "19": 78,
+        "2": 485,
+        "20": 818,
+        "21": 1,
+        "22": 1026,
+        "25": 2,
+        "26": 1,
+        "28": 1759,
+        "29": 2,
+        "3": 1171,
+        "31": 7,
+        "32": 3249,
+        "33": 1,
+        "34": 1,
+        "35": 2026,
+        "36": 3,
+        "37": 1,
+        "38": 1,
+        "39": 1556,
+        "4": 1326,
+        "40": 1,
+        "41": 4,
+        "42": 6399,
+        "43": 1,
+        "44": 1,
+        "45": 4,
+        "46": 5389,
+        "48": 2,
+        "49": 1,
+        "5": 762,
+        "50": 5040,
+        "51": 2,
+        "52": 3,
+        "53": 6637,
+        "55": 1,
+        "56": 2,
+        "57": 6956,
+        "59": 11,
+        "6": 1920,
+        "60": 865518,
+        "7": 428,
+        "8": 1922,
+        "9": 656,
+        "NA": 636
+      },
+      "mapping": {
+        "autosomal": 912001,
+        "other_contig": 25053,
+        "unmapped": 636
+      },
+      "mask_lineage": {
+        "extension_lineage": "provider extension file excludes M_general-masked probes",
+        "extension_mask_exclusion_recomputed": true,
+        "index_structure_qualified": true,
+        "mask_bits_decoded": true,
+        "mask_row_count_checked": true,
+        "mask_semantics_qualified": false,
+        "masks_applied": false,
+        "native_mask_receiving_qualified": true,
+        "offset_encoding": "BGZF virtual offset (compressed byte offset << 16 | block offset)",
+        "track_count": 25,
+        "tracks": [
+          "M_1baseSwitchSNP_AFR_1pt",
+          "M_1baseSwitchSNP_AMR_1pt",
+          "M_1baseSwitchSNP_EAS_1pt",
+          "M_1baseSwitchSNP_EUR_1pt",
+          "M_1baseSwitchSNP_SAS_1pt",
+          "M_1baseSwitchSNPcommon_1pt",
+          "M_1baseSwitchSNPcommon_5pt",
+          "M_2extBase_SNP_AFR_1pt",
+          "M_2extBase_SNP_AMR_1pt",
+          "M_2extBase_SNP_EAS_1pt",
+          "M_2extBase_SNP_EUR_1pt",
+          "M_2extBase_SNP_SAS_1pt",
+          "M_2extBase_SNPcommon_1pt",
+          "M_2extBase_SNPcommon_5pt",
+          "M_SNP_AFR_1pt",
+          "M_SNP_AMR_1pt",
+          "M_SNP_EAS_1pt",
+          "M_SNP_EUR_1pt",
+          "M_SNP_SAS_1pt",
+          "M_SNPcommon_1pt",
+          "M_SNPcommon_5pt",
+          "M_general",
+          "M_mapping",
+          "M_nonuniq",
+          "M_uncorr_titration"
+        ]
+      },
+      "native_reference": {
+        "Q_equals_M_general": true,
+        "Q_vs_M_general": {
+          "M_general_only": 0,
+          "Q_only": 0,
+          "both": 31983,
+          "neither": 905707
+        },
+        "bit_hash_encoding": "ASCII 0 or 1 followed by LF for each ordering row",
+        "extension_codes": {
+          "0": 875618,
+          "1": 46344,
+          "2": 15728
+        },
+        "extension_mask_exclusion_recomputed": true,
+        "full_lineage_columns": [
+          "Probe_ID",
+          "M",
+          "U",
+          "col",
+          "CpG_chrm",
+          "CpG_beg",
+          "strand",
+          "mapQ",
+          "ext",
+          "M_1baseSwitchSNP_AFR_1pt",
+          "M_1baseSwitchSNP_AMR_1pt",
+          "M_1baseSwitchSNP_EAS_1pt",
+          "M_1baseSwitchSNP_EUR_1pt",
+          "M_1baseSwitchSNP_SAS_1pt",
+          "M_1baseSwitchSNPcommon_1pt",
+          "M_1baseSwitchSNPcommon_5pt",
+          "M_2extBase_SNP_AFR_1pt",
+          "M_2extBase_SNP_AMR_1pt",
+          "M_2extBase_SNP_EAS_1pt",
+          "M_2extBase_SNP_EUR_1pt",
+          "M_2extBase_SNP_SAS_1pt",
+          "M_2extBase_SNPcommon_1pt",
+          "M_2extBase_SNPcommon_5pt",
+          "M_SNP_AFR_1pt",
+          "M_SNP_AMR_1pt",
+          "M_SNP_EAS_1pt",
+          "M_SNP_EUR_1pt",
+          "M_SNP_SAS_1pt",
+          "M_SNPcommon_1pt",
+          "M_SNPcommon_5pt",
+          "M_general",
+          "M_mapping",
+          "M_nonuniq",
+          "M_uncorr_titration",
+          "Q"
+        ],
+        "full_probe_rows": 937690,
+        "limitation": "SeSAMe and YAME share the pinned codec. This tests native positional receiving and Q selection, not an independent decoder, R-mask concordance or array preprocessing.",
+        "mask_bits_decoded": true,
+        "mask_row_count_checked": true,
+        "mask_semantics_qualified": false,
+        "masks_applied_to_array": false,
+        "native_Q": {
+          "matches_yame_selected_track_union": true,
+          "ordered_bits_sha256": "6945201b1c310da0a16d427cfcc5a9365a19fb8b359806395dae2e5937acfcac",
+          "rows": 937690,
+          "set_rows": 31983,
+          "tracks": [
+            "M_1baseSwitchSNPcommon_5pt",
+            "M_2extBase_SNPcommon_5pt",
+            "M_mapping",
+            "M_nonuniq",
+            "M_SNPcommon_5pt"
+          ]
+        },
+        "native_mask_receiving_qualified": true,
+        "native_ordering_coordinates_extension_received": true,
+        "ordered_full_reference_and_mask_sha256": "0f6dfd16824ca3020d4832398216ad3ccf4b7d13b0efe92db4b67582d25c4a3a",
+        "real_array_parity_accepted": false,
+        "scientific_admitted": false,
+        "status": "passed_native_reference_receiving_only",
+        "track_count": 25,
+        "tracks": {
+          "M_1baseSwitchSNP_AFR_1pt": {
+            "ordered_bits_sha256": "69808c197394a9a57ea2e28aafcdffe1954c487549586367751d5dbd9d22771d",
+            "rows": 937690,
+            "set_rows": 163
+          },
+          "M_1baseSwitchSNP_AMR_1pt": {
+            "ordered_bits_sha256": "81fb2ae1b5ee2f22f697591d3e93e85644282cc803839fe2f8d8829f008e319b",
+            "rows": 937690,
+            "set_rows": 56
+          },
+          "M_1baseSwitchSNP_EAS_1pt": {
+            "ordered_bits_sha256": "894cfb3eac0cdb70ce026d790c86afb74eac043235f7cae1d06735befe2a3ac3",
+            "rows": 937690,
+            "set_rows": 59
+          },
+          "M_1baseSwitchSNP_EUR_1pt": {
+            "ordered_bits_sha256": "13a95b3760d3b237511fd56ffa4f2703897f9369e489eafbac63a085e9c6b1b5",
+            "rows": 937690,
+            "set_rows": 53
+          },
+          "M_1baseSwitchSNP_SAS_1pt": {
+            "ordered_bits_sha256": "310eb051a2b9928ece086f8351194c2239ce5accce3565f3ae8c7b9060fada9c",
+            "rows": 937690,
+            "set_rows": 75
+          },
+          "M_1baseSwitchSNPcommon_1pt": {
+            "ordered_bits_sha256": "c1f106f75b7cb26aae6576ff9be5253af13fb65b5dd4c98471a1f31e440f0a1b",
+            "rows": 937690,
+            "set_rows": 43
+          },
+          "M_1baseSwitchSNPcommon_5pt": {
+            "ordered_bits_sha256": "c4994bc15bdfe8d23d52b8993c1eeb3bc91103f8bc1b8fbbdd9806fd1679388e",
+            "rows": 937690,
+            "set_rows": 26
+          },
+          "M_2extBase_SNP_AFR_1pt": {
+            "ordered_bits_sha256": "3ecb3bd6960a80be35da857e42ab79521ccb7b490e7fac19450ecfc237dc7485",
+            "rows": 937690,
+            "set_rows": 17395
+          },
+          "M_2extBase_SNP_AMR_1pt": {
+            "ordered_bits_sha256": "2cf9bb9954c997d455d3afbfdfba96962672d08263bf66c9544a604a0106c970",
+            "rows": 937690,
+            "set_rows": 7284
+          },
+          "M_2extBase_SNP_EAS_1pt": {
+            "ordered_bits_sha256": "1ff238ec354ed3b58bbbd5eafca91a796d0d3c5d61a426e67ce3448df71140dc",
+            "rows": 937690,
+            "set_rows": 6960
+          },
+          "M_2extBase_SNP_EUR_1pt": {
+            "ordered_bits_sha256": "89d48552bfdf9d728e4246924e1d3907ca6282529348a7e89daa2335920f6d96",
+            "rows": 937690,
+            "set_rows": 7225
+          },
+          "M_2extBase_SNP_SAS_1pt": {
+            "ordered_bits_sha256": "9b3d9f972098dc9543538797682f473276dcb475af0d0d6f9eff2e9fde0f61b9",
+            "rows": 937690,
+            "set_rows": 7852
+          },
+          "M_2extBase_SNPcommon_1pt": {
+            "ordered_bits_sha256": "ae9a2dd6c9a0d9946781a9bead8b7b1ff4ccf5edd86870d7b91a2e4fb121036f",
+            "rows": 937690,
+            "set_rows": 7533
+          },
+          "M_2extBase_SNPcommon_5pt": {
+            "ordered_bits_sha256": "b7150a69ebc318419f054c65d685dd0244727f40ef41d600f9ab7a755944e2ae",
+            "rows": 937690,
+            "set_rows": 4354
+          },
+          "M_SNP_AFR_1pt": {
+            "ordered_bits_sha256": "928588885ae40cbc393e120d40ebc9d4747604a3a58a31ce21997a75446c1fb0",
+            "rows": 937690,
+            "set_rows": 24533
+          },
+          "M_SNP_AMR_1pt": {
+            "ordered_bits_sha256": "f5f7915785bc0f5e7f8c07b30bb7f453a49d04bf626aaf6f0f72cae1d295f8e6",
+            "rows": 937690,
+            "set_rows": 9554
+          },
+          "M_SNP_EAS_1pt": {
+            "ordered_bits_sha256": "42f75f3d5e1a571bf20725a22f93123769710299ffd6402c272551ebd01de131",
+            "rows": 937690,
+            "set_rows": 9181
+          },
+          "M_SNP_EUR_1pt": {
+            "ordered_bits_sha256": "71146d701032765bc27b3f9b34973c5ecafc0b965ff086cfa4338b8dce4cef03",
+            "rows": 937690,
+            "set_rows": 9554
+          },
+          "M_SNP_SAS_1pt": {
+            "ordered_bits_sha256": "8f4680706f431d1cff42960f27ab0edc9c24be0b2ec5deeab06a57bba847b87a",
+            "rows": 937690,
+            "set_rows": 10449
+          },
+          "M_SNPcommon_1pt": {
+            "ordered_bits_sha256": "7eaacb44fe0fa99d8b198cf2ee758cc099fb66f7b6b7a0975f93d8564c2da46c",
+            "rows": 937690,
+            "set_rows": 9778
+          },
+          "M_SNPcommon_5pt": {
+            "ordered_bits_sha256": "aefa09bfbb2323bd13f3745ba54c171378bc261d44a97fdf6f57a1105758fb66",
+            "rows": 937690,
+            "set_rows": 5247
+          },
+          "M_general": {
+            "ordered_bits_sha256": "6945201b1c310da0a16d427cfcc5a9365a19fb8b359806395dae2e5937acfcac",
+            "rows": 937690,
+            "set_rows": 31983
+          },
+          "M_mapping": {
+            "ordered_bits_sha256": "647a081520ca4fb14598d33995bea76fa823ae40069f2a26ee445d52559be06b",
+            "rows": 937690,
+            "set_rows": 598
+          },
+          "M_nonuniq": {
+            "ordered_bits_sha256": "2dccab0520c16f6f932b8e47d7bdcba61e28077d7724433958b6f1affa137681",
+            "rows": 937690,
+            "set_rows": 22685
+          },
+          "M_uncorr_titration": {
+            "ordered_bits_sha256": "89c00f7ee26e49f7265550d0bcdbe25b311d32182cf3a95cfe259dbed079f175",
+            "rows": 937690,
+            "set_rows": 19330
+          }
+        }
+      },
+      "ordered_full_ids_sha256": "209088f2f72dea088e49413927901a4b2e4908113af9bd7049bae4d2eb7db15c",
+      "ordered_full_row_lineage_sha256": "bc2df7a51df556bbc9eaa734f92a99dfb91bf5763a74ac65043de886afe97d46",
+      "probe_kinds": {
+        "ch": 2914,
+        "nv": 824,
+        "other": 635,
+        "recognized_cpg": 933252,
+        "rs": 65
+      },
+      "replicate_extra_rows": 6394,
+      "replicate_groups": 5222,
+      "row_lineage_columns": [
+        "Probe_ID",
+        "M",
+        "U",
+        "col",
+        "recognized_cpg_id",
+        "CpG_chrm",
+        "CpG_beg",
+        "strand",
+        "mapQ",
+        "ext"
+      ]
+    }
+  },
+  "python": "3.15.2",
+  "raw_reference_files_retained": false,
+  "real_array_parity_accepted": false,
+  "reference_revision": "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+  "schema_version": 1,
+  "scientific_admitted": false,
+  "source_revision": "d37b1833ccb3193bdebddc4f06d0362b88eb5787",
+  "status": "passed_native_reference_receiving_only"
+}

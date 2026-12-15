@@ -1,0 +1,228 @@
+{
+  "schema_version": 1,
+  "record_type": "wave5_workstreams_receiving_reconciliation",
+  "recorded_on": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "base_main_commit": "cdc034eefbfb8074ae1a3685e4a87864e4205439",
+  "reconciled_count": 9,
+  "retained_active_packages": [
+    "WP-ASSURANCE-01",
+    "WP-RD-NATIVE-PARITY-01",
+    "WP-T02-REGIONAL-PATHWAY-01",
+    "WP-VENOMICS-RERUN-01"
+  ],
+  "retained_active_notes": {
+    "WP-T02-REGIONAL-PATHWAY-01": "Kept active because PRs #273, #298, and #302 delivered synthetic calibration and config freeze only; real GSE97362/GSE116300 execution and N2 searches remain open.",
+    "WP-VENOMICS-RERUN-01": "Kept active while PR #304 awaits revision-bound verify.py execution receipt."
+  },
+  "empirical_milestone_promotion": false,
+  "followup_merges": [
+    {
+      "work_package": "WP-T06-PGX-REPLAY-QC-01",
+      "pull_request": 305,
+      "accepted_head_sha": "c75340f654b45b85b26b41c31b15e722bc2803ef",
+      "receiving_commit_sha": "cdc034eefbfb8074ae1a3685e4a87864e4205439",
+      "note": "Post-receiving PGx early-VIT QC repair merged cleanly after PR #281."
+    }
+  ],
+  "packages": [
+    {
+      "work_package": "WP-PARALLEL-RECEIVING-01",
+      "disposition": "received",
+      "final_pull_request": 303,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/303",
+      "branch": "maintenance/parallel-workstreams-receiving-20261215",
+      "accepted_head_sha": "c600b7ad2e31d3956be14bd09d9e3a62f6978fc0",
+      "receiving_commit_sha": "cfa0545563ccb7e4b7f879c43976345f5e0e5516",
+      "merged_at": "2026-12-15T07:15:45Z",
+      "head_strict_verification": {
+        "id": 152338831673,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49485424236/job/152338831673"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152342074007,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49486403515/job/152342074007"
+      }
+    },
+    {
+      "work_package": "WP-T03-PROVENANCE-ADAPTER-01",
+      "disposition": "received",
+      "final_pull_request": 306,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/306",
+      "branch": "science/t03-provenance-adapter-20261215",
+      "accepted_head_sha": "3fdecd35a8e2c948bc47e47d56dfe47850042beb",
+      "receiving_commit_sha": "97eb655e0bbd1ce2da9b876cc3253922a46d6591",
+      "merged_at": "2026-12-15T11:49:08Z",
+      "head_strict_verification": {
+        "id": 152497806890,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49531748257/job/152497806890"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152502291523,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49533106117/job/152502291523"
+      }
+    },
+    {
+      "work_package": "WP-T06-KINETIC-IDENTIFIABILITY-01",
+      "disposition": "received",
+      "final_pull_request": 307,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/307",
+      "branch": "science/t06-kinetic-identifiability-20261215",
+      "accepted_head_sha": "ce90a5067e1a1782ee85f29350c2105703bda67d",
+      "receiving_commit_sha": "4b5ef7cc9f1fd9bd2607c23b1da29ae14f44e2e8",
+      "merged_at": "2026-12-15T11:06:22Z",
+      "head_strict_verification": {
+        "id": 152470484539,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49523928689/job/152470484539"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152476497280,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49525689879/job/152476497280"
+      }
+    },
+    {
+      "work_package": "WP-T07-BACKEND-PARITY-01",
+      "disposition": "received",
+      "final_pull_request": 308,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/308",
+      "branch": "science/t07-backend-parity-20261215",
+      "accepted_head_sha": "d667c90c63121e42a27d4aafcef1c01b458a0a14",
+      "receiving_commit_sha": "867acb979c71771a4864de7d27e64df0342309f3",
+      "merged_at": "2026-12-15T10:56:14Z",
+      "head_strict_verification": {
+        "id": 152465233820,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49522450801/job/152465233820"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152470190902,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49523867092/job/152470190902"
+      }
+    },
+    {
+      "work_package": "WP-V02-IRUKANDJI-FEASIBILITY-01",
+      "disposition": "received",
+      "final_pull_request": 309,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/309",
+      "branch": "science/v02-irukandji-feasibility-20261215",
+      "accepted_head_sha": "d230c218b71a16a848b1501882e0e41deb60e91e",
+      "receiving_commit_sha": "2671d9ebb5c4449e8145346aff5f7691069d07df",
+      "merged_at": "2026-12-15T11:13:28Z",
+      "head_strict_verification": {
+        "id": 152476713572,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49525752101/job/152476713572"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152480888147,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49526951880/job/152480888147"
+      }
+    },
+    {
+      "work_package": "WP-T04-SBC-GRADIENT-01",
+      "disposition": "received",
+      "final_pull_request": 310,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/310",
+      "branch": "science/t04-sbc-gradient-20261215",
+      "accepted_head_sha": "03832e49ed1a4f1d27a5e70cef76e6ba5d10a208",
+      "receiving_commit_sha": "de39bb4b11a6dd0a75aad1f241cd8b5d0585c77c",
+      "merged_at": "2026-12-15T11:20:38Z",
+      "head_strict_verification": {
+        "id": 152481085630,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49527008694/job/152481085630"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152485280418,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49528220466/job/152485280418"
+      }
+    },
+    {
+      "work_package": "WP-T02-E1-COVARIATE-01",
+      "disposition": "received",
+      "final_pull_request": 311,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/311",
+      "branch": "science/t02-e1-covariate-audit-20261215",
+      "accepted_head_sha": "fa6827c09034bc7717f2471b60df000f50a0f854",
+      "receiving_commit_sha": "196c6e1a893ea0b9a0ef7b80718e8e834d3460e7",
+      "merged_at": "2026-12-15T11:30:57Z",
+      "head_strict_verification": {
+        "id": 152485641008,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49528265405/job/152485641008"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152491565587,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49530020150/job/152491565587"
+      }
+    },
+    {
+      "work_package": "WP-A04-CII-READINESS-01",
+      "disposition": "received",
+      "final_pull_request": 312,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/312",
+      "branch": "assurance/cii-renovate-readiness-20261215",
+      "accepted_head_sha": "5af72a4d4e5c7b4246fb7cb6b00ffe0282f35f62",
+      "receiving_commit_sha": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b",
+      "merged_at": "2026-12-15T11:41:15Z",
+      "head_strict_verification": {
+        "id": 152491867315,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49530052810/job/152491867315"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152497468223,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49531706234/job/152497468223"
+      }
+    },
+    {
+      "work_package": "WP-T05-E6-ESCALATION-01",
+      "disposition": "received",
+      "final_pull_request": 313,
+      "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/313",
+      "branch": "science/t05-e6-escalation-20261215",
+      "accepted_head_sha": "0608affba2bed1c13cf1255869fc215210ce9a24",
+      "receiving_commit_sha": "fdd2c10c8ffa5b7d99d3e3772bbe837712179ab0",
+      "merged_at": "2026-12-15T10:46:15Z",
+      "head_strict_verification": {
+        "id": 152460026835,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49520952909/job/152460026835"
+      },
+      "receiving_main_strict_verification": {
+        "id": 152463996336,
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49522097030/job/152463996336"
+      }
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+source_field,domain,supplied_dictionary_name,permitted_interpretation,does_not_establish,new_literal_review
+CSIRO_ID,source_identity,CSIRO_ID,Source release row key,"Unique person, clinical event or independent report",false
+EVENT_TYPE,source_classification,EVENT_TYPE,Literal source class; this audit selects exact sting,Confirmed syndrome or verified species,false
+STATE,location,STATE,Source state,"Care location, domicile or reporting origin",false
+REGION,location,REGION,Source geographic region,Clinical catchment or exposure denominator,false
+LOCAL_GOV_AREA,location,LOCAL_GOV_AREA,Source local government area,Verified residence or unique event,false
+MAIN_LOCALITY,location,MAIN_LOCALITY,Source locality label,"Exact position, care site or person identity",false
+SITE_INFO,location,SITE_INFO,Verbatim reported site details,Independent identity or clinical chronology,false
+YEAR,calendar,YEAR,Source event-year value with associated precision fields,An exact complete event date,false
+MONTH,calendar,MONTH,Source event-month value with range/precision context,An exact date from a placeholder or imputed month,false
+DAY,calendar,DAY,Source day value with range/precision context,An exact day without checking DATE_RANGE and EXACT_DATE,false
+DATE_RANGE,calendar,DATE_RANGE,Source possible date interval or description,A point date or multiple distinct events,false
+TIME,calendar,EVENT_TIME,Source time literal; preserve precision and unknown coding,"Onset, presentation or first reporting time",false
+EXACT_DATE,calendar_precision,EXACT_DATE,Source exactness flag; interpret with date range,Flag absence means a verified exact date,false
+EXACT_TIME,calendar_precision,EXACT_TIME,Source exactness flag; preserve unknown coding,Flag absence means a verified exact time,false
+TIME_REPORTED,calendar_narrative,TIME_REPORTED,Reported timing description in source dictionary,Timestamp of first notification based on header alone,false
+EVENT_RECORDED,calendar_narrative,EVENT_RECORDED,Reported date or period description,First-ever report or clinical record creation time,false
+EVENT_COMMENTS,mixed_narrative,EVENT_COMMENTS,"Review literal clinical statements, groups, citations and uncertainty separately",Every copied comment describes the particular individual row,true
+LAT,location,LAT,Supplied latitude with stated accuracy,Independent exposure location validation,false
+LON,location,LON,Supplied longitude with stated accuracy,Independent exposure location validation,false
+LOCATION_ACCURACY,location_precision,LOCATION_PRECISION,Supplied location accuracy category,Numerical error bounds without documented definition,false
+EVENT_ONSHORE_OFFSHORE,location,EVENT_OFFSHORE_ONSHORE,Source onshore/offshore or environment category,Activity or confirmed exposure mechanism,false
+LOCATION_COMMENTS,location_narrative,LOCATION_COMMENTS,Verbatim source location context; prior full-field review retained,"A clinical symptom, unique person or care stage",false
+WATER_DEPTH_M,exposure_context,WATER_DEPTH_M,"Reported water depth, with source unit in field name",Depth for blank rows or causal dose,false
+AGE,demographic,AGE,Supplied age literal and source context; no new normalization in this audit,"Exact adult age, age at every event, or pediatric threshold without units",false
+SEX,demographic,SEX,Literal supplied category; dictionary uses gender terminology,A validated sex/gender construct or an imputed missing category,false
+HOME,demographic,HOME,Supplied home state/country context,Complete residence or ethnicity,false
+HOSPITAL,care_context,HOSPITAL,Named or described care facility; reuse reviewed care assertions,"First care, first reporter, ordered transfer or verified admission",false
+RETRIEVAL,care_context,RETRIEVAL,Reported transport wording; reuse reviewed care assertions,"Completed retrieval, first care or entire sequence from nonblank alone",false
+STING_SITE_REPORTED,sting_context,STING_SITE_REPORTED,Verbatim reported body site; preserve alongside standardised field,Exact anatomy beyond literal text or independently confirmed lesion,false
+STING_SITE_BODY,sting_context,STING_SITE_BODY,Source standardised body-area label,Independent anatomical confirmation or single sting,true
+NUMBER_STINGS,sting_context,NUMBER_STINGS,Source count literal; numeric/range/uncertainty retained unparsed,Exact exposure dose or number of unique cases,true
+VISIBLE_STING,local_finding,VISIBLE_STING,"Explicit marks, their description and denial where stated",No mark because the field is blank,true
+PPE_WORN,exposure_context,PPE_WORN,Reported protective-equipment wording and uncertainty,Protection efficacy or absent PPE from a blank,true
+PATIENT_COMMENTS,mixed_narrative,PATIENT_COMMENTS,Cell-text-only clinical statements and qualifiers with exact spans,Current patient truth from a copied/group or historical statement,true
+TIME_TO_ONSET,symptom_timing,TIME_TO_ONSET,"Source delay wording, units, range and anchor only when explicit",Minutes or an onset delay from every populated value,true
+PATIENT_CONDITION,clinical_status,PATIENT_CONDITION,Literal condition/symptom domains and explicit qualifiers,A diagnosis or validated severity scale,true
+BLOOD_PRESSURE,measurement,BLOOD_PRESSUREL,"Exact readings or interpretation, measurement status and context","Units, normality, systolic/diastolic pairing, measurement time or hypertension threshold",true
+NAUSEA_VOMITING,symptom,NAUSEA,Separate nausea and vomiting polarity when source permits,Both symptoms from any nonblank or combined yes label,true
+PAIN,symptom,PAIN,Explicit pain/site/intensity wording,No pain in blank rows or inferred severity from treatment,true
+SWEATING,symptom,SWEATING,Explicit sweating/locality/denial/uncertainty wording,Sweating from appearance or unrelated temperature text,true
+TREATMENT,management,TREATMENT,"Separate administration, bare mention, recommendation, response and care-only text",Receipt or efficacy from any nonblank drug/facility mention,true
+DISCHARGED,disposition,DISCHARGED,Reported discharge or disposition literal; timing anchor may be unresolved,"Complete recovery, discharge alive or a length of stay without evidence",true
+ONGOING_SYMPTOMS,follow_up,ONGOING_SYMPTOMS,Persistent/resolved symptom wording with explicit time context,Systematic follow-up or no sequelae when blank,true
+NEMATO_SAMPLES,identification,NEMATO_SAMPLES,Sample collection/testing/result wording with separate uncertainty,A confirmed culprit species or negative test when not taken,true
+SPECIES_NAME,attribution,SPECIES_NAME,"Supplied taxon attribution, independent of syndrome classification","Confirmed organism, laboratory identification or Irukandji diagnosis",true
+PATROL,site_context,PATROL,Beach patrol characteristic as supplied,"A reporting agent, actual contact or treatment provider",false
+CURATOR,provenance,CURATOR,Supplied data-source/curation attribution,"First reporter, treating clinician or firsthand observation",false
+DATA_CODE,rights,DATA_CODE,Source access code; preserve governing notice,New disclosure permission or semantic clinical evidence,false
+PUBLIC_REFERENCE,provenance,PUBLIC_REFERENCE,Supplied report/citation identity with original overlap ledger,"Retrieved/verified original report, unique patient or first report",false
+ENTERED_BY,administrative,ENTERED_BY,Data-entry attribution,Clinical observer or first reporter,false
+ENTERED_DATE,administrative,ENTERED_DATE,Source data-entry date,"Event date, first report or time of care",false

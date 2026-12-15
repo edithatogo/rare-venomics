@@ -1,0 +1,153 @@
+{
+  "id": "WP-VENOM-SOURCE-CONTRACTS-02",
+  "objective": "Preserve reviewed multi-report associations in V01 and repair bounded T06 source identity, count and response-integrity contracts without changing frozen scientific evidence.",
+  "status": "received",
+  "milestones": [
+    "V01.extraction_method",
+    "T06.allergy_response_results",
+    "T09.hf_publication"
+  ],
+  "integrator": "root",
+  "branch": "fix/venom-source-relationships-20261213",
+  "pull_request": 246,
+  "acceptance": [
+    "Keep legacy V01 v1/v2 packet and mapping behavior; explicitly version multi-report mappings and preserve supplied-citation versus possible-report uncertainty.",
+    "Validate all shared source, report, event and person dependence, including excluded bridging documents, before admitting development/evaluation partitions.",
+    "Validate an additive private serialization retaining all840 supplied-citation associations across861 documents and the unchanged single conservative group; preserve original mappings, annotation, adjudication, freeze and results byte-for-byte.",
+    "T06 rejects malformed/missing counts, hash or request mismatches and existing outputs before source IO; preserve primary-gene versus synonym-only or unresolved candidates and bounded query semantics.",
+    "Preserve actual pre-change failures, original source snapshots, independent reviews and full candidate/current-main native-hook and hosted evidence.",
+    "Publish only reviewed code, invented qualification and aggregate source QA via the existing trusted publisher, with zero new scientific consumers and immutable read-back."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/v01-toxinology/index.md",
+    "conductor/tracks/t06-toxin/index.md",
+    "research/qualification/venom-source-contracts-2026-12-13/pr241-receiving.json",
+    "research/qualification/venom-source-contracts-2026-12-13/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "scripts/clinical_annotation_intake.py",
+        "scripts/v01_agent_reference_eval.py",
+        "scripts/tests/test_clinical_annotation_intake.py",
+        "scripts/tests/test_v01_agent_reference_eval.py",
+        "scripts/t06_toxicology_reference_audit.py",
+        "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "research/qualification/venom-source-contracts-2026-12-13/",
+        "research/qualification/t06-vit-and-toxicology-reference-2026-12-13/README.md",
+        "research/releases/2026-12-13-venom-source-contracts/",
+        "research/experiments/pipeline.json",
+        "conductor/work-packages/WP-VENOM-SOURCE-CONTRACTS-02.json",
+        "conductor/work-packages/WP-V02-MOLECULAR-REFERENCE-01.json",
+        "_typos.toml"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/pr241-receiving.json",
+      "sha256": "ddadd69d0cde59a5044c59e0e387faf8df0784d58df90ad08525592aa3f98be9",
+      "source_sha": "773ef60b935503f61aeda56c67ab11a3d5234c90"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/local-baseline-attempt.json",
+      "sha256": "166d0e9424fed869b55fa39344dfdb9c827d7e517cfb6e0bd6381c464040d672"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/v01-initial-review.json",
+      "sha256": "a09b203e81ace6107e3d146e090def2840385b71615ddf8d5203787c7f797e39"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/t06-initial-findings.json",
+      "sha256": "bcb2bd07c17c362e4cc3b0d00debd2153b650b5a38519a847db0eb3d238a081d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/v01-additive-mapping-validation.json",
+      "sha256": "83419eece6fca8b1e26c916b9a2111ef6870689635a57ffa0ea4383825ba5460"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/v01-independent-projection-review.json",
+      "sha256": "138988910a34fc25b8fd43891e155782a4262b219609b1b7b5185ac587424368"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/v01-independent-review.md",
+      "sha256": "e6fd35c7c09d1dc4ecd227a84e017f3759e066c9c1378f3447f09989f89f412b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/t06-independent-review.json",
+      "sha256": "12bd88959dadc21424252c91339f4541722956c1edd54500ba8689a7288f9ec7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/focused-validation-initial.json",
+      "sha256": "0717e2eeb8240df45a08b68c6cec14e2f9d62818b83e39a6318703a8088b2717"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/focused-validation.json",
+      "sha256": "c136a3db1257e5296327ca0b7ccecf5f76ac5c7c0fe310cb75faeaa81a403676"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/local-post-change-attempt.json",
+      "sha256": "83ac59dadbee62043f36cf92b5f4b87fce5c7e03a8ad427a8d656f404af17150"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/review-format-receipt.json",
+      "sha256": "a2a176d9d88b1c8fa15f1ef8bdc197434ab552bc7f5d6c02c9a6b4fe87ea74cb"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/public-selection-review.json",
+      "sha256": "211e252483dd65ea1f6a976724e2c5950d02e914c0109b92cb3f4fa45febb9b6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/publisher-dry-run.json",
+      "sha256": "789835a5b51938e034154cb95f68ec25d0094f5b48e7bfe8cfe014a0c1a6b401"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/python-patch-coverage.json",
+      "sha256": "ff2cdd2b09c0a6e74cc308c05a42929bba313549422839d754ada63c8e606786"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/venom-source-contracts-2026-12-13/local-verification-notes.json",
+      "sha256": "7b919c8f292e8cb3a7b6eed8878008160ec48585ddbc1c9bdd843d3f7a52cb75"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/pr246-receiving.json",
+      "sha256": "0cd2eb16c80945278fb578604488c9ddf38204510ebdeb9d7db3c9c898ef4e47",
+      "source_sha": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/v02-crotalus-source-2026-12-13/pr246-receiving.json",
+      "sha256": "0cd2eb16c80945278fb578604488c9ddf38204510ebdeb9d7db3c9c898ef4e47",
+      "source_sha": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6"
+    }
+  ],
+  "exclusions": [
+    "No clinical labels, predictions, frozen protocols, outcome families, biological findings, scientific admission or dependency-state changes.",
+    "No raw clinical records or row-level association metadata in public GitHub/HF; all private source review remains in the user-approved workspace.",
+    "No reinterpretation or replacement of historical v1/v2 mappings or source snapshots; schema3 mapping validation alone does not create a newly adjudicated reference.",
+    "No newly integrated scientific source, workflow, uploader or consumer; the separately discovered Crotalus source has its own rights/admission boundary.",
+    "Freshly observed PR242T02, PR243SeSAMe and PR244assurance paths are disjoint; preserve competing changes and recheck at integration."
+  ]
+}

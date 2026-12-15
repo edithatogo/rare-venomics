@@ -1,0 +1,168 @@
+{
+  "schema": "v01-clinical-information-protocol-v2",
+  "created_at_utc": "2026-12-13T12:11:36.050545+00:00",
+  "status": "review_repaired_before_annotation",
+  "objective": "Complete a reviewed clinical information resource and finite-source semantic inventory across all selected clinical fields of the received expanded eAtlas release.",
+  "source": {
+    "sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+    "bytes": 523416,
+    "encoding": "cp1252",
+    "rows": 1081,
+    "selection": {
+      "EVENT_TYPE": "sting"
+    },
+    "selected_records": 1013,
+    "excluded_types": {
+      "specimen": 61,
+      "salp": 7
+    },
+    "fields": [
+      "TIME_TO_ONSET",
+      "PATIENT_CONDITION",
+      "BLOOD_PRESSURE",
+      "NAUSEA_VOMITING",
+      "PAIN",
+      "SWEATING",
+      "TREATMENT",
+      "DISCHARGED",
+      "ONGOING_SYMPTOMS",
+      "STING_SITE_BODY",
+      "VISIBLE_STING",
+      "NUMBER_STINGS",
+      "PPE_WORN",
+      "NEMATO_SAMPLES",
+      "SPECIES_NAME",
+      "EVENT_COMMENTS",
+      "PATIENT_COMMENTS"
+    ]
+  },
+  "unit": "Every distinct exact nonblank (field, literal cell value) in the17declaredfields; all occurrence keys retained privately. Exterior-whitespace-only cells are blank. Matching raw values preserve case, internal whitespace and punctuation; duplicate values are review compression, not independent subjects.",
+  "expected_review_units": 757,
+  "domains": [
+    "symptom_onset",
+    "pain",
+    "nausea",
+    "vomiting",
+    "sweating",
+    "cardiovascular",
+    "respiratory",
+    "neurological",
+    "psychological",
+    "skin_local",
+    "other_symptom",
+    "blood_pressure",
+    "treatment",
+    "disposition",
+    "ongoing_outcome",
+    "sting_body_site",
+    "visible_sting",
+    "sting_count",
+    "protective_equipment",
+    "syndrome_assertion",
+    "taxon_attribution",
+    "specimen_evidence"
+  ],
+  "cell_statuses": [
+    "clinical_content",
+    "source_context",
+    "explicit_unknown",
+    "other_content",
+    "unresolvable"
+  ],
+  "assertions": [
+    "affirmed",
+    "negated",
+    "uncertain",
+    "not_measured",
+    "unparsed_value",
+    "mixed"
+  ],
+  "scopes": [
+    "cell_statement",
+    "group_report",
+    "reference_only",
+    "general_information",
+    "unclear"
+  ],
+  "decision_schema": {
+    "unit_id": "exact packet ID",
+    "status": "one cell_status",
+    "facts": [
+      {
+        "domain": "one declared domain",
+        "assertion": "one declared assertion",
+        "scope": "one declared scope",
+        "evidence": "exact nonempty substring of this unit text",
+        "note": "brief rationale or explicit limit",
+        "start": "zero-based Unicode codepoint inclusive integer",
+        "end": "zero-based Unicode codepoint exclusive integer",
+        "subject": "one declared subject; unspecified unless cell explicitly supports it",
+        "temporality": "one declared temporality; unspecified unless cell explicitly supports it"
+      }
+    ],
+    "reason": "brief cell decision reason"
+  },
+  "rules": [
+    "Review all757units, including nonclinical and unknown values; initial reviews cannot silently omit units. Blank source cells retained in denominator but not assigned clinical negative.",
+    "Cell labels describe literal source documentation. Neither source sting classification, SPECIES_NAME, column location, nor syndrome wording establishes confirmed Irukandji or a person-level fact.",
+    "Extract clinical domain assertions wherever their exact source wording occurs, including off-header content; retain unrelated or mixed content and source-context-only decisions.",
+    "Use separate facts for distinct domains and opposite assertions (for example nausea affirmed and vomiting negated). Do not force a single positive label on a mixed cell.",
+    "Numeric onset/BP/duration/sting-count values stay unparsed_value with exact text unless explicit words directly assert a clinical concept. Do not impute units, time anchor, systolic/diastolic meaning, severity, normality or chronology. Keep qualifiers/ranges/multiple readings verbatim.",
+    "Treatment affirmative means documented receipt/administration, not evidence of effectiveness. A bare agent mention or recommended/conditional treatment is uncertain with an explicit note; no inferential conversion to administered.",
+    "Ongoing outcome records source wording/time limitations, not longitudinal recovery. Absence of follow-up is unknown.",
+    "Taxon attribution is an attribution only. A nematocyst/sample mention is evidence of that wording, not verified species diagnosis. Column labels do not upgrade certainty.",
+    "Explicit denial is negated, uncertain wording remains uncertain, an untaken BP is not_measured, unknown tokens are explicit_unknown, and off-domain or uninterpretable content remains explicit.",
+    "Reference titles/general descriptions/group statements retain that scope, including when the text is copied to many source rows. Never turn a cited title or group-level claim into patient assertions.",
+    "Evidence must be verbatim from the cell; a full-cell evidence span is valid if the fact requires its context. An evidence substring occurring more than once must be retained with explicit occurrence offsets during final validation.",
+    "No aggregation of notes, source values, IDs, exact narratives or review labels into public output; only cleared domain/cell totals and selected methodological findings.",
+    "Scope, subject and temporality are cell-text-only. Exact field/value compression does not justify occurrence-specific patient/context labels. Per-record projection means this literal occurs on the source row, not that its person, report or event is independently verified. Preserve occurrence_context_reviewed=false and the separate existing care/source-grain ledger; never promote literal clinical_content to patient-level confirmed fact.",
+    "Require explicit integer start/end for every evidence span and exact text[start:end]==evidence. Do not choose the first occurrence automatically. A reviewer may choose the full-cell span when a shorter repeated match cannot be uniquely disambiguated.",
+    "Historical, future, hypothetical and other-person statements retain explicit qualifiers. Subject/temporality default unspecified; a cell-level assertion never defaults to current patient."
+  ],
+  "review": {
+    "first_pass_a": "/root/irukandji_scope_review",
+    "first_pass_b": "/root/irukandji_clinical_sources",
+    "adjudicator": "/root",
+    "method_reviewer": "/root/irukandji_method_review",
+    "procedure": "Two actual separate agent sessions review same packet independently without other decisions. Preserve original output bytes, all differences and adjudication. Root adjudicates discrepancies against exact source, checks a deterministic same-label sample and all safety-critical labels (diagnosis/treatment/BP/onset/outcome), retains exclusions/unresolved values. Agent origin disclosed; same-model-family errors may correlate.",
+    "human_validation": false,
+    "provider_authenticated_independence": false,
+    "review_effort": "Record actual wall start/end where observed; per-unit time unknown; no human workload estimate.",
+    "adjudication_safety_set": "Every unit with any BP/onset/treatment/disposition/ongoing/syndrome/taxon/specimen fact, all discrepancies, all excluded/unresolvable, plus deterministic every-twentieth remaining same-label unit. Preserve selected IDs and actual source review."
+  },
+  "analysis": {
+    "design": "post-exposure finite-source descriptive documentation audit",
+    "prior_exposure": "The source corpus, source-care ledgers and sweating study have already been reviewed. Preparatory schema/presence counts and method-review examples were observed before this protocol. This is not a fresh heldout test and does not alter any earlier N1/N2 or reference.",
+    "dependence": "One conservative corpus-level possible-overlap group. Exact field/value reuse and supplied report groups are not independent events.",
+    "development_evaluation_split": "No new predictive-model evaluation. Whole declared inventory audited; no performance generalization, CI, p-values, clinical prevalence or incidence.",
+    "outputs": [
+      "literal field availability/blank denominators",
+      "reviewed unit status and domain assertion coverage with scopes separate",
+      "off-header clinical information and unresolved values",
+      "initial agreement/disagreement and final agent reference with limits",
+      "clinical evidence matrix and full51-field semantic codebook",
+      "per-record private complete source-value ledger with prior mapping and care relationships preserved"
+    ]
+  },
+  "authorization": {
+    "private_workspace": "Owner explicitly approved this private ChatGPT workspace for eAtlas analysis; original receipt preserved.",
+    "public_release": "Reviewed aggregate derivative only via existing GitHub and trusted HF publisher; no narrative/row mirror.",
+    "prior_source_notice": "research/analyses/venomics-clinical-completion-2026-12-13/source-notice.md"
+  },
+  "updated_at_utc": "2026-12-13T12:12:46.041022+00:00",
+  "supersedes_sha256": "5906617af10cebe79d7ca452390f8ef7aad15ba63534233ba771ee6ad7b3ea1b",
+  "subjects": [
+    "unspecified",
+    "explicit_patient",
+    "other_person",
+    "group"
+  ],
+  "temporalities": [
+    "unspecified",
+    "acute_event",
+    "ongoing",
+    "historical",
+    "hypothetical",
+    "future"
+  ]
+}

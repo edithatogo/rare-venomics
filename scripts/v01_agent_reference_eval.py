@@ -19,9 +19,10 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, NoReturn, cast
 
-# Reuse the canonical validators without changing the N1-pinned intake module.
-# These two intentional internal imports retain their normal signature checks.
+# Reuse the canonical versioned validators. Historical N1 executions retain
+# their pinned source; accepting v3 requires newly bound mapping/adjudication bytes.
 from clinical_annotation_intake import (
+    MAPPING_V3_SCHEMA,
     _mapping,  # pyright: ignore[reportPrivateUsage]
     _packet,  # pyright: ignore[reportPrivateUsage]
 )
@@ -464,7 +465,11 @@ def _validate_and_load_reference(
     for key, (filename, expected_schema) in PRESERVED_FILES.items():
         expected_hash = _sha(input_hashes[key])
         loaded = _decode(_bytes(received_dir / filename, expected_hash))
-        if loaded.get("schema") != expected_schema:
+        supported_schemas = {expected_schema}
+        if key == "mapping":
+            supported_schemas.add(MAPPING_V3_SCHEMA)
+        schema = loaded.get("schema")
+        if not isinstance(schema, str) or schema not in supported_schemas:
             raise ValueError("preserved intake schema mismatch")
         if key != "packet" and loaded.get("packet_sha256") != input_hashes["packet"]:
             raise ValueError("preserved intake packet binding mismatch")

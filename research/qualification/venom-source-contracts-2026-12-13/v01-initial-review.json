@@ -1,0 +1,44 @@
+{
+  "schema": "v01-continuation-read-only-audit-v1",
+  "reviewer": "/root/next_v01_review",
+  "base_commit": "773ef60b935503f61aeda56c67ab11a3d5234c90",
+  "observed_at_utc": "2026-12-13T05:06:39.557572+00:00",
+  "source_receipts": {
+    "document-report-mapping.json": "99b968fe804a2392d1ae32504c350d578665f903fb773551686e841d9bb08817",
+    "report-relationship-ledger.json": "fc72285855ae72db4fd6ce7e99c685a2a5fbb262674268acbc474d5324893d24",
+    "intake-mapping.json": "b32caf6cc53f28aeda690da741a6ad2f3986ce6125081c47f57ee810647f850d"
+  },
+  "document_count": 861,
+  "supplied_report_association_count_distribution": {
+    "1": 820,
+    "0": 32,
+    "2": 7,
+    "3": 2
+  },
+  "multi_report_documents": 9,
+  "multi_report_associations": 20,
+  "multi_report_citation_status": {
+    "supported": 9
+  },
+  "multi_report_unresolved_component_count": {
+    "0": 9
+  },
+  "multi_report_identity_levels": {
+    "cited_document": 20
+  },
+  "multi_report_externally_resolved_counts": {
+    "False": 20
+  },
+  "intake_non_null_report_ids": 820,
+  "intake_groups": 1,
+  "intake_partitions": {
+    "evaluation": 861
+  },
+  "every_event_person_identity_null": true,
+  "source_semantics": "IDs identify reviewed supplied citations/messages only. No online resolution or full-text verification was undertaken; report membership never establishes a person/event denominator.",
+  "science_change": false,
+  "historical_results_invalidated": false,
+  "labels_predictions_or_narratives_read": false,
+  "production_or_remote_files_modified": false,
+  "recommendation": "Version the existing mapping contract to preserve supplied report associations and separately qualified possible associations; preserve prior immutable packets/results."
+}

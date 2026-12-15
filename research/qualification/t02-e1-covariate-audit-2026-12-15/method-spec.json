@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T02-E1-COVARIATE-01",
+  "track": "T02.06",
+  "milestones": [
+    "T02.results"
+  ],
+  "scope": "offline_synthetic_qualification_only; promotes_t02_results=False; admits_real_cohorts=False",
+  "promotes_t02_results": false,
+  "admits_real_cohorts": false,
+  "reference_schema_mirror": "GSE86829 (HM450) vs GSE86831 (EPIC), synthetic data only",
+  "required_record_fields": [
+    "sample_id",
+    "technical_pair_id",
+    "platform",
+    "chronological_age",
+    "epigenetic_age",
+    "cell_proportions",
+    "case_status",
+    "probe_m_effect"
+  ],
+  "platforms": [
+    "HM450",
+    "EPIC"
+  ],
+  "case_statuses": [
+    "case",
+    "control"
+  ],
+  "dispositions": [
+    "pass_covariate_adjusted",
+    "held_collinear_overadjustment",
+    "held_platform_discordance"
+  ],
+  "validation_rules": {
+    "unique_key": "(sample_id, platform)",
+    "pairing_rule": "exact one HM450 and one EPIC record per technical_pair_id",
+    "pair_metadata_consistency": "matching case_status and chronological_age within 1e-9 per technical_pair_id",
+    "age_bounds": "chronological_age >= 0 and epigenetic_age >= 0 (finite, non-bool)",
+    "cell_proportion_bounds": "each cell proportion in [0, 1] and sum within 1e-4 of 1.0",
+    "cell_panel_consistency": "identical cell-type keys across all records"
+  },
+  "statistical_methods": {
+    "platform_concordance": "Lin's Concordance Correlation Coefficient (population second moments), Pearson r, paired bias (EPIC minus HM450), mean and median absolute difference, RMSE, and 95 percent Bland-Altman limits of agreement (bias +/- 1.96 * sd_diff)",
+    "epigenetic_age_acceleration": "Specimen-level OLS residual of mean epigenetic_age regressed on chronological_age across independent technical_pair_id units",
+    "covariate_balance": "Pooled-SD standardized mean difference (sqrt(0.5 * (var_case + var_ctrl))) for age acceleration, ages, and all blood cell proportions",
+    "collinearity_and_residualization": "Pure-stdlib Modified Gram-Schmidt QR OLS with highest-mean cell type dropped for simplex identifiability; per-term VIF = 1 / (1 - R^2_j) plus Frisch-Waugh-Lovell two-stage residualization consistency check"
+  },
+  "thresholds": {
+    "min_ccc": 0.9,
+    "max_abs_bias": 0.25,
+    "min_age_ccc": 0.9,
+    "max_age_abs_bias": 1.5,
+    "max_vif": 5.0,
+    "max_abs_smd": 0.5
+  }
+}
