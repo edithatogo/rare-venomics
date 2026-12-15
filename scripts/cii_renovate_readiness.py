@@ -33,7 +33,7 @@ ACTION_USES_RE = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)")
 ACTION_SHA_RE = re.compile(r"@[0-9a-f]{40}$")
 RUNS_ON_RE = re.compile(r"^\s*runs-on:\s*([^\s#]+)")
 UV_SETUP_RE = re.compile(
-    r"astral-sh/setup-uv@[^\n]+\n(?:\s+with:\n)?(?:\s+[^\n]*\n)*?\s+version:\s*['\"]?([0-9.]+)['\"]?"
+    r"astral-sh/setup-uv@[^\n]+\n(?:\s+with:\n)?(?:\s+\S[^\n]*\n)*?\s+version:\s*['\"]?([0-9.]+)['\"]?"
 )
 DASHBOARD_ITEM_RE = re.compile(
     r"^\s*-\s*\[[ xX]\]\s*<!--\s*(approve|unschedule)-branch=([^\s>]+)\s*-->\s*(.+?)\s*$"
