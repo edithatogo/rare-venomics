@@ -1,0 +1,1663 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A02-SUPPLY-CHAIN-AUDIT-01",
+  "milestone": "A02.security_supply_chain",
+  "audit_date": "2026-12-15",
+  "source_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "offline_only": true,
+  "promotes_a02": false,
+  "admits_real_cohorts": false,
+  "audit_status": "findings_recorded",
+  "summary": {
+    "workflows_scanned": 36,
+    "jobs_total": 64,
+    "step_jobs": 63,
+    "reusable_workflow_jobs": 1,
+    "harden_runner_jobs": 61,
+    "external_action_refs": 217,
+    "pinned_external_action_refs": 217,
+    "unpinned_external_action_refs": 0,
+    "local_action_refs": 0,
+    "checkout_steps": 61,
+    "checkout_persist_credentials_false": 60,
+    "lockfiles_checked": 3,
+    "lockfiles_valid": 3,
+    "locked_packages_total": 243,
+    "total_findings": 3,
+    "findings_by_code": {
+      "checkout_persist_credentials_not_false": 1,
+      "missing_harden_runner": 2
+    }
+  },
+  "findings": [
+    {
+      "code": "checkout_persist_credentials_not_false",
+      "severity": "medium",
+      "category": "workflow_hardening",
+      "path": ".github/workflows/prune-merged-20261124.yml",
+      "line": 27,
+      "subject": "job:prune",
+      "detail": "actions/checkout step sets 'persist-credentials: true' instead of 'false'."
+    },
+    {
+      "code": "missing_harden_runner",
+      "severity": "medium",
+      "category": "workflow_hardening",
+      "path": ".github/workflows/t01-cellosaurus-reference.yml",
+      "line": 15,
+      "subject": "job:reference-regression",
+      "detail": "Job 'reference-regression' does not invoke 'step-security/harden-runner'."
+    },
+    {
+      "code": "missing_harden_runner",
+      "severity": "medium",
+      "category": "workflow_hardening",
+      "path": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+      "line": 15,
+      "subject": "job:design-regression",
+      "detail": "Job 'design-regression' does not invoke 'step-security/harden-runner'."
+    }
+  ],
+  "workflows": [
+    {
+      "path": ".github/workflows/bronze-ancillary-review.yml",
+      "sha256": "757515977ec78ea69f75bfff34a6c61df1165cec41518d21a39373c1b3788028",
+      "size_bytes": 7862,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "ancillary-review",
+          "line": 13,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/bronze-methylation-intake.yml",
+      "sha256": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+      "size_bytes": 2289,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "source-intake",
+          "line": 18,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/bronze-platform-reference-check.yml",
+      "sha256": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd",
+      "size_bytes": 1754,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "platform-reference",
+          "line": 15,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/catalogue-source-refresh.yml",
+      "sha256": "f8031e0a57034a94c7a4e1b623768023ecbd0bf2360925d4ced85dc6a98d6981",
+      "size_bytes": 5365,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "catalogue-metadata",
+          "line": 21,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "sha256": "96141e30a983318edefdfaaf31a8ed912e716a75b7e60e1e30807bcbe1126175",
+      "size_bytes": 6220,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 3,
+      "step_job_count": 3,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 3,
+      "external_action_refs": 12,
+      "pinned_external_action_refs": 12,
+      "local_action_refs": 0,
+      "checkout_steps": 3,
+      "checkout_persist_credentials_false": 3,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "dependency-review",
+          "line": 20,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "strict-verification",
+          "line": 40,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "contents": "read",
+            "id-token": "write"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "privacy-and-secrets",
+          "line": 127,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/colab-qualification-preflight.yml",
+      "sha256": "1171bf03b2d47b5ca9aafe6e5a162ff9c2577082be75abfa50865031455c60e6",
+      "size_bytes": 1988,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "preflight",
+          "line": 14,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/fair-software.yml",
+      "sha256": "29ea1d973ed81a9bb0c03239a53d8960554e9cc41c559a7ffae6570c4c573e75",
+      "size_bytes": 2835,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "howfairis",
+          "line": 13,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/historical-platform-reference.yml",
+      "sha256": "7afad2c2c92bffc004a2290e27398412a3cb5dcf512dfbcff75019c47859a8f2",
+      "size_bytes": 7116,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "reference-census",
+          "line": 29,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/local-qualification.yml",
+      "sha256": "3d2a8b4e177b71894ba8187e46bbb08715c87fb08440bd25b6ea87bec928f1ee",
+      "size_bytes": 5089,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "infrastructure",
+          "line": 23,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/model-reference-replay.yml",
+      "sha256": "37c886d67a607d05a2c86fcbc94c603d01b4501060fd33c1ee475fc4c1aa89bc",
+      "size_bytes": 6467,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "actions": "read",
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "reference-coverage",
+          "line": 18,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/molecular-source.yml",
+      "sha256": "8076ffaf22313b65ae824bd9efbca92a0f5fd2d8699cd17e8e52e84a4943c7ef",
+      "size_bytes": 19828,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "source-replay",
+          "line": 17,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/native-method-qualification.yml",
+      "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7",
+      "size_bytes": 50011,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "actions": "read",
+          "contents": "read"
+        }
+      },
+      "job_count": 5,
+      "step_job_count": 5,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 5,
+      "external_action_refs": 15,
+      "pinned_external_action_refs": 15,
+      "local_action_refs": 0,
+      "checkout_steps": 5,
+      "checkout_persist_credentials_false": 5,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "array-integrity",
+          "line": 21,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "sesame-full",
+          "line": 113,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "rust-named-scale",
+          "line": 475,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "sequencing-smoke",
+          "line": 641,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "blas-rounding-observation",
+          "line": 746,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/native-methylaid-qc.yml",
+      "sha256": "7f5b142aab1e1c41a20677d12c84b3a66fcb6126d228d51fc0ba5503f00fd7a8",
+      "size_bytes": 5118,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "native-methylaid-qc",
+          "line": 23,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/native-named-scale.yml",
+      "sha256": "ec10b4491dfd4b4fb300d67be1829f1b88c20f0ece8b15ff945b40ef2ea50b05",
+      "size_bytes": 3658,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "named-scale",
+          "line": 25,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/native-qc-export-replay.yml",
+      "sha256": "0c4c246fc7c6456df852788ffd210c87b1c6e54322b00a4e52e556701a46a76f",
+      "size_bytes": 6176,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "actions": "read",
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "native-qc-receive",
+          "line": 18,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/native-reference.yml",
+      "sha256": "52c8cc0cb057f8759e12fa1bd2f7697e219f03ba255a6b54459d8560d34db626",
+      "size_bytes": 11884,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "reference",
+          "line": 47,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/prune-merged-20261124.yml",
+      "sha256": "e296526f2b56b3da1307f516ecbd397619f345dba8ef78ca989b695677d6ba61",
+      "size_bytes": 9507,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "empty",
+        "scopes": {}
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 2,
+      "pinned_external_action_refs": 2,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 0,
+      "finding_count": 1,
+      "jobs": [
+        {
+          "name": "prune",
+          "line": 14,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "contents": "write",
+            "pull-requests": "read"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 0
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "ae7c394051d04afa13986c560f4e1acda2d7409d516f44ed01404e9d8d36c529",
+      "size_bytes": 49102,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 7,
+      "step_job_count": 7,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 7,
+      "external_action_refs": 30,
+      "pinned_external_action_refs": 30,
+      "local_action_refs": 0,
+      "checkout_steps": 7,
+      "checkout_persist_credentials_false": 7,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "strict-gate",
+          "line": 29,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "contents": "read"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "publish",
+          "line": 74,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "hosted-pipeline",
+          "line": 120,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "contents": "read",
+            "id-token": "write"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "hosted-v01",
+          "line": 389,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "contents": "read",
+            "id-token": "write"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "hosted-assurance",
+          "line": 484,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "attestations": "write",
+            "contents": "read",
+            "id-token": "write"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "verify-assurance-release",
+          "line": 675,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "attestations": "read",
+            "contents": "read"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "hosted-estate",
+          "line": 755,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "contents": "read",
+            "id-token": "write"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/publish-v01-public-metadata.yml",
+      "sha256": "2cb95b676ecea6e1ac25ecffcea77d58d37793c1ebbbc717c207079968589371",
+      "size_bytes": 1341,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 1,
+      "pinned_external_action_refs": 1,
+      "local_action_refs": 0,
+      "checkout_steps": 0,
+      "checkout_persist_credentials_false": 0,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "route-information",
+          "line": 14,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 0,
+          "checkout_persist_credentials_false": 0
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/rare-disease-foundations.yml",
+      "sha256": "fef8c27bb74354978742f7669cb6bd49cb40ac111a8b46619aea8f8adc3d37d9",
+      "size_bytes": 10062,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 2,
+      "step_job_count": 2,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 2,
+      "external_action_refs": 8,
+      "pinned_external_action_refs": 8,
+      "local_action_refs": 0,
+      "checkout_steps": 2,
+      "checkout_persist_credentials_false": 2,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "platform-references",
+          "line": 63,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "synthetic-integration",
+          "line": 113,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/repository-assurance.yml",
+      "sha256": "c3613b52fabe01f9efcbd7484219781136bdcbc2bfeae74292f18c7d08fc215c",
+      "size_bytes": 18820,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 7,
+      "step_job_count": 6,
+      "reusable_job_count": 1,
+      "harden_runner_jobs": 6,
+      "external_action_refs": 26,
+      "pinned_external_action_refs": 26,
+      "local_action_refs": 0,
+      "checkout_steps": 6,
+      "checkout_persist_credentials_false": 6,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "universal-health",
+          "line": 19,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "alint",
+          "line": 36,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "repohealth",
+          "line": 154,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "zizmor",
+          "line": 228,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "opengrep-python",
+          "line": 249,
+          "kind": "reusable_workflow",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "contents": "read"
+          },
+          "harden_runner": "reusable_workflow",
+          "checkout_steps": 0,
+          "checkout_persist_credentials_false": 0
+        },
+        {
+          "name": "codeql-qualified",
+          "line": 259,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "contents": "read",
+            "security-events": "write"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "release-qualification",
+          "line": 319,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "contents": "read"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/scorecard.yml",
+      "sha256": "8705813442f63cea762c146a6290a53843ce9c24f98194f25c5301ce5eb83c56",
+      "size_bytes": 1428,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "read-all",
+        "scopes": {}
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 5,
+      "pinned_external_action_refs": 5,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "analysis",
+          "line": 18,
+          "kind": "steps",
+          "permissions_mode": "mapping",
+          "permissions_scopes": {
+            "actions": "read",
+            "contents": "read",
+            "id-token": "write",
+            "security-events": "write"
+          },
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/sesame-rs-exchange-qualification.yml",
+      "sha256": "971f0f604bef9c9da169505612f48a88080599c7c06803457cf300f7357e502a",
+      "size_bytes": 12030,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 2,
+      "step_job_count": 2,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 2,
+      "external_action_refs": 8,
+      "pinned_external_action_refs": 8,
+      "local_action_refs": 0,
+      "checkout_steps": 2,
+      "checkout_persist_credentials_false": 2,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "exchange",
+          "line": 18,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "buffer-only",
+          "line": 143,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/srs01-reader-diagnostics.yml",
+      "sha256": "46ae98915dff15856f624ee4ac07eaac217dc888faf955d1b17f31fcaee781ba",
+      "size_bytes": 22686,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "reader",
+          "line": 27,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t01-cellosaurus-reference.yml",
+      "sha256": "e1a289d4e0483a5f0a8378895b8e8e79628aea83289681ee0ff6116ac1ccd065",
+      "size_bytes": 7906,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 2,
+      "step_job_count": 2,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 2,
+      "checkout_persist_credentials_false": 2,
+      "finding_count": 1,
+      "jobs": [
+        {
+          "name": "reference-regression",
+          "line": 15,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "missing",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "reference-intake",
+          "line": 25,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+      "sha256": "ed9ceb8d0d638e8650e0aebac17a4397c74db233b67c14d5c2524bbdc25da313",
+      "size_bytes": 5963,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 2,
+      "step_job_count": 2,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 2,
+      "checkout_persist_credentials_false": 2,
+      "finding_count": 1,
+      "jobs": [
+        {
+          "name": "design-regression",
+          "line": 15,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "missing",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "design-qualification",
+          "line": 27,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+      "sha256": "8556c0c38afebd94b7dbfe84cd9ab494a36f02e950941919eb6ac341650767a4",
+      "size_bytes": 2082,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "metadata-only",
+          "line": 16,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t01-lysosomal-primary-screen.yml",
+      "sha256": "3658a125435bd444dfc95b1f1ad2ca972e824be2649041fa9ad22b13894e1c96",
+      "size_bytes": 15138,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 2,
+      "step_job_count": 2,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 2,
+      "external_action_refs": 6,
+      "pinned_external_action_refs": 6,
+      "local_action_refs": 0,
+      "checkout_steps": 2,
+      "checkout_persist_credentials_false": 2,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "primary-source-screen",
+          "line": 14,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "engineered-model-bytes",
+          "line": 162,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t01-lysosomal-project-preflight.yml",
+      "sha256": "cbf27ae114301bdd3cd7bd3d3e367c9ed9c4c5bc8beae33196d7d410e6335eec",
+      "size_bytes": 8653,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "project-identity",
+          "line": 14,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t01-lysosomal-source-followup.yml",
+      "sha256": "f8f09edcef2ec2032853fff1d8ec4ca29585277258a4bcf9e1ba825d26362fc1",
+      "size_bytes": 21503,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 2,
+      "step_job_count": 2,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 2,
+      "external_action_refs": 6,
+      "pinned_external_action_refs": 6,
+      "local_action_refs": 0,
+      "checkout_steps": 2,
+      "checkout_persist_credentials_false": 2,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "review-packet",
+          "line": 15,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "licensed-workbooks",
+          "line": 257,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t01-lysosomal-workbook-structure.yml",
+      "sha256": "0c03310eaabace9ca227f11ef853e9065c68a1891d93241f2c688a25d84a2c01",
+      "size_bytes": 8612,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "structural-qualification",
+          "line": 16,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t06-benchmark.yml",
+      "sha256": "f0bed04daa0da6d7c190863a37b421b48f77a7f7f1d3cd5c9393332979a1127d",
+      "size_bytes": 3751,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 3,
+      "pinned_external_action_refs": 3,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "synthetic-reference",
+          "line": 21,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/t06-cpic-source.yml",
+      "sha256": "e4fe6fdfe39330700307ae8ff8bdc38c011eab10e955d19ac33b5f1b569f1242",
+      "size_bytes": 32049,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 5,
+      "step_job_count": 5,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 5,
+      "external_action_refs": 15,
+      "pinned_external_action_refs": 15,
+      "local_action_refs": 0,
+      "checkout_steps": 5,
+      "checkout_persist_credentials_false": 5,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "exact-reference-replay",
+          "line": 34,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "native-known-call-replay",
+          "line": 84,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "primary-cpic-source-probe",
+          "line": 153,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "primary-cpic-workbook",
+          "line": 287,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        },
+        {
+          "name": "primary-cpic-corpus",
+          "line": 463,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/v01-public-source.yml",
+      "sha256": "65ee4c221dcb33e44bf9ef643b5dc47f69c57e263f85d691f549b978525ec918",
+      "size_bytes": 4847,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 2,
+      "pinned_external_action_refs": 2,
+      "local_action_refs": 0,
+      "checkout_steps": 0,
+      "checkout_persist_credentials_false": 0,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "public-source-replay",
+          "line": 13,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 0,
+          "checkout_persist_credentials_false": 0
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/venomics-first-results.yml",
+      "sha256": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+      "size_bytes": 3157,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "actions": "read",
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "fixed-consumers",
+          "line": 28,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/venomics-vit-results.yml",
+      "sha256": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+      "size_bytes": 2917,
+      "top_level_permissions": {
+        "declared": true,
+        "mode": "mapping",
+        "scopes": {
+          "actions": "read",
+          "contents": "read"
+        }
+      },
+      "job_count": 1,
+      "step_job_count": 1,
+      "reusable_job_count": 0,
+      "harden_runner_jobs": 1,
+      "external_action_refs": 4,
+      "pinned_external_action_refs": 4,
+      "local_action_refs": 0,
+      "checkout_steps": 1,
+      "checkout_persist_credentials_false": 1,
+      "finding_count": 0,
+      "jobs": [
+        {
+          "name": "fixed-consumer",
+          "line": 26,
+          "kind": "steps",
+          "permissions_mode": "inherited",
+          "permissions_scopes": {},
+          "harden_runner": "present",
+          "checkout_steps": 1,
+          "checkout_persist_credentials_false": 1
+        }
+      ]
+    }
+  ],
+  "lockfiles": [
+    {
+      "path": "tools/hf-release/uv.lock",
+      "ecosystem": "python-uv",
+      "exists": true,
+      "non_empty": true,
+      "valid_lockfile": true,
+      "size_bytes": 252266,
+      "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233",
+      "lockfile_format_version": 1,
+      "package_count": 53,
+      "external_package_count": 52,
+      "local_package_count": 1,
+      "hashed_external_package_count": 52,
+      "invalid_packages": []
+    },
+    {
+      "path": "tools/catalogue/Cargo.lock",
+      "ecosystem": "rust-cargo",
+      "exists": true,
+      "non_empty": true,
+      "valid_lockfile": true,
+      "size_bytes": 43571,
+      "sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+      "lockfile_format_version": 4,
+      "package_count": 181,
+      "external_package_count": 180,
+      "local_package_count": 1,
+      "hashed_external_package_count": 180,
+      "invalid_packages": []
+    },
+    {
+      "path": "tools/sesame-rs/Cargo.lock",
+      "ecosystem": "rust-cargo",
+      "exists": true,
+      "non_empty": true,
+      "valid_lockfile": true,
+      "size_bytes": 1630,
+      "sha256": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd",
+      "lockfile_format_version": 4,
+      "package_count": 9,
+      "external_package_count": 6,
+      "local_package_count": 3,
+      "hashed_external_package_count": 6,
+      "invalid_packages": []
+    }
+  ],
+  "limitations": [
+    "Read-only offline static audit; does not query GitHub API, OSV, or Scorecard.",
+    "Does not promote A02.security_supply_chain or alter conductor/dependencies.json.",
+    "Does not admit real cohorts or modify workflow or lockfile contents."
+  ]
+}
