@@ -1,0 +1,41 @@
+{
+  "id": "WP-T03-CROSS-DISEASE-INFERENCE-01",
+  "objective": "Implement the offline T03 (E4) cross-disease signed-effect transfer, divergence, equivalence-margin classification, reciprocal dosage symmetry, shared-control dependence guard, and matched-holdout molecular versus ontology ablation framework using Python standard library only.",
+  "status": "active",
+  "milestones": [
+    "T03.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t03-cross-disease-inference-20261214",
+  "pull_request": null,
+  "acceptance": [
+    "Enforce the T03.01-T03.02 contract: reject invalid effect/SE rows, flag and block shared-control or pooled-parental cohorts from being treated as independent external replication.",
+    "Classify region-level cross-disease contrasts into shared_concordant, disease_divergent, or unresolved_insufficient_evidence using prespecified equivalence margins and two one-sided intervals so nonsignificance is never reported as equivalence.",
+    "Implement T03.03 reciprocal dosage (deletion versus duplication) opposite-sign concordance and magnitude-symmetry scoring with full-family Benjamini-Hochberg multiplicity control.",
+    "Implement T03.04 context-matched null comparisons and out-of-fold molecular-only, ontology-only, and combined ablations on identical region holdouts.",
+    "Pass four deterministic synthetic scenarios, deterministic CLI artifacts with overwrite refusal, strict typing, lint, contract validation, and at least 95 percent branch coverage without adding third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t03-comparison/spec.md",
+    "conductor/tracks/t03-comparison/plan.md",
+    "scripts/t02_dmr_pathway_harness.py",
+    "scripts/t03_cross_disease_meta_harness.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T03-CROSS-DISEASE-INFERENCE-01.json",
+        "scripts/t03_cross_disease_inference.py",
+        "scripts/tests/test_t03_cross_disease_inference.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Offline synthetic method qualification only; does not admit private or external GSE74432/GSE191276/GSE66552 cohorts, does not freeze an N1 protocol, and does not promote T03.results or modify conductor/dependencies.json or conductor/tracks.md.",
+    "Preserves scripts/t03_cross_disease_meta_harness.py and all active work-package paths; adds zero third-party Python or Rust dependencies."
+  ]
+}
