@@ -1,0 +1,61 @@
+{
+  "id": "WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
+  "objective": "Deliver a deterministic, fail-closed offline A03.universal_health repository preflight auditor with positive and negative unittest controls (>=98% branch coverage) and SHA-256 bound qualification artifacts on main, preserving real mutable findings verbatim without relabeling or promoting A03.universal_health.",
+  "status": "active",
+  "milestones": [
+    "A03.universal_health"
+  ],
+  "integrator": "root",
+  "branch": "feat/a03-universal-health-preflight-20261215",
+  "pull_request": 334,
+  "acceptance": [
+    "Pure Python 3.11+ stdlib scripts/a03_universal_health_preflight.py scans mutable tracked text files offline (skipping research/releases/**, binary/gzip files, .gitattributes -text exemptions, and SHA-256-verified immutable Markdown exemptions) for missing EOF newlines, CRLF line endings, NUL bytes, invalid UTF-8, strict JSON syntax, non-standard numeric constants (NaN/Infinity/-Infinity), and duplicate keys, MD013/MD022/MD047, broken or traversing inline and reference-style local Markdown links, and workflow YAML trailing whitespace.",
+    "Provides fail-closed audit-repo and verify-controls CLI subcommands with strict overwrite refusal when --overwrite is omitted and explicit promotes_a03: false and promotes_milestones: false flags.",
+    "Generates research/qualification/a03-universal-health-preflight-2026-12-15/ (receipt.json, review.json, README.md) bound to main commit 9c37b75adde32431664aa82a349d778319daf04e with strict <=80 chars/line MD013, MD022, and MD047 compliance and verbatim preservation of real main findings.",
+    "Passes scripts/repo_context.py bootstrap and conflicts, scripts/check_contracts.py, scripts/work_package_receiving_audit.py --check, ruff check/format, strict pyright (0 errors, 0 warnings), and PYTHONWARNINGS=error unittest with >=98% branch coverage."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t00-assurance/plan.md",
+    "research/qualification/a03-universal-health-preflight-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01.json",
+        "scripts/a03_universal_health_preflight.py",
+        "scripts/tests/test_a03_universal_health_preflight.py",
+        "research/qualification/a03-universal-health-preflight-2026-12-15/README.md",
+        "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json",
+        "research/qualification/a03-universal-health-preflight-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/a03-universal-health-preflight-2026-12-15/receipt.json",
+      "sha256": "4b0340f7143d3af7ed07700a8a3778a07fc0839bfd69abbcf6d601c79ee09c50",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a03-universal-health-preflight-2026-12-15/review.json",
+      "sha256": "2606ce81d5d94aa95c3e33165c37bb4a538615728f27a2faebd94e1e1c022165",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a03-universal-health-preflight-2026-12-15/README.md",
+      "sha256": "da2e27d2316e935a51b4a9dc4ebed618049c7d375d1db3424bafa26285d731be",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
+    }
+  ],
+  "exclusions": [
+    "Strictly disjoint from existing files on main; does not modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or immutable research/releases/**.",
+    "Offline static preflight only; does not promote A03.universal_health or any milestone in conductor/dependencies.json and does not claim hosted CI pass.",
+    "Zero third-party Python dependencies added."
+  ]
+}
