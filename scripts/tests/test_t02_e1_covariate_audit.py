@@ -471,6 +471,32 @@ class QualificationSuiteAndCliTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 mod.write_qualification_artifacts(out_dir, force=True)
 
+    def test_cli_returns_nonzero_and_preserves_artifacts_on_failed_check(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "qual-fail"
+            buf = io.StringIO()
+            with redirect_stdout(buf):
+                rc = mod.main(["--out-dir", str(out_dir), "--seed", "30"])
+            self.assertEqual(rc, 1)
+            receipt = json.loads(buf.getvalue())
+            self.assertFalse(receipt["all_checks_passed"])
+            self.assertFalse(receipt["promotes_t02_results"])
+            self.assertFalse(receipt["admits_real_cohorts"])
+            for name in (
+                "t02-e1-covariate-qualification.json",
+                "method-spec.json",
+                "README.md",
+            ):
+                artifact = out_dir / name
+                self.assertTrue(artifact.is_file())
+            qual = json.loads(
+                (out_dir / "t02-e1-covariate-qualification.json").read_text(encoding="utf-8")
+            )
+            self.assertFalse(qual["all_checks_passed"])
+            self.assertFalse(
+                qual["scenarios"]["platform_noise_low_ccc_discordance"]["check_passed"]
+            )
+
 
 if __name__ == "__main__":
     unittest.main()

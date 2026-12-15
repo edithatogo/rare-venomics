@@ -1336,7 +1336,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     receipt = write_qualification_artifacts(args.out_dir, seed=args.seed, force=args.force)
     print(json.dumps(receipt, sort_keys=True))
-    return 0
+    return 0 if receipt["all_checks_passed"] else 1
 
 
 if __name__ == "__main__":
