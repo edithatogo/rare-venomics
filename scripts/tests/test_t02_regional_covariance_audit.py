@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from dataclasses import replace
 from fractions import Fraction
 from pathlib import Path
@@ -31,7 +32,7 @@ def make_result(url: str, payload: dict[str, object], status: int = 200) -> t02.
 
 class T02RegionalCovarianceTests(unittest.TestCase):
     def _fake_fetcher(self, url: str) -> t02.FetchResult:
-        if "rest.uniprot.org" in url:
+        if urllib.parse.urlparse(url).hostname == "rest.uniprot.org":
             gene = next(symbol for symbol in t02.COMPASS_GENES if symbol in url)
             return make_result(
                 url,
@@ -56,7 +57,7 @@ class T02RegionalCovarianceTests(unittest.TestCase):
                 for _, query, obo_id in t02.OLS_QUERIES
             ]
             return make_result(url, {"response": {"docs": docs}})
-        if "reactome.org" in url:
+        if urllib.parse.urlparse(url).hostname == "reactome.org":
             return make_result(
                 url,
                 {
@@ -176,7 +177,7 @@ class T02RegionalCovarianceTests(unittest.TestCase):
                     t02.run_t02_audit(root, out_dir=root / "out", fetcher=fail_http)
 
             def empty_uniprot(url: str) -> t02.FetchResult:
-                if "rest.uniprot.org" in url:
+                if urllib.parse.urlparse(url).hostname == "rest.uniprot.org":
                     return make_result(url, {"results": []})
                 return self._fake_fetcher(url)
 
@@ -199,7 +200,7 @@ class T02RegionalCovarianceTests(unittest.TestCase):
                 t02.run_t02_audit(root, out_dir=root / "out", fetcher=bad_ols)
 
             def empty_reactome(url: str) -> t02.FetchResult:
-                if "reactome.org" in url:
+                if urllib.parse.urlparse(url).hostname == "reactome.org":
                     return make_result(url, {"results": []})
                 return self._fake_fetcher(url)
 

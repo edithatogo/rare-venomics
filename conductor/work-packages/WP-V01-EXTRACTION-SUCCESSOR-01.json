@@ -1,0 +1,41 @@
+{
+  "id": "WP-V01-EXTRACTION-SUCCESSOR-01",
+  "objective": "Implement the offline V01 paired clinical extraction benchmark and successor promotion-gate qualification harness covering V01.extraction_method, V01.model_reference, and V01.model_successor using Python standard library only.",
+  "status": "active",
+  "milestones": [
+    "V01.extraction_method",
+    "V01.model_reference",
+    "V01.model_successor"
+  ],
+  "integrator": "root",
+  "branch": "science/v01-extraction-successor-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Fail-closed validation of paired reference-versus-successor extraction rows keyed on (document_id, field_name) with explicit severity_tier, gold_label, ref_pred, succ_pred, and SHA-256 metadata (model_id, prompt_sha256, benchmark_sha256); reject duplicates, invalid enums, empty or malformed hashes, and mismatched document sets.",
+    "Exact two-sided binomial McNemar p-value computation using math.comb for small counts and log-space arithmetic for overflow-safe large counts, returning 1.0 when discordant counts are zero.",
+    "Per-field paired evaluation of precision, recall, F1, abstention rate, error rate, exact McNemar p_mcnemar, and full-family Benjamini-Hochberg adjusted q_bh across all evaluated fields, exporting bh_summary and every field's p_mcnemar and q_bh.",
+    "Enforce strict promotion-gate dispositions: held_critical_recall_regression, held_error_rate_increase, held_unimproved_or_inconclusive, and admitted_successor_qualified only when all safety and statistical gates pass.",
+    "Pass deterministic offline qualification scenarios (seed=20261215), artifact writing with existing-path overwrite refusal, explicit promotes_v01_milestones=false and admits_clinical_deployment=false flags, strict typing, lint, contract checks, and at least 96 percent branch coverage without third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v01-toxinology/spec.md",
+    "conductor/tracks/v01-toxinology/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-V01-EXTRACTION-SUCCESSOR-01.json",
+        "scripts/v01_extraction_successor_gate.py",
+        "scripts/tests/test_v01_extraction_successor_gate.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not access patient narratives, execute external model checkpoints, promote V01.extraction_method, V01.model_reference, or V01.model_successor, or admit clinical deployment.",
+    "Does not modify any existing file on main, conductor/dependencies.json, conductor/tracks.md, historical receipts, or any other active work-package paths; adds zero third-party Python or Rust dependencies."
+  ]
+}
