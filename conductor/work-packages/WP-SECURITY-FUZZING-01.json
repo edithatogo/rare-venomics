@@ -1,0 +1,38 @@
+{
+  "id": "WP-SECURITY-FUZZING-01",
+  "objective": "Add an Atheris-compatible fuzzing harness and deterministic corpus test suite covering public T02 and T05 qualification parsers and validators to remediate OpenSSF Scorecard FuzzingID (alert #4).",
+  "status": "active",
+  "milestones": [
+    "A02.security_supply_chain",
+    "A05.advanced_verification"
+  ],
+  "integrator": "root",
+  "branch": "security/fuzzing-harness-20261214",
+  "pull_request": null,
+  "acceptance": [
+    "Fuzz harness exercises public validation and parsing entry points on main (T02 regional/pathway config, probe-list, binning, and BH validators; T05 frozen mapping fingerprint, pairing partition, and linear-system solver) without modifying scientific milestones or WP-ASSURANCE-01 paths.",
+    "Deterministic corpus and byte-mutation tests execute cleanly under standard unittest without adding external dependencies.",
+    "Local contract checks and work-package conflict checks pass with zero overlap."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "research/security-assurance.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-SECURITY-FUZZING-01.json",
+        "fuzz/README.md",
+        "fuzz/fuzz_qualification_parsers.py",
+        "scripts/tests/test_fuzz_qualification_parsers.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Does not modify WP-ASSURANCE-01 workflows, Ruleset 28329335, conductor/dependencies.json, or scientific milestone statuses.",
+    "Does not add external dependencies to pyproject.toml or uv.lock."
+  ]
+}
