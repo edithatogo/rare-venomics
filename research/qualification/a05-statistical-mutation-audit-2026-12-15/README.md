@@ -29,7 +29,7 @@ Executed 12 targeted in-memory mutants across
 3327.0 ms (12/12 killed, 0 survived,
 0 errored, `all_bytes_unchanged: true`).
 
-| Mutant ID | Target Module | Status | Elapsed (ms) |
+| Mutant | Target Module | Status | Elapsed (ms) |
 | --- | --- | --- | ---: |
 | `t03_bh_full_family_denominator` | `t03_shared_control_contrasts.py` | `killed` | 287.6 |
 | `t03_student_t_ci_critical_value` | `t03_shared_control_contrasts.py` | `killed` | 324.8 |
