@@ -1,0 +1,41 @@
+{
+  "id": "WP-T04-HIERARCHICAL-CALIBRATION-01",
+  "objective": "Implement the offline T04 (E5) analytic normal-normal hierarchical regional model qualification harness comparing no-pooling, complete-pooling, empirical-Bayes (DerSimonian-Laird and Paule-Mandel), and selective ontology-grouped pooling with whole-study LOSO holdouts, negative-transfer detection, outcome-edge exclusion checks, and incremental refitting permutation invariance using Python standard library only.",
+  "status": "active",
+  "milestones": [
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t04-hierarchical-calibration-20261214",
+  "pull_request": null,
+  "acceptance": [
+    "Enforce the T04.02 effect/SE input contract: reject non-finite values, non-positive or unscaled standard errors, duplicate (study_id, region_id) rows, invalid counts, and ontology-prior rows whose outcome_edge_excluded flag is false.",
+    "Implement exact analytic normal-normal estimators for no-pooling, inverse-variance complete-pooling (with Cochran Q, I-squared, and chi-square tail p-value), DerSimonian-Laird and Paule-Mandel empirical-Bayes shrinkage (posterior mean, shrinkage factor, conditional and marginal posterior variance), and selective group-aware pooling.",
+    "Evaluate whole-study leave-one-study-out (LOSO) holdouts reporting RMSE, MAE, Gaussian predictive log-score, nominal 95 percent interval coverage, and explicit negative-transfer flags relative to the simple no-transfer baseline.",
+    "Verify T04.07 incremental refitting invariance by confirming joint refits match under deterministic row permutations within 1e-12 numerical tolerance.",
+    "Pass four deterministic synthetic regimes, deterministic CLI artifact generation with overwrite refusal, strict typing, lint, contract validation, and at least 95 percent branch coverage without adding third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t04-hierarchical/spec.md",
+    "conductor/tracks/t04-hierarchical/plan.md",
+    "scripts/t02_dmr_pathway_harness.py",
+    "scripts/t03_cross_disease_meta_harness.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T04-HIERARCHICAL-CALIBRATION-01.json",
+        "scripts/t04_hierarchical_calibration.py",
+        "scripts/tests/test_t04_hierarchical_calibration.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Offline synthetic method qualification only; does not ingest or admit patient-level cohorts, does not activate E5 on real cohorts, and does not promote T04.results or modify conductor/dependencies.json or conductor/tracks.md.",
+    "Preserves all active work-package paths and frozen upstream harnesses; adds zero third-party Python or Rust dependencies."
+  ]
+}
