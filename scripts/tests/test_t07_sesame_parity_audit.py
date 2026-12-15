@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import io
 import json
+import math
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,7 @@ from unittest.mock import patch
 REPO_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
 
+import qualify_technical_arrays as producer  # noqa: E402
 import t07_sesame_parity_audit as audit  # noqa: E402
 
 
@@ -418,6 +420,99 @@ class TestTechnicalArrayContractAndAntiMasking(unittest.TestCase):
             ]
         )
 
+    def test_tolerant_summary_preserves_per_probe_or_semantics(self) -> None:
+        # Two probes from different regimes that each pass per-probe OR semantics:
+        # (1e6, 1e6 + 1e-7) passes by relative tolerance (~1e-13 <= 1e-12),
+        # (1e-15, 2e-15) passes by absolute tolerance (1e-15 <= 1e-12).
+        # Both aggregated max_abs/max_rel and rms_abs/rms_rel exceed 1e-12, yet
+        # over_tolerance == 0 and parity_passed == True must be accepted.
+        comp = producer.NumericComparison()
+        probe_pairs = [(1e6, 1e6 + 1e-7), (1e-15, 2e-15)]
+        abs_errs: list[float] = []
+        rel_errs: list[float] = []
+        for left, right in probe_pairs:
+            comp.add(left, right, exact=False, absolute=1e-12, relative=1e-12)
+            diff = abs(left - right)
+            scale = max(abs(left), abs(right))
+            abs_errs.append(diff)
+            rel_errs.append(diff / scale)
+
+        record = comp.record()
+        self.assertEqual(record["over_tolerance"], 0)
+        self.assertTrue(record["parity_passed"])
+        self.assertGreater(float(record["maximum_absolute_error"]), 1e-12)
+        self.assertGreater(float(record["maximum_relative_error"]), 1e-12)
+
+        rms_abs = math.sqrt(sum(e * e for e in abs_errs) / len(abs_errs))
+        rms_rel = math.sqrt(sum(e * e for e in rel_errs) / len(rel_errs))
+        self.assertGreater(rms_abs, 1e-12)
+        self.assertGreater(rms_rel, 1e-12)
+        record["rms_absolute_error"] = rms_abs
+        record["rms_relative_error"] = rms_rel
+
+        contract, receipt = _make_synthetic_contract_and_receipt(rows=2, include_rms=True)
+        receipt["platforms"]["EPIC"]["QCD"]["pairs"]["C_vs_R"]["numeric_fields"]["methylated"] = (
+            record
+        )
+        result = audit.audit_technical_array_parity(
+            contract, receipt, expected_contract_sha256="a" * 64
+        )
+        self.assertTrue(result["audit_passed"])
+        self.assertEqual(result["violation_count"], 0)
+        self.assertTrue(result["observed_primary_all_passed"])
+        self.assertTrue(
+            result["platforms"]["EPIC"]["stages"]["QCD"]["pairs"]["C_vs_R"]["fields"]["methylated"][
+                "observed_parity_passed"
+            ]
+        )
+
+    def test_tolerant_summary_true_breach_and_nonfinite_masked_as_passed_rejected(self) -> None:
+        # True per-probe breach (over_tolerance > 0) labeled parity_passed=True fails closed.
+        contract, receipt = _make_synthetic_contract_and_receipt(rows=2, include_rms=True)
+        qcd_field = receipt["platforms"]["EPIC"]["QCD"]["pairs"]["C_vs_R"]["numeric_fields"][
+            "methylated"
+        ]
+        qcd_field["over_tolerance"] = 1
+        qcd_field["maximum_absolute_error"] = 1e-6
+        qcd_field["maximum_relative_error"] = 1e-6
+        qcd_field["parity_passed"] = True
+        res_breach = audit.audit_technical_array_parity(
+            contract, receipt, expected_contract_sha256="a" * 64
+        )
+        codes_breach = {v["code"] for v in res_breach["violations"]}
+        self.assertFalse(res_breach["audit_passed"])
+        self.assertFalse(res_breach["observed_primary_all_passed"])
+        self.assertTrue(
+            {
+                "masked_field_failure",
+                "masked_pair_failure",
+                "masked_receipt_all_parity_passed",
+                "dishonest_parity_qualification",
+            }
+            <= codes_breach
+        )
+
+        # Non-finite metric or negative count on a tolerant passed field also fails closed.
+        contract2, receipt2 = _make_synthetic_contract_and_receipt(rows=2, include_rms=True)
+        bad_field = receipt2["platforms"]["EPIC"]["QCDP"]["pairs"]["C_vs_R"]["numeric_fields"][
+            "beta"
+        ]
+        bad_field["maximum_absolute_error"] = float("nan")
+        bad_field["parity_passed"] = True
+        neg_field = receipt2["platforms"]["EPIC"]["QCDPB"]["pairs"]["C_vs_R"]["numeric_fields"][
+            "beta"
+        ]
+        neg_field["over_tolerance"] = -1
+        neg_field["parity_passed"] = True
+        res_bad = audit.audit_technical_array_parity(
+            contract2, receipt2, expected_contract_sha256="a" * 64
+        )
+        codes_bad = {v["code"] for v in res_bad["violations"]}
+        self.assertFalse(res_bad["audit_passed"])
+        self.assertTrue(
+            {"invalid_deviation_metric", "invalid_field_count", "masked_field_failure"} <= codes_bad
+        )
+
 
 class TestSyntheticStageFixtureEvaluator(unittest.TestCase):
     def test_all_passing_six_stage_fixture(self) -> None:
@@ -438,6 +533,44 @@ class TestSyntheticStageFixtureEvaluator(unittest.TestCase):
         self.assertTrue(res["all_stages_passed"])
         self.assertEqual(res["overall_honest_status"], "passed")
         self.assertFalse(res["rust_replacement_authorized"])
+
+    def test_synthetic_raw_probe_pairs_preserve_per_probe_or_semantics(self) -> None:
+        # Both (1e6, 1e6 + 1e-7) and (1e-15, 2e-15) pass per-probe OR semantics even
+        # though max/RMS absolute and relative deviations all exceed 1e-12.
+        vectors = {
+            "raw": ([1.0, 2.0], [1.0, 2.0]),
+            "Q": ([1.0, 2.0], [1.0, 2.0]),
+            "QC": ([1.0, 2.0], [1.0, 2.0]),
+            "QCD": ([1e6, 1e-15], [1e6 + 1e-7, 2e-15]),
+            "QCDP": ([1e6, 1e-15], [1e6 + 1e-7, 2e-15]),
+            "QCDPB": ([1e6, 1e-15], [1e6 + 1e-7, 2e-15]),
+        }
+        res_pass = audit.evaluate_synthetic_stage_fixture(
+            vectors,
+            claimed_stage_status={stage: "passed" for stage in audit.REQUIRED_STAGES},
+        )
+        self.assertTrue(res_pass["audit_passed"])
+        self.assertTrue(res_pass["all_stages_passed"])
+        qcd = res_pass["stages"]["QCD"]
+        self.assertEqual(qcd["over_tolerance"], 0)
+        self.assertEqual(qcd["honest_status"], "passed")
+        self.assertGreater(qcd["max_abs_deviation"], 1e-12)
+        self.assertGreater(qcd["max_rel_deviation"], 1e-12)
+        self.assertGreater(qcd["rms_abs_deviation"], 1e-12)
+        self.assertGreater(qcd["rms_rel_deviation"], 1e-12)
+
+        # Adding a probe that violates BOTH tolerances must fail closed if claimed passed.
+        vectors_breach = dict(vectors)
+        vectors_breach["QCD"] = ([1e6, 1e-15, 1.0], [1e6 + 1e-7, 2e-15, 1.0 + 1e-6])
+        res_fail = audit.evaluate_synthetic_stage_fixture(
+            vectors_breach,
+            claimed_stage_status={"QCD": "passed"},
+        )
+        self.assertFalse(res_fail["audit_passed"])
+        self.assertFalse(res_fail["all_stages_passed"])
+        self.assertEqual(res_fail["stages"]["QCD"]["over_tolerance"], 1)
+        self.assertEqual(res_fail["stages"]["QCD"]["honest_status"], "held")
+        self.assertIn("masked_stage_failure", {v["code"] for v in res_fail["violations"]})
 
     def test_synthetic_fault_injections(self) -> None:
         vectors = audit.build_synthetic_stage_vectors()

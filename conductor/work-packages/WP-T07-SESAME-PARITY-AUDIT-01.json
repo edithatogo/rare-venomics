@@ -7,7 +7,7 @@
   ],
   "integrator": "root",
   "branch": "feat/t07-sesame-parity-audit-20261215",
-  "pull_request": null,
+  "pull_request": 328,
   "acceptance": [
     "Parse retained WP-RD-NATIVE-PARITY-01 technical-array contract and receipt plus synthetic six-stage fixtures, verifying frozen tolerances, recorded max/RMS deviations, non-zero matched probe counts, and honest held/passed status across raw, Q, QC, QCD, QCDP, and QCDPB.",
     "Enforce the anti-masking boundary by failing closed when any stage with a tolerance breach is labeled passed or qualified, when any stage is silently dropped from the six-stage family, when matched probe counts are zero, or when an unqualified Rust stage claims replacement of the C/R reference backend.",
@@ -38,12 +38,12 @@
     {
       "kind": "implementation",
       "path": "scripts/t07_sesame_parity_audit.py",
-      "sha256": "26af739fb7c4369702b924734f3402be3ccf41598b8ee35f4bf65f1c32956326"
+      "sha256": "24657318ef74a4f7ed970f6b6942c37d76a44152997351cf100204c4b7969046"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_t07_sesame_parity_audit.py",
-      "sha256": "323eb0718b41c05fa5148762d2fb35e26d244359ed67a41cb784ea3938771bc7"
+      "sha256": "e75a6828e79046dc1ae031826baceee67a60a989d5f2233422d8b9c126722876"
     },
     {
       "kind": "acceptance",
@@ -54,13 +54,13 @@
     {
       "kind": "acceptance",
       "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json",
-      "sha256": "23998b07cdf91919e4ddffe1d5d0b57302163b35e136e275c72f13fb5f8c4d38",
+      "sha256": "8cad37cba8f6dd8726da161fd8c1f07dd01d118087d0434b8890bf2cd10ea55a",
       "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
     },
     {
       "kind": "acceptance",
       "path": "research/qualification/t07-sesame-parity-audit-2026-12-15/README.md",
-      "sha256": "41ab161a0a8526d9057f2b163d8330df6163c6ef8414cc924224557589eddacd",
+      "sha256": "96d28f0fc4c418af2fd09acc39bbde18ebd0323f8c0056ffcc8a92d45140df05",
       "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
     }
   ],

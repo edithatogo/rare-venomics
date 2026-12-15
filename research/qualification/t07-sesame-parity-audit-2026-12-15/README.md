@@ -65,8 +65,8 @@ and honest `held` qualification status:
 
 - Auditor CLI: `scripts/t07_sesame_parity_audit.py`
 - Unit test suite: `scripts/tests/test_t07_sesame_parity_audit.py`
-  (14 tests passing under `PYTHONWARNINGS=error`, 99.61% branch
-  coverage across 536 statements and 228 branches).
+  (17 tests passing under `PYTHONWARNINGS=error`, 99.61% branch
+  coverage across 543 statements and 228 branches).
 - Machine receipt: [receipt.json](receipt.json)
 - Structured review: [review.json](review.json)
 

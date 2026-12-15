@@ -132,8 +132,6 @@ def _audit_numeric_field(
     *,
     expected_rows: int,
     exact_stage: bool,
-    abs_tol: float,
-    rel_tol: float,
     location: str,
     violations: list[AuditViolation],
 ) -> tuple[bool, dict[str, Any]]:
@@ -171,7 +169,9 @@ def _audit_numeric_field(
             )
         )
 
-    if all(v >= 0 for v in counts.values()):
+    counts_valid = all(v >= 0 for v in counts.values())
+    zero_matched = False
+    if counts_valid:
         reconstructed_total = counts["paired_finite"] + counts["both_na"] + counts["na_mismatches"]
         if reconstructed_total != counts["denominator"]:
             violations.append(
@@ -195,6 +195,7 @@ def _audit_numeric_field(
             )
         matched_probes = counts["paired_finite"] + counts["both_na"]
         if matched_probes <= 0 or (field_name != "detection_p" and counts["paired_finite"] <= 0):
+            zero_matched = True
             violations.append(
                 AuditViolation(
                     "zero_matched_probes",
@@ -208,9 +209,11 @@ def _audit_numeric_field(
     rms_abs_raw = field_data.get("rms_absolute_error")
     rms_rel_raw = field_data.get("rms_relative_error")
 
+    metric_invalid = False
     max_abs = float(max_abs_raw) if _is_finite_number(max_abs_raw) else -1.0
     max_rel = float(max_rel_raw) if _is_finite_number(max_rel_raw) else -1.0
     if max_abs < 0.0 or max_rel < 0.0:
+        metric_invalid = True
         violations.append(
             AuditViolation(
                 "invalid_deviation_metric",
@@ -224,6 +227,7 @@ def _audit_numeric_field(
         if _is_finite_number(rms_abs_raw) and float(rms_abs_raw) >= 0.0:
             rms_abs = float(rms_abs_raw)
         else:
+            metric_invalid = True
             violations.append(
                 AuditViolation(
                     "invalid_deviation_metric",
@@ -237,6 +241,7 @@ def _audit_numeric_field(
         if _is_finite_number(rms_rel_raw) and float(rms_rel_raw) >= 0.0:
             rms_rel = float(rms_rel_raw)
         else:
+            metric_invalid = True
             violations.append(
                 AuditViolation(
                     "invalid_deviation_metric",
@@ -247,22 +252,30 @@ def _audit_numeric_field(
 
     if exact_stage:
         numeric_breach = (
-            counts["na_mismatches"] != 0
+            (not counts_valid)
+            or zero_matched
+            or metric_invalid
+            or counts["na_mismatches"] != 0
             or counts["over_tolerance"] != 0
             or counts["absolute_error_overflows"] != 0
             or max_abs > 0.0
             or max_rel > 0.0
             or (rms_abs is not None and rms_abs > 0.0)
+            or (rms_rel is not None and rms_rel > 0.0)
         )
     else:
+        # Preserve per-probe OR semantics (abs_err <= abs_tol or rel_err <= rel_tol):
+        # independently aggregated max/RMS absolute and relative errors can originate
+        # from different probes, so tolerant summary records rely on per-probe counts
+        # (over_tolerance, na_mismatches, absolute_error_overflows) and finite-bound
+        # sanity rather than inferring breaches from max/RMS threshold conjunctions.
         numeric_breach = (
-            counts["na_mismatches"] != 0
+            (not counts_valid)
+            or zero_matched
+            or metric_invalid
+            or counts["na_mismatches"] != 0
             or counts["over_tolerance"] != 0
             or counts["absolute_error_overflows"] != 0
-            or (max_abs > abs_tol and max_rel > rel_tol)
-            or (
-                rms_abs is not None and rms_abs > abs_tol and (rms_rel is None or rms_rel > rel_tol)
-            )
         )
 
     declared_passed = field_data.get("parity_passed")
@@ -307,8 +320,6 @@ def _audit_pair(
     *,
     expected_rows: int,
     exact_stage: bool,
-    abs_tol: float,
-    rel_tol: float,
     location: str,
     violations: list[AuditViolation],
 ) -> tuple[bool, dict[str, Any]]:
@@ -384,8 +395,6 @@ def _audit_pair(
                 fdata,
                 expected_rows=expected_rows,
                 exact_stage=exact_stage,
-                abs_tol=abs_tol,
-                rel_tol=rel_tol,
                 location=f"{location}.{field_name}",
                 violations=violations,
             )
@@ -717,8 +726,6 @@ def audit_technical_array_parity(
                     pdata,
                     expected_rows=expected_rows,
                     exact_stage=exact_stage,
-                    abs_tol=abs_tol,
-                    rel_tol=rel_tol,
                     location=f"receipt.platforms.{plat_name}.{st}.pairs.{pair_name}",
                     violations=violations,
                 )
@@ -745,8 +752,6 @@ def audit_technical_array_parity(
                     pdata,
                     expected_rows=expected_rows,
                     exact_stage=exact_stage,
-                    abs_tol=abs_tol,
-                    rel_tol=rel_tol,
                     location=(
                         f"receipt.platforms.{plat_name}.{st}.supplementary_pairs.{pair_name}"
                     ),
