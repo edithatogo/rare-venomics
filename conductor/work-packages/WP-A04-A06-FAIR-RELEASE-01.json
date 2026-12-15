@@ -1,0 +1,78 @@
+{
+  "id": "WP-A04-A06-FAIR-RELEASE-01",
+  "objective": "Deliver an offline, pure-stdlib FAIR research software metadata, SPDX license coverage, and read-only release-manifest assurance auditor with synthetic negative-control unit tests and deterministic qualification receipts bound to main without promoting A04 or A06.",
+  "status": "active",
+  "milestones": [
+    "A04.fair_research_software",
+    "A06.release_assurance"
+  ],
+  "integrator": "root",
+  "branch": "feat/a04-a06-fair-release-audit-20261215",
+  "pull_request": 319,
+  "acceptance": [
+    "Add pure Python 3.11+ stdlib scripts/a04_a06_fair_release_audit.py cross-checking Apache-2.0 license, repository URL, title/name, non-fabrication of DOIs, and code-vs-dataset rights boundary across CITATION.cff, codemeta.json, tools/hf-release/pyproject.toml, tools/catalogue/Cargo.toml, and tools/sesame-rs/Cargo.toml.",
+    "Audit root LICENSE, NOTICE, and LICENSES/ presence and report exact SPDX-License-Identifier header coverage counts across scripts/*.py and tools/**/*.rs without fabricating compliance.",
+    "Read-only verify all manifest JSON files under research/releases/** for JSON structure, local referenced file byte size and SHA-256 integrity, and exact counts of verified local vs external/remote entries while emitting deterministic receipts with promotes_a04=false, promotes_a06=false, and admits_real_cohorts=false.",
+    "Provide unittest suite scripts/tests/test_a04_a06_fair_release_audit.py achieving >= 98% branch coverage under PYTHONWARNINGS=error with synthetic negative-control fault injection plus passing ruff, pyright strict, check_contracts.py, and work_package_receiving_audit.py --check."
+  ],
+  "context": [
+    "AGENTS.md",
+    "CITATION.cff",
+    "codemeta.json",
+    "LICENSE",
+    "research/dataset-rights.md",
+    "research/software-release.md",
+    "research/qualification/a04-a06-fair-release-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json",
+        "research/qualification/a04-a06-fair-release-2026-12-15/README.md",
+        "research/qualification/a04-a06-fair-release-2026-12-15/receipt.json",
+        "research/qualification/a04-a06-fair-release-2026-12-15/review.json",
+        "scripts/a04_a06_fair_release_audit.py",
+        "scripts/tests/test_a04_a06_fair_release_audit.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/a04_a06_fair_release_audit.py",
+      "sha256": "1c7003d175d20fd1089d51b7ac8e1f52549dec4c6074f5ea5841c218f08d8bfe",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_a04_a06_fair_release_audit.py",
+      "sha256": "e9adbf2966ad1e61070f41805a785ef511174ca93d2eb8f57575700851e3a4f1",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a04-a06-fair-release-2026-12-15/receipt.json",
+      "sha256": "6a97942bdebec742026d3800fc73d7fbbe5ac8b6a04d7ebe74c9b0f2b640db70",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a04-a06-fair-release-2026-12-15/review.json",
+      "sha256": "e6f0b404b354a03ca7ed219e451aaee5cf95673626c04d8cd0f0a377c204ebdb",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a04-a06-fair-release-2026-12-15/README.md",
+      "sha256": "db3005528e1effd20d89a105bc99445031fbc66fca5595f0e0692a762de3930d",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    }
+  ],
+  "exclusions": [
+    "No modifications to conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
+    "No promotion of A04.fair_research_software or A06.release_assurance and no admission of real cohorts.",
+    "No DOI fabrication, no external network verification of Hub blobs, and no fabricated SPDX compliance.",
+    "Zero third-party Python dependencies added."
+  ]
+}
