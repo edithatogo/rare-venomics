@@ -59,7 +59,8 @@ DEFAULT_PATHWAY_CONFIG: PathwayInferenceConfig = {
 
 _REGIONAL_KEYS = frozenset({"bin_max_gap_bp", "min_probes_per_bin", "ar1_rho", "bh_alpha"})
 _PATHWAY_KEYS = frozenset({"mean_inter_gene_corr", "bh_alpha"})
-_TOP_CONFIG_KEYS = frozenset({"regional", "pathway"})
+_METADATA_ENVELOPE_KEYS = frozenset({"schema_version", "scope", "config_origin"})
+_TOP_CONFIG_KEYS = frozenset({"regional", "pathway"}) | _METADATA_ENVELOPE_KEYS
 
 
 def _require_strict_int(value: object, name: str, *, min_value: int) -> int:
@@ -153,6 +154,23 @@ def validate_pathway_config(raw: Mapping[str, object]) -> PathwayInferenceConfig
     }
 
 
+def _validate_config_envelope(payload: Mapping[str, object]) -> None:
+    """Strictly validate optional top-level metadata envelope fields."""
+    if "schema_version" in payload:
+        schema_version = payload["schema_version"]
+        if (
+            isinstance(schema_version, bool)
+            or not isinstance(schema_version, int)
+            or schema_version != 1
+        ):
+            raise ValueError(f"schema_version must be integer 1; got {schema_version!r}")
+    for field in ("scope", "config_origin"):
+        if field in payload:
+            value = payload[field]
+            if not isinstance(value, str) or not value.strip():
+                raise ValueError(f"{field} must be a non-empty string; got {value!r}")
+
+
 def load_inference_config(
     path: Path,
 ) -> tuple[RegionalInferenceConfig, PathwayInferenceConfig]:
@@ -166,6 +184,7 @@ def load_inference_config(
     unknown_top = set(payload.keys()) - _TOP_CONFIG_KEYS
     if unknown_top:
         raise ValueError(f"Unknown top-level config keys: {sorted(unknown_top)}")
+    _validate_config_envelope(payload)
 
     raw_regional = payload.get("regional", {})
     if not isinstance(raw_regional, dict):
