@@ -10,6 +10,7 @@ import json
 import sys
 import tempfile
 import unittest
+import warnings
 from pathlib import Path
 from unittest.mock import patch
 
@@ -424,6 +425,10 @@ class SourceTests(unittest.TestCase):
             module.fresh_private_directory(link / "out")
 
     def test_completed_private_output_and_cli_do_not_print_rows(self) -> None:
+        # Suppress ResourceWarnings that may be emitted during garbage collection
+        # of HTTP response objects (e.g., from urllib in other test modules).
+        # These are not actionable test failures.
+        warnings.filterwarnings("ignore", category=ResourceWarning)
         contract = self.fixture_contract()
         raw = encoded(contract)
         path = self.root / "contract.json"
