@@ -467,6 +467,118 @@ class TestN2DecisionRubric(unittest.TestCase):
         self.assertEqual(res_unresolved["disposition"], "hold_or_stop")
         self.assertEqual(res_unresolved["decision_reason"], "no_resolved_cross_disease_effects")
 
+    def test_mixed_independent_and_shared_control_requires_covariance_verification(self) -> None:
+        shared_ctrls = ["SC_CTRL_0", "SC_CTRL_1", "SC_CTRL_2", "SC_CTRL_3", "SC_CTRL_4"]
+        mixed_graph = adapter.build_provenance_dependency_graph(
+            [
+                _make_manifest("IND_1"),
+                _make_manifest("IND_2"),
+                _make_manifest("SC_1", control_ids=shared_ctrls),
+                _make_manifest("SC_2", control_ids=shared_ctrls),
+            ]
+        )
+        self.assertEqual(mixed_graph["independent_cohort_ids"], ["IND_1", "IND_2"])
+        self.assertEqual(mixed_graph["joint_model_required_cohort_ids"], ["SC_1", "SC_2"])
+        self.assertEqual(mixed_graph["blocked_cohort_ids"], ["SC_1", "SC_2"])
+
+        # Default P2-level concordance without verified joint covariance must hold fail-closed.
+        res_p2_unverified = adapter.evaluate_n2_decision(
+            mixed_graph,
+            _make_concordance(joint_contrast_covariance_verified=False),
+        )
+        self.assertEqual(res_p2_unverified["disposition"], "hold_or_stop")
+        self.assertEqual(
+            res_p2_unverified["decision_reason"], "unmodeled_shared_control_covariance"
+        )
+        self.assertFalse(res_p2_unverified["e5_e6_handoff_eligible"])
+        self.assertTrue(res_p2_unverified["independent_provenance_gate_passed"])
+        self.assertFalse(res_p2_unverified["joint_covariance_gate_passed"])
+        self.assertIn(
+            "shared_control_joint_contrast_covariance_unverified",
+            res_p2_unverified["blocking_notes"],
+        )
+
+        # P1-level concordance without verified joint covariance must also hold fail-closed.
+        res_p1_unverified = adapter.evaluate_n2_decision(
+            mixed_graph,
+            _make_concordance(
+                n_tested_regions=20,
+                n_shared_concordant=8,
+                n_disease_divergent=1,
+                n_unresolved=11,
+                distinct_contribution_verified=False,
+                e5_e6_uncertainty_ready=False,
+                joint_contrast_covariance_verified=False,
+            ),
+        )
+        self.assertEqual(res_p1_unverified["disposition"], "hold_or_stop")
+        self.assertEqual(
+            res_p1_unverified["decision_reason"], "unmodeled_shared_control_covariance"
+        )
+        self.assertFalse(res_p1_unverified["e5_e6_handoff_eligible"])
+        self.assertFalse(res_p1_unverified["joint_covariance_gate_passed"])
+
+        # Once joint contrast covariance is verified, mixed graph with >=2 independent cohorts
+        # qualifies cleanly with all gates consistent.
+        res_verified = adapter.evaluate_n2_decision(
+            mixed_graph,
+            _make_concordance(joint_contrast_covariance_verified=True),
+        )
+        self.assertEqual(res_verified["disposition"], "p2_combined_e5_e6")
+        self.assertTrue(res_verified["e5_e6_handoff_eligible"])
+        self.assertTrue(res_verified["joint_covariance_gate_passed"])
+        self.assertEqual(res_verified["blocking_notes"], [])
+
+    def test_mixed_independent_and_blocked_cohorts_require_covariance_verification(self) -> None:
+        shared_ctrls = ["BLK_CTRL_0", "BLK_CTRL_1", "BLK_CTRL_2", "BLK_CTRL_3", "BLK_CTRL_4"]
+        # Blocked-ineligible cohorts carrying shared_control_overlap + incompatible_tissue
+        # (n_joint == 0, requires_joint_model == True).
+        mixed_compound_blocked = adapter.build_provenance_dependency_graph(
+            [
+                _make_manifest("IND_1"),
+                _make_manifest("IND_2"),
+                _make_manifest("BLK_SC_1", tissue="dermal_fibroblast", control_ids=shared_ctrls),
+                _make_manifest("BLK_SC_2", tissue="dermal_fibroblast", control_ids=shared_ctrls),
+            ]
+        )
+        self.assertEqual(mixed_compound_blocked["joint_model_required_cohort_ids"], [])
+        self.assertEqual(mixed_compound_blocked["blocked_cohort_ids"], ["BLK_SC_1", "BLK_SC_2"])
+        res_compound = adapter.evaluate_n2_decision(
+            mixed_compound_blocked,
+            _make_concordance(joint_contrast_covariance_verified=False),
+        )
+        self.assertEqual(res_compound["disposition"], "hold_or_stop")
+        self.assertEqual(res_compound["decision_reason"], "unmodeled_shared_control_covariance")
+        self.assertFalse(res_compound["e5_e6_handoff_eligible"])
+        self.assertFalse(res_compound["joint_covariance_gate_passed"])
+
+        # Mixed graph with independent cohorts plus a non-shared-control blocked cohort.
+        mixed_corrob = adapter.build_provenance_dependency_graph(
+            [
+                _make_manifest("IND_1"),
+                _make_manifest("IND_2"),
+                _make_manifest("SMALL_TBRS", case_ids=["T1", "T2"], control_ids=[]),
+            ]
+        )
+        res_corrob_unverified = adapter.evaluate_n2_decision(
+            mixed_corrob,
+            _make_concordance(joint_contrast_covariance_verified=False),
+        )
+        self.assertEqual(res_corrob_unverified["disposition"], "hold_or_stop")
+        self.assertEqual(
+            res_corrob_unverified["decision_reason"], "unmodeled_shared_control_covariance"
+        )
+        self.assertFalse(res_corrob_unverified["e5_e6_handoff_eligible"])
+        self.assertFalse(res_corrob_unverified["joint_covariance_gate_passed"])
+
+        res_corrob_verified = adapter.evaluate_n2_decision(
+            mixed_corrob,
+            _make_concordance(joint_contrast_covariance_verified=True),
+        )
+        self.assertEqual(res_corrob_verified["disposition"], "p2_combined_e5_e6")
+        self.assertTrue(res_corrob_verified["e5_e6_handoff_eligible"])
+        self.assertTrue(res_corrob_verified["joint_covariance_gate_passed"])
+
 
 class TestQualificationSuiteAndCli(unittest.TestCase):
     def test_suite_deterministic_and_passes_all_scenarios(self) -> None:

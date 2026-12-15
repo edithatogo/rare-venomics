@@ -781,7 +781,17 @@ def evaluate_n2_decision(
 
     coverage_ok = n_tested >= min_tested and ref_cov >= min_ref_cov
     indep_ok = n_indep >= min_indep_p1
-    joint_cov_ok = (n_joint == 0) or ev["joint_contrast_covariance_verified"]
+    has_shared_control_or_blocked_mix = (
+        n_joint > 0
+        or any(
+            assessment["requires_joint_model"]
+            for assessment in provenance_graph["cohort_assessments"]
+        )
+        or (n_indep > 0 and n_blocked > 0)
+    )
+    joint_cov_ok = (not has_shared_control_or_blocked_mix) or ev[
+        "joint_contrast_covariance_verified"
+    ]
 
     blocking_notes: list[str] = []
     if not coverage_ok:
@@ -796,7 +806,7 @@ def evaluate_n2_decision(
     if not coverage_ok:
         disposition: N2Disposition = "hold_or_stop"
         reason = "insufficient_region_coverage_or_tested_family"
-    elif not joint_cov_ok and not indep_ok:
+    elif not joint_cov_ok:
         disposition = "hold_or_stop"
         reason = "unmodeled_shared_control_covariance"
     elif n_indep == 0 and n_joint == 0:
