@@ -267,7 +267,6 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 t03.main(["--out-dir", str(out_dir)])
 
-
     def test_matched_null_arm_and_fallbacks(self) -> None:
         ref_rows: list[dict[str, object]] = [
             {
