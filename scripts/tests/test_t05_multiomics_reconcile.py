@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -46,7 +47,7 @@ class T05ReconcileTests(unittest.TestCase):
                 for _, query, obo_id in t05.OLS_QUERIES
             ]
             return make_result(url, json.dumps({"response": {"docs": docs}}).encode("utf-8"))
-        if "reactome.org" in url:
+        if urllib.parse.urlparse(url).hostname == "reactome.org":
             return make_result(
                 url,
                 json.dumps(
@@ -202,7 +203,7 @@ class T05ReconcileTests(unittest.TestCase):
                 def fetch(
                     url: str, target: Path = receipt, create: bool = with_receipt
                 ) -> t05.FetchResult:
-                    if "reactome.org" in url:
+                    if urllib.parse.urlparse(url).hostname == "reactome.org":
                         target.parent.mkdir()
                         if create:
                             target.write_bytes(b"original")
