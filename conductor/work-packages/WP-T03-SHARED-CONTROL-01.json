@@ -7,7 +7,7 @@
   ],
   "integrator": "root",
   "branch": "feat/t03-shared-control-20261215",
-  "pull_request": null,
+  "pull_request": 323,
   "acceptance": [
     "Implement exact shared-control contrast variance-covariance matrix Sigma with off-diagonal Cov(delta_i, delta_j) = sigma_0^2 / n_0 under both Welch and pooled variance modes, exact Cholesky-solved joint Wald chi-square and Hotelling-style F omnibus tests, and exact linear contrast tests (sum for mirror-symmetry and difference for divergence) in pure Python 3.11+ stdlib.",
     "Demonstrate on deterministic seeded synthetic null and mirror-dosage regimes that naive independence-assuming SEs mis-calibrate variance in opposite directions on sum and difference contrasts when n_0 is shared while covariance-adjusted tests stay calibrated.",
@@ -38,19 +38,19 @@
     {
       "kind": "implementation",
       "path": "research/qualification/t03-shared-control-2026-12-15/README.md",
-      "sha256": "244f161f37de18cbc30ecd08871fbcd62b619cf956936cf65fbe0f067a961a82"
+      "sha256": "ee93c52201e0496ce3eca46d5978ca0636d149f96658103a7844550e3d05e4cb"
     },
     {
       "kind": "execution",
       "path": "research/qualification/t03-shared-control-2026-12-15/receipt.json",
-      "sha256": "d85157ab076a1e4f143cd3de53bbc58abe974af44d165c8dd7b79339b98547bd",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "c97e46734cb64f4cab512d5e9a55f4eab7d0090b93b69ad8ba77dd6e175b5ac0",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/t03-shared-control-2026-12-15/review.json",
-      "sha256": "1c53c9b8d751d5f838db9cf4828ec1d2a261c151bf9713e4511a4ef8b6f01d01",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "e59895d5b6ceec150eb921f9b72fc7478a9788e95a5f88316dbaae7660d5a58f",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     }
   ],
   "exclusions": [

@@ -100,6 +100,15 @@ class TestDistributionAndLinearAlgebra(unittest.TestCase):
             expected = 1.0 - (2.0 / math.pi) * math.atan(abs(t_val))
             self.assertAlmostEqual(scc.student_t_two_sided_p(t_val, 1.0), expected, places=12)
 
+        # Inverse Student-t critical value: exact Cauchy closed form, df=3, alpha=0.5, large df.
+        self.assertAlmostEqual(
+            scc.student_t_critical_value(1.0, 0.05), math.tan(0.475 * math.pi), places=11
+        )
+        self.assertAlmostEqual(scc.student_t_critical_value(3.0, 0.05), 3.182446305284, places=9)
+        self.assertAlmostEqual(scc.student_t_critical_value(1.0, 0.5), 1.0, places=11)
+        self.assertLess(scc.student_t_critical_value(10.0, 0.5), 1.0)
+        self.assertAlmostEqual(scc.student_t_critical_value(1e5, 0.05), scc.Z_95, places=4)
+
         # Incomplete beta boundaries and both symmetry branches.
         self.assertEqual(scc.regularized_incomplete_beta(0.0, 2.0, 3.0), 0.0)
         self.assertEqual(scc.regularized_incomplete_beta(1.0, 2.0, 3.0), 1.0)
@@ -117,10 +126,11 @@ class TestDistributionAndLinearAlgebra(unittest.TestCase):
         arm3 = _make_arm("a3", n=18, mean=0.7, variance=0.49)
         arms = [arm1, arm2, arm3]
 
-        # Welch mode: check Sherman-Morrison exact inverse formula.
-        deltas, shared_cov, sigma, corr, arm_vars, _df = scc.compute_shared_control_covariance(
+        # Welch mode: check Sherman-Morrison exact inverse formula and held omnibus df.
+        deltas, shared_cov, sigma, corr, arm_vars, welch_df = scc.compute_shared_control_covariance(
             ctrl, arms, variance_mode="welch"
         )
+        self.assertIsNone(welch_df)
         self.assertAlmostEqual(shared_cov, ctrl["variance"] / ctrl["n"], places=14)
         for i in range(3):
             self.assertAlmostEqual(sigma[i][i], arm_vars[i] + shared_cov, places=14)
@@ -154,8 +164,13 @@ class TestDistributionAndLinearAlgebra(unittest.TestCase):
         ms_within = ss_within / (n_total - len(groups))
         anova_f = ms_between / ms_within
 
-        self.assertAlmostEqual(omni["hotelling_f_exact"], anova_f, places=12)
-        self.assertAlmostEqual(omni["df_denom"], float(n_total - len(groups)), places=12)
+        self.assertEqual(omni["omnibus_f_status"], "pooled_exact_f")
+        self.assertIsNotNone(omni["hotelling_f_exact"])
+        self.assertIsNotNone(omni["df_denom"])
+        self.assertAlmostEqual(cast(float, omni["hotelling_f_exact"]), anova_f, places=12)
+        self.assertAlmostEqual(
+            cast(float, omni["df_denom"]), float(n_total - len(groups)), places=12
+        )
 
     def test_sum_and_difference_closed_form_variances(self) -> None:
         ctrl = _make_arm("ctrl", n=8, mean=0.2, variance=1.44)
@@ -232,6 +247,9 @@ class TestPanelClassificationAndBH(unittest.TestCase):
     """Verify full-family BH, missingness preservation, and all dosage classes."""
 
     def test_bh_full_family_exact_and_all_missing(self) -> None:
+        # Full family_size denominator (4), not tested_count (3):
+        # loc_a: 0.001 * 4 / 1 = 0.004; loc_d: 0.02 * 4 / 2 = 0.04;
+        # loc_c: 0.04 * 4 / 3 = 0.053333... (not rejected at alpha=0.05).
         bh = scc.benjamini_hochberg_full_family(
             [("loc_a", 0.001), ("loc_b", None), ("loc_c", 0.04), ("loc_d", 0.02)],
             alpha=0.05,
@@ -239,18 +257,119 @@ class TestPanelClassificationAndBH(unittest.TestCase):
         self.assertEqual(bh["family_size"], 4)
         self.assertEqual(bh["tested_count"], 3)
         self.assertEqual(bh["missing_count"], 1)
-        self.assertEqual(bh["rejected_count"], 3)
+        self.assertEqual(bh["rejected_count"], 2)
         by_id = {e["locus_id"]: e for e in bh["entries"]}
         self.assertIsNone(by_id["loc_b"]["q_bh"])
         self.assertFalse(by_id["loc_b"]["rejected"])
-        self.assertAlmostEqual(cast(float, by_id["loc_a"]["q_bh"]), 0.003, places=12)
-        self.assertAlmostEqual(cast(float, by_id["loc_d"]["q_bh"]), 0.03, places=12)
-        self.assertAlmostEqual(cast(float, by_id["loc_c"]["q_bh"]), 0.04, places=12)
+        self.assertAlmostEqual(cast(float, by_id["loc_a"]["q_bh"]), 0.004, places=12)
+        self.assertAlmostEqual(cast(float, by_id["loc_d"]["q_bh"]), 0.04, places=12)
+        self.assertAlmostEqual(cast(float, by_id["loc_c"]["q_bh"]), 0.04 * 4.0 / 3.0, places=12)
+        self.assertFalse(by_id["loc_c"]["rejected"])
+
+        # Regression: missing locus must preserve full family_size=2 -> q=0.08 (not 0.04).
+        bh_pair = scc.benjamini_hochberg_full_family([("a", 0.04), ("b", None)], alpha=0.05)
+        self.assertEqual(bh_pair["family_size"], 2)
+        self.assertEqual(bh_pair["tested_count"], 1)
+        self.assertEqual(bh_pair["missing_count"], 1)
+        self.assertEqual(bh_pair["rejected_count"], 0)
+        self.assertAlmostEqual(cast(float, bh_pair["entries"][0]["q_bh"]), 0.08, places=12)
+        self.assertFalse(bh_pair["entries"][0]["rejected"])
+        self.assertIsNone(bh_pair["entries"][1]["q_bh"])
+
+        # Backward monotone cummin still applies under full family_size denominator.
+        bh_mono = scc.benjamini_hochberg_full_family(
+            [("a", 0.02), ("b", 0.021), ("c", None), ("d", None)], alpha=0.05
+        )
+        self.assertAlmostEqual(cast(float, bh_mono["entries"][0]["q_bh"]), 0.042, places=12)
+        self.assertAlmostEqual(cast(float, bh_mono["entries"][1]["q_bh"]), 0.042, places=12)
+        self.assertEqual(bh_mono["rejected_count"], 2)
 
         bh_empty = scc.benjamini_hochberg_full_family([("m1", None), ("m2", None)], alpha=0.05)
         self.assertEqual(bh_empty["tested_count"], 0)
         self.assertEqual(bh_empty["missing_count"], 2)
         self.assertEqual(bh_empty["rejected_count"], 0)
+
+    def test_small_sample_finite_df_t_ci_prevents_false_mirror_symmetry(self) -> None:
+        # Regression: pooled n=2, var=0.004, means 0/1/-1 gives df=3, exact SE=sqrt(0.012).
+        # Normal CI would be +-0.215 (falsely inside margin=0.25), whereas exact finite-df
+        # Student-t CI is +-0.3486 (outside 0.25 -> must NOT declare mirror_dosage_symmetric).
+        locus = _make_locus(
+            "small_n_mirror",
+            control=_make_arm("ctrl", n=2, mean=0.0, variance=0.004),
+            arms=[
+                _make_arm("del", n=2, mean=1.0, variance=0.004),
+                _make_arm("dup", n=2, mean=-1.0, variance=0.004),
+            ],
+        )
+        panel_tight = scc.evaluate_locus_panel(
+            [locus], variance_mode="pooled", alpha=0.05, symmetry_margin=0.25
+        )
+        sum_c = panel_tight["loci"][0]["pairwise"][0]["sum_contrast"]
+        self.assertAlmostEqual(sum_c["df_exact"], 3.0, places=12)
+        self.assertAlmostEqual(sum_c["t_crit_95"], 3.182446305284, places=9)
+        self.assertAlmostEqual(sum_c["ci95_exact_low"], -0.348619525891, places=6)
+        self.assertAlmostEqual(sum_c["ci95_exact_high"], 0.348619525891, places=6)
+        row_tight = panel_tight["reciprocal_classifications"][0]
+        self.assertEqual(row_tight["classification"], "unidirectional_or_unresolved")
+        self.assertNotEqual(row_tight["classification"], "mirror_dosage_symmetric")
+
+        # When margin exceeds the finite-df Student-t interval (+-0.349), symmetry is declared.
+        panel_wide = scc.evaluate_locus_panel(
+            [locus], variance_mode="pooled", alpha=0.05, symmetry_margin=0.40
+        )
+        self.assertEqual(
+            panel_wide["reciprocal_classifications"][0]["classification"],
+            "mirror_dosage_symmetric",
+        )
+
+    def test_welch_mode_holds_unqualified_finite_df_omnibus_f(self) -> None:
+        # Regression: small heteroscedastic arms (n_control=20, n_arms=[2, 2],
+        # sd_control=0.01, sd_arms=[1, 1]) must never report an unqualified/inflated
+        # finite-df F p-value in Welch mode; finite-df F is explicitly held while
+        # asymptotic exact-covariance Wald chi-square and pairwise Welch-t remain active.
+        locus = _make_locus(
+            "heteroscedastic_small",
+            control=_make_arm("ctrl", n=20, mean=0.0, variance=0.0001),
+            arms=[
+                _make_arm("del", n=2, mean=1.5, variance=1.0),
+                _make_arm("dup", n=2, mean=-1.5, variance=1.0),
+            ],
+        )
+        res = scc.evaluate_locus(locus, variance_mode="welch")
+        omni = res["omnibus"]
+        assert omni is not None
+        self.assertEqual(omni["omnibus_f_status"], "welch_omnibus_held")
+        self.assertIsNone(omni["df_denom"])
+        self.assertIsNone(omni["hotelling_f_exact"])
+        self.assertIsNone(omni["p_hotelling_f_exact"])
+        self.assertGreater(omni["wald_chi2_exact"], 0.0)
+        self.assertGreater(omni["p_wald_chi2_exact"], 0.0)
+        self.assertLessEqual(omni["p_wald_chi2_exact"], 1.0)
+
+        panel = scc.evaluate_locus_panel(
+            [locus, _make_locus("m1", missing=True)], variance_mode="welch"
+        )
+        self.assertEqual(panel["omnibus_f_status"], "welch_omnibus_held")
+        self.assertIsNone(panel["bh_omnibus"])
+        self.assertEqual(panel["family_size"], 2)
+        self.assertEqual(panel["tested_count"], 1)
+        self.assertEqual(panel["missing_count"], 1)
+        self.assertIsNone(panel["reciprocal_classifications"][0]["p_omnibus"])
+        self.assertIsNone(panel["reciprocal_classifications"][0]["q_omnibus"])
+
+        cal = scc.simulate_calibration_regime(
+            regime="heteroscedastic_small_arms",
+            seed=42,
+            replicates=100,
+            n_control=20,
+            n_arms=[2, 2],
+            true_deltas=[0.0, 0.0],
+            sd_control=0.01,
+            sd_arms=[1.0, 1.0],
+            variance_mode="welch",
+        )
+        self.assertEqual(cal["omnibus_f_status"], "welch_omnibus_held")
+        self.assertIsNone(cal["omnibus_exact_f_rejection_rate"])
 
     def test_all_reciprocal_classifications_and_custom_contrasts(self) -> None:
         ctrl = _make_arm("ctrl", n=30, mean=0.0, variance=0.04)
@@ -458,6 +577,8 @@ class TestInputValidationGuards(unittest.TestCase):
             scc.f_upper_tail(-0.1, 2.0, 5.0)
         with self.assertRaises(ValueError):
             scc.f_upper_tail(1.0, 0.0, 5.0)
+        with self.assertRaises(ValueError):
+            scc.student_t_critical_value(0.0, 0.05)
         with self.assertRaises(ValueError):
             scc.cholesky_decompose([])
         with self.assertRaises(ValueError):

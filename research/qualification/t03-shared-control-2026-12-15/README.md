@@ -1,7 +1,7 @@
 # T03 Shared-Control Joint Contrast Qualification
 
 Work package: `WP-T03-SHARED-CONTROL-01` (T03.03 and T03.04 prep).
-Base commit on `main`: `2043a51896f6999103bee2c1982a0547680291d9`.
+Base commit on `main`: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`.
 
 ## Scope and Governance Boundary
 
@@ -25,6 +25,12 @@ control pool `0` induces positive off-diagonal covariance:
   whereas naive independence uses `+2 v_0` (underestimated SE).
 - Difference contrast `delta_1 - delta_2`: control cancels (`+0 v_0`)
   whereas naive independence retains `+2 v_0` (overestimated SE).
+- Equivalence intervals use exact finite-df Student-t critical values
+  (`t_{df_exact, 0.975}`), not asymptotic normal limits.
+- Pooled mode reports exact finite-df Hotelling-style F omnibus tests
+  matching one-way ANOVA F; Welch mode explicitly holds finite-df F
+  omnibus inference (`welch_omnibus_held`, `p_hotelling_f_exact = null`)
+  while retaining asymptotic chi-square and pairwise Welch-t tests.
 
 ## Synthetic Type-I Error Calibration (alpha = 0.05)
 
@@ -44,18 +50,19 @@ difference = `0.2857`.
 Naive independence inflates Type-I error roughly three-fold on sum
 (mirror-symmetry) contrasts and collapses Type-I error near zero on
 difference (divergence) contrasts, while exact covariance-adjusted
-Student-t and Hotelling-style F tests remain calibrated near `0.05`.
+Student-t and pooled Hotelling-style F tests stay near `0.05`.
 
 ## Reciprocal and Multi-Arm Panel Denominators
 
-Full-family Benjamini-Hochberg adjustment runs across all tested loci
-without pre-filtering while preserving missing-locus denominators.
+Full-family Benjamini-Hochberg adjustment retains the complete
+`family_size` denominator (`q_i = min(1, p_i * family_size / rank_i)`)
+while leaving missing loci untested.
 
-| Panel | Family | Tested | Missing |
-| --- | ---: | ---: | ---: |
-| Reciprocal 2-arm (Welch) | 60 | 55 | 5 |
-| Multi-arm 3-arm (Welch) | 12 | 10 | 2 |
-| Multi-arm 3-arm (Pooled) | 12 | 10 | 2 |
+| Panel | Family | Tested | Missing | Omnibus F |
+| --- | ---: | ---: | ---: | --- |
+| Reciprocal 2-arm (Welch) | 60 | 55 | 5 | `welch_omnibus_held` |
+| Multi-arm 3-arm (Welch) | 12 | 10 | 2 | `welch_omnibus_held` |
+| Multi-arm 3-arm (Pooled) | 12 | 10 | 2 | `pooled_exact_f` |
 
 Reciprocal 2-arm classifications (`symmetry_margin = 0.25`):
 

@@ -5,11 +5,13 @@ Scope: offline synthetic qualification for T03.03 and T03.04 multi-arm disease
 comparisons sharing a common control pool (such as reciprocal deletion and
 duplication mirror-dosage arms in GSE66552-like designs). Computes exact
 shared-control contrast covariance matrices (Welch and pooled variance modes),
-exact joint Wald chi-square and Hotelling-style F omnibus tests, exact linear
-contrast tests (sum for mirror-symmetry and difference for divergence),
-full-family Benjamini-Hochberg multiplicity adjustment preserving missingness
-and denominators, and deterministic Type-I error calibration comparing exact
-covariance-adjusted SEs against naive independence-assuming SEs.
+qualified pooled-mode Hotelling-style F omnibus tests (with Welch finite-df F
+explicitly held as ``welch_omnibus_held`` while retaining asymptotic chi-square
+diagnostics), exact finite-df Student-t linear contrast tests and confidence
+intervals (sum for mirror-symmetry and difference for divergence), full-family
+Benjamini-Hochberg multiplicity adjustment using the complete family_size
+denominator while leaving missing loci untested, and deterministic Type-I error
+calibration comparing exact covariance-adjusted SEs against naive SEs.
 
 Governance boundary: offline synthetic method qualification only. Does not
 admit real cohorts (`admits_real_cohorts: false`) or promote T03.results
@@ -19,6 +21,7 @@ admit real cohorts (`admits_real_cohorts: false`) or promote T03.results
 from __future__ import annotations
 
 import argparse
+import functools
 import hashlib
 import json
 import math
@@ -33,6 +36,7 @@ DEFAULT_SYMMETRY_MARGIN = 0.25
 Z_95 = 1.959963984540054
 
 VarianceMode = Literal["welch", "pooled"]
+OmnibusFStatus = Literal["pooled_exact_f", "welch_omnibus_held"]
 DosageClassification = Literal[
     "mirror_dosage_symmetric",
     "mirror_dosage_asymmetric",
@@ -79,6 +83,7 @@ class LinearContrastResult(TypedDict):
     df_exact: float
     t_exact: float
     p_t_exact: float
+    t_crit_95: float
     ci95_exact_low: float
     ci95_exact_high: float
     z_naive: float
@@ -89,11 +94,12 @@ class OmnibusTestResult(TypedDict):
     """Joint multi-arm Wald chi-square and Hotelling-style F omnibus test."""
 
     df_num: int
-    df_denom: float
+    df_denom: float | None
+    omnibus_f_status: OmnibusFStatus
     wald_chi2_exact: float
     p_wald_chi2_exact: float
-    hotelling_f_exact: float
-    p_hotelling_f_exact: float
+    hotelling_f_exact: float | None
+    p_hotelling_f_exact: float | None
     wald_chi2_naive: float
     p_wald_chi2_naive: float
 
@@ -169,12 +175,13 @@ class PanelEvaluationResult(TypedDict):
     """Full-family evaluation of a multi-locus shared-control panel."""
 
     variance_mode: VarianceMode
+    omnibus_f_status: OmnibusFStatus
     alpha: float
     symmetry_margin: float
     family_size: int
     tested_count: int
     missing_count: int
-    bh_omnibus: BHFamilySummary
+    bh_omnibus: BHFamilySummary | None
     bh_difference: BHFamilySummary | None
     bh_sum: BHFamilySummary | None
     classification_counts: dict[str, int]
@@ -202,8 +209,9 @@ class CalibrationMetrics(TypedDict):
     diff_exact_wald_rejection_rate: float
     diff_exact_t_rejection_rate: float
     diff_naive_wald_rejection_rate: float
+    omnibus_f_status: OmnibusFStatus
     omnibus_exact_wald_rejection_rate: float
-    omnibus_exact_f_rejection_rate: float
+    omnibus_exact_f_rejection_rate: float | None
     omnibus_naive_wald_rejection_rate: float
 
 
@@ -480,6 +488,46 @@ def student_t_two_sided_p(t_stat: float, df: float) -> float:
     return f_upper_tail(t_val * t_val, 1.0, df)
 
 
+@functools.lru_cache(maxsize=4096)
+def _student_t_critical_cached(df_f: float, alpha_f: float) -> float:
+    """Safeguarded Newton-bisection inverse of exact two-sided Student-t tail."""
+    low = 0.0
+    high = 1.0
+    while student_t_two_sided_p(high, df_f) > alpha_f:
+        low = high
+        high *= 2.0
+
+    log_norm = (
+        math.log(2.0)
+        + math.lgamma(0.5 * (df_f + 1.0))
+        - 0.5 * math.log(df_f * math.pi)
+        - math.lgamma(0.5 * df_f)
+    )
+    t_val = 0.5 * (low + high)
+    diff = student_t_two_sided_p(t_val, df_f) - alpha_f
+    step = 0
+    while abs(diff) > 1e-13 * max(alpha_f, 1e-12) and step < 80:
+        step += 1
+        if diff > 0.0:
+            low = t_val
+        else:
+            high = t_val
+        pdf2 = math.exp(log_norm - 0.5 * (df_f + 1.0) * math.log1p((t_val * t_val) / df_f))
+        cand = t_val + diff / max(pdf2, 1e-300)
+        t_val = cand if low < cand < high else 0.5 * (low + high)
+        diff = student_t_two_sided_p(t_val, df_f) - alpha_f
+    return t_val
+
+
+def student_t_critical_value(df: float, alpha: float = DEFAULT_ALPHA) -> float:
+    """Exact two-sided Student-t critical value t_{df, 1 - alpha / 2} via bisection."""
+    df_f = _require_finite_float(df, "df")
+    if df_f <= 0.0:
+        raise ValueError(f"df must be > 0; got {df_f}")
+    alpha_f = _require_alpha(alpha)
+    return _student_t_critical_cached(df_f, alpha_f)
+
+
 def cholesky_decompose(matrix: Sequence[Sequence[float]]) -> list[list[float]]:
     """Compute lower-triangular Cholesky factor L such that L @ L^T == matrix."""
     k = len(matrix)
@@ -518,7 +566,7 @@ def compute_shared_control_covariance(
     control: ArmSummary,
     arms: Sequence[ArmSummary],
     variance_mode: VarianceMode = "welch",
-) -> tuple[list[float], float, list[list[float]], list[list[float]], list[float], float]:
+) -> tuple[list[float], float, list[list[float]], list[list[float]], list[float], float | None]:
     """Compute exact contrast vector, shared covariance, Sigma, correlation, and df.
 
     Returns:
@@ -527,7 +575,8 @@ def compute_shared_control_covariance(
         sigma: exact k x k variance-covariance matrix of deltas.
         corr: exact k x k correlation matrix of deltas.
         arm_component_vars: [sigma_i^2 / n_i] for each disease arm i.
-        omnibus_df_denom: residual degrees of freedom for Hotelling-style F scaling.
+        omnibus_df_denom: residual degrees of freedom in pooled mode, or None in
+            Welch mode where finite-df omnibus F inference is explicitly held.
     """
     mode = _require_variance_mode(variance_mode)
     k = len(arms)
@@ -536,6 +585,7 @@ def compute_shared_control_covariance(
 
     deltas = [arm["mean"] - control["mean"] for arm in arms]
     pooled_df = float((control["n"] - 1) + sum(arm["n"] - 1 for arm in arms))
+    omnibus_df: float | None
 
     if mode == "pooled":
         ss_total = (control["n"] - 1) * control["variance"] + sum(
@@ -552,15 +602,7 @@ def compute_shared_control_covariance(
         arm_vars = [arm["variance"] / arm["n"] for arm in arms]
         if any(v + shared_cov <= 0.0 for v in arm_vars):
             raise ValueError("Each arm-vs-control contrast variance must be > 0")
-        ws_dfs = [
-            ((v_i + shared_cov) ** 2)
-            / (
-                ((v_i**2) / (arm["n"] - 1) if v_i > 0.0 else 0.0)
-                + ((shared_cov**2) / (control["n"] - 1) if shared_cov > 0.0 else 0.0)
-            )
-            for arm, v_i in zip(arms, arm_vars, strict=True)
-        ]
-        omnibus_df = min(ws_dfs)
+        omnibus_df = None
 
     sigma: list[list[float]] = []
     for i in range(k):
@@ -627,6 +669,7 @@ def evaluate_linear_contrast(
     p_wald_exact = normal_two_sided_p(z_exact)
     p_wald_naive = normal_two_sided_p(z_naive)
     p_t_exact = student_t_two_sided_p(z_exact, df_exact)
+    t_crit_95 = student_t_critical_value(df_exact, DEFAULT_ALPHA)
 
     return {
         "name": clean_name,
@@ -642,8 +685,9 @@ def evaluate_linear_contrast(
         "df_exact": df_exact,
         "t_exact": z_exact,
         "p_t_exact": p_t_exact,
-        "ci95_exact_low": estimate - Z_95 * exact_se,
-        "ci95_exact_high": estimate + Z_95 * exact_se,
+        "t_crit_95": t_crit_95,
+        "ci95_exact_low": estimate - t_crit_95 * exact_se,
+        "ci95_exact_high": estimate + t_crit_95 * exact_se,
         "z_naive": z_naive,
         "p_wald_naive": p_wald_naive,
     }
@@ -683,8 +727,18 @@ def evaluate_locus(
 
     wald_exact = solve_spd_quadratic_form(sigma, deltas)
     p_wald_exact = chi2_upper_tail(wald_exact, float(k))
-    hotelling_f = wald_exact / k
-    p_hotelling_f = f_upper_tail(hotelling_f, float(k), omnibus_df)
+    omnibus_f_status: OmnibusFStatus
+    hotelling_f: float | None
+    p_hotelling_f: float | None
+    if mode == "pooled":
+        assert omnibus_df is not None
+        omnibus_f_status = "pooled_exact_f"
+        hotelling_f = wald_exact / k
+        p_hotelling_f = f_upper_tail(hotelling_f, float(k), omnibus_df)
+    else:
+        omnibus_f_status = "welch_omnibus_held"
+        hotelling_f = None
+        p_hotelling_f = None
 
     wald_naive = sum((deltas[i] ** 2) / sigma[i][i] for i in range(k))
     p_wald_naive = chi2_upper_tail(wald_naive, float(k))
@@ -692,6 +746,7 @@ def evaluate_locus(
     omnibus: OmnibusTestResult = {
         "df_num": k,
         "df_denom": omnibus_df,
+        "omnibus_f_status": omnibus_f_status,
         "wald_chi2_exact": wald_exact,
         "p_wald_chi2_exact": p_wald_exact,
         "hotelling_f_exact": hotelling_f,
@@ -778,11 +833,11 @@ def benjamini_hochberg_full_family(
     m = len(indexed_tested)
     q_values: list[float | None] = [None] * family_size
     if m > 0:
-        ranked = sorted(indexed_tested, key=lambda pair: pair[1])
+        ranked = sorted(indexed_tested, key=lambda pair: (pair[1], pair[0]))
         running_min = 1.0
         for rank_desc in range(m, 0, -1):
             orig_idx, p_f = ranked[rank_desc - 1]
-            candidate = min(1.0, p_f * m / rank_desc)
+            candidate = min(1.0, p_f * family_size / rank_desc)
             running_min = min(running_min, candidate)
             q_values[orig_idx] = running_min
 
@@ -845,14 +900,25 @@ def evaluate_locus_panel(
     if len(arm_counts) > 1:
         raise ValueError(f"Inconsistent disease arm counts across panel: {sorted(arm_counts)}")
 
-    omnibus_p = [
-        (
-            res["locus_id"],
-            res["omnibus"]["p_hotelling_f_exact"] if res["omnibus"] is not None else None,
-        )
-        for res in evaluated
-    ]
-    bh_omnibus = benjamini_hochberg_full_family(omnibus_p, alpha=clean_alpha)
+    family_size = len(evaluated)
+    tested_count = sum(1 for res in evaluated if res["tested"])
+    missing_count = family_size - tested_count
+
+    omnibus_f_status: OmnibusFStatus = (
+        "pooled_exact_f" if mode == "pooled" else "welch_omnibus_held"
+    )
+    bh_omnibus: BHFamilySummary | None
+    if mode == "pooled":
+        omnibus_p = [
+            (
+                res["locus_id"],
+                res["omnibus"]["p_hotelling_f_exact"] if res["omnibus"] is not None else None,
+            )
+            for res in evaluated
+        ]
+        bh_omnibus = benjamini_hochberg_full_family(omnibus_p, alpha=clean_alpha)
+    else:
+        bh_omnibus = None
 
     is_two_arm = arm_counts == {2}
     bh_diff: BHFamilySummary | None = None
@@ -916,7 +982,7 @@ def evaluate_locus_panel(
             d_del, d_dup = deltas[0], deltas[1]
             opp_sign = (d_del * d_dup) < 0.0
             same_sign = (d_del * d_dup) > 0.0
-            q_omni = bh_omnibus["entries"][idx]["q_bh"]
+            q_omni = bh_omnibus["entries"][idx]["q_bh"] if bh_omnibus is not None else None
             q_d = bh_diff["entries"][idx]["q_bh"]
             q_s = bh_sum["entries"][idx]["q_bh"]
             sum_c = res["pairwise"][0]["sum_contrast"]
@@ -928,9 +994,11 @@ def evaluate_locus_panel(
                 diff_c["ci95_exact_low"] >= -margin and diff_c["ci95_exact_high"] <= margin
             )
 
-            assert q_omni is not None and q_d is not None and q_s is not None
+            assert q_d is not None and q_s is not None
             label: DosageClassification
-            if q_omni >= clean_alpha:
+            if (q_omni is not None and q_omni >= clean_alpha) or (
+                q_omni is None and q_d >= clean_alpha and q_s >= clean_alpha
+            ):
                 label = "null_not_rejected"
             elif opp_sign and q_d < clean_alpha and q_s >= clean_alpha and sum_within_margin:
                 label = "mirror_dosage_symmetric"
@@ -971,11 +1039,12 @@ def evaluate_locus_panel(
 
     return {
         "variance_mode": mode,
+        "omnibus_f_status": omnibus_f_status,
         "alpha": clean_alpha,
         "symmetry_margin": margin,
-        "family_size": bh_omnibus["family_size"],
-        "tested_count": bh_omnibus["tested_count"],
-        "missing_count": bh_omnibus["missing_count"],
+        "family_size": family_size,
+        "tested_count": tested_count,
+        "missing_count": missing_count,
         "bh_omnibus": bh_omnibus,
         "bh_difference": bh_diff,
         "bh_sum": bh_sum,
@@ -1075,11 +1144,15 @@ def simulate_calibration_regime(
 
         if omni["p_wald_chi2_exact"] < clean_alpha:
             omni_exact_wald_rej += 1
-        if omni["p_hotelling_f_exact"] < clean_alpha:
+        p_f = omni["p_hotelling_f_exact"]
+        if p_f is not None and p_f < clean_alpha:
             omni_exact_f_rej += 1
         if omni["p_wald_chi2_naive"] < clean_alpha:
             omni_naive_wald_rej += 1
 
+    omnibus_f_status: OmnibusFStatus = (
+        "pooled_exact_f" if mode == "pooled" else "welch_omnibus_held"
+    )
     return {
         "regime": clean_regime,
         "variance_mode": mode,
@@ -1098,8 +1171,9 @@ def simulate_calibration_regime(
         "diff_exact_wald_rejection_rate": diff_exact_wald_rej / reps,
         "diff_exact_t_rejection_rate": diff_exact_t_rej / reps,
         "diff_naive_wald_rejection_rate": diff_naive_wald_rej / reps,
+        "omnibus_f_status": omnibus_f_status,
         "omnibus_exact_wald_rejection_rate": omni_exact_wald_rej / reps,
-        "omnibus_exact_f_rejection_rate": omni_exact_f_rej / reps,
+        "omnibus_exact_f_rejection_rate": (omni_exact_f_rej / reps if mode == "pooled" else None),
         "omnibus_naive_wald_rejection_rate": omni_naive_wald_rej / reps,
     }
 
@@ -1278,6 +1352,9 @@ def run_qualification_suite(
         json.dumps(digest_payload, sort_keys=True).encode("utf-8")
     ).hexdigest()
 
+    pooled_omni_f_rate = null_pooled["omnibus_exact_f_rejection_rate"]
+    assert pooled_omni_f_rate is not None
+
     checks: list[QualificationCheck] = [
         {
             "name": "null_sum_exact_t_calibrated",
@@ -1310,21 +1387,36 @@ def run_qualification_suite(
         },
         {
             "name": "null_omnibus_pooled_exact_f_calibrated",
-            "passed": 0.035 <= null_pooled["omnibus_exact_f_rejection_rate"] <= 0.065,
-            "detail": (
-                "pooled omnibus exact-F rejection="
-                f"{null_pooled['omnibus_exact_f_rejection_rate']:.4f}"
-            ),
+            "passed": 0.035 <= pooled_omni_f_rate <= 0.065,
+            "detail": f"pooled omnibus exact-F rejection={pooled_omni_f_rate:.4f}",
         },
         {
             "name": "null_omnibus_naive_inflated",
             "passed": (
-                null_pooled["omnibus_naive_wald_rejection_rate"]
-                > null_pooled["omnibus_exact_f_rejection_rate"] + 0.02
+                null_pooled["omnibus_naive_wald_rejection_rate"] > pooled_omni_f_rate + 0.02
             ),
             "detail": (
                 f"pooled omnibus naive={null_pooled['omnibus_naive_wald_rejection_rate']:.4f} "
-                f"vs exact-F={null_pooled['omnibus_exact_f_rejection_rate']:.4f}"
+                f"vs exact-F={pooled_omni_f_rate:.4f}"
+            ),
+        },
+        {
+            "name": "welch_omnibus_finite_df_held",
+            "passed": (
+                null_welch["omnibus_f_status"] == "welch_omnibus_held"
+                and null_welch["omnibus_exact_f_rejection_rate"] is None
+                and mirror_null_welch["omnibus_f_status"] == "welch_omnibus_held"
+                and mirror_null_welch["omnibus_exact_f_rejection_rate"] is None
+                and reciprocal_panel["omnibus_f_status"] == "welch_omnibus_held"
+                and reciprocal_panel["bh_omnibus"] is None
+                and three_arm_welch["omnibus_f_status"] == "welch_omnibus_held"
+                and three_arm_welch["bh_omnibus"] is None
+                and three_arm_pooled["omnibus_f_status"] == "pooled_exact_f"
+                and three_arm_pooled["bh_omnibus"] is not None
+            ),
+            "detail": (
+                f"welch_status={null_welch['omnibus_f_status']}, "
+                f"pooled_status={null_pooled['omnibus_f_status']}"
             ),
         },
         {
