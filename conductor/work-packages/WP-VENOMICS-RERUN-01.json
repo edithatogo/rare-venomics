@@ -29,8 +29,6 @@
       "paths": [
         ".github/workflows/venomics-first-results.yml",
         ".github/workflows/venomics-vit-results.yml",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
-        "conductor/work-packages/WP-VENOMICS-RERUN-01.json",
         "research/qualification/venomics-rerun-2026-12-14/",
         "scripts/tests/test_venomics_first_results.py",
         "scripts/tests/test_venomics_vit_run.py",
@@ -58,7 +56,8 @@
     "Distinct reproducibility repair; received RESULTS-01 and CURATION-02, all historical freezes/results and milestone statuses remain unchanged.",
     "PR271 and all untransferred Assurance reservations remain with the existing integrator; no verifier, publisher, dependency graph or CI policy edits.",
     "No new source family, biological question, perturbation, causal/clinical admission, participant-labelled public output, paid compute, external communication or publication replacement.",
-    "Actual post-merge observations stay in this PR and CI; no receipt-only successor PR is needed."
+    "Actual post-merge observations stay in this PR and CI; no receipt-only successor PR is needed.",
+    "15 December 2026: for PR299 only, the two work-package manifest edit reservations (WP-ASSURANCE-01.json and WP-VENOMICS-RERUN-01.json) return serially to root in the existing active Assurance package for the bounded shared CI repair. All rerun runtime/test/evidence reservations, active status, branch, acceptance and unresolved execution conditions are unchanged. This metadata handoff does not run or complete the rerun package, promote science, publish, or authorise merging."
   ],
   "pull_request": null
 }
