@@ -1,7 +1,7 @@
 {
   "id": "WP-T04-NEG-TRANSFER-GUARD-01",
   "objective": "Implement the offline T04.05-T04.06 outcome-edge exclusion guard, leave-one-source-out prior ablation engine (GO, Reactome, regulatory), and formal negative-transfer detector comparing analytic normal-normal hierarchical shrinkage against unpooled and simple pooling baselines using Python 3.11+ stdlib only, without admitting real cohorts or promoting T04.results.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T04.results"
   ],
@@ -59,6 +59,18 @@
       "kind": "implementation",
       "path": "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md",
       "sha256": "5088081aaaf132af5eb97607057947e0aa3d3d8843ea6d4fdaa6270f74650ed0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "a2c1cfe4dfe8821c2d83fbcabd3b177f190ab5e4"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "294086e1b6ae78685912a78edf042e32a84488d1"
     }
   ],
   "exclusions": [
