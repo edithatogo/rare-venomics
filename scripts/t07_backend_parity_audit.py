@@ -211,10 +211,23 @@ class BHConcordanceAudit(TypedDict):
     jaccard: float
     gained_in_candidate: list[str]
     lost_in_candidate: list[str]
+    recomputed_reference_significant_count: int
+    recomputed_candidate_significant_count: int
+    recomputed_intersection_count: int
+    recomputed_union_count: int
+    recomputed_mismatch_count: int
+    recomputed_jaccard: float
+    recomputed_gained_in_candidate: list[str]
+    recomputed_lost_in_candidate: list[str]
+    reference_exported_vs_recomputed_mismatch_features: list[str]
+    candidate_exported_vs_recomputed_mismatch_features: list[str]
     reference_global_bh_max_abs_diff: float
     candidate_global_bh_max_abs_diff: float
     reference_global_bh_consistent: bool
     candidate_global_bh_consistent: bool
+    exported_significance_concordance_passed: bool
+    recomputed_significance_concordance_passed: bool
+    exported_vs_recomputed_classification_consistent: bool
     significance_concordance_passed: bool
     global_bh_consistency_passed: bool
 
@@ -820,10 +833,40 @@ def _compute_bh_concordance(
     mismatch_count = len(gained) + len(lost)
     jaccard = 1.0 if not union else len(intersection) / len(union)
 
-    sig_ok = (
+    ref_recomputed_sig = {
+        fid
+        for fid, expected_q in zip(ordered_ids, ref_q_expected, strict=True)
+        if expected_q <= alpha
+    }
+    cand_recomputed_sig = {
+        fid
+        for fid, expected_q in zip(ordered_ids, cand_q_expected, strict=True)
+        if expected_q <= alpha
+    }
+    recomputed_intersection = ref_recomputed_sig & cand_recomputed_sig
+    recomputed_union = ref_recomputed_sig | cand_recomputed_sig
+    recomputed_gained = sorted(cand_recomputed_sig - ref_recomputed_sig)
+    recomputed_lost = sorted(ref_recomputed_sig - cand_recomputed_sig)
+    recomputed_mismatch_count = len(recomputed_gained) + len(recomputed_lost)
+    recomputed_jaccard = (
+        1.0 if not recomputed_union else len(recomputed_intersection) / len(recomputed_union)
+    )
+
+    ref_classification_mismatches = sorted(ref_sig ^ ref_recomputed_sig)
+    cand_classification_mismatches = sorted(cand_sig ^ cand_recomputed_sig)
+    classification_consistent = (
+        not ref_classification_mismatches and not cand_classification_mismatches
+    )
+
+    exported_sig_ok = (
         jaccard >= thresholds["min_bh_jaccard"]
         and mismatch_count <= thresholds["max_bh_mismatch_count"]
     )
+    recomputed_sig_ok = (
+        recomputed_jaccard >= thresholds["min_bh_jaccard"]
+        and recomputed_mismatch_count <= thresholds["max_bh_mismatch_count"]
+    )
+    sig_ok = exported_sig_ok and recomputed_sig_ok and classification_consistent
     return {
         "alpha": alpha,
         "family_size": len(ordered_ids),
@@ -835,10 +878,23 @@ def _compute_bh_concordance(
         "jaccard": jaccard,
         "gained_in_candidate": gained,
         "lost_in_candidate": lost,
+        "recomputed_reference_significant_count": len(ref_recomputed_sig),
+        "recomputed_candidate_significant_count": len(cand_recomputed_sig),
+        "recomputed_intersection_count": len(recomputed_intersection),
+        "recomputed_union_count": len(recomputed_union),
+        "recomputed_mismatch_count": recomputed_mismatch_count,
+        "recomputed_jaccard": recomputed_jaccard,
+        "recomputed_gained_in_candidate": recomputed_gained,
+        "recomputed_lost_in_candidate": recomputed_lost,
+        "reference_exported_vs_recomputed_mismatch_features": ref_classification_mismatches,
+        "candidate_exported_vs_recomputed_mismatch_features": cand_classification_mismatches,
         "reference_global_bh_max_abs_diff": ref_bh_diff,
         "candidate_global_bh_max_abs_diff": cand_bh_diff,
         "reference_global_bh_consistent": ref_bh_ok,
         "candidate_global_bh_consistent": cand_bh_ok,
+        "exported_significance_concordance_passed": exported_sig_ok,
+        "recomputed_significance_concordance_passed": recomputed_sig_ok,
+        "exported_vs_recomputed_classification_consistent": classification_consistent,
         "significance_concordance_passed": sig_ok,
         "global_bh_consistency_passed": ref_bh_ok and cand_bh_ok,
     }
@@ -982,11 +1038,25 @@ def audit_backend_parity(
         )
 
     fdr_reasons: list[str] = []
-    if not bh_audit["significance_concordance_passed"]:
+    if not bh_audit["exported_significance_concordance_passed"]:
         fdr_reasons.append(
             "BH significance-set boundary discordance at "
-            f"alpha={bh_audit['alpha']} (jaccard={bh_audit['jaccard']:.6f}, "
+            f"alpha={bh_audit['alpha']} (exported jaccard={bh_audit['jaccard']:.6f}, "
             f"mismatches={bh_audit['mismatch_count']})"
+        )
+    if not bh_audit["recomputed_significance_concordance_passed"]:
+        fdr_reasons.append(
+            "BH recomputed significance-set boundary discordance at "
+            f"alpha={bh_audit['alpha']} "
+            f"(recomputed jaccard={bh_audit['recomputed_jaccard']:.6f}, "
+            f"mismatches={bh_audit['recomputed_mismatch_count']})"
+        )
+    if not bh_audit["exported_vs_recomputed_classification_consistent"]:
+        ref_flips = len(bh_audit["reference_exported_vs_recomputed_mismatch_features"])
+        cand_flips = len(bh_audit["candidate_exported_vs_recomputed_mismatch_features"])
+        fdr_reasons.append(
+            "BH exported-versus-recomputed significance classification discordance at "
+            f"alpha={bh_audit['alpha']} (ref_flips={ref_flips}, cand_flips={cand_flips})"
         )
 
     blocking_reasons = [*tolerance_reasons, *fdr_reasons]
@@ -1364,8 +1434,10 @@ def build_method_spec() -> MethodSpec:
                 "plus exact effect sign-concordance fraction."
             ),
             "bh_concordance": (
-                "Full-family Benjamini-Hochberg recomputation check and significance-set "
-                "Jaccard index and symmetric-difference mismatch count at prespecified alpha."
+                "Full-family Benjamini-Hochberg recomputation check, exported and "
+                "recomputed significance-set Jaccard index and symmetric-difference "
+                "mismatch count at prespecified alpha, plus per-backend exported-versus-"
+                "recomputed classification agreement at alpha."
             ),
         },
     }

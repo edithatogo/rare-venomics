@@ -433,6 +433,95 @@ class TestParityDispositions(unittest.TestCase):
         self.assertEqual(res_gained["bh_concordance"]["gained_in_candidate"], ["cg_b_0"])
         self.assertEqual(res_gained["bh_concordance"]["lost_in_candidate"], [])
 
+    def test_held_fdr_boundary_discordance_within_bh_tolerance(self) -> None:
+        ref_rows: list[dict[str, object]] = [
+            {
+                "feature_id": "cg_edge_0",
+                "effect": 0.42,
+                "ordinary_se": 0.20,
+                "moderated_se": 0.19,
+                "df_total": 20.0,
+                "p_value": 0.0249999999,
+                "q_bh": 0.0499999998,
+            },
+            {
+                "feature_id": "cg_edge_1",
+                "effect": 0.05,
+                "ordinary_se": 0.20,
+                "moderated_se": 0.19,
+                "df_total": 20.0,
+                "p_value": 0.8,
+                "q_bh": 0.8,
+            },
+        ]
+        # Recomputed candidate q_bh[0] is 0.0500000002 (> alpha=0.05), while exported q_bh[0]
+        # is 0.0499999999 (<= alpha=0.05) within max_bh_internal_abs_diff (3e-10 <= 1e-9).
+        cand_rows = copy.deepcopy(ref_rows)
+        cand_rows[0]["p_value"] = 0.0250000001
+        cand_rows[0]["q_bh"] = 0.0499999999
+
+        ref_meta = _make_metadata("reference")
+        cand_meta = _make_metadata("candidate")
+
+        res = audit_mod.audit_backend_parity(
+            ref_rows,
+            cand_rows,
+            reference_metadata=ref_meta,
+            candidate_metadata=cand_meta,
+        )
+        self.assertEqual(res["disposition"], "held_fdr_boundary_discordance")
+        self.assertFalse(res["candidate_admitted"])
+        self.assertFalse(res["fallback_to_candidate_permitted"])
+        assert res["bh_concordance"] is not None
+        bh = res["bh_concordance"]
+        self.assertTrue(bh["global_bh_consistency_passed"])
+        self.assertTrue(bh["exported_significance_concordance_passed"])
+        self.assertEqual(bh["mismatch_count"], 0)
+        self.assertEqual(bh["jaccard"], 1.0)
+        self.assertFalse(bh["recomputed_significance_concordance_passed"])
+        self.assertEqual(bh["recomputed_mismatch_count"], 1)
+        self.assertEqual(bh["recomputed_jaccard"], 0.0)
+        self.assertEqual(bh["recomputed_gained_in_candidate"], [])
+        self.assertEqual(bh["recomputed_lost_in_candidate"], ["cg_edge_0"])
+        self.assertFalse(bh["exported_vs_recomputed_classification_consistent"])
+        self.assertEqual(bh["reference_exported_vs_recomputed_mismatch_features"], [])
+        self.assertEqual(bh["candidate_exported_vs_recomputed_mismatch_features"], ["cg_edge_0"])
+        self.assertFalse(bh["significance_concordance_passed"])
+        self.assertTrue(any("recomputed significance-set" in r for r in res["blocking_reasons"]))
+        self.assertTrue(any("exported-versus-recomputed" in r for r in res["blocking_reasons"]))
+
+        # Symmetric case: reference exported q_bh crosses alpha within BH tolerance.
+        res_sym = audit_mod.audit_backend_parity(
+            cand_rows,
+            ref_rows,
+            reference_metadata=ref_meta,
+            candidate_metadata=cand_meta,
+        )
+        self.assertEqual(res_sym["disposition"], "held_fdr_boundary_discordance")
+        assert res_sym["bh_concordance"] is not None
+        self.assertEqual(res_sym["bh_concordance"]["recomputed_gained_in_candidate"], ["cg_edge_0"])
+        self.assertEqual(
+            res_sym["bh_concordance"]["reference_exported_vs_recomputed_mismatch_features"],
+            ["cg_edge_0"],
+        )
+
+        # Paired same-direction boundary error: both exported and recomputed sets agree
+        # across backends, yet exported q_bh contradicts recomputed classification at alpha.
+        res_both = audit_mod.audit_backend_parity(
+            cand_rows,
+            cand_rows,
+            reference_metadata=ref_meta,
+            candidate_metadata=cand_meta,
+        )
+        self.assertEqual(res_both["disposition"], "held_fdr_boundary_discordance")
+        assert res_both["bh_concordance"] is not None
+        self.assertTrue(res_both["bh_concordance"]["exported_significance_concordance_passed"])
+        self.assertTrue(res_both["bh_concordance"]["recomputed_significance_concordance_passed"])
+        self.assertFalse(
+            res_both["bh_concordance"]["exported_vs_recomputed_classification_consistent"]
+        )
+        self.assertFalse(res_both["bh_concordance"]["significance_concordance_passed"])
+
 
 class TestQualificationSuiteAndCLI(unittest.TestCase):
     def test_deterministic_qualification_suite(self) -> None:

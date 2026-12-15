@@ -200,10 +200,23 @@
           "jaccard": 1.0,
           "gained_in_candidate": [],
           "lost_in_candidate": [],
+          "recomputed_reference_significant_count": 8,
+          "recomputed_candidate_significant_count": 8,
+          "recomputed_intersection_count": 8,
+          "recomputed_union_count": 8,
+          "recomputed_mismatch_count": 0,
+          "recomputed_jaccard": 1.0,
+          "recomputed_gained_in_candidate": [],
+          "recomputed_lost_in_candidate": [],
+          "reference_exported_vs_recomputed_mismatch_features": [],
+          "candidate_exported_vs_recomputed_mismatch_features": [],
           "reference_global_bh_max_abs_diff": 0.0,
           "candidate_global_bh_max_abs_diff": 0.0,
           "reference_global_bh_consistent": true,
           "candidate_global_bh_consistent": true,
+          "exported_significance_concordance_passed": true,
+          "recomputed_significance_concordance_passed": true,
+          "exported_vs_recomputed_classification_consistent": true,
           "significance_concordance_passed": true,
           "global_bh_consistency_passed": true
         }
@@ -403,10 +416,23 @@
           "jaccard": 1.0,
           "gained_in_candidate": [],
           "lost_in_candidate": [],
+          "recomputed_reference_significant_count": 8,
+          "recomputed_candidate_significant_count": 8,
+          "recomputed_intersection_count": 8,
+          "recomputed_union_count": 8,
+          "recomputed_mismatch_count": 0,
+          "recomputed_jaccard": 1.0,
+          "recomputed_gained_in_candidate": [],
+          "recomputed_lost_in_candidate": [],
+          "reference_exported_vs_recomputed_mismatch_features": [],
+          "candidate_exported_vs_recomputed_mismatch_features": [],
           "reference_global_bh_max_abs_diff": 0.0,
           "candidate_global_bh_max_abs_diff": 0.0,
           "reference_global_bh_consistent": true,
           "candidate_global_bh_consistent": true,
+          "exported_significance_concordance_passed": true,
+          "recomputed_significance_concordance_passed": true,
+          "exported_vs_recomputed_classification_consistent": true,
           "significance_concordance_passed": true,
           "global_bh_consistency_passed": true
         }
@@ -430,7 +456,8 @@
         "fallback_to_candidate_permitted": false,
         "active_backend_recommendation": "retain_reference_backend_only",
         "blocking_reasons": [
-          "BH significance-set boundary discordance at alpha=0.05 (jaccard=0.888889, mismatches=1)"
+          "BH significance-set boundary discordance at alpha=0.05 (exported jaccard=0.888889, mismatches=1)",
+          "BH recomputed significance-set boundary discordance at alpha=0.05 (recomputed jaccard=0.888889, mismatches=1)"
         ],
         "reference_metadata": {
           "backend_id": "reference_r_limma_3_66_0_synthetic",
@@ -604,10 +631,25 @@
           "lost_in_candidate": [
             "cg_syn_0008"
           ],
+          "recomputed_reference_significant_count": 9,
+          "recomputed_candidate_significant_count": 8,
+          "recomputed_intersection_count": 8,
+          "recomputed_union_count": 9,
+          "recomputed_mismatch_count": 1,
+          "recomputed_jaccard": 0.8888888888888888,
+          "recomputed_gained_in_candidate": [],
+          "recomputed_lost_in_candidate": [
+            "cg_syn_0008"
+          ],
+          "reference_exported_vs_recomputed_mismatch_features": [],
+          "candidate_exported_vs_recomputed_mismatch_features": [],
           "reference_global_bh_max_abs_diff": 0.0,
           "candidate_global_bh_max_abs_diff": 0.0,
           "reference_global_bh_consistent": true,
           "candidate_global_bh_consistent": true,
+          "exported_significance_concordance_passed": false,
+          "recomputed_significance_concordance_passed": false,
+          "exported_vs_recomputed_classification_consistent": true,
           "significance_concordance_passed": false,
           "global_bh_consistency_passed": true
         }
