@@ -1,0 +1,733 @@
+{
+  "schema_version": 1,
+  "artifact": "openssf_passing_proposed_answers",
+  "assessment_date": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b",
+  "criteria_source": {
+    "repository": "ossf/best-practices-badge",
+    "revision": "3f0d74b0cd6039bcee6cde39beb805de98a2e786",
+    "path": "criteria/criteria.yml",
+    "blob_sha": "7804ec1a56e6423d58b23fc67e9ec9d4a6d43e7b",
+    "level": "0",
+    "active_criteria": 67,
+    "url": "https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/criteria/criteria.yml"
+  },
+  "proposal_path": ".bestpractices.json",
+  "summary": {
+    "Met": 37,
+    "Unmet": 4,
+    "N/A": 2,
+    "?": 24
+  },
+  "limitations": [
+    "Proposed answers only; no OpenSSF project registration, submission, earned badge or certification is claimed.",
+    "Met records the identified bounded evidence, not acceptance by the programme or a whole-project security guarantee.",
+    "Unknown answers remain '?' and are ignored by BadgeApp's repository import.",
+    "The prior nine-group CII readiness report remains unchanged and is not a full Passing assessment.",
+    "Current full candidate validation requires hosted execution because the local baseline could not install its frozen environment on the full filesystem.",
+    "No private account settings, vulnerability records, credentials or developer knowledge were inferred.",
+    "Scientific and source-data acceptance remain governed by their existing evidence and Conductor milestones."
+  ],
+  "observations": [
+    {
+      "source": "GitHub repository metadata",
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics",
+      "visibility": "public",
+      "archived": false
+    },
+    {
+      "source": "GitHub releases",
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/releases?per_page=20",
+      "observed_count": 0
+    },
+    {
+      "source": "GitHub tag references",
+      "url": "https://api.github.com/repos/edithatogo/rare-venomics/git/matching-refs/tags/",
+      "observed_count": 0
+    }
+  ],
+  "criteria": [
+    {
+      "id": "description_good",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Purpose and scope",
+      "justification": "The README describes the rare-disease, toxinology and comparative-venomics software and its research-only scope. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/README.md"
+    },
+    {
+      "id": "interact",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Obtain, discuss and contribute",
+      "justification": "The repository and contribution guide provide source access, issues and pull-request instructions. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CONTRIBUTING.md"
+    },
+    {
+      "id": "contribution",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Contribution process",
+      "justification": "Work packages, issue discussion, pull requests, checks and receiving review are documented. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CONTRIBUTING.md"
+    },
+    {
+      "id": "contribution_requirements",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": false,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Contribution requirements",
+      "justification": "The contribution guide links pinned setup, coding checks, regression testing, privacy and numerical constraints. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CONTRIBUTING.md"
+    },
+    {
+      "id": "floss_license",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Software licence",
+      "justification": "Original project software is Apache-2.0. Third-party research materials retain their own notices and are not relicensed. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/LICENSE https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CONTRIBUTING.md"
+    },
+    {
+      "id": "floss_license_osi",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Recognised software licence",
+      "justification": "The original software's declared licence is Apache-2.0. This does not assign that licence to imported datasets. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/LICENSE"
+    },
+    {
+      "id": "license_location",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Published licence text",
+      "justification": "The original software licence is in the repository-root LICENSE file. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/LICENSE"
+    },
+    {
+      "id": "documentation_basics",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Usage documentation",
+      "justification": "Public operational entry points have installation, invocation and limitations in the catalogue and publisher guides. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/README.md https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "documentation_interface",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Input and output documentation",
+      "justification": "The catalogue guide describes CLI options and table fields; the publisher guide describes manifests, receipts, verification and upload boundaries. This assessment covers the documented public entry points. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/README.md https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "sites_https",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "HTTPS project locations",
+      "justification": "The canonical repository, documentation and declared Hugging Face distribution locations use HTTPS. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CITATION.cff https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "discussion",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Public discussion route",
+      "justification": "Public GitHub issues and pull requests provide addressable, searchable discussions and the contribution guide invites participation. https://github.com/edithatogo/rare-venomics/issues https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CONTRIBUTING.md"
+    },
+    {
+      "id": "english",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "English documentation and reports",
+      "justification": "The public guides and issue-reporting instructions are in English. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CONTRIBUTING.md"
+    },
+    {
+      "id": "maintained",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Current maintenance",
+      "justification": "The inspected main revision 0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b and its recently received engineering evidence show current maintenance. This is a dated observation, not a future support guarantee. https://github.com/edithatogo/rare-venomics/commit/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b"
+    },
+    {
+      "id": "repo_public",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Public source access",
+      "justification": "The GitHub repository metadata was observed as public and not archived on the assessment date. https://github.com/edithatogo/rare-venomics"
+    },
+    {
+      "id": "repo_track",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Attributed version history",
+      "justification": "Git records source changes with commit identities, author and committer metadata. https://github.com/edithatogo/rare-venomics/commits/main/"
+    },
+    {
+      "id": "repo_interim",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Reviewable intermediate versions",
+      "justification": "The repository uses public pull requests and intermediate commits, with package review before protected integration. https://github.com/edithatogo/rare-venomics/pulls https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/AGENTS.md"
+    },
+    {
+      "id": "repo_distributed",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Distributed version control",
+      "justification": "The canonical source repository uses Git. https://github.com/edithatogo/rare-venomics"
+    },
+    {
+      "id": "version_unique",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Unmet",
+      "topic": "Published version identities",
+      "justification": "The live GitHub releases collection and tag refs were both empty at this assessment. Component manifests contain 0.1.0, but those declarations do not establish a published repository release. https://github.com/edithatogo/rare-venomics/releases https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/Cargo.toml"
+    },
+    {
+      "id": "version_semver",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Unmet",
+      "topic": "Release numbering",
+      "justification": "No published repository release or tag was found. The proposed tag-based release procedure must be executed before a release-numbering practice can be claimed. https://github.com/edithatogo/rare-venomics/releases"
+    },
+    {
+      "id": "version_tags",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Unmet",
+      "topic": "Release tags",
+      "justification": "GET /repos/edithatogo/rare-venomics/git/matching-refs/tags/ returned an empty list. No release tag is claimed. https://github.com/edithatogo/rare-venomics/tags"
+    },
+    {
+      "id": "release_notes",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "Unmet",
+      "topic": "Published release notes",
+      "justification": "No published repository release exists. An Unreleased changelog prepares the first release but does not satisfy evidence of release notes attached to an actual release. https://github.com/edithatogo/rare-venomics/releases"
+    },
+    {
+      "id": "release_notes_vulns",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "N/A",
+      "topic": "Security fixes in release notes",
+      "justification": "No published releases or release notes existed at assessment. Reassess for the first release and identify applicable public project vulnerabilities; do not infer that no vulnerabilities exist. https://github.com/edithatogo/rare-venomics/releases"
+    },
+    {
+      "id": "report_process",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Issue submission process",
+      "justification": "The contribution guide specifies GitHub issues and the revision, expected/actual behaviour and safe reproduction information to include. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CONTRIBUTING.md"
+    },
+    {
+      "id": "report_tracker",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Issue tracking",
+      "justification": "The project uses GitHub issues for defects and enhancement requests. https://github.com/edithatogo/rare-venomics/issues"
+    },
+    {
+      "id": "report_responses",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Defect-response history",
+      "justification": "A complete, classified sample over the required historical window has not been measured. Policy or current activity does not establish the majority-response criterion. https://github.com/edithatogo/rare-venomics/issues"
+    },
+    {
+      "id": "enhancement_responses",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Enhancement-response history",
+      "justification": "A complete, classified sample over the required historical window has not been measured. Record the denominator and actual responses before answering. https://github.com/edithatogo/rare-venomics/issues"
+    },
+    {
+      "id": "report_archive",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Searchable issue archive",
+      "justification": "GitHub retains public issues, pull requests and discussion responses at stable URLs. https://github.com/edithatogo/rare-venomics/issues"
+    },
+    {
+      "id": "vulnerability_report_process",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Security reporting instructions",
+      "justification": "SECURITY.md describes the vulnerability-reporting process and a contact-request fallback without publishing vulnerability details. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/SECURITY.md"
+    },
+    {
+      "id": "vulnerability_report_private",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": true,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Available private reporting route",
+      "justification": "SECURITY.md deliberately does not claim that GitHub private reporting is enabled. Verify an actual private route before proposing Met; a public request for a contact alone does not prove availability. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/SECURITY.md"
+    },
+    {
+      "id": "vulnerability_report_response",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Security-response history",
+      "justification": "Private vulnerability history and response times have not been inspected. The owner must substantiate applicable response times or confirm that no reports make the criterion applicable. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/SECURITY.md"
+    },
+    {
+      "id": "build",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Observed working build",
+      "justification": "Pinned build and verification commands exist, but this preparation environment could not complete the baseline because the filesystem was full. Require successful source-bound hosted execution before confirming the current candidate build. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md"
+    },
+    {
+      "id": "build_common_tools",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Standard build tools",
+      "justification": "The source uses Cargo/Rust, Python/uv and R reference tooling with documented commands and manifests. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md"
+    },
+    {
+      "id": "build_floss_tools",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Open build toolchain",
+      "justification": "The documented source build and reference toolchain uses FLOSS tools. Hosted service accounts are execution facilities, not a requirement for a proprietary compiler. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md"
+    },
+    {
+      "id": "test",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Public automated tests",
+      "justification": "Public Python unittest and Rust test suites are accompanied by documented execution commands. Their existence does not attest every current run result. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "test_invocation",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Standard test invocation",
+      "justification": "The public guides use standard cargo test and python -m unittest routes. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/README.md https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "test_most",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Breadth of test coverage",
+      "justification": "Real coverage is collected and a 90 percent patch threshold is configured; that is not a measured whole-project branch/functional coverage result. Review current reports and unmeasured reference code before answering. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/pyproject.toml https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md"
+    },
+    {
+      "id": "test_continuous_integration",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Continuous integration",
+      "justification": "Strict CI is configured for pull requests, main pushes, merge groups, schedules and manual execution. This describes the integration practice, not a green result for an unexecuted candidate. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/.github/workflows/ci.yml"
+    },
+    {
+      "id": "test_policy",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Tests for new functionality",
+      "justification": "This candidate explicitly requires automated tests for major new functionality and regression coverage for changed behaviour. The inspected CONTRIBUTING.md has SHA-256 eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5. https://github.com/edithatogo/rare-venomics/blob/main/CONTRIBUTING.md"
+    },
+    {
+      "id": "tests_are_added",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Observed test additions",
+      "justification": "Test modules are present, but this assessment has not sampled the most recent major changes and matched each to the tests added. Review actual changed-code/test pairs before answering. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/scripts/tests/test_cii_renovate_readiness.py"
+    },
+    {
+      "id": "tests_documented_added",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Documented new-test expectation",
+      "justification": "The new-test requirement is now written in the contribution instructions. This is candidate policy evidence, not a retrospective claim that every earlier major change followed it. CONTRIBUTING.md SHA-256 eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5. https://github.com/edithatogo/rare-venomics/blob/main/CONTRIBUTING.md"
+    },
+    {
+      "id": "warnings",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Compiler and lint diagnostics",
+      "justification": "Clippy, Rust warning checks, Ruff and strict Pyright are part of the required verification route. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md"
+    },
+    {
+      "id": "warnings_fixed",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Current diagnostic resolution",
+      "justification": "The required checks fail on diagnostics, but a policy alone does not prove all current candidate warnings were fixed. Bind this answer to the received full verification result. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md"
+    },
+    {
+      "id": "warnings_strict",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Strict diagnostic settings",
+      "justification": "The CI contract requires Rust warnings-as-errors and strict Python type checking, alongside the configured linter. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/pyproject.toml"
+    },
+    {
+      "id": "know_secure_design",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Developer secure-design knowledge",
+      "justification": "A primary developer must confirm the knowledge specified by the official criterion. Scanner configuration, agent reviews and this draft cannot attest a person's knowledge. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/SECURITY.md"
+    },
+    {
+      "id": "know_common_errors",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Developer vulnerability knowledge",
+      "justification": "A primary developer must confirm familiarity with applicable vulnerability classes and mitigations. No personal qualification is inferred from repository tooling. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/SECURITY.md"
+    },
+    {
+      "id": "crypto_published",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Established cryptographic primitives",
+      "justification": "The documented clients delegate transport to established TLS implementations and integrity hashing to SHA-256 implementations. This does not settle every detailed cryptographic setting. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/README.md https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "crypto_call",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Use of cryptographic libraries",
+      "justification": "The catalogue uses reqwest/rustls and SHA-2; the publisher uses official HTTP/Hub clients and standard-library hashing instead of implementing cryptographic primitives. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/Cargo.toml https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/pyproject.toml"
+    },
+    {
+      "id": "crypto_floss",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Open cryptographic implementations",
+      "justification": "The documented required transport and hashing implementations are FLOSS dependencies, including rustls, SHA-2 and the Python transport stack. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/Cargo.toml https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/pyproject.toml"
+    },
+    {
+      "id": "crypto_keylength",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Cryptographic parameter limits",
+      "justification": "A complete check of effective library/provider key and protocol defaults against the criterion has not been performed. TLS use by itself is insufficient evidence. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/security-assurance.md"
+    },
+    {
+      "id": "crypto_working",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Algorithm and mode review",
+      "justification": "No repository-wide and dependency/provider-level cryptographic review was performed for this draft. Keep content identifiers distinct from authentication/security mechanisms. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/security-assurance.md"
+    },
+    {
+      "id": "crypto_weaknesses",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Weak cryptographic dependencies",
+      "justification": "The detailed algorithm/mode applicability review remains incomplete; pinned dependencies and HTTPS alone do not prove this criterion. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/security-assurance.md"
+    },
+    {
+      "id": "crypto_pfs",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Forward secrecy",
+      "justification": "The effective client/provider negotiation settings were not independently observed. Do not infer forward secrecy merely from an HTTPS URL. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/security-assurance.md"
+    },
+    {
+      "id": "crypto_password_storage",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "N/A",
+      "topic": "External-user password storage",
+      "justification": "The assessed software consists of command-line research tools and provider clients, not an external-user authentication service or password database. Provider access tokens are not stored as passwords for external users by this software. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "crypto_random",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Key and nonce generation",
+      "justification": "Application-owned key/nonce generation was not found in the inspected tool routes, but a complete scope decision including crypto dependencies has not been recorded. Confirm applicability before selecting N/A. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/catalogue/Cargo.toml"
+    },
+    {
+      "id": "delivery_mitm",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Protected delivery transport",
+      "justification": "The canonical code and documented data delivery routes use HTTPS, and reviewed publication uses source-bound integrity checks. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/CITATION.cff https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "delivery_unsigned",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Checksum retrieval security",
+      "justification": "The approved publisher uses pinned HTTPS sources and SHA-256, but all auxiliary download/checksum paths have not been audited against this criterion. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/tools/hf-release/README.md"
+    },
+    {
+      "id": "vulnerabilities_fixed_60_days",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Age of known vulnerabilities",
+      "justification": "The private and public vulnerability inventory, applicability decisions and age of any unpatched findings require current owner/provider evidence. A green scan cannot establish absence over the historical window. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/security-assurance.md"
+    },
+    {
+      "id": "vulnerabilities_critical_fixed",
+      "requirement": "SHOULD",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Critical vulnerability remediation",
+      "justification": "Actual critical-finding history and time-to-repair have not been assessed. Retain any open findings and their dates; do not infer timely remediation from configuration. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/security-assurance.md"
+    },
+    {
+      "id": "no_leaked_credentials",
+      "requirement": "MUST",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Current credential-exposure evidence",
+      "justification": "Strict source/history secret scans are implemented, but current source-bound results and any revocation disposition must be checked before proposing Met. The draft neither inspects nor publishes private credentials. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md"
+    },
+    {
+      "id": "static_analysis",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": true,
+      "proposed_status": "?",
+      "topic": "Pre-release static analysis",
+      "justification": "CodeQL, Zizmor, strict language checks and scoped OpenGrep are configured. The first release must retain their actual results for its reviewed source; configuration alone is not a pre-release execution receipt. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/.github/workflows/repository-assurance.yml"
+    },
+    {
+      "id": "static_analysis_common_vulnerabilities",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Vulnerability-focused rules",
+      "justification": "CodeQL uses the security-extended suite and the documented OpenGrep pilot targets publisher Python. Scope remains explicit; R scientific semantics are separately qualified. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/.github/workflows/repository-assurance.yml"
+    },
+    {
+      "id": "static_analysis_fixed",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Static finding resolution",
+      "justification": "Review current findings, severity, exploitability and repair times. Existing reviewed dispositions and successful jobs do not prove no applicable medium-or-higher findings remain. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/.github/opengrep-reviewed-findings.json"
+    },
+    {
+      "id": "static_analysis_often",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Frequent static analysis",
+      "justification": "Repository assurance runs on pull requests, main pushes and a schedule; the strict route also runs language analysis. This does not certify the result of any particular run. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/.github/workflows/repository-assurance.yml"
+    },
+    {
+      "id": "dynamic_analysis",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Pre-release dynamic analysis",
+      "justification": "Synthetic mutation/fuzz harnesses and historical execution evidence exist. No major release has been published; retain an actual applicable run for the exact release source before proposing Met. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/fuzz/README.md"
+    },
+    {
+      "id": "dynamic_analysis_unsafe",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Memory-unsafe helper coverage",
+      "justification": "The source includes six C reference/test helpers under scripts/tests. The inspected Python fuzz guide does not establish sanitizer or memory-safety fuzz coverage for those helpers; N/A is not inferred from the primary Rust/Python languages. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/scripts/tests/technical_array_reference.c https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/fuzz/README.md"
+    },
+    {
+      "id": "dynamic_analysis_enable_assertions",
+      "requirement": "SUGGESTED",
+      "not_applicable_allowed": false,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "Met",
+      "topic": "Assertion-enabled dynamic checks",
+      "justification": "The standard Python unittest and Rust test routes use assertions and test-mode checks. The documented fuzz harness retains unexpected exceptions instead of swallowing target failures. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/research/ci-plan.md https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/fuzz/README.md"
+    },
+    {
+      "id": "dynamic_analysis_fixed",
+      "requirement": "MUST",
+      "not_applicable_allowed": true,
+      "met_url_required": false,
+      "met_justification_required": false,
+      "proposed_status": "?",
+      "topic": "Dynamic finding resolution",
+      "justification": "Actual dynamic findings and any severity/repair history require review. A bounded smoke or deterministic malformed-input test cannot establish all findings were resolved. https://github.com/edithatogo/rare-venomics/blob/0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b/fuzz/README.md"
+    }
+  ],
+  "candidate_amendments": [
+    {
+      "path": "CONTRIBUTING.md",
+      "sha256": "eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5",
+      "criteria": [
+        "test_policy",
+        "tests_documented_added"
+      ],
+      "scope": "Candidate written policy, reviewed locally after the root integrator added it; not present in the baseline source revision and not a hosted receiving claim."
+    }
+  ]
+}

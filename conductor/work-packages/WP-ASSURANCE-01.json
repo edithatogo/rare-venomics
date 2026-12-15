@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Continue the received PR211 assurance increment by repairing newly uncovered requirement discovery, reconciling completed source/design and Colab receiving, and qualifying the integrated candidate while retaining unresolved A01\u2013A08 controls. Receive the bounded PR259 dependency refresh with the matching uv contract and reconcile the previously received V01 clinical package. Qualify bounded HTTP response cleanup and harness process isolation as the next shared CI increment.",
+  "objective": "Continue the received PR299 assurance package: repair FAIR API-failure reporting, qualify ALint and RepoHealth using native upstream semantics, expose evidence-backed badges, and prepare complete Best Practices and software-release metadata while retaining external account, rights and scientific holds.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "maintenance/http-error-isolation-20261215",
-  "pull_request": 299,
+  "branch": "maintenance/assurance-badges-20261215",
+  "pull_request": 316,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -27,7 +27,11 @@
     "Observe actual post-repair provider coverage and reconcile only this consumer's stale central registry row in the separately governed central repository.",
     "The bounded HTTP lifecycle increment closes responses in the three unpinned T02, T05 and V01 fetchers on successful and failed reads, preserving status, body and digest.",
     "Shared unittest discovery and two isolated frozen modules run each case once, retain import and child failures, append coverage and preserve visible warnings, private-output assertions and the single harness-tests gate.",
-    "The current bounded candidate receives independent exact-source review and complete native-hook, hosted and receiving-main verification without suppressing or repairing frozen legacy production warnings."
+    "The current bounded candidate receives independent exact-source review and complete native-hook, hosted and receiving-main verification without suppressing or repairing frozen legacy production warnings.",
+    "Actual howfairis HTTP failures cannot be counted as negative recommendations or successful assessments; fresh source-bound results and negative controls must verify the repaired capture.",
+    "Signed/pinned ALint and checksum-pinned RepoHealth execute on the candidate with native failure semantics, retained raw findings, source/date identities and no score threshold, suppressions or automatic fixes.",
+    "README badges link only to existing execution, verified published Scorecard results, licence and citation evidence. No FAIR numeric result, external registration, DOI or compliance level is fabricated.",
+    "Best Practices native import and complete criterion-level draft retain unknowns; software release metadata and rights/readiness instructions remain preparation until actual account, release and DOI receipts exist."
   ],
   "context": [
     "AGENTS.md",
@@ -42,7 +46,6 @@
       "owner": "supply_chain",
       "paths": [
         "SECURITY.md",
-        "CONTRIBUTING.md",
         "security-insights.yml",
         "research/security-assurance.md",
         "research/qualification/assurance-2026-12-11/supply-chain-sources.json",
@@ -85,7 +88,9 @@
         "research/releases/2026-12-11-assurance-metadata/README.md",
         "research/releases/2026-12-11-assurance-metadata/croissant.json",
         "research/releases/2026-12-11-assurance-metadata/manifest.json",
-        "research/releases/2026-12-11-assurance-metadata/release-inventory.json"
+        "research/releases/2026-12-11-assurance-metadata/release-inventory.json",
+        ".github/workflows/fair-software.yml",
+        "research/qualification/assurance-badges-2026-12-15/fair-qualification.json"
       ]
     },
     {
@@ -105,7 +110,6 @@
         "conductor/tracks/t00-assurance/plan.md",
         "conductor/tracks/t00-assurance/index.md",
         ".github/workflows/repository-assurance.yml",
-        ".github/workflows/fair-software.yml",
         "scripts/operational_health.py",
         "scripts/tests/test_operational_health.py",
         "research/qualification/assurance-2026-12-11/operations-input.json",
@@ -187,7 +191,33 @@
         "scripts/tests/test_http_fetcher_lifecycle.py",
         "scripts/run_harness_tests.py",
         "scripts/tests/test_harness_processes.py",
-        "conductor/work-packages/WP-VENOMICS-RERUN-01.json"
+        "conductor/work-packages/WP-VENOMICS-RERUN-01.json",
+        "README.md",
+        "research/software-assurance.md",
+        "research/qualification/assurance-badges-2026-12-15/README.md",
+        "research/qualification/assurance-badges-2026-12-15/baseline.json",
+        "research/qualification/assurance-badges-2026-12-15/prior-receiving.json",
+        "research/qualification/assurance-badges-2026-12-15/review.json",
+        "CONTRIBUTING.md",
+        "CITATION.cff",
+        "codemeta.json"
+      ]
+    },
+    {
+      "owner": "quality_tool_identity",
+      "paths": [
+        ".alint.yml",
+        "research/qualification/assurance-badges-2026-12-15/tool-qualification.md",
+        "research/qualification/assurance-badges-2026-12-15/tool-qualification.json"
+      ]
+    },
+    {
+      "owner": "badge_standards",
+      "paths": [
+        ".bestpractices.json",
+        "CHANGELOG.md",
+        "research/software-release.md",
+        "research/qualification/badge-readiness-2026-12-15/"
       ]
     }
   ],
@@ -279,6 +309,33 @@
       "kind": "execution",
       "path": "research/qualification/dependency-refresh-2026-12-13/pr259-uv-contract.json",
       "sha256": "46d0a5562ba7096a1112f5f085f6c739e4fc4cb2940a34175d6247138d4a497d"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/assurance-badges-2026-12-15/prior-receiving.json",
+      "sha256": "ede7fdc067f796b9f0fd00345a9ab8b8406cc5a6bbbecd0cae569f7b64086d79",
+      "source_sha": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-badges-2026-12-15/baseline.json",
+      "sha256": "94e52b696ee5e03123fa773e0b816e5d791d144e5f0759b72b2a01c1ef430b9a",
+      "source_sha": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/assurance-badges-2026-12-15/review.json",
+      "sha256": "41d2fcd7b5d0aaf9f1d68f27d47b8a267ea1c0a0e54362d9b7a5b6202d6bbda2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-badges-2026-12-15/fair-qualification.json",
+      "sha256": "ab4f5385fffc15d0b21320112610d0a50278e92051d7a3b8851d2954b2fb99f5"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/badge-readiness-2026-12-15/validation.json",
+      "sha256": "5a9d5823984e90d425cc1b5c5ea783b2e95d9db4c63749367fbfb1ebb6d07d17"
     }
   ],
   "exclusions": [
@@ -299,6 +356,7 @@
     "14 December 2026: only the two frozen venom/VIT workflow paths and the temporary edit of this manifest for their handoff transfer to WP-VENOMICS-RERUN-01. PR271 and its existing integrator retain all remaining Assurance reservations and obligations. This records a distinct execution requalification; no Assurance completion or scientific milestone change is implied.",
     "14 December 2026: owner-authorized CodeQL SARIF upload enabled in .github/workflows/repository-assurance.yml strictly for trusted push-to-main and same-repository pull_request runs (retaining upload: never for fork PRs) to remediate OpenSSF Scorecard SASTID (alert #3). All remaining Assurance reservations and unresolved external controls stay unchanged.",
     "15 December 2026: PR299 is the bounded HTTP lifecycle and harness-isolation continuation of this existing package. The prior rv-s3/assurance-integrated-e777a1c branch context remains historical; all existing reservations, evidence, active status and unresolved A01-A08 obligations are retained. The unreceived duplicate WP-CI-HTTP-LIFECYCLE-01 declaration is withdrawn. No frozen release inputs, scientific dependency status, warning policy, privacy assertion, publication authority or merge authority changes.",
-    "15 December 2026: for PR299 only, the two work-package manifest edit reservations (WP-ASSURANCE-01.json and WP-VENOMICS-RERUN-01.json) return serially to root in the existing active Assurance package for the bounded shared CI repair. All rerun runtime/test/evidence reservations, active status, branch, acceptance and unresolved execution conditions are unchanged. This metadata handoff does not run or complete the rerun package, promote science, publish, or authorise merging."
+    "15 December 2026: for PR299 only, the two work-package manifest edit reservations (WP-ASSURANCE-01.json and WP-VENOMICS-RERUN-01.json) return serially to root in the existing active Assurance package for the bounded shared CI repair. All rerun runtime/test/evidence reservations, active status, branch, acceptance and unresolved execution conditions are unchanged. This metadata handoff does not run or complete the rerun package, promote science, publish, or authorise merging.",
+    "15 December badge continuation: PR299 is received at 50f7642a46caf6fab8bfaf7283911b0e28517426; prior receiving results include a failed publisher run and do not close A01-A08. CONTRIBUTING.md transfers internally from the inactive supply_chain writer to root for an explicit automated-test contribution policy. The existing FAIR writer owns its workflow and new execution receipt. This continuation keeps the native CITATION.cff as the single archival metadata source; no redundant Zenodo metadata override is added. External registration and deposit still require actual account authentication and receipts."
   ]
 }
