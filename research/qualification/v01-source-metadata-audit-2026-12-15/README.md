@@ -35,16 +35,23 @@ synthetic verification controls.
 - Controls passed: 8.
 - All controls passed: True.
 
-| Control | Expected disposition | Findings | Passed |
-| --- | --- | --- | --- |
-| `positive_valid_normalized_records` | `qualified_v01_source_metadata` | 0 | True |
-| `negative_malformed_identifiers` | `held_invalid_identifier_or_schema` | 4 | True |
-| `negative_duplicate_id_conflict` | `held_identifier_conflict` | 2 | True |
-| `negative_retracted_record_promotion` | `held_retraction_boundary_violation` | 2 | True |
-| `negative_private_logo_rights_violation` | `held_rights_boundary_violation` | 1 | True |
-| `negative_missing_provenance_and_digest` | `held_invalid_identifier_or_schema` | 4 | True |
-| `negative_duplicate_json_key_rejection` | `held_duplicate_json_key` | 1 | True |
-| `negative_non_promotion_boundary_violation` | `held_non_promotion_violation` | 4 | True |
+|| Control | Expected | Findings | Passed ||
+|| --- | --- | --- | --- ||
+|| `positive_valid_normalized_records` | `qualified_v01_source_metadata` | 0 | True ||
+|| `negative_malformed_identifiers` | `held_invalid_id_or_schema` | 4 | True ||
+|| `negative_duplicate_id_conflict` | `held_identifier_conflict` | 2 | True ||
+|| `negative_retracted_record_promotion` | `held_retraction_boundary` | 2 | True ||
+|| `negative_private_logo_rights_violation` | `held_rights_boundary` | 1 | True ||
+|| `negative_missing_provenance_and_digest` | `held_invalid_id_or_schema` | 4 | True ||
+|| `negative_duplicate_json_key_rejection` | `held_duplicate_json_key` | 1 | True ||
+|| `negative_non_promotion_boundary_violation` | `held_non_promotion` | 4 | True ||
+
+*Disposition abbreviations:*
+- `qualified_v01_source_metadata` = qualified V01 source metadata
+- `held_invalid_id_or_schema` = held invalid identifier or schema
+- `held_retraction_boundary` = held retraction boundary violation
+- `held_rights_boundary` = held rights boundary violation
+- `held_non_promotion` = held non-promotion violation
 
 ## Governance boundary
 
