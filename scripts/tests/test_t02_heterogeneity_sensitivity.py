@@ -367,10 +367,12 @@ class BenjaminiHochbergAndMultiCohortTests(unittest.TestCase):
         self.assertEqual(bh["held_count"], 1)
         self.assertEqual(bh["significant_count"], 1)
         by_id = {row["region_id"]: row for row in bh["results"]}
-        self.assertAlmostEqual(by_id["R1"]["q_bh"] or 0.0, 0.02, places=12)
-        # p_(2)=0.03 -> 0.06, p_(3)=0.04 -> 0.053333; monotone min gives 0.053333
-        self.assertAlmostEqual(by_id["R3"]["q_bh"] or 0.0, 4.0 / 3.0 * 0.04, places=12)
-        self.assertAlmostEqual(by_id["R2"]["q_bh"] or 0.0, 4.0 / 3.0 * 0.04, places=12)
+        # Full-family denominator m = family_size = 5 (retaining held R4)
+        self.assertAlmostEqual(by_id["R1"]["q_bh"] or 0.0, 0.025, places=12)
+        # p_(2)=0.03 -> 5/2*0.03=0.075, p_(3)=0.04 -> 5/3*0.04=0.066667; monotone min = 5/3*0.04
+        self.assertAlmostEqual(by_id["R3"]["q_bh"] or 0.0, 5.0 / 3.0 * 0.04, places=12)
+        self.assertAlmostEqual(by_id["R2"]["q_bh"] or 0.0, 5.0 / 3.0 * 0.04, places=12)
+        self.assertAlmostEqual(by_id["R5"]["q_bh"] or 0.0, 1.0, places=12)
         self.assertIsNone(by_id["R4"]["q_bh"])
         self.assertEqual(by_id["R4"]["disposition"], "held")
 
@@ -386,6 +388,42 @@ class BenjaminiHochbergAndMultiCohortTests(unittest.TestCase):
             mod.benjamini_hochberg_family([("R1", 0.1)], family="fixed_effect", alpha=0.0)
         with self.assertRaisesRegex(ValueError, "p_raw"):
             mod.benjamini_hochberg_family([("R1", 1.5)], family="fixed_effect", alpha=0.05)
+
+    def test_bh_full_family_denominator_blocks_false_promotion_with_held_region(self) -> None:
+        bh = mod.benjamini_hochberg_family(
+            [("R", 0.03), ("held", None)],
+            family="random_effects",
+            alpha=0.05,
+        )
+        self.assertEqual(bh["family_size"], 2)
+        self.assertEqual(bh["tested_count"], 1)
+        self.assertEqual(bh["held_count"], 1)
+        self.assertEqual(bh["significant_count"], 0)
+        by_id = {row["region_id"]: row for row in bh["results"]}
+        self.assertAlmostEqual(by_id["R"]["q_bh"] or 0.0, 0.06, places=12)
+        self.assertIsNone(by_id["held"]["q_bh"])
+        self.assertEqual(by_id["held"]["disposition"], "held")
+
+        # End-to-end check: p_raw ~= 0.03 alongside a held region yields q_bh ~= 0.06 >= 0.05
+        # and must stay unresolved rather than being promoted to robust_replicated.
+        z_for_p03 = 2.1700903775845606
+        se_each = 0.2
+        effect_each = z_for_p03 * (se_each / math.sqrt(2.0))
+        recs = [
+            _record(cohort_id="C1", region_id="R", effect=effect_each, se=se_each),
+            _record(cohort_id="C2", region_id="R", effect=effect_each, se=se_each),
+            _record(cohort_id="C1", region_id="R_HELD", effect=0.80, se=0.15),
+        ]
+        report = mod.evaluate_multi_cohort_sensitivity(recs, alpha=0.05)
+        by_region = {row["region_id"]: row for row in report["regions"]}
+        self.assertAlmostEqual(by_region["R"]["fe_p"] or 0.0, 0.03, places=6)
+        self.assertAlmostEqual(by_region["R"]["re_p"] or 0.0, 0.03, places=6)
+        self.assertAlmostEqual(by_region["R"]["fe_q_bh"] or 0.0, 0.06, places=6)
+        self.assertAlmostEqual(by_region["R"]["re_q_bh"] or 0.0, 0.06, places=6)
+        self.assertEqual(by_region["R"]["status"], "unresolved")
+        self.assertEqual(by_region["R_HELD"]["status"], "held_insufficient_cohorts")
+        self.assertIsNone(by_region["R_HELD"]["fe_q_bh"])
+        self.assertIsNone(by_region["R_HELD"]["re_q_bh"])
 
     def test_evaluate_all_five_region_statuses_and_dual_bh(self) -> None:
         recs = [

@@ -750,8 +750,9 @@ def benjamini_hochberg_family(
                 raise ValueError(f"p_raw[{region_id}] must be in [0, 1], got {p_value}")
             tested_pairs.append((p_value, index))
 
+    family_size = len(items)
     tested_count = len(tested_pairs)
-    held_count = len(items) - tested_count
+    held_count = family_size - tested_count
     q_by_index: dict[int, float] = {}
     rank_by_index: dict[int, int] = {}
 
@@ -760,7 +761,7 @@ def benjamini_hochberg_family(
         running_min = 1.0
         for rank in range(tested_count, 0, -1):
             p_value, orig_index = tested_pairs[rank - 1]
-            candidate = min(1.0, (float(tested_count) / float(rank)) * p_value)
+            candidate = min(1.0, (float(family_size) / float(rank)) * p_value)
             running_min = min(running_min, candidate)
             q_by_index[orig_index] = running_min
             rank_by_index[orig_index] = rank
@@ -795,7 +796,7 @@ def benjamini_hochberg_family(
     return {
         "family": family,
         "alpha": alpha_value,
-        "family_size": len(items),
+        "family_size": family_size,
         "tested_count": tested_count,
         "held_count": held_count,
         "significant_count": significant_count,
