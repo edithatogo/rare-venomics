@@ -334,10 +334,10 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
         self.assertIn("delta_rmse_combined_vs_matched_null", res)
         self.assertGreaterEqual(res["arms"]["matched_null"]["rmse"], 0.0)
         # Replicated strata where matched_null strictly beats intercept-only null_mean
-        strat_ref: list[dict[str, object]] = []
+        strata_ref: list[dict[str, object]] = []
         for idx in range(1, 7):
             sign = 1.0 if idx <= 3 else -1.0
-            strat_ref.append(
+            strata_ref.append(
                 {
                     "study_id": "R",
                     "disease": "D1",
@@ -350,12 +350,12 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
                     "ontology_score": 0.0,
                 }
             )
-        strat_cmp = [
-            {**row, "study_id": "C", "disease": "D2", "control_pool_id": "P2"} for row in strat_ref
+        strata_cmp = [
+            {**row, "study_id": "C", "disease": "D2", "control_pool_id": "P2"} for row in strata_ref
         ]
-        res_strat = t03.run_ontology_ablation(strat_ref, strat_cmp, n_folds=3)
+        res_strata = t03.run_ontology_ablation(strata_ref, strata_cmp, n_folds=3)
         self.assertLess(
-            res_strat["arms"]["matched_null"]["rmse"], res_strat["arms"]["null_mean"]["rmse"]
+            res_strata["arms"]["matched_null"]["rmse"], res_strata["arms"]["null_mean"]["rmse"]
         )
 
 
