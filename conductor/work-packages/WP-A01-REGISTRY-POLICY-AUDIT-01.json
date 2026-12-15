@@ -1,0 +1,62 @@
+{
+  "id": "WP-A01-REGISTRY-POLICY-AUDIT-01",
+  "objective": "Deliver a deterministic, fail-closed offline A01.registry_policy governance, dependency-DAG, empirical non-promotion, and branch-protection ruleset safety auditor with >=98% branch coverage and SHA-256 bound qualification artifacts on main, without promoting A01.registry_policy or any empirical milestone.",
+  "status": "active",
+  "milestones": [
+    "A01.registry_policy"
+  ],
+  "integrator": "root",
+  "branch": "feat/a01-registry-policy-audit-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Pure Python 3.11+ stdlib scripts/a01_registry_policy_audit.py audits presence, non-emptiness, and structural markers across AGENTS.md, SECURITY.md, CONTRIBUTING.md, security-insights.yml, .bestpractices.json, CITATION.cff, codemeta.json, conductor/policy/current.md, conductor/workflow.md, and conductor/dependencies.json.",
+    "Loads conductor/dependencies.json strictly (rejecting duplicate JSON keys), validates milestone IDs and status vocabulary, detects dangling dependency references, proves DAG acyclicity via Kahn topological sort, and verifies all 15 guarded empirical milestones remain non-promoted.",
+    "Validates offline GitHub ruleset payloads against solo-maintainer lockout invariants (required_approving_review_count, require_code_owner_review, require_last_push_approval when bypass_actors is empty), required check contexts (strict-verification, privacy-and-secrets, dependency-review, codecov/patch), strict_required_status_checks_policy, and required_review_thread_resolution.",
+    "Generates research/qualification/a01-registry-policy-audit-2026-12-15/ (receipt.json, review.json, README.md) bound to main commit acff81187f583a468b25f25f383148b44ec2cdd0 with promotes_a01: false, promotes_milestones: false, and MD013/MD022/MD047 compliance.",
+    "Passes scripts/check_contracts.py, scripts/work_package_receiving_audit.py --check, scripts/repo_context.py conflicts WP-A01-REGISTRY-POLICY-AUDIT-01, ruff check/format, strict pyright, and PYTHONWARNINGS=error unittest with >=98% branch coverage."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t00-assurance/plan.md",
+    "research/qualification/a01-registry-policy-audit-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A01-REGISTRY-POLICY-AUDIT-01.json",
+        "scripts/a01_registry_policy_audit.py",
+        "scripts/tests/test_a01_registry_policy_audit.py",
+        "research/qualification/a01-registry-policy-audit-2026-12-15/README.md",
+        "research/qualification/a01-registry-policy-audit-2026-12-15/receipt.json",
+        "research/qualification/a01-registry-policy-audit-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/a01-registry-policy-audit-2026-12-15/receipt.json",
+      "sha256": "198f6c7b97c1f0aefa20c421c363b225e22f41c8477f89385ee258558ffccecc",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a01-registry-policy-audit-2026-12-15/review.json",
+      "sha256": "95ac296c317a8bb244dd44969341ef524ef2f511ebced65d094b237556be7a2d",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/a01-registry-policy-audit-2026-12-15/README.md",
+      "sha256": "7abc16ae1ad03725d94477fb3af1f940103bd7b0b6ba223955e1157e1b16c214",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    }
+  ],
+  "exclusions": [
+    "Strictly disjoint from existing files on main; does not modify conductor/dependencies.json, conductor/tracks.md, immutable research/releases/**, or any existing governance/policy file.",
+    "Offline static audit only; records promotes_a01: false and promotes_milestones: false without modifying provider settings or claiming live MFA/account verification.",
+    "Zero third-party Python dependencies added."
+  ]
+}

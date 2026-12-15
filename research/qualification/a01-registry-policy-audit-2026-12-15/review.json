@@ -1,0 +1,114 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A01-REGISTRY-POLICY-AUDIT-01",
+  "milestone": "A01.registry_policy",
+  "review_date": "2026-12-15",
+  "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "review_kind": "Deterministic offline automated self-audit; no human approval inferred.",
+  "independent_human_review": false,
+  "promotes_a01": false,
+  "promotes_milestones": false,
+  "receipt_binding": {
+    "path": "research/qualification/a01-registry-policy-audit-2026-12-15/receipt.json",
+    "sha256": "198f6c7b97c1f0aefa20c421c363b225e22f41c8477f89385ee258558ffccecc"
+  },
+  "governance_file_bindings": [
+    {
+      "path": "AGENTS.md",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107"
+    },
+    {
+      "path": "SECURITY.md",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "d983536a717400b4c8b225ada069c1d6f6059d30f5af47e7c60aa5eb7f0b7308"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5"
+    },
+    {
+      "path": "security-insights.yml",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4"
+    },
+    {
+      "path": ".bestpractices.json",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "2f661f931940732c76d296fd3888e9a3028b291ba244aa344d181caff590e986"
+    },
+    {
+      "path": "CITATION.cff",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "efa93a052af72a31bf4bc5146f55ac6b1975de78465eff0115969047c875b39b"
+    },
+    {
+      "path": "codemeta.json",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "5847a578039388f5ae82edf030b79d3379e6d10d7f2d665d9e985c86df26c695"
+    },
+    {
+      "path": "conductor/policy/current.md",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "497e40a334be7512a20cc51fac26ac48c2e1a17d09fee3c4196a0b327b46b520"
+    },
+    {
+      "path": "conductor/workflow.md",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "2bc69d93c512258380fa9f79bd46e4543106cfe4b6c120fecf982aa4246f5797"
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "present": true,
+      "non_empty": true,
+      "passed": true,
+      "sha256": "6ba2d1f8da6e772abd3e0213b863c21fa1fbdc329950650a9b2ce3ad6766cabc"
+    }
+  ],
+  "dependency_dag_binding": {
+    "path": "conductor/dependencies.json",
+    "sha256": "6ba2d1f8da6e772abd3e0213b863c21fa1fbdc329950650a9b2ce3ad6766cabc",
+    "milestone_count": 71,
+    "edge_count": 114,
+    "dag_acyclic": true,
+    "guarded_milestones_checked": 15
+  },
+  "ruleset_binding": {
+    "provided": true,
+    "source": "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
+    "sha256": "cadbaede6f8a54cd8da4a981c6d9567c29e888fce558970e0cdbd08bb714cd90",
+    "passed": true
+  },
+  "synthetic_controls_summary": {
+    "controls_total": 12,
+    "controls_passed": 12,
+    "all_passed": true
+  },
+  "disposition": "offline_audit_passed_non_promoting",
+  "finding_count": 0,
+  "findings_by_code": {},
+  "recorded_findings": [],
+  "limits": [
+    "Offline static check only; live GitHub provider settings and MFA stay separate.",
+    "Non-promoting audit: neither A01.registry_policy nor empirical milestones advance."
+  ]
+}
