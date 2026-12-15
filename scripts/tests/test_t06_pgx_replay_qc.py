@@ -144,7 +144,6 @@ class T06PgxReplayQcTests(unittest.TestCase):
             with self.assertRaises(FileExistsError):
                 t06.main(["--out-dir", str(out_a)])
 
-
     def test_subject_adjusted_batch_confounding_detected_when_marginal_v_low(self) -> None:
         shifted_rows: list[dict[str, object]] = []
         for idx in range(20):
