@@ -118,9 +118,9 @@ spaces in MassSpec and one in the summary. These four differences are retained
 literally. A collection-string join would therefore recover 83 shared keys,
 whereas the full sample-label join recovers 84.
 
-The conflicting manuscript taxon splits occur in different metadata selections:
+The conflicting manuscript taxon splits occur in different summary selections:
 
-| Summary selection | Rows | Literal taxon labels | Elapidae / Viperidae labels |
+| Selection | Rows | Literal taxon labels | Elapidae / Viperidae labels |
 | --- | --- | --- | --- |
 | All records | 92 | 42 | 34 / 8 |
 | `PreservedFixedGland` only | 55 | 33 | 29 / 4 |
