@@ -1,0 +1,59 @@
+{
+  "id": "WP-A04-CII-READINESS-01",
+  "objective": "Deliver an offline OpenSSF Best Practices (CII) Passing-Badge evidence matrix and deterministic GitHub Issue #18 Renovate dependency risk triage tool with unit tests and qualification artifacts, keeping external badge registration and maintainer MFA verification explicitly marked as manual owner actions.",
+  "status": "active",
+  "milestones": [
+    "A04.fair_research_software",
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "branch": "assurance/cii-renovate-readiness-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Add pure stdlib scripts/cii_renovate_readiness.py auditing local repository evidence for OpenSSF Best Practices (CII) Passing criteria without fabricating passes for external badge registration or maintainer MFA verification.",
+    "Parse and deterministically classify GitHub Issue #18 Renovate updates against pyproject.toml, tools/hf-release/pyproject.toml, and locked workflow/toolchain contracts into safe_minor_candidate, staged_major_test_required, or held_pinned_contract.",
+    "Generate deterministic README.md, cii-best-practices-evidence.json, and renovate-triage.json artifacts under research/qualification/cii-renovate-readiness-2026-12-15/ with overwrite refusal and MD013 compliance.",
+    "Pass scripts/check_contracts.py, scripts/repo_context.py validate and conflicts WP-A04-CII-READINESS-01, unittest under PYTHONWARNINGS=error with >= 96% branch coverage, ruff, and pyright strict while remaining 100% disjoint from existing files and WP-ASSURANCE-01 paths."
+  ],
+  "context": [
+    "AGENTS.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "conductor/dependencies.json",
+    "renovate.json",
+    "research/qualification/cii-renovate-readiness-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A04-CII-READINESS-01.json",
+        "research/qualification/cii-renovate-readiness-2026-12-15/README.md",
+        "research/qualification/cii-renovate-readiness-2026-12-15/cii-best-practices-evidence.json",
+        "research/qualification/cii-renovate-readiness-2026-12-15/renovate-triage.json",
+        "scripts/cii_renovate_readiness.py",
+        "scripts/tests/test_cii_renovate_readiness.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/cii-renovate-readiness-2026-12-15/cii-best-practices-evidence.json",
+      "sha256": "b26fd2eea51ddd0d2317f9fa0a842e8096daaf225495ea550fe5d09eae97b40c",
+      "source_sha": "cfa0545563ccb7e4b7f879c43976345f5e0e5516"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/cii-renovate-readiness-2026-12-15/renovate-triage.json",
+      "sha256": "df116b6fd0027941526d214c7bbef9e7963890aa9143282c2f83b955b9455e85",
+      "source_sha": "cfa0545563ccb7e4b7f879c43976345f5e0e5516"
+    }
+  ],
+  "exclusions": [
+    "No modifications to any existing file on main; 100% disjoint from WP-ASSURANCE-01 and all other active work packages.",
+    "No empirical or assurance milestone status promotions in conductor/dependencies.json or conductor/tracks.md.",
+    "No external OpenSSF Best Practices badge submission or GitHub organization MFA verification performed; both remain manual_owner_action_required.",
+    "Zero third-party Python dependencies added."
+  ]
+}
