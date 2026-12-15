@@ -7,7 +7,7 @@
   ],
   "integrator": "root",
   "branch": "feat/a01-registry-policy-audit-20261215",
-  "pull_request": null,
+  "pull_request": 335,
   "acceptance": [
     "Pure Python 3.11+ stdlib scripts/a01_registry_policy_audit.py audits presence, non-emptiness, and structural markers across AGENTS.md, SECURITY.md, CONTRIBUTING.md, security-insights.yml, .bestpractices.json, CITATION.cff, codemeta.json, conductor/policy/current.md, conductor/workflow.md, and conductor/dependencies.json.",
     "Loads conductor/dependencies.json strictly (rejecting duplicate JSON keys), validates milestone IDs and status vocabulary, detects dangling dependency references, proves DAG acyclicity via Kahn topological sort, and verifies all 15 guarded empirical milestones remain non-promoted.",
