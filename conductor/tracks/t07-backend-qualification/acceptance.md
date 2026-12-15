@@ -18,12 +18,14 @@ protocol freeze, or execution authorisation.
 
 The native R reference route is the only backend with:
 
-- Complete end-to-end execution on the selected HM450 workload (private
-  selected40, 40 assays, zero failed attempts)
+- Completed selected40 QC on the qualified private runtime (40 assays,
+  zero failed QC attempts); later interrupted and failed downstream attempts
+  remain in the source-bound history and completion receipts
 - Independent receiving of all preprocessing (QCDPB), inference (limma),
   enrichment (missMethyl, Reactome v98), and annotation stages
-- Frozen protocol `86911df6` governing the canonical first-CpG route with
-  N1 admission at `fc490de0`
+- Original first-CpG acceptance at source `7007811e` under protocol
+  `86911df6`; the separately received [resumption][cpg-completion] at
+  `fc490de0` retains its own source and runtime binding
 - Independent arithmetic verification of all 12 discovery/replication
   inference cells and three E3 summaries
 - Actual revision-bound execution evidence on both free standard hosted
@@ -59,8 +61,8 @@ under `WP-T02-REGIONAL-PATHWAY-01` and `T03`.
 - Native reference qualification: free standard GitHub-hosted runners
   (native-reference.yml, native-qc-export-replay.yml,
   native-method-qualification.yml)
-- Private selected40 QC: documented approved owner-device route
-  (T00.local_runner, blocked_external, conditional fallback only)
+- Private selected40 QC: documented qualified private runtime; official
+  owner-device acceptance remains a separate unobserved route
 - No restricted human-level data processed on public hosted runners
 
 ## Evidence links
@@ -99,14 +101,18 @@ under `WP-T02-REGIONAL-PATHWAY-01` and `T03`.
   remains an unobserved separate route; it is not a prerequisite for this
   backend selection.
 
-## Milestone status
+## Recorded milestone scope
 
-- `T07.selected_backend` → **complete** (first-CpG native R reference route
-  selected in this acceptance record)
-- `T07.limma_parity` → **held** (conditional on Rust route full-scale
-  compatibility)
-- `T02.results` → **conditional** (first-CpG backend selection is complete,
-  while regional/pathway readiness remains gated on separate estimand freezes
-  and covariance/inter-gene correlation qualification on the admitted cohort)
+The [dependency registry][rust-fallback] remains authoritative. This record
+makes no milestone transition:
+
+- `T07.selected_backend` is already **complete** for the accepted first-CpG
+  route, including its separately received source-bound resumption.
+- `T02.results` remains **in_progress** for regional/pathway and wider P1
+  scope. Regional/pathway readiness still requires separate estimand freezes
+  and covariance/inter-gene correlation qualification on the admitted cohort.
+- `T03.results` remains **planned**, with its own cross-disease admission
+  and N1 conditions.
 
 [rust-fallback]: https://github.com/edithatogo/rare-venomics/blob/main/conductor/dependencies.json
+[cpg-completion]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.json
