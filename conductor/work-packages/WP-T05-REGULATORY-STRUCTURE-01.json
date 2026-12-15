@@ -1,0 +1,41 @@
+{
+  "id": "WP-T05-REGULATORY-STRUCTURE-01",
+  "objective": "Implement the offline T05 regulatory-model matched-null evaluation and structural-domain enrichment qualification harness (T05.regulatory_model_eval and T05.structure_context) with fail-closed pairing governance, grouped-by-gene cross-validation, full-family Benjamini-Hochberg FDR export, and paralog-cluster independence guards using Python standard library only.",
+  "status": "active",
+  "milestones": [
+    "T05.regulatory_model_eval",
+    "T05.structure_context"
+  ],
+  "integrator": "root",
+  "branch": "science/t05-regulatory-structure-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Validate variant and region regulatory prediction records fail-closed on missing or duplicate locus identifiers, non-finite or boolean-as-number values, invalid pairing evidence levels, and unverified label matches, rejecting or holding unverified_label_match records without admitting participant-level inference.",
+    "Evaluate regulatory model predictions against both a global-mean null and a context-matched (gc_bin, tss_distance_bin) null with gc_bin and global-mean fallbacks across deterministic grouped-by-gene K-fold cross-validation with a post-split zero gene-leakage assertion, reporting RMSE, MAE, R-squared, delta_rmse_vs_matched_null, Pearson r, tie-aware Spearman rho, and adds_value_over_matched_null.",
+    "Evaluate candidate-gene protein and structural domain enrichment using exact one-sided hypergeometric testing with full-family Benjamini-Hochberg FDR control exporting every domain p_value, q_bh, and bh_summary, gated by gene_cluster_independence_guard blocking admission as held_clustered_paralogs when hits collapse onto a single paralog or locus cluster.",
+    "Provide deterministic run_qualification_suite(seed=20261215) and CLI output writing t05-regulatory-structure-qualification.json, method-spec.json, and README.md with strict overwrite refusal, explicitly setting promotes_t05_results=False and admits_real_cohorts=False.",
+    "Pass offline unittest qualification, contract validation, conflict checks, strict typing, lint, formatting, and at least 96 percent branch coverage without adding third-party dependencies or modifying existing main files."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t05-multiomics/spec.md",
+    "conductor/tracks/t05-multiomics/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T05-REGULATORY-STRUCTURE-01.json",
+        "scripts/t05_regulatory_structure_eval.py",
+        "scripts/tests/test_t05_regulatory_structure_eval.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not access, ingest, or admit real or private cohorts and does not promote T05.results or alter conductor/dependencies.json or conductor/tracks.md.",
+    "No participant-level inference is admitted from unverified_label_match or disease_level_only records; no toxin or toxin-interaction structural modeling and no clinical validation from predictions.",
+    "Creates only the three scoped work-package files; does not modify existing files on main, historical receipts, or any other active work-package paths, and adds zero third-party Python or Rust dependencies."
+  ]
+}
