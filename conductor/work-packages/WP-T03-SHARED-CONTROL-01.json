@@ -1,7 +1,7 @@
 {
   "id": "WP-T03-SHARED-CONTROL-01",
   "objective": "Implement the offline T03.03/T03.04 covariance-aware shared-control joint contrast engine for multi-arm disease comparisons sharing a control pool (including reciprocal deletion/duplication mirror-dosage designs) using Python 3.11+ standard library only, without admitting real cohorts or promoting T03.results.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T03.results"
   ],
@@ -49,11 +49,23 @@
       "path": "research/qualification/t03-shared-control-2026-12-15/review.json",
       "sha256": "0802b5b99fbebdd3d7c6911fd9a7e3046a472f2c466d7a64e2674f558eb2ba0d",
       "source_sha": "a0f3156a75c1a152396c6d9c504043e5a50db42b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "2c0784cae16f358b5d15c4a511fcebdc6981e22f"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "7ea11bbd88cf6d769efd96d6492fdf948ee808b7"
     }
   ],
   "exclusions": [
     "Offline synthetic method qualification only (admits_real_cohorts=false, promotes_t03=false); does not ingest or admit real GSE66552/GSE74432/GSE191276 cohorts, freeze an N1 protocol, or modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
     "Disjoint from all existing files on main and all active work-package reservations; adds zero third-party Python or Rust dependencies.",
-    "For PR329 only, the T03 manifest edit reservation and qualification review.json transfer serially to root in WP-ASSURANCE-01 for the native spelling repair and review-digest refresh. T03's remaining four reservations, active status, branch, acceptance boundary, scientific conclusions and unresolved cohort-admission conditions remain unchanged."
+    "For PR329 only, the T03 manifest edit reservation and qualification review.json transfer serially to root in WP-ASSURANCE-01 for the native spelling repair and review-digest refresh. T03's remaining four reservations, branch, acceptance boundary, scientific conclusions and unresolved cohort-admission conditions remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved."
   ]
 }

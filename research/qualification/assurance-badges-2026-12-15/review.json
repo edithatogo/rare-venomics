@@ -617,6 +617,109 @@
       "scientific_admission_and_milestones": true,
       "scanner_configuration": true
     },
-    "qualification": "The bounded source and handoff delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification."
+    "qualification": "The bounded source and handoff delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification.",
+    "independent_review": {
+      "reviewer": "quality_tool_identity",
+      "source_revision": "7a7ef63c33c796ba8a0044c128ddb863c213fc34",
+      "status": "no_blocking_findings",
+      "final_five_native_receipt_sha256": "8b50e1a8e6e980525a2e801c72e445867263a4e4738e941d49c9eb6d0bb345fa",
+      "native_exit_code": 0,
+      "stdout_empty": true,
+      "stderr_empty": true,
+      "file_hashes_unchanged": true,
+      "scope": "Five-file A07 repair before the later PR333 manifest reconciliation; its separate inherited T07 health failure remains failed."
+    }
+  },
+  "t07_native_spelling_repair": {
+    "failed_source_revision": "7a7ef63c33c796ba8a0044c128ddb863c213fc34",
+    "inherited_main_revision": "1712e3e4bbe2f9d6b80313873b1f202a9f994286",
+    "inspected_current_main": "d6d2798bf3f722a8af50cc76a75101f4ea1d47ca",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49571994846/job/152639744975",
+      "native_markdown_files_passed": 448,
+      "native_spelling_exit_code": 2,
+      "findings": 23,
+      "description": "The native spelling checker rejects an abbreviated mismatch component in six local names in the received T07 auditor."
+    },
+    "repair": "Expand the six local mismatch aliases to explicit mismatch names across 23 uses and apply the native project formatter. Whole-module AST equality after normalizing these names, absence of collisions and dynamic local-namespace access, and identical literal output keys verify preserved program structure and behavior.",
+    "original_source": {
+      "bytes": 59386,
+      "sha256": "24657318ef74a4f7ed970f6b6942c37d76a44152997351cf100204c4b7969046",
+      "git_blob": "fe9e337a720d66e80347a4371d9ca20897b01811"
+    },
+    "repaired_source": {
+      "bytes": 59601,
+      "sha256": "dc4897e627b09739260e0cd032f497174da62a343cf63cb9ed51396e4de103ad",
+      "git_blob": "53f5fae1731ba654392dc0275d112b51d2023cf4"
+    },
+    "changed_file_sha256": {
+      "scripts/t07_sesame_parity_audit.py": "dc4897e627b09739260e0cd032f497174da62a343cf63cb9ed51396e4de103ad",
+      "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json": "34872030e2a18edddc6e435986e1a68984d1c41afe016315f1c11d2152f0be12",
+      "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json": "ff135f7732ea3450e2f23602d0f715c9c390ad45dc2b7f3c2c46391b30f83b74"
+    },
+    "ownership": "For PR329 only, the T07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. The historical directory reservation is narrowed to its unchanged README and receipt; T07 retains those files and its test file. Its branch, prior PR, frozen tolerances, scientific admission and Rust-replacement boundaries remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved.",
+    "native_controls": {
+      "tool": "typos-cli 1.36.2",
+      "binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+      "config_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "receipt_sha256": "e68571035e22d91a283e5cf1af0392de4c8ad554c35c582550714d0725fece03",
+      "baseline_exit_code": 2,
+      "baseline_findings": 23,
+      "corrected_exit_code": 0,
+      "corrected_findings": 0,
+      "all_stderr_empty": true,
+      "all_controls_passed": true,
+      "execution": "Independent native tests on temporary full source copies with the same native project formatting; integrator read and hash-checked the actual receipt."
+    },
+    "validation": {
+      "python": "3.15.2",
+      "baseline_module_tests": {
+        "passed": 17,
+        "failed": 0
+      },
+      "after_repair_module_tests": {
+        "passed": 17,
+        "failed": 0
+      },
+      "pythonwarnings_error": true,
+      "ruff_check": "passed",
+      "ruff_format_check": "passed",
+      "pyright": "0 errors, 0 warnings, no informational messages; the initial local configured-venv path notice was retained",
+      "whole_module_ast_equal_after_local_name_normalization": true,
+      "identifier_replacements": 23,
+      "identifier_names": 6
+    },
+    "preserved": {
+      "execution_receipt_sha256": "74998f0de537919a996591a581fbc7279ed0caa1d6295dcd6b9e8bf7af5440d8",
+      "receipt_has_no_auditor_source_hash": true,
+      "historical_source_and_five_input_digests": true,
+      "unit_tests_and_readme": true,
+      "remaining_t07_reservations": 3,
+      "received_status_and_wave7_evidence": true,
+      "scientific_admission_and_rust_replacement_boundaries": true,
+      "frozen_tolerances_and_six_stage_checks": true,
+      "scanner_configuration": true
+    },
+    "qualification": "The bounded source and reconciled manifest delta still requires independent source review, actual full current-base native-hook replay, required provider checks, applicable assurance and receiving verification."
+  },
+  "wave7_manifest_reconciliation": {
+    "receiving_pull_request": 333,
+    "received_main_revision": "d6d2798bf3f722a8af50cc76a75101f4ea1d47ca",
+    "received_main_tree": "3815ded99d8c499cfbd7fd68955320e0f01d7d24",
+    "reason": "PR333 landed during repair qualification and records the T03, A07 and T07 packages as received. Preserve those statuses and exact added acceptance/receiving references while retaining this PR329 repair and source/review-digest refresh. Earlier repair records remain bound to their original preparation and control identities.",
+    "manifest_sha256": {
+      "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json": "71af036e8ef2fa67c688548ca1cb0d56394727987f2cd1d3c485dda644f66f0f",
+      "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json": "5d145e57cfb1f98dbab0ca7ee383f07185c0091fc20c4d187b7b85a1b7a749c0",
+      "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json": "ff135f7732ea3450e2f23602d0f715c9c390ad45dc2b7f3c2c46391b30f83b74"
+    },
+    "all_three_statuses": "received",
+    "all_six_added_evidence_entries_preserved": true,
+    "unchanged_receiving_record": {
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f"
+    },
+    "all_other_incoming_paths_preserved": true,
+    "wider_assurance_package_remains_active": true,
+    "scientific_milestones_unchanged": true
   }
 }
