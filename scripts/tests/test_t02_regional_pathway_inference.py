@@ -238,7 +238,7 @@ class T02RegionalPathwayInferenceTests(unittest.TestCase):
                 encoding="utf-8",
             )
             out_dir = Path(tmp) / "freeze"
-            rc = t02.main(["--config", str(cfg_path), "--out-dir", str(out_dir)])
+            rc = t02.main(["freeze", "--config", str(cfg_path), "--out-dir", str(out_dir)])
             self.assertEqual(rc, 0)
             frozen = json.loads((out_dir / "inference-config.json").read_text(encoding="utf-8"))
             self.assertEqual(frozen["config_origin"], "supplied_config")
@@ -292,7 +292,7 @@ class T02RegionalPathwayInferenceTests(unittest.TestCase):
     def test_cli_freezes_config_and_spec(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "freeze"
-            rc = t02.main(["--out-dir", str(out_dir)])
+            rc = t02.main(["freeze", "--out-dir", str(out_dir)])
             self.assertEqual(rc, 0)
             self.assertTrue((out_dir / "inference-config.json").is_file())
             self.assertTrue((out_dir / "method-spec.json").is_file())
@@ -309,14 +309,14 @@ class T02RegionalPathwayInferenceTests(unittest.TestCase):
             self.assertTrue(spec["requires_cohort_admission"])
 
             with self.assertRaises(FileExistsError):
-                t02.main(["--out-dir", str(out_dir)])
+                t02.main(["freeze", "--out-dir", str(out_dir)])
 
     def test_deterministic_freeze_outputs(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_a = Path(tmp) / "run_a"
             out_b = Path(tmp) / "run_b"
-            self.assertEqual(t02.main(["--out-dir", str(out_a)]), 0)
-            self.assertEqual(t02.main(["--out-dir", str(out_b)]), 0)
+            self.assertEqual(t02.main(["freeze", "--out-dir", str(out_a)]), 0)
+            self.assertEqual(t02.main(["freeze", "--out-dir", str(out_b)]), 0)
             for fname in ("inference-config.json", "method-spec.json", "README.md"):
                 self.assertEqual(
                     (out_a / fname).read_text(encoding="utf-8"),
