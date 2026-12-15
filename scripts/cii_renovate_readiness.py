@@ -29,25 +29,25 @@ README_ARTIFACT_NAME = "README.md"
 
 COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
-ACTION_USES_RE = re.compile(r"^\s*-?\s*uses:\s*([^\s#]+)")
+ACTION_USES_RE = re.compile(r"^[ \t]*-?[ \t]*uses:[ \t]*([^\s#]+)")
 ACTION_SHA_RE = re.compile(r"@[0-9a-f]{40}$")
-RUNS_ON_RE = re.compile(r"^\s*runs-on:\s*([^\s#]+)")
-UV_SETUP_RE = re.compile(
-    r"astral-sh/setup-uv@[^\n]+\n(?:\s+with:\n)?(?:\s+\S[^\n]*\n)*?\s+version:\s*['\"]?([0-9.]+)['\"]?"
-)
+RUNS_ON_RE = re.compile(r"^[ \t]*runs-on:[ \t]*([^\s#]+)")
+UV_VERSION_LINE_RE = re.compile(r"^[ \t]+version:[ \t]*['\"]?([0-9.]+)['\"]?[ \t]*(?:#.*)?$")
 DASHBOARD_ITEM_RE = re.compile(
-    r"^\s*-\s*\[[ xX]\]\s*<!--\s*(approve|unschedule)-branch=([^\s>]+)\s*-->\s*(.+?)\s*$"
+    r"^[ \t]*-[ \t]*\[[ xX]\][ \t]*<!--[ \t]*(approve|unschedule)-branch=([^\s>]+)[ \t]*-->[ \t]*(.+?)[ \t]*$"
 )
 TITLE_UPDATE_RE = re.compile(
-    r"(?:update\s+(?:dependency\s+)?)(?P<pkg>[A-Za-z0-9_./-]+)(?:\s+action)?\s+to\s+v?(?P<target>[0-9][0-9A-Za-z._-]*)",
+    r"(?:update[ \t]+(?:dependency[ \t]+)?)(?P<pkg>[A-Za-z0-9_./-]+)(?:[ \t]+action)?[ \t]+to[ \t]+v?(?P<target>[0-9][0-9A-Za-z._-]*)",
     re.IGNORECASE,
 )
-DETAILS_FILE_RE = re.compile(r"^<details><summary>([^<(]+?)\s*\(\d+\)</summary>\s*$")
+DETAILS_FILE_RE = re.compile(r"^<details><summary>([^<(]+?)[ \t]*\(\d+\)</summary>[ \t]*$")
 DETECTED_DEP_RE = re.compile(
-    r"^\s*-\s*`(?P<pkg>[A-Za-z0-9_./-]+)\s+(?P<cur>[^`]+?)`(?:\s*→\s*\[Updates:\s*`(?P<upd>[^`]+)`\])?"
+    r"^[ \t]*-[ \t]*`(?P<pkg>[A-Za-z0-9_./-]+)[ \t]+(?P<cur>[^`]+?)`(?:[ \t]*→[ \t]*\[Updates:[ \t]*`(?P<upd>[^`]+)`\])?"
 )
 REQ_PIN_RE = re.compile(r"^([A-Za-z0-9_.-]+)==([0-9][0-9A-Za-z._-]*)", re.M)
-PEP508_PIN_RE = re.compile(r"^([A-Za-z0-9_.-]+)(?:\[[^\]]+\])?\s*==\s*([0-9][0-9A-Za-z._-]*)$")
+PEP508_PIN_RE = re.compile(
+    r"^([A-Za-z0-9_.-]+)(?:\[[^\]]+\])?[ \t]*==[ \t]*([0-9][0-9A-Za-z._-]*)$"
+)
 VERSION_TUPLE_RE = re.compile(r"(\d+)(?:\.(\d+))?(?:\.(\d+))?")
 
 FIXED_AUDIT_PATHS: tuple[str, ...] = (
@@ -75,6 +75,18 @@ CI_ACTION_PREFIXES = (
 )
 DEV_LINTER_PACKAGES = frozenset({"ruff", "pyright", "coverage", "pip-audit"})
 MAJOR_PY313_WATCH_PACKAGES = frozenset({"diff-cover"})
+
+CATEGORY_SHORT_CODES: dict[str, str] = {
+    "major_os_runner": "os",
+    "major_python_dep": "py",
+    "minor_patch_tool": "tool",
+    "pinned_ci_action": "ci",
+}
+DISPOSITION_SHORT_CODES: dict[str, str] = {
+    "held_pinned_contract": "hold",
+    "safe_minor_candidate": "safe",
+    "staged_major_test_required": "stage",
+}
 
 # Source-bound Issue #18 Dependency Dashboard excerpt observed at 2026-12-15T07:18:21Z.
 BUNDLED_ISSUE_18_DASHBOARD = """## Pending Approval
@@ -203,28 +215,191 @@ def _sha256_bytes(raw: bytes) -> str:
     return hashlib.sha256(raw).hexdigest()
 
 
-def _audit_file(repo_root: Path, rel_path: str) -> FileAuditRecord:
-    target = repo_root / rel_path
-    if target.is_symlink() or not target.is_file():
-        return FileAuditRecord(path=rel_path, exists=False, size_bytes=None, sha256=None)
-    raw = target.read_bytes()
-    return FileAuditRecord(
-        path=rel_path,
-        exists=True,
-        size_bytes=len(raw),
-        sha256=_sha256_bytes(raw),
+def _verify_git_commit(repo_root: Path, sha: str) -> str:
+    try:
+        output = subprocess.check_output(
+            ["git", "rev-parse", "--verify", "--end-of-options", f"{sha}^{{commit}}"],
+            cwd=repo_root,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=30,
+        ).strip()
+    except (OSError, subprocess.SubprocessError) as exc:
+        raise ValueError(
+            f"source_revision is not a reachable Git commit in {repo_root}: {sha!r}"
+        ) from exc
+    if output != sha:
+        raise ValueError(
+            f"source_revision resolved to unexpected commit {output!r} (expected {sha!r})"
+        )
+    return output
+
+
+def _load_git_tree_blobs(repo_root: Path, sha: str) -> dict[str, str]:
+    raw = subprocess.check_output(
+        ["git", "ls-tree", "-r", "-z", sha],
+        cwd=repo_root,
+        stderr=subprocess.DEVNULL,
+        timeout=30,
     )
+    blobs: dict[str, str] = {}
+    for entry in raw.split(b"\x00"):
+        if not entry:
+            continue
+        meta, sep, path_bytes = entry.partition(b"\t")
+        if not sep:
+            continue
+        parts = meta.decode("ascii", errors="strict").split(" ")
+        if len(parts) == 3 and parts[1] == "blob" and parts[0] in {"100644", "100755"}:
+            blobs[path_bytes.decode("utf-8", errors="surrogateescape")] = parts[2]
+    return blobs
 
 
-def _read_text(repo_root: Path, rel_path: str) -> str | None:
-    target = repo_root / rel_path
-    if target.is_symlink() or not target.is_file():
-        return None
-    return target.read_text(encoding="utf-8", errors="replace")
+def _read_head_revision(repo_root: Path) -> str:
+    try:
+        output = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=repo_root,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=30,
+        ).strip()
+    except (OSError, subprocess.SubprocessError):
+        return "untracked-local-tree"
+    if COMMIT_SHA_RE.fullmatch(output):
+        return output
+    return "untracked-local-tree"
 
 
-def _parse_toml(repo_root: Path, rel_path: str) -> dict[str, Any] | None:
-    text = _read_text(repo_root, rel_path)
+def _is_working_tree_dirty(repo_root: Path) -> bool:
+    try:
+        output = subprocess.check_output(
+            ["git", "status", "--porcelain"],
+            cwd=repo_root,
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=30,
+        )
+    except (OSError, subprocess.SubprocessError):
+        return True
+    return bool(output.strip())
+
+
+class _TreeReader:
+    """Read-only accessor for either an immutable Git commit tree or a working tree."""
+
+    def __init__(
+        self,
+        repo_root: Path,
+        *,
+        source_revision: str,
+        audit_scope: str,
+        git_blobs: dict[str, str] | None = None,
+    ) -> None:
+        self.repo_root = repo_root
+        self.source_revision = source_revision
+        self.audit_scope = audit_scope
+        self._git_blobs = git_blobs
+        self._blob_cache: dict[str, bytes] = {}
+
+    @classmethod
+    def open(cls, repo_root: Path, explicit_revision: str | None) -> _TreeReader:
+        root = repo_root.resolve()
+        if explicit_revision is not None:
+            if COMMIT_SHA_RE.fullmatch(explicit_revision) is None:
+                raise ValueError(
+                    f"source_revision must be a 40-char lowercase Git SHA: {explicit_revision!r}"
+                )
+            resolved = _verify_git_commit(root, explicit_revision)
+            blobs = _load_git_tree_blobs(root, resolved)
+            return cls(
+                root,
+                source_revision=resolved,
+                audit_scope="git_commit_tree",
+                git_blobs=blobs,
+            )
+
+        head_rev = _read_head_revision(root)
+        if head_rev == "untracked-local-tree":
+            scope = "untracked_working_tree"
+        else:
+            scope = "working_tree_dirty" if _is_working_tree_dirty(root) else "working_tree_clean"
+        return cls(
+            root,
+            source_revision=head_rev,
+            audit_scope=scope,
+            git_blobs=None,
+        )
+
+    def read_bytes(self, rel_path: str) -> bytes | None:
+        if self._git_blobs is not None:
+            blob_sha = self._git_blobs.get(rel_path)
+            if blob_sha is None:
+                return None
+            cached = self._blob_cache.get(rel_path)
+            if cached is not None:
+                return cached
+            raw = subprocess.check_output(
+                ["git", "cat-file", "blob", blob_sha],
+                cwd=self.repo_root,
+                stderr=subprocess.DEVNULL,
+                timeout=30,
+            )
+            self._blob_cache[rel_path] = raw
+            return raw
+        target = self.repo_root / rel_path
+        if target.is_symlink() or not target.is_file():
+            return None
+        return target.read_bytes()
+
+    def read_text(self, rel_path: str) -> str | None:
+        raw = self.read_bytes(rel_path)
+        if raw is None:
+            return None
+        return raw.decode("utf-8", errors="replace")
+
+    def audit_file(self, rel_path: str) -> FileAuditRecord:
+        raw = self.read_bytes(rel_path)
+        if raw is None:
+            return FileAuditRecord(path=rel_path, exists=False, size_bytes=None, sha256=None)
+        return FileAuditRecord(
+            path=rel_path,
+            exists=True,
+            size_bytes=len(raw),
+            sha256=_sha256_bytes(raw),
+        )
+
+    def list_regular_files(
+        self,
+        rel_dir: str,
+        *,
+        prefix: str = "",
+        suffix: str = "",
+    ) -> list[str]:
+        if self._git_blobs is not None:
+            dir_prefix = f"{rel_dir}/"
+            matched: list[str] = []
+            for path in self._git_blobs:
+                if not path.startswith(dir_prefix):
+                    continue
+                name = path[len(dir_prefix) :]
+                if "/" not in name and name.startswith(prefix) and name.endswith(suffix):
+                    matched.append(path)
+            return sorted(matched)
+        directory = self.repo_root / rel_dir
+        if not directory.is_dir() or directory.is_symlink():
+            return []
+        matched = []
+        for entry in sorted(directory.iterdir()):
+            if entry.is_symlink() or not entry.is_file():
+                continue
+            if entry.name.startswith(prefix) and entry.name.endswith(suffix):
+                matched.append(entry.relative_to(self.repo_root).as_posix())
+        return matched
+
+
+def _parse_toml(reader: _TreeReader, rel_path: str) -> dict[str, Any] | None:
+    text = reader.read_text(rel_path)
     if text is None:
         return None
     try:
@@ -233,8 +408,8 @@ def _parse_toml(repo_root: Path, rel_path: str) -> dict[str, Any] | None:
         return None
 
 
-def _parse_json_object(repo_root: Path, rel_path: str) -> dict[str, Any] | None:
-    text = _read_text(repo_root, rel_path)
+def _parse_json_object(reader: _TreeReader, rel_path: str) -> dict[str, Any] | None:
+    text = reader.read_text(rel_path)
     if text is None:
         return None
     try:
@@ -244,25 +419,6 @@ def _parse_json_object(repo_root: Path, rel_path: str) -> dict[str, Any] | None:
     if not isinstance(parsed, dict):
         return None
     return cast(dict[str, Any], parsed)
-
-
-def _resolve_source_revision(repo_root: Path, explicit: str | None) -> str:
-    if explicit is not None:
-        if COMMIT_SHA_RE.fullmatch(explicit) is None:
-            raise ValueError(f"source_revision must be a 40-char lowercase Git SHA: {explicit!r}")
-        return explicit
-    try:
-        output = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"],
-            cwd=repo_root,
-            stderr=subprocess.DEVNULL,
-            text=True,
-        ).strip()
-    except (OSError, subprocess.CalledProcessError):
-        return "untracked-local-tree"
-    if COMMIT_SHA_RE.fullmatch(output):
-        return output
-    return "untracked-local-tree"
 
 
 def _validate_observed_date(observed_date: str) -> str:
@@ -284,9 +440,52 @@ def _parse_version_tuple(raw: str | None) -> tuple[int, int, int] | None:
     return (major, minor, patch)
 
 
-def _inspect_workflows(repo_root: Path) -> dict[str, Any]:
-    workflow_dir = repo_root / ".github" / "workflows"
-    workflow_files: list[str] = []
+def _extract_uv_versions(text: str) -> list[str]:
+    """Extract pinned astral-sh/setup-uv versions via a linear single-pass scan."""
+    versions: list[str] = []
+    in_uv_step = False
+    step_key_indent = 0
+    in_with = False
+    with_indent = 0
+
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        indent = len(line) - len(line.lstrip(" "))
+
+        if in_uv_step:
+            if indent < step_key_indent or (indent == step_key_indent and stripped.startswith("-")):
+                in_uv_step = False
+                in_with = False
+            elif not in_with:
+                if stripped == "with:":
+                    in_with = True
+                    with_indent = indent
+                continue
+            elif indent <= with_indent:
+                in_with = False
+            else:
+                version_match = UV_VERSION_LINE_RE.match(line)
+                if version_match is not None:
+                    versions.append(version_match.group(1))
+                    in_uv_step = False
+                    in_with = False
+                continue
+
+        uses_match = ACTION_USES_RE.match(line)
+        if uses_match is not None:
+            action_ref = uses_match.group(1).strip("'\"")
+            if action_ref.startswith("astral-sh/setup-uv@"):
+                in_uv_step = True
+                step_key_indent = line.find("uses:")
+                in_with = False
+
+    return versions
+
+
+def _inspect_workflows(reader: _TreeReader) -> dict[str, Any]:
+    workflow_files = reader.list_regular_files(".github/workflows", suffix=".yml")
     pinned_uses = 0
     unpinned_uses: list[dict[str, Any]] = []
     local_uses = 0
@@ -297,51 +496,48 @@ def _inspect_workflows(repo_root: Path) -> dict[str, Any]:
     sast_tools: set[str] = set()
     automated_test_workflows: list[str] = []
 
-    if workflow_dir.is_dir() and not workflow_dir.is_symlink():
-        for workflow_path in sorted(workflow_dir.glob("*.yml")):
-            if workflow_path.is_symlink() or not workflow_path.is_file():
-                continue
-            rel_path = workflow_path.relative_to(repo_root).as_posix()
-            workflow_files.append(rel_path)
-            text = workflow_path.read_text(encoding="utf-8", errors="replace")
+    for rel_path in workflow_files:
+        text = reader.read_text(rel_path)
+        if text is None:
+            continue
 
-            for lineno, line in enumerate(text.splitlines(), 1):
-                uses_match = ACTION_USES_RE.match(line)
-                if uses_match is not None:
-                    action_ref = uses_match.group(1).strip("'\"")
-                    if action_ref.startswith("./"):
-                        local_uses += 1
-                    elif ACTION_SHA_RE.search(action_ref) is not None:
-                        pinned_uses += 1
-                    else:
-                        unpinned_uses.append({"file": rel_path, "line": lineno, "ref": action_ref})
-                runner_match = RUNS_ON_RE.match(line)
-                if runner_match is not None:
-                    runner_counts[runner_match.group(1).strip("'\"")] += 1
+        for lineno, line in enumerate(text.splitlines(), 1):
+            uses_match = ACTION_USES_RE.match(line)
+            if uses_match is not None:
+                action_ref = uses_match.group(1).strip("'\"")
+                if action_ref.startswith("./"):
+                    local_uses += 1
+                elif ACTION_SHA_RE.search(action_ref) is not None:
+                    pinned_uses += 1
+                else:
+                    unpinned_uses.append({"file": rel_path, "line": lineno, "ref": action_ref})
+            runner_match = RUNS_ON_RE.match(line)
+            if runner_match is not None:
+                runner_counts[runner_match.group(1).strip("'\"")] += 1
 
-            for uv_match in UV_SETUP_RE.finditer(text):
-                uv_versions.setdefault(uv_match.group(1), []).append(rel_path)
+        for uv_version in _extract_uv_versions(text):
+            uv_versions.setdefault(uv_version, []).append(rel_path)
 
-            if "github/codeql-action" in text:
-                codeql_workflows.append(rel_path)
-            if "codeql-bundle-" in text and "sha256sum --check" in text:
-                codeql_bundle_pinned = True
+        if "github/codeql-action" in text:
+            codeql_workflows.append(rel_path)
+        if "codeql-bundle-" in text and "sha256sum --check" in text:
+            codeql_bundle_pinned = True
 
-            for marker, tool_name in (
-                ("github/codeql-action", "codeql"),
-                ("zizmorcore/zizmor-action", "zizmor"),
-                ("reusable-opengrep-sast", "opengrep"),
-                ("ossf/scorecard-action", "scorecard"),
-                ("actions/dependency-review-action", "dependency-review"),
-                ("step-security/harden-runner", "harden-runner"),
-                ("grype-scan", "grype"),
-                ("pip_audit", "pip-audit"),
-            ):
-                if marker in text:
-                    sast_tools.add(tool_name)
+        for marker, tool_name in (
+            ("github/codeql-action", "codeql"),
+            ("zizmorcore/zizmor-action", "zizmor"),
+            ("reusable-opengrep-sast", "opengrep"),
+            ("ossf/scorecard-action", "scorecard"),
+            ("actions/dependency-review-action", "dependency-review"),
+            ("step-security/harden-runner", "harden-runner"),
+            ("grype-scan", "grype"),
+            ("pip_audit", "pip-audit"),
+        ):
+            if marker in text:
+                sast_tools.add(tool_name)
 
-            if "scripts/verify.py" in text or "scripts/hooks.py" in text or "unittest" in text:
-                automated_test_workflows.append(rel_path)
+        if "scripts/verify.py" in text or "scripts/hooks.py" in text or "unittest" in text:
+            automated_test_workflows.append(rel_path)
 
     return {
         "automated_test_workflows": sorted(automated_test_workflows),
@@ -376,7 +572,11 @@ def _detect_osi_license(license_text: str | None) -> str | None:
 def _extract_yaml_scalar(text: str | None, key: str) -> str | None:
     if text is None:
         return None
-    match = re.search(rf"^\s*{re.escape(key)}:\s*['\"]?([^'\"\n#]+?)['\"]?\s*$", text, re.M)
+    match = re.search(
+        rf"^[ \t]*{re.escape(key)}:[ \t]*['\"]?([^'\"\n#]+?)['\"]?[ \t]*$",
+        text,
+        re.M,
+    )
     return match.group(1).strip() if match is not None else None
 
 
@@ -413,26 +613,25 @@ def audit_cii_readiness(
     source_revision: str | None = None,
     observed_date: str = DEFAULT_OBSERVED_DATE,
 ) -> dict[str, Any]:
-    """Audit local repository files against OpenSSF Best Practices (CII) Passing criteria."""
-    root = repo_root.resolve()
-    revision = _resolve_source_revision(root, source_revision)
+    """Audit repository files (immutable Git commit or working tree) for CII Passing criteria."""
+    reader = _TreeReader.open(repo_root, source_revision)
     checked_date = _validate_observed_date(observed_date)
 
-    audited_records: list[FileAuditRecord] = [_audit_file(root, rel) for rel in FIXED_AUDIT_PATHS]
-    workflows = _inspect_workflows(root)
+    audited_records: list[FileAuditRecord] = [reader.audit_file(rel) for rel in FIXED_AUDIT_PATHS]
+    workflows = _inspect_workflows(reader)
     for workflow_rel in cast(list[str], workflows["workflow_files"]):
-        audited_records.append(_audit_file(root, workflow_rel))
+        audited_records.append(reader.audit_file(workflow_rel))
 
-    license_text = _read_text(root, "LICENSE")
-    security_text = _read_text(root, "SECURITY.md")
-    contributing_text = _read_text(root, "CONTRIBUTING.md")
-    citation_text = _read_text(root, "CITATION.cff")
-    codemeta_obj = _parse_json_object(root, "codemeta.json")
-    root_toml = _parse_toml(root, "pyproject.toml")
-    hf_toml = _parse_toml(root, "tools/hf-release/pyproject.toml")
-    insights_text = _read_text(root, "security-insights.yml")
-    agents_text = _read_text(root, "AGENTS.md")
-    fair_req_text = _read_text(root, "tools/assurance-fair/requirements.txt")
+    license_text = reader.read_text("LICENSE")
+    security_text = reader.read_text("SECURITY.md")
+    contributing_text = reader.read_text("CONTRIBUTING.md")
+    citation_text = reader.read_text("CITATION.cff")
+    codemeta_obj = _parse_json_object(reader, "codemeta.json")
+    root_toml = _parse_toml(reader, "pyproject.toml")
+    hf_toml = _parse_toml(reader, "tools/hf-release/pyproject.toml")
+    insights_text = reader.read_text("security-insights.yml")
+    agents_text = reader.read_text("AGENTS.md")
+    fair_req_text = reader.read_text("tools/assurance-fair/requirements.txt")
 
     criteria: list[dict[str, Any]] = []
 
@@ -565,12 +764,7 @@ def audit_cii_readiness(
     )
 
     # 4. automated_test_suite
-    tests_dir = root / "scripts" / "tests"
-    test_file_count = (
-        len(list(tests_dir.glob("test_*.py")))
-        if tests_dir.is_dir() and not tests_dir.is_symlink()
-        else 0
-    )
+    test_file_count = len(reader.list_regular_files("scripts/tests", prefix="test_", suffix=".py"))
     coverage_config = (
         cast(dict[str, Any], cast(dict[str, Any], root_toml.get("tool", {})).get("coverage", {}))
         if root_toml is not None
@@ -784,6 +978,7 @@ def audit_cii_readiness(
     status_counts = Counter(str(item["status"]) for item in criteria)
     return {
         "artifact": "openssf_cii_passing_readiness_evidence",
+        "audit_scope": reader.audit_scope,
         "audited_files": [record.to_dict() for record in audited_records],
         "criteria": criteria,
         "guarantees": {
@@ -795,7 +990,7 @@ def audit_cii_readiness(
         "observed_date": checked_date,
         "repository": REPOSITORY,
         "schema_version": SCHEMA_VERSION,
-        "source_revision": revision,
+        "source_revision": reader.source_revision,
         "summary": {
             "evidenced_locally": status_counts["evidenced_locally"],
             "gap_detected": status_counts["gap_detected"],
@@ -915,15 +1110,15 @@ def _filter_entries_for_branch(branch: str, entries: list[dict[str, str]]) -> li
     return entries
 
 
-def _load_repo_dependency_policy(repo_root: Path) -> dict[str, Any]:
-    root_toml = _parse_toml(repo_root, "pyproject.toml")
-    hf_toml = _parse_toml(repo_root, "tools/hf-release/pyproject.toml")
-    renovate_obj = _parse_json_object(repo_root, "renovate.json")
-    fair_req_text = _read_text(repo_root, "tools/assurance-fair/requirements.txt")
-    verify_text = _read_text(repo_root, "scripts/verify.py")
-    bootstrap_text = _read_text(repo_root, "scripts/bootstrap.py")
-    rust_toml = _parse_toml(repo_root, "rust-toolchain.toml")
-    workflows = _inspect_workflows(repo_root)
+def _load_repo_dependency_policy(reader: _TreeReader) -> dict[str, Any]:
+    root_toml = _parse_toml(reader, "pyproject.toml")
+    hf_toml = _parse_toml(reader, "tools/hf-release/pyproject.toml")
+    renovate_obj = _parse_json_object(reader, "renovate.json")
+    fair_req_text = reader.read_text("tools/assurance-fair/requirements.txt")
+    verify_text = reader.read_text("scripts/verify.py")
+    bootstrap_text = reader.read_text("scripts/bootstrap.py")
+    rust_toml = _parse_toml(reader, "rust-toolchain.toml")
+    workflows = _inspect_workflows(reader)
 
     tool_section = cast(dict[str, Any], root_toml.get("tool", {})) if root_toml is not None else {}
     ruff_target = str(cast(dict[str, Any], tool_section.get("ruff", {})).get("target-version", ""))
@@ -947,13 +1142,13 @@ def _load_repo_dependency_policy(repo_root: Path) -> dict[str, Any]:
 
     verifier_uv: str | None = None
     if verify_text is not None:
-        uv_match = re.search(r'"uv\s+([0-9.]+)\s*"', verify_text)
+        uv_match = re.search(r'"uv[ \t]+([0-9.]+)[ \t]*"', verify_text)
         if uv_match is not None:
             verifier_uv = uv_match.group(1)
 
     verifier_rust: str | None = None
     if bootstrap_text is not None:
-        rust_match = re.search(r'^RUST\s*=\s*"([0-9.]+)"', bootstrap_text, re.M)
+        rust_match = re.search(r'^RUST[ \t]*=[ \t]*"([0-9.]+)"', bootstrap_text, re.M)
         if rust_match is not None:
             verifier_rust = rust_match.group(1)
     rust_channel = (
@@ -1195,9 +1390,8 @@ def evaluate_renovate_triage(
     source_revision: str | None = None,
     observed_date: str = DEFAULT_OBSERVED_DATE,
 ) -> dict[str, Any]:
-    """Parse and evaluate Renovate Issue #18 updates against local repository contracts."""
-    root = repo_root.resolve()
-    revision = _resolve_source_revision(root, source_revision)
+    """Parse and evaluate Renovate Issue #18 updates against repository contracts."""
+    reader = _TreeReader.open(repo_root, source_revision)
     checked_date = _validate_observed_date(observed_date)
 
     if dashboard_markdown is None:
@@ -1207,7 +1401,7 @@ def evaluate_renovate_triage(
         source_mode = "external_markdown_file"
         raw_markdown = dashboard_markdown
 
-    policy = _load_repo_dependency_policy(root)
+    policy = _load_repo_dependency_policy(reader)
     candidates, _ = parse_renovate_dashboard(raw_markdown)
     triaged = [_evaluate_candidate(candidate, policy) for candidate in candidates]
 
@@ -1227,6 +1421,7 @@ def evaluate_renovate_triage(
 
     return {
         "artifact": "renovate_issue18_dependency_triage",
+        "audit_scope": reader.audit_scope,
         "dashboard": {
             "issue_number": ISSUE_18_NUMBER,
             "issue_url": ISSUE_18_URL,
@@ -1238,7 +1433,7 @@ def evaluate_renovate_triage(
         "repository": REPOSITORY,
         "repository_policy": serialized_policy,
         "schema_version": SCHEMA_VERSION,
-        "source_revision": revision,
+        "source_revision": reader.source_revision,
         "summary": {
             "by_category": {
                 "major_os_runner": category_counts["major_os_runner"],
@@ -1261,8 +1456,14 @@ def evaluate_renovate_triage(
     }
 
 
+def _truncate_cell(value: str, max_len: int) -> str:
+    if len(value) <= max_len:
+        return value
+    return value[: max_len - 3] + "..."
+
+
 def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> str:
-    """Render an MD013-compliant (<= 80 chars prose) README summarizing both artifacts."""
+    """Render an MD013-compliant (<= 80 chars on every line) README for both artifacts."""
     cii_summary = cast(dict[str, int], cii_report["summary"])
     triage_summary = cast(dict[str, Any], triage_report["summary"])
     by_disposition = cast(dict[str, int], triage_summary["by_disposition"])
@@ -1274,6 +1475,7 @@ def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> 
         "# OpenSSF CII Passing Readiness and Renovate Issue #18 Triage",
         "",
         f"Source revision: `{cii_report['source_revision']}` (`{rev_short}`).",
+        f"Audit scope: `{cii_report['audit_scope']}`.",
         f"Observed date: `{cii_report['observed_date']}`.",
         "",
         "This bundle records read-only offline repository evidence for Tracks",
@@ -1295,18 +1497,20 @@ def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> 
         f"- Gaps detected locally: {cii_summary['gap_detected']}",
         f"- Manual owner actions required: {cii_summary['manual_owner_action_required']}",
         "",
-        "| Criterion | Status | Evidence Paths |",
+        "| Criterion | Status | Files |",
         "| --- | --- | --- |",
     ]
     for item in cast(list[dict[str, Any]], cii_report["criteria"]):
         paths_raw = cast(list[str], item["evidence_paths"])
-        paths_cell = (
-            ", ".join(f"`{path}`" for path in paths_raw) if paths_raw else "None (external)"
-        )
-        lines.append(f"| `{item['criterion_id']}` | `{item['status']}` | {paths_cell} |")
+        criterion_cell = _truncate_cell(str(item["criterion_id"]), 31)
+        status_cell = _truncate_cell(str(item["status"]), 28)
+        lines.append(f"| `{criterion_cell}` | `{status_cell}` | {len(paths_raw)} |")
 
     lines.extend(
         [
+            "",
+            "Evidence paths and SHA-256 digests are in",
+            f"`{CII_ARTIFACT_NAME}`.",
             "",
             "## Renovate Issue #18 Dependency Risk Triage",
             "",
@@ -1322,20 +1526,28 @@ def render_readme(cii_report: dict[str, Any], triage_report: dict[str, Any]) -> 
             f"  `staged_major_test_required={by_disposition['staged_major_test_required']}`,",
             f"  `held_pinned_contract={by_disposition['held_pinned_contract']}`.",
             "",
-            "| Branch | Package | Current | Target | Category | Disposition |",
-            "| --- | --- | --- | --- | --- | --- |",
+            "Legend: Type (`os`=runner, `py`=Python major, `tool`=minor/patch,",
+            "`ci`=action); Action (`safe`=safe minor, `stage`=staged major test,",
+            "`hold`=pinned contract).",
+            "",
+            "| Branch (`renovate/*`) | Change | Type | Action |",
+            "| --- | --- | --- | --- |",
         ]
     )
     for update_item in cast(list[dict[str, Any]], triage_report["updates"]):
-        current_label = str(update_item["current_version"] or "n/a")
-        lines.append(
-            f"| `{update_item['branch']}` | `{update_item['package']}` "
-            f"| `{current_label}` | `{update_item['target_version']}` "
-            f"| `{update_item['category']}` | `{update_item['disposition']}` |"
-        )
+        branch_raw = str(update_item["branch"])
+        branch_short = _truncate_cell(branch_raw.removeprefix("renovate/"), 42)
+        cur_raw = str(update_item["current_version"] or "n/a").split("@", 1)[0]
+        change_label = _truncate_cell(f"{cur_raw}->{update_item['target_version']}", 16)
+        cat_code = CATEGORY_SHORT_CODES.get(str(update_item["category"]), "other")
+        disp_code = DISPOSITION_SHORT_CODES.get(str(update_item["disposition"]), "hold")
+        lines.append(f"| {branch_short} | {change_label} | {cat_code} | {disp_code} |")
 
     lines.extend(
         [
+            "",
+            "Full package names, source files, and policy triggers are in",
+            f"`{TRIAGE_ARTIFACT_NAME}`.",
             "",
             "## Deterministic Reproduction",
             "",
@@ -1421,7 +1633,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--source-revision",
         default=None,
-        help="Optional 40-char lowercase Git SHA bound into the output artifacts.",
+        help="Optional 40-char lowercase Git commit SHA to audit directly from Git.",
     )
     parser.add_argument(
         "--observed-date",
@@ -1463,6 +1675,7 @@ def main(argv: list[str] | None = None) -> int:
     print(
         json.dumps(
             {
+                "audit_scope": cii_report["audit_scope"],
                 "digests": digests,
                 "out_dir": str(args.out_dir),
                 "source_revision": cii_report["source_revision"],

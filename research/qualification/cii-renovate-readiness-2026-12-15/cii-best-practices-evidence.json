@@ -1,5 +1,6 @@
 {
   "artifact": "openssf_cii_passing_readiness_evidence",
+  "audit_scope": "git_commit_tree",
   "audited_files": [
     {
       "exists": true,
@@ -370,14 +371,14 @@
         ],
         "branch_coverage_configured": true,
         "ci_workflow_present": true,
-        "python_test_module_count": 114
+        "python_test_module_count": 113
       },
       "evidence_paths": [
         ".github/workflows/ci.yml",
         "pyproject.toml"
       ],
       "status": "evidenced_locally",
-      "summary": "CI workflow, branch coverage configuration, and 114 Python test modules detected locally."
+      "summary": "CI workflow, branch coverage configuration, and 113 Python test modules detected locally."
     },
     {
       "caveats": [
@@ -532,7 +533,7 @@
   "observed_date": "2026-12-15",
   "repository": "edithatogo/rare-venomics",
   "schema_version": 1,
-  "source_revision": "cfa0545563ccb7e4b7f879c43976345f5e0e5516",
+  "source_revision": "bfde13e176695a85700e91f2eff1b77a02d8c4e6",
   "summary": {
     "evidenced_locally": 7,
     "gap_detected": 0,
