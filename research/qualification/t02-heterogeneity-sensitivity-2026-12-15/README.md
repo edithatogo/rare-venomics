@@ -31,3 +31,4 @@ harness. It does not admit real cohorts or promote `T02.results`.
 Synthetic scenarios qualify offline arithmetic and classification
 contracts only. Real cohort admission and T02.results promotion
 remain separately governed.
+
