@@ -1,0 +1,56 @@
+{
+  "id": "WP-CI-HTTP-LIFECYCLE-01",
+  "objective": "Close HTTP error responses in three unpinned fetchers and isolate two frozen legacy test modules so delayed resource cleanup cannot contaminate unrelated output assertions.",
+  "status": "active",
+  "milestones": [
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "maintenance/http-error-isolation-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Unpinned T02, T05 and V01 fetchers close HTTPError responses after both successful reads and read failures, preserving response status, body and digest.",
+    "Standard unittest discovery executes every discovered case exactly once across the ordinary group and the two isolated frozen legacy modules; discovery errors remain failures.",
+    "All groups run even after another group fails; any nonzero child status or launch failure fails the existing harness-tests check.",
+    "Coverage accumulates across all groups; stdout, stderr, warning policy, privacy assertions, publisher gates and immutable release inputs are unchanged.",
+    "The frozen T06 toxicology and V02 molecular cleanup limitations remain explicit; process isolation does not claim to repair their production implementations.",
+    "Independent review and current-source hosted native-hook, strict, privacy, dependency and provider checks qualify the candidate; receiving-main acceptance remains separate."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "research/ci-plan.md",
+    "scripts/verify.py",
+    "scripts/tests/test_v02_crotalus_source.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-CI-HTTP-LIFECYCLE-01.json",
+        "scripts/t02_regional_covariance_audit.py",
+        "scripts/t05_multiomics_reconcile.py",
+        "scripts/v01_literature_audit.py",
+        "scripts/tests/test_http_fetcher_lifecycle.py"
+      ]
+    },
+    {
+      "owner": "harness-isolation",
+      "paths": [
+        "scripts/run_harness_tests.py",
+        "scripts/tests/test_harness_processes.py",
+        "scripts/verify.py",
+        "research/ci-plan.md"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Do not alter frozen source or test files, registered release manifests, packaging or pipeline registrations.",
+    "Do not suppress ResourceWarning or relax the Crotalus stderr/privacy assertion.",
+    "Do not copy this shared repair into the separate scientific PRs; retain their exact source reviews and shared CI dependency.",
+    "No new third-party dependency, source-data acquisition, biological analysis, clinical linkage, experiment, publication, access change, contact or merge authority.",
+    "No scientific or actual-device milestone promotion; conductor/dependencies.json remains unchanged."
+  ]
+}
