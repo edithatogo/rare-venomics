@@ -1,7 +1,7 @@
 {
   "id": "WP-V01-EXTRACTION-SUCCESSOR-01",
   "objective": "Implement the offline V01 paired clinical extraction benchmark and successor promotion-gate qualification harness covering V01.extraction_method, V01.model_reference, and V01.model_successor using Python standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V01.extraction_method",
     "V01.model_reference",
@@ -54,6 +54,18 @@
       "path": "research/qualification/v01-extraction-successor-gate-2026-12-15/v01-extraction-successor-qualification.json",
       "sha256": "78cf941e79ddd06ac113d89e3c51427ecec090407e5c56f53ae6500df50cacbe",
       "source_sha": "71c3df4e52c50941c695a62a59195ab5fe29273c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "2c54f0f4d7811a0eaad93beeba6f88961bb769bb"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "f2f5119b3b2e1e72bd92d617543828ea9fd8ba57"
     }
   ],
   "exclusions": [

@@ -1,13 +1,13 @@
 {
   "id": "WP-T05-CROSS-MODAL-BASELINES-01",
   "objective": "Implement the offline T05 (E6) cross-modal methylation-expression baseline, participant/family holdout leakage guard, frozen mapping provenance fingerprint, and matched-holdout molecular versus ontology ablation qualification harness using Python standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T05.results"
   ],
   "integrator": "root",
   "branch": "science/t05-cross-modal-baselines-20261214",
-  "pull_request": null,
+  "pull_request": 278,
   "acceptance": [
     "Explicitly partition genuinely paired multi-modal participants from independent unpaired or unresolved cohorts; fail closed on missing or duplicate identifiers, non-finite values, contradictory pairing claims, or invalid modality labels.",
     "Enforce deterministic family-grouped K-fold holdout splitting with participant_id fallback and an explicit post-split assertion blocking any participant or family leakage across training and test folds.",
@@ -32,7 +32,20 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "2896ad98b9b609714099a0f0812a7cd7132396ea"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "57cf517d6e76aa9bf21528898397345b2ab84d15"
+    }
+  ],
   "exclusions": [
     "Offline synthetic qualification harness only; does not access, ingest, or admit private or public patient-level cohorts and does not promote T05.results or alter conductor/dependencies.json or conductor/tracks.md.",
     "No sample-wise correlation is computed or admitted from unpaired or unresolved cohorts; associations remain non-causal without separate perturbation evidence and governance approval.",

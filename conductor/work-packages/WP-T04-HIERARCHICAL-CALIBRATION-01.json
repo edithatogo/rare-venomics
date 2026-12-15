@@ -1,7 +1,7 @@
 {
   "id": "WP-T04-HIERARCHICAL-CALIBRATION-01",
   "objective": "Implement the offline T04 (E5) analytic normal-normal hierarchical regional model qualification harness comparing no-pooling, complete-pooling, empirical-Bayes (DerSimonian-Laird and Paule-Mandel), and selective ontology-grouped pooling with whole-study LOSO holdouts, negative-transfer detection, outcome-edge exclusion checks, and incremental refitting permutation invariance using Python standard library only. Reconcile the received PR #279 increment and repair complete holdout serialization and scale-aware Paule-Mandel convergence while retaining the original acceptance boundary.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T04.results"
   ],
@@ -40,6 +40,18 @@
       "path": "research/qualification/t04-review-repair-2026-12-15/receiving-review.json",
       "sha256": "0a4e6aa68867828a92bff730cabc35e6815cc78fef15e46eeeb0efea7d2e3544",
       "source_sha": "51495d03f45ac3497b8fca0da440a18f02feefd7"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "d9e38991d06271746fe5af931c72741a3078da62"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "2d5345e3d0ead4d8f4b83338f4264b5484f2cc9c"
     }
   ],
   "exclusions": [

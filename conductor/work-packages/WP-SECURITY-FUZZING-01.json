@@ -1,7 +1,7 @@
 {
   "id": "WP-SECURITY-FUZZING-01",
   "objective": "Add an Atheris-compatible fuzzing harness and deterministic corpus test suite covering public T02 and T05 qualification parsers and validators to remediate OpenSSF Scorecard FuzzingID (alert #4). Reconcile the received PR #283 increment and repair decoder-limit and numeric-overflow rejection without hiding target failures. Provider-side alert closure remains unverified.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A02.security_supply_chain",
     "A05.advanced_verification"
@@ -37,6 +37,18 @@
       "path": "research/qualification/fuzz-review-repair-2026-12-15/receiving-review.json",
       "sha256": "d669b9d692862816ba008ba8a3ef5707a8b61751368bdee85201c0317f6b4f0e",
       "source_sha": "f4b5bae78e53f26b146e61dd05d08e6215971a89"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "431dcd9029dde8f31faf8ab255063099c547e621"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "24c32d0a54e98a2763373f8ea70675099a818aba"
     }
   ],
   "exclusions": [

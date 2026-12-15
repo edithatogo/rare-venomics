@@ -1,14 +1,14 @@
 {
   "id": "WP-V01-MODEL-SYNTHESIS-01",
   "objective": "Implement the offline V01 therapeutic-evidence calibration, cross-corpus overlap denominator audit, and multi-extractor consensus synthesis qualification harness for V01.therapeutic_evidence_model and V01.model_synthesis using Python standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V01.therapeutic_evidence_model",
     "V01.model_synthesis"
   ],
   "integrator": "root",
   "branch": "science/v01-model-synthesis-20261215",
-  "pull_request": null,
+  "pull_request": 295,
   "acceptance": [
     "Fail-closed record validation enforces the strict field_origin enum (observed, extracted, abstained, missing), separates abstention from missingness, validates finite probability bounds and exact boolean/integer types, and rejects patient identifiers or clinical dosing advice.",
     "Cross-corpus overlap and denominator auditing detects shared overlap_cluster_id values across corpora, duplicate report_id values, and within-corpus cluster collisions; blocks pooled unique-patient counting when overlap exists; and keeps raw report counts strictly separate from distinct cluster counts.",
@@ -32,7 +32,20 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "f94cd2de5ba7546dbde573aa4ec6cf344c8812c5"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "1abfe7a075bf18065a35cd9e6531c5b5c3218af4"
+    }
+  ],
   "exclusions": [
     "Offline synthetic qualification harness only; does not ingest patient records, promote V01.therapeutic_evidence_model or V01.model_synthesis, admit clinical deployment, or alter conductor/dependencies.json or conductor/tracks.md.",
     "Does not perform molecular design, toxin optimization, clinical dosing recommendations, or live model inference; adds zero third-party dependencies.",

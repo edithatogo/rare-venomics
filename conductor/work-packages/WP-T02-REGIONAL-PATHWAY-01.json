@@ -1,7 +1,7 @@
 {
   "id": "WP-T02-REGIONAL-PATHWAY-01",
   "objective": "Define and receive the inferential regional (DMR) and pathway (CAMERA) analyses for the admitted Kabuki cohorts under the frozen protocol 86911df6, building on the completed CpG work and synthetic calibration foundations.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T02.results",
     "T07.selected_backend"
@@ -48,7 +48,20 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "057814cfb5359fb83f8034030164a465777b167b"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "f6b1eb307a98c810afdc0e2cb1782c714b47a454854d45de7b34c754f33029c1",
+      "source_sha": "e4eed0753cee97957403a3cc6b535d2a18627923"
+    }
+  ],
   "exclusions": [
     "No new cohort admission, clinical inference, diagnostic classifier, or journal submission authorized by this package.",
     "Preserve frozen protocol 86911df6, original CpG admission, and all historical failed-attempt records.",
