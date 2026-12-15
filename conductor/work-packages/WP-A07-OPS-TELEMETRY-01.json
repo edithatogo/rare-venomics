@@ -1,0 +1,61 @@
+{
+  "id": "WP-A07-OPS-TELEMETRY-01",
+  "objective": "Deliver an offline A07 operational-budget workflow auditor and captured Actions run-snapshot telemetry analyzer with >=98% branch coverage and deterministic qualification artifacts preserving A07 honesty boundaries.",
+  "status": "active",
+  "milestones": [
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "branch": "feat/a07-ops-telemetry-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Implement pure Python 3.11+ stdlib scripts/a07_ops_telemetry_audit.py with strict typing, linear-time regexes, zero PYTHONWARNINGS=error warnings, offline workflow budget auditing (timeout-minutes, concurrency, retention-days, UTC cron collisions, runner-label inventory), and captured run-snapshot telemetry analysis setting timestamp_proxy_is_not_mttr=true, timestamp_proxy_is_not_queue_cpu=true, promotes_a07=false, and admits_real_cohorts=false.",
+    "Implement scripts/tests/test_a07_ops_telemetry_audit.py covering actual repository workflows, operations-input.json, synthetic negative controls, and CLI guards with >=98% branch coverage under PYTHONWARNINGS=error.",
+    "Generate deterministic README.md (MD013/MD022/MD047 compliant), receipt.json, and review.json under research/qualification/a07-ops-telemetry-2026-12-15/ bound to main 2043a51896f6999103bee2c1982a0547680291d9.",
+    "Pass scripts/check_contracts.py, scripts/work_package_receiving_audit.py --check, unittest, and git diff --check while touching strictly owned paths."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "scripts/operational_health.py",
+    "research/qualification/assurance-2026-12-11/operations-input.json",
+    "research/qualification/a07-ops-telemetry-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json",
+        "scripts/a07_ops_telemetry_audit.py",
+        "scripts/tests/test_a07_ops_telemetry_audit.py",
+        "research/qualification/a07-ops-telemetry-2026-12-15/README.md",
+        "research/qualification/a07-ops-telemetry-2026-12-15/receipt.json",
+        "research/qualification/a07-ops-telemetry-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/a07-ops-telemetry-2026-12-15/receipt.json",
+      "sha256": "282bab40802dd3c67979567c0cc9c4be4cb3ec3840870ef69cad2c5cc4d1afab",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/a07-ops-telemetry-2026-12-15/review.json",
+      "sha256": "e886981256b2d91b7b891902092c94c2476f4bce1ed74a1c97396ea22d2e0912",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/a07-ops-telemetry-2026-12-15/README.md",
+      "sha256": "7d7731dbe854836ebab5153b7819937035a0250a613a4dc89bf4799f9e28ecbf",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    }
+  ],
+  "exclusions": [
+    "Strictly disjoint owned paths; does not touch conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
+    "Offline read-only analysis only; does not promote A07.operational_maturity, admit real cohorts, query live APIs, or add third-party Python dependencies."
+  ]
+}

@@ -1,0 +1,2858 @@
+{
+  "admits_real_cohorts": false,
+  "honesty_boundary": {
+    "admits_real_cohorts": false,
+    "limitations": [
+      "Offline audit only; no live GitHub API queries, workflow dispatch, or mutations.",
+      "Wall-clock timestamp bounds are completion upper bounds, not queue CPU or billing.",
+      "Failure-to-next-success intervals are recovery proxies, not incident-confirmed MTTR.",
+      "Static YAML budget auditing cannot observe repository secrets, runner health, or SLAs.",
+      "Does not promote A07.operational_maturity or admit any real scientific cohort."
+    ],
+    "promotes_a07": false,
+    "timestamp_proxy_is_not_mttr": true,
+    "timestamp_proxy_is_not_queue_cpu": true
+  },
+  "milestone": "A07.operational_maturity",
+  "policy_bounds": {
+    "max_retention_days": 90,
+    "max_timeout_minutes": 120
+  },
+  "promotes_a07": false,
+  "schema_version": 1,
+  "snapshot_input": {
+    "bytes": 174876,
+    "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+    "sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711"
+  },
+  "snapshot_telemetry": {
+    "families": [
+      {
+        "cancelled_count": 0,
+        "completed_count": 4,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 304.0,
+          "mean": 255.0,
+          "min": 217.0,
+          "n": 4,
+          "p50": 249.5,
+          "p95": 304.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 4
+        },
+        "path": ".github/workflows/catalogue-source-refresh.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 4,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 4,
+        "skipped_count": 0,
+        "success_count": 4,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 444213212,
+        "workflow_names": [
+          "Reviewed public catalogue refresh"
+        ]
+      },
+      {
+        "cancelled_count": 9,
+        "completed_count": 183,
+        "decisive_success_rate": 0.971264,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 1929.0,
+          "mean": 397.945,
+          "min": 12.0,
+          "n": 183,
+          "p50": 310.0,
+          "p95": 727.0
+        },
+        "failure_count": 5,
+        "failure_rate": 0.027322,
+        "outcomes": {
+          "cancelled": 9,
+          "failure": 5,
+          "success": 169
+        },
+        "path": ".github/workflows/ci.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 992.0,
+          "mean": 5.421,
+          "min": 0.0,
+          "n": 183,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": 52714.0,
+          "mean": 20371.0,
+          "min": 1434.0,
+          "n": 4,
+          "p50": 13668.0,
+          "p95": 52714.0
+        },
+        "recovery_pairs": [
+          {
+            "failed_runs_in_episode": 2,
+            "first_failed_run_id": 45626618018,
+            "first_failed_updated_at": "2026-11-25T13:54:54+00:00",
+            "interval_seconds": 52714.0,
+            "prior_success_observed": true,
+            "recovered_by_run_id": 45754878068,
+            "recovered_updated_at": "2026-11-26T04:33:28+00:00"
+          },
+          {
+            "failed_runs_in_episode": 1,
+            "first_failed_run_id": 46206330406,
+            "first_failed_updated_at": "2026-11-29T00:36:19+00:00",
+            "interval_seconds": 25607.0,
+            "prior_success_observed": true,
+            "recovered_by_run_id": 46238666091,
+            "recovered_updated_at": "2026-11-29T07:43:06+00:00"
+          },
+          {
+            "failed_runs_in_episode": 1,
+            "first_failed_run_id": 47520591849,
+            "first_failed_updated_at": "2026-12-05T12:40:51+00:00",
+            "interval_seconds": 1729.0,
+            "prior_success_observed": true,
+            "recovered_by_run_id": 47523134590,
+            "recovered_updated_at": "2026-12-05T13:09:40+00:00"
+          },
+          {
+            "failed_runs_in_episode": 1,
+            "first_failed_run_id": 47793251817,
+            "first_failed_updated_at": "2026-12-07T09:49:47+00:00",
+            "interval_seconds": 1434.0,
+            "prior_success_observed": true,
+            "recovered_by_run_id": 47797316048,
+            "recovered_updated_at": "2026-12-07T10:13:41+00:00"
+          }
+        ],
+        "run_count": 183,
+        "skipped_count": 0,
+        "success_count": 169,
+        "success_rate": 0.923497,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 426826710,
+        "workflow_names": [
+          "Strict CI"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 4,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 30.0,
+          "mean": 27.25,
+          "min": 25.0,
+          "n": 4,
+          "p50": 27.0,
+          "p95": 30.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 4
+        },
+        "path": ".github/workflows/historical-platform-reference.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 4,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 4,
+        "skipped_count": 0,
+        "success_count": 4,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 441607577,
+        "workflow_names": [
+          "Historical platform reference qualification"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 4,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 25.0,
+          "mean": 22.75,
+          "min": 20.0,
+          "n": 4,
+          "p50": 23.0,
+          "p95": 25.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 4
+        },
+        "path": ".github/workflows/model-reference-replay.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 4,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 4,
+        "skipped_count": 0,
+        "success_count": 4,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 434585260,
+        "workflow_names": [
+          "Bounded model reference coverage replay"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 3,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 237.0,
+          "mean": 230.333,
+          "min": 224.0,
+          "n": 3,
+          "p50": 230.0,
+          "p95": 237.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 3
+        },
+        "path": ".github/workflows/native-methylaid-qc.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 3,
+        "skipped_count": 0,
+        "success_count": 3,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 441936482,
+        "workflow_names": [
+          "Independent HM450 sample QC comparator"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 7,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 178.0,
+          "mean": 154.286,
+          "min": 124.0,
+          "n": 7,
+          "p50": 156.0,
+          "p95": 178.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 7
+        },
+        "path": ".github/workflows/native-named-scale.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 7,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 7,
+        "skipped_count": 0,
+        "success_count": 7,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 441848548,
+        "workflow_names": [
+          "Native named full-scale synthetic qualification"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 4,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 28.0,
+          "mean": 23.0,
+          "min": 20.0,
+          "n": 4,
+          "p50": 22.0,
+          "p95": 28.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 4
+        },
+        "path": ".github/workflows/native-qc-export-replay.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 4,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 4,
+        "skipped_count": 0,
+        "success_count": 4,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 441696378,
+        "workflow_names": [
+          "Bounded native QC export replay"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 10,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 1927.0,
+          "mean": 1508.6,
+          "min": 1052.0,
+          "n": 10,
+          "p50": 1411.5,
+          "p95": 1927.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 10
+        },
+        "path": ".github/workflows/native-reference.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 10,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 10,
+        "skipped_count": 0,
+        "success_count": 10,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 428950693,
+        "workflow_names": [
+          "Native reference method qualification"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 7,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 269.0,
+          "mean": 78.0,
+          "min": 1.0,
+          "n": 7,
+          "p50": 41.0,
+          "p95": 269.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "skipped": 1,
+          "success": 6
+        },
+        "path": ".github/workflows/prune-merged-20261124.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 7,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 7,
+        "skipped_count": 1,
+        "success_count": 6,
+        "success_rate": 0.857143,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 429096302,
+        "workflow_names": [
+          "Bounded merged branch cleanup 2026-11-24",
+          "Bounded merged branch cleanup 2026-11-29",
+          "Bounded merged branch cleanup 2026-12-07"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 21,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 1943.0,
+          "mean": 556.238,
+          "min": 346.0,
+          "n": 21,
+          "p50": 479.0,
+          "p95": 887.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 21
+        },
+        "path": ".github/workflows/publish-hf.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 21,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 21,
+        "skipped_count": 0,
+        "success_count": 21,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 426746416,
+        "workflow_names": [
+          "Publish reviewed medallion release"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 24,
+        "decisive_success_rate": 0.333333,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 52.0,
+          "mean": 41.708,
+          "min": 32.0,
+          "n": 24,
+          "p50": 42.0,
+          "p95": 50.0
+        },
+        "failure_count": 16,
+        "failure_rate": 0.666667,
+        "outcomes": {
+          "failure": 16,
+          "success": 8
+        },
+        "path": ".github/workflows/repository-assurance.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 24,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": 65794.0,
+          "mean": 65794.0,
+          "min": 65794.0,
+          "n": 1,
+          "p50": 65794.0,
+          "p95": 65794.0
+        },
+        "recovery_pairs": [
+          {
+            "failed_runs_in_episode": 16,
+            "first_failed_run_id": 48309657780,
+            "first_failed_updated_at": "2026-12-09T13:12:46+00:00",
+            "interval_seconds": 65794.0,
+            "prior_success_observed": false,
+            "recovered_by_run_id": 48495939689,
+            "recovered_updated_at": "2026-12-10T07:29:20+00:00"
+          }
+        ],
+        "run_count": 24,
+        "skipped_count": 0,
+        "success_count": 8,
+        "success_rate": 0.333333,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 445754373,
+        "workflow_names": [
+          "Repository assurance qualification"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 24,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 55.0,
+          "mean": 46.125,
+          "min": 39.0,
+          "n": 24,
+          "p50": 45.5,
+          "p95": 52.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 24
+        },
+        "path": ".github/workflows/scorecard.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 24,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 24,
+        "skipped_count": 0,
+        "success_count": 24,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 446941329,
+        "workflow_names": [
+          "Scorecard supply-chain security"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 4,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 394.0,
+          "mean": 335.25,
+          "min": 283.0,
+          "n": 4,
+          "p50": 332.0,
+          "p95": 394.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 4
+        },
+        "path": ".github/workflows/srs01-reader-diagnostics.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 4,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 4,
+        "skipped_count": 0,
+        "success_count": 4,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 446210992,
+        "workflow_names": [
+          "SRS-01 native reader diagnostics"
+        ]
+      },
+      {
+        "cancelled_count": 0,
+        "completed_count": 3,
+        "decisive_success_rate": 1.0,
+        "elapsed_wall_clock_proxy_seconds": {
+          "max": 85.0,
+          "mean": 74.0,
+          "min": 56.0,
+          "n": 3,
+          "p50": 81.0,
+          "p95": 85.0
+        },
+        "failure_count": 0,
+        "failure_rate": 0.0,
+        "outcomes": {
+          "success": 3
+        },
+        "path": ".github/workflows/t06-benchmark.yml",
+        "queue_start_delay_proxy_seconds": {
+          "max": 0.0,
+          "mean": 0.0,
+          "min": 0.0,
+          "n": 3,
+          "p50": 0.0,
+          "p95": 0.0
+        },
+        "recovery_interval_proxy_seconds": {
+          "max": null,
+          "mean": null,
+          "min": null,
+          "n": 0,
+          "p50": null,
+          "p95": null
+        },
+        "recovery_pairs": [],
+        "run_count": 3,
+        "skipped_count": 0,
+        "success_count": 3,
+        "success_rate": 1.0,
+        "timestamp_proxy_is_not_mttr": true,
+        "timestamp_proxy_is_not_queue_cpu": true,
+        "unresolved_failure_episode": null,
+        "workflow_id": 437935504,
+        "workflow_names": [
+          "T06 synthetic benchmark qualification"
+        ]
+      }
+    ],
+    "findings": [],
+    "limitations": [
+      "Offline audit only; no live GitHub API queries, workflow dispatch, or mutations.",
+      "Wall-clock timestamp bounds are completion upper bounds, not queue CPU or billing.",
+      "Failure-to-next-success intervals are recovery proxies, not incident-confirmed MTTR.",
+      "Static YAML budget auditing cannot observe repository secrets, runner health, or SLAs.",
+      "Does not promote A07.operational_maturity or admit any real scientific cohort."
+    ],
+    "observed_at_utc": "2026-12-10T20:38:55+00:00",
+    "overall_outcomes": {
+      "cancelled": 9,
+      "failure": 21,
+      "skipped": 1,
+      "success": 271
+    },
+    "repository": "edithatogo/rare-venomics",
+    "run_count": 302,
+    "snapshot_status": "analyzed",
+    "timestamp_proxy_is_not_mttr": true,
+    "timestamp_proxy_is_not_queue_cpu": true,
+    "workflow_family_count": 14
+  },
+  "source_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "timestamp_proxy_is_not_mttr": true,
+  "timestamp_proxy_is_not_queue_cpu": true,
+  "work_package": "WP-A07-OPS-TELEMETRY-01",
+  "workflow_budget_audit": {
+    "advisory_finding_count": 20,
+    "artifact_retention_audit": {
+      "max_retention_days": 90,
+      "retention_days_counts": {
+        "14": 43,
+        "30": 8,
+        "90": 2
+      },
+      "retention_violations": 0,
+      "upload_step_count": 53
+    },
+    "budget_violation_count": 0,
+    "concurrency_audit": {
+      "missing_concurrency_workflows": [
+        ".github/workflows/bronze-ancillary-review.yml",
+        ".github/workflows/bronze-methylation-intake.yml",
+        ".github/workflows/bronze-platform-reference-check.yml",
+        ".github/workflows/fair-software.yml",
+        ".github/workflows/model-reference-replay.yml",
+        ".github/workflows/molecular-source.yml",
+        ".github/workflows/native-method-qualification.yml",
+        ".github/workflows/native-qc-export-replay.yml",
+        ".github/workflows/native-reference.yml",
+        ".github/workflows/prune-merged-20261124.yml",
+        ".github/workflows/t01-cellosaurus-reference.yml",
+        ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+        ".github/workflows/t01-lysosomal-metadata-search.yml",
+        ".github/workflows/t01-lysosomal-primary-screen.yml",
+        ".github/workflows/t01-lysosomal-project-preflight.yml",
+        ".github/workflows/t01-lysosomal-source-followup.yml",
+        ".github/workflows/t01-lysosomal-workbook-structure.yml",
+        ".github/workflows/t06-benchmark.yml",
+        ".github/workflows/t06-cpic-source.yml",
+        ".github/workflows/v01-public-source.yml"
+      ],
+      "workflows_with_concurrency": 16,
+      "workflows_without_concurrency": 20
+    },
+    "cron_schedule_audit": {
+      "cron_expression_count": 4,
+      "scheduled_workflow_count": 4,
+      "scheduled_workflows": [
+        {
+          "schedules": [
+            {
+              "expression": "43 3 * * 1",
+              "line": 9,
+              "utc_slot_count": 1
+            }
+          ],
+          "workflow": ".github/workflows/ci.yml"
+        },
+        {
+          "schedules": [
+            {
+              "expression": "17 */6 * * *",
+              "line": 7,
+              "utc_slot_count": 4
+            }
+          ],
+          "workflow": ".github/workflows/publish-hf.yml"
+        },
+        {
+          "schedules": [
+            {
+              "expression": "31 4 * * 1",
+              "line": 8,
+              "utc_slot_count": 1
+            }
+          ],
+          "workflow": ".github/workflows/repository-assurance.yml"
+        },
+        {
+          "schedules": [
+            {
+              "expression": "23 19 * * 1",
+              "line": 6,
+              "utc_slot_count": 1
+            }
+          ],
+          "workflow": ".github/workflows/scorecard.yml"
+        }
+      ],
+      "utc_collision_count": 0,
+      "utc_collisions": []
+    },
+    "findings": [
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/bronze-ancillary-review.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/bronze-methylation-intake.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/bronze-platform-reference-check.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/fair-software.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/model-reference-replay.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/molecular-source.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/native-method-qualification.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/native-qc-export-replay.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/native-reference.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/prune-merged-20261124.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t01-cellosaurus-reference.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t01-lysosomal-design-reconciliation.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t01-lysosomal-metadata-search.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t01-lysosomal-primary-screen.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t01-lysosomal-project-preflight.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t01-lysosomal-source-followup.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t01-lysosomal-workbook-structure.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t06-benchmark.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/t06-cpic-source.yml"
+      },
+      {
+        "code": "missing_concurrency_group",
+        "detail": "Workflow defines no top-level or complete job-level concurrency group",
+        "severity": "advisory",
+        "workflow": ".github/workflows/v01-public-source.yml"
+      }
+    ],
+    "job_count": 64,
+    "runner_inventory": {
+      "class_counts": {
+        "reusable_workflow_call": 1,
+        "self_hosted": 2,
+        "ubuntu_latest": 1,
+        "ubuntu_pinned": 60
+      },
+      "label_counts": {
+        "ARM64": 2,
+        "Linux": 2,
+        "Windows": 2,
+        "X64": 2,
+        "macOS": 2,
+        "rare-omics-local": 2,
+        "self-hosted": 2,
+        "ubuntu-24.04": 60,
+        "ubuntu-latest": 1
+      },
+      "self_hosted_jobs": [
+        {
+          "dynamic_runner_expression": true,
+          "job_id": "infrastructure",
+          "labels": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "rare-omics-local",
+            "Windows",
+            "X64",
+            "Linux"
+          ],
+          "workflow": ".github/workflows/local-qualification.yml"
+        },
+        {
+          "dynamic_runner_expression": true,
+          "job_id": "publish",
+          "labels": [
+            "self-hosted",
+            "macOS",
+            "ARM64",
+            "rare-omics-local",
+            "Windows",
+            "X64",
+            "Linux"
+          ],
+          "workflow": ".github/workflows/publish-hf.yml"
+        }
+      ],
+      "ubuntu_latest_jobs": [
+        {
+          "job_id": "analysis",
+          "labels": [
+            "ubuntu-latest"
+          ],
+          "workflow": ".github/workflows/scorecard.yml"
+        }
+      ]
+    },
+    "timeout_audit": {
+      "excessive_timeout_jobs": 0,
+      "invalid_timeout_jobs": 0,
+      "jobs_with_timeout": 63,
+      "max_observed_timeout_minutes": 90,
+      "max_timeout_minutes": 120,
+      "min_timeout_minutes": 5,
+      "unbounded_timeout_jobs": 0
+    },
+    "workflow_count": 36,
+    "workflows": [
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/bronze-ancillary-review.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 128,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "ancillary-review",
+            "line": 13,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 45,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/bronze-ancillary-review.yml",
+        "schedules": [],
+        "sha256": "757515977ec78ea69f75bfff34a6c61df1165cec41518d21a39373c1b3788028",
+        "workflow_name": "Remaining original archive ancillary review"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/bronze-methylation-intake.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 49,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "source-intake",
+            "line": 18,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 60,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/bronze-methylation-intake.yml",
+        "schedules": [],
+        "sha256": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+        "workflow_name": "Bounded public methylation source byte qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/bronze-platform-reference-check.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 33,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "platform-reference",
+            "line": 15,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 25,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/bronze-platform-reference-check.yml",
+        "schedules": [],
+        "sha256": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd",
+        "workflow_name": "Verify six exact public GEO platform supplements"
+      },
+      {
+        "cancel_in_progress": false,
+        "concurrency_group": "catalogue-source-refresh",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 91,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "catalogue-metadata",
+            "line": 21,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/catalogue-source-refresh.yml",
+        "schedules": [],
+        "sha256": "f8031e0a57034a94c7a4e1b623768023ecbd0bf2360925d4ced85dc6a98d6981",
+        "workflow_name": "Reviewed public catalogue refresh"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "strict-ci-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "dependency-review",
+            "line": 20,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 120,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "strict-verification",
+            "line": 40,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 45,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "privacy-and-secrets",
+            "line": 127,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 30,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/ci.yml",
+        "schedules": [
+          {
+            "expression": "43 3 * * 1",
+            "line": 9,
+            "utc_slot_count": 1
+          }
+        ],
+        "sha256": "96141e30a983318edefdfaaf31a8ed912e716a75b7e60e1e30807bcbe1126175",
+        "workflow_name": "Strict CI"
+      },
+      {
+        "cancel_in_progress": false,
+        "concurrency_group": "optional-colab-qualification-preflight",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "preflight",
+            "line": 14,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 8,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/colab-qualification-preflight.yml",
+        "schedules": [],
+        "sha256": "1171bf03b2d47b5ca9aafe6e5a162ff9c2577082be75abfa50865031455c60e6",
+        "workflow_name": "Optional Colab qualification preflight"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/fair-software.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 61,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "howfairis",
+            "line": 13,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/fair-software.yml",
+        "schedules": [],
+        "sha256": "29ea1d973ed81a9bb0c03239a53d8960554e9cc41c559a7ffae6570c4c573e75",
+        "workflow_name": "FAIR software advisory assessment"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "platform-reference-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 140,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "reference-census",
+            "line": 29,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/historical-platform-reference.yml",
+        "schedules": [],
+        "sha256": "7afad2c2c92bffc004a2290e27398412a3cb5dcf512dfbcff75019c47859a8f2",
+        "workflow_name": "Historical platform reference qualification"
+      },
+      {
+        "cancel_in_progress": false,
+        "concurrency_group": "local-qualification-${{ inputs.target }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 102,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": true,
+            "has_job_concurrency": false,
+            "job_id": "infrastructure",
+            "line": 23,
+            "runner_class": "self_hosted",
+            "runner_labels": [
+              "self-hosted",
+              "macOS",
+              "ARM64",
+              "rare-omics-local",
+              "Windows",
+              "X64",
+              "Linux"
+            ],
+            "timeout_minutes": 60,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/local-qualification.yml",
+        "schedules": [],
+        "sha256": "3d2a8b4e177b71894ba8187e46bbb08715c87fb08440bd25b6ea87bec928f1ee",
+        "workflow_name": "Official local qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/model-reference-replay.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 115,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "reference-coverage",
+            "line": 18,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/model-reference-replay.yml",
+        "schedules": [],
+        "sha256": "37c886d67a607d05a2c86fcbc94c603d01b4501060fd33c1ee475fc4c1aa89bc",
+        "workflow_name": "Bounded model reference coverage replay"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/molecular-source.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "source-replay",
+            "line": 17,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/molecular-source.yml",
+        "schedules": [],
+        "sha256": "8076ffaf22313b65ae824bd9efbca92a0f5fd2d8699cd17e8e52e84a4943c7ef",
+        "workflow_name": "Molecular source qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/native-method-qualification.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 106,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "array-integrity",
+            "line": 21,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 45,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 468,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "sesame-full",
+            "line": 113,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 30,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 633,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "rust-named-scale",
+            "line": 475,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 60,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 739,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "sequencing-smoke",
+            "line": 641,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 810,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "blas-rounding-observation",
+            "line": 746,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 25,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/native-method-qualification.yml",
+        "schedules": [],
+        "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7",
+        "workflow_name": "Native methylation next qualification"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "native-methylaid-qc-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 98,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "native-methylaid-qc",
+            "line": 23,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 45,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/native-methylaid-qc.yml",
+        "schedules": [],
+        "sha256": "7f5b142aab1e1c41a20677d12c84b3a66fcb6126d228d51fc0ba5503f00fd7a8",
+        "workflow_name": "Independent HM450 sample QC comparator"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "native-named-scale-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 74,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "named-scale",
+            "line": 25,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 45,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/native-named-scale.yml",
+        "schedules": [],
+        "sha256": "ec10b4491dfd4b4fb300d67be1829f1b88c20f0ece8b15ff945b40ef2ea50b05",
+        "workflow_name": "Native named full-scale synthetic qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/native-qc-export-replay.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 124,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "native-qc-receive",
+            "line": 18,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/native-qc-export-replay.yml",
+        "schedules": [],
+        "sha256": "0c4c246fc7c6456df852788ffd210c87b1c6e54322b00a4e52e556701a46a76f",
+        "workflow_name": "Bounded native QC export replay"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/native-reference.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 225,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "reference",
+            "line": 47,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 45,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/native-reference.yml",
+        "schedules": [],
+        "sha256": "52c8cc0cb057f8759e12fa1bd2f7697e219f03ba255a6b54459d8560d34db626",
+        "workflow_name": "Native reference method qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/prune-merged-20261124.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "prune",
+            "line": 14,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/prune-merged-20261124.yml",
+        "schedules": [],
+        "sha256": "e296526f2b56b3da1307f516ecbd397619f345dba8ef78ca989b695677d6ba61",
+        "workflow_name": "Bounded merged branch cleanup 2026-12-07"
+      },
+      {
+        "cancel_in_progress": false,
+        "concurrency_group": "hf-publication-rare-omics-atlas",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 67,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "strict-gate",
+            "line": 29,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 50,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 112,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": true,
+            "has_job_concurrency": false,
+            "job_id": "publish",
+            "line": 74,
+            "runner_class": "self_hosted",
+            "runner_labels": [
+              "self-hosted",
+              "macOS",
+              "ARM64",
+              "rare-omics-local",
+              "Windows",
+              "X64",
+              "Linux"
+            ],
+            "timeout_minutes": 60,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 375,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "hosted-pipeline",
+            "line": 120,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 90,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 474,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "hosted-v01",
+            "line": 389,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 667,
+                "retention_days": 90,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "hosted-assurance",
+            "line": 484,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 30,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 746,
+                "retention_days": 90,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "verify-assurance-release",
+            "line": 675,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 916,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "hosted-estate",
+            "line": 755,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/publish-hf.yml",
+        "schedules": [
+          {
+            "expression": "17 */6 * * *",
+            "line": 7,
+            "utc_slot_count": 4
+          }
+        ],
+        "sha256": "ae7c394051d04afa13986c560f4e1acda2d7409d516f44ed01404e9d8d36c529",
+        "workflow_name": "Publish reviewed medallion release"
+      },
+      {
+        "cancel_in_progress": false,
+        "concurrency_group": "v01-public-metadata-publication",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "route-information",
+            "line": 14,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 5,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/publish-v01-public-metadata.yml",
+        "schedules": [],
+        "sha256": "2cb95b676ecea6e1ac25ecffcea77d58d37793c1ebbbc717c207079968589371",
+        "workflow_name": "Legacy V01 publication route (retired)"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "rare-disease-foundations-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 106,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "platform-references",
+            "line": 63,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 186,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "synthetic-integration",
+            "line": 113,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 35,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/rare-disease-foundations.yml",
+        "schedules": [],
+        "sha256": "fef8c27bb74354978742f7669cb6bd49cb40ac111a8b46619aea8f8adc3d37d9",
+        "workflow_name": "Rare Disease foundations"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "assurance-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "universal-health",
+            "line": 19,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 145,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "alint",
+            "line": 36,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 221,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "repohealth",
+            "line": 154,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "zizmor",
+            "line": 228,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "opengrep-python",
+            "line": 249,
+            "runner_class": "reusable_workflow_call",
+            "runner_labels": [],
+            "timeout_minutes": null,
+            "timeout_status": "reusable_workflow_call"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 312,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "codeql-qualified",
+            "line": 259,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 30,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 374,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "release-qualification",
+            "line": 319,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/repository-assurance.yml",
+        "schedules": [
+          {
+            "expression": "31 4 * * 1",
+            "line": 8,
+            "utc_slot_count": 1
+          }
+        ],
+        "sha256": "c3613b52fabe01f9efcbd7484219781136bdcbc2bfeae74292f18c7d08fc215c",
+        "workflow_name": "Repository assurance qualification"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "scorecard-${{ github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 41,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "analysis",
+            "line": 18,
+            "runner_class": "ubuntu_latest",
+            "runner_labels": [
+              "ubuntu-latest"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/scorecard.yml",
+        "schedules": [
+          {
+            "expression": "23 19 * * 1",
+            "line": 6,
+            "utc_slot_count": 1
+          }
+        ],
+        "sha256": "8705813442f63cea762c146a6290a53843ce9c24f98194f25c5301ce5eb83c56",
+        "workflow_name": "Scorecard supply-chain security"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "sesame-exchange-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 136,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "exchange",
+            "line": 18,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 40,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 208,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "buffer-only",
+            "line": 143,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/sesame-rs-exchange-qualification.yml",
+        "schedules": [],
+        "sha256": "971f0f604bef9c9da169505612f48a88080599c7c06803457cf300f7357e502a",
+        "workflow_name": "SeSAMe.rs exchange dependency qualification"
+      },
+      {
+        "cancel_in_progress": true,
+        "concurrency_group": "srs01-${{ github.event.pull_request.number || github.ref }}",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 378,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "reader",
+            "line": 27,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 30,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/srs01-reader-diagnostics.yml",
+        "schedules": [],
+        "sha256": "46ae98915dff15856f624ee4ac07eaac217dc888faf955d1b17f31fcaee781ba",
+        "workflow_name": "SRS-01 native reader diagnostics"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t01-cellosaurus-reference.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "reference-regression",
+            "line": 15,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 150,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "reference-intake",
+            "line": 25,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 12,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t01-cellosaurus-reference.yml",
+        "schedules": [],
+        "sha256": "e1a289d4e0483a5f0a8378895b8e8e79628aea83289681ee0ff6116ac1ccd065",
+        "workflow_name": "T01 Cellosaurus reference qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t01-lysosomal-design-reconciliation.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "design-regression",
+            "line": 15,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 114,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "design-qualification",
+            "line": 27,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 12,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+        "schedules": [],
+        "sha256": "ed9ceb8d0d638e8650e0aebac17a4397c74db233b67c14d5c2524bbdc25da313",
+        "workflow_name": "T01 nMOST design and duplicate-workbook reconciliation"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t01-lysosomal-metadata-search.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 50,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "metadata-only",
+            "line": 16,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+        "schedules": [],
+        "sha256": "8556c0c38afebd94b7dbfe84cd9ab494a36f02e950941919eb6ac341650767a4",
+        "workflow_name": "T01 lysosomal metadata and methylation search"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t01-lysosomal-primary-screen.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 156,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "primary-source-screen",
+            "line": 14,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 251,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "engineered-model-bytes",
+            "line": 162,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t01-lysosomal-primary-screen.yml",
+        "schedules": [],
+        "sha256": "3658a125435bd444dfc95b1f1ad2ca972e824be2649041fa9ad22b13894e1c96",
+        "workflow_name": "T01 primary GEO screening and engineered-model file qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t01-lysosomal-project-preflight.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 167,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "project-identity",
+            "line": 14,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t01-lysosomal-project-preflight.yml",
+        "schedules": [],
+        "sha256": "cbf27ae114301bdd3cd7bd3d3e367c9ed9c4c5bc8beae33196d7d410e6335eec",
+        "workflow_name": "T01 lysosomal project metadata preflight"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t01-lysosomal-source-followup.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 250,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "review-packet",
+            "line": 15,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 377,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "licensed-workbooks",
+            "line": 257,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t01-lysosomal-source-followup.yml",
+        "schedules": [],
+        "sha256": "f8f09edcef2ec2032853fff1d8ec4ca29585277258a4bcf9e1ba825d26362fc1",
+        "workflow_name": "T01 lysosomal candidate review and licensed model intake"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t01-lysosomal-workbook-structure.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 142,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "structural-qualification",
+            "line": 16,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t01-lysosomal-workbook-structure.yml",
+        "schedules": [],
+        "sha256": "0c03310eaabace9ca227f11ef853e9065c68a1891d93241f2c688a25d84a2c01",
+        "workflow_name": "T01 engineered workbook structural qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t06-benchmark.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 81,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "synthetic-reference",
+            "line": 21,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t06-benchmark.yml",
+        "schedules": [],
+        "sha256": "f0bed04daa0da6d7c190863a37b421b48f77a7f7f1d3cd5c9393332979a1127d",
+        "workflow_name": "T06 synthetic benchmark qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/t06-cpic-source.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 77,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "exact-reference-replay",
+            "line": 34,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 5,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 146,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "native-known-call-replay",
+            "line": 84,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 15,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 280,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "primary-cpic-source-probe",
+            "line": 153,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 5,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 456,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "primary-cpic-workbook",
+            "line": 287,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 5,
+            "timeout_status": "ok"
+          },
+          {
+            "artifact_uploads": [
+              {
+                "line": 510,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "primary-cpic-corpus",
+            "line": 463,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 20,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/t06-cpic-source.yml",
+        "schedules": [],
+        "sha256": "e4fe6fdfe39330700307ae8ff8bdc38c011eab10e955d19ac33b5f1b569f1242",
+        "workflow_name": "T06 pharmacogenomic reference qualification"
+      },
+      {
+        "cancel_in_progress": null,
+        "concurrency_group": null,
+        "findings": [
+          {
+            "code": "missing_concurrency_group",
+            "detail": "Workflow defines no top-level or complete job-level concurrency group",
+            "severity": "advisory",
+            "workflow": ".github/workflows/v01-public-source.yml"
+          }
+        ],
+        "has_concurrency": false,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 96,
+                "retention_days": 14,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "public-source-replay",
+            "line": 13,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 10,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/v01-public-source.yml",
+        "schedules": [],
+        "sha256": "65ee4c221dcb33e44bf9ef643b5dc47f69c57e263f85d691f549b978525ec918",
+        "workflow_name": "V01 public source replay"
+      },
+      {
+        "cancel_in_progress": false,
+        "concurrency_group": "frozen-venomics-first-results",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 74,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "fixed-consumers",
+            "line": 28,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 60,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/venomics-first-results.yml",
+        "schedules": [],
+        "sha256": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+        "workflow_name": "Frozen venomics first results"
+      },
+      {
+        "cancel_in_progress": false,
+        "concurrency_group": "frozen-venomics-vit-results",
+        "findings": [],
+        "has_concurrency": true,
+        "jobs": [
+          {
+            "artifact_uploads": [
+              {
+                "line": 71,
+                "retention_days": 30,
+                "retention_status": "ok",
+                "uses": "actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9"
+              }
+            ],
+            "dynamic_runner_expression": false,
+            "has_job_concurrency": false,
+            "job_id": "fixed-consumer",
+            "line": 26,
+            "runner_class": "ubuntu_pinned",
+            "runner_labels": [
+              "ubuntu-24.04"
+            ],
+            "timeout_minutes": 60,
+            "timeout_status": "ok"
+          }
+        ],
+        "path": ".github/workflows/venomics-vit-results.yml",
+        "schedules": [],
+        "sha256": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+        "workflow_name": "Frozen VIT paired results"
+      }
+    ]
+  }
+}
