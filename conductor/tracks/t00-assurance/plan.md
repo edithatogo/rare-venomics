@@ -2,8 +2,10 @@
 
 ## Current boundary — 15 December 2026
 
-WP-ASSURANCE-01 continues the received PR #299 increment on
-`maintenance/assurance-badges-20261215`. The initial audit base is
+WP-ASSURANCE-01 received the badge implementation in PR #316 at
+`2043a51896f6999103bee2c1982a0547680291d9`. The current bounded follow-up on
+`maintenance/registered-assurance-badges-20261215` publishes the real OpenSSF
+registration badge and reconciles its provider evidence. The initial audit is
 `0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b`; the nonoverlapping PR #306
 source/provenance addition is received at
 `97eb655e0bbd1ce2da9b876cc3253922a46d6591` before qualification. The updated
@@ -14,9 +16,10 @@ reservations, historical evidence and unfinished A01–A08 obligations remain.
 The [current evidence][badges] records the FAIR operational-failure repair,
 native ALint and RepoHealth qualification, evidence-backed README links, full
 Best Practices import proposal and software-release preparation. These controls
-extend the existing assurance workflow and native upstream tools. External
-account authentication, actual tagged release/deposit, per-file rights mapping
-and broader scientific admission remain separate requirements.
+extend the existing assurance workflow and native upstream tools. The owner
+has signed in to Best Practices and Zenodo. Best Practices project 18196 is
+registered and in progress; actual tagged release/deposit, per-file rights
+mapping and broader scientific admission remain separate requirements.
 
 The [prior receiving receipt][badge-prior] verifies PR #299 ancestry and records
 successful Strict, assurance, FAIR-capture and Scorecard runs alongside the
