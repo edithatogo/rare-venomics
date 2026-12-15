@@ -152,7 +152,7 @@ class TestValidationAndLeakageGuards(unittest.TestCase):
             {"alpha": 0.0},
             {"alpha": 1.5},
             {"min_calibration_slope": 1.5, "max_calibration_slope": 1.2},
-            {"min_delta_log_lik": -0.01},
+            {"min_delta_log_likelihood": -0.01},
         ]
         for patch in bad_cases:
             th = dict(mod.default_thresholds())
@@ -329,9 +329,9 @@ class TestDecisionGateScenariosAndCLI(unittest.TestCase):
 
         # Verify orthogonal signal improves both LL and Brier
         orth_ev = receipt["scenarios"]["orthogonal_true_signal"]["evaluation"]
-        assert orth_ev["delta_log_lik"] is not None
+        assert orth_ev["delta_log_likelihood"] is not None
         assert orth_ev["delta_brier"] is not None
-        self.assertGreater(orth_ev["delta_log_lik"]["overall_delta"], 0.02)
+        self.assertGreater(orth_ev["delta_log_likelihood"]["overall_delta"], 0.02)
         self.assertGreater(orth_ev["delta_brier"]["overall_delta"], 0.005)
 
         # Verify overconfident scenario flags calibration_degraded
@@ -347,7 +347,7 @@ class TestDecisionGateScenariosAndCLI(unittest.TestCase):
 
         # Strict thresholds trigger held_no_incremental_information across all blocking checks
         strict_th = dict(mod.default_thresholds())
-        strict_th["min_delta_log_lik"] = 10.0
+        strict_th["min_delta_log_likelihood"] = 10.0
         strict_th["min_delta_brier"] = 10.0
         strict_th["alpha"] = 0.001
         res_held = mod.evaluate_n2_incremental_info(
@@ -355,9 +355,9 @@ class TestDecisionGateScenariosAndCLI(unittest.TestCase):
         )
         self.assertEqual(res_held["verdict"], "held_no_incremental_information")
         joined = " ".join(res_held["blocking_reasons"])
-        self.assertIn("insufficient_delta_log_lik", joined)
+        self.assertIn("insufficient_delta_log_likelihood", joined)
         self.assertIn("insufficient_delta_brier", joined)
-        self.assertIn("non_significant_log_lik_perm_p", joined)
+        self.assertIn("non_significant_log_likelihood_perm_p", joined)
         self.assertIn("non_significant_brier_perm_p", joined)
 
         # Intercept drift degradation check
@@ -494,7 +494,7 @@ class TestDecisionGateScenariosAndCLI(unittest.TestCase):
         res = mod.evaluate_n2_incremental_info(
             base_records, aug_records, n_permutations=2000, n_bootstrap=2000, seed=42
         )
-        dll = res["delta_log_lik"]
+        dll = res["delta_log_likelihood"]
         assert dll is not None
         ci = dll["bootstrap_ci95"]
         expected_overall = (
@@ -568,13 +568,13 @@ class TestDecisionGateScenariosAndCLI(unittest.TestCase):
             base_conv, aug_conv, n_permutations=2000, n_bootstrap=2000, seed=42
         )
         assert res_conv["baseline"] is not None and res_conv["augmented"] is not None
-        assert res_conv["delta_log_lik"] is not None
+        assert res_conv["delta_log_likelihood"] is not None
         self.assertTrue(res_conv["baseline"]["calibration"]["converged"])
         self.assertTrue(res_conv["augmented"]["calibration"]["converged"])
         self.assertFalse(res_conv["calibration_degraded"])
-        conv_ci = res_conv["delta_log_lik"]["bootstrap_ci95"]
+        conv_ci = res_conv["delta_log_likelihood"]["bootstrap_ci95"]
         self.assertAlmostEqual(
-            conv_ci["point_estimate"], res_conv["delta_log_lik"]["overall_delta"], places=12
+            conv_ci["point_estimate"], res_conv["delta_log_likelihood"]["overall_delta"], places=12
         )
         self.assertLessEqual(conv_ci["ci95_low"], 0.0)
         self.assertLessEqual(conv_ci["ci95_low"], conv_ci["point_estimate"])

@@ -61,7 +61,7 @@
             "n_bins": 10,
             "slope": 0.9786719103728702
           },
-          "mean_log_lik": -0.5322444697005471,
+          "mean_log_likelihood": -0.5322444697005471,
           "mean_log_loss": 0.5322444697005471
         },
         "baseline": {
@@ -74,15 +74,15 @@
             "n_bins": 10,
             "slope": 1.029228600940865
           },
-          "mean_log_lik": -0.53202803473413,
+          "mean_log_likelihood": -0.53202803473413,
           "mean_log_loss": 0.53202803473413
         },
         "blocking_reasons": [
-          "insufficient_delta_log_lik: -0.0002 < 0.02",
+          "insufficient_delta_log_likelihood: -0.0002 < 0.02",
           "insufficient_delta_brier: 0.0003 < 0.005",
-          "non_significant_log_lik_perm_p: 0.5257 > 0.05",
+          "non_significant_log_likelihood_perm_p: 0.5257 > 0.05",
           "non_significant_brier_perm_p: 0.4583 > 0.05",
-          "log_lik_bootstrap_ci_crosses_zero: ci95_low=-0.0131",
+          "log_likelihood_bootstrap_ci_crosses_zero: ci95_low=-0.0131",
           "brier_bootstrap_ci_crosses_zero: ci95_low=-0.0045"
         ],
         "calibration_degraded": false,
@@ -107,7 +107,7 @@
           "unit_mean_delta": 0.0002698411700897574
         },
         "delta_ece": -0.007733151389252194,
-        "delta_log_lik": {
+        "delta_log_likelihood": {
           "bootstrap_ci95": {
             "ci95_high": 0.01138361280013014,
             "ci95_low": -0.013104188182531121,
@@ -140,10 +140,10 @@
           "max_calibration_intercept_abs": 0.4,
           "max_calibration_slope": 1.5,
           "max_ece_degradation": 0.05,
-          "max_log_lik_degradation": 0.02,
+          "max_log_likelihood_degradation": 0.02,
           "min_calibration_slope": 0.65,
           "min_delta_brier": 0.005,
-          "min_delta_log_lik": 0.02
+          "min_delta_log_likelihood": 0.02
         },
         "verdict": "held_no_incremental_information"
       },
@@ -166,7 +166,7 @@
             "n_bins": 10,
             "slope": 0.8939363417445823
           },
-          "mean_log_lik": -0.5281157100141977,
+          "mean_log_likelihood": -0.5281157100141977,
           "mean_log_loss": 0.5281157100141977
         },
         "baseline": {
@@ -179,7 +179,7 @@
             "n_bins": 10,
             "slope": 0.86657433073361
           },
-          "mean_log_lik": -0.6487463214724072,
+          "mean_log_likelihood": -0.6487463214724072,
           "mean_log_loss": 0.6487463214724072
         },
         "blocking_reasons": [],
@@ -205,7 +205,7 @@
           "unit_mean_delta": 0.05461084081323658
         },
         "delta_ece": -0.05713858527075401,
-        "delta_log_lik": {
+        "delta_log_likelihood": {
           "bootstrap_ci95": {
             "ci95_high": 0.2147396146901381,
             "ci95_low": 0.021843120214116014,
@@ -238,10 +238,10 @@
           "max_calibration_intercept_abs": 0.4,
           "max_calibration_slope": 1.5,
           "max_ece_degradation": 0.05,
-          "max_log_lik_degradation": 0.02,
+          "max_log_likelihood_degradation": 0.02,
           "min_calibration_slope": 0.65,
           "min_delta_brier": 0.005,
-          "min_delta_log_lik": 0.02
+          "min_delta_log_likelihood": 0.02
         },
         "verdict": "admit_incremental_e6"
       },
@@ -264,7 +264,7 @@
             "n_bins": 10,
             "slope": 0.29510987780863185
           },
-          "mean_log_lik": -0.8712791961173044,
+          "mean_log_likelihood": -0.8712791961173044,
           "mean_log_loss": 0.8712791961173044
         },
         "baseline": {
@@ -277,14 +277,14 @@
             "n_bins": 10,
             "slope": 0.8997389402952661
           },
-          "mean_log_lik": -0.6000406185934827,
+          "mean_log_likelihood": -0.6000406185934827,
           "mean_log_loss": 0.6000406185934827
         },
         "blocking_reasons": [
           "ece_degraded: delta_ece=0.1207 > 0.05",
           "calibration_slope_out_of_bounds: slope_aug=0.2951 (base=0.8997)",
           "brier_degraded: delta_brier=-0.0434 < -0.01",
-          "log_lik_degraded: delta_log_lik=-0.2712 < -0.02"
+          "log_likelihood_degraded: delta_log_likelihood=-0.2712 < -0.02"
         ],
         "calibration_degraded": true,
         "dataset_sha256": "ed52dcc0a8eedc00543023f90a47ed96e36e27e17cce5f1ce59e6b5442d2e026",
@@ -308,7 +308,7 @@
           "unit_mean_delta": -0.04335493750813149
         },
         "delta_ece": 0.12070978276017906,
-        "delta_log_lik": {
+        "delta_log_likelihood": {
           "bootstrap_ci95": {
             "ci95_high": -0.10420187710946395,
             "ci95_low": -0.4541659163099508,
@@ -341,10 +341,10 @@
           "max_calibration_intercept_abs": 0.4,
           "max_calibration_slope": 1.5,
           "max_ece_degradation": 0.05,
-          "max_log_lik_degradation": 0.02,
+          "max_log_likelihood_degradation": 0.02,
           "min_calibration_slope": 0.65,
           "min_delta_brier": 0.005,
-          "min_delta_log_lik": 0.02
+          "min_delta_log_likelihood": 0.02
         },
         "verdict": "rejected_calibration_degradation"
       },
@@ -367,7 +367,7 @@
             "n_bins": 10,
             "slope": 1.055182035889033
           },
-          "mean_log_lik": -0.5394235562336875,
+          "mean_log_likelihood": -0.5394235562336875,
           "mean_log_loss": 0.5394235562336875
         },
         "baseline": {
@@ -380,15 +380,15 @@
             "n_bins": 10,
             "slope": 1.0734676429671959
           },
-          "mean_log_lik": -0.5382989091895215,
+          "mean_log_likelihood": -0.5382989091895215,
           "mean_log_loss": 0.5382989091895215
         },
         "blocking_reasons": [
-          "insufficient_delta_log_lik: -0.0011 < 0.02",
+          "insufficient_delta_log_likelihood: -0.0011 < 0.02",
           "insufficient_delta_brier: -0.0004 < 0.005",
-          "non_significant_log_lik_perm_p: 0.6172 > 0.05",
+          "non_significant_log_likelihood_perm_p: 0.6172 > 0.05",
           "non_significant_brier_perm_p: 0.6197 > 0.05",
-          "log_lik_bootstrap_ci_crosses_zero: ci95_low=-0.0080",
+          "log_likelihood_bootstrap_ci_crosses_zero: ci95_low=-0.0080",
           "brier_bootstrap_ci_crosses_zero: ci95_low=-0.0035"
         ],
         "calibration_degraded": false,
@@ -413,7 +413,7 @@
           "unit_mean_delta": -0.00043994617063836274
         },
         "delta_ece": -0.03543702504329485,
-        "delta_log_lik": {
+        "delta_log_likelihood": {
           "bootstrap_ci95": {
             "ci95_high": 0.005508779597914439,
             "ci95_low": -0.00800883971884675,
@@ -446,10 +446,10 @@
           "max_calibration_intercept_abs": 0.4,
           "max_calibration_slope": 1.5,
           "max_ece_degradation": 0.05,
-          "max_log_lik_degradation": 0.02,
+          "max_log_likelihood_degradation": 0.02,
           "min_calibration_slope": 0.65,
           "min_delta_brier": 0.005,
-          "min_delta_log_lik": 0.02
+          "min_delta_log_likelihood": 0.02
         },
         "verdict": "held_no_incremental_information"
       },
@@ -468,10 +468,10 @@
     "max_calibration_intercept_abs": 0.4,
     "max_calibration_slope": 1.5,
     "max_ece_degradation": 0.05,
-    "max_log_lik_degradation": 0.02,
+    "max_log_likelihood_degradation": 0.02,
     "min_calibration_slope": 0.65,
     "min_delta_brier": 0.005,
-    "min_delta_log_lik": 0.02
+    "min_delta_log_likelihood": 0.02
   },
   "tracks": [
     "T05"

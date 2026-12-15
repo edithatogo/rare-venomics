@@ -37,14 +37,14 @@ FLOAT_TOLERANCE = 1e-12
 SYNTHETIC_PROB_EPS = 1e-6
 
 DEFAULT_ALPHA = 0.05
-DEFAULT_MIN_DELTA_LOG_LIK = 0.02
+DEFAULT_MIN_DELTA_LOG_LIKELIHOOD = 0.02
 DEFAULT_MIN_DELTA_BRIER = 0.005
 DEFAULT_MAX_ECE_DEGRADATION = 0.05
 DEFAULT_MIN_CALIBRATION_SLOPE = 0.65
 DEFAULT_MAX_CALIBRATION_SLOPE = 1.50
 DEFAULT_MAX_CALIBRATION_INTERCEPT_ABS = 0.40
 DEFAULT_MAX_BRIER_DEGRADATION = 0.01
-DEFAULT_MAX_LOG_LIK_DEGRADATION = 0.02
+DEFAULT_MAX_LOG_LIKELIHOOD_DEGRADATION = 0.02
 
 SCOPE_NOTICE = (
     "offline_synthetic_qualification_only; promotes_t05_results=False; "
@@ -114,7 +114,7 @@ class CalibrationMetrics(TypedDict):
 
 
 class ArmSummary(TypedDict):
-    mean_log_lik: float
+    mean_log_likelihood: float
     mean_log_loss: float
     brier_score: float
     calibration: CalibrationMetrics
@@ -146,14 +146,14 @@ class MetricDeltaInference(TypedDict):
 
 class N2GateThresholds(TypedDict):
     alpha: float
-    min_delta_log_lik: float
+    min_delta_log_likelihood: float
     min_delta_brier: float
     max_ece_degradation: float
     min_calibration_slope: float
     max_calibration_slope: float
     max_calibration_intercept_abs: float
     max_brier_degradation: float
-    max_log_lik_degradation: float
+    max_log_likelihood_degradation: float
 
 
 class N2EvaluationResult(TypedDict):
@@ -172,7 +172,7 @@ class N2EvaluationResult(TypedDict):
     dataset_sha256: str | None
     baseline: ArmSummary | None
     augmented: ArmSummary | None
-    delta_log_lik: MetricDeltaInference | None
+    delta_log_likelihood: MetricDeltaInference | None
     delta_brier: MetricDeltaInference | None
     delta_ece: float | None
     thresholds: N2GateThresholds
@@ -219,14 +219,14 @@ def default_thresholds() -> N2GateThresholds:
     """Return frozen default thresholds for the T05.05 N2 incremental gate."""
     return {
         "alpha": DEFAULT_ALPHA,
-        "min_delta_log_lik": DEFAULT_MIN_DELTA_LOG_LIK,
+        "min_delta_log_likelihood": DEFAULT_MIN_DELTA_LOG_LIKELIHOOD,
         "min_delta_brier": DEFAULT_MIN_DELTA_BRIER,
         "max_ece_degradation": DEFAULT_MAX_ECE_DEGRADATION,
         "min_calibration_slope": DEFAULT_MIN_CALIBRATION_SLOPE,
         "max_calibration_slope": DEFAULT_MAX_CALIBRATION_SLOPE,
         "max_calibration_intercept_abs": DEFAULT_MAX_CALIBRATION_INTERCEPT_ABS,
         "max_brier_degradation": DEFAULT_MAX_BRIER_DEGRADATION,
-        "max_log_lik_degradation": DEFAULT_MAX_LOG_LIK_DEGRADATION,
+        "max_log_likelihood_degradation": DEFAULT_MAX_LOG_LIKELIHOOD_DEGRADATION,
     }
 
 
@@ -278,7 +278,7 @@ def _validate_thresholds(thresholds: Mapping[str, object]) -> N2GateThresholds:
     if alpha > 1.0:
         raise ValueError("thresholds.alpha must be <= 1.0")
     min_dll = _require_finite_float(
-        thresholds.get("min_delta_log_lik"), "thresholds.min_delta_log_lik"
+        thresholds.get("min_delta_log_likelihood"), "thresholds.min_delta_log_likelihood"
     )
     min_db = _require_finite_float(thresholds.get("min_delta_brier"), "thresholds.min_delta_brier")
     max_ece_deg = _require_finite_float(
@@ -304,7 +304,8 @@ def _validate_thresholds(thresholds: Mapping[str, object]) -> N2GateThresholds:
         thresholds.get("max_brier_degradation"), "thresholds.max_brier_degradation"
     )
     max_ll_deg = _require_finite_float(
-        thresholds.get("max_log_lik_degradation"), "thresholds.max_log_lik_degradation"
+        thresholds.get("max_log_likelihood_degradation"),
+        "thresholds.max_log_likelihood_degradation",
     )
     if any(
         val < 0.0 for val in (min_dll, min_db, max_ece_deg, max_int_abs, max_brier_deg, max_ll_deg)
@@ -312,14 +313,14 @@ def _validate_thresholds(thresholds: Mapping[str, object]) -> N2GateThresholds:
         raise ValueError("N2 gate thresholds must be non-negative")
     return {
         "alpha": alpha,
-        "min_delta_log_lik": min_dll,
+        "min_delta_log_likelihood": min_dll,
         "min_delta_brier": min_db,
         "max_ece_degradation": max_ece_deg,
         "min_calibration_slope": min_slope,
         "max_calibration_slope": max_slope,
         "max_calibration_intercept_abs": max_int_abs,
         "max_brier_degradation": max_brier_deg,
-        "max_log_lik_degradation": max_ll_deg,
+        "max_log_likelihood_degradation": max_ll_deg,
     }
 
 
@@ -592,7 +593,7 @@ def summarize_arm(
     )
     ece = compute_ece(y_true, probs, n_bins=n_bins)
     return {
-        "mean_log_lik": mean_ll,
+        "mean_log_likelihood": mean_ll,
         "mean_log_loss": -mean_ll,
         "brier_score": brier,
         "calibration": {
@@ -770,7 +771,7 @@ def evaluate_n2_incremental_info(
     base_summary = summarize_arm(y_all, p_base_all, n_bins=n_bins)
     aug_summary = summarize_arm(y_all, p_aug_all, n_bins=n_bins)
 
-    overall_delta_ll = aug_summary["mean_log_lik"] - base_summary["mean_log_lik"]
+    overall_delta_ll = aug_summary["mean_log_likelihood"] - base_summary["mean_log_likelihood"]
     overall_delta_brier = base_summary["brier_score"] - aug_summary["brier_score"]
     delta_ece = aug_summary["calibration"]["ece"] - base_summary["calibration"]["ece"]
 
@@ -846,10 +847,10 @@ def evaluate_n2_incremental_info(
             f"brier_degraded: delta_brier={overall_delta_brier:.4f} < "
             f"-{active_thresholds['max_brier_degradation']}"
         )
-    if overall_delta_ll < -active_thresholds["max_log_lik_degradation"]:
+    if overall_delta_ll < -active_thresholds["max_log_likelihood_degradation"]:
         calibration_reasons.append(
-            f"log_lik_degraded: delta_log_lik={overall_delta_ll:.4f} < "
-            f"-{active_thresholds['max_log_lik_degradation']}"
+            f"log_likelihood_degraded: delta_log_likelihood={overall_delta_ll:.4f} < "
+            f"-{active_thresholds['max_log_likelihood_degradation']}"
         )
 
     calibration_degraded = bool(calibration_reasons)
@@ -859,10 +860,10 @@ def evaluate_n2_incremental_info(
         verdict: N2Verdict = "rejected_calibration_degradation"
         role: PublicationRole = "stop_e6_calibration_failure"
     else:
-        if overall_delta_ll < active_thresholds["min_delta_log_lik"]:
+        if overall_delta_ll < active_thresholds["min_delta_log_likelihood"]:
             blocking_reasons.append(
-                f"insufficient_delta_log_lik: {overall_delta_ll:.4f} < "
-                f"{active_thresholds['min_delta_log_lik']}"
+                f"insufficient_delta_log_likelihood: {overall_delta_ll:.4f} < "
+                f"{active_thresholds['min_delta_log_likelihood']}"
             )
         if overall_delta_brier < active_thresholds["min_delta_brier"]:
             blocking_reasons.append(
@@ -871,7 +872,7 @@ def evaluate_n2_incremental_info(
             )
         if ll_sf["p_value_one_sided_upper"] > active_thresholds["alpha"]:
             blocking_reasons.append(
-                f"non_significant_log_lik_perm_p: {ll_sf['p_value_one_sided_upper']:.4g} > "
+                f"non_significant_log_likelihood_perm_p: {ll_sf['p_value_one_sided_upper']:.4g} > "
                 f"{active_thresholds['alpha']}"
             )
         if brier_sf["p_value_one_sided_upper"] > active_thresholds["alpha"]:
@@ -881,7 +882,7 @@ def evaluate_n2_incremental_info(
             )
         if ll_boot["ci95_low"] <= 0.0:
             blocking_reasons.append(
-                f"log_lik_bootstrap_ci_crosses_zero: ci95_low={ll_boot['ci95_low']:.4f}"
+                f"log_likelihood_bootstrap_ci_crosses_zero: ci95_low={ll_boot['ci95_low']:.4f}"
             )
         if brier_boot["ci95_low"] <= 0.0:
             blocking_reasons.append(
@@ -911,7 +912,7 @@ def evaluate_n2_incremental_info(
         "dataset_sha256": dataset["dataset_sha256"],
         "baseline": base_summary,
         "augmented": aug_summary,
-        "delta_log_lik": {
+        "delta_log_likelihood": {
             "overall_delta": overall_delta_ll,
             "unit_mean_delta": ll_sf["observed_mean_delta"],
             "sign_flip": ll_sf,
@@ -969,7 +970,7 @@ def evaluate_n2_gate_safe(
             "dataset_sha256": None,
             "baseline": None,
             "augmented": None,
-            "delta_log_lik": None,
+            "delta_log_likelihood": None,
             "delta_brier": None,
             "delta_ece": None,
             "thresholds": active_thresholds,
@@ -1303,7 +1304,7 @@ def render_qualification_markdown(receipt: QualificationReceipt) -> str:
     ]
     for name, item in receipt["scenarios"].items():
         ev = item["evaluation"]
-        dll = ev["delta_log_lik"]
+        dll = ev["delta_log_likelihood"]
         db = ev["delta_brier"]
         base = ev["baseline"]
         aug = ev["augmented"]

@@ -10,7 +10,7 @@
   "pull_request": null,
   "acceptance": [
     "Strictly enforce family/participant-grouped out-of-fold evaluation, failing closed on duplicate subject_id within folds, subject_id or family_id straddling folds, non-finite or boundary/out-of-range probabilities, non-binary labels, and mismatched subject, family, fold, or outcome alignments between E4/E5 baseline and E4/E5+E6 augmented arms.",
-    "Compute exact out-of-fold log-likelihood delta (delta_log_lik), Brier score delta (delta_brier), pure-stdlib damped Newton-Raphson logistic recalibration slope and intercept, Expected Calibration Error (ECE) before vs after E6, paired subject/family sign-flip permutation p-values (exact enumeration for n_units <= 16 and seeded Monte Carlo with Phipson-Smyth (count + 1)/(B + 1) correction for n_units > 16), and paired cluster-bootstrap 95% confidence intervals.",
+    "Compute exact out-of-fold log-likelihood delta (delta_log_likelihood), Brier score delta (delta_brier), pure-stdlib damped Newton-Raphson logistic recalibration slope and intercept, Expected Calibration Error (ECE) before vs after E6, paired subject/family sign-flip permutation p-values (exact enumeration for n_units <= 16 and seeded Monte Carlo with Phipson-Smyth (count + 1)/(B + 1) correction for n_units > 16), and paired cluster-bootstrap 95% confidence intervals.",
     "Enforce the explicit T05.05 N2 decision gate (admit_incremental_e6, held_no_incremental_information, rejected_calibration_degradation, invalid_leakage_or_schema) across four deterministic synthetic control scenarios (QUALIFICATION_SEED=20261215) plus fail-closed leakage probes, preserving promotes_t05_results=false, admits_real_cohorts=false, and synthetic_only=true.",
     "Provide CLI supporting --output-json, --output-md, --check, and --help; achieve at least 98 percent branch coverage under PYTHONWARNINGS=error with stdlib-only unittest suite, passing Ruff lint/format, strict Pyright, contract checks, receiving audit, and zero ownership conflicts."
   ],
@@ -38,17 +38,17 @@
     {
       "kind": "implementation",
       "path": "scripts/t05_n2_incremental_info.py",
-      "sha256": "1f659d45df6c287622181cda9553a72737c0b716569ab267bf6670531fcea8e6"
+      "sha256": "87daa0593005c97d707ea8b4dbcbdf62e8c14834cc6e7a18adb96d57276ede1b"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_t05_n2_incremental_info.py",
-      "sha256": "691d7ae6299ed9c96436fdf279cb5654980244b63c71ecd6e05526c035d62865"
+      "sha256": "07850ce754af2db4dfd428c38d9dc26da838f71a9efb1d925c3ce3cf7fbfa39b"
     },
     {
       "kind": "execution",
       "path": "research/qualification/t05-n2-incremental-info-2026-12-15/receipt.json",
-      "sha256": "57bfc9e18891dbd4a1ff2bb5f21e57bb2dfb2c9ed1dc93cadc66d7bbfc044fbe"
+      "sha256": "855782e71b2b4de4e68f4ad3a32443e4ae66d81b18700894756a34a2dd0fad4b"
     },
     {
       "kind": "implementation",
