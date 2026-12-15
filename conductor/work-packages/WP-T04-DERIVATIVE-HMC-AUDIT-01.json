@@ -1,0 +1,62 @@
+{
+  "id": "WP-T04-DERIVATIVE-HMC-AUDIT-01",
+  "objective": "Implement the offline T04.08 derivative, exact Hessian, symplectic Leapfrog HMC, and centered vs. non-centered Neal's funnel geometry qualification harness for normal-normal hierarchical models (eta = log(tau) with exact log-Jacobian) using Python 3.11+ standard library only, without admitting real cohorts or promoting T04.results.",
+  "status": "active",
+  "milestones": [
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/t04-derivative-hmc-audit-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Implement exact analytic gradients and Hessians, forward-mode hyperdual AD gradients and Hessians, and centered finite-difference gradient/Hessian parity checks for both centered (theta_k ~ N(mu, tau^2)) and non-centered (z_k ~ N(0, 1), theta_k = mu + tau * z_k) normal-normal hierarchical parameterizations with eta = log(tau) and exact log-Jacobian.",
+    "Verify exact log-density equivalence between centered and non-centered parameterizations modulo the K * eta change-of-variables log-Jacobian.",
+    "Implement a deterministic pure-stdlib symplectic Leapfrog HMC integrator and verify exact time-reversibility, fixed-time O(eps^2) Hamiltonian energy conservation scaling (empirical order ~2.0), and centered vs. non-centered Neal's funnel divergence separation across low-information (sigma_k >> tau) and high-information (sigma_k << tau) synthetic regimes.",
+    "Provide deterministic CLI (--output-json, --output-md, --check, --help) with strict input validation, QUALIFICATION_SEED=20261215, promotes_t04_results=false, admits_real_cohorts=false, MD013/MD022/MD047 Markdown compliance, strict ruff and pyright compliance, contract and receiving-audit compliance, and >= 98 percent branch coverage under PYTHONWARNINGS=error using stdlib only."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t04-hierarchical/spec.md",
+    "conductor/tracks/t04-hierarchical/plan.md",
+    "scripts/t04_sbc_gradient_audit.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T04-DERIVATIVE-HMC-AUDIT-01.json",
+        "scripts/t04_derivative_hmc_audit.py",
+        "scripts/tests/test_t04_derivative_hmc_audit.py",
+        "research/qualification/t04-derivative-hmc-audit-2026-12-15/README.md",
+        "research/qualification/t04-derivative-hmc-audit-2026-12-15/summary.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t04_derivative_hmc_audit.py",
+      "sha256": "b27d193653eccc4f2bc2b486a33fc6cfedf223b027cdf6f09258c2f4da524391"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t04_derivative_hmc_audit.py",
+      "sha256": "f57a04f16fe614afbed5502e5149705ac9c77bb680065b08f7a06b430a844542"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t04-derivative-hmc-audit-2026-12-15/summary.json",
+      "sha256": "1606b00c48f70af5cd38f85f148bd262b88e1ad59628934f5a7bebee7bb7a5cc"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-derivative-hmc-audit-2026-12-15/README.md",
+      "sha256": "6e0eddff3480510b99ee51a87614ef5fdfb7f8d60e12adc6c75b80eae01d6dc3"
+    }
+  ],
+  "exclusions": [
+    "Non-promotion guardrail: offline synthetic T04.08 qualification only (promotes_t04_results=false, admits_real_cohorts=false); does not ingest or admit real clinical cohorts, does not activate E5 on patient data, and does not promote T04.results or modify conductor/dependencies.json, conductor/tracks.md, existing WP-*.json files, tools/hf-release/**, or research/releases/**.",
+    "Strictly disjoint from all existing files on main and all active work-package paths; pure Python 3.11+ standard library only with zero new dependencies."
+  ]
+}
