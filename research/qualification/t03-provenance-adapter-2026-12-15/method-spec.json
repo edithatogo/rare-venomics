@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T03-PROVENANCE-ADAPTER-01",
+  "milestones": [
+    "T03.results"
+  ],
+  "scope": "offline_synthetic_qualification_only; promotes_t03_results=False; admits_real_cohorts=False",
+  "promotes_t03_results": false,
+  "admits_real_cohorts": false,
+  "required_manifest_fields": [
+    "case_ids",
+    "cohort_id",
+    "common_probe_count",
+    "control_ids",
+    "disease_label",
+    "parental_pool",
+    "platform",
+    "pooled_control",
+    "tissue",
+    "total_probe_count"
+  ],
+  "blocking_reasons": [
+    "shared_control_overlap",
+    "shared_case_overlap",
+    "cross_role_participant_overlap",
+    "pooled_control_assay",
+    "pooled_parental_dna",
+    "insufficient_case_arm",
+    "missing_native_controls",
+    "insufficient_control_arm",
+    "incompatible_tissue",
+    "incompatible_platform",
+    "low_common_probe_coverage"
+  ],
+  "replication_labels": [
+    "independent_external_replication",
+    "shared_control_joint_model_required",
+    "corroborative_or_descriptive_only",
+    "blocked_ineligible"
+  ],
+  "n2_dispositions": [
+    "p1_extension",
+    "p2_combined_e5_e6",
+    "supporting_context_only",
+    "hold_or_stop"
+  ],
+  "provenance_thresholds": {
+    "min_cases_per_arm": 5,
+    "min_controls_per_arm": 5,
+    "min_common_probe_coverage": 0.7,
+    "reference_tissue": "whole_blood",
+    "compatible_platforms": [
+      "Illumina450K",
+      "IlluminaEPIC"
+    ]
+  },
+  "n2_thresholds": {
+    "min_independent_cohorts_for_p1": 1,
+    "min_independent_cohorts_for_p2": 2,
+    "min_tested_regions": 10,
+    "min_reference_region_coverage": 0.7,
+    "min_shared_concordant_for_p1": 3,
+    "min_shared_concordant_for_p2": 5,
+    "min_divergent_for_p2": 3,
+    "min_concordant_fraction_for_p1": 0.3
+  },
+  "governance_invariants": [
+    "Blocked cohorts can never be labeled independent_external_replication.",
+    "Shared-control overlaps require joint contrast covariance modeling.",
+    "Non-significant or unresolved regions never count as equivalence.",
+    "Offline synthetic qualification never admits real cohorts or promotes T03.results."
+  ]
+}
