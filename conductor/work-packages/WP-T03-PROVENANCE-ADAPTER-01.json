@@ -1,13 +1,13 @@
 {
   "id": "WP-T03-PROVENANCE-ADAPTER-01",
   "objective": "Implement the offline T03.01/T03.02/T03.05 cohort provenance validator, deterministic bipartite shared-control and participant overlap graph builder, and deterministic N2 decision rubric using Python 3.11+ standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T03.results"
   ],
   "integrator": "root",
   "branch": "science/t03-provenance-adapter-20261215",
-  "pull_request": null,
+  "pull_request": 306,
   "acceptance": [
     "Fail-closed validation of cohort and specimen provenance manifests (cohort_id, disease_label, platform, tissue, case_ids, control_ids, pooled_control, parental_pool, common_probe_count, total_probe_count) rejecting malformed types, booleans as integers, duplicates, within-cohort case/control overlaps, and invalid probe counts.",
     "Build deterministic bipartite control and participant overlap graphs detecting shared controls across cohorts (GSE74432-style overlap), pooled parental DNA, insufficient arm sizes (such as two TBRS or three EPIC cases without native controls), tissue or platform incompatibility, and low common-probe coverage; block every flagged cohort from being labeled independent_external_replication.",
@@ -49,6 +49,18 @@
       "kind": "implementation",
       "path": "research/qualification/t03-provenance-adapter-2026-12-15/t03-provenance-qualification.json",
       "sha256": "7edd0fac47d33ab8dd0b3fc505616e8df90436deba809204f9aaaa24cfb6492a"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "3fdecd35a8e2c948bc47e47d56dfe47850042beb"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "97eb655e0bbd1ce2da9b876cc3253922a46d6591"
     }
   ],
   "exclusions": [

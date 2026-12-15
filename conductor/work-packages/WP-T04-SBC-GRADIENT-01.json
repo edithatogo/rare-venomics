@@ -1,13 +1,13 @@
 {
   "id": "WP-T04-SBC-GRADIENT-01",
   "objective": "Implement the offline T04.04/T04.08 Simulation-Based Calibration (SBC), Posterior Predictive Checks (PPC), and analytic log-posterior gradient verification harness for a normal-normal hierarchical model (mu, eta=log_tau, theta_1..theta_K) with Gaussian hyperpriors and exact log-Jacobian (tau=exp(eta)) using Python standard library only, without admitting real cohorts or promoting T04.results.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T04.results"
   ],
   "integrator": "root",
   "branch": "science/t04-sbc-gradient-20261215",
-  "pull_request": null,
+  "pull_request": 310,
   "acceptance": [
     "Implement exact log-density, log-Jacobian (log|d(tau)/d(eta)| = eta for tau = exp(eta)), and exact analytic gradients for a normal-normal hierarchical model (mu, eta=log_tau, theta_1..theta_K) given (y_i, se_i) and Gaussian/half-normal hyperpriors.",
     "Verify analytic gradients against 4th-order centered finite-difference approximations across diverse unconstrained parameter points reporting max_abs_err and max_rel_err, failing closed when error exceeds tolerance (T04.08 prerequisite before nuts-rs or Turing).",
@@ -50,6 +50,18 @@
       "kind": "implementation",
       "path": "research/qualification/t04-sbc-gradient-2026-12-15/t04-sbc-gradient-qualification.json",
       "sha256": "b7e29043b67ad10f6d259f3d901fbbf4bc1725c46d393e0dadebc983a3cef1fa"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "03832e49ed1a4f1d27a5e70cef76e6ba5d10a208"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "de39bb4b11a6dd0a75aad1f241cd8b5d0585c77c"
     }
   ],
   "exclusions": [

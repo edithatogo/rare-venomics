@@ -1,13 +1,13 @@
 {
   "id": "WP-T02-E1-COVARIATE-01",
   "objective": "Implement the offline T02.06 E1 epigenetic-age and blood-cell composition technical-pair concordance and covariate residualization qualification harness using Python standard library only, without admitting real cohorts or promoting T02.results.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T02.results"
   ],
   "integrator": "root",
   "branch": "science/t02-e1-covariate-audit-20261215",
-  "pull_request": null,
+  "pull_request": 311,
   "acceptance": [
     "Fail-closed validation of paired HM450-versus-EPIC technical-array records (sample_id, technical_pair_id, platform, chronological_age, epigenetic_age, cell_proportions, case_status, probe_m_effect) rejecting missing fields, duplicate (sample_id, platform), booleans as numbers, non-finite values, negative ages, cell proportions outside [0, 1] or sum deviating from 1.0 by more than 1e-4, inconsistent cell panels, and unpaired or contradictory technical replicates.",
     "Pure-stdlib paired platform concordance metrics (Lin's Concordance Correlation Coefficient ccc, Pearson r, bias, MAD, RMSE, and 95 percent Bland-Altman limits of agreement) comparing HM450 and EPIC technical pairs mirroring the GSE86829/GSE86831 same-specimen reference schema on synthetic data only.",
@@ -34,7 +34,20 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "fa6827c09034bc7717f2471b60df000f50a0f854"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "196c6e1a893ea0b9a0ef7b80718e8e834d3460e7"
+    }
+  ],
   "exclusions": [
     "Offline synthetic qualification harness only; does not ingest or admit real GSE86829/GSE86831 or patient-level cohorts and does not promote T02.results or alter conductor/dependencies.json or conductor/tracks.md.",
     "Does not modify any existing file on main, including prior T02 harnesses, historical receipts, or other work packages; adds zero third-party Python or Rust dependencies."
