@@ -8,7 +8,7 @@ protocol freeze, or execution authorisation.
 ## Decision
 
 | Stage | Status | Evidence |
-|-------|--------|----------|
+| --- | --- | --- |
 | Native R reference route (SeSAMe 1.28.1, limma 3.66.0, missMethyl 1.44.0, BiasedUrn 2.0.12, GO.db/org.Hs.eg.db 3.22.0, minfi 1.56.0, HM450 hg19 annotation 0.6.1) | **Selected** | [Native reference candidate](selected-contract.md#native-reference-candidate), [PR #17 receiving](https://github.com/edithatogo/rare-omics-atlas/pull/17), [PR #23/24 corrected control route](https://github.com/edithatogo/rare-omics-atlas/pull/24), [PR #27 regional acceptance](https://github.com/edithatogo/rare-venomics/pull/27), [PR #55 full reference and named-consumer receiving](https://github.com/edithatogo/rare-venomics/pull/55), [private selected40 QC execution](https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t01-selected40-qc-execution-2026-12-10.json), [canonical history](https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json) |
 | Rust limma-rust route (LM00–LM03) | **Held** | [Full-exchange receiving](https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json) (722 n22 / 20 n18 relative-t failures), [synthetic qualification](https://github.com/edithatogo/rare-venomics/blob/main/scripts/qualify_limma.py), [WP-LIMMA-FOLLOWON-01](https://github.com/edithatogo/rare-venomics/blob/main/conductor/work-packages/WP-LIMMA-FOLLOWON-01.json), [WP-LIMMA-PIN-REPAIR-01](https://github.com/edithatogo/rare-venomics/blob/main/conductor/work-packages/WP-LIMMA-PIN-REPAIR-01.json) |
 | Rust optional branches (LM04–LM05) | **Not started** | [Dependencies conditional_rust_route](https://github.com/edithatogo/rare-venomics/blob/main/conductor/dependencies.json) |
@@ -37,8 +37,7 @@ compatibility exchange on 408,966-feature HM450 matrices retains 722 n22 and
 20 n18 relative-t failures (maximum absolute delta ~7e-11 in t-statistic)
 attributable to OpenBLAS/LAPACK dispatch differences. Per the
 [rust_fallback][rust-fallback] declaration, the qualified reference route does
-not depend on completion of
-the optional Rust route.
+not depend on completion of the optional Rust route.
 
 The SeSAMe.rs workspace (SRS-02 raw signals, SRS-03 Q/C preprocessing, DPB
 atomic rollback) is synthetically qualified on invented fixtures only;
@@ -47,9 +46,13 @@ cohort admission remain unqualified and held.
 
 ## Feeding T02/T03
 
-Only the **selected native R reference route** may feed `T02.results` (Kabuki
-regional/pathway inference) and `T03` (cross-disease contrast). The held Rust
-route and SeSAMe.rs stages are not admitted for scientific consumption.
+Only the **selected native R reference route** is authorised for the qualified
+first-CpG route. The held Rust route and SeSAMe.rs stages are not admitted for
+scientific consumption. Downstream regional/pathway inference (`T02.results`)
+and cross-disease contrasts (`T03`) receive no automatic acceptance from this
+first-CpG backend selection and remain conditional on separate estimand
+freezes, cohort admission, and covariance/inter-gene correlation qualification
+under `WP-T02-REGIONAL-PATHWAY-01` and `T03`.
 
 ## Execution route compliance
 
@@ -62,23 +65,31 @@ route and SeSAMe.rs stages are not admitted for scientific consumption.
 
 ## Evidence links
 
-| Evidence | Path / URL |
-|----------|------------|
-| Full-exchange receiving (Rust) | `research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json` |
-| Native reference candidate | `research/qualification/t07-native-reference-candidate.md` |
-| Canonical Kabuki admission history | `research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json` |
-| Selected40 QC execution | `research/qualification/t01-selected40-qc-execution-2026-12-10.json` |
-| Selected40 primary M independent review | `research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json` |
-| Protocol freeze | `research/qualification/first-science-2026-12-10/protocol.md` (SHA-256 `86911df6...`) |
-| N1 search receipt | `research/qualification/first-science-2026-12-10/n1-search-2026-12-10.json` |
-| Synthetic Rust qualification script | `scripts/qualify_limma.py` |
-| Synthetic SeSAMe.rs SRS-02 qualification | `research/qualification/sesame-rs-srs02-signals-2026-12-12.md` |
-| Synthetic SeSAMe.rs SRS-03 qualification | `research/qualification/sesame-rs-srs03-qc-2026-12-12.md` |
+- Full-exchange receiving (Rust):
+  `research/qualification/pr188-follow-on-2026-12-12/full-exchange-receiving.json`
+- Native reference candidate:
+  `research/qualification/t07-native-reference-candidate.md`
+- Canonical Kabuki admission history:
+  `research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json`
+- Selected40 QC execution:
+  `research/qualification/t01-selected40-qc-execution-2026-12-10.json`
+- Selected40 primary M independent review:
+  `research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json`
+- Protocol freeze (SHA-256 `86911df6...`):
+  `research/qualification/first-science-2026-12-10/protocol.md`
+- N1 search receipt:
+  `research/qualification/first-science-2026-12-10/n1-search-2026-12-10.json`
+- Synthetic Rust qualification script:
+  `scripts/qualify_limma.py`
+- Synthetic SeSAMe.rs SRS-02 qualification:
+  `research/qualification/sesame-rs-srs02-signals-2026-12-12.md`
+- Synthetic SeSAMe.rs SRS-03 qualification:
+  `research/qualification/sesame-rs-srs03-qc-2026-12-12.md`
 
 ## Limitations
 
-- This acceptance covers backend selection only. Scientific admission of
-  cohorts, regional/pathway results (`T02.results`), cross-disease contrasts
+- This acceptance covers first-CpG backend selection only. Scientific admission
+  of cohorts, regional/pathway results (`T02.results`), cross-disease contrasts
   (`T03`), and replication remain separate gates.
 - The held Rust route may be revisited if a demonstrated consumer blocker
   requires it; no mandatory porting queue exists.
@@ -90,10 +101,12 @@ route and SeSAMe.rs stages are not admitted for scientific consumption.
 
 ## Milestone status
 
-`T07.selected_backend` → **complete** (this acceptance record)
-`T07.limma_parity` → **held** (conditional on Rust route full-scale
-compatibility)
-`T02.results` → **unblocked** (native R reference route selected and
-qualified)
+- `T07.selected_backend` → **complete** (first-CpG native R reference route
+  selected in this acceptance record)
+- `T07.limma_parity` → **held** (conditional on Rust route full-scale
+  compatibility)
+- `T02.results` → **conditional** (first-CpG backend selection is complete,
+  while regional/pathway readiness remains gated on separate estimand freezes
+  and covariance/inter-gene correlation qualification on the admitted cohort)
 
 [rust-fallback]: https://github.com/edithatogo/rare-venomics/blob/main/conductor/dependencies.json
