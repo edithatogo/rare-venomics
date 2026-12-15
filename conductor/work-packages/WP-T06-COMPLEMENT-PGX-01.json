@@ -1,0 +1,70 @@
+{
+  "id": "WP-T06-COMPLEMENT-PGX-01",
+  "objective": "Implement the offline T06 shared aggregate native PGx reference replay validator (ClinPGx/PharmGKB, CPIC, PharmVar non-independence deduplication with preserved CYP3A5 single-call scope) and the GSE261305/PXD003403 complement disease and proteomics preflight schema/species-orthology contract enforcing Issue #117 safety boundaries using Python 3.11+ standard library only.",
+  "status": "active",
+  "milestones": [
+    "T06.pgx_reference",
+    "T06.toxicology_sources"
+  ],
+  "integrator": "root",
+  "branch": "feat/t06-complement-pgx-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Validate simple aggregate PGx reference rows across pinned ClinPGx/PharmGKB, CPIC, and PharmVar sources with mandatory source_identity, release_version, and license_spdx, segregating literal_only_held records, deduplicating non-independent CPIC rows reused inside ClinPGx/PharmGKB, and keeping CYP3A5 single-call scope untouched.",
+    "Validate GSE261305 complement disease transcriptomic and PXD003403 bottom-up venom proteomics schemas and species-orthology crosswalks while preserving MSV000079351/PXD004160 distinction and retaining explicit feasibility holds.",
+    "Enforce fail-closed Issue #117 safety guards rejecting personal genotypes, clinical prescribing advice, and toxin activity, binding, or sequence-function design payloads.",
+    "Emit deterministic synthetic qualification bundle (receipt.json, review.json, MD013/MD022/MD047-compliant README.md) bound to main 2043a51896f6999103bee2c1982a0547680291d9 with admits_real_cohorts=false, promotes_t06=false, clinical_advice_blocked=true, and toxin_design_blocked=true.",
+    "Pass repo_context bootstrap, check_contracts, work_package_receiving_audit, ruff lint/format, strict pyright typing, PYTHONWARNINGS=error unittest suite with >=98% branch coverage, and git diff --check."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t06-toxin/spec.md",
+    "conductor/tracks/t06-toxin/plan.md",
+    "research/qualification/t06-reference-reconciliation-2026-12-14/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T06-COMPLEMENT-PGX-01.json",
+        "scripts/t06_complement_pgx_contract.py",
+        "scripts/tests/test_t06_complement_pgx_contract.py",
+        "research/qualification/t06-complement-pgx-2026-12-15/README.md",
+        "research/qualification/t06-complement-pgx-2026-12-15/receipt.json",
+        "research/qualification/t06-complement-pgx-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t06_complement_pgx_contract.py",
+      "sha256": "81d972b9da2ec8ec169204453469df6c455cc8027029a6eb79c86ba15a0936e7"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t06_complement_pgx_contract.py",
+      "sha256": "56552f24b3c178e996bc775dcda358057bfe1c2bc42e1340664355ddf0e0ad93"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-complement-pgx-2026-12-15/README.md",
+      "sha256": "2310804e2dfe1154b5819422087d51cd60ccf61fa6f8dcb1565b23c9aef7f515"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-complement-pgx-2026-12-15/receipt.json",
+      "sha256": "3197587945b0c1bc8d5b1f9d0c29e72ddaab6f45a8ee17570b59e0f5f6a08786"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-complement-pgx-2026-12-15/review.json",
+      "sha256": "8cd4a2459e4d11278397f507274e3af186622f4f64fddb49a0e2e449e00aa6dd"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification contract only; does not admit real cohorts, ingest personal genotypes, emit clinical prescribing advice, model toxin activity/binding/sequence-function design, or promote T06 milestones.",
+    "Does not touch conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, research/releases/**, or any other active work-package paths; adds zero third-party dependencies."
+  ]
+}

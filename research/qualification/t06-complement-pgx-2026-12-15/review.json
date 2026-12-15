@@ -1,0 +1,33 @@
+{
+  "acceptance_limit": "Synthetic qualification verifies contract code only; real cohort admission, upstream licensing review, and T06 milestone promotion remain separately gated.",
+  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "checks_summary": {
+    "all_checks_passed": true,
+    "passed_scenarios": 8,
+    "total_scenarios": 8
+  },
+  "governance": {
+    "admits_real_cohorts": false,
+    "clinical_advice_blocked": true,
+    "cyp3a5_single_call_scope_preserved": true,
+    "personal_genotype_blocked": true,
+    "promotes_t06": false,
+    "toxin_design_blocked": true
+  },
+  "milestones": [
+    "T06.pgx_reference",
+    "T06.toxicology_sources"
+  ],
+  "repository": "edithatogo/rare-venomics",
+  "review_kind": "Deterministic offline contract verification; no human approval, clinical endorsement, or milestone promotion inferred.",
+  "schema_version": 1,
+  "status": "no_remaining_blocking_findings",
+  "verified_invariants": [
+    "Mandatory source_identity, release_version, and license_spdx on PGx rows",
+    "Non-independence deduplication prevents CPIC-in-ClinPGx double counting",
+    "CYP3A5 single-call scope remains preserved untouched",
+    "GSE261305/PXD003403 schema and species-orthology crosswalks fail closed",
+    "Issue #117 personal genotype, clinical advice, and toxin design blocked"
+  ],
+  "work_package": "WP-T06-COMPLEMENT-PGX-01"
+}
