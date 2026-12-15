@@ -289,8 +289,8 @@ def compare_cross_disease_regions(
     staged: list[dict[str, object]] = []
 
     for region_id in all_regions:
-        ref_r = ref_by_region.get(region_id)
-        cmp_r = cmp_by_region.get(region_id)
+        ref_r: DiseaseRegionEffect | None = ref_by_region.get(region_id)
+        cmp_r: DiseaseRegionEffect | None = cmp_by_region.get(region_id)
         if not admitted:
             p_div_family.append(None)
             p_shared_family.append(None)
@@ -340,14 +340,14 @@ def compare_cross_disease_regions(
 
     regions_out: list[ContrastClassification] = []
     for idx, item in enumerate(staged):
-        region_id = str(item["region_id"])
-        ref_r = item["ref"]
-        cmp_r = item["cmp"]
-        held = item["held"]
-        ref_dis = ref_r["disease"] if isinstance(ref_r, dict) else None
-        cmp_dis = cmp_r["disease"] if isinstance(cmp_r, dict) else None
-        ref_eff = float(ref_r["effect"]) if isinstance(ref_r, dict) else None
-        cmp_eff = float(cmp_r["effect"]) if isinstance(cmp_r, dict) else None
+        region_id: str = str(item["region_id"])
+        ref_r: DiseaseRegionEffect | None = item["ref"]  # type: ignore[assignment]
+        cmp_r: DiseaseRegionEffect | None = item["cmp"]  # type: ignore[assignment]
+        held: str = str(item["held"])
+        ref_dis: str | None = ref_r["disease"] if ref_r is not None else None
+        cmp_dis: str | None = cmp_r["disease"] if cmp_r is not None else None
+        ref_eff: float | None = float(ref_r["effect"]) if ref_r is not None else None
+        cmp_eff: float | None = float(cmp_r["effect"]) if cmp_r is not None else None
 
         if held == "dep":
             label: ContrastLabel = "held_dependence_blocked"
@@ -531,21 +531,19 @@ def evaluate_reciprocal_dosage(
     regions_out: list[ReciprocalDosageRegion] = []
 
     for idx, item in enumerate(staged):
-        region_id = str(item["region_id"])
-        d_row = item["d_row"]
-        u_row = item["u_row"]
+        region_id: str = str(item["region_id"])
+        d_row: DiseaseRegionEffect | None = item["d_row"]  # type: ignore[assignment]
+        u_row: DiseaseRegionEffect | None = item["u_row"]  # type: ignore[assignment]
         if item["held"]:
             cls: DosageLabel = "held_unmatched_region"
             counts[cls] += 1
             regions_out.append(
                 {
                     "region_id": region_id,
-                    "deletion_effect": float(d_row["effect"]) if isinstance(d_row, dict) else None,
-                    "deletion_se": float(d_row["se"]) if isinstance(d_row, dict) else None,
-                    "duplication_effect": (
-                        float(u_row["effect"]) if isinstance(u_row, dict) else None
-                    ),
-                    "duplication_se": float(u_row["se"]) if isinstance(u_row, dict) else None,
+                    "deletion_effect": float(d_row["effect"]) if d_row is not None else None,
+                    "deletion_se": float(d_row["se"]) if d_row is not None else None,
+                    "duplication_effect": (float(u_row["effect"]) if u_row is not None else None),
+                    "duplication_se": float(u_row["se"]) if u_row is not None else None,
                     "opposite_sign": None,
                     "sum_effect": None,
                     "sum_se": None,
@@ -556,7 +554,7 @@ def evaluate_reciprocal_dosage(
             )
             continue
 
-        assert isinstance(d_row, dict) and isinstance(u_row, dict)
+        assert d_row is not None and u_row is not None
         opposite = bool(item["opposite"])
         sum_eff = float(item["sum_eff"])  # type: ignore[arg-type]
         sum_se = float(item["sum_se"])  # type: ignore[arg-type]

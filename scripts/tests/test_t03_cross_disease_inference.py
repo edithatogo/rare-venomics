@@ -181,9 +181,7 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
             ]
         )
         self.assertEqual(
-            by_name["reciprocal_dosage_mirror"]["reciprocal_dosage"]["counts"][
-                "reciprocal_mirror"
-            ],
+            by_name["reciprocal_dosage_mirror"]["reciprocal_dosage"]["counts"]["reciprocal_mirror"],
             25,
         )
         self.assertIsNone(by_name["shared_control_dependence_blocked"]["ablation"])
