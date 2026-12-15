@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import math
 import sys
 import tempfile
 import unittest
@@ -122,6 +123,75 @@ class TestT04HierarchicalCalibration(unittest.TestCase):
         with self.assertRaises(ValueError):
             t04.fit_hierarchical_normal_normal(rows, estimator="bad")  # type: ignore[arg-type]
 
+    def test_pm_matches_exact_two_study_solution_across_scales(self) -> None:
+        cases = [
+            ([-1.0, 1.0], [0.1, 0.1]),
+            ([-0.4, 1.7], [0.2, 0.7]),
+            ([-0.1, 0.1], [0.14, 0.14]),
+            ([-0.1, 0.1], [0.3, 0.4]),
+        ]
+        for effects, ses in cases:
+            # With two studies Q(tau2) = (y1-y2)^2 / (s1^2+s2^2+2*tau2).
+            exact = max(0.0, ((effects[0] - effects[1]) ** 2 - sum(s * s for s in ses)) / 2)
+            for scale in (1e-12, 1e-7, 1.0, 1e7, 1e12):
+                with self.subTest(effects=effects, ses=ses, scale=scale):
+                    scaled_effects = [y * scale for y in effects]
+                    scaled_ses = [s * scale for s in ses]
+                    tau2 = t04._tau_squared_pm(scaled_effects, scaled_ses)
+                    expected = exact * scale**2
+                    if expected == 0.0:
+                        self.assertEqual(tau2, 0.0)
+                    else:
+                        self.assertTrue(
+                            math.isclose(tau2, expected, rel_tol=5e-11, abs_tol=0.0),
+                            f"{tau2=} differs from {expected=}",
+                        )
+                        self.assertAlmostEqual(
+                            t04._q_profile(scaled_effects, scaled_ses, tau2), 1.0, places=10
+                        )
+
+    def test_pm_fit_is_scale_equivariant(self) -> None:
+        rows = [
+            {**row, "effect": effect, "se": se}
+            for row, effect, se in zip(
+                _sample_rows(), [0.8, -0.4, 1.5], [0.15, 0.3, 0.2], strict=True
+            )
+        ]
+        reference = t04.fit_hierarchical_normal_normal(rows, estimator="pm")
+        for scale in (1e-9, 1e-4, 1e4, 1e9):
+            scaled_rows = [
+                {**row, "effect": float(row["effect"]) * scale, "se": float(row["se"]) * scale}
+                for row in rows
+            ]
+            fitted = t04.fit_hierarchical_normal_normal(scaled_rows, estimator="pm")
+            with self.subTest(scale=scale):
+                for field, factor in (
+                    ("tau_squared", scale**2),
+                    ("grand_mean", scale),
+                    ("grand_se", scale),
+                    ("cochran_q", 1.0),
+                    ("i_squared", 1.0),
+                ):
+                    self.assertTrue(
+                        math.isclose(fitted[field] / factor, reference[field], rel_tol=1e-10),
+                        field,
+                    )
+                for actual, expected in zip(fitted["studies"], reference["studies"], strict=True):
+                    self.assertAlmostEqual(
+                        actual["shrinkage_weight"], expected["shrinkage_weight"], places=10
+                    )
+                    for field in (
+                        "posterior_mean",
+                        "posterior_sd_conditional",
+                        "posterior_sd_marginal",
+                        "ci_low",
+                        "ci_high",
+                    ):
+                        self.assertTrue(
+                            math.isclose(actual[field] / scale, expected[field], rel_tol=1e-10),
+                            field,
+                        )
+
     def test_selective_pooling_groups_and_multi_region_identity(self) -> None:
         sample = _sample_rows()
         rows = [
@@ -212,12 +282,44 @@ class TestT04HierarchicalCalibration(unittest.TestCase):
         for row in report["regimes"]:
             self.assertTrue(row["refit_invariance_passed"])
 
+        expected_models = {
+            "zero_null_baseline",
+            "complete_pooling",
+            "hierarchical_dl",
+            "hierarchical_pm",
+            "selective_pooling",
+        }
+        expected_metric_fields = {
+            "model",
+            "n_holdouts",
+            "rmse",
+            "mae",
+            "mean_log_score",
+            "coverage_95",
+            "delta_mse_vs_baseline",
+            "delta_log_score_vs_baseline",
+            "negative_transfer_detected",
+        }
+        expected_holdouts = {
+            name: t04.evaluate_loso_holdout(rows)
+            for name, rows in t04._build_synthetic_regimes(t04.CALIBRATION_SEED)
+        }
+
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "t04_out"
             rc = t04.main(["--out-dir", str(out_dir)])
             self.assertEqual(rc, 0)
             loaded = json.loads((out_dir / "t04-calibration-report.json").read_text("utf-8"))
-            self.assertEqual(loaded["input_sha256"], report["input_sha256"])
+            self.assertEqual(loaded, report)
+            for regime in loaded["regimes"]:
+                holdout = regime["holdout"]
+                self.assertEqual(holdout, expected_holdouts[regime["regime"]])
+                self.assertEqual(set(holdout["models"]), expected_models)
+                self.assertEqual(holdout["baseline_model"], "zero_null_baseline")
+                for model, metrics in holdout["models"].items():
+                    self.assertEqual(set(metrics), expected_metric_fields)
+                    self.assertEqual(metrics["model"], model)
+                    self.assertEqual(metrics["n_holdouts"], holdout["n_holdouts"])
             readme_text = (out_dir / "README.md").read_text("utf-8")
             self.assertIn("T04 Hierarchical Regional Model Qualification", readme_text)
             with self.assertRaises(FileExistsError):
