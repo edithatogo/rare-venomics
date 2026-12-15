@@ -923,20 +923,26 @@ def render_readme(suite: QualificationSuite) -> str:
         f"- Promotes V01 milestones: {suite['promotes_v01_milestones']}.",
         f"- Admits clinical deployment: {suite['admits_clinical_deployment']}.",
         "",
-        "| Scenario | Expected | Observed | Macro F1 Delta | Error Delta | Min q_bh | Pass |",
-        "| --- | --- | --- | ---: | ---: | ---: | --- |",
     ]
     for name, item in suite["scenarios"].items():
         ev = item["evaluation"]
-        lines.append(
-            f"| {name} | {item['expected_disposition']} | {item['observed_disposition']} "
-            f"| {_fmt_optional(ev['macro_f1_delta'])} "
-            f"| {ev['overall_error_rate_delta']:.4f} "
-            f"| {ev['bh_summary']['min_q_bh']:.4g} | {item['check_passed']} |"
+        lines.extend(
+            [
+                f"### {name}",
+                "",
+                "| Measure | Result |",
+                "| --- | --- |",
+                f"| Expected | {item['expected_disposition']} |",
+                f"| Observed | {item['observed_disposition']} |",
+                f"| Macro F1 delta | {_fmt_optional(ev['macro_f1_delta'])} |",
+                f"| Error delta | {ev['overall_error_rate_delta']:.4f} |",
+                f"| Minimum BH q | {ev['bh_summary']['min_q_bh']:.4g} |",
+                f"| Check passed | {item['check_passed']} |",
+                "",
+            ]
         )
     lines.extend(
         [
-            "",
             "## Governance boundary",
             "",
             "Synthetic scenarios qualify software logic only. This qualification",
