@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T04-SBC-GRADIENT-01",
+  "tracks": [
+    "T04.04",
+    "T04.08"
+  ],
+  "scope": "Offline T04.04/T04.08 synthetic qualification for analytic log-posterior gradients, log-Jacobian transform tau=exp(eta), conjugate/grid posterior sampling, simulation-based calibration (SBC), and posterior predictive checks (PPC).",
+  "promotes_t04_results": false,
+  "admits_real_cohorts": false,
+  "model_parameterization": "unconstrained_(mu, eta=log_tau, theta_1..theta_K)",
+  "log_jacobian_formula": "log|d(tau)/d(eta)| = eta for tau = exp(eta)",
+  "hyperprior_family": "mu ~ Normal(mu_prior_mean, mu_prior_sd^2); tau ~ HalfNormal(0, tau_prior_sd^2)",
+  "finite_difference_order": 4,
+  "finite_difference_step": 0.0001,
+  "gradient_abs_tol": 1e-06,
+  "gradient_rel_tol": 1e-06,
+  "grid_size": 201,
+  "sbc_alpha": 0.01,
+  "sbc_ks_max": 0.15,
+  "ppc_tail_alpha": 0.025,
+  "ppc_ratio_bounds": [
+    0.4,
+    2.5
+  ]
+}
