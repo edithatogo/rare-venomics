@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "source_revision": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b",
+  "source_tree": "5e326ad9f3595d6ed0eb00ce3174353ad327298d",
+  "scope": "engineering assurance only",
+  "checkout": "Current tree and signed commit reconstructed from available cache and official GitHub blob/tree/commit API responses; every current object hash verified. Historical cache may be incomplete.",
+  "attempts": [
+    {
+      "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+      "exit_code": 2,
+      "result": "blocked_before_verifier",
+      "reason": "Frozen dependency installation failed with ENOSPC while installing pip26.3; no verification pass is claimed."
+    },
+    {
+      "command": "python3 scripts/hooks.py install",
+      "exit_code": 2,
+      "result": "missing_prerequisite",
+      "reason": "Explicit qualified privacy-root, privacy-python and gitleaks paths not available in this checkout."
+    }
+  ],
+  "cleanup": "Only this task's incomplete 31,235,770-byte virtual environment was removed.",
+  "acceptance": "Actual hosted installed native-hook replay on the exact current-base merge tree, full required checks and receiving-main results are required."
+}

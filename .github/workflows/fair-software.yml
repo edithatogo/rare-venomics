@@ -42,8 +42,16 @@ jobs:
             --index-url https://pypi.org/simple --require-hashes --no-deps --no-build-isolation \
             --requirements tools/assurance-fair/requirements.txt
           uv pip check --python "$RUNNER_TEMP/assurance-fair/bin/python"
+      - name: Qualify the pinned CLI against actual swallowed HTTP failures
+        shell: bash
+        run: >-
+          "$RUNNER_TEMP/assurance-fair/bin/python" scripts/tests/test_assurance_fair.py
+          --pinned-upstream
       - name: Capture the exact public source assessment and original CLI disposition
         shell: bash
+        env:
+          # Existing job token; contents: read. Never sent to raw or external URLs.
+          FAIR_GITHUB_TOKEN: ${{ github.token }}
         run: >-
           "$RUNNER_TEMP/assurance-fair/bin/python" scripts/assurance_fair.py
           --root . --source-revision "$SOURCE_REVISION"

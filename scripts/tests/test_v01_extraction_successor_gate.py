@@ -479,11 +479,10 @@ class V01ArtifactAndCLITests(unittest.TestCase):
             }
             self.assertEqual(set(receipt_a["artifact_sha256"].keys()), expected_files)
 
-            # Check MD013 prose line length <= 80 on generated README.md.
+            # The repository's MD013 limit also applies to table rows.
             readme_text = (out_a / "README.md").read_text(encoding="utf-8")
             for line in readme_text.splitlines():
-                if not line.lstrip().startswith("|"):
-                    self.assertLessEqual(len(line), 80, f"MD013 violation: {line!r}")
+                self.assertLessEqual(len(line), 80, f"MD013 violation: {line!r}")
 
             # Overwrite refusal on existing directory.
             with self.assertRaises(FileExistsError):

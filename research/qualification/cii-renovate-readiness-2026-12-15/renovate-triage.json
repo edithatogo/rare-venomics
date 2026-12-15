@@ -1,0 +1,379 @@
+{
+  "artifact": "renovate_issue18_dependency_triage",
+  "audit_scope": "git_commit_tree",
+  "dashboard": {
+    "issue_number": 18,
+    "issue_url": "https://github.com/edithatogo/rare-venomics/issues/18",
+    "markdown_sha256": "0b4458e2d4883ed77ec3c63f439e97031c6956e68904ffd0aa2d2619dc22388a",
+    "observed_at_utc": "2026-12-15T07:18:21Z",
+    "source_mode": "bundled_issue18_snapshot"
+  },
+  "observed_date": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "repository_policy": {
+    "approval_workflows": {
+      ".github/workflows/molecular-source.yml": "reviewed molecular source workflow",
+      ".github/workflows/publish-v01-public-metadata.yml": "reviewed V01 publication workflow"
+    },
+    "codeql_bundle_pinned": true,
+    "codeql_workflows": [
+      ".github/workflows/repository-assurance.yml",
+      ".github/workflows/scorecard.yml"
+    ],
+    "fair_hash_count": 18,
+    "fair_hash_locked_matched_pins": {
+      "backoff": "1.11.1",
+      "click": "7.1.2",
+      "docutils": "0.16",
+      "idna": "3.21",
+      "ruamel.yaml": "0.16.13",
+      "urllib3": "2.8.0",
+      "voluptuous": "0.11.7"
+    },
+    "fair_hash_locked_pin_count": 17,
+    "hf_release_pins": {
+      "coverage": "7.18.0",
+      "diff-cover": "11.0.5",
+      "httpx2": "2.18.1",
+      "huggingface-hub": "2.4.0",
+      "pip-audit": "2.10.1",
+      "pyright": "1.1.414",
+      "ruff": "0.15.13"
+    },
+    "hf_requires_python": ">=3.11",
+    "pyright_python_version": "3.11",
+    "ruff_target_version": "py311",
+    "rust_toolchain_channel": "1.95.0",
+    "verifier_rust_version": "1.95.0",
+    "verifier_uv_version": "0.13.15"
+  },
+  "schema_version": 1,
+  "source_revision": "bfde13e176695a85700e91f2eff1b77a02d8c4e6",
+  "summary": {
+    "by_category": {
+      "major_os_runner": 3,
+      "major_python_dep": 6,
+      "minor_patch_tool": 5,
+      "pinned_ci_action": 2
+    },
+    "by_disposition": {
+      "held_pinned_contract": 10,
+      "safe_minor_candidate": 4,
+      "staged_major_test_required": 2
+    },
+    "by_section": {
+      "awaiting_schedule": 9,
+      "pending_approval": 7
+    },
+    "total_updates": 16
+  },
+  "updates": [
+    {
+      "branch": "renovate/reviewed-molecular-source-workflow",
+      "category": "pinned_ci_action",
+      "current_version": "0.13.9",
+      "disposition": "held_pinned_contract",
+      "package": "astral-sh/uv",
+      "policy_triggers": [
+        "renovate_approval_gate:reviewed molecular source workflow",
+        "verifier_uv_pin:0.13.15"
+      ],
+      "python_floor_status": "not_applicable_non_python",
+      "rationale": "CI action/tool update targets an approval-gated workflow in renovate.json; hold under reviewed workflow contract until explicit owner approval.",
+      "section": "pending_approval",
+      "source_files": [
+        ".github/workflows/molecular-source.yml"
+      ],
+      "target_version": "0.13.15",
+      "title": "chore(deps): update dependency astral-sh/uv to v0.13.15"
+    },
+    {
+      "branch": "renovate/backoff-2.x",
+      "category": "major_python_dep",
+      "current_version": "1.11.1",
+      "disposition": "held_pinned_contract",
+      "package": "backoff",
+      "policy_triggers": [
+        "hash_locked_howfairis_runtime:tools/assurance-fair/requirements.txt",
+        "breaking_semver_bump_in_hash_locked_runtime:1.11.1->2"
+      ],
+      "python_floor_status": "isolated_fair_venv_py312_hash_locked",
+      "rationale": "Breaking upgrade inside hash-locked howfairis 0.14.2 runtime; hold because upstream howfairis constrains transitive pins (see PR #263).",
+      "section": "pending_approval",
+      "source_files": [
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "target_version": "2",
+      "title": "chore(deps): update dependency backoff to v2"
+    },
+    {
+      "branch": "renovate/click-8.x",
+      "category": "major_python_dep",
+      "current_version": "7.1.2",
+      "disposition": "held_pinned_contract",
+      "package": "click",
+      "policy_triggers": [
+        "hash_locked_howfairis_runtime:tools/assurance-fair/requirements.txt",
+        "breaking_semver_bump_in_hash_locked_runtime:7.1.2->8"
+      ],
+      "python_floor_status": "isolated_fair_venv_py312_hash_locked",
+      "rationale": "Breaking upgrade inside hash-locked howfairis 0.14.2 runtime; hold because upstream howfairis constrains transitive pins (see PR #263).",
+      "section": "pending_approval",
+      "source_files": [
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "target_version": "8",
+      "title": "chore(deps): update dependency click to v8"
+    },
+    {
+      "branch": "renovate/diff-cover-12.x",
+      "category": "major_python_dep",
+      "current_version": "11.0.5",
+      "disposition": "staged_major_test_required",
+      "package": "diff-cover",
+      "policy_triggers": [
+        "hf_release_python_floor:>=3.11",
+        "root_static_python_floor:py311/3.11",
+        "major_python_dep_floor_check:>=3.11_vs_>=3.13"
+      ],
+      "python_floor_status": "verify_py311_vs_py313_floor_required",
+      "rationale": "Major Python dependency update (11.0.5 -> 12) against >=3.11 floor; stage with uv.lock regeneration, >=3.11/>=3.13 compatibility check, and verify.py.",
+      "section": "pending_approval",
+      "source_files": [
+        "tools/hf-release/pyproject.toml"
+      ],
+      "target_version": "12",
+      "title": "chore(deps): update dependency diff-cover to v12"
+    },
+    {
+      "branch": "renovate/major-github-actions",
+      "category": "major_os_runner",
+      "current_version": "24.04",
+      "disposition": "staged_major_test_required",
+      "package": "ubuntu",
+      "policy_triggers": [
+        "runner_major_upgrade:ubuntu->26"
+      ],
+      "python_floor_status": "not_applicable_non_python",
+      "rationale": "Major OS runner migration (ubuntu-24.04 to ubuntu-26.04) requires staged verification of native toolchains, apt packages, and strict CI gates.",
+      "section": "pending_approval",
+      "source_files": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/repository-assurance.yml"
+      ],
+      "target_version": "26",
+      "title": "chore(deps): update dependency ubuntu to v26"
+    },
+    {
+      "branch": "renovate/major-reviewed-molecular-source-workflow",
+      "category": "major_os_runner",
+      "current_version": "24.04",
+      "disposition": "held_pinned_contract",
+      "package": "ubuntu",
+      "policy_triggers": [
+        "runner_major_upgrade:ubuntu->26",
+        "renovate_approval_gate:reviewed molecular source workflow"
+      ],
+      "python_floor_status": "not_applicable_non_python",
+      "rationale": "Major OS runner bump targets workflow(s) gated by renovate.json dependencyDashboardApproval; hold until owner review and staged OS testing.",
+      "section": "pending_approval",
+      "source_files": [
+        ".github/workflows/molecular-source.yml"
+      ],
+      "target_version": "26",
+      "title": "chore(deps): update dependency ubuntu to v26"
+    },
+    {
+      "branch": "renovate/major-reviewed-v01-publication-workflow",
+      "category": "major_os_runner",
+      "current_version": "24.04",
+      "disposition": "held_pinned_contract",
+      "package": "ubuntu",
+      "policy_triggers": [
+        "runner_major_upgrade:ubuntu->26",
+        "renovate_approval_gate:reviewed V01 publication workflow"
+      ],
+      "python_floor_status": "not_applicable_non_python",
+      "rationale": "Major OS runner bump targets workflow(s) gated by renovate.json dependencyDashboardApproval; hold until owner review and staged OS testing.",
+      "section": "pending_approval",
+      "source_files": [
+        ".github/workflows/publish-v01-public-metadata.yml"
+      ],
+      "target_version": "26",
+      "title": "chore(deps): update dependency ubuntu to v26"
+    },
+    {
+      "branch": "renovate/urllib3-2.x",
+      "category": "minor_patch_tool",
+      "current_version": "2.8.0",
+      "disposition": "safe_minor_candidate",
+      "package": "urllib3",
+      "policy_triggers": [
+        "hash_locked_howfairis_runtime:tools/assurance-fair/requirements.txt",
+        "compatible_minor_patch_bump:2.8.0->2.8.1"
+      ],
+      "python_floor_status": "isolated_fair_venv_py312_hash_locked",
+      "rationale": "Minor/patch update within same major line; eligible candidate once SHA-256 hashes are refreshed and fair-software.yml uv pip check passes.",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "target_version": "2.8.1",
+      "title": "chore(deps): update dependency urllib3 to v2.8.1"
+    },
+    {
+      "branch": "renovate/github-actions",
+      "category": "pinned_ci_action",
+      "current_version": "4.39.6@819595899d1cfe1cc8699600736abce75d59edb3",
+      "disposition": "held_pinned_contract",
+      "package": "github/codeql-action",
+      "policy_triggers": [
+        "sha_pinned_security_action:github/codeql-action",
+        "coupled_codeql_bundle_sha256_pin"
+      ],
+      "python_floor_status": "not_applicable_non_python",
+      "rationale": "SHA-pinned CodeQL action is coupled to repository-assurance.yml pinned CodeQL bundle checksum and scorecard SARIF upload; hold for coordinated check.",
+      "section": "awaiting_schedule",
+      "source_files": [
+        ".github/workflows/repository-assurance.yml",
+        ".github/workflows/scorecard.yml"
+      ],
+      "target_version": "4.39.7",
+      "title": "chore(deps): update github/codeql-action action to v4.39.7"
+    },
+    {
+      "branch": "renovate/docutils-0.x",
+      "category": "major_python_dep",
+      "current_version": "0.16",
+      "disposition": "held_pinned_contract",
+      "package": "docutils",
+      "policy_triggers": [
+        "hash_locked_howfairis_runtime:tools/assurance-fair/requirements.txt",
+        "breaking_semver_bump_in_hash_locked_runtime:0.16->0.23.1"
+      ],
+      "python_floor_status": "isolated_fair_venv_py312_hash_locked",
+      "rationale": "Breaking upgrade inside hash-locked howfairis 0.14.2 runtime; hold because upstream howfairis constrains transitive pins (see PR #263).",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "target_version": "0.23.1",
+      "title": "chore(deps): update dependency docutils to v0.23.1"
+    },
+    {
+      "branch": "renovate/idna-3.x",
+      "category": "minor_patch_tool",
+      "current_version": "3.21",
+      "disposition": "safe_minor_candidate",
+      "package": "idna",
+      "policy_triggers": [
+        "hash_locked_howfairis_runtime:tools/assurance-fair/requirements.txt",
+        "compatible_minor_patch_bump:3.21->3.22"
+      ],
+      "python_floor_status": "isolated_fair_venv_py312_hash_locked",
+      "rationale": "Minor/patch update within same major line; eligible candidate once SHA-256 hashes are refreshed and fair-software.yml uv pip check passes.",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "target_version": "3.22",
+      "title": "chore(deps): update dependency idna to v3.22"
+    },
+    {
+      "branch": "renovate/ruamel.yaml-0.x",
+      "category": "major_python_dep",
+      "current_version": "0.16.13",
+      "disposition": "held_pinned_contract",
+      "package": "ruamel.yaml",
+      "policy_triggers": [
+        "hash_locked_howfairis_runtime:tools/assurance-fair/requirements.txt",
+        "breaking_semver_bump_in_hash_locked_runtime:0.16.13->0.19.1"
+      ],
+      "python_floor_status": "isolated_fair_venv_py312_hash_locked",
+      "rationale": "Breaking upgrade inside hash-locked howfairis 0.14.2 runtime; hold because upstream howfairis constrains transitive pins (see PR #263).",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "target_version": "0.19.1",
+      "title": "chore(deps): update dependency ruamel.yaml to v0.19.1"
+    },
+    {
+      "branch": "renovate/ruff-0.x",
+      "category": "minor_patch_tool",
+      "current_version": "0.15.13",
+      "disposition": "safe_minor_candidate",
+      "package": "ruff",
+      "policy_triggers": [
+        "hf_release_python_floor:>=3.11",
+        "root_static_python_floor:py311/3.11",
+        "non_breaking_hf_release_update"
+      ],
+      "python_floor_status": "compatible_with_py311_floor",
+      "rationale": "Non-breaking update within >=3.11 Python floor; safe candidate subject to standard Strict CI, ruff, pyright, and unittest checks.",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "tools/hf-release/pyproject.toml"
+      ],
+      "target_version": "0.17.7",
+      "title": "chore(deps): update dependency ruff to v0.17.7"
+    },
+    {
+      "branch": "renovate/voluptuous-0.x",
+      "category": "major_python_dep",
+      "current_version": "0.11.7",
+      "disposition": "held_pinned_contract",
+      "package": "voluptuous",
+      "policy_triggers": [
+        "hash_locked_howfairis_runtime:tools/assurance-fair/requirements.txt",
+        "breaking_semver_bump_in_hash_locked_runtime:0.11.7->0.16.0"
+      ],
+      "python_floor_status": "isolated_fair_venv_py312_hash_locked",
+      "rationale": "Breaking upgrade inside hash-locked howfairis 0.14.2 runtime; hold because upstream howfairis constrains transitive pins (see PR #263).",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "tools/assurance-fair/requirements.txt"
+      ],
+      "target_version": "0.16.0",
+      "title": "chore(deps): update dependency voluptuous to v0.16.0"
+    },
+    {
+      "branch": "renovate/rust-1.x",
+      "category": "minor_patch_tool",
+      "current_version": "1.95.0",
+      "disposition": "held_pinned_contract",
+      "package": "rust",
+      "policy_triggers": [
+        "verifier_rust_pin:1.95.0"
+      ],
+      "python_floor_status": "not_applicable_non_python",
+      "rationale": "scripts/bootstrap.py and scripts/verify.py enforce exact Rust 1.95.0; hold until coordinated toolchain, lockfile, and workflow contract update.",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "rust-toolchain.toml"
+      ],
+      "target_version": "1.100.1",
+      "title": "chore(deps): update rust to v1.100.1"
+    },
+    {
+      "branch": "renovate/huggingface-hub-2.x",
+      "category": "minor_patch_tool",
+      "current_version": "2.4.0",
+      "disposition": "safe_minor_candidate",
+      "package": "huggingface-hub",
+      "policy_triggers": [
+        "hf_release_python_floor:>=3.11",
+        "root_static_python_floor:py311/3.11",
+        "non_breaking_hf_release_update"
+      ],
+      "python_floor_status": "compatible_with_py311_floor",
+      "rationale": "Non-breaking update within >=3.11 Python floor; safe candidate subject to standard Strict CI, ruff, pyright, and unittest checks.",
+      "section": "awaiting_schedule",
+      "source_files": [
+        "tools/hf-release/pyproject.toml"
+      ],
+      "target_version": "2.7.0",
+      "title": "fix(deps): update dependency huggingface-hub to v2.7.0"
+    }
+  ]
+}
