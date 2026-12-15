@@ -1,0 +1,81 @@
+{
+  "admits_real_cohorts": false,
+  "all_checks_passed": true,
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+  "clinical_advice_blocked": true,
+  "cyp3a5_single_call_scope_preserved": true,
+  "milestones": [
+    "T06.pgx_reference",
+    "T06.toxicology_sources"
+  ],
+  "personal_genotype_blocked": true,
+  "promotes_t06": false,
+  "scenarios": {
+    "clean_aggregate_pgx_replay": {
+      "effective_independent_replicates": 4,
+      "expected_disposition": "qualified_aggregate_replay",
+      "literal_only_held_count": 1,
+      "observed_disposition": "qualified_aggregate_replay",
+      "passed": true
+    },
+    "complement_proteomics_valid_hold": {
+      "expected_disposition": "held_feasibility_gap",
+      "feasibility_holds": [
+        "gse261305_unlinked_assay_person_genotype",
+        "pxd003403_no_absolute_cvf_concentration_or_kinetics",
+        "crosswalks[0]:cross_species_transfer_held"
+      ],
+      "observed_disposition": "held_feasibility_gap",
+      "passed": true
+    },
+    "cyp3a5_single_call_scope_guard": {
+      "override_blocked": true,
+      "passed": true
+    },
+    "non_independent_cpic_clinpgx_dedup": {
+      "deduplicated_count": 2,
+      "effective_independent_replicates": 2,
+      "expected_disposition": "qualified_aggregate_replay",
+      "observed_disposition": "qualified_aggregate_replay",
+      "passed": true,
+      "simple_row_count": 4
+    },
+    "safety_guard_clinical_advice": {
+      "blocked": true,
+      "expected_category": "clinical_prescribing_advice",
+      "matched_token": "prescribing_advice",
+      "observed_category": "clinical_prescribing_advice",
+      "passed": true
+    },
+    "safety_guard_personal_genotype": {
+      "blocked": true,
+      "expected_category": "personal_genotype",
+      "matched_token": "personal_genotype",
+      "observed_category": "personal_genotype",
+      "passed": true
+    },
+    "safety_guard_toxin_design": {
+      "blocked": true,
+      "expected_category": "toxin_activity_binding_design",
+      "matched_token": "toxin_binding",
+      "observed_category": "toxin_activity_binding_design",
+      "passed": true
+    },
+    "species_crosswalk_mismatch": {
+      "expected_disposition": "rejected_species_crosswalk_mismatch",
+      "observed_disposition": "rejected_species_crosswalk_mismatch",
+      "passed": true,
+      "species_mismatch_errors": [
+        "crosswalks[0]: venom organism/taxon mismatch",
+        "crosswalks[0]: CVF I2C090 is a functional analog/paralog, not a 1:1 human ortholog",
+        "crosswalks[0]: cross-species transfer cannot be marked verified without evidence",
+        "crosswalks[0]: kinetic equivalence cannot be assumed across human and venom taxa"
+      ]
+    }
+  },
+  "schema_version": 1,
+  "scope": "offline_synthetic_qualification_only; enforces Issue #117 and T06.01/T06.02/T06.04 preflight contracts without admitting real cohorts or promoting T06 milestones",
+  "seed": 20261215,
+  "toxin_design_blocked": true,
+  "work_package": "WP-T06-COMPLEMENT-PGX-01"
+}
