@@ -60,6 +60,8 @@ class ContrastClassification(TypedDict):
     diff_ci_high: float | None
     p_difference: float | None
     q_bh: float | None
+    p_shared: float | None
+    q_bh_shared: float | None
     classification: ContrastLabel
 
 
@@ -73,6 +75,7 @@ class CrossDiseaseComparisonResult(TypedDict):
     n_regions: int
     counts: dict[str, int]
     bh_summary: BHResultSummary
+    bh_shared_summary: BHResultSummary
     regions: list[ContrastClassification]
 
 
@@ -97,6 +100,10 @@ class ReciprocalDosageRegion(TypedDict):
     sum_se: float | None
     p_asymmetry: float | None
     q_bh: float | None
+    p_mirror: float | None
+    q_bh_mirror: float | None
+    p_same_direction: float | None
+    q_bh_same_direction: float | None
     classification: DosageLabel
 
 
@@ -112,6 +119,8 @@ class ReciprocalDosageSummary(TypedDict):
     bh_alpha: float
     counts: dict[str, int]
     bh_summary: BHResultSummary
+    bh_mirror_summary: BHResultSummary
+    bh_same_direction_summary: BHResultSummary
     regions: list[ReciprocalDosageRegion]
 
 
@@ -343,6 +352,7 @@ def compare_cross_disease_regions(
                 "ci_low": ci_low,
                 "ci_high": ci_high,
                 "p_div": p_div,
+                "p_shared": p_shared,
                 "same_sign": same_sign,
             }
         )
@@ -377,6 +387,8 @@ def compare_cross_disease_regions(
                     "diff_ci_high": None,
                     "p_difference": None,
                     "q_bh": None,
+                    "p_shared": None,
+                    "q_bh_shared": None,
                     "classification": label,
                 }
             )
@@ -398,6 +410,8 @@ def compare_cross_disease_regions(
                     "diff_ci_high": None,
                     "p_difference": None,
                     "q_bh": None,
+                    "p_shared": None,
+                    "q_bh_shared": None,
                     "classification": label,
                 }
             )
@@ -408,6 +422,7 @@ def compare_cross_disease_regions(
         ci_low = float(item["ci_low"])  # type: ignore[arg-type]
         ci_high = float(item["ci_high"])  # type: ignore[arg-type]
         p_div = float(item["p_div"])  # type: ignore[arg-type]
+        p_sh = float(item["p_shared"])  # type: ignore[arg-type]
         q_div = bh_div["results"][idx]["q_bh"]
         q_sh = bh_shared["results"][idx]["q_bh"]
 
@@ -435,6 +450,8 @@ def compare_cross_disease_regions(
                 "diff_ci_high": ci_high,
                 "p_difference": p_div,
                 "q_bh": q_div,
+                "p_shared": p_sh,
+                "q_bh_shared": q_sh,
                 "classification": label,
             }
         )
@@ -449,6 +466,7 @@ def compare_cross_disease_regions(
         "n_regions": len(regions_out),
         "counts": counts,
         "bh_summary": bh_div,
+        "bh_shared_summary": bh_shared,
         "regions": regions_out,
     }
 
@@ -525,6 +543,8 @@ def evaluate_reciprocal_dosage(
                 "sum_low": sum_low,
                 "sum_high": sum_high,
                 "p_asym": p_asym,
+                "p_mirror": p_mirror,
+                "p_same": p_same,
                 "d_sig": abs(d_row["effect"]) - Z_95 * d_row["se"] >= min_effect,
                 "u_sig": abs(u_row["effect"]) - Z_95 * u_row["se"] >= min_effect,
             }
@@ -565,6 +585,10 @@ def evaluate_reciprocal_dosage(
                     "sum_se": None,
                     "p_asymmetry": None,
                     "q_bh": None,
+                    "p_mirror": None,
+                    "q_bh_mirror": None,
+                    "p_same_direction": None,
+                    "q_bh_same_direction": None,
                     "classification": cls,
                 }
             )
@@ -577,6 +601,8 @@ def evaluate_reciprocal_dosage(
         sum_low = float(item["sum_low"])  # type: ignore[arg-type]
         sum_high = float(item["sum_high"])  # type: ignore[arg-type]
         p_asym = float(item["p_asym"])  # type: ignore[arg-type]
+        p_mir = float(item["p_mirror"])  # type: ignore[arg-type]
+        p_sam = float(item["p_same"])  # type: ignore[arg-type]
         d_sig = bool(item["d_sig"])
         u_sig = bool(item["u_sig"])
 
@@ -619,6 +645,10 @@ def evaluate_reciprocal_dosage(
                 "sum_se": sum_se,
                 "p_asymmetry": p_asym,
                 "q_bh": q_asym,
+                "p_mirror": p_mir,
+                "q_bh_mirror": q_mir,
+                "p_same_direction": p_sam,
+                "q_bh_same_direction": q_sam,
                 "classification": cls,
             }
         )
@@ -635,6 +665,8 @@ def evaluate_reciprocal_dosage(
         "bh_alpha": bh_alpha,
         "counts": counts,
         "bh_summary": bh_asym,
+        "bh_mirror_summary": bh_mirror,
+        "bh_same_direction_summary": bh_same,
         "regions": regions_out,
     }
 

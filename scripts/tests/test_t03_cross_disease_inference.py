@@ -207,7 +207,17 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
                 )
                 for result in res["regions"]:
                     self.assertEqual(result["classification"], "held_dependence_blocked")
-                    for field in ("opposite_sign", "sum_effect", "sum_se", "p_asymmetry", "q_bh"):
+                    for field in (
+                        "opposite_sign",
+                        "sum_effect",
+                        "sum_se",
+                        "p_asymmetry",
+                        "q_bh",
+                        "p_mirror",
+                        "q_bh_mirror",
+                        "p_same_direction",
+                        "q_bh_same_direction",
+                    ):
                         self.assertIsNone(result[field])
                 by_id = {result["region_id"]: result for result in res["regions"]}
                 self.assertEqual(by_id["r_shared"]["deletion_effect"], 1.0)
@@ -356,6 +366,31 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
         self.assertLess(
             res_strata["arms"]["matched_null"]["rmse"], res_strata["arms"]["null_mean"]["rmse"]
         )
+
+    def test_exported_concordance_adjusted_tests_and_bh_summaries(self) -> None:
+        report = t03.run_qualification_suite()
+        by_name = {s["scenario"]: s for s in report["scenarios"]}
+        shared = by_name["kabuki_sotos_shared"]["comparison"]
+        self.assertEqual(shared["bh_shared_summary"]["family_size"], 25)
+        self.assertEqual(shared["bh_shared_summary"]["tested_count"], 25)
+        for reg in shared["regions"]:
+            self.assertEqual(reg["classification"], "shared_concordant")
+            self.assertIsNotNone(reg["p_shared"])
+            self.assertIsNotNone(reg["q_bh_shared"])
+            self.assertLessEqual(reg["q_bh_shared"], shared["bh_alpha"])
+        mirror = by_name["reciprocal_dosage_mirror"]["reciprocal_dosage"]
+        self.assertIsNotNone(mirror)
+        assert mirror is not None
+        self.assertEqual(mirror["bh_mirror_summary"]["family_size"], 25)
+        self.assertEqual(mirror["bh_mirror_summary"]["tested_count"], 25)
+        self.assertEqual(mirror["bh_same_direction_summary"]["family_size"], 25)
+        for reg in mirror["regions"]:
+            self.assertEqual(reg["classification"], "reciprocal_mirror")
+            self.assertIsNotNone(reg["p_mirror"])
+            self.assertIsNotNone(reg["q_bh_mirror"])
+            self.assertLessEqual(reg["q_bh_mirror"], mirror["bh_alpha"])
+            self.assertIsNotNone(reg["p_same_direction"])
+            self.assertIsNotNone(reg["q_bh_same_direction"])
 
 
 if __name__ == "__main__":
