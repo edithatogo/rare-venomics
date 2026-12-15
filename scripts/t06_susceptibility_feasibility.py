@@ -30,6 +30,7 @@ DEFAULT_ASSUMED_ODDS_RATIO = 2.0
 SQRT_TWO = math.sqrt(2.0)
 NORMAL_QUANTILE_UPPER_BOUND = 38.0
 NORMAL_QUANTILE_BISECTION_STEPS = 80
+MAX_REPRESENTABLE_LOG_OR = 700.0
 
 SCOPE_NOTICE = (
     "offline_synthetic_qualification_only; enforces Issue #117 and 11 December 2026 "
@@ -117,9 +118,12 @@ class SusceptibilityFeasibilityResult(TypedDict):
     bonferroni_alpha: float
     target_power: float
     assumed_odds_ratio: float
+    total_fisher_information: float
     log_or_se: float
     achieved_power: float
-    minimum_detectable_odds_ratio: float
+    minimum_detectable_log_or: float
+    minimum_detectable_odds_ratio: float | None
+    mdor_unrepresentable: bool
     max_ancestry_strata_count: int
     ancestry_adjustment_applied: bool
     any_batch_confounded: bool
@@ -406,18 +410,29 @@ def evaluate_susceptibility_power_and_identifiability(
         arm["minor_allele_frequency"] * (arm["n_cases"] + arm["n_controls"]) for arm in validated
     ) / float(total_participants)
 
-    # Normal-approximation log-OR variance under a diploid multiplicative/allelic model.
-    log_or_variance = (1.0 / float(total_cases) + 1.0 / float(total_controls)) / (
-        2.0 * weighted_maf * (1.0 - weighted_maf)
+    # Inverse-variance within-arm Fisher information under a diploid allelic model.
+    total_fisher_information = sum(
+        (2.0 * arm["minor_allele_frequency"] * (1.0 - arm["minor_allele_frequency"]))
+        / (1.0 / float(arm["n_cases"]) + 1.0 / float(arm["n_controls"]))
+        for arm in validated
     )
-    log_or_se = math.sqrt(log_or_variance)
+    log_or_se = 1.0 / math.sqrt(total_fisher_information)
     z_alpha = standard_normal_quantile(1.0 - bonferroni_alpha / 2.0)
     z_power = standard_normal_quantile(float(target_power))
     noncentrality = abs(math.log(float(assumed_odds_ratio))) / log_or_se
     achieved_power = standard_normal_cdf(noncentrality - z_alpha) + standard_normal_cdf(
         -noncentrality - z_alpha
     )
-    minimum_detectable_odds_ratio = math.exp((z_alpha + z_power) * log_or_se)
+    minimum_detectable_log_or = (z_alpha + z_power) * log_or_se
+    if (
+        not math.isfinite(minimum_detectable_log_or)
+        or minimum_detectable_log_or > MAX_REPRESENTABLE_LOG_OR
+    ):
+        minimum_detectable_odds_ratio: float | None = None
+        mdor_unrepresentable = True
+    else:
+        minimum_detectable_odds_ratio = math.exp(minimum_detectable_log_or)
+        mdor_unrepresentable = False
 
     max_ancestry_strata = max(arm["ancestry_strata_count"] for arm in validated)
     any_batch_confounded = any(arm["batch_confounded"] for arm in validated)
@@ -430,7 +445,7 @@ def evaluate_susceptibility_power_and_identifiability(
     identifiable = len(identifiability_flags) == 0
     if not identifiable:
         disposition: FeasibilityDisposition = "held_confounded_or_unlinked"
-    elif achieved_power < float(target_power):
+    elif mdor_unrepresentable or achieved_power < float(target_power):
         disposition = "held_underpowered"
     else:
         disposition = "admitted_feasibility_qualified"
@@ -445,9 +460,12 @@ def evaluate_susceptibility_power_and_identifiability(
         "bonferroni_alpha": bonferroni_alpha,
         "target_power": float(target_power),
         "assumed_odds_ratio": float(assumed_odds_ratio),
+        "total_fisher_information": total_fisher_information,
         "log_or_se": log_or_se,
         "achieved_power": achieved_power,
+        "minimum_detectable_log_or": minimum_detectable_log_or,
         "minimum_detectable_odds_ratio": minimum_detectable_odds_ratio,
+        "mdor_unrepresentable": mdor_unrepresentable,
         "max_ancestry_strata_count": max_ancestry_strata,
         "ancestry_adjustment_applied": ancestry_adjustment_applied,
         "any_batch_confounded": any_batch_confounded,
@@ -624,6 +642,23 @@ def run_qualification_suite(seed: int = QUALIFICATION_SEED) -> QualificationSuit
             50,
             False,
         ),
+        (
+            "sparse_rare_allele_unrepresentable_mdor",
+            [
+                _synthetic_arm(
+                    "SYN-T06-06",
+                    "ultra_rare_arm",
+                    n_cases=10,
+                    n_controls=20,
+                    minor_allele_frequency=1e-6,
+                    ancestry_strata_count=1,
+                )
+            ],
+            "held_underpowered",
+            [],
+            100,
+            False,
+        ),
     ]
 
     scenarios: dict[str, ScenarioQualificationResult] = {}
@@ -747,9 +782,10 @@ def build_method_spec() -> MethodSpec:
         ],
         "power_model": {
             "family": "diploid_multiplicative_allelic_case_control_normal_approximation",
-            "log_or_variance": "(1 / n_cases + 1 / n_controls) / (2 * maf * (1 - maf))",
+            "within_arm_information": "I_k = 2 * maf_k * (1 - maf_k) / (1 / n_cases_k + 1 / n_controls_k)",
+            "pooled_log_or_se": "1 / sqrt(sum_k I_k)",
             "multiplicity_correction": "Bonferroni (alpha / n_variants_tested)",
-            "mdor_formula": "exp((z_{1 - bonferroni_alpha / 2} + z_{target_power}) * log_or_se)",
+            "mdor_formula": "exp(minimum_detectable_log_or) when <= 700.0 else None (unrepresentable)",
             "default_alpha": DEFAULT_ALPHA,
             "default_variants_tested": DEFAULT_VARIANTS_TESTED,
             "default_target_power": DEFAULT_TARGET_POWER,
@@ -782,10 +818,12 @@ def render_readme(suite: QualificationSuiteResult) -> str:
     ]
     for name, item in suite["scenarios"].items():
         ev = item["evaluation"]
+        mdor_value = ev["minimum_detectable_odds_ratio"]
+        mdor_text = f"{mdor_value:.4f}" if mdor_value is not None else "unrepresentable"
         lines.append(
             f"| {name} | {item['observed_disposition']} | {ev['total_cases']} "
             f"| {ev['total_controls']} | {ev['achieved_power']:.4f} "
-            f"| {ev['minimum_detectable_odds_ratio']:.4f} | {item['passed']} |"
+            f"| {mdor_text} | {item['passed']} |"
         )
     lines.extend(
         [

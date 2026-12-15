@@ -217,6 +217,8 @@ class T06PowerAndIdentifiabilityTests(unittest.TestCase):
 
         self.assertAlmostEqual(result["log_or_se"], expected_se, places=12)
         self.assertAlmostEqual(result["bonferroni_alpha"], expected_bonf, places=12)
+        self.assertIsNotNone(result["minimum_detectable_odds_ratio"])
+        assert result["minimum_detectable_odds_ratio"] is not None
         self.assertAlmostEqual(result["minimum_detectable_odds_ratio"], expected_mdor, places=10)
         self.assertEqual(result["disposition"], "admitted_feasibility_qualified")
         self.assertFalse(result["promotes_t06_milestones"])
@@ -299,6 +301,85 @@ class T06PowerAndIdentifiabilityTests(unittest.TestCase):
         )
         self.assertTrue(adjusted_strata["identifiable"])
         self.assertEqual(adjusted_strata["disposition"], "admitted_feasibility_qualified")
+
+    def test_heterogeneous_two_arm_preserves_within_arm_information(self) -> None:
+        result = t06.evaluate_susceptibility_power_and_identifiability(
+            [
+                _arm(
+                    "HET-01",
+                    "arm_a",
+                    n_cases=1000,
+                    n_controls=10,
+                    minor_allele_frequency=0.01,
+                    ancestry_strata_count=2,
+                ),
+                _arm(
+                    "HET-01",
+                    "arm_b",
+                    n_cases=10,
+                    n_controls=1000,
+                    minor_allele_frequency=0.49,
+                    ancestry_strata_count=2,
+                ),
+            ],
+            alpha=0.05,
+            n_variants_tested=100,
+            target_power=0.80,
+            assumed_odds_ratio=2.0,
+            ancestry_adjustment_applied=True,
+        )
+        info_a = (2.0 * 0.01 * 0.99) / (1.0 / 1000.0 + 1.0 / 10.0)
+        info_b = (2.0 * 0.49 * 0.51) / (1.0 / 10.0 + 1.0 / 1000.0)
+        expected_se = 1.0 / math.sqrt(info_a + info_b)
+
+        self.assertAlmostEqual(result["total_fisher_information"], info_a + info_b, places=10)
+        self.assertAlmostEqual(result["log_or_se"], expected_se, places=10)
+        self.assertLess(result["achieved_power"], 0.10)
+        self.assertAlmostEqual(result["achieved_power"], 0.028158, places=4)
+        self.assertTrue(result["identifiable"])
+        self.assertEqual(result["disposition"], "held_underpowered")
+        self.assertFalse(result["mdor_unrepresentable"])
+
+    def test_sparse_rare_allele_unrepresentable_mdor_avoids_overflow(self) -> None:
+        clean = t06.evaluate_susceptibility_power_and_identifiability(
+            [_arm("SPARSE-01", "clean", n_cases=10, n_controls=20, minor_allele_frequency=1e-6)],
+            alpha=0.05,
+            n_variants_tested=100,
+            target_power=0.80,
+            assumed_odds_ratio=2.0,
+        )
+        self.assertIsNone(clean["minimum_detectable_odds_ratio"])
+        self.assertTrue(clean["mdor_unrepresentable"])
+        self.assertGreater(clean["minimum_detectable_log_or"], t06.MAX_REPRESENTABLE_LOG_OR)
+        self.assertTrue(clean["identifiable"])
+        self.assertEqual(clean["disposition"], "held_underpowered")
+
+        confounded = t06.evaluate_susceptibility_power_and_identifiability(
+            [
+                _arm(
+                    "SPARSE-02",
+                    "confounded_unlinked",
+                    n_cases=10,
+                    n_controls=20,
+                    minor_allele_frequency=1e-6,
+                    has_linked_exposure=False,
+                    batch_confounded=True,
+                )
+            ],
+            alpha=0.05,
+            n_variants_tested=100,
+            target_power=0.80,
+            assumed_odds_ratio=2.0,
+        )
+        self.assertIsNone(confounded["minimum_detectable_odds_ratio"])
+        self.assertTrue(confounded["mdor_unrepresentable"])
+        self.assertFalse(confounded["identifiable"])
+        self.assertEqual(confounded["disposition"], "held_confounded_or_unlinked")
+        self.assertIn(
+            "held_unlinked_genotype_exposure_outcome",
+            confounded["identifiability_flags"],
+        )
+        self.assertIn("held_batch_confounded", confounded["identifiability_flags"])
 
     def test_invalid_power_parameters_fail_closed(self) -> None:
         with self.assertRaises(ValueError):
