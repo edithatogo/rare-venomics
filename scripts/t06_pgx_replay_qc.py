@@ -521,8 +521,14 @@ def run_vit_qc(
     return result
 
 
-def generate_synthetic_pgx_fixtures(out_dir: Path) -> tuple[Path, Path]:
+def generate_synthetic_pgx_fixtures(out_dir: Path, *, overwrite: bool = False) -> tuple[Path, Path]:
     """Generate deterministic synthetic PGx CSV fixtures for testing."""
+    simple_path = out_dir / "pgx-simple-rows.csv"
+    literal_path = out_dir / "pgx-literal-held.csv"
+    if (simple_path.exists() or literal_path.exists()) and not overwrite:
+        raise FileExistsError(
+            f"Output files exist (use --overwrite): {simple_path}, {literal_path}"
+        )
     out_dir.mkdir(parents=True, exist_ok=True)
 
     simple_rows_base = [
@@ -615,8 +621,12 @@ def _sha256_of_row_for_fixture(row: dict[str, Any]) -> str:
     return hashlib.sha256(content_bytes).hexdigest()
 
 
-def generate_synthetic_vit_fixtures(out_dir: Path) -> tuple[Path, Path]:
+def generate_synthetic_vit_fixtures(out_dir: Path, *, overwrite: bool = False) -> tuple[Path, Path]:
     """Generate deterministic synthetic GSE240503 early-VIT fixtures for testing."""
+    sample_path = out_dir / "vit-samples.csv"
+    expr_path = out_dir / "vit-expression.csv"
+    if (sample_path.exists() or expr_path.exists()) and not overwrite:
+        raise FileExistsError(f"Output files exist (use --overwrite): {sample_path}, {expr_path}")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     samples: list[dict[str, str]] = [
@@ -695,8 +705,8 @@ def generate_synthetic_vit_fixtures(out_dir: Path) -> tuple[Path, Path]:
 
 def verify_controls(work_dir: Path) -> dict[str, Any]:
     """Run synthetic control verification for both PGx replay and VIT QC."""
-    pgx_simple, pgx_literal = generate_synthetic_pgx_fixtures(work_dir / "pgx")
-    vit_samples, vit_expr = generate_synthetic_vit_fixtures(work_dir / "vit")
+    pgx_simple, pgx_literal = generate_synthetic_pgx_fixtures(work_dir / "pgx", overwrite=True)
+    vit_samples, vit_expr = generate_synthetic_vit_fixtures(work_dir / "vit", overwrite=True)
 
     pgx_result = run_pgx_replay(
         pgx_simple, pgx_literal, out_dir=work_dir / "pgx_out", overwrite=True
@@ -760,7 +770,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     verify_parser.add_argument("--work-dir", type=Path, required=True)
 
-    args = parser.parse_args(argv)
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        code = exc.code
+        if isinstance(code, int):
+            return code
+        return 1
 
     try:
         if args.command == "pgx-replay":
@@ -776,8 +792,8 @@ def main(argv: list[str] | None = None) -> int:
                 missingness_threshold=args.missingness_threshold,
             )
         elif args.command == "generate-fixtures":
-            generate_synthetic_pgx_fixtures(args.out_dir / "pgx")
-            generate_synthetic_vit_fixtures(args.out_dir / "vit")
+            generate_synthetic_pgx_fixtures(args.out_dir / "pgx", overwrite=args.overwrite)
+            generate_synthetic_vit_fixtures(args.out_dir / "vit", overwrite=args.overwrite)
         elif args.command == "verify-controls":
             import tempfile
 
