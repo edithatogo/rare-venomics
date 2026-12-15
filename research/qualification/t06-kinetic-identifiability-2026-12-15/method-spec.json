@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T06-KINETIC-IDENTIFIABILITY-01",
+  "track_task": "T06.03",
+  "milestones": [
+    "T06.results"
+  ],
+  "scope": "offline_synthetic_qualification_only; enforces Track T06.03 and Issue #117 safety boundaries without admitting real cohorts or promoting T06.results",
+  "promotes_t06_results": false,
+  "admits_real_cohorts": false,
+  "safety_boundaries_preserved": true,
+  "governance_references": [
+    "Track T06.03 (analytic conservation and kinetic identifiability fixture)",
+    "Issue #117 (no personal genotypes, clinical advice, or toxin design)",
+    "conductor/tracks/t06-toxin/spec.md",
+    "conductor/tracks/t06-toxin/plan.md"
+  ],
+  "issue_117_rejected_flags": [
+    "contains_personal_genotype",
+    "contains_clinical_advice",
+    "contains_toxin_activity_prediction"
+  ],
+  "issue_117_rejected_payload_keys": [
+    "personal_genotype",
+    "clinical_treatment_advice",
+    "toxin_activity_prediction",
+    "toxin_binding_prediction",
+    "toxin_design_payload"
+  ],
+  "dispositions": [
+    "identifiable_synthetic_fixture",
+    "held_unidentifiable_sparse_grid",
+    "held_unverified_species_transfer"
+  ],
+  "ode_model": {
+    "reactions": [
+      "C3 -> C3a + C3b (rate k1_cleavage)",
+      "C3b -> iC3b (rate k2_inactivation)"
+    ],
+    "equations": {
+      "dC3_dt": "-k1 * C3",
+      "dC3a_dt": "+k1 * C3",
+      "dC3b_dt": "+k1 * C3 - k2 * C3b",
+      "diC3b_dt": "+k2 * C3b"
+    },
+    "initial_conditions": "C3(0)=c3_initial > 0, C3a(0)=C3b(0)=iC3b(0)=0",
+    "moiety_invariants": [
+      "C3(t) + C3b(t) + iC3b(t) == c3_initial",
+      "C3(t) + C3a(t) == c3_initial"
+    ],
+    "solvers": [
+      "exact_closed_form_with_smooth_confluent_limit",
+      "fixed_step_rk4_exact_timepoint_substepping"
+    ],
+    "ode_agreement_tolerance": 1e-10,
+    "conservation_tolerance": 1e-10,
+    "default_rk4_step_size_min": 0.005
+  },
+  "identifiability_method": {
+    "parameters": [
+      "k1_cleavage",
+      "k2_inactivation",
+      "c3_initial"
+    ],
+    "sensitivity_jacobian": "central_finite_difference_log_parameter",
+    "fd_relative_step": 1e-06,
+    "fisher_information_matrix": "F = J^T W J with W = diag(1 / sigma^2)",
+    "eigensolver": "pure_stdlib_classical_jacobi_symmetric_eigensolver",
+    "jacobi_tolerance": 1e-14,
+    "jacobi_max_sweeps": 200,
+    "rank_relative_tolerance": 1e-10,
+    "max_condition_number_threshold": 10000.0,
+    "disposition_precedence": [
+      "held_unverified_species_transfer",
+      "held_unidentifiable_sparse_grid",
+      "identifiable_synthetic_fixture"
+    ]
+  }
+}
