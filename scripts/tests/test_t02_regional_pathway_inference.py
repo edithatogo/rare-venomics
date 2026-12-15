@@ -2,11 +2,16 @@
 
 from __future__ import annotations
 
+import contextlib
+import copy
+import hashlib
+import io
 import json
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import t02_regional_pathway_inference as t02
@@ -326,6 +331,247 @@ class T02RegionalPathwayInferenceTests(unittest.TestCase):
     def test_load_cpg_effects_not_implemented(self) -> None:
         with self.assertRaises(NotImplementedError):
             t02.load_cpg_effects(Path("/does/not/exist"))
+
+
+class T02CalibrationBoundaryTests(unittest.TestCase):
+    def fixture_bundle(self, replication_direction: int = 1) -> t02.InferenceBundle:
+        probes = [
+            {
+                "probe_id": f"invented-{i}",
+                "chrom": "chr1" if i < 3 else "chr2",
+                "pos": 100 + i * 100 if i < 3 else 10000 + i * 2000,
+                "pval": 0.01 * (i + 1),
+                "effect": -1.0 - i if i < 3 else 0.1 * i,
+                "masked": False,
+            }
+            for i in range(6)
+        ]
+        pathways = {
+            "invented-tested": {
+                "name": "Invented tested set",
+                "probe_indices": [0, 1, 2],
+            },
+            "invented-held": {"name": "Invented held set", "probe_indices": [3, 4]},
+        }
+        with (
+            mock.patch.object(t02, "_validate_kabuki_completion"),
+            mock.patch.object(t02, "_create_synthetic_discovery_probes", return_value=probes),
+            mock.patch.object(t02, "_create_synthetic_pathway_membership", return_value=pathways),
+            mock.patch.object(
+                t02,
+                "_load_replication_results",
+                side_effect=lambda regions, sets: (
+                    {
+                        r: {"p_brown": 0.2, "effect_direction": replication_direction}
+                        for r in regions
+                    },
+                    {p: {"p_camera": 0.3, "effect_direction": replication_direction} for p in sets},
+                ),
+            ),
+        ):
+            return t02.run_regional_pathway_analysis(Path("unused-invented-root"))
+
+    def test_synthetic_fixture_never_promotes_scientific_results(self) -> None:
+        bundle = self.fixture_bundle()
+        self.assertFalse(bundle["promotes_t02_results"])
+        report = t02.run_falsification_checks(bundle)
+        self.assertFalse(report["promotes_t02_results"])
+        self.assertFalse(bundle["real_clinical_data"])
+        self.assertFalse(report["real_clinical_data"])
+        self.assertTrue(report["all_passed"])
+
+    def test_unsigned_brown_result_does_not_invent_positive_direction(self) -> None:
+        for direction in (-1, 1):
+            with self.subTest(replication_direction=direction):
+                bundle = self.fixture_bundle(direction)
+                tested = [r for r in bundle["regions"] if r["disposition"] == "tested"]
+                self.assertEqual(len(tested), 1)
+                transfer = next(
+                    r
+                    for r in bundle["regional_transfer"]
+                    if r["region_id"] == tested[0]["region_id"]
+                )
+                self.assertEqual(transfer["replication_p_brown"], 0.2)
+                self.assertIsNone(transfer["same_direction"])
+                self.assertEqual(transfer["direction_denominator"], 0)
+                # The signed CAMERA statistic retains its valid synthetic comparison.
+                self.assertEqual(bundle["pathway_transfer"][0]["same_direction"], direction < 0)
+                self.assertEqual(bundle["pathway_transfer"][0]["direction_denominator"], 1)
+
+    def test_scientific_execute_stops_before_reading_or_writing(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            out_dir = root / "not-created"
+            with mock.patch.object(t02, "run_regional_pathway_analysis") as analysis:
+                with self.assertRaisesRegex(ValueError, "separate regional/pathway admission"):
+                    t02.main(["execute", "--root", str(root), "--output", str(out_dir)])
+                analysis.assert_not_called()
+            self.assertFalse(out_dir.exists())
+            self.assertEqual(list(root.iterdir()), [])
+
+    def test_calibration_cli_is_deterministic_and_explicitly_nonpromoting(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            outputs = [root / "first", root / "second"]
+            with mock.patch.object(t02, "_validate_kabuki_completion"):
+                for out_dir in outputs:
+                    captured = io.StringIO()
+                    with contextlib.redirect_stdout(captured):
+                        self.assertEqual(
+                            t02.main(
+                                [
+                                    "calibrate",
+                                    "--root",
+                                    str(root),
+                                    "--output",
+                                    str(out_dir),
+                                ]
+                            ),
+                            0,
+                        )
+                    summary = json.loads(captured.getvalue())
+                    self.assertEqual(summary["scope"], "synthetic_method_calibration_only")
+                    self.assertFalse(summary["promotes_t02_results"])
+                    self.assertFalse(summary["real_clinical_data"])
+                    self.assertTrue(summary["all_passed"])
+                    report = json.loads((out_dir / "falsification-checks.json").read_text())
+                    self.assertFalse(report["promotes_t02_results"])
+                    self.assertFalse(report["real_clinical_data"])
+                    self.assertEqual(report["passed_count"], report["total_count"])
+                    regional_transfer = json.loads((out_dir / "regional-transfer.json").read_text())
+                    self.assertTrue(all(r["same_direction"] is None for r in regional_transfer))
+                    self.assertEqual(sum(r["direction_denominator"] for r in regional_transfer), 0)
+                    readme = (out_dir / "README.md").read_text()
+                    self.assertIn("Does not promote T02.results", readme)
+                    self.assertIn("Regional direction is unavailable", readme)
+                first_bytes = {p.name: p.read_bytes() for p in outputs[0].iterdir()}
+                self.assertEqual(len(first_bytes), 8)
+                self.assertEqual(
+                    first_bytes, {p.name: p.read_bytes() for p in outputs[1].iterdir()}
+                )
+                with self.assertRaises(FileExistsError):
+                    t02.main(["calibrate", "--root", str(root), "--output", str(outputs[0])])
+                self.assertEqual(
+                    first_bytes, {p.name: p.read_bytes() for p in outputs[0].iterdir()}
+                )
+
+    def test_held_rows_keep_full_family_and_transfer_alignment(self) -> None:
+        bundle = self.fixture_bundle()
+        self.assertEqual(bundle["regional_bh"]["family_size"], 4)
+        self.assertEqual(bundle["regional_bh"]["tested_count"], 1)
+        self.assertEqual(bundle["pathway_bh"]["family_size"], 2)
+        self.assertEqual(bundle["pathway_bh"]["tested_count"], 1)
+        for result_key, transfer_key, bh_key, id_key, p_key in (
+            (
+                "regions",
+                "regional_transfer",
+                "regional_bh",
+                "region_id",
+                "replication_p_brown",
+            ),
+            (
+                "pathways",
+                "pathway_transfer",
+                "pathway_bh",
+                "pathway_id",
+                "replication_p_camera",
+            ),
+        ):
+            rows, transfers, bh = (
+                bundle[result_key],
+                bundle[transfer_key],
+                bundle[bh_key],
+            )
+            self.assertEqual(len(rows), len(transfers))
+            self.assertEqual(len(rows), len(bh["results"]))
+            for row, transfer, adjusted in zip(rows, transfers, bh["results"], strict=True):
+                self.assertEqual(row[id_key], transfer[id_key])
+                if row["disposition"] != "tested":
+                    self.assertIsNone(transfer[p_key])
+                    self.assertIsNone(transfer["same_direction"])
+                    self.assertEqual(transfer["direction_denominator"], 0)
+                    self.assertIsNone(adjusted["q_bh"])
+
+    def test_completion_reference_requires_exact_invented_bytes(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            with self.assertRaises(FileNotFoundError):
+                t02._validate_kabuki_completion(root)
+            path = root / t02.KABUKI_COMPLETION_PATH
+            path.parent.mkdir(parents=True)
+            payload = b'{"invented_reference": true}\n'
+            path.write_bytes(payload)
+            with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
+                t02._validate_kabuki_completion(root)
+            with mock.patch.object(
+                t02, "KABUKI_COMPLETION_SHA256", hashlib.sha256(payload).hexdigest()
+            ):
+                self.assertEqual(
+                    t02._validate_kabuki_completion(root), {"invented_reference": True}
+                )
+                path.write_bytes(b'{"invented_reference": false}\n')
+                with self.assertRaisesRegex(ValueError, "SHA256 mismatch"):
+                    t02._validate_kabuki_completion(root)
+
+    def test_invalid_scope_or_failed_falsification_cannot_write_artifacts(self) -> None:
+        original = self.fixture_bundle()
+        report = t02.run_falsification_checks(original)
+        with tempfile.TemporaryDirectory() as tmp:
+            for location, key, value in (
+                ("bundle", "promotes_t02_results", True),
+                ("bundle", "real_clinical_data", True),
+                ("bundle", "scope", "scientific_execution"),
+                ("report", "promotes_t02_results", True),
+                ("report", "real_clinical_data", True),
+                ("report", "scope", "scientific_execution"),
+            ):
+                with self.subTest(location=location, key=key):
+                    bundle, altered_report = (
+                        copy.deepcopy(original),
+                        copy.deepcopy(report),
+                    )
+                    target = bundle if location == "bundle" else altered_report
+                    target[key] = value
+                    out_dir = Path(tmp) / f"{location}-{key}"
+                    with self.assertRaises(ValueError):
+                        t02.write_qualification_bundle(out_dir, bundle, altered_report)
+                    self.assertFalse(out_dir.exists())
+            broken = copy.deepcopy(original)
+            broken["promotes_t02_results"] = True
+            self.assertFalse(t02.run_falsification_checks(broken)["all_passed"])
+            broken = copy.deepcopy(original)
+            broken["regional_transfer"][0]["same_direction"] = True
+            failed = t02.run_falsification_checks(broken)
+            self.assertFalse(failed["all_passed"])
+            out_dir = Path(tmp) / "failed"
+            with self.assertRaises(RuntimeError):
+                t02.write_qualification_bundle(out_dir, original, failed)
+            self.assertFalse(out_dir.exists())
+
+    def test_falsification_checks_detect_reversed_synthetic_comparisons(self) -> None:
+        bundle = self.fixture_bundle()
+        bundle["regions"][0].update({"probe_count": 10, "p_brown": 0.2, "p_fisher_naive": 0.1})
+        bundle["pathways"][0].update({"mean_inter_gene_corr": 0.2, "p_camera": 0.3, "p_naive": 0.1})
+        self.assertTrue(t02.run_falsification_checks(bundle)["all_passed"])
+        bundle["regions"][0]["p_brown"] = 0.01
+        bundle["pathways"][0]["p_camera"] = 0.01
+        failures = {
+            item["check"]
+            for item in t02.run_falsification_checks(bundle)["checks"]
+            if not item["passed"]
+        }
+        self.assertEqual(
+            failures,
+            {
+                "brown_conservative_at_high_correlation",
+                "camera_conservative_at_high_correlation",
+            },
+        )
+        self.assertFalse(t02._expect_value_error(lambda: None))
+
+    def test_empty_synthetic_correlation_helpers(self) -> None:
+        self.assertEqual(t02._estimate_probe_correlation([]), [])
+        self.assertEqual(t02._estimate_inter_gene_correlation([]), 0.0)
 
 
 if __name__ == "__main__":

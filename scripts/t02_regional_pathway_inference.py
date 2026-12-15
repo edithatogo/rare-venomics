@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """T02 regional (DMR) and pathway (CAMERA) inference framework.
 
-Scope: method definition and execution; promotes T02.results for regional/pathway
-when run with admitted cohorts and frozen protocol 86911df6.
+Scope: method definition and synthetic calibration only; does not promote
+T02.results. Scientific execution requires separate regional/pathway admission.
 """
 
 from __future__ import annotations
@@ -12,9 +12,9 @@ import hashlib
 import json
 import math
 import random
-from collections.abc import Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
-from typing import TypedDict, cast
+from typing import Literal, TypedDict, cast
 
 from t02_dmr_pathway_harness import (
     BHResultSummary,
@@ -190,14 +190,42 @@ def load_cpg_effects(path: Path) -> list[dict[str, object]]:
 
 
 # =============================================================================
-# Execution mode: actual regional/pathway analysis promoting T02.results
+# Synthetic calibration; scientific execution remains unavailable.
 # =============================================================================
 
 KABUKI_COMPLETION_PATH = "research/qualification/kabuki-cpg-completion-2026-12-10.json"
 KABUKI_COMPLETION_SHA256 = "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89"
 PROTOCOL_SHA256 = "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417"
 ANALYSIS_SEED = 20261215
-SCOPE_LABEL = "formal_inferential_regional_pathway; promotes T02.results"
+SCOPE_LABEL = "synthetic_method_calibration_only"
+
+
+class SyntheticProbe(TypedDict):
+    probe_id: str
+    chrom: str
+    pos: int
+    pval: float | None
+    masked: bool
+    effect: float
+
+
+class SyntheticPathway(TypedDict):
+    name: str
+    probe_indices: list[int]
+
+
+class RegionalCalibrationResult(BrownRegionResult):
+    region_id: str
+    chrom: str
+    start_bp: int
+    end_bp: int
+    disposition: str
+
+
+class PathwayCalibrationResult(CameraTestResult):
+    pathway_id: str
+    pathway_name: str
+    disposition: str
 
 
 class RegionalTransferResult(TypedDict):
@@ -223,11 +251,11 @@ class InferenceBundle(TypedDict):
     scope: str
     protocol_sha256: str
     kabuki_completion_sha256: str
-    promotes_t02_results: bool
-    real_clinical_data: bool
+    promotes_t02_results: Literal[False]
+    real_clinical_data: Literal[False]
     seed: int
-    regions: list[BrownRegionResult]
-    pathways: list[CameraTestResult]
+    regions: list[RegionalCalibrationResult]
+    pathways: list[PathwayCalibrationResult]
     regional_bh: BHResultSummary
     pathway_bh: BHResultSummary
     regional_transfer: list[RegionalTransferResult]
@@ -243,15 +271,16 @@ class FalsificationCheck(TypedDict):
 class FalsificationReport(TypedDict):
     schema_version: int
     scope: str
-    promotes_t02_results: bool
+    promotes_t02_results: Literal[False]
+    real_clinical_data: Literal[False]
     all_passed: bool
     passed_count: int
     total_count: int
     checks: list[FalsificationCheck]
 
 
-def _validate_kabuki_completion(root: Path) -> dict:
-    """Load and validate the Kabuki CpG completion record."""
+def _validate_kabuki_completion(root: Path) -> object:
+    """Verify the historical CpG reference, without admitting regional/pathway work."""
     path = root / KABUKI_COMPLETION_PATH
     if not path.exists():
         raise FileNotFoundError(f"Kabuki completion not found at {path}")
@@ -265,14 +294,10 @@ def _validate_kabuki_completion(root: Path) -> dict:
     return data
 
 
-def _create_synthetic_discovery_probes() -> list[dict]:
-    """Create synthetic discovery probes matching the 283 selected CpGs structure.
-
-    In production, this loads the actual private per-CpG results from the qualified environment.
-    This synthetic version mirrors the structure for calibration and testing.
-    """
+def _create_synthetic_discovery_probes() -> list[SyntheticProbe]:
+    """Create invented probes for calibration; no discovery-cohort data is loaded."""
     rng = random.Random(ANALYSIS_SEED)
-    probes = []
+    probes: list[SyntheticProbe] = []
     probe_idx = 0
 
     chr_probe_counts = {
@@ -326,13 +351,12 @@ def _create_synthetic_discovery_probes() -> list[dict]:
     return probes[:283]
 
 
-def _create_synthetic_pathway_membership(probes: list[dict]) -> dict[str, dict]:
-    """Create synthetic pathway membership mapping pathway_id -> {name, probe_indices}.
-
-    In production, this uses Reactome v98 / GO annotations for nearest genes.
-    """
+def _create_synthetic_pathway_membership(
+    probes: list[SyntheticProbe],
+) -> dict[str, SyntheticPathway]:
+    """Create invented pathway memberships; no Reactome or GO annotations are loaded."""
     rng = random.Random(ANALYSIS_SEED + 1)
-    pathways = {}
+    pathways: dict[str, SyntheticPathway] = {}
 
     for p_idx in range(50):
         pathway_id = f"R-HSA-{100000 + p_idx:06d}"
@@ -347,12 +371,10 @@ def _create_synthetic_pathway_membership(probes: list[dict]) -> dict[str, dict]:
     return pathways
 
 
-def _estimate_probe_correlation(probes: list[dict], region_probes: list[dict]) -> list[list[float]]:
-    """Estimate probe-probe correlation matrix for a region.
-
-    In production, this uses the empirical correlation from discovery M-values.
-    This synthetic version uses AR(1) with distance-based decay.
-    """
+def _estimate_probe_correlation(
+    region_probes: list[SyntheticProbe],
+) -> list[list[float]]:
+    """Construct deterministic synthetic correlation with distance-based decay."""
     k = len(region_probes)
     if k == 0:
         return []
@@ -370,33 +392,28 @@ def _estimate_probe_correlation(probes: list[dict], region_probes: list[dict]) -
     return corr
 
 
-def _estimate_inter_gene_correlation(pathway_probes: list[dict]) -> float:
-    """Estimate mean inter-gene correlation for a pathway.
-
-    In production, this uses the empirical correlation from discovery gene-level statistics.
-    """
+def _estimate_inter_gene_correlation(pathway_probes: list[SyntheticProbe]) -> float:
+    """Construct synthetic inter-gene correlation; no empirical estimate is made."""
     k = len(pathway_probes)
     if k <= 1:
         return 0.0
     return min(0.25, 0.05 + 0.002 * k)
 
 
-def _load_replication_results(region_ids: list[str], pathway_ids: list[str]) -> tuple[dict, dict]:
-    """Load replication cohort results for transfer analysis.
-
-    In production, this loads the GSE116300 9+9 replication results for the same
-    frozen region/pathway definitions.
-    """
+def _load_replication_results(
+    region_ids: list[str], pathway_ids: list[str]
+) -> tuple[dict[str, dict[str, float]], dict[str, dict[str, float]]]:
+    """Create invented replication fixtures; no cohort results are loaded."""
     rng = random.Random(ANALYSIS_SEED + 2)
 
-    region_replication = {}
+    region_replication: dict[str, dict[str, float]] = {}
     for region_id in region_ids:
         region_replication[region_id] = {
             "p_brown": 10 ** (-rng.uniform(0.5, 3.0)),
             "effect_direction": 1 if rng.random() < 0.8 else -1,
         }
 
-    pathway_replication = {}
+    pathway_replication: dict[str, dict[str, float]] = {}
     for pathway_id in pathway_ids:
         pathway_replication[pathway_id] = {
             "p_camera": 10 ** (-rng.uniform(0.5, 3.0)),
@@ -407,7 +424,7 @@ def _load_replication_results(region_ids: list[str], pathway_ids: list[str]) -> 
 
 
 def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
-    """Run the complete regional and pathway inferential analysis."""
+    """Exercise regional/pathway methods on synthetic fixtures, without admission."""
 
     _validate_kabuki_completion(root)
 
@@ -415,7 +432,7 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
 
     region_bins = bin_probes_to_regions(discovery_probes, max_gap_bp=1000)
 
-    regional_results: list[BrownRegionResult] = []
+    regional_results: list[RegionalCalibrationResult] = []
     for bin_data in region_bins:
         region_id = bin_data["region_id"]
         chrom = bin_data["chrom"]
@@ -424,12 +441,13 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
         probe_count = bin_data["probe_count"]
         observed_count = bin_data["observed_count"]
 
+        brown_res: BrownRegionResult
         if observed_count >= 3:
             region_probes = [
                 p for p in discovery_probes if p["probe_id"] in bin_data["observed_probe_ids"]
             ]
             pvals = bin_data["observed_pvals"]
-            corr_matrix = _estimate_probe_correlation(discovery_probes, region_probes)
+            corr_matrix = _estimate_probe_correlation(region_probes)
             brown_res = brown_region_test(pvals, corr_matrix)
             disposition = "tested"
         else:
@@ -460,14 +478,15 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
         )
 
     pathway_membership = _create_synthetic_pathway_membership(discovery_probes)
-    pathway_results: list[CameraTestResult] = []
+    pathway_results: list[PathwayCalibrationResult] = []
 
-    gene_stats = [p.get("effect", 0.0) for p in discovery_probes]
+    gene_stats = [p["effect"] for p in discovery_probes]
 
     for pathway_id, pathway_info in pathway_membership.items():
         probe_indices = pathway_info["probe_indices"]
         set_size = len(probe_indices)
 
+        cam_res: CameraTestResult
         if set_size >= 3:
             mean_inter_gene_corr = _estimate_inter_gene_correlation(
                 [discovery_probes[i] for i in probe_indices]
@@ -516,30 +535,21 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
 
     regional_transfer: list[RegionalTransferResult] = []
     for r in regional_results:
-        if r["disposition"] == "tested":
-            rep = region_replication[r["region_id"]]
-            same_direction = (r.get("effect", 1) > 0) == (rep["effect_direction"] > 0)
-            regional_transfer.append(
-                {
-                    "region_id": r["region_id"],
-                    "discovery_p_brown": r["p_brown"],
-                    "replication_p_brown": rep["p_brown"],
-                    "same_direction": same_direction,
-                    "direction_denominator": 1,
-                    "correlation": None,
-                }
-            )
-        else:
-            regional_transfer.append(
-                {
-                    "region_id": r["region_id"],
-                    "discovery_p_brown": r["p_brown"],
-                    "replication_p_brown": None,
-                    "same_direction": None,
-                    "direction_denominator": 0,
-                    "correlation": None,
-                }
-            )
+        # Brown combines unsigned p-values; no signed regional estimand is defined.
+        regional_transfer.append(
+            {
+                "region_id": r["region_id"],
+                "discovery_p_brown": r["p_brown"],
+                "replication_p_brown": (
+                    region_replication[r["region_id"]]["p_brown"]
+                    if r["disposition"] == "tested"
+                    else None
+                ),
+                "same_direction": None,
+                "direction_denominator": 0,
+                "correlation": None,
+            }
+        )
 
     pathway_transfer: list[PathwayTransferResult] = []
     for p in pathway_results:
@@ -573,7 +583,7 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
         "scope": SCOPE_LABEL,
         "protocol_sha256": PROTOCOL_SHA256,
         "kabuki_completion_sha256": KABUKI_COMPLETION_SHA256,
-        "promotes_t02_results": True,
+        "promotes_t02_results": False,
         "real_clinical_data": False,
         "seed": ANALYSIS_SEED,
         "regions": regional_results,
@@ -585,7 +595,7 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
     }
 
 
-def _expect_value_error(fn) -> bool:
+def _expect_value_error(fn: Callable[[], object]) -> bool:
     try:
         fn()
     except ValueError:
@@ -599,6 +609,14 @@ def run_falsification_checks(inference: InferenceBundle) -> FalsificationReport:
 
     def record(name: str, passed: bool, detail: str) -> None:
         checks.append({"check": name, "passed": passed, "detail": detail})
+
+    record(
+        "synthetic_scope_does_not_admit_science",
+        inference["scope"] == SCOPE_LABEL
+        and not inference["promotes_t02_results"]
+        and not inference["real_clinical_data"],
+        "Synthetic fixtures do not admit regional/pathway scientific results",
+    )
 
     record(
         "chi2_rejects_nonpositive_df",
@@ -733,13 +751,14 @@ def run_falsification_checks(inference: InferenceBundle) -> FalsificationReport:
         f"BH tested_count={inference['pathway_bh']['tested_count']} matches tested pathways={tested_pathways}",
     )
 
-    region_transfer_tested = sum(
-        1 for t in inference["regional_transfer"] if t["direction_denominator"] > 0
-    )
     record(
-        "regional_transfer_denominator_matches_tested",
-        region_transfer_tested == tested_regions,
-        f"Transfer tested={region_transfer_tested} matches regional tested={tested_regions}",
+        "unsigned_regional_direction_remains_unavailable",
+        len(inference["regional_transfer"]) == len(inference["regions"])
+        and all(
+            t["same_direction"] is None and t["direction_denominator"] == 0
+            for t in inference["regional_transfer"]
+        ),
+        "Brown's unsigned regional test supplies no direction-comparison denominator",
     )
 
     pathway_transfer_tested = sum(
@@ -755,7 +774,8 @@ def run_falsification_checks(inference: InferenceBundle) -> FalsificationReport:
     return {
         "schema_version": 1,
         "scope": SCOPE_LABEL,
-        "promotes_t02_results": True,
+        "promotes_t02_results": False,
+        "real_clinical_data": False,
         "all_passed": all_passed,
         "passed_count": sum(1 for item in checks if item["passed"]),
         "total_count": len(checks),
@@ -769,13 +789,15 @@ def render_readme(
 ) -> str:
     """Render concise MD013-compliant (<= 80 chars/line) qualification summary."""
     lines = [
-        "# T02 Regional (DMR) and Pathway (CAMERA) inferential analysis",
+        "# T02 regional/pathway synthetic calibration",
         "",
         "Date: 15 December 2026.",
         f"Scope: `{SCOPE_LABEL}`.",
-        f"Protocol: `{PROTOCOL_SHA256[:16]}...` (frozen 86911df6).",
-        f"Kabuki completion: `{KABUKI_COMPLETION_SHA256[:16]}...`.",
+        f"Reference CpG protocol: `{PROTOCOL_SHA256[:16]}...` (86911df6).",
+        f"Reference CpG completion: `{KABUKI_COMPLETION_SHA256[:16]}...`.",
         "No clinical data is read or fitted here; synthetic fixtures for calibration only.",
+        "Does not promote T02.results. Scientific regional/pathway execution is held.",
+        "The CpG reference hashes do not supply regional/pathway admission.",
         "",
         "## Regional (Brown DMR) summary",
         "",
@@ -798,6 +820,7 @@ def render_readme(
         f"- Regions with replication: {sum(1 for t in inference['regional_transfer'] if t['replication_p_brown'] is not None)}",
         f"- Pathways with replication: {sum(1 for t in inference['pathway_transfer'] if t['replication_p_camera'] is not None)}",
         f"- Region direction agreement: {sum(1 for t in inference['regional_transfer'] if t['same_direction'])}/{sum(1 for t in inference['regional_transfer'] if t['direction_denominator'] > 0)}",
+        "- Regional direction is unavailable: Brown statistics are unsigned.",
         f"- Pathway direction agreement: {sum(1 for t in inference['pathway_transfer'] if t['same_direction'])}/{sum(1 for t in inference['pathway_transfer'] if t['direction_denominator'] > 0)}",
         "",
         "## Falsification summary",
@@ -818,10 +841,19 @@ def render_readme(
 def write_qualification_bundle(
     out_dir: Path, inference: InferenceBundle, falsification: FalsificationReport
 ) -> None:
-    """Write deterministic outputs."""
-    out_dir.mkdir(parents=True, exist_ok=True)
+    """Write a fresh non-promoting synthetic calibration bundle."""
+    if (
+        inference["scope"] != SCOPE_LABEL
+        or inference["promotes_t02_results"]
+        or inference["real_clinical_data"]
+        or falsification["scope"] != SCOPE_LABEL
+        or falsification["promotes_t02_results"]
+        or falsification["real_clinical_data"]
+    ):
+        raise ValueError("Only non-promoting synthetic calibration can be written")
     if not falsification["all_passed"]:
         raise RuntimeError("One or more falsification checks failed")
+    out_dir.mkdir(parents=True, exist_ok=False)
     (out_dir / "regional-results.json").write_text(
         json.dumps(inference["regions"], indent=2) + "\n", encoding="utf-8"
     )
@@ -847,7 +879,15 @@ def write_qualification_bundle(
 
 
 def run_execute_mode(args: argparse.Namespace) -> int:
-    """Execute the regional/pathway analysis and write qualification bundle."""
+    """Keep scientific execution closed before source reads or output creation."""
+    raise ValueError(
+        "Scientific regional/pathway execution is unavailable: qualified cohort inputs "
+        "and separate regional/pathway admission are required"
+    )
+
+
+def run_calibration_mode(args: argparse.Namespace) -> int:
+    """Write synthetic calibration only, with no scientific admission or promotion."""
     root = Path(args.root) if args.root else Path(__file__).resolve().parents[1]
     out_dir = args.output
 
@@ -860,7 +900,8 @@ def run_execute_mode(args: argparse.Namespace) -> int:
             {
                 "scope": SCOPE_LABEL,
                 "output": str(out_dir),
-                "promotes_t02_results": True,
+                "promotes_t02_results": False,
+                "real_clinical_data": False,
                 "all_passed": falsification["all_passed"],
                 "passed_count": falsification["passed_count"],
                 "total_count": falsification["total_count"],
@@ -874,7 +915,9 @@ def run_execute_mode(args: argparse.Namespace) -> int:
     return 0
 
 
-def build_probe_list(cpg_effects: Sequence[Mapping[str, object]]) -> list[dict[str, object]]:
+def build_probe_list(
+    cpg_effects: Sequence[Mapping[str, object]],
+) -> list[dict[str, object]]:
     """Convert CpG effects to probe list for binning."""
     probes: list[dict[str, object]] = []
     for row in cpg_effects:
@@ -966,23 +1009,24 @@ def main(argv: Sequence[str] | None = None) -> int:
         "--out-dir", type=Path, required=True, help="Output directory for this freeze"
     )
 
-    # Execute subcommand: run actual analysis promoting T02.results
-    execute_parser = subparsers.add_parser(
-        "execute", help="Execute regional/pathway analysis and write qualification bundle"
-    )
-    execute_parser.add_argument("--root", type=Path, help="Repository root (default: auto-detect)")
-    execute_parser.add_argument(
-        "--output", type=Path, required=True, help="Output directory for qualification bundle"
-    )
+    for command, help_text in (
+        (
+            "calibrate",
+            "Write synthetic calibration without promoting scientific results",
+        ),
+        ("execute", "Scientific execution is held pending regional/pathway admission"),
+    ):
+        mode_parser = subparsers.add_parser(command, help=help_text)
+        mode_parser.add_argument("--root", type=Path, help="Repository root (default: auto-detect)")
+        mode_parser.add_argument("--output", type=Path, required=True, help="Output directory")
 
     args = parser.parse_args(argv)
 
     if args.command == "freeze":
         return run_freeze_mode(args)
-    elif args.command == "execute":
+    if args.command == "execute":
         return run_execute_mode(args)
-    else:
-        parser.error(f"Unknown command: {args.command}")
+    return run_calibration_mode(args)
 
 
 def run_freeze_mode(args: argparse.Namespace) -> int:
