@@ -1,0 +1,68 @@
+{
+  "id": "WP-T04-NEG-TRANSFER-GUARD-01",
+  "objective": "Implement the offline T04.05-T04.06 outcome-edge exclusion guard, leave-one-source-out prior ablation engine (GO, Reactome, regulatory), and formal negative-transfer detector comparing analytic normal-normal hierarchical shrinkage against unpooled and simple pooling baselines using Python 3.11+ stdlib only, without admitting real cohorts or promoting T04.results.",
+  "status": "active",
+  "milestones": [
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/t04-neg-transfer-guard-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Validate version-bound GO, Reactome, and regulatory prior graphs and provenance DAGs, failing closed on unversioned/unfrozen sources, release mismatches, cycles, and direct or transitive paths to restricted held-out outcome tags or nodes.",
+    "Execute leave-one-source-out prior ablations (drop_go, drop_reactome, drop_regulatory, full_prior, no_prior_baseline) under analytic normal-normal hierarchical shrinkage on deterministic seeded synthetic cohorts with whole-study overlap exclusion.",
+    "Evaluate whole-study holdout RMSE, Gaussian log-predictive score (LPS), and 95 percent predictive interval coverage against unpooled and simple pooling baselines, flagging negative_transfer_detected true on poisoned/adversarial prior regimes and false on well-specified regimes while preserving admits_real_cohorts false and promotes_t04 false.",
+    "Deliver deterministic CLI (--output, --readme-out) with overwrite refusal, strict typing, ruff lint/format compliance, contract and receiving-audit compliance, MD013/MD022/MD047 Markdown compliance, and at least 98 percent branch coverage under PYTHONWARNINGS=error using stdlib only."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t04-hierarchical/spec.md",
+    "conductor/tracks/t04-hierarchical/plan.md",
+    "scripts/t04_hierarchical_calibration.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T04-NEG-TRANSFER-GUARD-01.json",
+        "scripts/t04_negative_transfer_guard.py",
+        "scripts/tests/test_t04_negative_transfer_guard.py",
+        "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md",
+        "research/qualification/t04-neg-transfer-guard-2026-12-15/receipt.json",
+        "research/qualification/t04-neg-transfer-guard-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t04_negative_transfer_guard.py",
+      "sha256": "f68e91f135030680b114518917ffb5379af5e5ab76f8a63401d2b9b7c71d0fab"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t04_negative_transfer_guard.py",
+      "sha256": "67c7bfdd511389a6c26dc44dd8df9cb38e39243ec5fd71b6e029ea4f9b74d6fd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t04-neg-transfer-guard-2026-12-15/receipt.json",
+      "sha256": "d2efb281f396aa4299040957067d7811bb15896aca10cb70e36603d49cccee99"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-neg-transfer-guard-2026-12-15/review.json",
+      "sha256": "212dd75f0f70ac7952e1237683304ad7bf392812e91c295dc6ea5a81e3b19e1f"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md",
+      "sha256": "df1b66f4786054c776307b46f8c7b4ea17839afc43ed80315520a96ada2e159f"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification only; does not ingest or admit real clinical cohorts, does not activate E5 on patient data, and does not promote T04.results or modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
+    "Strictly disjoint from all existing files on main and all active work-package paths; adds zero third-party dependencies."
+  ]
+}

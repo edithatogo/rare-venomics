@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "recorded_on": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "work_package": "WP-T04-NEG-TRANSFER-GUARD-01",
+  "milestone": "T04.results",
+  "tasks": [
+    "T04.05",
+    "T04.06"
+  ],
+  "branch": "feat/t04-neg-transfer-guard-20261215",
+  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "admits_real_cohorts": false,
+  "promotes_t04": false,
+  "promotes_t04_results": false,
+  "review_scope": "Offline synthetic qualification of version-bound ontology/regulatory outcome-edge exclusion guards, leave-one-source-out prior ablations, and formal negative-transfer detection.",
+  "status": "offline_synthetic_checks_passed_awaiting_receiving",
+  "files": {
+    "scripts/t04_negative_transfer_guard.py": "f68e91f135030680b114518917ffb5379af5e5ab76f8a63401d2b9b7c71d0fab",
+    "scripts/tests/test_t04_negative_transfer_guard.py": "67c7bfdd511389a6c26dc44dd8df9cb38e39243ec5fd71b6e029ea4f9b74d6fd",
+    "research/qualification/t04-neg-transfer-guard-2026-12-15/receipt.json": "d2efb281f396aa4299040957067d7811bb15896aca10cb70e36603d49cccee99",
+    "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md": "df1b66f4786054c776307b46f8c7b4ea17839afc43ed80315520a96ada2e159f"
+  },
+  "verification": {
+    "python_version": "3.12.16",
+    "stdlib_only": true,
+    "pythonwarnings_error": true,
+    "unittest_count": 11,
+    "unittest_passed": true,
+    "statement_coverage_pct": 100.0,
+    "branch_coverage_pct": 100.0,
+    "ruff_check_passed": true,
+    "ruff_format_check_passed": true,
+    "pyright_strict_errors": 0,
+    "pyright_strict_warnings": 0,
+    "all_suite_checks_passed": true,
+    "receipt_input_sha256": "3fc3e44ced4eff002442af3b7eb17b48d98e2d4dfdbd1fc971aae4b81500aa4e"
+  },
+  "regime_summary": {
+    "well_specified_multi_source": {
+      "expected_negative_transfer": false,
+      "observed_negative_transfer": false,
+      "guard_check_passed": true,
+      "full_prior_rmse": 0.15140837739044283,
+      "full_prior_mean_lps": 0.4143632143022705,
+      "full_prior_coverage_95": 1.0,
+      "unpooled_rmse": 1.2422820222916875,
+      "unpooled_mean_lps": -1.6845737539940733
+    },
+    "poisoned_regulatory_source": {
+      "expected_negative_transfer": true,
+      "observed_negative_transfer": true,
+      "guard_check_passed": true,
+      "full_prior_rmse": 1.6359911999008474,
+      "full_prior_mean_lps": -1.9253456417907129,
+      "full_prior_coverage_95": 1.0,
+      "unpooled_rmse": 1.2422820222916875,
+      "unpooled_mean_lps": -1.6845737539940733
+    },
+    "adversarial_misspecified_prior": {
+      "expected_negative_transfer": true,
+      "observed_negative_transfer": true,
+      "guard_check_passed": true,
+      "full_prior_rmse": 2.3966981127147866,
+      "full_prior_mean_lps": -23.636840201419318,
+      "full_prior_coverage_95": 0.0,
+      "unpooled_rmse": 1.2422820222916875,
+      "unpooled_mean_lps": -1.6845737539940733
+    }
+  },
+  "limits": "Offline synthetic qualification only. Does not ingest patient cohorts, activate E5 on real data, promote T04.results, or substitute for independent human review and hosted CI acceptance."
+}
