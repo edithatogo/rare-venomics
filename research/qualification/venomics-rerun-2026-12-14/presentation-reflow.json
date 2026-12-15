@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "changes": [
+    {
+      "path": "dependency-evidence/dependency-review.md",
+      "original_sha256": "78499aaf29ef0a9275765cd588e03cf5f82cb3ca8d082c6e7119be57c36cc7e7",
+      "stored_sha256": "2786e9d9e3c96fbce398a405199b9cf904369901bf5d114201463f7fbe6d55af",
+      "change": "Markdown prose reflow and tables rendered as labelled records; every table cell and review claim retained. Original reviewer source remains in the working evidence archive.",
+      "previous_stored_sha256": "23b938f349a4e79933d8fae5b1ac6f7984232d45db610af849b4906e04c905c7"
+    },
+    {
+      "path": "method-evidence/method-review.md",
+      "original_sha256": "ff97387b0b5dd4c4e2ff4a0ef02231fddaa5d2da8b414493753dcdc02dbd9db1",
+      "stored_sha256": "d94ca143253a6fddf409ac5933afc0be6bc034373bd8fb51fc8c4e825986b65f",
+      "change": "Markdown prose reflow and tables rendered as labelled records; every table cell and review claim retained. Original reviewer source remains in the working evidence archive.",
+      "previous_stored_sha256": "720d33a555c46abe965db4e2a30a8e7ec7dba692c8f0e5b00f1658be7b7cf94b"
+    }
+  ],
+  "health_repair": {
+    "observed_failure_run": 49311556616,
+    "observed_failure_job": 151730195518,
+    "original_candidate": "d37ade2abb03bf0bb325ba1f24f0e769d78ef98c",
+    "scope": "Presentation only; no code, workflow, test, scientific or acceptance change. No lint exception added.",
+    "documents": [
+      {
+        "path": "README.md",
+        "before_sha256": "bbe1e6dcc00ce10d42d1c9eeadb6ecfd8b3d28982c121f3f90a76c49a0b53805",
+        "stored_sha256": "c80691d825b761c785ede200e8eda765e56e77366cd2ef0f8f2c5c4e8f6c279f",
+        "table_count": 1,
+        "table_cell_inventory_sha256": "7d3267cc64c834390d4570ab8195a7be0a138a5e76ab28c56211ead87a8e0519"
+      },
+      {
+        "path": "dependency-evidence/dependency-review.md",
+        "before_sha256": "23b938f349a4e79933d8fae5b1ac6f7984232d45db610af849b4906e04c905c7",
+        "stored_sha256": "2786e9d9e3c96fbce398a405199b9cf904369901bf5d114201463f7fbe6d55af",
+        "table_count": 4,
+        "table_cell_inventory_sha256": "b84104d30e47a2ce5f57ff3e639cbaa4d914d1a315d3da384f1075264aaf16be"
+      },
+      {
+        "path": "method-evidence/method-review.md",
+        "before_sha256": "720d33a555c46abe965db4e2a30a8e7ec7dba692c8f0e5b00f1658be7b7cf94b",
+        "stored_sha256": "d94ca143253a6fddf409ac5933afc0be6bc034373bd8fb51fc8c4e825986b65f",
+        "table_count": 2,
+        "table_cell_inventory_sha256": "e9ae3fcf9c7d8118f6495e83f3c964ecfccf937caa4829ec51fb2c48938b2ace"
+      }
+    ]
+  }
+}

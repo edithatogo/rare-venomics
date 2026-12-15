@@ -1,0 +1,13 @@
+diff --git a/.github/workflows/venomics-first-results.yml b/.github/workflows/venomics-first-results.yml
+index 8644e16..6090f1c 100644
+--- a/.github/workflows/venomics-first-results.yml
++++ b/.github/workflows/venomics-first-results.yml
+@@ -44,7 +44,7 @@ jobs:
+           submodules: false
+       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+         with:
+-          version: '0.13.13'
++          version: '0.13.15'
+           enable-cache: false
+       - name: Require actual successful Strict CI on exact current main
+         env:

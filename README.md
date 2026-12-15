@@ -46,10 +46,11 @@ dataset](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
 
 3. Stream: **Comparative Venomics**
 
-   Clinical question and first priority: When can animal identification, life
-   stage, phenotype, genotype and measured venom evidence inform human
-   envenomation? Establish source-supported biological units and clinical
-   linkage first.
+   Research question and first priority: How do identified venomous animals
+   differ in phenotype, genotype and measured venom evidence? Establish the
+   biological units and measurement context for each comparison. Questions
+   about human envenomation use separately qualified links to V01 clinical
+   records.
 
    Ownership: [V02](conductor/tracks/v02-comparative-venomics/index.md)
 
@@ -111,11 +112,18 @@ follow [Conductor](conductor/index.md) and the
 
 5. Capability: Comparative evidence
 
-   Evidence and remaining limitation: [V02
-   feasibility](conductor/tracks/v02-comparative-venomics/feasibility.md) and
-   [provenance
-   corrections](research/qualification/v02-provenance-reconciliation-2026-11-29.md)
-   establish source context, not an eligible species comparison.
+   Evidence and remaining limitation: The [V02 track](conductor/tracks/v02-comparative-venomics/index.md)
+   links the received 14-animal descriptive result, its contribution to the
+   same 14-pair clinical pilot, and later bounded source and aggregate results.
+   The [source catalogue](research/qualification/v02-data-inclusion-2026-12-14/README.md)
+   distinguishes preserved originals, sources available by reference and
+   unresolved inputs. [Current-use rights](research/qualification/v02-owner-rights-2026-12-14.json)
+   are owner-confirmed. Additional comparisons retain their own evidence
+   requirements; these receipts do not establish extra clinical pairs or a
+   general species-level effect.
+   The [15 December source-definition review](research/qualification/v02-source-semantics-2026-12-15/README.md)
+   distinguishes Crotalus count and coverage terminology from the unresolved
+   export mapping needed for another comparison.
 
 6. Capability: Literature and publication
 

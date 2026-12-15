@@ -1,0 +1,339 @@
+{
+  "review_base": "d7aa49126004b4923cb9938175731fd422752b6d",
+  "lanes": {
+    "first_results": {
+      "analysis": "research/analyses/venomics-first-results-2026-12-11",
+      "release": "research/releases/2026-12-11-venomics-first-results",
+      "original_execution_source": "17750903c36273f475dd6110828d04b346dcd98e",
+      "original_run_id": "48696921838",
+      "freeze_sha256": "0e27a53c9466e114618d4c80fed246c1d04dec0ac771f14a15e20812bcf3f98a",
+      "freeze_bytes_equal_original_execution": true,
+      "n1_revision": "ffc248ac7bd32b1d33c54a4e9ee85fe1ad3738d3",
+      "hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+      "protocols": {
+        "v01": {
+          "path": "research/analyses/venomics-first-results-2026-12-11/v01/n1.json",
+          "frozen_sha256": "f6069678daec2396e5d8259962fb798bf928c55118edd93c0770bb9673361b5e",
+          "current_sha256": "f6069678daec2396e5d8259962fb798bf928c55118edd93c0770bb9673361b5e",
+          "matches_frozen": true,
+          "bytes_equal_original_N1": true,
+          "bytes_equal_original_execution": true
+        },
+        "bothrops": {
+          "path": "research/analyses/venomics-first-results-2026-12-11/bothrops/n1.json",
+          "frozen_sha256": "8bf12cbd7c9688e36265337c13512e5353656d990a3f333ac83330f5e9363cfc",
+          "current_sha256": "8bf12cbd7c9688e36265337c13512e5353656d990a3f333ac83330f5e9363cfc",
+          "matches_frozen": true,
+          "bytes_equal_original_N1": true,
+          "bytes_equal_original_execution": true
+        },
+        "t06": {
+          "path": "research/analyses/venomics-first-results-2026-12-11/t06/n1.json",
+          "frozen_sha256": "3e9a8ddddecb6c5ea1a2394c94afc9d09d2d2e90f3ca7acd3971058dddcb4baf",
+          "current_sha256": "3e9a8ddddecb6c5ea1a2394c94afc9d09d2d2e90f3ca7acd3971058dddcb4baf",
+          "matches_frozen": true,
+          "bytes_equal_original_N1": true,
+          "bytes_equal_original_execution": true
+        }
+      },
+      "manifests": {
+        "v01": {
+          "path": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+          "frozen_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+          "current_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+          "matches_frozen": true,
+          "bytes_equal_original_execution": true
+        },
+        "bothrops": {
+          "path": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+          "frozen_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+          "current_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+          "matches_frozen": true,
+          "bytes_equal_original_execution": true
+        },
+        "t06": {
+          "path": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+          "frozen_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+          "current_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+          "matches_frozen": true,
+          "bytes_equal_original_execution": true
+        }
+      },
+      "selected_input_count": 20,
+      "selected_inputs": [
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/snakebite_dataset_workbook.xlsx",
+          "size_bytes": 1070047,
+          "sha256": "396c993a545645039b3ef3d0f0dfbf8f5d3568dea2dd94692539d03078b8f465"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/Data_Revision_Log.txt",
+          "size_bytes": 26086,
+          "sha256": "cd50a7080e66bc9a0425d4e72514b557a4b01adffa816dccc8039e9697cebb9e"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/descriptive_statistics.csv",
+          "size_bytes": 6886,
+          "sha256": "4435aa1572233ef7dc767bcba1aa5c38e1ef2116a20cb01e948e28cf91d292e7"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/README.txt",
+          "size_bytes": 39203,
+          "sha256": "3f5fe2e3a3062c45164420ee025effd7e01a47c43a6a3a9c60ac0bc78b149978"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/test_catalog.csv",
+          "size_bytes": 9340,
+          "sha256": "db14367a2a1f5fec4ca3f0f21c497f106e2fce2c1890d92e6390d7df17be8373"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/case_authentication_syndrome.csv",
+          "size_bytes": 111878,
+          "sha256": "6d728a3897270a6e0c5e95acae1485647f1d5c2017bb8280225d97be3525c810"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/combined.csv",
+          "size_bytes": 20031,
+          "sha256": "33a2698c25af1cf2dd40ed079465455b2a1e6c68a1bf40e9641fec8c20d897c6"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/treatments.csv",
+          "size_bytes": 67795,
+          "sha256": "8252b3049d7cbf191c1dba6be73d8efa3eaf04d66443d52cb46e35809697c5a7"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/Release_Announcement.txt",
+          "size_bytes": 4244,
+          "sha256": "e9d152dc0a440ab8789e417fdfd42925adf669abb1958012925aa6656584870a"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/run_validation.R",
+          "size_bytes": 31922,
+          "sha256": "afd399302819a3e0bf54854ec286461d03b75efa070f79d4d9ec4501bcd77609"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/ncsbc-24753265-v2/labs.csv",
+          "size_bytes": 1527746,
+          "sha256": "9d7115a73fed69c589f6bbe531211d60723768c36edb441624f15da4c4a7b565"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/avip-2025/PMC12704875.1.xml",
+          "size_bytes": 125378,
+          "sha256": "aa68d171485cc15e63ebece0d60b9f122bdf13250af6f7c9b268c6c9b181c1bc"
+        },
+        {
+          "stream": "v01",
+          "path_in_repo": "bronze/toxinology/avip-2025/PMC12704875.1.json",
+          "size_bytes": 2399,
+          "sha256": "0ee626fa0bf067b3996eba52c9ea43caee9daa7a6a72dadd1ba166f751a91e2b"
+        },
+        {
+          "stream": "bothrops",
+          "path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s001.xlsx",
+          "size_bytes": 52383,
+          "sha256": "c9af36cb6cca128e02b548ed29ae256e1ebf98a3b1cf21fb872bc4ff9908afa9"
+        },
+        {
+          "stream": "bothrops",
+          "path_in_repo": "bronze/venomics/bothrops-pairs/PMC7302866.1.json",
+          "size_bytes": 1821,
+          "sha256": "072aefac57b5c3d0c6734817fd57116fd93f94a9da4dba801684e43943ce106e"
+        },
+        {
+          "stream": "bothrops",
+          "path_in_repo": "bronze/venomics/bothrops-pairs/PMC7302866.1.xml",
+          "size_bytes": 189860,
+          "sha256": "f3d001581491cc5a9e44666990dbe0b0500ac039b84eb558214575982bb3ee4c"
+        },
+        {
+          "stream": "bothrops",
+          "path_in_repo": "bronze/venomics/bothrops-pairs/pntd.0008299.s002.xlsx",
+          "size_bytes": 4506432,
+          "sha256": "59f3cf57e13a9316b9c346bf28b5cd6b7b334b81754a006cb40c624b45259259"
+        },
+        {
+          "stream": "t06",
+          "path_in_repo": "bronze/geo/GSE287744/GSE287744_NSC-MRV-mRNA_rawcounts.txt.gz",
+          "size_bytes": 2568044,
+          "sha256": "28b88931c79d32cfe45d531d5fc2193966cdcfb997b037cfc3ef80551fa8f9b1"
+        },
+        {
+          "stream": "t06",
+          "path_in_repo": "bronze/geo/GSE287744/GSE287744_series_2026-12-11.txt",
+          "size_bytes": 5465,
+          "sha256": "026ce11d577041c91baa6662d8dbaa0615ffc52915d6d56571355598af9be5b0"
+        },
+        {
+          "stream": "t06",
+          "path_in_repo": "bronze/geo/GSE287744/GSE287744_gsm_2026-12-11.txt",
+          "size_bytes": 143463,
+          "sha256": "97b82cead8a5fa1003cb348c2941ed3d3b952458eec85404b8e5d28004a8d5c7"
+        }
+      ],
+      "selected_input_bytes": 10510423,
+      "baseline_outputs": [
+        {
+          "path": "bothrops/results.json",
+          "size_bytes": 40371,
+          "sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-first-results/payloads/bothrops/results.json",
+          "baseline_stored_sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+          "decompressed_for_comparison": false,
+          "baseline_output_sha256": "33d7aebf0033b94e9e4ed577907ad87da99b390a9fdac9ee7061da0081c3f7b1",
+          "baseline_output_size_bytes": 40371,
+          "matches_original_execution_output": true
+        },
+        {
+          "path": "t06/excluded-features.csv",
+          "size_bytes": 1985043,
+          "sha256": "fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5",
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/excluded-features.csv.gz",
+          "baseline_stored_sha256": "46dcf0eecd44be6cb5c07e66701dc9eb3ff22594a9a0bf37c6f1ac9fffad4235",
+          "decompressed_for_comparison": true,
+          "baseline_output_sha256": "fc7f3f9624dff50d0d84964c40a1f17af40eef5a5d6c5861388a3c14798bc1b5",
+          "baseline_output_size_bytes": 1985043,
+          "matches_original_execution_output": true
+        },
+        {
+          "path": "t06/feature-response.csv",
+          "size_bytes": 12266170,
+          "sha256": "7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81",
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/feature-response.csv.gz",
+          "baseline_stored_sha256": "3a31b65046c13329acf2048d69cc3d69c5ae7ae0ffc32f35a2f74287f532dfdf",
+          "decompressed_for_comparison": true,
+          "baseline_output_sha256": "7df6111b0a47427cf42689a2db63ed971e064f524006b473c96e1b0c0ffe7d81",
+          "baseline_output_size_bytes": 12266170,
+          "matches_original_execution_output": true
+        },
+        {
+          "path": "t06/receipt.json",
+          "size_bytes": 6602,
+          "sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-first-results/payloads/t06/receipt.json",
+          "baseline_stored_sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+          "decompressed_for_comparison": false,
+          "baseline_output_sha256": "6e5188c0f711b57498333e1d034990e0c71e3685c8cc94a9132ec4d3c52ad9f6",
+          "baseline_output_size_bytes": 6602,
+          "matches_original_execution_output": true
+        },
+        {
+          "path": "v01/results.json",
+          "size_bytes": 25453,
+          "sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-first-results/payloads/v01/results.json",
+          "baseline_stored_sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+          "decompressed_for_comparison": false,
+          "baseline_output_sha256": "9015d19bc0749ce5db4a02915fe3973ea16d481e4c46ae6b7304f58b49d6b4ec",
+          "baseline_output_size_bytes": 25453,
+          "matches_original_execution_output": true
+        }
+      ],
+      "execution_receipt_path": "research/releases/2026-12-11-venomics-first-results/execution.json",
+      "execution_receipt_sha256": "56e20128bfddb78c4b8424d409af80f65461e7b83028fe3a530072afc52752c8",
+      "selected_inputs_equal_original_execution_receipt": true,
+      "baseline_output_semantics": "All 5 first-results / 3 VIT scientific output bytes must match exactly; only outer execution/gate/qualification metadata may differ. Uncompressed CSV output hashes are the comparison contract."
+    },
+    "vit": {
+      "analysis": "research/analyses/venomics-vit-pilot-2026-12-11",
+      "release": "research/releases/2026-12-11-venomics-vit-results",
+      "original_execution_source": "768335fe6474e935ce1ab3e185dafd4bc4c64a6f",
+      "original_run_id": 48780946213,
+      "freeze_sha256": "24b6b45d3a0c50900d7d7f538e2466d37ce5129664a3458d262bdedf61f4c016",
+      "freeze_bytes_equal_original_execution": true,
+      "n1_revision": "de6fec78eaeb24da8d2e4dc916df235b82d74ff3",
+      "hub_revision": "5d6bc611a16e39b061c670f60611a05a3b187afe",
+      "protocols": {
+        "t06": {
+          "path": "research/analyses/venomics-vit-pilot-2026-12-11/t06/n1.json",
+          "frozen_sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+          "current_sha256": "d4fc5acc031f62c3a8b6831634b70db156bc9ea3e1f1085e741d472f3af95d0a",
+          "matches_frozen": true,
+          "bytes_equal_original_N1": true,
+          "bytes_equal_original_execution": true
+        }
+      },
+      "manifests": {
+        "t06": {
+          "path": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+          "frozen_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+          "current_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+          "matches_frozen": true,
+          "bytes_equal_original_execution": true
+        }
+      },
+      "selected_input_count": 3,
+      "selected_inputs": [
+        {
+          "stream": "t06",
+          "path_in_repo": "bronze/geo/GSE92866/GSE92866_series_matrix.txt.gz",
+          "size_bytes": 8675215,
+          "sha256": "cdc6ec7d12e65503bbf63dea55dfa0a2a674dab3b239c57e548689fd11011727"
+        },
+        {
+          "stream": "t06",
+          "path_in_repo": "bronze/geo/GSE92866/GSE92866_series_2026-12-11.txt",
+          "size_bytes": 4127,
+          "sha256": "69d884e4f0f8b802a1f5c11901a6ff7db81dd8e2ca4aaf56e77eda7abd62ded0"
+        },
+        {
+          "stream": "t06",
+          "path_in_repo": "bronze/geo/GSE92866/GSE92866_gsm_2026-12-11.txt",
+          "size_bytes": 214988,
+          "sha256": "2ec3626d975975a17c5547a4cc6367f18d639384c5cae0e1bb1a7aeace3e310f"
+        }
+      ],
+      "selected_input_bytes": 8894330,
+      "baseline_outputs": [
+        {
+          "path": "excluded-features.csv",
+          "sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d",
+          "size_bytes": 19,
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-vit-results/payloads/excluded-features.csv.gz",
+          "baseline_stored_sha256": "2ec9a8f121049088ce6e369fae9be17b2a853a1cc7d76fdca915894031665882",
+          "decompressed_for_comparison": true,
+          "baseline_output_sha256": "50afe534fa56f73b3055806c7616deb22d74d05657674cae4a22ae7190dc5b9d",
+          "baseline_output_size_bytes": 19,
+          "matches_original_execution_output": true
+        },
+        {
+          "path": "feature-response.csv",
+          "sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1",
+          "size_bytes": 3738047,
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-vit-results/payloads/feature-response.csv.gz",
+          "baseline_stored_sha256": "09bf1bdac8d18ef05d1f33f503e06b5a5dc1cc0c3a299a748381eb874353fa65",
+          "decompressed_for_comparison": true,
+          "baseline_output_sha256": "a8880524e1ab82aa7c47324e62f8702307be7a2b4c531a33b429b9403480c9a1",
+          "baseline_output_size_bytes": 3738047,
+          "matches_original_execution_output": true
+        },
+        {
+          "path": "receipt.json",
+          "sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1",
+          "size_bytes": 2828,
+          "baseline_payload_path": "research/releases/2026-12-11-venomics-vit-results/payloads/receipt.json",
+          "baseline_stored_sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1",
+          "decompressed_for_comparison": false,
+          "baseline_output_sha256": "990234485e9f17de0ebdcbf9501d391292dcd4f862e04c3a9427c345ff5661d1",
+          "baseline_output_size_bytes": 2828,
+          "matches_original_execution_output": true
+        }
+      ],
+      "execution_receipt_path": "research/releases/2026-12-11-venomics-vit-results/execution.json",
+      "execution_receipt_sha256": "61569b4eb88febb5dd79bf879bfdc03665c8ce4e4cf31d29645b1f6bb087b656",
+      "selected_inputs_equal_original_execution_receipt": true,
+      "baseline_output_semantics": "All 5 first-results / 3 VIT scientific output bytes must match exactly; only outer execution/gate/qualification metadata may differ. Uncompressed CSV output hashes are the comparison contract."
+    }
+  }
+}

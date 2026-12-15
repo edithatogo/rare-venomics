@@ -21,13 +21,36 @@
     "md013": "passed (0 changed .md files)"
   },
   "test_suites": {
-    "assurance_metadata": "34 passed",
-    "assurance_fair": "34 passed",
-    "assurance_invariants": "34 passed",
-    "operational_health": "34 passed",
+    "assurance_metadata": "7 passed",
+    "assurance_fair": "10 passed",
+    "assurance_invariants": "10 passed",
+    "operational_health": "7 passed",
     "assurance_mutations": "4 passed",
-    "qualify_assurance_mutations": "4 passed",
     "verify": "16 passed, 1 failed (test environment: privacy checkout revision mismatch)"
+  },
+  "test_suites_note": "The first four suites total 34 tests. assurance_mutations contains four tests of the qualification runner; executing that runner is recorded separately under mutation_qualification.",
+  "mutation_qualification": {
+    "runner": "scripts/tests/qualify_assurance_mutations.py",
+    "evidence": "research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json",
+    "source_revision": "cac228deb8557f4e65753d14de4d4e887ace5fbe",
+    "evidence_section": "physical_tmpdir_replay",
+    "status": "passed",
+    "baseline": {
+      "tests_run": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "mutations": {
+      "killed": 11,
+      "survived": 0,
+      "error": 0
+    },
+    "production_bytes_unchanged": true,
+    "limitations": [
+      "The retained initial_attempt failed with one archive-guard baseline error on the default macOS temporary path; the successful replay used a physical temporary directory without changing the guard.",
+      "This is a retained source-bound qualification, not a new execution on the PR candidate or a full Strict pass."
+    ]
   },
   "evidence_references": {
     "independent_review": "research/qualification/assurance-continuity-2026-12-11/independent-review.json",
