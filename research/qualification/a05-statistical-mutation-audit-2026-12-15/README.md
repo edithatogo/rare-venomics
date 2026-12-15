@@ -29,20 +29,20 @@ Executed 12 targeted in-memory mutants across
 3327.0 ms (12/12 killed, 0 survived,
 0 errored, `all_bytes_unchanged: true`).
 
-| Mutant | Target Module | Status | Elapsed (ms) |
-| --- | --- | --- | ---: |
-| `t03_bh_full_family_denominator` | `t03_shared_control_contrasts.py` | `killed` | 287.6 |
-| `t03_student_t_ci_critical_value` | `t03_shared_control_contrasts.py` | `killed` | 324.8 |
-| `t04_outcome_edge_exclusion_guard` | `t04_negative_transfer_guard.py` | `killed` | 267.6 |
-| `t04_negative_transfer_rmse_threshold` | `t04_negative_transfer_guard.py` | `killed` | 287.8 |
-| `t06_issue117_safety_scan_bypass` | `t06_complement_pgx_contract.py` | `killed` | 269.7 |
-| `t06_excluded_unresolved_cpic_id_guard` | `t06_complement_pgx_contract.py` | `killed` | 246.4 |
-| `a08_conflated_redistribution_rights_guard` | `a08_biocroissant_validator.py` | `killed` | 254.0 |
-| `a08_rights_separation_boolean_guard` | `a08_biocroissant_validator.py` | `killed` | 310.5 |
-| `v01_v02_iso3166_country_code_allowlist` | `v01_v02_concordance_audit.py` | `killed` | 240.7 |
-| `v01_v02_cross_source_discrepancy_guard` | `v01_v02_concordance_audit.py` | `killed` | 266.6 |
-| `t07_tolerance_envelope_breach_guard` | `t07_sesame_parity_audit.py` | `killed` | 267.7 |
-| `t07_missing_probe_na_mismatch_guard` | `t07_sesame_parity_audit.py` | `killed` | 302.3 |
+|| Mutant | Module | Status | Time (ms) ||
+|| --- | --- | --- | ---: ||
+|| `t03_bh_full_family_denominator` | `t03_shared_control_contrasts.py` | `killed` | 287.6 ||
+|| `t03_student_t_ci_critical_value` | `t03_shared_control_contrasts.py` | `killed` | 324.8 ||
+|| `t04_outcome_edge_exclusion_guard` | `t04_negative_transfer_guard.py` | `killed` | 267.6 ||
+|| `t04_negative_transfer_rmse_threshold` | `t04_negative_transfer_guard.py` | `killed` | 287.8 ||
+|| `t06_issue117_safety_scan_bypass` | `t06_complement_pgx_contract.py` | `killed` | 269.7 ||
+|| `t06_excluded_unresolved_cpic_id_guard` | `t06_complement_pgx_contract.py` | `killed` | 246.4 ||
+|| `a08_conflated_redistribution_rights_guard` | `a08_biocroissant_validator.py` | `killed` | 254.0 ||
+|| `a08_rights_separation_boolean_guard` | `a08_biocroissant_validator.py` | `killed` | 310.5 ||
+|| `v01_v02_iso3166_country_code_allowlist` | `v01_v02_concordance_audit.py` | `killed` | 240.7 ||
+|| `v01_v02_cross_source_discrepancy_guard` | `v01_v02_concordance_audit.py` | `killed` | 266.6 ||
+|| `t07_tolerance_envelope_breach_guard` | `t07_sesame_parity_audit.py` | `killed` | 267.7 ||
+|| `t07_missing_probe_na_mismatch_guard` | `t07_sesame_parity_audit.py` | `killed` | 302.3 ||
 
 ## Synthetic Negative Controls
 
