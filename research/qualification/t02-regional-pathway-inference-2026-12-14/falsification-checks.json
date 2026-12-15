@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "scope": "synthetic_method_calibration_only",
+  "promotes_t02_results": false,
+  "real_clinical_data": false,
+  "all_passed": true,
+  "passed_count": 16,
+  "total_count": 16,
+  "checks": [
+    {
+      "check": "synthetic_scope_does_not_admit_science",
+      "passed": true,
+      "detail": "Synthetic fixtures do not admit regional/pathway scientific results"
+    },
+    {
+      "check": "chi2_rejects_nonpositive_df",
+      "passed": true,
+      "detail": "df <= 0 raises ValueError"
+    },
+    {
+      "check": "chi2_rejects_negative_or_nan_x",
+      "passed": true,
+      "detail": "x < 0 or NaN raises ValueError"
+    },
+    {
+      "check": "brown_rejects_invalid_pvals",
+      "passed": true,
+      "detail": "p <= 0, p > 1, and NaN raise ValueError"
+    },
+    {
+      "check": "brown_rejects_malformed_corr_matrix",
+      "passed": true,
+      "detail": "non-square, mismatched, or |rho| > 1 matrices raise ValueError"
+    },
+    {
+      "check": "brown_rejects_non_psd_negative_variance",
+      "passed": true,
+      "detail": "impossible non-PSD correlation producing var_brown <= 0 raises ValueError"
+    },
+    {
+      "check": "brown_rejects_non_psd_positive_variance_and_accepts_singular_psd",
+      "passed": true,
+      "detail": "non-PSD matrix with positive Brown variance fails closed while rank-1 PSD is accepted"
+    },
+    {
+      "check": "camera_rejects_invalid_inputs",
+      "passed": true,
+      "detail": "empty set, empty complement, VIF <= 0, and out-of-range index raise ValueError"
+    },
+    {
+      "check": "binning_permutation_invariant_no_imputation",
+      "passed": true,
+      "detail": "shuffling input probes yields identical bins and preserves all-missing bins"
+    },
+    {
+      "check": "bh_preserves_none_nan_full_family",
+      "passed": true,
+      "detail": "BH retains failed entries with explicit dispositions and full-family denominator m=4"
+    },
+    {
+      "check": "brown_conservative_at_high_correlation",
+      "passed": true,
+      "detail": "Brown p-value >= naive Fisher p-value across 1 qualifying correlated region(s) (probes >= 10)"
+    },
+    {
+      "check": "camera_conservative_at_high_correlation",
+      "passed": true,
+      "detail": "CAMERA p-value >= naive t-test p-value across 23 qualifying correlated pathway(s) (rho >= 0.15)"
+    },
+    {
+      "check": "regional_bh_tested_count_matches",
+      "passed": true,
+      "detail": "BH tested_count=6 matches tested regions=6"
+    },
+    {
+      "check": "pathway_bh_tested_count_matches",
+      "passed": true,
+      "detail": "BH tested_count=50 matches tested pathways=50"
+    },
+    {
+      "check": "unsigned_regional_direction_remains_unavailable",
+      "passed": true,
+      "detail": "Brown's unsigned regional test supplies no direction-comparison denominator"
+    },
+    {
+      "check": "pathway_transfer_denominator_matches_tested",
+      "passed": true,
+      "detail": "Transfer tested=50 matches pathway tested=50"
+    }
+  ]
+}
