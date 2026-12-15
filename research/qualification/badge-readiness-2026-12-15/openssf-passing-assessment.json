@@ -21,7 +21,7 @@
     "?": 24
   },
   "limitations": [
-    "Proposed answers only; no OpenSSF project registration, submission, earned badge or certification is claimed.",
+    "The source-bound answer inventory remains a candidate proposal. OpenSSF project 18196 is registered and its assessment is in progress; no earned Passing badge or certification is claimed.",
     "Met records the identified bounded evidence, not acceptance by the programme or a whole-project security guarantee.",
     "Unknown answers remain '?' and are ignored by BadgeApp's repository import.",
     "The prior nine-group CII readiness report remains unchanged and is not a full Passing assessment.",
@@ -729,5 +729,59 @@
       ],
       "scope": "Candidate written policy, reviewed locally after the root integrator added it; not present in the baseline source revision and not a hosted receiving claim."
     }
-  ]
+  ],
+  "external_registration": {
+    "project_id": 18196,
+    "passing_assessment_url": "https://www.bestpractices.dev/en/projects/18196/passing",
+    "registered": true,
+    "assessment_status": "in_progress",
+    "passing_badge_earned": false,
+    "baseline_preparation": "The initial source-bound preparation claimed no external registration. This later update records registration performed by the integrator.",
+    "evidence": {
+      "source": "Authenticated registration, saved answers and public provider read-back reported by the integrator",
+      "reported_date": "2026-12-15",
+      "independent_public_page_retrieval": "Unavailable in this contributor's anonymous retrieval tool. Provider state is attributed to the integrator's actual saved public-view and expanded-DOM read-back.",
+      "review_record_path": "research/qualification/assurance-badges-2026-12-15/review.json",
+      "review_record_section": "external_services"
+    },
+    "candidate_counts_are_provider_counts": false,
+    "candidate_policy_submission": {
+      "criteria": [
+        "test_policy",
+        "tests_documented_added"
+      ],
+      "local_proposed_status": "Met",
+      "external_answer_until_main_receiving": "?",
+      "condition": "The two policy answers were kept Unknown externally before main receiving. The exact policy has now been received and read back from GitHub; both answers were then saved as Met and confirmed in the provider read-back.",
+      "supported_external_status": "Met",
+      "saved_external_status": "Met",
+      "external_save_status": "confirmed",
+      "receiving_verification": {
+        "path": "CONTRIBUTING.md",
+        "source_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+        "git_blob": "afc305f976d0e98ebdf7da398dacb3ccc14f0b3d",
+        "sha256": "eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5",
+        "url": "https://github.com/edithatogo/rare-venomics/blob/2043a51896f6999103bee2c1982a0547680291d9/CONTRIBUTING.md",
+        "main_receiving_confirmed": true,
+        "evidence": "Integrator confirmed main receiving. This contributor independently fetched the exact GitHub file, verified its blob identity and computed the matching SHA-256; bytes match the recorded candidate contribution guide."
+      }
+    },
+    "provider_readback": {
+      "reported_date": "2026-12-15",
+      "progress_percentage": 61,
+      "criteria_count": 67,
+      "answer_counts": {
+        "Met": 37,
+        "Unmet": 4,
+        "N/A": 2,
+        "?": 24
+      },
+      "badge_status": "in_progress",
+      "saved_review_batches": 9,
+      "all_review_batches_saved": true,
+      "evidence_source": "Integrator verified the saved public view and expanded read-only DOM for all 67 criteria. The detailed read-back is retained in review.json external_services.",
+      "readback_url": "https://www.bestpractices.dev/en/projects/18196/passing",
+      "scope": "Actual provider state reported after saving, recorded separately from the unchanged source-bound candidate inventory. This is not an earned Passing badge."
+    }
+  }
 }

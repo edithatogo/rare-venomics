@@ -1,0 +1,27 @@
+{
+  "schema_version": 1,
+  "scope": "offline_synthetic_qualification_only; does not admit real cohorts or promote T02.results",
+  "admits_real_cohorts": false,
+  "promotes_t02_results": false,
+  "statistical_methods": {
+    "fixed_effect": "Inverse-variance weighted fixed-effect meta-analysis (math.erfc p)",
+    "random_effects": "DerSimonian-Laird moment estimator for tau-squared with random-effects weights",
+    "heterogeneity": "Cochran Q with regularized upper incomplete gamma chi-square p-value and Higgins-Thompson I-squared (0-100 scale)",
+    "leave_one_cohort_out": "Exhaustive single-cohort omission tracking RE sign flips and max absolute RE shift",
+    "covariate_balance": "Pooled-SD standardized mean difference for case-control age and risk difference plus binary pooled-SD SMD for case-control female proportion",
+    "multiplicity": "Full-family Benjamini-Hochberg FDR applied separately to FE and RE p-value families while preserving held single-cohort regions"
+  },
+  "thresholds": {
+    "alpha": 0.05,
+    "max_i_squared": 50.0,
+    "max_abs_smd": 0.25,
+    "min_cohorts_for_meta": 2
+  },
+  "region_classifications": [
+    "robust_replicated",
+    "heterogeneous_or_loco_unstable",
+    "fe_only_fragile",
+    "unresolved",
+    "held_insufficient_cohorts"
+  ]
+}
