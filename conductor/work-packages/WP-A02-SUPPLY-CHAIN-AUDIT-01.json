@@ -1,7 +1,7 @@
 {
   "id": "WP-A02-SUPPLY-CHAIN-AUDIT-01",
   "objective": "Deliver a read-only offline GitHub Actions and Cargo/uv lockfile supply-chain auditor with negative-control unittest coverage and SHA-256 bound qualification artifacts on main, preserving real workflow gaps verbatim without relabeling or promoting A02.security_supply_chain.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A02.security_supply_chain"
   ],
@@ -51,6 +51,18 @@
       "path": "research/qualification/a02-supply-chain-audit-2026-12-15/README.md",
       "sha256": "5be6e7e59b4c5785df643d8613e041c85fdaf39f52b9e5649e7988a0254f7ad9",
       "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "89964ef8fc67c9c56e3eff2b3a971ced51dfc85e"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "aa56944208a3896ce288b8d7493d5e04be291346"
     }
   ],
   "exclusions": [

@@ -1,7 +1,7 @@
 {
   "id": "WP-T06-COMPLEMENT-PGX-01",
   "objective": "Implement the offline T06 shared aggregate native PGx reference replay validator (ClinPGx/PharmGKB, CPIC, PharmVar non-independence deduplication with preserved CYP3A5 single-call scope) and the GSE261305/PXD003403 complement disease and proteomics preflight schema/species-orthology contract enforcing Issue #117 safety boundaries using Python 3.11+ standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T06.pgx_reference",
     "T06.toxicology_sources"
@@ -61,6 +61,18 @@
       "kind": "implementation",
       "path": "research/qualification/t06-complement-pgx-2026-12-15/review.json",
       "sha256": "99de60b21ec1c66064b913a2c911f12f95bc0307ad3e458f58b3a4a0ec15c0e0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "4cfd9fb62a9d1ceb2f7c4750a677fe6475a49396"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "51f9f4823cd14f243b2f8bafc03d8722ef74ea80"
     }
   ],
   "exclusions": [
