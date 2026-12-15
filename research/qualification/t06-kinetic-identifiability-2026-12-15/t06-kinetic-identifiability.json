@@ -1,0 +1,489 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T06-KINETIC-IDENTIFIABILITY-01",
+  "track_task": "T06.03",
+  "scope": "offline_synthetic_qualification_only; enforces Track T06.03 and Issue #117 safety boundaries without admitting real cohorts or promoting T06.results",
+  "seed": 20261215,
+  "promotes_t06_results": false,
+  "admits_real_cohorts": false,
+  "safety_boundaries_preserved": true,
+  "all_checks_passed": true,
+  "scenarios": {
+    "identifiable_dense_human_fixture": {
+      "scenario_name": "identifiable_dense_human_fixture",
+      "expected_disposition": "identifiable_synthetic_fixture",
+      "observed_disposition": "identifiable_synthetic_fixture",
+      "expected_blocking_reasons": [],
+      "observed_blocking_reasons": [],
+      "synthetic_observation_rms": 0.09675581580618012,
+      "passed": true,
+      "evaluation": {
+        "fixture_id": "T06-KIN-DENSE-HUMAN-01",
+        "source_species": "homo_sapiens",
+        "target_species": "homo_sapiens",
+        "species_assumption_verified": true,
+        "species_transfer_verified": true,
+        "ode_verification": {
+          "timepoint_count": 12,
+          "rk4_step_size": 0.005,
+          "total_rk4_substeps": 9600,
+          "ode_agreement_tolerance": 1e-10,
+          "conservation_tolerance": 1e-10,
+          "max_ode_discrepancy": 2.5757174171303632e-14,
+          "max_analytical_c3b_moiety_error": 8.881784197001252e-16,
+          "max_analytical_c3a_moiety_error": 0.0,
+          "max_rk4_c3b_moiety_error": 1.2434497875801753e-14,
+          "max_rk4_c3a_moiety_error": 2.1316282072803006e-14,
+          "min_concentration": 0.0,
+          "ode_agreement_passed": true,
+          "mass_conservation_passed": true,
+          "non_negative_passed": true,
+          "passed": true
+        },
+        "fisher_audit": {
+          "parameter_names": [
+            "k1_cleavage",
+            "k2_inactivation",
+            "c3_initial"
+          ],
+          "parameter_space": "log_parameter_relative_sensitivity",
+          "observation_count": 48,
+          "fd_relative_step": 1e-06,
+          "fisher_matrix": [
+            [
+              5554.299702247461,
+              515.6882503750052,
+              4744.7201706391415
+            ],
+            [
+              515.6882503750052,
+              3148.9348291905562,
+              947.9555704561029
+            ],
+            [
+              4744.7201706391415,
+              947.9555704561029,
+              48401.54494164706
+            ]
+          ],
+          "eigenvalues": [
+            48942.435425693846,
+            5119.324269890534,
+            3043.019777500695
+          ],
+          "eigenvectors": [
+            [
+              0.10893738134707806,
+              0.02179927329351731,
+              0.9938095585317721
+            ],
+            [
+              0.9732171966358183,
+              0.20126159635771385,
+              -0.11109481537796262
+            ],
+            [
+              -0.2024374844675764,
+              0.9792949308126838,
+              0.0007094836295269903
+            ]
+          ],
+          "jacobi_sweeps": 7,
+          "jacobi_converged": true,
+          "jacobi_max_residual": 9.094947017729282e-13,
+          "jacobi_max_orthogonality_error": 1.1102230246251565e-16,
+          "lambda_max": 48942.435425693846,
+          "lambda_min": 3043.019777500695,
+          "rank_tolerance": 4.894243542569385e-06,
+          "numerical_rank": 3,
+          "full_rank": true,
+          "condition_number": 16.083508818300036,
+          "condition_number_infinite": false,
+          "max_condition_number_threshold": 10000.0,
+          "identifiable_by_fim": true,
+          "crlb_relative_se": {
+            "k1_cleavage": 0.014096973278491723,
+            "k2_inactivation": 0.01797430671353206,
+            "c3_initial": 0.004753001498738489
+          }
+        },
+        "blocking_reasons": [],
+        "disposition": "identifiable_synthetic_fixture",
+        "promotes_t06_results": false,
+        "admits_real_cohorts": false,
+        "safety_boundaries_preserved": true
+      }
+    },
+    "unidentifiable_sparse_collinear_grid": {
+      "scenario_name": "unidentifiable_sparse_collinear_grid",
+      "expected_disposition": "held_unidentifiable_sparse_grid",
+      "observed_disposition": "held_unidentifiable_sparse_grid",
+      "expected_blocking_reasons": [
+        "held_unidentifiable_sparse_grid"
+      ],
+      "observed_blocking_reasons": [
+        "held_unidentifiable_sparse_grid"
+      ],
+      "synthetic_observation_rms": 0.13544842026825746,
+      "passed": true,
+      "evaluation": {
+        "fixture_id": "T06-KIN-SPARSE-COLLINEAR-02",
+        "source_species": "homo_sapiens",
+        "target_species": "homo_sapiens",
+        "species_assumption_verified": true,
+        "species_transfer_verified": true,
+        "ode_verification": {
+          "timepoint_count": 3,
+          "rk4_step_size": 0.002,
+          "total_rk4_substeps": 50,
+          "ode_agreement_tolerance": 1e-10,
+          "conservation_tolerance": 1e-10,
+          "max_ode_discrepancy": 8.881784197001252e-16,
+          "max_analytical_c3b_moiety_error": 8.881784197001252e-16,
+          "max_analytical_c3a_moiety_error": 8.881784197001252e-16,
+          "max_rk4_c3b_moiety_error": 8.881784197001252e-16,
+          "max_rk4_c3a_moiety_error": 0.0,
+          "min_concentration": 0.0,
+          "ode_agreement_passed": true,
+          "mass_conservation_passed": true,
+          "non_negative_passed": true,
+          "passed": true
+        },
+        "fisher_audit": {
+          "parameter_names": [
+            "k1_cleavage",
+            "k2_inactivation",
+            "c3_initial"
+          ],
+          "parameter_space": "log_parameter_relative_sensitivity",
+          "observation_count": 9,
+          "fd_relative_step": 1e-06,
+          "fisher_matrix": [
+            [
+              2.800466464100536,
+              -0.011224353362678737,
+              -92.93047770576378
+            ],
+            [
+              -0.011224353362678737,
+              0.00019398093528408497,
+              -0.011320750009822201
+            ],
+            [
+              -92.93047770576378,
+              -0.011320750009822201,
+              10609.896418990993
+            ]
+          ],
+          "eigenvalues": [
+            10610.710535415095,
+            1.9864146028334606,
+            0.00012941810027187453
+          ],
+          "eigenvectors": [
+            [
+              -0.008760152684760466,
+              -1.057609548503196e-06,
+              0.9999616291257486
+            ],
+            [
+              0.9999453805016032,
+              -0.005700731356739609,
+              0.008760004309490829
+            ],
+            [
+              0.005700503350029375,
+              0.99998375069842,
+              5.099682888224081e-05
+            ]
+          ],
+          "jacobi_sweeps": 4,
+          "jacobi_converged": true,
+          "jacobi_max_residual": 6.765683326082073e-11,
+          "jacobi_max_orthogonality_error": 2.220446049250313e-16,
+          "lambda_max": 10610.710535415095,
+          "lambda_min": 0.00012941810027187453,
+          "rank_tolerance": 1.0610710535415097e-06,
+          "numerical_rank": 3,
+          "full_rank": true,
+          "condition_number": 81987840.28760034,
+          "condition_number_infinite": false,
+          "max_condition_number_threshold": 10000.0,
+          "identifiable_by_fim": false,
+          "crlb_relative_se": {
+            "k1_cleavage": 0.8685941134865625,
+            "k2_inactivation": 87.90132734810486,
+            "c3_initial": 0.01236784397320027
+          }
+        },
+        "blocking_reasons": [
+          "held_unidentifiable_sparse_grid"
+        ],
+        "disposition": "held_unidentifiable_sparse_grid",
+        "promotes_t06_results": false,
+        "admits_real_cohorts": false,
+        "safety_boundaries_preserved": true
+      }
+    },
+    "unidentifiable_c3_only_rank_deficient": {
+      "scenario_name": "unidentifiable_c3_only_rank_deficient",
+      "expected_disposition": "held_unidentifiable_sparse_grid",
+      "observed_disposition": "held_unidentifiable_sparse_grid",
+      "expected_blocking_reasons": [
+        "held_unidentifiable_sparse_grid"
+      ],
+      "observed_blocking_reasons": [
+        "held_unidentifiable_sparse_grid"
+      ],
+      "synthetic_observation_rms": 0.10372229724573291,
+      "passed": true,
+      "evaluation": {
+        "fixture_id": "T06-KIN-C3-ONLY-RANK-DEFICIENT-03",
+        "source_species": "homo_sapiens",
+        "target_species": "homo_sapiens",
+        "species_assumption_verified": true,
+        "species_transfer_verified": true,
+        "ode_verification": {
+          "timepoint_count": 12,
+          "rk4_step_size": 0.005,
+          "total_rk4_substeps": 9600,
+          "ode_agreement_tolerance": 1e-10,
+          "conservation_tolerance": 1e-10,
+          "max_ode_discrepancy": 2.5757174171303632e-14,
+          "max_analytical_c3b_moiety_error": 8.881784197001252e-16,
+          "max_analytical_c3a_moiety_error": 0.0,
+          "max_rk4_c3b_moiety_error": 1.2434497875801753e-14,
+          "max_rk4_c3a_moiety_error": 2.1316282072803006e-14,
+          "min_concentration": 0.0,
+          "ode_agreement_passed": true,
+          "mass_conservation_passed": true,
+          "non_negative_passed": true,
+          "passed": true
+        },
+        "fisher_audit": {
+          "parameter_names": [
+            "k1_cleavage",
+            "k2_inactivation",
+            "c3_initial"
+          ],
+          "parameter_space": "log_parameter_relative_sensitivity",
+          "observation_count": 24,
+          "fd_relative_step": 1e-06,
+          "fisher_matrix": [
+            [
+              4016.043947269273,
+              0.0,
+              1586.7886845353114
+            ],
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              1586.7886845353114,
+              0.0,
+              34186.26941180539
+            ]
+          ],
+          "eigenvalues": [
+            34269.49622197259,
+            3932.8171371020685,
+            0.0
+          ],
+          "eigenvectors": [
+            [
+              0.05237784259242301,
+              0.0,
+              0.9986273387031638
+            ],
+            [
+              0.9986273387031638,
+              0.0,
+              -0.05237784259242301
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ],
+          "jacobi_sweeps": 1,
+          "jacobi_converged": true,
+          "jacobi_max_residual": 7.275957614183426e-12,
+          "jacobi_max_orthogonality_error": 0.0,
+          "lambda_max": 34269.49622197259,
+          "lambda_min": 0.0,
+          "rank_tolerance": 3.4269496221972595e-06,
+          "numerical_rank": 2,
+          "full_rank": false,
+          "condition_number": null,
+          "condition_number_infinite": true,
+          "max_condition_number_threshold": 10000.0,
+          "identifiable_by_fim": false,
+          "crlb_relative_se": null
+        },
+        "blocking_reasons": [
+          "held_unidentifiable_sparse_grid"
+        ],
+        "disposition": "held_unidentifiable_sparse_grid",
+        "promotes_t06_results": false,
+        "admits_real_cohorts": false,
+        "safety_boundaries_preserved": true
+      }
+    },
+    "unverified_cross_species_extrapolation": {
+      "scenario_name": "unverified_cross_species_extrapolation",
+      "expected_disposition": "held_unverified_species_transfer",
+      "observed_disposition": "held_unverified_species_transfer",
+      "expected_blocking_reasons": [
+        "held_unverified_species_transfer"
+      ],
+      "observed_blocking_reasons": [
+        "held_unverified_species_transfer"
+      ],
+      "synthetic_observation_rms": 0.091850494209804,
+      "passed": true,
+      "evaluation": {
+        "fixture_id": "T06-KIN-MOUSE-TO-HUMAN-04",
+        "source_species": "mus_musculus",
+        "target_species": "homo_sapiens",
+        "species_assumption_verified": false,
+        "species_transfer_verified": false,
+        "ode_verification": {
+          "timepoint_count": 12,
+          "rk4_step_size": 0.005,
+          "total_rk4_substeps": 9600,
+          "ode_agreement_tolerance": 1e-10,
+          "conservation_tolerance": 1e-10,
+          "max_ode_discrepancy": 2.5757174171303632e-14,
+          "max_analytical_c3b_moiety_error": 8.881784197001252e-16,
+          "max_analytical_c3a_moiety_error": 0.0,
+          "max_rk4_c3b_moiety_error": 1.2434497875801753e-14,
+          "max_rk4_c3a_moiety_error": 2.1316282072803006e-14,
+          "min_concentration": 0.0,
+          "ode_agreement_passed": true,
+          "mass_conservation_passed": true,
+          "non_negative_passed": true,
+          "passed": true
+        },
+        "fisher_audit": {
+          "parameter_names": [
+            "k1_cleavage",
+            "k2_inactivation",
+            "c3_initial"
+          ],
+          "parameter_space": "log_parameter_relative_sensitivity",
+          "observation_count": 48,
+          "fd_relative_step": 1e-06,
+          "fisher_matrix": [
+            [
+              5554.299702247461,
+              515.6882503750052,
+              4744.7201706391415
+            ],
+            [
+              515.6882503750052,
+              3148.9348291905562,
+              947.9555704561029
+            ],
+            [
+              4744.7201706391415,
+              947.9555704561029,
+              48401.54494164706
+            ]
+          ],
+          "eigenvalues": [
+            48942.435425693846,
+            5119.324269890534,
+            3043.019777500695
+          ],
+          "eigenvectors": [
+            [
+              0.10893738134707806,
+              0.02179927329351731,
+              0.9938095585317721
+            ],
+            [
+              0.9732171966358183,
+              0.20126159635771385,
+              -0.11109481537796262
+            ],
+            [
+              -0.2024374844675764,
+              0.9792949308126838,
+              0.0007094836295269903
+            ]
+          ],
+          "jacobi_sweeps": 7,
+          "jacobi_converged": true,
+          "jacobi_max_residual": 9.094947017729282e-13,
+          "jacobi_max_orthogonality_error": 1.1102230246251565e-16,
+          "lambda_max": 48942.435425693846,
+          "lambda_min": 3043.019777500695,
+          "rank_tolerance": 4.894243542569385e-06,
+          "numerical_rank": 3,
+          "full_rank": true,
+          "condition_number": 16.083508818300036,
+          "condition_number_infinite": false,
+          "max_condition_number_threshold": 10000.0,
+          "identifiable_by_fim": true,
+          "crlb_relative_se": {
+            "k1_cleavage": 0.014096973278491723,
+            "k2_inactivation": 0.01797430671353206,
+            "c3_initial": 0.004753001498738489
+          }
+        },
+        "blocking_reasons": [
+          "held_unverified_species_transfer"
+        ],
+        "disposition": "held_unverified_species_transfer",
+        "promotes_t06_results": false,
+        "admits_real_cohorts": false,
+        "safety_boundaries_preserved": true
+      }
+    }
+  },
+  "safety_guard_checks": [
+    {
+      "guard_name": "contains_personal_genotype",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    },
+    {
+      "guard_name": "contains_clinical_advice",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    },
+    {
+      "guard_name": "contains_toxin_activity_prediction",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    },
+    {
+      "guard_name": "personal_genotype",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    },
+    {
+      "guard_name": "clinical_treatment_advice",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    },
+    {
+      "guard_name": "toxin_activity_prediction",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    },
+    {
+      "guard_name": "toxin_binding_prediction",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    },
+    {
+      "guard_name": "toxin_design_payload",
+      "rejected": true,
+      "error_type": "SafetyViolationError"
+    }
+  ]
+}
