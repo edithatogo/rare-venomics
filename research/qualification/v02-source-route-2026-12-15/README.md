@@ -17,7 +17,7 @@ analyses, contact, publication and merging.
 
 | Link | Verified identity |
 | --- | --- |
-| [Final publication][paper] | DOI `10.1111/2041-210x.70457`, published 7 December 2026 |
+| [Publication][paper] | DOI `10.1111/2041-210x.70457`, 7 December 2026 |
 | Versioned archive | DOI `10.5281/zenodo.24184640`, release `v1.0.0` |
 | Archive concept | DOI `10.5281/zenodo.24184639` (all versions) |
 | Author commit | `44f7965fc77f019da1f3cba59ebb2effec3739c9` |
@@ -47,16 +47,19 @@ measurements, protein annotations, sequences, dates, lengths or biological
 activity. Author R code was inspected for declared pairs, exclusions and
 data-handling semantics; it was not executed.
 
-| File | Structure | Identity observations |
+The three tables are `SummaryResults_ThisStudy.csv`, `MassSpecData.csv` and
+`PublishedProteomes.csv`, respectively.
+
+| File | Rows × columns | Record labels |
 | --- | --- | --- |
-| `SummaryResults_ThisStudy.csv` | 92 rows, 36 columns | 92 unique sample labels |
-| `MassSpecData.csv` | 100 rows, 7,649 columns | Seven annotation rows, then 93 uniquely labelled samples |
-| `PublishedProteomes.csv` | 413 rows, 60 columns | 413 unique profile labels; 182 distinct publication-reference strings |
+| Study summary | 92 × 36 | 92 unique sample labels |
+| MassSpec | 100 × 7,649 | 7 annotations and 93 unique sample labels |
+| Literature | 413 × 60 | 413 unique profile labels |
 
 The seven leading MassSpec rows are `Protein`, `Family`, `Group`, `Subgroup`,
 `Function`, `Notes` and `UniProt_ID`. They are annotations, not extra samples.
 In the literature file, every collection-field value equals its `Reference`
-value. Those repeated publication labels cannot establish animal identity.
+value. Its 182 distinct publication labels cannot establish animal identity.
 
 ## Sample labels and exclusions reconcile
 
@@ -122,7 +125,7 @@ The conflicting manuscript taxon splits occur in different metadata selections:
 | All records | 92 | 42 | 34 / 8 |
 | `PreservedFixedGland` only | 55 | 33 | 29 / 4 |
 | Both gland-coded forms | 60 | 38 | 31 / 7 |
-| Exact sample-label matches to MassSpec, all forms | 84 | 38 | 34 / 4 |
+| Shared sample labels, all forms | 84 | 38 | 34 / 4 |
 
 These are counts of source strings, not independently validated species.
 Locating both 31/7 and 34/4 does not identify the authors' intended denominator
