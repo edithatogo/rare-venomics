@@ -7,7 +7,7 @@
   ],
   "assessment_date": "2026-12-15",
   "repository": "edithatogo/rare-venomics",
-  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
   "branch": "feat/a04-a06-fair-release-audit-20261215",
   "promotes_a04": false,
   "promotes_a06": false,
@@ -15,9 +15,9 @@
   "review_kind": "Offline automated FAIR software metadata, SPDX header honesty, and read-only release-manifest verification; no human approval, external badge certification, or milestone promotion inferred.",
   "status": "no_blocking_findings",
   "reviewed_files": {
-    "scripts/a04_a06_fair_release_audit.py": "12b40c040e4ef0f1b182fd04c97ecb1c63704deb745783c9e84a719daba730fa",
-    "scripts/tests/test_a04_a06_fair_release_audit.py": "88d5efd0e9a2447fa9569ac427017505f521cc7cfe4bcda33f84808edd5a21cc",
-    "research/qualification/a04-a06-fair-release-2026-12-15/receipt.json": "b73d225c4f5b54ef17e6d3cd327da91e581d0ce363b54890882926fe5ceba633"
+    "scripts/a04_a06_fair_release_audit.py": "1c7003d175d20fd1089d51b7ac8e1f52549dec4c6074f5ea5841c218f08d8bfe",
+    "scripts/tests/test_a04_a06_fair_release_audit.py": "e9adbf2966ad1e61070f41805a785ef511174ca93d2eb8f57575700851e3a4f1",
+    "research/qualification/a04-a06-fair-release-2026-12-15/receipt.json": "6a97942bdebec742026d3800fc73d7fbbe5ac8b6a04d7ebe74c9b0f2b640db70"
   },
   "observed_metrics": {
     "all_checks_passed": true,
@@ -48,9 +48,9 @@
     }
   },
   "verification_gates": {
-    "python_warnings_error_unittest": "8 tests passed",
+    "python_warnings_error_unittest": "9 tests passed",
     "branch_coverage_percent": 100.0,
-    "statements_covered": "433/433",
+    "statements_covered": "437/437",
     "branches_covered": "146/146",
     "ruff_check_0_15_13": "passed",
     "ruff_format_check_0_15_13": "passed",
@@ -64,6 +64,7 @@
     "missing_metadata_file and invalid_metadata_file for JSON and TOML inputs",
     "missing_rights_boundary and missing_or_invalid_license_file detection",
     "release_file_size_mismatch and release_file_sha256_mismatch on mutated local payloads",
+    "missing_release_file_size and missing_release_file_sha256 on omitted or null local identities",
     "missing_release_file, unsafe_manifest_path traversal, and invalid_release_manifest",
     "CLI overwrite refusal without --force and exit code 1 under --check on injected faults"
   ],

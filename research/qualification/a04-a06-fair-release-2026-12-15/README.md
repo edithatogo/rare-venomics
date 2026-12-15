@@ -2,7 +2,7 @@
 
 Work package: `WP-A04-A06-FAIR-RELEASE-01`.
 Milestones: `A04.fair_research_software`, `A06.release_assurance`.
-Base revision: `2043a51896f6999103bee2c1982a0547680291d9`.
+Base revision: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`.
 Assessment date: `2026-12-15`.
 
 This qualification bundle records an offline, read-only audit of software
@@ -36,12 +36,8 @@ external DOI fabrication occurs.
 - Root `LICENSE`: present, Apache License Version 2.0 (`11358` bytes).
 - Root `NOTICE`: absent (`exists: false`, reported honestly).
 - Root `LICENSES/` directory: absent (`exists: false`, reported honestly).
-- `scripts/*.py` SPDX headers: `1` /
-  `97` files
-  (`1.0309%`).
-- `tools/**/*.rs` SPDX headers: `0` /
-  `36` files
-  (`0.0000%`).
+- `scripts/*.py` SPDX headers: `1` / `97` files (`1.0309%`).
+- `tools/**/*.rs` SPDX headers: `0` / `36` files (`0.0000%`).
 - Full SPDX header compliance is not claimed (`false`).
 
 ## Release Manifest Verification
@@ -68,7 +64,7 @@ External or remote entry breakdown:
 ```sh
 python3 scripts/a04_a06_fair_release_audit.py \
   --repo-root . \
-  --source-revision 2043a51896f6999103bee2c1982a0547680291d9 \
+  --source-revision c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 \
   --output /tmp/a04-a06-receipt.json \
   --check
 ```

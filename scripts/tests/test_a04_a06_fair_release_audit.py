@@ -397,12 +397,71 @@ class FairReleaseAuditTests(unittest.TestCase):
             codes = {item["code"] for item in receipt["findings"]}
             self.assertIn("release_file_size_mismatch", codes)
             self.assertIn("release_file_sha256_mismatch", codes)
+            self.assertIn("missing_release_file_size", codes)
+            self.assertIn("missing_release_file_sha256", codes)
             self.assertIn("invalid_release_manifest", codes)
             self.assertIn("invalid_manifest_object", codes)
             self.assertIn("unsafe_manifest_path", codes)
             self.assertIn("missing_release_file", codes)
+            self.assertEqual(receipt["release_manifests"]["verified_local_entries"], 0)
             self.assertEqual(receipt["release_manifests"]["manifests_invalid"], 2)
             self.assertEqual(receipt["release_manifests"]["missing_local_references"], 1)
+
+    def test_missing_or_null_local_identities_fail_closed(self) -> None:
+        # Omitting both sha256 and size_bytes while corrupting the local payload must fail closed.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_valid_repo(Path(tmp))
+            manifest_path = root / "research/releases/r1/manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            for obj in manifest["objects"][:2]:
+                obj.pop("sha256", None)
+                obj.pop("size_bytes", None)
+            _write(manifest_path, json.dumps(manifest, indent=2) + "\n")
+            (root / "research/releases/r1/payload.txt").write_bytes(b"corrupted-payload-bytes!\n")
+
+            receipt = audit.run_audit(root)
+            self.assertFalse(receipt["all_checks_passed"])
+            rel = receipt["release_manifests"]
+            self.assertEqual(rel["verified_local_entries"], 0)
+            self.assertEqual(rel["local_integrity_mismatches"], 2)
+            codes = [item["code"] for item in receipt["findings"]]
+            self.assertEqual(codes.count("missing_release_file_size"), 2)
+            self.assertEqual(codes.count("missing_release_file_sha256"), 2)
+
+        # Explicitly setting sha256 or size_bytes to null must also fail closed with zero verified.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_valid_repo(Path(tmp))
+            manifest_path = root / "research/releases/r1/manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["objects"][0]["sha256"] = None
+            manifest["objects"][1]["size_bytes"] = None
+            _write(manifest_path, json.dumps(manifest, indent=2) + "\n")
+
+            receipt = audit.run_audit(root)
+            self.assertFalse(receipt["all_checks_passed"])
+            rel = receipt["release_manifests"]
+            self.assertEqual(rel["verified_local_entries"], 0)
+            self.assertEqual(rel["local_integrity_mismatches"], 2)
+            codes = [item["code"] for item in receipt["findings"]]
+            self.assertEqual(codes.count("missing_release_file_sha256"), 1)
+            self.assertEqual(codes.count("missing_release_file_size"), 1)
+
+        # Negative size_bytes and non-integer size_bytes must fail closed and not be verified.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_valid_repo(Path(tmp))
+            manifest_path = root / "research/releases/r1/manifest.json"
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            manifest["objects"][0]["size_bytes"] = -1
+            manifest["objects"][1]["size_bytes"] = "22"
+            _write(manifest_path, json.dumps(manifest, indent=2) + "\n")
+
+            receipt = audit.run_audit(root)
+            self.assertFalse(receipt["all_checks_passed"])
+            rel = receipt["release_manifests"]
+            self.assertEqual(rel["verified_local_entries"], 0)
+            self.assertEqual(rel["local_integrity_mismatches"], 2)
+            codes = [item["code"] for item in receipt["findings"]]
+            self.assertEqual(codes.count("release_file_size_mismatch"), 2)
 
     def test_cli_stdout_output_overwrite_and_check_codes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

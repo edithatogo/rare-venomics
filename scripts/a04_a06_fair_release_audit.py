@@ -624,35 +624,53 @@ def _verify_local_object(
 
     exp_size = obj.get("size_bytes")
     size_ok = True
-    if exp_size is not None:
-        if isinstance(exp_size, bool) or not isinstance(exp_size, int) or exp_size != actual_size:
-            size_ok = False
-            findings.append(
-                AuditFinding(
-                    "release_file_size_mismatch",
-                    "releases",
-                    rel_manifest,
-                    f"{local_rel}: expected size_bytes={exp_size!r}, observed {actual_size}",
-                )
+    if exp_size is None:
+        size_ok = False
+        findings.append(
+            AuditFinding(
+                "missing_release_file_size",
+                "releases",
+                rel_manifest,
+                f"{local_rel}: missing or null size_bytes (observed {actual_size})",
             )
+        )
+    elif type(exp_size) is not int or exp_size < 0 or exp_size != actual_size:
+        size_ok = False
+        findings.append(
+            AuditFinding(
+                "release_file_size_mismatch",
+                "releases",
+                rel_manifest,
+                f"{local_rel}: expected size_bytes={exp_size!r}, observed {actual_size}",
+            )
+        )
 
     exp_sha = obj.get("sha256")
     sha_ok = True
-    if exp_sha is not None:
-        if (
-            not isinstance(exp_sha, str)
-            or SHA256_RE.fullmatch(exp_sha) is None
-            or exp_sha != actual_sha
-        ):
-            sha_ok = False
-            findings.append(
-                AuditFinding(
-                    "release_file_sha256_mismatch",
-                    "releases",
-                    rel_manifest,
-                    f"{local_rel}: expected sha256={exp_sha!r}, observed {actual_sha}",
-                )
+    if exp_sha is None:
+        sha_ok = False
+        findings.append(
+            AuditFinding(
+                "missing_release_file_sha256",
+                "releases",
+                rel_manifest,
+                f"{local_rel}: missing or null sha256 (observed {actual_sha})",
             )
+        )
+    elif (
+        not isinstance(exp_sha, str)
+        or SHA256_RE.fullmatch(exp_sha) is None
+        or exp_sha != actual_sha
+    ):
+        sha_ok = False
+        findings.append(
+            AuditFinding(
+                "release_file_sha256_mismatch",
+                "releases",
+                rel_manifest,
+                f"{local_rel}: expected sha256={exp_sha!r}, observed {actual_sha}",
+            )
+        )
 
     return size_ok and sha_ok
 

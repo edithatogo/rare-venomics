@@ -8,7 +8,7 @@
   ],
   "integrator": "root",
   "branch": "feat/a04-a06-fair-release-audit-20261215",
-  "pull_request": null,
+  "pull_request": 319,
   "acceptance": [
     "Add pure Python 3.11+ stdlib scripts/a04_a06_fair_release_audit.py cross-checking Apache-2.0 license, repository URL, title/name, non-fabrication of DOIs, and code-vs-dataset rights boundary across CITATION.cff, codemeta.json, tools/hf-release/pyproject.toml, tools/catalogue/Cargo.toml, and tools/sesame-rs/Cargo.toml.",
     "Audit root LICENSE, NOTICE, and LICENSES/ presence and report exact SPDX-License-Identifier header coverage counts across scripts/*.py and tools/**/*.rs without fabricating compliance.",
@@ -41,32 +41,32 @@
     {
       "kind": "implementation",
       "path": "scripts/a04_a06_fair_release_audit.py",
-      "sha256": "12b40c040e4ef0f1b182fd04c97ecb1c63704deb745783c9e84a719daba730fa",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "1c7003d175d20fd1089d51b7ac8e1f52549dec4c6074f5ea5841c218f08d8bfe",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_a04_a06_fair_release_audit.py",
-      "sha256": "88d5efd0e9a2447fa9569ac427017505f521cc7cfe4bcda33f84808edd5a21cc",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "e9adbf2966ad1e61070f41805a785ef511174ca93d2eb8f57575700851e3a4f1",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
       "kind": "execution",
       "path": "research/qualification/a04-a06-fair-release-2026-12-15/receipt.json",
-      "sha256": "b73d225c4f5b54ef17e6d3cd327da91e581d0ce363b54890882926fe5ceba633",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "6a97942bdebec742026d3800fc73d7fbbe5ac8b6a04d7ebe74c9b0f2b640db70",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
       "kind": "execution",
       "path": "research/qualification/a04-a06-fair-release-2026-12-15/review.json",
-      "sha256": "6dba6cdf9dd76b25c08ae13a582e1c3f50228ef42df3279e22a6d32b18d5568b",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "e6f0b404b354a03ca7ed219e451aaee5cf95673626c04d8cd0f0a377c204ebdb",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     },
     {
       "kind": "execution",
       "path": "research/qualification/a04-a06-fair-release-2026-12-15/README.md",
-      "sha256": "af656aeb963cce5a1f2a36cf3c245aa9e14911b099b491a3a6ef20adb01a762d",
-      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+      "sha256": "db3005528e1effd20d89a105bc99445031fbc66fca5595f0e0692a762de3930d",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
     }
   ],
   "exclusions": [
