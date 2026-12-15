@@ -143,14 +143,23 @@ found no correction resolving its existing reference, alias or date gaps.
 of the previous foundation package. Existing scientific milestone meanings
 and completed results remain unchanged.
 
-## Next source route, 15 December 2026
+## MuseumVenomics archive qualification, 15 December 2026
 
-The [MuseumVenomics documentation review](../../../research/qualification/v02-source-route-2026-12-15/README.md)
-connects the final publication to Zenodo version 1.0.0 and the exact author
-repository commit. It records the source's distinct animal, sample and
-literature-profile units, documented measurement stages and remaining prose
-discrepancies. Archive metadata is verified; the biological payload has not
-been acquired or qualified.
+The [MuseumVenomics qualification](../../../research/qualification/v02-source-route-2026-12-15/README.md)
+connects the final publication, Zenodo version 1.0.0 and exact author commit.
+After explicit owner authorisation, the archive was received and its eight
+files matched to that Git tree. The metadata replay reconciles 93 protein-table
+sample rows, nine documented omissions and eight summary-only additions with
+the 92-row study summary. All five authored pairs resolve uniquely; the four
+viper pairs account for the eight additions. This establishes record identity
+and coverage, while physical same-individual relationships remain source claims.
+
+The qualification retains suffixes, scoped exclusions and four literal
+metadata differences. It locates the conflicting family-level taxon counts in
+different metadata selections without claiming to resolve the manuscript's
+animal denominator. The original metadata-only assessment remains dated
+evidence; the later archive receipt records what was actually acquired and
+checked. No numerical measurements or author analyses were evaluated.
 
 The N0 decision is benchmark-only: the paper already addresses its preservation
 and gland–venom questions. A new analysis needs its own qualified inputs and
@@ -160,5 +169,6 @@ resolves publication status only; the Crotalus and Morbakka scientific gaps
 remain explicit.
 
 `WP-V02-SOURCE-ROUTE-01` owns this increment and carries the actual PR275
-receiving evidence. It does not change the source catalogue's received-input
-inventory or scientific milestone states.
+receiving evidence. The earlier source catalogue remains a dated inventory;
+the new receipt supplies this archive's subsequent provenance. Source files
+remain outside Git, and scientific milestone states are unchanged.

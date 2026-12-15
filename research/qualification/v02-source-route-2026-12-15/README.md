@@ -1,118 +1,221 @@
-# V02 next source route — 15 December 2026
+# MuseumVenomics source qualification — 15 December 2026
 
-MuseumVenomics now has a traceable publication-to-archive route. The final
-[article][paper] identifies a versioned Zenodo record, whose metadata points to
-an exact author-repository release. This is a useful lead for a future
-reproducibility benchmark. The archive payload and biological observations
-have not been received or qualified in this increment.
+The exact MuseumVenomics `v1.0.0` archive is now received. Its eight files match
+the pinned author Git tree, and a bounded metadata replay reconciles the study
+summary's sample labels, documented omissions and five authored pairs. This
+qualifies source identity and record coverage. It supplies no new biological
+result or independent-animal count.
 
-The [assessment](assessment.json) records the source observations, response
-hashes, documentation findings and bounded N0 decision. The existing
-[source catalogue](../v02-data-inclusion-2026-12-14/README.md) still distinguishes
-received originals from references and unavailable inputs.
+The [archive receipt](archive-qualification.json) records the actual acquisition,
+file identities and metadata checks. The earlier [assessment](assessment.json)
+remains unchanged: its unreceived-payload statements describe the preceding
+metadata-only review. The owner subsequently authorised this exact archive and
+its sample/exclusion qualification while retaining the limits on biological
+analyses, contact, publication and merging.
 
-## MuseumVenomics provenance
+## Exact source and provenance
 
 | Link | Verified identity |
 | --- | --- |
-| Final publication | DOI `10.1111/2041-210x.70457`, published 7 December 2026 |
+| [Final publication][paper] | DOI `10.1111/2041-210x.70457`, published 7 December 2026 |
 | Versioned archive | DOI `10.5281/zenodo.24184640`, release `v1.0.0` |
 | Archive concept | DOI `10.5281/zenodo.24184639` (all versions) |
-| Author release | `v1.0.0`: `44f7965fc77f019da1f3cba59ebb2effec3739c9` |
-| Git tree | `14f0f80fcf197daeefd0b44aaf047deb7e0b095b` |
+| Author commit | `44f7965fc77f019da1f3cba59ebb2effec3739c9` |
+| Author Git tree | `14f0f80fcf197daeefd0b44aaf047deb7e0b095b` |
+| Received ZIP | 556,010 bytes; MD5 `58a6689ac0e94f601fb0e406173e2452` |
 | Documentation | [README][author-readme] and [CC0 licence][author-licence] |
 
-[Zenodo metadata][zenodo] advertises one ZIP, 556,010 bytes, with provider
-checksum `md5:58a6689ac0e94f601fb0e406173e2452`.
-[DataCite][datacite] independently records the DOI as findable, the same
-version and tag relationship, and CC0. The ZIP was not downloaded, so its
-checksum, contents and equality with the Git tree remain unverified.
-The article has its own recorded licence; archive terms are not applied to it.
+The ZIP SHA-256 is
+`3d71fd5471ad502aa14682f8f6162aa82fc5215a4d1b90e084a5d2959bb26b15`.
+Its measured MD5 equals the [Zenodo record][zenodo] checksum. The nine ZIP
+entries comprise one directory and eight regular files. Bounded reads,
+CRC checks, member-path checks and Git blob comparisons passed for every file.
+The receipt retains each member's byte count, SHA-256 and Git blob identity.
+Source files remain outside Git; this package contains code, documentation and
+qualification evidence.
 
-The README still uses an archive DOI placeholder. The publisher and archive
-metadata supply the actual link above. Its raw-data accession remains
-`PXDXXXXXX`; no concrete accession was found in the inspected documentation.
-That unresolved raw-data route need not block a future question restricted to
-qualified processed outputs.
+Zenodo and [DataCite][datacite] record CC0 for the archive. The article's own
+licence remains separate. The README still has an archive DOI placeholder and
+raw-data accession `PXDXXXXXX`; the publisher and versioned archive establish
+the route above, but the raw-data accession remains unresolved.
 
-## What the documentation establishes
+## What was inspected
 
-The author README distinguishes 61 preserved snakes, 92 analysed sample rows,
-and 413 published profiles. Those are different units, not a combined
-independent-animal count. It also describes paired preparations from the same
-individual in five species. This review did not inspect specimen rows or
-verify the pairing.
+The replay reads CSV structure and an explicit set of identity, taxonomy,
+preparation and literature-reference fields. It does not interpret numeric
+measurements, protein annotations, sequences, dates, lengths or biological
+activity. Author R code was inspected for declared pairs, exclusions and
+data-handling semantics; it was not executed.
 
-The README supplies a processed-summary denominator and distinguishes its
-zeros from unreported literature entries. It describes a further
-renormalisation for the published comparisons. A future benchmark must name
-the representation it uses and retain its missingness rules.
+| File | Structure | Identity observations |
+| --- | --- | --- |
+| `SummaryResults_ThisStudy.csv` | 92 rows, 36 columns | 92 unique sample labels |
+| `MassSpecData.csv` | 100 rows, 7,649 columns | Seven annotation rows, then 93 uniquely labelled samples |
+| `PublishedProteomes.csv` | 413 rows, 60 columns | 413 unique profile labels; 182 distinct publication-reference strings |
 
-Some source statements still need reconciliation. The paper gives conflicting
-family-level species counts and exclusion accounts. Its literature-table
-description also allows a broader meaning for blanks than the README.
-Findings MV02–MV05 in the assessment preserve those statements.
-Different processing denominators may represent different stages; their
-presence alone does not demonstrate a numerical error.
+The seven leading MassSpec rows are `Protein`, `Family`, `Group`, `Subgroup`,
+`Function`, `Notes` and `UniProt_ID`. They are annotations, not extra samples.
+In the literature file, every collection-field value equals its `Reference`
+value. Those repeated publication labels cannot establish animal identity.
 
-## N0 decision: benchmark-only
+## Sample labels and exclusions reconcile
 
-**Question:** Can the released processed representation support a
-reproducibility benchmark with its biological units, exclusions and
-measurement denominator preserved?
+Matching the full study `Sample` string to the full MassSpec `Fasta headers`
+string gives **84 shared labels, nine MassSpec-only labels and eight
+summary-only labels**. All labels are unique within each file. The exact set
+relationship is therefore **93 − 9 + 8 = 92**. It verifies record coverage, not
+numerical derivation of the summary.
 
-The source paper already addresses preservation age and gland–venom
-comparisons. Reproducing those results would be a reproducibility contribution.
-No new biological effect, analysis admission, N1 freeze or standalone manuscript
-is claimed here. This pass completes the documentation review and identifies
-the remaining evidence needed for that later decision.
+The nine absent summary labels are exactly the [README omissions][author-readme]:
+`DEVC_015`, `DEVC_016`, `DEVC_020_g`, `DEVC_021_g`, `DEVC_048`, `DEVC_054`,
+`DEVC_087`, `DEVC_095` and `DEVC_096`. The README identifies `015` as a labelling
+error, describes low content and/or divergence collectively for six records,
+and replaces the two `_g` records with the corresponding `_v` records from the
+same glands. The metadata does not allocate individual threshold-failure
+reasons to the six records.
+This reconciles the omitted identifiers, not the publisher's conflicting
+five-versus-nine below-threshold descriptions.
 
-For the previously received sources, the decision is **combine / benchmark-only**.
-The [received Bothrops Table 2 reconstruction][scientific-use] and
-[V02 curation][curation] already establish the available unit and denominator
-findings. No further independent animal comparison was evidenced within the
-inspected sources and this pass's scope. Missing clinical linkage does not
-block the independent animal route.
+The retained `DEVC_020_v` and `DEVC_021_v` records occur in both tables.
+Their source form is still `FrozenEthanolGland`, as it is for the omitted `_g`
+records. The replay preserves these suffixes and forms; it does not recode
+`_v` as `MilkedVenom` or independently verify the physical same-gland claim.
 
-Reuse the existing source, novelty and qualification tools if a later question
-is admitted. No additional catalogue, analysis engine or workflow is needed
-for this documentation result. No journal target is selected for it.
+### Five authored pairs
 
-## Existing source gaps
+Each pair member matches exactly one summary record under the [author's
+selector][author-code]. The matched taxon and preparation labels agree with
+the declared venom/gland roles.
 
-The live [Morbakka Crossmark record][crossmark] reports “Document is current”
-and lists no update. This closes only the earlier unverified publication-status
-check. It supplies no reconciliation of the exact chromosome-8 reference,
-voucher aliases or collection date. The earlier
-[source-definition assessment](../v02-source-semantics-2026-12-15/assessment.json)
-remains a dated historical observation.
+| Authored taxon | Venom ID | Gland ID | Present in MassSpec |
+| --- | --- | --- | --- |
+| *Pseudechis australis* | `DEVC_145` | `DEVC_146` | Both |
+| *Agkistrodon contortrix* | `DEVC_331` | `DEVC_333` | Neither |
+| *Agkistrodon piscivorus* | `DEVC_319` | `DEVC_321` | Neither |
+| *Crotalus atrox* | `DEVC_328` | `DEVC_330` | Neither |
+| *Sistrurus miliarius* | `DEVC_310` | `DEVC_312` | Neither |
 
-The additional Crotalus code/documentation search found no source-specific
-export dictionary. Its software/export identity, row key, aggregation,
-coverage mapping and missingness definitions remain unresolved. Search
-failures and coverage limits are retained in the assessment; they do not
-establish that no further documentation exists.
+The four viper pairs are exactly the eight summary-only records. Their
+upstream measurement provenance is unresolved within these archived tables;
+this does not establish that their underlying data are unavailable elsewhere.
+Same-individual pairing remains an author assertion supported by consistent
+metadata, without an independently verified universal animal identifier.
 
-## Delivery and scope
+The four viper gland identifiers also match the source's age-analysis
+exclusions. They remain in the summary; this is an analysis-specific exclusion,
+not a global deletion. Likewise, the exact literature label
+`Vanuopadath et al. 2022` occurs once and is excluded only from the stated PCA
+comparison, while the source retains it for other displays.
 
-`WP-V02-SOURCE-ROUTE-01` owns this documentation increment. The
+## Counts and discrepancies remain visible
+
+Three shared records (`023`, `103`, `105`) use `stephensi` in MassSpec and
+`stephensii` in the summary. The `146` collection identifier has two internal
+spaces in MassSpec and one in the summary. These four differences are retained
+literally. A collection-string join would therefore recover 83 shared keys,
+whereas the full sample-label join recovers 84.
+
+The conflicting manuscript taxon splits occur in different metadata selections:
+
+| Summary selection | Rows | Literal taxon labels | Elapidae / Viperidae labels |
+| --- | --- | --- | --- |
+| All records | 92 | 42 | 34 / 8 |
+| `PreservedFixedGland` only | 55 | 33 | 29 / 4 |
+| Both gland-coded forms | 60 | 38 | 31 / 7 |
+| Exact sample-label matches to MassSpec, all forms | 84 | 38 | 34 / 4 |
+
+These are counts of source strings, not independently validated species.
+Locating both 31/7 and 34/4 does not identify the authors' intended denominator
+or reconcile their statement about 61 preserved snakes. The 84 shared rows
+include milked venom, and the 60 gland-coded rows include five
+`FrozenEthanolGland` records. No subfamily field establishes Hydrophiinae.
+
+The literature file also has two different literal key granularities: 220
+`Species2` strings and 204 `Genus + Species` strings, differing on 44 rows.
+The replay applies no synonym resolution or taxonomic correction.
+
+Several questions require evidence beyond this metadata qualification:
+
+- The inspected metadata and documentation do not establish a universal animal,
+  pooling or independent-replicate identifier. Sample counts and five authored
+  pairs do not resolve the wider animal denominator.
+- The inspected eight-file tree has no separate specimen table, exclusion
+  ledger or upstream Python build script. The publisher mentions a Python
+  transformation; its complete protein-to-summary construction is not present
+  in this version. External supplements were not acquired in this pass.
+- The author R code replaces selected missing values with zero. That
+  implementation does not reconcile the README's unreported literature entries
+  with the publisher's broader description of blanks. The replay leaves values
+  untouched and evaluates no biological missingness.
+- The code's species/genus comparison predicates do not require every
+  comparator to be a gland. They cannot establish that every possible
+  comparison is gland–venom or between independent animals.
+
+## Replay and evidence boundary
+
+The source-specific [offline adapter][replay] reuses the existing checked-file
+and strict CSV readers. It accepts only the pinned archive and performs no
+network request, author-code execution or measurement analysis. Run from the
+repository root, with a fresh output path:
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/v02_museumvenomics_archive.py \
+  --archive /absolute/path/MuseumVenomics-v1.0.0.zip \
+  --output /absolute/path/qualification.json
+```
+
+The [committed receipt](archive-qualification.json) combines that computed
+qualification with the actual acquisition, declared authority and static source
+review. It binds the replay and shared helper hashes, runtime, member identities
+and inspected fields. It does not contain a full specimen table. Synthetic
+regressions exercise malformed inputs, archive integrity, row roles, matching
+ambiguity and exclusion scope within the existing test suite.
+
+## Scientific disposition and other source gaps
+
+The N0 decision remains **benchmark-only**. The paper already addresses
+preservation and gland–venom questions. This source qualification makes a later
+processed-output benchmark more concrete, but supplies no N1 freeze, analysis
+admission, new biological effect or standalone manuscript. An unresolved raw
+accession need not block a question that uses only qualified processed outputs.
+
+The received [Bothrops Table 2 reconstruction][scientific-use] and
+[V02 curation][curation] retain their accepted finite scopes. The earlier
+[source catalogue](../v02-data-inclusion-2026-12-14/README.md) remains a dated
+inventory; this receipt supplies the subsequent MuseumVenomics acquisition.
+Missing clinical linkage does not block the independent animal route.
+
+The [Morbakka Crossmark record][crossmark] was observed as current, with no
+listed update. That publication-status observation supplies no resolution of
+the exact chromosome-8 reference, voucher aliases or collection date. The
+Crotalus export identity, row key, aggregation, coverage mapping and missingness
+definitions also remain unresolved. Their dated searches and limitations are
+preserved in the original assessment; absence from those searches is not proof
+that further documentation does not exist.
+
+## Delivery
+
+`WP-V02-SOURCE-ROUTE-01` owns this increment in draft PR276. The
 [prior receiving record](prior-semantics-receiving.json) reconciles PR275 and
-releases the completed `WP-V02-SOURCE-SEMANTICS-01` reservations in the same
-substantive package, following [workflow §5][workflow].
+releases the completed `WP-V02-SOURCE-SEMANTICS-01` reservations within the same
+package, following [workflow §5][workflow].
 
-Current-use rights remain owner-confirmed. Existing scientific milestones
-retain their finite accepted scopes. This increment acquires no specimen
-payload, executes no biological analysis, extends no clinical linkage and
-changes no source release or access. Prose was edited directly; Authentext
-was unavailable and was not run. Candidate review and hosted verification
-evidence belong in the package's PR; they are not scientific admission.
+Current-use rights remain owner-confirmed, with provider terms recorded
+separately. The later authorisation is specific to this archive qualification;
+biological analyses, experiments, clinical-linkage extension, contact,
+publication, access changes and merging remain excluded. Candidate reviews and
+hosted verification belong in the PR evidence and do not confer scientific
+admission. Prose was edited directly; Authentext was unavailable and was not run.
 
 [paper]: https://besjournals.onlinelibrary.wiley.com/doi/10.1111/2041-210x.70457
 [zenodo]: https://zenodo.org/api/records/24184640
 [datacite]: https://api.datacite.org/dois/10.5281/zenodo.24184640
 [author-readme]: https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/README.md
+[author-code]: https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/MuseumVenomics_analysis.R
 [author-licence]: https://github.com/DEsquerre/MuseumVenomics/blob/44f7965fc77f019da1f3cba59ebb2effec3739c9/LICENSE
 [crossmark]: https://crossmark.crossref.org/dialog-content?doi=10.1080%2F23802359.2026.2657115&domain=pdf&date_stamp=2026-04-24
 [scientific-use]: ../scientific-use-2026-12-12/README.md
 [curation]: ../venomics-curation-2026-12-11/v02/README.md
+[replay]: ../../../scripts/v02_museumvenomics_archive.py
 [workflow]: ../../../conductor/workflow.md#5-receive-archive-and-measure
