@@ -41,18 +41,20 @@ members, zero-effect denominators, the inclusive computed BH threshold and
 post-commit recovery. The BH oracle compares results to 14 decimal places; it
 does not replace the existing frozen numerical-reference contract.
 
-[Actual execution](a05-mutation-execution.json) records Python 3.15.2, the source
-hashes before and after, all test outcomes and elapsed times. The unchanged
-baseline ran **10 tests, zero failures, errors or skips**. All **11 selected
-faults were killed**, with **zero survivors and zero execution errors**. Fault
-execution took 5.469291 seconds in total. Source bytes remained unchanged.
-The receipt is 67,151 bytes with SHA-256
+[Actual execution](a05-mutation-execution.json) records
+Python 3.15.2, the source hashes before and after, all test
+outcomes and elapsed times. The unchanged baseline ran **10
+tests, zero failures, errors or skips**. All **11 selected faults
+were killed**, with **zero survivors and zero execution errors**.
+Fault execution took 5.469291 seconds in total. Source bytes
+remained unchanged. The receipt is 67,151 bytes with SHA-256
 `9fea10949850ba7c73314b9f45837ff525f318941ed50e65ce2f374d0378b02e`.
 
 The 14 new property and runner-accounting tests passed together in 1.458
-seconds. Existing archive tests passed 7/7 in 0.022 seconds and existing transfer
-tests passed 14/14 in 4.248 seconds. These are actual local component results,
-not a claim that the integrated strict suite or a provider operation passed.
+seconds. Existing archive tests passed 7/7 in 0.022 seconds and
+existing transfer tests passed 14/14 in 4.248 seconds. These are
+actual local component results, not a claim that the integrated
+strict suite or a provider operation passed.
 
 ## Retained initial fixture failure
 

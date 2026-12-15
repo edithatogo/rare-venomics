@@ -7,9 +7,10 @@ local fixture or generated statement is not evidence that a signature exists.
 
 ## Real subject and current producer
 
-Use the reviewed **2026-12-11-assurance-metadata** release manifest as the actual
-subject only after the existing trusted `publish-hf.yml` route publishes or
-verifies that exact manifest at its immutable Hub revision. Its metadata release
+Use the reviewed **2026-12-11-assurance-metadata** release
+manifest as the actual subject only after the existing trusted
+`publish-hf.yml` route publishes or verifies that exact manifest
+at its immutable Hub revision. Its metadata release
 contains the bounded card replacement and cleared inventory/metadata artifacts.
 Do not fabricate a software binary or attest an arbitrary checkout directory.
 Do not change the scientific pipeline merely to obtain a fresh output artifact.
@@ -126,8 +127,13 @@ evidence; do not conflate signed provenance with a clean vulnerability result.
 - [Central supply-chain workflow][producer] and [Grype action][grype].
 - [Exact upstream attestation action][action].
 
-[verifier]: https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/scripts/attested_evidence.py
-[binding]: https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/conductor/tracks/frontier_04_verification_harness_20261113/attestation-binding.md
-[producer]: https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/.github/workflows/supply-chain-evidence.yml
-[grype]: https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/.github/actions/grype-scan/action.yml
-[action]: https://github.com/actions/attest-build-provenance/blob/4d101475d8b20a2381f78447822ac1eab6504dd8/action.yml
+[verifier]:
+  https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/scripts/attested_evidence.py
+[binding]:
+  https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/conductor/tracks/frontier_04_verification_harness_20261113/attestation-binding.md
+[producer]:
+  https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/.github/workflows/supply-chain-evidence.yml
+[grype]:
+  https://github.com/edithatogo/repository-standards/blob/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf/.github/actions/grype-scan/action.yml
+[action]:
+  https://github.com/actions/attest-build-provenance/blob/4d101475d8b20a2381f78447822ac1eab6504dd8/action.yml

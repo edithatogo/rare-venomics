@@ -178,7 +178,8 @@ package.
 
 [plan]: ../../../conductor/tracks/t00-assurance/plan.md
 [pr207]: https://github.com/edithatogo/rare-venomics/pull/207
-[strict207]: https://github.com/edithatogo/rare-venomics/actions/runs/48642702776
+[strict207]:
+  https://github.com/edithatogo/rare-venomics/actions/runs/48642702776
 [security]: ../../security-assurance.md
 [review-tests]: review-a05-a07-original.json
 [workflow-first]: review-workflow-original.json
