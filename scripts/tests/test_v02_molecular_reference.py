@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -72,7 +73,8 @@ def seed_received_pins(root: Path) -> Path:
 
 class V02MolecularReferenceTests(unittest.TestCase):
     def _fake_fetcher(self, url: str) -> v02.FetchResult:
-        if "rest.uniprot.org" in url and "taxonomy_id%3A6137" in url:
+        host = urllib.parse.urlparse(url).hostname
+        if host == "rest.uniprot.org" and "taxonomy_id%3A6137" in url:
             return make_result(
                 url,
                 {
@@ -92,7 +94,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
                     ]
                 },
             )
-        if "rest.uniprot.org" in url:
+        if host == "rest.uniprot.org":
             return make_result(
                 url,
                 {
