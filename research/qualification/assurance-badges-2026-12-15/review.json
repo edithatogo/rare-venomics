@@ -333,12 +333,52 @@
       "source_tree_sha256": "d90a2a008e0f01283dd880e635c43f90369613e33c31db0dfb4740398a17abe1",
       "artifact": 16879327596,
       "artifact_sha256": "5d5f87433e3e7d28ad2bd1c46046c77b6da45eef407761a00828368071283b25"
+    },
+    "fair": {
+      "run": 49540316863,
+      "job": 152527478395,
+      "status": "assessment_completed_advisory",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9",
+      "recommendations_met": 3,
+      "recommendations_total": 5,
+      "parts": {
+        "repository": true,
+        "license": true,
+        "registry": false,
+        "citation": true,
+        "checklist": false
+      },
+      "http_observations": 11,
+      "http_errors": 0,
+      "stderr_bytes": 0,
+      "original_cli_exit": 1,
+      "artifact": 16879049131,
+      "artifact_bytes": 2737,
+      "artifact_sha256": "a6af8a31fa02ed7b3451bb136445944187a4fd9c8ac667d40a974b8d1352a73f",
+      "independent_reviewer": "assurance_evidence",
+      "certification_claimed": false
     }
   },
   "registration_followup": {
     "reason": "PR316 merged while the separately authenticated external registration was being completed; this follow-up publishes the real registered badge and provider/receiving evidence.",
     "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
     "branch": "maintenance/registered-assurance-badges-20261215",
-    "acceptance": "Fresh protected current-base checks and receiving verification required for this follow-up."
+    "acceptance": "Fresh protected current-base checks and receiving verification required for this follow-up.",
+    "pull_request": 317,
+    "independent_review": {
+      "reviewer": "quality_tool_identity",
+      "status": "no_blocking_findings",
+      "source_revision": "d03388b25e59919ccc4c32fa98a7eabfd0748cea",
+      "tree_sha": "5ce703377f60c095b7a3c7ee43b3551f6a74301e",
+      "scope": "All 13 published changed files: real OpenSSF in-progress badge, saved assessment, owner-authorized Zenodo ON readback, source-specific release limits, retained failure history and bounded Conductor continuation. Eleven documentation/manifest Git blobs matched the local candidate; two remaining formatting patches independently inspected.",
+      "files": {
+        "README.md": "c83ec2831cf7e9cda5ea4570faf992752cb9235388ebb372df10648c9d044748",
+        "research/software-assurance.md": "04a96f86f5d3ec2722e577d7a705f6f567aa06c0acbe9fb676ca07fb4cf3a45c",
+        "research/qualification/assurance-badges-2026-12-15/README.md": "df1b95a7f6405521798ef459fc01ef27e90f708d2d206a85042e97e23a74d119",
+        "conductor/tracks/t00-assurance/plan.md": "948a4815fd8c410cdd215f0565271814ae0a0553d8d244eec26fe2372d4705bd",
+        "conductor/tracks/t00-assurance/index.md": "e117d9d45d7925152fde6f870692742e1ca40468586a64a1f0faa0b690542c6f"
+      },
+      "final_integrator_delta": "Bind manifest to newly assigned PR317 and retain this review and independently verified PR316 main FAIR artifact. All other reviewed files unchanged. Fresh final-head hosted acceptance remains mandatory."
+    }
   }
 }
