@@ -17,7 +17,8 @@
     "Update the README and V02 index, independently review the actual candidate, and verify links, metadata, ownership and current-base hosted native-hook evidence.",
     "Record the later explicit owner authorisation for bounded archive and sample/exclusion qualification while retaining all biological-analysis, contact, publication and merge exclusions.",
     "Verify actual archive bytes, MD5/SHA-256, safe member inventory and exact author Git blobs; preserve the original metadata-only assessment as historical evidence.",
-    "Replay only metadata/header/identifier checks, retaining full sample labels, annotation rows, scoped exclusions, declared same-individual pairs, unmatched rows and differing source metadata without interpreting measurement values."
+    "Replay only metadata/header/identifier checks, retaining full sample labels, annotation rows, scoped exclusions, declared same-individual pairs, unmatched rows and differing source metadata without interpreting measurement values.",
+    "Preserve the exact author filename suffix through a two-file entry in the existing source-spelling configuration; keep all other spelling and verification checks enabled."
   ],
   "context": [
     "AGENTS.md",
@@ -31,6 +32,7 @@
       "owner": "root",
       "paths": [
         "README.md",
+        "_typos.toml",
         "conductor/tracks/v02-comparative-venomics/index.md",
         "conductor/work-packages/WP-V02-SOURCE-SEMANTICS-01.json",
         "conductor/work-packages/WP-V02-SOURCE-ROUTE-01.json",
