@@ -1,0 +1,645 @@
+{
+  "artifact": "openssf_cii_passing_readiness_evidence",
+  "audit_scope": "git_commit_tree",
+  "audited_files": [
+    {
+      "exists": true,
+      "path": "SECURITY.md",
+      "sha256": "d983536a717400b4c8b225ada069c1d6f6059d30f5af47e7c60aa5eb7f0b7308",
+      "size_bytes": 2722
+    },
+    {
+      "exists": true,
+      "path": "CONTRIBUTING.md",
+      "sha256": "18f3a19c1872048c87d094dd7d5ecf61f02e40afbffdf10479223e0d4f734f20",
+      "size_bytes": 3198
+    },
+    {
+      "exists": true,
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "size_bytes": 11358
+    },
+    {
+      "exists": true,
+      "path": "CITATION.cff",
+      "sha256": "6ef2acae64dc664936f910467a505758d194cbec4d466116540353ab5d24347d",
+      "size_bytes": 328
+    },
+    {
+      "exists": true,
+      "path": "codemeta.json",
+      "sha256": "c8bae59f6b2686b95a8b90ac477ecc760d4cc518f33378ca4c4acf665f228622",
+      "size_bytes": 633
+    },
+    {
+      "exists": true,
+      "path": "pyproject.toml",
+      "sha256": "cb97490397b306a04ea97039eda4c90370ab4f23e5c27886c179e3e05d6b3069",
+      "size_bytes": 846
+    },
+    {
+      "exists": true,
+      "path": "tools/hf-release/pyproject.toml",
+      "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+      "size_bytes": 499
+    },
+    {
+      "exists": true,
+      "path": "security-insights.yml",
+      "sha256": "49819c4658faebafb9c141a052adab5ef9615517952f3a7762b3e25c5921f9f4",
+      "size_bytes": 3598
+    },
+    {
+      "exists": true,
+      "path": "AGENTS.md",
+      "sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107",
+      "size_bytes": 4493
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/bronze-ancillary-review.yml",
+      "sha256": "757515977ec78ea69f75bfff34a6c61df1165cec41518d21a39373c1b3788028",
+      "size_bytes": 7862
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/bronze-methylation-intake.yml",
+      "sha256": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+      "size_bytes": 2289
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/bronze-platform-reference-check.yml",
+      "sha256": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd",
+      "size_bytes": 1754
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/catalogue-source-refresh.yml",
+      "sha256": "f8031e0a57034a94c7a4e1b623768023ecbd0bf2360925d4ced85dc6a98d6981",
+      "size_bytes": 5365
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/ci.yml",
+      "sha256": "96141e30a983318edefdfaaf31a8ed912e716a75b7e60e1e30807bcbe1126175",
+      "size_bytes": 6220
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/colab-qualification-preflight.yml",
+      "sha256": "1171bf03b2d47b5ca9aafe6e5a162ff9c2577082be75abfa50865031455c60e6",
+      "size_bytes": 1988
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/fair-software.yml",
+      "sha256": "765135c57305d485be0c7014b524c2f6ca4b0ec009c893be4f2212eef3bfd739",
+      "size_bytes": 2461
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/historical-platform-reference.yml",
+      "sha256": "7afad2c2c92bffc004a2290e27398412a3cb5dcf512dfbcff75019c47859a8f2",
+      "size_bytes": 7116
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/local-qualification.yml",
+      "sha256": "3d2a8b4e177b71894ba8187e46bbb08715c87fb08440bd25b6ea87bec928f1ee",
+      "size_bytes": 5089
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/model-reference-replay.yml",
+      "sha256": "37c886d67a607d05a2c86fcbc94c603d01b4501060fd33c1ee475fc4c1aa89bc",
+      "size_bytes": 6467
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/molecular-source.yml",
+      "sha256": "8076ffaf22313b65ae824bd9efbca92a0f5fd2d8699cd17e8e52e84a4943c7ef",
+      "size_bytes": 19828
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/native-method-qualification.yml",
+      "sha256": "7adc934682bdb05d0b57ac80094675b8d1335dc235223e98b49a2f93f4319eb7",
+      "size_bytes": 50011
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/native-methylaid-qc.yml",
+      "sha256": "7f5b142aab1e1c41a20677d12c84b3a66fcb6126d228d51fc0ba5503f00fd7a8",
+      "size_bytes": 5118
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/native-named-scale.yml",
+      "sha256": "ec10b4491dfd4b4fb300d67be1829f1b88c20f0ece8b15ff945b40ef2ea50b05",
+      "size_bytes": 3658
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/native-qc-export-replay.yml",
+      "sha256": "0c4c246fc7c6456df852788ffd210c87b1c6e54322b00a4e52e556701a46a76f",
+      "size_bytes": 6176
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/native-reference.yml",
+      "sha256": "52c8cc0cb057f8759e12fa1bd2f7697e219f03ba255a6b54459d8560d34db626",
+      "size_bytes": 11884
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/prune-merged-20261124.yml",
+      "sha256": "e296526f2b56b3da1307f516ecbd397619f345dba8ef78ca989b695677d6ba61",
+      "size_bytes": 9507
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/publish-hf.yml",
+      "sha256": "ae7c394051d04afa13986c560f4e1acda2d7409d516f44ed01404e9d8d36c529",
+      "size_bytes": 49102
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/publish-v01-public-metadata.yml",
+      "sha256": "2cb95b676ecea6e1ac25ecffcea77d58d37793c1ebbbc717c207079968589371",
+      "size_bytes": 1341
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/rare-disease-foundations.yml",
+      "sha256": "fef8c27bb74354978742f7669cb6bd49cb40ac111a8b46619aea8f8adc3d37d9",
+      "size_bytes": 10062
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/repository-assurance.yml",
+      "sha256": "da44d9ec02bbdb92b609ec8696efa10cdb8c24d3bf2abc746f5a34574ae08fae",
+      "size_bytes": 8398
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/scorecard.yml",
+      "sha256": "8705813442f63cea762c146a6290a53843ce9c24f98194f25c5301ce5eb83c56",
+      "size_bytes": 1428
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/sesame-rs-exchange-qualification.yml",
+      "sha256": "971f0f604bef9c9da169505612f48a88080599c7c06803457cf300f7357e502a",
+      "size_bytes": 12030
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/srs01-reader-diagnostics.yml",
+      "sha256": "46ae98915dff15856f624ee4ac07eaac217dc888faf955d1b17f31fcaee781ba",
+      "size_bytes": 22686
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t01-cellosaurus-reference.yml",
+      "sha256": "e1a289d4e0483a5f0a8378895b8e8e79628aea83289681ee0ff6116ac1ccd065",
+      "size_bytes": 7906
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+      "sha256": "ed9ceb8d0d638e8650e0aebac17a4397c74db233b67c14d5c2524bbdc25da313",
+      "size_bytes": 5963
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t01-lysosomal-metadata-search.yml",
+      "sha256": "8556c0c38afebd94b7dbfe84cd9ab494a36f02e950941919eb6ac341650767a4",
+      "size_bytes": 2082
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t01-lysosomal-primary-screen.yml",
+      "sha256": "3658a125435bd444dfc95b1f1ad2ca972e824be2649041fa9ad22b13894e1c96",
+      "size_bytes": 15138
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t01-lysosomal-project-preflight.yml",
+      "sha256": "cbf27ae114301bdd3cd7bd3d3e367c9ed9c4c5bc8beae33196d7d410e6335eec",
+      "size_bytes": 8653
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t01-lysosomal-source-followup.yml",
+      "sha256": "f8f09edcef2ec2032853fff1d8ec4ca29585277258a4bcf9e1ba825d26362fc1",
+      "size_bytes": 21503
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t01-lysosomal-workbook-structure.yml",
+      "sha256": "0c03310eaabace9ca227f11ef853e9065c68a1891d93241f2c688a25d84a2c01",
+      "size_bytes": 8612
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t06-benchmark.yml",
+      "sha256": "f0bed04daa0da6d7c190863a37b421b48f77a7f7f1d3cd5c9393332979a1127d",
+      "size_bytes": 3751
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/t06-cpic-source.yml",
+      "sha256": "e4fe6fdfe39330700307ae8ff8bdc38c011eab10e955d19ac33b5f1b569f1242",
+      "size_bytes": 32049
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/v01-public-source.yml",
+      "sha256": "65ee4c221dcb33e44bf9ef643b5dc47f69c57e263f85d691f549b978525ec918",
+      "size_bytes": 4847
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/venomics-first-results.yml",
+      "sha256": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+      "size_bytes": 3157
+    },
+    {
+      "exists": true,
+      "path": ".github/workflows/venomics-vit-results.yml",
+      "sha256": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144",
+      "size_bytes": 2917
+    }
+  ],
+  "criteria": [
+    {
+      "caveats": [
+        "Code license applies to original repository code; dataset rights remain separate."
+      ],
+      "cii_ids": [
+        "floss_license",
+        "floss_license_osi",
+        "license_location"
+      ],
+      "criterion_id": "license_osi",
+      "details": {
+        "citation_cff_license": "Apache-2.0",
+        "codemeta_license": "https://spdx.org/licenses/Apache-2.0.html",
+        "detected_license_file": "Apache-2.0",
+        "hf_release_license": "Apache-2.0",
+        "security_insights_expression": "Apache-2.0"
+      },
+      "evidence_paths": [
+        "LICENSE",
+        "CITATION.cff",
+        "codemeta.json",
+        "tools/hf-release/pyproject.toml",
+        "security-insights.yml"
+      ],
+      "status": "evidenced_locally",
+      "summary": "OSI-approved Apache-2.0 license verified consistently across LICENSE and machine-readable metadata."
+    },
+    {
+      "caveats": [
+        "Local policy presence does not verify live GitHub UI private reporting enablement or response-SLA compliance."
+      ],
+      "cii_ids": [
+        "vulnerability_report_process",
+        "vulnerability_report_private"
+      ],
+      "criterion_id": "security_policy",
+      "details": {
+        "has_private_reporting_guidance": true,
+        "has_vulnerability_reporting_process": true,
+        "security_insights_policy_url": "https://github.com/edithatogo/rare-venomics/blob/main/SECURITY.md",
+        "security_insights_reports_accepted": true
+      },
+      "evidence_paths": [
+        "SECURITY.md",
+        "security-insights.yml"
+      ],
+      "status": "evidenced_locally",
+      "summary": "SECURITY.md and security-insights.yml document vulnerability reporting and coordinated private disclosure paths."
+    },
+    {
+      "caveats": [
+        "Sole-maintainer governance model does not enforce a second human reviewer."
+      ],
+      "cii_ids": [
+        "contribution",
+        "contribution_requirements",
+        "bug_reporting_process"
+      ],
+      "criterion_id": "contributing_guide",
+      "details": {
+        "agents_documents_work_packages": true,
+        "contributing_has_issue_process": true,
+        "contributing_has_verification_steps": true,
+        "security_insights_contributing_url": "https://github.com/edithatogo/rare-venomics/blob/main/CONTRIBUTING.md"
+      },
+      "evidence_paths": [
+        "CONTRIBUTING.md",
+        "AGENTS.md",
+        "security-insights.yml"
+      ],
+      "status": "evidenced_locally",
+      "summary": "CONTRIBUTING.md, AGENTS.md, and security-insights.yml define setup, verification, issue reporting, and work-package contribution rules."
+    },
+    {
+      "caveats": [
+        "Offline inspection verifies test suite and CI configuration only; live GitHub Actions pass status requires hosted execution."
+      ],
+      "cii_ids": [
+        "test",
+        "test_continuous_integration",
+        "test_most"
+      ],
+      "criterion_id": "automated_test_suite",
+      "details": {
+        "automated_test_workflows": [
+          ".github/workflows/ci.yml",
+          ".github/workflows/local-qualification.yml",
+          ".github/workflows/publish-hf.yml",
+          ".github/workflows/srs01-reader-diagnostics.yml",
+          ".github/workflows/t01-cellosaurus-reference.yml",
+          ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+          ".github/workflows/t01-lysosomal-metadata-search.yml",
+          ".github/workflows/t01-lysosomal-workbook-structure.yml",
+          ".github/workflows/t06-cpic-source.yml"
+        ],
+        "branch_coverage_configured": true,
+        "ci_workflow_present": true,
+        "python_test_module_count": 113
+      },
+      "evidence_paths": [
+        ".github/workflows/ci.yml",
+        "pyproject.toml"
+      ],
+      "status": "evidenced_locally",
+      "summary": "CI workflow, branch coverage configuration, and 113 Python test modules detected locally."
+    },
+    {
+      "caveats": [
+        "OpenGrep pilot is scoped to tools/hf-release; static configuration does not establish zero open findings across all languages."
+      ],
+      "cii_ids": [
+        "static_analysis",
+        "static_analysis_common_vulnerabilities"
+      ],
+      "criterion_id": "static_analysis_sast",
+      "details": {
+        "pyright_strict_configured": true,
+        "ruff_configured": true,
+        "sast_tools_in_workflows": [
+          "codeql",
+          "dependency-review",
+          "grype",
+          "harden-runner",
+          "opengrep",
+          "pip-audit",
+          "scorecard",
+          "zizmor"
+        ]
+      },
+      "evidence_paths": [
+        "pyproject.toml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/repository-assurance.yml",
+        ".github/workflows/scorecard.yml"
+      ],
+      "status": "evidenced_locally",
+      "summary": "Ruff, strict Pyright, CodeQL, Zizmor, and Scorecard static analysis controls are configured in repository files."
+    },
+    {
+      "caveats": [
+        "Action SHA pins and exact Python pins are verified locally; upstream advisory status still requires hosted dependency-review and Grype runs."
+      ],
+      "cii_ids": [
+        "build_reproducible",
+        "know_vulnerabilities",
+        "dependency_pinning"
+      ],
+      "criterion_id": "dependency_pinning",
+      "details": {
+        "external_action_uses_pinned": 209,
+        "external_action_uses_unpinned_count": 0,
+        "fair_hash_locked_packages": 17,
+        "fair_sha256_hash_entries": 18,
+        "hf_release_declared_deps": 7,
+        "hf_release_exact_pinned_deps": 7,
+        "uv_versions_in_workflows": {
+          "0.13.15": [
+            ".github/workflows/ci.yml",
+            ".github/workflows/fair-software.yml",
+            ".github/workflows/historical-platform-reference.yml",
+            ".github/workflows/local-qualification.yml",
+            ".github/workflows/native-qc-export-replay.yml",
+            ".github/workflows/native-reference.yml",
+            ".github/workflows/publish-hf.yml",
+            ".github/workflows/publish-hf.yml",
+            ".github/workflows/publish-hf.yml",
+            ".github/workflows/publish-hf.yml",
+            ".github/workflows/publish-hf.yml",
+            ".github/workflows/publish-hf.yml",
+            ".github/workflows/rare-disease-foundations.yml",
+            ".github/workflows/rare-disease-foundations.yml",
+            ".github/workflows/repository-assurance.yml",
+            ".github/workflows/sesame-rs-exchange-qualification.yml",
+            ".github/workflows/sesame-rs-exchange-qualification.yml",
+            ".github/workflows/srs01-reader-diagnostics.yml",
+            ".github/workflows/venomics-first-results.yml",
+            ".github/workflows/venomics-vit-results.yml"
+          ],
+          "0.13.9": [
+            ".github/workflows/molecular-source.yml"
+          ]
+        }
+      },
+      "evidence_paths": [
+        "tools/hf-release/pyproject.toml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/repository-assurance.yml"
+      ],
+      "status": "evidenced_locally",
+      "summary": "All 209 external workflow action refs use 40-char commit SHAs and all 7 hf-release packages are exact-pinned."
+    },
+    {
+      "caveats": [
+        "Local metadata URLs confirm declared public GitHub VCS location; live repository visibility and branch-protection rules are remote settings."
+      ],
+      "cii_ids": [
+        "repo_public",
+        "repo_track",
+        "repo_distributed",
+        "interact_https"
+      ],
+      "criterion_id": "public_version_control",
+      "details": {
+        "citation_cff_repository_code": "https://github.com/edithatogo/rare-venomics",
+        "codemeta_code_repository": "https://github.com/edithatogo/rare-venomics",
+        "security_insights_header_url": "https://raw.githubusercontent.com/edithatogo/rare-venomics/main/security-insights.yml"
+      },
+      "evidence_paths": [
+        "CITATION.cff",
+        "codemeta.json",
+        "security-insights.yml"
+      ],
+      "status": "evidenced_locally",
+      "summary": "Public HTTPS Git repository URL (https://github.com/edithatogo/rare-venomics) matches across CITATION.cff, codemeta.json, and security-insights.yml."
+    },
+    {
+      "caveats": [
+        "Offline repository inspection cannot query, submit, or verify an authenticated bestpractices.dev project registration."
+      ],
+      "cii_ids": [
+        "badge_registration"
+      ],
+      "criterion_id": "external_cii_badge_registration",
+      "details": {
+        "automated_verification_possible": false,
+        "owner_action": "Register edithatogo/rare-venomics on https://www.bestpractices.dev, submit verified answers mapped to this evidence bundle, and record the issued project ID."
+      },
+      "evidence_paths": [],
+      "status": "manual_owner_action_required",
+      "summary": "External OpenSSF Best Practices badge registration requires manual maintainer authentication and submission on bestpractices.dev."
+    },
+    {
+      "caveats": [
+        "GitHub account MFA, passkeys, and recovery readiness are private account settings unavailable to local repository inspection (OSPS AC-01.01)."
+      ],
+      "cii_ids": [
+        "authentication_mfa"
+      ],
+      "criterion_id": "maintainer_mfa_verification",
+      "details": {
+        "automated_verification_possible": false,
+        "owner_action": "Confirm GitHub account 2FA/passkey enforcement and offline recovery codes directly in account security settings without committing secrets."
+      },
+      "evidence_paths": [
+        "security-insights.yml"
+      ],
+      "status": "manual_owner_action_required",
+      "summary": "Maintainer MFA enforcement cannot be verified from repository files and remains an explicit manual owner verification item."
+    }
+  ],
+  "guarantees": {
+    "cii_badge_claimed": false,
+    "external_controls_verified": false,
+    "fabricated_passes": 0,
+    "offline_audit_only": true
+  },
+  "observed_date": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "schema_version": 1,
+  "source_revision": "bfde13e176695a85700e91f2eff1b77a02d8c4e6",
+  "summary": {
+    "evidenced_locally": 7,
+    "gap_detected": 0,
+    "manual_owner_action_required": 2,
+    "total_criteria": 9
+  },
+  "workflow_summary": {
+    "automated_test_workflows": [
+      ".github/workflows/ci.yml",
+      ".github/workflows/local-qualification.yml",
+      ".github/workflows/publish-hf.yml",
+      ".github/workflows/srs01-reader-diagnostics.yml",
+      ".github/workflows/t01-cellosaurus-reference.yml",
+      ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+      ".github/workflows/t01-lysosomal-metadata-search.yml",
+      ".github/workflows/t01-lysosomal-workbook-structure.yml",
+      ".github/workflows/t06-cpic-source.yml"
+    ],
+    "codeql_bundle_pinned": true,
+    "codeql_workflows": [
+      ".github/workflows/repository-assurance.yml",
+      ".github/workflows/scorecard.yml"
+    ],
+    "external_uses_pinned": 209,
+    "external_uses_unpinned": [],
+    "local_uses": 0,
+    "runner_counts": {
+      "${{": 2,
+      "ubuntu-24.04": 58,
+      "ubuntu-latest": 1
+    },
+    "sast_tools_detected": [
+      "codeql",
+      "dependency-review",
+      "grype",
+      "harden-runner",
+      "opengrep",
+      "pip-audit",
+      "scorecard",
+      "zizmor"
+    ],
+    "uv_versions": {
+      "0.13.15": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/fair-software.yml",
+        ".github/workflows/historical-platform-reference.yml",
+        ".github/workflows/local-qualification.yml",
+        ".github/workflows/native-qc-export-replay.yml",
+        ".github/workflows/native-reference.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/publish-hf.yml",
+        ".github/workflows/rare-disease-foundations.yml",
+        ".github/workflows/rare-disease-foundations.yml",
+        ".github/workflows/repository-assurance.yml",
+        ".github/workflows/sesame-rs-exchange-qualification.yml",
+        ".github/workflows/sesame-rs-exchange-qualification.yml",
+        ".github/workflows/srs01-reader-diagnostics.yml",
+        ".github/workflows/venomics-first-results.yml",
+        ".github/workflows/venomics-vit-results.yml"
+      ],
+      "0.13.9": [
+        ".github/workflows/molecular-source.yml"
+      ]
+    },
+    "workflow_count": 36,
+    "workflow_files": [
+      ".github/workflows/bronze-ancillary-review.yml",
+      ".github/workflows/bronze-methylation-intake.yml",
+      ".github/workflows/bronze-platform-reference-check.yml",
+      ".github/workflows/catalogue-source-refresh.yml",
+      ".github/workflows/ci.yml",
+      ".github/workflows/colab-qualification-preflight.yml",
+      ".github/workflows/fair-software.yml",
+      ".github/workflows/historical-platform-reference.yml",
+      ".github/workflows/local-qualification.yml",
+      ".github/workflows/model-reference-replay.yml",
+      ".github/workflows/molecular-source.yml",
+      ".github/workflows/native-method-qualification.yml",
+      ".github/workflows/native-methylaid-qc.yml",
+      ".github/workflows/native-named-scale.yml",
+      ".github/workflows/native-qc-export-replay.yml",
+      ".github/workflows/native-reference.yml",
+      ".github/workflows/prune-merged-20261124.yml",
+      ".github/workflows/publish-hf.yml",
+      ".github/workflows/publish-v01-public-metadata.yml",
+      ".github/workflows/rare-disease-foundations.yml",
+      ".github/workflows/repository-assurance.yml",
+      ".github/workflows/scorecard.yml",
+      ".github/workflows/sesame-rs-exchange-qualification.yml",
+      ".github/workflows/srs01-reader-diagnostics.yml",
+      ".github/workflows/t01-cellosaurus-reference.yml",
+      ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+      ".github/workflows/t01-lysosomal-metadata-search.yml",
+      ".github/workflows/t01-lysosomal-primary-screen.yml",
+      ".github/workflows/t01-lysosomal-project-preflight.yml",
+      ".github/workflows/t01-lysosomal-source-followup.yml",
+      ".github/workflows/t01-lysosomal-workbook-structure.yml",
+      ".github/workflows/t06-benchmark.yml",
+      ".github/workflows/t06-cpic-source.yml",
+      ".github/workflows/v01-public-source.yml",
+      ".github/workflows/venomics-first-results.yml",
+      ".github/workflows/venomics-vit-results.yml"
+    ]
+  }
+}
