@@ -2,14 +2,14 @@
   "admits_real_cohorts": false,
   "audited_artifacts": {
     "auditor_script": {
-      "bytes": 49808,
+      "bytes": 51082,
       "path": "scripts/a07_ops_telemetry_audit.py",
-      "sha256": "2d86e631c61447f45d4f38624a04d020aaceeec54f94711a8f461f7bc3b78c00"
+      "sha256": "df71cee777bda2615b899df43177c551c01c07305c361af503011e941d144a20"
     },
     "receipt": {
-      "bytes": 92895,
+      "bytes": 92934,
       "path": "research/qualification/a07-ops-telemetry-2026-12-15/receipt.json",
-      "sha256": "282bab40802dd3c67979567c0cc9c4be4cb3ec3840870ef69cad2c5cc4d1afab"
+      "sha256": "b291ba4be3977bfced27122b18f971ef20fe4b61fdcc1ac38e5f7ba40b50131a"
     },
     "snapshot_input": {
       "bytes": 174876,
@@ -17,12 +17,12 @@
       "sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711"
     },
     "unit_tests": {
-      "bytes": 22056,
+      "bytes": 26948,
       "path": "scripts/tests/test_a07_ops_telemetry_audit.py",
-      "sha256": "22cedf988e1ca0cc269c87408359d810c5f2fd2da2a74f6ecfe067ac6687a2b0"
+      "sha256": "c37fb4c85151f592f077a3642f760e4c35bff30b51e70844c52ba513b0442eb0"
     }
   },
-  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
   "branch": "feat/a07-ops-telemetry-20261215",
   "disposition": "ready_for_hosted_ci_and_independent_review",
   "limits": [
@@ -79,12 +79,14 @@
       "missing_runs_on",
       "empty_run_snapshot",
       "malformed_snapshot_payloads",
-      "cli_overwrite_refusal_and_input_protection"
+      "cli_overwrite_refusal_and_input_protection",
+      "indentationless_yaml_steps_sequence",
+      "cron_utc_disjoint_calendar_non_violation"
     ],
     "python_stdlib_only": true,
     "pythonwarnings_error_clean": true,
     "statement_coverage_percent": 99.84,
-    "unittest_cases_passed": 13
+    "unittest_cases_passed": 15
   },
   "work_package": "WP-A07-OPS-TELEMETRY-01"
 }

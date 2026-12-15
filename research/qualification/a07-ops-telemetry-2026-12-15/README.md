@@ -1,6 +1,6 @@
 # A07 Operational Budget and Run-Snapshot Telemetry Audit
 
-Base revision: `2043a51896f6999103bee2c1982a0547680291d9`.
+Base revision: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`.
 Work package: `WP-A07-OPS-TELEMETRY-01`.
 Milestone: `A07.operational_maturity`.
 Observed date: `2026-12-15`.
@@ -74,7 +74,7 @@ SNAP=research/qualification/assurance-2026-12-11/operations-input.json
 python3 scripts/a07_ops_telemetry_audit.py \
   --repo-root . \
   --snapshot "$SNAP" \
-  --source-revision 2043a51896f6999103bee2c1982a0547680291d9 \
+  --source-revision c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 \
   --output /tmp/a07-ops-telemetry-receipt.json
 ```
 

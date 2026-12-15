@@ -57,7 +57,7 @@ class TestActualRepositoryAudit(unittest.TestCase):
 
     def test_real_workflows_and_operations_input_snapshot(self) -> None:
         snapshot = REPO_ROOT / "research/qualification/assurance-2026-12-11/operations-input.json"
-        source_sha = "2043a51896f6999103bee2c1982a0547680291d9"
+        source_sha = "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
         first = audit.run_audit(REPO_ROOT, snapshot, source_revision=source_sha)
         second = audit.run_audit(REPO_ROOT, snapshot, source_revision=source_sha)
         self.assertEqual(first, second)
@@ -151,7 +151,7 @@ class TestYamlAndCronHelpers(unittest.TestCase):
             audit._extract_runner_labels(dyn_raw, []),
             (["self-hosted", "Linux"], True),
         )
-        num_expr = "${{ fromJSON('[1, " "]') }}"
+        num_expr = "${{ fromJSON('[1, ]') }}"
         self.assertEqual(audit._extract_runner_labels(num_expr, []), ([num_expr], True))
         self.assertEqual(
             audit._extract_runner_labels("${{ matrix.os }}", []),
@@ -306,9 +306,138 @@ jobs:
             self.assertEqual(report["concurrency_audit"]["workflows_with_concurrency"], 3)
             self.assertEqual(report["concurrency_audit"]["workflows_without_concurrency"], 1)
 
+            self.assertEqual(report["cron_schedule_audit"]["utc_collision_count"], 1)
+            self.assertEqual(report["cron_schedule_audit"]["utc_time_coincidence_count"], 2)
             collisions = {c["utc_time"]: c for c in report["cron_schedule_audit"]["utc_collisions"]}
             self.assertTrue(collisions["02:15"]["calendar_overlap"])
             self.assertFalse(collisions["05:30"]["calendar_overlap"])
+            self.assertIn("cron_utc_time_coincidence", codes)
+
+    def test_indentationless_steps_sequence_captures_upload_retention_violation(self) -> None:
+        wf_indentless = """name: Indentationless YAML Sequences
+on:
+  schedule:
+  - cron: '11 4 * * 1'
+concurrency:
+  group: indentless
+  cancel-in-progress: true
+jobs:
+  upload-job:
+    runs-on:
+    - ubuntu-24.04
+    steps:
+    - uses: actions/upload-artifact@v4
+      with:
+        name: excessive-direct
+        retention-days: 120
+    - name: Named excessive upload
+      uses: actions/upload-artifact@v4
+      with:
+        name: excessive-named
+        retention-days: 150
+    -
+      uses: actions/upload-artifact@v4
+      with:
+        name: bare-dash-ok
+        retention-days: 30
+    timeout-minutes: 30
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            _write_workflow(root, "indentless.yml", wf_indentless)
+            report = audit.audit_workflows_directory(root)
+
+            self.assertEqual(report["job_count"], 1)
+            self.assertEqual(report["timeout_audit"]["jobs_with_timeout"], 1)
+            self.assertEqual(report["timeout_audit"]["unbounded_timeout_jobs"], 0)
+            self.assertEqual(report["cron_schedule_audit"]["cron_expression_count"], 1)
+            self.assertEqual(report["artifact_retention_audit"]["upload_step_count"], 3)
+            self.assertEqual(report["artifact_retention_audit"]["retention_violations"], 2)
+            self.assertEqual(report["budget_violation_count"], 2)
+
+            violation_codes = [
+                f["code"] for f in report["findings"] if f["severity"] == "budget_violation"
+            ]
+            self.assertEqual(
+                violation_codes,
+                ["excessive_retention_days", "excessive_retention_days"],
+            )
+            uploads = report["workflows"][0]["jobs"][0]["artifact_uploads"]
+            self.assertEqual([u["retention_days"] for u in uploads], [120, 150, 30])
+            self.assertEqual(
+                [u["retention_status"] for u in uploads],
+                ["exceeds_budget", "exceeds_budget", "ok"],
+            )
+
+    def test_cron_disjoint_days_excluded_from_collision_budget_violations(self) -> None:
+        wf_mon = """name: Monday Schedule
+on:
+  schedule:
+    - cron: '0 3 * * 1'
+concurrency:
+  group: mon
+jobs:
+  mon-job:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - run: echo mon
+"""
+        wf_tue = """name: Tuesday Schedule
+on:
+  schedule:
+    - cron: '0 3 * * 2'
+concurrency:
+  group: tue
+jobs:
+  tue-job:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - run: echo tue
+"""
+        wf_daily = """name: Daily Schedule
+on:
+  schedule:
+    - cron: '0 3 * * *'
+concurrency:
+  group: daily
+jobs:
+  daily-job:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - run: echo daily
+"""
+        with tempfile.TemporaryDirectory() as tmp:
+            disjoint_root = Path(tmp) / "disjoint"
+            _write_workflow(disjoint_root, "mon.yml", wf_mon)
+            _write_workflow(disjoint_root, "tue.yml", wf_tue)
+            disjoint = audit.audit_workflows_directory(disjoint_root)
+
+            self.assertEqual(disjoint["cron_schedule_audit"]["utc_collision_count"], 0)
+            self.assertEqual(disjoint["cron_schedule_audit"]["utc_time_coincidence_count"], 1)
+            self.assertEqual(disjoint["budget_violation_count"], 0)
+            self.assertEqual(disjoint["advisory_finding_count"], 1)
+            self.assertEqual(len(disjoint["cron_schedule_audit"]["utc_collisions"]), 1)
+            self.assertFalse(
+                disjoint["cron_schedule_audit"]["utc_collisions"][0]["calendar_overlap"]
+            )
+            self.assertEqual(disjoint["findings"][0]["severity"], "advisory")
+            self.assertEqual(disjoint["findings"][0]["code"], "cron_utc_time_coincidence")
+
+            overlap_root = Path(tmp) / "overlap"
+            _write_workflow(overlap_root, "mon.yml", wf_mon)
+            _write_workflow(overlap_root, "daily.yml", wf_daily)
+            overlap = audit.audit_workflows_directory(overlap_root)
+
+            self.assertEqual(overlap["cron_schedule_audit"]["utc_collision_count"], 1)
+            self.assertEqual(overlap["cron_schedule_audit"]["utc_time_coincidence_count"], 1)
+            self.assertEqual(overlap["budget_violation_count"], 1)
+            self.assertEqual(overlap["advisory_finding_count"], 0)
+            self.assertTrue(overlap["cron_schedule_audit"]["utc_collisions"][0]["calendar_overlap"])
+            self.assertEqual(overlap["findings"][0]["severity"], "budget_violation")
+            self.assertEqual(overlap["findings"][0]["code"], "cron_utc_collision")
 
     def test_empty_workflows_directory_and_edge_lines(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

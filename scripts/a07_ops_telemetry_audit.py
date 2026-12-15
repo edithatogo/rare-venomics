@@ -195,6 +195,11 @@ def _parse_positive_int(raw: str) -> int | None:
     return value if value > 0 else None
 
 
+def _is_yaml_sequence_entry(stripped: str) -> bool:
+    """Return True when a stripped YAML line begins a block sequence entry."""
+    return stripped == "-" or stripped.startswith("- ")
+
+
 def _is_upload_artifact_uses(raw: str) -> bool:
     """Return True if a step uses actions/upload-artifact."""
     target = _unquote_yaml_scalar(raw)
@@ -287,7 +292,10 @@ def _scan_workflow_yaml(text: str) -> dict[str, Any]:
             continue
 
         if top_section == "on":
-            if in_schedule and indent <= schedule_indent:
+            if in_schedule and (
+                indent < schedule_indent
+                or (indent == schedule_indent and not _is_yaml_sequence_entry(stripped))
+            ):
                 in_schedule = False
             if stripped.startswith("schedule:"):
                 in_schedule = True
@@ -316,12 +324,15 @@ def _scan_workflow_yaml(text: str) -> dict[str, Any]:
             continue
 
         if in_runs_on_list:
-            if indent > runs_on_indent and stripped.startswith("-"):
+            if indent >= runs_on_indent and _is_yaml_sequence_entry(stripped):
                 cast(list[str], current_job["runs_on_list"]).append(stripped[1:].strip())
                 continue
             in_runs_on_list = False
 
-        if in_steps and indent <= steps_indent:
+        if in_steps and (
+            indent < steps_indent
+            or (indent == steps_indent and not _is_yaml_sequence_entry(stripped))
+        ):
             in_steps = False
             current_upload = None
             in_upload_with = False
@@ -352,7 +363,7 @@ def _scan_workflow_yaml(text: str) -> dict[str, Any]:
                 steps_indent = indent
             continue
 
-        is_step_start = stripped.startswith("-") and (
+        is_step_start = _is_yaml_sequence_entry(stripped) and (
             current_upload is None or indent <= upload_step_indent
         )
         if is_step_start:
@@ -779,18 +790,34 @@ def audit_workflows_directory(
             "calendar_overlap": calendar_overlap,
         }
         cron_collisions.append(collision)
-        all_findings.append(
-            {
-                "severity": "budget_violation",
-                "code": "cron_utc_collision",
-                "utc_time": utc_time,
-                "workflows": workflows,
-                "detail": (
-                    f"UTC {utc_time} scheduled by {len(claims)} cron entries "
-                    f"across {', '.join(workflows)}"
-                ),
-            }
-        )
+        if calendar_overlap:
+            all_findings.append(
+                {
+                    "severity": "budget_violation",
+                    "code": "cron_utc_collision",
+                    "utc_time": utc_time,
+                    "workflows": workflows,
+                    "calendar_overlap": True,
+                    "detail": (
+                        f"UTC {utc_time} scheduled by {len(claims)} cron entries "
+                        f"across {', '.join(workflows)} with overlapping calendars"
+                    ),
+                }
+            )
+        else:
+            all_findings.append(
+                {
+                    "severity": "advisory",
+                    "code": "cron_utc_time_coincidence",
+                    "utc_time": utc_time,
+                    "workflows": workflows,
+                    "calendar_overlap": False,
+                    "detail": (
+                        f"UTC {utc_time} shared by {len(claims)} cron entries "
+                        f"across {', '.join(workflows)} on disjoint calendar days"
+                    ),
+                }
+            )
 
     workflows_with_concurrency = [
         str(wf["path"]) for wf in workflow_reports if bool(wf["has_concurrency"])
@@ -840,7 +867,10 @@ def audit_workflows_directory(
                 len(cast(list[dict[str, Any]], item["schedules"])) for item in scheduled_workflows
             ),
             "scheduled_workflows": scheduled_workflows,
-            "utc_collision_count": len(cron_collisions),
+            "utc_collision_count": sum(
+                1 for item in cron_collisions if bool(item["calendar_overlap"])
+            ),
+            "utc_time_coincidence_count": len(cron_collisions),
             "utc_collisions": cron_collisions,
         },
         "runner_inventory": {
