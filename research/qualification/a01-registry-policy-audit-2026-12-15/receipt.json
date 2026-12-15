@@ -19,8 +19,8 @@
     "guarded_milestones_non_promoted": 15,
     "ruleset_provided": true,
     "ruleset_passed": true,
-    "synthetic_controls_total": 12,
-    "synthetic_controls_passed": 12,
+    "synthetic_controls_total": 15,
+    "synthetic_controls_passed": 15,
     "total_findings": 0,
     "findings_by_code": {}
   },
@@ -236,7 +236,22 @@
       "privacy-and-secrets",
       "strict-verification"
     ],
+    "observed_status_check_providers": {
+      "codecov/patch": [
+        254
+      ],
+      "dependency-review": [
+        15368
+      ],
+      "privacy-and-secrets": [
+        15368
+      ],
+      "strict-verification": [
+        15368
+      ]
+    },
     "missing_status_check_contexts": [],
+    "mismatched_status_check_providers": [],
     "passed": true,
     "sha256": "cadbaede6f8a54cd8da4a981c6d9567c29e888fce558970e0cdbd08bb714cd90"
   },
@@ -246,8 +261,8 @@
     "milestone": "A01.registry_policy",
     "promotes_a01": false,
     "promotes_milestones": false,
-    "controls_total": 12,
-    "controls_passed": 12,
+    "controls_total": 15,
+    "controls_passed": 15,
     "all_passed": true,
     "cases": [
       {
@@ -285,11 +300,38 @@
         "passed": true
       },
       {
+        "name": "negative_multi_rule_lockout",
+        "kind": "negative",
+        "expected_code": "solo_maintainer_lockout",
+        "observed_codes": [
+          "solo_maintainer_lockout"
+        ],
+        "passed": true
+      },
+      {
         "name": "negative_missing_required_context",
         "kind": "negative",
         "expected_code": "missing_required_status_check",
         "observed_codes": [
           "missing_required_status_check"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_wrong_status_check_provider",
+        "kind": "negative",
+        "expected_code": "status_check_provider_mismatch",
+        "observed_codes": [
+          "status_check_provider_mismatch"
+        ],
+        "passed": true
+      },
+      {
+        "name": "negative_missing_status_check_provider",
+        "kind": "negative",
+        "expected_code": "status_check_provider_mismatch",
+        "observed_codes": [
+          "status_check_provider_mismatch"
         ],
         "passed": true
       },

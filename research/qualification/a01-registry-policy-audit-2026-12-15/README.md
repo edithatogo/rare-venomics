@@ -21,7 +21,7 @@ Promotion state: `promotes_a01: false`, `promotes_milestones: false`.
 | DAG acyclic (Kahn sort) | yes |
 | Guarded milestones non-promoted | 15 / 15 |
 | Offline ruleset validation | passed |
-| Synthetic controls passed | 12 / 12 |
+| Synthetic controls passed | 15 / 15 |
 | Recorded findings | 0 |
 
 ## Governance and Registry Digests

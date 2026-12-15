@@ -54,11 +54,15 @@ GUARDED_EMPIRICAL_MILESTONES: Final[tuple[str, ...]] = (
     "V01.therapeutic_evidence_model",
 )
 
-REQUIRED_STATUS_CHECK_CONTEXTS: Final[tuple[str, ...]] = (
-    "strict-verification",
-    "privacy-and-secrets",
-    "dependency-review",
-    "codecov/patch",
+REQUIRED_STATUS_CHECK_BINDINGS: Final[tuple[tuple[str, int], ...]] = (
+    ("strict-verification", 15368),
+    ("privacy-and-secrets", 15368),
+    ("dependency-review", 15368),
+    ("codecov/patch", 254),
+)
+
+REQUIRED_STATUS_CHECK_CONTEXTS: Final[tuple[str, ...]] = tuple(
+    ctx for ctx, _ in REQUIRED_STATUS_CHECK_BINDINGS
 )
 
 
@@ -203,6 +207,18 @@ def load_json_object_strict(path: Path) -> dict[str, Any]:
 
 def _is_non_negative_int(value: Any) -> bool:
     return isinstance(value, int) and not isinstance(value, bool) and value >= 0
+
+
+def _is_positive_int(value: Any) -> bool:
+    return isinstance(value, int) and not isinstance(value, bool) and value > 0
+
+
+def _sort_provider_ids(ids: set[int | None]) -> list[int | None]:
+    ints = sorted(v for v in ids if v is not None)
+    result: list[int | None] = list(ints)
+    if None in ids:
+        result.append(None)
+    return result
 
 
 def _relative_display_path(target: Path, repo_root: Path) -> str:
@@ -858,9 +874,11 @@ def audit_ruleset_payload(
     payload: Any,
     *,
     source_label: str = "<ruleset>",
-    required_contexts: tuple[str, ...] = REQUIRED_STATUS_CHECK_CONTEXTS,
+    required_bindings: tuple[tuple[str, int], ...] = REQUIRED_STATUS_CHECK_BINDINGS,
 ) -> tuple[dict[str, Any], list[AuditFinding]]:
     """Validate an offline GitHub ruleset payload for lockout safety and required checks."""
+    expected_providers = dict(required_bindings)
+    required_contexts = tuple(expected_providers.keys())
     findings: list[AuditFinding] = []
     if not isinstance(payload, dict):
         findings.append(
@@ -886,7 +904,9 @@ def audit_ruleset_payload(
                 "required_review_thread_resolution": None,
                 "strict_required_status_checks_policy": None,
                 "observed_status_check_contexts": [],
+                "observed_status_check_providers": {},
                 "missing_status_check_contexts": list(required_contexts),
+                "mismatched_status_check_providers": [],
                 "passed": False,
             },
             findings,
@@ -926,16 +946,45 @@ def audit_ruleset_payload(
     bypass_count = _extract_bypass_count(data, source_label, findings)
     rules = _extract_rules_list(data, source_label, findings)
 
-    pr_params: dict[str, Any] | None = None
-    rsc_params: dict[str, Any] | None = None
+    pr_params_list: list[dict[str, Any]] = []
+    rsc_params_list: list[dict[str, Any]] = []
+    pr_lockout_malformed = False
     if rules is not None:
         for rule in rules:
             rule_type = cast(str, rule["type"])
             params = rule.get("parameters")
-            if rule_type == "pull_request" and isinstance(params, dict):
-                pr_params = cast(dict[str, Any], params)
-            elif rule_type == "required_status_checks" and isinstance(params, dict):
-                rsc_params = cast(dict[str, Any], params)
+            if rule_type == "pull_request":
+                if isinstance(params, dict):
+                    pr_params_list.append(cast(dict[str, Any], params))
+                else:
+                    pr_lockout_malformed = True
+                    findings.append(
+                        AuditFinding(
+                            code="malformed_ruleset_field",
+                            severity="high",
+                            category="ruleset_safety",
+                            path=source_label,
+                            subject="pull_request.parameters",
+                            detail="Rule 'pull_request' must have an object 'parameters' field.",
+                        )
+                    )
+            elif rule_type == "required_status_checks":
+                if isinstance(params, dict):
+                    rsc_params_list.append(cast(dict[str, Any], params))
+                else:
+                    findings.append(
+                        AuditFinding(
+                            code="malformed_ruleset_field",
+                            severity="high",
+                            category="ruleset_safety",
+                            path=source_label,
+                            subject="required_status_checks.parameters",
+                            detail=(
+                                "Rule 'required_status_checks' must have an object "
+                                "'parameters' field."
+                            ),
+                        )
+                    )
 
     req_approvals: int | None = None
     req_code_owner: bool | None = None
@@ -943,7 +992,7 @@ def audit_ruleset_payload(
     req_thread_res: bool | None = None
     lockout_triggered = False
 
-    if rules is not None and pr_params is None:
+    if rules is not None and not pr_params_list:
         findings.append(
             AuditFinding(
                 code="missing_pull_request_rule",
@@ -954,55 +1003,83 @@ def audit_ruleset_payload(
                 detail="Ruleset lacks a 'pull_request' rule with object parameters.",
             )
         )
-    elif pr_params is not None:
-        raw_count = pr_params.get("required_approving_review_count")
-        if _is_non_negative_int(raw_count):
-            req_approvals = cast(int, raw_count)
-        else:
-            findings.append(
-                AuditFinding(
-                    code="malformed_ruleset_field",
-                    severity="high",
-                    category="ruleset_safety",
-                    path=source_label,
-                    subject="required_approving_review_count",
-                    detail="Must be a non-negative integer.",
+    elif pr_params_list:
+        approvals_vals: list[int] = []
+        code_owner_vals: list[bool] = []
+        last_push_vals: list[bool] = []
+        thread_res_vals: list[bool] = []
+        for pr_params in pr_params_list:
+            raw_count = pr_params.get("required_approving_review_count")
+            if _is_non_negative_int(raw_count):
+                approvals_vals.append(cast(int, raw_count))
+            else:
+                pr_lockout_malformed = True
+                findings.append(
+                    AuditFinding(
+                        code="malformed_ruleset_field",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject="required_approving_review_count",
+                        detail="Must be a non-negative integer.",
+                    )
                 )
-            )
 
-        raw_code_owner = pr_params.get("require_code_owner_review")
-        if isinstance(raw_code_owner, bool):
-            req_code_owner = raw_code_owner
-        else:
-            findings.append(
-                AuditFinding(
-                    code="malformed_ruleset_field",
-                    severity="high",
-                    category="ruleset_safety",
-                    path=source_label,
-                    subject="require_code_owner_review",
-                    detail="Must be a boolean.",
+            raw_code_owner = pr_params.get("require_code_owner_review")
+            if isinstance(raw_code_owner, bool):
+                code_owner_vals.append(raw_code_owner)
+            else:
+                pr_lockout_malformed = True
+                findings.append(
+                    AuditFinding(
+                        code="malformed_ruleset_field",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject="require_code_owner_review",
+                        detail="Must be a boolean.",
+                    )
                 )
-            )
 
-        raw_last_push = pr_params.get("require_last_push_approval")
-        if isinstance(raw_last_push, bool):
-            req_last_push = raw_last_push
-        else:
-            findings.append(
-                AuditFinding(
-                    code="malformed_ruleset_field",
-                    severity="high",
-                    category="ruleset_safety",
-                    path=source_label,
-                    subject="require_last_push_approval",
-                    detail="Must be a boolean.",
+            raw_last_push = pr_params.get("require_last_push_approval")
+            if isinstance(raw_last_push, bool):
+                last_push_vals.append(raw_last_push)
+            else:
+                pr_lockout_malformed = True
+                findings.append(
+                    AuditFinding(
+                        code="malformed_ruleset_field",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject="require_last_push_approval",
+                        detail="Must be a boolean.",
+                    )
                 )
-            )
 
-        raw_thread_res = pr_params.get("required_review_thread_resolution")
-        if isinstance(raw_thread_res, bool):
-            req_thread_res = raw_thread_res
+            raw_thread_res = pr_params.get("required_review_thread_resolution")
+            if isinstance(raw_thread_res, bool):
+                thread_res_vals.append(raw_thread_res)
+            else:
+                findings.append(
+                    AuditFinding(
+                        code="malformed_ruleset_field",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject="required_review_thread_resolution",
+                        detail="Must be a boolean.",
+                    )
+                )
+
+        if approvals_vals:
+            req_approvals = max(approvals_vals)
+        if code_owner_vals:
+            req_code_owner = any(code_owner_vals)
+        if last_push_vals:
+            req_last_push = any(last_push_vals)
+        if thread_res_vals:
+            req_thread_res = any(thread_res_vals)
             if not req_thread_res:
                 findings.append(
                     AuditFinding(
@@ -1014,17 +1091,6 @@ def audit_ruleset_payload(
                         detail="required_review_thread_resolution must be true.",
                     )
                 )
-        else:
-            findings.append(
-                AuditFinding(
-                    code="malformed_ruleset_field",
-                    severity="high",
-                    category="ruleset_safety",
-                    path=source_label,
-                    subject="required_review_thread_resolution",
-                    detail="Must be a boolean.",
-                )
-            )
 
         if bypass_count == 0:
             if req_approvals is not None and req_approvals >= 1:
@@ -1075,9 +1141,11 @@ def audit_ruleset_payload(
 
     strict_policy: bool | None = None
     observed_contexts: list[str] = []
+    observed_providers_summary: dict[str, list[int | None]] = {}
     missing_contexts: list[str] = list(required_contexts)
+    mismatched_providers: list[str] = []
 
-    if rules is not None and rsc_params is None:
+    if rules is not None and not rsc_params_list:
         findings.append(
             AuditFinding(
                 code="missing_required_status_checks_rule",
@@ -1088,10 +1156,88 @@ def audit_ruleset_payload(
                 detail="Ruleset lacks a 'required_status_checks' rule with object parameters.",
             )
         )
-    elif rsc_params is not None:
-        raw_strict = rsc_params.get("strict_required_status_checks_policy")
-        if isinstance(raw_strict, bool):
-            strict_policy = raw_strict
+    elif rsc_params_list:
+        strict_vals: list[bool] = []
+        contexts_valid = True
+        observed_providers: dict[str, set[int | None]] = {}
+        for rsc_params in rsc_params_list:
+            raw_strict = rsc_params.get("strict_required_status_checks_policy")
+            if isinstance(raw_strict, bool):
+                strict_vals.append(raw_strict)
+            else:
+                findings.append(
+                    AuditFinding(
+                        code="malformed_ruleset_field",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject="strict_required_status_checks_policy",
+                        detail="Must be a boolean.",
+                    )
+                )
+
+            raw_checks = rsc_params.get("required_status_checks")
+            if not isinstance(raw_checks, list):
+                contexts_valid = False
+                findings.append(
+                    AuditFinding(
+                        code="malformed_ruleset_field",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject="required_status_checks",
+                        detail="Field 'required_status_checks' must be a list.",
+                    )
+                )
+            else:
+                for idx, entry in enumerate(cast(list[Any], raw_checks)):
+                    if not isinstance(entry, dict):
+                        contexts_valid = False
+                        findings.append(
+                            AuditFinding(
+                                code="malformed_ruleset_field",
+                                severity="high",
+                                category="ruleset_safety",
+                                path=source_label,
+                                subject=f"required_status_checks[{idx}]",
+                                detail="Status check entry must be an object with 'context'.",
+                            )
+                        )
+                        continue
+                    entry_dict = cast(dict[str, Any], entry)
+                    ctx = entry_dict.get("context")
+                    if not isinstance(ctx, str) or not ctx.strip():
+                        contexts_valid = False
+                        findings.append(
+                            AuditFinding(
+                                code="malformed_ruleset_field",
+                                severity="high",
+                                category="ruleset_safety",
+                                path=source_label,
+                                subject=f"required_status_checks[{idx}].context",
+                                detail="Status check context must be a non-empty string.",
+                            )
+                        )
+                        continue
+                    raw_integration = entry_dict.get("integration_id")
+                    if raw_integration is not None and not _is_positive_int(raw_integration):
+                        contexts_valid = False
+                        findings.append(
+                            AuditFinding(
+                                code="malformed_ruleset_field",
+                                severity="high",
+                                category="ruleset_safety",
+                                path=source_label,
+                                subject=f"required_status_checks[{idx}].integration_id",
+                                detail="Status check integration_id must be a positive integer or null.",
+                            )
+                        )
+                        continue
+                    integration_id = cast(int | None, raw_integration)
+                    observed_providers.setdefault(ctx, set()).add(integration_id)
+
+        if strict_vals:
+            strict_policy = any(strict_vals)
             if not strict_policy:
                 findings.append(
                     AuditFinding(
@@ -1103,80 +1249,48 @@ def audit_ruleset_payload(
                         detail="strict_required_status_checks_policy must be true.",
                     )
                 )
-        else:
-            findings.append(
-                AuditFinding(
-                    code="malformed_ruleset_field",
-                    severity="high",
-                    category="ruleset_safety",
-                    path=source_label,
-                    subject="strict_required_status_checks_policy",
-                    detail="Must be a boolean.",
-                )
-            )
 
-        raw_checks = rsc_params.get("required_status_checks")
-        if not isinstance(raw_checks, list):
-            findings.append(
-                AuditFinding(
-                    code="malformed_ruleset_field",
-                    severity="high",
-                    category="ruleset_safety",
-                    path=source_label,
-                    subject="required_status_checks",
-                    detail="Field 'required_status_checks' must be a list.",
-                )
-            )
-        else:
-            contexts_valid = True
-            extracted: list[str] = []
-            for idx, entry in enumerate(cast(list[Any], raw_checks)):
-                if not isinstance(entry, dict):
-                    contexts_valid = False
-                    findings.append(
-                        AuditFinding(
-                            code="malformed_ruleset_field",
-                            severity="high",
-                            category="ruleset_safety",
-                            path=source_label,
-                            subject=f"required_status_checks[{idx}]",
-                            detail="Status check entry must be an object with 'context'.",
-                        )
-                    )
-                    continue
-                ctx = cast(dict[str, Any], entry).get("context")
-                if not isinstance(ctx, str) or not ctx.strip():
-                    contexts_valid = False
-                    findings.append(
-                        AuditFinding(
-                            code="malformed_ruleset_field",
-                            severity="high",
-                            category="ruleset_safety",
-                            path=source_label,
-                            subject=f"required_status_checks[{idx}].context",
-                            detail="Status check context must be a non-empty string.",
-                        )
-                    )
-                    continue
-                extracted.append(ctx)
+        observed_contexts = sorted(observed_providers.keys())
+        observed_providers_summary = {
+            ctx: _sort_provider_ids(ids) for ctx, ids in sorted(observed_providers.items())
+        }
+        missing_contexts = [ctx for ctx in required_contexts if ctx not in observed_providers]
+        for ctx, expected_id in expected_providers.items():
+            if ctx in observed_providers and observed_providers[ctx] != {expected_id}:
+                mismatched_providers.append(ctx)
 
-            observed_contexts = sorted(set(extracted))
-            missing_contexts = [ctx for ctx in required_contexts if ctx not in observed_contexts]
-            if contexts_valid:
-                for ctx in missing_contexts:
-                    findings.append(
-                        AuditFinding(
-                            code="missing_required_status_check",
-                            severity="high",
-                            category="ruleset_safety",
-                            path=source_label,
-                            subject=ctx,
-                            detail=f"Required status check context {ctx!r} is missing.",
-                        )
+        if contexts_valid:
+            for ctx in missing_contexts:
+                findings.append(
+                    AuditFinding(
+                        code="missing_required_status_check",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject=ctx,
+                        detail=f"Required status check context {ctx!r} is missing.",
                     )
+                )
+            for ctx in mismatched_providers:
+                expected_id = expected_providers[ctx]
+                observed_ids = observed_providers_summary[ctx]
+                findings.append(
+                    AuditFinding(
+                        code="status_check_provider_mismatch",
+                        severity="high",
+                        category="ruleset_safety",
+                        path=source_label,
+                        subject=ctx,
+                        detail=(
+                            f"Required status check {ctx!r} must be bound exclusively to "
+                            f"integration_id={expected_id}; observed {observed_ids!r}."
+                        ),
+                    )
+                )
 
     lockout_safe = (
         not lockout_triggered
+        and not pr_lockout_malformed
         and bypass_count is not None
         and req_approvals is not None
         and req_code_owner is not None
@@ -1195,7 +1309,9 @@ def audit_ruleset_payload(
         "required_review_thread_resolution": req_thread_res,
         "strict_required_status_checks_policy": strict_policy,
         "observed_status_check_contexts": observed_contexts,
+        "observed_status_check_providers": observed_providers_summary,
         "missing_status_check_contexts": missing_contexts,
+        "mismatched_status_check_providers": mismatched_providers,
         "passed": len(findings) == 0,
     }
     return summary, findings
@@ -1373,8 +1489,8 @@ def _valid_synthetic_ruleset() -> dict[str, Any]:
                 "parameters": {
                     "strict_required_status_checks_policy": True,
                     "required_status_checks": [
-                        {"context": ctx, "integration_id": 15368}
-                        for ctx in REQUIRED_STATUS_CHECK_CONTEXTS
+                        {"context": ctx, "integration_id": integration_id}
+                        for ctx, integration_id in REQUIRED_STATUS_CHECK_BINDINGS
                     ],
                 },
             },
@@ -1425,6 +1541,31 @@ def run_synthetic_controls() -> dict[str, Any]:
                 }
             )
 
+        multi_rule_lockout = _valid_synthetic_ruleset()
+        cast(list[dict[str, Any]], multi_rule_lockout["rules"]).insert(
+            0,
+            {
+                "type": "pull_request",
+                "parameters": {
+                    "required_approving_review_count": 1,
+                    "require_code_owner_review": False,
+                    "require_last_push_approval": False,
+                    "required_review_thread_resolution": True,
+                },
+            },
+        )
+        _, flist = audit_ruleset_payload(multi_rule_lockout, source_label="multi_rule_lockout")
+        codes = sorted({f.code for f in flist})
+        cases.append(
+            {
+                "name": "negative_multi_rule_lockout",
+                "kind": "negative",
+                "expected_code": "solo_maintainer_lockout",
+                "observed_codes": codes,
+                "passed": "solo_maintainer_lockout" in codes,
+            }
+        )
+
         missing_ctx_payload = _valid_synthetic_ruleset()
         checks_list = cast(
             list[dict[str, Any]],
@@ -1442,6 +1583,38 @@ def run_synthetic_controls() -> dict[str, Any]:
                 "expected_code": "missing_required_status_check",
                 "observed_codes": codes,
                 "passed": "missing_required_status_check" in codes,
+            }
+        )
+
+        wrong_provider_payload = _valid_synthetic_ruleset()
+        wrong_provider_payload["rules"][1]["parameters"]["required_status_checks"] = [
+            {"context": ctx, "integration_id": 999999} for ctx, _ in REQUIRED_STATUS_CHECK_BINDINGS
+        ]
+        _, flist = audit_ruleset_payload(wrong_provider_payload, source_label="wrong_provider")
+        codes = sorted({f.code for f in flist})
+        cases.append(
+            {
+                "name": "negative_wrong_status_check_provider",
+                "kind": "negative",
+                "expected_code": "status_check_provider_mismatch",
+                "observed_codes": codes,
+                "passed": "status_check_provider_mismatch" in codes,
+            }
+        )
+
+        missing_provider_payload = _valid_synthetic_ruleset()
+        missing_provider_payload["rules"][1]["parameters"]["required_status_checks"] = [
+            {"context": ctx} for ctx, _ in REQUIRED_STATUS_CHECK_BINDINGS
+        ]
+        _, flist = audit_ruleset_payload(missing_provider_payload, source_label="missing_provider")
+        codes = sorted({f.code for f in flist})
+        cases.append(
+            {
+                "name": "negative_missing_status_check_provider",
+                "kind": "negative",
+                "expected_code": "status_check_provider_mismatch",
+                "observed_codes": codes,
+                "passed": "status_check_provider_mismatch" in codes,
             }
         )
 

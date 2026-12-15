@@ -277,8 +277,8 @@ class TestRulesetValidator(unittest.TestCase):
         payload["rules"][0]["parameters"]["required_review_thread_resolution"] = False
         payload["rules"][1]["parameters"]["strict_required_status_checks_policy"] = False
         payload["rules"][1]["parameters"]["required_status_checks"] = [
-            {"context": "strict-verification"},
-            {"context": "privacy-and-secrets"},
+            {"context": "strict-verification", "integration_id": 15368},
+            {"context": "privacy-and-secrets", "integration_id": 15368},
         ]
         summary, findings = audit.audit_ruleset_payload(payload, source_label="multi")
         self.assertFalse(summary["passed"])
@@ -361,13 +361,227 @@ class TestRulesetValidator(unittest.TestCase):
         bad_check_entries["rules"][1]["parameters"]["required_status_checks"] = [
             "not-a-dict",
             {"context": ""},
-            {"context": "strict-verification"},
+            {"context": "strict-verification", "integration_id": True},
+            {"context": "privacy-and-secrets", "integration_id": 0},
+            {"context": "dependency-review", "integration_id": 15368},
         ]
         _, f_entries = audit.audit_ruleset_payload(bad_check_entries)
         self.assertEqual(
             {f.subject for f in f_entries},
-            {"required_status_checks[0]", "required_status_checks[1].context"},
+            {
+                "required_status_checks[0]",
+                "required_status_checks[1].context",
+                "required_status_checks[2].integration_id",
+                "required_status_checks[3].integration_id",
+            },
         )
+
+    def test_multiple_pull_request_rules_aggregate_most_restrictive_lockout(self) -> None:
+        flags: tuple[tuple[str, Any], ...] = (
+            ("required_approving_review_count", 1),
+            ("require_code_owner_review", True),
+            ("require_last_push_approval", True),
+        )
+        for key, value in flags:
+            base = _make_valid_ruleset()
+            restrictive_pr = {
+                "type": "pull_request",
+                "parameters": {
+                    "required_approving_review_count": 0,
+                    "require_code_owner_review": False,
+                    "require_last_push_approval": False,
+                    "required_review_thread_resolution": True,
+                    key: value,
+                },
+            }
+            payload: dict[str, Any] = {
+                "ruleset": {"enforcement": "active", "bypass_count": 0},
+                "effective_rules": [
+                    restrictive_pr,
+                    *cast(list[dict[str, Any]], base["rules"]),
+                ],
+            }
+            summary, findings = audit.audit_ruleset_payload(payload, source_label=f"multi-{key}")
+            self.assertFalse(summary["solo_maintainer_lockout_safe"])
+            self.assertFalse(summary["passed"])
+            self.assertEqual(summary[key], value)
+            self.assertEqual([f.code for f in findings], ["solo_maintainer_lockout"])
+            self.assertEqual(findings[0].subject, key)
+
+    def test_multiple_pull_request_rules_aggregate_thread_resolution_and_max_count(self) -> None:
+        base = _make_valid_ruleset()
+        rules = cast(list[dict[str, Any]], base["rules"])
+        rules[0]["parameters"]["required_review_thread_resolution"] = True
+        permissive_pr = {
+            "type": "pull_request",
+            "parameters": {
+                "required_approving_review_count": 0,
+                "require_code_owner_review": False,
+                "require_last_push_approval": False,
+                "required_review_thread_resolution": False,
+            },
+        }
+        payload: dict[str, Any] = {
+            "enforcement": "active",
+            "bypass_actors": [],
+            "effective_rules": [rules[0], permissive_pr, rules[1]],
+        }
+        summary, findings = audit.audit_ruleset_payload(payload, source_label="multi-thread")
+        self.assertEqual(findings, [])
+        self.assertTrue(summary["passed"])
+        self.assertTrue(summary["solo_maintainer_lockout_safe"])
+        self.assertTrue(summary["required_review_thread_resolution"])
+        self.assertEqual(summary["required_approving_review_count"], 0)
+
+        # Verify max() across multiple non-zero counts when bypass is non-empty.
+        payload_with_bypass: dict[str, Any] = {
+            "enforcement": "active",
+            "bypass_actors": [{"actor_id": 1, "actor_type": "RepositoryRole"}],
+            "effective_rules": [
+                {
+                    "type": "pull_request",
+                    "parameters": {
+                        "required_approving_review_count": 2,
+                        "require_code_owner_review": False,
+                        "require_last_push_approval": False,
+                        "required_review_thread_resolution": False,
+                    },
+                },
+                {
+                    "type": "pull_request",
+                    "parameters": {
+                        "required_approving_review_count": 1,
+                        "require_code_owner_review": True,
+                        "require_last_push_approval": True,
+                        "required_review_thread_resolution": True,
+                    },
+                },
+                rules[1],
+            ],
+        }
+        s2, f2 = audit.audit_ruleset_payload(payload_with_bypass, source_label="multi-max")
+        self.assertEqual(f2, [])
+        self.assertTrue(s2["passed"])
+        self.assertTrue(s2["solo_maintainer_lockout_safe"])
+        self.assertEqual(s2["required_approving_review_count"], 2)
+        self.assertTrue(s2["require_code_owner_review"])
+        self.assertTrue(s2["require_last_push_approval"])
+        self.assertTrue(s2["required_review_thread_resolution"])
+
+    def test_multiple_required_status_checks_rules_aggregate_union_and_strict(self) -> None:
+        base = _make_valid_ruleset()
+        pr_rule = cast(list[dict[str, Any]], base["rules"])[0]
+        payload: dict[str, Any] = {
+            "enforcement": "active",
+            "bypass_actors": [],
+            "effective_rules": [
+                pr_rule,
+                {
+                    "type": "required_status_checks",
+                    "parameters": {
+                        "strict_required_status_checks_policy": True,
+                        "required_status_checks": [
+                            {"context": "strict-verification", "integration_id": 15368},
+                            {"context": "privacy-and-secrets", "integration_id": 15368},
+                        ],
+                    },
+                },
+                {
+                    "type": "required_status_checks",
+                    "parameters": {
+                        "strict_required_status_checks_policy": False,
+                        "required_status_checks": [
+                            {"context": "dependency-review", "integration_id": 15368},
+                            {"context": "codecov/patch", "integration_id": 254},
+                        ],
+                    },
+                },
+            ],
+        }
+        summary, findings = audit.audit_ruleset_payload(payload, source_label="multi-rsc")
+        self.assertEqual(findings, [])
+        self.assertTrue(summary["passed"])
+        self.assertTrue(summary["strict_required_status_checks_policy"])
+        self.assertEqual(
+            set(summary["observed_status_check_contexts"]),
+            set(audit.REQUIRED_STATUS_CHECK_CONTEXTS),
+        )
+        self.assertEqual(summary["missing_status_check_contexts"], [])
+
+    def test_status_check_provider_binding_drift_and_missing_id(self) -> None:
+        wrong_ids = _make_valid_ruleset()
+        wrong_ids["rules"][1]["parameters"]["required_status_checks"] = [
+            {"context": ctx, "integration_id": 999999}
+            for ctx in audit.REQUIRED_STATUS_CHECK_CONTEXTS
+        ]
+        s_wrong, f_wrong = audit.audit_ruleset_payload(wrong_ids, source_label="wrong-ids")
+        self.assertFalse(s_wrong["passed"])
+        self.assertEqual(
+            set(s_wrong["mismatched_status_check_providers"]),
+            set(audit.REQUIRED_STATUS_CHECK_CONTEXTS),
+        )
+        self.assertEqual(len(f_wrong), 4)
+        self.assertTrue(all(f.code == "status_check_provider_mismatch" for f in f_wrong))
+
+        missing_id = _make_valid_ruleset()
+        missing_id["rules"][1]["parameters"]["required_status_checks"] = [
+            {"context": "strict-verification", "integration_id": 15368},
+            {"context": "privacy-and-secrets", "integration_id": 15368},
+            {"context": "dependency-review", "integration_id": None},
+            {"context": "codecov/patch"},
+        ]
+        s_miss, f_miss = audit.audit_ruleset_payload(missing_id, source_label="missing-id")
+        self.assertFalse(s_miss["passed"])
+        self.assertEqual(
+            s_miss["mismatched_status_check_providers"],
+            ["dependency-review", "codecov/patch"],
+        )
+        self.assertEqual(
+            {f.subject for f in f_miss},
+            {"dependency-review", "codecov/patch"},
+        )
+        self.assertTrue(all(f.code == "status_check_provider_mismatch" for f in f_miss))
+
+        # Conflicting provider binding across multiple required_status_checks rules must fail.
+        conflicting = _make_valid_ruleset()
+        cast(list[dict[str, Any]], conflicting["rules"]).append(
+            {
+                "type": "required_status_checks",
+                "parameters": {
+                    "strict_required_status_checks_policy": True,
+                    "required_status_checks": [
+                        {"context": "codecov/patch", "integration_id": 15368},
+                    ],
+                },
+            }
+        )
+        s_conf, f_conf = audit.audit_ruleset_payload(conflicting, source_label="conflict-id")
+        self.assertFalse(s_conf["passed"])
+        self.assertEqual(s_conf["mismatched_status_check_providers"], ["codecov/patch"])
+        self.assertEqual(s_conf["observed_status_check_providers"]["codecov/patch"], [254, 15368])
+        self.assertEqual([f.code for f in f_conf], ["status_check_provider_mismatch"])
+
+    def test_non_object_rule_parameters_fail_closed(self) -> None:
+        base = _make_valid_ruleset()
+        rules = cast(list[dict[str, Any]], base["rules"])
+        payload: dict[str, Any] = {
+            "enforcement": "active",
+            "bypass_actors": [],
+            "effective_rules": [
+                rules[0],
+                {"type": "pull_request", "parameters": None},
+                rules[1],
+                {"type": "required_status_checks", "parameters": "bad"},
+            ],
+        }
+        summary, findings = audit.audit_ruleset_payload(payload, source_label="non-dict-params")
+        self.assertFalse(summary["passed"])
+        self.assertFalse(summary["solo_maintainer_lockout_safe"])
+        self.assertEqual(
+            {f.subject for f in findings},
+            {"pull_request.parameters", "required_status_checks.parameters"},
+        )
+        self.assertTrue(all(f.code == "malformed_ruleset_field" for f in findings))
 
     def test_audit_ruleset_file_errors(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -502,8 +716,8 @@ class TestCliAndControls(unittest.TestCase):
             self.assertEqual(code, 0)
             report = json.loads((out_dir / "controls-receipt.json").read_text(encoding="utf-8"))
             self.assertTrue(report["all_passed"])
-            self.assertEqual(report["controls_total"], 12)
-            self.assertEqual(report["controls_passed"], 12)
+            self.assertEqual(report["controls_total"], 15)
+            self.assertEqual(report["controls_passed"], 15)
             self.assertFalse(report["promotes_a01"])
             self.assertFalse(report["promotes_milestones"])
 
