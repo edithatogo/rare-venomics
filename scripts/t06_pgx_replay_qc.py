@@ -205,8 +205,21 @@ def replay_pgx_aggregate(rows: Sequence[Mapping[str, object]]) -> PgxAggregateRe
             }
         )
 
+    sorted_rows = sorted(
+        clean,
+        key=lambda r: (
+            r["row_kind"],
+            r["source_id"],
+            r["source_version"],
+            r["gene_symbol"],
+            r["drug_name"].lower(),
+            r["drug_name"],
+            r["evidence_level"],
+        ),
+    )
     canonical_payload = {
         "source_versions": {k: sorted(v) for k, v in sorted(sources.items())},
+        "validated_rows": sorted_rows,
         "genes": genes_out,
         "literal_only_held_rows": len(literal_rows),
     }
@@ -289,9 +302,7 @@ def _cramers_v_and_separation(
     denom = n_total * min(r_count - 1, c_count - 1)
     cramers_v = math.sqrt(chi2 / denom)
     # Complete separation: every batch occurs in only a single timepoint
-    complete_sep = all(
-        sum(1 for t in u_times if table.get((b, t), 0) > 0) == 1 for b in u_batches
-    )
+    complete_sep = all(sum(1 for t in u_times if table.get((b, t), 0) > 0) == 1 for b in u_batches)
     return cramers_v, complete_sep
 
 

@@ -2,7 +2,6 @@
 
 from __future__ import annotations
 
-import json
 import sys
 import tempfile
 import unittest
@@ -66,6 +65,16 @@ class T06PgxReplayQcTests(unittest.TestCase):
         r1 = t06.replay_pgx_aggregate(rows)
         r2 = t06.replay_pgx_aggregate(list(reversed(rows)))
         self.assertEqual(r1["canonical_digest_sha256"], r2["canonical_digest_sha256"])
+        # Changing drug_name with identical aggregate counts must change the digest.
+        alt_simple = [dict(r) for r in rows]
+        alt_simple[0]["drug_name"] = "omeprazole"
+        r_alt_simple = t06.replay_pgx_aggregate(alt_simple)
+        self.assertNotEqual(r1["canonical_digest_sha256"], r_alt_simple["canonical_digest_sha256"])
+        # Altering a held literal-only row must also change the digest.
+        alt_lit = [dict(r) for r in rows]
+        alt_lit[-1]["drug_name"] = "tramadol"
+        r_alt_lit = t06.replay_pgx_aggregate(alt_lit)
+        self.assertNotEqual(r1["canonical_digest_sha256"], r_alt_lit["canonical_digest_sha256"])
         self.assertEqual(r1["replayable_simple_rows"], 2)
         self.assertEqual(r1["literal_only_held_rows"], 1)
         self.assertEqual(len(r1["genes"]), 1)
