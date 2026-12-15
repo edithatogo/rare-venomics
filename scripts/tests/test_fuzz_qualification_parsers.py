@@ -5,9 +5,11 @@ from __future__ import annotations
 import importlib.util
 import json
 import random
+import sys
 import unittest
 from pathlib import Path
 from types import ModuleType
+from unittest.mock import patch
 
 FUZZ_PATH = Path(__file__).resolve().parents[2] / "fuzz" / "fuzz_qualification_parsers.py"
 
@@ -24,7 +26,66 @@ def _load_fuzzer_module() -> ModuleType:
 fuzzer = _load_fuzzer_module()
 
 
+def _numeric_adapter_cases(value: int | float) -> list[tuple[str, ModuleType, str, object]]:
+    cases: list[tuple[str, ModuleType, str, object]] = [
+        ("pvalue", fuzzer.t02_harness, "benjamini_hochberg", [value]),
+        ("matrix", fuzzer.t05_base, "solve_linear_system", {"matrix": [[value]], "rhs": [1.0]}),
+        ("rhs", fuzzer.t05_base, "solve_linear_system", {"matrix": [[1.0]], "rhs": [value]}),
+    ]
+    record: dict[str, object] = {
+        "record_id": "synthetic-record",
+        "participant_id": "synthetic-participant",
+        "family_id": None,
+        "disease_label": "synthetic-group",
+        "modality_present": "both",
+        "pairing_status": "paired",
+        "methylation_features": [0.1],
+        "ontology_features": [0.2],
+        "expression_target": 0.3,
+    }
+    for field in ("methylation_features", "ontology_features", "expression_target"):
+        changed = {**record, field: [value] if field.endswith("_features") else value}
+        cases.append((field, fuzzer.t05_base, "partition_pairing_records", [changed]))
+    return cases
+
+
 class FuzzQualificationParsersTests(unittest.TestCase):
+    def test_decoder_integer_limit_is_rejected_without_a_crash(self) -> None:
+        previous_limit = sys.get_int_max_str_digits()
+        try:
+            sys.set_int_max_str_digits(4300)
+            fuzzer.fuzz_one_input(b"[" + b"9" * 4301 + b"]")
+        finally:
+            sys.set_int_max_str_digits(previous_limit)
+
+    def test_unrepresentable_numbers_do_not_reach_numeric_targets(self) -> None:
+        huge = int("9" * 400)
+        for value in (huge, -huge, float("inf"), float("-inf"), float("nan")):
+            for name, module, target, payload in _numeric_adapter_cases(value):
+                with self.subTest(adapter=name, value=value):
+                    with patch.object(module, target, wraps=getattr(module, target)) as wrapped:
+                        fuzzer.fuzz_one_input(json.dumps(payload).encode("utf-8"))
+                        wrapped.assert_not_called()
+
+    def test_representable_numbers_still_reach_numeric_targets(self) -> None:
+        for name, module, target, payload in _numeric_adapter_cases(0.25):
+            with self.subTest(adapter=name):
+                with patch.object(module, target, wraps=getattr(module, target)) as wrapped:
+                    fuzzer.fuzz_one_input(json.dumps(payload).encode("utf-8"))
+                    wrapped.assert_called_once()
+
+    def test_unexpected_target_overflow_is_not_suppressed(self) -> None:
+        for name, module, target, payload in _numeric_adapter_cases(0.25):
+            with self.subTest(adapter=name):
+                with patch.object(module, target, side_effect=OverflowError("target failure")):
+                    with self.assertRaisesRegex(OverflowError, "target failure"):
+                        fuzzer.fuzz_one_input(json.dumps(payload).encode("utf-8"))
+
+    def test_dispatch_value_error_is_not_a_decoder_rejection(self) -> None:
+        with patch.object(fuzzer, "_fuzz_t02_list_validators", side_effect=ValueError("dispatch")):
+            with self.assertRaisesRegex(ValueError, "dispatch"):
+                fuzzer.fuzz_one_input(b"[]")
+
     def test_curated_corpus_inputs_do_not_crash(self) -> None:
         corpus: list[bytes] = [
             b"",
