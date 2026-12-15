@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T05-E6-ESCALATION-01",
+  "milestones": [
+    "T05.results"
+  ],
+  "tracks": [
+    "T05.04",
+    "T05.05"
+  ],
+  "scope": "offline_synthetic_qualification_only; promotes_t05_results=False; admits_real_cohorts=False",
+  "promotes_t05_results": false,
+  "admits_real_cohorts": false,
+  "arms": {
+    "baseline": "E4_E5_baseline",
+    "candidate": "E6_multiomics"
+  },
+  "hold_statuses": [
+    "evaluable",
+    "held_unpaired_cohort",
+    "held_insufficient_support",
+    "held_governance_boundary"
+  ],
+  "escalation_gate_statuses": [
+    "admitted_escalation_qualified",
+    "held_no_causal_perturbation_plan",
+    "held_insufficient_incremental_gain",
+    "held_negative_transfer"
+  ],
+  "t05_05_dispositions": [
+    "combine_with_e4_e5_p2",
+    "supporting_evidence_only",
+    "stop_e6"
+  ],
+  "thresholds": {
+    "bh_alpha": 0.05,
+    "min_relative_rmse_gain": 0.03,
+    "min_log_score_gain": 0.05,
+    "max_relative_rmse_degradation": 0.02,
+    "max_log_score_degradation": 0.05,
+    "supporting_min_relative_rmse_gain": 0.005,
+    "supporting_min_log_score_gain": 0.01
+  },
+  "sign_flip_policy": {
+    "exact_max_folds": 12,
+    "monte_carlo_permutations": 10000,
+    "monte_carlo_correction": "phipson_smyth_(1+hits)/(1+B)"
+  },
+  "statistical_tests": {
+    "fold_grouping": "Fail-closed disjointness verification of family_or_participant_ids across identical grouped folds for E4_E5_baseline and E6_multiomics",
+    "point_and_probabilistic_metrics": "Out-of-fold RMSE, R-squared, Gaussian predictive log-score with strictly positive predictive SE, and paired fold deltas (delta_rmse = rmse_e6 - rmse_e4_e5; delta_log_score = log_score_e6 - log_score_e4_e5)",
+    "paired_fold_inference": "Two-sided paired sign-flip permutation test over fold deltas (exact enumeration for <= 12 folds; seeded Monte Carlo above 12), requiring improvement in both the tested fold-level estimand (mean fold delta and one-sided improvement direction) and pooled OOF metrics for qualification",
+    "multiplicity_control": "Full-family Benjamini-Hochberg FDR across all prespecified endpoints/contrasts with held contrasts preserved at p=1.0"
+  },
+  "perturbation_governance_requirements": [
+    "independent_testable_prediction_specified",
+    "feasible_perturbation_assay_plan",
+    "separate_governance_signoff",
+    "causal_claim_restricted_pending_perturbation",
+    "perturbation_plan_id"
+  ]
+}
