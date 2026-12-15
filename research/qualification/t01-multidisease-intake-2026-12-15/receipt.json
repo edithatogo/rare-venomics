@@ -7,7 +7,7 @@
     "T01.02b",
     "T01.08b"
   ],
-  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
   "seed": 20261215,
   "scope": "offline_synthetic_qualification_only",
   "admits_real_cohorts": false,
@@ -225,8 +225,8 @@
         "admits_real_cohorts": false,
         "promotes_t01": false,
         "cohort_count": 3,
-        "eligible_cohort_count": 2,
-        "held_cohort_count": 1,
+        "eligible_cohort_count": 1,
+        "held_cohort_count": 2,
         "all_defect_codes": [
           "cross_study_participant_overlap",
           "shared_control_pool_overlap",
@@ -249,6 +249,8 @@
             "deduplicated_controls": 6,
             "disposition": "held_defects_detected",
             "defect_codes": [
+              "cross_study_participant_overlap",
+              "shared_control_pool_overlap",
               "within_cohort_participant_duplication"
             ]
           },
@@ -265,8 +267,11 @@
             "declared_controls": 6,
             "deduplicated_cases": 6,
             "deduplicated_controls": 6,
-            "disposition": "admission_eligible_synthetic",
-            "defect_codes": []
+            "disposition": "held_defects_detected",
+            "defect_codes": [
+              "cross_study_participant_overlap",
+              "shared_control_pool_overlap"
+            ]
           },
           {
             "cohort_id": "SYN_TBRS_EPICV2",
@@ -346,6 +351,8 @@
                 "reference_wildtype"
               ],
               "defect_codes": [
+                "cross_study_participant_overlap",
+                "shared_control_pool_overlap",
                 "within_cohort_participant_duplication"
               ]
             },
@@ -372,7 +379,10 @@
                 "NSD1_LOF",
                 "reference_wildtype"
               ],
-              "defect_codes": []
+              "defect_codes": [
+                "cross_study_participant_overlap",
+                "shared_control_pool_overlap"
+              ]
             },
             "SYN_TBRS_EPICV2": {
               "total_assays": 10,

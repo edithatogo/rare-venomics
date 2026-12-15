@@ -18,7 +18,7 @@ WORK_PACKAGE_ID = "WP-T01-MULTIDISEASE-INTAKE-01"
 MILESTONE_ID = "T01.analysis_admission"
 TARGET_SUBTASKS: tuple[str, ...] = ("T01.01b", "T01.02b", "T01.08b")
 QUALIFICATION_SEED = 20261215
-BASE_MAIN_SHA = "2043a51896f6999103bee2c1982a0547680291d9"
+BASE_MAIN_SHA = "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
 OUT_DIR_DEFAULT = Path("research/qualification/t01-multidisease-intake-2026-12-15")
 SCOPE_NOTICE = "offline_synthetic_qualification_only"
 MIN_ARM_SIZE = 5
@@ -501,11 +501,25 @@ def qualify_ontology_crosswalk(
 ) -> CrosswalkQualificationResult:
     """Qualify versioned Orphadata/MedGen/MONDO crosswalk rows (T01.08b)."""
     fanout_targets: dict[tuple[str, str, str], set[str]] = defaultdict(set)
+    release_digests: dict[tuple[str, str, str], set[str]] = defaultdict(set)
     for row in records:
         if row.target_id:
             fanout_targets[(row.source_product, row.source_id, row.target_product)].add(
                 row.target_id
             )
+        version = row.release_version
+        if (
+            RELEASE_VERSION_RE.fullmatch(version)
+            and version.lower() not in UNVERSIONED_SENTINELS
+            and row.primary_assertion_source
+            and SHA256_RE.fullmatch(row.release_sha256)
+        ):
+            release_digests[(row.source_product, version, row.primary_assertion_source)].add(
+                row.release_sha256
+            )
+    conflicting_releases: set[tuple[str, str, str]] = {
+        release_key for release_key, digests in release_digests.items() if len(digests) > 1
+    }
 
     defects: list[CrosswalkDefect] = []
     qualified_row_ids: list[str] = []
@@ -528,6 +542,8 @@ def qualify_ontology_crosswalk(
 
         if not SHA256_RE.fullmatch(row.release_sha256):
             row_defects.append("invalid_release_sha256")
+        elif (row.source_product, version, row.primary_assertion_source) in conflicting_releases:
+            row_defects.append("conflicting_release_sha256")
 
         if not row.source_license or not row.primary_assertion_source:
             row_defects.append("missing_ontology_provenance")
@@ -616,6 +632,7 @@ def qualify_participant_assay_mapping(
 
     defects: list[MappingDefect] = []
     cohort_summaries: dict[str, CohortMappingSummary] = {}
+    cohort_defect_sets: dict[str, set[str]] = {}
 
     for cohort in cohorts:
         cohort_assays = assays_by_cohort.get(cohort.cohort_id, [])
@@ -705,6 +722,7 @@ def qualify_participant_assay_mapping(
             for roles in roles_by_participant.values()
             if "control" in roles and "case" not in roles
         )
+        cohort_defect_sets[cohort.cohort_id] = set(cohort_defects)
         cohort_summaries[cohort.cohort_id] = {
             "total_assays": len(cohort_assays),
             "technical_replicates": replicate_count,
@@ -716,7 +734,7 @@ def qualify_participant_assay_mapping(
             "observed_builds": sorted(observed_builds),
             "preserved_diagnoses": sorted(preserved_diagnoses),
             "preserved_mechanisms": sorted(preserved_mechanisms),
-            "defect_codes": sorted(set(cohort_defects)),
+            "defect_codes": [],
         }
 
     cross_study_participants: list[CrossStudyOverlapEntry] = []
@@ -738,17 +756,22 @@ def qualify_participant_assay_mapping(
                     "detail": f"participant {participant_id} shared across {sorted_cids}",
                 }
             )
-            if len(participant_control_cohorts.get(participant_id, set())) > 1:
+            for cid in sorted_cids:
+                cohort_defect_sets[cid].add("cross_study_participant_overlap")
+            control_cids = sorted(participant_control_cohorts.get(participant_id, set()))
+            if len(control_cids) > 1:
                 shared_control_participants.append(
-                    {"participant_id": participant_id, "cohorts": sorted_cids}
+                    {"participant_id": participant_id, "cohorts": control_cids}
                 )
                 defects.append(
                     {
                         "code": "shared_control_pool_overlap",
-                        "cohort_id": ",".join(sorted_cids),
+                        "cohort_id": ",".join(control_cids),
                         "detail": f"control participant {participant_id} reused across cohorts",
                     }
                 )
+                for cid in control_cids:
+                    cohort_defect_sets[cid].add("shared_control_pool_overlap")
 
     shared_pools: list[SharedControlPoolEntry] = []
     for pool_id, cid_set in sorted(pool_cohorts.items()):
@@ -762,6 +785,11 @@ def qualify_participant_assay_mapping(
                     "detail": f"control pool {pool_id} shared across {sorted_cids}",
                 }
             )
+            for cid in sorted_cids:
+                cohort_defect_sets[cid].add("shared_control_pool_overlap")
+
+    for cid, summary in cohort_summaries.items():
+        summary["defect_codes"] = sorted(cohort_defect_sets[cid])
 
     if require_homogeneous_strata:
         all_platforms = sorted({cohort_by_id[c.cohort_id].platform for c in cohorts})
@@ -1183,6 +1211,8 @@ def run_qualification_suite(
         "check_passed": (
             res2["disposition"] == "held_defects_detected"
             and set(req2).issubset(set(res2["all_defect_codes"]))
+            and res2["eligible_cohort_count"] == 1
+            and res2["held_cohort_count"] == 2
         ),
         "result": res2,
     }

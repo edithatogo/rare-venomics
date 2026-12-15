@@ -143,7 +143,8 @@ class TestOntologyCrosswalkQualification(unittest.TestCase):
 
     def test_crosswalk_defect_rules_and_unmapped_handling(self) -> None:
         _, _, raw_cw = mod._build_clean_fixture()
-        valid_sha = hashlib.sha256(b"pinned-release-bytes").hexdigest()
+        orpha_sha = str(raw_cw[0]["release_sha256"])
+        medgen_sha = str(raw_cw[4]["release_sha256"])
 
         # 1. Clean unmapped row (explicitly preserved, not added to qualified IDs).
         extra_rows: list[dict[str, object]] = [
@@ -158,7 +159,7 @@ class TestOntologyCrosswalkQualification(unittest.TestCase):
                 "disambiguation_required": False,
                 "disambiguation_rule": "",
                 "release_version": "2026-07-01",
-                "release_sha256": valid_sha,
+                "release_sha256": orpha_sha,
                 "source_license": "CC-BY-4.0",
                 "primary_assertion_source": "Orphadata_en_product1_XML",
                 "is_obsolete": False,
@@ -194,7 +195,7 @@ class TestOntologyCrosswalkQualification(unittest.TestCase):
                 "disambiguation_required": False,
                 "disambiguation_rule": "",
                 "release_version": "2026-07-01",
-                "release_sha256": valid_sha,
+                "release_sha256": orpha_sha,
                 "source_license": "CC-BY-4.0",
                 "primary_assertion_source": "Orphadata_en_product1_XML",
                 "is_obsolete": False,
@@ -212,7 +213,7 @@ class TestOntologyCrosswalkQualification(unittest.TestCase):
                 "disambiguation_required": False,
                 "disambiguation_rule": "",
                 "release_version": "2026-08-01",
-                "release_sha256": valid_sha,
+                "release_sha256": medgen_sha,
                 "source_license": "NCBI_Public_Domain",
                 "primary_assertion_source": "NCBI_MedGen_MGCONSO",
                 "is_obsolete": False,
@@ -229,7 +230,7 @@ class TestOntologyCrosswalkQualification(unittest.TestCase):
                 "disambiguation_required": False,
                 "disambiguation_rule": "",
                 "release_version": "2026-08-01",
-                "release_sha256": valid_sha,
+                "release_sha256": medgen_sha,
                 "source_license": "NCBI_Public_Domain",
                 "primary_assertion_source": "NCBI_MedGen_MGCONSO",
                 "is_obsolete": False,
@@ -256,6 +257,42 @@ class TestOntologyCrosswalkQualification(unittest.TestCase):
             "unversioned_ontology_mapping",
         }
         self.assertTrue(expected_codes.issubset(set(result["defect_codes"])))
+
+    def test_conflicting_ontology_release_sha256_fails_closed(self) -> None:
+        raw_cohorts, raw_assays, raw_cw = mod._build_clean_fixture()
+        for row in raw_cw:
+            if row["row_id"] == "CW_ORPHA_SOTOS":
+                row["release_sha256"] = "0" * 64
+
+        res = mod.qualify_multidisease_intake(raw_cohorts, raw_assays, raw_cw)
+        self.assertEqual(res["disposition"], "held_defects_detected")
+        self.assertEqual(res["eligible_cohort_count"], 0)
+        self.assertEqual(res["held_cohort_count"], 3)
+        self.assertIn("conflicting_release_sha256", res["all_defect_codes"])
+
+        cw_res = res["ontology_crosswalk_qualification"]
+        self.assertFalse(cw_res["crosswalk_qualified"])
+        self.assertEqual(cw_res["defect_codes"], ["conflicting_release_sha256"])
+        flagged_rows = {
+            item["row_id"]
+            for item in cw_res["defects"]
+            if item["code"] == "conflicting_release_sha256"
+        }
+        self.assertEqual(
+            flagged_rows,
+            {"CW_ORPHA_KABUKI_1", "CW_ORPHA_KABUKI_2", "CW_ORPHA_SOTOS", "CW_ORPHA_TBRS"},
+        )
+        self.assertEqual(cw_res["qualified_rows"], 2)
+
+        # Distinct assertion sources for the same release version may carry distinct hashes.
+        raw_cohorts_ok, raw_assays_ok, raw_cw_ok = mod._build_clean_fixture()
+        for row in raw_cw_ok:
+            if row["row_id"] == "CW_ORPHA_SOTOS":
+                row["primary_assertion_source"] = "Orphadata_en_product4_XML"
+                row["release_sha256"] = "0" * 64
+        ok_res = mod.qualify_multidisease_intake(raw_cohorts_ok, raw_assays_ok, raw_cw_ok)
+        self.assertEqual(ok_res["disposition"], "admission_eligible_synthetic")
+        self.assertNotIn("conflicting_release_sha256", ok_res["all_defect_codes"])
 
 
 class TestParticipantAssayAndIntakeQualification(unittest.TestCase):
@@ -354,6 +391,73 @@ class TestParticipantAssayAndIntakeQualification(unittest.TestCase):
         self.assertIn("unresolved_disease_crosswalk", res["all_defect_codes"])
         self.assertEqual(res["eligible_cohort_count"], 1)
         self.assertEqual(res["held_cohort_count"], 2)
+
+    def test_cross_cohort_overlap_propagates_to_implicated_cohorts_only(self) -> None:
+        # 1. Shared control participant across Kabuki and Sotos holds only those two cohorts.
+        raw_cohorts, raw_assays, raw_cw = mod._build_clean_fixture()
+        for row in raw_assays:
+            if row["assay_id"] == "SYN_SOTOS_EPIC_CTRL_A01":
+                row["participant_id"] = "SYN_KABUKI_HM450_P_CTRL_01"
+
+        res = mod.qualify_multidisease_intake(raw_cohorts, raw_assays, raw_cw)
+        self.assertEqual(res["disposition"], "held_defects_detected")
+        self.assertEqual(res["eligible_cohort_count"], 1)
+        self.assertEqual(res["held_cohort_count"], 2)
+        by_id = {item["cohort_id"]: item for item in res["cohort_decisions"]}
+        self.assertEqual(by_id["SYN_KABUKI_HM450"]["disposition"], "held_defects_detected")
+        self.assertEqual(
+            by_id["SYN_KABUKI_HM450"]["defect_codes"],
+            ["cross_study_participant_overlap", "shared_control_pool_overlap"],
+        )
+        self.assertEqual(by_id["SYN_SOTOS_EPIC"]["disposition"], "held_defects_detected")
+        self.assertEqual(
+            by_id["SYN_SOTOS_EPIC"]["defect_codes"],
+            ["cross_study_participant_overlap", "shared_control_pool_overlap"],
+        )
+        self.assertEqual(by_id["SYN_TBRS_EPICV2"]["disposition"], "admission_eligible_synthetic")
+        self.assertEqual(by_id["SYN_TBRS_EPICV2"]["defect_codes"], [])
+
+        # 2. Shared control pool ID across Kabuki and TBRS holds only those two cohorts.
+        raw_cohorts_p, raw_assays_p, raw_cw_p = mod._build_clean_fixture()
+        for row in raw_assays_p:
+            if row["assay_id"] in {"SYN_KABUKI_HM450_CTRL_A01", "SYN_TBRS_EPICV2_CTRL_A01"}:
+                row["shared_control_pool_id"] = "POOL_CROSS_COHORT"
+
+        res_p = mod.qualify_multidisease_intake(raw_cohorts_p, raw_assays_p, raw_cw_p)
+        self.assertEqual(res_p["disposition"], "held_defects_detected")
+        self.assertEqual(res_p["eligible_cohort_count"], 1)
+        self.assertEqual(res_p["held_cohort_count"], 2)
+        by_id_p = {item["cohort_id"]: item for item in res_p["cohort_decisions"]}
+        self.assertEqual(by_id_p["SYN_KABUKI_HM450"]["disposition"], "held_defects_detected")
+        self.assertEqual(
+            by_id_p["SYN_KABUKI_HM450"]["defect_codes"], ["shared_control_pool_overlap"]
+        )
+        self.assertEqual(by_id_p["SYN_TBRS_EPICV2"]["disposition"], "held_defects_detected")
+        self.assertEqual(
+            by_id_p["SYN_TBRS_EPICV2"]["defect_codes"], ["shared_control_pool_overlap"]
+        )
+        self.assertEqual(by_id_p["SYN_SOTOS_EPIC"]["disposition"], "admission_eligible_synthetic")
+        self.assertEqual(by_id_p["SYN_SOTOS_EPIC"]["defect_codes"], [])
+
+        # 3. Case-only participant overlap propagates cross_study_participant_overlap only.
+        raw_cohorts_c, raw_assays_c, raw_cw_c = mod._build_clean_fixture()
+        for row in raw_assays_c:
+            if row["assay_id"] == "SYN_SOTOS_EPIC_CASE_A01":
+                row["participant_id"] = "SYN_KABUKI_HM450_P_CASE_03"
+
+        res_c = mod.qualify_multidisease_intake(raw_cohorts_c, raw_assays_c, raw_cw_c)
+        self.assertEqual(res_c["disposition"], "held_defects_detected")
+        self.assertEqual(res_c["eligible_cohort_count"], 1)
+        self.assertEqual(res_c["held_cohort_count"], 2)
+        by_id_c = {item["cohort_id"]: item for item in res_c["cohort_decisions"]}
+        self.assertEqual(
+            by_id_c["SYN_KABUKI_HM450"]["defect_codes"], ["cross_study_participant_overlap"]
+        )
+        self.assertEqual(
+            by_id_c["SYN_SOTOS_EPIC"]["defect_codes"], ["cross_study_participant_overlap"]
+        )
+        self.assertEqual(by_id_c["SYN_TBRS_EPICV2"]["disposition"], "admission_eligible_synthetic")
+        self.assertEqual(by_id_c["SYN_TBRS_EPICV2"]["defect_codes"], [])
 
 
 class TestQualificationSuiteAndCLI(unittest.TestCase):

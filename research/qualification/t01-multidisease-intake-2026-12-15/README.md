@@ -7,7 +7,7 @@ covering `T01.01b`, `T01.02b`, and `T01.08b` preparation.
 
 - Work package: `WP-T01-MULTIDISEASE-INTAKE-01`
 - Milestone: `T01.analysis_admission`
-- Base main SHA: `2043a51896f6999103bee2c1982a0547680291d9`
+- Base main SHA: `c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2`
 - Deterministic seed: `20261215`
 - Scenarios passed: `5/5` (`all_checks_passed=True`)
 - Admits real cohorts: `false`

@@ -7,7 +7,7 @@
   ],
   "integrator": "root",
   "branch": "feat/t01-multidisease-intake-20261215",
-  "pull_request": null,
+  "pull_request": 322,
   "acceptance": [
     "Fail-closed validation of candidate multi-disease cohort registries (ORPHA:*, MONDO:*, and CUI:* disease ontology IDs, HM450/EPIC/EPICv2 platforms, tissue compartment, GRCh37/GRCh38 genome builds, positive non-boolean case/control counts, and data rights and redistribution clearance).",
     "Participant-level deduplication across multi-assay records (participant_id <-> assay_id <-> geo_accession), cross-study sample overlap and shared-control pool flagging, and hard rejection of silent tissue, platform, or genome-build mixing.",
@@ -39,27 +39,27 @@
     {
       "kind": "implementation",
       "path": "scripts/t01_multidisease_intake.py",
-      "sha256": "bb6bd1fe642563decb5cfd01e16ab86afa99b7f34bceb89c4d2f4e5e03e6033f"
+      "sha256": "31ba348dc4ba6e50cd6250ddefe2e3a81f27be1695bfdfb31f51faf4cc5c3696"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_t01_multidisease_intake.py",
-      "sha256": "a63c13f69edc090840b1812d54bd99420d89b03908f91dd625593ed9a86a3a21"
+      "sha256": "c9689b3af67b7b678163050a85891655c447ecb6afa2a5a2180932fcc403a77b"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/t01-multidisease-intake-2026-12-15/README.md",
-      "sha256": "a86f2aa9c787707df91e78eec713117fc726694862a50a7d7c7f4615b0c295a6"
+      "sha256": "2ad8b1c886538e1f8f903c96d453de443ac3a48030582697e59f9112420a6ed1"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/t01-multidisease-intake-2026-12-15/receipt.json",
-      "sha256": "9a81ace41baabcb0a45fe747ed1e031aa971e19cd8f44d42f21b3c134a866f20"
+      "sha256": "28f5545e0229f5c19a84712a336a062633dc04db50403605bc9dbd90fd73502e"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/t01-multidisease-intake-2026-12-15/review.json",
-      "sha256": "37909caf69bc632f7347bf2d55b63ba327bbfde4a5ce77e15196ead7fe0a3fb2"
+      "sha256": "1e70f7637f0975b40f403b18c7a5de4907106a9706c4c70982f503a95f4c8b8c"
     }
   ],
   "exclusions": [
