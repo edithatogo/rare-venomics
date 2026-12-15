@@ -1,0 +1,71 @@
+{
+  "id": "WP-T07-INFERENCE-PARITY-01",
+  "objective": "Provide a deterministic, fail-closed offline T07.04 moderated linear-model (limma lmFit + eBayes + full-family BH) inference parity qualification harness in pure Python 3.11+ standard library without promoting T07, promoting milestones, or admitting real cohorts.",
+  "status": "active",
+  "milestones": [
+    "T07.selected_backend",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "feat/t07-inference-parity-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Implement an exact pure-Python stdlib limma-equivalent moderated empirical-Bayes reference engine (column-pivoted QR OLS with rank/df validation, Smyth 2004 fitFDist prior estimation for finite and infinite d0, exact two-sided Student-t p-values, and full-family BH FDR retaining held/missing probes in N_family).",
+    "Provide a fail-closed parity comparator enforcing strict feature_id bijection, active/held status invariance, finite active metrics, prior relative error bounds, Spearman/top-K rank concordance, and alpha=0.05 rejection-set Jaccard overlap against configurable tolerances.",
+    "Deliver deterministic qualify and compare CLI subcommands (seed=20261215) with overwrite refusal, passing all positive controls (exact parity, small-perturbation parity, finite d0, infinite d0 boundary, held-probe BH retention) and rejecting all negative controls.",
+    "Achieve >=98% branch coverage in scripts/tests/test_t07_inference_parity_audit.py under PYTHONWARNINGS=error with zero ruff/pyright errors, MD013 compliance, contract checks, and receiving-audit integrity."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json",
+    "conductor/tracks/t07-backend-qualification/selected-contract.md",
+    "scripts/t07_sesame_parity_audit.py",
+    "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T07-INFERENCE-PARITY-01.json",
+        "scripts/t07_inference_parity_audit.py",
+        "scripts/tests/test_t07_inference_parity_audit.py",
+        "research/qualification/t07-inference-parity-2026-12-15/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t07_inference_parity_audit.py",
+      "sha256": "a98fa6c1821745e78c71324ce14c470486024ac3fdc7e192d4dc2d5bd385e63b"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t07_inference_parity_audit.py",
+      "sha256": "716a1b9d62fb5d6afce9d4ff84831a30179a27e93239728da8e6f13b7a2deb27"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-inference-parity-2026-12-15/receipt.json",
+      "sha256": "91b8c59ea8f817079e8dd8ba79c4e8360a0279c9a6bfcdf07d6ee19340f3f3ce",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-inference-parity-2026-12-15/review.json",
+      "sha256": "6a9a622be18d0e2f13cb343ceb1b5f3bc090fa0b2ea274920eb10691615008b1",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/t07-inference-parity-2026-12-15/README.md",
+      "sha256": "809c195935731f8b6f76a2c7be82e63f382ae7609a5530bec88724ff112eba8f",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    }
+  ],
+  "exclusions": [
+    "Non-promoting offline synthetic qualification only (promotes_t07=false, promotes_milestones=false, admits_real_cohorts=false); does not promote T07.selected_backend or any other milestone, nor admit real cohorts.",
+    "Touches only the 6 disjoint WP-T07-INFERENCE-PARITY-01 files; does not modify any existing file on main, immutable research/releases/**, conductor/dependencies.json, or conductor/tracks.md.",
+    "Pure Python 3.11+ standard library only; introduces zero third-party dependencies."
+  ]
+}

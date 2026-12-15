@@ -1,0 +1,275 @@
+{
+  "admits_real_cohorts": false,
+  "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "branch": "feat/t07-inference-parity-20261215",
+  "default_tolerances": {
+    "alpha": 0.05,
+    "d0_rel_error": 1e-08,
+    "max_abs_logfc": 1e-10,
+    "max_abs_p": 1e-08,
+    "max_abs_q": 1e-08,
+    "max_abs_s2_post": 1e-10,
+    "max_abs_t": 1e-08,
+    "min_rejection_jaccard": 1.0,
+    "min_spearman_t": 0.999999,
+    "min_top_k_concordance": 1.0,
+    "s0_sq_rel_error": 1e-08,
+    "top_k": 10
+  },
+  "milestone": "T07.selected_backend",
+  "negative_controls": {
+    "all_negative_controls_passed": true,
+    "control_count": 7,
+    "controls": {
+      "duplicate_feature_id": {
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "rejected_as_expected": true,
+        "violation_codes": [
+          "duplicate_feature_id"
+        ]
+      },
+      "logfc_drift_breach": {
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "failing_metrics": [
+          "max_abs_logfc"
+        ],
+        "max_abs_logfc": 0.0009999999999998899,
+        "rejected_as_expected": true
+      },
+      "mismatched_feature_id": {
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "rejected_as_expected": true,
+        "violation_codes": [
+          "feature_id_mismatch"
+        ]
+      },
+      "rank_deficient_design": {
+        "error_detail": "Design matrix is rank-deficient (rank=3 < p=4)",
+        "expected_rejection": true,
+        "rejected_as_expected": true
+      },
+      "shrunk_bh_denominator_omitting_held_probes": {
+        "candidate_bh_denominator": 56,
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "failing_metrics": [
+          "bh_denominator",
+          "max_abs_q"
+        ],
+        "max_abs_q": 0.06527625784216351,
+        "reference_bh_denominator": 60,
+        "rejected_as_expected": true
+      },
+      "silent_held_to_active_coercion": {
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "rejected_as_expected": true,
+        "violation_codes": [
+          "status_mismatch"
+        ]
+      },
+      "unmoderated_t_stat_drift": {
+        "disposition": "parity_failed",
+        "expected_rejection": true,
+        "failing_metrics": [
+          "max_abs_p",
+          "max_abs_q",
+          "max_abs_s2_post",
+          "max_abs_t",
+          "spearman_t"
+        ],
+        "max_abs_s2_post": 0.14539964121400162,
+        "max_abs_t": 1.3555240514920808,
+        "rejected_as_expected": true
+      }
+    }
+  },
+  "positive_controls": {
+    "all_positive_controls_passed": true,
+    "control_count": 4,
+    "controls": {
+      "exact_parity_heterogeneous_prior": {
+        "comparison": {
+          "alpha": 0.05,
+          "candidate_bh_denominator": 60,
+          "candidate_d0": 4.988153651791678,
+          "candidate_s0_sq": 0.10987169128398877,
+          "disposition": "parity_qualified",
+          "effective_top_k": 10,
+          "failing_metrics": [],
+          "matched_active_count": 56,
+          "matched_held_count": 4,
+          "metrics": {
+            "d0_rel_error": 0.0,
+            "max_abs_logfc": 0.0,
+            "max_abs_p": 0.0,
+            "max_abs_q": 0.0,
+            "max_abs_s2_post": 0.0,
+            "max_abs_t": 0.0,
+            "rejection_jaccard_at_alpha": 1.0,
+            "s0_sq_rel_error": 0.0,
+            "spearman_p": 1.0,
+            "spearman_t": 1.0,
+            "top_k_concordance": 1.0
+          },
+          "parity_qualified": true,
+          "reference_bh_denominator": 60,
+          "reference_d0": 4.988153651791678,
+          "reference_s0_sq": 0.10987169128398877,
+          "rejection_counts": {
+            "candidate_rejected": 14,
+            "mismatch_count": 0,
+            "reference_rejected": 14
+          },
+          "tolerances": {
+            "alpha": 0.05,
+            "d0_rel_error": 1e-08,
+            "max_abs_logfc": 1e-10,
+            "max_abs_p": 1e-08,
+            "max_abs_q": 1e-08,
+            "max_abs_s2_post": 1e-10,
+            "max_abs_t": 1e-08,
+            "min_rejection_jaccard": 1.0,
+            "min_spearman_t": 0.999999,
+            "min_top_k_concordance": 1.0,
+            "s0_sq_rel_error": 1e-08,
+            "top_k": 10
+          },
+          "violation_count": 0,
+          "violations": []
+        },
+        "d0": 4.988153651791678,
+        "d0_is_infinite": false,
+        "passed": true,
+        "s0_sq": 0.10987169128398877
+      },
+      "held_missing_probes_bh_denominator_retention": {
+        "bh_denominator": 60,
+        "held_reasons": [
+          "insufficient_residual_df",
+          "rank_deficient_observed_design"
+        ],
+        "n_active": 56,
+        "n_held": 4,
+        "n_total": 60,
+        "passed": true
+      },
+      "homogeneous_constant_variance_infinite_d0": {
+        "comparison": {
+          "alpha": 0.05,
+          "candidate_bh_denominator": 40,
+          "candidate_d0": "inf",
+          "candidate_s0_sq": 0.25,
+          "disposition": "parity_qualified",
+          "effective_top_k": 10,
+          "failing_metrics": [],
+          "matched_active_count": 40,
+          "matched_held_count": 0,
+          "metrics": {
+            "d0_rel_error": 0.0,
+            "max_abs_logfc": 0.0,
+            "max_abs_p": 0.0,
+            "max_abs_q": 0.0,
+            "max_abs_s2_post": 0.0,
+            "max_abs_t": 0.0,
+            "rejection_jaccard_at_alpha": 1.0,
+            "s0_sq_rel_error": 0.0,
+            "spearman_p": 1.0,
+            "spearman_t": 1.0,
+            "top_k_concordance": 1.0
+          },
+          "parity_qualified": true,
+          "reference_bh_denominator": 40,
+          "reference_d0": "inf",
+          "reference_s0_sq": 0.25,
+          "rejection_counts": {
+            "candidate_rejected": 8,
+            "mismatch_count": 0,
+            "reference_rejected": 8
+          },
+          "tolerances": {
+            "alpha": 0.05,
+            "d0_rel_error": 1e-08,
+            "max_abs_logfc": 1e-10,
+            "max_abs_p": 1e-08,
+            "max_abs_q": 1e-08,
+            "max_abs_s2_post": 1e-10,
+            "max_abs_t": 1e-08,
+            "min_rejection_jaccard": 1.0,
+            "min_spearman_t": 0.999999,
+            "min_top_k_concordance": 1.0,
+            "s0_sq_rel_error": 1e-08,
+            "top_k": 10
+          },
+          "violation_count": 0,
+          "violations": []
+        },
+        "d0": "inf",
+        "d0_is_infinite": true,
+        "passed": true,
+        "s0_sq": 0.25
+      },
+      "small_perturbation_within_tolerance": {
+        "comparison": {
+          "alpha": 0.05,
+          "candidate_bh_denominator": 60,
+          "candidate_d0": 4.98815365184156,
+          "candidate_s0_sq": 0.10987169128289005,
+          "disposition": "parity_qualified",
+          "effective_top_k": 10,
+          "failing_metrics": [],
+          "matched_active_count": 56,
+          "matched_held_count": 4,
+          "metrics": {
+            "d0_rel_error": 1.0000068139296698e-11,
+            "max_abs_logfc": 1.000088900582341e-12,
+            "max_abs_p": 1.000000082740371e-11,
+            "max_abs_q": 1.000000082740371e-11,
+            "max_abs_s2_post": 1.0000056338554941e-12,
+            "max_abs_t": 1.000000082740371e-11,
+            "rejection_jaccard_at_alpha": 1.0,
+            "s0_sq_rel_error": 1.000001297597747e-11,
+            "spearman_p": 1.0,
+            "spearman_t": 1.0,
+            "top_k_concordance": 1.0
+          },
+          "parity_qualified": true,
+          "reference_bh_denominator": 60,
+          "reference_d0": 4.988153651791678,
+          "reference_s0_sq": 0.10987169128398877,
+          "rejection_counts": {
+            "candidate_rejected": 14,
+            "mismatch_count": 0,
+            "reference_rejected": 14
+          },
+          "tolerances": {
+            "alpha": 0.05,
+            "d0_rel_error": 1e-08,
+            "max_abs_logfc": 1e-10,
+            "max_abs_p": 1e-08,
+            "max_abs_q": 1e-08,
+            "max_abs_s2_post": 1e-10,
+            "max_abs_t": 1e-08,
+            "min_rejection_jaccard": 1.0,
+            "min_spearman_t": 0.999999,
+            "min_top_k_concordance": 1.0,
+            "s0_sq_rel_error": 1e-08,
+            "top_k": 10
+          },
+          "violation_count": 0,
+          "violations": []
+        },
+        "passed": true
+      }
+    }
+  },
+  "promotes_milestones": false,
+  "promotes_t07": false,
+  "qualification_passed": true,
+  "schema_version": 1,
+  "seed": 20261215,
+  "work_package_id": "WP-T07-INFERENCE-PARITY-01"
+}
