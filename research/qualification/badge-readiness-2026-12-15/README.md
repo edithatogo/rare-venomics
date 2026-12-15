@@ -5,27 +5,40 @@ This assessment binds repository revision
 existing A04/A06/A07 work. Current milestone readiness remains in
 [Conductor](../../../conductor/dependencies.json).
 
-## OpenSSF Best Practices preparation
+## OpenSSF Best Practices assessment
 
 The root [.bestpractices.json](../../../.bestpractices.json) contains proposed
 answers for all **67** active Passing criteria in the official
 [criteria definition][criteria] at `3f0d74b0cd6039bcee6cde39beb805de98a2e786`.
 [The machine assessment](openssf-passing-assessment.json) records the scope,
 source, requirement levels, applicability and justification for every answer.
-Two policy answers also bind the candidate contribution guide by SHA-256: it
-now explicitly requires automated tests for major new functionality. These
-are candidate amendments to the inspected baseline, not receiving evidence.
+Two policy answers originally bound the candidate contribution guide by
+SHA-256. Its automated-test requirement is now in
+[the received policy][received-policy] at
+`2043a51896f6999103bee2c1982a0547680291d9`. A GitHub blob read-back matches
+the candidate hash. The original source-bound inventory and candidate history
+remain unchanged.
 
 There are **37 proposed Met**, **4 Unmet**, **2 N/A** and **24 Unknown**
 answers. These counts are not a badge score or a programme acceptance.
 The [older nine-group CII report][older] remains unchanged; it covers a useful
 subset of local controls, not the complete Passing questionnaire.
 
+OpenSSF project [18196][openssf-project] is now registered, with its Passing
+assessment in progress. The initial preparation claimed no registration.
+The integrator's verified provider read-back on 15 December 2026 records
+**61% progress**, **37 Met**, **4 Unmet**, **2 N/A** and **24 Unknown** across
+all **67** criteria. These saved provider answers are a separate observation
+from the candidate inventory above. A Passing badge has not been earned.
+The [receiving review][provider-review] is the record for authenticated
+provider observations.
+
 BadgeApp can import the root JSON as proposed answers. Its official
 [repository-import guidance][import] says unknown answers are ignored.
-A maintainer with access to the project's Best Practices entry must review
-the proposed answers before saving them. No project ID, registration,
-submission or earned badge is claimed here.
+The reviewed answers have been saved. The `test_policy` and
+`tests_documented_added` answers were initially held Unknown externally
+pending receiving. Both are now saved Met, using the verified, immutable
+source of the received contribution guide.
 
 The missing releases, tags and published release notes are actual observed
 gaps. The current release and tag collections were empty. The source
@@ -116,7 +129,7 @@ authoritative.
 | `static_analysis_often` | Met | Frequent static analysis |
 | `dynamic_analysis` | Unknown | Pre-release dynamic analysis |
 | `dynamic_analysis_unsafe` | Unknown | Memory-unsafe helper coverage |
-| `dynamic_analysis_enable_assertions` | Met | Assertion-enabled checks |
+| `dynamic_analysis_enable_assertions` | Met | Dynamic analysis assertions |
 | `dynamic_analysis_fixed` | Unknown | Dynamic finding resolution |
 
 ## REUSE and release rights
@@ -164,5 +177,8 @@ no scientific milestone is promoted by this preparation.
 
 [criteria]: https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/criteria/criteria.yml
 [import]: https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/docs/bestpractices-json.md
+[openssf-project]: https://www.bestpractices.dev/en/projects/18196/passing
+[provider-review]: ../assurance-badges-2026-12-15/review.json
+[received-policy]: https://github.com/edithatogo/rare-venomics/blob/2043a51896f6999103bee2c1982a0547680291d9/CONTRIBUTING.md
 [older]: ../cii-renovate-readiness-2026-12-15/README.md
 [t07]: ../../../conductor/tracks/t07-backend-qualification/selected-contract.md
