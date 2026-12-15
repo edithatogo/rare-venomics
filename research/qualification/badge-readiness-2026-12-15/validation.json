@@ -4,7 +4,7 @@
   "assessment_date": "2026-12-15",
   "source_revision": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b",
   "status": "passed_bounded_content_checks",
-  "checks_count": 991,
+  "checks_count": 1008,
   "criteria_count": 67,
   "proposed_answer_counts": {
     "Met": 37,
@@ -20,19 +20,126 @@
     "Complete Git-tree counts, partition totals and detail-scope distinction",
     "Immutable baseline Git-object identities, byte counts and SHA-256 for every detailed licensing entry",
     "Owned JSON parsing, trailing-whitespace/newline checks and local Markdown link resolution",
-    "No redundant root Zenodo override metadata"
+    "No redundant root Zenodo override metadata",
+    "Registered OpenSSF project and saved in-progress provider snapshot; unchanged candidate inventory and verified received-policy basis",
+    "Repaired Markdown table rows at most 80 characters and MD013 prose bound",
+    "All 67 displayed criterion IDs and statuses agree with the native proposal"
   ],
   "limitations": [
     "No hosted full verification, installed-hook acceptance, source/provider security pass or scientific admission is implied.",
-    "No OpenSSF, REUSE or Zenodo authenticated external registration/submission/publication was performed."
+    "OpenSSF registration is recorded from the integrator's authenticated observation. This local validation does not independently verify live provider answers or progress.",
+    "No REUSE or Zenodo authenticated external registration/submission/publication is claimed by this artifact."
   ],
   "owned_file_sha256": {
     ".bestpractices.json": "2f661f931940732c76d296fd3888e9a3028b291ba244aa344d181caff590e986",
     "CHANGELOG.md": "707f6376e21a5594d64798a4884277c9312c02472e57aa3c2df7befa61ab6074",
-    "research/software-release.md": "41aa62cc99b81f70573b696388bce59ad3c2798866357783a71684669575d53a",
-    "research/qualification/badge-readiness-2026-12-15/README.md": "9acc632b1e196f5c31303668059031e59da6c33910147bfb8ecef84b6e1e815a",
+    "research/software-release.md": "401dda0c465b5b8170cdd55aceeb98a3b4e16ec4fd426cb78228a30092310734",
+    "research/qualification/badge-readiness-2026-12-15/README.md": "86c35af338b4c4d5d2882e3d7d7f864c727bb2d708081e7b8f5dbda81449ffce",
     "research/qualification/badge-readiness-2026-12-15/licensing-inventory.json": "422faf2cfe14ad30511a754c0fbf293a4d4b77351daad92d0fe92c8ed11e91d2",
-    "research/qualification/badge-readiness-2026-12-15/openssf-passing-assessment.json": "3cf0c179c9c1483564cc641ba07ff6ed9b9a777a2aee96dea78a5166c675fdb9",
-    "research/qualification/badge-readiness-2026-12-15/reuse-and-release-rights.md": "50e58f86bcf5a4634c1c2e7261f70b98c2f10f971bfc66788ebeab44a3b4f230"
+    "research/qualification/badge-readiness-2026-12-15/openssf-passing-assessment.json": "87eeb6be8b50569ad150e54d9efaa4a753ac3d0aafefa571288b34982972a6a5",
+    "research/qualification/badge-readiness-2026-12-15/reuse-and-release-rights.md": "f7cb92fed320b751dc229afd7104564043631b719f6b7d7367f2a47d2e8d560f"
+  },
+  "external_service_update": {
+    "project_id": 18196,
+    "passing_assessment_url": "https://www.bestpractices.dev/en/projects/18196/passing",
+    "registered": true,
+    "assessment_status": "in_progress",
+    "passing_badge_earned": false,
+    "candidate_inventory_unchanged": true,
+    "provider_percentage_or_counts_recorded": true,
+    "provider_snapshot": {
+      "reported_date": "2026-12-15",
+      "progress_percentage": 61,
+      "criteria_count": 67,
+      "answer_counts": {
+        "Met": 37,
+        "Unmet": 4,
+        "N/A": 2,
+        "?": 24
+      },
+      "badge_status": "in_progress",
+      "saved_review_batches": 9,
+      "all_review_batches_saved": true,
+      "evidence_source": "Integrator verified the saved public view and expanded read-only DOM for all 67 criteria. The detailed read-back is retained in review.json external_services.",
+      "readback_url": "https://www.bestpractices.dev/en/projects/18196/passing",
+      "scope": "Actual provider state reported after saving, recorded separately from the unchanged source-bound candidate inventory. This is not an earned Passing badge."
+    },
+    "policy_answers_saved_met_after_main_receiving": [
+      "test_policy",
+      "tests_documented_added"
+    ],
+    "policy_external_save_status": "confirmed",
+    "received_policy": {
+      "path": "CONTRIBUTING.md",
+      "source_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+      "git_blob": "afc305f976d0e98ebdf7da398dacb3ccc14f0b3d",
+      "sha256": "eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5",
+      "url": "https://github.com/edithatogo/rare-venomics/blob/2043a51896f6999103bee2c1982a0547680291d9/CONTRIBUTING.md",
+      "main_receiving_confirmed": true,
+      "evidence": "Integrator confirmed main receiving. This contributor independently fetched the exact GitHub file, verified its blob identity and computed the matching SHA-256; bytes match the recorded candidate contribution guide."
+    },
+    "evidence_basis": "Authenticated registration, saved answers and public provider read-back reported by the integrator"
+  },
+  "formatting_repair": {
+    "reported_failure": {
+      "provider": "GitHub Actions",
+      "job": "universal-health",
+      "check": "markdownlint MD013",
+      "result": "failed",
+      "files": [
+        {
+          "path": "research/qualification/badge-readiness-2026-12-15/README.md",
+          "lines": [
+            111,
+            119
+          ],
+          "reported_lengths": [
+            83,
+            81
+          ]
+        },
+        {
+          "path": "research/qualification/badge-readiness-2026-12-15/reuse-and-release-rights.md",
+          "lines": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40,
+            41
+          ],
+          "reported_lengths": [
+            125,
+            98,
+            100,
+            83,
+            88,
+            102,
+            111
+          ]
+        }
+      ]
+    },
+    "repair": "Shortened two descriptive topic labels; preserved all official criterion IDs and statuses. Kept the full rights partition names and counts in a two-column table and moved required dispositions into adjacent prose without changing their meaning.",
+    "rules_changed": false,
+    "suppressions_added": false,
+    "local_line_checks": {
+      "research/qualification/badge-readiness-2026-12-15/README.md": {
+        "table_rows_checked": 69,
+        "longest_table_row_characters": 80,
+        "table_limit": 80,
+        "prose_line_length_check": "passed; long indivisible links and link-reference definitions are allowed"
+      },
+      "research/qualification/badge-readiness-2026-12-15/reuse-and-release-rights.md": {
+        "table_rows_checked": 10,
+        "longest_table_row_characters": 54,
+        "table_limit": 80,
+        "prose_line_length_check": "passed; long indivisible links and link-reference definitions are allowed"
+      }
+    },
+    "markdownlint_cli_replay": "not run locally; executable unavailable",
+    "hosted_replay": "required on the repaired candidate",
+    "scope": "Earlier bounded content checks did not include hosted markdownlint and do not establish that the initial formatting passed."
   }
 }

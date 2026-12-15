@@ -25,9 +25,9 @@ Wider A01–A08 and scientific milestones remain open.
 - **Evidence-backed README badges:** Existing CI/Codecov plus repository
   assurance, published Scorecard, original-code licence and CFF citation.
   [Scope and interpretation](../../software-assurance.md) are explicit.
-- **Best Practices preparation:**
-  [Complete Passing assessment](../badge-readiness-2026-12-15/README.md) and
-  native proposed-answer import. Neither is a registration or an awarded badge.
+- **Best Practices:** Project [18196][best-practices] is registered and in
+  progress. The [complete assessment][passing-assessment] and native answer
+  import retain unknowns; Passing has not been achieved.
 - **Citable release preparation:** Consistent author ORCID, the native CFF
   metadata source, Unreleased changelog and
   [release procedure](../../software-release.md). Actual tag, release and DOI
@@ -57,10 +57,22 @@ applicable assurance execution and independent final-source review. API staging
 does not satisfy those acceptance gates. Before delivery, verify the receiving
 main tree and its actual workflow outcomes.
 
-ALint and RepoHealth are added to the existing assurance workflow. Their initial
-source review is not a claim of binary execution; preserve the real hosted
-artifacts and any failed qualification attempts. The four existing server-required
-contexts and the zero-required-human-approval policy stay as configured.
+ALint and RepoHealth run in the existing assurance workflow. Candidate
+`bbcf3e099733722de3732042646d776b6af43e3e` passed both tools' native controls:
+ALint retained 13 informational notes; RepoHealth reported an advisory 72/100
+across 2,508 files. The repaired FAIR capture completed at 3/5 with actual
+HTTP status observations. Strict passed 43 of 44 checks, then the Markdown
+repairs were received in the next candidate. The subsequent current-base
+candidate `67b7143061daae0c629b9c654d832688d1af76c6` passed all 44 native
+checks, all nine assurance jobs and all four required provider checks.
+
+PR #316 was merged as `2043a51896f6999103bee2c1982a0547680291d9`. Its entire
+tree and all 29 changed blobs match the qualified candidate. The receiving
+ALint, RepoHealth and Universal health jobs passed on that main source.
+RepoHealth's main report covers 2,518 files and remains 72/100; ALint retains
+the same 13 notes. The [review receipt](review.json) records these observations
+and failed attempts. The later registration evidence requires fresh checks.
+The existing four required contexts and zero required human approvals remain.
 
 [Independent scoped reviews](review.json) record actual separate reviewers,
 source hashes, attempted falsification and repaired findings. The conservative
@@ -69,8 +81,19 @@ Retry-After repair was independently replayed; unparsed dates stop retries.
 ## External outcomes
 
 The public Scorecard API was read and returned 7.4 for the initial source.
-Best Practices and Zenodo showed sign-in pages in the available browser session.
-An authenticated maintainer session and actual provider receipts are still
-needed for an entry submission or archival DOI. The full-source archival rights
-review also remains incomplete. None of these account or rights conditions is
-treated as evidence of completed scientific work.
+The owner subsequently signed in to both external services. Best Practices
+project [18196][best-practices] was created and its assessment remains in
+progress. Its saved assessment shows 61%, with 37 Met, four Unmet, two N/A and
+24 Unknown answers across all 67 criteria.
+
+Zenodo initially stalled at GitHub authorization. The owner approved the
+requested public-repository scope and completed authorization. A fresh native
+repository sync succeeded, and repository 1467227964 was enabled. Reloading
+its [preservation settings][zenodo-settings] confirmed ON and that the first
+release is still awaited. No release or DOI was created. The full-source
+archival rights review and actual release/DOI remain incomplete; the
+[release guide](../../software-release.md) governs that separate step.
+
+[best-practices]: https://www.bestpractices.dev/en/projects/18196/passing
+[passing-assessment]: ../badge-readiness-2026-12-15/README.md
+[zenodo-settings]: https://zenodo.org/account/settings/vcs/github/repository/1467227964
