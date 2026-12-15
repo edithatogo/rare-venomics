@@ -1,0 +1,39 @@
+{
+  "id": "WP-T02-SENSITIVITY-AUDIT-01",
+  "objective": "Implement the offline T02.04-T02.06 multi-cohort meta-analytic heterogeneity, fixed-versus-random effects discordance, leave-one-cohort-out stability, full-family Benjamini-Hochberg FDR, and case-control covariate-balance sensitivity qualification harness using Python standard library only.",
+  "status": "active",
+  "milestones": [
+    "T02.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t02-sensitivity-audit-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Fail-closed cohort effect validation rejecting missing fields, non-finite values, boolean-as-number inputs, non-positive standard errors or age standard deviations, proportions outside [0, 1], duplicate (cohort_id, region_id) pairs, or contradictory cohort-level covariate summaries.",
+    "Exact pure-stdlib fixed-effect inverse-variance and DerSimonian-Laird random-effects meta-analysis per region with Cochran Q, regularized upper incomplete gamma p-value, I-squared, tau-squared, FE-versus-RE sign/significance discordance flags, and leave-one-cohort-out stability diagnostics.",
+    "Cohort-level case-control covariate-balance auditing computing pooled-SD standardized mean difference for age and risk difference plus standardized mean difference for sex with configurable max_abs_smd imbalance flags.",
+    "Full-family Benjamini-Hochberg FDR adjustment applied separately to both fixed-effect and random-effects p-value families, exporting every region's raw p, BH q, I-squared, tau-squared, both full BH summaries, and five explicit region status classifications.",
+    "Deterministic offline qualification suite and CLI writing t02-heterogeneity-sensitivity.json, method-spec.json, and README.md with strict overwrite refusal, explicit promotes_t02_results=False and admits_real_cohorts=False, strict pyright typing, ruff formatting, contract validation, and >= 96 percent branch coverage."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t02-kabuki/spec.md",
+    "conductor/tracks/t02-kabuki/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T02-SENSITIVITY-AUDIT-01.json",
+        "scripts/t02_heterogeneity_sensitivity.py",
+        "scripts/tests/test_t02_heterogeneity_sensitivity.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not ingest or admit real patient-level cohorts and does not promote T02.results or alter conductor/dependencies.json or conductor/tracks.md.",
+    "Does not modify scripts/t02_regional_pathway_inference.py, scripts/t02_dmr_pathway_harness.py, historical receipts, or any existing file on main; adds zero third-party dependencies."
+  ]
+}
