@@ -30,7 +30,7 @@ def make_result(url: str, payload: dict[str, object], status: int = 200) -> t06.
 
 class T06ToxicologyAuditTests(unittest.TestCase):
     def _fake_fetcher(self, url: str) -> t06.FetchResult:
-        if urllib.parse.urlparse(url).hostname == "rest.uniprot.org":
+        if "rest.uniprot.org" in url:
             query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["query"][0]
             gene = re.search(r"gene_exact:([^)]*)", query).group(1)
             return make_result(
@@ -48,13 +48,13 @@ class T06ToxicologyAuditTests(unittest.TestCase):
             )
         if "esearch.fcgi" in url:
             return make_result(url, {"esearchresult": {"count": "12"}})
-        if urllib.parse.urlparse(url).hostname == "reactome.org":
+        if "reactome.org" in url:
             return make_result(
                 url, {"results": [{"entries": [{"stId": "R-HSA-140877", "name": "Coagulation"}]}]}
             )
         if "chembl" in url:
             return make_result(url, {"molecules": [{"molecule_chembl_id": "CHEMBL679"}]})
-        if urllib.parse.urlparse(url).hostname == "api.fda.gov":
+        if "api.fda.gov" in url:
             return make_result(url, {"meta": {"results": {"total": 42}}})
         raise AssertionError(f"Unexpected URL: {url}")
 
@@ -133,7 +133,7 @@ class T06ToxicologyAuditTests(unittest.TestCase):
             root = Path(folder)
 
             def fetch(url):
-                if urllib.parse.urlparse(url).hostname in {"rest.uniprot.org", "reactome.org"}:
+                if "rest.uniprot.org" in url or "reactome.org" in url:
                     return make_result(url, {"results": []})
                 if "esearch.fcgi" in url:
                     return make_result(url, {"esearchresult": {"count": "0"}})
