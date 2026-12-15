@@ -74,6 +74,41 @@ class TestT04IncrementalRefitSensitivity(unittest.TestCase):
         self.assertEqual(cleaned[0]["effect"], 1.0)
         self.assertEqual(len(cleaned), 2)
 
+    def test_nonfinite_posteriors_cannot_admit_or_certify(self) -> None:
+        rows = [_row(f"S{i}", "reg_overflow", 1e308, 1.0, "b1") for i in range(3)]
+        for operation, run in (
+            ("fit", lambda: t04_refit.fit_normal_normal_empirical_bayes(rows)),
+            ("sensitivity", lambda: t04_refit.run_prior_sensitivity_and_loso(rows)),
+            ("refit", lambda: t04_refit.verify_incremental_joint_refit(rows[:1], rows[1:])),
+        ):
+            with self.subTest(operation=operation):
+                with self.assertRaisesRegex(ValueError, "Non-finite posterior arithmetic"):
+                    run()
+
+        # The prior contribution can overflow even when the pooled data mean is finite.
+        with self.assertRaisesRegex(ValueError, "Non-finite posterior arithmetic"):
+            t04_refit.fit_normal_normal_empirical_bayes(
+                [_row("S1", "reg_prior_overflow", 0.0, 1.0, "b1")],
+                prior_mean=1e308,
+            )
+
+    def test_nonfinite_refit_comparison_is_rejected(self) -> None:
+        rows = [_row(f"S{i}", "reg_large", 1e308, 2.0, "b1") for i in range(2)]
+        for subset in (rows[:1], rows[1:], rows):
+            fit = t04_refit.fit_normal_normal_empirical_bayes(subset, tau_prior=1e154)
+            self.assertTrue(math.isfinite(fit["regions"]["reg_large"]["theta_hat"]))
+
+        # Both wave posteriors are finite, but their naive sum overflows.
+        with self.assertRaisesRegex(ValueError, "Non-finite incremental refit arithmetic"):
+            t04_refit.verify_incremental_joint_refit(rows[:1], rows[1:], tau_prior=1e154)
+
+        finite_rows = [{**row, "effect": 1e100} for row in rows]
+        check = t04_refit.verify_incremental_joint_refit(
+            finite_rows[:1], finite_rows[1:], tau_prior=1e154
+        )
+        self.assertTrue(check["joint_refit_invariant"])
+        self.assertFalse(check["naive_pooling_drift_detected"])
+
     def test_fit_normal_normal_empirical_bayes_exact_closed_form(self) -> None:
         rows = [
             _row("S1", "reg_a", 0.50, 0.25, "b1"),

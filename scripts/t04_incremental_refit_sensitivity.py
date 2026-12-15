@@ -340,6 +340,22 @@ def fit_normal_normal_empirical_bayes(
         half_width = Z_95 * math.sqrt(post_var)
         ci_low = theta_hat - half_width
         ci_high = theta_hat + half_width
+        if not all(
+            math.isfinite(value)
+            for value in (
+                data_prec,
+                weighted_sum,
+                mu_hat,
+                pooled_var,
+                post_prec,
+                post_var,
+                shrinkage_b,
+                theta_hat,
+                ci_low,
+                ci_high,
+            )
+        ):
+            raise ValueError(f"Non-finite posterior arithmetic for region {region_id!r}")
 
         study_estimates: list[StudyShrinkageEstimate] = []
         for row in reg_rows:
@@ -478,6 +494,20 @@ def verify_incremental_joint_refit(
             naive_theta = wave2_fit["regions"][region_id]["theta_hat"]
 
         naive_diff = abs(naive_theta - joint_reg["theta_hat"])
+        if not all(
+            math.isfinite(value)
+            for value in (
+                seq_post_prec,
+                seq_post_var,
+                seq_theta_hat,
+                abs_diff_theta,
+                abs_diff_var,
+                order_diff,
+                naive_theta,
+                naive_diff,
+            )
+        ):
+            raise ValueError(f"Non-finite incremental refit arithmetic for region {region_id!r}")
         max_naive_diff = max(max_naive_diff, naive_diff)
 
         region_comparisons[region_id] = {
