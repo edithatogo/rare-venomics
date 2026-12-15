@@ -1,13 +1,13 @@
 {
   "id": "WP-T05-E6-ESCALATION-01",
   "objective": "Implement the offline T05.04/T05.05 E6 versus E4/E5 nested incremental information benchmark and ATAC/proteomics/network escalation gate qualification harness using Python standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T05.results"
   ],
   "integrator": "root",
   "branch": "science/t05-e6-escalation-20261215",
-  "pull_request": null,
+  "pull_request": 313,
   "acceptance": [
     "Fail-closed validation of paired out-of-fold evaluation records comparing E4_E5_baseline against E6_multiomics on identical grouped folds, enforcing strict disjointness of family_or_participant_ids across folds, finite non-boolean y_true, pred_e4_e5, pred_e6, and strictly positive se_e4_e5 and se_e6.",
     "Compute out-of-fold RMSE, R-squared, Gaussian predictive log-score, paired fold deltas (delta_rmse and delta_log_score), exact and seeded Monte Carlo paired sign-flip permutation p-values, and full-family Benjamini-Hochberg FDR adjustment preserving held contrasts in the BH family.",
@@ -49,6 +49,18 @@
       "kind": "implementation",
       "path": "research/qualification/t05-e6-escalation-2026-12-15/t05-e6-escalation-qualification.json",
       "sha256": "1ff961b1490e5182fd3c48f18094d342b72afaf87f9046414ba5ac54e00c195e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "0608affba2bed1c13cf1255869fc215210ce9a24"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "fdd2c10c8ffa5b7d99d3e3772bbe837712179ab0"
     }
   ],
   "exclusions": [

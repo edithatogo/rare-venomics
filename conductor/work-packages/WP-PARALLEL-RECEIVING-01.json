@@ -1,14 +1,14 @@
 {
   "id": "WP-PARALLEL-RECEIVING-01",
   "objective": "Add the automated Conductor work-package receiving and empirical non-promotion audit tool with unit tests, and reconcile 13 completed parallel workstream packages to received status using verified PR and receiving-main evidence.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T00.context",
     "T00.strict_code"
   ],
   "integrator": "root",
   "branch": "maintenance/parallel-workstreams-receiving-20261215",
-  "pull_request": null,
+  "pull_request": 303,
   "acceptance": [
     "Add scripts/work_package_receiving_audit.py and unittest suite covering receiving digests, PR uniqueness, active writer disjointness, and empirical non-promotion.",
     "Record source-bound acceptance and receiving receipts for the 13 completed merged packages through e4eed075 in research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json.",
@@ -52,6 +52,18 @@
       "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
       "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
       "source_sha": "e4eed0753cee97957403a3cc6b535d2a18627923"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "c600b7ad2e31d3956be14bd09d9e3a62f6978fc0"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "cfa0545563ccb7e4b7f879c43976345f5e0e5516"
     }
   ],
   "exclusions": [
