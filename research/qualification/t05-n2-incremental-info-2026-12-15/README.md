@@ -18,7 +18,7 @@ predictions under strict family/participant-grouped holdouts.
 
 ## Synthetic Verification Scenarios
 
-| Scenario | Expected | Observed | Delta LL | Delta Brier | Perm p (LL) | Slope (B->A) | ECE (B->A) | Passed |
+| Scenario | Expected | Observed | ΔLL | ΔBr | p(LL) | Slope | ECE | Pass |
 | --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |
 | orthogonal_true_signal | admit_incremental_e6 | admit_incremental_e6 | +0.1206 | +0.0546 | 0.003998 | 0.87->0.89 | 0.143->0.086 | True |
 | collinear_redundant_e6 | held_no_incremental_information | held_no_incremental_information | -0.0002 | +0.0003 | 0.4183 | 1.03->0.98 | 0.075->0.067 | True |
@@ -27,7 +27,7 @@ predictions under strict family/participant-grouped holdouts.
 
 ## Leakage and Schema Guard Controls
 
-| Control | Expected Verdict | Observed Verdict | Fail Closed | Passed |
+| Control | Expected | Observed | FC | Pass |
 | --- | --- | --- | --- | --- |
 | family_straddles_folds | invalid_leakage_or_schema | invalid_leakage_or_schema | True | True |
 | duplicate_subject_in_fold | invalid_leakage_or_schema | invalid_leakage_or_schema | True | True |
