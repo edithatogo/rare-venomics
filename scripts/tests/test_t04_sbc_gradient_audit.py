@@ -282,6 +282,127 @@ class TestConjugatePosteriorSBCAndPPC(unittest.TestCase):
         # Exercise exact-index branch in _quantile_linear (pos == integer).
         self.assertEqual(audit._quantile_linear([1.0, 2.0, 3.0, 4.0, 5.0], 0.5), 3.0)
 
+    def test_homogeneous_small_se_posterior_expands_eta_grid(self) -> None:
+        # Codex P2 regression case: well-measured homogeneous observations place
+        # >99.97% of posterior mass below the legacy eta_low = log(tau_prior_sd) - 10.
+        effects = [0.0] * 4
+        ses = [1e-6] * 4
+        priors: audit.HyperpriorSpec = {
+            "mu_prior_mean": 0.0,
+            "mu_prior_sd": 1.0,
+            "tau_prior_sd": 1.0,
+        }
+
+        # High-resolution wide-grid reference integration over [-35, 5].
+        ref_lo, ref_hi, ref_n = -35.0, 5.0, 4001
+        ref_delta = (ref_hi - ref_lo) / float(ref_n - 1)
+        ref_grid = [ref_lo + float(i) * ref_delta for i in range(ref_n)]
+        ref_lws = [audit.marginal_log_posterior_eta(e, effects, ses, priors) for e in ref_grid]
+        ref_max = max(ref_lws)
+        ref_ws = [math.exp(lw - ref_max) for lw in ref_lws]
+        ref_ws[0] *= 0.5
+        ref_ws[-1] *= 0.5
+        ref_tot = sum(ref_ws)
+
+        # Verify resolved grid captures >99.9% of true posterior mass and matches median.
+        y_vals, se_vals = audit.validate_observations(effects, ses)
+        se_sq_vals = tuple(s * s for s in se_vals)
+        eta_low, eta_high, _d, grid, raw_weights, total_weight = audit._resolve_eta_grid(
+            audit.DEFAULT_GRID_SIZE,
+            y_vals,
+            se_sq_vals,
+            priors["mu_prior_mean"],
+            1.0 / (priors["mu_prior_sd"] ** 2),
+            math.log(1.0 / (priors["mu_prior_sd"] ** 2)),
+            priors["tau_prior_sd"] ** 2,
+            math.log(priors["tau_prior_sd"]),
+            True,
+        )
+        captured_mass = (
+            sum(w for e, w in zip(ref_grid, ref_ws, strict=True) if eta_low <= e <= eta_high)
+            / ref_tot
+        )
+        self.assertGreater(captured_mass, 0.999)
+        self.assertLess(eta_low, -18.0)
+
+        # Reference posterior median of tau = exp(eta) is ~5.78e-7.
+        acc = 0.0
+        ref_median_eta = ref_grid[-1]
+        for e, w in zip(ref_grid, ref_ws, strict=True):
+            acc += w / ref_tot
+            if acc >= 0.5:
+                ref_median_eta = e
+                break
+        ref_median_tau = math.exp(ref_median_eta)
+        self.assertAlmostEqual(ref_median_tau, 5.78e-7, delta=1.0e-8)
+
+        grid_acc = 0.0
+        grid_median_eta = grid[-1]
+        for e, w in zip(grid, raw_weights, strict=True):
+            grid_acc += w / total_weight
+            if grid_acc >= 0.5:
+                grid_median_eta = e
+                break
+        grid_median_tau = math.exp(grid_median_eta)
+        self.assertLess(abs(grid_median_tau - ref_median_tau) / ref_median_tau, 0.01)
+
+        draws = audit.sample_hierarchical_posterior(
+            effects, ses, priors, n_draws=10000, rng=random.Random(20261215)
+        )
+        tau_draws = sorted(math.exp(eta) for eta in draws["eta"])
+        emp_median_tau = audit._quantile_linear(tau_draws, 0.5)
+        self.assertLess(abs(emp_median_tau - ref_median_tau) / ref_median_tau, 0.05)
+        frac_below_minus_10 = sum(1 for eta in draws["eta"] if eta < -10.0) / float(
+            len(draws["eta"])
+        )
+        self.assertGreater(frac_below_minus_10, 0.995)
+
+    def test_right_tail_expansion_and_fail_closed_uncaptured_tails(self) -> None:
+        # Large dispersion relative to tau_prior_sd pushes posterior above log(s_tau) + 3.
+        wide_effects = [-1e4, 1e4, -9e3, 1.1e4]
+        wide_ses = [1.0, 1.0, 1.0, 1.0]
+        wide_priors: audit.HyperpriorSpec = {
+            "mu_prior_mean": 0.0,
+            "mu_prior_sd": 1e4,
+            "tau_prior_sd": 1.0,
+        }
+        draws = audit.sample_hierarchical_posterior(
+            wide_effects, wide_ses, wide_priors, n_draws=500, rng=random.Random(17)
+        )
+        med_eta = audit._quantile_linear(sorted(draws["eta"]), 0.5)
+        self.assertGreater(med_eta, 4.5)
+        self.assertLess(med_eta, 5.5)
+
+        # Uncapturable left tail beyond -MAX_ABS_ETA fails closed.
+        with self.assertRaises(ValueError):
+            audit.sample_hierarchical_posterior(
+                [0.0] * 4,
+                [1e-30] * 4,
+                {"mu_prior_mean": 0.0, "mu_prior_sd": 1.0, "tau_prior_sd": 1.0},
+                n_draws=20,
+                rng=random.Random(1),
+            )
+
+        # Uncapturable right tail beyond +MAX_ABS_ETA fails closed.
+        with self.assertRaises(ValueError):
+            audit.sample_hierarchical_posterior(
+                [-1e25, 1e25],
+                [1.0, 1.0],
+                {"mu_prior_mean": 0.0, "mu_prior_sd": 1e25, "tau_prior_sd": 1e25},
+                n_draws=20,
+                rng=random.Random(1),
+            )
+
+        # Non-finite marginal log-posterior across grid fails closed.
+        with self.assertRaises(ValueError):
+            audit.sample_hierarchical_posterior(
+                [0.0] * 4,
+                [1.0] * 4,
+                {"mu_prior_mean": 0.0, "mu_prior_sd": 1.0, "tau_prior_sd": 1e-200},
+                n_draws=20,
+                rng=random.Random(1),
+            )
+
 
 class TestQualificationSuiteAndCLI(unittest.TestCase):
     def test_qualification_suite_determinism_and_governance_flags(self) -> None:

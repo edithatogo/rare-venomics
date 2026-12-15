@@ -24,7 +24,7 @@ log-Jacobian transforms (tau = exp(eta)), analytic gradients against
 | Gradient max abs err | 3.151e-10 |
 | Gradient max rel err | 1.167e-10 |
 | Gradient status | gradient_verified |
-| SBC min chi2 p | 2.3076e-01 |
+| SBC min chi2 p | 2.0773e-01 |
 | SBC max KS D | 0.0950 |
 | SBC status | sbc_calibrated |
 | PPC var ratio | 0.9905 |

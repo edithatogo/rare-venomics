@@ -29,6 +29,11 @@ DEFAULT_FD_STEP = 1e-4
 DEFAULT_GRAD_ABS_TOL = 1e-6
 DEFAULT_GRAD_REL_TOL = 1e-6
 DEFAULT_GRID_SIZE = 201
+DEFAULT_ETA_LOW_OFFSET = 10.0
+DEFAULT_ETA_HIGH_OFFSET = 3.0
+DEFAULT_ETA_EXPAND_STEP = 4.0
+DEFAULT_ETA_TAIL_TOL = 1e-4
+DEFAULT_ETA_SUPPORT_LOG_DROP = 18.0
 DEFAULT_SBC_ALPHA = 0.01
 DEFAULT_SBC_KS_MAX = 0.15
 DEFAULT_PPC_TAIL_ALPHA = 0.025
@@ -545,8 +550,8 @@ def _conjugate_mu_core(
     return post_var * weighted_sum, post_var
 
 
-def _marginal_log_posterior_eta_core(
-    eta: float,
+def _log_marginal_density_tau_sq(
+    tau_sq: float,
     y_vals: tuple[float, ...],
     se_sq_vals: tuple[float, ...],
     m_mu: float,
@@ -554,10 +559,7 @@ def _marginal_log_posterior_eta_core(
     log_p_mu: float,
     s_tau_sq: float,
     log_s_tau: float,
-    include_jacobian: bool,
 ) -> float:
-    tau = math.exp(eta)
-    tau_sq = tau * tau
     mu_post_mean, mu_post_var = _conjugate_mu_core(tau_sq, y_vals, se_sq_vals, m_mu, p_mu)
     log_det_v = 0.0
     quad_term = p_mu * ((mu_post_mean - m_mu) ** 2)
@@ -572,9 +574,212 @@ def _marginal_log_posterior_eta_core(
         + 0.5 * math.log(mu_post_var)
         - 0.5 * quad_term
     )
-    log_prior_tau = LOG_HALF_NORMAL_CONST - log_s_tau - 0.5 * tau_sq / s_tau_sq
-    log_jac = eta if include_jacobian else 0.0
-    return log_prior_tau + log_jac + log_marginal_likelihood
+    prior_quad = (
+        0.0 if tau_sq == 0.0 else (math.inf if s_tau_sq == 0.0 else 0.5 * tau_sq / s_tau_sq)
+    )
+    log_prior_tau = LOG_HALF_NORMAL_CONST - log_s_tau - prior_quad
+    return log_prior_tau + log_marginal_likelihood
+
+
+def _marginal_log_posterior_eta_core(
+    eta: float,
+    y_vals: tuple[float, ...],
+    se_sq_vals: tuple[float, ...],
+    m_mu: float,
+    p_mu: float,
+    log_p_mu: float,
+    s_tau_sq: float,
+    log_s_tau: float,
+    include_jacobian: bool,
+) -> float:
+    tau = math.exp(eta)
+    log_base = _log_marginal_density_tau_sq(
+        tau * tau,
+        y_vals,
+        se_sq_vals,
+        m_mu,
+        p_mu,
+        log_p_mu,
+        s_tau_sq,
+        log_s_tau,
+    )
+    return log_base + (eta if include_jacobian else 0.0)
+
+
+def _eval_eta_grid(
+    eta_low: float,
+    eta_high: float,
+    n_grid: int,
+    y_vals: tuple[float, ...],
+    se_sq_vals: tuple[float, ...],
+    m_mu: float,
+    p_mu: float,
+    log_p_mu: float,
+    s_tau_sq: float,
+    log_s_tau: float,
+    include_jacobian: bool,
+) -> tuple[float, list[float], list[float], float, list[float], float]:
+    delta = (eta_high - eta_low) / float(n_grid - 1)
+    grid = [eta_low + float(idx) * delta for idx in range(n_grid)]
+    log_weights = [
+        _marginal_log_posterior_eta_core(
+            eta_g,
+            y_vals,
+            se_sq_vals,
+            m_mu,
+            p_mu,
+            log_p_mu,
+            s_tau_sq,
+            log_s_tau,
+            include_jacobian,
+        )
+        for eta_g in grid
+    ]
+    max_lw = max(log_weights)
+    if not math.isfinite(max_lw):
+        raise ValueError(
+            f"marginal log-posterior is non-finite across eta grid [{eta_low:.2f}, {eta_high:.2f}]"
+        )
+    raw_weights = [math.exp(lw - max_lw) for lw in log_weights]
+    # Trapezoidal endpoint weighting on the uniform eta grid.
+    raw_weights[0] *= 0.5
+    raw_weights[-1] *= 0.5
+    total_weight = sum(raw_weights)
+    return delta, grid, log_weights, max_lw, raw_weights, total_weight
+
+
+def _estimate_eta_tail_masses(
+    delta: float,
+    grid: list[float],
+    log_weights: list[float],
+    max_lw: float,
+    total_weight: float,
+    log_tau_zero: float,
+) -> tuple[float, float]:
+    """Estimate uncaptured posterior tail mass fractions outside [grid[0], grid[-1]]."""
+    integral = delta * total_weight
+    log_norm = max_lw + math.log(integral)
+
+    left_slope = (log_weights[1] - log_weights[0]) / delta
+    left_density = math.exp(log_weights[0] - max_lw)
+    if left_slope > 0.0:
+        left_local = (left_density / left_slope) / integral
+    else:
+        left_local = math.inf if left_density > 0.0 else 0.0
+    log_left_asymp = (log_tau_zero + grid[0]) - log_norm
+    left_asymp = math.inf if log_left_asymp > 700.0 else math.exp(log_left_asymp)
+    left_tail = max(left_local, left_asymp)
+
+    right_slope = (log_weights[-1] - log_weights[-2]) / delta
+    right_density = math.exp(log_weights[-1] - max_lw)
+    if right_slope < 0.0:
+        right_tail = (right_density / (-right_slope)) / integral
+    else:
+        right_tail = math.inf if right_density > 0.0 else 0.0
+
+    return left_tail, right_tail
+
+
+def _resolve_eta_grid(
+    n_grid: int,
+    y_vals: tuple[float, ...],
+    se_sq_vals: tuple[float, ...],
+    m_mu: float,
+    p_mu: float,
+    log_p_mu: float,
+    s_tau_sq: float,
+    log_s_tau: float,
+    include_jacobian: bool,
+) -> tuple[float, float, float, list[float], list[float], float]:
+    """Build an adaptive eta grid capturing posterior tail mass or fail closed."""
+    eta_low = max(-MAX_ABS_ETA, min(log_s_tau - DEFAULT_ETA_LOW_OFFSET, MAX_ABS_ETA - 1.0))
+    eta_high = min(MAX_ABS_ETA, max(log_s_tau + DEFAULT_ETA_HIGH_OFFSET, -MAX_ABS_ETA + 1.0))
+
+    if not include_jacobian:
+        # Omitting the log-Jacobian makes p(eta | y) improper as eta -> -inf; keep
+        # the fixed prior-relative window for the controlled negative-control test.
+        delta, grid, _lw, _max_lw, raw_weights, total_weight = _eval_eta_grid(
+            eta_low,
+            eta_high,
+            n_grid,
+            y_vals,
+            se_sq_vals,
+            m_mu,
+            p_mu,
+            log_p_mu,
+            s_tau_sq,
+            log_s_tau,
+            False,
+        )
+        return eta_low, eta_high, delta, grid, raw_weights, total_weight
+
+    log_tau_zero = _log_marginal_density_tau_sq(
+        0.0, y_vals, se_sq_vals, m_mu, p_mu, log_p_mu, s_tau_sq, log_s_tau
+    )
+    expanded = False
+    while True:
+        delta, grid, log_weights, max_lw, raw_weights, total_weight = _eval_eta_grid(
+            eta_low,
+            eta_high,
+            n_grid,
+            y_vals,
+            se_sq_vals,
+            m_mu,
+            p_mu,
+            log_p_mu,
+            s_tau_sq,
+            log_s_tau,
+            True,
+        )
+        left_tail, right_tail = _estimate_eta_tail_masses(
+            delta, grid, log_weights, max_lw, total_weight, log_tau_zero
+        )
+        need_left = left_tail > DEFAULT_ETA_TAIL_TOL
+        need_right = right_tail > DEFAULT_ETA_TAIL_TOL
+        if not need_left and not need_right:
+            break
+
+        next_low = max(-MAX_ABS_ETA, eta_low - DEFAULT_ETA_EXPAND_STEP) if need_left else eta_low
+        next_high = min(MAX_ABS_ETA, eta_high + DEFAULT_ETA_EXPAND_STEP) if need_right else eta_high
+        if next_low == eta_low and next_high == eta_high:
+            raise ValueError(
+                f"eta grid [{eta_low:.2f}, {eta_high:.2f}] failed to capture posterior tail mass "
+                f"(left_tail={left_tail:.3e}, right_tail={right_tail:.3e}, "
+                f"tol={DEFAULT_ETA_TAIL_TOL:.3e})"
+            )
+        eta_low, eta_high = next_low, next_high
+        expanded = True
+
+    if expanded:
+        active = [
+            idx for idx, lw in enumerate(log_weights) if lw >= max_lw - DEFAULT_ETA_SUPPORT_LOG_DROP
+        ]
+        lo_idx = max(0, active[0] - 1)
+        hi_idx = min(n_grid - 1, active[-1] + 1)
+        if lo_idx > 0 or hi_idx < n_grid - 1:
+            cand_low = grid[lo_idx]
+            cand_high = grid[hi_idx]
+            c_delta, c_grid, c_lw, c_max, c_rw, c_tot = _eval_eta_grid(
+                cand_low,
+                cand_high,
+                n_grid,
+                y_vals,
+                se_sq_vals,
+                m_mu,
+                p_mu,
+                log_p_mu,
+                s_tau_sq,
+                log_s_tau,
+                True,
+            )
+            c_lt, c_rt = _estimate_eta_tail_masses(
+                c_delta, c_grid, c_lw, c_max, c_tot, log_tau_zero
+            )
+            if c_lt <= DEFAULT_ETA_TAIL_TOL and c_rt <= DEFAULT_ETA_TAIL_TOL:
+                eta_low, eta_high = cand_low, cand_high
+                delta, grid, raw_weights, total_weight = c_delta, c_grid, c_rw, c_tot
+
+    return eta_low, eta_high, delta, grid, raw_weights, total_weight
 
 
 def _sample_theta_core(
@@ -723,30 +928,17 @@ def sample_hierarchical_posterior(
             eta_draws.append(fixed_eta)
             theta_draws.append(th_m)
     else:
-        eta_low = log_s_tau - 10.0
-        eta_high = log_s_tau + 3.0
-        delta = (eta_high - eta_low) / float(n_grid - 1)
-        grid = [eta_low + float(idx) * delta for idx in range(n_grid)]
-        log_weights = [
-            _marginal_log_posterior_eta_core(
-                eta_g,
-                y_vals,
-                se_sq_vals,
-                m_mu,
-                p_mu,
-                log_p_mu,
-                s_tau_sq,
-                log_s_tau,
-                include_jacobian,
-            )
-            for eta_g in grid
-        ]
-        max_lw = max(log_weights)
-        raw_weights = [math.exp(lw - max_lw) for lw in log_weights]
-        # Trapezoidal endpoint weighting on the uniform eta grid.
-        raw_weights[0] *= 0.5
-        raw_weights[-1] *= 0.5
-        total_weight = sum(raw_weights)
+        eta_low, eta_high, delta, grid, raw_weights, total_weight = _resolve_eta_grid(
+            n_grid,
+            y_vals,
+            se_sq_vals,
+            m_mu,
+            p_mu,
+            log_p_mu,
+            s_tau_sq,
+            log_s_tau,
+            include_jacobian,
+        )
         cdf: list[float] = []
         running = 0.0
         for weight in raw_weights:
