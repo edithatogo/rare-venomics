@@ -339,6 +339,13 @@ class FeasibilityEvaluationTests(unittest.TestCase):
         self.assertEqual(s2["disposition"], "held_unlinked_specimen_event")
         self.assertFalse(s2["linkage_audit"]["dwc_separation_preserved"])
 
+        s7 = run_a["scenarios"]["shared_occurrence_event_pseudoreplication_blocked"]["evaluation"]
+        self.assertEqual(s7["disposition"], "held_insufficient_comparator_evidence")
+        self.assertEqual(s7["linkage_audit"]["independent_biological_unit_count"], 2)
+        self.assertEqual(s7["power_audit"]["arm_a_n"], 1)
+        self.assertEqual(s7["power_audit"]["arm_b_n"], 1)
+        self.assertEqual(s7["power_audit"]["achieved_power"], 0.0)
+
     def test_artifact_writing_overwrite_refusal_cli_and_md013(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "v02-out"
@@ -380,6 +387,298 @@ class FeasibilityEvaluationTests(unittest.TestCase):
                     (fresh_dir / name).read_bytes(),
                     f"Committed artifact drifted from deterministic output: {name}",
                 )
+
+    def test_shared_occurrence_and_event_pseudoreplication_regression_68_per_species(self) -> None:
+        records: list[dict[str, object]] = []
+        for idx in range(1, 69):
+            records.append(
+                _rec(
+                    f"A-{idx:03d}",
+                    "Alatina alata",
+                    material_entity_id=f"MAT-A-{idx:03d}",
+                    occurrence_id="OCC-SHARED-A",
+                    event_id="EVT-SHARED-A",
+                    outcome_severe=False,
+                )
+            )
+            records.append(
+                _rec(
+                    f"B-{idx:03d}",
+                    "Carukia barnesi",
+                    material_entity_id=f"MAT-B-{idx:03d}",
+                    occurrence_id="OCC-SHARED-B",
+                    event_id="EVT-SHARED-B",
+                    outcome_severe=True,
+                )
+            )
+
+        res = v02.evaluate_irukandji_feasibility(records, comparator_mode="identified_species")
+        self.assertEqual(res["disposition"], "held_insufficient_comparator_evidence")
+        self.assertEqual(res["linkage_audit"]["unique_material_entity_count"], 136)
+        self.assertEqual(res["linkage_audit"]["unique_occurrence_count"], 2)
+        self.assertEqual(res["linkage_audit"]["unique_event_count"], 2)
+        self.assertEqual(res["linkage_audit"]["independent_biological_unit_count"], 2)
+        self.assertEqual(res["linkage_audit"]["multi_specimen_cluster_count"], 2)
+        self.assertEqual(len(res["linkage_audit"]["clustered_specimen_records"]), 136)
+        self.assertTrue(res["linkage_audit"]["biological_unit_resolution_preserved"])
+        self.assertEqual(res["power_audit"]["arm_a_n"], 1)
+        self.assertEqual(res["power_audit"]["arm_b_n"], 1)
+        self.assertEqual(res["power_audit"]["achieved_power"], 0.0)
+        self.assertIsNone(res["power_audit"]["mde"])
+        self.assertEqual(res["power_audit"]["mde_direction"], "unattainable")
+        self.assertAlmostEqual(res["power_audit"]["observed_fisher_exact_p"] or 0.0, 1.0, places=12)
+        self.assertFalse(res["power_audit"]["power_gate_passed"])
+        self.assertIn("specimen_clustering_reduced_independent_units", res["blocking_reasons"])
+
+        # Reversed record order must yield identical arm and power summaries.
+        rev = v02.evaluate_irukandji_feasibility(
+            list(reversed(records)), comparator_mode="identified_species"
+        )
+        self.assertEqual(rev["comparator_arms"], res["comparator_arms"])
+        self.assertEqual(rev["power_audit"], res["power_audit"])
+
+    def test_shared_occurrence_only_shared_event_only_and_transitive_clustering(self) -> None:
+        # 68 distinct material IDs & event IDs sharing one occurrence_id per species.
+        occ_shared = [
+            _rec(
+                f"OA-{i:03d}",
+                "Alatina alata",
+                material_entity_id=f"MAT-OA-{i:03d}",
+                occurrence_id="OCC-ONLY-A",
+                event_id=f"EVT-OA-{i:03d}",
+                outcome_severe=False,
+            )
+            for i in range(1, 69)
+        ] + [
+            _rec(
+                f"OB-{i:03d}",
+                "Carukia barnesi",
+                material_entity_id=f"MAT-OB-{i:03d}",
+                occurrence_id="OCC-ONLY-B",
+                event_id=f"EVT-OB-{i:03d}",
+                outcome_severe=True,
+            )
+            for i in range(1, 69)
+        ]
+        res_occ = v02.evaluate_irukandji_feasibility(occ_shared)
+        self.assertEqual(res_occ["disposition"], "held_insufficient_comparator_evidence")
+        self.assertEqual(res_occ["power_audit"]["arm_a_n"], 1)
+        self.assertEqual(res_occ["power_audit"]["arm_b_n"], 1)
+        self.assertEqual(res_occ["power_audit"]["achieved_power"], 0.0)
+
+        # 68 distinct material IDs & occurrence IDs sharing one event_id per species.
+        evt_shared = [
+            _rec(
+                f"EA-{i:03d}",
+                "Alatina alata",
+                material_entity_id=f"MAT-EA-{i:03d}",
+                occurrence_id=f"OCC-EA-{i:03d}",
+                event_id="EVT-ONLY-A",
+                outcome_severe=False,
+            )
+            for i in range(1, 69)
+        ] + [
+            _rec(
+                f"EB-{i:03d}",
+                "Carukia barnesi",
+                material_entity_id=f"MAT-EB-{i:03d}",
+                occurrence_id=f"OCC-EB-{i:03d}",
+                event_id="EVT-ONLY-B",
+                outcome_severe=True,
+            )
+            for i in range(1, 69)
+        ]
+        res_evt = v02.evaluate_irukandji_feasibility(evt_shared)
+        self.assertEqual(res_evt["disposition"], "held_insufficient_comparator_evidence")
+        self.assertEqual(res_evt["power_audit"]["arm_a_n"], 1)
+        self.assertEqual(res_evt["power_audit"]["arm_b_n"], 1)
+
+        # Transitive chain via shared occurrence then shared event collapses to 1 unit.
+        chain = [
+            _rec(
+                "C1",
+                "Alatina alata",
+                material_entity_id="MAT-C1",
+                occurrence_id="OCC-C1",
+                event_id="EVT-C1",
+            ),
+            _rec(
+                "C2",
+                "Alatina moseri",
+                material_entity_id="MAT-C2",
+                occurrence_id="OCC-C1",
+                event_id="EVT-C2",
+            ),
+            _rec(
+                "C3",
+                "Alatina mordens",
+                material_entity_id="MAT-C3",
+                occurrence_id="OCC-C3",
+                event_id="EVT-C2",
+            ),
+            _rec(
+                "C4",
+                "Carukia barnesi",
+                material_entity_id="MAT-C4",
+                occurrence_id="OCC-C4",
+                event_id="EVT-C4",
+            ),
+        ]
+        res_chain = v02.evaluate_irukandji_feasibility(chain)
+        self.assertEqual(res_chain["linkage_audit"]["independent_biological_unit_count"], 2)
+        self.assertEqual(res_chain["power_audit"]["arm_a_n"], 1)
+        self.assertEqual(res_chain["power_audit"]["arm_b_n"], 1)
+        arm_by_label = {arm["arm_label"]: arm for arm in res_chain["comparator_arms"]}
+        self.assertEqual(
+            arm_by_label["Alatina alata"]["source_reported_taxa"],
+            ["Alatina alata", "Alatina mordens", "Alatina moseri"],
+        )
+
+    def test_unresolved_clusters_occurrence_event_conflation_and_unverified_tiers(self) -> None:
+        # Conflicting outcomes inside one shared occurrence/event cluster must be held.
+        conflict_outcome = [
+            _rec(
+                "U1",
+                "Alatina alata",
+                material_entity_id="MAT-U1",
+                occurrence_id="OCC-U1",
+                event_id="EVT-U1",
+                outcome_severe=False,
+            ),
+            _rec(
+                "U2",
+                "Alatina alata",
+                material_entity_id="MAT-U2",
+                occurrence_id="OCC-U1",
+                event_id="EVT-U1",
+                outcome_severe=True,
+            ),
+            _rec("U3", "Carukia barnesi", outcome_severe=True),
+        ]
+        res_u = v02.evaluate_irukandji_feasibility(conflict_outcome)
+        self.assertEqual(res_u["disposition"], "held_unlinked_specimen_event")
+        self.assertFalse(res_u["linkage_audit"]["biological_unit_resolution_preserved"])
+        self.assertEqual(res_u["linkage_audit"]["unresolved_biological_unit_records"], ["U1", "U2"])
+        self.assertIn("unresolved_biological_unit_cluster", res_u["blocking_reasons"])
+        self.assertEqual(res_u["power_audit"]["arm_a_n"], 1)
+        self.assertEqual(res_u["power_audit"]["arm_b_n"], 0)
+
+        # Cross-species shared event + mixed complete/incomplete cluster + unverified/unidentified.
+        mixed = [
+            _rec(
+                "M1",
+                "Alatina alata",
+                material_entity_id="MAT-M1",
+                occurrence_id="OCC-M1",
+                event_id="EVT-MIX",
+            ),
+            _rec(
+                "M2",
+                "Carukia barnesi",
+                material_entity_id="MAT-M2",
+                occurrence_id="OCC-M2",
+                event_id="EVT-MIX",
+            ),
+            _rec(
+                "M3",
+                "Alatina alata",
+                material_entity_id="MAT-M3",
+                occurrence_id="OCC-INC",
+                event_id="EVT-M3",
+            ),
+            _rec(
+                "M4",
+                "Alatina alata",
+                material_entity_id="MAT-M4",
+                occurrence_id="OCC-INC",
+                event_id=None,
+            ),
+            _rec("M5", "Carukia barnesi", voucher_or_genetic_verified=False),
+            _rec("M6", "unidentified", voucher_or_genetic_verified=False),
+            _rec(
+                "M7",
+                "Alatina alata",
+                clinical_outcome_linked=False,
+                outcome_severe=None,
+            ),
+        ]
+        res_mixed = v02.evaluate_irukandji_feasibility(mixed)
+        self.assertEqual(res_mixed["disposition"], "held_unlinked_specimen_event")
+        self.assertEqual(
+            res_mixed["linkage_audit"]["unresolved_biological_unit_records"],
+            ["M1", "M2", "M3", "M4"],
+        )
+        self.assertEqual(res_mixed["comparator_arms"], [])
+
+        # Conflated occurrence_id == event_id triggers DwC separation failure.
+        occ_evt_conflated = [
+            _rec(
+                "CE1",
+                "Alatina alata",
+                material_entity_id="MAT-CE1",
+                occurrence_id="SHARED-ID",
+                event_id="SHARED-ID",
+            ),
+            _rec("CE2", "Carukia barnesi"),
+        ]
+        res_ce = v02.evaluate_irukandji_feasibility(occ_evt_conflated)
+        self.assertEqual(res_ce["disposition"], "held_unlinked_specimen_event")
+        self.assertFalse(res_ce["linkage_audit"]["dwc_separation_preserved"])
+        self.assertEqual(res_ce["linkage_audit"]["conflated_dwc_id_records"], ["CE1"])
+        self.assertIn("dwc_triad_identifiers_conflated", res_ce["blocking_reasons"])
+
+    def test_valid_68_independent_exposures_with_multi_specimen_subsamples_admitted(self) -> None:
+        # 68 truly independent occurrences/events per species, with 2 consistent specimens
+        # on the first exposure of each species -> still counted as 68 vs 68 (not 69 vs 69).
+        records: list[dict[str, object]] = []
+        for idx in range(1, 69):
+            records.append(
+                _rec(
+                    f"VA-{idx:03d}",
+                    "Alatina alata",
+                    material_entity_id=f"MAT-VA-{idx:03d}",
+                    occurrence_id=f"OCC-VA-{idx:03d}",
+                    event_id=f"EVT-VA-{idx:03d}",
+                    outcome_severe=(idx <= 14),
+                )
+            )
+            records.append(
+                _rec(
+                    f"VB-{idx:03d}",
+                    "Carukia barnesi",
+                    material_entity_id=f"MAT-VB-{idx:03d}",
+                    occurrence_id=f"OCC-VB-{idx:03d}",
+                    event_id=f"EVT-VB-{idx:03d}",
+                    outcome_severe=(idx <= 34),
+                )
+            )
+        records.append(
+            _rec(
+                "VA-001-DUP",
+                "Alatina moseri",
+                material_entity_id="MAT-VA-001-SUB",
+                occurrence_id="OCC-VA-001",
+                event_id="EVT-VA-001",
+                outcome_severe=True,
+            )
+        )
+        records.append(
+            _rec(
+                "VB-001-DUP",
+                "Carukia barnesi",
+                material_entity_id="MAT-VB-001-SUB",
+                occurrence_id="OCC-VB-001",
+                event_id="EVT-VB-001",
+                outcome_severe=True,
+            )
+        )
+        res = v02.evaluate_irukandji_feasibility(records)
+        self.assertEqual(res["disposition"], "admitted_comparator_feasible")
+        self.assertEqual(res["linkage_audit"]["unique_material_entity_count"], 138)
+        self.assertEqual(res["linkage_audit"]["independent_biological_unit_count"], 136)
+        self.assertEqual(res["linkage_audit"]["multi_specimen_cluster_count"], 2)
+        self.assertEqual(res["power_audit"]["arm_a_n"], 68)
+        self.assertEqual(res["power_audit"]["arm_b_n"], 68)
 
 
 if __name__ == "__main__":

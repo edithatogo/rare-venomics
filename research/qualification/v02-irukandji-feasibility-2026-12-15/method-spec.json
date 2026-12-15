@@ -50,7 +50,13 @@
       "event_id"
     ],
     "material_entity_distinct_from_occurrence_and_event": true,
-    "independent_unit_deduplication_key": "material_entity_id",
+    "occurrence_distinct_from_event": true,
+    "independent_unit_clustering_keys": [
+      "material_entity_id",
+      "occurrence_id",
+      "event_id"
+    ],
+    "unresolved_cluster_policy": "hold_unlinked_specimen_event",
     "min_linkage_completeness": 0.8
   },
   "power_model": {

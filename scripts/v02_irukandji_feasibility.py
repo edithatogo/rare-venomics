@@ -203,9 +203,27 @@ class DarwinCoreLinkageAuditResult(TypedDict):
     unique_material_entity_count: int
     unique_occurrence_count: int
     unique_event_count: int
+    independent_biological_unit_count: int
+    multi_specimen_cluster_count: int
+    clustered_specimen_records: list[str]
+    unresolved_biological_unit_records: list[str]
     dwc_linkage_completeness_rate: float
     clinical_linkage_completeness_rate: float
     dwc_separation_preserved: bool
+    biological_unit_resolution_preserved: bool
+
+
+class _ResolvedBiologicalUnit(TypedDict):
+    unit_id: str
+    canonical_taxon: str
+    identification_tier: IdentificationTier
+    life_stage: LifeStage
+    clinical_outcome_linked: bool
+    outcome_severe: bool | None
+    reported_taxa: list[str]
+    material_entity_ids: list[str]
+    occurrence_ids: list[str]
+    event_ids: list[str]
 
 
 class ComparatorArmSummary(TypedDict):
@@ -216,6 +234,9 @@ class ComparatorArmSummary(TypedDict):
     source_reported_taxa: list[str]
     life_stage_counts: dict[str, int]
     material_entity_ids: list[str]
+    occurrence_ids: list[str]
+    event_ids: list[str]
+    biological_unit_ids: list[str]
 
 
 class PowerAuditResult(TypedDict):
@@ -490,6 +511,14 @@ def validate_specimen_records(
     return validated
 
 
+def _identification_tier(rank: TaxonRank, voucher_verified: bool) -> IdentificationTier:
+    if rank == "species":
+        return "voucher_or_genetic_species" if voucher_verified else "unverified_species"
+    if rank == "genus_only":
+        return "genus_only"
+    return "unidentified"
+
+
 def audit_taxonomic_deduplication(
     records: Sequence[SpecimenEventRecord],
 ) -> TaxonomicAuditResult:
@@ -583,10 +612,10 @@ def audit_taxonomic_deduplication(
     }
 
 
-def audit_darwin_core_linkage(
+def _partition_biological_units(
     records: Sequence[SpecimenEventRecord],
-) -> DarwinCoreLinkageAuditResult:
-    """Audit Darwin Core materialEntityID, occurrenceID, and eventID completeness and separation."""
+) -> tuple[DarwinCoreLinkageAuditResult, list[_ResolvedBiologicalUnit]]:
+    """Audit DwC separation and cluster records into independent biological/exposure units."""
     all_occurrence_ids = {
         rec["occurrence_id"] for rec in records if rec["occurrence_id"] is not None
     }
@@ -601,6 +630,7 @@ def audit_darwin_core_linkage(
     conflated_records: list[str] = []
     duplicate_material_records: list[str] = []
     seen_material_ids: set[str] = set()
+    record_has_distinct_triad: list[bool] = []
 
     for rec in records:
         mat_id = rec["material_entity_id"]
@@ -620,25 +650,112 @@ def audit_darwin_core_linkage(
         if rec["clinical_outcome_linked"]:
             with_clinical += 1
 
-        is_conflated = mat_id is not None and (
-            mat_id == occ_id
-            or mat_id == evt_id
-            or mat_id in all_occurrence_ids
-            or mat_id in all_event_ids
-        )
+        is_conflated = (
+            mat_id is not None and (mat_id in all_occurrence_ids or mat_id in all_event_ids)
+        ) or (occ_id is not None and occ_id in all_event_ids)
         if is_conflated:
             conflated_records.append(rec["record_id"])
 
         has_distinct_triad = (
             mat_id is not None and occ_id is not None and evt_id is not None and not is_conflated
         )
+        record_has_distinct_triad.append(has_distinct_triad)
         if has_distinct_triad:
             with_distinct_triad += 1
             if rec["clinical_outcome_linked"]:
                 fully_linked_clinical += 1
 
+    parent = list(range(len(records)))
+
+    def find(idx: int) -> int:
+        while parent[idx] != idx:
+            parent[idx] = parent[parent[idx]]
+            idx = parent[idx]
+        return idx
+
+    def union(a: int, b: int) -> None:
+        ra = find(a)
+        rb = find(b)
+        if ra != rb:
+            parent[rb] = ra
+
+    first_by_token: dict[tuple[str, str], int] = {}
+    for idx, rec in enumerate(records):
+        for kind, value in (
+            ("material", rec["material_entity_id"]),
+            ("occurrence", rec["occurrence_id"]),
+            ("event", rec["event_id"]),
+        ):
+            if value is not None:
+                token = (kind, value)
+                prev = first_by_token.get(token)
+                if prev is None:
+                    first_by_token[token] = idx
+                else:
+                    union(prev, idx)
+
+    grouped: dict[int, list[int]] = {}
+    for idx in range(len(records)):
+        grouped.setdefault(find(idx), []).append(idx)
+
+    resolved_units: list[_ResolvedBiologicalUnit] = []
+    multi_specimen_cluster_count = 0
+    clustered_specimen_records: list[str] = []
+    unresolved_biological_unit_records: list[str] = []
+
+    for member_indices in grouped.values():
+        member_records = [records[idx] for idx in member_indices]
+        record_ids = [rec["record_id"] for rec in member_records]
+        mat_ids = sorted(
+            {mat for rec in member_records if (mat := rec["material_entity_id"]) is not None}
+        )
+        occ_ids = sorted(
+            {occ for rec in member_records if (occ := rec["occurrence_id"]) is not None}
+        )
+        evt_ids = sorted({evt for rec in member_records if (evt := rec["event_id"]) is not None})
+        if len(mat_ids) > 1:
+            multi_specimen_cluster_count += 1
+            clustered_specimen_records.extend(record_ids)
+
+        all_complete_triad = all(record_has_distinct_triad[idx] for idx in member_indices)
+        sigs: set[tuple[str, IdentificationTier, LifeStage, bool, bool | None]] = set()
+        for rec in member_records:
+            tax = canonicalize_taxon(rec["reported_taxon"])
+            tier = _identification_tier(tax["taxon_rank"], rec["voucher_or_genetic_verified"])
+            sigs.add(
+                (
+                    tax["canonical_taxon"],
+                    tier,
+                    rec["life_stage"],
+                    rec["clinical_outcome_linked"],
+                    rec["outcome_severe"],
+                )
+            )
+
+        if len(member_indices) > 1 and (len(sigs) > 1 or not all_complete_triad):
+            unresolved_biological_unit_records.extend(record_ids)
+            continue
+        if not all_complete_triad:
+            continue
+
+        canonical_taxon, tier, life_stage, clinical_linked, outcome_severe = next(iter(sigs))
+        resolved_units.append(
+            {
+                "unit_id": f"{occ_ids[0]}|{evt_ids[0]}|{mat_ids[0]}",
+                "canonical_taxon": canonical_taxon,
+                "identification_tier": tier,
+                "life_stage": life_stage,
+                "clinical_outcome_linked": clinical_linked,
+                "outcome_severe": outcome_severe,
+                "reported_taxa": sorted({rec["reported_taxon"] for rec in member_records}),
+                "material_entity_ids": mat_ids,
+                "occurrence_ids": occ_ids,
+                "event_ids": evt_ids,
+            }
+        )
+
     total = len(records)
-    return {
+    audit: DarwinCoreLinkageAuditResult = {
         "total_records": total,
         "records_with_material_entity_id": with_material,
         "records_with_occurrence_id": with_occurrence,
@@ -651,10 +768,24 @@ def audit_darwin_core_linkage(
         "unique_material_entity_count": len(seen_material_ids),
         "unique_occurrence_count": len(all_occurrence_ids),
         "unique_event_count": len(all_event_ids),
+        "independent_biological_unit_count": len(resolved_units),
+        "multi_specimen_cluster_count": multi_specimen_cluster_count,
+        "clustered_specimen_records": clustered_specimen_records,
+        "unresolved_biological_unit_records": unresolved_biological_unit_records,
         "dwc_linkage_completeness_rate": with_distinct_triad / total,
         "clinical_linkage_completeness_rate": fully_linked_clinical / total,
         "dwc_separation_preserved": not conflated_records,
+        "biological_unit_resolution_preserved": not unresolved_biological_unit_records,
     }
+    return audit, resolved_units
+
+
+def audit_darwin_core_linkage(
+    records: Sequence[SpecimenEventRecord],
+) -> DarwinCoreLinkageAuditResult:
+    """Audit Darwin Core materialEntityID, occurrenceID, and eventID completeness and separation."""
+    audit, _ = _partition_biological_units(records)
+    return audit
 
 
 def _log_factorials(limit: int) -> list[float]:
@@ -860,33 +991,23 @@ def exact_two_proportion_mde(
 
 
 def _build_comparator_arms(
-    resolved_records: Sequence[ResolvedRecordSummary],
-    conflated_ids: set[str],
+    resolved_units: Sequence[_ResolvedBiologicalUnit],
     comparator_mode: ComparatorMode,
 ) -> list[ComparatorArmSummary]:
-    """Group distinct Darwin Core-linked, voucher-verified specimens into comparator arms."""
-    arms_units: dict[str, dict[str, tuple[bool, str, LifeStage]]] = {}
+    """Group resolved independent biological/exposure units into comparator arms."""
+    arms_units: dict[str, list[_ResolvedBiologicalUnit]] = {}
 
-    for rec in resolved_records:
-        mat_id = rec["material_entity_id"]
-        occ_id = rec["occurrence_id"]
-        evt_id = rec["event_id"]
-        outcome = rec["outcome_severe"]
+    for unit in resolved_units:
         if (
-            mat_id is None
-            or occ_id is None
-            or evt_id is None
-            or rec["record_id"] in conflated_ids
-            or not rec["clinical_outcome_linked"]
-            or outcome is None
-            or rec["identification_tier"] != "voucher_or_genetic_species"
+            unit["outcome_severe"] is None
+            or unit["identification_tier"] != "voucher_or_genetic_species"
         ):
             continue
 
         if comparator_mode == "identified_species":
-            arm_label = rec["canonical_taxon"]
+            arm_label = unit["canonical_taxon"]
         else:
-            stage = rec["life_stage"]
+            stage = unit["life_stage"]
             if stage == "adult":
                 arm_label = "adult"
             elif stage in {"medusa", "larval"}:
@@ -894,18 +1015,25 @@ def _build_comparator_arms(
             else:
                 continue
 
-        bucket = arms_units.setdefault(arm_label, {})
-        if mat_id not in bucket:
-            bucket[mat_id] = (outcome, rec["reported_taxon"], rec["life_stage"])
+        arms_units.setdefault(arm_label, []).append(unit)
 
     summaries: list[ComparatorArmSummary] = []
     for arm_label, units in arms_units.items():
         n_units = len(units)
-        n_severe = sum(1 for severe, _, _ in units.values() if severe)
-        source_taxa = sorted({reported for _, reported, _ in units.values()})
+        n_severe = sum(1 for unit in units if unit["outcome_severe"])
+        source_taxa = sorted({taxon for unit in units for taxon in unit["reported_taxa"]})
         stage_counts: dict[str, int] = {}
-        for _, _, stage in units.values():
+        material_ids: set[str] = set()
+        occurrence_ids: set[str] = set()
+        event_ids: set[str] = set()
+        unit_ids: list[str] = []
+        for unit in units:
+            stage = unit["life_stage"]
             stage_counts[stage] = stage_counts.get(stage, 0) + 1
+            material_ids.update(unit["material_entity_ids"])
+            occurrence_ids.update(unit["occurrence_ids"])
+            event_ids.update(unit["event_ids"])
+            unit_ids.append(unit["unit_id"])
         summaries.append(
             {
                 "arm_label": arm_label,
@@ -914,7 +1042,10 @@ def _build_comparator_arms(
                 "severe_rate": n_severe / n_units,
                 "source_reported_taxa": source_taxa,
                 "life_stage_counts": dict(sorted(stage_counts.items())),
-                "material_entity_ids": sorted(units.keys()),
+                "material_entity_ids": sorted(material_ids),
+                "occurrence_ids": sorted(occurrence_ids),
+                "event_ids": sorted(event_ids),
+                "biological_unit_ids": sorted(unit_ids),
             }
         )
 
@@ -969,11 +1100,8 @@ def evaluate_irukandji_feasibility(
 
     validated = validate_specimen_records(records)
     taxonomic_audit = audit_taxonomic_deduplication(validated)
-    linkage_audit = audit_darwin_core_linkage(validated)
-    conflated_ids = set(linkage_audit["conflated_dwc_id_records"])
-    comparator_arms = _build_comparator_arms(
-        taxonomic_audit["resolved_records"], conflated_ids, mode
-    )
+    linkage_audit, resolved_units = _partition_biological_units(validated)
+    comparator_arms = _build_comparator_arms(resolved_units, mode)
 
     if len(comparator_arms) >= 2:
         arm_a = comparator_arms[0]
@@ -1008,7 +1136,9 @@ def evaluate_irukandji_feasibility(
 
     linkage_reasons: list[str] = []
     if not linkage_audit["dwc_separation_preserved"]:
-        linkage_reasons.append("dwc_material_entity_conflated_with_occurrence_or_event")
+        linkage_reasons.append("dwc_triad_identifiers_conflated")
+    if not linkage_audit["biological_unit_resolution_preserved"]:
+        linkage_reasons.append("unresolved_biological_unit_cluster")
     if linkage_audit["dwc_linkage_completeness_rate"] < min_link_val:
         linkage_reasons.append("incomplete_darwin_core_specimen_event_linkage")
     if linkage_audit["clinical_linkage_completeness_rate"] < min_link_val:
@@ -1029,6 +1159,8 @@ def evaluate_irukandji_feasibility(
             comparator_reasons.append("underpowered_exact_two_proportion")
         if mde_val is None or mde_val > max_mde_val:
             comparator_reasons.append("mde_unattainable_or_exceeds_threshold")
+        if linkage_audit["multi_specimen_cluster_count"] > 0:
+            comparator_reasons.append("specimen_clustering_reduced_independent_units")
 
     blocking_reasons = [*linkage_reasons, *comparator_reasons]
     if linkage_reasons:
@@ -1082,9 +1214,11 @@ def _make_record(
     outcome_severe: bool | None = False,
     missing_material: bool = False,
     conflate_material_with_occurrence: bool = False,
+    occurrence_id: str | None = None,
+    event_id: str | None = None,
 ) -> dict[str, object]:
-    occ_id = f"{prefix}-OCC-{idx:04d}"
-    evt_id = f"{prefix}-EVT-{idx:04d}"
+    occ_id = occurrence_id if occurrence_id is not None else f"{prefix}-OCC-{idx:04d}"
+    evt_id = event_id if event_id is not None else f"{prefix}-EVT-{idx:04d}"
     if missing_material:
         mat_id: str | None = None
     elif conflate_material_with_occurrence:
@@ -1286,6 +1420,36 @@ def run_qualification_suite(seed: int = QUALIFICATION_SEED) -> QualificationSuit
             )
             idx += 1
 
+    # Scenario 7: 68 distinct materialEntityIDs per species sharing one occurrence/event each.
+    s7_records: list[dict[str, object]] = []
+    idx = 1
+    for _ in range(68):
+        s7_records.append(
+            _make_record(
+                "S7",
+                idx,
+                "Alatina alata",
+                "adult",
+                outcome_severe=False,
+                occurrence_id="S7-OCC-ALATINA",
+                event_id="S7-EVT-ALATINA",
+            )
+        )
+        idx += 1
+    for _ in range(68):
+        s7_records.append(
+            _make_record(
+                "S7",
+                idx,
+                "Carukia barnesi",
+                "adult",
+                outcome_severe=True,
+                occurrence_id="S7-OCC-CARUKIA",
+                event_id="S7-EVT-CARUKIA",
+            )
+        )
+        idx += 1
+
     scenario_specs: list[
         tuple[str, str, ComparatorMode, FeasibilityDisposition, list[dict[str, object]]]
     ] = [
@@ -1330,6 +1494,13 @@ def run_qualification_suite(seed: int = QUALIFICATION_SEED) -> QualificationSuit
             "life_stage",
             "admitted_comparator_feasible",
             s6_records,
+        ),
+        (
+            "shared_occurrence_event_pseudoreplication_blocked",
+            "68 distinct materialEntityIDs per species sharing one occurrence/event collapse to 1v1.",
+            "identified_species",
+            "held_insufficient_comparator_evidence",
+            s7_records,
         ),
     ]
 
@@ -1395,7 +1566,13 @@ def build_method_spec() -> dict[str, object]:
         "darwin_core_rules": {
             "distinct_triad": ["material_entity_id", "occurrence_id", "event_id"],
             "material_entity_distinct_from_occurrence_and_event": True,
-            "independent_unit_deduplication_key": "material_entity_id",
+            "occurrence_distinct_from_event": True,
+            "independent_unit_clustering_keys": [
+                "material_entity_id",
+                "occurrence_id",
+                "event_id",
+            ],
+            "unresolved_cluster_policy": "hold_unlinked_specimen_event",
             "min_linkage_completeness": DEFAULT_MIN_LINKAGE_COMPLETENESS,
         },
         "power_model": {
@@ -1425,7 +1602,8 @@ def render_readme(suite: QualificationSuiteResult) -> str:
         "V02.animal_evidence Irukandji fail-closed record validator, historical",
         "synonym canonicalization (Alatina moseri and Alatina mordens to",
         "Alatina alata), Darwin Core materialEntityID versus occurrenceID and",
-        "eventID separation, and exact two-proportion power and MDE gates.",
+        "eventID separation, independent biological/exposure unit clustering,",
+        "and exact two-proportion power and MDE gates.",
         "",
         "## Qualification summary",
         "",
@@ -1451,6 +1629,7 @@ def render_readme(suite: QualificationSuiteResult) -> str:
                 f"| Expected | {item['expected_disposition']} |",
                 f"| Observed | {item['observed_disposition']} |",
                 f"| DwC completeness | {link['dwc_linkage_completeness_rate']:.4f} |",
+                f"| Independent units | {link['independent_biological_unit_count']} |",
                 f"| Arm sizes | {pw['arm_a_n']} vs {pw['arm_b_n']} |",
                 f"| Exact power | {pw['achieved_power']:.4f} |",
                 f"| Exact MDE | {mde_text} |",
