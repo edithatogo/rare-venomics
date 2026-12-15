@@ -431,9 +431,16 @@ def run_vit_qc(
 
     # Missingness per field
     missingness: dict[str, float] = {}
-    fields_to_check = ["sample_id", "person_id", "visit", "batch", "timepoint_hours", "assay_type"]
+    fields_to_check: list[str] = [
+        "sample_id",
+        "person_id",
+        "visit",
+        "batch",
+        "timepoint_hours",
+        "assay_type",
+    ]
     for field_name in fields_to_check:
-        missing = sum(1 for s in samples if not s[field_name] or s[field_name].strip() == "")
+        missing = sum(1 for s in samples if not s[field_name] or s[field_name].strip() == "")  # type: ignore[union-attr]
         missingness[field_name] = missing / len(samples) if samples else 0.0
 
     # Expression missingness
@@ -574,13 +581,13 @@ def generate_synthetic_pgx_fixtures(out_dir: Path) -> tuple[Path, Path]:
     ]
 
     # Compute SHA-256 for each row
-    simple_rows = []
+    simple_rows: list[dict[str, str]] = []
     for row in simple_rows_base:
         row_copy = row.copy()
         row_copy["sha256"] = _sha256_of_row_for_fixture(row_copy)
         simple_rows.append(row_copy)
 
-    literal_rows = []
+    literal_rows: list[dict[str, str]] = []
     for row in literal_rows_base:
         row_copy = row.copy()
         row_copy["sha256"] = _sha256_of_row_for_fixture(row_copy)
@@ -592,12 +599,12 @@ def generate_synthetic_pgx_fixtures(out_dir: Path) -> tuple[Path, Path]:
     with simple_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=PGX_SIMPLE_ROW_FIELDS)
         writer.writeheader()
-        writer.writerows(simple_rows)
+        writer.writerows(simple_rows)  # type: ignore[arg-type]
 
     with literal_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=PGX_LITERAL_HELD_FIELDS)
         writer.writeheader()
-        writer.writerows(literal_rows)
+        writer.writerows(literal_rows)  # type: ignore[arg-type]
 
     return simple_path, literal_path
 
@@ -612,7 +619,7 @@ def generate_synthetic_vit_fixtures(out_dir: Path) -> tuple[Path, Path]:
     """Generate deterministic synthetic GSE240503 early-VIT fixtures for testing."""
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    samples = [
+    samples: list[dict[str, str]] = [
         {
             "sample_id": "S1",
             "person_id": "P1",
@@ -672,7 +679,7 @@ def generate_synthetic_vit_fixtures(out_dir: Path) -> tuple[Path, Path]:
     with sample_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=VIT_SAMPLE_FIELDS)
         writer.writeheader()
-        writer.writerows(samples)
+        writer.writerows(samples)  # type: ignore[arg-type]
 
     with expr_path.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
