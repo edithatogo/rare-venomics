@@ -606,15 +606,36 @@ def summarize_arm(
     }
 
 
+def _validate_unit_sizes(
+    n_units: int,
+    unit_sizes: Sequence[object] | None,
+) -> list[int]:
+    if unit_sizes is None:
+        return [1] * n_units
+    if len(unit_sizes) != n_units:
+        raise ValueError("unit_sizes must match the length of unit_deltas")
+    sizes: list[int] = []
+    for idx, raw_size in enumerate(unit_sizes):
+        if isinstance(raw_size, bool) or not isinstance(raw_size, int) or raw_size < 1:
+            raise ValueError(f"unit_sizes[{idx}] must be a positive integer")
+        sizes.append(raw_size)
+    return sizes
+
+
 def paired_sign_flip_permutation_test(
     unit_deltas: Sequence[float],
     *,
+    unit_sizes: Sequence[int] | None = None,
     exact_max_units: int = EXACT_PERMUTATION_MAX_UNITS,
     n_permutations: int = DEFAULT_MC_PERMUTATIONS,
     seed: int = QUALIFICATION_SEED,
 ) -> SignFlipTestResult:
     """Run paired sign-flip permutation test at the independent family/subject level.
 
+    When ``unit_sizes`` is provided, ``unit_deltas`` holds per-family sums
+    ``sum_delta_g`` paired with positive family sizes ``n_g``, targeting the
+    participant-weighted estimand ``sum_g(sum_delta_g) / sum_g(n_g)`` under
+    family-level sign flips ``T(s) = sum_g(s_g * sum_delta_g) / sum_g(n_g)``.
     Uses exact enumeration of all 2**n sign assignments when n_units <= exact_max_units,
     and deterministic seeded Monte Carlo with Phipson-Smyth (count + 1) / (B + 1)
     correction when n_units > exact_max_units.
@@ -625,17 +646,20 @@ def paired_sign_flip_permutation_test(
         raise ValueError("exact_max_units and n_permutations must be >= 1")
     deltas = [_require_finite_float(v, f"unit_deltas[{i}]") for i, v in enumerate(unit_deltas)]
     n_units = len(deltas)
+    sizes = _validate_unit_sizes(n_units, unit_sizes)
+    total_size = float(sum(sizes))
     obs_sum = sum(deltas)
-    obs_mean = obs_sum / float(n_units)
+    obs_mean = obs_sum / total_size
     abs_obs_sum = abs(obs_sum)
+    tol = FLOAT_TOLERANCE * total_size
 
     if n_units <= exact_max_units:
         sums: list[float] = [0.0]
         for val in deltas:
             sums = [s + val for s in sums] + [s - val for s in sums]
         total = len(sums)
-        count_upper = sum(1 for s in sums if s >= obs_sum - FLOAT_TOLERANCE)
-        count_two_sided = sum(1 for s in sums if abs(s) >= abs_obs_sum - FLOAT_TOLERANCE)
+        count_upper = sum(1 for s in sums if s >= obs_sum - tol)
+        count_two_sided = sum(1 for s in sums if abs(s) >= abs_obs_sum - tol)
         return {
             "method": "exact_sign_flip",
             "n_units": n_units,
@@ -652,9 +676,9 @@ def paired_sign_flip_permutation_test(
         perm_sum = 0.0
         for val in deltas:
             perm_sum += val if rng.getrandbits(1) else -val
-        if perm_sum >= obs_sum - FLOAT_TOLERANCE:
+        if perm_sum >= obs_sum - tol:
             count_upper += 1
-        if abs(perm_sum) >= abs_obs_sum - FLOAT_TOLERANCE:
+        if abs(perm_sum) >= abs_obs_sum - tol:
             count_two_sided += 1
 
     denom = float(n_permutations + 1)
@@ -682,26 +706,35 @@ def _linear_percentile(sorted_vals: Sequence[float], q: float) -> float:
 def paired_cluster_bootstrap_ci(
     unit_deltas: Sequence[float],
     *,
+    unit_sizes: Sequence[int] | None = None,
     n_replicates: int = DEFAULT_BOOTSTRAP_REPLICATES,
     seed: int = QUALIFICATION_SEED,
 ) -> ClusterBootstrapCI:
-    """Compute paired cluster-bootstrap 95% percentile CI over independent family units."""
+    """Compute paired cluster-bootstrap 95% percentile CI over independent family units.
+
+    When ``unit_sizes`` is provided, resamples intact family pairs
+    ``(sum_delta_g, n_g)`` and evaluates the participant-weighted ratio
+    ``sum_j(sum_delta_{g_j}) / sum_j(n_{g_j})`` on every replicate.
+    """
     if len(unit_deltas) < 2:
         raise ValueError("unit_deltas must contain at least 2 independent units")
     if n_replicates < 20:
         raise ValueError("n_replicates must be at least 20")
     deltas = [_require_finite_float(v, f"unit_deltas[{i}]") for i, v in enumerate(unit_deltas)]
     n_units = len(deltas)
-    point = sum(deltas) / float(n_units)
+    sizes = _validate_unit_sizes(n_units, unit_sizes)
+    point = sum(deltas) / float(sum(sizes))
 
     rng = random.Random(seed)
     boot_means: list[float] = []
-    inv_n = 1.0 / float(n_units)
     for _ in range(n_replicates):
-        acc = 0.0
+        acc_delta = 0.0
+        acc_size = 0
         for _ in range(n_units):
-            acc += deltas[rng.randrange(n_units)]
-        boot_means.append(acc * inv_n)
+            idx = rng.randrange(n_units)
+            acc_delta += deltas[idx]
+            acc_size += sizes[idx]
+        boot_means.append(acc_delta / float(acc_size))
     boot_means.sort()
 
     return {
@@ -741,61 +774,73 @@ def evaluate_n2_incremental_info(
     overall_delta_brier = base_summary["brier_score"] - aug_summary["brier_score"]
     delta_ece = aug_summary["calibration"]["ece"] - base_summary["calibration"]["ece"]
 
-    ll_by_family: dict[str, list[float]] = {fid: [] for fid in dataset["family_ids"]}
-    brier_by_family: dict[str, list[float]] = {fid: [] for fid in dataset["family_ids"]}
+    ll_sum_by_family: dict[str, float] = {fid: 0.0 for fid in dataset["family_ids"]}
+    brier_sum_by_family: dict[str, float] = {fid: 0.0 for fid in dataset["family_ids"]}
+    size_by_family: dict[str, int] = {fid: 0 for fid in dataset["family_ids"]}
     for rec in records:
         fid = rec["family_id"]
         y = rec["y_true"]
-        dll = binary_log_likelihood(y, rec["prob_aug"]) - binary_log_likelihood(y, rec["prob_base"])
-        dbrier = binary_brier_loss(y, rec["prob_base"]) - binary_brier_loss(y, rec["prob_aug"])
-        ll_by_family[fid].append(dll)
-        brier_by_family[fid].append(dbrier)
+        ll_sum_by_family[fid] += binary_log_likelihood(y, rec["prob_aug"]) - binary_log_likelihood(
+            y, rec["prob_base"]
+        )
+        brier_sum_by_family[fid] += binary_brier_loss(y, rec["prob_base"]) - binary_brier_loss(
+            y, rec["prob_aug"]
+        )
+        size_by_family[fid] += 1
 
-    unit_ll_deltas = [
-        sum(ll_by_family[fid]) / float(len(ll_by_family[fid])) for fid in dataset["family_ids"]
-    ]
-    unit_brier_deltas = [
-        sum(brier_by_family[fid]) / float(len(brier_by_family[fid]))
-        for fid in dataset["family_ids"]
-    ]
+    family_ids = dataset["family_ids"]
+    family_sizes = [size_by_family[fid] for fid in family_ids]
+    family_ll_sums = [ll_sum_by_family[fid] for fid in family_ids]
+    family_brier_sums = [brier_sum_by_family[fid] for fid in family_ids]
 
     ll_sf = paired_sign_flip_permutation_test(
-        unit_ll_deltas, n_permutations=n_permutations, seed=seed + 11
+        family_ll_sums, unit_sizes=family_sizes, n_permutations=n_permutations, seed=seed + 11
     )
     brier_sf = paired_sign_flip_permutation_test(
-        unit_brier_deltas, n_permutations=n_permutations, seed=seed + 17
+        family_brier_sums, unit_sizes=family_sizes, n_permutations=n_permutations, seed=seed + 17
     )
-    ll_boot = paired_cluster_bootstrap_ci(unit_ll_deltas, n_replicates=n_bootstrap, seed=seed + 23)
+    ll_boot = paired_cluster_bootstrap_ci(
+        family_ll_sums, unit_sizes=family_sizes, n_replicates=n_bootstrap, seed=seed + 23
+    )
     brier_boot = paired_cluster_bootstrap_ci(
-        unit_brier_deltas, n_replicates=n_bootstrap, seed=seed + 29
+        family_brier_sums, unit_sizes=family_sizes, n_replicates=n_bootstrap, seed=seed + 29
     )
 
     cal_base = base_summary["calibration"]
     cal_aug = aug_summary["calibration"]
-    slope_dev_base = abs(cal_base["slope"] - 1.0)
-    slope_dev_aug = abs(cal_aug["slope"] - 1.0)
 
     calibration_reasons: list[str] = []
+    if not cal_base["converged"]:
+        calibration_reasons.append(
+            f"baseline_calibration_fit_not_converged: iterations={cal_base['iterations']}"
+        )
+    if not cal_aug["converged"]:
+        calibration_reasons.append(
+            f"augmented_calibration_fit_not_converged: iterations={cal_aug['iterations']}"
+        )
     if delta_ece > active_thresholds["max_ece_degradation"]:
         calibration_reasons.append(
             f"ece_degraded: delta_ece={delta_ece:.4f} > {active_thresholds['max_ece_degradation']}"
         )
-    if (
-        cal_aug["slope"] < active_thresholds["min_calibration_slope"]
-        or cal_aug["slope"] > active_thresholds["max_calibration_slope"]
-    ) and slope_dev_aug > slope_dev_base + 0.15:
-        calibration_reasons.append(
-            f"calibration_slope_out_of_bounds: slope_aug={cal_aug['slope']:.4f} "
-            f"(base={cal_base['slope']:.4f})"
-        )
-    if (
-        abs(cal_aug["intercept"]) > active_thresholds["max_calibration_intercept_abs"]
-        and abs(cal_aug["intercept"]) > abs(cal_base["intercept"]) + 0.15
-    ):
-        calibration_reasons.append(
-            f"calibration_intercept_drift: intercept_aug={cal_aug['intercept']:.4f} "
-            f"(base={cal_base['intercept']:.4f})"
-        )
+    if cal_base["converged"] and cal_aug["converged"]:
+        slope_dev_base = abs(cal_base["slope"] - 1.0)
+        slope_dev_aug = abs(cal_aug["slope"] - 1.0)
+        if (
+            cal_aug["slope"] < active_thresholds["min_calibration_slope"]
+            or cal_aug["slope"] > active_thresholds["max_calibration_slope"]
+        ) and slope_dev_aug > slope_dev_base + 0.15:
+            calibration_reasons.append(
+                f"calibration_slope_out_of_bounds: slope_aug={cal_aug['slope']:.4f} "
+                f"(base={cal_base['slope']:.4f})"
+            )
+        if (
+            abs(cal_aug["intercept"]) > active_thresholds["max_calibration_intercept_abs"]
+            and abs(cal_aug["intercept"]) > abs(cal_base["intercept"]) + 0.15
+        ):
+            calibration_reasons.append(
+                f"calibration_intercept_drift: intercept_aug={cal_aug['intercept']:.4f} "
+                f"(base={cal_base['intercept']:.4f})"
+            )
     if overall_delta_brier < -active_thresholds["max_brier_degradation"]:
         calibration_reasons.append(
             f"brier_degraded: delta_brier={overall_delta_brier:.4f} < "
@@ -1234,7 +1279,7 @@ def run_qualification_suite(
 
 
 def render_qualification_markdown(receipt: QualificationReceipt) -> str:
-    """Render an MD013/MD022/MD047-compliant qualification README."""
+    """Render an MD013/MD022/MD032/MD047-compliant qualification README."""
     lines = [
         "# T05.05 N2 Incremental Information Qualification",
         "",
@@ -1255,9 +1300,6 @@ def render_qualification_markdown(receipt: QualificationReceipt) -> str:
         f"- Synthetic only: `{receipt['synthetic_only']}`",
         "",
         "## Synthetic Verification Scenarios",
-        "",
-        "| Scenario | Expected | Observed | Delta LL | Delta Brier | Perm p (LL) | Slope (B->A) | ECE (B->A) | Passed |",
-        "| --- | --- | --- | ---: | ---: | ---: | --- | --- | --- |",
     ]
     for name, item in receipt["scenarios"].items():
         ev = item["evaluation"]
@@ -1266,13 +1308,35 @@ def render_qualification_markdown(receipt: QualificationReceipt) -> str:
         base = ev["baseline"]
         aug = ev["augmented"]
         assert dll is not None and db is not None and base is not None and aug is not None
-        slope_pair = f"{base['calibration']['slope']:.2f}->{aug['calibration']['slope']:.2f}"
-        ece_pair = f"{base['calibration']['ece']:.3f}->{aug['calibration']['ece']:.3f}"
-        lines.append(
-            f"| {name} | {item['expected_verdict']} | {item['observed_verdict']} | "
-            f"{dll['overall_delta']:+.4f} | {db['overall_delta']:+.4f} | "
-            f"{dll['sign_flip']['p_value_one_sided_upper']:.4g} | "
-            f"{slope_pair} | {ece_pair} | {item['check_passed']} |"
+        ll_ci = dll["bootstrap_ci95"]
+        lines.extend(
+            [
+                "",
+                f"### `{name}`",
+                "",
+                f"- Expected verdict: `{item['expected_verdict']}`",
+                f"- Observed verdict: `{item['observed_verdict']}`",
+                f"- Check passed: `{item['check_passed']}`",
+                (
+                    f"- Delta log-likelihood: `{dll['overall_delta']:+.4f}` "
+                    f"(95% CI `[{ll_ci['ci95_low']:+.4f}, {ll_ci['ci95_high']:+.4f}]`)"
+                ),
+                (
+                    f"- Log-likelihood perm p (one-sided): "
+                    f"`{dll['sign_flip']['p_value_one_sided_upper']:.4g}`"
+                ),
+                f"- Delta Brier: `{db['overall_delta']:+.4f}`",
+                (
+                    f"- Calibration slope (base -> aug): "
+                    f"`{base['calibration']['slope']:.2f}` -> "
+                    f"`{aug['calibration']['slope']:.2f}`"
+                ),
+                (
+                    f"- Calibration ECE (base -> aug): "
+                    f"`{base['calibration']['ece']:.3f}` -> "
+                    f"`{aug['calibration']['ece']:.3f}`"
+                ),
+            ]
         )
 
     lines.extend(
@@ -1280,14 +1344,16 @@ def render_qualification_markdown(receipt: QualificationReceipt) -> str:
             "",
             "## Leakage and Schema Guard Controls",
             "",
-            "| Control | Expected Verdict | Observed Verdict | Fail Closed | Passed |",
-            "| --- | --- | --- | --- | --- |",
+            "All controls expect verdict `invalid_leakage_or_schema`.",
+            "",
+            "| Control | Observed Verdict | Fail Closed | Passed |",
+            "| --- | --- | --- | --- |",
         ]
     )
     for chk in receipt["leakage_guard_checks"]:
         lines.append(
-            f"| {chk['check_name']} | {chk['expected_verdict']} | "
-            f"{chk['observed_verdict']} | {chk['raised_fail_closed']} | {chk['passed']} |"
+            f"| {chk['check_name']} | {chk['observed_verdict']} | "
+            f"{chk['raised_fail_closed']} | {chk['passed']} |"
         )
 
     lines.extend(

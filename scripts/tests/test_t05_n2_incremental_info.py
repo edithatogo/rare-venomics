@@ -282,6 +282,22 @@ class TestMetricsCalibrationAndStatisticalTests(unittest.TestCase):
             mod.paired_cluster_bootstrap_ci([0.1])
         with self.assertRaises(ValueError):
             mod.paired_cluster_bootstrap_ci([0.1, 0.2], n_replicates=10)
+        with self.assertRaises(ValueError):
+            mod.paired_cluster_bootstrap_ci([0.1, 0.2], unit_sizes=[2], n_replicates=40)
+        with self.assertRaises(ValueError):
+            mod.paired_cluster_bootstrap_ci([0.1, 0.2], unit_sizes=[2, 0], n_replicates=40)
+        with self.assertRaises(ValueError):
+            mod.paired_cluster_bootstrap_ci([0.1, 0.2], unit_sizes=[2, True], n_replicates=40)  # type: ignore[list-item]
+
+        # Weighted sign-flip and bootstrap target sum(unit_deltas) / sum(unit_sizes)
+        w_sf = mod.paired_sign_flip_permutation_test([0.4, -0.2], unit_sizes=[2, 4])
+        self.assertAlmostEqual(w_sf["observed_mean_delta"], 0.2 / 6.0, places=12)
+        w_ci = mod.paired_cluster_bootstrap_ci(
+            [0.4, -0.2], unit_sizes=[2, 4], n_replicates=100, seed=5
+        )
+        self.assertAlmostEqual(w_ci["point_estimate"], 0.2 / 6.0, places=12)
+        self.assertLessEqual(w_ci["ci95_low"], w_ci["point_estimate"])
+        self.assertGreaterEqual(w_ci["ci95_high"], w_ci["point_estimate"])
 
 
 class TestDecisionGateScenariosAndCLI(unittest.TestCase):
@@ -422,6 +438,223 @@ class TestDecisionGateScenariosAndCLI(unittest.TestCase):
                     mod.main(["--help"])
             self.assertEqual(cm.exception.code, 0)
             self.assertIn("--output-json", buf_help.getvalue())
+
+    def test_unequal_family_sizes_inference_matches_participant_weighted_estimand(self) -> None:
+        # Reproduce exact unequal-family-size scenario:
+        # 20 two-person families improving correct-class prob 0.6 -> 0.8
+        # + 1 forty-person family worsening correct-class prob 0.8 -> 0.7.
+        base_records: list[dict[str, object]] = []
+        aug_records: list[dict[str, object]] = []
+        idx = 0
+        for fam_idx in range(20):
+            fold = f"fold_{fam_idx % 4}"
+            for mem_idx in range(2):
+                idx += 1
+                y = mem_idx % 2
+                base_records.append(
+                    {
+                        "subject_id": f"u_{idx:03d}",
+                        "family_id": f"small_{fam_idx:02d}",
+                        "fold_id": fold,
+                        "y_true": y,
+                        "prob": 0.6 if y == 1 else 0.4,
+                    }
+                )
+                aug_records.append(
+                    {
+                        "subject_id": f"u_{idx:03d}",
+                        "family_id": f"small_{fam_idx:02d}",
+                        "fold_id": fold,
+                        "y_true": y,
+                        "prob": 0.8 if y == 1 else 0.2,
+                    }
+                )
+        for mem_idx in range(40):
+            idx += 1
+            y = mem_idx % 2
+            base_records.append(
+                {
+                    "subject_id": f"u_{idx:03d}",
+                    "family_id": "large_00",
+                    "fold_id": "fold_4",
+                    "y_true": y,
+                    "prob": 0.8 if y == 1 else 0.2,
+                }
+            )
+            aug_records.append(
+                {
+                    "subject_id": f"u_{idx:03d}",
+                    "family_id": "large_00",
+                    "fold_id": "fold_4",
+                    "y_true": y,
+                    "prob": 0.7 if y == 1 else 0.3,
+                }
+            )
+
+        res = mod.evaluate_n2_incremental_info(
+            base_records, aug_records, n_permutations=2000, n_bootstrap=2000, seed=42
+        )
+        dll = res["delta_log_lik"]
+        assert dll is not None
+        ci = dll["bootstrap_ci95"]
+        expected_overall = (
+            40.0 * (math.log(0.8) - math.log(0.6)) + 40.0 * (math.log(0.7) - math.log(0.8))
+        ) / 80.0
+        self.assertAlmostEqual(dll["overall_delta"], expected_overall, places=12)
+        self.assertAlmostEqual(dll["unit_mean_delta"], expected_overall, places=12)
+        self.assertAlmostEqual(dll["sign_flip"]["observed_mean_delta"], expected_overall, places=12)
+        self.assertAlmostEqual(ci["point_estimate"], expected_overall, places=12)
+        self.assertLessEqual(ci["ci95_low"], ci["point_estimate"])
+        self.assertGreaterEqual(ci["ci95_high"], ci["point_estimate"])
+        self.assertLessEqual(ci["ci95_low"], 0.0)
+        self.assertNotEqual(res["verdict"], "admit_incremental_e6")
+        assert res["augmented"] is not None
+        self.assertFalse(res["augmented"]["calibration"]["converged"])
+
+        # Convergent well-calibrated unequal-family-size control where effect thresholds and
+        # calibration both pass, yet participant-weighted inference crosses zero and holds.
+        base_conv: list[dict[str, object]] = []
+        aug_conv: list[dict[str, object]] = []
+        c_idx = 0
+        for fam_idx in range(20):
+            fold = f"fold_{fam_idx % 4}"
+            for mem_idx in range(5):
+                c_idx += 1
+                pred_pos = (fam_idx + mem_idx) % 2 == 0
+                correct = mem_idx < 4
+                y = (1 if pred_pos else 0) if correct else (0 if pred_pos else 1)
+                base_conv.append(
+                    {
+                        "subject_id": f"c_{c_idx:03d}",
+                        "family_id": f"s_{fam_idx:02d}",
+                        "fold_id": fold,
+                        "y_true": y,
+                        "prob": 0.6 if pred_pos else 0.4,
+                    }
+                )
+                aug_conv.append(
+                    {
+                        "subject_id": f"c_{c_idx:03d}",
+                        "family_id": f"s_{fam_idx:02d}",
+                        "fold_id": fold,
+                        "y_true": y,
+                        "prob": 0.8 if pred_pos else 0.2,
+                    }
+                )
+        for mem_idx in range(50):
+            c_idx += 1
+            pred_pos = mem_idx % 2 == 0
+            correct = (mem_idx // 2) < 21
+            y = (1 if pred_pos else 0) if correct else (0 if pred_pos else 1)
+            base_conv.append(
+                {
+                    "subject_id": f"c_{c_idx:03d}",
+                    "family_id": "big_00",
+                    "fold_id": "fold_4",
+                    "y_true": y,
+                    "prob": 0.84 if pred_pos else 0.16,
+                }
+            )
+            aug_conv.append(
+                {
+                    "subject_id": f"c_{c_idx:03d}",
+                    "family_id": "big_00",
+                    "fold_id": "fold_4",
+                    "y_true": y,
+                    "prob": 0.64 if pred_pos else 0.36,
+                }
+            )
+        res_conv = mod.evaluate_n2_incremental_info(
+            base_conv, aug_conv, n_permutations=2000, n_bootstrap=2000, seed=42
+        )
+        assert res_conv["baseline"] is not None and res_conv["augmented"] is not None
+        assert res_conv["delta_log_lik"] is not None
+        self.assertTrue(res_conv["baseline"]["calibration"]["converged"])
+        self.assertTrue(res_conv["augmented"]["calibration"]["converged"])
+        self.assertFalse(res_conv["calibration_degraded"])
+        conv_ci = res_conv["delta_log_lik"]["bootstrap_ci95"]
+        self.assertAlmostEqual(
+            conv_ci["point_estimate"], res_conv["delta_log_lik"]["overall_delta"], places=12
+        )
+        self.assertLessEqual(conv_ci["ci95_low"], 0.0)
+        self.assertLessEqual(conv_ci["ci95_low"], conv_ci["point_estimate"])
+        self.assertGreaterEqual(conv_ci["ci95_high"], conv_ci["point_estimate"])
+        self.assertEqual(res_conv["verdict"], "held_no_incremental_information")
+
+    def test_non_converged_calibration_fit_blocks_admission(self) -> None:
+        base, aug = _make_clean_arms()
+        # Sanity check: normally admitted when both calibration fits converge.
+        normal = mod.evaluate_n2_incremental_info(base, aug, n_bootstrap=200, seed=42)
+        self.assertEqual(normal["verdict"], "admit_incremental_e6")
+
+        # 1. Augmented recalibration fails to converge -> blocking numerical hold.
+        orig_fit = mod.fit_logistic_recalibration
+        calls = {"n": 0}
+
+        def _aug_non_converged(
+            y_true: list[int], probs: list[float], **kwargs: object
+        ) -> tuple[float, float, bool, int]:
+            calls["n"] += 1
+            intercept, slope, converged, iters = orig_fit(y_true, probs)
+            if calls["n"] == 2:
+                return intercept, slope, False, 100
+            return intercept, slope, converged, iters
+
+        with mock.patch.object(mod, "fit_logistic_recalibration", side_effect=_aug_non_converged):
+            res_aug_nc = mod.evaluate_n2_incremental_info(base, aug, n_bootstrap=200, seed=42)
+        self.assertEqual(res_aug_nc["verdict"], "rejected_calibration_degradation")
+        self.assertTrue(res_aug_nc["calibration_degraded"])
+        self.assertTrue(
+            any(
+                "augmented_calibration_fit_not_converged" in r
+                for r in res_aug_nc["blocking_reasons"]
+            )
+        )
+
+        # 2. Baseline recalibration fails to converge -> blocking numerical hold.
+        calls["n"] = 0
+
+        def _base_non_converged(
+            y_true: list[int], probs: list[float], **kwargs: object
+        ) -> tuple[float, float, bool, int]:
+            calls["n"] += 1
+            intercept, slope, converged, iters = orig_fit(y_true, probs)
+            if calls["n"] == 1:
+                return intercept, slope, False, 100
+            return intercept, slope, converged, iters
+
+        with mock.patch.object(mod, "fit_logistic_recalibration", side_effect=_base_non_converged):
+            res_base_nc = mod.evaluate_n2_incremental_info(base, aug, n_bootstrap=200, seed=42)
+        self.assertEqual(res_base_nc["verdict"], "rejected_calibration_degradation")
+        self.assertTrue(res_base_nc["calibration_degraded"])
+        self.assertTrue(
+            any(
+                "baseline_calibration_fit_not_converged" in r
+                for r in res_base_nc["blocking_reasons"]
+            )
+        )
+
+    def test_rendered_markdown_meets_md013_md022_md032_md047(self) -> None:
+        receipt = mod.run_qualification_suite(
+            seed=mod.QUALIFICATION_SEED, n_permutations=200, n_bootstrap=200
+        )
+        md = mod.render_qualification_markdown(receipt)
+        self.assertNotIn("\r", md)
+        self.assertTrue(md.endswith("\n"))
+        self.assertFalse(md.endswith("\n\n"))
+        lines = md.splitlines()
+        self.assertLessEqual(max(len(line) for line in lines), 80)
+        for idx, line in enumerate(lines):
+            if line.startswith("#"):
+                if idx > 0:
+                    self.assertEqual(lines[idx - 1], "", f"MD022 before line {idx + 1}")
+                if idx + 1 < len(lines):
+                    self.assertEqual(lines[idx + 1], "", f"MD022 after line {idx + 1}")
+            if line.startswith("- "):
+                if idx > 0 and not lines[idx - 1].startswith("- "):
+                    self.assertEqual(lines[idx - 1], "", f"MD032 before line {idx + 1}")
+                if idx + 1 < len(lines) and not lines[idx + 1].startswith("- "):
+                    self.assertEqual(lines[idx + 1], "", f"MD032 after line {idx + 1}")
 
 
 if __name__ == "__main__":

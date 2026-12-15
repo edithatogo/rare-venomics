@@ -80,51 +80,51 @@
         "blocking_reasons": [
           "insufficient_delta_log_lik: -0.0002 < 0.02",
           "insufficient_delta_brier: 0.0003 < 0.005",
-          "non_significant_log_lik_perm_p: 0.4183 > 0.05",
-          "non_significant_brier_perm_p: 0.3883 > 0.05",
-          "log_lik_bootstrap_ci_crosses_zero: ci95_low=-0.0107",
-          "brier_bootstrap_ci_crosses_zero: ci95_low=-0.0039"
+          "non_significant_log_lik_perm_p: 0.5257 > 0.05",
+          "non_significant_brier_perm_p: 0.4583 > 0.05",
+          "log_lik_bootstrap_ci_crosses_zero: ci95_low=-0.0131",
+          "brier_bootstrap_ci_crosses_zero: ci95_low=-0.0045"
         ],
         "calibration_degraded": false,
         "dataset_sha256": "42871dbe5b6dfdeae5b5fa65d31e223bf7bb3d70c82d5b365e410416312ed6bf",
         "delta_brier": {
           "bootstrap_ci95": {
-            "ci95_high": 0.0050916018476810905,
-            "ci95_low": -0.0038867749948783502,
+            "ci95_high": 0.004659952982001396,
+            "ci95_low": -0.004501610034693941,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": 0.0006814373587330813
+            "point_estimate": 0.0002698411700897574
           },
           "overall_delta": 0.00026984117008974073,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": 0.0006814373587330813,
-            "p_value_one_sided_upper": 0.38830584707646176,
-            "p_value_two_sided": 0.7786106946526736
+            "observed_mean_delta": 0.0002698411700897574,
+            "p_value_one_sided_upper": 0.45827086456771615,
+            "p_value_two_sided": 0.9070464767616192
           },
-          "unit_mean_delta": 0.0006814373587330813
+          "unit_mean_delta": 0.0002698411700897574
         },
         "delta_ece": -0.007733151389252194,
         "delta_log_lik": {
           "bootstrap_ci95": {
-            "ci95_high": 0.012624594489653628,
-            "ci95_low": -0.010714577051372682,
+            "ci95_high": 0.01138361280013014,
+            "ci95_low": -0.013104188182531121,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": 0.0014489274927372562
+            "point_estimate": -0.00021643496641709798
           },
           "overall_delta": -0.00021643496641710058,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": 0.0014489274927372562,
-            "p_value_one_sided_upper": 0.41829085457271364,
-            "p_value_two_sided": 0.815592203898051
+            "observed_mean_delta": -0.00021643496641709798,
+            "p_value_one_sided_upper": 0.5257371314342829,
+            "p_value_two_sided": 0.9695152423788106
           },
-          "unit_mean_delta": 0.0014489274927372562
+          "unit_mean_delta": -0.00021643496641709798
         },
         "leakage_and_schema_valid": true,
         "n_families": 50,
@@ -187,42 +187,42 @@
         "dataset_sha256": "10500d5fa12a42191d2483ebcba2854e839cd597f1c42dc816f4313c9c5e5b25",
         "delta_brier": {
           "bootstrap_ci95": {
-            "ci95_high": 0.09281186220800389,
-            "ci95_low": 0.01841528642194281,
+            "ci95_high": 0.08902006219256849,
+            "ci95_low": 0.01667602820882259,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": 0.05687789520722167
+            "point_estimate": 0.05461084081323658
           },
           "overall_delta": 0.05461084081323661,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": 0.05687789520722167,
-            "p_value_one_sided_upper": 0.0024987506246876563,
-            "p_value_two_sided": 0.0029985007496251873
+            "observed_mean_delta": 0.05461084081323658,
+            "p_value_one_sided_upper": 0.00399800099950025,
+            "p_value_two_sided": 0.006496751624187906
           },
-          "unit_mean_delta": 0.05687789520722167
+          "unit_mean_delta": 0.05461084081323658
         },
         "delta_ece": -0.05713858527075401,
         "delta_log_lik": {
           "bootstrap_ci95": {
-            "ci95_high": 0.2227820095333894,
-            "ci95_low": 0.024564483535347154,
+            "ci95_high": 0.2147396146901381,
+            "ci95_low": 0.021843120214116014,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": 0.12620919921318574
+            "point_estimate": 0.12063061145820944
           },
           "overall_delta": 0.12063061145820952,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": 0.12620919921318574,
-            "p_value_one_sided_upper": 0.00399800099950025,
-            "p_value_two_sided": 0.008995502248875561
+            "observed_mean_delta": 0.12063061145820944,
+            "p_value_one_sided_upper": 0.005997001499250375,
+            "p_value_two_sided": 0.009995002498750625
           },
-          "unit_mean_delta": 0.12620919921318574
+          "unit_mean_delta": 0.12063061145820944
         },
         "leakage_and_schema_valid": true,
         "n_families": 50,
@@ -290,42 +290,42 @@
         "dataset_sha256": "ed52dcc0a8eedc00543023f90a47ed96e36e27e17cce5f1ce59e6b5442d2e026",
         "delta_brier": {
           "bootstrap_ci95": {
-            "ci95_high": -0.00843837843518936,
-            "ci95_low": -0.07294890757247716,
+            "ci95_high": -0.011752676387944005,
+            "ci95_low": -0.07775006482455714,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": -0.03952520607042133
+            "point_estimate": -0.04335493750813149
           },
           "overall_delta": -0.04335493750813149,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": -0.03952520607042133,
-            "p_value_one_sided_upper": 0.9875062468765617,
-            "p_value_two_sided": 0.025487256371814093
+            "observed_mean_delta": -0.04335493750813149,
+            "p_value_one_sided_upper": 0.992503748125937,
+            "p_value_two_sided": 0.01649175412293853
           },
-          "unit_mean_delta": -0.03952520607042133
+          "unit_mean_delta": -0.04335493750813149
         },
         "delta_ece": 0.12070978276017906,
         "delta_log_lik": {
           "bootstrap_ci95": {
-            "ci95_high": -0.09668682617051742,
-            "ci95_low": -0.44831793986504576,
+            "ci95_high": -0.10420187710946395,
+            "ci95_low": -0.4541659163099508,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": -0.2662115118065478
+            "point_estimate": -0.27123857752382174
           },
           "overall_delta": -0.27123857752382174,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": -0.2662115118065478,
-            "p_value_one_sided_upper": 0.9975012493753124,
-            "p_value_two_sided": 0.0069965017491254375
+            "observed_mean_delta": -0.27123857752382174,
+            "p_value_one_sided_upper": 0.9985007496251874,
+            "p_value_two_sided": 0.004997501249375313
           },
-          "unit_mean_delta": -0.2662115118065478
+          "unit_mean_delta": -0.27123857752382174
         },
         "leakage_and_schema_valid": true,
         "n_families": 50,
@@ -386,51 +386,51 @@
         "blocking_reasons": [
           "insufficient_delta_log_lik: -0.0011 < 0.02",
           "insufficient_delta_brier: -0.0004 < 0.005",
-          "non_significant_log_lik_perm_p: 0.5552 > 0.05",
-          "non_significant_brier_perm_p: 0.5597 > 0.05",
-          "log_lik_bootstrap_ci_crosses_zero: ci95_low=-0.0084",
+          "non_significant_log_lik_perm_p: 0.6172 > 0.05",
+          "non_significant_brier_perm_p: 0.6197 > 0.05",
+          "log_lik_bootstrap_ci_crosses_zero: ci95_low=-0.0080",
           "brier_bootstrap_ci_crosses_zero: ci95_low=-0.0035"
         ],
         "calibration_degraded": false,
         "dataset_sha256": "80ebf7991074f34919d135c946daa46531d6753f2c5724bc273d7fe87aee87f8",
         "delta_brier": {
           "bootstrap_ci95": {
-            "ci95_high": 0.002754575943159383,
-            "ci95_low": -0.00350041086122041,
+            "ci95_high": 0.002393775370787974,
+            "ci95_low": -0.003516795790015527,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": -0.00020263073033429776
+            "point_estimate": -0.00043994617063836274
           },
           "overall_delta": -0.00043994617063836117,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": -0.00020263073033429776,
-            "p_value_one_sided_upper": 0.559720139930035,
-            "p_value_two_sided": 0.9015492253873063
+            "observed_mean_delta": -0.00043994617063836274,
+            "p_value_one_sided_upper": 0.6196901549225388,
+            "p_value_two_sided": 0.7746126936531734
           },
-          "unit_mean_delta": -0.00020263073033429776
+          "unit_mean_delta": -0.00043994617063836274
         },
         "delta_ece": -0.03543702504329485,
         "delta_log_lik": {
           "bootstrap_ci95": {
-            "ci95_high": 0.006364949257690098,
-            "ci95_low": -0.008351160922635197,
+            "ci95_high": 0.005508779597914439,
+            "ci95_low": -0.00800883971884675,
             "n_replicates": 2000,
             "n_units": 50,
-            "point_estimate": -0.0005766720729761441
+            "point_estimate": -0.0011246470441661101
           },
           "overall_delta": -0.0011246470441660383,
           "sign_flip": {
             "method": "monte_carlo_sign_flip",
             "n_permutations": 2000,
             "n_units": 50,
-            "observed_mean_delta": -0.0005766720729761441,
-            "p_value_one_sided_upper": 0.5552223888055972,
-            "p_value_two_sided": 0.8885557221389305
+            "observed_mean_delta": -0.0011246470441661101,
+            "p_value_one_sided_upper": 0.617191404297851,
+            "p_value_two_sided": 0.7681159420289855
           },
-          "unit_mean_delta": -0.0005766720729761441
+          "unit_mean_delta": -0.0011246470441661101
         },
         "leakage_and_schema_valid": true,
         "n_families": 50,
