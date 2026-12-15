@@ -128,6 +128,7 @@ class OntologyAblationResult(TypedDict):
     arms: dict[str, AblationArmSummary]
     delta_rmse_combined_vs_molecular: float
     delta_rmse_combined_vs_ontology: float
+    delta_rmse_combined_vs_matched_null: float
     ontology_adds_predictive_value: bool
     negative_transfer_detected: bool
 
@@ -706,6 +707,10 @@ def run_ontology_ablation(
     ont_x = [[ref_map[rid]["ontology_score"]] for rid in common]
     comb_x = [[ref_map[rid]["effect"], ref_map[rid]["ontology_score"]] for rid in common]
     null_x: list[list[float]] = [[] for _ in common]
+    match_keys = [
+        (ref_map[rid]["probe_density_bin"], 1 if ref_map[rid]["effect"] >= 0.0 else -1)
+        for rid in common
+    ]
 
     arm_features: dict[str, list[list[float]]] = {
         "null_mean": null_x,
@@ -714,6 +719,7 @@ def run_ontology_ablation(
         "combined": comb_x,
     }
     oof: dict[str, list[float]] = {arm: [0.0] * len(common) for arm in arm_features}
+    oof["matched_null"] = [0.0] * len(common)
 
     for fold in range(n_folds):
         test_idx = [i for i in range(len(common)) if i % n_folds == fold]
@@ -728,6 +734,24 @@ def run_ontology_ablation(
             )
             for idx, pred in zip(test_idx, preds, strict=True):
                 oof[arm][idx] = pred
+
+        train_mean = sum(y_train) / len(y_train)
+        stratum_vals: dict[tuple[str, int], list[float]] = {}
+        density_vals: dict[str, list[float]] = {}
+        for i in train_idx:
+            key = match_keys[i]
+            stratum_vals.setdefault(key, []).append(y_all[i])
+            density_vals.setdefault(key[0], []).append(y_all[i])
+        for idx in test_idx:
+            key = match_keys[idx]
+            if key in stratum_vals:
+                vals = stratum_vals[key]
+                oof["matched_null"][idx] = sum(vals) / len(vals)
+            elif key[0] in density_vals:
+                vals = density_vals[key[0]]
+                oof["matched_null"][idx] = sum(vals) / len(vals)
+            else:
+                oof["matched_null"][idx] = train_mean
 
     mean_y = sum(y_all) / len(y_all)
     ss_tot = sum((y - mean_y) ** 2 for y in y_all)
@@ -746,7 +770,8 @@ def run_ontology_ablation(
 
     d_mol = arms_summary["combined"]["rmse"] - arms_summary["molecular_only"]["rmse"]
     d_ont = arms_summary["combined"]["rmse"] - arms_summary["ontology_only"]["rmse"]
-    adds_value = d_mol < -1e-3 and d_ont < -1e-3
+    d_matched = arms_summary["combined"]["rmse"] - arms_summary["matched_null"]["rmse"]
+    adds_value = d_mol < -1e-3 and d_ont < -1e-3 and d_matched < -1e-3
     neg_transfer = d_mol > 1e-3
     return {
         "n_regions": len(common),
@@ -754,6 +779,7 @@ def run_ontology_ablation(
         "arms": arms_summary,
         "delta_rmse_combined_vs_molecular": d_mol,
         "delta_rmse_combined_vs_ontology": d_ont,
+        "delta_rmse_combined_vs_matched_null": d_matched,
         "ontology_adds_predictive_value": adds_value,
         "negative_transfer_detected": neg_transfer,
     }

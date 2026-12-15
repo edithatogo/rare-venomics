@@ -268,5 +268,96 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
                 t03.main(["--out-dir", str(out_dir)])
 
 
+    def test_matched_null_arm_and_fallbacks(self) -> None:
+        ref_rows: list[dict[str, object]] = [
+            {
+                "study_id": "R",
+                "disease": "D1",
+                "region_id": "reg1",
+                "effect": 1.0,
+                "se": 0.1,
+                "control_pool_id": "P1",
+                "is_pooled_parental": False,
+                "probe_density_bin": "low",
+                "ontology_score": 0.2,
+            },
+            {
+                "study_id": "R",
+                "disease": "D1",
+                "region_id": "reg2",
+                "effect": -1.0,
+                "se": 0.1,
+                "control_pool_id": "P1",
+                "is_pooled_parental": False,
+                "probe_density_bin": "low",
+                "ontology_score": -0.2,
+            },
+            {
+                "study_id": "R",
+                "disease": "D1",
+                "region_id": "reg3",
+                "effect": 1.0,
+                "se": 0.1,
+                "control_pool_id": "P1",
+                "is_pooled_parental": False,
+                "probe_density_bin": "high",
+                "ontology_score": 0.5,
+            },
+            {
+                "study_id": "R",
+                "disease": "D1",
+                "region_id": "reg4",
+                "effect": 1.2,
+                "se": 0.1,
+                "control_pool_id": "P1",
+                "is_pooled_parental": False,
+                "probe_density_bin": "medium",
+                "ontology_score": 0.8,
+            },
+            {
+                "study_id": "R",
+                "disease": "D1",
+                "region_id": "reg5",
+                "effect": 1.1,
+                "se": 0.1,
+                "control_pool_id": "P1",
+                "is_pooled_parental": False,
+                "probe_density_bin": "medium",
+                "ontology_score": 0.7,
+            },
+        ]
+        cmp_rows = [
+            {**row, "study_id": "C", "disease": "D2", "control_pool_id": "P2"} for row in ref_rows
+        ]
+        res = t03.run_ontology_ablation(ref_rows, cmp_rows, n_folds=5)
+        self.assertIn("matched_null", res["arms"])
+        self.assertIn("delta_rmse_combined_vs_matched_null", res)
+        self.assertGreaterEqual(res["arms"]["matched_null"]["rmse"], 0.0)
+        # Replicated strata where matched_null strictly beats intercept-only null_mean
+        strat_ref: list[dict[str, object]] = []
+        for idx in range(1, 7):
+            sign = 1.0 if idx <= 3 else -1.0
+            strat_ref.append(
+                {
+                    "study_id": "R",
+                    "disease": "D1",
+                    "region_id": f"sreg{idx}",
+                    "effect": sign * 1.0,
+                    "se": 0.1,
+                    "control_pool_id": "P1",
+                    "is_pooled_parental": False,
+                    "probe_density_bin": "medium" if idx <= 3 else "high",
+                    "ontology_score": 0.0,
+                }
+            )
+        strat_cmp = [
+            {**row, "study_id": "C", "disease": "D2", "control_pool_id": "P2"} for row in strat_ref
+        ]
+        res_strat = t03.run_ontology_ablation(strat_ref, strat_cmp, n_folds=3)
+        self.assertLess(
+            res_strat["arms"]["matched_null"]["rmse"], res_strat["arms"]["null_mean"]["rmse"]
+        )
+
+
 if __name__ == "__main__":
     unittest.main()
