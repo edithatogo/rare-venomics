@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-V01-V02-CONCORDANCE-01",
+  "repository": "edithatogo/rare-venomics",
+  "branch": "feat/v01-v02-concordance-20261215",
+  "base_revision": "2043a51896f6999103bee2c1982a0547680291d9",
+  "recorded_at_utc": "2026-12-15T12:56:03.352858+00:00",
+  "review_kind": "Offline technical qualification and contract verification record; no human approval, hosted CI acceptance, or milestone promotion inferred.",
+  "scope": "offline_synthetic_qualification_only; admits_real_cohorts=False; promotes_v01=False; promotes_v02=False",
+  "admits_real_cohorts": false,
+  "promotes_v01": false,
+  "promotes_v02": false,
+  "status": "passed_offline_qualification",
+  "reviewed_files": {
+    "scripts/v01_v02_concordance_audit.py": "166b648fd695ddb8a23e850a0fb66474b8e9173d5a0fa6ed27a6fe72d9f4b1b3",
+    "scripts/tests/test_v01_v02_concordance_audit.py": "11726e4ced12f34fd5b339d562a864e9d534d64a8e3f304385a4c7cc9c413b70",
+    "research/qualification/v01-v02-concordance-2026-12-15/receipt.json": "75b0cabb87db4c75fdb5e1ef26cbf1870142aa02d5f57f822e5560639e4790bb",
+    "research/qualification/v01-v02-concordance-2026-12-15/README.md": "b21fcf7e91dd79b5343abd006112744844d74efba7f1f85e73a6bde725bbb640"
+  },
+  "verification_summary": {
+    "python_version": "3.12.16",
+    "unit_tests_passed": 21,
+    "statements_covered": 475,
+    "statements_missed": 0,
+    "branches_total": 156,
+    "branches_partial": 0,
+    "branch_coverage_percent": 100.0,
+    "synthetic_scenarios_passed": 6,
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "pyright_strict": "passed"
+  },
+  "invariants_verified": [
+    "Deterministic 3-way record-key joins across PubMed, eAtlas, and CSIRO schemas with exact matched, unmatched, and conflicting counts.",
+    "Zero category, year, and month discrepancy invariants enforced for concordant qualification.",
+    "Darwin Core dwc:scientificName, dwc:taxonRank, dwc:eventDate, and dwc:countryCode completeness verified; vernacular-only species attribution rejected.",
+    "Fail-closed privacy guardrail rejects patient-identifying PII fields and inline tokens without echoing raw values.",
+    "Fail-closed safety guardrail rejects toxin potency, biological activity, receptor binding, and toxin design claims."
+  ],
+  "limitations": [
+    "Offline synthetic qualification only; no real patient records or empirical cohorts are accessed or admitted.",
+    "Does not promote V01.source_metadata, V02.source_feasibility, V02.animal_evidence, or any other Conductor milestone.",
+    "Hosted Strict CI, central privacy-and-secrets scanning, and independent receiving review remain required on the pull request."
+  ]
+}

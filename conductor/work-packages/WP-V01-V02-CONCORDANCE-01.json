@@ -1,0 +1,76 @@
+{
+  "id": "WP-V01-V02-CONCORDANCE-01",
+  "objective": "Implement the offline V01/V02 cross-source concordance auditor validating deterministic PubMed, eAtlas, and CSIRO record-key joins, Darwin Core taxonomic completeness, and fail-closed privacy and toxin-safety guardrails using Python 3.11+ standard library only.",
+  "status": "active",
+  "milestones": [
+    "V01.source_metadata",
+    "V02.source_feasibility",
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "feat/v01-v02-concordance-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Deterministic 3-way record-key join auditor across PubMed metadata snapshots, eAtlas event-extract schemas, and CSIRO occurrence extracts enforces zero category/year/month discrepancy invariants and reports exact matched, unmatched, and conflicting key counts.",
+    "Darwin Core validation enforces dwc:scientificName, dwc:taxonRank, dwc:eventDate, and dwc:countryCode completeness and rejects ambiguous vernacular-only species attribution.",
+    "Fail-closed privacy and safety guardrails reject patient-identifying PII fields or inline patterns and toxin potency, activity, binding, or design claims without echoing raw PII.",
+    "Deterministic offline synthetic qualification suite (clean concordant fixture plus discrepancy, missing-key, PII-leakage, vernacular-only, and toxin-safety fault injections) emits admits_real_cohorts=false, promotes_v01=false, and promotes_v02=false.",
+    "Pure Python 3.11+ stdlib implementation passes check_contracts, work_package_receiving_audit, ruff check/format, strict pyright, PYTHONWARNINGS=error unittest with >=98% branch coverage, MD013/MD022/MD047 Markdown checks, and git diff --check."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v01-toxinology/spec.md",
+    "conductor/tracks/v02-comparative-venomics/spec.md",
+    "research/qualification/v01-public-source-2026-11-26.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-V01-V02-CONCORDANCE-01.json",
+        "scripts/v01_v02_concordance_audit.py",
+        "scripts/tests/test_v01_v02_concordance_audit.py",
+        "research/qualification/v01-v02-concordance-2026-12-15/README.md",
+        "research/qualification/v01-v02-concordance-2026-12-15/receipt.json",
+        "research/qualification/v01-v02-concordance-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/v01_v02_concordance_audit.py",
+      "sha256": "166b648fd695ddb8a23e850a0fb66474b8e9173d5a0fa6ed27a6fe72d9f4b1b3",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_v01_v02_concordance_audit.py",
+      "sha256": "11726e4ced12f34fd5b339d562a864e9d534d64a8e3f304385a4c7cc9c413b70",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v01-v02-concordance-2026-12-15/README.md",
+      "sha256": "b21fcf7e91dd79b5343abd006112744844d74efba7f1f85e73a6bde725bbb640",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v01-v02-concordance-2026-12-15/receipt.json",
+      "sha256": "75b0cabb87db4c75fdb5e1ef26cbf1870142aa02d5f57f822e5560639e4790bb",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v01-v02-concordance-2026-12-15/review.json",
+      "sha256": "7b75fcfc1cfcbef58411142f884beba0df06d0e4b06d42778794fcca547feb76",
+      "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not access real clinical rows or empirical cohorts, sets admits_real_cohorts=false, promotes_v01=false, and promotes_v02=false.",
+    "Strictly disjoint owned paths; does not touch conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, research/releases/**, or any other work-package path."
+  ]
+}
