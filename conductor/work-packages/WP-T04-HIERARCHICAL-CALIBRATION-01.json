@@ -1,13 +1,13 @@
 {
   "id": "WP-T04-HIERARCHICAL-CALIBRATION-01",
-  "objective": "Implement the offline T04 (E5) analytic normal-normal hierarchical regional model qualification harness comparing no-pooling, complete-pooling, empirical-Bayes (DerSimonian-Laird and Paule-Mandel), and selective ontology-grouped pooling with whole-study LOSO holdouts, negative-transfer detection, outcome-edge exclusion checks, and incremental refitting permutation invariance using Python standard library only.",
+  "objective": "Implement the offline T04 (E5) analytic normal-normal hierarchical regional model qualification harness comparing no-pooling, complete-pooling, empirical-Bayes (DerSimonian-Laird and Paule-Mandel), and selective ontology-grouped pooling with whole-study LOSO holdouts, negative-transfer detection, outcome-edge exclusion checks, and incremental refitting permutation invariance using Python standard library only. Reconcile the received PR #279 increment and repair complete holdout serialization and scale-aware Paule-Mandel convergence while retaining the original acceptance boundary.",
   "status": "active",
   "milestones": [
     "T04.results"
   ],
   "integrator": "root",
-  "branch": "science/t04-hierarchical-calibration-20261214",
-  "pull_request": null,
+  "branch": "review/t04-post-merge-findings-20261215",
+  "pull_request": 288,
   "acceptance": [
     "Enforce the T04.02 effect/SE input contract: reject non-finite values, non-positive or unscaled standard errors, duplicate (study_id, region_id) rows, invalid counts, and ontology-prior rows whose outcome_edge_excluded flag is false.",
     "Implement exact analytic normal-normal estimators for no-pooling, inverse-variance complete-pooling (with Cochran Q, I-squared, and chi-square tail p-value), DerSimonian-Laird and Paule-Mandel empirical-Bayes shrinkage (posterior mean, shrinkage factor, conditional and marginal posterior variance), and selective group-aware pooling.",
@@ -29,11 +29,19 @@
       "paths": [
         "conductor/work-packages/WP-T04-HIERARCHICAL-CALIBRATION-01.json",
         "scripts/t04_hierarchical_calibration.py",
-        "scripts/tests/test_t04_hierarchical_calibration.py"
+        "scripts/tests/test_t04_hierarchical_calibration.py",
+        "research/qualification/t04-review-repair-2026-12-15/receiving-review.json"
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "receiving",
+      "path": "research/qualification/t04-review-repair-2026-12-15/receiving-review.json",
+      "sha256": "0a4e6aa68867828a92bff730cabc35e6815cc78fef15e46eeeb0efea7d2e3544",
+      "source_sha": "51495d03f45ac3497b8fca0da440a18f02feefd7"
+    }
+  ],
   "exclusions": [
     "Offline synthetic method qualification only; does not ingest or admit patient-level cohorts, does not activate E5 on real cohorts, and does not promote T04.results or modify conductor/dependencies.json or conductor/tracks.md.",
     "Preserves all active work-package paths and frozen upstream harnesses; adds zero third-party Python or Rust dependencies."

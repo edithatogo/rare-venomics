@@ -141,6 +141,7 @@ class RegimeSummary(TypedDict):
     pm_negative_transfer: bool
     selective_negative_transfer: bool
     refit_invariance_passed: bool
+    holdout: HoldoutAuditResult
 
 
 class CalibrationSuiteReport(TypedDict):
@@ -315,16 +316,13 @@ def _tau_squared_pm(
 
     low = 0.0
     mean_y = sum(effects) / k
-    high = max(1.0, sum((y - mean_y) ** 2 for y in effects) / max(1, k - 1))
-    while _q_profile(effects, ses, high) > target:
-        high *= 2.0
-        if high > 1e12:  # pragma: no cover - defensive numerical bound
-            break
+    # Sample variance brackets the root: Q(high) <= sum((y-mean_y)^2) / high = k-1.
+    high = sum((y - mean_y) ** 2 for y in effects) / (k - 1)
 
     for _ in range(max_iter):
         mid = 0.5 * (low + high)
         q_mid = _q_profile(effects, ses, mid)
-        if abs(q_mid - target) <= tol or (high - low) <= tol * max(1.0, mid):
+        if abs(q_mid - target) <= tol or (high - low) <= tol * mid:
             return mid
         if q_mid > target:
             low = mid
@@ -744,6 +742,7 @@ def run_calibration_suite(seed: int = CALIBRATION_SEED) -> CalibrationSuiteRepor
                     "negative_transfer_detected"
                 ],
                 "refit_invariance_passed": refit["passed"],
+                "holdout": holdout,
             }
         )
 

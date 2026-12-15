@@ -11,9 +11,11 @@ raw probe records), while unexpected crashes surface as fuzzing findings.
 from __future__ import annotations
 
 import json
+import math
 import sys
+from collections.abc import Callable
 from pathlib import Path
-from typing import Any, cast
+from typing import TypeGuard, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPTS_DIR = ROOT / "scripts"
@@ -33,11 +35,22 @@ _MAPPING_KEYS = (
 )
 
 
-def _is_finite_number(value: object) -> bool:
-    return isinstance(value, int | float) and not isinstance(value, bool)
+def _is_finite_number(value: object) -> TypeGuard[int | float]:
+    if not isinstance(value, int | float) or isinstance(value, bool):
+        return False
+    try:
+        return math.isfinite(value)
+    except OverflowError:
+        return False
 
 
-def _fuzz_dict_validators(payload: dict[str, Any]) -> None:
+def _is_number_list(value: object) -> TypeGuard[list[int | float]]:
+    return isinstance(value, list) and all(
+        _is_finite_number(item) for item in cast(list[object], value)
+    )
+
+
+def _fuzz_dict_validators(payload: dict[str, object]) -> None:
     try:
         t02_inf.validate_regional_config(payload)
     except ValueError:
@@ -49,27 +62,25 @@ def _fuzz_dict_validators(payload: dict[str, Any]) -> None:
 
     matrix = payload.get("matrix")
     rhs = payload.get("rhs")
-    if isinstance(matrix, list) and isinstance(rhs, list) and 0 < len(rhs) <= 8:
-        if (
-            len(matrix) == len(rhs)
-            and all(
-                isinstance(row, list)
-                and len(row) == len(rhs)
-                and all(_is_finite_number(v) for v in row)
-                for row in matrix
-            )
-            and all(_is_finite_number(v) for v in rhs)
-        ):
-            num_matrix = [[float(v) for v in row] for row in matrix]
-            num_rhs = [float(v) for v in rhs]
-            try:
-                t05_base.solve_linear_system(num_matrix, num_rhs)
-            except ValueError:
-                pass
+    if not isinstance(matrix, list) or not _is_number_list(rhs) or not 0 < len(rhs) <= 8:
+        return
+    matrix = cast(list[object], matrix)
+    if len(matrix) != len(rhs):
+        return
+    num_matrix: list[list[float]] = []
+    for row in matrix:
+        if not _is_number_list(row) or len(row) != len(rhs):
+            return
+        num_matrix.append([float(v) for v in row])
+    num_rhs = [float(v) for v in rhs]
+    try:
+        t05_base.solve_linear_system(num_matrix, num_rhs)
+    except ValueError:
+        pass
 
 
-def _fuzz_t02_list_validators(items: list[Any]) -> None:
-    dict_rows = [row for row in items[:64] if isinstance(row, dict)]
+def _fuzz_t02_list_validators(items: list[object]) -> None:
+    dict_rows = [cast(dict[str, object], row) for row in items[:64] if isinstance(row, dict)]
     if dict_rows:
         try:
             probes = t02_inf.build_probe_list(dict_rows)
@@ -88,13 +99,14 @@ def _fuzz_t02_list_validators(items: list[Any]) -> None:
             pass
 
 
-def _fuzz_t05_list_validators(items: list[Any]) -> None:
+def _fuzz_t05_list_validators(items: list[object]) -> None:
     mapping_entries: list[t05_base.MappingEntry] = []
     cross_modal_records: list[t05_base.CrossModalRecord] = []
 
-    for row in items[:64]:
-        if not isinstance(row, dict):
+    for item in items[:64]:
+        if not isinstance(item, dict):
             continue
+        row = cast(dict[str, object], item)
         if all(isinstance(row.get(key), str) for key in _MAPPING_KEYS):
             mapping_entries.append(
                 cast(
@@ -104,6 +116,13 @@ def _fuzz_t05_list_validators(items: list[Any]) -> None:
             )
         modality = row.get("modality_present")
         pairing = row.get("pairing_status")
+        methylation = row.get("methylation_features")
+        ontology = row.get("ontology_features")
+        target = row.get("expression_target")
+        if isinstance(methylation, list):
+            methylation = cast(list[object], methylation)[:16]
+        if isinstance(ontology, list):
+            ontology = cast(list[object], ontology)[:16]
         if (
             isinstance(row.get("record_id"), str)
             and isinstance(row.get("participant_id"), str)
@@ -113,16 +132,10 @@ def _fuzz_t05_list_validators(items: list[Any]) -> None:
             and modality in t05_base.VALID_MODALITIES
             and isinstance(pairing, str)
             and pairing in t05_base.VALID_PAIRING_STATUSES
-            and isinstance(row.get("methylation_features"), list)
-            and all(_is_finite_number(v) for v in row["methylation_features"][:16])
-            and isinstance(row.get("ontology_features"), list)
-            and all(_is_finite_number(v) for v in row["ontology_features"][:16])
-            and (
-                row.get("expression_target") is None
-                or _is_finite_number(row.get("expression_target"))
-            )
+            and _is_number_list(methylation)
+            and _is_number_list(ontology)
+            and (target is None or _is_finite_number(target))
         ):
-            target = row.get("expression_target")
             cross_modal_records.append(
                 cast(
                     t05_base.CrossModalRecord,
@@ -133,10 +146,8 @@ def _fuzz_t05_list_validators(items: list[Any]) -> None:
                         "disease_label": row["disease_label"],
                         "modality_present": modality,
                         "pairing_status": pairing,
-                        "methylation_features": [
-                            float(v) for v in row["methylation_features"][:16]
-                        ],
-                        "ontology_features": [float(v) for v in row["ontology_features"][:16]],
+                        "methylation_features": [float(v) for v in methylation],
+                        "ontology_features": [float(v) for v in ontology],
                         "expression_target": None if target is None else float(target),
                     },
                 )
@@ -161,21 +172,24 @@ def fuzz_one_input(data: bytes) -> None:
     try:
         decoded = data.decode("utf-8")
         payload: object = json.loads(decoded)
-    except (UnicodeDecodeError, json.JSONDecodeError, RecursionError):
+    except (ValueError, RecursionError):
         return
 
     if isinstance(payload, dict):
-        _fuzz_dict_validators(payload)
+        _fuzz_dict_validators(cast(dict[str, object], payload))
     elif isinstance(payload, list):
-        _fuzz_t02_list_validators(payload)
-        _fuzz_t05_list_validators(payload)
+        items = cast(list[object], payload)
+        _fuzz_t02_list_validators(items)
+        _fuzz_t05_list_validators(items)
 
 
 def main() -> None:
     """Launch coverage-guided fuzzing with Atheris when invoked directly."""
     import atheris
 
-    atheris.instrument_all()
+    # The bundled Atheris stub omits this documented runtime API.
+    instrument_all = cast(Callable[[], None], vars(atheris)["instrument_all"])
+    instrument_all()
     atheris.Setup(sys.argv, fuzz_one_input)
     atheris.Fuzz()
 
