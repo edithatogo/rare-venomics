@@ -158,13 +158,14 @@ class DarwinCoreValidationTests(unittest.TestCase):
             self.assertTrue(res["invalid_event_date"], msg=date_str)
 
     def test_country_code_validation(self) -> None:
-        for bad_code in ("au", "AUS", "A1", "AA", "ZZ", "XA", "XZ", "QM", "QZ"):
+        self.assertEqual(len(mod.ISO_3166_1_ALPHA2_CODES), 249)
+        for bad_code in ("au", "AUS", "A1", "AA", "ZZ", "XA", "XZ", "QM", "QZ", "AB", "YY", "OO"):
             rec = self._valid_dwc()
             rec["dwc:countryCode"] = bad_code
             res = mod.validate_darwin_core_record(rec)
             self.assertFalse(res["valid"], msg=bad_code)
             self.assertTrue(res["invalid_country_code"], msg=bad_code)
-        for good_code in ("AU", "QA", "US", "JP"):
+        for good_code in ("AU", "US", "BR", "QA", "JP"):
             rec = self._valid_dwc()
             rec["dwc:countryCode"] = good_code
             res = mod.validate_darwin_core_record(rec)
@@ -232,6 +233,61 @@ class GuardrailTests(unittest.TestCase):
         self.assertFalse(res["promotes_v02"])
         self.assertIsNone(res["join_summary"])
         self.assertIsNone(res["darwin_core_summary"])
+
+    def test_camelcase_and_compact_keys_blocked(self) -> None:
+        payload = {
+            "patientName": "Synthetic Placeholder",
+            "dateOfBirth": "1900-01-01",
+            "patientname": "Synthetic Placeholder",
+            "dateofbirth": "1900-01-01",
+            "patientDOB": "1900-01-01",
+            "NHSNumber": "0000000000",
+            "bindingAffinity": "10 nM",
+            "bindingaffinity": "10 nM",
+            "kdNm": "10",
+            "basisOfRecord": "HumanObservation",
+            "dwc:scientificName": "Carukia barnesi",
+        }
+        report = mod.scan_privacy_and_safety(payload)
+        self.assertFalse(report["passed"])
+        pii_paths = {
+            item["path"]
+            for item in report["findings"]
+            if item["category"] == "pii" and item["rule"] == "pii_forbidden_field"
+        }
+        safety_paths = {
+            item["path"]
+            for item in report["findings"]
+            if item["category"] == "safety" and item["rule"] == "safety_forbidden_field"
+        }
+        self.assertEqual(
+            pii_paths,
+            {"patientName", "dateOfBirth", "patientname", "dateofbirth", "patientDOB", "NHSNumber"},
+        )
+        self.assertEqual(safety_paths, {"bindingAffinity", "bindingaffinity", "kdNm"})
+
+    def test_spaced_binding_comparators_and_safe_non_matches(self) -> None:
+        for risky_text in (
+            "Measured Kd = 10 nM in assay",
+            "Observed Ki < 5 nM for fraction",
+            "Reported Kd=10 nM",
+            "Observed Ki <= 2 uM",
+            "Threshold Kd > 50 nM",
+            "Estimated delta G binding value",
+        ):
+            report = mod.scan_privacy_and_safety({"note": risky_text})
+            self.assertFalse(report["passed"], msg=risky_text)
+            rules = {item["rule"] for item in report["findings"]}
+            self.assertIn("safety_binding_claim", rules, msg=risky_text)
+
+        for benign_text in (
+            "Apparent mass kDa = 15 on SDS-PAGE",
+            "Count kid = 5 in metadata",
+            "Record skid = 12 in log",
+            "Carukia barnesi sting record AU",
+        ):
+            report = mod.scan_privacy_and_safety({"note": benign_text})
+            self.assertTrue(report["passed"], msg=benign_text)
 
 
 class ConcordanceJoinTests(unittest.TestCase):

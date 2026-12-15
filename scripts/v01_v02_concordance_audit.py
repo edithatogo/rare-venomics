@@ -25,7 +25,7 @@ from typing import Literal, TypedDict, cast
 
 SCHEMA_VERSION = 1
 WORK_PACKAGE_ID = "WP-V01-V02-CONCORDANCE-01"
-DEFAULT_BASE_REVISION = "2043a51896f6999103bee2c1982a0547680291d9"
+DEFAULT_BASE_REVISION = "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
 DEFAULT_SEED = 20261215
 SCOPE_NOTICE = (
     "offline_synthetic_qualification_only; "
@@ -144,8 +144,38 @@ PMID_RE = re.compile(r"^[1-9][0-9]{0,11}$")
 SCIENTIFIC_BINOMIAL_RE = re.compile(r"^[A-Z][a-z]{1,40} [a-z]{2,40}(?: [a-z]{2,40})?$")
 OPEN_NOMENCLATURE_RE = re.compile(r"(?:^| )(?:sp|spp|cf|aff)\.?(?: |$)", re.IGNORECASE)
 ISO_EVENT_DATE_RE = re.compile(r"^([0-9]{4})-([0-9]{2})(?:-([0-9]{2}))?$")
-ISO_COUNTRY_CODE_RE = re.compile(r"^[A-Z]{2}$")
+CAMEL_BOUNDARY_RE = re.compile(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])")
 NON_ALNUM_KEY_RE = re.compile(r"[^a-z0-9]+")
+
+# Officially assigned ISO 3166-1 alpha-2 codes (249 entries).
+_ISO_3166_1_ALPHA2_RAW = (
+    "AD AE AF AG AI AL AM AO AQ AR AS AT AU AW AX AZ "
+    "BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BV BW BY BZ "
+    "CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ "
+    "DE DJ DK DM DO DZ "
+    "EC EE EG EH ER ES ET "
+    "FI FJ FK FM FO FR "
+    "GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GS GT GU GW GY "
+    "HK HM HN HR HT HU "
+    "ID IE IL IM IN IO IQ IR IS IT "
+    "JE JM JO JP "
+    "KE KG KH KI KM KN KP KR KW KY KZ "
+    "LA LB LC LI LK LR LS LT LU LV LY "
+    "MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ "
+    "NA NC NE NF NG NI NL NO NP NR NU NZ "
+    "OM "
+    "PA PE PF PG PH PK PL PM PN PR PS PT PW PY "
+    "QA "
+    "RE RO RS RU RW "
+    "SA SB SC SD SE SG SH SI SJ SK SL SM SN SO SR SS ST SV SX SY SZ "
+    "TC TD TF TG TH TJ TK TL TM TN TO TR TT TV TW TZ "
+    "UA UG UM US UY UZ "
+    "VA VC VE VG VI VN VU "
+    "WF WS "
+    "YE YT "
+    "ZA ZM ZW"
+)
+ISO_3166_1_ALPHA2_CODES: frozenset[str] = frozenset(_ISO_3166_1_ALPHA2_RAW.split())
 
 FORBIDDEN_PII_KEYS: frozenset[str] = frozenset(
     {
@@ -206,6 +236,12 @@ FORBIDDEN_SAFETY_KEYS: frozenset[str] = frozenset(
         "venom_potency",
     }
 )
+FORBIDDEN_PII_KEYS_COMPACT: frozenset[str] = frozenset(
+    key.replace("_", "") for key in FORBIDDEN_PII_KEYS
+)
+FORBIDDEN_SAFETY_KEYS_COMPACT: frozenset[str] = frozenset(
+    key.replace("_", "") for key in FORBIDDEN_SAFETY_KEYS
+)
 
 PII_VALUE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
@@ -248,8 +284,8 @@ SAFETY_VALUE_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     (
         "safety_binding_claim",
         re.compile(
-            r"\b(?:binding affinity|receptor binding|ion channel binding|docking affinity|"
-            r"kd\s*[=<>]|ki\s*[=<>]|delta\s*g\s*binding)\b",
+            r"\b(?:(?:binding affinity|receptor binding|ion channel binding|"
+            r"docking affinity|delta\s*g\s*binding)\b|(?:kd|ki)\b\s*[=<>])",
             re.IGNORECASE,
         ),
     ),
@@ -403,7 +439,8 @@ class QualificationReceipt(TypedDict):
 
 
 def _normalize_key_name(key: str) -> str:
-    return NON_ALNUM_KEY_RE.sub("_", key.strip().lower()).strip("_")
+    snake = CAMEL_BOUNDARY_RE.sub("_", key.strip())
+    return NON_ALNUM_KEY_RE.sub("_", snake.lower()).strip("_")
 
 
 def _scan_value(value: object, path: str, findings: list[GuardrailFinding]) -> None:
@@ -413,11 +450,12 @@ def _scan_value(value: object, path: str, findings: list[GuardrailFinding]) -> N
             key_str = str(raw_key)
             child_path = f"{path}.{key_str}" if path else key_str
             norm_key = _normalize_key_name(key_str)
-            if norm_key in FORBIDDEN_PII_KEYS:
+            compact_key = norm_key.replace("_", "")
+            if norm_key in FORBIDDEN_PII_KEYS or compact_key in FORBIDDEN_PII_KEYS_COMPACT:
                 findings.append(
                     {"category": "pii", "rule": "pii_forbidden_field", "path": child_path}
                 )
-            if norm_key in FORBIDDEN_SAFETY_KEYS:
+            if norm_key in FORBIDDEN_SAFETY_KEYS or compact_key in FORBIDDEN_SAFETY_KEYS_COMPACT:
                 findings.append(
                     {"category": "safety", "rule": "safety_forbidden_field", "path": child_path}
                 )
@@ -498,11 +536,7 @@ def normalize_category(value: object, *, allow_basis_of_record: bool = False) ->
 
 
 def _is_valid_iso_country_code(code: str) -> bool:
-    if ISO_COUNTRY_CODE_RE.fullmatch(code) is None:
-        return False
-    if code in {"AA", "ZZ"} or code.startswith("X"):
-        return False
-    return not (code.startswith("Q") and "M" <= code[1] <= "Z")
+    return code in ISO_3166_1_ALPHA2_CODES
 
 
 def _validate_iso_event_date(
