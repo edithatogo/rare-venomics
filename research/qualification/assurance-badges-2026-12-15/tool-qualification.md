@@ -75,8 +75,10 @@ bound by its observed byte length and SHA-256 before execution, following the
 existing portfolio integration. This is separate from the central six-tool
 Universal repository health action.
 
-The job checks a checkout with complete Git history and retains the native JSON and Markdown
-reports, actual source revision, UTC evaluation time, version and binary hash.
+The job checks a checkout with complete Git history and retains the native
+JSON and Markdown reports, actual source revision, UTC evaluation time,
+version and binary hash.
+version and binary hash.
 Its 36 checks are advisory. No score threshold, custom scoring, excluded checks
 or suppression configuration is added. An explicit absence guard rejects
 `.repohealthrc.yaml`, which the native CLI would otherwise load automatically.

@@ -11,15 +11,30 @@ Wider A01–A08 and scientific milestones remain open.
 
 ## Changes and evidence
 
-| Change | Evidence and limit |
-| --- | --- |
-| FAIR HTTP observation and bounded retries | [Execution receipt](fair-qualification.json); 18 focused tests and six actual pinned-CLI regression scenarios. Missing recommendations remain advisory; swallowed HTTP failures invalidate the assessment. |
-| Signed ALint v0.24.0 | [Native tool qualification](tool-qualification.md) and [pins](tool-qualification.json); unchanged bundled OSS/Actions rules, native finding severities and hosted positive/negative controls. |
-| RepoHealth v0.5.3 | The same qualification retains checksum identity, complete-history input, raw findings, observation date and native failure controls. No score threshold or invented history is used. |
-| Evidence-backed README badges | Existing CI/Codecov plus repository assurance, published Scorecard, original-code licence and CFF citation. [Scope and interpretation](../../software-assurance.md) are explicit. |
-| Best Practices preparation | [Complete Passing assessment](../badge-readiness-2026-12-15/README.md) and native proposed-answer import. Neither is a registration or an awarded badge. |
-| Citable release preparation | Consistent author ORCID, the native CFF metadata source, Unreleased changelog and [release procedure](../../software-release.md). Actual tag, release and DOI remain distinct receiving steps. |
-| REUSE applicability | [Source-specific rights assessment](../badge-readiness-2026-12-15/reuse-and-release-rights.md); no blanket licence assignment or unexecuted compliance claim. |
+- **FAIR HTTP observation and bounded retries:**
+  [Execution receipt](fair-qualification.json); 18 focused tests and six actual
+  pinned-CLI regression scenarios. Missing recommendations remain advisory;
+  swallowed HTTP failures invalidate the assessment.
+- **Signed ALint v0.24.0:**
+  [Native tool qualification](tool-qualification.md) and
+  [pins](tool-qualification.json); unchanged bundled OSS/Actions rules, native
+  finding severities and hosted positive/negative controls.
+- **RepoHealth v0.5.3:** The same qualification retains checksum identity,
+  complete-history input, raw findings, observation date and native failure
+  controls. No score threshold or invented history is used.
+- **Evidence-backed README badges:** Existing CI/Codecov plus repository
+  assurance, published Scorecard, original-code licence and CFF citation.
+  [Scope and interpretation](../../software-assurance.md) are explicit.
+- **Best Practices preparation:**
+  [Complete Passing assessment](../badge-readiness-2026-12-15/README.md) and
+  native proposed-answer import. Neither is a registration or an awarded badge.
+- **Citable release preparation:** Consistent author ORCID, the native CFF
+  metadata source, Unreleased changelog and
+  [release procedure](../../software-release.md). Actual tag, release and DOI
+  remain distinct receiving steps.
+- **REUSE applicability:**
+  [Source-specific rights assessment](../badge-readiness-2026-12-15/reuse-and-release-rights.md);
+  no blanket licence assignment or unexecuted compliance claim.
 
 The [prior receiving receipt](prior-receiving.json) preserves PR #299's actual
 main-run outcomes, including its failed publisher run. Earlier retained FAIR

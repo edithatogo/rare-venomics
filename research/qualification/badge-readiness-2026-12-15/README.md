@@ -108,7 +108,7 @@ authoritative.
 | `delivery_mitm` | Met | Protected delivery transport |
 | `delivery_unsigned` | Unknown | Checksum retrieval security |
 | `vulnerabilities_fixed_60_days` | Unknown | Age of known vulnerabilities |
-| `vulnerabilities_critical_fixed` | Unknown | Critical vulnerability remediation |
+| `vulnerabilities_critical_fixed` | Unknown | Critical vulnerability fixes |
 | `no_leaked_credentials` | Unknown | Current credential-exposure evidence |
 | `static_analysis` | Unknown | Pre-release static analysis |
 | `static_analysis_common_vulnerabilities` | Met | Vulnerability-focused rules |
@@ -116,7 +116,7 @@ authoritative.
 | `static_analysis_often` | Met | Frequent static analysis |
 | `dynamic_analysis` | Unknown | Pre-release dynamic analysis |
 | `dynamic_analysis_unsafe` | Unknown | Memory-unsafe helper coverage |
-| `dynamic_analysis_enable_assertions` | Met | Assertion-enabled dynamic checks |
+| `dynamic_analysis_enable_assertions` | Met | Assertion-enabled checks |
 | `dynamic_analysis_fixed` | Unknown | Dynamic finding resolution |
 
 ## REUSE and release rights

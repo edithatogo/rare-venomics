@@ -1,14 +1,14 @@
 {
   "id": "WP-T07-BACKEND-PARITY-01",
   "objective": "Implement the offline Track T07.04 blinded cross-backend summary parity, global empirical-Bayes moderation, and Benjamini-Hochberg significance concordance audit harness covering T07.selected_backend and T00.strict_code using Python 3.11+ standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T07.selected_backend",
     "T00.strict_code"
   ],
   "integrator": "root",
   "branch": "science/t07-backend-parity-20261215",
-  "pull_request": null,
+  "pull_request": 308,
   "acceptance": [
     "Fail-closed validation of paired reference-versus-candidate backend summary tables (feature_id, effect, ordinary_se, moderated_se, df_total, p_value, q_bh) requiring identical feature universes, finite real values, strictly positive standard errors and df_total, valid [0, 1] probabilities, and blinded matching protocol_sha256 and matrix_sha256 digests without silent coercion or feature dropping.",
     "Compute per-metric max_abs_diff and max_rel_diff, global moderation shrinkage ratio and df_total parity, full-family Benjamini-Hochberg internal consistency, tie-aware Spearman rank correlation across p_value and effect vectors, exact effect sign-concordance fraction, and BH significance-set Jaccard index and mismatch count at prespecified alpha.",
@@ -50,6 +50,18 @@
       "kind": "implementation",
       "path": "research/qualification/t07-backend-parity-2026-12-15/t07-backend-parity-qualification.json",
       "sha256": "edb7e66cd39c2fcad54904ba9423a1933cd0c8110132d9f1647f6c8e530876e5"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "d667c90c63121e42a27d4aafcef1c01b458a0a14"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "867acb979c71771a4864de7d27e64df0342309f3"
     }
   ],
   "exclusions": [

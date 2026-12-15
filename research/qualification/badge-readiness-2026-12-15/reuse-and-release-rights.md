@@ -30,16 +30,22 @@ upstream schemas, source excerpts or every retained research receipt.
 
 These are mechanical review groups, not licence assignments.
 
-| Partition | Entries | Required disposition |
-| --- | ---: | --- |
-| Project source candidates | 305 | Confirm attribution and imported snippets before applying the existing software licence |
-| Existing licence or notice files | 59 | Preserve exact terms and determine their covered paths |
-| Identified retained upstream materials | 4 | Keep the specific inherited licence and attribution |
-| Reference fixtures | 2 | Trace source and derivation before assigning a licence |
-| Research code | 32 | Trace imported, derived and original implementations separately |
-| Remaining research evidence | 1,806 | Separate original analysis from imported or derived material |
-| Configuration, documentation and other files | 280 | Confirm authorship and applicable project/source terms |
-| Conductor gitlink | 1 | Treat its contents as a separately licensed project |
+- **Project source candidates (305):** Confirm attribution and imported
+  snippets before applying the existing software licence.
+- **Existing licence or notice files (59):** Preserve exact terms and determine
+  their covered paths.
+- **Identified retained upstream materials (4):** Keep the specific inherited
+  licence and attribution.
+- **Reference fixtures (2):** Trace source and derivation before assigning a
+  licence.
+- **Research code (32):** Trace imported, derived and original implementations
+  separately.
+- **Remaining research evidence (1,806):** Separate original analysis from
+  imported or derived material.
+- **Configuration, documentation and other files (280):** Confirm authorship and
+  applicable project/source terms.
+- **Conductor gitlink (1):** Treat its contents as a separately licensed
+  project.
 
 The 305 source candidates comprise 236 Python, 39 Rust, 24 R and six C
 files under `scripts/`, `tools/` and `fuzz/`. File extension and
