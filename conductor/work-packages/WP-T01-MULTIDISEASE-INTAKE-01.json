@@ -1,7 +1,7 @@
 {
   "id": "WP-T01-MULTIDISEASE-INTAKE-01",
   "objective": "Implement the offline T01.01b/T01.02b/T01.08b multi-disease cohort intake, participant-to-assay deduplication and overlap detection, and versioned Orphadata/MedGen/MONDO ontology-product crosswalk qualification harness using Python 3.11+ standard library only, without admitting real cohorts or promoting T01 milestones.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T01.analysis_admission"
   ],
@@ -60,6 +60,18 @@
       "kind": "implementation",
       "path": "research/qualification/t01-multidisease-intake-2026-12-15/review.json",
       "sha256": "1e70f7637f0975b40f403b18c7a5de4907106a9706c4c70982f503a95f4c8b8c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "578c7d8c681bcda03a11ba61000137fcff3658f5"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "147b7f1c6f0afab97cad3e8f9b8cd380e908d7c7"
     }
   ],
   "exclusions": [

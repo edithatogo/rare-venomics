@@ -360,3 +360,11 @@ extend-glob = [
 extend-glob = ['v02_museumvenomics_archive.py', 'archive-qualification.json']
 [type.museumvenomics_archive_identity.extend-identifiers]
 'tre' = 'tre'
+
+# Official ISO 3166-1 identifiers in the concordance country-code set.
+[type.concordance_iso_country_codes]
+extend-glob = ['v01_v02_concordance_audit.py']
+[type.concordance_iso_country_codes.extend-identifiers]
+'BA' = 'BA'
+'FO' = 'FO'
+'PN' = 'PN'

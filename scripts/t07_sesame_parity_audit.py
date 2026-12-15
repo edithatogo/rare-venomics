@@ -182,15 +182,15 @@ def _audit_numeric_field(
                     f"!= denominator={counts['denominator']}",
                 )
             )
-        expected_na_mis = (counts["left_na"] - counts["both_na"]) + (
+        expected_na_mismatches = (counts["left_na"] - counts["both_na"]) + (
             counts["right_na"] - counts["both_na"]
         )
-        if expected_na_mis != counts["na_mismatches"]:
+        if expected_na_mismatches != counts["na_mismatches"]:
             violations.append(
                 AuditViolation(
                     "na_accounting_mismatch",
                     location,
-                    f"expected na_mismatches={expected_na_mis} got {counts['na_mismatches']}",
+                    f"expected na_mismatches={expected_na_mismatches} got {counts['na_mismatches']}",
                 )
             )
         matched_probes = counts["paired_finite"] + counts["both_na"]
@@ -353,21 +353,26 @@ def _audit_pair(
                 )
             )
 
-    ch_mis = pair_data.get("channel_mismatches")
-    mask_mis = pair_data.get("mask_mismatches")
-    if not _is_int(ch_mis) or ch_mis < 0 or not _is_int(mask_mis) or mask_mis < 0:
+    ch_mismatches = pair_data.get("channel_mismatches")
+    mask_mismatches = pair_data.get("mask_mismatches")
+    if (
+        not _is_int(ch_mismatches)
+        or ch_mismatches < 0
+        or not _is_int(mask_mismatches)
+        or mask_mismatches < 0
+    ):
         violations.append(
             AuditViolation(
                 "invalid_discrete_mismatch_count",
                 location,
-                f"channel_mismatches={ch_mis!r} mask_mismatches={mask_mis!r}",
+                f"channel_mismatches={ch_mismatches!r} mask_mismatches={mask_mismatches!r}",
             )
         )
-        ch_mis_val = -1
-        mask_mis_val = -1
+        ch_mismatches_val = -1
+        mask_mismatches_val = -1
     else:
-        ch_mis_val = ch_mis
-        mask_mis_val = mask_mis
+        ch_mismatches_val = ch_mismatches
+        mask_mismatches_val = mask_mismatches
 
     numeric_fields_raw = _as_dict(pair_data.get("numeric_fields"))
     field_summaries: dict[str, dict[str, Any]] = {}
@@ -401,7 +406,7 @@ def _audit_pair(
             field_summaries[field_name] = f_summary
             all_fields_passed = all_fields_passed and f_passed
 
-    pair_breach = ch_mis_val != 0 or mask_mis_val != 0 or not all_fields_passed
+    pair_breach = ch_mismatches_val != 0 or mask_mismatches_val != 0 or not all_fields_passed
     declared_passed = pair_data.get("parity_passed")
     declared_status = str(pair_data.get("status", "")).lower()
     if not isinstance(declared_passed, bool):
@@ -444,7 +449,9 @@ def _audit_pair(
         default=0.0,
     )
     total_over_tol = sum(max(0, int(item["over_tolerance"])) for item in field_summaries.values())
-    total_na_mis = sum(max(0, int(item["na_mismatches"])) for item in field_summaries.values())
+    total_na_mismatches = sum(
+        max(0, int(item["na_mismatches"])) for item in field_summaries.values()
+    )
     rms_values = [
         float(item["rms_absolute_error"])
         for item in field_summaries.values()
@@ -453,9 +460,9 @@ def _audit_pair(
     summary = {
         "rows": rows,
         "exact_numeric": exact_stage,
-        "channel_mismatches": ch_mis_val,
-        "mask_mismatches": mask_mis_val,
-        "total_na_mismatches": total_na_mis,
+        "channel_mismatches": ch_mismatches_val,
+        "mask_mismatches": mask_mismatches_val,
+        "total_na_mismatches": total_na_mismatches,
         "total_over_tolerance": total_over_tol,
         "max_absolute_error": max_abs,
         "max_relative_error": max_rel,
