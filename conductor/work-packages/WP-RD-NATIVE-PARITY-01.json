@@ -27,8 +27,6 @@
     {
       "owner": "platform_reference",
       "paths": [
-        "scripts/epic_reference.py",
-        "scripts/tests/test_epic_reference.py",
         "research/contracts/epic-platform-reference-v1.json",
         "research/qualification/rare-disease-foundations-2026-12-14/platform-receipt.json",
         "research/qualification/rare-disease-foundations-2026-12-14/platform-structural-receipt.json",
@@ -55,12 +53,10 @@
     {
       "owner": "statistical_receivers",
       "paths": [
-        "scripts/qualify_mapping_comparators.py",
         "scripts/qualify_technical_arrays.py",
         "scripts/tests/mapping_reference.c",
         "scripts/tests/mapping_reference.R",
         "scripts/tests/technical_array_reference.R",
-        "scripts/tests/test_qualify_mapping_comparators.py",
         "scripts/tests/test_qualify_technical_arrays.py",
         "research/qualification/rare-disease-foundations-2026-12-14/mapping-comparison/",
         "research/qualification/rare-disease-foundations-2026-12-14/review-platform-and-integration.json"
@@ -70,8 +66,6 @@
       "owner": "root",
       "paths": [
         "conductor/work-packages/WP-RD-FOUNDATIONS-01.json",
-        "conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
-        ".github/workflows/rare-disease-foundations.yml",
         "scripts/tests/technical_array_reference.c",
         "research/sesame-rs-roadmap.md",
         "conductor/tracks/t07-backend-qualification/plan.md",
@@ -122,6 +116,8 @@
   "exclusions": [
     "No participant clinical cohort, disease fit, scientific admission or N1/N2 changes. Public cell-line arrays are technical fixtures, not independent donors.",
     "No change to original numerical methods, producer pins or tolerances; no hidden replacement of failed Rust values. Keep specialist C/R reference/fallback separate from optional Rust replacement.",
-    "No raw input or per-probe output redistribution, new paid services, visibility/access changes or third-party contact. Preserve all unrelated package ownership."
+    "No raw input or per-probe output redistribution, new paid services, visibility/access changes or third-party contact. Preserve all unrelated package ownership.",
+    "16 December: after received PR269 atd1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69, the two reference drivers, rare-disease-foundations workflow and this manifest edit transfer serially to WP-ASSURANCE-01 for bounded ASan/UBSan qualification. All remaining paths, active status, scientific/reference inputs, original C bytes, numerical assertions and acceptance conditions remain unchanged. This is no scientific promotion or new execution permission.",
+    "After PR269 receiving at d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69, the existing EPIC and mapping driver tests are serially owned by WP-ASSURANCE-01 for sanitizer-mode/resource regressions. Scientific fixtures, acceptance and all other paths remain unchanged."
   ]
 }

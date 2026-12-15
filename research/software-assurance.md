@@ -14,8 +14,12 @@ owns the remaining work; no new readiness register is introduced here.
   for Actions/Python/Rust, scoped Python OpenGrep, publisher-runtime inventory
   and Grype. Successful execution does not mean every finding is absent.
 - **ALint:** the upstream OSS baseline and GitHub Actions structure rules,
-  with their native warning/info/error levels. No baseline suppressions or
-  automatic fixes are applied. Operational and analysis failures remain errors.
+  with their native warning/info/error levels. The conduct-policy adoption and
+  sole-maintainer CODEOWNERS address two governance findings. Eleven remaining
+  formatting notes concern exact provider snapshots or retained execution
+  evidence; their original bytes and visible findings are preserved.
+  No baseline suppressions or automatic fixes are applied. Operational and
+  analysis failures remain errors.
 - **RepoHealth:** a dated, advisory maintenance/hygiene report from full Git
   history. It does not run the test suite, qualify scientific methods or impose
   a score threshold. Activity-related scores can change with the evaluation date.
@@ -74,6 +78,19 @@ The repaired capture observes the actual assessment requests and preserves
 bounded status evidence without recording credentials or response bodies.
 No numeric FAIR badge is published from the unreliable historical result.
 
+The 16 December followthrough qualifies upstream howfairis commit
+`e0282bbc28ab065d27f1afe62c9c5d8d876be032`, which contains its merged OpenSSF
+URL fix and retains compatible dependency ranges. Its own package version is
+still 0.14.2; the capture also records the exact upstream source revision.
+The hash-locked existing runtime has no known findings in the actual pip-audit
+run. The native assessment of source `acff81187f583a468b25f25f383148b44ec2cdd0`
+reports **4/5**: repository, licence, citation and checklist are detected;
+registry registration remains absent. HTTP evidence contains no operational
+failure. This dated result is advisory, with no override or automatic pass.
+The newer 0.15.0 release was evaluated but not adopted because its dependency
+constraints require vulnerable Pygments and Requests versions. See the
+[followthrough qualification](qualification/assurance-followthrough-2026-12-16/README.md).
+
 Software metadata checks do not establish research-data FAIRness, source rights,
 biological independence or clinical validation. Dataset-specific metadata,
 access conditions, reproducibility and admission remain in their existing
@@ -87,12 +104,27 @@ Imported code, terminology and research data retain their own terms; see
 relicensing follows from the root licence.
 
 Use [CITATION.cff](../CITATION.cff) and the exact source revision for citation.
-The [release guide](software-release.md) records the remaining versioned release,
-archive-rights, external account and DOI steps. Prepared metadata is not a
-published release or DOI. Existing trusted metadata attestations retain their
-exact subject and workflow scope; no SLSA level is asserted.
+The [release guide](software-release.md) and
+[source preview guide](../SOFTWARE_RELEASE.md) define the selected catalogue
+archive, its complete component tests and source-specific reference rights.
+Prepared metadata is not a published release or DOI. Existing trusted metadata
+attestations retain their exact subject and workflow scope; no SLSA level is asserted.
 
 Zenodo's GitHub connection is enabled for this repository after the owner's
 authorization, and its saved settings show ON. No software release or DOI has
 been created. Review the archive's source-specific rights and release metadata
 before publishing the first tagged release, which will trigger preservation.
+
+## Current verification and provider settings
+
+The 16 December continuation restores the previously accepted fail-closed
+installed-hook replay. A change received through PR #331 had ignored a failed
+commit and a mismatched replay tree; PR #332 repaired only its final newline.
+Actual shell failure injection reproduces both false successes and verifies
+that the restored block rejects them. Full candidate and receiving checks
+remain required; those controls do not replace actual native-hook execution.
+
+GitHub private vulnerability reporting, secret scanning and push protection
+were observed enabled. Dependabot alerts were off and were enabled with a saved
+provider confirmation on 16 December. Existing update automation and branch
+approval requirements remain under the established repository policy.

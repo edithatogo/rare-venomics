@@ -786,11 +786,21 @@ jobs:
               mkdir /tmp/blas-query
               cp /diagnostic/blas_rounding_state.c /tmp/blas-query/
               cd /tmp/blas-query
-              PKG_LIBS=-ldl R CMD SHLIB blas_rounding_state.c > /out/compile.log 2>&1
+              flags="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+              PKG_CFLAGS="$flags" PKG_LIBS="$flags -ldl" R CMD SHLIB blas_rounding_state.c > /out/compile.log 2>&1
+              read -r -a compiler <<< "$(R CMD config CC)"
+              asan=$("${compiler[@]}" -print-file-name=libasan.so)
+              test -f "$asan"
+              printf "%s\n" "$asan" "$flags" > /out/sanitizer-runtime.txt
+              "${compiler[@]}" --version >> /out/sanitizer-runtime.txt
+              sha256sum "$asan" blas_rounding_state.c blas_rounding_state.so >> /out/sanitizer-runtime.txt
               failed=0
               while IFS= read -r core; do
                 mkdir -p "/out/$core"
-                if OPENBLAS_CORETYPE="$core" Rscript --vanilla /diagnostic/qualify_blas_rounding.R \
+                if OPENBLAS_CORETYPE="$core" LD_PRELOAD="$asan" \
+                    ASAN_OPTIONS=halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=2048 \
+                    UBSAN_OPTIONS=halt_on_error=1:exitcode=87:print_stacktrace=1 \
+                    Rscript --vanilla /diagnostic/qualify_blas_rounding.R \
                     /out "$N" "$core" /tmp/blas-query/blas_rounding_state.so > "/out/$core/run.log" 2>&1; then
                   echo 0 > "/out/$core/exit.txt"
                 else

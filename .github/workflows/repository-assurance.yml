@@ -381,3 +381,61 @@ jobs:
             ${{ runner.temp }}/publisher-sbom
           if-no-files-found: error
           retention-days: 30
+
+  software-source-preview:
+    name: Source archive and extracted catalogue qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Verify the exact source archive before extraction
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/software-source-preview"
+          mkdir -p "$evidence"
+          python3 scripts/software_release.py check-tree
+          cp software-release-manifest.json "$evidence/software-release-manifest.json"
+          git archive --format=zip --prefix=rare-venomics/ HEAD --output "$evidence/source.zip"
+          python3 scripts/software_release.py check-zip --archive "$evidence/source.zip" \
+            | tee "$evidence/archive-verification.json"
+          jq -n --arg source "$(git rev-parse HEAD)" --arg tree "$(git rev-parse 'HEAD^{tree}')" \
+            --arg observed_at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
+            '{source_revision: $source, source_tree: $tree, observed_at: $observed_at,
+              archive_route: "git archive with reviewed export-ignore attributes",
+              publication_executed: false, scientific_admission: false}' > "$evidence/context.json"
+          unzip -q "$evidence/source.zip" -d "$evidence/extracted"
+      - name: Build and test the complete extracted catalogue component
+        shell: bash
+        run: |
+          set -euo pipefail
+          evidence="$RUNNER_TEMP/software-source-preview"
+          export CARGO_TARGET_DIR="$RUNNER_TEMP/catalogue-source-preview-target"
+          rustup toolchain install 1.95.0 --profile minimal > "$evidence/toolchain.log" 2>&1
+          cargo +1.95.0 build --locked --manifest-path \
+            "$evidence/extracted/rare-venomics/tools/catalogue/Cargo.toml" --bins \
+            2>&1 | tee "$evidence/build.log"
+          cargo +1.95.0 test --locked --manifest-path \
+            "$evidence/extracted/rare-venomics/tools/catalogue/Cargo.toml" \
+            2>&1 | tee "$evidence/tests.log"
+          git diff --exit-code
+      - name: Preserve archive membership and extracted execution evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: software-source-preview-${{ github.sha }}
+          path: |
+            ${{ runner.temp }}/software-source-preview/*.json
+            ${{ runner.temp }}/software-source-preview/*.log
+            ${{ runner.temp }}/software-source-preview/source.zip
+          if-no-files-found: error
+          retention-days: 30

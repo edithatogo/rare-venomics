@@ -1,0 +1,3291 @@
+{
+  "schema_version": 1,
+  "artifact": "assurance_followthrough_qualification",
+  "assessment_date": "2026-12-16",
+  "repository": "edithatogo/rare-venomics",
+  "source_base": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "candidate_status": "runtime_sources_locally_qualified_final_metadata_requires_current_hosted_native_replay",
+  "receiving_status": "not_yet_received",
+  "local_baseline": {
+    "schema_version": 1,
+    "quality_level": "strict",
+    "status": "failed",
+    "started_at": "2026-12-15T21:46:46.398563+00:00",
+    "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "coverage_base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "source_tree_sha256": "be0dd14a7a4c6157157559ee442817afc6403cbffeda4fe63df16bf2d877a54d",
+    "dirty_paths": [],
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "architecture": "x86_64",
+    "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "official_owner_device_accepted": false,
+    "github_run_id": null,
+    "github_workflow_ref": null,
+    "runner_name": null,
+    "peak_rss_bytes": null,
+    "limitations": [
+      "Code gates do not establish scientific or owner-device acceptance.",
+      "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+      "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+    ],
+    "verification_scope": "full",
+    "not_applicable_checks": [],
+    "checks": [
+      {
+        "name": "rust-version",
+        "command": [
+          "rustc",
+          "+1.95.0",
+          "--version",
+          "--verbose"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-version.log"
+      },
+      {
+        "name": "python-version",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "--version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.003,
+        "log": "python-version.log"
+      },
+      {
+        "name": "uv-version",
+        "command": [
+          "uv",
+          "--version"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.022,
+        "log": "uv-version.log"
+      },
+      {
+        "name": "cargo-llvm-cov-version",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "--version"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "cargo-llvm-cov-version.log"
+      },
+      {
+        "name": "cargo-audit-version",
+        "command": [
+          "cargo-audit",
+          "--version"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "cargo-audit-version.log"
+      },
+      {
+        "name": "gitleaks-version",
+        "command": [
+          "gitleaks",
+          "version"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "gitleaks-version.log"
+      },
+      {
+        "name": "actionlint-version",
+        "command": [
+          "actionlint",
+          "-version"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "actionlint-version.log"
+      },
+      {
+        "name": "diff",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.015,
+        "log": "diff.log"
+      },
+      {
+        "name": "python-lock",
+        "command": [
+          "uv",
+          "lock",
+          "--check",
+          "--project",
+          "tools/hf-release"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.132,
+        "log": "python-lock.log"
+      },
+      {
+        "name": "contracts",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/check_contracts.py"
+        ],
+        "exit_code": 1,
+        "status": "failed",
+        "elapsed_seconds": 0.514,
+        "log": "contracts.log"
+      },
+      {
+        "name": "workflow-lint",
+        "command": [
+          "actionlint",
+          "-shellcheck="
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "workflow-lint.log"
+      },
+      {
+        "name": "rust-format",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "fmt",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-format.log"
+      },
+      {
+        "name": "rust-clippy",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "clippy",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-clippy.log"
+      },
+      {
+        "name": "rust-test-debug",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-test-debug.log"
+      },
+      {
+        "name": "rust-test-release",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--release"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-test-release.log"
+      },
+      {
+        "name": "rust-doctests",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--doc"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-doctests.log"
+      },
+      {
+        "name": "rust-docs",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "doc",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--no-deps"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-docs.log"
+      },
+      {
+        "name": "sesame-rust-format",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "fmt",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--all",
+          "--",
+          "--check"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-format.log"
+      },
+      {
+        "name": "sesame-rust-clippy",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "clippy",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets",
+          "--",
+          "-D",
+          "warnings"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-clippy.log"
+      },
+      {
+        "name": "sesame-rust-test-debug",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-test-debug.log"
+      },
+      {
+        "name": "sesame-rust-test-release",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets",
+          "--release"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-test-release.log"
+      },
+      {
+        "name": "sesame-rust-doctests",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "test",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--doc"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-doctests.log"
+      },
+      {
+        "name": "sesame-rust-docs",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "doc",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--no-deps"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-docs.log"
+      },
+      {
+        "name": "python-lint",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "."
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.146,
+        "log": "python-lint.log"
+      },
+      {
+        "name": "python-format",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "."
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.17,
+        "log": "python-format.log"
+      },
+      {
+        "name": "python-types",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "pyright"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 27.252,
+        "log": "python-types.log"
+      },
+      {
+        "name": "harness-tests",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/run_harness_tests.py"
+        ],
+        "exit_code": 1,
+        "status": "failed",
+        "elapsed_seconds": 102.116,
+        "log": "harness-tests.log"
+      },
+      {
+        "name": "publisher-tests",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--append",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/hf-release/tests",
+          "-v"
+        ],
+        "exit_code": 1,
+        "status": "failed",
+        "elapsed_seconds": 9.462,
+        "log": "publisher-tests.log"
+      },
+      {
+        "name": "limma-consumer-contract",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--append",
+          "scripts/qualify_limma.py",
+          "--output",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest"
+        ],
+        "exit_code": 1,
+        "status": "failed",
+        "elapsed_seconds": 4.38,
+        "log": "limma-consumer-contract.log"
+      },
+      {
+        "name": "python-coverage",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "xml",
+          "-o",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/python-coverage.xml"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 4.873,
+        "log": "python-coverage.log"
+      },
+      {
+        "name": "python-coverage-summary",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "report"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 3.117,
+        "log": "python-coverage-summary.log"
+      },
+      {
+        "name": "rust-coverage",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--all-features",
+          "--all-targets",
+          "--lcov",
+          "--output-path",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/rust-lcov.info"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.002,
+        "log": "rust-coverage.log"
+      },
+      {
+        "name": "rust-advisories",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "audit",
+          "--file",
+          "tools/catalogue/Cargo.lock",
+          "--deny",
+          "warnings"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-advisories.log"
+      },
+      {
+        "name": "rust-coverage-xml",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "report",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--cobertura",
+          "--output-path",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/rust-coverage.xml"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-coverage-xml.log"
+      },
+      {
+        "name": "sesame-rust-coverage",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--workspace",
+          "--no-default-features",
+          "--all-targets",
+          "--lcov",
+          "--output-path",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/sesame-rust-lcov.info"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.0,
+        "log": "sesame-rust-coverage.log"
+      },
+      {
+        "name": "sesame-rust-advisories",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "audit",
+          "--file",
+          "tools/sesame-rs/Cargo.lock",
+          "--deny",
+          "warnings"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-advisories.log"
+      },
+      {
+        "name": "sesame-rust-coverage-xml",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "llvm-cov",
+          "report",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--cobertura",
+          "--output-path",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-coverage-xml.log"
+      },
+      {
+        "name": "sesame-rust-dependency-inventory",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "metadata",
+          "--manifest-path",
+          "tools/sesame-rs/Cargo.toml",
+          "--locked",
+          "--no-default-features",
+          "--format-version",
+          "1"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "sesame-rust-dependency-inventory.log"
+      },
+      {
+        "name": "patch-coverage",
+        "command": [
+          "diff-cover",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/python-coverage.xml",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/rust-coverage.xml",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml",
+          "--compare-branch",
+          "acff81187f583a468b25f25f383148b44ec2cdd0",
+          "--include-untracked",
+          "--branch-coverage",
+          "--fail-under",
+          "90"
+        ],
+        "exit_code": 1,
+        "status": "failed",
+        "elapsed_seconds": 0.342,
+        "log": "patch-coverage.log"
+      },
+      {
+        "name": "python-advisories",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "pip_audit",
+          "--strict",
+          "--progress-spinner",
+          "off",
+          "--format",
+          "cyclonedx-json",
+          "--output",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/python-sbom.json"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 7.12,
+        "log": "python-advisories.log"
+      },
+      {
+        "name": "rust-dependency-inventory",
+        "command": [
+          "cargo",
+          "+1.95.0",
+          "metadata",
+          "--manifest-path",
+          "tools/catalogue/Cargo.toml",
+          "--locked",
+          "--format-version",
+          "1"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.001,
+        "log": "rust-dependency-inventory.log"
+      },
+      {
+        "name": "source-secrets",
+        "command": [
+          "gitleaks",
+          "dir",
+          "/tmp/atlas-source-scan-eeieb_gf/source",
+          "--no-banner",
+          "--redact=100",
+          "--config",
+          "/tmp/atlas-source-scan-eeieb_gf/default.toml",
+          "--gitleaks-ignore-path",
+          "/tmp/atlas-source-scan-eeieb_gf/empty-ignore",
+          "--ignore-gitleaks-allow"
+        ],
+        "exit_code": 127,
+        "status": "failed",
+        "elapsed_seconds": 0.004,
+        "log": "source-secrets.log"
+      },
+      {
+        "name": "complete-history",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-c",
+          "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 0.055,
+        "log": "complete-history.log"
+      },
+      {
+        "name": "history-secrets",
+        "command": [
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/hooks.py",
+          "scan-history"
+        ],
+        "exit_code": 2,
+        "status": "failed",
+        "elapsed_seconds": 0.127,
+        "log": "history-secrets.log"
+      },
+      {
+        "name": "artifact-rust-lcov.info",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "artifact-rust-coverage.xml",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "artifact-sesame-rust-lcov.info",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "artifact-sesame-rust-coverage.xml",
+        "status": "failed",
+        "exit_code": 1
+      }
+    ],
+    "failed_checks": [
+      "rust-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "contracts",
+      "workflow-lint",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "sesame-rust-format",
+      "sesame-rust-clippy",
+      "sesame-rust-test-debug",
+      "sesame-rust-test-release",
+      "sesame-rust-doctests",
+      "sesame-rust-docs",
+      "harness-tests",
+      "publisher-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "sesame-rust-coverage",
+      "sesame-rust-advisories",
+      "sesame-rust-coverage-xml",
+      "sesame-rust-dependency-inventory",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "source-secrets",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml",
+      "artifact-sesame-rust-lcov.info",
+      "artifact-sesame-rust-coverage.xml"
+    ],
+    "elapsed_seconds": 161.022,
+    "completed_at": "2026-12-15T21:49:27.420582+00:00"
+  },
+  "local_tooling_repair": {
+    "python": "3.15.2",
+    "rust": "1.95.0",
+    "uv": "0.13.15",
+    "privacy_source": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+    "installed_native_hook": true,
+    "configuration": "scripts/hooks.py install with clean external scanner and isolated runtime",
+    "full_candidate_verification": "required_after_final_source",
+    "historical_objects": {
+      "initial_failure": "The partial clone lacked historical publisher/source blobs in local test clones; the preserved initial run therefore failed those readback tests.",
+      "repair": "Hydrated the exact frozen baseline objects, then completed git fetch --refetch --no-filter origin main. No source assertions changed.",
+      "targeted_validation": {
+        "command": "python -m unittest discover -s tools/hf-release/tests -p test_metadata_verification.py -v",
+        "tests": 14,
+        "status": "passed",
+        "elapsed_seconds": 7.639
+      }
+    },
+    "nested_clone_tls": {
+      "initial_failure": "The nested limma clone did not inherit the repository-local trusted CA configuration.",
+      "repair": "Set GIT_SSL_CAINFO and SSL_CERT_FILE to the managed CA bundle for subprocesses; certificate verification remains enabled.",
+      "targeted_validation": {
+        "command": "python scripts/qualify_limma.py --output artifacts/verification/limma-environment-recheck",
+        "status": "passed",
+        "source_revision": "c08c53943a7acb9c6a1152df8d79e27cffe7199b",
+        "manifest_sha256": "bd3b5c667459851559f9da3a6248af9b0a52a965e4101d4cdbe5d21014cd4e48"
+      }
+    }
+  },
+  "native_hook_regression": {
+    "schema_version": 1,
+    "scope": "Exact extracted shell control-flow qualification; synthetic hooks only. Does not replace actual repository native-hook, Strict, privacy or receiving gates.",
+    "command": [
+      "python3",
+      "/tmp/rare-venomics-hook-restoration-20261216/qualify-native-hook-control.py"
+    ],
+    "source_repository": "edithatogo/rare-venomics",
+    "introducing_commit": "e98c1b70c6886d70b6b6b0df14438268adcb5ac1",
+    "prior_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "prior_workflow_blob": "2d143ced55cc04b7393d456919dfd9131974bb8a",
+    "prior_workflow_sha256": "75d712e0d0d06e4a29df1b84982aa6c7b9afe1a19c7fe5d079230de090c35428",
+    "accepted_revision": "1de18a28fa591722af080705d2937ee127a4f223",
+    "restored_workflow_blob": "c8d9e513d034f5d0a3529805758ab8bfe1bb9e70",
+    "restored_workflow_sha256": "96141e30a983318edefdfaaf31a8ed912e716a75b7e60e1e30807bcbe1126175",
+    "restored_workflow_bytes": 6220,
+    "identical_to_accepted_source": true,
+    "script_sha256": {
+      "before": "bf6cc8c0272d9871505ac5af2519f0f09cfad2e3028e500009c207d32d671460",
+      "after": "cc72177009045702d5ed76c484db4f9c2b252c34a025318b5ddbeffc0615af61"
+    },
+    "git_version": "git version 2.56.1",
+    "cases": [
+      {
+        "label": "before",
+        "scenario": "hook_failure",
+        "command": [
+          "bash",
+          "--noprofile",
+          "--norc",
+          "/tmp/rare-venomics-hook-restoration-20261216/before-replay.sh"
+        ],
+        "fixture": "invented two-commit Git repository with installed synthetic pre-commit hook",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "installed_hook_invoked": true,
+        "native_hook_receipt": {
+          "base": "24e4f0434844f385a55a27ffa25dd8e61bea0d7e",
+          "candidate": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+          "tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+          "replay_commit": "24e4f0434844f385a55a27ffa25dd8e61bea0d7e",
+          "hook_passed": false
+        },
+        "candidate": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+        "candidate_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_final_head": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+        "actual_final_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_replay_tree": "01b99c0bd3d3637fce38e0d2e56a6e3d72da4cfe",
+        "acceptance_identity_verified": false,
+        "stdout_stderr_log": "/tmp/rare-venomics-hook-restoration-20261216/before-hook_failure.log",
+        "stdout_stderr_sha256": "eecc910353204b3b3ececc1b2aca11e76cbde475ce63a0a36995e2142c897c78"
+      },
+      {
+        "label": "before",
+        "scenario": "tree_mismatch",
+        "command": [
+          "bash",
+          "--noprofile",
+          "--norc",
+          "/tmp/rare-venomics-hook-restoration-20261216/before-replay.sh"
+        ],
+        "fixture": "invented two-commit Git repository with installed synthetic pre-commit hook",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "installed_hook_invoked": true,
+        "native_hook_receipt": {
+          "base": "24e4f0434844f385a55a27ffa25dd8e61bea0d7e",
+          "candidate": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+          "tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+          "replay_commit": "7ef03b8508dc8d882864514cae501308f4d00b58",
+          "hook_passed": true
+        },
+        "candidate": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+        "candidate_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_final_head": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+        "actual_final_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_replay_tree": "6973cffd1c8823aa6a2d6288b11d4a6313e88711",
+        "acceptance_identity_verified": false,
+        "stdout_stderr_log": "/tmp/rare-venomics-hook-restoration-20261216/before-tree_mismatch.log",
+        "stdout_stderr_sha256": "08368d33a402b441eb4b1117d32067af83ec82fd75ac69fa048bc412be21af13"
+      },
+      {
+        "label": "before",
+        "scenario": "success",
+        "command": [
+          "bash",
+          "--noprofile",
+          "--norc",
+          "/tmp/rare-venomics-hook-restoration-20261216/before-replay.sh"
+        ],
+        "fixture": "invented two-commit Git repository with installed synthetic pre-commit hook",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "installed_hook_invoked": true,
+        "native_hook_receipt": {
+          "base": "24e4f0434844f385a55a27ffa25dd8e61bea0d7e",
+          "candidate": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+          "tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+          "replay_commit": "14fdc58db65c1a5e1bb2c1df8a97c17c1f02bcd1",
+          "hook_passed": true
+        },
+        "candidate": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+        "candidate_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_final_head": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+        "actual_final_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_replay_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "acceptance_identity_verified": true,
+        "stdout_stderr_log": "/tmp/rare-venomics-hook-restoration-20261216/before-success.log",
+        "stdout_stderr_sha256": "1a4300ba9295ec72a6322ce22fb0ae9d3db13fffccde6c3e4017bcc32f5db37b"
+      },
+      {
+        "label": "after",
+        "scenario": "hook_failure",
+        "command": [
+          "bash",
+          "--noprofile",
+          "--norc",
+          "/tmp/rare-venomics-hook-restoration-20261216/after-replay.sh"
+        ],
+        "fixture": "invented two-commit Git repository with installed synthetic pre-commit hook",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "installed_hook_invoked": true,
+        "native_hook_receipt": null,
+        "candidate": "999e3c0cee75fee3a11c96f76481d75bbb4ac0a0",
+        "candidate_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_final_head": "24e4f0434844f385a55a27ffa25dd8e61bea0d7e",
+        "actual_final_tree": "01b99c0bd3d3637fce38e0d2e56a6e3d72da4cfe",
+        "actual_replay_tree": null,
+        "acceptance_identity_verified": false,
+        "stdout_stderr_log": "/tmp/rare-venomics-hook-restoration-20261216/after-hook_failure.log",
+        "stdout_stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "label": "after",
+        "scenario": "tree_mismatch",
+        "command": [
+          "bash",
+          "--noprofile",
+          "--norc",
+          "/tmp/rare-venomics-hook-restoration-20261216/after-replay.sh"
+        ],
+        "fixture": "invented two-commit Git repository with installed synthetic pre-commit hook",
+        "exit_code": 1,
+        "expected_exit_code": 1,
+        "installed_hook_invoked": true,
+        "native_hook_receipt": null,
+        "candidate": "afd92d95617e881ce99d58d933ef98dfbbe85b5e",
+        "candidate_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_final_head": "f9f1307ce2ed0cb1c2d4472a9e5395404d55e9aa",
+        "actual_final_tree": "6973cffd1c8823aa6a2d6288b11d4a6313e88711",
+        "actual_replay_tree": null,
+        "acceptance_identity_verified": false,
+        "stdout_stderr_log": "/tmp/rare-venomics-hook-restoration-20261216/after-tree_mismatch.log",
+        "stdout_stderr_sha256": "790c932413742973be6eb386926eac1d4f120e129b4d65aa1f06e9e9c6f79cc5"
+      },
+      {
+        "label": "after",
+        "scenario": "success",
+        "command": [
+          "bash",
+          "--noprofile",
+          "--norc",
+          "/tmp/rare-venomics-hook-restoration-20261216/after-replay.sh"
+        ],
+        "fixture": "invented two-commit Git repository with installed synthetic pre-commit hook",
+        "exit_code": 0,
+        "expected_exit_code": 0,
+        "installed_hook_invoked": true,
+        "native_hook_receipt": {
+          "base": "17774583b4e31e3b349c9147bfd1087d0b8a8de0",
+          "candidate": "afd92d95617e881ce99d58d933ef98dfbbe85b5e",
+          "tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+          "replay_commit": "5dc3918511caa024a0eb2ac55cf1e6822bca7b35",
+          "hook_passed": true
+        },
+        "candidate": "afd92d95617e881ce99d58d933ef98dfbbe85b5e",
+        "candidate_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_final_head": "afd92d95617e881ce99d58d933ef98dfbbe85b5e",
+        "actual_final_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "actual_replay_tree": "e8b5491ece13d5874d15dfcab9788dc1c9685203",
+        "acceptance_identity_verified": true,
+        "stdout_stderr_log": "/tmp/rare-venomics-hook-restoration-20261216/after-success.log",
+        "stdout_stderr_sha256": "12149d147cdc1a94fab145bd406e3b8db05d69c195dc6f105fc3fbc4d0b53d0e"
+      }
+    ],
+    "all_assertions_passed": true
+  },
+  "fair": {
+    "source": {
+      "revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+      "url": "https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz",
+      "size": 156532,
+      "sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244"
+    },
+    "assessment": {
+      "artifacts": [
+        {
+          "path": "stdout.log",
+          "sha256": "83d9392083971dcb82e9a6b9b1642f44bd36732a678528f8a8f7d5b767ecd1ec",
+          "size_bytes": 1059
+        },
+        {
+          "path": "stderr.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_bytes": 0
+        },
+        {
+          "path": "http-evidence.json",
+          "sha256": "db394a188361240f34e2446ee7c99ed4c2ad73c8e65bd92a0867d8ec49a29502",
+          "size_bytes": 2262
+        }
+      ],
+      "badge_call_to_action": "missing_badge",
+      "calculated_parts": 4,
+      "categories": {
+        "checklist": true,
+        "citation": true,
+        "license": true,
+        "registry": false,
+        "repository": true
+      },
+      "certification": false,
+      "command": [
+        "--branch",
+        "acff81187f583a468b25f25f383148b44ec2cdd0",
+        "https://github.com/edithatogo/rare-venomics"
+      ],
+      "completed_at_utc": "2026-12-15T21:59:10.463620+00:00",
+      "environment": {
+        "Pygments": "2.21.0",
+        "backoff": "1.11.1",
+        "beautifulsoup4": "4.15.0",
+        "certifi": "2026.11.20",
+        "charset-normalizer": "3.5.3",
+        "click": "7.1.2",
+        "colorama": "0.4.6",
+        "docutils": "0.16",
+        "howfairis": "0.14.2",
+        "idna": "3.21",
+        "ratelimit": "2.2.1",
+        "requests": "2.34.2",
+        "ruamel.yaml": "0.16.13",
+        "setuptools": "84.2.1",
+        "soupsieve": "4.1.5",
+        "typing_extensions": "4.16.0",
+        "urllib3": "2.8.0",
+        "voluptuous": "0.11.7"
+      },
+      "errors": [],
+      "execution_method": "isolated_pinned_console_entrypoint_with_http_observation",
+      "execution_outcome": "process_exited",
+      "github_api_authentication": "anonymous",
+      "github_or_gitlab_credentials_supplied": false,
+      "launch_error_type": null,
+      "network_transport_environment_keys": [
+        "ALL_PROXY",
+        "HTTPS_PROXY",
+        "HTTP_PROXY",
+        "NO_PROXY",
+        "REQUESTS_CA_BUNDLE",
+        "SSL_CERT_FILE",
+        "all_proxy",
+        "http_proxy",
+        "https_proxy",
+        "no_proxy"
+      ],
+      "owner_acceptance": false,
+      "possible_parts": 5,
+      "python_version": "3.12.16",
+      "raw_exit_code": 1,
+      "registry_acceptance": false,
+      "repo_configuration": "normal exact-source .howfairis.yml semantics; absence is recorded",
+      "repository": "https://github.com/edithatogo/rare-venomics",
+      "runner_sha256": "4db6aa2e88f698bfc554bb24c4dc24632b0976e8a147cace788fb6445a4cf388",
+      "schema_version": 1,
+      "source_files": [
+        {
+          "path": "README.md",
+          "present": true,
+          "sha256": "c83ec2831cf7e9cda5ea4570faf992752cb9235388ebb372df10648c9d044748",
+          "size_bytes": 16766
+        },
+        {
+          "path": "LICENSE",
+          "present": true,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "size_bytes": 11358
+        },
+        {
+          "path": "CITATION.cff",
+          "present": true,
+          "sha256": "efa93a052af72a31bf4bc5146f55ac6b1975de78465eff0115969047c875b39b",
+          "size_bytes": 377
+        },
+        {
+          "path": "codemeta.json",
+          "present": true,
+          "sha256": "5847a578039388f5ae82edf030b79d3379e6d10d7f2d665d9e985c86df26c695",
+          "size_bytes": 687
+        },
+        {
+          "path": ".howfairis.yml",
+          "present": false
+        }
+      ],
+      "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+      "started_at_utc": "2026-12-15T21:58:25.343111+00:00",
+      "status": "assessment_completed_advisory",
+      "tool": "howfairis",
+      "tool_source_revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+      "tool_version": "0.14.2"
+    },
+    "installed_environment_audit": {
+      "dependencies": [
+        {
+          "name": "backoff",
+          "version": "1.11.1",
+          "vulns": []
+        },
+        {
+          "name": "beautifulsoup4",
+          "version": "4.15.0",
+          "vulns": []
+        },
+        {
+          "name": "certifi",
+          "version": "2026.11.20",
+          "vulns": []
+        },
+        {
+          "name": "charset-normalizer",
+          "version": "3.5.3",
+          "vulns": []
+        },
+        {
+          "name": "click",
+          "version": "7.1.2",
+          "vulns": []
+        },
+        {
+          "name": "colorama",
+          "version": "0.4.6",
+          "vulns": []
+        },
+        {
+          "name": "docutils",
+          "version": "0.16",
+          "vulns": []
+        },
+        {
+          "name": "howfairis",
+          "version": "0.14.2",
+          "vulns": []
+        },
+        {
+          "name": "idna",
+          "version": "3.21",
+          "vulns": []
+        },
+        {
+          "name": "pygments",
+          "version": "2.21.0",
+          "vulns": []
+        },
+        {
+          "name": "ratelimit",
+          "version": "2.2.1",
+          "vulns": []
+        },
+        {
+          "name": "requests",
+          "version": "2.34.2",
+          "vulns": []
+        },
+        {
+          "name": "ruamel-yaml",
+          "version": "0.16.13",
+          "vulns": []
+        },
+        {
+          "name": "setuptools",
+          "version": "84.2.1",
+          "vulns": []
+        },
+        {
+          "name": "soupsieve",
+          "version": "4.1.5",
+          "vulns": []
+        },
+        {
+          "name": "typing-extensions",
+          "version": "4.16.0",
+          "vulns": []
+        },
+        {
+          "name": "urllib3",
+          "version": "2.8.0",
+          "vulns": []
+        },
+        {
+          "name": "voluptuous",
+          "version": "0.11.7",
+          "vulns": []
+        }
+      ],
+      "fixes": []
+    },
+    "pinned_upstream_tests": {
+      "passed": 2,
+      "invocation": "python scripts/tests/test_assurance_fair.py --pinned-upstream",
+      "scope": "real installed upstream CLI with invented HTTP responses; current official badge recognition and missing-badge negative; swallowed API failures retained as operational failure"
+    },
+    "runner_tests": {
+      "passed": 18,
+      "invocation": "python scripts/tests/test_assurance_fair.py"
+    },
+    "rejected_release": {
+      "version": "0.15.0",
+      "upstream_revision": "09f3bea4f13c80f52c59c326b5dd9f93354b40a2",
+      "archive_sha256": "7afef79174a4843e875e71201c9a1a14f8e73fc5a90131a052205063ef528bf2",
+      "reason": "Native package constraints require Pygments2.18 and Requests2.32; actual audit finds known vulnerabilities. No constraints or audit result was suppressed.",
+      "audit": {
+        "dependencies": [
+          {
+            "name": "backoff",
+            "version": "2.2.1",
+            "vulns": []
+          },
+          {
+            "name": "beautifulsoup4",
+            "version": "4.12.3",
+            "vulns": []
+          },
+          {
+            "name": "certifi",
+            "version": "2026.11.20",
+            "vulns": []
+          },
+          {
+            "name": "charset-normalizer",
+            "version": "3.5.3",
+            "vulns": []
+          },
+          {
+            "name": "click",
+            "version": "8.1.8",
+            "vulns": []
+          },
+          {
+            "name": "colorama",
+            "version": "0.4.6",
+            "vulns": []
+          },
+          {
+            "name": "docutils",
+            "version": "0.21.2",
+            "vulns": []
+          },
+          {
+            "name": "howfairis",
+            "skip_reason": "Dependency not found on PyPI and could not be audited: howfairis (0.15.0)"
+          },
+          {
+            "name": "idna",
+            "version": "3.22",
+            "vulns": []
+          },
+          {
+            "name": "pygments",
+            "version": "2.18.0",
+            "vulns": [
+              {
+                "id": "PYSEC-2026-2987",
+                "fix_versions": [
+                  "2.20.0"
+                ],
+                "aliases": [
+                  "CVE-2026-4539",
+                  "GHSA-5239-wwwm-4pmq"
+                ],
+                "description": "A security flaw has been discovered in pygments before 2.20.0. The impacted element is the function AdlLexer of the file pygments/lexers/archetype.py. The manipulation results in inefficient regular expression complexity. The attack is only possible with local access. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet."
+              },
+              {
+                "id": "PYSEC-2026-2987",
+                "fix_versions": [
+                  "2.20.0"
+                ],
+                "aliases": [
+                  "CVE-2026-4539",
+                  "GHSA-5239-wwwm-4pmq"
+                ],
+                "description": "A security flaw has been discovered in pygments before 2.20.0. The impacted element is the function AdlLexer of the file pygments/lexers/archetype.py. The manipulation results in inefficient regular expression complexity. The attack is only possible with local access. The exploit has been released to the public and may be used for attacks. The project was informed of the problem early through an issue report but has not responded yet."
+              }
+            ]
+          },
+          {
+            "name": "ratelimit",
+            "version": "2.2.1",
+            "vulns": []
+          },
+          {
+            "name": "requests",
+            "version": "2.32.5",
+            "vulns": [
+              {
+                "id": "PYSEC-2026-2275",
+                "fix_versions": [
+                  "2.33.0"
+                ],
+                "aliases": [
+                  "GHSA-gc5v-m9x4-r6x2",
+                  "CVE-2026-25645"
+                ],
+                "description": "### Impact The `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one.  ### Affected usages **Standard usage of the Requests library is not affected by this vulnerability.** Only applications that call `extract_zipped_paths()` directly are impacted.  ### Remediation Upgrade to at least Requests 2.33.0, where the library now extracts files to a non-deterministic location.  If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access."
+              },
+              {
+                "id": "PYSEC-2026-2275",
+                "fix_versions": [
+                  "2.33.0"
+                ],
+                "aliases": [
+                  "GHSA-gc5v-m9x4-r6x2",
+                  "CVE-2026-25645"
+                ],
+                "description": "Requests is a HTTP library. Prior to version 2.33.0, the `requests.utils.extract_zipped_paths()` utility function uses a predictable filename when extracting files from zip archives into the system temporary directory. If the target file already exists, it is reused without validation. A local attacker with write access to the temp directory could pre-create a malicious file that would be loaded in place of the legitimate one. Standard usage of the Requests library is not affected by this vulnerability. Only applications that call `extract_zipped_paths()` directly are impacted. Starting in version 2.33.0, the library extracts files to a non-deterministic location. If developers are unable to upgrade, they can set `TMPDIR` in their environment to a directory with restricted write access."
+              }
+            ]
+          },
+          {
+            "name": "ruamel-yaml",
+            "version": "0.18.17",
+            "vulns": []
+          },
+          {
+            "name": "ruamel-yaml-clib",
+            "version": "0.2.15",
+            "vulns": []
+          },
+          {
+            "name": "setuptools",
+            "version": "84.2.1",
+            "vulns": []
+          },
+          {
+            "name": "soupsieve",
+            "version": "4.1.5",
+            "vulns": []
+          },
+          {
+            "name": "urllib3",
+            "version": "2.8.1",
+            "vulns": []
+          },
+          {
+            "name": "voluptuous",
+            "version": "0.15.2",
+            "vulns": []
+          }
+        ],
+        "fixes": []
+      }
+    },
+    "installed_source_identity_repair": {
+      "review_finding": "QPR-ROOT-01: version 0.14.2 alone cannot distinguish the upstream OpenSSF fix from the older PyPI release.",
+      "controls": {
+        "runner_tests": 22,
+        "status": "passed",
+        "actual_legacy_package": {
+          "version": "0.14.2",
+          "expected_source_revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+          "legacy_installation": true,
+          "rejected_as_expected": true,
+          "reason": "howfairis direct-source installation metadata is missing or oversized"
+        },
+        "type_check": "0 errors, 0 warnings"
+      },
+      "assessment": {
+        "artifacts": [
+          {
+            "path": "stdout.log",
+            "sha256": "2efbdebaa10434c8528e4b677673690b83fee4b70431bdfcc6fa263cd6233052",
+            "size_bytes": 1059
+          },
+          {
+            "path": "stderr.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size_bytes": 0
+          },
+          {
+            "path": "http-evidence.json",
+            "sha256": "500f27b4ce38803ad08de86fa14abc5ab8f04d33ccdacb5a563dd495e12c45b7",
+            "size_bytes": 2262
+          }
+        ],
+        "badge_call_to_action": "missing_badge",
+        "calculated_parts": 4,
+        "categories": {
+          "checklist": true,
+          "citation": true,
+          "license": true,
+          "registry": false,
+          "repository": true
+        },
+        "certification": false,
+        "command": [
+          "--branch",
+          "9c37b75adde32431664aa82a349d778319daf04e",
+          "https://github.com/edithatogo/rare-venomics"
+        ],
+        "completed_at_utc": "2026-12-15T22:31:11.090813+00:00",
+        "environment": {
+          "Pygments": "2.21.0",
+          "backoff": "1.11.1",
+          "beautifulsoup4": "4.15.0",
+          "certifi": "2026.11.20",
+          "charset-normalizer": "3.5.3",
+          "click": "7.1.2",
+          "colorama": "0.4.6",
+          "docutils": "0.16",
+          "howfairis": "0.14.2",
+          "idna": "3.21",
+          "ratelimit": "2.2.1",
+          "requests": "2.34.2",
+          "ruamel.yaml": "0.16.13",
+          "setuptools": "84.2.1",
+          "soupsieve": "4.1.5",
+          "typing_extensions": "4.16.0",
+          "urllib3": "2.8.0",
+          "voluptuous": "0.11.7"
+        },
+        "errors": [],
+        "execution_method": "isolated_pinned_console_entrypoint_with_http_observation",
+        "execution_outcome": "process_exited",
+        "github_api_authentication": "anonymous",
+        "github_or_gitlab_credentials_supplied": false,
+        "launch_error_type": null,
+        "network_transport_environment_keys": [
+          "ALL_PROXY",
+          "HTTPS_PROXY",
+          "HTTP_PROXY",
+          "NO_PROXY",
+          "REQUESTS_CA_BUNDLE",
+          "SSL_CERT_FILE",
+          "all_proxy",
+          "http_proxy",
+          "https_proxy",
+          "no_proxy"
+        ],
+        "owner_acceptance": false,
+        "possible_parts": 5,
+        "python_version": "3.12.16",
+        "raw_exit_code": 1,
+        "registry_acceptance": false,
+        "repo_configuration": "normal exact-source .howfairis.yml semantics; absence is recorded",
+        "repository": "https://github.com/edithatogo/rare-venomics",
+        "runner_sha256": "09a0ae786757dafc3e16dffe1aba5b534c73156618f5bf54692e5271e34d8495",
+        "schema_version": 1,
+        "source_files": [
+          {
+            "path": "README.md",
+            "present": true,
+            "sha256": "c83ec2831cf7e9cda5ea4570faf992752cb9235388ebb372df10648c9d044748",
+            "size_bytes": 16766
+          },
+          {
+            "path": "LICENSE",
+            "present": true,
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "size_bytes": 11358
+          },
+          {
+            "path": "CITATION.cff",
+            "present": true,
+            "sha256": "efa93a052af72a31bf4bc5146f55ac6b1975de78465eff0115969047c875b39b",
+            "size_bytes": 377
+          },
+          {
+            "path": "codemeta.json",
+            "present": true,
+            "sha256": "5847a578039388f5ae82edf030b79d3379e6d10d7f2d665d9e985c86df26c695",
+            "size_bytes": 687
+          },
+          {
+            "path": ".howfairis.yml",
+            "present": false
+          }
+        ],
+        "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+        "started_at_utc": "2026-12-15T22:30:28.906879+00:00",
+        "status": "assessment_completed_advisory",
+        "tool": "howfairis",
+        "tool_source_identity": {
+          "archive_hash_present_in_installation_metadata": false,
+          "checklist_module_sha256": "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9",
+          "direct_source_url": "https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz",
+          "expected_archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+          "revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+          "scope": "Installed direct-source URL and changed checklist module verified; whole-archive integrity is enforced by the workflow's hash-locked installation."
+        },
+        "tool_source_revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+        "tool_version": "0.14.2"
+      },
+      "scope": "Installed source URL and changed checklist bytes verified; source archive integrity remains the hash-locked installation contract. No registry override."
+    }
+  },
+  "provider_settings": {
+    "observed_date": "2026-12-16",
+    "method": "authenticated Chrome GitHub security overview and settings UI",
+    "url": "https://github.com/edithatogo/rare-venomics/settings/security_analysis",
+    "private_vulnerability_reporting": "enabled",
+    "secret_scanning": "enabled",
+    "push_protection": "enabled",
+    "dependency_graph": "enabled",
+    "dependabot_alerts": {
+      "before": "disabled",
+      "action": "enabled",
+      "after": "enabled",
+      "readback": "Repository settings saved; Dependabot alerts aria-pressed true"
+    },
+    "changed_other_settings": false,
+    "private_report_content_read": false
+  },
+  "alint_baseline": {
+    "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "run_id": 49654392862,
+    "job_id": 152935618171,
+    "artifact_id": 16934540606,
+    "artifact_size_bytes": 47074,
+    "artifact_sha256": "3e6769a89377e3d8709104a77f35e5f358749662ad38386e2dbb96a241dd3014",
+    "version": "0.24.0",
+    "native_rules": 18,
+    "native_notes": 13,
+    "missing_governance": 2,
+    "preserved_source_or_evidence_format_notes": 11,
+    "candidate_result": "requires_native_rerun",
+    "suppression_added": false
+  },
+  "repohealth_baseline": {
+    "run_id": 49654392862,
+    "artifact_id": 16934006603,
+    "artifact_size_bytes": 9292,
+    "artifact_sha256": "10a8e983ce7e7b8dff67d6855f2367ad953c522351fa2d7b39d14ba66f4422c9",
+    "version": "0.5.3",
+    "score": 72,
+    "grade": "B-",
+    "checks": 36,
+    "score_threshold_added": false
+  },
+  "prior_receiving": {
+    "pr": 329,
+    "main_commit": "1de18a28fa591722af080705d2937ee127a4f223",
+    "tree": "bf51f07d26fa3bb767bd1963205a27ccf78ecad5",
+    "all_14_blobs_match": true,
+    "strict_run": 49576079627,
+    "strict_checks_passed": 44,
+    "assurance_run": 49576080159,
+    "assurance_jobs_passed": 9,
+    "fair_run": 49576079578,
+    "publisher_run": 49576079777,
+    "publisher_failed_attempt_preserved": true,
+    "publisher_retry_attempt": 2,
+    "publisher_retry_status": "success",
+    "immutable_hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "scientific_admission": false
+  },
+  "registry_registration": {
+    "status": "not_registered",
+    "implementation_not_a_membership_claim": true,
+    "recommended_registry": "Research Software Directory",
+    "official_access_guidance": "https://research-software-directory.org/documentation/users/getting-access/",
+    "access_requirement": "ORCID sign-in enabled on request or participating SURFconext institution",
+    "external_contact_sent": false,
+    "owner_email_instruction": "Keep the request prepared; do not send",
+    "email_sent": false
+  },
+  "limitations": [
+    "Exact final candidate requires independent review, actual native-hook/full hosted checks and receiving-main verification.",
+    "The source preview must pass exact member verification and extracted build/tests before release/tag/Zenodo publication.",
+    "Personal knowledge, private response/remediation history and unobserved registry membership are not inferred.",
+    "No whole-repository REUSE, software-distribution SLSA level, clinical validation or scientific milestone promotion is claimed."
+  ],
+  "integration_base": "9c37b75adde32431664aa82a349d778319daf04e",
+  "codeql_mock_repair": {
+    "status": "tested_correction_rejected_from_candidate_due_to_immutable_release_payloads",
+    "current_native_findings": 7,
+    "current_disposition": "Retain all seven native findings at their original severity and exact restored source. These are demonstrated offline invented-response routing defects; no production exploit was established. No suppression, provider dismissal or cleared-alert claim.",
+    "attempted_repair_report_sha256": "44d09af3cb53b64862563000ce04a4c85568708b1474efa3b51eeab34f8638d1",
+    "attempted_repair_report": {
+      "schema_version": 1,
+      "task": "Bounded correction of seven native CodeQL test-mock host substring findings",
+      "baseline_source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "native_finding_baseline": "acff81187f583a468b25f25f383148b44ec2cdd0",
+      "native_rule": "py/incomplete-url-substring-sanitization",
+      "native_severity": "7.8",
+      "ownership": {
+        "receiving_package": "WP-ASSURANCE-01",
+        "prior_packages_received": [
+          "WP-VENOM-SOURCE-CONTRACTS-02 (PR246)",
+          "WP-V02-MOLECULAR-REFERENCE-01 (PR241)"
+        ],
+        "authorization": "Root explicitly reserved and assigned only these two test paths for bounded genuine routing correction."
+      },
+      "modified_paths": [
+        "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "files": [
+        {
+          "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+          "before_sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+          "before_git_blob": "11d6bad9b259b7d4a5682102d818ece5c029788c",
+          "after_sha256": "0b56d5b83aa56c320cd45ba9819bb6a8d78bd8f2bf7c33be6a098f8c24fad6de",
+          "after_git_blob": "c3381df39702c26d2b91744e690a50cebd384219",
+          "make_result_fixture_calls_preserved": 14,
+          "top_level_fixture_helpers_preserved": [
+            "make_result"
+          ],
+          "updated_routing_predicates": [
+            {
+              "line": 34,
+              "code": "if parsed_url.hostname == \"rest.uniprot.org\":"
+            },
+            {
+              "line": 52,
+              "code": "if parsed_url.hostname == \"reactome.org\":"
+            },
+            {
+              "line": 58,
+              "code": "if parsed_url.hostname == \"api.fda.gov\":"
+            },
+            {
+              "line": 62,
+              "code": "def test_fake_fetcher_rejects_provider_names_outside_the_hostname(self):"
+            },
+            {
+              "line": 151,
+              "code": "if urllib.parse.urlsplit(url).hostname in {\"rest.uniprot.org\", \"reactome.org\"}:"
+            }
+          ]
+        },
+        {
+          "path": "scripts/tests/test_v02_molecular_reference.py",
+          "before_sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+          "before_git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+          "after_sha256": "5430b253fee4e831cfd4ff5cc4c19b8dbcdb105bb3fde29dc7800e1c4de3246b",
+          "after_git_blob": "ee579a6ca96768a17c793633ba52728f80a9d043",
+          "make_result_fixture_calls_preserved": 13,
+          "top_level_fixture_helpers_preserved": [
+            "make_result",
+            "seed_received_pins"
+          ],
+          "updated_routing_predicates": [
+            {
+              "line": 76,
+              "code": "host = urllib.parse.urlsplit(url).hostname"
+            },
+            {
+              "line": 77,
+              "code": "if host == \"rest.uniprot.org\" and \"taxonomy_id%3A6137\" in url:"
+            },
+            {
+              "line": 97,
+              "code": "if host == \"rest.uniprot.org\":"
+            },
+            {
+              "line": 157,
+              "code": "def test_fake_fetcher_rejects_provider_names_outside_the_hostname(self):"
+            }
+          ]
+        }
+      ],
+      "changes": [
+        "Parse URL hostname and use exact provider equality for the seven reported literal substring checks.",
+        "Retain the scientific payloads, top-level fixture helpers, existing taxonomy condition, production modules and process-isolation behavior.",
+        "Add hostile-host suffix, trusted-provider name in foreign URL path, and trusted-provider name in foreign URL query controls for the real fixture misrouting risk."
+      ],
+      "adversarial_controls": {
+        "total": 21,
+        "t06_normal_dispatch": 9,
+        "t06_empty_result_dispatch": 6,
+        "v02_normal_dispatch": 6,
+        "pre_repair": {
+          "command": [
+            "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+            "-m",
+            "unittest",
+            "scripts.tests.test_t06_toxicology_reference_audit.T06ToxicologyAuditTests.test_fake_fetcher_rejects_provider_names_outside_the_hostname",
+            "scripts.tests.test_t06_toxicology_reference_audit.T06ToxicologyAuditTests.test_empty_results_and_canonical_zero_are_valid_observations",
+            "scripts.tests.test_v02_molecular_reference.V02MolecularReferenceTests.test_fake_fetcher_rejects_provider_names_outside_the_hostname"
+          ],
+          "exit_code": 1,
+          "log": "/tmp/rare-venomics-codeql-mock-repair/adversarial-before.log",
+          "failed_subtests": 21,
+          "test_methods": 3,
+          "log_sha256": "da3279cb9bf0fc9fa2a36779a37b36ba5a93883944ceba3e1485591e9391c242"
+        },
+        "after_repair": "All controls pass within the two complete offline modules."
+      },
+      "validation": [
+        {
+          "name": "offline-modules",
+          "command": [
+            "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+            "-m",
+            "unittest",
+            "scripts.tests.test_t06_toxicology_reference_audit",
+            "scripts.tests.test_v02_molecular_reference"
+          ],
+          "exit_code": 0,
+          "log": "/tmp/rare-venomics-codeql-mock-repair/offline-modules.log",
+          "log_sha256": "5f796f416f69c4840496d50987e3dd2043834721a0e794407cd54158c27bc65b"
+        },
+        {
+          "name": "ruff-lint",
+          "command": [
+            "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/ruff",
+            "check",
+            "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "scripts/tests/test_v02_molecular_reference.py"
+          ],
+          "exit_code": 0,
+          "log": "/tmp/rare-venomics-codeql-mock-repair/ruff-lint.log",
+          "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+        },
+        {
+          "name": "ruff-format",
+          "command": [
+            "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/ruff",
+            "format",
+            "--check",
+            "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "scripts/tests/test_v02_molecular_reference.py"
+          ],
+          "exit_code": 0,
+          "log": "/tmp/rare-venomics-codeql-mock-repair/ruff-format.log",
+          "log_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+        },
+        {
+          "name": "diff-check",
+          "command": [
+            "git",
+            "diff",
+            "--check",
+            "--",
+            "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "scripts/tests/test_v02_molecular_reference.py"
+          ],
+          "exit_code": 0,
+          "log": "/tmp/rare-venomics-codeql-mock-repair/diff-check.log",
+          "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "offline_tests_passed": 26,
+      "initial_format_check": {
+        "exit_code": 1,
+        "disposition": "Two newly added with-statements needed Ruff parenthesized wrapping; formatter applied only to the two owned paths, followed by successful lint, format, diff and full module checks.",
+        "log": "/tmp/rare-venomics-codeql-mock-repair/ruff-format-initial.log"
+      },
+      "native_scan_status": "Not rerun locally. The exact seven native finding predicates were repaired, but no zero-finding or provider-closure claim is made until actual candidate CodeQL SARIF is inspected.",
+      "integration_status": "No commit. Root must perform the required full Strict, privacy checks, actual native pre-commit replay and final independent acceptance on the assembled exact candidate.",
+      "source_artifact_directory": "/tmp/rare-venomics-codeql-mock-repair",
+      "tracked_edits_outside_assigned_paths": []
+    },
+    "immutable_boundary_assessment_sha256": "6dd3ea641fa05b021333e7c04d0856a0b9cf066db3fb05348e0aec84c94dbc56",
+    "immutable_boundary_assessment": {
+      "schema_version": 1,
+      "date": "2026-12-16",
+      "base_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "task": "Read-only assessment of native-hook immutable payload failure; no tracked or index edits.",
+      "decision": "Reject the two mock-routing edits from this candidate and restore their exact HEAD bytes after the running hook finishes. Preserve all seven source-bound native CodeQL findings without suppression or severity rewriting.",
+      "root_cause": "Both active test paths are source_path payloads in historical 2026-12-13 release manifest and packaging allowlists, bound by size, SHA256 and Git blob. The earlier ownership handoff did not remove these immutable payload constraints; this dependency was missed in the bounded fix assessment.",
+      "repository_action_performed": false,
+      "observed_files": [
+        {
+          "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+          "manifest": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+          "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+          "packaging": "research/releases/2026-12-13-venom-source-contracts/packaging.json",
+          "packaging_sha256": "e1743c32f7b42fccbef734ba26b08148efeaa1b6adac761e5f0ab4369cb248f3",
+          "pinned_object": {
+            "source_path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "size_bytes": 15060,
+            "sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+            "git_blob": "11d6bad9b259b7d4a5682102d818ece5c029788c",
+            "path_in_repo": "releases/2026-12-13-venom-source-contracts/code/test_t06_toxicology_reference_audit.py",
+            "kind": "metadata",
+            "redistribution_basis": "Owner-authorised repository code, invented fixtures, source-identity review and aggregate-only private mapping QA. No source narrative, individual row/label/prediction, source literal or private mapping is selected. See NOTICE.md."
+          },
+          "HEAD_matches_pinned_size_sha256_blob": true,
+          "codeql_baseline_acff_blob_equals_HEAD": true,
+          "candidate_sha256": "0b56d5b83aa56c320cd45ba9819bb6a8d78bd8f2bf7c33be6a098f8c24fad6de",
+          "candidate_size_bytes": 16278,
+          "candidate_blob": "c3381df39702c26d2b91744e690a50cebd384219"
+        },
+        {
+          "path": "scripts/tests/test_v02_molecular_reference.py",
+          "manifest": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+          "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+          "packaging": "research/releases/2026-12-13-v02-molecular-reference/packaging.json",
+          "packaging_sha256": "73538a8768f3fb9eb3eec849bfdde7be6eee4be9635bf78b26a8d0f1a4df9dc0",
+          "pinned_object": {
+            "source_path": "scripts/tests/test_v02_molecular_reference.py",
+            "size_bytes": 21590,
+            "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+            "git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+            "path_in_repo": "releases/2026-12-13-v02-molecular-reference/code/test_v02_molecular_reference.py",
+            "kind": "metadata",
+            "redistribution_basis": "Owner-authorised repository methods, source-integrity review and accession/length metadata. Raw GenBank bodies, private source archive, full private comparison and all human records are excluded. See NOTICE.md."
+          },
+          "HEAD_matches_pinned_size_sha256_blob": true,
+          "codeql_baseline_acff_blob_equals_HEAD": true,
+          "candidate_sha256": "5430b253fee4e831cfd4ff5cc4c19b8dbcdb105bb3fde29dc7800e1c4de3246b",
+          "candidate_size_bytes": 22272,
+          "candidate_blob": "ee579a6ca96768a17c793633ba52728f80a9d043"
+        }
+      ],
+      "auditor_contract": {
+        "path": "scripts/a04_a06_fair_release_audit.py",
+        "sha256": "1c7003d175d20fd1089d51b7ac8e1f52549dec4c6074f5ea5841c218f08d8bfe",
+        "path_resolution": "_resolve_local_path checks repo-root source_path then manifest-relative source_path and reads the current local bytes.",
+        "verification": "_verify_local_object enforces exact size and SHA256. audit_release_manifests scans every *manifest*.json under research/releases.",
+        "existing_historical_git_blob_or_supersession_switch": false,
+        "reason_new_release_alone_does_not_help": "Old manifests remain in the scan and still resolve the same changed local source paths.",
+        "failing_test": "FairReleaseAuditTests.test_actual_repository_audit_and_determinism"
+      },
+      "minimum_correct_resolution": [
+        "Wait for the running native hook to finish; do not change files underneath it.",
+        "Restore only the two candidate test edits to the exact HEAD bytes identified here, in working tree and index.",
+        "Keep historical manifests, packaging records, auditor and native scanner output unchanged.",
+        "Record the actually successful routing correction and adversarial controls as an attempted fix rejected by the immutable payload boundary; do not claim it landed or closed alerts.",
+        "Retain seven findings as source-bound offline-test dispositions, then re-run the focused actual repository FAIR/release audit and mandatory native-hook/full candidate checks."
+      ],
+      "versioned_route_assessment": "No existing supported version/supersession route permits changing these same paths while keeping all current manifests valid. A future separately owned path/version could preserve the historical bytes, but requires explicit consumer/test migration and qualification; it is a different task and would not clear findings in the preserved frozen source. No such migration is proposed here.",
+      "codeql_disposition": {
+        "native_rule": "py/incomplete-url-substring-sanitization",
+        "native_security_severity": 7.8,
+        "count": 7,
+        "locations": [
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "line": 33,
+            "provider": "rest.uniprot.org"
+          },
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "line": 51,
+            "provider": "reactome.org"
+          },
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "line": 57,
+            "provider": "api.fda.gov"
+          },
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "line": 136,
+            "provider": "rest.uniprot.org"
+          },
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "line": 136,
+            "provider": "reactome.org"
+          },
+          {
+            "path": "scripts/tests/test_v02_molecular_reference.py",
+            "line": 75,
+            "provider": "rest.uniprot.org"
+          },
+          {
+            "path": "scripts/tests/test_v02_molecular_reference.py",
+            "line": 95,
+            "provider": "rest.uniprot.org"
+          }
+        ],
+        "source_binding": "The exact two acff CodeQL baseline blobs equal HEAD and the historical manifest pins.",
+        "applicability": "Real substring host-matching defects in offline mocked provider routing. Adversarial synthetic URLs can select the wrong invented response. No production call path or production exploit was established; these are not automatically certified false positives.",
+        "scanner_handling": "Retain raw SARIF, native severity and locations. No scanner exclusions, suppression comments, alert dismissal or zero-findings assertion.",
+        "future_resolution": "A future fix requires an explicitly supported versioned ownership/consumer path preserving historical payload bytes, with fresh native receiving scans."
+      },
+      "rejected_fix_evidence": {
+        "report": "/tmp/rare-venomics-codeql-mock-repair.json",
+        "sha256": "44d09af3cb53b64862563000ce04a4c85568708b1474efa3b51eeab34f8638d1",
+        "scope": "Earlier actual bounded correction: 26 tests passed after 21 expected adversarial subtest failures in the red phase. This proves the attempted correction, not its admissibility in frozen source payloads.",
+        "patch": "/tmp/rare-venomics-codeql-immutable-boundary/rejected-mock-routing.patch",
+        "patch_sha256": "d2f8b657912a03bed6ea929bc9472d5c848e85db46579ade1ce7a3951706fb0d"
+      },
+      "review_impact": "The final independent root/archive review excluded this reviewer own mock changes, so its reviewed bindings are unaffected by restoring these two excluded files. The assembled composite narrative must record the rejected repair and fresh gate result.",
+      "limitations": [
+        "No file was restored by this read-only assessment.",
+        "The running hook failure is reported by root; this assessment independently verifies the two exact pin mismatches and resolver/verification code.",
+        "No historical manifest was regenerated and no audit scope was relaxed."
+      ]
+    },
+    "rejected_patch": {
+      "sha256": "d2f8b657912a03bed6ea929bc9472d5c848e85db46579ade1ce7a3951706fb0d",
+      "size_bytes": 5977,
+      "applied_to_current_candidate": false,
+      "text": "diff --git a/scripts/tests/test_t06_toxicology_reference_audit.py b/scripts/tests/test_t06_toxicology_reference_audit.py\nindex 11d6bad9..c3381df3 100644\n--- a/scripts/tests/test_t06_toxicology_reference_audit.py\n+++ b/scripts/tests/test_t06_toxicology_reference_audit.py\n@@ -30,8 +30,9 @@ def make_result(url: str, payload: dict[str, object], status: int = 200) -> t06.\n \n class T06ToxicologyAuditTests(unittest.TestCase):\n     def _fake_fetcher(self, url: str) -> t06.FetchResult:\n-        if \"rest.uniprot.org\" in url:\n-            query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)[\"query\"][0]\n+        parsed_url = urllib.parse.urlsplit(url)\n+        if parsed_url.hostname == \"rest.uniprot.org\":\n+            query = urllib.parse.parse_qs(parsed_url.query)[\"query\"][0]\n             gene = re.search(r\"gene_exact:([^)]*)\", query).group(1)\n             return make_result(\n                 url,\n@@ -48,16 +49,30 @@ class T06ToxicologyAuditTests(unittest.TestCase):\n             )\n         if \"esearch.fcgi\" in url:\n             return make_result(url, {\"esearchresult\": {\"count\": \"12\"}})\n-        if \"reactome.org\" in url:\n+        if parsed_url.hostname == \"reactome.org\":\n             return make_result(\n                 url, {\"results\": [{\"entries\": [{\"stId\": \"R-HSA-140877\", \"name\": \"Coagulation\"}]}]}\n             )\n         if \"chembl\" in url:\n             return make_result(url, {\"molecules\": [{\"molecule_chembl_id\": \"CHEMBL679\"}]})\n-        if \"api.fda.gov\" in url:\n+        if parsed_url.hostname == \"api.fda.gov\":\n             return make_result(url, {\"meta\": {\"results\": {\"total\": 42}}})\n         raise AssertionError(f\"Unexpected URL: {url}\")\n \n+    def test_fake_fetcher_rejects_provider_names_outside_the_hostname(self):\n+        query = urllib.parse.urlencode({\"query\": \"(gene_exact:F10)\"})\n+        for provider in (\"rest.uniprot.org\", \"reactome.org\", \"api.fda.gov\"):\n+            for url in (\n+                f\"https://{provider}.example.invalid/?{query}\",\n+                f\"https://example.invalid/{provider}?{query}\",\n+                f\"https://example.invalid/?{query}&provider={provider}\",\n+            ):\n+                with (\n+                    self.subTest(url=url),\n+                    self.assertRaisesRegex(AssertionError, \"Unexpected URL\"),\n+                ):\n+                    self._fake_fetcher(url)\n+\n     def test_run_toxicology_audit_and_main(self):\n         with tempfile.TemporaryDirectory() as folder:\n             root = Path(folder).resolve()\n@@ -133,7 +148,7 @@ class T06ToxicologyAuditTests(unittest.TestCase):\n             root = Path(folder)\n \n             def fetch(url):\n-                if \"rest.uniprot.org\" in url or \"reactome.org\" in url:\n+                if urllib.parse.urlsplit(url).hostname in {\"rest.uniprot.org\", \"reactome.org\"}:\n                     return make_result(url, {\"results\": []})\n                 if \"esearch.fcgi\" in url:\n                     return make_result(url, {\"esearchresult\": {\"count\": \"0\"}})\n@@ -141,6 +156,15 @@ class T06ToxicologyAuditTests(unittest.TestCase):\n                     return make_result(url, {\"molecules\": []})\n                 return make_result(url, {\"meta\": {\"results\": {\"total\": 0}}})\n \n+            for provider in (\"rest.uniprot.org\", \"reactome.org\"):\n+                for url in (\n+                    f\"https://{provider}.example.invalid/\",\n+                    f\"https://example.invalid/{provider}\",\n+                    f\"https://example.invalid/?provider={provider}\",\n+                ):\n+                    with self.subTest(url=url):\n+                        self.assertNotEqual(json.loads(fetch(url).body), {\"results\": []})\n+\n             t06.run_toxicology_audit(root, out_dir=root / \"out\", fetcher=fetch)\n             data = json.loads((root / \"out/toxicology-pgx-reference.json\").read_text())\n             self.assertEqual(data[\"openfda_epinephrine_label_total\"], 0)\ndiff --git a/scripts/tests/test_v02_molecular_reference.py b/scripts/tests/test_v02_molecular_reference.py\nindex cb2b02b7..ee579a6c 100644\n--- a/scripts/tests/test_v02_molecular_reference.py\n+++ b/scripts/tests/test_v02_molecular_reference.py\n@@ -9,6 +9,7 @@ import sys\n import tempfile\n import unittest\n import urllib.error\n+import urllib.parse\n from pathlib import Path\n from unittest.mock import MagicMock, patch\n \n@@ -72,7 +73,8 @@ def seed_received_pins(root: Path) -> Path:\n \n class V02MolecularReferenceTests(unittest.TestCase):\n     def _fake_fetcher(self, url: str) -> v02.FetchResult:\n-        if \"rest.uniprot.org\" in url and \"taxonomy_id%3A6137\" in url:\n+        host = urllib.parse.urlsplit(url).hostname\n+        if host == \"rest.uniprot.org\" and \"taxonomy_id%3A6137\" in url:\n             return make_result(\n                 url,\n                 {\n@@ -92,7 +94,7 @@ class V02MolecularReferenceTests(unittest.TestCase):\n                     ]\n                 },\n             )\n-        if \"rest.uniprot.org\" in url:\n+        if host == \"rest.uniprot.org\":\n             return make_result(\n                 url,\n                 {\n@@ -152,6 +154,19 @@ class V02MolecularReferenceTests(unittest.TestCase):\n             )\n         raise AssertionError(f\"Unexpected URL: {url}\")\n \n+    def test_fake_fetcher_rejects_provider_names_outside_the_hostname(self):\n+        for query in (\"query=taxonomy_id%3A6137\", \"query=venom\"):\n+            for url in (\n+                f\"https://rest.uniprot.org.example.invalid/?{query}\",\n+                f\"https://example.invalid/rest.uniprot.org?{query}\",\n+                f\"https://example.invalid/?{query}&provider=rest.uniprot.org\",\n+            ):\n+                with (\n+                    self.subTest(url=url),\n+                    self.assertRaisesRegex(AssertionError, \"Unexpected URL\"),\n+                ):\n+                    self._fake_fetcher(url)\n+\n     def test_run_audit_writes_expected_artifacts(self):\n         with tempfile.TemporaryDirectory() as folder:\n             root = Path(folder).resolve()\n"
+    },
+    "restored_source_bindings": [
+      {
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "size_bytes": 15060,
+        "sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "git_blob": "11d6bad9b259b7d4a5682102d818ece5c029788c",
+        "matches_historical_payload": true
+      },
+      {
+        "path": "scripts/tests/test_v02_molecular_reference.py",
+        "size_bytes": 21590,
+        "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+        "git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+        "matches_historical_payload": true
+      }
+    ],
+    "historical_manifests_and_auditor_changed": false,
+    "current_scan_status": "Actual candidate CodeQL rerun remains required; unchanged scanned test bytes retain the seven baseline findings."
+  },
+  "software_source_preview": {
+    "schema_version": 1,
+    "status": "verified",
+    "version": "0.1.0-alpha.1",
+    "scope": "Catalogue toolkit source preview with all catalogue tests and two attributed reference projections; no full research snapshot or scientific admission.",
+    "file_count": 28,
+    "manifest_bytes": 8398,
+    "manifest_sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895",
+    "archive_bytes": 82801,
+    "archive_sha256": "28fff4d23c2943010c7e1b1af2ff13c90b8d8179d78cee0a6534377adff25f94",
+    "source_commit_verified": false,
+    "rights_or_scientific_admission_verified": false,
+    "candidate_base": "9c37b75adde32431664aa82a349d778319daf04e",
+    "route": "git archive of isolated selected-source copy with four unreviewed exclusion controls",
+    "isolated_tree": "9af9495d141be152e18c6c816daa6e89a78c1cad",
+    "final_commit_or_github_download_verified": false,
+    "extracted_checks": [
+      {
+        "command": [
+          "/home/agent/.cargo/bin/cargo",
+          "+1.95.0",
+          "build",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/software-release-local/extracted/rare-venomics/tools/catalogue/Cargo.toml",
+          "--bins"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 2.146,
+        "log": "build.log"
+      },
+      {
+        "command": [
+          "/home/agent/.cargo/bin/cargo",
+          "+1.95.0",
+          "test",
+          "--locked",
+          "--offline",
+          "--manifest-path",
+          "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/software-release-local/extracted/rare-venomics/tools/catalogue/Cargo.toml"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.652,
+        "log": "tests.log"
+      }
+    ],
+    "catalogue_tests_passed": 30
+  },
+  "independent_review_initial": {
+    "reviewer": "quality_provenance",
+    "report": {
+      "schema_version": 2,
+      "review_id": "rare-venomics-root-assurance-review-2026-12-16-initial",
+      "candidate_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "scope": "Root-authored FAIR pin/capture/tests, added source-preview workflow job, proposed OpenSSF statements, root README/software-assurance/Conductor/qualification prose, and clarified release metadata. Per-file snapshots define the exact reviewed bytes; this is not a review of the final mutable assembled tree.",
+      "execution_mode": "Actual independent child-agent review in a separate context; no simulated multiple reviewers. Live repository read-only; only temporary review artifacts created.",
+      "reviewers": [
+        {
+          "id": "/root/quality_provenance",
+          "model": "GPT-6 Astra Pro",
+          "roles": [
+            "R05 bioinformatics",
+            "R06 reproducibility governance"
+          ],
+          "independence": "Separate context from root implementation; own CI/governance/mock edits explicitly excluded from approval."
+        }
+      ],
+      "findings": [
+        {
+          "id": "QPR-ROOT-01",
+          "role_id": "R05",
+          "severity": "major",
+          "claim_or_check": "The FAIR receipt records the exact observed howfairis source revision.",
+          "evidence": [
+            "scripts/assurance_fair.py:318-319 at SHA256 4db6aa2e88f698bfc554bb24c4dc24632b0976e8a147cace788fb6445a4cf388",
+            "scripts/assurance_fair.py:405 at the same SHA256",
+            "/tmp/rare-venomics-root-review/source-identity-probe/probe.json",
+            "/tmp/rare-venomics-root-review/probe-fair-source-identity.py"
+          ],
+          "observation": "The reviewed runner checks only importlib.metadata.version == 0.14.2, then copies TOOL_SOURCE_REVISION into the receipt. Both the previously installed PyPI release and the newly pinned upstream archive report 0.14.2. The actual synthetic fault-injection run produced assessment_completed_advisory and claimed e0282bbc while never querying installation source metadata.",
+          "interpretation": "The workflow hash-locked installation supplies real archive integrity evidence, but the standalone runner claims an observed source identity that its own checks do not establish. A stale same-version environment can produce misleading source provenance. This is an evidence-boundary defect, not evidence that the actual inspected installation was wrong.",
+          "recommended_action": "Validate the installed direct_url archive URL and a qualified module/source digest before recording the observed source revision; validate the archive digest when installation metadata supplies it. Add absent/wrong-source and same-version negative controls. Alternatively make the field explicitly expected rather than observed and preserve the separate verified installation evidence.",
+          "status": "open",
+          "author_response": "Root agreed and is implementing source verification and negative controls. Fair source changed during review; its amended bytes require a focused recheck."
+        },
+        {
+          "id": "QPR-ROOT-02",
+          "role_id": "R06",
+          "severity": "minor",
+          "claim_or_check": "OpenSSF candidate policy justifications refer to the actual CONTRIBUTING bytes.",
+          "evidence": [
+            ".bestpractices.json test_policy_justification and tests_documented_added_justification",
+            "CONTRIBUTING.md SHA256 f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1"
+          ],
+          "observation": "Both justifications still record eaf60687138ff27ef79ba87c9ca2d9316dc86e465b41bf49a2e1ea34fb4742c5 while linking mutable main; the conduct-adoption change yields f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1.",
+          "interpretation": "The actual test policy remains present, but its exact-source citation is stale.",
+          "recommended_action": "Update both digests to the reviewed current content or explicitly cite the immutable historical revision for the older digest.",
+          "status": "open",
+          "author_response": "Root agreed to update the stale digest; final readback pending."
+        },
+        {
+          "id": "QPR-ROOT-03",
+          "role_id": "R06",
+          "severity": "observation",
+          "claim_or_check": "The proposed assurance and badge claims remain bounded to actual evidence.",
+          "evidence": [
+            "research/software-assurance.md",
+            "research/qualification/assurance-followthrough-2026-12-16/README.md",
+            "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+            "research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json",
+            ".bestpractices.json"
+          ],
+          "observation": "The recorded real howfairis assessment equals the retained actual JSON, and all three raw FAIR artifact hashes verify. It reports repository/license/citation/checklist true, registry false, and no operational HTTP failure. The proposed OpenSSF updates reference actual acff Strict execution; release-dependent, private-history, personal-knowledge and unmeasured branch-coverage criteria remain open. Seven CodeQL and eight OpenGrep findings remain visible; the docs distinguish advisory/native findings from exploitability. No SLSA level or clinical/scientific acceptance is asserted.",
+          "interpretation": "Apart from QPR-ROOT-01 and QPR-ROOT-02, the inspected prose does not turn configured checks, scanner-green status, prepared release metadata, or synthetic controls into unsupported completion claims.",
+          "recommended_action": "Retain these distinctions during final candidate and receiving updates. Inspect actual native rerun artifacts and provider release/DOI readback before advancing dependent claims.",
+          "status": "resolved"
+        },
+        {
+          "id": "QPR-ROOT-04",
+          "role_id": "R05",
+          "severity": "observation",
+          "claim_or_check": "The new source-preview job qualifies the archive without publishing it or masking command failures.",
+          "evidence": [
+            "/tmp/rare-venomics-root-review/archive-job-review.json",
+            ".github/workflows/repository-assurance.yml SHA256 df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4"
+          ],
+          "observation": "The job inherits contents:read, disables persistent checkout credentials and submodules, has no publication step, verifies the archive before extraction, preserves the manifest outside the archive, builds/tests the extracted catalogue with locked dependencies and pinned Rust, and uses set -euo pipefail around pipelines. Both exact Bash blocks pass bash -n. Artifact upload runs always and fails on missing evidence.",
+          "interpretation": "The workflow control flow and permission boundary support the stated preview gate. Actual archive-verifier correctness and the completed release-agent source remain outside this review and must be independently accepted.",
+          "recommended_action": "Require the completed source-preview job for the exact publication source and review its raw member/build/test evidence; workflow syntax or local fixture tests alone do not qualify a release.",
+          "status": "resolved"
+        }
+      ],
+      "decision": "request_changes_then_focused_recheck",
+      "decision_impact": "QPR-ROOT-01 and QPR-ROOT-02 require repair or an evidence-supported scope correction. Root acknowledged both. The root has started amending FAIR and ownership records; those changed bytes are deliberately not approved by this initial report. The inspected workflow/prose scope is otherwise acceptable subject to exact-source integrated gates.",
+      "source_before_after": {
+        "head": "9c37b75adde32431664aa82a349d778319daf04e",
+        "paths": [
+          {
+            "path": "scripts/assurance_fair.py",
+            "bytes": 17972,
+            "sha256": "4db6aa2e88f698bfc554bb24c4dc24632b0976e8a147cace788fb6445a4cf388",
+            "after_sha256": "602597cb1429253f8b8b2d7eb61f76c417c456474c0ce08cb8da4988270214f2",
+            "after_bytes": 20680,
+            "reviewed_sha256": "4db6aa2e88f698bfc554bb24c4dc24632b0976e8a147cace788fb6445a4cf388",
+            "unchanged_during_review": false,
+            "matches_reviewed_source": false
+          },
+          {
+            "path": "scripts/tests/test_assurance_fair.py",
+            "bytes": 28647,
+            "sha256": "3bf93e367e0ff452d92748c717c35c74735e65447f0b5011d87b1e3214067eae",
+            "after_sha256": "3bf93e367e0ff452d92748c717c35c74735e65447f0b5011d87b1e3214067eae",
+            "after_bytes": 28647,
+            "reviewed_sha256": "3bf93e367e0ff452d92748c717c35c74735e65447f0b5011d87b1e3214067eae",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "tools/assurance-fair/build-requirements.txt",
+            "bytes": 178,
+            "sha256": "48bf2e17bda2c02ec47894aa41c31fce748fb1a88520a9a5ed35486a605e0f4e",
+            "after_sha256": "48bf2e17bda2c02ec47894aa41c31fce748fb1a88520a9a5ed35486a605e0f4e",
+            "after_bytes": 178,
+            "reviewed_sha256": "48bf2e17bda2c02ec47894aa41c31fce748fb1a88520a9a5ed35486a605e0f4e",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "tools/assurance-fair/requirements.txt",
+            "bytes": 2237,
+            "sha256": "2c02bb73e8d73afa5904f4049bccf77f50dd2da92f020cedf3c119b19409d6d9",
+            "after_sha256": "2c02bb73e8d73afa5904f4049bccf77f50dd2da92f020cedf3c119b19409d6d9",
+            "after_bytes": 2237,
+            "reviewed_sha256": "2c02bb73e8d73afa5904f4049bccf77f50dd2da92f020cedf3c119b19409d6d9",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": ".github/workflows/repository-assurance.yml",
+            "bytes": 21675,
+            "sha256": "3b4bf6c46b29d927d2896f08f1975a81fbc57d3c1d8a84537c6861ab59f00a63",
+            "after_sha256": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4",
+            "after_bytes": 21762,
+            "reviewed_sha256": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4",
+            "unchanged_during_review": false,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": ".bestpractices.json",
+            "bytes": 24593,
+            "sha256": "415eb97e37b65418983be98ae46c3dc592f5822bf1c537ffdeb7054a4b9be1b1",
+            "after_sha256": "415eb97e37b65418983be98ae46c3dc592f5822bf1c537ffdeb7054a4b9be1b1",
+            "after_bytes": 24593,
+            "reviewed_sha256": "415eb97e37b65418983be98ae46c3dc592f5822bf1c537ffdeb7054a4b9be1b1",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "CITATION.cff",
+            "bytes": 847,
+            "sha256": "1174934a766d456245d1daa4c5f7e89606d315cb7fda717639ef5c78d0186635",
+            "after_sha256": "fcfb7d103c4c1bda509e44062ed67d11e78bfbdd6c0ad089a69a5c3a7dcc368e",
+            "after_bytes": 977,
+            "reviewed_sha256": "fcfb7d103c4c1bda509e44062ed67d11e78bfbdd6c0ad089a69a5c3a7dcc368e",
+            "unchanged_during_review": false,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "codemeta.json",
+            "bytes": 1082,
+            "sha256": "0fbb09a8e3f67b94d2bbf603f9e033b46758befd97564370e99e5c30c70dad9b",
+            "after_sha256": "360ed8a9a57300c6aa0835679f8e925caf83991023683e03a8355625896ab424",
+            "after_bytes": 1235,
+            "reviewed_sha256": "360ed8a9a57300c6aa0835679f8e925caf83991023683e03a8355625896ab424",
+            "unchanged_during_review": false,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "README.md",
+            "bytes": 17263,
+            "sha256": "eba88956a25479519dadaf146bd8a0630ef1e39a8bfeead1dd56ac2ecdd003e5",
+            "after_sha256": "eba88956a25479519dadaf146bd8a0630ef1e39a8bfeead1dd56ac2ecdd003e5",
+            "after_bytes": 17263,
+            "reviewed_sha256": "eba88956a25479519dadaf146bd8a0630ef1e39a8bfeead1dd56ac2ecdd003e5",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "research/software-assurance.md",
+            "bytes": 7790,
+            "sha256": "00c4eb624f7416d39e12be348131e1dc36f31a8da38359e08270a425445351fb",
+            "after_sha256": "00c4eb624f7416d39e12be348131e1dc36f31a8da38359e08270a425445351fb",
+            "after_bytes": 7790,
+            "reviewed_sha256": "00c4eb624f7416d39e12be348131e1dc36f31a8da38359e08270a425445351fb",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "conductor/dependencies.json",
+            "bytes": 99988,
+            "sha256": "627633bafbe0789dd76b02a0c0cc206bc7e0a6b2b86d49a942201fcaf397e817",
+            "after_sha256": "627633bafbe0789dd76b02a0c0cc206bc7e0a6b2b86d49a942201fcaf397e817",
+            "after_bytes": 99988,
+            "reviewed_sha256": "627633bafbe0789dd76b02a0c0cc206bc7e0a6b2b86d49a942201fcaf397e817",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "conductor/tracks/t00-assurance/index.md",
+            "bytes": 3666,
+            "sha256": "d4db49bad7064f947baa7af481f63ad3a883287e08cf58bc96d8edea7fdec4a5",
+            "after_sha256": "d4db49bad7064f947baa7af481f63ad3a883287e08cf58bc96d8edea7fdec4a5",
+            "after_bytes": 3666,
+            "reviewed_sha256": "d4db49bad7064f947baa7af481f63ad3a883287e08cf58bc96d8edea7fdec4a5",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "conductor/tracks/t00-assurance/plan.md",
+            "bytes": 31640,
+            "sha256": "6e30244cb072062e831086d282b2f4e55413b5d8233ee9d03b928a59d9265e2a",
+            "after_sha256": "6e30244cb072062e831086d282b2f4e55413b5d8233ee9d03b928a59d9265e2a",
+            "after_bytes": 31640,
+            "reviewed_sha256": "6e30244cb072062e831086d282b2f4e55413b5d8233ee9d03b928a59d9265e2a",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+            "bytes": 34816,
+            "sha256": "ac2a25830b63999f0c9c909da9ee2a39c9af3b942abb8421e32b9f2f80a652dc",
+            "after_sha256": "aa3a7e7db1d70621b172d103d0811ebf1b252424261b422ebff48011ee51912c",
+            "after_bytes": 34968,
+            "reviewed_sha256": "ac2a25830b63999f0c9c909da9ee2a39c9af3b942abb8421e32b9f2f80a652dc",
+            "unchanged_during_review": false,
+            "matches_reviewed_source": false
+          },
+          {
+            "path": "conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
+            "bytes": 7447,
+            "sha256": "af596ea4df454c366957aee59a395b3b63302b27a82e52e7940b724a11fb4434",
+            "after_sha256": "67157de5505473f4242f8b55386a1748c1a73c6867ba0e024adb91d5adc1f208",
+            "after_bytes": 7810,
+            "reviewed_sha256": "af596ea4df454c366957aee59a395b3b63302b27a82e52e7940b724a11fb4434",
+            "unchanged_during_review": false,
+            "matches_reviewed_source": false
+          },
+          {
+            "path": "CHANGELOG.md",
+            "bytes": 3269,
+            "sha256": "08a9663c83286fe37d073275de4a1017cf703f10e9e22a88a3bb6f2a5841cb50",
+            "after_sha256": "08a9663c83286fe37d073275de4a1017cf703f10e9e22a88a3bb6f2a5841cb50",
+            "after_bytes": 3269,
+            "reviewed_sha256": "08a9663c83286fe37d073275de4a1017cf703f10e9e22a88a3bb6f2a5841cb50",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "bytes": 3442,
+            "sha256": "f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1",
+            "after_sha256": "f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1",
+            "after_bytes": 3442,
+            "reviewed_sha256": "f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "SECURITY.md",
+            "bytes": 2740,
+            "sha256": "cff87e2cec83e18b3489089b6944d848f1027a311de49e2cec1237a529b80839",
+            "after_sha256": "cff87e2cec83e18b3489089b6944d848f1027a311de49e2cec1237a529b80839",
+            "after_bytes": 2740,
+            "reviewed_sha256": "cff87e2cec83e18b3489089b6944d848f1027a311de49e2cec1237a529b80839",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/README.md",
+            "bytes": 5385,
+            "sha256": "fc1be6ca2281c67e1a45f85059915bd498d5d5469323ef64547359cfd98f01ed",
+            "after_sha256": "fc1be6ca2281c67e1a45f85059915bd498d5d5469323ef64547359cfd98f01ed",
+            "after_bytes": 5385,
+            "reviewed_sha256": "fc1be6ca2281c67e1a45f85059915bd498d5d5469323ef64547359cfd98f01ed",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+            "bytes": 55673,
+            "sha256": "c3baec5050a5feea0bc2d8a646c18802860ac81bb7d7ac0e5a78cbe7b15242b0",
+            "after_sha256": "c3baec5050a5feea0bc2d8a646c18802860ac81bb7d7ac0e5a78cbe7b15242b0",
+            "after_bytes": 55673,
+            "reviewed_sha256": "c3baec5050a5feea0bc2d8a646c18802860ac81bb7d7ac0e5a78cbe7b15242b0",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md",
+            "bytes": 6241,
+            "sha256": "3465144eeb294c0747bd9809508b9a46f257d8924b4bfeb8206746c58efcc15e",
+            "after_sha256": "3465144eeb294c0747bd9809508b9a46f257d8924b4bfeb8206746c58efcc15e",
+            "after_bytes": 6241,
+            "reviewed_sha256": "3465144eeb294c0747bd9809508b9a46f257d8924b4bfeb8206746c58efcc15e",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json",
+            "bytes": 51795,
+            "sha256": "8d8ee2b900a801c97110599ca7c3222d69794f8fa4ba69cb1da32d651f2c218f",
+            "after_sha256": "8d8ee2b900a801c97110599ca7c3222d69794f8fa4ba69cb1da32d651f2c218f",
+            "after_bytes": 51795,
+            "reviewed_sha256": "8d8ee2b900a801c97110599ca7c3222d69794f8fa4ba69cb1da32d651f2c218f",
+            "unchanged_during_review": true,
+            "matches_reviewed_source": true
+          }
+        ]
+      },
+      "explicitly_reviewed_amendments": [
+        {
+          "path": ".github/workflows/repository-assurance.yml",
+          "before_sha256": "3b4bf6c46b29d927d2896f08f1975a81fbc57d3c1d8a84537c6861ab59f00a63",
+          "after_sha256": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4"
+        },
+        {
+          "path": "CITATION.cff",
+          "before_sha256": "1174934a766d456245d1daa4c5f7e89606d315cb7fda717639ef5c78d0186635",
+          "after_sha256": "fcfb7d103c4c1bda509e44062ed67d11e78bfbdd6c0ad089a69a5c3a7dcc368e"
+        },
+        {
+          "path": "codemeta.json",
+          "before_sha256": "0fbb09a8e3f67b94d2bbf603f9e033b46758befd97564370e99e5c30c70dad9b",
+          "after_sha256": "360ed8a9a57300c6aa0835679f8e925caf83991023683e03a8355625896ab424"
+        }
+      ],
+      "validation": [
+        {
+          "name": "fair-runner-tests",
+          "command": [
+            "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+            "scripts/tests/test_assurance_fair.py"
+          ],
+          "exit_code": 0,
+          "log": "/tmp/rare-venomics-root-review/fair-runner-tests.log"
+        },
+        {
+          "name": "fair-upstream-tests",
+          "command": [
+            "/tmp/rare-venomics-fair-upstream/bin/python",
+            "scripts/tests/test_assurance_fair.py",
+            "--pinned-upstream"
+          ],
+          "exit_code": 0,
+          "log": "/tmp/rare-venomics-root-review/fair-upstream-tests.log"
+        },
+        {
+          "name": "fair-lint",
+          "command": [
+            "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/ruff",
+            "check",
+            "scripts/assurance_fair.py",
+            "scripts/tests/test_assurance_fair.py"
+          ],
+          "exit_code": 0,
+          "log": "/tmp/rare-venomics-root-review/fair-lint.log"
+        }
+      ],
+      "archive_workflow_validation": {
+        "workflow_sha256": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4",
+        "steps": [
+          {
+            "name": "Verify the exact source archive before extraction",
+            "command": [
+              "bash",
+              "-n",
+              "/tmp/rare-venomics-root-review/archive-job-step-2.sh"
+            ],
+            "exit_code": 0,
+            "script_sha256": "75bc80854b9e363d520af51c9fc2ad4b5426b52c7aeaec3b2655b2a8ecd61f33",
+            "output": ""
+          },
+          {
+            "name": "Build and test the complete extracted catalogue component",
+            "command": [
+              "bash",
+              "-n",
+              "/tmp/rare-venomics-root-review/archive-job-step-3.sh"
+            ],
+            "exit_code": 0,
+            "script_sha256": "3e25e3d2ed222c8cc0260670d27cd315e3c704d58012d3e9f5d4afda4aa787d6",
+            "output": ""
+          }
+        ],
+        "read_only_permissions": true,
+        "persistent_credentials": false,
+        "failure_evidence_retained": true
+      },
+      "adversarial_findings": [
+        {
+          "finding_id": "QPR-ROOT-01",
+          "result": "reproduced",
+          "actual_vs_simulated": "Real runner control flow with supplied historical native CLI output and synthetic transport completion; no live CLI or HTTP execution in the fault injection.",
+          "evidence": {
+            "mode": "Synthetic fault injection into the real snapshotted runner; historical native CLI output supplied without launching a CLI or making network requests",
+            "claimed_tool_source_revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+            "status": "assessment_completed_advisory",
+            "calculated_parts": 3,
+            "installation_source_metadata_calls": 0,
+            "observed_tool_version_only": "0.14.2",
+            "claim": "The runner emits the exact newly pinned source revision solely from a constant, although its only installation check is a version shared with the old wheel. No distribution source proof is requested."
+          }
+        }
+      ],
+      "strongest_alternative_explanation": "The hash-locked workflow and the actual upstream regression already make the intended hosted installation correct, and the new source field might have been intended to describe that expected installation. This does not justify representing the same value as independently observed when standalone run() accepts any installation sharing 0.14.2. Validation or an explicit expected/observed distinction removes the ambiguity.",
+      "attempted_falsification": [
+        {
+          "check": "Installed-source identity enforcement",
+          "method": "Run the exact snapshotted wrapper with version 0.14.2, replayed historical 3/5 stdout and synthetic complete transport receipt, while making source-distribution lookup fail if queried.",
+          "outcome": "Completed advisory receipt claimed e0282bbc; source lookup was never called.",
+          "retained_artifact": "/tmp/rare-venomics-root-review/source-identity-probe/probe.json"
+        },
+        {
+          "check": "Current provider URL support and swallowed API failure handling",
+          "method": "Execute both pinned-upstream tests against the actual installed qualified archive using test-controlled HTTP responses.",
+          "outcome": "2 tests passed; includes provider URL positive and absent-badge negative, plus actual upstream CLI failure classifications.",
+          "retained_artifact": "/tmp/rare-venomics-root-review/fair-upstream-tests.log"
+        },
+        {
+          "check": "Recorded FAIR result and original artifact bytes",
+          "method": "Compare recorded qualification assessment with actual /tmp/rare-venomics-fair-upstream-acff/assessment.json and recompute all three retained stdout/stderr/HTTP evidence digests.",
+          "outcome": "Exact record equality and all three digests verified."
+        },
+        {
+          "check": "Tests-added OpenSSF evidence",
+          "method": "Inspect actual merged commit contents for PR326, PR327, PR328.",
+          "outcome": "Each added its substantive auditor implementation and matching automated test module in the same received change."
+        }
+      ],
+      "limitations": [
+        "No tracked files edited by this review.",
+        "The root is repairing FAIR source verification and stale policy digests; final amended source and tests need a focused independent recheck.",
+        "Release/archive-validator and C sanitizer implementation files were still being completed and were not approved here. The root workflow was reviewed against its declared verifier interface only.",
+        "My own CI restoration, governance additions and mock-routing repair are excluded from this approval and require the other reviewer.",
+        "Live GitHub security settings were not independently re-read in this child; their recorded authenticated observation was reviewed as author-supplied provider evidence.",
+        "No final full Strict, actual native pre-commit, hosted native scanner or receiving-main acceptance is claimed by this review.",
+        "Actionlint was not on this reviewer PATH; Bash syntax and workflow permission/failure control flow were checked. Required native workflow lint remains part of the integrated gate.",
+        "Clinical/assay/epidemiologic/statistical roles are not applicable to this bounded engineering review; no scientific admission is made."
+      ],
+      "evidence": {
+        "directory": "/tmp/rare-venomics-root-review",
+        "snapshot": "/tmp/rare-venomics-root-review/snapshot",
+        "before": "/tmp/rare-venomics-root-review/before.json",
+        "after": "/tmp/rare-venomics-root-review/after.json",
+        "checks": "/tmp/rare-venomics-root-review/checks.json",
+        "failure_injection": "/tmp/rare-venomics-root-review/probe-fair-source-identity.py",
+        "failure_receipt": "/tmp/rare-venomics-root-review/source-identity-probe/probe.json",
+        "baseline_audit": "/tmp/rare-venomics-followthrough-baseline/audit-summary.json"
+      }
+    },
+    "followup_status": "FAIR source-identity repair independently rechecked by openssf_criteria; actual policy digest corrected. Final independent review records are retained in review.json; full candidate and receiving gates remain pending."
+  },
+  "native_hook_attempts": [
+    {
+      "attempt": 1,
+      "mode": "actual git commit through installed native pre-commit hook",
+      "commit_created": false,
+      "command_exit_code": 1,
+      "receipt_sha256": "db9da2954e95d47e541cf36a6ae34a1676e0d05bfc1d3e54c98e294e376e07a6",
+      "receipt": {
+        "schema_version": 1,
+        "quality_level": "strict",
+        "status": "failed",
+        "started_at": "2026-12-15T22:42:57.881626+00:00",
+        "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+        "coverage_base_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+        "source_tree_sha256": "bcf980fadef02e9137b2ba090b50741ff95d5bb89c72159776859b4d85b013e8",
+        "dirty_paths": [
+          "M  .bestpractices.json",
+          "M  .gitattributes",
+          "A  .github/CODEOWNERS",
+          "M  .github/workflows/ci.yml",
+          "M  .github/workflows/native-method-qualification.yml",
+          "M  .github/workflows/rare-disease-foundations.yml",
+          "M  .github/workflows/repository-assurance.yml",
+          "M  .github/workflows/srs01-reader-diagnostics.yml",
+          "M  CHANGELOG.md",
+          "M  CITATION.cff",
+          "A  CODE_OF_CONDUCT.md",
+          "M  CONTRIBUTING.md",
+          "M  README.md",
+          "M  SECURITY.md",
+          "A  SOFTWARE_RELEASE.md",
+          "M  codemeta.json",
+          "M  conductor/dependencies.json",
+          "M  conductor/tracks/t00-assurance/index.md",
+          "M  conductor/tracks/t00-assurance/plan.md",
+          "M  conductor/work-packages/WP-ASSURANCE-01.json",
+          "M  conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
+          "A  research/qualification/assurance-followthrough-2026-12-16/README.md",
+          "A  research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+          "A  research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+          "A  research/qualification/assurance-followthrough-2026-12-16/review.json",
+          "A  research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md",
+          "A  research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json",
+          "M  research/security-assurance.md",
+          "M  research/software-assurance.md",
+          "M  research/software-release.md",
+          "M  scripts/assurance_fair.py",
+          "M  scripts/epic_reference.py",
+          "M  scripts/qualify_mapping_comparators.py",
+          "M  scripts/qualify_qc.py",
+          "A  scripts/software_release.py",
+          "M  scripts/tests/idat_reader_compare.py",
+          "A  scripts/tests/sanitizer_control.c",
+          "M  scripts/tests/test_assurance_fair.py",
+          "M  scripts/tests/test_epic_reference.py",
+          "M  scripts/tests/test_idat_reader_compare.py",
+          "M  scripts/tests/test_qc_native.py",
+          "M  scripts/tests/test_qualify_mapping_comparators.py",
+          "A  scripts/tests/test_software_release.py",
+          "M  scripts/tests/test_t06_toxicology_reference_audit.py",
+          "M  scripts/tests/test_v02_molecular_reference.py",
+          "A  software-release-manifest.json",
+          "M  tools/assurance-fair/build-requirements.txt",
+          "M  tools/assurance-fair/requirements.txt"
+        ],
+        "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "architecture": "x86_64",
+        "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+        "official_owner_device_accepted": false,
+        "github_run_id": null,
+        "github_workflow_ref": null,
+        "runner_name": null,
+        "peak_rss_bytes": null,
+        "limitations": [
+          "Code gates do not establish scientific or owner-device acceptance.",
+          "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+          "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+        ],
+        "verification_scope": "full",
+        "not_applicable_checks": [],
+        "checks": [
+          {
+            "name": "rust-version",
+            "command": [
+              "rustc",
+              "+1.95.0",
+              "--version",
+              "--verbose"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.037,
+            "log": "rust-version.log"
+          },
+          {
+            "name": "python-version",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.003,
+            "log": "python-version.log"
+          },
+          {
+            "name": "uv-version",
+            "command": [
+              "uv",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.014,
+            "log": "uv-version.log"
+          },
+          {
+            "name": "cargo-llvm-cov-version",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.022,
+            "log": "cargo-llvm-cov-version.log"
+          },
+          {
+            "name": "cargo-audit-version",
+            "command": [
+              "cargo-audit",
+              "--version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.008,
+            "log": "cargo-audit-version.log"
+          },
+          {
+            "name": "gitleaks-version",
+            "command": [
+              "gitleaks",
+              "version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.544,
+            "log": "gitleaks-version.log"
+          },
+          {
+            "name": "actionlint-version",
+            "command": [
+              "actionlint",
+              "-version"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.037,
+            "log": "actionlint-version.log"
+          },
+          {
+            "name": "diff",
+            "command": [
+              "git",
+              "diff",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.025,
+            "log": "diff.log"
+          },
+          {
+            "name": "python-lock",
+            "command": [
+              "uv",
+              "lock",
+              "--check",
+              "--project",
+              "tools/hf-release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.037,
+            "log": "python-lock.log"
+          },
+          {
+            "name": "contracts",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/check_contracts.py"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.634,
+            "log": "contracts.log"
+          },
+          {
+            "name": "workflow-lint",
+            "command": [
+              "actionlint",
+              "-shellcheck="
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.102,
+            "log": "workflow-lint.log"
+          },
+          {
+            "name": "rust-format",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "fmt",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.106,
+            "log": "rust-format.log"
+          },
+          {
+            "name": "rust-clippy",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "clippy",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 44.37,
+            "log": "rust-clippy.log"
+          },
+          {
+            "name": "rust-test-debug",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.71,
+            "log": "rust-test-debug.log"
+          },
+          {
+            "name": "rust-test-release",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 143.113,
+            "log": "rust-test-release.log"
+          },
+          {
+            "name": "rust-doctests",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--doc"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.48,
+            "log": "rust-doctests.log"
+          },
+          {
+            "name": "rust-docs",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "doc",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--no-deps"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 3.789,
+            "log": "rust-docs.log"
+          },
+          {
+            "name": "sesame-rust-format",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "fmt",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--all",
+              "--",
+              "--check"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.159,
+            "log": "sesame-rust-format.log"
+          },
+          {
+            "name": "sesame-rust-clippy",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "clippy",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--",
+              "-D",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 11.525,
+            "log": "sesame-rust-clippy.log"
+          },
+          {
+            "name": "sesame-rust-test-debug",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 7.263,
+            "log": "sesame-rust-test-debug.log"
+          },
+          {
+            "name": "sesame-rust-test-release",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--release"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 12.865,
+            "log": "sesame-rust-test-release.log"
+          },
+          {
+            "name": "sesame-rust-doctests",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "test",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--doc"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.145,
+            "log": "sesame-rust-doctests.log"
+          },
+          {
+            "name": "sesame-rust-docs",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "doc",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--no-deps"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 1.647,
+            "log": "sesame-rust-docs.log"
+          },
+          {
+            "name": "python-lint",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "ruff",
+              "check",
+              "."
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.097,
+            "log": "python-lint.log"
+          },
+          {
+            "name": "python-format",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "ruff",
+              "format",
+              "--check",
+              "."
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.054,
+            "log": "python-format.log"
+          },
+          {
+            "name": "python-types",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "pyright"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 22.755,
+            "log": "python-types.log"
+          },
+          {
+            "name": "harness-tests",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/run_harness_tests.py"
+            ],
+            "exit_code": 1,
+            "status": "failed",
+            "elapsed_seconds": 83.23,
+            "log": "harness-tests.log"
+          },
+          {
+            "name": "publisher-tests",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "run",
+              "--append",
+              "-m",
+              "unittest",
+              "discover",
+              "-s",
+              "tools/hf-release/tests",
+              "-v"
+            ],
+            "exit_code": 1,
+            "status": "failed",
+            "elapsed_seconds": 8.436,
+            "log": "publisher-tests.log"
+          },
+          {
+            "name": "limma-consumer-contract",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "run",
+              "--append",
+              "scripts/qualify_limma.py",
+              "--output",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.485,
+            "log": "limma-consumer-contract.log"
+          },
+          {
+            "name": "python-coverage",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "xml",
+              "-o",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/python-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 4.35,
+            "log": "python-coverage.log"
+          },
+          {
+            "name": "python-coverage-summary",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "coverage",
+              "report"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 2.634,
+            "log": "python-coverage-summary.log"
+          },
+          {
+            "name": "rust-coverage",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--all-features",
+              "--all-targets",
+              "--lcov",
+              "--output-path",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/rust-lcov.info"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 69.588,
+            "log": "rust-coverage.log"
+          },
+          {
+            "name": "rust-advisories",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "audit",
+              "--file",
+              "tools/catalogue/Cargo.lock",
+              "--deny",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 15.145,
+            "log": "rust-advisories.log"
+          },
+          {
+            "name": "rust-coverage-xml",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "report",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--cobertura",
+              "--output-path",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/rust-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.185,
+            "log": "rust-coverage-xml.log"
+          },
+          {
+            "name": "sesame-rust-coverage",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--workspace",
+              "--no-default-features",
+              "--all-targets",
+              "--lcov",
+              "--output-path",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/sesame-rust-lcov.info"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 8.01,
+            "log": "sesame-rust-coverage.log"
+          },
+          {
+            "name": "sesame-rust-advisories",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "audit",
+              "--file",
+              "tools/sesame-rs/Cargo.lock",
+              "--deny",
+              "warnings"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 7.512,
+            "log": "sesame-rust-advisories.log"
+          },
+          {
+            "name": "sesame-rust-coverage-xml",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "llvm-cov",
+              "report",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--cobertura",
+              "--output-path",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.2,
+            "log": "sesame-rust-coverage-xml.log"
+          },
+          {
+            "name": "sesame-rust-dependency-inventory",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "metadata",
+              "--manifest-path",
+              "tools/sesame-rs/Cargo.toml",
+              "--locked",
+              "--no-default-features",
+              "--format-version",
+              "1"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.026,
+            "log": "sesame-rust-dependency-inventory.log"
+          },
+          {
+            "name": "patch-coverage",
+            "command": [
+              "diff-cover",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/python-coverage.xml",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/rust-coverage.xml",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/sesame-rust-coverage.xml",
+              "--compare-branch",
+              "9c37b75adde32431664aa82a349d778319daf04e",
+              "--include-untracked",
+              "--branch-coverage",
+              "--fail-under",
+              "90"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.335,
+            "log": "patch-coverage.log"
+          },
+          {
+            "name": "python-advisories",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-m",
+              "pip_audit",
+              "--strict",
+              "--progress-spinner",
+              "off",
+              "--format",
+              "cyclonedx-json",
+              "--output",
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/latest/python-sbom.json"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 5.677,
+            "log": "python-advisories.log"
+          },
+          {
+            "name": "rust-dependency-inventory",
+            "command": [
+              "cargo",
+              "+1.95.0",
+              "metadata",
+              "--manifest-path",
+              "tools/catalogue/Cargo.toml",
+              "--locked",
+              "--format-version",
+              "1"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 4.645,
+            "log": "rust-dependency-inventory.log"
+          },
+          {
+            "name": "source-secrets",
+            "command": [
+              "gitleaks",
+              "dir",
+              "/tmp/atlas-source-scan-p_udt6mp/source",
+              "--no-banner",
+              "--redact=100",
+              "--config",
+              "/tmp/atlas-source-scan-p_udt6mp/default.toml",
+              "--gitleaks-ignore-path",
+              "/tmp/atlas-source-scan-p_udt6mp/empty-ignore",
+              "--ignore-gitleaks-allow"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 3.069,
+            "log": "source-secrets.log"
+          },
+          {
+            "name": "complete-history",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "-c",
+              "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 0.033,
+            "log": "complete-history.log"
+          },
+          {
+            "name": "history-secrets",
+            "command": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+              "scripts/hooks.py",
+              "scan-history"
+            ],
+            "exit_code": 0,
+            "status": "passed",
+            "elapsed_seconds": 34.722,
+            "log": "history-secrets.log"
+          }
+        ],
+        "failed_checks": [
+          "harness-tests",
+          "publisher-tests"
+        ],
+        "elapsed_seconds": 499.652,
+        "completed_at": "2026-12-15T22:51:17.533574+00:00"
+      },
+      "log_bindings": [
+        {
+          "name": "native-commit.log",
+          "sha256": "ef79c1430252984238cffd36cf2e82f7b089bf2e242cd2316c13cddb1df158ec",
+          "size_bytes": 3178
+        },
+        {
+          "name": "harness-tests.log",
+          "sha256": "b3c78318db2265b4517ac24550d2aa4aed848167df1245bfaf352fefcdc59665",
+          "size_bytes": 259447
+        },
+        {
+          "name": "publisher-tests.log",
+          "sha256": "7eaec330fbef46a8b4cca8ea1923853bf2c1b863401e9824ed10c2662621d3fa",
+          "size_bytes": 23213
+        }
+      ],
+      "failure_cause": "Both failing checks reject the two edited test files because their current bytes no longer match immutable 2026-12-13 release payload records. All other 42 checks passed.",
+      "resolution": "Restore only those two candidate test edits to their exact pinned HEAD bytes; preserve the failed attempt and attempted correction. Re-run the unchanged full native gate.",
+      "subsequent_candidate_qualified_by_this_attempt": false
+    },
+    {
+      "attempt": 2,
+      "mode": "actual installed native-hook commit",
+      "status": "passed",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "verification_scope": "full",
+      "receipt_sha256": "ea74b6cfdb07ca1d0aece001c9a184b3fa3958a6313f44e21105fc01363391b7",
+      "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "source_tree_sha256": "2e6280531a95e05b1591c0b0bbb1bb6792cb371a78fc5154518fec93267f0512",
+      "coverage_base_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "created_commit": "170174a82cfb5c316bbdd886c7e6136e23241ad3",
+      "created_tree": "528b66a594f3e89863e79a1867ef9ee6be9274fe",
+      "elapsed_seconds": 192.283,
+      "evidence_directory": "/tmp/rare-venomics-native-attempt-2",
+      "qualifies_later_changed_candidate": false
+    },
+    {
+      "attempt": 3,
+      "mode": "actual installed native-hook commit",
+      "status": "passed",
+      "checks_passed": 44,
+      "checks_total": 44,
+      "verification_scope": "full",
+      "receipt_sha256": "1bd34cd9f6e37fc866b4ef647d5e27e8e88a26d14480a02eead9246d2cd52f08",
+      "source_revision": "170174a82cfb5c316bbdd886c7e6136e23241ad3",
+      "source_tree_sha256": "97363a0f5d718a1348da204085558765df51023bcd6d2019717a140017fa93c7",
+      "coverage_base_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "created_commit": "50cfcdfea0a7f99efb4b542bfbe177e4c33d1b51",
+      "created_tree": "14b1ac2af794246b54085c699a0717a28cf04a4e",
+      "elapsed_seconds": 188.753,
+      "evidence_directory": "/tmp/rare-venomics-native-doc-correction",
+      "qualifies_later_changed_candidate": false
+    }
+  ],
+  "owner_confirmations": {
+    "date": "2026-12-16",
+    "timezone": "Australia/Brisbane",
+    "source": "Direct answers in this task",
+    "secure_design_and_common_vulnerability_knowledge": true,
+    "no_private_vulnerability_reports_in_preceding_six_months": true,
+    "no_critical_findings_received_in_preceding_six_months": true,
+    "rsd_activation_email": "Keep the request prepared; do not send",
+    "browser_reconnection": "Browser reconnected",
+    "interpretation_limits": [
+      "No private reports does not establish no public reports.",
+      "No critical reports does not establish no publicly known medium/high vulnerabilities older than 60 days.",
+      "No RSD email has been sent; registry membership remains unestablished."
+    ]
+  },
+  "final_candidate_route": {
+    "route": "repository-authorized API staging with mandatory hosted installed-hook commit replay",
+    "last_local_native_commit": "50cfcdfea0a7f99efb4b542bfbe177e4c33d1b51",
+    "last_local_native_tree": "14b1ac2af794246b54085c699a0717a28cf04a4e",
+    "later_changes": "Direct owner attestations, RSD do-not-send disposition, and two installed dependency version transcription corrections with evidence bindings; runtime code unchanged.",
+    "acceptance_requirement": "Actual current-base hosted full native-hook replay, all protected checks, scoped jobs, unchanged tree identity and receiving-main verification. Prior local receipts do not qualify a later changed tree."
+  }
+}
