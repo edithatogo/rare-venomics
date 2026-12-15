@@ -441,5 +441,59 @@
       "observation": "Native Markdown lint passed. The spelling checker then rejected a literal noun copied from the Pyright summary in this review record.",
       "repair": "Paraphrase the summary as no informational messages and refresh the manifest evidence hash. Original Pyright stdout and the failed source/job remain historical evidence. No rule suppression, analyzer setting, renderer, test or qualification output changes."
     }
+  },
+  "concordance_identifier_repair": {
+    "failed_source_revision": "08b5156219995277a72c4cc673157679ed1cb413",
+    "failed_source_tree": "1ad82796fefb7473e5d4aef38e528c8419877581",
+    "inherited_main_revision": "c2f5f09849fced58a6fb0253ab2f4c05d900dd11",
+    "failure": {
+      "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49554961881/job/152578929576",
+      "native_markdown_files_passed": 440,
+      "native_spelling_exit_code": 2,
+      "false_positive_count": 3,
+      "finding": "The native spelling checker rejects three valid uppercase ISO 3166-1 alpha2 literals in the concordance country-code set received in PR320."
+    },
+    "source_verification": {
+      "primary_source": "https://unstats.un.org/unsd/methodology/m49/overview/",
+      "column": "ISO-alpha2 Code",
+      "countries_or_areas": [
+        "Bosnia and Herzegovina",
+        "Faroe Islands",
+        "Pitcairn"
+      ],
+      "verified_identifiers": 3,
+      "source_script": "scripts/v01_v02_concordance_audit.py",
+      "source_script_blob": "b536dff59119bf31026ca5ee7b0ce8e116f6ee28",
+      "source_and_249_country_values_unchanged": true
+    },
+    "repair": {
+      "path": "_typos.toml",
+      "original_blob": "62a711123aee7a52bf115f61376ca8a272856fb3",
+      "sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+      "mechanism": "One exact-basename native type with three finite case-sensitive extend-identifiers entries. All previous configuration is preserved; no word mapping, ignore regex or file exclusion is added.",
+      "basename": "v01_v02_concordance_audit.py"
+    },
+    "ownership": "All six previously reserving packages are received on the inspected main revision. Other open PRs have no overlap with _typos.toml, this review or WP-ASSURANCE-01. Root reserves the configuration in this existing active assurance package for the bounded native dictionary correction.",
+    "baseline_native_hook": {
+      "artifact_id": 16887411505,
+      "archive_bytes": 411108,
+      "archive_sha256": "b5594b0323eba933de22dc4511aa07d62b68d1964f3ef6e87eb49bac3e8ecea7",
+      "base_revision": "c2f5f09849fced58a6fb0253ab2f4c05d900dd11",
+      "replay_commit": "b93f42111c3439fb80fc062c3402b055eb318e86",
+      "checks_passed": 44,
+      "checks_failed": 0,
+      "exclusions": [],
+      "scope": "Actual downloaded archive on the failed-health source; not evidence for the new repair."
+    },
+    "main_reconciliation": {
+      "main_revision": "542851d452a8efa8cc272871ecdef3b9e2ac001b",
+      "pull_request": 321,
+      "overlapping_path": "research/qualification/t02-heterogeneity-sensitivity-2026-12-15/README.md",
+      "incoming_blob": "33bec233b57708f065dfecb9e351bdabeb3fd24a",
+      "incoming_change": "The received change abbreviates only the table header; its generator is unchanged.",
+      "resolution": "Retain the independently reviewed split-table renderer, strengthened test and matching README. This preserves every full label and value and the incoming line-length correction. The six new A08 files are preserved unchanged."
+    },
+    "controls": "Native positive and negative controls are pending at this preparation; no result is inferred from configuration parsing.",
+    "acceptance": "Fresh exact current-base installed-hook replay, all required provider checks, native repository health, independent review and receiving-main verification remain required. Scientific and wider assurance conditions are unchanged."
   }
 }
