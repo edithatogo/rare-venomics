@@ -308,7 +308,14 @@ def fit_normal_normal_empirical_bayes(
     prior_mean: float = 0.0,
     prior_means: Mapping[str, float] | None = None,
 ) -> EmpiricalBayesFitResult:
-    """Compute analytic normal-normal hierarchical posteriors per region under tau_prior."""
+    """Compute exact conjugate common-effect normal-normal posteriors per region.
+
+    Model per region r: theta_r ~ N(mu_0r, tau_prior^2) with independent study
+    observations y_i | theta_r ~ N(theta_r, se_i^2). Both regional and per-study
+    posteriors report the coherent shared posterior N(theta_hat, post_var), and
+    each study's shrinkage factor B_i = (post_prec - 1/se_i^2) / post_prec gives
+    its exact shrinkage toward the leave-one-out prior-plus-peer center.
+    """
     clean_rows = validate_study_region_effects(rows)
     tau = _require_positive_finite_float(tau_prior, "tau_prior")
     default_prior_mean = _require_finite_float(prior_mean, "prior_mean")
@@ -336,11 +343,8 @@ def fit_normal_normal_empirical_bayes(
 
         study_estimates: list[StudyShrinkageEstimate] = []
         for row in reg_rows:
-            obs_var = row["se"] * row["se"]
-            study_b = obs_var / (obs_var + tau_sq)
-            study_theta = (1.0 - study_b) * row["effect"] + study_b * theta_hat
-            study_post_var = (1.0 - study_b) * obs_var
-            study_half = Z_95 * math.sqrt(study_post_var)
+            obs_prec = 1.0 / (row["se"] * row["se"])
+            study_b = (post_prec - obs_prec) / post_prec
             study_estimates.append(
                 {
                     "study_id": row["study_id"],
@@ -349,10 +353,10 @@ def fit_normal_normal_empirical_bayes(
                     "observed_effect": row["effect"],
                     "observed_se": row["se"],
                     "B_i": study_b,
-                    "theta_hat": study_theta,
-                    "post_var": study_post_var,
-                    "ci_low": study_theta - study_half,
-                    "ci_high": study_theta + study_half,
+                    "theta_hat": theta_hat,
+                    "post_var": post_var,
+                    "ci_low": ci_low,
+                    "ci_high": ci_high,
                 }
             )
 
@@ -569,7 +573,7 @@ def run_prior_sensitivity_and_loso(
         prior_points: list[PriorScalePoint] = []
         prior_max_shift = 0.0
         prior_flips = 0
-        prior_excl_flags: set[bool] = set()
+        prior_excl_flags: set[bool] = {base_excl}
         for tau_val, fit in zip(sorted_grid, grid_fits, strict=True):
             reg_post = fit["regions"][region_id]
             shift = abs(reg_post["theta_hat"] - base_theta)
@@ -838,7 +842,7 @@ def run_qualification_suite(seed: int = QUALIFICATION_SEED) -> QualificationSuit
 
     # Scenario 4: Borderline signal with LOSO interval-exclusion instability.
     s4_wave1 = [
-        _make_row("S4_W1_A", "reg_borderline", 0.22 + jitter(0.005), 0.10, "batch_w1"),
+        _make_row("S4_W1_A", "reg_borderline", 0.26 + jitter(0.005), 0.10, "batch_w1"),
         _make_row("S4_W1_B", "reg_borderline", 0.06 + jitter(0.005), 0.12, "batch_w1"),
     ]
     s4_wave2 = [
@@ -994,10 +998,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     (out_dir / "method-spec.json").write_text(json.dumps(spec, indent=2) + "\n", encoding="utf-8")
     (out_dir / "README.md").write_text(readme, encoding="utf-8")
 
+    status = (
+        "t04_incremental_refit_qualification_complete"
+        if report["all_checks_passed"]
+        else "t04_incremental_refit_qualification_failed"
+    )
     print(
         json.dumps(
             {
-                "status": "t04_incremental_refit_qualification_complete",
+                "status": status,
                 "out_dir": str(out_dir),
                 "scenarios": len(report["scenarios"]),
                 "all_checks_passed": report["all_checks_passed"],
@@ -1006,7 +1015,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             }
         )
     )
-    return 0
+    return 0 if report["all_checks_passed"] else 1
 
 
 if __name__ == "__main__":

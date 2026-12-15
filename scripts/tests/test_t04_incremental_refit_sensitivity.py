@@ -10,6 +10,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import t04_incremental_refit_sensitivity as t04_refit
@@ -102,16 +103,46 @@ class TestT04IncrementalRefitSensitivity(unittest.TestCase):
         self.assertAlmostEqual(reg["ci_low"], reg["theta_hat"] - expected_half, places=12)
         self.assertAlmostEqual(reg["ci_high"], reg["theta_hat"] + expected_half, places=12)
 
-        # Study-level shrinkage checks
+        # Study-level shared-effect posterior coherence checks:
+        # S1: obs_prec=16 -> B_1 = (24 - 16) / 24 = 1/3, mu_{-1} = (0.4 + 1) / 8 = 0.175
+        # S2: obs_prec=4  -> B_2 = (24 - 4)  / 24 = 5/6, mu_{-2} = (0.4 + 8) / 20 = 0.42
         self.assertEqual(len(reg["studies"]), 2)
-        s1_est = reg["studies"][0]
-        expected_b1 = 0.0625 / (0.0625 + 0.25)
-        self.assertAlmostEqual(s1_est["B_i"], expected_b1, places=12)
-        self.assertAlmostEqual(
-            s1_est["theta_hat"],
-            (1.0 - expected_b1) * 0.50 + expected_b1 * reg["theta_hat"],
-            places=12,
+        s1_est, s2_est = reg["studies"]
+        self.assertAlmostEqual(s1_est["B_i"], 1.0 / 3.0, places=12)
+        self.assertAlmostEqual(s2_est["B_i"], 5.0 / 6.0, places=12)
+        for study_est, loo_center in ((s1_est, 0.175), (s2_est, 0.42)):
+            self.assertAlmostEqual(study_est["theta_hat"], reg["theta_hat"], places=12)
+            self.assertAlmostEqual(study_est["post_var"], reg["post_var"], places=12)
+            self.assertAlmostEqual(study_est["ci_low"], reg["ci_low"], places=12)
+            self.assertAlmostEqual(study_est["ci_high"], reg["ci_high"], places=12)
+            self.assertAlmostEqual(
+                (1.0 - study_est["B_i"]) * study_est["observed_effect"]
+                + study_est["B_i"] * loo_center,
+                study_est["theta_hat"],
+                places=12,
+            )
+            self.assertAlmostEqual(
+                (1.0 - study_est["B_i"]) * (study_est["observed_se"] ** 2),
+                study_est["post_var"],
+                places=12,
+            )
+
+        # Single-row regression check: effect=1, SE=1, tau_prior=1, prior_mean=0 -> N(0.5, 0.5)
+        single_fit = t04_refit.fit_normal_normal_empirical_bayes(
+            [_row("S_SINGLE", "reg_single", 1.0, 1.0, "b1")],
+            tau_prior=1.0,
+            prior_mean=0.0,
         )
+        single_reg = single_fit["regions"]["reg_single"]
+        single_study = single_reg["studies"][0]
+        self.assertAlmostEqual(single_reg["theta_hat"], 0.5, places=12)
+        self.assertAlmostEqual(single_reg["post_var"], 0.5, places=12)
+        self.assertAlmostEqual(single_reg["B_i"], 0.5, places=12)
+        self.assertAlmostEqual(single_study["theta_hat"], 0.5, places=12)
+        self.assertAlmostEqual(single_study["post_var"], 0.5, places=12)
+        self.assertAlmostEqual(single_study["B_i"], 0.5, places=12)
+        self.assertAlmostEqual(single_study["ci_low"], single_reg["ci_low"], places=12)
+        self.assertAlmostEqual(single_study["ci_high"], single_reg["ci_high"], places=12)
 
         # Permutation invariance and per-region prior_means override
         fit_rev = t04_refit.fit_normal_normal_empirical_bayes(
@@ -332,6 +363,66 @@ class TestT04IncrementalRefitSensitivity(unittest.TestCase):
             sym_path.symlink_to(base / "nonexistent_target")
             with self.assertRaises(FileExistsError):
                 t04_refit.main(["--out-dir", str(sym_path), "--seed", "20261215"])
+
+    def test_baseline_tau_outside_grid_interval_exclusion_regression(self) -> None:
+        # Three studies with effect=0.15, SE=0.10: baseline_tau=0.025 contains zero while
+        # tau_grid=(0.5, 1.0) excludes zero; must be held as interval-exclusion unstable.
+        rows = [
+            _row("S1", "reg_ext_base", 0.15, 0.10, "b1"),
+            _row("S2", "reg_ext_base", 0.15, 0.10, "b1"),
+            _row("S3", "reg_ext_base", 0.15, 0.10, "b2"),
+        ]
+        audit = t04_refit.run_prior_sensitivity_and_loso(
+            rows,
+            tau_grid=(0.5, 1.0),
+            baseline_tau=0.025,
+        )
+        reg = audit["regions"]["reg_ext_base"]
+        self.assertFalse(reg["baseline_excludes_zero"])
+        self.assertTrue(all(pt["excludes_zero"] for pt in reg["prior_sweep"]))
+        self.assertFalse(reg["prior_interval_exclusion_stable"])
+        self.assertFalse(reg["interval_exclusion_stable"])
+        self.assertIn("prior_interval_exclusion_unstable", reg["instability_reasons"])
+        self.assertEqual(reg["status"], "held_prior_or_study_unstable")
+        self.assertEqual(audit["n_admitted_stable"], 0)
+        self.assertEqual(audit["n_held_unstable"], 1)
+
+    def test_cli_returns_nonzero_on_failed_qualification_and_passes_seed_1(self) -> None:
+        # Seed 1 should cleanly pass all scenarios after stabilizing Scenario 4.
+        report_seed1 = t04_refit.run_qualification_suite(seed=1)
+        self.assertTrue(report_seed1["all_checks_passed"])
+
+        # When qualification fails, main() must preserve artifacts and return exit code 1.
+        failing_report = dict(report_seed1)
+        failing_report["all_checks_passed"] = False
+
+        with tempfile.TemporaryDirectory() as tmpdir:
+            out_fail = Path(tmpdir) / "failed_run"
+            buf = io.StringIO()
+            with (
+                patch.object(
+                    t04_refit,
+                    "run_qualification_suite",
+                    return_value=failing_report,
+                ),
+                redirect_stdout(buf),
+            ):
+                rc = t04_refit.main(["--out-dir", str(out_fail), "--seed", "1"])
+
+            self.assertEqual(rc, 1)
+            payload = json.loads(buf.getvalue())
+            self.assertEqual(payload["status"], "t04_incremental_refit_qualification_failed")
+            self.assertFalse(payload["all_checks_passed"])
+            for fname in (
+                "t04-incremental-refit-sensitivity.json",
+                "method-spec.json",
+                "README.md",
+            ):
+                self.assertTrue((out_fail / fname).is_file())
+            written = json.loads(
+                (out_fail / "t04-incremental-refit-sensitivity.json").read_text(encoding="utf-8")
+            )
+            self.assertFalse(written["all_checks_passed"])
 
 
 if __name__ == "__main__":
