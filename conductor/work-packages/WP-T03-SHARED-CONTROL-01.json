@@ -1,0 +1,72 @@
+{
+  "id": "WP-T03-SHARED-CONTROL-01",
+  "objective": "Implement the offline T03.03/T03.04 covariance-aware shared-control joint contrast engine for multi-arm disease comparisons sharing a control pool (including reciprocal deletion/duplication mirror-dosage designs) using Python 3.11+ standard library only, without admitting real cohorts or promoting T03.results.",
+  "status": "received",
+  "milestones": [
+    "T03.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/t03-shared-control-20261215",
+  "pull_request": 323,
+  "acceptance": [
+    "Implement exact shared-control contrast variance-covariance matrix Sigma with off-diagonal Cov(delta_i, delta_j) = sigma_0^2 / n_0 under both Welch and pooled variance modes, exact Cholesky-solved joint Wald chi-square and Hotelling-style F omnibus tests, and exact linear contrast tests (sum for mirror-symmetry and difference for divergence) in pure Python 3.11+ stdlib.",
+    "Demonstrate on deterministic seeded synthetic null and mirror-dosage regimes that naive independence-assuming SEs mis-calibrate variance in opposite directions on sum and difference contrasts when n_0 is shared while covariance-adjusted tests stay calibrated.",
+    "Apply full-family Benjamini-Hochberg adjustment across all tested loci without pre-filtering, preserve full-family and missingness denominators, enforce explicit symmetry-margin intervals, and emit admits_real_cohorts=false and promotes_t03=false.",
+    "Pass unittest under PYTHONWARNINGS=error with at least 98 percent branch coverage, ruff lint and format checks, strict pyright typing, MD013/MD022/MD047 Markdown checks, repo_context validation, check_contracts.py, and work_package_receiving_audit.py --check."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t03-comparison/plan.md",
+    "research/qualification/rare-disease-foundations-2026-12-14/README.md",
+    "scripts/t03_cross_disease_inference.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json",
+        "scripts/t03_shared_control_contrasts.py",
+        "scripts/tests/test_t03_shared_control_contrasts.py",
+        "research/qualification/t03-shared-control-2026-12-15/README.md",
+        "research/qualification/t03-shared-control-2026-12-15/receipt.json",
+        "research/qualification/t03-shared-control-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t03-shared-control-2026-12-15/README.md",
+      "sha256": "418adf92332d786311320d3ac600ac4cb3cad1d510439fb0480209b009909920"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t03-shared-control-2026-12-15/receipt.json",
+      "sha256": "8b4a69babad462f7442bedb3e2a9adbf480b0a8cd1f0cbd354e0b813dc37ab00",
+      "source_sha": "a0f3156a75c1a152396c6d9c504043e5a50db42b"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t03-shared-control-2026-12-15/review.json",
+      "sha256": "c921241102771a8452cbfa6ed840b689f4af72d9eb88f121d984993c28d48df4",
+      "source_sha": "a0f3156a75c1a152396c6d9c504043e5a50db42b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "2c0784cae16f358b5d15c4a511fcebdc6981e22f"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "7ea11bbd88cf6d769efd96d6492fdf948ee808b7"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic method qualification only (admits_real_cohorts=false, promotes_t03=false); does not ingest or admit real GSE66552/GSE74432/GSE191276 cohorts, freeze an N1 protocol, or modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
+    "Disjoint from all existing files on main and all active work-package reservations; adds zero third-party Python or Rust dependencies."
+  ]
+}

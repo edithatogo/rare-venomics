@@ -1,0 +1,71 @@
+{
+  "id": "WP-T04-SBC-GRADIENT-01",
+  "objective": "Implement the offline T04.04/T04.08 Simulation-Based Calibration (SBC), Posterior Predictive Checks (PPC), and analytic log-posterior gradient verification harness for a normal-normal hierarchical model (mu, eta=log_tau, theta_1..theta_K) with Gaussian hyperpriors and exact log-Jacobian (tau=exp(eta)) using Python standard library only, without admitting real cohorts or promoting T04.results.",
+  "status": "received",
+  "milestones": [
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t04-sbc-gradient-20261215",
+  "pull_request": 310,
+  "acceptance": [
+    "Implement exact log-density, log-Jacobian (log|d(tau)/d(eta)| = eta for tau = exp(eta)), and exact analytic gradients for a normal-normal hierarchical model (mu, eta=log_tau, theta_1..theta_K) given (y_i, se_i) and Gaussian/half-normal hyperpriors.",
+    "Verify analytic gradients against 4th-order centered finite-difference approximations across diverse unconstrained parameter points reporting max_abs_err and max_rel_err, failing closed when error exceeds tolerance (T04.08 prerequisite before nuts-rs or Turing).",
+    "Implement an exact pure-stdlib conjugate/1D-grid posterior sampler for (mu, eta, theta_i | y_i, se_i), Simulation-Based Calibration (run_sbc) with rank histograms, Pearson chi-square uniformity statistic and upper incomplete gamma p-value, and Kolmogorov-Smirnov D-statistic, plus Posterior Predictive Checks (run_ppc) reporting tail p-values and variance/chi-square ratios that clearly separate well-calibrated models from misspecified and under-dispersed negative controls.",
+    "Provide deterministic run_qualification_suite(seed=20261215) and CLI writing README.md, method-spec.json, and t04-sbc-gradient-qualification.json with overwrite refusal, promotes_t04_results=false, admits_real_cohorts=false, MD013 <= 80-char Markdown, strict typing, lint, typos, contract checks, and at least 96 percent branch coverage under PYTHONWARNINGS=error using stdlib only."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t04-hierarchical/spec.md",
+    "conductor/tracks/t04-hierarchical/plan.md",
+    "scripts/t04_hierarchical_calibration.py",
+    "scripts/t04_incremental_refit_sensitivity.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T04-SBC-GRADIENT-01.json",
+        "scripts/t04_sbc_gradient_audit.py",
+        "scripts/tests/test_t04_sbc_gradient_audit.py",
+        "research/qualification/t04-sbc-gradient-2026-12-15/README.md",
+        "research/qualification/t04-sbc-gradient-2026-12-15/method-spec.json",
+        "research/qualification/t04-sbc-gradient-2026-12-15/t04-sbc-gradient-qualification.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-sbc-gradient-2026-12-15/README.md",
+      "sha256": "6f195a266e5761727c87d5672b04cb6baa7b2a95c0f192150e32dc51e00192eb"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-sbc-gradient-2026-12-15/method-spec.json",
+      "sha256": "92f7cb880192fc67d92c27597327a47f5a6af31edee965b6f2e2262dc2679bd1"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-sbc-gradient-2026-12-15/t04-sbc-gradient-qualification.json",
+      "sha256": "b7e29043b67ad10f6d259f3d901fbbf4bc1725c46d393e0dadebc983a3cef1fa"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "03832e49ed1a4f1d27a5e70cef76e6ba5d10a208"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "de39bb4b11a6dd0a75aad1f241cd8b5d0585c77c"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification only; does not ingest or admit real clinical cohorts, does not activate E5 on patient data, and does not promote T04.results or modify conductor/dependencies.json or conductor/tracks.md.",
+    "Disjoint from all existing files on main and all active work-package paths; adds zero third-party Python or Rust dependencies."
+  ]
+}

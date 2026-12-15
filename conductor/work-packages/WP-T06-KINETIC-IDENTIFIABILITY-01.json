@@ -1,0 +1,70 @@
+{
+  "id": "WP-T06-KINETIC-IDENTIFIABILITY-01",
+  "objective": "Implement the offline Track T06.03 analytic complement-cascade mass-balance conservation and parameter-identifiability qualification fixture enforcing Issue #117 safety boundaries using Python standard library only.",
+  "status": "received",
+  "milestones": [
+    "T06.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t06-kinetic-identifiability-20261215",
+  "pull_request": 307,
+  "acceptance": [
+    "Enforce strict Issue #117 safety guards fail-closed, rejecting any personal genotype, clinical treatment advice, or toxin molecular activity, binding, or design prediction payload.",
+    "Implement the bounded synthetic 2-stage complement cleavage ODE fixture (C3 -> C3a + C3b and C3b -> iC3b) via both exact closed-form analytical solution and fixed-step RK4 integrator, verifying numerical agreement and exact moiety conservation (C3 + C3b + iC3b == C3_0 and C3 + C3a == C3_0) within 1e-10.",
+    "Compute central finite-difference sensitivity Jacobians and Fisher Information Matrix (J^T W J) eigenspectrum, condition number, and numerical rank via a pure-stdlib Jacobi symmetric eigensolver, distinguishing identifiable_synthetic_fixture from held_unidentifiable_sparse_grid and held_unverified_species_transfer.",
+    "Provide deterministic run_qualification_suite(seed=20261215) and CLI writing t06-kinetic-identifiability.json, method-spec.json, and MD013-compliant README.md with strict overwrite refusal while keeping promotes_t06_results=false and admits_real_cohorts=false.",
+    "Pass contract checks, work-package conflict checks, strict typing, lint, formatting, unit tests under PYTHONWARNINGS=error, and at least 96 percent branch coverage without third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t06-toxin/spec.md",
+    "conductor/tracks/t06-toxin/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T06-KINETIC-IDENTIFIABILITY-01.json",
+        "scripts/t06_kinetic_identifiability.py",
+        "scripts/tests/test_t06_kinetic_identifiability.py",
+        "research/qualification/t06-kinetic-identifiability-2026-12-15/README.md",
+        "research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json",
+        "research/qualification/t06-kinetic-identifiability-2026-12-15/t06-kinetic-identifiability.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-kinetic-identifiability-2026-12-15/README.md",
+      "sha256": "6dd208fb59c79dc185f7c3d0e992a5fe60aa1dc973d45725bb120fb14467d89c"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json",
+      "sha256": "81d6f0f91736c8c6913d4aec987a4730e638c6c6cdf5fe9203fb57505fb79d23"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-kinetic-identifiability-2026-12-15/t06-kinetic-identifiability.json",
+      "sha256": "b1bddaf35efc1f78acdab74d2002fb2ed3540ebd211995570b704f28ff85e260"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "ce90a5067e1a1782ee85f29350c2105703bda67d"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "4b5ef7cc9f1fd9bd2607c23b1da29ae14f44e2e8"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification fixture only; does not admit real cohorts, ingest personal genotypes, emit clinical treatment advice, predict toxin activity, binding, or design, or promote T06.results.",
+    "Does not modify any existing files on main, conductor/dependencies.json, conductor/tracks.md, historical receipts, or other active work-package paths; adds zero third-party dependencies."
+  ]
+}

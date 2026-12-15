@@ -236,7 +236,8 @@ class T06PgxReplayQcTests(unittest.TestCase):
             for gene in genes:
                 writer.writerow([gene, "10.5", "11.0"])
 
-        expr_rows = t06._load_vit_expression(expr_path, {"S1", "S2"})
+        sample_cols, expr_rows = t06._load_vit_expression(expr_path, {"S1", "S2"})
+        self.assertEqual(sample_cols, ["S1", "S2"])
         self.assertEqual(expr_rows[0][0], "GENE1")
         self.assertEqual(len(expr_rows), 2)
 
@@ -685,7 +686,7 @@ class T06PgxReplayQcTests(unittest.TestCase):
         result = t06.run_vit_qc(sample_path, expr_path, out_dir=out_dir, overwrite=True)
 
         self.assertEqual(len(result.duplicate_subject_timepoint), 1)
-        self.assertEqual(result.duplicate_subject_timepoint[0], ("P1", "baseline"))
+        self.assertEqual(result.duplicate_subject_timepoint[0], ("P1", "0"))
 
     def test_vit_qc_missingness_breach(self) -> None:
         samples = [
@@ -755,7 +756,10 @@ class T06PgxReplayQcTests(unittest.TestCase):
         samples = t06._load_vit_samples(sample_path)
         self.assertEqual(len(samples), 6)
 
-        expr_rows = t06._load_vit_expression(expr_path, {s["sample_id"] for s in samples})
+        sample_cols, expr_rows = t06._load_vit_expression(
+            expr_path, {s["sample_id"] for s in samples}
+        )
+        self.assertEqual(len(sample_cols), 6)
         self.assertEqual(len(expr_rows), 3)
 
     def test_verify_controls_passes(self) -> None:
@@ -850,6 +854,267 @@ class T06PgxReplayQcTests(unittest.TestCase):
             ]
         )
         self.assertEqual(ret, 0)
+
+    def test_vit_qc_subject_adjusted_confounding_incomplete_longitudinal(self) -> None:
+        # Marginal batch x timepoint is completely balanced (Cramer's V = 0),
+        # yet time is completely confounded with person + batch.
+        samples = [
+            _vit_sample_row(
+                sample_id="S1", person_id="P1", visit="baseline", batch="B1", timepoint_hours="0"
+            ),
+            _vit_sample_row(
+                sample_id="S2", person_id="P1", visit="Day7", batch="B2", timepoint_hours="168"
+            ),
+            _vit_sample_row(
+                sample_id="S3", person_id="P2", visit="baseline", batch="B2", timepoint_hours="0"
+            ),
+            _vit_sample_row(
+                sample_id="S4", person_id="P3", visit="Day7", batch="B1", timepoint_hours="168"
+            ),
+        ]
+        sample_path = self.tmpdir / "samples.csv"
+        _write_csv(sample_path, samples, t06.VIT_SAMPLE_FIELDS)
+
+        sample_ids = [s["sample_id"] for s in samples]
+        expr_path = self.tmpdir / "expr.csv"
+        with expr_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", *sample_ids])
+            writer.writerow(["GENE1", "10.0", "11.0", "10.5", "11.5"])
+
+        out_dir = self.tmpdir / "out"
+        result = t06.run_vit_qc(sample_path, expr_path, out_dir=out_dir, overwrite=True)
+
+        self.assertAlmostEqual(result.cramers_v_batch_timepoint, 0.0, places=6)
+        self.assertTrue(result.subject_adjusted_batch_confounded)
+        self.assertTrue(
+            any("Subject-adjusted confounding" in f for f in result.complete_separation_flags)
+        )
+        data = json.loads((out_dir / "vit-qc.json").read_text(encoding="utf-8"))
+        self.assertTrue(data["subject_adjusted_batch_confounded"])
+
+    def test_is_subject_adjusted_confounded_edge_cases(self) -> None:
+        # Single timepoint is never confounded
+        self.assertFalse(
+            t06._is_subject_adjusted_confounded(["P1", "P2"], ["B1", "B2"], ["0", "0"])
+        )
+        # Multi-timepoint estimable design (3 timepoints, within-subject variation)
+        self.assertFalse(
+            t06._is_subject_adjusted_confounded(
+                ["P1", "P1", "P1", "P2", "P2", "P2"],
+                ["B1", "B1", "B1", "B2", "B2", "B2"],
+                ["0", "24", "168", "0", "24", "168"],
+            )
+        )
+        # 3-timepoint design where 24h is estimable within P1, but 168h is confounded with P3/B2
+        self.assertTrue(
+            t06._is_subject_adjusted_confounded(
+                ["P1", "P1", "P2", "P2", "P3"],
+                ["B1", "B1", "B2", "B2", "B2"],
+                ["0", "24", "0", "24", "168"],
+            )
+        )
+
+    def test_vit_qc_rejects_duplicate_sample_ids_across_persons(self) -> None:
+        samples = [
+            _vit_sample_row(
+                sample_id="S1", person_id="P1", visit="baseline", batch="B1", timepoint_hours="0"
+            ),
+            _vit_sample_row(
+                sample_id="S1", person_id="P2", visit="baseline", batch="B1", timepoint_hours="0"
+            ),
+        ]
+        sample_path = self.tmpdir / "samples.csv"
+        _write_csv(sample_path, samples, t06.VIT_SAMPLE_FIELDS)
+
+        expr_path = self.tmpdir / "expr.csv"
+        with expr_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", "S1"])
+            writer.writerow(["GENE1", "10.0"])
+
+        with self.assertRaises(ValueError) as cm:
+            t06.run_vit_qc(sample_path, expr_path, out_dir=self.tmpdir / "out", overwrite=True)
+        self.assertIn("duplicate sample_id", str(cm.exception).lower())
+
+        # Whitespace-padded duplicate sample_id is also rejected
+        ws_samples = [
+            _vit_sample_row(sample_id="S1", person_id="P1"),
+            _vit_sample_row(sample_id=" S1 ", person_id="P2"),
+        ]
+        ws_path = self.tmpdir / "ws_samples.csv"
+        _write_csv(ws_path, ws_samples, t06.VIT_SAMPLE_FIELDS)
+        with self.assertRaises(ValueError) as cm_ws:
+            t06._load_vit_samples(ws_path)
+        self.assertIn("duplicate sample_id", str(cm_ws.exception).lower())
+
+    def test_vit_qc_per_assay_expression_missingness_breach(self) -> None:
+        # 25 assays: 24 complete, 1 completely empty -> pooled = 0.04 <= 0.05,
+        # but per-assay missingness for S25 = 1.0 > 0.05 must trigger breach.
+        samples = [
+            _vit_sample_row(
+                sample_id=f"S{i}",
+                person_id=f"P{(i + 1) // 2}",
+                visit="baseline" if i % 2 == 1 else "Day7",
+                batch="B1" if i <= 12 else "B2",
+                timepoint_hours="0" if i % 2 == 1 else "168",
+            )
+            for i in range(1, 26)
+        ]
+        sample_path = self.tmpdir / "samples.csv"
+        _write_csv(sample_path, samples, t06.VIT_SAMPLE_FIELDS)
+
+        sample_ids = [s["sample_id"] for s in samples]
+        expr_path = self.tmpdir / "expr.csv"
+        with expr_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", *sample_ids])
+            writer.writerow(["GENE1", *(["10.5"] * 24), ""])
+            writer.writerow(["GENE2", *(["11.0"] * 24), "NA"])
+
+        out_dir = self.tmpdir / "out"
+        result = t06.run_vit_qc(
+            sample_path, expr_path, out_dir=out_dir, overwrite=True, missingness_threshold=0.05
+        )
+
+        self.assertAlmostEqual(result.missingness_per_field["expression_matrix"], 0.04, places=6)
+        self.assertAlmostEqual(result.missingness_per_sample["S25"], 1.0, places=6)
+        self.assertAlmostEqual(result.missingness_per_sample["S1"], 0.0, places=6)
+        self.assertEqual(result.high_missingness_assays, ["S25"])
+        self.assertEqual(result.missingness_threshold_breaches, ["sample:S25"])
+
+        data = json.loads((out_dir / "vit-qc.json").read_text(encoding="utf-8"))
+        self.assertEqual(data["high_missingness_assays"], ["S25"])
+        self.assertAlmostEqual(data["missingness_per_sample"]["S25"], 1.0, places=6)
+
+    def test_vit_qc_invalid_missingness_threshold_and_zero_genes(self) -> None:
+        samples = [_vit_sample_row(sample_id="S1", person_id="P1")]
+        sample_path = self.tmpdir / "samples.csv"
+        _write_csv(sample_path, samples, t06.VIT_SAMPLE_FIELDS)
+
+        expr_path = self.tmpdir / "expr.csv"
+        with expr_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", "S1"])
+
+        for bad in (-0.1, 1.5, float("nan")):
+            with self.assertRaises(ValueError):
+                t06.run_vit_qc(
+                    sample_path,
+                    expr_path,
+                    out_dir=self.tmpdir / "out_bad",
+                    overwrite=True,
+                    missingness_threshold=bad,
+                )
+
+        result = t06.run_vit_qc(
+            sample_path, expr_path, out_dir=self.tmpdir / "out_zero", overwrite=True
+        )
+        self.assertEqual(result.missingness_per_field["expression_matrix"], 0.0)
+        self.assertEqual(result.missingness_per_sample, {"S1": 0.0})
+        self.assertEqual(result.high_missingness_assays, [])
+
+    def test_vit_qc_duplicate_same_timepoint_different_visit_labels(self) -> None:
+        samples = [
+            _vit_sample_row(
+                sample_id="S1", person_id="P1", visit="baseline", batch="B1", timepoint_hours="0"
+            ),
+            _vit_sample_row(
+                sample_id="S2", person_id="P1", visit="Day0", batch="B1", timepoint_hours="0.0"
+            ),
+            _vit_sample_row(
+                sample_id="S3", person_id="P1", visit="Day7", batch="B1", timepoint_hours="168"
+            ),
+        ]
+        sample_path = self.tmpdir / "samples.csv"
+        _write_csv(sample_path, samples, t06.VIT_SAMPLE_FIELDS)
+
+        expr_path = self.tmpdir / "expr.csv"
+        with expr_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", "S1", "S2", "S3"])
+            writer.writerow(["GENE1", "10.0", "10.5", "11.0"])
+
+        result = t06.run_vit_qc(sample_path, expr_path, out_dir=self.tmpdir / "out", overwrite=True)
+        self.assertEqual(result.duplicate_subject_timepoint, [("P1", "0")])
+        self.assertEqual(result.timepoints, {"0": 2, "168": 1})
+
+    def test_vit_qc_reused_visit_label_distinct_timepoints_not_duplicate(self) -> None:
+        samples = [
+            _vit_sample_row(
+                sample_id="S1",
+                person_id="P1",
+                visit="followup",
+                batch="B1",
+                timepoint_hours="24.5",
+            ),
+            _vit_sample_row(
+                sample_id="S2",
+                person_id="P1",
+                visit="followup",
+                batch="B1",
+                timepoint_hours="168",
+            ),
+        ]
+        sample_path = self.tmpdir / "samples.csv"
+        _write_csv(sample_path, samples, t06.VIT_SAMPLE_FIELDS)
+
+        expr_path = self.tmpdir / "expr.csv"
+        with expr_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", "S1", "S2"])
+            writer.writerow(["GENE1", "10.0", "11.0"])
+
+        result = t06.run_vit_qc(sample_path, expr_path, out_dir=self.tmpdir / "out", overwrite=True)
+        self.assertEqual(result.duplicate_subject_timepoint, [])
+        self.assertEqual(result.timepoints, {"24.5": 1, "168": 1})
+
+    def test_vit_qc_invalid_and_missing_timepoint_hours(self) -> None:
+        # Invalid non-numeric timepoint_hours
+        bad_samples = [_vit_sample_row(sample_id="S1", person_id="P1", timepoint_hours="day0")]
+        bad_path = self.tmpdir / "bad_tp.csv"
+        _write_csv(bad_path, bad_samples, t06.VIT_SAMPLE_FIELDS)
+
+        expr_path = self.tmpdir / "expr1.csv"
+        with expr_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", "S1"])
+            writer.writerow(["GENE1", "10.0"])
+
+        with self.assertRaises(ValueError) as cm_bad:
+            t06.run_vit_qc(bad_path, expr_path, out_dir=self.tmpdir / "out_bad_tp", overwrite=True)
+        self.assertIn("invalid timepoint_hours", str(cm_bad.exception).lower())
+
+        # Non-finite timepoint_hours
+        nan_samples = [_vit_sample_row(sample_id="S1", person_id="P1", timepoint_hours="nan")]
+        nan_path = self.tmpdir / "nan_tp.csv"
+        _write_csv(nan_path, nan_samples, t06.VIT_SAMPLE_FIELDS)
+        with self.assertRaises(ValueError) as cm_nan:
+            t06.run_vit_qc(nan_path, expr_path, out_dir=self.tmpdir / "out_nan_tp", overwrite=True)
+        self.assertIn("non-finite timepoint_hours", str(cm_nan.exception).lower())
+
+        # Missing blank timepoint_hours preserved for missingness reporting and not paired as duplicate
+        missing_samples = [
+            _vit_sample_row(sample_id="S1", person_id="P1", timepoint_hours=""),
+            _vit_sample_row(sample_id="S2", person_id="P1", timepoint_hours=""),
+        ]
+        missing_path = self.tmpdir / "missing_tp.csv"
+        _write_csv(missing_path, missing_samples, t06.VIT_SAMPLE_FIELDS)
+        expr2_path = self.tmpdir / "expr2.csv"
+        with expr2_path.open("w", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            writer.writerow(["gene_symbol", "S1", "S2"])
+            writer.writerow(["GENE1", "10.0", "11.0"])
+
+        result = t06.run_vit_qc(
+            missing_path,
+            expr2_path,
+            out_dir=self.tmpdir / "out_missing_tp",
+            overwrite=True,
+            missingness_threshold=0.0,
+        )
+        self.assertEqual(result.duplicate_subject_timepoint, [])
+        self.assertIn("timepoint_hours", result.missingness_threshold_breaches)
 
 
 if __name__ == "__main__":

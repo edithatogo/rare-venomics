@@ -1,0 +1,71 @@
+{
+  "id": "WP-T07-BACKEND-PARITY-01",
+  "objective": "Implement the offline Track T07.04 blinded cross-backend summary parity, global empirical-Bayes moderation, and Benjamini-Hochberg significance concordance audit harness covering T07.selected_backend and T00.strict_code using Python 3.11+ standard library only.",
+  "status": "received",
+  "milestones": [
+    "T07.selected_backend",
+    "T00.strict_code"
+  ],
+  "integrator": "root",
+  "branch": "science/t07-backend-parity-20261215",
+  "pull_request": 308,
+  "acceptance": [
+    "Fail-closed validation of paired reference-versus-candidate backend summary tables (feature_id, effect, ordinary_se, moderated_se, df_total, p_value, q_bh) requiring identical feature universes, finite real values, strictly positive standard errors and df_total, valid [0, 1] probabilities, and blinded matching protocol_sha256 and matrix_sha256 digests without silent coercion or feature dropping.",
+    "Compute per-metric max_abs_diff and max_rel_diff, global moderation shrinkage ratio and df_total parity, full-family Benjamini-Hochberg internal consistency, tie-aware Spearman rank correlation across p_value and effect vectors, exact effect sign-concordance fraction, and BH significance-set Jaccard index and mismatch count at prespecified alpha.",
+    "Classify outcomes explicitly into parity_qualified, held_tolerance_exceeded, held_fdr_boundary_discordance, or held_universe_mismatch with fallback_to_candidate_permitted=false and no hidden fallback to candidate values when parity fails.",
+    "Provide deterministic run_qualification_suite(seed=20261215) and CLI artifact writing with overwrite refusal, explicit promotes_t07_results=false and admits_real_cohorts=false governance flags, strict typing, lint, typos, MD013 compliance, contract checks, and at least 96 percent branch coverage with Python standard library only."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t07-backend-qualification/spec.md",
+    "conductor/tracks/t07-backend-qualification/plan.md",
+    "conductor/tracks/t07-backend-qualification/selected-contract.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T07-BACKEND-PARITY-01.json",
+        "scripts/t07_backend_parity_audit.py",
+        "scripts/tests/test_t07_backend_parity_audit.py",
+        "research/qualification/t07-backend-parity-2026-12-15/README.md",
+        "research/qualification/t07-backend-parity-2026-12-15/method-spec.json",
+        "research/qualification/t07-backend-parity-2026-12-15/t07-backend-parity-qualification.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-backend-parity-2026-12-15/README.md",
+      "sha256": "96632cea1bf4c7245e68d34222c0f619c8eee76f69f6136b896c5e166299c943"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-backend-parity-2026-12-15/method-spec.json",
+      "sha256": "292a299e494059fbb429acfa274a4db5b5639ada3c3e0bff7e131b471dddd164"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t07-backend-parity-2026-12-15/t07-backend-parity-qualification.json",
+      "sha256": "edb7e66cd39c2fcad54904ba9423a1933cd0c8110132d9f1647f6c8e530876e5"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "d667c90c63121e42a27d4aafcef1c01b458a0a14"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "867acb979c71771a4864de7d27e64df0342309f3"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification only (promotes_t07_results=false, admits_real_cohorts=false); does not ingest or admit real clinical cohorts, promote T07.selected_backend, or modify conductor/dependencies.json or conductor/tracks.md.",
+    "Strictly disjoint from WP-RD-NATIVE-PARITY-01 and all other active work-package paths; modifies zero existing files on main and introduces zero third-party Python or Rust dependencies."
+  ]
+}

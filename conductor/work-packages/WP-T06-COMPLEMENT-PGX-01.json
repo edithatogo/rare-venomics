@@ -1,0 +1,82 @@
+{
+  "id": "WP-T06-COMPLEMENT-PGX-01",
+  "objective": "Implement the offline T06 shared aggregate native PGx reference replay validator (ClinPGx/PharmGKB, CPIC, PharmVar non-independence deduplication with preserved CYP3A5 single-call scope) and the GSE261305/PXD003403 complement disease and proteomics preflight schema/species-orthology contract enforcing Issue #117 safety boundaries using Python 3.11+ standard library only.",
+  "status": "received",
+  "milestones": [
+    "T06.pgx_reference",
+    "T06.toxicology_sources"
+  ],
+  "integrator": "root",
+  "branch": "feat/t06-complement-pgx-20261215",
+  "pull_request": 324,
+  "acceptance": [
+    "Validate simple aggregate PGx reference rows across pinned ClinPGx/PharmGKB, CPIC, and PharmVar sources with mandatory source_identity, release_version, and license_spdx, segregating literal_only_held records, deduplicating non-independent CPIC rows reused inside ClinPGx/PharmGKB, and keeping CYP3A5 single-call scope untouched.",
+    "Validate GSE261305 complement disease transcriptomic and PXD003403 bottom-up venom proteomics schemas and species-orthology crosswalks while preserving MSV000079351/PXD004160 distinction and retaining explicit feasibility holds.",
+    "Enforce fail-closed Issue #117 safety guards rejecting personal genotypes, clinical prescribing advice, and toxin activity, binding, or sequence-function design payloads.",
+    "Emit deterministic synthetic qualification bundle (receipt.json, review.json, MD013/MD022/MD047-compliant README.md) bound to main c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 with admits_real_cohorts=false, promotes_t06=false, clinical_advice_blocked=true, and toxin_design_blocked=true.",
+    "Pass repo_context bootstrap, check_contracts, work_package_receiving_audit, ruff lint/format, strict pyright typing, PYTHONWARNINGS=error unittest suite with >=98% branch coverage, and git diff --check."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t06-toxin/spec.md",
+    "conductor/tracks/t06-toxin/plan.md",
+    "research/qualification/t06-reference-reconciliation-2026-12-14/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T06-COMPLEMENT-PGX-01.json",
+        "scripts/t06_complement_pgx_contract.py",
+        "scripts/tests/test_t06_complement_pgx_contract.py",
+        "research/qualification/t06-complement-pgx-2026-12-15/README.md",
+        "research/qualification/t06-complement-pgx-2026-12-15/receipt.json",
+        "research/qualification/t06-complement-pgx-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t06_complement_pgx_contract.py",
+      "sha256": "1e8ae5e9147c805385bb6706e490fedf838f43797a02b1ab23bcd92f2ccefeb4"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t06_complement_pgx_contract.py",
+      "sha256": "eee6aabed89fa45d91393f7ae34853fe4b798b9f457d6ea3913015cbc1acda1d"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-complement-pgx-2026-12-15/README.md",
+      "sha256": "bc3ecdf5ac23a3aec9c7e345f556bea524c3781e4a6c8d6b0ef965e3d59af009"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-complement-pgx-2026-12-15/receipt.json",
+      "sha256": "43b3014046c957f746b9890354316e303bf576bcc3d45f6fe8ca33458225642a"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t06-complement-pgx-2026-12-15/review.json",
+      "sha256": "99de60b21ec1c66064b913a2c911f12f95bc0307ad3e458f58b3a4a0ec15c0e0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "4cfd9fb62a9d1ceb2f7c4750a677fe6475a49396"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "51f9f4823cd14f243b2f8bafc03d8722ef74ea80"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification contract only; does not admit real cohorts, ingest personal genotypes, emit clinical prescribing advice, model toxin activity/binding/sequence-function design, or promote T06 milestones.",
+    "Does not touch conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, research/releases/**, or any other active work-package paths; adds zero third-party dependencies."
+  ]
+}

@@ -6,9 +6,10 @@ with explicit source_id, source_version, and SHA-256 content digests. Segregates
 literal_only_held guidance records from replayable simple rows.
 
 Implements GSE240503 early-VIT assay/subject QC contract: distinct person vs
-repeated-assay denominators, duplicate subject-timepoint detection, missingness
-threshold breaches, and batch-by-timepoint confounding via Cramer's V and
-complete-separation checks.
+repeated-assay denominators, unique sample-ID validation, duplicate
+subject-timepoint detection keyed on validated timepoint hours, per-assay and
+matrix missingness threshold breaches, and batch-by-timepoint confounding via
+Cramer's V, complete-separation, and subject-adjusted estimability checks.
 
 Enforces Issue #117 safety boundaries: no personal genotype upload, no clinical
 recommendation, no toxin activity/binding prediction. Python standard library only.
@@ -134,8 +135,11 @@ class VITQCResult:
     assay_types: dict[str, int]
     duplicate_subject_timepoint: list[tuple[str, str]]
     missingness_per_field: dict[str, float]
+    missingness_per_sample: dict[str, float]
+    high_missingness_assays: list[str]
     missingness_threshold_breaches: list[str]
     cramers_v_batch_timepoint: float
+    subject_adjusted_batch_confounded: bool
     complete_separation_flags: list[str]
     errors: list[str]
 
@@ -249,15 +253,20 @@ def _load_vit_samples(csv_path: Path) -> list[VITSampleRow]:
     """Load and validate GSE240503 early-VIT sample metadata from CSV."""
     header, body = _read_csv_strict(csv_path, VIT_SAMPLE_FIELDS)
     rows: list[VITSampleRow] = []
+    seen_sample_ids: set[str] = set()
     for cells in body:
         row = dict(zip(header, cells, strict=True))
         _check_safety_boundaries(row, "vit_sample")
+        sample_id = row["sample_id"].strip()
+        if sample_id in seen_sample_ids:
+            raise ValueError(f"Duplicate sample_id in sample metadata: {row['sample_id']!r}")
+        seen_sample_ids.add(sample_id)
         rows.append(cast(VITSampleRow, row))
     return rows
 
 
-def _load_vit_expression(csv_path: Path, sample_ids: set[str]) -> list[list[str]]:
-    """Load and validate GSE240503 early-VIT expression matrix."""
+def _load_vit_expression(csv_path: Path, sample_ids: set[str]) -> tuple[list[str], list[list[str]]]:
+    """Load and validate GSE240503 early-VIT expression matrix with sample column order."""
     content = csv_path.read_bytes()
     text = content.decode("utf-8")
     rows = list(csv.reader(io.StringIO(text), strict=True))
@@ -278,7 +287,31 @@ def _load_vit_expression(csv_path: Path, sample_ids: set[str]) -> list[list[str]
     genes = [row[0] for row in body]
     if len(set(genes)) != len(genes):
         raise ValueError("Duplicate gene_symbol in expression matrix")
-    return body
+    return sample_cols, body
+
+
+def _is_missing_expression_value(val: str) -> bool:
+    """Return True when an expression matrix entry represents a missing measurement."""
+    stripped = val.strip()
+    return not stripped or stripped.lower() in {"na", "nan", "null"}
+
+
+def _canonicalize_timepoint_hours(raw_value: str, sample_id: str) -> str:
+    """Validate and canonicalize numeric timepoint_hours (blank preserved for missingness)."""
+    stripped = raw_value.strip()
+    if not stripped:
+        return ""
+    try:
+        numeric = float(stripped)
+    except ValueError as exc:
+        raise ValueError(
+            f"Invalid timepoint_hours for sample {sample_id!r}: {raw_value!r}"
+        ) from exc
+    if not math.isfinite(numeric):
+        raise ValueError(f"Non-finite timepoint_hours for sample {sample_id!r}: {raw_value!r}")
+    if numeric.is_integer():
+        return str(int(numeric))
+    return format(numeric, "g")
 
 
 def _cramers_v(contingency: list[list[int]]) -> float:
@@ -308,6 +341,51 @@ def _cramers_v(contingency: list[list[int]]) -> float:
         return 0.0
     v_squared = phi2 / min(r_minus_1, c_minus_1)
     return math.sqrt(max(0.0, v_squared))
+
+
+def _is_subject_adjusted_confounded(
+    subjects: Sequence[str],
+    batches: Sequence[str],
+    timepoints: Sequence[str],
+) -> bool:
+    """Check whether any non-baseline timepoint contrast is collinear with subject + batch."""
+    u_times = sorted(set(timepoints))
+    if len(u_times) < 2:
+        return False
+    n = len(timepoints)
+    u_subjects = sorted(set(subjects))
+    u_batches = sorted(set(batches))
+
+    cols: list[list[float]] = []
+    for subj in u_subjects:
+        cols.append([1.0 if s == subj else 0.0 for s in subjects])
+    for batch in u_batches:
+        cols.append([1.0 if b == batch else 0.0 for b in batches])
+
+    basis: list[list[float]] = []
+    for col in cols:
+        vec = list(col)
+        for q in basis:
+            dot = sum(a * b for a, b in zip(q, vec, strict=True))
+            vec = [v - dot * qi for v, qi in zip(vec, q, strict=True)]
+        norm = math.sqrt(sum(v * v for v in vec))
+        if norm > 1e-9:
+            basis.append([v / norm for v in vec])
+
+    for tp in u_times[1:]:
+        vec = [1.0 if t == tp else 0.0 for t in timepoints]
+        mean_v = sum(vec) / n
+        var_v = sum((v - mean_v) ** 2 for v in vec)
+        rem = list(vec)
+        for q in basis:
+            dot = sum(a * b for a, b in zip(q, rem, strict=True))
+            rem = [v - dot * qi for v, qi in zip(rem, q, strict=True)]
+        res_sq = sum(v * v for v in rem)
+        if res_sq <= 1e-9 * var_v:
+            return True
+        res_norm = math.sqrt(res_sq)
+        basis.append([v / res_norm for v in rem])
+    return False
 
 
 def run_pgx_replay(
@@ -405,6 +483,8 @@ def run_vit_qc(
     missingness_threshold: float = 0.05,
 ) -> VITQCResult:
     """Execute GSE240503 early-VIT QC checks."""
+    if not math.isfinite(missingness_threshold) or not (0.0 <= missingness_threshold <= 1.0):
+        raise ValueError(f"missingness_threshold must be in [0, 1]; got {missingness_threshold}")
     if out_dir.exists():
         if not overwrite:
             raise FileExistsError(f"Output directory exists (use --overwrite): {out_dir}")
@@ -414,20 +494,27 @@ def run_vit_qc(
     samples = _load_vit_samples(samples_csv)
     sample_ids = [s["sample_id"] for s in samples]
     sample_id_set = set(sample_ids)
-    expr_rows = _load_vit_expression(expression_csv, sample_id_set)
+    expr_sample_cols, expr_rows = _load_vit_expression(expression_csv, sample_id_set)
 
     person_ids = [s["person_id"] for s in samples]
     visits = [s["visit"] for s in samples]
     batches = [s["batch"] for s in samples]
-    timepoints = [s["timepoint_hours"] for s in samples]
+    timepoints = [
+        _canonicalize_timepoint_hours(s["timepoint_hours"], s["sample_id"]) for s in samples
+    ]
     assay_types = [s["assay_type"] for s in samples]
 
-    # Duplicate subject-timepoint detection
-    person_visit_pairs: dict[tuple[str, str], list[str]] = {}
-    for s in samples:
-        key = (s["person_id"], s["visit"])
-        person_visit_pairs.setdefault(key, []).append(s["sample_id"])
-    duplicates = [(pid, vis) for (pid, vis), sids in person_visit_pairs.items() if len(sids) > 1]
+    # Duplicate subject-timepoint detection keyed on (person_id, validated timepoint_hours)
+    person_timepoint_pairs: dict[tuple[str, str], list[str]] = {}
+    for s, tp in zip(samples, timepoints, strict=True):
+        pid = s["person_id"].strip()
+        if not pid or not tp:
+            continue
+        key = (pid, tp)
+        person_timepoint_pairs.setdefault(key, []).append(s["sample_id"])
+    duplicates = sorted(
+        (pid, tp) for (pid, tp), sids in person_timepoint_pairs.items() if len(sids) > 1
+    )
 
     # Missingness per field
     missingness: dict[str, float] = {}
@@ -443,17 +530,28 @@ def run_vit_qc(
         missing = sum(1 for s in samples if not s[field_name] or s[field_name].strip() == "")  # type: ignore[union-attr]
         missingness[field_name] = missing / len(samples) if samples else 0.0
 
-    # Expression missingness
+    # Expression missingness (pooled matrix and per-assay)
+    expr_missing_by_sample: dict[str, int] = {sid: 0 for sid in expr_sample_cols}
+    expr_gene_count = len(expr_rows)
     expr_missing = 0
     expr_total = 0
     for row in expr_rows:
-        for val in row[1:]:
+        for sid, val in zip(expr_sample_cols, row[1:], strict=True):
             expr_total += 1
-            if not val or val.strip() == "":
+            if _is_missing_expression_value(val):
                 expr_missing += 1
+                expr_missing_by_sample[sid] += 1
     missingness["expression_matrix"] = expr_missing / expr_total if expr_total else 0.0
+    missingness_per_sample: dict[str, float] = {
+        sid: (expr_missing_by_sample[sid] / expr_gene_count if expr_gene_count else 0.0)
+        for sid in sample_ids
+    }
+    high_missingness_assays = sorted(
+        sid for sid, frac in missingness_per_sample.items() if frac > missingness_threshold
+    )
 
     breaches = [f for f, m in missingness.items() if m > missingness_threshold]
+    breaches.extend(f"sample:{sid}" for sid in high_missingness_assays)
 
     # Cramér's V for batch x timepoint
     batch_set = sorted(set(batches))
@@ -461,11 +559,13 @@ def run_vit_qc(
     batch_idx = {b: i for i, b in enumerate(batch_set)}
     time_idx = {t: i for i, t in enumerate(timepoint_set)}
     contingency = [[0 for _ in timepoint_set] for _ in batch_set]
-    for s in samples:
-        contingency[batch_idx[s["batch"]]][time_idx[s["timepoint_hours"]]] += 1
+    for s, tp in zip(samples, timepoints, strict=True):
+        contingency[batch_idx[s["batch"]]][time_idx[tp]] += 1
     cramers_v = _cramers_v(contingency)
 
-    # Complete separation check
+    subject_adjusted_confounded = _is_subject_adjusted_confounded(person_ids, batches, timepoints)
+
+    # Complete separation and subject-adjusted confounding flags
     separation_flags: list[str] = []
     if cramers_v > 0.9:
         separation_flags.append(f"High batch-timepoint association (Cramér's V = {cramers_v:.4f})")
@@ -475,6 +575,10 @@ def run_vit_qc(
         )
         if active_timepoints == 1 and len(timepoint_set) > 1:
             separation_flags.append(f"Complete separation: batch '{b}' only in one timepoint")
+    if subject_adjusted_confounded:
+        separation_flags.append(
+            "Subject-adjusted confounding: timepoint contrast collinear with person + batch"
+        )
 
     result = VITQCResult(
         total_samples=len(samples),
@@ -485,8 +589,11 @@ def run_vit_qc(
         assay_types={a: assay_types.count(a) for a in set(assay_types)},
         duplicate_subject_timepoint=duplicates,
         missingness_per_field=missingness,
+        missingness_per_sample=missingness_per_sample,
+        high_missingness_assays=high_missingness_assays,
         missingness_threshold_breaches=breaches,
         cramers_v_batch_timepoint=cramers_v,
+        subject_adjusted_batch_confounded=subject_adjusted_confounded,
         complete_separation_flags=separation_flags,
         errors=[],
     )
@@ -508,8 +615,11 @@ def run_vit_qc(
                 "assay_types": result.assay_types,
                 "duplicate_subject_timepoint": result.duplicate_subject_timepoint,
                 "missingness_per_field": result.missingness_per_field,
+                "missingness_per_sample": result.missingness_per_sample,
+                "high_missingness_assays": result.high_missingness_assays,
                 "missingness_threshold_breaches": result.missingness_threshold_breaches,
                 "cramers_v_batch_timepoint": result.cramers_v_batch_timepoint,
+                "subject_adjusted_batch_confounded": result.subject_adjusted_batch_confounded,
                 "complete_separation_flags": result.complete_separation_flags,
             },
             indent=2,
@@ -521,8 +631,14 @@ def run_vit_qc(
     return result
 
 
-def generate_synthetic_pgx_fixtures(out_dir: Path) -> tuple[Path, Path]:
+def generate_synthetic_pgx_fixtures(out_dir: Path, *, overwrite: bool = False) -> tuple[Path, Path]:
     """Generate deterministic synthetic PGx CSV fixtures for testing."""
+    simple_path = out_dir / "pgx-simple-rows.csv"
+    literal_path = out_dir / "pgx-literal-held.csv"
+    if (simple_path.exists() or literal_path.exists()) and not overwrite:
+        raise FileExistsError(
+            f"Output files exist (use --overwrite): {simple_path}, {literal_path}"
+        )
     out_dir.mkdir(parents=True, exist_ok=True)
 
     simple_rows_base = [
@@ -615,8 +731,12 @@ def _sha256_of_row_for_fixture(row: dict[str, Any]) -> str:
     return hashlib.sha256(content_bytes).hexdigest()
 
 
-def generate_synthetic_vit_fixtures(out_dir: Path) -> tuple[Path, Path]:
+def generate_synthetic_vit_fixtures(out_dir: Path, *, overwrite: bool = False) -> tuple[Path, Path]:
     """Generate deterministic synthetic GSE240503 early-VIT fixtures for testing."""
+    sample_path = out_dir / "vit-samples.csv"
+    expr_path = out_dir / "vit-expression.csv"
+    if (sample_path.exists() or expr_path.exists()) and not overwrite:
+        raise FileExistsError(f"Output files exist (use --overwrite): {sample_path}, {expr_path}")
     out_dir.mkdir(parents=True, exist_ok=True)
 
     samples: list[dict[str, str]] = [
@@ -695,8 +815,8 @@ def generate_synthetic_vit_fixtures(out_dir: Path) -> tuple[Path, Path]:
 
 def verify_controls(work_dir: Path) -> dict[str, Any]:
     """Run synthetic control verification for both PGx replay and VIT QC."""
-    pgx_simple, pgx_literal = generate_synthetic_pgx_fixtures(work_dir / "pgx")
-    vit_samples, vit_expr = generate_synthetic_vit_fixtures(work_dir / "vit")
+    pgx_simple, pgx_literal = generate_synthetic_pgx_fixtures(work_dir / "pgx", overwrite=True)
+    vit_samples, vit_expr = generate_synthetic_vit_fixtures(work_dir / "vit", overwrite=True)
 
     pgx_result = run_pgx_replay(
         pgx_simple, pgx_literal, out_dir=work_dir / "pgx_out", overwrite=True
@@ -718,6 +838,7 @@ def verify_controls(work_dir: Path) -> dict[str, Any]:
         "no_duplicates": len(vit_result.duplicate_subject_timepoint) == 0,
         "no_missingness_breaches": len(vit_result.missingness_threshold_breaches) == 0,
         "cramers_v_computed": vit_result.cramers_v_batch_timepoint >= 0.0,
+        "no_subject_adjusted_confounding": not vit_result.subject_adjusted_batch_confounded,
         "no_complete_separation": len(vit_result.complete_separation_flags) == 0,
     }
 
@@ -760,7 +881,13 @@ def main(argv: list[str] | None = None) -> int:
     )
     verify_parser.add_argument("--work-dir", type=Path, required=True)
 
-    args = parser.parse_args(argv)
+    try:
+        args = parser.parse_args(argv)
+    except SystemExit as exc:
+        code = exc.code
+        if isinstance(code, int):
+            return code
+        return 1
 
     try:
         if args.command == "pgx-replay":
@@ -776,8 +903,8 @@ def main(argv: list[str] | None = None) -> int:
                 missingness_threshold=args.missingness_threshold,
             )
         elif args.command == "generate-fixtures":
-            generate_synthetic_pgx_fixtures(args.out_dir / "pgx")
-            generate_synthetic_vit_fixtures(args.out_dir / "vit")
+            generate_synthetic_pgx_fixtures(args.out_dir / "pgx", overwrite=args.overwrite)
+            generate_synthetic_vit_fixtures(args.out_dir / "vit", overwrite=args.overwrite)
         elif args.command == "verify-controls":
             import tempfile
 

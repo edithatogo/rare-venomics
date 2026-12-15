@@ -1,0 +1,81 @@
+{
+  "id": "WP-T01-MULTIDISEASE-INTAKE-01",
+  "objective": "Implement the offline T01.01b/T01.02b/T01.08b multi-disease cohort intake, participant-to-assay deduplication and overlap detection, and versioned Orphadata/MedGen/MONDO ontology-product crosswalk qualification harness using Python 3.11+ standard library only, without admitting real cohorts or promoting T01 milestones.",
+  "status": "received",
+  "milestones": [
+    "T01.analysis_admission"
+  ],
+  "integrator": "root",
+  "branch": "feat/t01-multidisease-intake-20261215",
+  "pull_request": 322,
+  "acceptance": [
+    "Fail-closed validation of candidate multi-disease cohort registries (ORPHA:*, MONDO:*, and CUI:* disease ontology IDs, HM450/EPIC/EPICv2 platforms, tissue compartment, GRCh37/GRCh38 genome builds, positive non-boolean case/control counts, and data rights and redistribution clearance).",
+    "Participant-level deduplication across multi-assay records (participant_id <-> assay_id <-> geo_accession), cross-study sample overlap and shared-control pool flagging, and hard rejection of silent tissue, platform, or genome-build mixing.",
+    "Versioned Orphadata/MedGen/MONDO crosswalk qualification enforcing exact release version pins, 64-hex SHA-256 digests, independent Orphadata provenance, unambiguous 1:1 or explicit 1:N disambiguation rules, obsolete-term replacement checks, and zero unversioned mappings.",
+    "Deterministic synthetic qualification suite (clean multi-disease fixture plus duplicate participant leakage, tissue/platform mismatch, unversioned Orphadata row, and missing rights clearance fault injections) writing receipt.json, review.json, and MD013/MD022/MD047-compliant README.md with admits_real_cohorts=false and promotes_t01=false.",
+    "Unit test suite under PYTHONWARNINGS=error achieving >=98 percent branch coverage, clean ruff lint/format and pyright strict typing, passing repo_context.py bootstrap, check_contracts.py, work_package_receiving_audit.py --check, and git diff --check."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t01-sources/spec.md",
+    "conductor/tracks/t01-sources/plan.md",
+    "research/registries/initial-disease-crosswalk.tsv"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T01-MULTIDISEASE-INTAKE-01.json",
+        "scripts/t01_multidisease_intake.py",
+        "scripts/tests/test_t01_multidisease_intake.py",
+        "research/qualification/t01-multidisease-intake-2026-12-15/README.md",
+        "research/qualification/t01-multidisease-intake-2026-12-15/receipt.json",
+        "research/qualification/t01-multidisease-intake-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t01_multidisease_intake.py",
+      "sha256": "31ba348dc4ba6e50cd6250ddefe2e3a81f27be1695bfdfb31f51faf4cc5c3696"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t01_multidisease_intake.py",
+      "sha256": "c9689b3af67b7b678163050a85891655c447ecb6afa2a5a2180932fcc403a77b"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t01-multidisease-intake-2026-12-15/README.md",
+      "sha256": "2ad8b1c886538e1f8f903c96d453de443ac3a48030582697e59f9112420a6ed1"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t01-multidisease-intake-2026-12-15/receipt.json",
+      "sha256": "28f5545e0229f5c19a84712a336a062633dc04db50403605bc9dbd90fd73502e"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t01-multidisease-intake-2026-12-15/review.json",
+      "sha256": "1e70f7637f0975b40f403b18c7a5de4907106a9706c4c70982f503a95f4c8b8c"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "578c7d8c681bcda03a11ba61000137fcff3658f5"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "147b7f1c6f0afab97cad3e8f9b8cd380e908d7c7"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification only (admits_real_cohorts=false, promotes_t01=false); does not ingest or admit real patient cohorts, fetch external Orphadata/MedGen files, or modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
+    "Disjoint from all existing files on main and all active work-package reservations; adds zero third-party Python or Rust dependencies."
+  ]
+}

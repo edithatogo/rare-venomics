@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-A08-BIOCROISSANT-01",
+  "milestone": "A08.hub_assurance",
+  "recorded_date": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "branch": "feat/a08-biocroissant-validator-20261215",
+  "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+  "review_kind": "Offline automated qualification review of the A08 BioCroissant metadata validator and biological-rights projection boundary; no human approval, Hub publication, or milestone promotion inferred.",
+  "promotes_a08": false,
+  "admits_real_cohorts": false,
+  "status": "passed_offline_qualification",
+  "reviewed_files": {
+    "scripts/a08_biocroissant_validator.py": {
+      "sha256": "a4cba7d92cf03cb16c3608e6eea506f23a9efb572c9638a692cb251e72fa2ff4",
+      "size_bytes": 60508
+    },
+    "scripts/tests/test_a08_biocroissant_validator.py": {
+      "sha256": "d24ebb086e367682f29ba169653d4a308ebe07a44e8f7927e1be750853f50a65",
+      "size_bytes": 26662
+    },
+    "research/qualification/a08-biocroissant-2026-12-15/receipt.json": {
+      "sha256": "921ecc591eea887ddf1abbe7eeea83299b0d3a04ac4bf9711945176b93073f84",
+      "size_bytes": 6575
+    }
+  },
+  "verification_summary": {
+    "python_version": "3.12.16",
+    "warnings_policy": "PYTHONWARNINGS=error",
+    "unittest_cases_passed": 13,
+    "statements_total": 540,
+    "statements_missed": 0,
+    "branches_total": 260,
+    "branches_partial": 0,
+    "branch_coverage_percent": 100.0,
+    "ruff_version": "0.17.7",
+    "ruff_check_passed": true,
+    "ruff_format_check_passed": true,
+    "pyright_version": "1.1.414",
+    "pyright_strict_errors": 0,
+    "repo_croissant_core_rows_verified": 34,
+    "repo_croissant_strict_gap_detected": true,
+    "negative_controls_total": 9,
+    "negative_controls_rejected": 9
+  },
+  "findings": [],
+  "limits": [
+    "Offline validation only; no external API calls or Hub uploads performed.",
+    "Raw repository croissant.json intentionally omits version and BioCroissant fields and fails closed under strict BioCroissant mode.",
+    "Apache-2.0 repository code license remains strictly separated from source-specific dataset redistribution rights.",
+    "Does not admit real cohorts or promote A08.hub_assurance in conductor/dependencies.json."
+  ]
+}
