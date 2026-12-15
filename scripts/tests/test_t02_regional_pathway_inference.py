@@ -372,13 +372,81 @@ class T02CalibrationBoundaryTests(unittest.TestCase):
             return t02.run_regional_pathway_analysis(Path("unused-invented-root"))
 
     def test_synthetic_fixture_never_promotes_scientific_results(self) -> None:
-        bundle = self.fixture_bundle()
+        with mock.patch.object(t02, "_validate_kabuki_completion"):
+            bundle = t02.run_regional_pathway_analysis(Path("unused-invented-root"))
         self.assertFalse(bundle["promotes_t02_results"])
         report = t02.run_falsification_checks(bundle)
         self.assertFalse(report["promotes_t02_results"])
         self.assertFalse(bundle["real_clinical_data"])
         self.assertFalse(report["real_clinical_data"])
         self.assertTrue(report["all_passed"])
+        check_by_name = {item["check"]: item for item in report["checks"]}
+        self.assertTrue(check_by_name["brown_conservative_at_high_correlation"]["passed"])
+        self.assertTrue(check_by_name["camera_conservative_at_high_correlation"]["passed"])
+        qualifying_regions = [
+            r for r in bundle["regions"] if r["disposition"] == "tested" and r["probe_count"] >= 10
+        ]
+        qualifying_pathways = [
+            p
+            for p in bundle["pathways"]
+            if p["disposition"] == "tested" and p["mean_inter_gene_corr"] >= 0.15
+        ]
+        self.assertGreaterEqual(len(qualifying_regions), 1)
+        self.assertGreaterEqual(len(qualifying_pathways), 1)
+        readme = t02.render_readme(bundle, report)
+        self.assertIn(
+            "Brown and CAMERA conservatism vs naive verified on correlated controls.",
+            readme,
+        )
+
+    def test_missing_correlation_controls_fail_conservatism_and_gate_readme(self) -> None:
+        bundle = self.fixture_bundle()
+        report = t02.run_falsification_checks(bundle)
+        self.assertFalse(report["all_passed"])
+        check_by_name = {item["check"]: item for item in report["checks"]}
+        brown = check_by_name["brown_conservative_at_high_correlation"]
+        camera = check_by_name["camera_conservative_at_high_correlation"]
+        self.assertFalse(brown["passed"])
+        self.assertFalse(camera["passed"])
+        self.assertIn("Unavailable", brown["detail"])
+        self.assertIn("Unavailable", camera["detail"])
+
+        readme = t02.render_readme(bundle, report)
+        self.assertNotIn("verified on correlated controls", readme)
+        self.assertIn(
+            "Conservatism checks incomplete (Brown: unverified; CAMERA: unverified).",
+            readme,
+        )
+
+        # A held/NaN region with probe_count >= 10 must not vacuously satisfy Brown check.
+        held_high_n = copy.deepcopy(bundle)
+        held_high_n["regions"][1].update(
+            {"probe_count": 12, "disposition": "held_insufficient_probes"}
+        )
+        held_report = t02.run_falsification_checks(held_high_n)
+        held_checks = {item["check"]: item for item in held_report["checks"]}
+        self.assertFalse(held_checks["brown_conservative_at_high_correlation"]["passed"])
+
+        # Partial availability gates only the unexercised arm in README and keeps all_passed False.
+        only_brown = copy.deepcopy(bundle)
+        only_brown["regions"][0].update({"probe_count": 10, "p_brown": 0.2, "p_fisher_naive": 0.1})
+        only_brown_report = t02.run_falsification_checks(only_brown)
+        self.assertFalse(only_brown_report["all_passed"])
+        self.assertIn(
+            "Conservatism checks incomplete (Brown: passed; CAMERA: unverified).",
+            t02.render_readme(only_brown, only_brown_report),
+        )
+
+        only_camera = copy.deepcopy(bundle)
+        only_camera["pathways"][0].update(
+            {"mean_inter_gene_corr": 0.2, "p_camera": 0.3, "p_naive": 0.1}
+        )
+        only_camera_report = t02.run_falsification_checks(only_camera)
+        self.assertFalse(only_camera_report["all_passed"])
+        self.assertIn(
+            "Conservatism checks incomplete (Brown: unverified; CAMERA: passed).",
+            t02.render_readme(only_camera, only_camera_report),
+        )
 
     def test_unsigned_brown_result_does_not_invent_positive_direction(self) -> None:
         for direction in (-1, 1):
@@ -438,6 +506,9 @@ class T02CalibrationBoundaryTests(unittest.TestCase):
                     self.assertFalse(report["promotes_t02_results"])
                     self.assertFalse(report["real_clinical_data"])
                     self.assertEqual(report["passed_count"], report["total_count"])
+                    check_names = {item["check"]: item["passed"] for item in report["checks"]}
+                    self.assertTrue(check_names["brown_conservative_at_high_correlation"])
+                    self.assertTrue(check_names["camera_conservative_at_high_correlation"])
                     regional_transfer = json.loads((out_dir / "regional-transfer.json").read_text())
                     self.assertTrue(all(r["same_direction"] is None for r in regional_transfer))
                     self.assertEqual(sum(r["direction_denominator"] for r in regional_transfer), 0)
@@ -515,7 +586,12 @@ class T02CalibrationBoundaryTests(unittest.TestCase):
 
     def test_invalid_scope_or_failed_falsification_cannot_write_artifacts(self) -> None:
         original = self.fixture_bundle()
+        original["regions"][0].update({"probe_count": 10, "p_brown": 0.2, "p_fisher_naive": 0.1})
+        original["pathways"][0].update(
+            {"mean_inter_gene_corr": 0.2, "p_camera": 0.3, "p_naive": 0.1}
+        )
         report = t02.run_falsification_checks(original)
+        self.assertTrue(report["all_passed"])
         with tempfile.TemporaryDirectory() as tmp:
             for location, key, value in (
                 ("bundle", "promotes_t02_results", True),

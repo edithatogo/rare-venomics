@@ -329,13 +329,14 @@ def _create_synthetic_discovery_probes() -> list[SyntheticProbe]:
 
     for chrom, count in chr_probe_counts.items():
         pos = 1_000_000
-        for _i in range(count):
-            gap = rng.randint(100, 5000)
+        for probe_offset in range(count):
+            dense_control = chrom == "chr1" and probe_offset < 12
+            gap = rng.randint(100, 400) if dense_control else rng.randint(100, 5000)
             pos += gap
             effect_sign = 1 if rng.random() < 0.85 else -1
             pval = 10 ** (-rng.uniform(1.5, 4.5)) * effect_sign
             pval = abs(pval)
-            masked = rng.random() < 0.02
+            masked = False if dense_control else rng.random() < 0.02
             probes.append(
                 {
                     "probe_id": f"cg{probe_idx:08d}",
@@ -397,7 +398,7 @@ def _estimate_inter_gene_correlation(pathway_probes: list[SyntheticProbe]) -> fl
     k = len(pathway_probes)
     if k <= 1:
         return 0.0
-    return min(0.25, 0.05 + 0.002 * k)
+    return min(0.25, 0.05 + 0.005 * k)
 
 
 def _load_replication_results(
@@ -713,28 +714,52 @@ def run_falsification_checks(inference: InferenceBundle) -> FalsificationReport:
         "BH retains failed entries with explicit dispositions and full-family denominator m=4",
     )
 
-    high_corr_regions = [r for r in inference["regions"] if r["probe_count"] >= 10]
+    high_corr_regions = [
+        r
+        for r in inference["regions"]
+        if r["disposition"] == "tested"
+        and r["probe_count"] >= 10
+        and not math.isnan(r["p_brown"])
+        and not math.isnan(r["p_fisher_naive"])
+    ]
     if high_corr_regions:
         record(
             "brown_conservative_at_high_correlation",
-            all(
-                r["p_brown"] >= r["p_fisher_naive"]
-                for r in high_corr_regions
-                if not math.isnan(r["p_brown"])
+            all(r["p_brown"] >= r["p_fisher_naive"] for r in high_corr_regions),
+            (
+                f"Brown p-value >= naive Fisher p-value across "
+                f"{len(high_corr_regions)} qualifying correlated region(s) (probes >= 10)"
             ),
-            "Brown p-value >= naive Fisher p-value for tested regions",
+        )
+    else:
+        record(
+            "brown_conservative_at_high_correlation",
+            False,
+            "Unavailable: zero qualifying tested regions with probe_count >= 10",
         )
 
-    high_corr_pathways = [p for p in inference["pathways"] if p["mean_inter_gene_corr"] >= 0.15]
+    high_corr_pathways = [
+        p
+        for p in inference["pathways"]
+        if p["disposition"] == "tested"
+        and p["mean_inter_gene_corr"] >= 0.15
+        and not math.isnan(p["p_camera"])
+        and not math.isnan(p["p_naive"])
+    ]
     if high_corr_pathways:
         record(
             "camera_conservative_at_high_correlation",
-            all(
-                p["p_camera"] >= p["p_naive"]
-                for p in high_corr_pathways
-                if not math.isnan(p["p_camera"])
+            all(p["p_camera"] >= p["p_naive"] for p in high_corr_pathways),
+            (
+                f"CAMERA p-value >= naive t-test p-value across "
+                f"{len(high_corr_pathways)} qualifying correlated pathway(s) (rho >= 0.15)"
             ),
-            "CAMERA p-value >= naive t-test p-value for tested pathways with rho >= 0.15",
+        )
+    else:
+        record(
+            "camera_conservative_at_high_correlation",
+            False,
+            "Unavailable: zero qualifying tested pathways with mean_inter_gene_corr >= 0.15",
         )
 
     tested_regions = sum(1 for r in inference["regions"] if r["disposition"] == "tested")
@@ -788,6 +813,21 @@ def render_readme(
     falsification: FalsificationReport,
 ) -> str:
     """Render concise MD013-compliant (<= 80 chars/line) qualification summary."""
+    check_by_name = {item["check"]: item for item in falsification["checks"]}
+    brown_check = check_by_name.get("brown_conservative_at_high_correlation")
+    camera_check = check_by_name.get("camera_conservative_at_high_correlation")
+    brown_verified = brown_check is not None and brown_check["passed"]
+    camera_verified = camera_check is not None and camera_check["passed"]
+    if brown_verified and camera_verified:
+        conservatism_line = (
+            "- Brown and CAMERA conservatism vs naive verified on correlated controls."
+        )
+    else:
+        brown_status = "passed" if brown_verified else "unverified"
+        camera_status = "passed" if camera_verified else "unverified"
+        conservatism_line = (
+            f"- Conservatism checks incomplete (Brown: {brown_status}; CAMERA: {camera_status})."
+        )
     lines = [
         "# T02 regional/pathway synthetic calibration",
         "",
@@ -832,7 +872,7 @@ def render_readme(
         ),
         "- Missing/masked probes stay explicit without imputation.",
         "- Full-family BH retains failed regions/pathways with explicit status.",
-        "- Brown and CAMERA are conservative vs naive at positive correlation.",
+        conservatism_line,
         "",
     ]
     return "\n".join(lines)
