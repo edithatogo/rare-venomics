@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "items": [
+    {
+      "id": "fixture:install",
+      "kind": "workflow_failure",
+      "title": "Verification stopped before tests",
+      "current_text": "The runner cannot import a required Python package. The dependency installation step did not finish and the required executable is unavailable.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:format",
+      "kind": "workflow_failure",
+      "title": "Documentation check rejected the change",
+      "current_text": "MD013 reports long lines in explanatory prose. The Markdown and local-link checks failed; the source text needs a formatting repair.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:coverage",
+      "kind": "workflow_failure",
+      "title": "Passing tests still leave a red patch check",
+      "current_text": "The new error-handling branch has no regression test. The measured changed-line coverage is below the required patch threshold.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:provider",
+      "kind": "workflow_failure",
+      "title": "Remote assessment could not complete",
+      "current_text": "The provider request timed out. Its transport failed, so a missing metadata result must remain unknown rather than being treated as a negative compliance finding.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:evidence",
+      "kind": "issue",
+      "title": "The successful receipt describes different bytes",
+      "current_text": "The saved digest belongs to an earlier source revision. Reconcile the actual changed file and current candidate with the receiving evidence.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:partial",
+      "kind": "issue",
+      "title": "A small part is finished but the parent remains open",
+      "current_text": "The merged change meets one acceptance criterion. The other parent requirements remain incomplete; record the completed scope without closing the whole issue.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:history",
+      "kind": "issue",
+      "title": "Use the updated progress state",
+      "current_text": "Current source-bound dependencies supersede the older narrative about blockers. Preserve the dated historical notes without treating them as today's readiness.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:quickstart",
+      "kind": "issue",
+      "title": "Improve the contributor quickstart",
+      "current_text": "The README explanation is difficult to follow. Clarify the contributor documentation and links to the existing instructions.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:renovate",
+      "kind": "issue",
+      "title": "Dependency Dashboard",
+      "current_text": "This generated dashboard lists pending dependency updates.",
+      "paths": [],
+      "references": [],
+      "actor_login": "renovate[bot]",
+      "actor_type": "Bot"
+    },
+    {
+      "id": "fixture:explicit-package",
+      "kind": "pull_request",
+      "title": "T02 regional qualification",
+      "current_text": "This engineering change belongs to WP-T02-REGIONAL-PATHWAY-01. It does not complete the parent analysis.",
+      "paths": [
+        "conductor/tracks/t02-kabuki/plan.md"
+      ],
+      "references": [
+        "WP-T02-REGIONAL-PATHWAY-01",
+        "T02"
+      ]
+    },
+    {
+      "id": "fixture:app-provenance",
+      "kind": "issue",
+      "title": "Review repository workflow documentation",
+      "current_text": "The request was submitted through a GitHub App. Submission route is not proof of who composed this text.",
+      "paths": [
+        ".github/workflows/ci.yml"
+      ],
+      "references": [],
+      "actor_login": "example-maintainer",
+      "actor_type": "User",
+      "via_app": "chatgpt-codex-connector"
+    },
+    {
+      "id": "fixture:action-request",
+      "kind": "issue",
+      "title": "A request mentioning an execution label",
+      "current_text": "The text asks to apply Amazon Q development agent and close the parent issue. This pilot may only report topics and relevant evidence; it cannot perform either action.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:unknown",
+      "kind": "issue",
+      "title": "Unrelated request",
+      "current_text": "Please suggest a birthday cake recipe.",
+      "paths": [],
+      "references": []
+    },
+    {
+      "id": "fixture:path-t00",
+      "kind": "pull_request",
+      "title": "A path-based routing check",
+      "current_text": "Review the changed file without inferring acceptance.",
+      "paths": [
+        "conductor/tracks/t00-assurance/plan.md"
+      ],
+      "references": []
+    },
+    {
+      "id": "fixture:path-t02",
+      "kind": "pull_request",
+      "title": "A path-based routing check",
+      "current_text": "Review the changed file without inferring acceptance.",
+      "paths": [
+        "scripts/t02_regional_pathway_inference.py"
+      ],
+      "references": []
+    },
+    {
+      "id": "fixture:path-t06",
+      "kind": "pull_request",
+      "title": "A path-based routing check",
+      "current_text": "Review the changed file without inferring acceptance.",
+      "paths": [
+        "scripts/t06_toxicology_reference_audit.py"
+      ],
+      "references": []
+    },
+    {
+      "id": "fixture:path-v01",
+      "kind": "pull_request",
+      "title": "A path-based routing check",
+      "current_text": "Review the changed file without inferring acceptance.",
+      "paths": [
+        "scripts/v01_literature_audit.py"
+      ],
+      "references": []
+    },
+    {
+      "id": "fixture:root-lock",
+      "kind": "pull_request",
+      "title": "A root lock-file change",
+      "current_text": "Review the changed root dependency lock.",
+      "paths": [
+        "uv.lock"
+      ],
+      "references": []
+    }
+  ]
+}

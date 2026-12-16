@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "candidates": [
+    {
+      "id": "label:ci",
+      "kind": "label",
+      "title": "CI and workflow infrastructure",
+      "text": "GitHub Actions workflows, runner configuration, verification jobs, native hooks, build tools and CI failures.",
+      "labels": [
+        "kind:maintenance"
+      ],
+      "paths": [
+        ".github/workflows/",
+        "scripts/verify.py",
+        "scripts/bootstrap.py"
+      ],
+      "references": [
+        "A07",
+        "A07.operational_maturity"
+      ]
+    },
+    {
+      "id": "label:dependencies",
+      "kind": "label",
+      "title": "Dependency maintenance",
+      "text": "Dependency updates, package lock files, vulnerability advisories, version compatibility and installing pinned runtime dependencies.",
+      "labels": [
+        "kind:dependencies"
+      ],
+      "paths": [
+        "requirements*.txt",
+        "requirements*.lock",
+        "uv.lock",
+        "Cargo.lock",
+        "**/requirements*.txt",
+        "**/requirements*.lock",
+        "**/uv.lock",
+        "**/Cargo.lock",
+        "renovate.json"
+      ],
+      "references": []
+    },
+    {
+      "id": "label:documentation",
+      "kind": "label",
+      "title": "Documentation and contributor guidance",
+      "text": "Improve README, contributor instructions, explanatory documentation, Markdown formatting and local documentation links. This topic does not authorise changing immutable evidence.",
+      "labels": [
+        "kind:documentation"
+      ],
+      "paths": [
+        "README.md",
+        "CONTRIBUTING.md"
+      ],
+      "references": []
+    },
+    {
+      "id": "label:t00",
+      "kind": "label",
+      "title": "T00 governance and engineering assurance",
+      "text": "Shared repository policy, engineering assurance, work-package ownership, context, operational telemetry and reproducibility evidence.",
+      "labels": [
+        "area:t00"
+      ],
+      "paths": [
+        "conductor/tracks/t00-*",
+        "conductor/work-packages/"
+      ],
+      "references": [
+        "T00",
+        "A07"
+      ]
+    },
+    {
+      "id": "label:t02",
+      "kind": "label",
+      "title": "T02 rare-disease analysis work",
+      "text": "The T02 Kabuki replication benchmark and its declared regional, pathway and result qualification work. A topical match does not confer scientific admission.",
+      "labels": [
+        "area:t02"
+      ],
+      "paths": [
+        "conductor/tracks/t02-kabuki/",
+        "scripts/t02_*"
+      ],
+      "references": [
+        "T02",
+        "T02.results"
+      ]
+    },
+    {
+      "id": "label:t06",
+      "kind": "label",
+      "title": "T06 reference portfolio",
+      "text": "T06 source reference metadata, source provenance and the bounded reference qualification portfolio. This topic does not authorise clinical or biological inference.",
+      "labels": [
+        "area:t06"
+      ],
+      "paths": [
+        "conductor/tracks/t06-toxin/",
+        "scripts/t06_*"
+      ],
+      "references": [
+        "T06"
+      ]
+    },
+    {
+      "id": "label:v01",
+      "kind": "label",
+      "title": "V01 clinical source documentation",
+      "text": "V01 clinical source reconciliation, source-literal information extraction documentation, annotation evaluation and provenance.",
+      "labels": [
+        "area:v01"
+      ],
+      "paths": [
+        "conductor/tracks/v01-toxinology/",
+        "scripts/v01_*"
+      ],
+      "references": [
+        "V01"
+      ]
+    },
+    {
+      "id": "precedent:bootstrap",
+      "kind": "precedent",
+      "title": "Inspect the pinned verification runtime",
+      "text": "A CI command cannot run because an executable or Python module is missing, installation failed, or the installed tool version differs from the required pin. Inspect bootstrap and the exact failed step before rerunning.",
+      "labels": [
+        "kind:maintenance",
+        "kind:dependencies"
+      ],
+      "paths": [],
+      "references": [
+        "research/ci-plan.md",
+        "scripts/bootstrap.py"
+      ]
+    },
+    {
+      "id": "precedent:formatting",
+      "kind": "precedent",
+      "title": "Inspect Markdown and source formatting",
+      "text": "MD013 line-length, Markdown layout, Ruff formatting or local-link verification failures require a source correction and the affected check. Preserve immutable source and execution evidence when deciding what may be edited.",
+      "labels": [
+        "kind:documentation",
+        "kind:maintenance"
+      ],
+      "paths": [],
+      "references": [
+        "research/ci-plan.md",
+        "scripts/check_contracts.py"
+      ]
+    },
+    {
+      "id": "precedent:coverage",
+      "kind": "precedent",
+      "title": "Inspect missing patch coverage",
+      "text": "Tests can pass while the patch coverage gate fails because changed branches or lines lack meaningful coverage. Inspect the actual coverage report and add a regression check for the changed behaviour.",
+      "labels": [
+        "kind:maintenance"
+      ],
+      "paths": [],
+      "references": [
+        "research/ci-plan.md",
+        "codecov.yml"
+      ]
+    },
+    {
+      "id": "precedent:provider",
+      "kind": "precedent",
+      "title": "Separate provider errors from negative findings",
+      "text": "A provider HTTP request times out, returns an access error or fails transport. Preserve the operational failure; it does not prove a source, recommendation or compliance feature is absent.",
+      "labels": [
+        "kind:maintenance"
+      ],
+      "paths": [],
+      "references": [
+        "research/software-assurance.md"
+      ]
+    },
+    {
+      "id": "precedent:evidence",
+      "kind": "precedent",
+      "title": "Reconcile source and receipt identities",
+      "text": "A receipt or source digest no longer matches the current file, commit or tested candidate. Check exact source, input and receiving evidence rather than copying an older successful result.",
+      "labels": [
+        "area:t00"
+      ],
+      "paths": [],
+      "references": [
+        "scripts/work_package_receiving_audit.py",
+        "conductor/workflow.md"
+      ]
+    },
+    {
+      "id": "precedent:partial",
+      "kind": "precedent",
+      "title": "Preserve the parent acceptance boundary",
+      "text": "A merged change completes only part of a larger issue or work package. Reconcile the accepted scope and remaining criteria; relevance or a partial link does not establish full completion.",
+      "labels": [
+        "area:t00"
+      ],
+      "paths": [],
+      "references": [
+        "conductor/workflow.md",
+        "conductor/policy/current.md"
+      ]
+    },
+    {
+      "id": "precedent:history",
+      "kind": "precedent",
+      "title": "Use current state before historical prose",
+      "text": "Older progress notes describe superseded blockers or completion states. Use the current source-bound Conductor dependencies and actual issue state, retaining dated history as evidence.",
+      "labels": [
+        "area:t00"
+      ],
+      "paths": [],
+      "references": [
+        "AGENTS.md",
+        "conductor/dependencies.json"
+      ]
+    }
+  ]
+}
