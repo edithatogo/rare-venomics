@@ -781,6 +781,7 @@ class T02CalibrationBoundaryTests(unittest.TestCase):
                 ]
             },
         )
+        self.assertIs(parsed["nested"][1][3], True)
 
     def test_write_qualification_bundle_emits_strict_rfc8259_json(self) -> None:
         repo_root = Path(__file__).resolve().parents[2]
