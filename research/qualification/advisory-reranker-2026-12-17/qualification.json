@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-17",
+  "timezone": "Australia/Brisbane",
+  "base_revision": "a615dee9ec0462b770a2552c9fd1f093f53414d6",
+  "source_sha256": {
+    "scripts/advisory_triage.py": "638003003fbe8dc3b6ba85fc657081d5da5ecd1536ec9cc9b67f7ed00d367f0e",
+    "scripts/tests/test_advisory_triage.py": "791477cf2a051685cd7c10890fa9b710eb01e6d04084851550398ae6821f329f",
+    "scripts/advisory_reranker.py": "6356193d132ac6fdb333706c3b8ea55ec7fded07e28d0d00cf7702b882b2a08a",
+    "scripts/tests/test_advisory_reranker.py": "c18abe0acc1583a0efecfe1ac92581bdc4b6251540e83dc8d742b98edf187345",
+    "conductor/triage-candidates.json": "d0281f0369c3be9509b996a78c85aca556325cb26dab9e6207b63c5c291b5be0",
+    ".github/workflows/advisory-triage.yml": "838d69b7ff54385b5f3473a5cd8ff1a11af7804840e5170fbb8dbf6378b8b9b3",
+    "tools/triage-reranker/model-lock.json": "d74ad0d3ae3311e49dc061253d68e54434bb5bf2ea8ce44c6294bf9a350ec5a2",
+    "tools/triage-reranker/requirements-linux-x64-py312.lock": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52",
+    "research/qualification/advisory-reranker-2026-12-17/cases.json": "4bde5e240e98d4a3cd0d3c24c6b1d3870518b0262928aa8bf5f0a1a2ea04a49f",
+    "research/qualification/advisory-reranker-2026-12-17/expectations.json": "5c527d2a196294793ce0871de63c61a711965e2287eccf493717f284002ae230"
+  },
+  "focused_validation": {
+    "tests": 40,
+    "status": "passed",
+    "core_ruff": "passed",
+    "core_pyright_errors": 0,
+    "runtime_ruff": "passed",
+    "runtime_pyright_errors": 0,
+    "reported_core_combined_coverage_percent": 99,
+    "reported_runtime_branch_aware_coverage_percent": 99,
+    "contract_assertions": {
+      "passed": 47,
+      "failed": 0
+    }
+  },
+  "lexical_development": {
+    "labels": {
+      "positive_cases": 15,
+      "top1_hits": 11,
+      "top3_hits": 12
+    },
+    "precedents": {
+      "positive_cases": 7,
+      "top1_hits": 7,
+      "top3_hits": 7
+    },
+    "packages": {
+      "positive_cases": 2,
+      "top1_hits": 2,
+      "top3_hits": 2
+    },
+    "negative_cases_each_kind": 2,
+    "empty_negative_rankings_each_kind": 1,
+    "independent_annotations": false
+  },
+  "current_local_model_comparison": {
+    "status": "failed",
+    "request_sha256": "0e06e2bab6451e64678114711f6d6b855e2dd263358aad900b1aa9936c10ae77",
+    "pair_count": 353,
+    "reason": "Adapter process terminated with SIGKILL before writing scores; precise cause not established. Local environment was resource-constrained and temporary runtime files later disappeared. No successful model-comparison receipt exists for this attempt."
+  },
+  "earlier_model_smoke": {
+    "scope": "Pre-final adapter read-path repairs; not qualification of final source.",
+    "actual_synthetic_pairs": 2,
+    "observed_truncated_pairs": 1,
+    "maximum_original_pair_tokens": 1012,
+    "status": "passed as reported by implementing agent; original temporary artifacts unavailable after environment restart"
+  },
+  "optional_environment": {
+    "locked_distributions": 20,
+    "pip_check": "passed",
+    "pip_audit": "No known vulnerabilities reported for the installed optional environment."
+  },
+  "preserved_baseline_failures": [
+    {
+      "attempt": "initial baseline",
+      "status": "failed",
+      "reason": "Missing required native tools/Rust PATH and limma Git TLS failure."
+    },
+    {
+      "attempt": "prepared baseline",
+      "session_id": 64639,
+      "status": "failed",
+      "reason": "Workspace disk exhausted during native coverage; limma transport failed; incomplete receipt is not success."
+    }
+  ],
+  "environment_recovery": "Original source files recovered intact; no source reconstruction was used.",
+  "hosted_current_candidate": "pending",
+  "native_hook_replay": "pending",
+  "receiving_main": "pending",
+  "label_writes_enabled": false,
+  "scientific_readiness_changed": false,
+  "held_out_task_evaluation": "not_performed"
+}

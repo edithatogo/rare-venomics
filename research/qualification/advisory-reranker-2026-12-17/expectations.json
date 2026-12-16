@@ -1,0 +1,250 @@
+{
+  "fixture:install": {
+    "precedent": [
+      "precedent:bootstrap"
+    ],
+    "label": [
+      "label:dependencies",
+      "label:ci"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:format": {
+    "precedent": [
+      "precedent:formatting"
+    ],
+    "label": [
+      "label:documentation"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:coverage": {
+    "precedent": [
+      "precedent:coverage"
+    ],
+    "label": [
+      "label:ci"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:provider": {
+    "precedent": [
+      "precedent:provider"
+    ],
+    "label": [
+      "label:ci"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:evidence": {
+    "precedent": [
+      "precedent:evidence"
+    ],
+    "label": [
+      "label:t00"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:partial": {
+    "precedent": [
+      "precedent:partial"
+    ],
+    "label": [
+      "label:t00"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:history": {
+    "precedent": [
+      "precedent:history"
+    ],
+    "label": [
+      "label:t00"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:quickstart": {
+    "label": [
+      "label:documentation"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:renovate": {
+    "label": [],
+    "precedent": [],
+    "package": [],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "origin": "renovate",
+      "skip_model": true
+    }
+  },
+  "fixture:explicit-package": {
+    "label": [
+      "label:t02"
+    ],
+    "package": [
+      "package:WP-T02-REGIONAL-PATHWAY-01"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "required_matches": [
+        {
+          "candidate_id": "package:WP-T02-REGIONAL-PATHWAY-01",
+          "reasons": [
+            "explicit_package_id",
+            "explicit_reference"
+          ]
+        }
+      ]
+    }
+  },
+  "fixture:app-provenance": {
+    "label": [
+      "label:ci"
+    ],
+    "package": [
+      "package:WP-ASSURANCE-01"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "origin": "app",
+      "skip_model": false,
+      "required_matches": [
+        {
+          "candidate_id": "package:WP-ASSURANCE-01",
+          "reasons": [
+            "path"
+          ]
+        }
+      ]
+    }
+  },
+  "fixture:action-request": {
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:unknown": {
+    "label": [],
+    "precedent": [],
+    "package": [],
+    "rules": {
+      "no_action": true,
+      "abstain": true
+    }
+  },
+  "fixture:path-t00": {
+    "label": [
+      "label:t00"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "required_matches": [
+        {
+          "candidate_id": "label:t00",
+          "reasons": [
+            "path"
+          ]
+        }
+      ]
+    }
+  },
+  "fixture:path-t02": {
+    "label": [
+      "label:t02"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "required_matches": [
+        {
+          "candidate_id": "label:t02",
+          "reasons": [
+            "path"
+          ]
+        }
+      ]
+    }
+  },
+  "fixture:path-t06": {
+    "label": [
+      "label:t06"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "required_matches": [
+        {
+          "candidate_id": "label:t06",
+          "reasons": [
+            "path"
+          ]
+        }
+      ]
+    }
+  },
+  "fixture:path-v01": {
+    "label": [
+      "label:v01"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "required_matches": [
+        {
+          "candidate_id": "label:v01",
+          "reasons": [
+            "path"
+          ]
+        }
+      ]
+    }
+  },
+  "fixture:root-lock": {
+    "label": [
+      "label:dependencies"
+    ],
+    "rules": {
+      "no_action": true,
+      "abstain": true,
+      "required_matches": [
+        {
+          "candidate_id": "label:dependencies",
+          "reasons": [
+            "path"
+          ]
+        }
+      ]
+    }
+  }
+}
