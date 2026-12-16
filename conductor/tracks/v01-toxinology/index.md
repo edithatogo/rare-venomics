@@ -142,6 +142,7 @@ package and receiving PR. No parent scientific milestone is promoted by a
 documentation inventory.
 
 [clinical-information]: ../../../research/analyses/irukandji-clinical-information-2026-12-13/README.md
+
 ## 16 December reconciliation
 
 All eight completed `V01.*` milestones (`institutional`, `public_subset_bytes`,

@@ -102,6 +102,7 @@ ADR eligibility, or close the clinical benchmark gate. Milestone statuses and
 prerequisite edges remain unchanged. WP-VENOM-EVIDENCE-RELEASE-01 owns the
 receiving publication boundary; actual current-base checks, protected merge,
 main verification and immutable Hub read-back establish delivery separately.
+
 ## 16 December reconciliation
 
 `T06.host_response_admission`, `T06.host_response_results`,

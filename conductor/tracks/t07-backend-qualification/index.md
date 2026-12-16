@@ -47,6 +47,7 @@ route.
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 
 [streaming-runtime]: ../../../research/qualification/t07-streaming-m-reader-2026-12-10/README.md
+
 ## 16 December reconciliation
 
 All ten `T07.*` milestones (`fork_baseline`, `fresh_reference`,

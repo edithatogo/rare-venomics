@@ -65,6 +65,7 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
 ## 16 December reconciliation
 
 `T02.ready` is complete and `T02.results` remains `in_progress` pending
