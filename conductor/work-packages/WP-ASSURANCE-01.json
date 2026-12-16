@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Continue received assurance increments with enforced native-hook replay, native FAIR OpenSSF detection, evidence-backed Best Practices answers, scoped C memory-safety qualification and a rights-reviewed catalogue source preview with actual archive/build/receiving verification.",
+  "objective": "Continue received assurance increments with enforced native-hook replay, native FAIR OpenSSF detection, evidence-backed Best Practices answers, scoped C memory-safety qualification and a rights-reviewed catalogue source preview with actual archive/build/receiving verification. Extend A07 with bounded repository triage observation and source-grounded decision-model evaluation and advisory label application stages.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "maintenance/assurance-release-receipt-20261216",
-  "pull_request": 349,
+  "branch": "feat/t00-triage-observer-20261217",
+  "pull_request": 367,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -37,7 +37,10 @@
     "PR347 restores base rendered content, relative link destinations, historical heading anchors, policy wording and ownership history after PR346; retain its accepted scientific implementation and add missing direct-entry/whole-study regression cases. Qualify the refreshed source-preview manifest and actual GitHub archive on the current-base candidate.",
     "Receive the actual v0.1.0-alpha.1 GitHub/Zenodo publication at 4da47a7cdea5ff0b85e11957d8a7c367718939af. Add only verified release/DOI citation and badge claims, retain the original tag/archive, reassess release-dependent Best Practices criteria and qualify this separate metadata candidate through the existing native-hook, hosted and receiving gates.",
     "Replace the prior no-release DOI rejection only with receipt-bound validation of the actual published version DOI, repository, version and matching deposited archive; retain fabricated/missing/mismatched-publication negative controls and the existing A04/A06 non-promotion boundary.",
-    "Retain the dated public-report census and explicit denominators for bug/enhancement response evidence; do not infer private reports, universal vulnerability remediation, CVE assignments, Passing status or registry membership from public activity."
+    "Retain the dated public-report census and explicit denominators for bug/enhancement response evidence; do not infer private reports, universal vulnerability remediation, CVE assignments, Passing status or registry membership from public activity.",
+    "17 December triage observation: reuse the pinned context engine, retain canonical milestone status and scoped prerequisites, and produce bounded issue/PR and exact-revision CI metadata reports with no raw source text, model inference, GitHub writes or scientific promotion.",
+    "Qualify deterministic recognition with malformed, stale, incomplete, ambiguous and non-disclosure cases; preserve actual baseline failures, independent review, installed-hook replay and current receiving checks.",
+    "Retain semantic shadow evaluation and additive label activation as separate incomplete acceptance stages: independently reviewed real cases, rules comparison, grouped holdout, calibrated decision quality, USD 0 standard public CPU execution, freshness and allowlisted writer checks."
   ],
   "context": [
     "AGENTS.md",
@@ -45,7 +48,10 @@
     "conductor/tracks/t00-assurance/spec.md",
     "conductor/tracks/t00-assurance/plan.md",
     "research/ci-plan.md",
-    "research/qualification/assurance-continuity-2026-12-11/README.md"
+    "research/qualification/assurance-continuity-2026-12-11/README.md",
+    "research/repository-decision-support.md",
+    "conductor/triage-policy.json",
+    ".github/workflows/a07-operational-telemetry.yml"
   ],
   "writers": [
     {
@@ -218,7 +224,13 @@
         "SOFTWARE_RELEASE.md",
         "research/software-release.md",
         "research/qualification/software-release-2026-12-16/",
-        "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json"
+        "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json",
+        "scripts/triage_observer.py",
+        "scripts/tests/test_triage_observer.py",
+        "conductor/triage-policy.json",
+        ".github/workflows/a07-operational-telemetry.yml",
+        "research/repository-decision-support.md",
+        "research/qualification/repository-decision-support-2026-12-17/"
       ]
     },
     {
@@ -446,13 +458,18 @@
       "kind": "execution",
       "path": "research/qualification/software-release-2026-12-16/doi-audit-repair.json",
       "sha256": "a82dc2055f85f74ec50c3ecd90531cc8de6efac8edb0edd750129417fca3f2f5"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/repository-decision-support-2026-12-17/candidate.json",
+      "sha256": "3a66adc3c5062232fb113cf7b47a6e61d446d6aeddd070bcc56897614e2df6fb"
     }
   ],
   "exclusions": [
     "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
     "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
     "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
-    "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
+    "Only the current-source qualified bounded increment may be received; wider A01–A08 controls with absent external evidence remain unresolved.",
     "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
     "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
     "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
@@ -483,6 +500,7 @@
     "16 December software publication continuation: PR347 is received at 4da47a7cdea5ff0b85e11957d8a7c367718939af with all five main workflows successful. The owner-authorized first source preview is now published as v0.1.0-alpha.1 and Zenodo 10.5281/zenodo.25273637, with exact archive readback. Root serially receives only SOFTWARE_RELEASE.md and research/software-release.md from the inactive release_rights writer for current publication documentation. All other reservations, frozen evidence, scientific statuses, dependency edges and unresolved A01-A08 controls are preserved. The original release/tag/archive are not rewritten; the Research Software Directory email remains unsent.",
     "16 December PR349 continuation: the two current DOI audit/test paths and this manifest edit transfer serially to active WP-ASSURANCE-01. Only current implementation digests are refreshed; their stale original source_sha declarations are removed. The original code hashes and source identity are retained in research/qualification/software-release-2026-12-16/doi-audit-repair.json. Historical qualification files and Wave 7 acceptance/receiving records remain unchanged. The received WP-A04-A06-FAIR-RELEASE-01 status describes its original bounded delivery and does not qualify the new continuation, which requires its own review, native-hook, hosted and receiving checks.",
     "16 December PR349 health repair: the public response follow-up receipt retains the same observations and false closure verification value. Its field name was clarified after the native spelling check on candidate 50273a5d01e85b4a868ab8ae724e1322af6ada16; the original snapshot with SHA-256 f35b2c865d238b4b330fa6a165c4b469facd649ccd89991b2357e54080ae164a remains preserved in that commit and the local evidence. This edit changes no report timing, denominator or criterion status.",
-    "16 December reconciliation: WP-VENOMICS-RERUN-01 (PR304 at a0f3156a75c1a152396c6d9c504043e5a50db42b) and WP-RD-NATIVE-PARITY-01 (PR269 at d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69) are closed to received with source-bound hosting receipts; their temporary manifest edit reservations in WP-ASSURANCE-01 are released. WP-ASSURANCE-01 remains active with all unresolved A01-A08 obligations, non-promotion boundaries, and remaining reservations unchanged."
+    "16 December reconciliation: WP-VENOMICS-RERUN-01 (PR304 at a0f3156a75c1a152396c6d9c504043e5a50db42b) and WP-RD-NATIVE-PARITY-01 (PR269 at d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69) are closed to received with source-bound hosting receipts; their temporary manifest edit reservations in WP-ASSURANCE-01 are released. WP-ASSURANCE-01 remains active with all unresolved A01-A08 obligations, non-promotion boundaries, and remaining reservations unchanged.",
+    "The 17 December triage baseline is read-only metadata recognition. Synthetic controls are not real-world model accuracy. No execution-control label, issue closure, merge, scientific admission or A07 maturity completion follows from a report."
   ]
 }
