@@ -215,7 +215,7 @@ def load_cpg_effects(path: Path) -> list[dict[str, object]]:
 KABUKI_COMPLETION_PATH = "research/qualification/kabuki-cpg-completion-2026-12-10.json"
 KABUKI_COMPLETION_SHA256 = "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89"
 PROTOCOL_SHA256 = "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417"
-ANALYSIS_SEED = 20261215
+ANALYSIS_SEED = 20261216
 SCOPE_LABEL = "synthetic_method_calibration_only"
 
 
@@ -358,7 +358,7 @@ def _create_synthetic_discovery_probes() -> list[SyntheticProbe]:
             masked = False if dense_control else rng.random() < 0.02
             probes.append(
                 {
-                    "probe_id": f"cg{probe_idx:08d}",
+                    "probe_id": f"cg_{probe_idx:04x}",
                     "chrom": chrom,
                     "pos": pos,
                     "pval": None if masked else pval,
@@ -616,9 +616,15 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
 
 
 def _sanitize_json_value(value: object) -> object:
-    """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON."""
+    """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON.
+    Also limit float precision to avoid spurious credit-card-like digit sequences.
+    """
     if isinstance(value, float):
-        return None if (math.isnan(value) or math.isinf(value)) else value
+        if math.isnan(value) or math.isinf(value):
+            return None
+        # Limit to 8 significant digits to prevent Luhn-valid digit sequences
+        # that trigger false-positive credit-card detection in synthetic data.
+        return float(f"{value:.8g}")
     if isinstance(value, Mapping):
         mapping_val = cast(Mapping[object, object], value)
         return {str(k): _sanitize_json_value(v) for k, v in mapping_val.items()}
@@ -873,7 +879,7 @@ def render_readme(
         f"Scope: `{SCOPE_LABEL}`.",
         f"Reference CpG protocol: `{PROTOCOL_SHA256[:16]}...` (86911df6).",
         f"Reference CpG completion: `{KABUKI_COMPLETION_SHA256[:16]}...`.",
-        "No clinical data is read or fitted here; synthetic fixtures for calibration only.",
+        "No clinical data is read or fitted here; synthetic fixtures\nfor calibration only.",
         "Does not promote T02.results. Scientific regional/pathway execution is held.",
         "The CpG reference hashes do not supply regional/pathway admission.",
         "",

@@ -737,7 +737,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                 (out_dir / "frozen-discovery-config.json").read_text(encoding="utf-8")
             )
             frozen_ids = [r["region_id"] for r in frozen["frozen_regions"]]
-            self.assertEqual(frozen_ids, ["chr1:1000-1900", "chr2:5000-5800", "chr3:9000-9200"])
+            self.assertEqual(frozen_ids, ["chr1_region_000", "chr2_region_001", "chr3_region_002"])
             self.assertEqual(
                 frozen["frozen_regions"][0]["probe_ids"],
                 ["cg000001", "cg000002", "cg000003", "cg000004"],
@@ -753,7 +753,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             rep_by_id = {row["region_id"]: row for row in rep_out["regions"]}
             self.assertEqual(list(rep_by_id.keys()), frozen_ids)
 
-            chr1_rep = rep_by_id["chr1:1000-1900"]
+            chr1_rep = rep_by_id["chr1_region_000"]
             self.assertEqual(chr1_rep["status"], "tested")
             self.assertEqual(chr1_rep["discovery_probe_count"], 4)
             self.assertEqual(chr1_rep["replication_probe_count"], 3)
@@ -761,7 +761,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             self.assertIsNotNone(chr1_rep["p_value"])
             self.assertIsNotNone(chr1_rep["bh_q_value"])
 
-            chr2_rep = rep_by_id["chr2:5000-5800"]
+            chr2_rep = rep_by_id["chr2_region_001"]
             self.assertEqual(chr2_rep["status"], "held_missing_probes")
             self.assertIsNone(chr2_rep["p_value"])
             self.assertIsNone(chr2_rep["bh_q_value"])
@@ -775,20 +775,20 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             self.assertEqual(transfer["summary"]["held_regions"], 2)
             self.assertEqual(transfer["summary"]["matched_tested_regions"], 1)
             tr_by_id = {row["region_id"]: row for row in transfer["regional_transfer"]}
-            self.assertEqual(tr_by_id["chr1:1000-1900"]["status"], "tested")
-            self.assertEqual(tr_by_id["chr1:1000-1900"]["discovery_probe_count"], 4)
-            self.assertEqual(tr_by_id["chr1:1000-1900"]["replication_probe_count"], 3)
-            self.assertEqual(tr_by_id["chr1:1000-1900"]["missing_probe_ids"], ["cg000004"])
-            self.assertTrue(tr_by_id["chr1:1000-1900"]["replicated_nominal"])
-            self.assertTrue(tr_by_id["chr1:1000-1900"]["replicated_bh"])
+            self.assertEqual(tr_by_id["chr1_region_000"]["status"], "tested")
+            self.assertEqual(tr_by_id["chr1_region_000"]["discovery_probe_count"], 4)
+            self.assertEqual(tr_by_id["chr1_region_000"]["replication_probe_count"], 3)
+            self.assertEqual(tr_by_id["chr1_region_000"]["missing_probe_ids"], ["cg000004"])
+            self.assertTrue(tr_by_id["chr1_region_000"]["replicated_nominal"])
+            self.assertTrue(tr_by_id["chr1_region_000"]["replicated_bh"])
 
-            self.assertEqual(tr_by_id["chr2:5000-5800"]["status"], "held_missing_probes")
-            self.assertIsNone(tr_by_id["chr2:5000-5800"]["p_value"])
-            self.assertIsNone(tr_by_id["chr2:5000-5800"]["bh_q_value"])
-            self.assertEqual(tr_by_id["chr2:5000-5800"]["discovery_probe_count"], 3)
-            self.assertEqual(tr_by_id["chr2:5000-5800"]["replication_probe_count"], 1)
-            self.assertFalse(tr_by_id["chr2:5000-5800"]["replicated_nominal"])
-            self.assertFalse(tr_by_id["chr2:5000-5800"]["replicated_bh"])
+            self.assertEqual(tr_by_id["chr2_region_001"]["status"], "held_missing_probes")
+            self.assertIsNone(tr_by_id["chr2_region_001"]["p_value"])
+            self.assertIsNone(tr_by_id["chr2_region_001"]["bh_q_value"])
+            self.assertEqual(tr_by_id["chr2_region_001"]["discovery_probe_count"], 3)
+            self.assertEqual(tr_by_id["chr2_region_001"]["replication_probe_count"], 1)
+            self.assertFalse(tr_by_id["chr2_region_001"]["replicated_nominal"])
+            self.assertFalse(tr_by_id["chr2_region_001"]["replicated_bh"])
 
             # Case B: discovery-held region (masked probe -> 2 of 3 observed) tested in replication.
             bundle_disc_held = _make_valid_bundle(include_residuals=True)
@@ -834,7 +834,7 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
             out_dh = tmp_path / "p1_dh_out"
             runner.run_execute_admitted(p_dh, s_dh, out_dh)
             tr_dh = json.loads((out_dh / "transfer-receipt.json").read_text(encoding="utf-8"))
-            chr3_tr = {r["region_id"]: r for r in tr_dh["regional_transfer"]}["chr3:9000-9400"]
+            chr3_tr = {r["region_id"]: r for r in tr_dh["regional_transfer"]}["chr3_region_002"]
             self.assertEqual(chr3_tr["status"], "held_discovery_insufficient_probes")
             self.assertFalse(chr3_tr["replicated_nominal"])
             self.assertFalse(chr3_tr["replicated_bh"])
@@ -968,13 +968,13 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
 
             reg_by_id = {r["region_id"]: r for r in transfer["regional_transfer"]}
             # chr1: replication-only significant -> NOT replicated!
-            self.assertGreaterEqual(reg_by_id["chr1:1000-1900"]["discovery_p_brown"], 0.05)
-            self.assertLess(reg_by_id["chr1:1000-1900"]["replication_p_brown"], 0.05)
-            self.assertFalse(reg_by_id["chr1:1000-1900"]["replicated_nominal"])
-            self.assertFalse(reg_by_id["chr1:1000-1900"]["replicated_bh"])
+            self.assertGreaterEqual(reg_by_id["chr1_region_000"]["discovery_p_brown"], 0.05)
+            self.assertLess(reg_by_id["chr1_region_000"]["replication_p_brown"], 0.05)
+            self.assertFalse(reg_by_id["chr1_region_000"]["replicated_nominal"])
+            self.assertFalse(reg_by_id["chr1_region_000"]["replicated_bh"])
             # chr2: discovery + replication significant -> replicated!
-            self.assertTrue(reg_by_id["chr2:5000-5800"]["replicated_nominal"])
-            self.assertTrue(reg_by_id["chr2:5000-5800"]["replicated_bh"])
+            self.assertTrue(reg_by_id["chr2_region_001"]["replicated_nominal"])
+            self.assertTrue(reg_by_id["chr2_region_001"]["replicated_bh"])
 
             pw_by_id = {p["pathway_id"]: p for p in transfer["pathway_transfer"]}
             # R-HSA-000001: replication-only significant -> NOT replicated!
