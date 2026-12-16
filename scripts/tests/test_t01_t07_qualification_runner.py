@@ -1001,5 +1001,46 @@ class TestCheckIntakeManifest(unittest.TestCase):
                 self.assertIn(token, rec_coh["violations"])
 
 
+class TestWorkflowPathFilters(unittest.TestCase):
+    def test_retained_t07_inputs_included_in_push_and_pr_path_filters(self) -> None:
+        workflow_text = (REPO_ROOT / ".github/workflows/t01-t07-qualification.yml").read_text(
+            encoding="utf-8"
+        )
+        section_paths: dict[str, list[str]] = {"push": [], "pull_request": []}
+        active_event: str | None = None
+        in_paths = False
+        for raw_line in workflow_text.splitlines():
+            stripped = raw_line.strip()
+            if raw_line.startswith("  push:"):
+                active_event = "push"
+                in_paths = False
+            elif raw_line.startswith("  pull_request:"):
+                active_event = "pull_request"
+                in_paths = False
+            elif raw_line.startswith("  ") and not raw_line.startswith("    "):
+                active_event = None
+                in_paths = False
+            elif active_event is not None and raw_line.startswith("    paths:"):
+                in_paths = True
+            elif active_event is not None and in_paths:
+                if raw_line.startswith("      - "):
+                    section_paths[active_event].append(stripped[2:].strip())
+                else:
+                    in_paths = False
+
+        self.assertEqual(section_paths["push"], section_paths["pull_request"])
+        for event_name, paths in section_paths.items():
+            self.assertIn(
+                "research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json",
+                paths,
+                f"Missing limma fixtures path in {event_name}.paths",
+            )
+            self.assertIn(
+                "research/qualification/rare-disease-foundations-2026-12-14/**",
+                paths,
+                f"Missing rare-disease-foundations retained input glob in {event_name}.paths",
+            )
+
+
 if __name__ == "__main__":
     unittest.main()
