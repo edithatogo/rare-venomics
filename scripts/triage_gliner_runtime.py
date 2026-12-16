@@ -315,6 +315,7 @@ def _project(raw: Any, title: str, index: int, contract: dict[str, Any]) -> dict
     if not isinstance(result.get("triage_labels"), list):
         raise RuntimeFailure("invalid_model_output")
     labels: dict[str, float] = {}
+    seen_labels: set[str] = set()
     for raw_label in result["triage_labels"]:
         if not isinstance(raw_label, dict):
             raise RuntimeFailure("invalid_model_output")
@@ -323,8 +324,9 @@ def _project(raw: Any, title: str, index: int, contract: dict[str, Any]) -> dict
             raise RuntimeFailure("invalid_model_output")
         name = item["label"]
         score = _score(item.get("confidence"))
-        if name in labels:
+        if name in seen_labels:
             raise RuntimeFailure("invalid_model_output")
+        seen_labels.add(name)
         if score >= contract["thresholds"]["label"]:
             labels[name] = score
     raw_entities = result.get("entities")

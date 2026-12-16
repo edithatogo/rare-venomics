@@ -318,6 +318,19 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
                 with self.assertRaises(runtime.RuntimeFailure):
                     self.predict()
 
+    def test_duplicate_labels_are_rejected_before_confidence_filtering(self):
+        for first, second in ((0.79, 0.79), (0.79, 0.9), (0.9, 0.9)):
+            self.model.extract.return_value = {
+                "triage_labels": [
+                    {"label": "kind:maintenance", "confidence": first},
+                    {"label": "kind:maintenance", "confidence": second},
+                ],
+                "entities": {},
+            }
+            with self.subTest(first=first, second=second):
+                with self.assertRaisesRegex(runtime.RuntimeFailure, "invalid_model_output"):
+                    self.predict()
+
     def test_unverified_entity_literals_or_offsets_are_rejected(self):
         entity = self.raw["entities"]["software_tool"][0]
         for changes in ({"text": "SOURCE_SECRET"}, {"start": -1}, {"start": True},
