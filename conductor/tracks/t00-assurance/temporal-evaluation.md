@@ -59,6 +59,14 @@ rules were chosen. Its performance estimates are exploratory retrospective
 results, not preregistered evidence. A later model-selection study needs the
 separate untouched evaluation window described below.
 
+The estimand is performance within the snapshot's completed, decisive,
+unrepeated first-attempt subset. A result that was historically observable
+can be absent because its run was later retried before capture. This is not
+a reconstruction of every historical run or an online agent's information.
+Appending records can also move the 70% cutoff and change purged history.
+Changing the cohort or cutoff requires a new analysis; only the unchanged
+cohort and split support the stated future-label invariance checks.
+
 The snapshot has 302 rows and 183 commit groups. Excluding nine cancelled runs,
 one skipped run and one latest rerun leaves 291 eligible first attempts.
 The fixed cutoff is 7 December 2026 at 21:00:50 UTC. There are 143 warmup and

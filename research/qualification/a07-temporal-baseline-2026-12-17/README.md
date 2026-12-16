@@ -18,6 +18,14 @@ decisive outcomes. Earlier evaluation outcomes can become observable to
 later predictions: this is prequential evaluation, not an untouched test
 set. The source was inspected before the demonstrator rules were chosen.
 
+The estimand is performance within the snapshot's completed, decisive,
+unrepeated first-attempt subset. A result that was historically observable
+can be absent because its run was later retried before capture. This is not
+a reconstruction of every historical run or an online agent's information.
+Appending records can also move the 70% cutoff and change purged history.
+Changing the cohort or cutoff requires a new analysis; only the unchanged
+cohort and split support the stated future-label invariance checks.
+
 The executable [tests][tests] include hand-worked arithmetic, unavailable
 predecessors, equal-time and same-commit cases, future-label invariance,
 reruns, workflow identity changes, malformed inputs and empty-data holds.

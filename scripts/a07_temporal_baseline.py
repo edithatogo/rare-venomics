@@ -27,6 +27,7 @@ WORKFLOW_PATH_RE = re.compile(r"^\.github/workflows/[A-Za-z0-9][A-Za-z0-9_.-]*\.
 LIMITATIONS = (
     "Historical main-push metadata only; no live API calls or repository actions.",
     "Latest-attempt snapshots cannot reconstruct earlier attempts or retry effects.",
+    "Only capture-time unrepeated first attempts are scored; this is not full online history.",
     "updated_at is a conservative observation-availability proxy, not exact completion.",
     "Timestamp proxies are not queue CPU, billing, or incident-confirmed MTTR.",
     "Prequential evaluation permits earlier evaluation outcomes after they are observable.",
@@ -305,6 +306,8 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
             "kind": "prequential_fixed_rules_after_commit_group_warmup",
             "assessment": "exploratory_retrospective",
             "source_inspected_before_rule_selection": True,
+            "cohort": "completed_decisive_first_attempts_unrepeated_at_capture",
+            "cutoff_changes_with_snapshot": True,
             "preregistered": False,
             "independent_performance_estimate": False,
             "prediction_time": "earliest created_at of the target commit group",

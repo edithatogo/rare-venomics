@@ -168,13 +168,29 @@ class TestTemporalContract(unittest.TestCase):
                 self.assertEqual(prediction["previous_run_id"], 7)
                 self.assertEqual(prediction["history_count"], 7)
 
-    def test_future_outcomes_and_future_records_do_not_change_prior_predictions(self) -> None:
+    def test_future_labels_and_unchanged_cutoff_preserve_predictions(self) -> None:
         runs = [_run(index) for index in range(1, 11)]
         original = baseline.benchmark_snapshot(_snapshot(runs))
         runs[-1]["conclusion"] = "failure"
         runs.append(_run(11, conclusion="failure"))
         changed = baseline.benchmark_snapshot(_snapshot(runs))
+        self.assertEqual(original["split"]["cutoff_utc"], changed["split"]["cutoff_utc"])
         self.assertEqual(_prediction(original, 9), _prediction(changed, 9))
+
+    def test_extending_snapshot_can_change_split_and_history(self) -> None:
+        runs = [_run(index) for index in range(1, 11)]
+        runs[6].update(conclusion="failure", updated_at=_time(85))
+        original = baseline.benchmark_snapshot(_snapshot(runs))
+        extended = baseline.benchmark_snapshot(_snapshot([*runs, _run(11), _run(12)]))
+        self.assertEqual(original["split"]["cutoff_utc"], _time(80))
+        self.assertEqual(extended["split"]["cutoff_utc"], _time(90))
+        before = _prediction(original, 9)["probabilities"]
+        after = _prediction(extended, 9)["probabilities"]
+        self.assertAlmostEqual(before["workflow_rate"], 1 / 9)
+        self.assertAlmostEqual(before["markov"], 1 / 8)
+        self.assertEqual(after, {"workflow_rate": 1 / 5, "markov": 1 / 5})
+        self.assertEqual(original["split"]["purged_heads"], [runs[6]["head_sha"]])
+        self.assertEqual(extended["split"]["purged_heads"], [])
 
     def test_sibling_workflows_share_first_commit_prediction_time(self) -> None:
         runs = [_run(index) for index in range(1, 11)]
