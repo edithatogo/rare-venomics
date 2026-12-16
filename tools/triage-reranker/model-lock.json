@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "model_id": "cross-encoder/ms-marco-MiniLM-L6-v2",
+  "model_revision": "233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "source_url": "https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2/tree/233902d25c440f23af6f7d6e94d2946bac0bee0a",
+  "license": "Apache-2.0",
+  "backend": "onnxruntime-cpu",
+  "score_semantics": "uncalibrated_relevance_logit",
+  "assets": {
+    "onnx/model_quint8_avx2.onnx": {
+      "size_bytes": 23200716,
+      "sha256": "c80a8b34256ea453093d612e3ac48d3d965a0c0a48c7906709af8b8e28461bf9"
+    },
+    "tokenizer.json": {
+      "size_bytes": 711396,
+      "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    }
+  },
+  "runtime": {
+    "python": "3.12",
+    "platform": "linux",
+    "architecture": "x86_64",
+    "requirements_sha256": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52"
+  }
+}
