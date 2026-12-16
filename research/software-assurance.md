@@ -48,9 +48,10 @@ Receiving PR #343 exposed an archive compatibility defect in that assessment.
 The [16 December run][archive-scorecard-run] used the action's default
 `file_mode: archive` against commit
 `50c4db6f4e0b79d987c71d1c55936213eecaf996`. The public API published 6/10,
-but reported no workflows, dependencies or tokens because the reviewed source
-preview intentionally excludes those files. This is incomplete full-repository
-coverage, not evidence that those controls are absent. The workflow now selects
+but reported no workflows, dependencies or tokens after reading the source
+preview. The archive omits workflow inputs while retaining catalogue Cargo
+manifests. This is incomplete full-repository coverage, not evidence that those
+controls are absent. The workflow now selects
 the same pinned action's [supported `file_mode: git`][scorecard-file-mode],
 which reads the Git tree independently of archive export exclusions. The
 original result remains historical; fresh receiving execution and published
