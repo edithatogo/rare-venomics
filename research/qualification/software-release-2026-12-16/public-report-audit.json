@@ -1,0 +1,2850 @@
+{
+  "schema_version": 1,
+  "purpose": "Read-only source-bound public-report evidence for five OpenSSF Passing criteria; proposed states, not provider-form changes.",
+  "repository": "https://github.com/edithatogo/rare-venomics",
+  "observed_at_utc": "2026-12-16 06:54:45 UTC",
+  "observation_started_at_utc": "2026-12-16 06:43:48 UTC",
+  "timezone_for_user_dates": "Australia/Brisbane",
+  "measurement_window": {
+    "start_utc": "2026-06-16T00:00:00Z",
+    "end_utc": "2026-12-16T06:54:45Z",
+    "chosen_lookback_months": 6,
+    "note": "Six-month rolling lookback; the 2–12-month criteria permit a window in that range, not exclusion of reports younger than two months."
+  },
+  "repository_created_at": "2026-11-22T05:00:42Z",
+  "snapshot": {
+    "release_tag": "v0.1.0-alpha.1",
+    "release_id": 484365341,
+    "release_url": "https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1",
+    "release_published_at": "2026-12-16T06:37:40Z",
+    "release_target_commit": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+    "prerelease": true,
+    "release_notes_present": true,
+    "release_notes_named_vulnerability_identifiers": [],
+    "new_pr_during_audit": {
+      "number": 348,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/348",
+      "created_at": "2026-12-16T06:47:13Z",
+      "head": "0feb553f0ba3da12ef9d9b18966de969abf84621",
+      "state": "open"
+    }
+  },
+  "collection_completeness": {
+    "issue_and_pr_pages": [
+      {
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues?state=all&sort=created&direction=asc&per_page=100&page=1",
+        "count": 100,
+        "first_id": 6538762493,
+        "last_id": 6806981703
+      },
+      {
+        "page": 2,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues?state=all&sort=created&direction=asc&per_page=100&page=2",
+        "count": 100,
+        "first_id": 6807143866,
+        "last_id": 6914586926
+      },
+      {
+        "page": 3,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues?state=all&sort=created&direction=asc&per_page=100&page=3",
+        "count": 100,
+        "first_id": 6915749256,
+        "last_id": 7020323474
+      },
+      {
+        "page": 4,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues?state=all&sort=created&direction=asc&per_page=100&page=4",
+        "count": 46,
+        "first_id": 7020382178,
+        "last_id": 7045727928
+      }
+    ],
+    "issue_and_pr_records": 346,
+    "unique_issue_and_pr_ids": 346,
+    "non_pr_issues": 5,
+    "pull_requests": 341,
+    "non_pr_issue_comment_pages": [
+      {
+        "issue": 15,
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/15/comments?per_page=100&page=1",
+        "count": 100
+      },
+      {
+        "issue": 15,
+        "page": 2,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/15/comments?per_page=100&page=2",
+        "count": 30
+      },
+      {
+        "issue": 18,
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/18/comments?per_page=100&page=1",
+        "count": 0
+      },
+      {
+        "issue": 30,
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/30/comments?per_page=100&page=1",
+        "count": 18
+      },
+      {
+        "issue": 117,
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/117/comments?per_page=100&page=1",
+        "count": 21
+      },
+      {
+        "issue": 183,
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/183/comments?per_page=100&page=1",
+        "count": 9
+      }
+    ],
+    "non_pr_issue_comments": 178,
+    "declared_non_pr_comment_total": 178,
+    "repository_comment_pages": [
+      {
+        "kind": "issue_comments",
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=1",
+        "count": 100,
+        "first_id": 7074798357,
+        "last_id": 7203734567
+      },
+      {
+        "kind": "review_comments",
+        "page": 1,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/comments?sort=created&direction=asc&per_page=100&page=1",
+        "count": 100,
+        "first_id": 4658280970,
+        "last_id": 4922960848
+      },
+      {
+        "kind": "issue_comments",
+        "page": 2,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=2",
+        "count": 100,
+        "first_id": 7203745757,
+        "last_id": 7253488364
+      },
+      {
+        "kind": "issue_comments",
+        "page": 3,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=3",
+        "count": 100,
+        "first_id": 7253497755,
+        "last_id": 7267258679
+      },
+      {
+        "kind": "issue_comments",
+        "page": 4,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=4",
+        "count": 100,
+        "first_id": 7267260866,
+        "last_id": 7434083006
+      },
+      {
+        "kind": "issue_comments",
+        "page": 5,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=5",
+        "count": 100,
+        "first_id": 7435543413,
+        "last_id": 7480468811
+      },
+      {
+        "kind": "review_comments",
+        "page": 2,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/comments?sort=created&direction=asc&per_page=100&page=2",
+        "count": 100,
+        "first_id": 4922960994,
+        "last_id": 4929808621
+      },
+      {
+        "kind": "issue_comments",
+        "page": 6,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=6",
+        "count": 100,
+        "first_id": 7480719571,
+        "last_id": 7514569151
+      },
+      {
+        "kind": "issue_comments",
+        "page": 7,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=7",
+        "count": 100,
+        "first_id": 7514612660,
+        "last_id": 7530718130
+      },
+      {
+        "kind": "issue_comments",
+        "page": 8,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=8",
+        "count": 100,
+        "first_id": 7530754541,
+        "last_id": 7547759704
+      },
+      {
+        "kind": "issue_comments",
+        "page": 9,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=9",
+        "count": 100,
+        "first_id": 7547914557,
+        "last_id": 7575008593
+      },
+      {
+        "kind": "issue_comments",
+        "page": 10,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=10",
+        "count": 100,
+        "first_id": 7575057066,
+        "last_id": 7581258317
+      },
+      {
+        "kind": "review_comments",
+        "page": 3,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/comments?sort=created&direction=asc&per_page=100&page=3",
+        "count": 81,
+        "first_id": 4929808628,
+        "last_id": 4941867392
+      },
+      {
+        "kind": "review_comments",
+        "page": 4,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/pulls/comments?sort=created&direction=asc&per_page=100&page=4",
+        "count": 0,
+        "first_id": null,
+        "last_id": null
+      },
+      {
+        "kind": "issue_comments",
+        "page": 11,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=11",
+        "count": 100,
+        "first_id": 7581591674,
+        "last_id": 7664040468
+      },
+      {
+        "kind": "issue_comments",
+        "page": 12,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=12",
+        "count": 100,
+        "first_id": 7664041302,
+        "last_id": 7721805660
+      },
+      {
+        "kind": "issue_comments",
+        "page": 13,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=13",
+        "count": 100,
+        "first_id": 7722056876,
+        "last_id": 7737113575
+      },
+      {
+        "kind": "issue_comments",
+        "page": 14,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=14",
+        "count": 34,
+        "first_id": 7739489264,
+        "last_id": 7761908220
+      },
+      {
+        "kind": "issue_comments",
+        "page": 15,
+        "url": "https://api.github.com/repos/edithatogo/rare-venomics/issues/comments?since=2026-06-16T00:00:00Z&sort=created&direction=asc&per_page=100&page=15",
+        "count": 0,
+        "first_id": null,
+        "last_id": null
+      }
+    ],
+    "all_issue_and_pr_conversation_comments": 1334,
+    "unique_conversation_comment_ids": 1334,
+    "all_inline_review_comments": 281,
+    "unique_inline_review_comment_ids": 281,
+    "review_root_findings": 156,
+    "review_replies": 125,
+    "all_review_reply_authors": [
+      "edithatogo"
+    ],
+    "all_non_pr_issues_authors": [
+      "edithatogo",
+      "renovate[bot]"
+    ],
+    "discussions_enabled": false,
+    "security_searches": [
+      {
+        "query": "repo:edithatogo/rare-venomics is:pull-request created:>=2026-06-16 \"CVE-\" in:comments",
+        "url": "https://api.github.com/search/issues?q=repo%3Aedithatogo%2Frare-venomics%20is%3Apull-request%20created%3A%3E%3D2026-06-16%20%22CVE-%22%20in%3Acomments&per_page=100&page=1",
+        "total_count": 0,
+        "incomplete_results": false
+      },
+      {
+        "query": "repo:edithatogo/rare-venomics is:pull-request created:>=2026-06-16 \"GHSA-\" in:comments",
+        "url": "https://api.github.com/search/issues?q=repo%3Aedithatogo%2Frare-venomics%20is%3Apull-request%20created%3A%3E%3D2026-06-16%20%22GHSA-%22%20in%3Acomments&per_page=100&page=1",
+        "total_count": 0,
+        "incomplete_results": false
+      },
+      {
+        "query": "repo:edithatogo/rare-venomics is:pull-request created:>=2026-06-16 \"vulnerability\" in:comments",
+        "url": "https://api.github.com/search/issues?q=repo%3Aedithatogo%2Frare-venomics%20is%3Apull-request%20created%3A%3E%3D2026-06-16%20%22vulnerability%22%20in%3Acomments&per_page=100&page=1",
+        "total_count": 2,
+        "incomplete_results": false
+      },
+      {
+        "query": "repo:edithatogo/rare-venomics is:pull-request created:>=2026-06-16 \"vulnerabilities\" in:comments",
+        "url": "https://api.github.com/search/issues?q=repo%3Aedithatogo%2Frare-venomics%20is%3Apull-request%20created%3A%3E%3D2026-06-16%20%22vulnerabilities%22%20in%3Acomments&per_page=100&page=1",
+        "total_count": 4,
+        "incomplete_results": false
+      }
+    ],
+    "failed_security_searches": [
+      {
+        "query": "repo:edithatogo/rare-venomics created:>=2026-06-16 \"CVE-\" in:comments",
+        "reason": "GitHub required an is:issue or is:pull-request qualifier; corrected queries were then executed."
+      },
+      {
+        "query": "repo:edithatogo/rare-venomics created:>=2026-06-16 \"GHSA-\" in:comments",
+        "reason": "GitHub required an is:issue or is:pull-request qualifier; corrected queries were then executed."
+      },
+      {
+        "query": "repo:edithatogo/rare-venomics created:>=2026-06-16 \"vulnerability\" in:comments",
+        "reason": "GitHub required an is:issue or is:pull-request qualifier; corrected queries were then executed."
+      },
+      {
+        "query": "repo:edithatogo/rare-venomics created:>=2026-06-16 \"vulnerabilities\" in:comments",
+        "reason": "GitHub required an is:issue or is:pull-request qualifier; corrected queries were then executed."
+      }
+    ],
+    "supporting_pr_timelines": [
+      {
+        "pr": 54,
+        "tool": "github_fetch_pr_comments",
+        "count": 11,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/54"
+      },
+      {
+        "pr": 138,
+        "tool": "github_fetch_pr_comments",
+        "count": 2,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/138"
+      },
+      {
+        "pr": 170,
+        "tool": "github_fetch_pr_comments",
+        "count": 8,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/170"
+      },
+      {
+        "pr": 178,
+        "tool": "github_fetch_pr_comments",
+        "count": 8,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/178"
+      },
+      {
+        "pr": 182,
+        "tool": "github_fetch_pr_comments",
+        "count": 6,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/182"
+      },
+      {
+        "pr": 186,
+        "tool": "github_fetch_pr_comments",
+        "count": 4,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/186"
+      },
+      {
+        "pr": 198,
+        "tool": "github_fetch_pr_comments",
+        "count": 10,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/198"
+      },
+      {
+        "pr": 211,
+        "tool": "github_fetch_pr_comments",
+        "count": 8,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/211"
+      },
+      {
+        "pr": 80,
+        "tool": "github_fetch_pr_comments",
+        "count": 4,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/80"
+      },
+      {
+        "pr": 94,
+        "tool": "github_fetch_pr_comments",
+        "count": 3,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/94"
+      },
+      {
+        "pr": 95,
+        "tool": "github_fetch_pr_comments",
+        "count": 8,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/95"
+      },
+      {
+        "pr": 99,
+        "tool": "github_fetch_pr_comments",
+        "count": 10,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/99"
+      },
+      {
+        "pr": 103,
+        "tool": "github_fetch_pr_comments",
+        "count": 11,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/103"
+      },
+      {
+        "pr": 161,
+        "tool": "github_fetch_pr_comments",
+        "count": 26,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/161"
+      }
+    ],
+    "content_review": "All issue/PR bodies, all conversation comments and all inline comments retrieved without body truncation from API. Full relevant security reports, replies and owning-thread follow-ups reviewed. Keyword screening was supplemented with paths and source-specific review; machine keywords alone are not a vulnerability classification.",
+    "limitations": [
+      "Mutable current issue/PR bodies do not preserve all historical edits.",
+      "Repository-wide review-submission summaries were not separately enumerated for every PR; complete inline findings and conversation comments were enumerated and relevant merged-PR timelines include reviews.",
+      "The public GitHub security-advisories page was inaccessible to the web retrieval tool. No empty-advisory inventory is claimed.",
+      "Collection was live and PR #348 appeared during the audit; final page was refreshed to include it. Later reports need a fresh tail read."
+    ]
+  },
+  "issue_classification": [
+    {
+      "number": 15,
+      "id": 6572592722,
+      "url": "https://github.com/edithatogo/rare-venomics/issues/15",
+      "title": "T01/T02/T07: first-science readiness, cohort admission and N1 preparation",
+      "author": "edithatogo",
+      "state": "open",
+      "created_at": "2026-11-24T01:35:03Z",
+      "updated_at": "2026-12-13T07:29:25Z",
+      "closed_at": null,
+      "comment_count": 130,
+      "classification": "scientific_or_portfolio_enhancement_request_with_receiving_history",
+      "first_public_followup": {
+        "id": 7126189672,
+        "url": "https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7126189672",
+        "created_at": "2026-11-24T08:29:02Z",
+        "author": "edithatogo",
+        "seconds_after_issue_creation": 24839
+      },
+      "comment_ids": [
+        7126189672,
+        7127787835,
+        7129662613,
+        7129901064,
+        7130062761,
+        7130110101,
+        7130570095,
+        7130616335,
+        7131941054,
+        7131952531,
+        7132009821,
+        7132282059,
+        7132484188,
+        7132499532,
+        7132595416,
+        7132855851,
+        7132977745,
+        7133021864,
+        7133691363,
+        7133805848,
+        7134376075,
+        7134602470,
+        7134997912,
+        7135046378,
+        7135324780,
+        7136244542,
+        7136477887,
+        7136498616,
+        7136905575,
+        7137226828,
+        7137457285,
+        7138012317,
+        7140536830,
+        7142176195,
+        7142234743,
+        7142585527,
+        7142792358,
+        7144929029,
+        7144981983,
+        7145010242,
+        7203662494,
+        7203728486,
+        7203733881,
+        7203745757,
+        7204271189,
+        7204315630,
+        7204323678,
+        7204376780,
+        7204427496,
+        7235803175,
+        7236239085,
+        7250077928,
+        7252675368,
+        7252685517,
+        7252699686,
+        7252803458,
+        7252845004,
+        7253004786,
+        7253144276,
+        7253155692,
+        7253190295,
+        7253339814,
+        7253552406,
+        7253624344,
+        7253630208,
+        7253821995,
+        7254726411,
+        7254726806,
+        7255383987,
+        7255718471,
+        7267260866,
+        7267372639,
+        7272396827,
+        7288844772,
+        7458566226,
+        7482697228,
+        7484434121,
+        7496152778,
+        7498208818,
+        7506721304,
+        7508839701,
+        7509285001,
+        7510793789,
+        7511963248,
+        7513390268,
+        7514613571,
+        7517261193,
+        7517625654,
+        7519567041,
+        7519908920,
+        7520523816,
+        7521233191,
+        7521662338,
+        7522744325,
+        7523473826,
+        7530597620,
+        7530785363,
+        7531058919,
+        7531389383,
+        7531502779,
+        7533989191,
+        7534423824,
+        7535678009,
+        7535968511,
+        7535980233,
+        7539026503,
+        7539664428,
+        7539711031,
+        7539817312,
+        7540034967,
+        7540067414,
+        7540968424,
+        7541674487,
+        7541718899,
+        7544195527,
+        7548260303,
+        7548470416,
+        7548541246,
+        7548699805,
+        7548845424,
+        7548935653,
+        7549758708,
+        7551443755,
+        7551837638,
+        7573648065,
+        7574804015,
+        7575062192,
+        7575261022,
+        7598997819,
+        7667993015
+      ],
+      "qualification": "Owner-authored issues and owner-authored follow-ups; no independent human-reporter claim."
+    },
+    {
+      "number": 18,
+      "id": 6580779275,
+      "url": "https://github.com/edithatogo/rare-venomics/issues/18",
+      "title": "Dependency Dashboard",
+      "author": "renovate[bot]",
+      "state": "open",
+      "created_at": "2026-11-24T11:30:21Z",
+      "updated_at": "2026-12-16T06:13:54Z",
+      "closed_at": null,
+      "comment_count": 0,
+      "classification": "automated_dependency_inventory_not_a_discrete_bug_or_enhancement_request",
+      "first_public_followup": null,
+      "comment_ids": [],
+      "qualification": "Dashboard currently enumerates proposed updates and discovered dependencies, without a vulnerability-alert section. It is excluded by subject, not merely because its author is a bot."
+    },
+    {
+      "number": 30,
+      "id": 6604218551,
+      "url": "https://github.com/edithatogo/rare-venomics/issues/30",
+      "title": "V01 — Toxinology stream: Irukandji source reconciliation and incremental clinical information",
+      "author": "edithatogo",
+      "state": "closed",
+      "created_at": "2026-11-25T12:13:38Z",
+      "updated_at": "2026-12-13T01:06:46Z",
+      "closed_at": "2026-12-13T01:06:46Z",
+      "comment_count": 18,
+      "classification": "scientific_or_portfolio_enhancement_request_with_receiving_history",
+      "first_public_followup": {
+        "id": 7181908115,
+        "url": "https://github.com/edithatogo/rare-venomics/issues/30#issuecomment-7181908115",
+        "created_at": "2026-11-26T03:39:20Z",
+        "author": "edithatogo",
+        "seconds_after_issue_creation": 55542
+      },
+      "comment_ids": [
+        7181908115,
+        7205933391,
+        7267264447,
+        7267424964,
+        7401276678,
+        7401841102,
+        7429348836,
+        7429998965,
+        7430152128,
+        7449224020,
+        7482698751,
+        7484185712,
+        7484434730,
+        7485268365,
+        7486565631,
+        7651751837,
+        7653715120,
+        7661600707
+      ],
+      "qualification": "The first follow-up addresses Codecov; substantive source/comparator progress is documented at comment 7205933391. The receiving/closure body and later comments document the requested increment."
+    },
+    {
+      "number": 117,
+      "id": 6824703745,
+      "url": "https://github.com/edithatogo/rare-venomics/issues/117",
+      "title": "T06: plan and qualify full ClinPGx ecosystem and clinical toxicology reference portfolio",
+      "author": "edithatogo",
+      "state": "open",
+      "created_at": "2026-12-06T08:57:21Z",
+      "updated_at": "2026-12-13T06:43:41Z",
+      "closed_at": null,
+      "comment_count": 21,
+      "classification": "scientific_or_portfolio_enhancement_request_with_receiving_history",
+      "first_public_followup": {
+        "id": 7454952331,
+        "url": "https://github.com/edithatogo/rare-venomics/issues/117#issuecomment-7454952331",
+        "created_at": "2026-12-06T09:13:12Z",
+        "author": "edithatogo",
+        "seconds_after_issue_creation": 951
+      },
+      "comment_ids": [
+        7454952331,
+        7455044845,
+        7455202844,
+        7455300231,
+        7455316009,
+        7455491932,
+        7455614430,
+        7455671087,
+        7455767985,
+        7455854316,
+        7455983527,
+        7455992058,
+        7456574674,
+        7456723754,
+        7456990674,
+        7457090080,
+        7457416923,
+        7457840214,
+        7458111450,
+        7458317125,
+        7667643849
+      ],
+      "qualification": "Owner-authored issues and owner-authored follow-ups; no independent human-reporter claim."
+    },
+    {
+      "number": 183,
+      "id": 6896437727,
+      "url": "https://github.com/edithatogo/rare-venomics/issues/183",
+      "title": "T00: complete postmerge assurance remediation and receiving qualification",
+      "author": "edithatogo",
+      "state": "closed",
+      "created_at": "2026-12-09T13:26:53Z",
+      "updated_at": "2026-12-12T06:30:00Z",
+      "closed_at": "2026-12-10T20:10:30Z",
+      "comment_count": 9,
+      "classification": "bug_and_assurance_remediation_report",
+      "first_public_followup": {
+        "id": 7553278283,
+        "url": "https://github.com/edithatogo/rare-venomics/issues/183#issuecomment-7553278283",
+        "created_at": "2026-12-09T13:53:49Z",
+        "author": "edithatogo",
+        "seconds_after_issue_creation": 1616
+      },
+      "comment_ids": [
+        7553278283,
+        7553737672,
+        7554274852,
+        7554760018,
+        7556667919,
+        7574804747,
+        7575062728,
+        7598987318,
+        7646380487
+      ],
+      "qualification": "Owner-authored issues and owner-authored follow-ups; no independent human-reporter claim."
+    }
+  ],
+  "denominators": {
+    "tracker_bug_reports": {
+      "unit": "primary bug/assurance issue thread",
+      "reports": 1,
+      "acknowledged": 1,
+      "issue_numbers": [
+        183
+      ]
+    },
+    "tracker_enhancement_requests": {
+      "unit": "primary enhancement issue thread",
+      "requests": 3,
+      "responded": 3,
+      "issue_numbers": [
+        15,
+        30,
+        117
+      ],
+      "substantive_response_comment_ids": [
+        7126189672,
+        7205933391,
+        7454952331
+      ]
+    },
+    "conservative_inline_defect_reports": {
+      "unit": "each root inline review finding, including bots and repeated reports; summaries/replies excluded from denominator",
+      "reports": 156,
+      "acknowledged": 122,
+      "no_direct_reply": 34,
+      "acknowledged_fraction": 0.782051282051282,
+      "acknowledgment_rule": "Nonempty maintainer-authored reply with in_reply_to_id matching report and a timestamp not earlier than report. Lower bound only; top-level responses and fixes are not needed to raise this count.",
+      "not_waived_as_fake": true
+    },
+    "combined_conservative_bug_cohort": {
+      "reports": 157,
+      "acknowledged_lower_bound": 123,
+      "fraction_lower_bound": 0.7834394904458599
+    },
+    "mixed_issue_sensitivity": {
+      "description": "Counting the three mixed scientific enhancement threads as additional bug-report threads gives at least 126/160 acknowledged, still above 50%.",
+      "reports": 160,
+      "acknowledged_lower_bound": 126
+    },
+    "caution": "These are explicit auditable units, not a count of every defect mentioned repeatedly in a long running discussion. General code-review requests and status-only bot messages are not separate enhancement requests."
+  },
+  "normative_criteria": [
+    {
+      "id": "report_responses",
+      "source": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true#report_responses",
+      "requirement": "Acknowledge a majority of bug reports within a chosen 2–12-month lookback; fixes are unnecessary.",
+      "na_allowed": false
+    },
+    {
+      "id": "enhancement_responses",
+      "source": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true#enhancement_responses",
+      "requirement": "Respond to over half of enhancement requests in a chosen 2–12-month window; discussion or rejection qualifies.",
+      "na_allowed": false
+    },
+    {
+      "id": "vulnerability_report_response",
+      "source": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true#vulnerability_report_response",
+      "requirement": "Every vulnerability report received within six months needs an initial response within fourteen days.",
+      "na_allowed": true,
+      "na_condition": "No vulnerabilities reported during that period."
+    },
+    {
+      "id": "vulnerabilities_fixed_60_days",
+      "source": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true#vulnerabilities_fixed_60_days",
+      "requirement": "No unpatched medium-or-worse vulnerability publicly known beyond sixty days; a patch must be released by this project.",
+      "na_allowed": false,
+      "qualifications": [
+        "Severity uses published CVSS or a calculation with public inputs.",
+        "Public knowledge starts at public CVE information or project notification plus public disclosure."
+      ]
+    },
+    {
+      "id": "release_notes_vulns",
+      "source": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true#release_notes_vulns",
+      "requirement": "Release notes identify known runtime vulnerabilities fixed by the release with existing CVE-like assignments; dependencies are excluded.",
+      "na_allowed": true,
+      "na_condition": "No notes or no public vulnerabilities; other narrowly described delivery/update exceptions also exist."
+    }
+  ],
+  "public_security_history": [
+    {
+      "classification": "reported_project_runtime_input_validation_weakness",
+      "report": {
+        "id": 4808236353,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353",
+        "created_at": "2026-12-05T01:43:06Z",
+        "author": "amazon-q-developer[bot]"
+      },
+      "response": {
+        "id": 4808404003,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808404003",
+        "created_at": "2026-12-05T02:09:29Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 1583,
+      "pr": 95,
+      "identifier": "CWE-22 is a weakness class, not a CVE/GHSA assignment",
+      "disposition": "Maintainer accepted and reported a fix with negative regression coverage.",
+      "fix_commit": "d3c2cdd5e3b7a79c56dab21f51d32dce17fc6242",
+      "cvss": null
+    },
+    {
+      "classification": "reported_workflow_egress_boundary_weakness",
+      "report": {
+        "id": 4809285680,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285680",
+        "created_at": "2026-12-05T05:22:59Z",
+        "author": "amazon-q-developer[bot]"
+      },
+      "response": {
+        "id": 7437137554,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/103#issuecomment-7437137554",
+        "created_at": "2026-12-05T11:22:57Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 21598,
+      "pr": 103,
+      "identifier": "CWE-200 is a weakness class, not a CVE/GHSA assignment",
+      "disposition": "Explicit acknowledgment first; later comment 7437272286 records block-mode repair and qualified source runs.",
+      "repair_evidence": {
+        "id": 7437272286,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/103#issuecomment-7437272286",
+        "created_at": "2026-12-05T11:33:41Z",
+        "author": "edithatogo"
+      },
+      "cvss": null
+    },
+    {
+      "classification": "CodeQL_regex_denial_of_service_candidate",
+      "report": {
+        "id": 4927268437,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4927268437",
+        "created_at": "2026-12-15T09:49:37Z",
+        "author": "github-advanced-security[bot]"
+      },
+      "response": {
+        "id": 4928053460,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4928053460",
+        "created_at": "2026-12-15T10:44:39Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 3302,
+      "pr": 312,
+      "code_scanning_alert": 28,
+      "disposition": "Maintainer reports removal of multiline exponential-backtracking regex and an adversarial stress test.",
+      "fix_commit": "77ce8f9b68fa490b9245fca248d3d86d3b8c11d6",
+      "cvss": null
+    },
+    {
+      "classification": "repository_auditor_path_validation_coverage_report",
+      "report": {
+        "id": 4937441335,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4937441335",
+        "created_at": "2026-12-15T21:56:18Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "response": {
+        "id": 4938356582,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4938356582",
+        "created_at": "2026-12-15T23:18:49Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 4951,
+      "pr": 334,
+      "disposition": "Reference-link destinations added to existing existence/traversal checks; no CVSS or exploitability conclusion in this audit.",
+      "fix_commit": "7291fce91c71b2ff6f2cfc4a065fe1b741971bee",
+      "cvss": null
+    },
+    {
+      "classification": "new_untriaged_CodeQL_test_fixture_reports",
+      "pr": 348,
+      "source_head": "0feb553f0ba3da12ef9d9b18966de969abf84621",
+      "report_ids": [
+        4941867341,
+        4941867355,
+        4941867361,
+        4941867370,
+        4941867375,
+        4941867384,
+        4941867392
+      ],
+      "reports": [
+        {
+          "id": 4941867341,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867341",
+          "created_at": "2026-12-16T06:49:00Z",
+          "author": "github-advanced-security[bot]",
+          "path": "scripts/tests/test_t06_clinpgx_portfolio_audit.py",
+          "line": 85,
+          "code_scanning_url": "https://github.com/edithatogo/rare-venomics/security/code-scanning/14"
+        },
+        {
+          "id": 4941867355,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867355",
+          "created_at": "2026-12-16T06:49:00Z",
+          "author": "github-advanced-security[bot]",
+          "path": "scripts/tests/test_t06_clinpgx_portfolio_audit.py",
+          "line": 87,
+          "code_scanning_url": "https://github.com/edithatogo/rare-venomics/security/code-scanning/15"
+        },
+        {
+          "id": 4941867361,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867361",
+          "created_at": "2026-12-16T06:49:00Z",
+          "author": "github-advanced-security[bot]",
+          "path": "scripts/tests/test_t06_clinpgx_portfolio_audit.py",
+          "line": 170,
+          "code_scanning_url": "https://github.com/edithatogo/rare-venomics/security/code-scanning/16"
+        },
+        {
+          "id": 4941867370,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867370",
+          "created_at": "2026-12-16T06:49:00Z",
+          "author": "github-advanced-security[bot]",
+          "path": "scripts/tests/test_t06_clinpgx_portfolio_audit.py",
+          "line": 198,
+          "code_scanning_url": "https://github.com/edithatogo/rare-venomics/security/code-scanning/17"
+        },
+        {
+          "id": 4941867375,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867375",
+          "created_at": "2026-12-16T06:49:00Z",
+          "author": "github-advanced-security[bot]",
+          "path": "scripts/tests/test_t06_clinpgx_portfolio_audit.py",
+          "line": 267,
+          "code_scanning_url": "https://github.com/edithatogo/rare-venomics/security/code-scanning/18"
+        },
+        {
+          "id": 4941867384,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867384",
+          "created_at": "2026-12-16T06:49:00Z",
+          "author": "github-advanced-security[bot]",
+          "path": "scripts/tests/test_t06_clinpgx_portfolio_audit.py",
+          "line": 285,
+          "code_scanning_url": "https://github.com/edithatogo/rare-venomics/security/code-scanning/19"
+        },
+        {
+          "id": 4941867392,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867392",
+          "created_at": "2026-12-16T06:49:00Z",
+          "author": "github-advanced-security[bot]",
+          "path": "scripts/tests/test_t06_clinpgx_portfolio_audit.py",
+          "line": 329,
+          "code_scanning_url": "https://github.com/edithatogo/rare-venomics/security/code-scanning/20"
+        }
+      ],
+      "disposition": "Seven public CodeQL URL-substring findings were posted during the audit, all in scripts/tests/test_t06_clinpgx_portfolio_audit.py. No owner reply was present in retrieved history. Test paths suggest a possible fixture-only disposition, but source/dataflow and the actual alert must be reviewed before treating them as false positives. These are minutes old, not a proven response-SLA breach.",
+      "confirmed_exploitable": null
+    },
+    {
+      "classification": "workflow_scanner_findings_and_assurance_scope",
+      "first_public_report": {
+        "id": 7523564353,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/170#issuecomment-7523564353",
+        "created_at": "2026-12-08T16:30:32Z",
+        "author": "edithatogo"
+      },
+      "further_triage": {
+        "id": 7548017673,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/170#issuecomment-7548017673",
+        "created_at": "2026-12-09T10:28:19Z",
+        "author": "edithatogo"
+      },
+      "finding_count": 3,
+      "disposition": "Zizmor environment-file and workflow-run findings addressed through PRs 182 and 186; receiving comments record corrections. No CVSS/exploitability assignment inferred.",
+      "evidence": [
+        {
+          "id": 7555621548,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/182#issuecomment-7555621548",
+          "created_at": "2026-12-09T15:11:25Z",
+          "author": "edithatogo"
+        },
+        {
+          "id": 7557838124,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/186#issuecomment-7557838124",
+          "created_at": "2026-12-09T16:17:51Z",
+          "author": "edithatogo"
+        }
+      ]
+    },
+    {
+      "classification": "exact_source_non_security_hash_dispositions",
+      "first_public_report": {
+        "id": 7523564353,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/170#issuecomment-7523564353",
+        "created_at": "2026-12-08T16:30:32Z",
+        "author": "edithatogo"
+      },
+      "raw_Opengrep_findings": 2,
+      "disposition": "PR198 documents Git blob SHA-1 compatibility identities separate from mandatory SHA-256 integrity, with exact source/finding hashes; these specific findings were reviewed not applicable to security-sensitive hash use.",
+      "evidence": [
+        {
+          "id": 7577077134,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577077134",
+          "created_at": "2026-12-10T06:14:58Z",
+          "author": "edithatogo"
+        },
+        {
+          "id": 7577295221,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7577295221",
+          "created_at": "2026-12-10T06:22:58Z",
+          "author": "edithatogo"
+        },
+        {
+          "id": 7578868914,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/198#issuecomment-7578868914",
+          "created_at": "2026-12-10T07:37:37Z",
+          "author": "edithatogo"
+        }
+      ],
+      "qodana_supplement": "Six exact source-specific supplementary advisories were retained and reviewed; this audit has not independently rerun those scans."
+    },
+    {
+      "classification": "dependency_vulnerability_remediation",
+      "pr": 138,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/138",
+      "public_report_created_at": "2026-12-07T10:00:30Z",
+      "identifiers": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650"
+      ],
+      "component": "serde_json",
+      "old_version": "1.0.154",
+      "fixed_version": "1.0.157",
+      "merged_at": "2026-12-07T10:09:43Z",
+      "merge_commit": "ae906efdab6718a1bfd4ae3a604c9ae76266d2da",
+      "official_sources": [
+        "https://rustsec.org/advisories/RUSTSEC-2026-0649.html",
+        "https://rustsec.org/advisories/RUSTSEC-2026-0650.html"
+      ],
+      "official_issued_date": "2026-12-07",
+      "note": "Actual public dependency vulnerabilities exist. Dependencies do not belong in release_notes_vulns denominator. No CVSS value was established in the retrieved source."
+    },
+    {
+      "classification": "upstream_CI_dependency_remediation",
+      "pr": 54,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/54",
+      "upstream_reported_vulnerability_count": 12,
+      "first_owner_followup": {
+        "id": 7253004529,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/54#issuecomment-7253004529",
+        "created_at": "2026-11-29T08:17:04Z",
+        "author": "edithatogo"
+      },
+      "disposition": "SBOM action upstream release notes report 12 remediated transitive dependency advisories. Bounded pin review and receiving are recorded; this is not a full independent upstream dependency audit.",
+      "evidence": [
+        {
+          "id": 7254393688,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/54#issuecomment-7254393688",
+          "created_at": "2026-11-29T10:22:40Z",
+          "author": "edithatogo"
+        }
+      ]
+    },
+    {
+      "classification": "informational_unmaintained_dependency_warnings_not_confirmed_vulnerabilities",
+      "pr": 178,
+      "identifiers": [
+        "RUSTSEC-2026-0543",
+        "RUSTSEC-2024-0436"
+      ],
+      "components": [
+        "chrono 0.4.45",
+        "paste 1.0.15"
+      ],
+      "official_sources": [
+        "https://rustsec.org/advisories/RUSTSEC-2026-0543.html",
+        "https://rustsec.org/advisories/RUSTSEC-2024-0436.html"
+      ],
+      "official_types": [
+        "INFO Unmaintained",
+        "INFO Unmaintained"
+      ],
+      "disposition": "Both official records classify maintenance warnings, not vulnerability advisories. Optional full exchange remains rejected and unadopted; no warning waiver or fixed upgrade is claimed.",
+      "evidence": [
+        {
+          "id": 7550228399,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/178#issuecomment-7550228399",
+          "created_at": "2026-12-09T11:58:08Z",
+          "author": "edithatogo"
+        },
+        {
+          "id": 7551805468,
+          "url": "https://github.com/edithatogo/rare-venomics/pull/178#issuecomment-7551805468",
+          "created_at": "2026-12-09T12:59:51Z",
+          "author": "edithatogo"
+        }
+      ]
+    }
+  ],
+  "additional_security_adjacent_reports": [
+    {
+      "report": {
+        "id": 4901450837,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/228#discussion_r4901450837",
+        "created_at": "2026-12-13T00:26:52Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Reject output paths that overwrite inputs or private evidence",
+      "direct_reply": null,
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    },
+    {
+      "report": {
+        "id": 4929743881,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/319#discussion_r4929743881",
+        "created_at": "2026-12-15T12:58:23Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Require expected identities before counting local files as verified",
+      "direct_reply": {
+        "id": 4930005666,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/319#discussion_r4930005666",
+        "created_at": "2026-12-15T13:17:58Z",
+        "author": "edithatogo"
+      },
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    },
+    {
+      "report": {
+        "id": 4929753675,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4929753675",
+        "created_at": "2026-12-15T12:59:08Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Canonicalize camelCase field names before blacklist checks",
+      "direct_reply": {
+        "id": 4930015749,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4930015749",
+        "created_at": "2026-12-15T13:18:44Z",
+        "author": "edithatogo"
+      },
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    },
+    {
+      "report": {
+        "id": 4929798002,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/326#discussion_r4929798002",
+        "created_at": "2026-12-15T13:02:12Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Detect action references inside YAML flow mappings",
+      "direct_reply": {
+        "id": 4930102033,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/326#discussion_r4930102033",
+        "created_at": "2026-12-15T13:25:06Z",
+        "author": "edithatogo"
+      },
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    },
+    {
+      "report": {
+        "id": 4929808621,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/327#discussion_r4929808621",
+        "created_at": "2026-12-15T13:03:02Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Preserve step parsing for indentationless YAML sequences",
+      "direct_reply": {
+        "id": 4930127042,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/327#discussion_r4930127042",
+        "created_at": "2026-12-15T13:27:01Z",
+        "author": "edithatogo"
+      },
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    },
+    {
+      "report": {
+        "id": 4930264053,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4930264053",
+        "created_at": "2026-12-15T13:37:14Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Honor overwrite refusal when generating fixtures",
+      "direct_reply": {
+        "id": 4937256596,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4937256596",
+        "created_at": "2026-12-15T21:41:25Z",
+        "author": "edithatogo"
+      },
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    },
+    {
+      "report": {
+        "id": 4937404501,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/335#discussion_r4937404501",
+        "created_at": "2026-12-15T21:53:22Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Validate every applicable pull-request rule",
+      "direct_reply": {
+        "id": 4937496906,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/335#discussion_r4937496906",
+        "created_at": "2026-12-15T22:00:55Z",
+        "author": "edithatogo"
+      },
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    },
+    {
+      "report": {
+        "id": 4937576978,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4937576978",
+        "created_at": "2026-12-15T22:07:34Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "summary": "Reject per-person payloads outside the aggregate contract schema",
+      "direct_reply": {
+        "id": 4938435664,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4938435664",
+        "created_at": "2026-12-15T23:26:44Z",
+        "author": "edithatogo"
+      },
+      "classification": "functional integrity/privacy/assurance defect; exploitability and CVSS not established by this audit"
+    }
+  ],
+  "private_report_attestation": {
+    "source": "User answer in this conversation",
+    "statement": "No private vulnerability reports or critical security findings received in the past six months.",
+    "used_for": "Private-channel history only.",
+    "not_used_for": "Inferring no public vulnerability reports or dismissing scanner findings."
+  },
+  "proposed_states": {
+    "report_responses": {
+      "state": "Met",
+      "confidence": "source_bound",
+      "reason": "Primary bug issue #183 has an explicit follow-up. The conservative wider census counts every root inline defect finding, including bots: at least 122/156 have direct maintainer replies, plus the acknowledged issue gives 123/157 (78.34%). This exceeds a majority without counting top-level follow-ups or inferred fixes.",
+      "evidence": [
+        "denominators",
+        "inline_report_response_pairs",
+        "https://github.com/edithatogo/rare-venomics/issues/183#issuecomment-7553278283"
+      ]
+    },
+    "enhancement_responses": {
+      "state": "Met",
+      "confidence": "source_bound_tracker_cohort",
+      "reason": "All three primary enhancement issue threads (#15, #30 and #117) have substantive maintainer responses and ongoing receiving history. Renovate #18 is a dependency inventory, not excluded as fake merely for being a bot.",
+      "evidence": [
+        "https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7126189672",
+        "https://github.com/edithatogo/rare-venomics/issues/30#issuecomment-7205933391",
+        "https://github.com/edithatogo/rare-venomics/issues/117#issuecomment-7454952331"
+      ]
+    },
+    "vulnerability_report_response": {
+      "state": "unknown",
+      "reason": "Historical explicit reports in PR95 and PR103 were acknowledged within 26m23s and 5h59m58s, and other assessed reports were timely. N/A is contradicted by public reports. Seven fresh CodeQL reports on PR348 have no observed initial maintainer response or completed source-specific disposition in this snapshot; therefore the universal every-report condition is not yet fully established. They are too recent to establish a breach.",
+      "needed": "Review the seven test-file alerts and record their actual disposition/initial response; then reassess the complete report ledger."
+    },
+    "vulnerabilities_fixed_60_days": {
+      "state": "unknown",
+      "reason": "The public ledger distinguishes real serde_json dependency vulnerabilities, informational maintenance warnings, workflow hardening, exact false-positive dispositions and other runtime/privacy reports. It does not establish a complete severity/CVSS, earliest-public-date, current-exposure and project-release mapping. Recent repo creation or green scans alone cannot prove this universal condition.",
+      "needed": "Source-bound vulnerability ledger with CVSS/severity and release/remediation evidence for applicable findings; preserve INFO-only maintenance warnings separately."
+    },
+    "release_notes_vulns": {
+      "state": "unknown",
+      "reason": "v0.1.0-alpha.1 now has published notes, so the old no-release rationale is invalid. Public project runtime reports exist (including PR95 and the CodeQL regex report); dependency advisories are excluded by the exact criterion. CWE classes and local scanner alert IDs are not assumed to be CVE-equivalent assignments. The audited notes list no CVE/GHSA/RUSTSEC identifiers, but no qualifying assignment-to-fixed-release mapping was established, so neither Unmet nor N/A is asserted.",
+      "needed": "Determine whether any project runtime vulnerability fixed in the release had a CVE/GHSA or comparable assignment when created; identify those in notes if any, otherwise record the truthful applicable N/A rationale."
+    }
+  },
+  "inline_report_response_pairs": [
+    {
+      "report_id": 4658280970,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/9#discussion_r4658280970",
+      "report_created_at": "2026-11-22T13:24:11Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4679256091,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/17#discussion_r4679256091",
+      "report_created_at": "2026-11-24T11:23:06Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4680232041,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/19#discussion_r4680232041",
+      "report_created_at": "2026-11-24T12:51:33Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4681096918,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/19#discussion_r4681096918",
+      "response_created_at": "2026-11-24T14:01:59Z",
+      "response_seconds": 4226
+    },
+    {
+      "report_id": 4763027588,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/80#discussion_r4763027588",
+      "report_created_at": "2026-12-02T00:29:10Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4765532976,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/81#discussion_r4765532976",
+      "report_created_at": "2026-12-02T06:17:22Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4797126912,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/91#discussion_r4797126912",
+      "report_created_at": "2026-12-04T08:06:48Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4797194883,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/91#discussion_r4797194883",
+      "response_created_at": "2026-12-04T08:14:45Z",
+      "response_seconds": 477
+    },
+    {
+      "report_id": 4808236353,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353",
+      "report_created_at": "2026-12-05T01:43:06Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4808404003,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808404003",
+      "response_created_at": "2026-12-05T02:09:29Z",
+      "response_seconds": 1583
+    },
+    {
+      "report_id": 4808528728,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/98#discussion_r4808528728",
+      "report_created_at": "2026-12-05T02:33:13Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4808544650,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/98#discussion_r4808544650",
+      "response_created_at": "2026-12-05T02:36:33Z",
+      "response_seconds": 200
+    },
+    {
+      "report_id": 4808528741,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/98#discussion_r4808528741",
+      "report_created_at": "2026-12-05T02:33:13Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4808544973,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/98#discussion_r4808544973",
+      "response_created_at": "2026-12-05T02:36:38Z",
+      "response_seconds": 205
+    },
+    {
+      "report_id": 4808661016,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/99#discussion_r4808661016",
+      "report_created_at": "2026-12-05T03:02:06Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4809109193,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/99#discussion_r4809109193",
+      "response_created_at": "2026-12-05T04:42:34Z",
+      "response_seconds": 6028
+    },
+    {
+      "report_id": 4808661019,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/99#discussion_r4808661019",
+      "report_created_at": "2026-12-05T03:02:06Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4809109684,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/99#discussion_r4809109684",
+      "response_created_at": "2026-12-05T04:42:38Z",
+      "response_seconds": 6032
+    },
+    {
+      "report_id": 4808674883,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/100#discussion_r4808674883",
+      "report_created_at": "2026-12-05T03:04:45Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4809193192,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/101#discussion_r4809193192",
+      "report_created_at": "2026-12-05T04:58:41Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4809193202,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/101#discussion_r4809193202",
+      "report_created_at": "2026-12-05T04:58:41Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4809219977,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/102#discussion_r4809219977",
+      "report_created_at": "2026-12-05T05:05:51Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4809223645,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/102#discussion_r4809223645",
+      "response_created_at": "2026-12-05T05:06:58Z",
+      "response_seconds": 67
+    },
+    {
+      "report_id": 4809219992,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/102#discussion_r4809219992",
+      "report_created_at": "2026-12-05T05:05:51Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": 4809224000,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/102#discussion_r4809224000",
+      "response_created_at": "2026-12-05T05:07:03Z",
+      "response_seconds": 72
+    },
+    {
+      "report_id": 4809285680,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285680",
+      "report_created_at": "2026-12-05T05:22:59Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4809285692,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285692",
+      "report_created_at": "2026-12-05T05:22:59Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4809285697,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285697",
+      "report_created_at": "2026-12-05T05:22:59Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4809285701,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285701",
+      "report_created_at": "2026-12-05T05:22:59Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4809285706,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285706",
+      "report_created_at": "2026-12-05T05:22:59Z",
+      "reporter": "amazon-q-developer[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4838049584,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/156#discussion_r4838049584",
+      "report_created_at": "2026-12-08T08:41:29Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4838091456,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/156#discussion_r4838091456",
+      "response_created_at": "2026-12-08T08:45:35Z",
+      "response_seconds": 246
+    },
+    {
+      "report_id": 4839628418,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/158#discussion_r4839628418",
+      "report_created_at": "2026-12-08T10:52:23Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4840137291,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/158#discussion_r4840137291",
+      "response_created_at": "2026-12-08T11:37:30Z",
+      "response_seconds": 2707
+    },
+    {
+      "report_id": 4851361973,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/176#discussion_r4851361973",
+      "report_created_at": "2026-12-09T03:51:25Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4898440730,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/188#discussion_r4898440730",
+      "report_created_at": "2026-12-12T12:13:48Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4901450837,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/228#discussion_r4901450837",
+      "report_created_at": "2026-12-13T00:26:52Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4901763590,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/234#discussion_r4901763590",
+      "report_created_at": "2026-12-13T01:58:59Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4901773162,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/234#discussion_r4901773162",
+      "response_created_at": "2026-12-13T02:02:09Z",
+      "response_seconds": 190
+    },
+    {
+      "report_id": 4901772420,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/235#discussion_r4901772420",
+      "report_created_at": "2026-12-13T02:01:55Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4901825755,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/235#discussion_r4901825755",
+      "response_created_at": "2026-12-13T02:16:30Z",
+      "response_seconds": 875
+    },
+    {
+      "report_id": 4901772425,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/235#discussion_r4901772425",
+      "report_created_at": "2026-12-13T02:01:55Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4901825952,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/235#discussion_r4901825952",
+      "response_created_at": "2026-12-13T02:16:32Z",
+      "response_seconds": 877
+    },
+    {
+      "report_id": 4901772489,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/237#discussion_r4901772489",
+      "report_created_at": "2026-12-13T02:01:56Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4901827900,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/237#discussion_r4901827900",
+      "response_created_at": "2026-12-13T02:16:47Z",
+      "response_seconds": 891
+    },
+    {
+      "report_id": 4901772491,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/237#discussion_r4901772491",
+      "report_created_at": "2026-12-13T02:01:56Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4901827672,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/237#discussion_r4901827672",
+      "response_created_at": "2026-12-13T02:16:45Z",
+      "response_seconds": 889
+    },
+    {
+      "report_id": 4901773102,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/236#discussion_r4901773102",
+      "report_created_at": "2026-12-13T02:02:08Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4901822591,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/236#discussion_r4901822591",
+      "response_created_at": "2026-12-13T02:16:06Z",
+      "response_seconds": 838
+    },
+    {
+      "report_id": 4901773105,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/236#discussion_r4901773105",
+      "report_created_at": "2026-12-13T02:02:08Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4901822800,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/236#discussion_r4901822800",
+      "response_created_at": "2026-12-13T02:16:07Z",
+      "response_seconds": 839
+    },
+    {
+      "report_id": 4902512931,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/242#discussion_r4902512931",
+      "report_created_at": "2026-12-13T05:05:05Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902547195,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/242#discussion_r4902547195",
+      "response_created_at": "2026-12-13T05:10:01Z",
+      "response_seconds": 296
+    },
+    {
+      "report_id": 4902539909,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/243#discussion_r4902539909",
+      "report_created_at": "2026-12-13T05:08:42Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902574617,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/243#discussion_r4902574617",
+      "response_created_at": "2026-12-13T05:18:34Z",
+      "response_seconds": 592
+    },
+    {
+      "report_id": 4902539915,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/243#discussion_r4902539915",
+      "report_created_at": "2026-12-13T05:08:42Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902574690,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/243#discussion_r4902574690",
+      "response_created_at": "2026-12-13T05:18:36Z",
+      "response_seconds": 594
+    },
+    {
+      "report_id": 4902779523,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/250#discussion_r4902779523",
+      "report_created_at": "2026-12-13T06:27:14Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902801024,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/250#discussion_r4902801024",
+      "response_created_at": "2026-12-13T06:34:58Z",
+      "response_seconds": 464
+    },
+    {
+      "report_id": 4902779526,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/250#discussion_r4902779526",
+      "report_created_at": "2026-12-13T06:27:14Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902801171,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/250#discussion_r4902801171",
+      "response_created_at": "2026-12-13T06:35:00Z",
+      "response_seconds": 466
+    },
+    {
+      "report_id": 4902781594,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/251#discussion_r4902781594",
+      "report_created_at": "2026-12-13T06:27:55Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902797694,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/251#discussion_r4902797694",
+      "response_created_at": "2026-12-13T06:33:45Z",
+      "response_seconds": 350
+    },
+    {
+      "report_id": 4902789458,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/252#discussion_r4902789458",
+      "report_created_at": "2026-12-13T06:30:51Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902802922,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/252#discussion_r4902802922",
+      "response_created_at": "2026-12-13T06:35:38Z",
+      "response_seconds": 287
+    },
+    {
+      "report_id": 4902789465,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/252#discussion_r4902789465",
+      "report_created_at": "2026-12-13T06:30:51Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902803068,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/252#discussion_r4902803068",
+      "response_created_at": "2026-12-13T06:35:41Z",
+      "response_seconds": 290
+    },
+    {
+      "report_id": 4902790200,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/253#discussion_r4902790200",
+      "report_created_at": "2026-12-13T06:31:08Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902799226,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/253#discussion_r4902799226",
+      "response_created_at": "2026-12-13T06:34:16Z",
+      "response_seconds": 188
+    },
+    {
+      "report_id": 4902790207,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/253#discussion_r4902790207",
+      "report_created_at": "2026-12-13T06:31:08Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4902799346,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/253#discussion_r4902799346",
+      "response_created_at": "2026-12-13T06:34:19Z",
+      "response_seconds": 191
+    },
+    {
+      "report_id": 4903041057,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/256#discussion_r4903041057",
+      "report_created_at": "2026-12-13T07:56:27Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4904157630,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/257#discussion_r4904157630",
+      "report_created_at": "2026-12-13T13:06:01Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4905631328,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/265#discussion_r4905631328",
+      "report_created_at": "2026-12-13T18:46:12Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4906314563,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/265#discussion_r4906314563",
+      "response_created_at": "2026-12-13T21:28:06Z",
+      "response_seconds": 9714
+    },
+    {
+      "report_id": 4907541371,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/271#discussion_r4907541371",
+      "report_created_at": "2026-12-14T01:59:03Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4920466660,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/271#discussion_r4920466660",
+      "response_created_at": "2026-12-14T21:26:07Z",
+      "response_seconds": 70024
+    },
+    {
+      "report_id": 4914686177,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/273#discussion_r4914686177",
+      "report_created_at": "2026-12-14T14:38:43Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922849212,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/273#discussion_r4922849212",
+      "response_created_at": "2026-12-15T01:22:03Z",
+      "response_seconds": 38600
+    },
+    {
+      "report_id": 4914686190,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/273#discussion_r4914686190",
+      "report_created_at": "2026-12-14T14:38:43Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922849319,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/273#discussion_r4922849319",
+      "response_created_at": "2026-12-15T01:22:04Z",
+      "response_seconds": 38601
+    },
+    {
+      "report_id": 4922865657,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4922865657",
+      "report_created_at": "2026-12-15T01:24:11Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922960848,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4922960848",
+      "response_created_at": "2026-12-15T01:36:36Z",
+      "response_seconds": 745
+    },
+    {
+      "report_id": 4922865664,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4922865664",
+      "report_created_at": "2026-12-15T01:24:11Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922960994,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4922960994",
+      "response_created_at": "2026-12-15T01:36:37Z",
+      "response_seconds": 746
+    },
+    {
+      "report_id": 4922865675,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4922865675",
+      "report_created_at": "2026-12-15T01:24:11Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922961169,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4922961169",
+      "response_created_at": "2026-12-15T01:36:38Z",
+      "response_seconds": 747
+    },
+    {
+      "report_id": 4922866235,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922866235",
+      "report_created_at": "2026-12-15T01:24:16Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922956436,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922956436",
+      "response_created_at": "2026-12-15T01:36:02Z",
+      "response_seconds": 706
+    },
+    {
+      "report_id": 4922866241,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922866241",
+      "report_created_at": "2026-12-15T01:24:16Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922956626,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922956626",
+      "response_created_at": "2026-12-15T01:36:04Z",
+      "response_seconds": 708
+    },
+    {
+      "report_id": 4922866245,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922866245",
+      "report_created_at": "2026-12-15T01:24:16Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922956790,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922956790",
+      "response_created_at": "2026-12-15T01:36:05Z",
+      "response_seconds": 709
+    },
+    {
+      "report_id": 4922866253,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922866253",
+      "report_created_at": "2026-12-15T01:24:16Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922956923,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922956923",
+      "response_created_at": "2026-12-15T01:36:06Z",
+      "response_seconds": 710
+    },
+    {
+      "report_id": 4922866263,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922866263",
+      "report_created_at": "2026-12-15T01:24:16Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922957037,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4922957037",
+      "response_created_at": "2026-12-15T01:36:07Z",
+      "response_seconds": 711
+    },
+    {
+      "report_id": 4922867956,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/281#discussion_r4922867956",
+      "report_created_at": "2026-12-15T01:24:29Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4922957315,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/281#discussion_r4922957315",
+      "response_created_at": "2026-12-15T01:36:10Z",
+      "response_seconds": 701
+    },
+    {
+      "report_id": 4923611176,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923611176",
+      "report_created_at": "2026-12-15T03:00:01Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4923708588,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923708588",
+      "response_created_at": "2026-12-15T03:13:00Z",
+      "response_seconds": 779
+    },
+    {
+      "report_id": 4923611182,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923611182",
+      "report_created_at": "2026-12-15T03:00:01Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4923708817,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923708817",
+      "response_created_at": "2026-12-15T03:13:02Z",
+      "response_seconds": 781
+    },
+    {
+      "report_id": 4923611185,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923611185",
+      "report_created_at": "2026-12-15T03:00:01Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4923708984,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923708984",
+      "response_created_at": "2026-12-15T03:13:04Z",
+      "response_seconds": 783
+    },
+    {
+      "report_id": 4923632759,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/284#discussion_r4923632759",
+      "report_created_at": "2026-12-15T03:02:50Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4923718358,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/284#discussion_r4923718358",
+      "response_created_at": "2026-12-15T03:14:11Z",
+      "response_seconds": 681
+    },
+    {
+      "report_id": 4923711779,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4923711779",
+      "report_created_at": "2026-12-15T03:13:29Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4923711789,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/279#discussion_r4923711789",
+      "report_created_at": "2026-12-15T03:13:29Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4923715188,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4923715188",
+      "report_created_at": "2026-12-15T03:13:52Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4923780109,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4923780109",
+      "response_created_at": "2026-12-15T03:21:56Z",
+      "response_seconds": 484
+    },
+    {
+      "report_id": 4923716539,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/281#discussion_r4923716539",
+      "report_created_at": "2026-12-15T03:14:00Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4923782837,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/281#discussion_r4923782837",
+      "response_created_at": "2026-12-15T03:22:18Z",
+      "response_seconds": 498
+    },
+    {
+      "report_id": 4923771483,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923771483",
+      "report_created_at": "2026-12-15T03:20:36Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4923771488,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/283#discussion_r4923771488",
+      "report_created_at": "2026-12-15T03:20:36Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4923894615,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/286#discussion_r4923894615",
+      "report_created_at": "2026-12-15T03:38:15Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4923894618,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/286#discussion_r4923894618",
+      "report_created_at": "2026-12-15T03:38:15Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4923983232,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4923983232",
+      "report_created_at": "2026-12-15T03:51:22Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924090714,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/280#discussion_r4924090714",
+      "response_created_at": "2026-12-15T04:06:54Z",
+      "response_seconds": 932
+    },
+    {
+      "report_id": 4924075400,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/281#discussion_r4924075400",
+      "report_created_at": "2026-12-15T04:04:52Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924194179,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/281#discussion_r4924194179",
+      "response_created_at": "2026-12-15T04:18:51Z",
+      "response_seconds": 839
+    },
+    {
+      "report_id": 4924135477,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/290#discussion_r4924135477",
+      "report_created_at": "2026-12-15T04:12:31Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4924135482,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/290#discussion_r4924135482",
+      "report_created_at": "2026-12-15T04:12:31Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4924196169,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/291#discussion_r4924196169",
+      "report_created_at": "2026-12-15T04:19:03Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924253026,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/291#discussion_r4924253026",
+      "response_created_at": "2026-12-15T04:25:55Z",
+      "response_seconds": 412
+    },
+    {
+      "report_id": 4924196176,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/291#discussion_r4924196176",
+      "report_created_at": "2026-12-15T04:19:03Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924253144,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/291#discussion_r4924253144",
+      "response_created_at": "2026-12-15T04:25:56Z",
+      "response_seconds": 413
+    },
+    {
+      "report_id": 4924226771,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/294#discussion_r4924226771",
+      "report_created_at": "2026-12-15T04:22:34Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924247985,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/294#discussion_r4924247985",
+      "response_created_at": "2026-12-15T04:25:17Z",
+      "response_seconds": 163
+    },
+    {
+      "report_id": 4924230422,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/295#discussion_r4924230422",
+      "report_created_at": "2026-12-15T04:23:02Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924253513,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/295#discussion_r4924253513",
+      "response_created_at": "2026-12-15T04:25:58Z",
+      "response_seconds": 176
+    },
+    {
+      "report_id": 4924230426,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/295#discussion_r4924230426",
+      "report_created_at": "2026-12-15T04:23:02Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924253666,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/295#discussion_r4924253666",
+      "response_created_at": "2026-12-15T04:25:59Z",
+      "response_seconds": 177
+    },
+    {
+      "report_id": 4924232843,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/296#discussion_r4924232843",
+      "report_created_at": "2026-12-15T04:23:21Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924272432,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/296#discussion_r4924272432",
+      "response_created_at": "2026-12-15T04:28:18Z",
+      "response_seconds": 297
+    },
+    {
+      "report_id": 4924232850,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/296#discussion_r4924232850",
+      "report_created_at": "2026-12-15T04:23:21Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924272668,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/296#discussion_r4924272668",
+      "response_created_at": "2026-12-15T04:28:20Z",
+      "response_seconds": 299
+    },
+    {
+      "report_id": 4924232856,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/296#discussion_r4924232856",
+      "report_created_at": "2026-12-15T04:23:21Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924272921,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/296#discussion_r4924272921",
+      "response_created_at": "2026-12-15T04:28:22Z",
+      "response_seconds": 301
+    },
+    {
+      "report_id": 4924244182,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/297#discussion_r4924244182",
+      "report_created_at": "2026-12-15T04:24:49Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4924301257,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/297#discussion_r4924301257",
+      "response_created_at": "2026-12-15T04:32:13Z",
+      "response_seconds": 444
+    },
+    {
+      "report_id": 4924463912,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/298#discussion_r4924463912",
+      "report_created_at": "2026-12-15T04:54:53Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4924463919,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/298#discussion_r4924463919",
+      "report_created_at": "2026-12-15T04:54:53Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4925205477,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/298#discussion_r4925205477",
+      "report_created_at": "2026-12-15T06:26:15Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4925308204,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/298#discussion_r4925308204",
+      "response_created_at": "2026-12-15T06:38:15Z",
+      "response_seconds": 720
+    },
+    {
+      "report_id": 4925497749,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/302#discussion_r4925497749",
+      "report_created_at": "2026-12-15T07:01:00Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4927107554,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/302#discussion_r4927107554",
+      "response_created_at": "2026-12-15T09:37:09Z",
+      "response_seconds": 9369
+    },
+    {
+      "report_id": 4925524186,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/303#discussion_r4925524186",
+      "report_created_at": "2026-12-15T07:04:10Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4925567038,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/303#discussion_r4925567038",
+      "response_created_at": "2026-12-15T07:09:09Z",
+      "response_seconds": 299
+    },
+    {
+      "report_id": 4925553038,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/304#discussion_r4925553038",
+      "report_created_at": "2026-12-15T07:07:30Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4929618697,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/304#discussion_r4929618697",
+      "response_created_at": "2026-12-15T12:48:49Z",
+      "response_seconds": 20479
+    },
+    {
+      "report_id": 4926883042,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4926883042",
+      "report_created_at": "2026-12-15T09:18:24Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928233042,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4928233042",
+      "response_created_at": "2026-12-15T10:57:20Z",
+      "response_seconds": 5936
+    },
+    {
+      "report_id": 4926883053,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4926883053",
+      "report_created_at": "2026-12-15T09:18:24Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928233628,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4928233628",
+      "response_created_at": "2026-12-15T10:57:22Z",
+      "response_seconds": 5938
+    },
+    {
+      "report_id": 4926883060,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4926883060",
+      "report_created_at": "2026-12-15T09:18:24Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928234021,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4928234021",
+      "response_created_at": "2026-12-15T10:57:24Z",
+      "response_seconds": 5940
+    },
+    {
+      "report_id": 4926883068,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4926883068",
+      "report_created_at": "2026-12-15T09:18:24Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928234422,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/305#discussion_r4928234422",
+      "response_created_at": "2026-12-15T10:57:26Z",
+      "response_seconds": 5942
+    },
+    {
+      "report_id": 4927154120,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/306#discussion_r4927154120",
+      "report_created_at": "2026-12-15T09:40:48Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928081731,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/306#discussion_r4928081731",
+      "response_created_at": "2026-12-15T10:46:48Z",
+      "response_seconds": 3960
+    },
+    {
+      "report_id": 4927214768,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/307#discussion_r4927214768",
+      "report_created_at": "2026-12-15T09:45:44Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928040853,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/307#discussion_r4928040853",
+      "response_created_at": "2026-12-15T10:43:38Z",
+      "response_seconds": 3474
+    },
+    {
+      "report_id": 4927246966,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/308#discussion_r4927246966",
+      "report_created_at": "2026-12-15T09:48:02Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928007845,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/308#discussion_r4928007845",
+      "response_created_at": "2026-12-15T10:41:28Z",
+      "response_seconds": 3206
+    },
+    {
+      "report_id": 4927254106,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/309#discussion_r4927254106",
+      "report_created_at": "2026-12-15T09:48:36Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928036687,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/309#discussion_r4928036687",
+      "response_created_at": "2026-12-15T10:43:19Z",
+      "response_seconds": 3283
+    },
+    {
+      "report_id": 4927268437,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4927268437",
+      "report_created_at": "2026-12-15T09:49:37Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": 4928053460,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4928053460",
+      "response_created_at": "2026-12-15T10:44:39Z",
+      "response_seconds": 3302
+    },
+    {
+      "report_id": 4927269359,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/310#discussion_r4927269359",
+      "report_created_at": "2026-12-15T09:49:41Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928036487,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/310#discussion_r4928036487",
+      "response_created_at": "2026-12-15T10:43:18Z",
+      "response_seconds": 3217
+    },
+    {
+      "report_id": 4927275871,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/311#discussion_r4927275871",
+      "report_created_at": "2026-12-15T09:50:12Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928071143,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/311#discussion_r4928071143",
+      "response_created_at": "2026-12-15T10:46:00Z",
+      "response_seconds": 3348
+    },
+    {
+      "report_id": 4927278453,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4927278453",
+      "report_created_at": "2026-12-15T09:50:24Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4928053704,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4928053704",
+      "response_created_at": "2026-12-15T10:44:40Z",
+      "response_seconds": 3256
+    },
+    {
+      "report_id": 4927324095,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/313#discussion_r4927324095",
+      "report_created_at": "2026-12-15T09:53:25Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4927992636,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/313#discussion_r4927992636",
+      "response_created_at": "2026-12-15T10:40:14Z",
+      "response_seconds": 2809
+    },
+    {
+      "report_id": 4929743881,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/319#discussion_r4929743881",
+      "report_created_at": "2026-12-15T12:58:23Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930005666,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/319#discussion_r4930005666",
+      "response_created_at": "2026-12-15T13:17:58Z",
+      "response_seconds": 1175
+    },
+    {
+      "report_id": 4929753675,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4929753675",
+      "report_created_at": "2026-12-15T12:59:08Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930015749,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4930015749",
+      "response_created_at": "2026-12-15T13:18:44Z",
+      "response_seconds": 1176
+    },
+    {
+      "report_id": 4929753694,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4929753694",
+      "report_created_at": "2026-12-15T12:59:08Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930016001,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4930016001",
+      "response_created_at": "2026-12-15T13:18:45Z",
+      "response_seconds": 1177
+    },
+    {
+      "report_id": 4929753708,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4929753708",
+      "report_created_at": "2026-12-15T12:59:08Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930016267,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/320#discussion_r4930016267",
+      "response_created_at": "2026-12-15T13:18:46Z",
+      "response_seconds": 1178
+    },
+    {
+      "report_id": 4929762866,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/322#discussion_r4929762866",
+      "report_created_at": "2026-12-15T12:59:45Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930019020,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/322#discussion_r4930019020",
+      "response_created_at": "2026-12-15T13:18:58Z",
+      "response_seconds": 1153
+    },
+    {
+      "report_id": 4929762873,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/322#discussion_r4929762873",
+      "report_created_at": "2026-12-15T12:59:45Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930019252,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/322#discussion_r4930019252",
+      "response_created_at": "2026-12-15T13:18:59Z",
+      "response_seconds": 1154
+    },
+    {
+      "report_id": 4929764519,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/321#discussion_r4929764519",
+      "report_created_at": "2026-12-15T12:59:51Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930041977,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/321#discussion_r4930041977",
+      "response_created_at": "2026-12-15T13:20:39Z",
+      "response_seconds": 1248
+    },
+    {
+      "report_id": 4929764531,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/321#discussion_r4929764531",
+      "report_created_at": "2026-12-15T12:59:51Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930042177,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/321#discussion_r4930042177",
+      "response_created_at": "2026-12-15T13:20:40Z",
+      "response_seconds": 1249
+    },
+    {
+      "report_id": 4929764547,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/321#discussion_r4929764547",
+      "report_created_at": "2026-12-15T12:59:51Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930042504,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/321#discussion_r4930042504",
+      "response_created_at": "2026-12-15T13:20:42Z",
+      "response_seconds": 1251
+    },
+    {
+      "report_id": 4929797278,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/324#discussion_r4929797278",
+      "report_created_at": "2026-12-15T13:02:09Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930086790,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/324#discussion_r4930086790",
+      "response_created_at": "2026-12-15T13:23:56Z",
+      "response_seconds": 1307
+    },
+    {
+      "report_id": 4929797292,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/324#discussion_r4929797292",
+      "report_created_at": "2026-12-15T13:02:09Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930087011,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/324#discussion_r4930087011",
+      "response_created_at": "2026-12-15T13:23:57Z",
+      "response_seconds": 1308
+    },
+    {
+      "report_id": 4929797302,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/324#discussion_r4929797302",
+      "report_created_at": "2026-12-15T13:02:09Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930087266,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/324#discussion_r4930087266",
+      "response_created_at": "2026-12-15T13:23:58Z",
+      "response_seconds": 1309
+    },
+    {
+      "report_id": 4929798002,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/326#discussion_r4929798002",
+      "report_created_at": "2026-12-15T13:02:12Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930102033,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/326#discussion_r4930102033",
+      "response_created_at": "2026-12-15T13:25:06Z",
+      "response_seconds": 1374
+    },
+    {
+      "report_id": 4929798021,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/326#discussion_r4929798021",
+      "report_created_at": "2026-12-15T13:02:12Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930102311,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/326#discussion_r4930102311",
+      "response_created_at": "2026-12-15T13:25:07Z",
+      "response_seconds": 1375
+    },
+    {
+      "report_id": 4929799595,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/323#discussion_r4929799595",
+      "report_created_at": "2026-12-15T13:02:19Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930224071,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/323#discussion_r4930224071",
+      "response_created_at": "2026-12-15T13:34:20Z",
+      "response_seconds": 1921
+    },
+    {
+      "report_id": 4929799610,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/323#discussion_r4929799610",
+      "report_created_at": "2026-12-15T13:02:19Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930224281,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/323#discussion_r4930224281",
+      "response_created_at": "2026-12-15T13:34:21Z",
+      "response_seconds": 1922
+    },
+    {
+      "report_id": 4929799626,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/323#discussion_r4929799626",
+      "report_created_at": "2026-12-15T13:02:19Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930224538,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/323#discussion_r4930224538",
+      "response_created_at": "2026-12-15T13:34:22Z",
+      "response_seconds": 1923
+    },
+    {
+      "report_id": 4929801609,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/325#discussion_r4929801609",
+      "report_created_at": "2026-12-15T13:02:28Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930101390,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/325#discussion_r4930101390",
+      "response_created_at": "2026-12-15T13:25:02Z",
+      "response_seconds": 1354
+    },
+    {
+      "report_id": 4929801619,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/325#discussion_r4929801619",
+      "report_created_at": "2026-12-15T13:02:29Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930101591,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/325#discussion_r4930101591",
+      "response_created_at": "2026-12-15T13:25:03Z",
+      "response_seconds": 1354
+    },
+    {
+      "report_id": 4929808621,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/327#discussion_r4929808621",
+      "report_created_at": "2026-12-15T13:03:02Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930127042,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/327#discussion_r4930127042",
+      "response_created_at": "2026-12-15T13:27:01Z",
+      "response_seconds": 1439
+    },
+    {
+      "report_id": 4929808628,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/327#discussion_r4929808628",
+      "report_created_at": "2026-12-15T13:03:02Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930127260,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/327#discussion_r4930127260",
+      "response_created_at": "2026-12-15T13:27:02Z",
+      "response_seconds": 1440
+    },
+    {
+      "report_id": 4929813101,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/328#discussion_r4929813101",
+      "report_created_at": "2026-12-15T13:03:23Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4930181603,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/328#discussion_r4930181603",
+      "response_created_at": "2026-12-15T13:31:08Z",
+      "response_seconds": 1665
+    },
+    {
+      "report_id": 4930264019,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4930264019",
+      "report_created_at": "2026-12-15T13:37:14Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4937255538,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4937255538",
+      "response_created_at": "2026-12-15T21:41:20Z",
+      "response_seconds": 29046
+    },
+    {
+      "report_id": 4930264031,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4930264031",
+      "report_created_at": "2026-12-15T13:37:14Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4937255955,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4937255955",
+      "response_created_at": "2026-12-15T21:41:22Z",
+      "response_seconds": 29048
+    },
+    {
+      "report_id": 4930264041,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4930264041",
+      "report_created_at": "2026-12-15T13:37:14Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4937256300,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4937256300",
+      "response_created_at": "2026-12-15T21:41:24Z",
+      "response_seconds": 29050
+    },
+    {
+      "report_id": 4930264053,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4930264053",
+      "report_created_at": "2026-12-15T13:37:14Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4937256596,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/332#discussion_r4937256596",
+      "response_created_at": "2026-12-15T21:41:25Z",
+      "response_seconds": 29051
+    },
+    {
+      "report_id": 4937404501,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/335#discussion_r4937404501",
+      "report_created_at": "2026-12-15T21:53:22Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4937496906,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/335#discussion_r4937496906",
+      "response_created_at": "2026-12-15T22:00:55Z",
+      "response_seconds": 453
+    },
+    {
+      "report_id": 4937423339,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/336#discussion_r4937423339",
+      "report_created_at": "2026-12-15T21:54:51Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4939044910,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/336#discussion_r4939044910",
+      "response_created_at": "2026-12-16T00:34:51Z",
+      "response_seconds": 9600
+    },
+    {
+      "report_id": 4937434276,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/338#discussion_r4937434276",
+      "report_created_at": "2026-12-15T21:55:43Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938371827,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/338#discussion_r4938371827",
+      "response_created_at": "2026-12-15T23:20:14Z",
+      "response_seconds": 5071
+    },
+    {
+      "report_id": 4937435383,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/335#discussion_r4937435383",
+      "report_created_at": "2026-12-15T21:55:49Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4937497117,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/335#discussion_r4937497117",
+      "response_created_at": "2026-12-15T22:00:56Z",
+      "response_seconds": 307
+    },
+    {
+      "report_id": 4937438153,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/337#discussion_r4937438153",
+      "report_created_at": "2026-12-15T21:56:02Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938403210,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/337#discussion_r4938403210",
+      "response_created_at": "2026-12-15T23:23:22Z",
+      "response_seconds": 5240
+    },
+    {
+      "report_id": 4937438165,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/337#discussion_r4937438165",
+      "report_created_at": "2026-12-15T21:56:03Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938403340,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/337#discussion_r4938403340",
+      "response_created_at": "2026-12-15T23:23:23Z",
+      "response_seconds": 5240
+    },
+    {
+      "report_id": 4937438173,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/337#discussion_r4937438173",
+      "report_created_at": "2026-12-15T21:56:03Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938403473,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/337#discussion_r4938403473",
+      "response_created_at": "2026-12-15T23:23:24Z",
+      "response_seconds": 5241
+    },
+    {
+      "report_id": 4937441318,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4937441318",
+      "report_created_at": "2026-12-15T21:56:18Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938356416,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4938356416",
+      "response_created_at": "2026-12-15T23:18:48Z",
+      "response_seconds": 4950
+    },
+    {
+      "report_id": 4937441335,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4937441335",
+      "report_created_at": "2026-12-15T21:56:18Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938356582,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4938356582",
+      "response_created_at": "2026-12-15T23:18:49Z",
+      "response_seconds": 4951
+    },
+    {
+      "report_id": 4937488296,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/339#discussion_r4937488296",
+      "report_created_at": "2026-12-15T22:00:11Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938356425,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/339#discussion_r4938356425",
+      "response_created_at": "2026-12-15T23:18:48Z",
+      "response_seconds": 4717
+    },
+    {
+      "report_id": 4937525897,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/340#discussion_r4937525897",
+      "report_created_at": "2026-12-15T22:03:20Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938384675,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/340#discussion_r4938384675",
+      "response_created_at": "2026-12-15T23:21:31Z",
+      "response_seconds": 4691
+    },
+    {
+      "report_id": 4937525909,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/340#discussion_r4937525909",
+      "report_created_at": "2026-12-15T22:03:20Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938384812,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/340#discussion_r4938384812",
+      "response_created_at": "2026-12-15T23:21:32Z",
+      "response_seconds": 4692
+    },
+    {
+      "report_id": 4937537775,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/341#discussion_r4937537775",
+      "report_created_at": "2026-12-15T22:04:20Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938424269,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/341#discussion_r4938424269",
+      "response_created_at": "2026-12-15T23:25:36Z",
+      "response_seconds": 4876
+    },
+    {
+      "report_id": 4937537784,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/341#discussion_r4937537784",
+      "report_created_at": "2026-12-15T22:04:20Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938424443,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/341#discussion_r4938424443",
+      "response_created_at": "2026-12-15T23:25:37Z",
+      "response_seconds": 4877
+    },
+    {
+      "report_id": 4937576978,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4937576978",
+      "report_created_at": "2026-12-15T22:07:34Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938435664,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4938435664",
+      "response_created_at": "2026-12-15T23:26:44Z",
+      "response_seconds": 4750
+    },
+    {
+      "report_id": 4937576992,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4937576992",
+      "report_created_at": "2026-12-15T22:07:34Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938435822,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4938435822",
+      "response_created_at": "2026-12-15T23:26:45Z",
+      "response_seconds": 4751
+    },
+    {
+      "report_id": 4937577001,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4937577001",
+      "report_created_at": "2026-12-15T22:07:34Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938435967,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4938435967",
+      "response_created_at": "2026-12-15T23:26:46Z",
+      "response_seconds": 4752
+    },
+    {
+      "report_id": 4937577010,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4937577010",
+      "report_created_at": "2026-12-15T22:07:34Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4938436089,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/342#discussion_r4938436089",
+      "response_created_at": "2026-12-15T23:26:47Z",
+      "response_seconds": 4753
+    },
+    {
+      "report_id": 4939912497,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/346#discussion_r4939912497",
+      "report_created_at": "2026-12-16T02:26:00Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4941524164,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/346#discussion_r4941524164",
+      "response_created_at": "2026-12-16T06:05:53Z",
+      "response_seconds": 13193
+    },
+    {
+      "report_id": 4939912505,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/346#discussion_r4939912505",
+      "report_created_at": "2026-12-16T02:26:00Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4941524364,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/346#discussion_r4941524364",
+      "response_created_at": "2026-12-16T06:05:55Z",
+      "response_seconds": 13195
+    },
+    {
+      "report_id": 4939912511,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/346#discussion_r4939912511",
+      "report_created_at": "2026-12-16T02:26:00Z",
+      "reporter": "chatgpt-codex-connector[bot]",
+      "response_id": 4941524548,
+      "response_url": "https://github.com/edithatogo/rare-venomics/pull/346#discussion_r4941524548",
+      "response_created_at": "2026-12-16T06:05:56Z",
+      "response_seconds": 13196
+    },
+    {
+      "report_id": 4941867341,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867341",
+      "report_created_at": "2026-12-16T06:49:00Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4941867355,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867355",
+      "report_created_at": "2026-12-16T06:49:00Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4941867361,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867361",
+      "report_created_at": "2026-12-16T06:49:00Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4941867370,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867370",
+      "report_created_at": "2026-12-16T06:49:00Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4941867375,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867375",
+      "report_created_at": "2026-12-16T06:49:00Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4941867384,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867384",
+      "report_created_at": "2026-12-16T06:49:00Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    },
+    {
+      "report_id": 4941867392,
+      "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867392",
+      "report_created_at": "2026-12-16T06:49:00Z",
+      "reporter": "github-advanced-security[bot]",
+      "response_id": null,
+      "response_url": null,
+      "response_created_at": null,
+      "response_seconds": null
+    }
+  ],
+  "public_advisory_lookup": {
+    "url": "https://github.com/edithatogo/rare-venomics/security/advisories",
+    "outcome": "Inaccessible through web retrieval; not evidence of absence."
+  },
+  "official_sources": {
+    "OpenSSF": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true",
+    "web_refs": [
+      "turn359648254view0",
+      "turn359648254view1"
+    ],
+    "RustSec_web_refs": [
+      "turn219199317search0",
+      "turn219199317search1",
+      "turn219199317search2",
+      "turn219199317search3"
+    ]
+  },
+  "mutation_boundary": {
+    "repository_tracked_files_changed": false,
+    "github_mutations": false,
+    "external_messages": false,
+    "browser_used": false,
+    "only_written_file": "artifacts/release-receipt/public-report-audit.json",
+    "ignored_by": ".gitignore:23:/artifacts/"
+  }
+}

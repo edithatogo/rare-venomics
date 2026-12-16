@@ -17,6 +17,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import a04_a06_fair_release_audit as audit
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
+PUBLICATION_PATH = "research/qualification/software-release-2026-12-16/publication.json"
+VERSION_DOI = "10.5281/zenodo.25273637"
 
 
 def _write(path: Path, content: str) -> None:
@@ -153,6 +155,64 @@ def _make_valid_repo(root: Path) -> Path:
             indent=2,
         )
         + "\n",
+    )
+    return root
+
+
+def _make_published_repo(root: Path) -> Path:
+    """Add a synthetic, internally consistent publication receipt and citations."""
+    _make_valid_repo(root)
+    citation = root / "CITATION.cff"
+    _write(
+        citation,
+        citation.read_text(encoding="utf-8") + f"version: 0.1.0-alpha.1\ndoi: {VERSION_DOI}\n",
+    )
+    codemeta = json.loads((root / "codemeta.json").read_text(encoding="utf-8"))
+    codemeta.update(softwareVersion="0.1.0-alpha.1", identifier=f"https://doi.org/{VERSION_DOI}")
+    _write(root / "codemeta.json", json.dumps(codemeta))
+    _write(
+        root / PUBLICATION_PATH,
+        json.dumps(
+            {
+                "schema_version": 1,
+                "repository": "edithatogo/rare-venomics",
+                "source": {
+                    "commit": "a" * 40,
+                    "tree": "b" * 40,
+                    "tag": "v0.1.0-alpha.1",
+                    "tag_target_verified": True,
+                    "tag_ref_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/ref/tags/v0.1.0-alpha.1",
+                },
+                "github_release": {
+                    "id": 1,
+                    "url": "https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1",
+                    "published_at": "2026-12-16T06:37:40Z",
+                    "draft": False,
+                    "target_commitish": "a" * 40,
+                },
+                "archive": {
+                    "github_zip_bytes": 123,
+                    "github_zip_sha256": "c" * 64,
+                    "extracted_build": {"source_revision": "a" * 40},
+                },
+                "zenodo": {
+                    "record_id": 25273637,
+                    "version_doi": VERSION_DOI,
+                    "url": "https://zenodo.org/records/25273637",
+                    "api_url": "https://zenodo.org/api/records/25273637",
+                    "status": "published",
+                    "state": "done",
+                    "version": "v0.1.0-alpha.1",
+                    "file": {
+                        "key": "edithatogo/rare-venomics-v0.1.0-alpha.1.zip",
+                        "url": "https://zenodo.org/api/records/25273637/files/edithatogo/rare-venomics-v0.1.0-alpha.1.zip/content",
+                        "bytes": 123,
+                        "independent_sha256": "c" * 64,
+                        "exact_github_release_zip": True,
+                    },
+                },
+            }
+        ),
     )
     return root
 
@@ -314,6 +374,147 @@ class FairReleaseAuditTests(unittest.TestCase):
             )
             receipt = audit.run_audit(root)
             self.assertFalse(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+
+    def test_published_doi_accepts_only_receipted_plain_and_resolver_forms(self) -> None:
+        for citation_doi, codemeta_doi in (
+            (VERSION_DOI, f"https://doi.org/{VERSION_DOI}"),
+            (f"https://doi.org/{VERSION_DOI}", VERSION_DOI),
+        ):
+            with self.subTest(citation=citation_doi), tempfile.TemporaryDirectory() as tmp:
+                root = _make_published_repo(Path(tmp))
+                citation = root / "CITATION.cff"
+                _write(
+                    citation,
+                    citation.read_text(encoding="utf-8").replace(VERSION_DOI, citation_doi),
+                )
+                codemeta = json.loads((root / "codemeta.json").read_text(encoding="utf-8"))
+                codemeta["identifier"] = codemeta_doi
+                codemeta["doi"] = VERSION_DOI
+                _write(root / "codemeta.json", json.dumps(codemeta))
+                receipt = audit.run_audit(root)
+                self.assertTrue(receipt["all_checks_passed"], receipt["findings"])
+                self.assertTrue(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+                self.assertFalse(receipt["promotes_a04"])
+                self.assertFalse(receipt["promotes_a06"])
+                self.assertFalse(receipt["admits_real_cohorts"])
+
+    def test_published_doi_rejects_missing_or_malformed_receipt(self) -> None:
+        for contents in (None, b"{", b"[]", b"null", b"\xff", b"{}"):
+            with self.subTest(contents=contents), tempfile.TemporaryDirectory() as tmp:
+                root = _make_published_repo(Path(tmp))
+                path = root / PUBLICATION_PATH
+                if contents is None:
+                    path.unlink()
+                else:
+                    path.write_bytes(contents)
+                receipt = audit.run_audit(root)
+                self.assertFalse(receipt["all_checks_passed"])
+                self.assertFalse(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+
+    def test_published_doi_rejects_unpublished_or_mismatched_receipt(self) -> None:
+        faults = (
+            (("schema_version",), True),
+            (("repository",), "other/repository"),
+            (("source",), []),
+            (("source", "commit"), "not-a-commit"),
+            (("source", "tree"), None),
+            (("source", "tag"), "v0.2.0"),
+            (("source", "tag_target_verified"), False),
+            (
+                ("source", "tag_ref_url"),
+                "https://api.github.com.evil.invalid/repos/edithatogo/rare-venomics/git/ref/tags/v0.1.0-alpha.1",
+            ),
+            (("github_release", "id"), True),
+            (("github_release", "draft"), True),
+            (("github_release", "published_at"), None),
+            (("github_release", "published_at"), "2026-02-30T06:37:40Z"),
+            (("github_release", "target_commitish"), "d" * 40),
+            (
+                ("github_release", "url"),
+                "https://github.com/other/repo/releases/tag/v0.1.0-alpha.1",
+            ),
+            (("zenodo", "status"), "draft"),
+            (("zenodo", "state"), "inprogress"),
+            (("zenodo", "version"), "v0.2.0"),
+            (("zenodo", "record_id"), 25273636),
+            (("zenodo", "record_id"), True),
+            (("zenodo", "version_doi"), "10.5281/zenodo.25273636"),
+            (("zenodo", "version_doi"), None),
+            (("zenodo", "url"), "https://zenodo.org.evil.invalid/records/25273637"),
+            (("zenodo", "api_url"), "https://zenodo.org/api/records/25273636"),
+            (("archive", "github_zip_sha256"), "not-a-sha"),
+            (("archive", "github_zip_bytes"), 0),
+            (("archive", "github_zip_bytes"), True),
+            (("archive", "extracted_build", "source_revision"), "d" * 40),
+            (("zenodo", "file", "independent_sha256"), "d" * 64),
+            (("zenodo", "file", "bytes"), 124),
+            (("zenodo", "file", "bytes"), 123.0),
+            (("zenodo", "file", "exact_github_release_zip"), False),
+            (("zenodo", "file", "key"), "edithatogo/rare-venomics-v0.2.0.zip"),
+            (("zenodo", "file", "url"), "https://evil.invalid/archive.zip"),
+        )
+        for keys, value in faults:
+            with self.subTest(path=keys, value=value), tempfile.TemporaryDirectory() as tmp:
+                root = _make_published_repo(Path(tmp))
+                path = root / PUBLICATION_PATH
+                publication = json.loads(path.read_text(encoding="utf-8"))
+                target = publication
+                for key in keys[:-1]:
+                    target = target[key]
+                target[keys[-1]] = value
+                _write(path, json.dumps(publication))
+                receipt = audit.run_audit(root)
+                self.assertFalse(receipt["all_checks_passed"])
+                self.assertFalse(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+
+    def test_published_doi_rejects_metadata_mismatch_and_extra_identifiers(self) -> None:
+        faults = (
+            ("softwareVersion", "0.2.0"),
+            ("softwareVersion", None),
+            ("codeRepository", "https://github.com/other/repo"),
+            ("url", "https://github.com/other/repo"),
+            ("identifier", None),
+            ("identifier", {"value": VERSION_DOI}),
+            ("identifier", "10.5281/zenodo.25273636"),
+            ("identifier", f"https://doi.org.evil.invalid/{VERSION_DOI}"),
+            ("identifier", f"https://doi.org@evil.invalid/{VERSION_DOI}"),
+            ("identifier", f"https://evil.invalid/https://doi.org/{VERSION_DOI}"),
+            ("identifier", f"https://doi.org/{VERSION_DOI}?redirect=evil"),
+            ("identifier", f"https://doi.org/{VERSION_DOI}#fragment"),
+            ("doi", "unverified-explicit-doi"),
+            ("doi", ""),
+            ("description", "Another invented DOI: 10.5281/zenodo.9999999"),
+        )
+        for key, value in faults:
+            with self.subTest(key=key, value=value), tempfile.TemporaryDirectory() as tmp:
+                root = _make_published_repo(Path(tmp))
+                path = root / "codemeta.json"
+                codemeta = json.loads(path.read_text(encoding="utf-8"))
+                codemeta[key] = value
+                _write(path, json.dumps(codemeta))
+                receipt = audit.run_audit(root)
+                self.assertFalse(receipt["all_checks_passed"])
+                self.assertFalse(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+                self.assertIn("codemeta.json", [item["path"] for item in receipt["findings"]])
+
+        for old, new in (
+            ("version: 0.1.0-alpha.1", "version: 0.2.0"),
+            ("version: 0.1.0-alpha.1\n", ""),
+            (f"doi: {VERSION_DOI}\n", ""),
+            (VERSION_DOI, f"https://doi.org.evil.invalid/{VERSION_DOI}"),
+            (
+                "repository-code: https://github.com/edithatogo/rare-venomics",
+                "repository-code: https://github.com/other/repo",
+            ),
+        ):
+            with self.subTest(citation=new), tempfile.TemporaryDirectory() as tmp:
+                root = _make_published_repo(Path(tmp))
+                path = root / "CITATION.cff"
+                _write(path, path.read_text(encoding="utf-8").replace(old, new))
+                receipt = audit.run_audit(root)
+                self.assertFalse(receipt["all_checks_passed"])
+                self.assertFalse(receipt["metadata_consistency"]["doi_non_fabrication_passed"])
+                self.assertIn("CITATION.cff", [item["path"] for item in receipt["findings"]])
 
     def test_missing_and_invalid_metadata_files(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

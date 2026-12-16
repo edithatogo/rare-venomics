@@ -14,7 +14,7 @@
   ],
   "integrator": "root",
   "branch": "maintenance/assurance-release-receipt-20261216",
-  "pull_request": null,
+  "pull_request": 349,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -35,7 +35,9 @@
     "The owner-authorized continuation verifies saved provider settings and prepares an exact allowlisted catalogue archive; publication requires reviewed reference rights, extracted build/tests, current-base protected integration and actual receiving evidence.",
     "Retain the seven exact-source native CodeQL findings in immutable T06/V02 offline mock payloads. Preserve the successfully tested but rejected parsed-host correction, full native failure, original hashes and explicit offline-fixture disposition without changing historical manifests, suppressing diagnostics or claiming provider closure.",
     "PR347 restores base rendered content, relative link destinations, historical heading anchors, policy wording and ownership history after PR346; retain its accepted scientific implementation and add missing direct-entry/whole-study regression cases. Qualify the refreshed source-preview manifest and actual GitHub archive on the current-base candidate.",
-    "Receive the actual v0.1.0-alpha.1 GitHub/Zenodo publication at 4da47a7cdea5ff0b85e11957d8a7c367718939af. Add only verified release/DOI citation and badge claims, retain the original tag/archive, reassess release-dependent Best Practices criteria and qualify this separate metadata candidate through the existing native-hook, hosted and receiving gates."
+    "Receive the actual v0.1.0-alpha.1 GitHub/Zenodo publication at 4da47a7cdea5ff0b85e11957d8a7c367718939af. Add only verified release/DOI citation and badge claims, retain the original tag/archive, reassess release-dependent Best Practices criteria and qualify this separate metadata candidate through the existing native-hook, hosted and receiving gates.",
+    "Replace the prior no-release DOI rejection only with receipt-bound validation of the actual published version DOI, repository, version and matching deposited archive; retain fabricated/missing/mismatched-publication negative controls and the existing A04/A06 non-promotion boundary.",
+    "Retain the dated public-report census and explicit denominators for bug/enhancement response evidence; do not infer private reports, universal vulnerability remediation, CVE assignments, Passing status or registry membership from public activity."
   ],
   "context": [
     "AGENTS.md",
@@ -217,7 +219,8 @@
         "scripts/tests/test_t04_hierarchical_calibration.py",
         "SOFTWARE_RELEASE.md",
         "research/software-release.md",
-        "research/qualification/software-release-2026-12-16/"
+        "research/qualification/software-release-2026-12-16/",
+        "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json"
       ]
     },
     {
@@ -268,6 +271,13 @@
         "scripts/tests/test_epic_reference.py",
         "scripts/tests/test_qualify_mapping_comparators.py",
         "scripts/tests/test_qc_native.py"
+      ]
+    },
+    {
+      "owner": "outdated_science_comments",
+      "paths": [
+        "scripts/a04_a06_fair_release_audit.py",
+        "scripts/tests/test_a04_a06_fair_release_audit.py"
       ]
     }
   ],
@@ -421,6 +431,23 @@
       "path": "research/qualification/software-release-2026-12-16/publication.json",
       "sha256": "6550bcc3fda2e24647bee29be8de63b072e9307e20de4052adfc69062b780821",
       "source_sha": "4da47a7cdea5ff0b85e11957d8a7c367718939af"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/software-release-2026-12-16/public-report-audit.json",
+      "sha256": "613671f66f57246016cd68fe008ee39236c6e68b0e8a39ee25d1ce4054a249f9",
+      "source_sha": "4da47a7cdea5ff0b85e11957d8a7c367718939af"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/software-release-2026-12-16/public-report-response-followup-2026-12-16.json",
+      "sha256": "f35b2c865d238b4b330fa6a165c4b469facd649ccd89991b2357e54080ae164a",
+      "source_sha": "4da47a7cdea5ff0b85e11957d8a7c367718939af"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/software-release-2026-12-16/doi-audit-repair.json",
+      "sha256": "a82dc2055f85f74ec50c3ecd90531cc8de6efac8edb0edd750129417fca3f2f5"
     }
   ],
   "exclusions": [
@@ -455,6 +482,7 @@
     "The owner continuation authorises the narrowly described catalogue software prerelease and its enabled Zenodo integration after rights, exact archive membership, component build/tests, complete repository gates and protected receiving. A new DOI, provider score or SLSA level may be reported only after actual evidence. Personal knowledge and private response-history claims remain unknown unless the owner supplies them.",
     "16 December full native verification exposed immutable release-payload constraints on both proposed T06/V02 mock-test repairs. Only those two task-owned edits were restored to exact HEAD bytes, and their temporary writer reservations are released. The tested correction remains rejected-attempt evidence. Seven native CodeQL findings remain visible with their original severity and exact-source offline-fixture disposition; historical manifests and audit contracts are unchanged.",
     "16 December 2026: PR346 merged concurrently at ec444f06e160842e9684672b869dca4248072f1a, including separate T03/T04 guard fixes. PR347 retains that accepted production implementation and continues this active Assurance package with five remaining Markdown semantic repairs, restored ownership history and two strengthened test modules. The unaccepted duplicate WP-SCIENTIFIC-REVIEW-GUARDS-01 declaration and duplicate production edits are withdrawn. The changed documentation, release manifest, candidate receipt and test paths transfer serially to root; all other reservations and prior scientific receipts remain intact. No A01-A08 completion, scientific promotion or publication follows.",
-    "16 December software publication continuation: PR347 is received at 4da47a7cdea5ff0b85e11957d8a7c367718939af with all five main workflows successful. The owner-authorized first source preview is now published as v0.1.0-alpha.1 and Zenodo 10.5281/zenodo.25273637, with exact archive readback. Root serially receives only SOFTWARE_RELEASE.md and research/software-release.md from the inactive release_rights writer for current publication documentation. All other reservations, frozen evidence, scientific statuses, dependency edges and unresolved A01-A08 controls are preserved. The original release/tag/archive are not rewritten; the Research Software Directory email remains unsent."
+    "16 December software publication continuation: PR347 is received at 4da47a7cdea5ff0b85e11957d8a7c367718939af with all five main workflows successful. The owner-authorized first source preview is now published as v0.1.0-alpha.1 and Zenodo 10.5281/zenodo.25273637, with exact archive readback. Root serially receives only SOFTWARE_RELEASE.md and research/software-release.md from the inactive release_rights writer for current publication documentation. All other reservations, frozen evidence, scientific statuses, dependency edges and unresolved A01-A08 controls are preserved. The original release/tag/archive are not rewritten; the Research Software Directory email remains unsent.",
+    "16 December PR349 continuation: the two current DOI audit/test paths and this manifest edit transfer serially to active WP-ASSURANCE-01. Only current implementation digests are refreshed; their stale original source_sha declarations are removed. The original code hashes and source identity are retained in research/qualification/software-release-2026-12-16/doi-audit-repair.json. Historical qualification files and Wave 7 acceptance/receiving records remain unchanged. The received WP-A04-A06-FAIR-RELEASE-01 status describes its original bounded delivery and does not qualify the new continuation, which requires its own review, native-hook, hosted and receiving checks."
   ]
 }

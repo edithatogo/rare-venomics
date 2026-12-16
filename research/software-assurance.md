@@ -57,8 +57,15 @@ which reads the Git tree independently of archive export exclusions. The
 original result remains historical; fresh receiving execution and published
 source identity are required before accepting the corrected assessment.
 
+The corrected public API result was read back on 16 December 2026: **7.5/10**
+at source `4da47a7cdea5ff0b85e11957d8a7c367718939af`, assessed at
+`2026-12-16T06:26:47Z` with Scorecard v5.7.0. The corresponding
+[receiving workflow][corrected-scorecard-run] succeeded. This is the actual
+published aggregate; the native SARIF findings remain visible separately.
+
 [archive-scorecard-run]: https://github.com/edithatogo/rare-venomics/actions/runs/49685804556
 [scorecard-file-mode]: https://github.com/ossf/scorecard-action/blob/23f22cd43608bae7a1f1fa2603d7314dee9538a5/README.md
+[corrected-scorecard-run]: https://github.com/edithatogo/rare-venomics/actions/runs/49734867653
 
 Scorecard is heuristic. Recognised review approvals, contributor diversity and
 repository age affect its results. The sole-maintainer policy remains zero
@@ -73,8 +80,16 @@ progress; Passing has not been achieved. The
 [criterion-level evidence](qualification/badge-readiness-2026-12-15/README.md)
 retain the source-bound answers and unresolved criteria. The README badge
 displays the provider's actual status.
+The [16 December public-report census][public-report-audit] supports the
+bug-report and enhancement-response answers using explicit denominators and
+linked maintainer responses. It covers the six-month window through
+06:54:45 UTC, including automated review findings. Public vulnerability
+history is assessed separately from the owner's private-report attestation;
+unknown remediation and release-note conditions remain unknown.
 The existing [Security Baseline assessment](security-assurance.md) is also
 separate; unverified account and applicable release conditions remain open.
+
+[public-report-audit]: qualification/software-release-2026-12-16/public-report-audit.json
 
 ## FAIR software and data
 

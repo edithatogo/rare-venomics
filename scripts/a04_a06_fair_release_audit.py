@@ -12,6 +12,7 @@ import sys
 import tomllib
 from collections import Counter
 from dataclasses import dataclass
+from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
 
@@ -20,10 +21,13 @@ MILESTONES: tuple[str, str] = ("A04.fair_research_software", "A06.release_assura
 EXPECTED_LICENSE = "Apache-2.0"
 EXPECTED_REPOSITORY_URL = "https://github.com/edithatogo/rare-venomics"
 EXPECTED_TITLE = "Rare Venomics"
+PUBLICATION_PATH = "research/qualification/software-release-2026-12-16/publication.json"
 SPDX_SCAN_LINE_LIMIT = 15
 
+GIT_SHA_RE = re.compile(r"[0-9a-f]{40}")
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
 DOI_RE = re.compile(r"(?<![0-9A-Za-z])10\.\d{4,9}/[A-Za-z0-9._;()/-]+")
+RELEASE_TAG_RE = re.compile(r"v[0-9]+\.[0-9]+\.[0-9]+(?:-[0-9A-Za-z.-]+)?")
 SPDX_HEADER_RE = re.compile(r"SPDX-License-Identifier:[ \t]*([A-Za-z0-9.+()-]+)")
 SPDX_URL_RE = re.compile(r"^https?://spdx\.org/licenses/([A-Za-z0-9.+-]+?)(?:\.html|\.json)?$")
 CFF_KV_RE = re.compile(r"^([A-Za-z0-9_-]+):[ \t]*(.*)$")
@@ -112,7 +116,132 @@ def _as_str(value: object) -> str | None:
     return None
 
 
-def _audit_citation_cff(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+def _normalize_doi(value: object) -> str | None:
+    """Accept a complete DOI or its exact HTTPS resolver form, never a substring."""
+    if not isinstance(value, str):
+        return None
+    doi = value.removeprefix("https://doi.org/")
+    return doi if DOI_RE.fullmatch(doi) is not None else None
+
+
+def _published_timestamp(value: object) -> bool:
+    if not isinstance(value, str):
+        return False
+    try:
+        return datetime.fromisoformat(value).utcoffset() is not None
+    except ValueError:
+        return False
+
+
+def _audit_publication_receipt(repo_root: Path) -> dict[str, Any]:
+    """Check retained publication identities offline; do not infer a live deposit."""
+    path = repo_root / PUBLICATION_PATH
+    result: dict[str, Any] = {"path": PUBLICATION_PATH, "exists": path.is_file(), "verified": False}
+    if not result["exists"]:
+        return result
+    try:
+        raw = path.read_bytes()
+        parsed: object = json.loads(raw)
+    except (OSError, UnicodeError, json.JSONDecodeError):
+        result["error"] = "publication receipt is unreadable or invalid JSON"
+        return result
+    result["sha256"] = hashlib.sha256(raw).hexdigest()
+    data = _as_dict(parsed)
+    if data is None:
+        result["error"] = "publication receipt must be a JSON object"
+        return result
+
+    source = _as_dict(data.get("source")) or {}
+    github = _as_dict(data.get("github_release")) or {}
+    zenodo = _as_dict(data.get("zenodo")) or {}
+    archive = _as_dict(data.get("archive")) or {}
+    build = _as_dict(archive.get("extracted_build")) or {}
+    deposited = _as_dict(zenodo.get("file")) or {}
+    commit, tree, tag = source.get("commit"), source.get("tree"), source.get("tag")
+    record_id = zenodo.get("record_id")
+    doi = _normalize_doi(zenodo.get("version_doi"))
+    archive_sha, archive_bytes = archive.get("github_zip_sha256"), archive.get("github_zip_bytes")
+    repository = "edithatogo/rare-venomics"
+    archive_key = f"{repository}-{tag}.zip"
+    checks = {
+        "schema_and_repository": type(data.get("schema_version")) is int
+        and data["schema_version"] == 1
+        and data.get("repository") == repository,
+        "source_identity": isinstance(commit, str)
+        and GIT_SHA_RE.fullmatch(commit) is not None
+        and isinstance(tree, str)
+        and GIT_SHA_RE.fullmatch(tree) is not None
+        and isinstance(tag, str)
+        and RELEASE_TAG_RE.fullmatch(tag) is not None
+        and source.get("tag_target_verified") is True
+        and source.get("tag_ref_url")
+        == f"https://api.github.com/repos/{repository}/git/ref/tags/{tag}"
+        and build.get("source_revision") == commit,
+        "github_publication": type(github.get("id")) is int
+        and github["id"] > 0
+        and github.get("draft") is False
+        and _published_timestamp(github.get("published_at"))
+        and github.get("target_commitish") == commit
+        and github.get("url") == f"{EXPECTED_REPOSITORY_URL}/releases/tag/{tag}",
+        "zenodo_publication": type(record_id) is int
+        and record_id > 0
+        and doi == f"10.5281/zenodo.{record_id}"
+        and zenodo.get("status") == "published"
+        and zenodo.get("state") == "done"
+        and zenodo.get("version") == tag
+        and zenodo.get("url") == f"https://zenodo.org/records/{record_id}"
+        and zenodo.get("api_url") == f"https://zenodo.org/api/records/{record_id}",
+        "archive_identity": isinstance(archive_sha, str)
+        and SHA256_RE.fullmatch(archive_sha) is not None
+        and type(archive_bytes) is int
+        and archive_bytes > 0
+        and type(deposited.get("bytes")) is int
+        and deposited["bytes"] == archive_bytes
+        and deposited.get("independent_sha256") == archive_sha
+        and deposited.get("exact_github_release_zip") is True
+        and deposited.get("key") == archive_key
+        and deposited.get("url")
+        == f"https://zenodo.org/api/records/{record_id}/files/{archive_key}/content",
+    }
+    result["checks"] = checks
+    if all(checks.values()):
+        result.update(verified=True, doi=doi, version=cast(str, tag)[1:], source_revision=commit)
+    return result
+
+
+def _audit_metadata_dois(
+    rel: str,
+    dois: list[str],
+    explicit: list[object],
+    version: object,
+    repository_matches: bool,
+    publication: dict[str, Any],
+    findings: list[AuditFinding],
+) -> None:
+    if not dois and not explicit and not publication["exists"]:
+        return  # Unpublished metadata may omit a DOI and a publication receipt.
+    if (
+        publication["verified"]
+        and repository_matches
+        and version == publication["version"]
+        and explicit
+        and all(_normalize_doi(value) == publication["doi"] for value in [*dois, *explicit])
+    ):
+        return
+    findings.append(
+        AuditFinding(
+            "fabricated_or_unverified_doi",
+            "metadata",
+            rel,
+            "DOI, version and repository must match a valid published release receipt at "
+            f"{PUBLICATION_PATH}",
+        )
+    )
+
+
+def _audit_citation_cff(
+    repo_root: Path, findings: list[AuditFinding], publication: dict[str, Any]
+) -> dict[str, Any]:
     rel = "CITATION.cff"
     path = repo_root / rel
     if not path.is_file():
@@ -157,20 +286,21 @@ def _audit_citation_cff(repo_root: Path, findings: list[AuditFinding]) -> dict[s
                 f"expected title {EXPECTED_TITLE!r}, got {title!r}",
             )
         )
-    if dois:
-        findings.append(
-            AuditFinding(
-                "fabricated_or_unverified_doi",
-                "metadata",
-                rel,
-                f"unexpected DOI present before archival release: {', '.join(dois)}",
-            )
-        )
+    _audit_metadata_dois(
+        rel,
+        dois,
+        [scalars["doi"]] if "doi" in scalars else [],
+        scalars.get("version"),
+        repo_code == url == EXPECTED_REPOSITORY_URL,
+        publication,
+        findings,
+    )
 
     return {
         "exists": True,
         "sha256": _sha256_file(path),
         "cff_version": _as_str(scalars.get("cff-version")),
+        "version": _as_str(scalars.get("version")),
         "title": title,
         "license": license_id,
         "repository_code": repo_code,
@@ -179,7 +309,9 @@ def _audit_citation_cff(repo_root: Path, findings: list[AuditFinding]) -> dict[s
     }
 
 
-def _audit_codemeta(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
+def _audit_codemeta(
+    repo_root: Path, findings: list[AuditFinding], publication: dict[str, Any]
+) -> dict[str, Any]:
     rel = "codemeta.json"
     path = repo_root / rel
     if not path.is_file():
@@ -240,21 +372,22 @@ def _audit_codemeta(repo_root: Path, findings: list[AuditFinding]) -> dict[str, 
                 f"expected name {EXPECTED_TITLE!r}, got {name!r}",
             )
         )
-    if dois:
-        findings.append(
-            AuditFinding(
-                "fabricated_or_unverified_doi",
-                "metadata",
-                rel,
-                f"unexpected DOI/identifier present before archival release: {', '.join(dois)}",
-            )
-        )
+    _audit_metadata_dois(
+        rel,
+        dois,
+        [data[key] for key in ("doi", "identifier") if key in data],
+        data.get("softwareVersion"),
+        code_repo == url == EXPECTED_REPOSITORY_URL,
+        publication,
+        findings,
+    )
 
     return {
         "exists": True,
         "valid_json": True,
         "sha256": _sha256_file(path),
         "name": name,
+        "version": _as_str(data.get("softwareVersion")),
         "license_raw": raw_license,
         "license": license_id,
         "code_repository": code_repo,
@@ -470,8 +603,9 @@ def _audit_rights_boundary(repo_root: Path, findings: list[AuditFinding]) -> dic
 
 def audit_metadata_consistency(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
     """Cross-check software metadata consistency, DOI non-fabrication, and rights boundary."""
-    citation = _audit_citation_cff(repo_root, findings)
-    codemeta = _audit_codemeta(repo_root, findings)
+    publication = _audit_publication_receipt(repo_root)
+    citation = _audit_citation_cff(repo_root, findings, publication)
+    codemeta = _audit_codemeta(repo_root, findings, publication)
     hf_pyproject = _audit_hf_pyproject(repo_root, findings)
     catalogue_cargo = _audit_catalogue_cargo(repo_root, findings)
     sesame_cargo = _audit_sesame_cargo(repo_root, findings)
@@ -491,6 +625,7 @@ def audit_metadata_consistency(repo_root: Path, findings: list[AuditFinding]) ->
         ),
         "citation_cff": citation,
         "codemeta_json": codemeta,
+        "publication_receipt": publication,
         "hf_release_pyproject": hf_pyproject,
         "catalogue_cargo": catalogue_cargo,
         "sesame_rs_cargo": sesame_cargo,
