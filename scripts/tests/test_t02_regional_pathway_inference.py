@@ -743,6 +743,22 @@ class T02CalibrationBoundaryTests(unittest.TestCase):
         self.assertEqual(parsed["nested_list"], [1, None, {"inner": None}])
         self.assertEqual(parsed["nested_tuple"], [None, "ok", True, None])
 
+    def test_config_json_preserves_full_precision(self) -> None:
+        payload = {
+            "ar1_rho": 0.999999999,
+            "mean_inter_gene_corr": 0.123456789012345,
+            "nested": {"value": 1.23456789012345},
+        }
+        serialized = t02._dumps_config_json(payload, indent=2)
+
+        def reject_constant(token: str) -> None:
+            raise ValueError(f"Non-standard JSON constant: {token}")
+
+        parsed = json.loads(serialized, parse_constant=reject_constant)
+        self.assertEqual(parsed["ar1_rho"], 0.999999999)
+        self.assertEqual(parsed["mean_inter_gene_corr"], 0.123456789012345)
+        self.assertEqual(parsed["nested"]["value"], 1.23456789012345)
+
     def test_write_qualification_bundle_emits_strict_rfc8259_json(self) -> None:
         repo_root = Path(__file__).resolve().parents[2]
         bundle = t02.run_regional_pathway_analysis(repo_root)

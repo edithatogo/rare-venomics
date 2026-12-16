@@ -617,7 +617,8 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
 
 def _sanitize_json_value(value: object) -> object:
     """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON.
-    Also limit float precision to avoid spurious credit-card-like digit sequences.
+    Also limit float precision to avoid spurious credit-card-like digit sequences
+    in synthetic calibration artifacts.
     """
     if isinstance(value, float):
         if math.isnan(value) or math.isinf(value):
@@ -634,9 +635,34 @@ def _sanitize_json_value(value: object) -> object:
     return value
 
 
+def _sanitize_config_json_value(value: object) -> object:
+    """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON.
+    Preserves full float precision for configuration/spec output.
+    """
+    if isinstance(value, float):
+        if math.isnan(value) or math.isinf(value):
+            return None
+        return value
+    if isinstance(value, Mapping):
+        mapping_val = cast(Mapping[object, object], value)
+        return {str(k): _sanitize_config_json_value(v) for k, v in mapping_val.items()}
+    if isinstance(value, (list, tuple)):
+        seq_val = cast(Sequence[object], value)
+        return [_sanitize_config_json_value(item) for item in seq_val]
+    return value
+
+
 def _dumps_strict_json(payload: object, *, indent: int | None = 2) -> str:
     """Serialize payload as strict RFC 8259 JSON with non-finite floats mapped to null."""
     sanitized = _sanitize_json_value(payload)
+    return json.dumps(sanitized, indent=indent, allow_nan=False)
+
+
+def _dumps_config_json(payload: object, *, indent: int | None = 2) -> str:
+    """Serialize configuration/spec payload as strict RFC 8259 JSON with non-finite floats mapped to null.
+    Preserves full float precision (no precision limiting).
+    """
+    sanitized = _sanitize_config_json_value(payload)
     return json.dumps(sanitized, indent=indent, allow_nan=False)
 
 
@@ -1136,7 +1162,7 @@ def run_freeze_mode(args: argparse.Namespace) -> int:
         "pathway": pathway_cfg,
     }
     (args.out_dir / "inference-config.json").write_text(
-        _dumps_strict_json(config_payload, indent=2) + "\n", encoding="utf-8"
+        _dumps_config_json(config_payload, indent=2) + "\n", encoding="utf-8"
     )
 
     spec = {
@@ -1165,7 +1191,7 @@ def run_freeze_mode(args: argparse.Namespace) -> int:
         "requires_cohort_admission": True,
     }
     (args.out_dir / "method-spec.json").write_text(
-        _dumps_strict_json(spec, indent=2) + "\n", encoding="utf-8"
+        _dumps_config_json(spec, indent=2) + "\n", encoding="utf-8"
     )
 
     readme = [
