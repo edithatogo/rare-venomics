@@ -74,6 +74,16 @@ profile exists. Its required checks cover:
   rejects shallow history and includes reachable merge changes with external
   diff/text conversion disabled.
 
+The [harness runner](../scripts/run_harness_tests.py) keeps shared unittest
+discovery and runs the frozen `test_t06_toxicology_reference_audit` and
+`test_v02_molecular_reference` modules in separate processes. All three groups
+append coverage sequentially and run even after another group fails. Their
+combined exit status remains the single `harness-tests` gate; stdout, stderr,
+discovery failures and `PYTHONWARNINGS=error` are preserved. Isolation prevents
+legacy finalizers from contaminating another module's captured stderr. It does
+not repair frozen response cleanup or suppress its remaining resource warnings.
+Publisher checks, release pins and privacy assertions remain unchanged.
+
 Gitleaks defaults cannot be waived by config, ignores or inline comments.
 Hash symlinks without following them; snapshot scans exclude their targets.
 Retain redacted diagnostics and the separate central Presidio/Gitleaks guard.

@@ -508,6 +508,25 @@ def qualify(
     receipt.update(commands=commands, exports=exports)
     environment = dict(os.environ)
     environment["YAME_DATA_HOME"] = str(data / "assets")
+    sanitizers = os.environ.get("RARE_C_SANITIZERS") == "1"
+    require(not sanitizers or sys.platform == "linux", "sanitizer route requires Linux")
+    sanitizer_flags = (
+        ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
+        if sanitizers
+        else []
+    )
+    if sanitizers:
+        environment.update(
+            ASAN_OPTIONS="halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=4096",
+            UBSAN_OPTIONS="halt_on_error=1:exitcode=87:print_stacktrace=1",
+        )
+    receipt["sanitizer_flags"] = sanitizer_flags
+    build_command = ["make", "-j2", "sesame"]
+    if sanitizers:
+        build_command += [
+            "EXTRA_CFLAGS=" + " ".join(sanitizer_flags),
+            "EXTRA_LDFLAGS=" + " ".join(sanitizer_flags),
+        ]
     binary = checkout / "sesame"
     if contract_version == "v2":
         regression_binary = output / "test-qc-missing-signal"
@@ -528,6 +547,7 @@ def qualify(
                     "-Wconversion",
                     "-Wstrict-prototypes",
                     "-Werror",
+                    *sanitizer_flags,
                     "-I" + str(checkout / "include"),
                     str(ROOT / NATIVE_HARNESS),
                     *[
@@ -547,7 +567,7 @@ def qualify(
     for name, command in (
         ("clean-sesame", ["make", "clean"]),
         ("clean-yame", ["make", "-C", "YAME", "clean"]),
-        ("build", ["make", "-j2", "sesame"]),
+        ("build", build_command),
         ("version", [str(binary), "version"]),
     ):
         prep.run(command, checkout, environment, output, name, commands)

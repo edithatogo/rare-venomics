@@ -11,6 +11,7 @@ import csv
 import json
 import math
 import os
+import platform
 import shlex
 import subprocess
 import tempfile
@@ -257,6 +258,13 @@ def run(command: list[str], output: Path, *, stderr: Path | None = None) -> None
 
 
 def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture: Record) -> Record:
+    sanitizers = os.environ.get("RARE_C_SANITIZERS") == "1"
+    require(not sanitizers or platform.system() == "Linux", "sanitizer route requires Linux")
+    sanitizer_flags = (
+        ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
+        if sanitizers
+        else []
+    )
     check_source(native, contract)
     sources = {name: digest(ROOT / name) for name in SOURCE_PATHS}
     write_fixture(fixture, output / "input")
@@ -276,6 +284,7 @@ def execute(native: Path, rscript: Path, output: Path, contract: Record, fixture
             "-Wall",
             "-Wextra",
             "-Werror",
+            *sanitizer_flags,
             "-I" + str(native / "include"),
             str(ROOT / "scripts/tests/mapping_reference.c"),
             *map(str, objects),

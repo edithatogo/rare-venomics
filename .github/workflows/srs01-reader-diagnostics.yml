@@ -6,6 +6,9 @@ on:
       - 'scripts/tests/idat_*.py'
       - 'scripts/tests/test_idat_*.py'
       - 'scripts/tests/srs01_*'
+      - 'scripts/tests/sanitizer_control.c'
+      - 'scripts/tests/test_qc_missing_signal.c'
+      - 'research/patches/sesame/native-qc-missing-signal.patch'
       - '.github/workflows/srs01-reader-diagnostics.yml'
   push:
     branches: [main]
@@ -13,6 +16,9 @@ on:
       - 'scripts/tests/idat_*.py'
       - 'scripts/tests/test_idat_*.py'
       - 'scripts/tests/srs01_*'
+      - 'scripts/tests/sanitizer_control.c'
+      - 'scripts/tests/test_qc_missing_signal.c'
+      - 'research/patches/sesame/native-qc-missing-signal.patch'
       - '.github/workflows/srs01-reader-diagnostics.yml'
   workflow_dispatch:
 
@@ -76,12 +82,97 @@ jobs:
           git -C "$work/source" ls-tree HEAD src/idat.c src/util.c src/internal.h include/sesame.h > artifacts/srs01/source-blobs.txt
           cc --version > artifacts/srs01/compiler-version.txt
           cc -std=c11 -D_GNU_SOURCE -O2 -Wall -Wextra -Werror \
+            -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
             -I"$work/source/include" -I"$work/source/src" \
             scripts/tests/srs01_c_dump.c "$work/source/src/idat.c" \
             "$work/source/src/util.c" -lz -o "$work/dump" > artifacts/srs01/build.log 2>&1
           sha256sum "$work/dump" > artifacts/srs01/binary-hash.txt
           "$(uv python find --managed-python 3.15.2)" scripts/tests/idat_reader_compare.py \
-            --engine c --output artifacts/srs01/observations -- "$work/dump"
+            --engine c --sanitizers --output artifacts/srs01/observations -- "$work/dump"
+      - name: Prove sanitizer detection and preserve startup failures
+        if: matrix.engine == 'c' && (success() || failure())
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$(uv python find --managed-python 3.15.2)" - <<'PY'
+          import hashlib
+          import json
+          import os
+          import resource
+          import subprocess
+          from pathlib import Path
+
+          out = Path("artifacts/srs01/sanitizer-controls")
+          out.mkdir(parents=True, exist_ok=True)
+          source = Path("scripts/tests/sanitizer_control.c")
+          sha256 = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          environment = dict(os.environ,
+              ASAN_OPTIONS="halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=1024",
+              UBSAN_OPTIONS="halt_on_error=1:exitcode=87:print_stacktrace=1")
+          def limited_address_space():
+              resource.setrlimit(resource.RLIMIT_AS, (1024**3, 1024**3))
+              resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+          results = []
+          builds = []
+          for engine, diagnostic in (("address", "heap-buffer-overflow"),
+                                     ("undefined", "runtime error: signed integer overflow")):
+              binary = out / (engine + "-control")
+              command = ["cc", "-std=c11", "-O1", "-g", "-Wall", "-Wextra", "-Werror",
+                         "-fsanitize=" + engine, "-fno-sanitize-recover=all", "-fno-omit-frame-pointer",
+                         str(source), "-o", str(binary)]
+              build = subprocess.run(command, capture_output=True, timeout=60, check=False)
+              (out / (engine + "-build.log")).write_bytes(build.stdout + build.stderr)
+              builds.append({"command": command, "exit_code": build.returncode})
+              if build.returncode:
+                  continue
+              builds[-1]["binary_sha256"] = sha256(binary)
+              modes = [("safe", "", False), (engine, diagnostic, False)]
+              if engine == "address":
+                  modes.append(("safe", "AddressSanitizer", True))
+              for mode, expected, startup in modes:
+                  result = subprocess.run([str(binary), mode], capture_output=True, timeout=10,
+                      env=environment, preexec_fn=limited_address_space if startup else None,
+                      check=False)
+                  name = engine + ("-startup" if startup else "-" + mode)
+                  stdout, stderr = out / (name + ".stdout"), out / (name + ".stderr")
+                  stdout.write_bytes(result.stdout)
+                  stderr.write_bytes(result.stderr)
+                  passed = (result.returncode != 0 and expected.encode() in result.stderr) if expected else (
+                      result.returncode == 0 and not result.stderr)
+                  results.append({"case": name, "exit_code": result.returncode, "expected_observed": passed,
+                                  "stdout_sha256": sha256(stdout), "stderr_sha256": sha256(stderr)})
+          passed = len(results) == 5 and all(item["expected_observed"] for item in results)
+          receipt = {"source_revision": os.environ["GITHUB_SHA"], "source_sha256": sha256(source),
+                     "compiler": subprocess.check_output(["cc", "--version"], text=True).splitlines()[0],
+                     "leak_detection": False, "builds": builds, "results": results,
+                     "status": "passed" if passed else "failed"}
+          (out / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          raise SystemExit(0 if passed else 1)
+          PY
+      - name: Instrument the existing synthetic missing-signal C regression
+        if: matrix.engine == 'c' && (success() || failure())
+        shell: bash
+        env:
+          ASAN_OPTIONS: 'halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=4096'
+          UBSAN_OPTIONS: 'halt_on_error=1:exitcode=87:print_stacktrace=1'
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/srs01-c"
+          patch="$GITHUB_WORKSPACE/research/patches/sesame/native-qc-missing-signal.patch"
+          printf '%s  %s\n' 1566367d82b345cad6c6cd75fea9dc1a9384691999557b6b517b5ec7013e866b "$patch" | sha256sum --check -
+          git -C "$work/source" worktree add --detach "$work/qc-source" f6713747181764e0b7a97b64c3c0d52ab9d82703
+          git -C "$work/qc-source" apply --check "$patch"
+          git -C "$work/qc-source" apply "$patch"
+          git -C "$work/qc-source" add NUMERICS.md include/sesame.h src/qc.c
+          test "$(git -C "$work/qc-source" write-tree)" = 067d6fa93c34f326122a7c84bcad2ee3c3dc9112
+          cc -std=c11 -D_GNU_SOURCE -O1 -g -Wall -Wextra -Werror \
+            -Wpedantic -Wshadow -Wconversion -Wstrict-prototypes \
+            -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
+            -I"$work/qc-source/include" -I"$work/qc-source/src" \
+            scripts/tests/test_qc_missing_signal.c "$work/qc-source"/src/{qc,prep,numerics,sigdf,index,util}.c \
+            -lz -lm -o "$work/qc-regression" > artifacts/srs01/qc-build.log 2>&1
+          sha256sum "$work/qc-regression" > artifacts/srs01/qc-binary-hash.txt
+          "$work/qc-regression" "$GITHUB_WORKSPACE/artifacts/srs01" > artifacts/srs01/qc-regression.log 2>&1
       - name: Pinned R SeSAMe numeric reference on valid invented files only
         if: matrix.engine == 'r'
         shell: bash

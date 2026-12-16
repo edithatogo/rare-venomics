@@ -1,0 +1,77 @@
+{
+  "id": "WP-A04-CII-READINESS-01",
+  "objective": "Deliver an offline OpenSSF Best Practices (CII) Passing-Badge evidence matrix and deterministic GitHub Issue #18 Renovate dependency risk triage tool with unit tests and qualification artifacts, keeping external badge registration and maintainer MFA verification explicitly marked as manual owner actions.",
+  "status": "received",
+  "milestones": [
+    "A04.fair_research_software",
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "branch": "assurance/cii-renovate-readiness-20261215",
+  "pull_request": 312,
+  "acceptance": [
+    "Add pure stdlib scripts/cii_renovate_readiness.py auditing local repository evidence for OpenSSF Best Practices (CII) Passing criteria without fabricating passes for external badge registration or maintainer MFA verification.",
+    "Parse and deterministically classify GitHub Issue #18 Renovate updates against pyproject.toml, tools/hf-release/pyproject.toml, and locked workflow/toolchain contracts into safe_minor_candidate, staged_major_test_required, or held_pinned_contract.",
+    "Generate deterministic README.md, cii-best-practices-evidence.json, and renovate-triage.json artifacts under research/qualification/cii-renovate-readiness-2026-12-15/ with overwrite refusal and MD013 compliance.",
+    "Pass scripts/check_contracts.py, scripts/repo_context.py validate and conflicts WP-A04-CII-READINESS-01, unittest under PYTHONWARNINGS=error with >= 96% branch coverage, ruff, and pyright strict while remaining 100% disjoint from existing files and WP-ASSURANCE-01 paths."
+  ],
+  "context": [
+    "AGENTS.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "conductor/dependencies.json",
+    "renovate.json",
+    "research/qualification/cii-renovate-readiness-2026-12-15/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A04-CII-READINESS-01.json",
+        "research/qualification/cii-renovate-readiness-2026-12-15/README.md",
+        "research/qualification/cii-renovate-readiness-2026-12-15/cii-best-practices-evidence.json",
+        "research/qualification/cii-renovate-readiness-2026-12-15/renovate-triage.json",
+        "scripts/cii_renovate_readiness.py",
+        "scripts/tests/test_cii_renovate_readiness.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/cii-renovate-readiness-2026-12-15/cii-best-practices-evidence.json",
+      "sha256": "ef2864565a4d60c52dc8a440754defbad0fef2032e4ce12417af6cf457121c7e",
+      "source_sha": "bfde13e176695a85700e91f2eff1b77a02d8c4e6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/cii-renovate-readiness-2026-12-15/renovate-triage.json",
+      "sha256": "4b6cd5c4e349b74fe6b677c1e5b21329023e63e90f11b1343364bc54951a7e00",
+      "source_sha": "bfde13e176695a85700e91f2eff1b77a02d8c4e6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/cii-renovate-readiness-2026-12-15/README.md",
+      "sha256": "ac15523e71293b0b58315e4f633cd41904e64fdda53dd745af2be75b0f041070",
+      "source_sha": "bfde13e176695a85700e91f2eff1b77a02d8c4e6"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "5af72a4d4e5c7b4246fb7cb6b00ffe0282f35f62"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b"
+    }
+  ],
+  "exclusions": [
+    "No modifications to any existing file on main; 100% disjoint from WP-ASSURANCE-01 and all other active work packages.",
+    "No empirical or assurance milestone status promotions in conductor/dependencies.json or conductor/tracks.md.",
+    "No external OpenSSF Best Practices badge submission or GitHub organization MFA verification performed; both remain manual_owner_action_required.",
+    "Zero third-party Python dependencies added."
+  ]
+}

@@ -1,0 +1,146 @@
+# Software assurance
+
+The README reports existing workflow execution, measured coverage, published
+OpenSSF Scorecard results and the original-code licence. These indicators have
+different scopes. A green workflow is not external certification or scientific
+acceptance. The [Conductor assurance plan](../conductor/tracks/t00-assurance/plan.md)
+owns the remaining work; no new readiness register is introduced here.
+
+## Checks and their interpretation
+
+- **Strict CI:** the existing native-hook, privacy, lint, type, test, coverage,
+  dependency and reference contracts. See the [CI contract](ci-plan.md).
+- **Repository assurance:** the shared six-tool health suite, Zizmor, CodeQL
+  for Actions/Python/Rust, scoped Python OpenGrep, publisher-runtime inventory
+  and Grype. Successful execution does not mean every finding is absent.
+- **ALint:** the upstream OSS baseline and GitHub Actions structure rules,
+  with their native warning/info/error levels. The conduct-policy adoption and
+  sole-maintainer CODEOWNERS address two governance findings. Eleven remaining
+  formatting notes concern exact provider snapshots or retained execution
+  evidence; their original bytes and visible findings are preserved.
+  No baseline suppressions or automatic fixes are applied. Operational and
+  analysis failures remain errors.
+- **RepoHealth:** a dated, advisory maintenance/hygiene report from full Git
+  history. It does not run the test suite, qualify scientific methods or impose
+  a score threshold. Activity-related scores can change with the evaluation date.
+- **Codecov:** uploaded Python and Rust coverage; project regression and patch
+  coverage are separate. The [configuration](../codecov.yml) keeps the existing
+  90% patch target. Coverage is not proof of scientific correctness.
+- **Reference fixture checks:** the existing path-filtered
+  [native reference workflow](../.github/workflows/native-reference.yml) covers
+  named technical and synthetic fixtures. Its status does not qualify unrelated
+  inputs, new cohorts or all research streams.
+
+The [assurance workflow](../.github/workflows/repository-assurance.yml) retains
+tool findings and execution identities. The
+[implementation evidence](qualification/assurance-badges-2026-12-15/README.md)
+distinguishes local checks, hosted qualification and receiving-main verification.
+
+## OpenSSF
+
+The public [Scorecard API](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics)
+was independently read on 15 December 2026. It returned score 7.4 for commit
+`0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b`, assessed at
+`2026-12-15T11:41:37Z` with Scorecard v5.7.0. The README uses the live published
+badge rather than hard-coding that observation as a current score.
+
+Receiving PR #343 exposed an archive compatibility defect in that assessment.
+The [16 December run][archive-scorecard-run] used the action's default
+`file_mode: archive` against commit
+`50c4db6f4e0b79d987c71d1c55936213eecaf996`. The public API published 6/10,
+but reported no workflows, dependencies or tokens after reading the source
+preview. The archive omits workflow inputs while retaining catalogue Cargo
+manifests. This is incomplete full-repository coverage, not evidence that those
+controls are absent. The workflow now selects
+the same pinned action's [supported `file_mode: git`][scorecard-file-mode],
+which reads the Git tree independently of archive export exclusions. The
+original result remains historical; fresh receiving execution and published
+source identity are required before accepting the corrected assessment.
+
+[archive-scorecard-run]: https://github.com/edithatogo/rare-venomics/actions/runs/49685804556
+[scorecard-file-mode]: https://github.com/ossf/scorecard-action/blob/23f22cd43608bae7a1f1fa2603d7314dee9538a5/README.md
+
+Scorecard is heuristic. Recognised review approvals, contributor diversity and
+repository age affect its results. The sole-maintainer policy remains zero
+required human approvals; the existing four app-bound checks, current-base
+enforcement and review-thread resolution remain in force. No account setting
+or additional maintainer is invented to improve a score.
+
+OpenSSF Best Practices is a separate self-assessment. The registered
+[project 18196](https://www.bestpractices.dev/en/projects/18196/passing) is in
+progress; Passing has not been achieved. The
+[native import draft](../.bestpractices.json) and
+[criterion-level evidence](qualification/badge-readiness-2026-12-15/README.md)
+retain the source-bound answers and unresolved criteria. The README badge
+displays the provider's actual status.
+The existing [Security Baseline assessment](security-assurance.md) is also
+separate; unverified account and applicable release conditions remain open.
+
+## FAIR software and data
+
+The [FAIR workflow](../.github/workflows/fair-software.yml) uses the pinned
+howfairis tool to assess repository, licence, registry, citation and checklist
+recommendations. Missing recommendations are advisory. HTTP, authentication,
+transport and analysis failures are operational failures, not negative
+compliance findings and not evidence of a clean assessment.
+
+The prior committed 3/5 result remains historical. The 15 December run
+[49528220344](https://github.com/edithatogo/rare-venomics/actions/runs/49528220344)
+captured 1/5 while reporting the public repository and existing licence as
+absent. Source inspection and the pinned-CLI regression reproduce that pattern
+when GitHub API requests fail. The original run retained no HTTP status, so
+its exact operational cause is unproven.
+The repaired capture observes the actual assessment requests and preserves
+bounded status evidence without recording credentials or response bodies.
+No numeric FAIR badge is published from the unreliable historical result.
+
+The 16 December followthrough qualifies upstream howfairis commit
+`e0282bbc28ab065d27f1afe62c9c5d8d876be032`, which contains its merged OpenSSF
+URL fix and retains compatible dependency ranges. Its own package version is
+still 0.14.2; the capture also records the exact upstream source revision.
+The hash-locked existing runtime has no known findings in the actual pip-audit
+run. The native assessment of source `acff81187f583a468b25f25f383148b44ec2cdd0`
+reports **4/5**: repository, licence, citation and checklist are detected;
+registry registration remains absent. HTTP evidence contains no operational
+failure. This dated result is advisory, with no override or automatic pass.
+The newer 0.15.0 release was evaluated but not adopted because its dependency
+constraints require vulnerable Pygments and Requests versions. See the
+[followthrough qualification](qualification/assurance-followthrough-2026-12-16/README.md).
+
+Software metadata checks do not establish research-data FAIRness, source rights,
+biological independence or clinical validation. Dataset-specific metadata,
+access conditions, reproducibility and admission remain in their existing
+registries and qualified release receipts.
+
+## Licence, citation and release
+
+The licence badge applies to original project code under [Apache-2.0](../LICENSE).
+Imported code, terminology and research data retain their own terms; see
+[dataset rights](dataset-rights.md). No REUSE compliance badge or blanket
+relicensing follows from the root licence.
+
+Use [CITATION.cff](../CITATION.cff) and the exact source revision for citation.
+The [release guide](software-release.md) and
+[source preview guide](../SOFTWARE_RELEASE.md) define the selected catalogue
+archive, its complete component tests and source-specific reference rights.
+Prepared metadata is not a published release or DOI. Existing trusted metadata
+attestations retain their exact subject and workflow scope; no SLSA level is asserted.
+
+Zenodo's GitHub connection is enabled for this repository after the owner's
+authorization, and its saved settings show ON. No software release or DOI has
+been created. Review the archive's source-specific rights and release metadata
+before publishing the first tagged release, which will trigger preservation.
+
+## Current verification and provider settings
+
+The 16 December continuation restores the previously accepted fail-closed
+installed-hook replay. A change received through PR #331 had ignored a failed
+commit and a mismatched replay tree; PR #332 repaired only its final newline.
+Actual shell failure injection reproduces both false successes and verifies
+that the restored block rejects them. Full candidate and receiving checks
+remain required; those controls do not replace actual native-hook execution.
+
+GitHub private vulnerability reporting, secret scanning and push protection
+were observed enabled. Dependabot alerts were off and were enabled with a saved
+provider confirmation on 16 December. Existing update automation and branch
+approval requirements remain under the established repository policy.

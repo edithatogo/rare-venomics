@@ -1,0 +1,71 @@
+{
+  "id": "WP-T05-E6-ESCALATION-01",
+  "objective": "Implement the offline T05.04/T05.05 E6 versus E4/E5 nested incremental information benchmark and ATAC/proteomics/network escalation gate qualification harness using Python standard library only.",
+  "status": "received",
+  "milestones": [
+    "T05.results"
+  ],
+  "integrator": "root",
+  "branch": "science/t05-e6-escalation-20261215",
+  "pull_request": 313,
+  "acceptance": [
+    "Fail-closed validation of paired out-of-fold evaluation records comparing E4_E5_baseline against E6_multiomics on identical grouped folds, enforcing strict disjointness of family_or_participant_ids across folds, finite non-boolean y_true, pred_e4_e5, pred_e6, and strictly positive se_e4_e5 and se_e6.",
+    "Compute out-of-fold RMSE, R-squared, Gaussian predictive log-score, paired fold deltas (delta_rmse and delta_log_score), exact and seeded Monte Carlo paired sign-flip permutation p-values, and full-family Benjamini-Hochberg FDR adjustment preserving held contrasts in the BH family.",
+    "Enforce the T05.04 escalation gate (evaluate_escalation_gate) blocking escalation to ATAC, proteomics, or higher-order networks with held_no_causal_perturbation_plan, held_insufficient_incremental_gain, or held_negative_transfer unless both statistically qualified incremental gain over E4/E5 and separate perturbation-governance sign-off flags are present, and emit the T05.05 disposition (combine_with_e4_e5_p2, supporting_evidence_only, or stop_e6).",
+    "Provide deterministic run_qualification_suite(seed=20261215) and CLI artifact generation writing README.md, method-spec.json, and t05-e6-escalation-qualification.json with strict overwrite refusal, promotes_t05_results=false, admits_real_cohorts=false, and MD013 compliance.",
+    "Pass offline unittest qualification under PYTHONWARNINGS=error with at least 96 percent branch coverage, Ruff lint and format checks, strict Pyright typing, contract checks, and zero ownership conflicts without modifying any existing file on main or adding third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t05-multiomics/spec.md",
+    "conductor/tracks/t05-multiomics/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T05-E6-ESCALATION-01.json",
+        "scripts/t05_e6_escalation_gate.py",
+        "scripts/tests/test_t05_e6_escalation_gate.py",
+        "research/qualification/t05-e6-escalation-2026-12-15/README.md",
+        "research/qualification/t05-e6-escalation-2026-12-15/method-spec.json",
+        "research/qualification/t05-e6-escalation-2026-12-15/t05-e6-escalation-qualification.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t05-e6-escalation-2026-12-15/README.md",
+      "sha256": "16e3201ea66ba240a44226fd6688d83b0a0635f7fac7f64050c2a4db762a1ede"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t05-e6-escalation-2026-12-15/method-spec.json",
+      "sha256": "6c060226f6f79da92ced2a89ec1108ce79bb8ac5cfb39af6ebf57ada2c0e7dbd"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t05-e6-escalation-2026-12-15/t05-e6-escalation-qualification.json",
+      "sha256": "1ff961b1490e5182fd3c48f18094d342b72afaf87f9046414ba5ac54e00c195e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "0608affba2bed1c13cf1255869fc215210ce9a24"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "fdd2c10c8ffa5b7d99d3e3772bbe837712179ab0"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not ingest or admit real or private cohorts, does not promote T05.results, and does not alter conductor/dependencies.json or conductor/tracks.md.",
+    "Observed methylation-expression associations supply no causal perturbation claim; escalation to ATAC, proteomics, or higher-order networks on real cohorts requires separate scientific and perturbation-governance approval.",
+    "Creates only the six declared work-package paths; modifies zero existing files on main and adds zero third-party Python or Rust dependencies."
+  ]
+}

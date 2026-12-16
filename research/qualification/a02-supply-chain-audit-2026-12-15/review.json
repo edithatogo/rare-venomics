@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-A02-SUPPLY-CHAIN-AUDIT-01",
+  "milestone": "A02.security_supply_chain",
+  "review_date": "2026-12-15",
+  "source_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+  "review_kind": "Deterministic offline automated self-audit; no human approval inferred.",
+  "independent_human_review": false,
+  "promotes_a02": false,
+  "admits_real_cohorts": false,
+  "receipt_binding": {
+    "path": "research/qualification/a02-supply-chain-audit-2026-12-15/receipt.json",
+    "sha256": "196365b379047cc40a0e544d171cdf54125eb82101689ec25a29f72ead2afb6e"
+  },
+  "lockfile_bindings": [
+    {
+      "path": "tools/hf-release/uv.lock",
+      "ecosystem": "python-uv",
+      "valid_lockfile": true,
+      "package_count": 53,
+      "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233"
+    },
+    {
+      "path": "tools/catalogue/Cargo.lock",
+      "ecosystem": "rust-cargo",
+      "valid_lockfile": true,
+      "package_count": 181,
+      "sha256": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794"
+    },
+    {
+      "path": "tools/sesame-rs/Cargo.lock",
+      "ecosystem": "rust-cargo",
+      "valid_lockfile": true,
+      "package_count": 9,
+      "sha256": "21078e856dd8eb69cf8d1513e52f99a79ee12fc234f0592d607ee2f53805a2dd"
+    }
+  ],
+  "disposition": "real_gaps_recorded_without_relabeling",
+  "finding_count": 3,
+  "findings_by_code": {
+    "checkout_persist_credentials_not_false": 1,
+    "missing_harden_runner": 2
+  },
+  "recorded_findings": [
+    {
+      "code": "checkout_persist_credentials_not_false",
+      "path": ".github/workflows/prune-merged-20261124.yml",
+      "line": 27,
+      "subject": "job:prune",
+      "detail": "actions/checkout step sets 'persist-credentials: true' instead of 'false'."
+    },
+    {
+      "code": "missing_harden_runner",
+      "path": ".github/workflows/t01-cellosaurus-reference.yml",
+      "line": 15,
+      "subject": "job:reference-regression",
+      "detail": "Job 'reference-regression' does not invoke 'step-security/harden-runner'."
+    },
+    {
+      "code": "missing_harden_runner",
+      "path": ".github/workflows/t01-lysosomal-design-reconciliation.yml",
+      "line": 15,
+      "subject": "job:design-regression",
+      "detail": "Job 'design-regression' does not invoke 'step-security/harden-runner'."
+    }
+  ],
+  "limits": [
+    "Offline static check only; provider branch protection and live CI remain separate.",
+    "Recorded workflow gaps are preserved verbatim without workflow edits in this WP."
+  ]
+}

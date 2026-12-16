@@ -131,8 +131,10 @@ jobs:
           umask 077
           work="$RUNNER_TEMP/sesame-full"
           mkdir -p "$work" artifacts/sesame-full
-          gh api repos/edithatogo/rare-venomics/actions/artifacts/15303996739/zip > "$work/native.zip"
-          printf '%s  %s\n' '393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf' "$work/native.zip" | sha256sum -c -
+          # Receiving-main archive preserves the two original pinned reference members.
+          # CI expiry: 2026-12-23T13:16:03Z; durable archive retention remains open.
+          gh api repos/edithatogo/rare-venomics/actions/artifacts/16289190101/zip > "$work/native.zip"
+          printf '%s  %s\n' 'ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936' "$work/native.zip" | sha256sum -c -
           git clone --quiet --no-checkout https://github.com/zhou-lab/sesame.git "$work/source"
           git -C "$work/source" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
           git -C "$work/source" submodule update --init --recursive
@@ -202,7 +204,7 @@ jobs:
                   "technical-control-correction-probes.tsv.gz":{"bytes":14101677,
                   "sha256":"44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"}}
               with zipfile.ZipFile(work/"native.zip") as z:
-                  if len(z.namelist())!=88 or len(set(z.namelist()))!=88:
+                  if len(z.namelist())!=102 or len(set(z.namelist()))!=102:
                       raise ValueError("unexpected native archive")
                   for name,pin in pins.items():
                       if z.getinfo(name).file_size!=pin["bytes"]:
@@ -782,15 +784,31 @@ jobs:
           docker run --rm --cpus=2 --memory=3g -e N -e OPENBLAS_NUM_THREADS -e OMP_NUM_THREADS \
             -v "$out:/out" -v "$GITHUB_WORKSPACE/scripts/tests:/diagnostic:ro" \
             "$REFERENCE_IMAGE" bash -euc '
+              curl --fail --silent --show-error --proto "=https" --max-time 120 --max-filesize 93227 \
+                https://cran.r-project.org/src/contrib/Archive/statmod/statmod_1.5.2.tar.gz \
+                -o /tmp/statmod_1.5.2.tar.gz
+              printf "%s  %s\n" "5f83d82043c5e26f1048fc0139580da1b7e40becf95fb4cb26ed3afcd46a581d" \
+                /tmp/statmod_1.5.2.tar.gz | sha256sum -c - > /out/statmod-source.log
+              R CMD INSTALL /tmp/statmod_1.5.2.tar.gz > /out/statmod-install.log 2>&1
               Rscript --vanilla -e "if (!requireNamespace(\"limma\",quietly=TRUE) || as.character(packageVersion(\"limma\"))!=\"3.66.0\") BiocManager::install(\"limma\",version=\"3.22\",ask=FALSE,update=FALSE,Ncpus=2L)" > /out/setup.log 2>&1
               mkdir /tmp/blas-query
               cp /diagnostic/blas_rounding_state.c /tmp/blas-query/
               cd /tmp/blas-query
-              PKG_LIBS=-ldl R CMD SHLIB blas_rounding_state.c > /out/compile.log 2>&1
+              flags="-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+              PKG_CFLAGS="$flags" PKG_LIBS="$flags -ldl" R CMD SHLIB blas_rounding_state.c > /out/compile.log 2>&1
+              read -r -a compiler <<< "$(R CMD config CC)"
+              asan=$("${compiler[@]}" -print-file-name=libasan.so)
+              test -f "$asan"
+              printf "%s\n" "$asan" "$flags" > /out/sanitizer-runtime.txt
+              "${compiler[@]}" --version >> /out/sanitizer-runtime.txt
+              sha256sum "$asan" blas_rounding_state.c blas_rounding_state.so >> /out/sanitizer-runtime.txt
               failed=0
               while IFS= read -r core; do
                 mkdir -p "/out/$core"
-                if OPENBLAS_CORETYPE="$core" Rscript --vanilla /diagnostic/qualify_blas_rounding.R \
+                if OPENBLAS_CORETYPE="$core" LD_PRELOAD="$asan" \
+                    ASAN_OPTIONS=halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=2048 \
+                    UBSAN_OPTIONS=halt_on_error=1:exitcode=87:print_stacktrace=1 \
+                    Rscript --vanilla /diagnostic/qualify_blas_rounding.R \
                     /out "$N" "$core" /tmp/blas-query/blas_rounding_state.so > "/out/$core/run.log" 2>&1; then
                   echo 0 > "/out/$core/exit.txt"
                 else

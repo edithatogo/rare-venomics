@@ -1,0 +1,80 @@
+{
+  "id": "WP-T04-NEG-TRANSFER-GUARD-01",
+  "objective": "Implement the offline T04.05-T04.06 outcome-edge exclusion guard, leave-one-source-out prior ablation engine (GO, Reactome, regulatory), and formal negative-transfer detector comparing analytic normal-normal hierarchical shrinkage against unpooled and simple pooling baselines using Python 3.11+ stdlib only, without admitting real cohorts or promoting T04.results.",
+  "status": "received",
+  "milestones": [
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/t04-neg-transfer-guard-20261215",
+  "pull_request": 325,
+  "acceptance": [
+    "Validate version-bound GO, Reactome, and regulatory prior graphs and provenance DAGs, failing closed on unversioned/unfrozen sources, release mismatches, cycles, and direct or transitive paths to restricted held-out outcome tags or nodes.",
+    "Execute leave-one-source-out prior ablations (drop_go, drop_reactome, drop_regulatory, full_prior, no_prior_baseline) under analytic normal-normal hierarchical shrinkage on deterministic seeded synthetic cohorts with whole-study overlap exclusion.",
+    "Evaluate whole-study holdout RMSE, Gaussian log-predictive score (LPS), and 95 percent predictive interval coverage against unpooled and simple pooling baselines, flagging negative_transfer_detected true on poisoned/adversarial prior regimes and false on well-specified regimes while preserving admits_real_cohorts false and promotes_t04 false.",
+    "Deliver deterministic CLI (--output, --readme-out) with overwrite refusal, strict typing, ruff lint/format compliance, contract and receiving-audit compliance, MD013/MD022/MD047 Markdown compliance, and at least 98 percent branch coverage under PYTHONWARNINGS=error using stdlib only."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t04-hierarchical/spec.md",
+    "conductor/tracks/t04-hierarchical/plan.md",
+    "scripts/t04_hierarchical_calibration.py"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T04-NEG-TRANSFER-GUARD-01.json",
+        "scripts/t04_negative_transfer_guard.py",
+        "scripts/tests/test_t04_negative_transfer_guard.py",
+        "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md",
+        "research/qualification/t04-neg-transfer-guard-2026-12-15/receipt.json",
+        "research/qualification/t04-neg-transfer-guard-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/t04_negative_transfer_guard.py",
+      "sha256": "d00db0e8014d6703586d1407ff404d9b96ed18464f845ca1a2fef1303788e9bd"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_t04_negative_transfer_guard.py",
+      "sha256": "45abc135f9fd44f0a9e12d03c99f6352fe9208c2e281e98fac5a82614bee20c2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/t04-neg-transfer-guard-2026-12-15/receipt.json",
+      "sha256": "5e69c7c50fea507b9c591812713298db7742f5c871b01b6be7099827fe8b858c"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-neg-transfer-guard-2026-12-15/review.json",
+      "sha256": "39d4cc283691f8749c814a6858292bb97f3fb8ced56e49197f31e264b2901d73"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/t04-neg-transfer-guard-2026-12-15/README.md",
+      "sha256": "5088081aaaf132af5eb97607057947e0aa3d3d8843ea6d4fdaa6270f74650ed0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "a2c1cfe4dfe8821c2d83fbcabd3b177f190ab5e4"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
+      "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
+      "source_sha": "294086e1b6ae78685912a78edf042e32a84488d1"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification only; does not ingest or admit real clinical cohorts, does not activate E5 on patient data, and does not promote T04.results or modify conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
+    "Strictly disjoint from all existing files on main and all active work-package paths; adds zero third-party dependencies."
+  ]
+}

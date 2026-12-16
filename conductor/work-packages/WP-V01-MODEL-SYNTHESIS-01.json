@@ -1,0 +1,54 @@
+{
+  "id": "WP-V01-MODEL-SYNTHESIS-01",
+  "objective": "Implement the offline V01 therapeutic-evidence calibration, cross-corpus overlap denominator audit, and multi-extractor consensus synthesis qualification harness for V01.therapeutic_evidence_model and V01.model_synthesis using Python standard library only.",
+  "status": "received",
+  "milestones": [
+    "V01.therapeutic_evidence_model",
+    "V01.model_synthesis"
+  ],
+  "integrator": "root",
+  "branch": "science/v01-model-synthesis-20261215",
+  "pull_request": 295,
+  "acceptance": [
+    "Fail-closed record validation enforces the strict field_origin enum (observed, extracted, abstained, missing), separates abstention from missingness, validates finite probability bounds and exact boolean/integer types, and rejects patient identifiers or clinical dosing advice.",
+    "Cross-corpus overlap and denominator auditing detects shared overlap_cluster_id values across corpora, duplicate report_id values, and within-corpus cluster collisions; blocks pooled unique-patient counting when overlap exists; and keeps raw report counts strictly separate from distinct cluster counts.",
+    "Abstention-aware calibration computes selective coverage, abstention rate, missingness rate, selective Brier score, binned expected calibration error (ECE), Wilson 95 percent accuracy confidence intervals, and prevalence-baseline Brier skill with explicit held_corpus_overlap, held_insufficient_labeled_records, and admitted_calibration_qualified dispositions.",
+    "Deterministic multi-extractor therapeutic-evidence synthesis preserves per-intervention observed, extracted, abstained, and missing counts, abstention-aware consensus support, explicit disagreement and uncertainty flags, and an order-invariant canonical SHA-256 input digest.",
+    "Deterministic CLI artifact generation writes v01-model-synthesis-qualification.json, method-spec.json, and MD013-compliant README.md with strict overwrite refusal, explicitly setting promotes_v01_milestones=false and admits_clinical_deployment=false, and passes contracts, conflict checks, strict typing, lint, and at least 96 percent branch coverage without third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v01-toxinology/spec.md",
+    "conductor/tracks/v01-toxinology/plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-V01-MODEL-SYNTHESIS-01.json",
+        "scripts/v01_therapeutic_evidence_synthesis.py",
+        "scripts/tests/test_v01_therapeutic_evidence_synthesis.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "f94cd2de5ba7546dbde573aa4ec6cf344c8812c5"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "1abfe7a075bf18065a35cd9e6531c5b5c3218af4"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not ingest patient records, promote V01.therapeutic_evidence_model or V01.model_synthesis, admit clinical deployment, or alter conductor/dependencies.json or conductor/tracks.md.",
+    "Does not perform molecular design, toxin optimization, clinical dosing recommendations, or live model inference; adds zero third-party dependencies.",
+    "Creates only the three declared work-package paths and does not modify any existing file on main."
+  ]
+}

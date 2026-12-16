@@ -1,0 +1,92 @@
+{
+  "admits_real_cohorts": false,
+  "audited_artifacts": {
+    "auditor_script": {
+      "bytes": 51114,
+      "path": "scripts/a07_ops_telemetry_audit.py",
+      "sha256": "079d706029da2194d4728a3e25543919316515142c7c0766ce0d466453745803"
+    },
+    "receipt": {
+      "bytes": 92934,
+      "path": "research/qualification/a07-ops-telemetry-2026-12-15/receipt.json",
+      "sha256": "b291ba4be3977bfced27122b18f971ef20fe4b61fdcc1ac38e5f7ba40b50131a"
+    },
+    "snapshot_input": {
+      "bytes": 174876,
+      "path": "research/qualification/assurance-2026-12-11/operations-input.json",
+      "sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711"
+    },
+    "unit_tests": {
+      "bytes": 26948,
+      "path": "scripts/tests/test_a07_ops_telemetry_audit.py",
+      "sha256": "c37fb4c85151f592f077a3642f760e4c35bff30b51e70844c52ba513b0442eb0"
+    }
+  },
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+  "branch": "feat/a07-ops-telemetry-20261215",
+  "disposition": "ready_for_hosted_ci_and_independent_review",
+  "limits": [
+    "Offline read-only analysis over tracked YAML and captured run metadata only.",
+    "Wall-clock timestamp bounds are not runner CPU, paid minutes, or job queue latency.",
+    "Failure-to-next-success intervals are recovery proxies, not incident-confirmed MTTR.",
+    "Does not promote A07.operational_maturity or modify conductor/dependencies.json.",
+    "Hosted CI checks, Ruff, Pyright strict, and independent review remain required."
+  ],
+  "milestone": "A07.operational_maturity",
+  "observed_repository_baseline": {
+    "artifact_retention_violations": 0,
+    "artifact_upload_step_count": 53,
+    "cron_utc_collision_count": 0,
+    "excessive_timeout_jobs": 0,
+    "job_count": 64,
+    "jobs_with_explicit_timeout": 63,
+    "reusable_workflow_call_jobs": 1,
+    "runner_class_counts": {
+      "reusable_workflow_call": 1,
+      "self_hosted": 2,
+      "ubuntu_latest": 1,
+      "ubuntu_pinned": 60
+    },
+    "scheduled_workflow_count": 4,
+    "snapshot_runs_analyzed": 302,
+    "snapshot_workflow_families": 14,
+    "unbounded_timeout_jobs": 0,
+    "workflow_count": 36,
+    "workflows_with_concurrency": 16,
+    "workflows_without_concurrency": 20
+  },
+  "promotes_a07": false,
+  "recorded_date_utc": "2026-12-15",
+  "repository": "edithatogo/rare-venomics",
+  "review_kind": "Offline automated self-verification and honesty-boundary review; no human approval, hosted CI execution, or milestone promotion inferred.",
+  "schema_version": 1,
+  "timestamp_proxy_is_not_mttr": true,
+  "timestamp_proxy_is_not_queue_cpu": true,
+  "verification_summary": {
+    "branch_coverage_percent": 99.66,
+    "combined_coverage_percent": 99.78,
+    "negative_controls_verified": [
+      "missing_timeout_minutes",
+      "excessive_timeout_minutes",
+      "invalid_timeout_minutes",
+      "missing_concurrency_group",
+      "missing_retention_days",
+      "excessive_retention_days",
+      "invalid_retention_days",
+      "cron_utc_collision_calendar_overlap",
+      "cron_utc_collision_disjoint_weekday",
+      "malformed_cron_expression",
+      "missing_runs_on",
+      "empty_run_snapshot",
+      "malformed_snapshot_payloads",
+      "cli_overwrite_refusal_and_input_protection",
+      "indentationless_yaml_steps_sequence",
+      "cron_utc_disjoint_calendar_non_violation"
+    ],
+    "python_stdlib_only": true,
+    "pythonwarnings_error_clean": true,
+    "statement_coverage_percent": 99.84,
+    "unittest_cases_passed": 15
+  },
+  "work_package": "WP-A07-OPS-TELEMETRY-01"
+}
