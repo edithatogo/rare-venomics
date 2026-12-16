@@ -3,10 +3,13 @@
 [![Strict CI](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml)
 [![Codecov](https://codecov.io/gh/edithatogo/rare-venomics/graph/badge.svg)](https://app.codecov.io/gh/edithatogo/rare-venomics)
 [![Repository assurance](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml)
+[![FAIR assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics/badge)](https://scorecard.dev/viewer/?uri=github.com/edithatogo/rare-venomics)
 [![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18196/badge)](https://www.bestpractices.dev/projects/18196)
 [![Code licence: Apache-2.0](https://img.shields.io/badge/code_licence-Apache--2.0-blue)](LICENSE)
 [![Cite this software](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
+[![Source preview](https://img.shields.io/github/v/release/edithatogo/rare-venomics?include_prereleases&label=source%20preview)](https://github.com/edithatogo/rare-venomics/releases)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25273637.svg)](https://doi.org/10.5281/zenodo.25273637)
 
 **A research programme connecting rare-disease molecular biology, clinical
 toxinology and comparative venomics.** The project develops reproducible methods
@@ -36,6 +39,14 @@ research corpus and other components with separate rights and qualification
 requirements. Use `git clone` for the complete development and research tree.
 The archive guide records exact contents, source verification
 and build commands.
+
+The first published preview is [v0.1.0-alpha.1][software-preview], archived as
+[10.5281/zenodo.25273637][software-doi]. Its deposited ZIP matches the reviewed
+28-file GitHub release archive. The versioned archive retains its original
+source; later citation and badge updates do not rewrite that release.
+
+[software-preview]: https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1
+[software-doi]: https://doi.org/10.5281/zenodo.25273637
 
 ## Research streams
 

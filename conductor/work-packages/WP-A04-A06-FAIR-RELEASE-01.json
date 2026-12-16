@@ -28,12 +28,9 @@
     {
       "owner": "root",
       "paths": [
-        "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json",
         "research/qualification/a04-a06-fair-release-2026-12-15/README.md",
         "research/qualification/a04-a06-fair-release-2026-12-15/receipt.json",
-        "research/qualification/a04-a06-fair-release-2026-12-15/review.json",
-        "scripts/a04_a06_fair_release_audit.py",
-        "scripts/tests/test_a04_a06_fair_release_audit.py"
+        "research/qualification/a04-a06-fair-release-2026-12-15/review.json"
       ]
     }
   ],
@@ -41,14 +38,12 @@
     {
       "kind": "implementation",
       "path": "scripts/a04_a06_fair_release_audit.py",
-      "sha256": "1c7003d175d20fd1089d51b7ac8e1f52549dec4c6074f5ea5841c218f08d8bfe",
-      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+      "sha256": "5f154a92367cc251a9f19183e4e85e4c47f136915d4f553ff8416de098bfbc9f"
     },
     {
       "kind": "implementation",
       "path": "scripts/tests/test_a04_a06_fair_release_audit.py",
-      "sha256": "e9adbf2966ad1e61070f41805a785ef511174ca93d2eb8f57575700851e3a4f1",
-      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+      "sha256": "31e01c72c894aaa0f26e31235f9e77ff185592c796eeb97fdbb2b622d2aba868"
     },
     {
       "kind": "execution",
@@ -79,12 +74,18 @@
       "path": "research/qualification/wave7-receiving-2026-12-15/receiving.json",
       "sha256": "17063022c4d192c7cf50c8566d875305c743474148e35bdf2d58391d9344ef4f",
       "source_sha": "d3a3e8759cd3a7c13f86e6afdfdd0bc41ac9dcb7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/software-release-2026-12-16/doi-audit-repair.json",
+      "sha256": "a82dc2055f85f74ec50c3ecd90531cc8de6efac8edb0edd750129417fca3f2f5"
     }
   ],
   "exclusions": [
     "No modifications to conductor/dependencies.json, conductor/tracks.md, .github/workflows/**, or research/releases/**.",
     "No promotion of A04.fair_research_software or A06.release_assurance and no admission of real cohorts.",
     "No DOI fabrication, no external network verification of Hub blobs, and no fabricated SPDX compliance.",
-    "Zero third-party Python dependencies added."
+    "Zero third-party Python dependencies added.",
+    "16 December PR349 continuation: the two current DOI audit/test paths and this manifest edit transfer serially to active WP-ASSURANCE-01. Only current implementation digests are refreshed; their stale original source_sha declarations are removed. The original code hashes and source identity are retained in research/qualification/software-release-2026-12-16/doi-audit-repair.json. Historical qualification files and Wave 7 acceptance/receiving records remain unchanged. The received WP-A04-A06-FAIR-RELEASE-01 status describes its original bounded delivery and does not qualify the new continuation, which requires its own review, native-hook, hosted and receiving checks."
   ]
 }

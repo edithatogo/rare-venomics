@@ -1,0 +1,166 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "work_package": "WP-ASSURANCE-01",
+  "pull_request": 349,
+  "scope": "Offline DOI guard repair required to receive actual published citation metadata; no provider publication, scientific admission or A04/A06 completion.",
+  "base_source": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+  "previous_candidate": "99b5337e1847e3a3b2b2520d6ee6022201628d18",
+  "prior_received_implementation_evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/a04_a06_fair_release_audit.py",
+      "sha256": "1c7003d175d20fd1089d51b7ac8e1f52549dec4c6074f5ea5841c218f08d8bfe",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_a04_a06_fair_release_audit.py",
+      "sha256": "e9adbf2966ad1e61070f41805a785ef511174ca93d2eb8f57575700851e3a4f1",
+      "source_sha": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2"
+    }
+  ],
+  "source_identity": {
+    "scripts/a04_a06_fair_release_audit.py": {
+      "bytes": 38464,
+      "sha256": "5f154a92367cc251a9f19183e4e85e4c47f136915d4f553ff8416de098bfbc9f"
+    },
+    "scripts/tests/test_a04_a06_fair_release_audit.py": {
+      "bytes": 33635,
+      "sha256": "31e01c72c894aaa0f26e31235f9e77ff185592c796eeb97fdbb2b622d2aba868"
+    }
+  },
+  "publication_receipt": {
+    "bytes": 6674,
+    "sha256": "6550bcc3fda2e24647bee29be8de63b072e9307e20de4052adfc69062b780821"
+  },
+  "initial_hosted_failure": {
+    "run_id": 49739029426,
+    "job_id": 153223004978,
+    "artifact_id": 16971891172,
+    "artifact_bytes": 366986,
+    "artifact_sha256": "edbc0392c60106f0de33d2d5552231f164608e1ac5085e3856bb6a7a4e50c0bf",
+    "failed_check": "harness-tests",
+    "reason": "The pre-publication audit rejected all nonempty DOIs, including the independently verified version DOI.",
+    "original_zip_retained": true
+  },
+  "local_qualification": {
+    "runtime": {
+      "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+      "executable": "/workspace/scratch/1f3f44cbc000/rare-venomics-science-fixes/tools/hf-release/.venv/bin/python",
+      "resolved_executable": "/home/agent/.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/bin/python3.15",
+      "executable_sha256": "a7c70ccf838d4e70a0d33ea7227d870d6f5b0d63004e41e8ced94133d3497af4",
+      "packages": {
+        "ruff": "0.15.13",
+        "pyright": "1.1.414",
+        "coverage": "7.18.0"
+      }
+    },
+    "baseline": {
+      "tests": 9,
+      "failures": 1,
+      "log": "baseline-tests.log"
+    },
+    "red_controls": {
+      "tests": 13,
+      "failed_subtests_and_tests": 5,
+      "log": "red-tests.log"
+    },
+    "green": {
+      "tests": 13,
+      "failures": 0,
+      "coverage": {
+        "covered_lines": 491,
+        "num_statements": 491,
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "missing_lines": 0,
+        "excluded_lines": 2,
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100",
+        "num_branches": 156,
+        "num_partial_branches": 0,
+        "covered_branches": 156,
+        "missing_branches": 0,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100"
+      }
+    },
+    "ruff": {
+      "version": "0.15.13",
+      "lint": "passed",
+      "format": "passed"
+    },
+    "pyright": {
+      "version": "1.1.414",
+      "mode": "repository strict",
+      "errors": 0,
+      "warnings": 0
+    },
+    "verification_receipt_sha256": "52934f30b91c797f31709d897b1d5a966a37075a5cbe13b0c9079294d7a711eb",
+    "logs": {
+      "baseline-tests.log": {
+        "bytes": 2655,
+        "sha256": "597966bc6b82fbc195427739e534ab83cfce11609113cd4636c00c0071af6032"
+      },
+      "red-tests.log": {
+        "bytes": 8554,
+        "sha256": "b1a6ca4c30d2aadbb44f1b02efd756596ebd22596208b897f75d7927fec404b2"
+      },
+      "green-tests.log": {
+        "bytes": 2340,
+        "sha256": "ff80ccf86004df47a6e7c94bb4322647b3267fd1198a027db12414fb538d9ccc"
+      },
+      "coverage.json": {
+        "bytes": 31287,
+        "sha256": "2b6e048810c00965e3c3bca914a846f5d259b85bda21e4c731027ff624c2c659"
+      },
+      "pyright.log": {
+        "bytes": 37,
+        "sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      },
+      "ruff-check.log": {
+        "bytes": 19,
+        "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      "ruff-format.log": {
+        "bytes": 26,
+        "sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+      },
+      "hosted-failure-decoded.json": {
+        "bytes": 14029,
+        "sha256": "5b8d7275a96ac02dc13bfd9ad27006ff630d328b93b8aaf175f60a6742c8bf75"
+      },
+      "hosted-failure-job.log": {
+        "bytes": 95775,
+        "sha256": "e60951d783984e8454bd176131972aef9543d2345da4e8160ec02e979819b73b"
+      }
+    }
+  },
+  "independent_review": {
+    "reviewer": "pr346_review",
+    "mode": "actual separate read-only agent context",
+    "decision": "accept offline DOI consistency repair and existing registry-refresh model",
+    "repeated_tests": false,
+    "scope": "Actual diff, metadata callers, synthetic controls, publication fields, strict identifier matching and unchanged non-promotion flags."
+  },
+  "ownership_and_history": {
+    "received_package": "WP-A04-A06-FAIR-RELEASE-01",
+    "received_status_preserved": "received",
+    "historical_acceptance_and_receiving_preserved": true,
+    "historical_qualification_files_unchanged": true,
+    "current_source_evidence_refreshed": true,
+    "stale_source_sha_removed_only_from_changed_implementation_entries": true,
+    "receiving_of_original_package_does_not_qualify_this_new_candidate": true
+  },
+  "remaining_gates": [
+    "Actual installed native-hook commit replay on the exact current-base merge tree",
+    "Full hosted checks and protected merge",
+    "Receiving-main tree/blob verification and workflow evidence"
+  ],
+  "limits": [
+    "The validator checks consistency against reviewed retained evidence offline; it does not authenticate a live Zenodo deposit.",
+    "The original tag, archive and deposit are unchanged.",
+    "No full SPDX, FAIR, OpenSSF Passing, A04/A06 completion or scientific admission is asserted."
+  ]
+}

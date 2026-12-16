@@ -1,0 +1,160 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-16",
+  "repository": "edithatogo/rare-venomics",
+  "scope": "Published catalogue toolkit source preview; no whole-repository research, scientific, clinical, registry, REUSE or SLSA acceptance.",
+  "source": {
+    "commit": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+    "tree": "79e043fe0065348ff804d5f891d795aa9115f916",
+    "receiving_pull_request": 347,
+    "tag": "v0.1.0-alpha.1",
+    "tag_target_verified": true,
+    "tag_ref_url": "https://api.github.com/repos/edithatogo/rare-venomics/git/ref/tags/v0.1.0-alpha.1"
+  },
+  "github_release": {
+    "id": 484365341,
+    "url": "https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1",
+    "published_at": "2026-12-16T06:37:40Z",
+    "draft": false,
+    "prerelease": true,
+    "target_commitish": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+    "title": "v0.1.0-alpha.1 — Catalogue toolkit source preview",
+    "notes_sha256_lf": "16c4ae3fc4769fa40acd8e2c9b4e4c1fbad3b1c2bcd3c46212c6ff10f8338fee",
+    "zipball_url": "https://api.github.com/repos/edithatogo/rare-venomics/zipball/v0.1.0-alpha.1",
+    "tarball_url": "https://api.github.com/repos/edithatogo/rare-venomics/tarball/v0.1.0-alpha.1",
+    "uploaded_binary_assets": 0
+  },
+  "receiving": {
+    "workflows": [
+      {
+        "id": 49734868153,
+        "name": "Repository assurance qualification",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49734868153"
+      },
+      {
+        "id": 49734867750,
+        "name": "Strict CI",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49734867750"
+      },
+      {
+        "id": 49734867725,
+        "name": "Publish reviewed medallion release",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49734867725"
+      },
+      {
+        "id": 49734867653,
+        "name": "Scorecard supply-chain security",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49734867653"
+      },
+      {
+        "id": 49734867648,
+        "name": "FAIR software advisory assessment",
+        "status": "completed",
+        "conclusion": "success",
+        "url": "https://github.com/edithatogo/rare-venomics/actions/runs/49734867648"
+      }
+    ],
+    "strict": {
+      "run_id": 49734867750,
+      "artifact_id": 16969632770,
+      "artifact_bytes": 445143,
+      "artifact_sha256": "44b8586b093c31954a9c4ce1adb3fad84921affcb12893857cabc12ce354f3c6",
+      "quality_level": "strict",
+      "verification_scope": "full",
+      "passed": 44,
+      "failed": 0,
+      "not_applicable": 0,
+      "dirty_paths": []
+    },
+    "native_hook": {
+      "pull_request": 347,
+      "candidate_head": "845245d7768458d8c3b000a0ff7419134cccf4ec",
+      "test_merge": "227f6528899c6f687036f62f49e4d85825a957ed",
+      "run_id": 49733962475,
+      "artifact_id": 16970070270,
+      "artifact_sha256": "a50d05481768a6638253f26588989611aef4dcb6809d574de8a8cc5d003f2059",
+      "hook_passed": true,
+      "full_checks_passed": 44,
+      "replay_tree": "79e043fe0065348ff804d5f891d795aa9115f916",
+      "receiving_tree_identical": true
+    }
+  },
+  "archive": {
+    "file_count": 28,
+    "manifest_sha256": "f2366e7ada5816f463adedec0f034de050176396dd8abbc91dbdf476ce6d0afa",
+    "github_zip_bytes": 84414,
+    "github_zip_sha256": "0d030ad5d31496344025ba0f9b7038d98376c407b7a74c9c1a757901691b5cfc",
+    "github_tarball_bytes": 68146,
+    "github_tarball_sha256": "6b16a0c9d9a188abe9143133d4cd91d4633d3df8ccc27cc796b0db260842f580",
+    "zip_tar_regular_file_payloads_identical": true,
+    "hosted_archive_file_payloads_identical": true,
+    "exact_membership_verified": true,
+    "extracted_build": {
+      "run_id": 49734868153,
+      "job_id": 153209417533,
+      "artifact_id": 16970175895,
+      "artifact_bytes": 85242,
+      "artifact_sha256": "9ba7e50dca39eec0426a0fc52cab226effdd666e30bdf4852b528f96de918c58",
+      "source_revision": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+      "rust": "1.95.0",
+      "executables": 4,
+      "tests_passed": 30,
+      "tests_failed": 0
+    }
+  },
+  "zenodo": {
+    "record_id": 25273637,
+    "version_doi": "10.5281/zenodo.25273637",
+    "concept_doi": "10.5281/zenodo.25273636",
+    "url": "https://zenodo.org/records/25273637",
+    "api_url": "https://zenodo.org/api/records/25273637",
+    "status": "published",
+    "state": "done",
+    "created": "2026-12-16T06:37:46.701903+00:00",
+    "title": "Rare Venomics",
+    "resource_type": "software",
+    "version": "v0.1.0-alpha.1",
+    "publication_date": "2026-12-16",
+    "creator": {
+      "name": "Mordaunt, Dylan",
+      "orcid": "0000-0002-9775-0603"
+    },
+    "software_license": "Apache-2.0",
+    "reference_rights_description_verified": true,
+    "file": {
+      "key": "edithatogo/rare-venomics-v0.1.0-alpha.1.zip",
+      "url": "https://zenodo.org/api/records/25273637/files/edithatogo/rare-venomics-v0.1.0-alpha.1.zip/content",
+      "bytes": 84414,
+      "provider_checksum": "md5:1966fa1f7a1a9b1a6b8fd0e018a1d57d",
+      "independent_sha256": "0d030ad5d31496344025ba0f9b7038d98376c407b7a74c9c1a757901691b5cfc",
+      "exact_github_release_zip": true
+    }
+  },
+  "independent_review": {
+    "reviewer": "pr346_review",
+    "mode": "actual separate agent context; read-only",
+    "decision": "accept bounded release and exact notes",
+    "scope": [
+      "All 28 archived file payloads and source identity",
+      "Unchanged reviewed reference projections and separate rights",
+      "CFF, CodeMeta, version, date, creator and ORCID",
+      "Extracted Rust build/test evidence and exact release-note claims"
+    ],
+    "reviewed_notes_sha256": "16c4ae3fc4769fa40acd8e2c9b4e4c1fbad3b1c2bcd3c46212c6ff10f8338fee"
+  },
+  "limits": [
+    "The source preview and source archives are bounded to the 28 selected files; full development requires a Git clone.",
+    "Original software is Apache-2.0; MONDO fields retain CC-BY-4.0, HGNC records CC0-1.0 and HPO-derived aggregate counts their acknowledgement, version and integrity notices.",
+    "Citation and badge metadata are added in a subsequent protected candidate; the published source tag and deposited archive are preserved.",
+    "OpenSSF Passing, Research Software Directory membership, whole-project REUSE, SLSA, scientific admission and actual-device qualification are not asserted.",
+    "The Research Software Directory email remains prepared and unsent."
+  ]
+}

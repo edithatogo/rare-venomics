@@ -1,0 +1,270 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-16 07:09:55 UTC",
+  "scope": [
+    "vulnerability_report_response",
+    "report_responses",
+    "enhancement_responses"
+  ],
+  "original_audit": {
+    "path": "public-report-audit.json",
+    "observed_at_utc": "2026-12-16 06:54:45 UTC",
+    "sha256": "613671f66f57246016cd68fe008ee39236c6e68b0e8a39ee25d1ce4054a249f9",
+    "preserved": true
+  },
+  "official_source": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true",
+  "normative_conditions": {
+    "vulnerability_report_response": "Every vulnerability report received during the preceding six months must get an initial response within fourteen days. N/A applies only when there were no vulnerability reports in that period.",
+    "report_responses": "Acknowledge a majority of bug reports in a chosen lookback between two and twelve months; a fix is unnecessary.",
+    "enhancement_responses": "Respond to more than half of enhancement requests in a chosen lookback between two and twelve months; discussion or rejection can qualify."
+  },
+  "newly_verified_response": {
+    "pr": 348,
+    "head": "0feb553f0ba3da12ef9d9b18966de969abf84621",
+    "report_ids": [
+      4941867341,
+      4941867355,
+      4941867361,
+      4941867370,
+      4941867375,
+      4941867384,
+      4941867392
+    ],
+    "report_created_at": "2026-12-16T06:49:00Z",
+    "response_id": 7762268694,
+    "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+    "response_author": "edithatogo",
+    "response_created_at": "2026-12-16T07:05:02Z",
+    "initial_response_delay_seconds": 962,
+    "disposition": "The maintainer explicitly acknowledged all seven CodeQL reports and rejected the unmerged one-file test-fixture regression. The response does not infer production SSRF or suppress reports.",
+    "verified_by": "Fresh read of GitHub issue comment 7762268694, not closure inference.",
+    "root_reported_closed_at": "2026-12-16T07:05:03Z",
+    "closure_independently_checked_by_this_followup": false
+  },
+  "identified_public_security_response_pairs": [
+    {
+      "classification": "reported_project_runtime_input_validation_weakness",
+      "report": {
+        "id": 4808236353,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353",
+        "created_at": "2026-12-05T01:43:06Z",
+        "author": "amazon-q-developer[bot]"
+      },
+      "response": {
+        "id": 4808404003,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808404003",
+        "created_at": "2026-12-05T02:09:29Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 1583
+    },
+    {
+      "classification": "reported_workflow_egress_boundary_weakness",
+      "report": {
+        "id": 4809285680,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285680",
+        "created_at": "2026-12-05T05:22:59Z",
+        "author": "amazon-q-developer[bot]"
+      },
+      "response": {
+        "id": 7437137554,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/103#issuecomment-7437137554",
+        "created_at": "2026-12-05T11:22:57Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 21598
+    },
+    {
+      "classification": "CodeQL_regex_denial_of_service_candidate",
+      "report": {
+        "id": 4927268437,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4927268437",
+        "created_at": "2026-12-15T09:49:37Z",
+        "author": "github-advanced-security[bot]"
+      },
+      "response": {
+        "id": 4928053460,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4928053460",
+        "created_at": "2026-12-15T10:44:39Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 3302
+    },
+    {
+      "classification": "repository_auditor_path_validation_coverage_report",
+      "report": {
+        "id": 4937441335,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4937441335",
+        "created_at": "2026-12-15T21:56:18Z",
+        "author": "chatgpt-codex-connector[bot]"
+      },
+      "response": {
+        "id": 4938356582,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/334#discussion_r4938356582",
+        "created_at": "2026-12-15T23:18:49Z",
+        "author": "edithatogo"
+      },
+      "response_seconds": 4951
+    },
+    {
+      "classification": "CodeQL test-fixture URL substring report",
+      "report": {
+        "id": 4941867341,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867341",
+        "created_at": "2026-12-16T06:49:00Z"
+      },
+      "response": {
+        "id": 7762268694,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+        "created_at": "2026-12-16T07:05:02Z"
+      },
+      "response_seconds": 962
+    },
+    {
+      "classification": "CodeQL test-fixture URL substring report",
+      "report": {
+        "id": 4941867355,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867355",
+        "created_at": "2026-12-16T06:49:00Z"
+      },
+      "response": {
+        "id": 7762268694,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+        "created_at": "2026-12-16T07:05:02Z"
+      },
+      "response_seconds": 962
+    },
+    {
+      "classification": "CodeQL test-fixture URL substring report",
+      "report": {
+        "id": 4941867361,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867361",
+        "created_at": "2026-12-16T06:49:00Z"
+      },
+      "response": {
+        "id": 7762268694,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+        "created_at": "2026-12-16T07:05:02Z"
+      },
+      "response_seconds": 962
+    },
+    {
+      "classification": "CodeQL test-fixture URL substring report",
+      "report": {
+        "id": 4941867370,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867370",
+        "created_at": "2026-12-16T06:49:00Z"
+      },
+      "response": {
+        "id": 7762268694,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+        "created_at": "2026-12-16T07:05:02Z"
+      },
+      "response_seconds": 962
+    },
+    {
+      "classification": "CodeQL test-fixture URL substring report",
+      "report": {
+        "id": 4941867375,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867375",
+        "created_at": "2026-12-16T06:49:00Z"
+      },
+      "response": {
+        "id": 7762268694,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+        "created_at": "2026-12-16T07:05:02Z"
+      },
+      "response_seconds": 962
+    },
+    {
+      "classification": "CodeQL test-fixture URL substring report",
+      "report": {
+        "id": 4941867384,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867384",
+        "created_at": "2026-12-16T06:49:00Z"
+      },
+      "response": {
+        "id": 7762268694,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+        "created_at": "2026-12-16T07:05:02Z"
+      },
+      "response_seconds": 962
+    },
+    {
+      "classification": "CodeQL test-fixture URL substring report",
+      "report": {
+        "id": 4941867392,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867392",
+        "created_at": "2026-12-16T06:49:00Z"
+      },
+      "response": {
+        "id": 7762268694,
+        "url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694",
+        "created_at": "2026-12-16T07:05:02Z"
+      },
+      "response_seconds": 962
+    }
+  ],
+  "historical_other_security_report_groups": {
+    "workflow_and_SAST_findings": "Public owner-authored triage is recorded at comments 7523564353 and 7548017673; exact-hash dispositions and receiving are recorded under PR198. These do not establish a separate external report-arrival timestamp and are not assigned a fabricated response duration.",
+    "dependency_vulnerabilities": "PR138 records prompt self-identified serde_json remediation; PR54 has a maintainer response at 7253004529 to the dependency-update report. The original audit carries their source records.",
+    "maintenance_warnings": "Chrono and paste records are INFO Unmaintained, not confirmed vulnerability advisories.",
+    "broad_preset_CVE_mentions": {
+      "pr": 1,
+      "url": "https://github.com/edithatogo/rare-venomics/pull/1",
+      "identifiers": [
+        "CVE-2026-109618",
+        "CVE-2026-109619"
+      ],
+      "classification": "Generic shared Renovate preset capabilities for PHP pins; not a report that this Rust/Python repository is affected.",
+      "owner_response_url": "https://github.com/edithatogo/rare-venomics/pull/1#issuecomment-7128345193"
+    },
+    "security_adjacent_review_reports": "The original audit records further privacy/integrity/assurance defects and responses. A finding that is merely a scientific or local-output correctness bug is not automatically a vulnerability report."
+  },
+  "supported_statuses": {
+    "report_responses": {
+      "state": "Met",
+      "principal_evidence": "The public issue census has one primary bug/assurance thread, #183, with an explicit maintainer follow-up (1/1).",
+      "url": "https://github.com/edithatogo/rare-venomics/issues/183#issuecomment-7553278283",
+      "qualification": "Owner-authored report and owner-authored response; the official criterion does not require a distinct or external human reporter.",
+      "supplemental_review_evidence": "122/156 root inline findings had explicit maintainer replies at the original cutoff. This is a separate code-review response measure, not 156 GitHub issue responses; no pooled percentage is needed."
+    },
+    "enhancement_responses": {
+      "state": "Met",
+      "principal_evidence": "Three primary enhancement issue threads (#15, #30, #117), all with substantive responses: 3/3.",
+      "response_urls": [
+        "https://github.com/edithatogo/rare-venomics/issues/15#issuecomment-7126189672",
+        "https://github.com/edithatogo/rare-venomics/issues/30#issuecomment-7205933391",
+        "https://github.com/edithatogo/rare-venomics/issues/117#issuecomment-7454952331"
+      ],
+      "dashboard_sensitivity": "If dependency-dashboard #18 is counted as one additional unanswered enhancement thread, 3/4 still exceeds 50%. Exclusion is not based only on bot authorship.",
+      "qualification": "These are issue-thread units, not counts of implementation PRs or repeated progress comments."
+    },
+    "vulnerability_report_response": {
+      "state": "unknown",
+      "latest_report_gap_resolved": true,
+      "known_explicit_or_scanner_pairs": 11,
+      "known_explicit_or_scanner_pairs_with_observed_response_within_14_days": 11,
+      "new_response_warrants_NA": false,
+      "reason": "The 11 individually enumerated explicit/security-scanner reports now all have timely observed responses, including all seven PR348 reports. However, that is not a verified universal denominator for every vulnerability report. The original audit did not enumerate the complete public Security Advisories and code-scanning alert inventories or every review-summary-only submission, and cannot establish all receiving/response pairs from issue/PR conversation data alone. No breach is demonstrated, but a universal Met attestation is not established solely by resolving PR348.",
+      "next_evidence": "Complete the remaining public security-report inventory, reconcile applicable reports to first response timestamps (or documented non-vulnerability dispositions), and combine with the user's private-channel attestation. If no additional unresolved timing case remains, Met is supported; remediation/release certification is a separate criterion."
+    }
+  },
+  "private_attestation_unchanged": {
+    "source": "User answer in this conversation",
+    "statement": "No private vulnerability reports or critical security findings received in the past six months.",
+    "used_for": "Private-channel history only.",
+    "not_used_for": "Inferring no public vulnerability reports or dismissing scanner findings."
+  },
+  "not_reassessed": [
+    "vulnerabilities_fixed_60_days",
+    "release_notes_vulns"
+  ],
+  "mutations": {
+    "tracked_repository_paths": false,
+    "github": false,
+    "external_messages": false,
+    "original_audit_rewritten": false,
+    "new_ignored_followup_only": true
+  }
+}

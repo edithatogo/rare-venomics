@@ -38,8 +38,14 @@ maintenance increment remain in their owning records.
 
 ## 0.1.0-alpha.1 — catalogue toolkit source preview
 
-Prepared for the first prerelease on 16 December 2026. Publication is established
-by the actual GitHub release and its verified archival record, not this entry.
+Published on 16 December 2026 from source
+`4da47a7cdea5ff0b85e11957d8a7c367718939af` as a GitHub prerelease.
+The [release notes][preview-release] and verified
+[Zenodo record][preview-doi] establish publication. Subsequent citation and
+badge updates leave the original tag and deposited archive unchanged.
+
+[preview-release]: https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1
+[preview-doi]: https://doi.org/10.5281/zenodo.25273637
 
 ### Included software
 

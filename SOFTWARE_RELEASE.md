@@ -1,9 +1,17 @@
 # Catalogue toolkit source preview
 
-The proposed `v0.1.0-alpha.1` release includes all 14 catalogue files, all its
-tests, their two small reference projections, and the archive verifier. The
-[manifest](software-release-manifest.json) identifies every selected file.
-Publication, the final tag target and a DOI require separate receiving receipts.
+The [published `v0.1.0-alpha.1` release][preview-release] includes all 14
+catalogue files, all its tests, their two small reference projections, and the
+archive verifier. Its source is commit
+`4da47a7cdea5ff0b85e11957d8a7c367718939af`, published on 16 December 2026.
+[Zenodo preserves that exact release ZIP][preview-doi].
+
+The [manifest](software-release-manifest.json) identifies every selected file
+in this checkout. Use the manifest from the tagged snapshot to verify the
+released archive. Later metadata and badge updates do not replace its source.
+
+[preview-release]: https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1
+[preview-doi]: https://doi.org/10.5281/zenodo.25273637
 
 ## Source archives and complete checkouts
 
