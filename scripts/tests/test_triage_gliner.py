@@ -63,8 +63,7 @@ def contract_fixture():
 
 def asset_fixture(_model_dir, contract):
     return [
-        {**asset, "sha256": asset.get("sha256", "c" * 64)}
-        for asset in contract["model"]["assets"]
+        {**asset, "sha256": asset.get("sha256", "c" * 64)} for asset in contract["model"]["assets"]
     ]
 
 
@@ -74,22 +73,32 @@ def predictor_fixture(titles, _model_dir, contract):
         entities = []
         if "Réplay" in title:
             start = title.index("Réplay")
-            entities = [{
-                "type": "software_tool", "start": start, "end": start + len("Réplay"),
-                "score": 0.9, "text_sha256": sha("Réplay"),
-            }]
-        predictions.append({
-            "index": index,
-            "labels": [{"label": label, "score": 0.9} for label in subject.baseline(title)],
-            "entities": entities,
-        })
+            entities = [
+                {
+                    "type": "software_tool",
+                    "start": start,
+                    "end": start + len("Réplay"),
+                    "score": 0.9,
+                    "text_sha256": sha("Réplay"),
+                }
+            ]
+        predictions.append(
+            {
+                "index": index,
+                "labels": [{"label": label, "score": 0.9} for label in subject.baseline(title)],
+                "entities": entities,
+            }
+        )
     return {
         "predictions": predictions,
         "runtime": {
-            "model_load_seconds": 0.1, "inference_seconds": 0.2,
-            "max_rss_kib": 100, "python_version": "3.12.16",
+            "model_load_seconds": 0.1,
+            "inference_seconds": 0.2,
+            "max_rss_kib": 100,
+            "python_version": "3.12.16",
             "runtime_version": contract["model"]["runtime_version"],
-            "device": "cpu", "case_count": len(titles),
+            "device": "cpu",
+            "case_count": len(titles),
         },
     }
 
@@ -103,14 +112,17 @@ class TriageGlinerTests(unittest.TestCase):
         self.root.mkdir()
         self.contract = contract_fixture()
         write_json(self.root / subject.CONTRACT_PATH, self.contract)
-        write_json(self.root / subject.observer.POLICY_PATH, {
-            "schema_version": 1,
-            "repository": subject.observer.REPOSITORY,
-            "repository_id": subject.observer.REPOSITORY_ID,
-            "mode": "observe_only",
-            "allowed_labels": sorted(subject.observer.ALLOWED_LABELS),
-            "known_bot_logins": ["dependabot[bot]"],
-        })
+        write_json(
+            self.root / subject.observer.POLICY_PATH,
+            {
+                "schema_version": 1,
+                "repository": subject.observer.REPOSITORY,
+                "repository_id": subject.observer.REPOSITORY_ID,
+                "mode": "observe_only",
+                "allowed_labels": sorted(subject.observer.ALLOWED_LABELS),
+                "known_bot_logins": ["dependabot[bot]"],
+            },
+        )
         self.issues = self.directory / "issues.json"
         self.reference = self.directory / "reference.json"
         titles = [
@@ -120,11 +132,15 @@ class TriageGlinerTests(unittest.TestCase):
         ]
         self.rows = [
             {
-                "number": number, "id": number + 100, "state": "closed", "title": title,
+                "number": number,
+                "id": number + 100,
+                "state": "closed",
+                "title": title,
                 "repository_url": subject.observer.API_REPOSITORY,
                 "url": f"{subject.observer.API_REPOSITORY}/issues/{number}",
                 "html_url": f"{subject.observer.WEB_REPOSITORY}/pull/{number}",
-                "pull_request": {}, "updated_at": TIMESTAMP,
+                "pull_request": {},
+                "updated_at": TIMESTAMP,
                 "body": SENTINEL,
             }
             for number, title in enumerate(titles, start=1)
@@ -132,8 +148,12 @@ class TriageGlinerTests(unittest.TestCase):
         write_json(self.issues, self.rows)
         records = [
             {
-                "number": row["number"], "id": row["id"], "state": row["state"],
-                "item_type": "pull_request", "url": row["html_url"], "updated_at": TIMESTAMP,
+                "number": row["number"],
+                "id": row["id"],
+                "state": row["state"],
+                "item_type": "pull_request",
+                "url": row["html_url"],
+                "updated_at": TIMESTAMP,
                 "title_sha256": sha(row["title"]),
                 "group_id": "WP-FIXTURE" if index == 0 else "family-fixture",
                 "expected_labels": ["area:t02", "kind:qualification"] if index == 0 else [],
@@ -151,10 +171,13 @@ class TriageGlinerTests(unittest.TestCase):
             "human_review_performed": False,
             "model_inference_performed": False,
             "annotation_provenance": {
-                "agent_passes": 2, "independent_agent_passes": 1,
+                "agent_passes": 2,
+                "independent_agent_passes": 1,
                 "root_adjudication": "completed_with_one_unresolved_case",
-                "baseline_code_seen": True, "candidate_predictions_seen": False,
-                "source_bodies_used": False, "root_candidate_predictions_seen": False,
+                "baseline_code_seen": True,
+                "candidate_predictions_seen": False,
+                "source_bodies_used": False,
+                "root_candidate_predictions_seen": False,
                 "root_reviewed_titles_and_proposals": True,
                 "root_independent_of_implementation": False,
             },
@@ -163,8 +186,15 @@ class TriageGlinerTests(unittest.TestCase):
         write_json(self.reference, self.reference_value)
         self.git("init", "-q")
         self.git("add", ".")
-        self.git("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
-                 "commit", "-qm", "fixture")
+        self.git(
+            "-c",
+            "user.name=Fixture",
+            "-c",
+            "user.email=fixture@example.invalid",
+            "commit",
+            "-qm",
+            "fixture",
+        )
         self.model_dir = self.directory / "model"
         self.model_dir.mkdir()
 
@@ -209,8 +239,11 @@ class TriageGlinerTests(unittest.TestCase):
         self.assertEqual(evaluation["model"]["exact_match_count"], 2)
         self.assertFalse(evaluation["held_out_validation"])
         for name in (
-            "writes_performed", "automatic_label_admission", "automation_eligibility_evaluated",
-            "scientific_acceptance", "promotes_scientific_milestone",
+            "writes_performed",
+            "automatic_label_admission",
+            "automation_eligibility_evaluated",
+            "scientific_acceptance",
+            "promotes_scientific_milestone",
         ):
             self.assertIs(report[name], False)
         self.assertEqual(report["labels_applied"], [])
@@ -219,10 +252,17 @@ class TriageGlinerTests(unittest.TestCase):
         self.assertNotIn(SENTINEL, json.dumps(report))
         self.assertNotIn(SENTINEL, subject.render_markdown(report))
         self.assertEqual(report["predictions"][0]["entities"][0]["text_sha256"], sha("Réplay"))
-        self.assertEqual(set(report["input_digests"]), {
-            "contract_sha256", "policy_sha256", "issues_sha256", "reference_sha256",
-            "adapter_sha256", "observer_sha256",
-        })
+        self.assertEqual(
+            set(report["input_digests"]),
+            {
+                "contract_sha256",
+                "policy_sha256",
+                "issues_sha256",
+                "reference_sha256",
+                "adapter_sha256",
+                "observer_sha256",
+            },
+        )
 
     def test_observe_and_empty_input_never_claim_validation(self):
         report = self.report(reference_path=None)
@@ -295,7 +335,11 @@ class TriageGlinerTests(unittest.TestCase):
 
     def test_json_input_rejects_duplicates_nonfinite_size_and_symlinks(self):
         invalid = [
-            b'{"a": 1, "a": 2}', b"NaN", b"Infinity", b"[", b"\xff",
+            b'{"a": 1, "a": 2}',
+            b"NaN",
+            b"Infinity",
+            b"[",
+            b"\xff",
             b" " * (subject.observer.MAX_INPUT_BYTES + 1),
         ]
         for raw in invalid:
@@ -312,11 +356,20 @@ class TriageGlinerTests(unittest.TestCase):
 
     def test_case_identity_title_limits_and_historical_state(self):
         mutations = [
-            {"number": True}, {"id": 0}, {"repository_url": "foreign"},
-            {"url": "foreign"}, {"html_url": "foreign"}, {"title": None},
-            {"title": "é" * 2049}, {"title": "\ud800"}, {"state": "pending"},
-            {"state": {}}, {"pull_request": True}, {"updated_at": None},
-            {"updated_at": "yesterday"}, {"updated_at": "2026-13-01T00:00:00Z"},
+            {"number": True},
+            {"id": 0},
+            {"repository_url": "foreign"},
+            {"url": "foreign"},
+            {"html_url": "foreign"},
+            {"title": None},
+            {"title": "é" * 2049},
+            {"title": "\ud800"},
+            {"state": "pending"},
+            {"state": {}},
+            {"pull_request": True},
+            {"updated_at": None},
+            {"updated_at": "yesterday"},
+            {"updated_at": "2026-13-01T00:00:00Z"},
         ]
         for mutation in mutations:
             with self.subTest(fields=list(mutation)):
@@ -385,6 +438,42 @@ class TriageGlinerTests(unittest.TestCase):
         self.assertEqual(subject._score(0), 0)
         self.assertEqual(subject._score(1.0), 1.0)
 
+    def test_later_metadata_preserves_frozen_title_reference_and_records_the_advance(self):
+        frozen_reference = self.reference.read_bytes()
+        self.rows[0]["updated_at"] = "2026-12-16T22:00:00Z"
+        write_json(self.issues, self.rows)
+        report = self.report()
+        self.assertEqual(
+            report["evaluation"]["snapshot_metadata_advances"],
+            [
+                {
+                    "number": 1,
+                    "reference_updated_at": TIMESTAMP,
+                    "snapshot_updated_at": "2026-12-16T22:00:00Z",
+                }
+            ],
+        )
+        self.assertEqual(self.reference.read_bytes(), frozen_reference)
+        self.assertEqual(report["evaluation"]["scored_case_count"], 2)
+        self.assertEqual(report["snapshot_freshness"], "unverified")
+        self.rows[0]["updated_at"] = "2026-12-16T21:00:00.000Z"
+        write_json(self.issues, self.rows)
+        self.assertEqual(self.report()["evaluation"]["snapshot_metadata_advances"], [])
+
+    def test_metadata_advances_cannot_admit_older_or_changed_title_cases(self):
+        mutations = [
+            {"updated_at": "2026-12-16T20:59:59Z"},
+            {"updated_at": "2026-12-16T22:00:00Z", "title": "Changed title"},
+            {"updated_at": "2026-12-16T22:00:00Z", "id": 999},
+            {"updated_at": "2026-12-16T22:00:00Z", "state": "open"},
+        ]
+        for mutation in mutations:
+            rows = copy.deepcopy(self.rows)
+            rows[0].update(mutation)
+            write_json(self.issues, rows)
+            with self.subTest(fields=list(mutation)), self.assertRaises(subject.TriageError):
+                subject.load_reference(self.reference, self.cases())
+
     def test_prediction_structure_and_label_vocabulary_fail_closed(self):
         mutations = [
             lambda p: p.update(writes_performed=True),
@@ -415,10 +504,18 @@ class TriageGlinerTests(unittest.TestCase):
         row = payload["predictions"][0]
         self.assertEqual(row["entities"][0]["text_sha256"], sha("Réplay"))
         predictions, _ = subject.validate_predictions(payload, self.cases(), self.contract)
-        self.assertEqual(predictions[0]["entities"][0]["start"], self.rows[0]["title"].index("Réplay"))
+        self.assertEqual(
+            predictions[0]["entities"][0]["start"], self.rows[0]["title"].index("Réplay")
+        )
         changes = [
-            {"type": "control"}, {"start": -1}, {"start": True}, {"end": 0},
-            {"end": 10000}, {"text_sha256": "a" * 64}, {"text": SENTINEL}, {"score": False},
+            {"type": "control"},
+            {"start": -1},
+            {"start": True},
+            {"end": 0},
+            {"end": 10000},
+            {"text_sha256": "a" * 64},
+            {"text": SENTINEL},
+            {"score": False},
         ]
         for change in changes:
             with self.subTest(fields=list(change)):
@@ -438,15 +535,21 @@ class TriageGlinerTests(unittest.TestCase):
         payload["predictions"][0]["labels"][0]["score"] = 0.79
         predictions, _ = subject.validate_predictions(payload, self.cases(), self.contract)
         self.assertEqual(predictions[0]["entities"], [])
-        self.assertNotIn(payload["predictions"][0]["labels"][0]["label"],
-                         predictions[0]["suggested_labels"])
+        self.assertNotIn(
+            payload["predictions"][0]["labels"][0]["label"], predictions[0]["suggested_labels"]
+        )
 
     def test_runtime_metadata_and_asset_receipts_are_bounded(self):
         changes = [
-            {"device": "cuda"}, {"python_version": "3.15.2"}, {"case_count": True},
-            {"case_count": 2}, {"runtime_version": "3.0.0"},
-            {"inference_seconds": float("inf")}, {"model_load_seconds": -1},
-            {"max_rss_kib": 0}, {"max_rss_kib": 100 * 1024 * 1024},
+            {"device": "cuda"},
+            {"python_version": "3.15.2"},
+            {"case_count": True},
+            {"case_count": 2},
+            {"runtime_version": "3.0.0"},
+            {"inference_seconds": float("inf")},
+            {"model_load_seconds": -1},
+            {"max_rss_kib": 0},
+            {"max_rss_kib": 100 * 1024 * 1024},
             {"message": SENTINEL},
         ]
         for change in changes:
@@ -457,8 +560,12 @@ class TriageGlinerTests(unittest.TestCase):
         receipts = asset_fixture(self.model_dir, self.contract)
         self.assertEqual(len(subject.validate_assets(receipts, self.contract)), 5)
         changes = [
-            {"path": "../config.json"}, {"size_bytes": True}, {"size_bytes": 2},
-            {"sha256": "not-a-hash"}, {"git_blob_sha1": "b" * 40}, {"text": SENTINEL},
+            {"path": "../config.json"},
+            {"size_bytes": True},
+            {"size_bytes": 2},
+            {"sha256": "not-a-hash"},
+            {"git_blob_sha1": "b" * 40},
+            {"text": SENTINEL},
         ]
         for change in changes:
             rows = copy.deepcopy(receipts)
@@ -554,6 +661,7 @@ class TriageGlinerTests(unittest.TestCase):
             self.assertEqual(report["input_digests"]["runtime_source_sha256"], sha("fixture\n"))
             self.assertEqual(report["input_digests"]["runtime_lock_sha256"], sha("fixture\n"))
             for path in (runtime_path, lock_path):
+
                 def mutate_source(titles, model_dir, contract, path=path):
                     result = predictor_fixture(titles, model_dir, contract)
                     path.write_text("changed\n", encoding="utf-8")
@@ -578,8 +686,12 @@ class TriageGlinerTests(unittest.TestCase):
 
     def test_output_refuses_checkout_overwrite_and_symlink(self):
         report = subject.evaluate(
-            self.root, self.issues, self.reference, self.model_dir,
-            predictor=predictor_fixture, asset_verifier=asset_fixture,
+            self.root,
+            self.issues,
+            self.reference,
+            self.model_dir,
+            predictor=predictor_fixture,
+            asset_verifier=asset_fixture,
         )
         output = self.directory / "reports"
         subject.write_report(report, output, self.root)
@@ -601,12 +713,26 @@ class TriageGlinerTests(unittest.TestCase):
 
     def test_cli_sanitizes_failures_and_dispatches_both_modes(self):
         args = [
-            "observe", "--root", str(self.root), "--issues", str(self.issues),
-            "--model-dir", str(self.model_dir), "--output-dir", str(self.directory / "reports"),
+            "observe",
+            "--root",
+            str(self.root),
+            "--issues",
+            str(self.issues),
+            "--model-dir",
+            str(self.model_dir),
+            "--output-dir",
+            str(self.directory / "reports"),
         ]
-        for failure in (subject.TriageError(SENTINEL), ValueError(SENTINEL), TimeoutError(SENTINEL)):
+        for failure in (
+            subject.TriageError(SENTINEL),
+            ValueError(SENTINEL),
+            TimeoutError(SENTINEL),
+        ):
             stderr = io.StringIO()
-            with mock.patch.object(subject, "run", side_effect=failure), contextlib.redirect_stderr(stderr):
+            with (
+                mock.patch.object(subject, "run", side_effect=failure),
+                contextlib.redirect_stderr(stderr),
+            ):
                 self.assertEqual(subject.main(args), 1)
             self.assertNotIn(SENTINEL, stderr.getvalue())
             self.assertNotIn("Traceback", stderr.getvalue())
@@ -620,8 +746,10 @@ class TriageGlinerTests(unittest.TestCase):
                 mock.patch.object(subject, "write_report") as write,
             ):
                 self.assertEqual(subject.main(command_args), 0)
-                self.assertEqual(run.call_args.kwargs["reference_path"],
-                                 self.reference if command == "evaluate" else None)
+                self.assertEqual(
+                    run.call_args.kwargs["reference_path"],
+                    self.reference if command == "evaluate" else None,
+                )
                 write.assert_called_once()
 
     def test_import_does_not_require_optional_machine_learning_runtime(self):
@@ -634,7 +762,9 @@ class TriageGlinerTests(unittest.TestCase):
             "assert 'gliner2' not in sys.modules; "
             "assert 'triage_gliner_runtime' not in sys.modules"
         )
-        subprocess.run([sys.executable, "-I", "-c", code], check=True, capture_output=True, timeout=30)
+        subprocess.run(
+            [sys.executable, "-I", "-c", code], check=True, capture_output=True, timeout=30
+        )
 
 
 if __name__ == "__main__":

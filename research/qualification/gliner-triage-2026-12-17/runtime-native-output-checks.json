@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "reviewer": "repo_automation",
+  "review_kind": "actual_read_only_followup",
+  "scope": "Native stdout/stderr containment and restoration in the optional GLiNER worker",
+  "source_before": {
+    "head": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+    "files": {
+      "scripts/triage_gliner_runtime.py": {
+        "sha256": "f8ca69ffd64e732ff6f22921878a77a09475761597ed70f001a8ff9a67fc8978",
+        "git_blob_sha1": "a226b0e800eff5582761037dd7b82c15e0c427e1",
+        "bytes": 19047
+      },
+      "scripts/tests/test_triage_gliner_runtime.py": {
+        "sha256": "ea73742765b21d9fa17a64a168dc99d0d1d83e46590e1a6c13dc5a00271d6eff",
+        "git_blob_sha1": "811d6b99a5168a68319f7e97cc1212befdf913ee",
+        "bytes": 24093
+      }
+    }
+  },
+  "source_after": {
+    "head": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+    "files": {
+      "scripts/triage_gliner_runtime.py": {
+        "sha256": "f8ca69ffd64e732ff6f22921878a77a09475761597ed70f001a8ff9a67fc8978",
+        "git_blob_sha1": "a226b0e800eff5582761037dd7b82c15e0c427e1",
+        "bytes": 19047
+      },
+      "scripts/tests/test_triage_gliner_runtime.py": {
+        "sha256": "ea73742765b21d9fa17a64a168dc99d0d1d83e46590e1a6c13dc5a00271d6eff",
+        "git_blob_sha1": "811d6b99a5168a68319f7e97cc1212befdf913ee",
+        "bytes": 24093
+      }
+    }
+  },
+  "sources_unchanged_during_review": true,
+  "independence": {
+    "native_fd_repair_author": false,
+    "earlier_duplicate_label_repair_author": true,
+    "limitation": "Independent review applies to native-FD and buffered-libc repair; reviewer authored the earlier duplicate-label repair."
+  },
+  "checks": [
+    {
+      "name": "previous_buffered_libc_counterexample",
+      "execution": "isolated subprocess on Python 3.15.2",
+      "exit_code": 0,
+      "cases": [
+        "normal context exit",
+        "exception from context body"
+      ],
+      "result": "passed",
+      "evidence": "Synthetic printf content written inside the context remained absent after libc was flushed outside it. Native stdout before/after and stderr after remained visible. Descriptor count, logging level and offline environment were restored.",
+      "buffered_sentinel_visible_after_context": false
+    },
+    {
+      "name": "partial_setup_and_flush_failure_restoration",
+      "execution": "six isolated subprocesses on Python 3.15.2",
+      "exit_code": 0,
+      "injected_failures": [
+        {
+          "operation": "os.dup",
+          "call": 1
+        },
+        {
+          "operation": "os.dup",
+          "call": 2
+        },
+        {
+          "operation": "os.dup2",
+          "call": 1
+        },
+        {
+          "operation": "os.dup2",
+          "call": 2
+        },
+        {
+          "operation": "libc.fflush",
+          "call": 1
+        },
+        {
+          "operation": "libc.fflush",
+          "call": 2
+        }
+      ],
+      "result": "passed",
+      "evidence": "Every failure propagated; stdout/stderr, descriptor count, logging level and offline environment were restored without exposing synthetic content from inside the context."
+    }
+  ],
+  "finding": {
+    "name": "buffered native stdout visible after descriptor restoration",
+    "previous_runtime_blob": "21abb9bf9c717aea20f4bf295d5808fbb96311b5",
+    "disposition": "resolved_for_tested_synchronous_libc_stdio_and_descriptor_boundary",
+    "evidence": "The final implementation drains libc while fd 1/2 still target the null sink; the prior counterexample no longer reproduces."
+  },
+  "limitations": [
+    "Synthetic contract probes only; no model inference or model-quality result is established by this receipt.",
+    "This is not a whole-job egress or asynchronous native-output isolation claim.",
+    "Parent-reported 25 tests, Ruff and Pyright were not re-run by this followup; only the listed independent probes are claimed."
+  ],
+  "changes": {
+    "source_files_modified": false,
+    "head_modified_by_reviewer": false,
+    "refs_modified": false,
+    "commits_created": false
+  },
+  "scientific_acceptance": false
+}

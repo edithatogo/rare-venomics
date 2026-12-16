@@ -545,5 +545,14 @@ def main(argv: list[str] | None = None) -> int:
     return 0
 
 
+# Public helpers shared with bounded advisory consumers. Retain the original
+# implementations so their validation and provenance semantics stay identical.
+plain_path = _plain_path
+read_json = _read_json
+validate_policy = _policy
+git_output = _git
+source_identity = _source
+
+
 if __name__ == "__main__":
     raise SystemExit(main())

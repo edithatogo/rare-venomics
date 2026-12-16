@@ -8,6 +8,7 @@ Third-party diagnostics and source literals never enter the public projection.
 from __future__ import annotations
 
 import argparse
+import ctypes
 import hashlib
 import importlib
 import importlib.metadata
@@ -23,7 +24,7 @@ import tempfile
 import time
 import urllib.request
 from collections.abc import Generator
-from contextlib import contextmanager, redirect_stderr, redirect_stdout
+from contextlib import ExitStack, contextmanager, redirect_stderr, redirect_stdout
 from pathlib import Path
 from typing import Any, cast
 
@@ -130,12 +131,9 @@ def _verify_asset(path: Path, asset: dict[str, Any]) -> dict[str, Any]:
     if asset["path"] == "model.safetensors":
         # Hub's Git OID identifies the LFS pointer, not the weight payload.
         pointer = (
-            "version https://git-lfs.github.com/spec/v1\n"
-            f"oid sha256:{digest}\nsize {total}\n"
+            f"version https://git-lfs.github.com/spec/v1\noid sha256:{digest}\nsize {total}\n"
         ).encode()
-        blob = hashlib.sha1(
-            f"blob {len(pointer)}\0".encode() + pointer, usedforsecurity=False
-        )
+        blob = hashlib.sha1(f"blob {len(pointer)}\0".encode() + pointer, usedforsecurity=False)
     if blob.hexdigest() != asset["git_blob_sha1"] or (
         "sha256" in asset and digest != asset["sha256"]
     ):
@@ -158,9 +156,7 @@ def verify_assets(model_dir: Path | str, contract: dict[str, Any]) -> list[dict[
     try:
         assets = _assets(contract)
         directory = Path(model_dir)
-        receipts = [
-            _verify_asset(_asset_path(directory, asset["path"]), asset) for asset in assets
-        ]
+        receipts = [_verify_asset(_asset_path(directory, asset["path"]), asset) for asset in assets]
         for path in directory.rglob("*"):
             relative = path.relative_to(directory).as_posix()
             if path.is_symlink() or (
@@ -270,15 +266,39 @@ def _validate_inputs(raw_titles: Any, contract: dict[str, Any]) -> None:
 
 @contextmanager
 def _quiet_dependencies() -> Generator[None, None, None]:
-    """Suppress third-party prose while preserving only our bounded diagnostics."""
+    """Silence synchronous Python/descriptor writes and drain native stdio."""
     previous_logging = logging.root.manager.disable
     previous_environment = {name: os.environ.get(name) for name in OFFLINE_ENVIRONMENT}
     os.environ.update(OFFLINE_ENVIRONMENT)
     logging.disable(logging.CRITICAL)
     try:
-        with open(os.devnull, "w", encoding="utf-8") as sink:
+        native_flush = ctypes.CDLL(None).fflush
+        native_flush.argtypes = [ctypes.c_void_p]
+        native_flush.restype = ctypes.c_int
+        with ExitStack() as descriptors, open(os.devnull, "w", encoding="utf-8") as sink:
+            # Native extensions may write directly to the process descriptors.
+            # Save each descriptor before changing it; callbacks also restore a
+            # partially completed setup if the next duplication fails.
+            sys.stdout.flush()
+            sys.stderr.flush()
+            if native_flush(None) != 0:
+                raise RuntimeFailure("native_stdio_flush_failed")
+            for target in (1, 2):
+                saved = os.dup(target)
+                descriptors.callback(os.close, saved)
+                descriptors.callback(os.dup2, saved, target)
+                os.dup2(sink.fileno(), target)
             with redirect_stdout(sink), redirect_stderr(sink):
-                yield
+                try:
+                    yield
+                finally:
+                    try:
+                        sink.flush()
+                    finally:
+                        # libc may still hold printf output after the last
+                        # Python write. Drain it while fd 1/2 still target null.
+                        if native_flush(None) != 0:
+                            raise RuntimeFailure("native_stdio_flush_failed")
     finally:
         logging.disable(previous_logging)
         for name, previous in previous_environment.items():
@@ -366,9 +386,7 @@ def _project(raw: Any, title: str, index: int, contract: dict[str, Any]) -> dict
     }
 
 
-def predict(
-    titles: list[str], model_dir: Path | str, contract: dict[str, Any]
-) -> dict[str, Any]:
+def predict(titles: list[str], model_dir: Path | str, contract: dict[str, Any]) -> dict[str, Any]:
     """Run bounded CPU inference and return source-free, indexed predictions."""
     try:
         _validate_inputs(titles, contract)
@@ -382,11 +400,15 @@ def predict(
             except Exception:
                 raise RuntimeFailure("model_load_failed") from None
             loaded = time.perf_counter()
-            schema = model.create_schema().entities(contract["entity_types"]).classification(
-                "triage_labels",
-                contract["label_descriptions"],
-                multi_label=True,
-                cls_threshold=contract["thresholds"]["label"],
+            schema = (
+                model.create_schema()
+                .entities(contract["entity_types"])
+                .classification(
+                    "triage_labels",
+                    contract["label_descriptions"],
+                    multi_label=True,
+                    cls_threshold=contract["thresholds"]["label"],
+                )
             )
             predictions: list[dict[str, Any]] = []
             for index, title in enumerate(titles):

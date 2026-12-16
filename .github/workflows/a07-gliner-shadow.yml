@@ -6,7 +6,9 @@ on:
       - .github/workflows/a07-gliner-shadow.yml
       - scripts/*gliner*.py
       - scripts/tests/*gliner*.py
-      - conductor/triage-*.json
+      - scripts/triage_observer.py
+      - conductor/triage-gliner.json
+      - conductor/triage-policy.json
       - tools/triage-gliner/**
       - research/qualification/gliner-triage-2026-12-17/**
   push:
@@ -15,7 +17,9 @@ on:
       - .github/workflows/a07-gliner-shadow.yml
       - scripts/*gliner*.py
       - scripts/tests/*gliner*.py
-      - conductor/triage-*.json
+      - scripts/triage_observer.py
+      - conductor/triage-gliner.json
+      - conductor/triage-policy.json
       - tools/triage-gliner/**
       - research/qualification/gliner-triage-2026-12-17/**
   workflow_call:
@@ -153,7 +157,12 @@ jobs:
           if [ "$RUN_MODE" = evaluate ]; then
             args+=(--reference research/qualification/gliner-triage-2026-12-17/reference.json)
           fi
-          "$RUNNER_TEMP/gliner-runtime/bin/python" scripts/triage_gliner.py "${args[@]}"
+          if ! "$RUNNER_TEMP/gliner-runtime/bin/python" scripts/triage_gliner.py "${args[@]}" \
+              > "$RUNNER_TEMP/gliner-inputs/inference.stdout" \
+              2> "$RUNNER_TEMP/gliner-inputs/inference.stderr"; then
+            echo 'GLiNER inference failed; no comparison is accepted.' >&2
+            exit 1
+          fi
           cat "$RUNNER_TEMP/gliner-output/triage-gliner.md" >> "$GITHUB_STEP_SUMMARY"
           python3 - "$RUNNER_TEMP/gliner-output/triage-gliner.json" <<'PY'
           import json

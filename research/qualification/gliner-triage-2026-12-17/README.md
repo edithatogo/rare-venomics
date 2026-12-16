@@ -39,7 +39,11 @@ containment, not semantic correctness of the entity type.
 
 Public receipts contain controlled IDs, labels, scores, entity types, offsets,
 digests and measured resources. Titles and literal extracted strings remain
-temporary inputs and are absent from artifacts and console diagnostics.
+temporary inputs and are excluded from the report projection. The hosted
+workflow captures the inference process's complete stdout and stderr, including
+native finalization, in its temporary input directory. Those diagnostics are
+not printed or uploaded; failures expose a fixed message. Only the separately
+validated report directory enters artifacts and the job summary.
 The runtime has no label writer, closure, dispatch, merge or milestone API.
 
 ## Development reference
@@ -63,10 +67,14 @@ Every eligible reference remains in both methods' denominators. Undefined
 metrics remain null, and unresolved annotation is not a negative.
 
 These are retrospectively observed current titles, not original triage-time
-text. IDs, title digests and timestamps bind each case. Later provider edits
-fail evaluation and require explicit reference review. A supplied snapshot
-does not independently prove current provider freshness. No raw title corpus
-is committed. Span quality has no adjudicated reference in this pilot.
+text. IDs, title digests and timestamps bind each case. An older snapshot or
+changed title, identity or state fails evaluation and requires explicit review.
+When an issue update advances only its metadata timestamp while the exact title
+and identity remain unchanged, the report records both timestamps without
+changing the frozen reference or labels. This accommodates body or dashboard
+updates that do not change the title-only comparison. A supplied snapshot does
+not independently prove current provider freshness. No raw title corpus is
+committed. Span quality has no adjudicated reference in this pilot.
 
 ## Integration and evidence
 
@@ -89,3 +97,44 @@ and scientific admission are separate outcomes. Use actual run receipts and
 PR checks for execution and receiving state. The wider Assurance package and
 A07 milestone remain open. Only title classification/extraction enters this
 pilot; other planned semantic capabilities retain their existing gates.
+
+## Current qualification observations
+
+The [adapter receipt](adapter-qualification.json) records 20 passing tests on
+Python 3.12.16 and 3.15.2, clean Ruff/Pyright checks, 332/333 covered statements
+and 57/58 covered branches. The frozen reference is unchanged; the live join
+records the dependency dashboard's later metadata timestamp while its exact
+title and identity match.
+
+The [runtime receipt](../../../tools/triage-gliner/resolution.json) records
+25 passing tests, clean Ruff/Pyright checks, 292/294 covered statements and
+119/122 covered branches. The clean 48-package CPU installation, dependency
+consistency, actual loader import and all five model-asset checks passed.
+Two real evaluation attempts ended in SIGKILL and produced no report. The
+second used hosted thread settings and reached a measured child maximum RSS
+of 1,085,492 KiB. Its execution stage and kill cause remain unknown; this is
+not a successful-model memory measurement. No accuracy or latency claim
+follows from these attempts.
+
+[Independent source follow-up](review-followup.json) checks the unchanged-title
+metadata handling, shared observer helpers and complete-process Actions
+diagnostic capture. [Native output probes](runtime-native-output-checks.json)
+confirm that the earlier buffered-libc counterexample no longer reproduces
+and that descriptors, logging and environment are restored on tested failures.
+The original findings remain in the earlier review receipts.
+
+PR369 merged at 518c9b7f9229a1efb469035cc8e3037a2be3e794. This candidate
+preserves its pull-request read scope, manifest obligations and visibility
+receipt. All 45 focused adapter/runtime tests passed together on Python
+3.12.16 after the local reconciliation.
+
+The [integration attempt](integration-attempt.json) retains the subsequent
+native-hook failure and executor loss. Staged secret scanning found no
+secrets; the privacy scanner reported three advisory matches in tool resource
+measurements and no blocking findings. The full native check did not pass.
+A Rust compiler process was killed, and the executor went offline before a
+complete result could be recovered. The repaired candidate was then preserved
+through the authorised API staging route.
+
+Full current-base native-hook and hosted checks, completed model comparison
+and receiving-main verification remain required before delivery.

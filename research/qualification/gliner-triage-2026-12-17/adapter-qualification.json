@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "base_head": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+  "scope": [
+    "scripts/triage_gliner.py",
+    "scripts/tests/test_triage_gliner.py"
+  ],
+  "source_identities": {
+    "scripts/triage_gliner.py": {
+      "sha256": "e30414cc748734d92b22aabea4b465280315f4e6ec84253e57bb499c91a9cb60",
+      "git_blob_sha1": "5c57472ff1645dbedad23e4eb273c17070ff2dbc",
+      "bytes": 31863
+    },
+    "scripts/tests/test_triage_gliner.py": {
+      "sha256": "ef65662038bb6d83b1c4dce0c5437e51bb1783525c8a48b5da2835c718215a03",
+      "git_blob_sha1": "d4ecba55c5f5c7d568b0beec87de8fc7e4fb4b9f",
+      "bytes": 34331
+    },
+    "scripts/triage_observer.py": {
+      "sha256": "25a7387cdce2d838d3313539e7d6209b4ed638c3f14ca9ca606bdb3541215b32",
+      "git_blob_sha1": "2b81482c2689cb29ed24c5a089486047e83fc81c",
+      "bytes": 22778
+    }
+  },
+  "versions": {
+    "core_python": "Python 3.15.2",
+    "compatibility_python": "Python 3.12.16",
+    "ruff": "ruff 0.15.13",
+    "pyright": "pyright 1.1.414",
+    "coverage": "Coverage.py, version 7.18.0 with C extension\nFull documentation is at https://coverage.readthedocs.io/en/7.18.0"
+  },
+  "checks": {
+    "ruff_format": {
+      "exit_code": 0,
+      "result": "Files formatted, subsequent formatting left source unchanged"
+    },
+    "ruff_check": {
+      "exit_code": 0
+    },
+    "pyright": {
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "unit_python315": {
+      "exit_code": 0,
+      "tests": 20
+    },
+    "unit_python312": {
+      "exit_code": 0,
+      "tests": 20
+    },
+    "coverage": {
+      "covered_lines": 332,
+      "num_statements": 333,
+      "percent_covered": 99.48849104859335,
+      "percent_covered_display": "99",
+      "missing_lines": 1,
+      "excluded_lines": 0,
+      "percent_statements_covered": 99.69969969969969,
+      "percent_statements_covered_display": "99",
+      "num_branches": 58,
+      "num_partial_branches": 1,
+      "covered_branches": 57,
+      "missing_branches": 1,
+      "percent_branches_covered": 98.27586206896552,
+      "percent_branches_covered_display": "98"
+    },
+    "live_reference_join": {
+      "exit_code": 0,
+      "case_count": 20,
+      "input_sha256": "d43adb3c32d7e3e2e24a0dddb5affc00fe671656834f7fc4c83a407c4d493547",
+      "reference_sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+      "metadata_advances": [
+        {
+          "number": 18,
+          "reference_updated_at": "2026-12-16T21:11:26Z",
+          "snapshot_updated_at": "2026-12-16T21:59:08Z"
+        }
+      ]
+    }
+  },
+  "retained_initial_failure": {
+    "check": "pyright",
+    "errors": 12,
+    "repaired": "Public observer aliases plus checked casts and title narrowing; no suppressions"
+  },
+  "coverage_database": "/workspace/scratch/f008ec8d62ba/gliner-adapter-checks/adapter.coverage",
+  "coverage_report": "/workspace/scratch/f008ec8d62ba/gliner-adapter-checks/adapter-coverage.json",
+  "model_inference_performed": false,
+  "integrated_or_hosted_acceptance_claimed": false
+}
+

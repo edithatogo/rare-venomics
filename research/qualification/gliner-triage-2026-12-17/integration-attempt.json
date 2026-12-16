@@ -1,0 +1,197 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-17",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 374,
+  "status": "draft_candidate_hosted_qualification_required",
+  "source_binding": {
+    "branch_head_before_receiving": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+    "receiving_main": "518c9b7f9229a1efb469035cc8e3037a2be3e794",
+    "receiving_main_tree": "bf93257d6bd26f9d7042c98e5fa6961c40c81b42",
+    "local_staged_tree_sha": null,
+    "source_blobs": {
+      "scripts/triage_gliner.py": "5c57472ff1645dbedad23e4eb273c17070ff2dbc",
+      "scripts/tests/test_triage_gliner.py": "d4ecba55c5f5c7d568b0beec87de8fc7e4fb4b9f",
+      "scripts/triage_gliner_runtime.py": "a226b0e800eff5582761037dd7b82c15e0c427e1",
+      "scripts/tests/test_triage_gliner_runtime.py": "811d6b99a5168a68319f7e97cc1212befdf913ee",
+      "scripts/triage_observer.py": "2b81482c2689cb29ed24c5a089486047e83fc81c",
+      ".github/workflows/a07-gliner-shadow.yml": "4bd8daa6f7a07f3ad6936abf5e235703d464f4ab"
+    }
+  },
+  "receiving_reconciliation": {
+    "main_pr": 369,
+    "merged": true,
+    "observer_pull_request_read_permission_preserved": true,
+    "existing_manifest_acceptance_evidence_exclusions_preserved": true,
+    "active_branch": "feat/t00-gliner-shadow-20261217",
+    "active_pr": 374,
+    "scientific_milestones_changed": false,
+    "unresolved_merge_paths_after_resolution": 0
+  },
+  "focused_compatibility_check": {
+    "command": [
+      "env",
+      "PYTHONPATH=scripts",
+      "PYTHONWARNINGS=error",
+      "uv",
+      "run",
+      "--no-project",
+      "--python",
+      "3.12.16",
+      "python",
+      "-m",
+      "unittest",
+      "scripts/tests/test_triage_gliner.py",
+      "scripts/tests/test_triage_gliner_runtime.py",
+      "-q"
+    ],
+    "tests": 45,
+    "elapsed_seconds": 0.718,
+    "exit_code": 0,
+    "scope": "Actual combined stdlib-only unit run after local current-main reconciliation; not model inference."
+  },
+  "native_hook_attempt": {
+    "checkout": "/home/agent/rare-venomics-gliner-receiving-20261217",
+    "installed_hook_reinstalled": true,
+    "privacy_revision": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+    "invocation": [
+      "git",
+      "-c",
+      "user.name=Codex",
+      "-c",
+      "user.email=codex@users.noreply.github.com",
+      "commit",
+      "-m",
+      "fix(a07): validate GLiNER receipts and preserve receiving changes"
+    ],
+    "verify_command": [
+      "python",
+      "scripts/verify.py",
+      "--deep"
+    ],
+    "environment": {
+      "CARGO_BUILD_JOBS": "1",
+      "CARGO_INCREMENTAL": "0",
+      "RUSTUP_AUTO_INSTALL": "0",
+      "CARGO_TARGET_DIR": "/tmp/rare-venomics-native-target-20261217"
+    },
+    "source_scope": "Local staged candidate before the final API recovery receipt; no claim of a passed final-tree replay.",
+    "pass_observed": false,
+    "successful_commit_observed": false,
+    "complete_result_recovered": false,
+    "last_observed_passes": [
+      "rust-version",
+      "python-version",
+      "uv-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "diff",
+      "python-lock",
+      "contracts",
+      "workflow-lint",
+      "rust-format"
+    ],
+    "observed_failures": [
+      {
+        "check": "rust-clippy",
+        "exit_code": 101,
+        "detail": "rustc compiling locked yoke-derive 0.8.4 terminated by signal 9 (SIGKILL). Exact kill cause unknown."
+      },
+      {
+        "check": "rust-test-debug",
+        "exit_code": 101,
+        "detail": "Failed in the partial native run; detailed log not recovered."
+      },
+      {
+        "check": "rust-test-release",
+        "exit_code": 101,
+        "detail": "Failed in the partial native run; detailed log not recovered."
+      },
+      {
+        "check": "rust-doctests",
+        "exit_code": 101,
+        "detail": "Failed in the partial native run; detailed log not recovered."
+      }
+    ],
+    "interruption": "Executor went offline. The command session could not be resumed because exec-server transport recovery failed. Subsequent checks and final receipt are unavailable.",
+    "privacy": {
+      "secret_findings": 0,
+      "blocking_privacy_findings": 0,
+      "advisory_privacy_findings": 3,
+      "files_scanned": 19,
+      "files_selected": 19,
+      "coverage_complete": true,
+      "advisory_review": [
+        {
+          "local_path": "research/qualification/gliner-triage-2026-12-17/native-prerequisites-initial.json",
+          "line": 141,
+          "field": "RUSTUP_UNPACK_RAM",
+          "meaning": "Rustup memory budget in bytes"
+        },
+        {
+          "local_path": "research/qualification/gliner-triage-2026-12-17/native-prerequisites.json",
+          "line": 29,
+          "field": "RUSTUP_UNPACK_RAM",
+          "meaning": "Rustup memory budget in bytes"
+        },
+        {
+          "local_path": "research/qualification/gliner-triage-2026-12-17/native-prerequisites.json",
+          "line": 48,
+          "field": "workspace_free_bytes_before",
+          "meaning": "Observed available filesystem bytes"
+        }
+      ],
+      "diagnostics_retained": true,
+      "scanner_rules_or_exceptions_changed": false
+    }
+  },
+  "hosted_process_capture_probe": {
+    "scope": "Actual isolated synthetic child-process/native-finalization experiment, not an end-to-end GLiNER workflow run.",
+    "checks": {
+      "nonzero_exit_rejected": true,
+      "public_stdout_empty": true,
+      "public_stderr_fixed": true,
+      "buffered_libc_finalization_captured": true,
+      "python_stderr_captured": true
+    },
+    "tested_capture_workflow_sha256": "4822559098606c2c84e1df0c0fd6d01c41d24cbe9f0f076be335308abd5ed076",
+    "subsequent_change": "Only trigger paths narrowed to the two actual contract files; separately reviewed and actionlint passed."
+  },
+  "environment_failures_retained": [
+    "Initial absent native tooling and limma TLS failures",
+    "Executor disconnects and filesystem changes",
+    "Temporary model installation/import failures retained in runtime resolution receipt",
+    "Two actual model evaluation invocations killed before a report",
+    "Original workspace filesystem became full; exact source was copied to an isolated writable receiving checkout",
+    "Current native compiler failure and executor loss"
+  ],
+  "publication_route": "Repository-authorised API staging of immutable reviewed source blobs; does not waive installed-hook replay, full hosted checks or receiving verification.",
+  "remaining_acceptance": [
+    "Actual completed inference and frozen-reference comparison on the standard free hosted CPU runner",
+    "Full successful current-base installed native-hook replay and required/applicable hosted checks",
+    "Final changed-blob and receiving-main verification",
+    "Independent grouped calibration and qualified writer controls before future automatic labels"
+  ],
+  "automatic_label_admission": false,
+  "label_writes_performed": false,
+  "scientific_acceptance": false,
+  "limitations": [
+    "No completed model quality, latency or successful-memory result exists.",
+    "Focused test and component receipts do not establish whole-repository acceptance.",
+    "The final API recovery receipt was not part of the interrupted local hook attempt.",
+    "Two original native JSON receipts and the Rust retry log were recovered exactly. The final versions receipt is a clearly identified derived recovery; the original version receipt bytes are unavailable."
+  ],
+  "recovery": {
+    "exact_original_receipts_retained": [
+      "lightweight-verification.json",
+      "rust-low-resource-retry.json",
+      "rust-low-resource-retry.log"
+    ],
+    "version_receipt_original_bytes_available": false,
+    "version_receipt_recovery": "final-tool-versions-recovery.json",
+    "local_derived_native_prerequisite_aggregates": "Not represented as exact originals after executor loss; complete original tool receipts and clearly marked version recovery are retained instead.",
+    "final_candidate_differences": "The final API tree includes recovery documentation and original tool receipt files that were not the same byte set as the interrupted local native attempt. All exact-final-tree execution gates remain required."
+  }
+}

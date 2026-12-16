@@ -87,12 +87,23 @@ hosted environment before receiving it. A successful resolver run alone does
 not establish successful model loading, inference, accuracy or runtime cost.
 See the [resolution receipt](resolution.json) for actual local outcomes.
 
+The 17 December executor replay completed a clean hash-enforced installation,
+the actual AutoExtractor import, and verification of all five model assets.
+Its two real 20-case evaluation attempts ended in SIGKILL without a report.
+The second attempt matched the hosted thread settings and recorded child
+maximum RSS of 1,085,492 KiB. The exact kill cause is unconfirmed: cgroup
+memory events were unavailable. These observations do not establish completed
+inference or a model memory requirement. The successful standard hosted CPU
+run and development comparison remain outstanding.
+
 ## Inference and public output
 
 The worker validates the contract's title byte limit, case count, label and
 entity allowlists and score thresholds. It loads the verified snapshot with
 offline Hub/Transformers settings, CPU standard attention, no compilation or
 FP16 quantization, and evaluation mode. It uses at most two Torch CPU threads.
+Local replays also set OMP_NUM_THREADS=2, MKL_NUM_THREADS=2 and
+TOKENIZERS_PARALLELISM=false before starting Python, matching the hosted job.
 
 Before each model call, it runs the library's actual full processor transform
 without truncation. Both the combined schema-plus-title input IDs and the
@@ -104,7 +115,18 @@ Outputs contain only case indexes, allowlisted labels, numeric scores,
 allowlisted entity types, character offsets and SHA-256 of verified literals.
 An entity is admitted only when its returned literal exactly equals the
 original title slice. No title or entity text is returned. Dependency stdout,
-stderr and logging are suppressed, and errors use fixed diagnostic codes.
+stderr and logging are redirected during execution, and errors use fixed
+diagnostic codes. The in-process boundary covers synchronous Python logging,
+stream writes and native writes to file descriptors 1 and 2. Native stdio is
+flushed before redirection and before restoring the descriptors. Regression
+tests exercise direct descriptor writes and buffered libc printf, including
+restoration after exceptions.
+
+The [hosted workflow](../../.github/workflows/a07-gliner-shadow.yml) also
+captures the complete inference process's stdout and stderr in private
+temporary files, covering later process-finalization diagnostics. Only the
+validated report directory is uploaded. The in-process tests do not establish
+the absence of arbitrary dependency behavior outside their exercised boundary.
 
 Timing separates model loading from schema preparation, tokenization,
 inference and projection. max_rss_kib is Linux process-wide maximum resident

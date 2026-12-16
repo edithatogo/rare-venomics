@@ -31,7 +31,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Execution mode (audit-workflows or triage-snapshot)
+        description: Audit workflows, inspect a snapshot, or observe GLiNER suggestions
         required: true
         default: audit-workflows
         type: choice
@@ -141,6 +141,7 @@ jobs:
     permissions:
       contents: read
       issues: read
+      pull-requests: read
       actions: read
     steps:
       - name: Harden the runner

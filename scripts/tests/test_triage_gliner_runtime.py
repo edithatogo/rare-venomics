@@ -211,15 +211,11 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
 
     def test_failed_fetch_cleans_partial_files_and_omits_provider_error(self):
         destination = self.directory / "downloaded"
-        with patch.object(
-            runtime.urllib.request, "urlopen", return_value=io.BytesIO(b"x" * 200)
-        ):
+        with patch.object(runtime.urllib.request, "urlopen", return_value=io.BytesIO(b"x" * 200)):
             with self.assertRaisesRegex(runtime.RuntimeFailure, "asset_size_mismatch"):
                 runtime.fetch_assets(destination, self.contract)
         self.assertEqual(list(destination.iterdir()), [])
-        with patch.object(
-            runtime.urllib.request, "urlopen", side_effect=OSError("SOURCE_SECRET")
-        ):
+        with patch.object(runtime.urllib.request, "urlopen", side_effect=OSError("SOURCE_SECRET")):
             with self.assertRaisesRegex(runtime.RuntimeFailure, "asset_fetch_failed") as raised:
                 runtime.fetch_assets(destination, self.contract)
         self.assertNotIn("SOURCE_SECRET", str(raised.exception))
@@ -231,18 +227,28 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
         self.assertEqual(prediction["labels"], [{"label": "kind:maintenance", "score": 0.9}])
         self.assertEqual(
             prediction["entities"],
-            [{
-                "type": "software_tool", "start": 5, "end": 13, "score": 0.75,
-                "text_sha256": hashlib.sha256(b"TestTool").hexdigest(),
-            }],
+            [
+                {
+                    "type": "software_tool",
+                    "start": 5,
+                    "end": 13,
+                    "score": 0.75,
+                    "text_sha256": hashlib.sha256(b"TestTool").hexdigest(),
+                }
+            ],
         )
         self.assertNotIn(self.title, json.dumps(report))
         self.assertNotIn("TestTool", json.dumps(report))
         self.assertEqual(
             set(report["runtime"]),
             {
-                "model_load_seconds", "inference_seconds", "max_rss_kib", "python_version",
-                "runtime_version", "device", "case_count",
+                "model_load_seconds",
+                "inference_seconds",
+                "max_rss_kib",
+                "python_version",
+                "runtime_version",
+                "device",
+                "case_count",
             },
         )
         self.assertEqual(report["runtime"]["device"], "cpu")
@@ -283,10 +289,15 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
 
     def test_bad_configuration_is_rejected_before_loading(self):
         variants = (
-            {"max_len": 4097}, {"max_cases": True}, {"max_title_bytes": 0},
-            {"label_descriptions": None}, {"label_descriptions": {}},
-            {"entity_types": {"unsafe name": "description"}}, {"entity_types": {"tool": ""}},
-            {"thresholds": None}, {"thresholds": {}},
+            {"max_len": 4097},
+            {"max_cases": True},
+            {"max_title_bytes": 0},
+            {"label_descriptions": None},
+            {"label_descriptions": {}},
+            {"entity_types": {"unsafe name": "description"}},
+            {"entity_types": {"tool": ""}},
+            {"thresholds": None},
+            {"thresholds": {}},
             {"thresholds": {"label": float("nan"), "entity": 0.5}},
         )
         for changes in variants:
@@ -333,8 +344,14 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
 
     def test_unverified_entity_literals_or_offsets_are_rejected(self):
         entity = self.raw["entities"]["software_tool"][0]
-        for changes in ({"text": "SOURCE_SECRET"}, {"start": -1}, {"start": True},
-                        {"end": 500}, {"end": 5}, {"start": 1.5}):
+        for changes in (
+            {"text": "SOURCE_SECRET"},
+            {"start": -1},
+            {"start": True},
+            {"end": 500},
+            {"end": 5},
+            {"start": 1.5},
+        ):
             original = dict(entity)
             entity.update(changes)
             with self.subTest(changes=changes):
@@ -387,10 +404,16 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
             with patch.object(runtime.importlib, "import_module", side_effect=modules.__getitem__):
                 self.assertIs(runtime._load_model(self.model_dir), model)
         options = gliner2.AutoExtractor.from_pretrained.call_args.kwargs
-        self.assertEqual(options, {
-            "local_files_only": True, "map_location": "cpu", "attention_backend": "standard",
-            "quantize": False, "compile": False,
-        })
+        self.assertEqual(
+            options,
+            {
+                "local_files_only": True,
+                "map_location": "cpu",
+                "attention_backend": "standard",
+                "quantize": False,
+                "compile": False,
+            },
+        )
         model.to.assert_called_once_with("cpu")
         model.eval.assert_called_once_with()
         with patch.object(runtime.importlib.metadata, "version", return_value="9.9.9"):
@@ -405,6 +428,65 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
             with patch.object(runtime, "_load_model", side_effect=error):
                 with self.assertRaisesRegex(runtime.RuntimeFailure, message):
                     runtime.predict([self.title], self.model_dir, self.contract)
+
+    def test_native_descriptors_are_silent_and_restored_after_success_and_error(self):
+        source = f"""
+import os
+import sys
+sys.path.insert(0, {str(Path(runtime.__file__).parent)!r})
+import triage_gliner_runtime as runtime
+os.write(1, b'stdout_before\\n')
+os.write(2, b'stderr_before\\n')
+for should_fail in (False, True):
+    try:
+        with runtime._quiet_dependencies():
+            os.write(1, b'NATIVE_PRIVATE_SENTINEL\\n')
+            os.write(2, b'NATIVE_PRIVATE_SENTINEL\\n')
+            print('PYTHON_PRIVATE_SENTINEL')
+            if should_fail:
+                raise RuntimeError('synthetic failure')
+    except RuntimeError:
+        pass
+os.write(1, b'stdout_after\\n')
+os.write(2, b'stderr_after\\n')
+"""
+        completed = subprocess.run(
+            [sys.executable, "-I", "-c", source], capture_output=True, text=True, timeout=30
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, "stdout_before\nstdout_after\n")
+        self.assertEqual(completed.stderr, "stderr_before\nstderr_after\n")
+
+    def test_native_stdio_buffers_are_drained_before_descriptor_restoration(self):
+        source = f"""
+import ctypes
+import sys
+sys.path.insert(0, {str(Path(runtime.__file__).parent)!r})
+import triage_gliner_runtime as runtime
+native = ctypes.CDLL(None)
+native.printf.argtypes = [ctypes.c_char_p]
+native.printf.restype = ctypes.c_int
+native.fflush.argtypes = [ctypes.c_void_p]
+native.fflush.restype = ctypes.c_int
+native.printf(b'native_before\\n')
+for should_fail in (False, True):
+    try:
+        with runtime._quiet_dependencies():
+            native.printf(b'BUFFERED_PRIVATE_SENTINEL\\n')
+            if should_fail:
+                raise RuntimeError('synthetic failure')
+    except RuntimeError:
+        pass
+    native.fflush(None)
+native.printf(b'native_after\\n')
+native.fflush(None)
+"""
+        completed = subprocess.run(
+            [sys.executable, "-I", "-c", source], capture_output=True, text=True, timeout=30
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        self.assertEqual(completed.stdout, "native_before\nnative_after\n")
+        self.assertEqual(completed.stderr, "")
 
     def test_cli_reports_receipts_and_safe_failure_only(self):
         contract_path = self.directory / "contract.json"
@@ -425,8 +507,12 @@ class TriageGLiNERRuntimeTests(unittest.TestCase):
         contract_path = self.directory / "bad.json"
         contract_path.write_text("SOURCE_SECRET", encoding="utf-8")
         arguments = [
-            runtime.__file__, "verify", "--contract", str(contract_path),
-            "--model-dir", str(self.model_dir),
+            runtime.__file__,
+            "verify",
+            "--contract",
+            str(contract_path),
+            "--model-dir",
+            str(self.model_dir),
         ]
         with patch.object(sys, "argv", arguments), redirect_stderr(io.StringIO()):
             with self.assertRaises(SystemExit) as raised:
