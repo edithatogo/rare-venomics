@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "purpose": "Bounded forward repair of scientific review findings inherited by PR346",
+  "base_commit": "21ae9893d871c1e40896ec912ac04687f5b8636e",
+  "review_threads": [
+    "PRRT_kwDOV3QfPM7EwyjD",
+    "PRRT_kwDOV3QfPM7EwyjI"
+  ],
+  "source_files": [
+    {
+      "path": "scripts/t03_cross_disease_inference.py",
+      "sha256": "f86edc93991e6d252963f29883587d1bc800ff0e1216fdff4365f95080c10e0a",
+      "git_blob": "6c6a046aa2bf95344e3a07550dc2307a3735f316"
+    },
+    {
+      "path": "scripts/tests/test_t03_cross_disease_inference.py",
+      "sha256": "6461fc63c5a1109c0fe8d630ed2e4374fd889103519afd1ff965bc2959032255",
+      "git_blob": "4e932de0f0617db176bc4e5335eebf56365c3f19"
+    },
+    {
+      "path": "scripts/t04_hierarchical_calibration.py",
+      "sha256": "bded95a42984217cd8123c968d6a3b7b8d30ec466fb48513483cc6a11cec3ff5",
+      "git_blob": "a6d7604ed4599639385969be8c85dc912e73c44d"
+    },
+    {
+      "path": "scripts/tests/test_t04_hierarchical_calibration.py",
+      "sha256": "421dee8c9cedb007340674b525b3fc7dc02020e101b7a2502a6ca3586fa6e082",
+      "git_blob": "0e873502fb9ed36a069a2c6f860258b5d363835c"
+    }
+  ],
+  "implementation": {
+    "t03": "Apply the existing independence guard to both complete validated collections before intersection and ridge fitting; shared-control or pooled-parental inputs raise with the existing reason.",
+    "t04": "Remove the entire held study, restrict all pooling arms to the held region, and reject a region without independent training rows."
+  },
+  "actual_focused_verification": {
+    "executor": "isolated worktree, Python 3.15.2; synthetic inputs only",
+    "baseline_tests": {
+      "t03": 8,
+      "t04": 8,
+      "outcome": "passed"
+    },
+    "regressions_before_fix": {
+      "t03_assertion_failures": 8,
+      "t04_assertion_failures": 10,
+      "outcome": "failed as expected"
+    },
+    "regressions_after_fix": {
+      "t03_tests": 9,
+      "t04_tests": 11,
+      "warnings": "errors",
+      "outcome": "passed"
+    },
+    "branch_coverage": {
+      "t03": {
+        "covered": 125,
+        "total": 126
+      },
+      "t04": {
+        "covered": 88,
+        "total": 90
+      }
+    },
+    "ruff": {
+      "version": "0.15.13",
+      "lint": "passed",
+      "format": "four files already formatted"
+    },
+    "pyright": {
+      "version": "1.1.414",
+      "errors": 0,
+      "warnings": 0
+    },
+    "default_synthetic_reports": "Complete T03 and T04 reports equal the reports produced by the original modules at the exact base.",
+    "historical_outputs": "No historical qualification report regenerated."
+  },
+  "pending_acceptance": [
+    "Independent exact-source review",
+    "Actual installed native-hook replay on the current-base merge tree",
+    "Protected and applicable hosted checks",
+    "Changed-blob and receiving-main verification"
+  ],
+  "scope": {
+    "patient_data": false,
+    "scientific_milestones_promoted": false,
+    "new_dependencies": false,
+    "frozen_receipts_changed": false,
+    "catalogue_source_preview_changed": false
+  }
+}

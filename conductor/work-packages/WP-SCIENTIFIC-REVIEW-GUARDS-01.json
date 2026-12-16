@@ -1,0 +1,53 @@
+{
+  "id": "WP-SCIENTIFIC-REVIEW-GUARDS-01",
+  "objective": "Repair the two scientific review findings carried by PR346: enforce the existing independent-replication contract at direct ontology-ablation entry, and restrict every whole-study LOSO pooling arm to the held region. Consolidate this bounded synthetic regression repair across the previously received T03 and T04 packages without changing their historical receipts or scientific milestones.",
+  "status": "active",
+  "milestones": [
+    "T03.results",
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "review/scientific-guard-repairs-20261216",
+  "pull_request": null,
+  "acceptance": [
+    "Direct ontology ablation rejects shared-control and pooled-parental inputs from either complete input collection before region intersection or ridge fitting, including dependence carried by an unmatched row.",
+    "Whole-study LOSO excludes the entire held study and uses only its held region in complete, DL, PM and selective pooling. Unsupported regions raise explicitly.",
+    "Regressions reproduce both original failures; independent-input and single-region synthetic reports remain valid. Retain at least 95 percent branch coverage for each changed scientific module, strict typing and pinned lint checks.",
+    "Obtain independent exact-source review, current-base actual installed-hook replay and all protected/applicable checks, then verify changed blobs and receiving-main execution before recording acceptance."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t03-comparison/spec.md",
+    "conductor/tracks/t04-hierarchical/spec.md",
+    "conductor/work-packages/WP-T03-CROSS-DISEASE-INFERENCE-01.json",
+    "conductor/work-packages/WP-T04-HIERARCHICAL-CALIBRATION-01.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-SCIENTIFIC-REVIEW-GUARDS-01.json",
+        "scripts/t03_cross_disease_inference.py",
+        "scripts/tests/test_t03_cross_disease_inference.py",
+        "scripts/t04_hierarchical_calibration.py",
+        "scripts/tests/test_t04_hierarchical_calibration.py",
+        "research/qualification/scientific-guard-repairs-2026-12-16/candidate.json",
+        "research/qualification/scientific-guard-repairs-2026-12-16/receiving.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/scientific-guard-repairs-2026-12-16/candidate.json",
+      "sha256": "e9a1b80b94dece175c7d6c87cfbd0a84bf79d187684d114bc024f09b1474216e"
+    }
+  ],
+  "exclusions": [
+    "The two originating scientific packages are already received on different historical PRs. This single bounded review-repair candidate combines their adjacent input and holdout guards under one integrator and PR; it does not duplicate their implementation or replace their historical acceptance records.",
+    "Synthetic offline qualification only. No patient-level input, cohort admission, N1 freeze, T03.results or T04.results promotion, dependency-registry change, new dependency or reference-output regeneration.",
+    "Keep research/qualification/t04-review-repair-2026-12-15/receiving-review.json and the dated licensing inventory unchanged; their original source identities remain historical.",
+    "The changed Python sources and tests are outside the allowlisted catalogue source preview; no release manifest or publication permission changes follow."
+  ]
+}
