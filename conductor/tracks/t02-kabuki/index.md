@@ -32,7 +32,7 @@ admission and effect flags and preserved interrupted/failed M attempts. The
 distinguishes production-column readiness from earlier rebuilt-level checks.
 All 17 assay flags and both diagnostic conventions remain preserved.
 
-The [N1 status index](../t07-backend-qualification/n1.md) points to the unchanged
+The [N1 status index][n1-status] points to the unchanged
 governing protocol. Regional/pathway inference, clinical validation and the
 wider P1 decision remain outside this completion. `T02.results` stays
 `in_progress` in the canonical dependency graph. `WP-KABUKI-CPG-01` groups this
@@ -42,14 +42,15 @@ its repository delivery is received through [PR #206][delivery-pr]. The
 all seven passing PR checks and 44/44 receiving Strict checks. The package
 is marked `received`; its historical writer paths are released.
 
-[canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
-[primary-m]: ../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
-[fixed-column]: ../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
-[completion]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.json
-[completion-report]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.md
+[canonical-history]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[primary-m]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
+[fixed-column]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
+[completion]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/kabuki-cpg-completion-2026-12-10.json
+[completion-report]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/kabuki-cpg-completion-2026-12-10.md
 
 [delivery-pr]: https://github.com/edithatogo/rare-venomics/pull/206
-[delivery]: ../../../research/qualification/kabuki-cpg-receiving-main-2026-12-11.json
+[delivery]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/kabuki-cpg-receiving-main-2026-12-11.json
+[n1-status]: https://github.com/edithatogo/rare-venomics/blob/main/conductor/tracks/t07-backend-qualification/n1.md
 
 ## 12 December bounded scientific use
 
@@ -60,11 +61,14 @@ row-plus-column models show Pearson correlations of 0.490168, 0.246570 and
 effect/model sensitivity; no regional test, pathway or clinical claim is added.
 The broader T02.results milestone remains in_progress.
 
-[Aggregate results and limits](../../../research/qualification/scientific-use-2026-12-12/README.md)
-and [source/result/review identities](../../../research/qualification/scientific-use-2026-12-12/receiving.json)
+[Aggregate results and limits][scientific-use-readme]
+and [source/result/review identities][scientific-use-receiving]
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+
+[scientific-use-readme]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/scientific-use-2026-12-12/README.md
+[scientific-use-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/scientific-use-2026-12-12/receiving.json
 
 ## 16 December reconciliation
 
@@ -80,4 +84,4 @@ package `WP-T02-SELECTED40-BUNDLE-BUILDER-01` (PR #363,
 synthetic calibration merged) remains active until real cohort admission and
 empirical execution are independently received.
 
-[wave12-rec]: ../../../research/qualification/wave12-receiving-2026-12-16/receiving.json
+[wave12-rec]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/wave12-receiving-2026-12-16/receiving.json
