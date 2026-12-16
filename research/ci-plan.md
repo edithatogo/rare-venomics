@@ -105,13 +105,14 @@ exclude test files; retain genuine reports for provider upload.
 Default base is `origin/main`; `--base REF` or `VERIFY_BASE` records an exact
 commit. CI selects PR base, merge-group base, previous push commit, then `HEAD^`
 as fallback. Missing base/report fails. [Codecov](../codecov.yml) requires patch
-**90%** and project `auto` with **1%** threshold. Project regression and provider
-acceptance remain distinct from local measurement or successful upload.
+**90%** and project `auto` with **1%** threshold. Project regression and
+provider acceptance remain distinct from local measurement or successful upload.
 
 [Planning scope](../scripts/verify_scope.py) applies only to a direct-main PR
 with added/modified regular Markdown in `conductor/` or `research/`, excluding
 `research/releases/`. Unstaged/untracked files, deletions, renames, nonregular
-modes, submodules, code, other paths and unknown/stacked scope get full checking.
+modes, submodules, code, other paths and unknown/stacked scope get full
+checking.
 Only catalogue supplemental debug/release modes may be not applicable;
 instrumented catalogue coverage and every other gate still run. Non-PR runs
 remain full. Record scope and actual timings before proposing any expansion.
@@ -119,7 +120,8 @@ remain full. Record scope and actual timings before proposing any expansion.
 ## Hosted and official-device lanes
 
 [Strict CI](../.github/workflows/ci.yml) handles PRs, main pushes, merge groups,
-weekly schedules and manual dispatch on Ubuntu 24.04, with immutable action pins,
+weekly schedules and manual dispatch on Ubuntu 24.04, with
+immutable action pins,
 full history, no persisted credentials and cancellation of superseded runs in
 the same concurrency group. The strict job has a 45-minute limit; dependency
 review/privacy use separate bounded jobs. Permissions are read-only except
@@ -131,7 +133,8 @@ receive the same pinned tooling.
 
 On PRs, an ephemeral hosted checkout creates an actual local commit through the
 installed native hook on the exact current-base merge tree. It verifies base
-ancestry and tree equality, preserves replay evidence and restores the candidate.
+ancestry and tree equality, preserves replay evidence and
+restores the candidate.
 API staging alone is not acceptance. The replay uses no remote push or GitHub
 write token. The ordinary strict step runs only on non-PR events, avoiding a
 second full invocation inside the PR job.
@@ -179,7 +182,8 @@ git config --local --get core.hooksPath
 
 Expected path: `.githooks`. Installation checks the clean pinned checkout,
 isolated Python 3.15.2, Gitleaks 8.30.1 and executable wrapper, preserving
-conflicting hooks for integration. Stage the complete candidate: partial staging,
+conflicting hooks for integration. Stage the complete candidate:
+partial staging,
 untracked candidates and abnormal index entries are rejected. The hook scans
 the actual staged tree, runs strict verification and proves index/HEAD/worktree
 unchanged. Failures block the commit; no bypass or cached-success substitution.
@@ -189,12 +193,15 @@ retains alternate-index handling and the separate server-side boundary.
 ## Receiving and other execution lanes
 
 Use the existing protected PR route with current-base `strict-verification`,
-`privacy-and-secrets`, `dependency-review`, `codecov/patch`, applicable specialised
+`privacy-and-secrets`, `dependency-review`, `codecov/patch`, applicable
+specialised
 checks and independent exact-candidate review. Preserve zero mandatory approving
-human reviews. [Ruleset evidence](qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement)
-records historical enforcement; re-observe actual checks/settings at integration.
+human reviews. [Ruleset evidence][ruleset-evidence]
+records historical enforcement; re-observe actual checks/settings at
+integration.
 Verify changed blobs and receiving-main execution before claiming delivery.
-Merged status, generated reports and earlier successful sources are insufficient.
+Merged status, generated reports and earlier successful sources are
+insufficient.
 
 Follow [hosted-first policy](local-development.md): free standard hosted runners
 for eligible work; actual official-device qualification only for its documented
@@ -222,33 +229,47 @@ dataset/third-party rights. Earlier inspected revisions and receipts remain in
 
 These headings preserve existing links to matching sections in the unchanged
 original contract. [The history index](../conductor/policy/history/README.md)
-provides the pinned GitHub rendering and source/digest. Old receipts do not
+provides the pinned GitHub rendering and source/digest. Old receipts do
+not
 attest today's changed bytes or instruct repetition of completed repairs.
 
 ### 4 December — conservative change-aware PR verification (candidate)
 
-[Historical scope candidate and failures](../conductor/policy/history/2026-12-10-ci-plan.md.txt).
+[Historical scope candidate and failures][hist-4dec-scope].
 
-### 4 December — accepted full-scope implementation and first planning-only canary
+### 4 December — accepted full-scope implementation and first
+planning-only canary
 
-[Historical receiving and canary criteria](../conductor/policy/history/2026-12-10-ci-plan.md.txt).
+[Historical receiving and canary criteria][hist-4dec-receiving].
 
-### 5 December — observed planning-only qualification and hosted bootstrap candidate
+### 5 December — observed planning-only qualification and hosted
+bootstrap candidate
 
-[Historical planning result and bootstrap candidate](../conductor/policy/history/2026-12-10-ci-plan.md.txt).
+[Historical planning result and bootstrap candidate][hist-5dec-planning].
 
 ### 5 December — observed bootstrap qualification
 
-[Historical bootstrap qualification](../conductor/policy/history/2026-12-10-ci-plan.md.txt).
+[Historical bootstrap qualification][hist-5dec-bootstrap].
 
 ### 5 December — T00.11 receiving-main qualification
 
-[Historical T00.11 receiving evidence](../conductor/policy/history/2026-12-10-ci-plan.md.txt).
+[Historical T00.11 receiving evidence][hist-5dec-t0011].
 
 ### 7 December — coordinated strict-verifier and runner repair
 
-[Historical diagnostic/version failures](../conductor/policy/history/2026-12-10-ci-plan.md.txt).
+[Historical diagnostic/version failures][hist-7dec-diag].
 
 ### 7 December — actual coordinated repair integration
 
-[Historical repaired candidate and receiving outcomes](../conductor/policy/history/2026-12-10-ci-plan.md.txt).
+[Historical repaired candidate and receiving outcomes][hist-7dec-repair].
+
+[hist-4dec-scope]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
+[hist-4dec-receiving]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
+[hist-5dec-planning]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
+[hist-5dec-bootstrap]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
+[hist-5dec-t0011]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
+[hist-7dec-diag]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
+[hist-7dec-repair]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
+[ruleset-evidence]:
+  qualification/strict-ci-2026-11-22.md#29-november--
+  required-merge-check-enforcement

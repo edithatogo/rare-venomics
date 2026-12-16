@@ -296,8 +296,9 @@ original Hugging Face dataset identifier is retained for immutable release
 continuity.
 
 [n1-status]: conductor/tracks/t07-backend-qualification/n1.md
-[canonical-history]: research/qualification/canonical-kabuki-admission-discovery-
-history-receiving-2026-12-10.json
+[canonical-history]:
+  research/qualification/canonical-kabuki-admission-discovery-
+  history-receiving-2026-12-10.json
 [t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
 [cpg-results]: research/qualification/kabuki-cpg-completion-2026-12-10.md
 [pr203-receiving]: https://github.com/edithatogo/rare-venomics/pull/203
@@ -318,5 +319,6 @@ history-receiving-2026-12-10.json
   research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md
 [current-use-rights]: 
   research/qualification/v02-owner-rights-2026-12-14.json
-[current-use-record]: 
-  research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json
+[current-use-record]:
+  research/qualification/acquisition-admission-2026-12-08/
+  institutional-current-use.json

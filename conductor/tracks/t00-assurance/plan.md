@@ -100,8 +100,9 @@ The [14 December offline replay][mutations] binds the unchanged scripts at
 temporary directory the ten baseline tests passed and all eleven faults
 were detected. Neither attempt changes the production safeguards.
 
-[mutations]: 
-  ../../../research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json
+[mutations]:
+  ../../../research/qualification/assurance-continuity-2026-12-11/
+  mutation-replay-2026-12-14.json
 
 ## A06 — release assurance
 
@@ -128,8 +129,9 @@ distinct from queue CPU and incident MTTR. PR #211 removes duplicate
 Dependabot after actual merged Renovate updates and shared-policy inheritance
 were verified. Dashboard #18 updated at 2026-12-10T23:54:11Z after removal and
 reflects the changed FAIR, publisher and assurance workflows: 34 applicable
-Actions paths, 39 dependency files and 231 declarations. That observation omitted
-the two FAIR requirements files. PR #214 repaired discovery. Central PR #423
+Actions paths, 39 dependency files and 231 declarations. That observation
+omitted the two FAIR requirements files. PR #214 repaired
+discovery. Central PR #423
 received the consumer row at `ea335c0cead1` on 12 December. A separate
 [13 December readback][provider] matches all 17 runtime pins and the build
 pin at `cac228d` after the PR #258 update. These observations supersede
@@ -137,8 +139,9 @@ only the earlier discovery and registry gaps. Preserve prior failures,
 HTTP 429 history, schedules and incomplete storage samples. No estate-wide
 coverage or acceptance of failed scientific jobs is implied.
 
-[provider]: 
-  ../../../research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json
+[provider]:
+  ../../../research/qualification/assurance-continuity-2026-12-11/
+  provider-readback-receiving.json
 
 ## A08 — Hub assurance
 
@@ -157,8 +160,9 @@ Both unknowns now report safe; 26 remain queued. Antivirus sub-results
 cannot substitute for the aggregate disposition. The other 245 were not
 rechecked.
 
-[scan]: 
-  ../../../research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
+[scan]:
+  ../../../research/qualification/assurance-continuity-2026-12-11/
+  hub-scan-followup-2026-12-14.json
 
 BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
 activation, new source rights and new scientific admission are not claimed.
@@ -211,14 +215,16 @@ The dated entries below retain their original pending states and failures.
 The current boundary above supersedes their status descriptions without
 rewriting their evidence.
 
-[evidence]: 
+[evidence]:
   ../../../research/qualification/assurance-2026-12-11/README.md
-[continuity]: 
+[continuity]:
   ../../../research/qualification/assurance-continuity-2026-12-11/README.md
-[receiving]: 
-  ../../../research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json
-[repair]: 
-  ../../../research/qualification/assurance-continuity-2026-12-11/requirements-repair.json
+[receiving]:
+  ../../../research/qualification/assurance-continuity-2026-12-11/
+  receiving-reconciliation.json
+[repair]:
+  ../../../research/qualification/assurance-continuity-2026-12-11/
+  requirements-repair.json
 
 ## Observed first qualification failures — 9 December
 
@@ -472,9 +478,10 @@ Strict checks must run on the integrated candidate. Keep this PR a
 qualification draft while actual consumer health fails; these component
 repairs do not establish policy adoption or clear the separate SAST hold.
 
-[renovate]: 
+[renovate]:
   ../../../research/qualification/assurance-2026-12-11/review-renovate-gate.json
-[refresh]: 
+[refresh]:
   ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json
-[github-readback]: 
-  ../../../research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json
+[github-readback]:
+  ../../../research/qualification/assurance-continuity-2026-12-11/
+  main-policy-2026-12-13.json
