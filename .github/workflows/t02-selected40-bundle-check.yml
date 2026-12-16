@@ -1,0 +1,96 @@
+# SPDX-License-Identifier: Apache-2.0
+name: T02 selected40 bundle builder check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/t02-selected40-bundle-check.yml
+      - scripts/t02_selected40_bundle_builder.py
+      - scripts/tests/test_t02_selected40_bundle_builder.py
+      - scripts/t02_regional_pathway_runner.py
+      - scripts/t02_regional_pathway_inference.py
+      - scripts/t02_dmr_pathway_harness.py
+      - research/qualification/t02-selected40-bundle-builder-2026-12-16/README.md
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/t02-selected40-bundle-check.yml
+      - scripts/t02_selected40_bundle_builder.py
+      - scripts/tests/test_t02_selected40_bundle_builder.py
+      - scripts/t02_regional_pathway_runner.py
+      - scripts/t02_regional_pathway_inference.py
+      - scripts/t02_dmr_pathway_harness.py
+      - research/qualification/t02-selected40-bundle-builder-2026-12-16/README.md
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode (verify-roundtrip)
+        required: true
+        default: verify-roundtrip
+        type: choice
+        options:
+          - verify-roundtrip
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t02-selected40-bundle-check-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  t02-selected40-bundle-check:
+    name: T02 selected40 bundle unit tests and round-trip check
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run T02 selected40 bundle builder unit tests
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m unittest scripts/tests/test_t02_selected40_bundle_builder.py -v
+      - name: Execute T02 selected40 round-trip verification
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'verify-roundtrip' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ "$EVENT_NAME" = "workflow_dispatch" ] && [ "$RUN_MODE" != "verify-roundtrip" ]; then
+            echo "Unsupported T02 selected40 bundle mode: $RUN_MODE" >&2
+            exit 1
+          fi
+          out_dir="$RUNNER_TEMP/t02-selected40-bundle-out"
+          python3 scripts/t02_selected40_bundle_builder.py verify-roundtrip \
+            --output-dir "$out_dir"
+      - name: Upload T02 selected40 bundle receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: t02-selected40-bundle-check-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/t02-selected40-bundle-out/
+          if-no-files-found: error
+          retention-days: 14
