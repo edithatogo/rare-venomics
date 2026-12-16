@@ -2,6 +2,17 @@
 name: Dense retrieval CPU pilot
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/dense-retrieval.yml
+      - scripts/dense_retrieval.py
+      - scripts/dense_encoder.py
+      - scripts/tests/test_dense_retrieval.py
+      - scripts/tests/test_dense_encoder.py
+      - tools/dense-retrieval/**
+      - tools/triage-reranker/requirements-linux-x64-py312.lock
+      - research/qualification/dense-retrieval-2026-12-17/**
   pull_request:
     branches: [main]
     paths:

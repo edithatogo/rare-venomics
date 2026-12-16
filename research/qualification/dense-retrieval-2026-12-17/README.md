@@ -3,14 +3,15 @@
 This directory contains public development queries for
 [WP-DENSE-RETRIEVAL-01](../../../conductor/work-packages/WP-DENSE-RETRIEVAL-01.json).
 The corpus comes from the existing Conductor manifest loader and the received
-advisory candidate catalogue. The existing dependency graph owns readiness. The initial implementation base is
+advisory candidate catalogue. The existing dependency graph owns readiness.
+The initial implementation base is
 `a615dee9ec0462b770a2552c9fd1f093f53414d6`. The staged candidate incorporates
 received observer PR #367 and reranker PR #368 from main
 `d6b07221df25a424060c68f822016cb9bddc62ef`.
 
 ## What is measured
 
-The opt-in/public-PR CPU workflow compares the full-corpus lexical ranking,
+The manual, public-PR and matching-main CPU workflow compares lexical ranking,
 normalised dense similarity and reciprocal-rank fusion. Two explicit package
 identifier controls test deterministic priority. Thirteen judged queries were
 written from public package descriptions, and two queries have no relevance
