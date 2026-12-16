@@ -116,7 +116,31 @@ The [review record][review] distinguishes completed independent review,
 interrupted attempts and remaining checks. Current candidate and receiving
 observations belong to the associated PR and CI evidence. This preparation
 record does not itself assert full-suite, hosted or receiving acceptance.
-Unmeasured benchmark wall time and peak memory remain unavailable.
+A subsequent [local execution record](local-execution.json) binds the
+formatted code and actual Python 3.15.2 checks: 17 tests passed with warnings
+as errors, focused statement/branch coverage was 99.28%, and Ruff lint and
+format checks passed. The formatter correction preserves both complete
+Python ASTs, as independently verified. The initial source passed Pyright.
+Three subsequent formatted-source checks ended with code 247 and no checker
+diagnostics. After removing redundant task-owned environments, the same
+formatted source passed Pyright with zero errors or warnings. The prior
+failures remain recorded; their causal mechanism is not established.
+Initial formatting and coverage-command failures also remain recorded.
+
+The actual 302-run CLI replay reproduced the reference scores. One local
+Linux Python invocation took 0.0593 seconds and used 20,984 KiB peak RSS.
+These measurements exclude environment setup and describe this local run;
+they are not GitHub Actions performance or neural-model measurements.
+The full verifier passed contracts, workflow lint and both Rust formatting
+checks, then failed during Rust dependency preparation when the shared
+workspace filled. Its receipt write also failed and left truncated JSON.
+The execution record retains the transcript and failed-step details; the
+unreached gates remain unqualified. Two redundant task-owned Python
+environments were removed afterward to leave room for evidence. Other
+workspaces and source files were preserved.
+
+Full current-candidate verification, hosted replay and receiving checks
+remain separate required evidence.
 
 ## Interpretation and next decision
 

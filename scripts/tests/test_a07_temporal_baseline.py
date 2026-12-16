@@ -103,9 +103,7 @@ class TestTemporalContract(unittest.TestCase):
         for model, (brier, log_loss) in expected.items():
             self.assertAlmostEqual(result["scores"]["models"][model]["brier_score"], brier)
             self.assertAlmostEqual(result["scores"]["models"][model]["log_loss"], log_loss)
-        failure_families = [
-            row["path"] for row in result["per_workflow"] if row["failure_count"]
-        ]
+        failure_families = [row["path"] for row in result["per_workflow"] if row["failure_count"]]
         self.assertEqual(failure_families, [".github/workflows/repository-assurance.yml"])
         for flag in (
             "promotes_a07",
@@ -354,14 +352,10 @@ class TestBoundedCli(unittest.TestCase):
             receipt = output.read_bytes()
             with contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(baseline.main([*args, "--output", str(output)]), 2)
-                self.assertEqual(
-                    baseline.main([*args, "--output", str(source), "--overwrite"]), 2
-                )
+                self.assertEqual(baseline.main([*args, "--output", str(source), "--overwrite"]), 2)
             self.assertEqual(source.read_bytes(), raw)
             self.assertEqual(output.read_bytes(), receipt)
-            self.assertEqual(
-                baseline.main([*args, "--output", str(output), "--overwrite"]), 0
-            )
+            self.assertEqual(baseline.main([*args, "--output", str(output), "--overwrite"]), 0)
             linked_output = root / "linked.json"
             linked_output.symlink_to(output)
             with contextlib.redirect_stderr(io.StringIO()):
@@ -404,9 +398,7 @@ class TestBoundedCli(unittest.TestCase):
             ):
                 source.write_bytes(invalid)
                 with self.subTest(size=len(invalid)), self.assertRaises(ValueError):
-                    baseline.run_benchmark(
-                        source, hashlib.sha256(invalid).hexdigest(), SOURCE_SHA
-                    )
+                    baseline.run_benchmark(source, hashlib.sha256(invalid).hexdigest(), SOURCE_SHA)
 
     def test_cli_rejection_does_not_echo_unrestricted_source_fields(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -87,11 +87,7 @@ def _validated_runs(snapshot: object) -> tuple[dict[str, Any], list[Run]]:
         if type(attempt) is not int or not 1 <= attempt <= MAX_GITHUB_ID:
             raise ValueError(f"Run {run_id} requires a bounded positive integer run_attempt")
         path = raw.get("path")
-        if (
-            not isinstance(path, str)
-            or len(path) > 200
-            or WORKFLOW_PATH_RE.fullmatch(path) is None
-        ):
+        if not isinstance(path, str) or len(path) > 200 or WORKFLOW_PATH_RE.fullmatch(path) is None:
             raise ValueError(f"Run {run_id} requires a bounded workflow filename")
         if raw.get("event") != "push" or raw.get("head_branch") != "main":
             raise ValueError(f"Run {run_id} is outside the frozen main-push cohort")
@@ -176,9 +172,7 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
     groups: dict[str, list[Run]] = defaultdict(list)
     for run in runs:
         groups[run.head_sha].append(run)
-    prediction_times = {
-        head: min(run.created for run in group) for head, group in groups.items()
-    }
+    prediction_times = {head: min(run.created for run in group) for head, group in groups.items()}
     ordered_heads = sorted(groups, key=lambda head: (prediction_times[head], head))
     cutoff = (
         prediction_times[ordered_heads[len(ordered_heads) * 7 // 10]]
@@ -211,9 +205,7 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
         if reason is None:
             eligible.append(run)
         else:
-            excluded.append(
-                {"run_id": run.run_id, "head_sha": run.head_sha, "reason": reason}
-            )
+            excluded.append({"run_id": run.run_id, "head_sha": run.head_sha, "reason": reason})
     warmup = [run for run in eligible if partitions[run.head_sha] == "warmup"]
     evaluation = [run for run in eligible if partitions[run.head_sha] == "evaluation"]
     enough_data = bool(warmup and evaluation)
@@ -228,9 +220,7 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
         if enough_data
         else {}
     )
-    previous = {
-        run_id: history[-1] if history else None for run_id, history in histories.items()
-    }
+    previous = {run_id: history[-1] if history else None for run_id, history in histories.items()}
     warmup_workflows = {run.workflow for run in warmup}
     predictions: list[dict[str, Any]] = []
     if enough_data:
@@ -258,8 +248,7 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
                 else rate
             )
             transition_pairs = [
-                [cast(Run, previous[prior.run_id]).run_id, prior.run_id]
-                for prior in transitions
+                [cast(Run, previous[prior.run_id]).run_id, prior.run_id] for prior in transitions
             ]
             predictions.append(
                 {
@@ -324,9 +313,7 @@ def benchmark_snapshot(snapshot: object) -> dict[str, Any]:
             "cutoff_utc": cutoff.isoformat() if cutoff is not None else None,
             "source_commit_group_count": len(groups),
             "warmup_heads": sorted(head for head in groups if partitions[head] == "warmup"),
-            "evaluation_heads": sorted(
-                head for head in groups if partitions[head] == "evaluation"
-            ),
+            "evaluation_heads": sorted(head for head in groups if partitions[head] == "evaluation"),
             "purged_heads": sorted(head for head in groups if partitions[head] == "purged"),
             "warmup_eligible_run_count": len(warmup),
             "warmup_eligible_head_count": len({run.head_sha for run in warmup}),

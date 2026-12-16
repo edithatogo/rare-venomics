@@ -1,0 +1,514 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-A07-TEMPORAL-BASELINE-01",
+  "observed_at_utc": "2026-12-16T22:16:15.234570+00:00",
+  "source_parent_revision": "36cb0b904562140753b66607f56fa39160ab0016",
+  "receiving_base_revision": "d6b07221df25a424060c68f822016cb9bddc62ef",
+  "scope": "Actual focused execution on formatted source; not full-suite, native-hook, hosted or receiving acceptance",
+  "source_files_sha256": {
+    "scripts/a07_temporal_baseline.py": "c11c336ee2fd91685dcc6950b02f90cdfb3b740670b6595dc383e65fd59f4a23",
+    "scripts/tests/test_a07_temporal_baseline.py": "6df888e7e7fe9f671c5502a726353206d6987f82c3a4b1526dc3c20609353b68"
+  },
+  "source_git_blobs": {
+    "scripts/a07_temporal_baseline.py": "3e0acc03996c98e6f69c9c9b2b9fb771985a56a4",
+    "scripts/tests/test_a07_temporal_baseline.py": "f7bd27eee4483dce30d0f54bc6ccc0a861dff40d"
+  },
+  "python_checks": [
+    {
+      "name": "ruff_lint",
+      "version": "0.15.13",
+      "command": "python -m ruff check scripts/a07_temporal_baseline.py scripts/tests/test_a07_temporal_baseline.py",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    },
+    {
+      "name": "ruff_format",
+      "version": "0.15.13",
+      "command": "python -m ruff format --check scripts/a07_temporal_baseline.py scripts/tests/test_a07_temporal_baseline.py",
+      "exit_code": 0,
+      "output": "2 files already formatted"
+    },
+    {
+      "name": "pyright_initial_published_source",
+      "version": "1.1.414",
+      "source_revision": "36cb0b904562140753b66607f56fa39160ab0016",
+      "command": "python -m pyright scripts/a07_temporal_baseline.py scripts/tests/test_a07_temporal_baseline.py",
+      "exit_code": 0,
+      "output": "0 errors, 0 warnings, 0 informations"
+    },
+    {
+      "name": "pyright_formatted_source",
+      "version": "1.1.414",
+      "command": "python -m pyright scripts/a07_temporal_baseline.py scripts/tests/test_a07_temporal_baseline.py",
+      "exit_code": 247,
+      "output": "",
+      "status": "failed_without_diagnostics",
+      "attempt_count": 3,
+      "diagnostics": "Version probe succeeded. The normal command, direct repeat and a 512 MiB Node heap-bound repeat ended 247 without checker diagnostics. Cause remains unknown; no current-source type-check pass is inferred from AST equivalence."
+    },
+    {
+      "name": "pyright_formatted_source_after_task_cache_cleanup",
+      "version": "1.1.414",
+      "command": "python -m pyright scripts/a07_temporal_baseline.py scripts/tests/test_a07_temporal_baseline.py",
+      "exit_code": 0,
+      "output": "0 errors, 0 warnings, 0 informations",
+      "scope": "Same formatted code hashes; observed after removing two redundant task-owned virtualenvs. Earlier exit247 attempts remain failures; causal mechanism not established."
+    }
+  ],
+  "tests": {
+    "python_version": "3.15.2",
+    "command": "PYTHONWARNINGS=error COVERAGE_FILE=artifacts/verification/temporal-local/.coverage python -m coverage run --branch --source=a07_temporal_baseline -m unittest discover -s scripts/tests -p test_a07_temporal_baseline.py -v",
+    "exit_code": 0,
+    "test_count": 17,
+    "output": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/e33ac738c434/rare-venomics-candidate/pyproject.toml\ntest_bounded_reader_hash_paths_and_strict_json (test_a07_temporal_baseline.TestBoundedCli.test_bounded_reader_hash_paths_and_strict_json) ... ok\ntest_cli_output_receipt_and_write_protection (test_a07_temporal_baseline.TestBoundedCli.test_cli_output_receipt_and_write_protection) ... ok\ntest_cli_rejection_does_not_echo_unrestricted_source_fields (test_a07_temporal_baseline.TestBoundedCli.test_cli_rejection_does_not_echo_unrestricted_source_fields) ... ok\ntest_insufficient_data_cli_exits_one_and_module_entrypoint (test_a07_temporal_baseline.TestBoundedCli.test_insufficient_data_cli_exits_one_and_module_entrypoint) ... ok\ntest_json_input_is_not_mutated (test_a07_temporal_baseline.TestBoundedCli.test_json_input_is_not_mutated) ... ok\ntest_boundary_group_is_purged_including_its_completed_sibling (test_a07_temporal_baseline.TestTemporalContract.test_boundary_group_is_purged_including_its_completed_sibling) ... ok\ntest_extending_snapshot_can_change_split_and_history (test_a07_temporal_baseline.TestTemporalContract.test_extending_snapshot_can_change_split_and_history) ... ok\ntest_future_labels_and_unchanged_cutoff_preserve_predictions (test_a07_temporal_baseline.TestTemporalContract.test_future_labels_and_unchanged_cutoff_preserve_predictions) ... ok\ntest_hand_calculated_probabilities_and_prequential_scores (test_a07_temporal_baseline.TestTemporalContract.test_hand_calculated_probabilities_and_prequential_scores) ... ok\ntest_insufficient_data_has_null_scores (test_a07_temporal_baseline.TestTemporalContract.test_insufficient_data_has_null_scores) ... ok\ntest_malformed_metadata_is_rejected (test_a07_temporal_baseline.TestTemporalContract.test_malformed_metadata_is_rejected) ... ok\ntest_nondecisive_and_active_rows_are_accounted_for (test_a07_temporal_baseline.TestTemporalContract.test_nondecisive_and_active_rows_are_accounted_for) ... ok\ntest_real_snapshot_counts_scores_and_honesty (test_a07_temporal_baseline.TestTemporalContract.test_real_snapshot_counts_scores_and_honesty) ... ok\ntest_sibling_workflows_share_first_commit_prediction_time (test_a07_temporal_baseline.TestTemporalContract.test_sibling_workflows_share_first_commit_prediction_time) ... ok\ntest_split_ignores_labels_and_reruns_never_enter_history (test_a07_temporal_baseline.TestTemporalContract.test_split_ignores_labels_and_reruns_never_enter_history) ... ok\ntest_unfinished_or_equal_timestamp_predecessor_cannot_leak (test_a07_temporal_baseline.TestTemporalContract.test_unfinished_or_equal_timestamp_predecessor_cannot_leak) ... ok\ntest_unseen_workflow_and_same_path_new_identity_use_no_old_state (test_a07_temporal_baseline.TestTemporalContract.test_unseen_workflow_and_same_path_new_identity_use_no_old_state) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 0.093s\n\nOK\n"
+  },
+  "focused_coverage": {
+    "covered_lines": 195,
+    "num_statements": 196,
+    "percent_covered": 99.27536231884058,
+    "percent_covered_display": "99",
+    "missing_lines": 1,
+    "excluded_lines": 0,
+    "percent_statements_covered": 99.48979591836735,
+    "percent_statements_covered_display": "99",
+    "num_branches": 80,
+    "num_partial_branches": 1,
+    "covered_branches": 79,
+    "missing_branches": 1,
+    "percent_branches_covered": 98.75,
+    "percent_branches_covered_display": "99"
+  },
+  "coverage_limit": "Focused measurement of one module. The uncovered executable entry line is exercised in an uninstrumented child. Full repository patch/provider coverage remains a separate gate.",
+  "benchmark": {
+    "exit_code": 0,
+    "scores": {
+      "failure_count": 16,
+      "models": {
+        "markov": {
+          "brier_score": 0.038898573308487984,
+          "log_loss": 0.17238805311591837,
+          "mean_probability": 0.20400695910772282
+        },
+        "workflow_rate": {
+          "brier_score": 0.05542178027879753,
+          "log_loss": 0.208682076268079,
+          "mean_probability": 0.21992502130813307
+        }
+      },
+      "n": 148
+    },
+    "eligible_run_count": 291,
+    "split": {
+      "cutoff_utc": "2026-12-07T21:00:50+00:00",
+      "evaluation_eligible_head_count": 55,
+      "evaluation_eligible_run_count": 148,
+      "evaluation_failure_count": 16,
+      "evaluation_heads": [
+        "00af2f55d8f3819a4a2a26290c2bc535ee65932f",
+        "01986c69b4f44104b74bdb4195fc332ff6cd5b6a",
+        "0a32b39d2474e3acdb7472eaafa92268e22e698a",
+        "1e5a69bf63b6ec3cd36975b0fcd0a9a714f59e65",
+        "2774763f569f4fcfb0026cac12739c381834b149",
+        "2bbf9da2e01233991cf78f79d067cff941b9c74e",
+        "3d020177ae3ba74d5ff5b0b47017ca581f3b7176",
+        "3f48d54e5bd04f59516dc9a0be48b81dbeb0d89b",
+        "4934623322f4e9b47edd318327e9549ac541bdb2",
+        "50493d8623cda444fa9c1f483592c3167c8c7cc5",
+        "53865d90d6943d323cc68c7b06a48caf86a44eca",
+        "550dfe374ede145d47ea7ca8c01efbd86ba22c12",
+        "56549a6066ccbd9bfe2295e2d2f30c2c9aa3b0aa",
+        "5ac224c0987388c6ce1d71807b1deba6973771b8",
+        "5c06148becc0e27fd0c9b197b2c9d9045afef865",
+        "5f537e240ca820da1c3ee0167c4ec31019277931",
+        "5fa02ad26c5cf0a172f87fcc11b60f732f7fcf0a",
+        "604f64f293b4f2e429ad00bded280d5fb4c1a10b",
+        "6c1da8a7b7b8b30ed25db3cc2f79d4d160f41764",
+        "70036e3cd57199d976113ef292e2fea863ded91b",
+        "7007811eab870dcc61aef0c093045e79de93a59d",
+        "741b773b6de7b0410789f598b6a31629e555406c",
+        "753bd82dc42592e6500709a65b1c4019a489f319",
+        "78bad17bde1cb241803e0a2775dd9a433ee576ff",
+        "7a5a7c0bc41bbea40c21dade9121d779b71ece44",
+        "7e59d25516d726c3c3fb40a2170168b1682ba0fc",
+        "7f8f9cc63ec4225eb4b04e94ffff4b384be23af1",
+        "850b83b14642ad17167d74f5f7d1262b2736d6ce",
+        "86a7d71d249248b64411e62ab713aa3b294b4543",
+        "87b91911958a786c49e220156046eacd79121b6b",
+        "8c4a6b338c9861b1db55ae00c1523e64ba61d465",
+        "8d027963783f057a821f49928baac388baae4b36",
+        "96ae0ae13795ef8fd5e5fc49adb0c4c6b0b112c2",
+        "97cdfe1d05c004f2b516219c934961b84e823315",
+        "98cbcbd768c1ce62edde1b8490f603f2cdfac888",
+        "a64f7a6d56a6c60d25b0a1a743386c36f308da02",
+        "a656defe94b2e6f5958cddcff12fddd4c1e14f91",
+        "a7d2b29f2136c8817450c51099d0987463c89a12",
+        "af26ccdd47088c275aa266cb58b6234bed25281c",
+        "b1ba6a67cafe9b7c668d32f58a2e2151c6a72e6f",
+        "b6fd7b05fdd3c450f8f4913aed218c5144ff39d8",
+        "bc7fd588a185cc3957b6fa237b7545c1b2b884a6",
+        "bd60dde635b0332a26b45f8c09d43689d4352f67",
+        "be722d5e4e6ead79a0169af1bccd9f1f9e9de180",
+        "bfd162669696fc4ea845ff0b5d13f53be1eb0ef3",
+        "c61f5d8684912f8171c34d9f56336f117dab5284",
+        "d81738b53612efffede4566839b55a6835507f39",
+        "d94bda0db910832768560defd40606841495f954",
+        "dbb85da7dc597812ff1b22da594122394c9297d5",
+        "e34a4a68f6d5f0a66102e335724a31b08de7ad15",
+        "ee47131a89af413033cbcf25dfe5d90467f90a75",
+        "f17ff1df49ae85b544d2fd6f16a4ba563155aa4d",
+        "f257b9af875a6d41d2283beccb2aa28c391cc5cb",
+        "fc490de0f6a4613c6054d0c229c7210fb85914f9",
+        "fe7873cb8fd719603496b26f3543a576d923030c"
+      ],
+      "purged_heads": [],
+      "requested_warmup_fraction": 0.7,
+      "source_commit_group_count": 183,
+      "warmup_eligible_head_count": 118,
+      "warmup_eligible_run_count": 143,
+      "warmup_failure_count": 5,
+      "warmup_heads": [
+        "0047cc0de54858d6018d44a43940c722a013665a",
+        "0423564c58ae306e295320b185bc636d83cf2035",
+        "05d0c58c8ebabe56051e5ede3cef690876df7d02",
+        "06fd197488ae1755ae7f1c951d1e84c8a1593650",
+        "07569bab0a2253fedd9b4945af39b064f99d1c6b",
+        "098a330517210d90a88512de12490a9f193764d4",
+        "0a162a039b6421d6c45764e8e7806dfc92e36011",
+        "0d3c0b42c790af3be101c8eff885644a28cc2575",
+        "0e68d158af1f8fc424fb774d7990ac2cbbdedeea",
+        "0e7ccafe8214b33dea7b91178a372f4dfc86beef",
+        "11ce72351bfba6db344231129c95a7a182cfd4cc",
+        "13b94c8dc377690b2090150247f7b9a03c14e65f",
+        "1a91b6568cdc63edfc27141c61b5e72d21571413",
+        "1d9b2c79f69f0d56e85fade24e92bec8bd85e39b",
+        "1f2c097932dddfaa07c63ffdde83ef8b0039579a",
+        "1fa76e91ff9751f80d1b5d530b7851e2e89f9f3c",
+        "23019d1d1a88a26e7cc696f38c45ebb3bbf26ae9",
+        "24d620a85530dad97e7226227a419cf3309e203c",
+        "2887190af4e36344035976874a3a861b18a844a0",
+        "2ee264fe9891730b30703ff68e2991f44d17ed75",
+        "2ffa560104397a722e4ca9f5b4e657b64583fae1",
+        "30c89af204c06a2f0b4543fbb5854673eb4e3ddd",
+        "3901745652f888332292737bc632c06e26fd0e74",
+        "3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3",
+        "3e3d37ef7c7ba8347c86306da9dff06d97730472",
+        "4126bb274c64bb4373b01d4e07c10581cc890fd5",
+        "4162111f38e63ca21d811d7df2e628239297bc8d",
+        "44ff74101b862f600cd793d0b4811a76fb72cf25",
+        "4d18daee795f1352afed863c25a428616dc15836",
+        "4d775410428268a2f5f4f022b5e9d29ba17208ab",
+        "4fb2a37cef66422c407acbf1bd24daf2c1139ce1",
+        "5079d5fa1bb81e1482a0954d567089231f6d8ef4",
+        "526dee95e9c8cef3970d68dba7d9fa256ff2a0db",
+        "55341f42359ba69e95570ec0064ee5a7197f59eb",
+        "56e189353d29ed5e71e23ee40daa2599faed4b14",
+        "586dc3409712ec124254b80223cf528051437f8b",
+        "586ea02308a4f30d0ac1cd067637474578385b30",
+        "5a10b8b3df8ab0d41df51f0fb2beea47e5033008",
+        "5b0f6e645b06ebc7b8a8f0103d2876da7772c574",
+        "5d0abc0038e0e2be275f55a66262029ece16c5c8",
+        "5ed704faaa96479b9176f4d7f18726d8ffda209c",
+        "602cf2653a83ed14234f8cdb720d53b8f5df7cfd",
+        "61ada467a86c15cf744e2de61601825b0350290d",
+        "63f68bbb962b73e79804ce9b70263aeeb65dfc86",
+        "652f78bdec2781545a9acdba6526ce3ab169d34e",
+        "672c6bff137b0f13189635edf2af406baa69b37a",
+        "694a79d3cdaa2510b8695f1b9bf72dd6c283e47b",
+        "6bd452abde7aff9fbf2969814dca39a0f182d18a",
+        "6daa64a4e61dfe08ee147ec4b94abeec7cd624bc",
+        "6fcb3d3fb89d38043128268eb20344af29679759",
+        "7138047db7ed86bd41392f351a44ae3ba8a7c2c4",
+        "71ee525615de188c35537dcce20ab2b177b61356",
+        "73f082b7b9cf6128d33f36edb9d24d4f0838cd8f",
+        "77bf0a410356dd3cd739823d435d11aa252d1a38",
+        "8259b341521e27361a413e8093cc7acbf9b8af4b",
+        "82783853e2fa97c79efe06300aa17f5a523093ae",
+        "838dff8fceaabe4c82217e13269265f00ef37de4",
+        "87fcc36b11e0ceefb0e072154c9254a56c303583",
+        "8a0d944282d26d3021e37019c04aafa970c1f1f3",
+        "9048aa3e18d2bd662e609c3f8cb589f78955919b",
+        "908b17af7c67b19f01837891b626c5d10baf0c20",
+        "90b8572bd6316d64d223e2eeba6ba1c1fe59d87a",
+        "922a38a513b12831b6dcfd0409703f44d9bc2fc8",
+        "92639afe9b219e2814bbedf4faffa9e2b3bb882f",
+        "9480311be20d51962ed9ce41684bf0bb56440f95",
+        "99ea84a230122473386ba775bbdc6cb8bf1f4401",
+        "9d8457554285c7a21a9b3227f40b3dadc826e98b",
+        "9edebc43297c57d4731cb216e90bbc0243e03ac4",
+        "9fbacf33fffec896ef62cdfde822dd323ebf5187",
+        "a1b84fe4adf2c50edd71d7f13c3b12acc788091a",
+        "a24c289837b39161c51b374815dfafc862a9f4f7",
+        "a2b60cf1f4feb341872047290f6d0342e62c2d23",
+        "a44ff78751f85f4108810e8eabedf3767979c381",
+        "a4a50586dec4e2c14e69a65397d4dbc432613cdd",
+        "a4db63062aca87de03368749d44a173eaa6f011b",
+        "a5c9426b3f347f12f4e146195fe3eb4e8c48c869",
+        "a6321cec71a0d863da5aaca9627703313b861624",
+        "aa2d24502cd0dffc070a5c9c09651d95c5b516e8",
+        "ae906efdab6718a1bfd4ae3a604c9ae76266d2da",
+        "af9c695068f08de3ee4afd2d79cd41decca00be4",
+        "b178fc753d5ff1f662662ba6541ff88fad88d2a7",
+        "b666d390ab016c023e1d9fcec8b14d9b07c22c53",
+        "b73d9bacde7a93fab76589674e26916ed750ffcc",
+        "b874d8cca79d8196d26ad1a515070048c2afedb8",
+        "bc1ba19010e43d780f72f0b65bc62174b2327f8d",
+        "bc6c24cce111a02b8814c74e075a9ade54a848cf",
+        "bcccd781fea89895c0ca1e4af1ea43f8d45e1073",
+        "bd62bf656fa43822c26183cdd278370a3f3a2fd9",
+        "bd851e5a93ea2674042b3b60dc03ff719c115257",
+        "bde6de1acde58ebc5ff2adc9dc1b1939d1a649a9",
+        "c63f4741a0e7ebed86fc430d68b036890205c845",
+        "c6ec7e1fdc84516726e743ab4bcd0c428a3bedd0",
+        "c6f93c6f296823b5e51c3893726a054371a91049",
+        "c7f8614bcd8e16d57fe03c25d25bf8b5c12cad2c",
+        "c86ddda6755d2441bd7bfe986a4b912f88e352b8",
+        "caa83d227d7a2057dd434df1ae7b953db4fa059c",
+        "cdda3506cc508541ef0104509c66d93e6e745d44",
+        "d28df97f42ddb44858969e8b97cfa2bc7fcd3da0",
+        "d325cdbb59eb0f8e1f77031116d3144a85e0a2b7",
+        "d34a40372787538f685d38c25e6bcc33ea11f7b9",
+        "dc2433ddb9d5778ce2a1df37b1d001068209d19a",
+        "de1ad9b4ca1564d49d5072b878008efd4c6356f4",
+        "de4ba1d1b104d223f503ebe4d650d081e81f4cf1",
+        "dfd4fbef920b3a00350444346751377f26586aa6",
+        "dfe03a52dd90ee8b20f202122e69a3fe36739467",
+        "e088820af532323e63fcc16d3dae43d98256ee39",
+        "e13fa615ec4be10a1a23f4952856a9dba3741eb7",
+        "e2e63531c89cbf5c7344703c12ea8cee85401f3b",
+        "e32e8917aed52e72828cb6cb1fa505da67aef516",
+        "e3e83d95e46dec61dfae4f5057c1dd65eb33409f",
+        "e954b3e3f65507c2c10b48097c978380929c3a84",
+        "e9c5d86ca9fa2862ea6818e02198dc86f776f5e0",
+        "ea837b0c02e27234aeb3406e20bef00ed7095476",
+        "eb7708d10d0b8f863f4c5620033914aa864990f0",
+        "edf7331728071902aff6d0e7f76033473d3cc424",
+        "ef195d46c47ad97fb5427a2de44298395028bfdb",
+        "ef5ce4406fc3478349d98aa0c0822ebca9712939",
+        "ef7cdc910fbfe036f530a835087ce80d183ae00c",
+        "efaa4304812d5def58f1f330f4977c117160617f",
+        "f05308f32238a592f2b9ba2bc7af7931c61f0862",
+        "f275332226d85166a696ba4b3316353183d5f45a",
+        "f2c91d3fee7a6f4227f5ae883bf2e19f4927b7a3",
+        "f51059a5787a5366d27c50a47d0755ed11fc2e49",
+        "f571020da0ad43574b900fc80fa76811c354e025",
+        "f7ad3877d14664ae1af7452bc452486c458f8dd2",
+        "f856b18c5376f960c41144fdc29c2d158e40f82c",
+        "f88514f990039f566a1586271d3b48e43f9249ed",
+        "f9b880c85ca8253012573b5c9a2a879b27e8218f"
+      ]
+    },
+    "input_sha256": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711",
+    "output_sha256": "f3d9b8cba9d4488fa4f4d21435c07472c899374e0196e0adf3cd2d60dcdeeb50",
+    "resources": {
+      "schema_version": 1,
+      "observed_at_utc": "2026-12-16T22:13:27.451053+00:00",
+      "source_parent_revision": "36cb0b904562140753b66607f56fa39160ab0016",
+      "source_files_sha256": {
+        "scripts/a07_temporal_baseline.py": "c11c336ee2fd91685dcc6950b02f90cdfb3b740670b6595dc383e65fd59f4a23",
+        "scripts/tests/test_a07_temporal_baseline.py": "6df888e7e7fe9f671c5502a726353206d6987f82c3a4b1526dc3c20609353b68"
+      },
+      "python_version": "3.15.2",
+      "platform": "Linux",
+      "execution": "Local Linux container, one direct Python subprocess; not GitHub Actions timing",
+      "exit_code": 0,
+      "wall_seconds": 0.05929647500033752,
+      "peak_rss_kib": 20984,
+      "user_seconds": 0.037516,
+      "system_seconds": 0.018788,
+      "stdout": "",
+      "stderr": "",
+      "command": [
+        "python",
+        "scripts/a07_temporal_baseline.py",
+        "--snapshot",
+        "research/qualification/assurance-2026-12-11/operations-input.json",
+        "--expected-sha256",
+        "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711",
+        "--source-revision",
+        "36cb0b904562140753b66607f56fa39160ab0016",
+        "--output",
+        "artifacts/verification/temporal-local/benchmark-output.json"
+      ],
+      "resource_scope": "Fresh measuring process with exactly one benchmark child; no neural execution or external service"
+    }
+  },
+  "review_followup": {
+    "agent": "/root/jepa_simulation_research",
+    "mode": "Actual independent read-only separate context, same inherited model",
+    "checks": [
+      "Python 3.12.16 parsed ASTs of both complete files match published 36cb source, excluding location attributes",
+      "Complete Git diff is formatting only",
+      "git diff --check exited 0",
+      "Exactly the two expected code/test paths were modified at the time of review"
+    ],
+    "findings": []
+  },
+  "failed_attempts_retained": [
+    {
+      "kind": "ruff_format",
+      "exit_code": 1,
+      "observation": "Both Python files required formatting; repaired with pinned Ruff, then independently checked for identical AST."
+    },
+    {
+      "kind": "focused_coverage_invocation",
+      "exit_code": 1,
+      "observation": "Initial --include flag conflicted with the existing coverage source setting under warnings-as-errors. Corrected the command to --source=a07_temporal_baseline; no coverage policy changed."
+    },
+    {
+      "kind": "resource_measurement_tool",
+      "exit_code": 127,
+      "observation": "/usr/bin/time was unavailable. The measured run used standard-library resource.getrusage in a fresh parent with exactly one child."
+    }
+  ],
+  "acceptance": {
+    "full_strict_candidate_pass": false,
+    "native_hook_candidate_pass": false,
+    "hosted_candidate_pass": false,
+    "receiving_main_verified": false,
+    "scientific_admission": false,
+    "neural_model_qualified": false
+  },
+  "limitations": [
+    "Exploratory retrospective prequential comparison, not prospective prediction evidence.",
+    "All 16 evaluation failures belong to one workflow.",
+    "Single local resource measurement is not a GitHub Actions benchmark or a hardware-independent performance claim.",
+    "Source revision is the declared parent; actual executed code is bound by its hashes."
+  ],
+  "full_strict_attempt": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --base d6b07221df25a424060c68f822016cb9bddc62ef --output artifacts/verification/temporal-strict",
+    "exit_code": 1,
+    "status": "failed_and_interrupted_by_storage_exhaustion",
+    "source_digest_before_this_evidence_update": "e1b00a51bf0b96695807c8d0cab5639af4ee46ad4b39270b4605e450d7ca5bb0",
+    "observed_checks": [
+      {
+        "name": "rust-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "uv-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "cargo-llvm-cov-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "cargo-audit-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "gitleaks-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "actionlint-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "diff",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-lock",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "contracts",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "workflow-lint",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-clippy",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "rust-test-debug",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "rust-test-release",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "rust-doctests",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "rust-docs",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "sesame-rust-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "sesame-rust-clippy",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "sesame-rust-test-debug",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "sesame-rust-test-release",
+        "status": "FAILED",
+        "exit_code": 101
+      },
+      {
+        "name": "sesame-rust-doctests",
+        "status": "FAILED",
+        "exit_code": 101
+      }
+    ],
+    "transcript": "WARN `pyproject.toml` does not contain a `project` table: /workspace/scratch/e33ac738c434/rare-venomics-candidate/pyproject.toml\nrust-version: passed (0)\npython-version: passed (0)\nuv-version: passed (0)\ncargo-llvm-cov-version: passed (0)\ncargo-audit-version: passed (0)\ngitleaks-version: passed (0)\nactionlint-version: passed (0)\ndiff: passed (0)\npython-lock: passed (0)\ncontracts: passed (0)\nworkflow-lint: passed (0)\nrust-format: passed (0)\nrust-clippy: FAILED (101)\nrust-test-debug: FAILED (101)\nrust-test-release: FAILED (101)\nrust-doctests: FAILED (101)\nrust-docs: FAILED (101)\nsesame-rust-format: passed (0)\nsesame-rust-clippy: FAILED (101)\nsesame-rust-test-debug: FAILED (101)\nsesame-rust-test-release: FAILED (101)\nsesame-rust-doctests: FAILED (101)\nOSError: [Errno 28] No space left on device\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/workspace/scratch/e33ac738c434/rare-venomics-candidate/scripts/verify.py\", line 461, in <module>\n    raise SystemExit(main())\n                     ~~~~^^\n  File \"/workspace/scratch/e33ac738c434/rare-venomics-candidate/scripts/verify.py\", line 245, in main\n    check(\"sesame-rust-doctests\", [*cargo, \"test\", *sesame_common, \"--doc\"])\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/e33ac738c434/rare-venomics-candidate/scripts/verify.py\", line 197, in check\n    save()\n    ~~~~^^\n  File \"/workspace/scratch/e33ac738c434/rare-venomics-candidate/scripts/verify.py\", line 193, in save\n    receipt_path.write_text(json.dumps(receipt, indent=2) + \"\\n\", encoding=\"utf-8\")\n    ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/agent/.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/pathlib/__init__.py\", line 1008, in write_text\n    with self.open(mode='w', encoding=encoding, errors=errors, newline=newline) as f:\n         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nOSError: [Errno 28] No space left on device\n",
+    "rust_dependency_log": "    Updating crates.io index\n Downloading crates ...\n  Downloaded hyper-rustls v0.27.10\n  Downloaded serde v1.0.230\n  Downloaded idna_adapter v1.2.2\n  Downloaded icu_collections v2.4.0\n  Downloaded slab v0.4.12\n  Downloaded serde_json v1.0.157\n  Downloaded pin-project-lite v0.2.19\n  Downloaded openssl-probe v0.2.2\n  Downloaded getrandom v0.2.17\n  Downloaded clap_builder v4.6.10\n  Downloaded lru-slab v0.1.3\n  Downloaded itoa v1.0.19\n  Downloaded rustls-native-certs v0.8.5\n  Downloaded rustc-hash v2.1.3\n  Downloaded rand_pcg v0.10.3\n  Downloaded form_urlencoded v1.2.3\n  Downloaded colorchoice v1.0.5\n  Downloaded clap_derive v4.6.9\n  Downloaded chacha20 v0.10.2\n  Downloaded digest v0.11.3\n  Downloaded anstyle v1.0.14\n  Downloaded sync_wrapper v1.0.2\n  Downloaded dunce v1.0.5\n  Downloaded atomic-waker v1.1.2\n  Downloaded potential_utf v0.1.6\n  Downloaded litemap v0.8.3\n  Downloaded futures-core v0.3.34\n  Downloaded rustls-pki-types v1.16.0\n  Downloaded percent-encoding v2.3.2\n  Downloaded rand_core v0.10.1\n  Downloaded block-buffer v0.12.1\n  Downloaded find-msvc-tools v0.1.15\n  Downloaded reqwest v0.13.5\n  Downloaded quinn v0.11.12\n  Downloaded subtle v2.6.1\n  Downloaded futures-task v0.3.34\n  Downloaded cfg-if v1.0.5\n  Downloaded strsim v0.11.1\n  Downloaded is_terminal_polyfill v1.70.2\n  Downloaded anstyle-query v1.1.5\n  Downloaded cpufeatures v0.3.1\n  Downloaded sha2 v0.11.3\n  Downloaded futures-io v0.3.34\n  Downloaded displaydoc v0.2.7\n  Downloaded heck v0.5.0\n  Downloaded cfg_aliases v0.2.2\n  Downloaded anstream v1.0.0\n  Downloaded cmake v0.1.58\n  Downloaded shlex v2.0.1\n  Downloaded ipnet v2.12.2\n  Downloaded http-body v1.1.0\n  Downloaded anstyle-parse v1.0.0\n  Downloaded stable_deref_trait v1.2.1\n  Downloaded jobserver v0.1.35\n  Downloaded http-body-util v0.1.5\n  Downloaded socket2 v0.6.5\n  Downloaded pkg-config v0.3.34\n  Downloaded fs_extra v1.3.0\n  Downloaded quote v1.0.47\n  Downloaded futures-sink v0.3.34\n  Downloaded crypto-common v0.2.2\n  Downloaded clap_lex v1.1.2\n  Downloaded hybrid-array v0.4.15\n  Downloaded smallvec v1.16.6\n  Downloaded quinn-udp v0.5.16\n  Downloaded serde_core v1.0.230\n  Downloaded clap v4.6.10\n  Downloaded proc-macro2 v1.0.107\n  Downloaded httparse v1.10.1\n  Downloaded once_cell v1.21.4\n  Downloaded futures-channel v0.3.34\n  Downloaded log v0.4.35\n  Downloaded icu_provider v2.4.0\n  Downloaded const-oid v0.10.3\n  Downloaded rustls-platform-verifier v0.7.1\n  Downloaded icu_locale_core v2.4.0\n  Downloaded serde_derive v1.0.230\n  Downloaded bitflags v2.13.2\nerror: failed to unpack package `bitflags v2.13.2`\n\nCaused by:\n  failed to unpack entry at `bitflags-2.13.2/src/tests/clear.rs`\n\nCaused by:\n  failed to unpack `/workspace/scratch/e33ac738c434/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.2/src/tests/clear.rs`\n\nCaused by:\n  failed to unpack `bitflags-2.13.2/src/tests/clear.rs` into `/workspace/scratch/e33ac738c434/cargo/registry/src/index.crates.io-1949cf8c6b5b557f/bitflags-2.13.2/src/tests/clear.rs`\n\nCaused by:\n  No space left on device (os error 28)\n",
+    "partial_receipt_bytes": 8192,
+    "partial_receipt_sha256": "25e3ba6f66a6453dfbbb3cc3163d441fa464b6b61d1b28683dea7f21b0ac2dbf",
+    "partial_receipt_is_valid_json": false,
+    "storage_observation": "The shared 20 GiB workspace reported 100 percent usage and 33 MiB free. Rust dependency unpacking and then verifier receipt writing raised OSError28.",
+    "limits": [
+      "The receipt is truncated and must not be accepted as successful verification.",
+      "Remaining checks, including the full Python harness, full coverage and native history checks, were not reached.",
+      "This failure does not establish a defect in the unchanged Rust workspaces; no source changes or gate waivers were made.",
+      "The focused Pyright exits remain separately unexplained; storage exhaustion is not asserted as their cause."
+    ]
+  },
+  "final_document_checks": {
+    "command": "python scripts/check_contracts.py",
+    "exit_code": 0,
+    "output": "Local links, JSON, MD013, work packages and 71 milestones passed",
+    "diff_check_exit_code": 0,
+    "scope": "Observed before this receipt-only append; final source admission still requires hosted verification."
+  }
+}

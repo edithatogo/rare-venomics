@@ -32,7 +32,8 @@
     "research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json",
     "research/qualification/a07-temporal-baseline-2026-12-17/README.md",
     "research/qualification/a07-temporal-baseline-2026-12-17/review.json",
-    "research/qualification/a07-temporal-baseline-2026-12-17/reference-arithmetic.json"
+    "research/qualification/a07-temporal-baseline-2026-12-17/reference-arithmetic.json",
+    "research/qualification/a07-temporal-baseline-2026-12-17/local-execution.json"
   ],
   "writers": [
     {
@@ -61,7 +62,13 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/a07-temporal-baseline-2026-12-17/local-execution.json",
+      "sha256": "7ebf7fa7e505646c4f146a8b16eaf324f12902970d69bb84af82591c629698be"
+    }
+  ],
   "exclusions": [
     "Distinct ownership boundary from active WP-ASSURANCE-01 and WP-A07-ADVISORY-RERANKER-01; do not modify their observer, workflow, policy, index, specification, plan or evaluation paths. A scheduled operational integration returns to the assurance owner.",
     "No changes to conductor/dependencies.json, generated conductor/tracks.md, frozen source snapshots, prior receipts, shared verification policy or scientific milestone readiness.",
