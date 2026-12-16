@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-V01-SOURCE-METADATA-AUDIT-01",
+  "repository": "edithatogo/rare-venomics",
+  "branch": "feat/v01-source-metadata-audit-20261215",
+  "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "recorded_date": "2026-12-15",
+  "review_kind": "Offline technical qualification and contract verification record; no human approval, hosted CI acceptance, or milestone promotion inferred.",
+  "scope": "Offline V01.source_metadata repository audit and synthetic verification controls; read-only over tracked artifacts with no milestone promotion.",
+  "promotes_v01_source_metadata": false,
+  "promotes_v01_event_source_bytes": false,
+  "admits_event_rows": false,
+  "admits_clinical_inference": false,
+  "status": "passed_offline_qualification",
+  "reviewed_files": {
+    "scripts/v01_source_metadata_audit.py": "0438a8f1ba3ac0fbce3e7b35417503bf8c890e160d3bba2082ed955e2d3a2f70",
+    "scripts/tests/test_v01_source_metadata_audit.py": "f8b4294eb6d6b62e08d21a4c85738049681f5e01d2a4a9b9b46fe7a4b6ec21ee",
+    "research/qualification/v01-source-metadata-audit-2026-12-15/receipt.json": "6f1e4feefe22d0e958df2ef6328e7668bd6a0fbc02a3e312892d79a732c44397",
+    "research/qualification/v01-source-metadata-audit-2026-12-15/README.md": "4f799d6fb71f0e3478e83ddcbbdf5b602029325eea0c2fd708ab66dc5ae2caaf"
+  },
+  "summary": {
+    "scanned_file_count": 317,
+    "repo_audit_passed": true,
+    "repo_finding_count": 0,
+    "controls_total": 8,
+    "controls_passed": 8,
+    "all_controls_passed": true
+  },
+  "invariants_verified": [
+    "Strict DOI, PMID, PMCID, and lowercase 64-hex SHA-256 canonical validation.",
+    "Strict JSON parsing with duplicate object-key rejection across tracked V01/venomics files.",
+    "Cross-record duplicate and conflicting bibliographic identifier detection.",
+    "Fail-closed refusal of public release or clinical inference on retracted, withdrawn, private-only, or logo-bearing records.",
+    "Non-promotion and non-adjudication boundary invariants preserved across repo audit and synthetic controls."
+  ],
+  "limitations": [
+    "Offline metadata audit and synthetic controls only; no external API queries or live DOI resolution performed.",
+    "Does not adjudicate person or event identities, admit event rows, or admit clinical inference.",
+    "Does not promote V01.source_metadata, V01.event_source_bytes, or any Conductor milestone.",
+    "Hosted Strict CI, central privacy-and-secrets checks, and independent receiving review remain required on the pull request."
+  ]
+}
