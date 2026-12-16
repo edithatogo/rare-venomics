@@ -65,8 +65,9 @@ def default_fetcher(url: str, *, timeout: int = 30) -> FetchResult:
             body = response.read()
             status = int(getattr(response, "status", 200))
     except urllib.error.HTTPError as exc:
-        body = exc.read()
-        status = int(exc.code)
+        with exc:
+            body = exc.read()
+            status = int(exc.code)
     return FetchResult(
         url=url,
         status=status,

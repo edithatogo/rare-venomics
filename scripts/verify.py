@@ -249,18 +249,7 @@ def main() -> int:
     check("python-types", [python, "-m", "pyright"])
     check(
         "harness-tests",
-        [
-            python,
-            "-m",
-            "coverage",
-            "run",
-            "-m",
-            "unittest",
-            "discover",
-            "-s",
-            "scripts/tests",
-            "-v",
-        ],
+        [python, "scripts/run_harness_tests.py"],
     )
     check(
         "publisher-tests",

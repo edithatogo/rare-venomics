@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "scope": "T02 regional/pathway inference configuration freeze",
+  "config_origin": "defaults",
+  "regional": {
+    "bin_max_gap_bp": 1000,
+    "min_probes_per_bin": 3,
+    "ar1_rho": 0.5,
+    "bh_alpha": 0.05
+  },
+  "pathway": {
+    "mean_inter_gene_corr": 0.1,
+    "bh_alpha": 0.05
+  }
+}

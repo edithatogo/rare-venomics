@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-12-16",
+  "observed_utc": "2026-12-15T22:32:50.815830+00:00",
+  "repository": "https://github.com/edithatogo/rare-venomics",
+  "integration_base": "9c37b75adde32431664aa82a349d778319daf04e",
+  "status": "five_native_helpers_executed_blas_hosted_execution_pending",
+  "scope": "Current TLS/digest configuration and compiler memory diagnostics over existing public or invented reference routes. No private samples, provider certification, personal maintainer attestation, or scientific admission.",
+  "owned_source_sha256": {
+    "scripts/epic_reference.py": "151a4d40a4790ae50f5c096dd3d5feb0bd11cb1612d726690592dcee568eb279",
+    "scripts/qualify_mapping_comparators.py": "74e9da63d0a57fe8ab8355744774bb3c3cf6e991f7d9dde64ecf8f017fd3fc53",
+    "scripts/qualify_qc.py": "62ceda259efee2478180c64a483d061204ed21a5505aaacaed31af854b641b37",
+    "scripts/tests/idat_reader_compare.py": "00103c25c1fcdc3a4c94aa07498358d0bbcd78f3df7b309f6ad2d6b2e5c1f858",
+    "scripts/tests/test_idat_reader_compare.py": "39382d41f1b809834b258db1156ad8b70d5df6984124211c22f8b4e756c96c16",
+    "scripts/tests/test_epic_reference.py": "ef047c8849a4c357362ed400e5fa4344ee419ee64b24281a7659bafe091c4fd6",
+    "scripts/tests/test_qualify_mapping_comparators.py": "80aebdeee61bcd3d8ba9c26caebe7c590ad379ab51da3e39a1cbea3477296b00",
+    "scripts/tests/test_qc_native.py": "43499d26f06412ff4743d7d8ca1849e6cfa3e3b160f9358971fe53ec74201a47",
+    "scripts/tests/sanitizer_control.c": "3ae6f4868c63ee6bcfd7ce13a5243193fe22a41220749cbe6c9349267f4307e9",
+    ".github/workflows/rare-disease-foundations.yml": "ab67eb84c9d7ab01cd7cdb1c7020772779efc90ae8f119d37a5dce9eaba5135d",
+    ".github/workflows/srs01-reader-diagnostics.yml": "fb9553cbbcc67ae1134662bcb47a8202501dd47bf5d2973abb9c2d732774ac09",
+    ".github/workflows/native-method-qualification.yml": "4094c6319881b70f88a89cfb1b35b4cf249b6a3a145df4dc7180e821bc5a6c5a",
+    "research/security-assurance.md": "d741cb6d1fea1a5776844df8e25a22fdaa977764bfc1eb43de6cf9f2d1fe8055"
+  },
+  "unchanged_c_helper_sha256": {
+    "blas_rounding_state.c": "eee64f4a0068136fd464668cb835df2b93b71fa316885721a86a385f2cf012cb",
+    "epic_native_reference.c": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067",
+    "mapping_reference.c": "1ce488441cdc7acbeebb5836d04d501e6d363856dbd734ac9889f5ae7f115fac",
+    "srs01_c_dump.c": "9d8fd60146502b771d3a17013d2ad6f93a275927560a3a329c8aa047b3b8260c",
+    "technical_array_reference.c": "292d4c2f74543dde43a7b31b3e326f8991ec6392bc7962cb23d0639acdb079e0",
+    "test_qc_missing_signal.c": "e7f95b76fefb2cd82b42348c766f501068d450811bc63ca670ad8df843217312"
+  },
+  "native_runtime": {
+    "platform": "Linux",
+    "architecture": "x86_64",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "python": "3.15.2",
+    "upstream_revision": "f6713747181764e0b7a97b64c3c0d52ab9d82703",
+    "yame_revision": "e1e7b38e9f3b67981a78b1116e7312864677d69d",
+    "build_flags": [
+      "-fsanitize=address,undefined",
+      "-fno-sanitize-recover=all",
+      "-fno-omit-frame-pointer"
+    ],
+    "build_log_sha256": "d63d3aec81607514dba3613793bae694512b47f7b5592d02f55d19921fbc4b9c",
+    "instrumented_scope": "Six local adapters are configured; five executed locally. Native SeSAMe src objects are instrumented; YAME/htslib and the host R/BLAS runtime are not claimed instrumented.",
+    "leak_detection": false,
+    "leak_detection_reason": "The first actual run failed because LeakSanitizer cannot operate under this ptrace environment. The qualified scope is ASan memory-access diagnostics plus UBSan, not leak detection. This is a new scoped qualification, not removal of a pre-existing leak gate."
+  },
+  "failed_initial_attempt": {
+    "receipt_sha256": "473d65fb922f9ded147f548d722641800f308359b44dd40ce54def4ed5aea1dd",
+    "safe_control_exit_code": 86,
+    "safe_control_stderr_sha256": "87d9a204a12098a57b4d855e48bdb90b6ede21d4714739fe19d0055611c3d450",
+    "diagnostic": "LeakSanitizer has encountered a fatal error; LeakSanitizer does not work under ptrace",
+    "srs_receipt_sha256": "0cd0ea95f2fb2e49cf9c7a5fa156038ad01157a17d6fc89c11db8bbd22423e9f",
+    "disposition": "Retained as unsupported leak instrumentation; never counted as a passing parser or native-memory result."
+  },
+  "independent_controls": {
+    "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+    "source_sha256": "3ae6f4868c63ee6bcfd7ce13a5243193fe22a41220749cbe6c9349267f4307e9",
+    "compiler": "cc (Debian 14.2.0-19) 14.2.0",
+    "leak_detection": false,
+    "builds": [
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fsanitize=address",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "scripts/tests/sanitizer_control.c",
+          "-o",
+          "artifacts/srs01/sanitizer-controls/address-control"
+        ],
+        "exit_code": 0,
+        "binary_sha256": "3fc6522cae0d240b70d840831a7f6a99cd47c0fb1a9e0674055cf02ed27e6cdd"
+      },
+      {
+        "command": [
+          "cc",
+          "-std=c11",
+          "-O1",
+          "-g",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fsanitize=undefined",
+          "-fno-sanitize-recover=all",
+          "-fno-omit-frame-pointer",
+          "scripts/tests/sanitizer_control.c",
+          "-o",
+          "artifacts/srs01/sanitizer-controls/undefined-control"
+        ],
+        "exit_code": 0,
+        "binary_sha256": "a241ec23ea338d0076e5e4c8c9287d3305bba2afecc7c373c7de6ab951a7220e"
+      }
+    ],
+    "results": [
+      {
+        "case": "address-safe",
+        "exit_code": 0,
+        "expected_observed": true,
+        "stdout_sha256": "bc741e0ee65c7b9ef3c55e0264c6bc33c1278a7d0a1f20de97d99df15089ecfa",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "address-address",
+        "exit_code": 86,
+        "expected_observed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "5d1bd3cf51388c4b814324e8f7b8558ae07955103d2320c156d6c64216f353d4"
+      },
+      {
+        "case": "address-startup",
+        "exit_code": -6,
+        "expected_observed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "2e5c8dcb0d37d6407590a754bbdea5e70df59d223f7d8a3a882acde28c3b45e1"
+      },
+      {
+        "case": "undefined-safe",
+        "exit_code": 0,
+        "expected_observed": true,
+        "stdout_sha256": "bc741e0ee65c7b9ef3c55e0264c6bc33c1278a7d0a1f20de97d99df15089ecfa",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "case": "undefined-undefined",
+        "exit_code": 87,
+        "expected_observed": true,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "df1dc38bb78b54a4ecc8171c6640a592cc630cb4b73648938b53a35e33ba7269"
+      }
+    ],
+    "status": "passed",
+    "receipt_sha256": "0eb4891b11b65282d141bb156bf3f8521cf7891961e8022f570fb20a07e9562d",
+    "scope": "Separate ASan-only and UBSan-only builds prove each runtime catches its intended defect. A real ASan executable under a 1 GiB virtual-address cap fails at shadow-memory startup; that diagnostic must never be counted as malformed-input rejection."
+  },
+  "native_executions": [
+    {
+      "helper": "epic_native_reference.c",
+      "status": "passed_native_reference_receiving_only",
+      "receipt_sha256": "ba07a15766f56df00a151f04064269c290371a41f280f14602e9f9f58f0ce2d7",
+      "executed_driver_sha256": "151a4d40a4790ae50f5c096dd3d5feb0bd11cb1612d726690592dcee568eb279",
+      "adapter_binary_sha256": "083e166bf9f14749345a83cfdcc10c333e26e2aebb4b5eea1b9c9a1f9f36f8fa",
+      "commands": 10,
+      "all_commands_exit_zero": true,
+      "full_platform_rows": {
+        "EPIC": 866553,
+        "EPICv2": 937690
+      },
+      "scope": "Original complete native row/identity/mask/extension census assertions retained. Mask semantics and scientific admission remain unqualified."
+    },
+    {
+      "helper": "mapping_reference.c",
+      "status": "passed_22_frozen_reference_cells",
+      "receipt_sha256": "9083ddf254d461d98529f02462eb0743389acd2a28c7da74bb337a0014ea1102",
+      "binary_sha256": "a2836c6d1238acdf47a1f48cac34e385a31593348a0778ed4ca2ab8a4c08e820",
+      "fixture_sha256": "e815041b2daedff6ebb7ded4da3d77ae0ac45eea7ba23c8a7b6101551ecabcfe",
+      "expected_cells": 22,
+      "all_c_values_and_missingness_equal_predeclared_fixture": true,
+      "full_c_r_rust_hosted_route": "Existing comparison remains required; R/Rust cross-engine execution was not substituted by this C-only local check."
+    },
+    {
+      "helper": "srs01_c_dump.c",
+      "status": "completed_memory_diagnostics_semantic_findings_retained",
+      "receipt_sha256": "3c0046bf03d996862c3d6e47666aa733628f6b8db18257ad853143db6c5fc80d",
+      "binary_sha256": "47a9db945bb494259363dcff80c827a4361430ff1f0fb517830867c4ea099582",
+      "cases": 24,
+      "summary": {
+        "numeric_match": 11,
+        "rejected": 9,
+        "unexpected_accept": 4
+      },
+      "unexpected_accepts": [
+        "duplicate_mean.idat",
+        "offset_into_header.idat",
+        "overlap_fields.idat",
+        "duplicate_address.idat"
+      ],
+      "sanitizer_failures": 0,
+      "reader_qualified": false,
+      "scientific_admission": false
+    },
+    {
+      "helper": "technical_array_reference.c",
+      "status": "passed_memory_diagnostics_only",
+      "receipt_sha256": "41abb601f6971bcea2652be403367bb7cf729f82445c7da70a05b6e58bea3dd6",
+      "binary_sha256": "d6bc760d7361a470ea2309164152c21a6f6eb4e88ff1aadc8268343e897c7bf6",
+      "contract_sha256": "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302",
+      "prior_c_receipt_sha256": "c19902d01465bc9bcbcc93c6ae2df7551ecd8ec9bcd3755755087e7044f3bdec",
+      "runs": [
+        {
+          "platform": "EPIC",
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stage_rows": {
+            "raw": 866553,
+            "Q": 866553,
+            "QC": 866553,
+            "QCD": 866553,
+            "QCDP": 866553,
+            "QCDPB": 866553
+          },
+          "outputs_sha256": {
+            "QCDPB.tsv": "27deafc3eddecf65494c637b71d12682c781b767911ea687665004628ab8c9fc",
+            "QCDP.tsv": "47d1e15cbe68f43d083b3ae98609e9e7e6872a896cb49ab91fd2aff3f494c95d",
+            "QCD.tsv": "8ec11441f82a80fa562e923b6d9ebca6cf15c5c09e1e96f3b12849f465e168f7",
+            "QC.tsv": "5ebbf9aaf3ffd0baed9577102986e032469dc4d3a87c989ffbea82b725ea0266",
+            "Q.tsv": "c41b71ca0408e0e34959931a1b83b169e7985e50596cd7b4fa7e252c174c300e",
+            "raw.tsv": "9d37af8edefae873d668536424e368fecf92a2aad540ce1c28149349730e860e",
+            "native-status.tsv": "29843717464afed3afc6f8d04fb6899aedabdf50859c4bb50d486c4178045aba"
+          }
+        },
+        {
+          "platform": "EPICv2",
+          "exit_code": 0,
+          "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stage_rows": {
+            "raw": 937690,
+            "Q": 937690,
+            "QC": 937690,
+            "QCD": 937690,
+            "QCDP": 937690,
+            "QCDPB": 937690
+          },
+          "outputs_sha256": {
+            "QCDPB.tsv": "37256a62af8e35540d3ad024029b811548df6c3187e21cae198847be7bd86394",
+            "QCDP.tsv": "86ea84c1780b9f5cd0dabc3413c7ff4e846f77c820f60d8e1a0985a6492376bb",
+            "QCD.tsv": "d5e05a1f695f3a3db688ef2633dc53bd83fbbf6bf11f2d2ef374a4efbb2e3ecc",
+            "QC.tsv": "762b54f6793d0568aeadb45bd6a2dac0f63d148fc7eb0f0b82c464bb6c888512",
+            "Q.tsv": "07656c62ed4c120187f5018c405417b46372fa6cdb576899df9a478b5577fc9c",
+            "raw.tsv": "0bf045e0ff2ac20a56a5807380cd3d08f4f3269a13a9712cca9ce2c01c471985",
+            "native-status.tsv": "a728e4fd94ae3ea19e3de17de72b138e49075b46d960657ccfc05e6b414143de"
+          }
+        }
+      ],
+      "all_14_output_hashes_equal_prior_c": true,
+      "limits": {
+        "physical_memory_mb": 4096,
+        "cpu_seconds": 180,
+        "wall_seconds": 300,
+        "per_file_bytes": 536870912
+      },
+      "inputs": "Only the four existing frozen public GM12878 technical cell-line objects, exact sizes/SHA256 checked before execution. Temporary raw inputs and stage rows removed; aggregate hashes retained.",
+      "scope": "Does not repair or relax the existing failed C/R scientific parity assessment."
+    },
+    {
+      "helper": "test_qc_missing_signal.c",
+      "status": "passed_existing_512_probe_assertions",
+      "receipt_sha256": "9083ddf254d461d98529f02462eb0743389acd2a28c7da74bb337a0014ea1102",
+      "binary_sha256": "623aaad2ef1d1cb7c7482741328f11034cae5bc4dd100cffc01ffc684e73fcca",
+      "producer_patch_sha256": "1566367d82b345cad6c6cd75fea9dc1a9384691999557b6b517b5ec7013e866b",
+      "producer_tree": "067d6fa93c34f326122a7c84bcad2ee3c3dc9112",
+      "native_units": [
+        "qc",
+        "prep",
+        "numerics",
+        "sigdf",
+        "index",
+        "util"
+      ],
+      "scope": "Existing invented regression, including missing-signal denominators; native helper bytes and assertions unchanged."
+    },
+    {
+      "helper": "blas_rounding_state.c",
+      "status": "not_run_local_r_and_container_runtime_unavailable",
+      "hosted_route": ".github/workflows/native-method-qualification.yml:blas-rounding-observation",
+      "implementation": "The existing R CMD SHLIB invocation receives ASan/UBSan flags. Each actual R observation preloads that compiler's libasan and retains runtime/source/library hashes, original matrix/core/numerical assertions, and explicit unsupported-core outcomes.",
+      "scope": "Configured execution is not an observed pass. Keep the unsafe-language completion hold until the actual supported hosted R job executes."
+    }
+  ],
+  "resource_and_failure_semantics": {
+    "ordinary_epic_virtual_address_limit_bytes": 1073741824,
+    "ordinary_srs_virtual_address_limit_bytes": 4294967296,
+    "sanitizer_memory_bound": "ASan hard RSS limit replaces only the incompatible virtual shadow-space cap for instrumented Linux processes; CPU, wall and file limits remain. Uninstrumented YAME keeps the ordinary cap.",
+    "sanitizer_failures": "ASan/LSan/UBSan diagnostics, including startup allocation failure, are operational failures even if exit 1 and empty stdout would otherwise look like a parser rejection. No ignorelist or recovery added.",
+    "default_non_linux_behavior": "Ordinary routes keep previous flags/limits. Explicit sanitizer mode rejects unsupported non-Linux execution."
+  },
+  "local_validation": {
+    "unit_tests": 72,
+    "unit_test_status": "passed",
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "pyright": "0 errors, 0 warnings",
+    "actionlint": "passed for all three changed workflows",
+    "full_candidate_verification": "Root integration owns the whole candidate and hosted gates; these local native executions are not receiving-main acceptance."
+  },
+  "crypto_audit": {
+    "source_sha256": {
+      "tools/catalogue/Cargo.toml": "e38ff1c103ac9acdb39997a19e0082b053ab13d0fa06d1e2764dfad0d4f18f9b",
+      "tools/catalogue/Cargo.lock": "baf10c8820462256cffcb4ad3e6f5d79ca391a485e578b3a185974ab9aa6c794",
+      "tools/catalogue/src/main.rs": "72b6cc13f0de0f2a1e2bc6ccb7f191c116e2e36ce2622f28eec2120d3412c19d",
+      "tools/hf-release/uv.lock": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233",
+      "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "tools/hf-release/pipeline.py": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+      "scripts/bootstrap.py": "7c14c28edbf712ee3bf2d0280257eb1b868f57c10e95ad6c54b034cd15fd7a9c",
+      "scripts/acquisition_batch.py": "a84b1f875408b2ba1c252590172c2fdc29a74ce1692d73af9958e0b110ebacdb",
+      "scripts/epic_reference.py": "151a4d40a4790ae50f5c096dd3d5feb0bd11cb1612d726690592dcee568eb279",
+      "scripts/molecular_silver.py": "8643ddf8475d0323611531b700e58962e0eb74829b9d1c5cd1d859509a877e13",
+      ".github/opengrep-reviewed-findings.json": "bccece82c52b77b4f0e3df1c84170a154c781c351991db14338e8d41224d84ae"
+    },
+    "locked_primary_sources_verified_against_cargo_lock": [
+      {
+        "name": "aws-lc-rs",
+        "version": "1.19.0",
+        "archive_sha256": "048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53",
+        "source_file_sha256": {
+          "src/rand.rs": "0ce7984b846176ed4da9424b57105f03c47459017767a2a0eaa190e7fd3e7df0"
+        },
+        "source_url": "https://static.crates.io/crates/aws-lc-rs/aws-lc-rs-1.19.0.crate"
+      },
+      {
+        "name": "reqwest",
+        "version": "0.13.5",
+        "archive_sha256": "16a1cfa75cc186dd73d5818e510e042e40927bccc9c236b061cea97e1eb08029",
+        "source_file_sha256": {
+          "Cargo.toml": "ab36603e15fa21c4fe1f4e9810245dcb06499cdcf6e6b07296e5d2a3c25c69a1",
+          "src/async_impl/client.rs": "5b7e2556d122a75cd8d3ef62a33d45e430c8eff229a33bc3f53fc7e9af2d97de"
+        },
+        "source_url": "https://static.crates.io/crates/reqwest/reqwest-0.13.5.crate"
+      },
+      {
+        "name": "rustls",
+        "version": "0.23.46",
+        "archive_sha256": "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf",
+        "source_file_sha256": {
+          "src/crypto/aws_lc_rs/mod.rs": "e50e9f80fff948d5ed959c408ba89558dc99892fa6297d73fad3062b595db018",
+          "src/versions.rs": "125d9981b8c02ed6dcbabfdd76721fef3537f41d424ac1fb79e088331061fb22",
+          "src/builder.rs": "3cfebc1faeb5e2b7fbb8ede68aca1240c7ba69061f3381a1a4ded87f11bf5d6a",
+          "src/client/client_conn.rs": "7cf3803f3b95e078743d687ab08b8c1d183c0c27a502a2a3d4403a512874b92d"
+        },
+        "source_url": "https://static.crates.io/crates/rustls/rustls-0.23.46.crate"
+      },
+      {
+        "name": "rustls-webpki",
+        "version": "0.103.17",
+        "archive_sha256": "e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5",
+        "source_file_sha256": {
+          "src/aws_lc_rs_algs.rs": "dc61a889c73d63d630d0aa6cec07d11d0db5a7a08609966c88635a21f280e9e5"
+        },
+        "source_url": "https://static.crates.io/crates/rustls-webpki/rustls-webpki-0.103.17.crate"
+      }
+    ],
+    "rust_catalogue": {
+      "reqwest": "0.13.5",
+      "default_features": false,
+      "features": [
+        "blocking",
+        "rustls"
+      ],
+      "rustls": "0.23.46",
+      "aws_lc_rs": "1.19.0",
+      "certificate_verification": true,
+      "hostname_verification": true,
+      "platform_verifier": "reqwest default verified platform roots; no project custom verifier or cryptographic provider",
+      "tls_versions": [
+        "TLSv1.2",
+        "TLSv1.3"
+      ],
+      "cipher_families": [
+        "AES-128-GCM",
+        "AES-256-GCM",
+        "ChaCha20-Poly1305"
+      ],
+      "tls12_key_agreement": "ECDHE only in default AWS-LC cipher list",
+      "key_agreement_groups": [
+        "X25519",
+        "secp256r1",
+        "secp384r1",
+        "X25519MLKEM768"
+      ],
+      "random_chain": "rustls AwsLcRs.fill -> aws_lc_rs::rand::SystemRandom -> RAND_bytes; errors propagate. No project key/nonce generator replaces it.",
+      "transport_limit": "The project builder retains reqwest default redirects and https_only=false. Fixed service entry points are HTTPS; this audit does not claim every possible redirected connection is forced to HTTPS."
+    },
+    "python_publisher": {
+      "huggingface_hub": "2.4.0",
+      "httpx2": "2.18.1",
+      "httpcore2": "2.18.1",
+      "installed_dependency_source_sha256": {
+        "huggingface_hub/utils/_http.py": "4bd06341e5233296bb70f856218d8ecbe013f3845daa078fcd01268d80d2a6c9",
+        "httpx2/_config.py": "46a8c3eb7bc4197092bc6fabcac8535e53115788f190069357d8680106050ceb",
+        "httpcore2/_ssl.py": "e2a207e260bbc685c8ef8baf91cc35ba342b39400ea498f7050da48ff68d06e2"
+      },
+      "observed_context": {
+        "python": "3.15.2",
+        "openssl": "OpenSSL 3.5.10 1 Dec 2026",
+        "minimum_tls": "TLSv1_2",
+        "security_level": 2,
+        "check_hostname": true,
+        "verify_mode": "CERT_REQUIRED",
+        "random_status": true,
+        "ciphers": [
+          {
+            "name": "TLS_AES_256_GCM_SHA384",
+            "protocol": "TLSv1.3",
+            "strength_bits": 256,
+            "kea": "kx-any"
+          },
+          {
+            "name": "TLS_CHACHA20_POLY1305_SHA256",
+            "protocol": "TLSv1.3",
+            "strength_bits": 256,
+            "kea": "kx-any"
+          },
+          {
+            "name": "TLS_AES_128_GCM_SHA256",
+            "protocol": "TLSv1.3",
+            "strength_bits": 128,
+            "kea": "kx-any"
+          },
+          {
+            "name": "ECDHE-ECDSA-AES256-GCM-SHA384",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-RSA-AES256-GCM-SHA384",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-ECDSA-AES128-GCM-SHA256",
+            "protocol": "TLSv1.2",
+            "strength_bits": 128,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-RSA-AES128-GCM-SHA256",
+            "protocol": "TLSv1.2",
+            "strength_bits": 128,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-ECDSA-CHACHA20-POLY1305",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-RSA-CHACHA20-POLY1305",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-ECDSA-AES256-SHA384",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-RSA-AES256-SHA384",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-ECDSA-AES128-SHA256",
+            "protocol": "TLSv1.2",
+            "strength_bits": 128,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "ECDHE-RSA-AES128-SHA256",
+            "protocol": "TLSv1.2",
+            "strength_bits": 128,
+            "kea": "kx-ecdhe"
+          },
+          {
+            "name": "DHE-RSA-AES256-GCM-SHA384",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-dhe"
+          },
+          {
+            "name": "DHE-RSA-AES128-GCM-SHA256",
+            "protocol": "TLSv1.2",
+            "strength_bits": 128,
+            "kea": "kx-dhe"
+          },
+          {
+            "name": "DHE-RSA-AES256-SHA256",
+            "protocol": "TLSv1.2",
+            "strength_bits": 256,
+            "kea": "kx-dhe"
+          },
+          {
+            "name": "DHE-RSA-AES128-SHA256",
+            "protocol": "TLSv1.2",
+            "strength_bits": 128,
+            "kea": "kx-dhe"
+          }
+        ]
+      },
+      "direct_source_downloads": "Publisher and acquisition helpers use urllib verified TLS with NoRedirect and exact reviewed URLs; publication payload size and SHA256 are mandatory.",
+      "hub_client": "The installed Hugging Face client uses the default verified httpx2/httpcore2 TLS context and follows redirects. No project verify=False or hostname-verification bypass was found.",
+      "trust_configuration": "SSL_CERT_FILE/SSL_CERT_DIR and operating-system roots remain trusted runtime inputs. No server negotiation, certificate inventory, or FIPS certification is claimed."
+    },
+    "hash_dispositions": [
+      {
+        "algorithm": "SHA-256",
+        "role": "Mandatory full payload integrity and stronger asset/release pins."
+      },
+      {
+        "algorithm": "SHA-1",
+        "role": "Git blob-format identities, explicitly usedforsecurity=False; independent full payload SHA256 and size checks remain. This is not a password/signature construction."
+      },
+      {
+        "algorithm": "MD5",
+        "role": "Optional provider compatibility checksum, explicitly usedforsecurity=False; cannot replace mandatory SHA256/size verification."
+      }
+    ],
+    "http_inventory": "The HPO http://purl.obolibrary.org URLs in molecular_silver.py are emitted ontology identifiers/metadata, not fetched by that function. No security-authoritative unsigned checksum was found configured for HTTP retrieval in the reviewed bootstrap/publisher/acquisition paths; fixed expected digests are committed locally or fetched over HTTPS and independently checked.",
+    "proposal_for_openssf": {
+      "crypto_keylength": "Met supported for the reviewed pinned TLS defaults: Python security level 2; Rust AWS-LC AES>=128, curves>=256, RSA signature verification>=2048; do not extrapolate to unspecified runtime overrides.",
+      "crypto_working": "Met supported for reviewed security mechanisms; legacy Git/provider hashes are compatibility identities with a separate mandatory SHA256 integrity predicate.",
+      "crypto_weaknesses": "Met supported for reviewed defaults; native MD5/SHA1 findings remain visible with applicability dispositions.",
+      "crypto_pfs": "Met supported at implementation/configuration level by default TLS1.2 ECDHE and TLS1.3 key exchange. No claim that a specific external server handshake was measured.",
+      "crypto_random": "Met supported by delegated TLS CSPRNGs; no custom project cryptographic key/nonce PRNG.",
+      "delivery_unsigned": "Met supported for reviewed integrity-authoritative download/checksum paths; redirect-policy hardening remains a bounded separate improvement, not an observed unsigned HTTP checksum use."
+    }
+  },
+  "static_findings": {
+    "audited_source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "run_id": 49654392862,
+    "artifacts": [
+      {
+        "language": "python",
+        "artifact_id": 16934440951,
+        "zip_sha256": "40f4969c3d4c27cb225fb8d85ee7e551a3a442fb54e04ee72e91981b00764a46",
+        "sarif_sha256": "6d9dbdea7e41d37063ba9ad3cde4a1b4d6c9a6a4d4685e6853cc8ce2ac595db7",
+        "results": 7
+      },
+      {
+        "language": "rust",
+        "artifact_id": 16932683430,
+        "zip_sha256": "344cdd89648bf7eef8d4ba7a811d5f03fdfb80838e9a476df9ea147fdda66385",
+        "sarif_sha256": "d723175a59629e3155a12646506d1a15d72441a0fcafb45a523338852e789174",
+        "results": 0
+      },
+      {
+        "language": "actions",
+        "artifact_id": 16934615503,
+        "zip_sha256": "b2c8c3a6003f4016aa992383408c16966b59f5438eb0e6cf6d7fe59a33a5bcf8",
+        "sarif_sha256": "7e3c61b141bd9b8a06177a9565477a169288f883e96f96d78e7608b75a1ab328",
+        "results": 0
+      }
+    ],
+    "python_disposition": "Seven py/incomplete-url-substring-sanitization findings are offline test mock routers. The parsed-hostname repair and 21 adversarial controls were tested, but the repair was rejected from the current candidate because the two test files are immutable release payloads. The candidate retains their exact original source bytes and all seven native CodeQL warnings at their original severity. No suppression or provider alert closure was applied, and no production exploit was established.",
+    "other_findings": "See static-analysis-baseline.json for complete source-bound OpenGrep/Qodana MD5/SHA1 and hardcoded test-path dispositions. This audit neither dismisses provider alerts nor changes native scanner severity."
+  },
+  "limits": [
+    "Five of six native helpers executed locally; the actual pinned R/BLAS hosted result remains required.",
+    "ASan/UBSan are bounded tests, not proof of complete memory safety; no leak-detection claim.",
+    "Four existing malformed SRS reader accepts remain findings and reader qualification stays false.",
+    "Native third-party dependency code, full R runtime, scientific correctness and personal maintainer knowledge are outside this completion claim.",
+    "No immutable historical receipt or scientific input was rewritten."
+  ],
+  "primary_references": [
+    "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true",
+    "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+    "https://clang.llvm.org/docs/AddressSanitizer.html",
+    "https://docs.python.org/3.15/library/ssl.html",
+    "https://docs.openssl.org/3.5/man3/RAND_bytes/",
+    "https://docs.rs/crate/rustls/0.23.46"
+  ],
+  "technical_execution_source_binding": {
+    "executed_workflow_step_body_sha256": "36d4ee87a3ca776e8f8c0c3360601fd29ac7727bdd2703343cc77b5be382a565",
+    "subsequent_bounded_change": "The final workflow adds a pinned historical C-receipt check and equality assertion for the 14 output hashes. Those exact equality assertions were independently evaluated against retained current hashes and passed. Full hosted candidate execution remains required."
+  }
+}

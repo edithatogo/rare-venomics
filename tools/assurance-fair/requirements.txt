@@ -1,5 +1,6 @@
-# howfairis 0.14.2: exact independently observed 17-package runtime.
-# Only official universal wheels or the two upstream-only source archives.
+# howfairis 0.14.2 with the official OpenSSF URL fix at e0282bbc28ab.
+# Exact upstream source archive; preserve the qualified 17-package runtime.
+# Only official wheels and the hash-bound upstream source archives.
 # Install build-requirements.txt first; use --require-hashes --no-deps --no-build-isolation.
 backoff==1.11.1 \
     --hash=sha256:61928f8fa48d52e4faa81875eecf308eccfb1016b018bb6bd21e05b5d90a96c5
@@ -15,8 +16,8 @@ colorama==0.4.6 \
     --hash=sha256:4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6
 docutils==0.16 \
     --hash=sha256:0c5b78adfbf7762415433f5515cd5c9e762339e23369dbe8000d84a4bf4ab3af
-howfairis==0.14.2 \
-    --hash=sha256:7433c6061aceebc2126dcf9a8809b501138ca6a42d362c618f094fc1af482b11
+howfairis @ https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz \
+    --hash=sha256:55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244
 idna==3.21 \
     --hash=sha256:387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7
 Pygments==2.21.0 \

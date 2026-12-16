@@ -64,6 +64,10 @@ jobs:
     if: github.repository_id == '1467227964' && ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') || (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
     runs-on: ubuntu-24.04
     timeout-minutes: 20
+    env:
+      RARE_C_SANITIZERS: '1'
+      ASAN_OPTIONS: 'halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=1024'
+      UBSAN_OPTIONS: 'halt_on_error=1:exitcode=87:print_stacktrace=1'
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
@@ -86,7 +90,10 @@ jobs:
           git -C "$native" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
           git -C "$native" submodule update --init --recursive
           test "$(git -C "$native/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
-          make -C "$native" CURL=0 -j2 sesame > artifacts/verification/rare-disease-platform/build.log 2>&1
+          make -C "$native" CURL=0 -j2 sesame \
+            EXTRA_CFLAGS='-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer' \
+            EXTRA_LDFLAGS='-fsanitize=address,undefined -fno-sanitize-recover=all' \
+            > artifacts/verification/rare-disease-platform/build.log 2>&1
       - name: Compile the technical-array native API adapter
         shell: bash
         run: |
@@ -94,6 +101,7 @@ jobs:
           native="$RUNNER_TEMP/rare-disease-sesame"
           read -r -a libraries <<< "$("$native/YAME/yame-config" --libs)"
           cc -std=c11 -O2 -Wall -Wextra -Werror -I"$native/include" \
+            -fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer \
             scripts/tests/technical_array_reference.c "$native"/src/*.o \
             "${libraries[@]}" -o "$RUNNER_TEMP/technical-array-reference"
       - name: Verify all pinned EPIC and EPICv2 references
@@ -101,6 +109,92 @@ jobs:
           uv run --no-project --python 3.15.2 python scripts/epic_reference.py \
             --native-checkout "$RUNNER_TEMP/rare-disease-sesame" \
             --output artifacts/verification/rare-disease-platform/receipt.json
+      - name: Exercise all native technical-array stages with the frozen public cell-line inputs
+        shell: bash
+        env:
+          ASAN_OPTIONS: 'halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=4096'
+        run: |
+          set -euo pipefail
+          uv run --no-project --python 3.15.2 python - <<'PY'
+          import csv
+          import hashlib
+          import json
+          import os
+          import resource
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+
+          sys.path.insert(0, "scripts")
+          from acquisition_batch import Batch, Source, download
+          from epic_reference import fetch_asset, load_contract
+          root = Path("research/qualification/rare-disease-foundations-2026-12-14")
+          contract_path = root / "technical-array-comparison/contract.json"
+          prior_path = root / "technical-array-comparison/c-execution.json"
+          audit_path = root / "platform-fixture-source-audit.json"
+          sha256 = lambda path: hashlib.sha256(path.read_bytes()).hexdigest()
+          assert sha256(contract_path) == "7ab5ae05137517baa75ce3595d76e963141d6c168b5afed79fb1f6c6ca3ee302"
+          contract = json.loads(contract_path.read_bytes())
+          assert sha256(prior_path) == "c19902d01465bc9bcbcc93c6ae2df7551ecd8ec9bcd3755755087e7044f3bdec"
+          prior = json.loads(prior_path.read_bytes())
+          assert sha256(audit_path) == contract["source_audit_sha256"]
+          audit = json.loads(audit_path.read_bytes())
+          annotation = load_contract(Path("research/contracts/epic-platform-reference-v1.json"))
+          binary = Path(os.environ["RUNNER_TEMP"]) / "technical-array-reference"
+          out = Path("artifacts/verification/rare-disease-platform")
+          out.mkdir(parents=True, exist_ok=True)
+          receipt = {"source_revision": os.environ["GITHUB_SHA"], "helper_sha256": sha256(Path("scripts/tests/technical_array_reference.c")),
+                     "binary_sha256": sha256(binary), "contract_sha256": sha256(contract_path),
+                     "prior_c_receipt_sha256": sha256(prior_path), "status": "failed",
+                     "sanitizers": ["address", "undefined"], "leak_detection": False,
+                     "scientific_admission": False, "raw_rehosting": False, "runs": []}
+          def limits():
+              resource.setrlimit(resource.RLIMIT_CPU, (180, 180))
+              resource.setrlimit(resource.RLIMIT_FSIZE, (536870912, 536870912))
+              resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
+          try:
+              with tempfile.TemporaryDirectory(prefix="technical-array-sanitizers-") as folder:
+                  work = Path(folder)
+                  for name, platform in contract["platforms"].items():
+                      paths = {}
+                      for key in ("ordering", "mask", "mask_index"):
+                          pin = annotation["platforms"][name][key]
+                          paths[key] = work / Path(pin["path"]).name
+                          fetch_asset(pin, paths[key])
+                      for item in audit["selection"]:
+                          if item["platform"] != name:
+                              continue
+                          pin = platform["raw_objects"][item["name"]]
+                          target = work / item["name"]
+                          source = Source(name, item["name"], item["url"], pin["bytes"], pin["sha256"])
+                          batch = Batch("technical-array-sanitizers", "frozen-public-cell-line", str(audit_path),
+                              sha256(contract_path), sha256(audit_path), (source,),
+                              {"max_object_bytes": 20000000, "timeout_seconds": 120, "retries": 0})
+                          download(source, target, batch)
+                          assert target.stat().st_size == pin["bytes"] and sha256(target) == pin["sha256"]
+                          paths[item["channel"]] = target
+                      target = work / name
+                      command = [str(binary), name, str(paths["ordering"]), str(paths["mask"]),
+                                 str(paths["Grn"]), str(paths["Red"]), str(target)]
+                      result = subprocess.run(command, capture_output=True, timeout=300, preexec_fn=limits, check=False)
+                      (out / (name + "-technical.stderr")).write_bytes(result.stderr)
+                      run = {"platform": name, "exit_code": result.returncode,
+                             "stderr_sha256": hashlib.sha256(result.stderr).hexdigest()}
+                      receipt["runs"].append(run)
+                      assert result.returncode == 0 and not result.stderr
+                      with (target / "native-status.tsv").open() as handle:
+                          rows = list(csv.DictReader(handle, delimiter="\t"))
+                      assert [row["stage"] for row in rows] == contract["stages"]
+                      assert all(int(row["rows"]) == platform["rows"] for row in rows)
+                      run["stage_rows"] = {row["stage"]: int(row["rows"]) for row in rows}
+                      run["outputs_sha256"] = {path.name: sha256(path) for path in target.glob("*.tsv")}
+                      assert run["outputs_sha256"] == {key: value["sha256"] for key, value in prior["outputs"][name].items()}
+                      run["all_output_hashes_match_frozen_c"] = True
+              receipt["status"] = "passed_memory_diagnostics_only"
+          finally:
+              (out / "technical-memory-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          PY
       - name: Retain aggregate reference evidence
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -117,6 +211,9 @@ jobs:
     env:
       CARGO_BUILD_JOBS: '2'
       RUSTDOCFLAGS: '-D warnings'
+      RARE_C_SANITIZERS: '1'
+      ASAN_OPTIONS: 'halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=4096'
+      UBSAN_OPTIONS: 'halt_on_error=1:exitcode=87:print_stacktrace=1'
     steps:
       - uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
         with:
@@ -161,7 +258,10 @@ jobs:
           git -C "$native" checkout --quiet --detach f6713747181764e0b7a97b64c3c0d52ab9d82703
           git -C "$native" submodule update --init --recursive
           test "$(git -C "$native/YAME" rev-parse HEAD)" = e1e7b38e9f3b67981a78b1116e7312864677d69d
-          make -C "$native" CURL=0 -j2 sesame > "$evidence/native-build.log" 2>&1
+          make -C "$native" CURL=0 -j2 sesame \
+            EXTRA_CFLAGS='-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer' \
+            EXTRA_LDFLAGS='-fsanitize=address,undefined -fno-sanitize-recover=all' \
+            > "$evidence/native-build.log" 2>&1
           curl --fail --silent --show-error --proto '=https' --max-time 120 --max-filesize 6647388 \
             https://conda.anaconda.org/conda-forge/linux-64/micromamba-2.5.0-1.tar.bz2 \
             -o "$runtime/micromamba.tar.bz2"

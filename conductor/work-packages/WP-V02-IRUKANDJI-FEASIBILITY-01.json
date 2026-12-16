@@ -1,0 +1,71 @@
+{
+  "id": "WP-V02-IRUKANDJI-FEASIBILITY-01",
+  "objective": "Implement the offline V02.animal_evidence Irukandji taxonomic-synonym deduplication, Darwin Core specimen-event linkage completeness, and exact two-proportion comparator power and minimum-detectable risk difference (MDE) feasibility qualification harness using Python 3.11+ standard library only.",
+  "status": "received",
+  "milestones": [
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "science/v02-irukandji-feasibility-20261215",
+  "pull_request": 309,
+  "acceptance": [
+    "Fail-closed specimen-event linkage validator enforces record_id, reported_taxon, life_stage, material_entity_id, occurrence_id, event_id, voucher_or_genetic_verified, clinical_outcome_linked, and outcome_severe with duplicate-ID rejection and repeated-material-entity consistency checks.",
+    "Historical synonym canonicalization maps Alatina moseri and Alatina mordens to Alatina alata while preserving raw reported_taxon literals verbatim, blocking synonym pseudo-arm inflation, separating voucher/genetic species identifications from genus-only assignments (Morbakka sp.), and keeping Darwin Core materialEntityID distinct from occurrenceID and eventID.",
+    "Exact two-proportion Fisher-binomial power and directional minimum-detectable risk difference (MDE) audit across identified_species and adult versus medusa/larval life-stage comparator arms explicitly emits held_unlinked_specimen_event or held_insufficient_comparator_evidence when linkage or power criteria fail.",
+    "Deterministic offline qualification suite (seed=20261215) and CLI write v02-irukandji-feasibility.json, method-spec.json, and MD013-compliant README.md with strict existing-path overwrite refusal while preserving promotes_v02_milestones=False and admits_clinical_linkage=False.",
+    "Pass contract checks, work-package conflict checks, ruff lint and format, pyright strict typing, typos checks, unittest under PYTHONWARNINGS=error, and at least 96 percent branch coverage without adding third-party dependencies."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v02-comparative-venomics/spec.md",
+    "conductor/tracks/v02-comparative-venomics/plan.md",
+    "research/qualification/v02-taxonomic-reconciliation-2026-11-30.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-V02-IRUKANDJI-FEASIBILITY-01.json",
+        "scripts/v02_irukandji_feasibility.py",
+        "scripts/tests/test_v02_irukandji_feasibility.py",
+        "research/qualification/v02-irukandji-feasibility-2026-12-15/README.md",
+        "research/qualification/v02-irukandji-feasibility-2026-12-15/method-spec.json",
+        "research/qualification/v02-irukandji-feasibility-2026-12-15/v02-irukandji-feasibility.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v02-irukandji-feasibility-2026-12-15/README.md",
+      "sha256": "de386e87b9660faa9fb88599470419faf1d7f759c1c86297f0bdf7085a653a4e"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v02-irukandji-feasibility-2026-12-15/method-spec.json",
+      "sha256": "1a7ffa1b2e55784087c3882dacb30d2452b500270201d46f73c1eb28bd0e54fb"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v02-irukandji-feasibility-2026-12-15/v02-irukandji-feasibility.json",
+      "sha256": "1b4c7dac6f23a0a8286cfd7ad988b8db351cbd7519528376040a2e112ac5edb9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "d230c218b71a16a848b1501882e0e41deb60e91e"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave5-receiving-2026-12-15/receiving.json",
+      "sha256": "f46071ecb8ef78ce809e6c54ab34aaab7dbabbe7747b2b11c6291bdd9fa6ce70",
+      "source_sha": "2671d9ebb5c4449e8145346aff5f7691069d07df"
+    }
+  ],
+  "exclusions": [
+    "Offline synthetic qualification harness only; does not acquire animal specimens or clinical records, does not admit clinical linkage, and does not promote V02.animal_evidence or any other V02/V01 milestone.",
+    "Does not modify any existing file on main, conductor/dependencies.json, historical receipts, or other active work-package paths; adds zero third-party Python or Rust dependencies."
+  ]
+}

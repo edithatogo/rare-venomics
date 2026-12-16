@@ -22,7 +22,7 @@ remain advisory even after qualification.
 [10 December historical Markdown remediation][markdown-remediation]
 retains the failed specialized gates and independent preservation evidence.
 
-## Current receiving — 11 December 2026
+## Historical receiving — 11 December 2026
 
 The original specialized remediation is received through PR #198 and later
 exact-main assurance runs. Issue #183 is closed for that bounded scope.
@@ -42,6 +42,7 @@ candidate. The current [plan](plan.md) separates actual component checks,
 reviewed implementation, hosted/main receiving, external settings and original
 object scan coverage. Historical failed attempts remain preserved.
 
+<<<<<<< HEAD
 [obs-baseline-crosswalk]: 
   ../../../research/qualification/repository-hub-assurance-2026-12-09.md
 [machine-readable-baseline]: 
@@ -50,3 +51,25 @@ object scan coverage. Historical failed attempts remain preserved.
   ../../../research/qualification/t00-markdown-remediation-2026-12-10/README.md
 [wp-assurance-evidence]: 
   ../../../research/qualification/assurance-2026-12-11/README.md
+
+## Current continuation — 15 December 2026
+
+The owner requested implementation of the badge/assurance recommendations.
+[The current work package](../../work-packages/WP-ASSURANCE-01.json) receives
+PR #299 and consolidates FAIR HTTP-failure handling, native ALint and RepoHealth,
+evidence-backed README badges, complete Best Practices preparation and a
+citable software-release procedure. [Current evidence and acceptance](../../../research/qualification/assurance-badges-2026-12-15/README.md)
+retain actual local failures and require fresh hosted native-hook, protected
+checks and receiving-main verification. PR #316 is received at
+`2043a51896f6999103bee2c1982a0547680291d9`, with the qualified tree and actual
+main checks verified. The bounded follow-up publishes registered OpenSSF
+project 18196's in-progress badge and provider evidence. Passing, an archive
+DOI, per-file REUSE rights mapping and wider A01–A08 obligations remain open
+until their own evidence exists.
+
+## Current bounded continuation
+
+The [16 December followthrough](../../../research/qualification/assurance-followthrough-2026-12-16/README.md)
+continues the received badge work, restores native-hook enforcement, records
+provider settings and prepares a rights-reviewed catalogue source preview.
+A01–A08 remain open where their specific acceptance evidence is incomplete.

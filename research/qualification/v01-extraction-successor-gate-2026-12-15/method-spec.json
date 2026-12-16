@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-V01-EXTRACTION-SUCCESSOR-01",
+  "milestones": [
+    "V01.extraction_method",
+    "V01.model_reference",
+    "V01.model_successor"
+  ],
+  "scope": "offline_synthetic_qualification_only; promotes_v01_milestones=False; admits_clinical_deployment=False",
+  "promotes_v01_milestones": false,
+  "admits_clinical_deployment": false,
+  "severity_tiers": [
+    "critical_clinical",
+    "standard_clinical",
+    "administrative"
+  ],
+  "gold_labels": [
+    "present",
+    "absent",
+    "unannotated"
+  ],
+  "prediction_labels": [
+    "present",
+    "absent",
+    "abstained",
+    "error"
+  ],
+  "dispositions": [
+    "admitted_successor_qualified",
+    "held_critical_recall_regression",
+    "held_error_rate_increase",
+    "held_unimproved_or_inconclusive"
+  ],
+  "thresholds": {
+    "max_critical_recall_drop": 0.02,
+    "max_error_increase": 0.01,
+    "bh_alpha": 0.05
+  },
+  "statistical_tests": {
+    "paired_discordance": "exact two-sided binomial McNemar test",
+    "multiplicity_control": "full-family Benjamini-Hochberg FDR across all fields",
+    "macro_f1_support": "identical prespecified positive-gold support (tp + fn > 0) for both arms; all-negative or unannotated fields excluded and audited separately"
+  }
+}

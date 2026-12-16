@@ -1,0 +1,50 @@
+{
+  "admits_real_cohorts": false,
+  "base_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "branch": "feat/t07-inference-parity-20261215",
+  "decision": "qualification_passed_non_promoting_offline_parity_harness",
+  "limitations": [
+    "Offline synthetic qualification only; executes no real cohort or clinical data ingestion.",
+    "Pure-Python stdlib implementation of Smyth (2004) limma::fitFDist and limma::eBayes pooled-df capping (unweighted, non-trend, non-robust, legacy=TRUE); trend/robust extensions and limma >= 3.68 unequal-df weighting remain separate scopes.",
+    "Does not promote T07.selected_backend or any other milestone, admit real cohorts, or modify conductor/dependencies.json or conductor/tracks.md."
+  ],
+  "local_verification": {
+    "branch_coverage_percent": 100.0,
+    "branches_covered": 344,
+    "branches_total": 344,
+    "pyright_strict": "passed_0_errors_0_warnings",
+    "pythonwarnings": "error",
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "statements_covered": 989,
+    "statements_total": 989,
+    "tests_passed": 21,
+    "unittest_suite": "scripts/tests/test_t07_inference_parity_audit.py"
+  },
+  "milestone": "T07.selected_backend",
+  "promotes_milestones": false,
+  "promotes_t07": false,
+  "pull_request": 337,
+  "repository": "edithatogo/rare-venomics",
+  "review_kind": "Offline automated T07.04 inference-engine parity qualification review against pinned native R 4.5.3 / limma 3.68.5 oracle fixtures; no human approval, milestone promotion, or cohort admission inferred.",
+  "reviewed_artifacts": {
+    "research/qualification/t07-inference-parity-2026-12-15/README.md": "f0317d96cd65ec650cd274c48d05370e792565fae12b6102523ced79628a529c",
+    "research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json": "d1c3681de83ae94df50c06b22add194f061626cef0c99f6b1d8e0f3f76572d1d",
+    "research/qualification/t07-inference-parity-2026-12-15/receipt.json": "ac92131bcc933b325695919b701302e249fc213e24e918abd8073a6bed39f77b",
+    "scripts/t07_inference_parity_audit.py": "3821c8c35e003c370e0b74e3ee47ea13462ad578b5dea29e3ab4dc572c657aab",
+    "scripts/tests/test_t07_inference_parity_audit.py": "7ff388e08e5d2b75f64b853edeea13c1fbc84218cc4506a080f66db774bf1005"
+  },
+  "schema_version": 1,
+  "verified_invariants": {
+    "all_negative_controls_passed": true,
+    "all_positive_controls_passed": true,
+    "bh_full_family_denominator_retained": true,
+    "df_total_pooled_cap_verified": true,
+    "infinite_d0_boundary_verified": true,
+    "native_limma_oracle_verified": true,
+    "negative_controls_rejected": 9,
+    "positive_controls_passed": 4,
+    "seed": 20261215
+  },
+  "work_package_id": "WP-T07-INFERENCE-PARITY-01"
+}

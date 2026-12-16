@@ -1,13 +1,13 @@
 {
   "id": "WP-T02-SENSITIVITY-AUDIT-01",
   "objective": "Implement the offline T02.04-T02.06 multi-cohort meta-analytic heterogeneity, fixed-versus-random effects discordance, leave-one-cohort-out stability, full-family Benjamini-Hochberg FDR, and case-control covariate-balance sensitivity qualification harness using Python standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T02.results"
   ],
   "integrator": "root",
   "branch": "science/t02-sensitivity-audit-20261215",
-  "pull_request": null,
+  "pull_request": 294,
   "acceptance": [
     "Fail-closed cohort effect validation rejecting missing fields, non-finite values, boolean-as-number inputs, non-positive standard errors or age standard deviations, proportions outside [0, 1], duplicate (cohort_id, region_id) pairs, or contradictory cohort-level covariate summaries.",
     "Exact pure-stdlib fixed-effect inverse-variance and DerSimonian-Laird random-effects meta-analysis per region with Cochran Q, regularized upper incomplete gamma p-value, I-squared, tau-squared, FE-versus-RE sign/significance discordance flags, and leave-one-cohort-out stability diagnostics.",
@@ -31,7 +31,20 @@
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "1ab8fcafa9f5bfbe31eb9b356aeca0ad9ac818d5"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/parallel-workstreams-receiving-2026-12-15/receiving.json",
+      "sha256": "58162c81362ba0a54414893c90de33bdcfc3f2169278dd92835d3cab61f38c1d",
+      "source_sha": "3ee100cff3b869a39427e71a105397db1b8eb846"
+    }
+  ],
   "exclusions": [
     "Offline synthetic qualification harness only; does not ingest or admit real patient-level cohorts and does not promote T02.results or alter conductor/dependencies.json or conductor/tracks.md.",
     "Does not modify scripts/t02_regional_pathway_inference.py, scripts/t02_dmr_pathway_harness.py, historical receipts, or any existing file on main; adds zero third-party dependencies."

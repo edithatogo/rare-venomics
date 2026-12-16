@@ -9,3 +9,46 @@ research/releases/2026-12-11-t06-early-vit-originals/metadata/GSE240503-series-s
 # Preserve frozen provider artifacts, including original CRLF and trailing spaces.
 research/qualification/v01-issue30-2026-12-12/original-accompanying-metadata.txt -text -diff
 research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt -text -diff
+
+# Curated catalogue source preview; full project consumers use git clone.
+# Applies to every generated source archive of commits containing these rules.
+* export-ignore
+/.gitattributes -export-ignore
+/CHANGELOG.md -export-ignore
+/CITATION.cff -export-ignore
+/LICENSE -export-ignore
+/README.md -export-ignore
+/SOFTWARE_RELEASE.md -export-ignore
+/codemeta.json -export-ignore
+/research -export-ignore
+/research/qualification -export-ignore
+/research/qualification/assurance-followthrough-2026-12-16 -export-ignore
+/research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md -export-ignore
+/research/registries -export-ignore
+/research/registries/hgnc-gene-references.json -export-ignore
+/research/registries/initial-disease-crosswalk.tsv -export-ignore
+/rust-toolchain.toml -export-ignore
+/scripts -export-ignore
+/scripts/software_release.py -export-ignore
+/scripts/tests -export-ignore
+/scripts/tests/test_software_release.py -export-ignore
+/software-release-manifest.json -export-ignore
+/tools -export-ignore
+/tools/catalogue -export-ignore
+/tools/catalogue/.gitignore -export-ignore
+/tools/catalogue/Cargo.lock -export-ignore
+/tools/catalogue/Cargo.toml -export-ignore
+/tools/catalogue/README.md -export-ignore
+/tools/catalogue/src -export-ignore
+/tools/catalogue/src/bin -export-ignore
+/tools/catalogue/src/bin/ontology-context.rs -export-ignore
+/tools/catalogue/src/bin/pgx-reference.rs -export-ignore
+/tools/catalogue/src/bin/sample-contract.rs -export-ignore
+/tools/catalogue/src/lib.rs -export-ignore
+/tools/catalogue/src/main.rs -export-ignore
+/tools/catalogue/src/ontology_context.rs -export-ignore
+/tools/catalogue/src/sample_contract.rs -export-ignore
+/tools/catalogue/tests -export-ignore
+/tools/catalogue/tests/contracts.rs -export-ignore
+/tools/catalogue/tests/ontology_context.rs -export-ignore
+/tools/catalogue/tests/pgx_reference.rs -export-ignore

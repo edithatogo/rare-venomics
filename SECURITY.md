@@ -7,12 +7,11 @@ repository, exact Git revision and component. The public code supports research;
 it is not a clinical decision system. No guaranteed support or response period
 is declared for historical revisions or external data sources.
 
-Use this repository's **Security** tab and **Report a vulnerability** when that
-option is available. This document does not establish that GitHub private
-vulnerability reporting is enabled. If the option is unavailable, open an
-[issue][issues] asking only for a private security contact. Do not include the
-vulnerability, affected component, proof of concept, logs or attachments in
-that public request. Wait for a private route before sharing details.
+Use GitHub's [private vulnerability reporting form][private-report] for this
+repository. Private reporting was verified enabled on 16 December 2026.
+Provide sensitive details only in that private report. If GitHub's form is
+unavailable, open an [issue][issues] asking only for a private security contact;
+include no vulnerability details, proof of concept, logs or attachments there.
 
 This repository follows the [shared security policy][shared-security] and
 [GitHub coordinated disclosure guidance][disclosure]. Do not direct reports for
@@ -48,3 +47,5 @@ new reviewed releases rather than rewriting accepted objects.
 [shared-security]: https://github.com/edithatogo/.github/blob/main/SECURITY.md
 [disclosure]: https://docs.github.com/en/code-security/concepts/vulnerability-reporting-and-management/coordinated-disclosure
 [assurance]: research/security-assurance.md
+
+[private-report]: https://github.com/edithatogo/rare-venomics/security/advisories/new

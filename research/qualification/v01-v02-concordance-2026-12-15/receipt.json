@@ -1,0 +1,303 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-V01-V02-CONCORDANCE-01",
+  "base_revision": "c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2",
+  "seed": 20261215,
+  "scope": "offline_synthetic_qualification_only; admits_real_cohorts=False; promotes_v01=False; promotes_v02=False",
+  "admits_real_cohorts": false,
+  "promotes_v01": false,
+  "promotes_v02": false,
+  "all_checks_passed": true,
+  "scenario_count": 6,
+  "scenarios": {
+    "clean_concordant_fixture": {
+      "description": "Clean 12-record synthetic 3-way fixture with zero discrepancies, complete Darwin Core species records, and zero guardrail hits.",
+      "expected_disposition": "concordant_qualified_synthetic",
+      "observed_disposition": "concordant_qualified_synthetic",
+      "passed": true,
+      "audit": {
+        "schema_version": 1,
+        "status": "passed",
+        "disposition": "concordant_qualified_synthetic",
+        "concordance_passed": true,
+        "admits_real_cohorts": false,
+        "promotes_v01": false,
+        "promotes_v02": false,
+        "guardrails": {
+          "passed": true,
+          "pii_violation_count": 0,
+          "safety_violation_count": 0,
+          "findings": []
+        },
+        "join_summary": {
+          "pubmed_record_count": 12,
+          "eatlas_record_count": 12,
+          "csiro_record_count": 12,
+          "total_unique_keys": 12,
+          "present_in_all_three_count": 12,
+          "matched_keys_count": 12,
+          "unmatched_keys_count": 0,
+          "missing_in_pubmed_count": 0,
+          "missing_in_eatlas_count": 0,
+          "missing_in_csiro_count": 0,
+          "conflicting_keys_count": 0,
+          "category_discrepancy_count": 0,
+          "year_discrepancy_count": 0,
+          "month_discrepancy_count": 0,
+          "zero_discrepancy_invariant_held": true
+        },
+        "darwin_core_summary": {
+          "evaluated_records": 12,
+          "complete_records": 12,
+          "completeness_rate": 1.0,
+          "missing_dwc_field_count": 0,
+          "vernacular_only_count": 0,
+          "insufficient_taxon_rank_count": 0,
+          "invalid_event_date_count": 0,
+          "invalid_country_code_count": 0,
+          "dwc_complete_invariant_held": true
+        }
+      }
+    },
+    "adversarial_discrepancy_injection": {
+      "description": "Injects category, year, and month disagreements across PubMed, eAtlas, and CSIRO shared keys.",
+      "expected_disposition": "held_cross_source_discrepancy",
+      "observed_disposition": "held_cross_source_discrepancy",
+      "passed": true,
+      "audit": {
+        "schema_version": 1,
+        "status": "failed",
+        "disposition": "held_cross_source_discrepancy",
+        "concordance_passed": false,
+        "admits_real_cohorts": false,
+        "promotes_v01": false,
+        "promotes_v02": false,
+        "guardrails": {
+          "passed": true,
+          "pii_violation_count": 0,
+          "safety_violation_count": 0,
+          "findings": []
+        },
+        "join_summary": {
+          "pubmed_record_count": 12,
+          "eatlas_record_count": 12,
+          "csiro_record_count": 12,
+          "total_unique_keys": 12,
+          "present_in_all_three_count": 12,
+          "matched_keys_count": 9,
+          "unmatched_keys_count": 0,
+          "missing_in_pubmed_count": 0,
+          "missing_in_eatlas_count": 0,
+          "missing_in_csiro_count": 0,
+          "conflicting_keys_count": 3,
+          "category_discrepancy_count": 1,
+          "year_discrepancy_count": 1,
+          "month_discrepancy_count": 1,
+          "zero_discrepancy_invariant_held": false
+        },
+        "darwin_core_summary": {
+          "evaluated_records": 12,
+          "complete_records": 12,
+          "completeness_rate": 1.0,
+          "missing_dwc_field_count": 0,
+          "vernacular_only_count": 0,
+          "insufficient_taxon_rank_count": 0,
+          "invalid_event_date_count": 0,
+          "invalid_country_code_count": 0,
+          "dwc_complete_invariant_held": true
+        }
+      }
+    },
+    "adversarial_missing_key_injection": {
+      "description": "Drops one distinct record key from each of PubMed, eAtlas, and CSIRO to verify unmatched-key accounting.",
+      "expected_disposition": "held_missing_source_keys",
+      "observed_disposition": "held_missing_source_keys",
+      "passed": true,
+      "audit": {
+        "schema_version": 1,
+        "status": "failed",
+        "disposition": "held_missing_source_keys",
+        "concordance_passed": false,
+        "admits_real_cohorts": false,
+        "promotes_v01": false,
+        "promotes_v02": false,
+        "guardrails": {
+          "passed": true,
+          "pii_violation_count": 0,
+          "safety_violation_count": 0,
+          "findings": []
+        },
+        "join_summary": {
+          "pubmed_record_count": 11,
+          "eatlas_record_count": 11,
+          "csiro_record_count": 11,
+          "total_unique_keys": 12,
+          "present_in_all_three_count": 9,
+          "matched_keys_count": 9,
+          "unmatched_keys_count": 3,
+          "missing_in_pubmed_count": 1,
+          "missing_in_eatlas_count": 1,
+          "missing_in_csiro_count": 1,
+          "conflicting_keys_count": 0,
+          "category_discrepancy_count": 0,
+          "year_discrepancy_count": 0,
+          "month_discrepancy_count": 0,
+          "zero_discrepancy_invariant_held": true
+        },
+        "darwin_core_summary": {
+          "evaluated_records": 11,
+          "complete_records": 11,
+          "completeness_rate": 1.0,
+          "missing_dwc_field_count": 0,
+          "vernacular_only_count": 0,
+          "insufficient_taxon_rank_count": 0,
+          "invalid_event_date_count": 0,
+          "invalid_country_code_count": 0,
+          "dwc_complete_invariant_held": true
+        }
+      }
+    },
+    "adversarial_pii_leakage_injection": {
+      "description": "Injects synthetic patient_name, dob, mrn, and street_address fields to verify fail-closed PII blocking without value echo.",
+      "expected_disposition": "held_pii_guardrail_violation",
+      "observed_disposition": "held_pii_guardrail_violation",
+      "passed": true,
+      "audit": {
+        "schema_version": 1,
+        "status": "failed",
+        "disposition": "held_pii_guardrail_violation",
+        "concordance_passed": false,
+        "admits_real_cohorts": false,
+        "promotes_v01": false,
+        "promotes_v02": false,
+        "guardrails": {
+          "passed": false,
+          "pii_violation_count": 6,
+          "safety_violation_count": 0,
+          "findings": [
+            {
+              "category": "pii",
+              "rule": "pii_forbidden_field",
+              "path": "eatlas_records[0].dob"
+            },
+            {
+              "category": "pii",
+              "rule": "pii_forbidden_field",
+              "path": "eatlas_records[0].mrn"
+            },
+            {
+              "category": "pii",
+              "rule": "pii_mrn_token",
+              "path": "eatlas_records[0].mrn"
+            },
+            {
+              "category": "pii",
+              "rule": "pii_forbidden_field",
+              "path": "eatlas_records[0].patient_name"
+            },
+            {
+              "category": "pii",
+              "rule": "pii_forbidden_field",
+              "path": "eatlas_records[0].street_address"
+            },
+            {
+              "category": "pii",
+              "rule": "pii_street_address",
+              "path": "eatlas_records[0].street_address"
+            }
+          ]
+        },
+        "join_summary": null,
+        "darwin_core_summary": null
+      }
+    },
+    "adversarial_vernacular_only_injection": {
+      "description": "Injects vernacular-only attribution, genus-only rank, and placeholder country code into CSIRO Darwin Core fields.",
+      "expected_disposition": "held_darwin_core_incomplete",
+      "observed_disposition": "held_darwin_core_incomplete",
+      "passed": true,
+      "audit": {
+        "schema_version": 1,
+        "status": "failed",
+        "disposition": "held_darwin_core_incomplete",
+        "concordance_passed": false,
+        "admits_real_cohorts": false,
+        "promotes_v01": false,
+        "promotes_v02": false,
+        "guardrails": {
+          "passed": true,
+          "pii_violation_count": 0,
+          "safety_violation_count": 0,
+          "findings": []
+        },
+        "join_summary": {
+          "pubmed_record_count": 12,
+          "eatlas_record_count": 12,
+          "csiro_record_count": 12,
+          "total_unique_keys": 12,
+          "present_in_all_three_count": 12,
+          "matched_keys_count": 12,
+          "unmatched_keys_count": 0,
+          "missing_in_pubmed_count": 0,
+          "missing_in_eatlas_count": 0,
+          "missing_in_csiro_count": 0,
+          "conflicting_keys_count": 0,
+          "category_discrepancy_count": 0,
+          "year_discrepancy_count": 0,
+          "month_discrepancy_count": 0,
+          "zero_discrepancy_invariant_held": true
+        },
+        "darwin_core_summary": {
+          "evaluated_records": 12,
+          "complete_records": 9,
+          "completeness_rate": 0.75,
+          "missing_dwc_field_count": 0,
+          "vernacular_only_count": 2,
+          "insufficient_taxon_rank_count": 1,
+          "invalid_event_date_count": 0,
+          "invalid_country_code_count": 1,
+          "dwc_complete_invariant_held": false
+        }
+      }
+    },
+    "adversarial_toxin_safety_claim_injection": {
+      "description": "Injects toxin potency, receptor binding affinity, and de novo toxin design claims to verify fail-closed safety blocking.",
+      "expected_disposition": "held_safety_guardrail_violation",
+      "observed_disposition": "held_safety_guardrail_violation",
+      "passed": true,
+      "audit": {
+        "schema_version": 1,
+        "status": "failed",
+        "disposition": "held_safety_guardrail_violation",
+        "concordance_passed": false,
+        "admits_real_cohorts": false,
+        "promotes_v01": false,
+        "promotes_v02": false,
+        "guardrails": {
+          "passed": false,
+          "pii_violation_count": 0,
+          "safety_violation_count": 3,
+          "findings": [
+            {
+              "category": "safety",
+              "rule": "safety_forbidden_field",
+              "path": "pubmed_records[0].ld50"
+            },
+            {
+              "category": "safety",
+              "rule": "safety_binding_claim",
+              "path": "pubmed_records[0].notes"
+            },
+            {
+              "category": "safety",
+              "rule": "safety_design_claim",
+              "path": "pubmed_records[0].notes"
+            }
+          ]
+        },
+        "join_summary": null,
+        "darwin_core_summary": null
+      }
+    }
+  }
+}

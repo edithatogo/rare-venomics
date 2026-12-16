@@ -515,10 +515,9 @@ class QualificationSuiteAndCLITests(unittest.TestCase):
                     (out_b / filename).read_bytes(),
                 )
 
-            # Verify MD013 compliance (<= 80 chars on prose lines) for generated README
+            # Verify MD013 compliance for every generated line, including tables.
             for line in (out_a / "README.md").read_text(encoding="utf-8").splitlines():
-                if not line.lstrip().startswith("|"):
-                    self.assertLessEqual(len(line), 80, f"MD013 violation: {line!r}")
+                self.assertLessEqual(len(line), 80, f"MD013 violation: {line!r}")
 
             # Existing directory overwrite refusal
             with self.assertRaises(FileExistsError):

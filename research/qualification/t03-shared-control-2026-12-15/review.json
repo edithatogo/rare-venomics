@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "work_package": "WP-T03-SHARED-CONTROL-01",
+  "date": "2026-12-15",
+  "base_commit": "a0f3156a75c1a152396c6d9c504043e5a50db42b",
+  "branch": "feat/t03-shared-control-20261215",
+  "review_kind": "offline_synthetic_method_qualification_review",
+  "decision": "synthetic_method_qualified_no_cohort_admission",
+  "admits_real_cohorts": false,
+  "promotes_t03": false,
+  "frozen_protocols_changed": false,
+  "dependencies_or_tracks_modified": false,
+  "verification_summary": {
+    "python_stdlib_only": true,
+    "pythonwarnings_error_clean": true,
+    "unittest_cases_passed": 14,
+    "statement_coverage_percent": 100.0,
+    "branch_coverage_percent": 100.0,
+    "statements_covered": "744/744",
+    "branches_covered": "214/214",
+    "ruff_check_passed": true,
+    "ruff_format_check_passed": true,
+    "pyright_strict_errors": 0,
+    "pyright_strict_warnings": 0,
+    "all_qualification_checks_passed": true
+  },
+  "key_findings": [
+    "Shared-control covariance Sigma_ij = sigma_0^2 / n_0 produces opposite-direction variance miscalibration under naive independence assumptions: sum (mirror-symmetry) contrasts underestimate variance (ratio 1.7143; naive Type-I error 0.1600 vs exact-t 0.0485 in Welch null, and 0.1545 vs 0.0500 in mirror null), while difference (divergence) contrasts overestimate variance (ratio 0.2857; naive Type-I error 0.0020 vs exact-t 0.0455).",
+    "In pooled variance mode, the Cholesky-solved joint Hotelling-style F statistic matches classical one-way ANOVA F identically and maintains nominal Type-I error (0.0505 vs naive Wald 0.0745); in Welch mode, finite-df joint F inference is explicitly held as welch_omnibus_held (p_hotelling_f_exact=null) while retaining asymptotic exact-covariance chi-square and qualified pairwise Welch-Satterthwaite t tests.",
+    "Full-family Benjamini-Hochberg adjustment retains the complete family_size denominator without pre-filtering (60/55/5 in the reciprocal panel; 12/10/2 in the 3-arm panel) and enforces exact finite-df Student-t confidence limits against explicit symmetry margins rather than normal critical values or equating nonsignificance with mirror symmetry."
+  ],
+  "limitations": [
+    "Offline synthetic qualification only; no real GSE66552, GSE74432, or clinical cohorts are ingested or admitted.",
+    "Does not freeze an N1 protocol or promote T03.results; real execution requires separate cohort admission and receiving gates.",
+    "Finite-df joint omnibus F inference is explicitly held in Welch mode (welch_omnibus_held) because small heteroscedastic arms do not follow an exact F distribution under marginal df heuristics; pooled ANOVA F and pairwise Welch-Satterthwaite t tests remain qualified.",
+    "Assumes arm-level sufficient statistics come from independent case arms sharing a single control pool; within-arm subject clustering or longitudinal repeats require separate modeling."
+  ],
+  "artifacts": [
+    {
+      "path": "scripts/t03_shared_control_contrasts.py",
+      "sha256": "2df3a4ef36d65abf4cd24f3f9a562ae2ed3b8414495c121552116b0fb2e53df1",
+      "size_bytes": 56766
+    },
+    {
+      "path": "scripts/tests/test_t03_shared_control_contrasts.py",
+      "sha256": "3979737e33760cd25477fa88886d2dc4d7ffd40040bb8d506e1e872f8044fa10",
+      "size_bytes": 31714
+    },
+    {
+      "path": "research/qualification/t03-shared-control-2026-12-15/receipt.json",
+      "sha256": "8b4a69babad462f7442bedb3e2a9adbf480b0a8cd1f0cbd354e0b813dc37ab00",
+      "size_bytes": 456606
+    },
+    {
+      "path": "research/qualification/t03-shared-control-2026-12-15/README.md",
+      "sha256": "418adf92332d786311320d3ac600ac4cb3cad1d510439fb0480209b009909920",
+      "size_bytes": 3291
+    }
+  ]
+}

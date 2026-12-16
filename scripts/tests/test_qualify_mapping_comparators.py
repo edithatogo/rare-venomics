@@ -6,6 +6,7 @@ import csv
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -268,6 +269,48 @@ class MappingReceivingTests(unittest.TestCase):
                 self.assertEqual(result["status"] == "failed", error is not None)
                 with self.assertRaises(FileExistsError):
                     q.main(arguments)
+
+    def test_sanitizer_compile_route_keeps_the_full_frozen_mapping_comparison(self):
+        native = self.root / "native"
+        for name in ("src/mapping.o", "YAME/libyame.a", "YAME/htslib/libhts.a"):
+            path = native / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes(b"invented object identity")
+        for enabled in (False, True):
+            output = self.root / ("sanitizers" if enabled else "ordinary")
+            output.mkdir()
+
+            def run(command, destination, output=output, **kwargs):
+                if command[0] == "cc":
+                    Path(command[-1]).write_bytes(b"invented compiled adapter")
+                elif command[0].endswith("mapping-reference"):
+                    shutil.copyfile(self.c, output / "c.tsv")
+                elif command[0].endswith("Rscript"):
+                    shutil.copyfile(self.r, output / "r.tsv")
+                else:
+                    shutil.copyfile(self.rust, output / "rust.tsv")
+                    shutil.copyfile(self.audit, output / "rust-input.tsv")
+
+            with (
+                patch.dict(os.environ, RARE_C_SANITIZERS="1" if enabled else "0"),
+                patch.object(q.platform, "system", return_value="Linux"),
+                patch.object(q, "check_source"),
+                patch.object(q, "download_r", return_value={}),
+                patch.object(q.subprocess, "check_output", return_value="-lz -lm"),
+                patch.object(q, "run", side_effect=run),
+            ):
+                result = q.execute(
+                    native, self.root / "Rscript", output, self.contract, self.fixture
+                )
+            self.assertEqual("-fsanitize=address,undefined" in result["c_compile_command"], enabled)
+            self.assertEqual(result["reference_result_cells_each"], 22)
+            self.assertFalse(result["scientific_admission"])
+        with (
+            patch.dict(os.environ, RARE_C_SANITIZERS="1"),
+            patch.object(q.platform, "system", return_value="Darwin"),
+            self.assertRaisesRegex(ValueError, "requires Linux"),
+        ):
+            q.execute(native, self.root / "Rscript", self.root, self.contract, self.fixture)
 
     def test_unsafe_output_never_replaces_existing_evidence(self):
         with patch.object(q, "ROOT", self.root):

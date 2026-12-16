@@ -2,6 +2,11 @@
 
 [![Strict CI](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml)
 [![Codecov](https://codecov.io/gh/edithatogo/rare-venomics/graph/badge.svg)](https://app.codecov.io/gh/edithatogo/rare-venomics)
+[![Repository assurance](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics/badge)](https://scorecard.dev/viewer/?uri=github.com/edithatogo/rare-venomics)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18196/badge)](https://www.bestpractices.dev/projects/18196)
+[![Code licence: Apache-2.0](https://img.shields.io/badge/code_licence-Apache--2.0-blue)](LICENSE)
+[![Cite this software](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
 
 **A research programme connecting rare-disease molecular biology, clinical
 toxinology and comparative venomics.** The project develops reproducible methods
@@ -21,6 +26,15 @@ dataset](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
 > This is a conditional effect-transport benchmark, not a validated clinical
 > classifier. Broader regional, pathway and cross-disease work remains open.
 > See the [CpG results][cpg-results].
+
+## Source archive scope
+
+GitHub **Download ZIP** and the source archives for this revision contain the
+[catalogue toolkit source preview](SOFTWARE_RELEASE.md), its complete component
+tests and two reviewed reference projections. The archive excludes the wider
+research corpus and other components with separate rights and qualification
+requirements. Use `git clone` for the complete development and research tree.
+The archive guide records exact contents, source verification and build commands.
 
 ## Research streams
 
@@ -125,7 +139,8 @@ README.md)
    The [15 December source-definition review][source-definition-review]
    distinguishes Crotalus count and coverage terminology from the unresolved
    export mapping needed for another comparison.
-   The [MuseumVenomics qualification][museumvenomics-qualification]
+<<<<<<< HEAD
+   The [MuseumVenomics qualification](research/qualification/v02-source-route-2026-12-15/README.md)
    verifies the exact released archive and reconciles its sample labels,
    documented exclusions and five authored pairs. Eight summary records have
    no counterpart in the archived protein-level table. Animal independence,
@@ -242,6 +257,30 @@ See the [integration contract](research/repository-integration.md).
    Hub release
    receipt](research/qualification/hf-metadata-publication-2026-11-22.md)
 
+## Software assurance and citation
+
+[Assurance scope and evidence](research/software-assurance.md) explains the
+checks behind the badges, advisory findings and remaining external assessments.
+Repository assurance includes workflow and source analysis, the shared health
+suite, ALint structure checks and a dated RepoHealth report. Scores describe
+their stated scope; they do not establish scientific or clinical validity.
+
+[FAIR software assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
+reports the five software recommendations separately. Missing recommendations
+remain advisory findings; failed API observations invalidate the assessment.
+The [OpenSSF Best Practices entry][best-practices] is registered and in progress.
+The [source-bound assessment](.bestpractices.json) records proposed answers and
+evidence, with unverified criteria left explicit. Passing has not been achieved.
+
+[best-practices]: https://www.bestpractices.dev/en/projects/18196/passing
+
+[Reference fixture checks](https://github.com/edithatogo/rare-venomics/actions/workflows/native-reference.yml)
+qualify named technical and synthetic inputs when their selected paths change.
+They do not accept all cohorts or research results. Cite the exact Git revision
+using [CITATION.cff](CITATION.cff); the [software release
+guide](research/software-release.md) describes versioned archival and DOI steps.
+Imported material and data retain their separate rights.
+
 ## Development and reproducibility
 
 Use **Rust > Julia > Python > R** among scientifically appropriate
@@ -311,8 +350,6 @@ continuity.
   research/qualification/v02-data-inclusion-2026-12-14/README.md
 [source-definition-review]: 
   research/qualification/v02-source-semantics-2026-12-15/README.md
-[museumvenomics-qualification]: 
-  research/qualification/v02-source-route-2026-12-15/README.md
 [evidence-standard]: 
   https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md
 [actual-example]: 
