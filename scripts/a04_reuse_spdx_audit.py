@@ -28,7 +28,12 @@ CROSSWALK_REL_PATH: Final[str] = "research/registries/initial-disease-crosswalk.
 CROSSWALK_EXPECTED_LICENSE: Final[str] = "CC-BY-4.0"
 RELEASES_PROBE_PATH: Final[str] = "research/releases/__probe__/manifest.json"
 QUALIFICATION_PROBE_PATH: Final[str] = "research/qualification/__probe__/README.md"
-VALID_PRECEDENCES: Final[frozenset[str]] = frozenset({"closest", "aggregate", "override"})
+VALID_PRECEDENCES: Final[frozenset[str]] = frozenset({"closest", "toml", "aggregate"})
+SPDX_LINE_RE: Final[re.Pattern[str]] = re.compile(
+    r"^\s*(?:#|//|/\*|\*|;|--|<!--)?[ \t]*"
+    r"SPDX-License-Identifier:[ \t]*([A-Za-z0-9.+() \t-]+?)"
+    r"(?:[ \t]*(?:\*/|-->))?[ \t]*$"
+)
 
 
 @dataclass(frozen=True)
@@ -116,16 +121,56 @@ def _glob_to_regex(pattern: str) -> re.Pattern[str]:
     return re.compile("".join(parts))
 
 
+def _extract_spdx_identifiers(path: Path) -> tuple[str, ...]:
+    """Extract unique SPDX-License-Identifier values from comment or notice lines."""
+    if path.is_symlink() or not path.is_file():
+        return ()
+    text = path.read_bytes().decode("utf-8", errors="replace")
+    found: set[str] = set()
+    for line in text.splitlines():
+        match = SPDX_LINE_RE.match(line)
+        if match is not None:
+            cleaned = match.group(1).strip()
+            if cleaned:
+                found.add(cleaned)
+    return tuple(sorted(found))
+
+
+def _read_file_spdx_identifiers(repo_root: Path, rel_path: str) -> tuple[str, ...]:
+    """Return SPDX identifiers from `<file>.license` companion or embedded notices."""
+    companion = repo_root / f"{rel_path}.license"
+    if not companion.is_symlink() and companion.is_file():
+        return _extract_spdx_identifiers(companion)
+    return _extract_spdx_identifiers(repo_root / rel_path)
+
+
 def _resolve_license(
+    repo_root: Path,
     rel_path: str,
     compiled: list[tuple[ReuseAnnotation, tuple[re.Pattern[str], ...]]],
 ) -> str | None:
-    """Return the effective SPDX license identifier for a repository-relative path."""
-    resolved: str | None = None
-    for annotation, regexes in compiled:
-        if any(regex.fullmatch(rel_path) is not None for regex in regexes):
-            resolved = annotation.license_id
-    return resolved
+    """Resolve effective SPDX license identifier honoring REUSE 3.3 precedence."""
+    matched: list[ReuseAnnotation] = [
+        annotation
+        for annotation, regexes in compiled
+        if any(regex.fullmatch(rel_path) is not None for regex in regexes)
+    ]
+    if not matched:
+        return None
+
+    effective = matched[-1]
+    if effective.precedence == "toml":
+        return effective.license_id
+
+    file_ids = _read_file_spdx_identifiers(repo_root, rel_path)
+    if effective.precedence == "aggregate":
+        combined = sorted({*file_ids, effective.license_id})
+        return " AND ".join(combined)
+
+    # Default REUSE 3.3 `closest` precedence: companion .license or embedded SPDX wins.
+    if file_ids:
+        return " AND ".join(file_ids)
+    return effective.license_id
 
 
 def _parse_reuse_toml(
@@ -346,7 +391,7 @@ def _iter_regular_files(base_dir: Path, repo_root: Path) -> list[str]:
     for candidate in sorted(base_dir.rglob("*")):
         if candidate.is_symlink() or not candidate.is_file():
             continue
-        if "__pycache__" in candidate.parts or candidate.suffix == ".pyc":
+        if "__pycache__" in candidate.parts or candidate.suffix in {".pyc", ".license"}:
             continue
         result.append(candidate.relative_to(repo_root).as_posix())
     return result
@@ -357,7 +402,7 @@ def _audit_rights_boundary(
     compiled: list[tuple[ReuseAnnotation, tuple[re.Pattern[str], ...]]],
     findings: list[AuditFinding],
 ) -> dict[str, Any]:
-    hgnc_resolved = _resolve_license(HGNC_REL_PATH, compiled)
+    hgnc_resolved = _resolve_license(repo_root, HGNC_REL_PATH, compiled)
     if hgnc_resolved != HGNC_EXPECTED_LICENSE:
         findings.append(
             AuditFinding(
@@ -368,7 +413,7 @@ def _audit_rights_boundary(
             )
         )
 
-    crosswalk_resolved = _resolve_license(CROSSWALK_REL_PATH, compiled)
+    crosswalk_resolved = _resolve_license(repo_root, CROSSWALK_REL_PATH, compiled)
     if crosswalk_resolved != CROSSWALK_EXPECTED_LICENSE:
         findings.append(
             AuditFinding(
@@ -379,7 +424,7 @@ def _audit_rights_boundary(
             )
         )
 
-    releases_probe_resolved = _resolve_license(RELEASES_PROBE_PATH, compiled)
+    releases_probe_resolved = _resolve_license(repo_root, RELEASES_PROBE_PATH, compiled)
     if releases_probe_resolved is None:
         findings.append(
             AuditFinding(
@@ -403,7 +448,7 @@ def _audit_rights_boundary(
     release_conflations = 0
     release_uncovered = 0
     for rel_file in release_files:
-        resolved = _resolve_license(rel_file, compiled)
+        resolved = _resolve_license(repo_root, rel_file, compiled)
         if resolved is None:
             release_uncovered += 1
             findings.append(
@@ -425,7 +470,7 @@ def _audit_rights_boundary(
                 )
             )
 
-    qual_probe_resolved = _resolve_license(QUALIFICATION_PROBE_PATH, compiled)
+    qual_probe_resolved = _resolve_license(repo_root, QUALIFICATION_PROBE_PATH, compiled)
     if qual_probe_resolved is None:
         findings.append(
             AuditFinding(
@@ -492,7 +537,7 @@ def _audit_code_coverage(
         uncovered = 0
         mismatched = 0
         for rel_file in rel_paths:
-            resolved = _resolve_license(rel_file, compiled)
+            resolved = _resolve_license(repo_root, rel_file, compiled)
             if resolved is None:
                 uncovered += 1
                 findings.append(
@@ -583,20 +628,24 @@ def _make_valid_fixture(root: Path) -> None:
             "version = 1\n\n"
             "[[annotations]]\n"
             'path = ["scripts/**", ".github/workflows/**"]\n'
+            'precedence = "closest"\n'
             'SPDX-FileCopyrightText = "Rare Venomics contributors"\n'
             'SPDX-License-Identifier = "Apache-2.0"\n\n'
             "[[annotations]]\n"
             f'path = "{HGNC_REL_PATH}"\n'
+            'precedence = "toml"\n'
             'SPDX-FileCopyrightText = "HGNC"\n'
             f'SPDX-License-Identifier = "{HGNC_EXPECTED_LICENSE}"\n'
             'SPDX-FileComment = "HGNC CC0-1.0 notice."\n\n'
             "[[annotations]]\n"
             f'path = "{CROSSWALK_REL_PATH}"\n'
+            'precedence = "toml"\n'
             'SPDX-FileCopyrightText = "MONDO"\n'
             f'SPDX-License-Identifier = "{CROSSWALK_EXPECTED_LICENSE}"\n'
             'SPDX-FileComment = "MONDO CC-BY-4.0 notice."\n\n'
             "[[annotations]]\n"
             'path = ["research/releases/**", "research/qualification/**"]\n'
+            'precedence = "toml"\n'
             'SPDX-FileCopyrightText = "Source-specific"\n'
             'SPDX-License-Identifier = "LicenseRef-SourceSpecific"\n'
             'SPDX-FileComment = "Retains per-release source terms."\n'
@@ -709,6 +758,20 @@ def run_verify_controls() -> dict[str, Any]:
             "negative_uncovered_script_file",
             "uncovered_code_file" in codes,
             "uncovered_code_file",
+            codes,
+        )
+
+    # 7. Negative control: embedded MIT SPDX notice under `closest` precedence.
+    with tempfile.TemporaryDirectory() as tmp:
+        root = Path(tmp)
+        _make_valid_fixture(root)
+        _write_text(root / "scripts" / "mit_override.py", "# SPDX-License-Identifier: MIT\n")
+        report = audit_repository(root)
+        codes = sorted({item["code"] for item in report["findings"]})
+        _record(
+            "negative_embedded_spdx_closest_override",
+            "code_license_mismatch" in codes,
+            "code_license_mismatch",
             codes,
         )
 

@@ -164,6 +164,88 @@ class ReuseSpdxAuditTests(unittest.TestCase):
         self.assertIsNotNone(pat_star_q.fullmatch("research/doc.md"))
         self.assertIsNone(pat_star_q.fullmatch("research/sub/doc.md"))
 
+    def test_reuse_33_precedence_closest_toml_and_aggregate(self) -> None:
+        tag = "SPDX-License-Identifier"
+
+        # 1. `closest` precedence: embedded SPDX notice (MIT) overrides TOML Apache-2.0.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            audit._make_valid_fixture(root)
+            _write(root / "scripts" / "embedded_mit.py", f"# {tag}: MIT\nprint('hi')\n")
+            _write(root / ".github" / "workflows" / "mit.yml", f"# {tag}: MIT\nname: MIT\n")
+            report = audit.audit_repository(root)
+            self.assertFalse(report["all_checks_passed"])
+            mismatch_paths = {
+                item["path"]: item["detail"]
+                for item in report["findings"]
+                if item["code"] == "code_license_mismatch"
+            }
+            self.assertIn("scripts/embedded_mit.py", mismatch_paths)
+            self.assertIn("'MIT'", mismatch_paths["scripts/embedded_mit.py"])
+            self.assertIn(".github/workflows/mit.yml", mismatch_paths)
+            self.assertIn("'MIT'", mismatch_paths[".github/workflows/mit.yml"])
+
+        # 2. `closest` precedence: companion `<file>.license` overrides both file and TOML.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            audit._make_valid_fixture(root)
+            _write(root / "scripts" / "companion.py", f"# {tag}: Apache-2.0\n")
+            _write(root / "scripts" / "companion.py.license", f"{tag}: MIT\n")
+            # Invalid UTF-8 bytes in a script are safely decoded with errors="replace".
+            (root / "scripts" / "binary_comment.py").write_bytes(
+                b"# \xff\xfe non-utf8 comment\n# " + tag.encode() + b": Apache-2.0\n"
+            )
+            report = audit.audit_repository(root)
+            self.assertFalse(report["all_checks_passed"])
+            mismatch_paths = [
+                item["path"]
+                for item in report["findings"]
+                if item["code"] == "code_license_mismatch"
+            ]
+            self.assertEqual(mismatch_paths, ["scripts/companion.py"])
+            # Companion `.license` file itself is not counted as a separate script.
+            self.assertEqual(report["coverage_summary"]["scripts_files_checked"], 3)
+
+        # 3. `toml` precedence: REUSE.toml overrides embedded MIT notice.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            audit._make_valid_fixture(root)
+            reuse_text = (root / "REUSE.toml").read_text(encoding="utf-8")
+            _write(
+                root / "REUSE.toml",
+                reuse_text.replace('precedence = "closest"', 'precedence = "toml"', 1),
+            )
+            _write(root / "scripts" / "forced_toml.py", f"# {tag}: MIT\n")
+            report = audit.audit_repository(root)
+            self.assertTrue(report["all_checks_passed"], report["findings"])
+
+        # 4. `aggregate` precedence: combines embedded notice and TOML annotation.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            audit._make_valid_fixture(root)
+            reuse_text = (root / "REUSE.toml").read_text(encoding="utf-8")
+            _write(
+                root / "REUSE.toml",
+                reuse_text.replace('precedence = "closest"', 'precedence = "aggregate"', 1),
+            )
+            _write(root / "scripts" / "agg_mit.py", f"// {tag}: MIT\n")
+            _write(root / "scripts" / "agg_same.py", f"# {tag}: Apache-2.0\n")
+            # Blank identifier line after comment marker is ignored cleanly.
+            _write(root / "scripts" / "agg_blank.py", f"# {tag}:    \n")
+            report = audit.audit_repository(root)
+            self.assertFalse(report["all_checks_passed"])
+            mismatches = [
+                item for item in report["findings"] if item["code"] == "code_license_mismatch"
+            ]
+            self.assertEqual(len(mismatches), 1)
+            self.assertEqual(mismatches[0]["path"], "scripts/agg_mit.py")
+            self.assertIn("Apache-2.0 AND MIT", mismatches[0]["detail"])
+
+        # 5. Direct helper check for nonexistent/symlinked file returns empty tuple.
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            self.assertEqual(audit._extract_spdx_identifiers(root / "missing.py"), ())
+
     def test_reuse_toml_validation_errors(self) -> None:
         # Invalid TOML syntax.
         with tempfile.TemporaryDirectory() as tmp:
@@ -217,7 +299,7 @@ class ReuseSpdxAuditTests(unittest.TestCase):
                     'path = "research/releases/**"\n'
                     'SPDX-FileCopyrightText = ["A", "B"]\n'
                     'SPDX-License-Identifier = "LicenseRef-SourceSpecific"\n'
-                    'precedence = "override"\n'
+                    'precedence = "toml"\n'
                 ),
             )
             report = audit.audit_repository(root)

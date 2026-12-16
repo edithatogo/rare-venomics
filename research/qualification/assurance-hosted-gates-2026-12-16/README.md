@@ -19,9 +19,10 @@ real scientific cohorts.
   rights mapping separating `Apache-2.0` project software from external and
   source-specific data rights.
 - [scripts/a04_reuse_spdx_audit.py][reuse-audit]: pure-stdlib REUSE 3.3 /
-  SPDX auditor and synthetic control harness.
+  SPDX auditor and synthetic control harness honoring `closest`, `toml`, and
+  `aggregate` precedence across `.license` files and embedded SPDX headers.
 - [scripts/tests/test_a04_reuse_spdx_audit.py][reuse-tests]: unit test suite
-  covering positive and negative rights-mapping controls.
+  covering positive and negative rights-mapping and precedence controls.
 - [.github/workflows/assurance-deterministic-gates.yml][hosted-wf]: pinned
   hosted workflow running `A01`-`A08`, work-package receiving, and curated
   release tree checks with 14-day receipt retention.
@@ -73,15 +74,6 @@ python3 scripts/a04_reuse_spdx_audit.py audit-repo \
   --check
 python3 scripts/a04_reuse_spdx_audit.py verify-controls
 ```
-
-## Coordination Note on Existing Snapshot Tests
-
-Lane 3 exclusively owns the six files listed above and does not edit existing
-test files. Two pre-existing repository-root snapshot assertions outside Lane
-3 (`scripts/tests/test_a02_supply_chain_audit.py` expecting `36` workflows
-and `scripts/tests/test_a04_a06_fair_release_audit.py` expecting `LICENSES/`
-absent) reflect the pre-Lane-3 tree and should be updated during coordinated
-integration.
 
 [apache-copy]: ../../../LICENSES/Apache-2.0.txt
 [root-license]: ../../../LICENSE
