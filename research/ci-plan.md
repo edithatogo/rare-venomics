@@ -247,13 +247,11 @@ attest today's changed bytes or instruct repetition of completed repairs.
 
 [Historical scope candidate and failures][hist-4dec-scope].
 
-### 4 December — accepted full-scope implementation and first
-planning-only canary
+### 4 December — accepted full-scope implementation & first planning-only canary
 
 [Historical receiving and canary criteria][hist-4dec-receiving].
 
-### 5 December — observed planning-only qualification and hosted
-bootstrap candidate
+### 5 December — observed planning-only qualification & hosted bootstrap
 
 [Historical planning result and bootstrap candidate][hist-5dec-planning].
 
