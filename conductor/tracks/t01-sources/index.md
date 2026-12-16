@@ -141,4 +141,5 @@ only. The workflow accepts no arbitrary public-data input. Execution needs
 its own observed receipt; this plan changes no scientific milestone, source
 admission or issue label.
 
-[document-intake]: ../../../research/qualification/document-intake-2026-12-17/README.md
+[document-intake]: ../../../research/qualification/
+  document-intake-2026-12-17/README.md

@@ -50,11 +50,12 @@ cryptographically pinned by the Python lock.
 
 | Backend | Components | Scope |
 | --- | --- | --- |
-| Docling | Docling slim 2.159.1, Heron, TableFormer accurate, Tesseract CLI English | Full-page OCR, layout regions and reconstructed table cells |
-| Paddle | PaddleOCR-VL-1.8 recognition model through native Transformers 5.25.0 | One image or element crop using the fixed `OCR:` prompt |
+| Docling | Docling slim 2.159.1, Heron, TableFormer accurate,<br>Tesseract CLI English | Full-page OCR, layout regions and<br>reconstructed table cells |
+| Paddle | PaddleOCR-VL-1.8 recognition model through native<br>Transformers 5.25.0 | One image or element crop using the<br>fixed `OCR:` prompt |
 
 Heron and Paddle weights use Apache-2.0. The selected TableFormer revision uses
-**CDLA-Permissive-2.0**. That explicit component entry is limited to this runtime;
+**CDLA-Permissive-2.0**. That explicit component entry is limited
+to this runtime;
 it does not expand any repository-wide model licence allowlist. Docling code
 uses MIT. See the exact model-card URLs in the model lock for upstream terms.
 
@@ -98,5 +99,6 @@ downloading weights:
 python3 -m unittest discover -s tools/document-intake -p 'test_*.py' -v
 ```
 
-Actual model smoke results, runtime failures and source/revision identities belong
+Actual model smoke results, runtime failures and
+source/revision identities belong
 in the package's execution receipt, not in a claim of general OCR accuracy.
