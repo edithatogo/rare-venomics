@@ -615,6 +615,25 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
     }
 
 
+def _sanitize_json_value(value: object) -> object:
+    """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON."""
+    if isinstance(value, float):
+        return None if (math.isnan(value) or math.isinf(value)) else value
+    if isinstance(value, Mapping):
+        mapping_val = cast(Mapping[object, object], value)
+        return {str(k): _sanitize_json_value(v) for k, v in mapping_val.items()}
+    if isinstance(value, (list, tuple)):
+        seq_val = cast(Sequence[object], value)
+        return [_sanitize_json_value(item) for item in seq_val]
+    return value
+
+
+def _dumps_strict_json(payload: object, *, indent: int | None = 2) -> str:
+    """Serialize payload as strict RFC 8259 JSON with non-finite floats mapped to null."""
+    sanitized = _sanitize_json_value(payload)
+    return json.dumps(sanitized, indent=indent, allow_nan=False)
+
+
 def _expect_value_error(fn: Callable[[], object]) -> bool:
     try:
         fn()
@@ -914,25 +933,25 @@ def write_qualification_bundle(
         raise RuntimeError("One or more falsification checks failed")
     out_dir.mkdir(parents=True, exist_ok=False)
     (out_dir / "regional-results.json").write_text(
-        json.dumps(inference["regions"], indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(inference["regions"], indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "pathway-results.json").write_text(
-        json.dumps(inference["pathways"], indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(inference["pathways"], indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "regional-bh.json").write_text(
-        json.dumps(inference["regional_bh"], indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(inference["regional_bh"], indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "pathway-bh.json").write_text(
-        json.dumps(inference["pathway_bh"], indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(inference["pathway_bh"], indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "regional-transfer.json").write_text(
-        json.dumps(inference["regional_transfer"], indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(inference["regional_transfer"], indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "pathway-transfer.json").write_text(
-        json.dumps(inference["pathway_transfer"], indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(inference["pathway_transfer"], indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "falsification-checks.json").write_text(
-        json.dumps(falsification, indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(falsification, indent=2) + "\n", encoding="utf-8"
     )
     (out_dir / "README.md").write_text(render_readme(inference, falsification), encoding="utf-8")
 
@@ -1111,7 +1130,7 @@ def run_freeze_mode(args: argparse.Namespace) -> int:
         "pathway": pathway_cfg,
     }
     (args.out_dir / "inference-config.json").write_text(
-        json.dumps(config_payload, indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(config_payload, indent=2) + "\n", encoding="utf-8"
     )
 
     spec = {
@@ -1140,7 +1159,7 @@ def run_freeze_mode(args: argparse.Namespace) -> int:
         "requires_cohort_admission": True,
     }
     (args.out_dir / "method-spec.json").write_text(
-        json.dumps(spec, indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(spec, indent=2) + "\n", encoding="utf-8"
     )
 
     readme = [
