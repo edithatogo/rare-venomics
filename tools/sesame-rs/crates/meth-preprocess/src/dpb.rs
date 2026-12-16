@@ -171,6 +171,16 @@ fn ecdf_upper_pval(sorted_pool: &[f64], value: f64) -> f64 {
     (1.0 - ecdf).clamp(0.0, 1.0)
 }
 
+fn channel_max_finite(m_sig: Option<f64>, u_sig: Option<f64>) -> Option<f64> {
+    let m = m_sig.filter(|v| v.is_finite());
+    let u = u_sig.filter(|v| v.is_finite());
+    match (m, u) {
+        (Some(a), Some(b)) => Some(a.max(b)),
+        (Some(a), None) | (None, Some(a)) => Some(a),
+        (None, None) => None,
+    }
+}
+
 fn map_quantile_red_to_green(value: f64, sorted_red: &[f64], sorted_grn: &[f64]) -> f64 {
     let n_r = sorted_red.len();
     let n_g = sorted_grn.len();
@@ -444,6 +454,11 @@ impl PreprocessedAssay {
     }
 
     /// Stage P (`pOOBAH`): empirical out-of-band detection p-value & threshold masking.
+    ///
+    /// Evaluates both Green (`max(MG, UG)` vs. `oob_g`) and Red (`max(MR, UR)` vs. `oob_r`)
+    /// upper-tail probabilities for every probe and takes their minimum, matching the pinned
+    /// SeSAMe reference calculation. Assigns `p = 1.0` with `FAILED_MEASUREMENT` only when
+    /// finite signals are absent in both channels.
     pub fn detection_poobah(
         &mut self,
         pval_threshold: f64,
@@ -452,17 +467,25 @@ impl PreprocessedAssay {
             return Err(PreprocessError::InvalidPvalThreshold(pval_threshold));
         }
         let (oob_g, oob_r) = self.oob_pools();
-        let needs_g = self.probes.iter().any(|p| {
-            matches!(
-                p.active_channel,
-                Some(ProbeChannel::Green | ProbeChannel::TypeII)
-            )
+        let max_g: Vec<Option<f64>> = (0..self.probes.len())
+            .map(|idx| channel_max_finite(self.corr_mg[idx], self.corr_ug[idx]))
+            .collect();
+        let max_r: Vec<Option<f64>> = (0..self.probes.len())
+            .map(|idx| channel_max_finite(self.corr_mr[idx], self.corr_ur[idx]))
+            .collect();
+        let needs_g = self.probes.iter().enumerate().any(|(idx, p)| {
+            max_g[idx].is_some()
+                || matches!(
+                    p.active_channel,
+                    Some(ProbeChannel::Green | ProbeChannel::TypeII)
+                )
         });
-        let needs_r = self.probes.iter().any(|p| {
-            matches!(
-                p.active_channel,
-                Some(ProbeChannel::Red | ProbeChannel::TypeII)
-            )
+        let needs_r = self.probes.iter().enumerate().any(|(idx, p)| {
+            max_r[idx].is_some()
+                || matches!(
+                    p.active_channel,
+                    Some(ProbeChannel::Red | ProbeChannel::TypeII)
+                )
         });
         if (needs_g && oob_g.is_empty()) || (needs_r && oob_r.is_empty()) {
             return Err(PreprocessError::EmptyOobPool);
@@ -473,48 +496,12 @@ impl PreprocessedAssay {
         let mut missing_signal_masked = 0usize;
 
         for idx in 0..self.probes.len() {
-            let active = self.probes[idx].active_channel;
-            let (pval, missing_signal) = match active {
-                Some(ProbeChannel::Green) => {
-                    let pm = self.corr_mg[idx]
-                        .filter(|v| v.is_finite())
-                        .map(|v| ecdf_upper_pval(&oob_g, v));
-                    let pu = self.corr_ug[idx]
-                        .filter(|v| v.is_finite())
-                        .map(|v| ecdf_upper_pval(&oob_g, v));
-                    match (pm, pu) {
-                        (Some(a), Some(b)) => (a.min(b), false),
-                        (Some(a), None) | (None, Some(a)) => (a, false),
-                        (None, None) => (1.0, true),
-                    }
-                }
-                Some(ProbeChannel::Red) => {
-                    let pm = self.corr_mr[idx]
-                        .filter(|v| v.is_finite())
-                        .map(|v| ecdf_upper_pval(&oob_r, v));
-                    let pu = self.corr_ur[idx]
-                        .filter(|v| v.is_finite())
-                        .map(|v| ecdf_upper_pval(&oob_r, v));
-                    match (pm, pu) {
-                        (Some(a), Some(b)) => (a.min(b), false),
-                        (Some(a), None) | (None, Some(a)) => (a, false),
-                        (None, None) => (1.0, true),
-                    }
-                }
-                Some(ProbeChannel::TypeII) => {
-                    let pg = self.corr_ug[idx]
-                        .filter(|v| v.is_finite())
-                        .map(|v| ecdf_upper_pval(&oob_g, v));
-                    let pr = self.corr_ur[idx]
-                        .filter(|v| v.is_finite())
-                        .map(|v| ecdf_upper_pval(&oob_r, v));
-                    match (pg, pr) {
-                        (Some(a), Some(b)) => (a.min(b), false),
-                        (Some(a), None) | (None, Some(a)) => (a, false),
-                        (None, None) => (1.0, true),
-                    }
-                }
-                None => (1.0, true),
+            let pg = max_g[idx].map(|v| ecdf_upper_pval(&oob_g, v));
+            let pr = max_r[idx].map(|v| ecdf_upper_pval(&oob_r, v));
+            let (pval, missing_signal) = match (pg, pr) {
+                (Some(a), Some(b)) => (a.min(b), false),
+                (Some(a), None) | (None, Some(a)) => (a, false),
+                (None, None) => (1.0, true),
             };
             self.detection_pvals[idx] = pval;
             if missing_signal || !pval.is_finite() || pval > pval_threshold {

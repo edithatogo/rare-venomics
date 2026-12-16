@@ -343,3 +343,93 @@ fn absent_signal_green_and_type_ii_report_pval_one_and_low_intensity_noob_is_pos
     let (_, u_low) = assay.corrected_in_band(4).unwrap();
     assert!(u_low.unwrap() > 15.0);
 }
+
+#[test]
+fn poobah_evaluates_both_color_channels_and_retains_opposite_channel_signals() {
+    // Green IDAT omits address 105 (so cgMissGActive has absent Green signals but strong Red).
+    // Red IDAT omits address 106 (so cgMissRActive has absent Red signals but strong Green).
+    let g_bytes = encode_idat(&[
+        (101, 4000, 10, 5),
+        (102, 1000, 10, 5),
+        (103, 100, 10, 5),
+        (104, 150, 10, 5),
+        (106, 4200, 10, 5),
+        (107, 80, 10, 5),
+        (108, 90, 10, 5),
+        (109, 4500, 10, 5),
+        (110, 120, 10, 5),
+    ]);
+    let r_bytes = encode_idat(&[
+        (101, 100, 10, 5),
+        (102, 140, 10, 5),
+        (103, 4000, 10, 5),
+        (104, 1000, 10, 5),
+        (105, 4100, 10, 5),
+        (107, 4600, 10, 5),
+        (108, 120, 10, 5),
+        (109, 80, 10, 5),
+        (110, 90, 10, 5),
+    ]);
+    let g_id = Idat::parse(&g_bytes, Limits::default()).unwrap();
+    let r_id = Idat::parse(&r_bytes, Limits::default()).unwrap();
+    let manifest = ProbeManifest::try_new(vec![
+        ProbeSpec {
+            probe_id: "cgG".into(),
+            channel: ProbeChannel::Green,
+            m_address: Some(101),
+            u_address: Some(102),
+        },
+        ProbeSpec {
+            probe_id: "cgR".into(),
+            channel: ProbeChannel::Red,
+            m_address: Some(103),
+            u_address: Some(104),
+        },
+        // Type-I Green with weak Green (80, 90) but strong opposite-channel Red (4600)
+        ProbeSpec {
+            probe_id: "cgGWeakStrongR".into(),
+            channel: ProbeChannel::Green,
+            m_address: Some(107),
+            u_address: Some(108),
+        },
+        // Type-I Red with weak Red (80, 90) but strong opposite-channel Green (4500)
+        ProbeSpec {
+            probe_id: "cgRWeakStrongG".into(),
+            channel: ProbeChannel::Red,
+            m_address: Some(109),
+            u_address: Some(110),
+        },
+        // Type-I Green missing active Green signal, opposite Red M signal present
+        ProbeSpec {
+            probe_id: "cgMissGActive".into(),
+            channel: ProbeChannel::Green,
+            m_address: Some(105),
+            u_address: None,
+        },
+        // Type-I Red missing active Red signal, opposite Green U signal present
+        ProbeSpec {
+            probe_id: "cgMissRActive".into(),
+            channel: ProbeChannel::Red,
+            m_address: None,
+            u_address: Some(106),
+        },
+    ])
+    .unwrap();
+    let raw = extract_raw_signals(&g_id, &r_id, &manifest, 1).unwrap();
+    let mut assay = PreprocessedAssay::from_raw(&raw);
+    let poobah = assay.detection_poobah(0.05).unwrap();
+    assert_eq!(poobah.missing_signal_masked, 0);
+    // All four opposite-channel / partial-channel probes pass pOOBAH via the strong channel.
+    for idx in [2, 3, 4, 5] {
+        assert!(
+            assay.detection_pvals()[idx] <= 0.05,
+            "probe {idx} pval={}",
+            assay.detection_pvals()[idx]
+        );
+        assert!(
+            !assay.poobah_masked()[idx],
+            "probe {idx} should not be masked"
+        );
+        assert!(!assay.flags()[idx].contains(CellFlags::FAILED_MEASUREMENT));
+    }
+}
