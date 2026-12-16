@@ -244,7 +244,8 @@ class FairReleaseAuditTests(unittest.TestCase):
         spdx = receipt_a["spdx_and_licenses"]
         self.assertTrue(spdx["root_license"]["is_apache_2_0"])
         self.assertFalse(spdx["root_notice"]["exists"])
-        self.assertFalse(spdx["licenses_directory"]["exists"])
+        self.assertTrue(spdx["licenses_directory"]["exists"])
+        self.assertIn("Apache-2.0.txt", spdx["licenses_directory"]["files"])
         self.assertFalse(spdx["full_spdx_header_coverage"])
         self.assertFalse(spdx["spdx_compliance_fabricated"])
         self.assertGreaterEqual(spdx["scripts_py"]["total"], 97)
