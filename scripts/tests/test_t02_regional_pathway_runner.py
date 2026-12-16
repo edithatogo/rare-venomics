@@ -689,6 +689,320 @@ class T02RegionalPathwayRunnerTests(unittest.TestCase):
                     runner.main(["unknown-subcommand"])
             self.assertEqual(ctx.exception.code, 2)
 
+    def test_p1_frozen_discovery_regions_preserved_under_replication_probe_loss(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            bundle = _make_valid_bundle(include_residuals=True)
+            rep = bundle["replication"]
+            assert isinstance(rep, dict)
+            rep_probes = rep["probes"]
+            assert isinstance(rep_probes, list)
+            # Drop endpoint probe cg000004 from chr1:1000-1900 (leaving 3 of 4 probes) and drop
+            # cg000006/cg000007 from chr2:5000-5800 (leaving 1 of 3 probes -> held_missing_probes).
+            rep["probes"] = [
+                p for p in rep_probes if p["probe_id"] not in {"cg000004", "cg000006", "cg000007"}
+            ]
+            # Add extra replication-only probes on chr4 to prove replication is never re-binned.
+            rep["probes"].extend(
+                [
+                    {
+                        "probe_id": "cg999901",
+                        "chrom": "chr4",
+                        "pos": 1000,
+                        "pval": 1e-5,
+                        "effect": 0.9,
+                    },
+                    {
+                        "probe_id": "cg999902",
+                        "chrom": "chr4",
+                        "pos": 1200,
+                        "pval": 1e-5,
+                        "effect": 0.9,
+                    },
+                    {
+                        "probe_id": "cg999903",
+                        "chrom": "chr4",
+                        "pos": 1400,
+                        "pval": 1e-5,
+                        "effect": 0.9,
+                    },
+                ]
+            )
+
+            bundle_path, sha = _write_bundle(tmp_path, bundle, "p1_probe_loss.json")
+            out_dir = tmp_path / "p1_out"
+            runner.run_execute_admitted(bundle_path, sha, out_dir)
+
+            frozen = json.loads(
+                (out_dir / "frozen-discovery-config.json").read_text(encoding="utf-8")
+            )
+            frozen_ids = [r["region_id"] for r in frozen["frozen_regions"]]
+            self.assertEqual(frozen_ids, ["chr1:1000-1900", "chr2:5000-5800", "chr3:9000-9200"])
+            self.assertEqual(
+                frozen["frozen_regions"][0]["probe_ids"],
+                ["cg000001", "cg000002", "cg000003", "cg000004"],
+            )
+
+            rep_out = json.loads((out_dir / "replication-results.json").read_text(encoding="utf-8"))
+            self.assertEqual(rep_out["total_regions"], 3)
+            self.assertEqual(rep_out["tested_regions"], 1)
+            self.assertEqual(rep_out["held_regions"], 2)
+            self.assertEqual(rep_out["regional_bh"]["family_size"], 3)
+            self.assertEqual(rep_out["regional_bh"]["tested_count"], 1)
+            self.assertEqual(rep_out["regional_bh"]["missing_count"], 2)
+            rep_by_id = {row["region_id"]: row for row in rep_out["regions"]}
+            self.assertEqual(list(rep_by_id.keys()), frozen_ids)
+
+            chr1_rep = rep_by_id["chr1:1000-1900"]
+            self.assertEqual(chr1_rep["status"], "tested")
+            self.assertEqual(chr1_rep["discovery_probe_count"], 4)
+            self.assertEqual(chr1_rep["replication_probe_count"], 3)
+            self.assertEqual(chr1_rep["missing_probe_ids"], ["cg000004"])
+            self.assertIsNotNone(chr1_rep["p_value"])
+            self.assertIsNotNone(chr1_rep["bh_q_value"])
+
+            chr2_rep = rep_by_id["chr2:5000-5800"]
+            self.assertEqual(chr2_rep["status"], "held_missing_probes")
+            self.assertIsNone(chr2_rep["p_value"])
+            self.assertIsNone(chr2_rep["bh_q_value"])
+            self.assertEqual(chr2_rep["discovery_probe_count"], 3)
+            self.assertEqual(chr2_rep["replication_probe_count"], 1)
+            self.assertEqual(chr2_rep["missing_probe_ids"], ["cg000006", "cg000007"])
+
+            transfer = json.loads((out_dir / "transfer-receipt.json").read_text(encoding="utf-8"))
+            self.assertEqual(transfer["summary"]["total_regions"], 3)
+            self.assertEqual(transfer["summary"]["tested_regions"], 1)
+            self.assertEqual(transfer["summary"]["held_regions"], 2)
+            self.assertEqual(transfer["summary"]["matched_tested_regions"], 1)
+            tr_by_id = {row["region_id"]: row for row in transfer["regional_transfer"]}
+            self.assertEqual(tr_by_id["chr1:1000-1900"]["status"], "tested")
+            self.assertEqual(tr_by_id["chr1:1000-1900"]["discovery_probe_count"], 4)
+            self.assertEqual(tr_by_id["chr1:1000-1900"]["replication_probe_count"], 3)
+            self.assertEqual(tr_by_id["chr1:1000-1900"]["missing_probe_ids"], ["cg000004"])
+            self.assertTrue(tr_by_id["chr1:1000-1900"]["replicated_nominal"])
+            self.assertTrue(tr_by_id["chr1:1000-1900"]["replicated_bh"])
+
+            self.assertEqual(tr_by_id["chr2:5000-5800"]["status"], "held_missing_probes")
+            self.assertIsNone(tr_by_id["chr2:5000-5800"]["p_value"])
+            self.assertIsNone(tr_by_id["chr2:5000-5800"]["bh_q_value"])
+            self.assertEqual(tr_by_id["chr2:5000-5800"]["discovery_probe_count"], 3)
+            self.assertEqual(tr_by_id["chr2:5000-5800"]["replication_probe_count"], 1)
+            self.assertFalse(tr_by_id["chr2:5000-5800"]["replicated_nominal"])
+            self.assertFalse(tr_by_id["chr2:5000-5800"]["replicated_bh"])
+
+            # Case B: discovery-held region (masked probe -> 2 of 3 observed) tested in replication.
+            bundle_disc_held = _make_valid_bundle(include_residuals=True)
+            disc_dh = bundle_disc_held["discovery"]
+            rep_dh = bundle_disc_held["replication"]
+            assert isinstance(disc_dh, dict) and isinstance(rep_dh, dict)
+            disc_dh["probes"].append(
+                {
+                    "probe_id": "cg000010",
+                    "chrom": "chr3",
+                    "pos": 9400,
+                    "pval": 0.2,
+                    "effect": 0.1,
+                    "masked": False,
+                }
+            )
+            rep_dh["probes"].extend(
+                [
+                    {
+                        "probe_id": "cg000008",
+                        "chrom": "chr3",
+                        "pos": 9000,
+                        "pval": 1e-5,
+                        "effect": 0.6,
+                    },
+                    {
+                        "probe_id": "cg000009",
+                        "chrom": "chr3",
+                        "pos": 9200,
+                        "pval": 1e-5,
+                        "effect": 0.6,
+                    },
+                    {
+                        "probe_id": "cg000010",
+                        "chrom": "chr3",
+                        "pos": 9400,
+                        "pval": 1e-5,
+                        "effect": 0.6,
+                    },
+                ]
+            )
+            p_dh, s_dh = _write_bundle(tmp_path, bundle_disc_held, "p1_disc_held.json")
+            out_dh = tmp_path / "p1_dh_out"
+            runner.run_execute_admitted(p_dh, s_dh, out_dh)
+            tr_dh = json.loads((out_dh / "transfer-receipt.json").read_text(encoding="utf-8"))
+            chr3_tr = {r["region_id"]: r for r in tr_dh["regional_transfer"]}["chr3:9000-9400"]
+            self.assertEqual(chr3_tr["status"], "held_discovery_insufficient_probes")
+            self.assertFalse(chr3_tr["replicated_nominal"])
+            self.assertFalse(chr3_tr["replicated_bh"])
+
+    def test_p2_background_only_missing_residuals_preserve_residual_camera_corr(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            bundle = _make_valid_bundle(include_residuals=True)
+            disc = bundle["discovery"]
+            assert isinstance(disc, dict)
+            # Remove residuals ONLY from background-only gene G10.
+            for gene in disc["genes"]:
+                if gene["gene_id"] == "G10":
+                    del gene["residuals"]
+
+            path_bg, sha_bg = _write_bundle(tmp_path, bundle, "p2_bg_missing.json")
+            out_bg = tmp_path / "p2_bg_out"
+            runner.run_execute_admitted(path_bg, sha_bg, out_bg)
+            frozen_bg = json.loads(
+                (out_bg / "frozen-discovery-config.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                frozen_bg["inter_gene_corr_estimation_method"],
+                "discovery_pathway_residual_pairwise_pearson",
+            )
+            self.assertAlmostEqual(frozen_bg["pathway"]["mean_inter_gene_corr"], 0.99, places=6)
+
+            # Removing residuals on an eligible pathway member (G1) falls back to statistic ICC.
+            bundle_member_missing = copy.deepcopy(bundle)
+            disc_mm = bundle_member_missing["discovery"]
+            assert isinstance(disc_mm, dict)
+            for gene in disc_mm["genes"]:
+                if gene["gene_id"] == "G1":
+                    del gene["residuals"]
+            path_mm, sha_mm = _write_bundle(tmp_path, bundle_member_missing, "p2_mm_missing.json")
+            out_mm = tmp_path / "p2_mm_out"
+            runner.run_execute_admitted(path_mm, sha_mm, out_mm)
+            frozen_mm = json.loads(
+                (out_mm / "frozen-discovery-config.json").read_text(encoding="utf-8")
+            )
+            self.assertEqual(
+                frozen_mm["inter_gene_corr_estimation_method"],
+                "discovery_pathway_stat_icc",
+            )
+
+    def test_p3_replication_requires_discovery_support_and_pathway_direction(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            bundle = _make_valid_bundle(include_residuals=True)
+            disc = bundle["discovery"]
+            rep = bundle["replication"]
+            pathways = bundle["pathways"]
+            assert isinstance(disc, dict) and isinstance(rep, dict) and isinstance(pathways, list)
+
+            # Make chr1:1000-1900 NON-significant in discovery but strongly significant in replication.
+            for probe in disc["probes"]:
+                if probe["chrom"] == "chr1":
+                    probe["pval"] = 0.70
+                elif probe["chrom"] == "chr2":
+                    probe["pval"] = 1e-5
+            for probe in rep["probes"]:
+                if probe["chrom"] in {"chr1", "chr2"}:
+                    probe["pval"] = 1e-5
+
+            # Build low-correlation residual vectors (orthogonal/uncorrelated -> mean corr = 0.0)
+            # so CAMERA has strong statistical power on tested pathways.
+            orth_res = [
+                [1.0, -1.0, 0.0, 0.0, 0.0, 0.0],
+                [0.0, 0.0, 1.0, -1.0, 0.0, 0.0],
+                [0.0, 0.0, 0.0, 0.0, 1.0, -1.0],
+                [1.0, 1.0, -1.0, -1.0, 0.0, 0.0],
+            ]
+            # Pathway 1 (G1..G4): discovery non-significant, replication strongly negative.
+            # Pathway 2 (G5..G7): discovery strongly negative, replication strongly positive (opposite!).
+            # Pathway 4 (G11..G13): discovery strongly positive, replication strongly positive (true rep!).
+            # Background genes (G8..G10, G14..G35): near-zero stats in both cohorts.
+            bg_disc = [
+                {"gene_id": f"G{idx}", "stat": 0.1 if idx % 2 == 0 else -0.1}
+                for idx in range(14, 36)
+            ]
+            bg_rep = [
+                {"gene_id": f"G{idx}", "stat": 0.1 if idx % 2 == 0 else -0.1}
+                for idx in range(14, 36)
+            ]
+            disc_genes = [
+                {"gene_id": "G1", "stat": 0.1, "residuals": orth_res[0]},
+                {"gene_id": "G2", "stat": -0.1, "residuals": orth_res[1]},
+                {"gene_id": "G3", "stat": 0.05, "residuals": orth_res[2]},
+                {"gene_id": "G4", "stat": -0.05, "residuals": orth_res[3]},
+                {"gene_id": "G5", "stat": -12.0, "residuals": orth_res[0]},
+                {"gene_id": "G6", "stat": -12.2, "residuals": orth_res[1]},
+                {"gene_id": "G7", "stat": -11.8, "residuals": orth_res[2]},
+                {"gene_id": "G8", "stat": 0.1, "residuals": orth_res[0]},
+                {"gene_id": "G9", "stat": -0.1, "residuals": orth_res[1]},
+                {"gene_id": "G10", "stat": 0.0},
+                {"gene_id": "G11", "stat": 12.0, "residuals": orth_res[0]},
+                {"gene_id": "G12", "stat": 12.2, "residuals": orth_res[1]},
+                {"gene_id": "G13", "stat": 11.8, "residuals": orth_res[2]},
+                *bg_disc,
+            ]
+            rep_genes = [
+                {"gene_id": "G1", "stat": -12.5},
+                {"gene_id": "G2", "stat": -12.7},
+                {"gene_id": "G3", "stat": -12.3},
+                {"gene_id": "G4", "stat": -12.6},
+                {"gene_id": "G5", "stat": 12.0},
+                {"gene_id": "G6", "stat": 12.1},
+                {"gene_id": "G7", "stat": 11.9},
+                {"gene_id": "G8", "stat": 0.1},
+                {"gene_id": "G9", "stat": -0.1},
+                {"gene_id": "G10", "stat": 0.0},
+                {"gene_id": "G11", "stat": 12.1},
+                {"gene_id": "G12", "stat": 12.3},
+                {"gene_id": "G13", "stat": 11.9},
+                *bg_rep,
+            ]
+            disc["genes"] = disc_genes
+            rep["genes"] = rep_genes
+            pathways.append(
+                {
+                    "pathway_id": "R-HSA-000004",
+                    "pathway_name": "True Replicated Pathway",
+                    "gene_ids": ["G11", "G12", "G13"],
+                }
+            )
+
+            path_p3, sha_p3 = _write_bundle(tmp_path, bundle, "p3_support.json")
+            out_p3 = tmp_path / "p3_out"
+            runner.run_execute_admitted(path_p3, sha_p3, out_p3)
+            transfer = json.loads((out_p3 / "transfer-receipt.json").read_text(encoding="utf-8"))
+
+            reg_by_id = {r["region_id"]: r for r in transfer["regional_transfer"]}
+            # chr1: replication-only significant -> NOT replicated!
+            self.assertGreaterEqual(reg_by_id["chr1:1000-1900"]["discovery_p_brown"], 0.05)
+            self.assertLess(reg_by_id["chr1:1000-1900"]["replication_p_brown"], 0.05)
+            self.assertFalse(reg_by_id["chr1:1000-1900"]["replicated_nominal"])
+            self.assertFalse(reg_by_id["chr1:1000-1900"]["replicated_bh"])
+            # chr2: discovery + replication significant -> replicated!
+            self.assertTrue(reg_by_id["chr2:5000-5800"]["replicated_nominal"])
+            self.assertTrue(reg_by_id["chr2:5000-5800"]["replicated_bh"])
+
+            pw_by_id = {p["pathway_id"]: p for p in transfer["pathway_transfer"]}
+            # R-HSA-000001: replication-only significant -> NOT replicated!
+            pw1 = pw_by_id["R-HSA-000001"]
+            self.assertGreaterEqual(pw1["discovery_p_camera"], 0.05)
+            self.assertLess(pw1["replication_p_camera"], 0.05)
+            self.assertFalse(pw1["replicated_nominal"])
+            self.assertFalse(pw1["replicated_bh"])
+            # R-HSA-000002: discovery + replication significant but opposite direction -> NOT replicated!
+            pw2 = pw_by_id["R-HSA-000002"]
+            self.assertLess(pw2["discovery_p_camera"], 0.05)
+            self.assertLess(pw2["replication_p_camera"], 0.05)
+            self.assertFalse(pw2["same_direction"])
+            self.assertFalse(pw2["replicated_nominal"])
+            self.assertFalse(pw2["replicated_bh"])
+            # R-HSA-000004: discovery + replication BH-significant and same direction -> replicated!
+            pw4 = pw_by_id["R-HSA-000004"]
+            self.assertLess(pw4["discovery_q_bh"], 0.05)
+            self.assertLess(pw4["replication_q_bh"], 0.05)
+            self.assertTrue(pw4["same_direction"])
+            self.assertTrue(pw4["replicated_nominal"])
+            self.assertTrue(pw4["replicated_bh"])
+
+            self.assertEqual(transfer["summary"]["nominal_replicated_regions"], 1)
+            self.assertEqual(transfer["summary"]["bh_replicated_regions"], 1)
+            self.assertEqual(transfer["summary"]["nominal_replicated_pathways"], 1)
+            self.assertEqual(transfer["summary"]["bh_replicated_pathways"], 1)
+
 
 if __name__ == "__main__":
     unittest.main()
