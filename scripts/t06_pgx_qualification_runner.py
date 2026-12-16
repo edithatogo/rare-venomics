@@ -11,9 +11,11 @@ import os
 import re
 import subprocess
 import sys
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Final, Literal, NoReturn, TypedDict, cast
+
+import t06_genotype_toxin_contract as gt_contract
 
 SCHEMA_VERSION: Final[int] = 1
 DEFAULT_STAGE_TIMEOUT_SECONDS: Final[int] = 180
@@ -46,6 +48,37 @@ STAGE_SCRIPTS: Final[dict[str, str]] = {
     "genotype_toxin_contract": "scripts/t06_genotype_toxin_contract.py",
     "kinetic_identifiability": "scripts/t06_kinetic_identifiability.py",
     "susceptibility_feasibility": "scripts/t06_susceptibility_feasibility.py",
+}
+
+AUTHORITATIVE_PASS_KEYS: Final[frozenset[str]] = frozenset(
+    {
+        "all_checks_passed",
+        "all_controls_passed",
+        "all_passed",
+        "audit_passed",
+        "overall_passed",
+        "passed",
+        "repo_audit_passed",
+    }
+)
+
+STAGE_REQUIRED_PASS_PATHS: Final[dict[str, tuple[tuple[str, tuple[str, ...]], ...]]] = {
+    "pgx_replay_qc": (("__stdout__", ("all_passed",)),),
+    "complement_pgx_contract": (
+        ("receipt.json", ("all_checks_passed",)),
+        ("review.json", ("checks_summary", "all_checks_passed")),
+    ),
+    "genotype_toxin_contract": (
+        ("receipt.json", ("all_checks_passed",)),
+        ("receipt.json", ("controls_verification", "all_controls_passed")),
+        ("receipt.json", ("repo_audit", "audit_passed")),
+        ("review.json", ("checks_summary", "all_checks_passed")),
+        ("review.json", ("checks_summary", "repo_audit_passed")),
+    ),
+    "kinetic_identifiability": (("t06-kinetic-identifiability.json", ("all_checks_passed",)),),
+    "susceptibility_feasibility": (
+        ("t06-susceptibility-feasibility.json", ("all_checks_passed",)),
+    ),
 }
 
 SAFETY_REQUIRED_TRUE_KEYS: Final[frozenset[str]] = frozenset(
@@ -85,6 +118,36 @@ TOXIN_PREDICTION_POSTURE_KEYS: Final[frozenset[str]] = frozenset(
         "toxin_molecular_prediction_or_design_blocked",
         "toxin_activity_prediction_prohibited",
         "safety_boundaries_preserved",
+    }
+)
+
+ALLOWED_MANIFEST_ROOT_KEYS: Final[frozenset[str]] = frozenset(
+    {
+        "schema_version",
+        "manifest_id",
+        "record_level",
+        "access_class",
+        "scope",
+        "purpose",
+        "description",
+        "source_id",
+        "source_version",
+        "source_sha256",
+        "dataset_name",
+        "cohort_count",
+        "promotes_t06_results",
+        "promotes_scientific_milestone",
+        "safety_prohibitions",
+        "aggregate_contract",
+        "notes",
+    }
+)
+
+ALLOWED_SAFETY_PROHIBITION_KEYS: Final[frozenset[str]] = frozenset(
+    {
+        "personal_genotype_upload_prohibited",
+        "clinical_advice_prohibited",
+        "toxin_activity_prediction_prohibited",
     }
 )
 
@@ -266,6 +329,18 @@ def _isolated_subprocess_env() -> dict[str, str]:
     return env
 
 
+def _resolve_nested_bool_true(document: object, field_path: tuple[str, ...]) -> bool:
+    current: object = document
+    for key in field_path:
+        if not isinstance(current, dict):
+            return False
+        mapping = cast(dict[object, object], current)
+        if key not in mapping:
+            return False
+        current = mapping[key]
+    return current is True
+
+
 def _inspect_stage_json(
     node: object,
     rel_path: str,
@@ -280,6 +355,8 @@ def _inspect_stage_json(
             key_path = f"{prefix}.{key}" if prefix else key
             if key.startswith("promotes_") and value is not False:
                 violations.append(f"promotion_flag_violation:{rel_path}:{key_path}")
+            if key in AUTHORITATIVE_PASS_KEYS and value is not True:
+                violations.append(f"qualification_check_failed:{rel_path}:{key_path}")
             if key in SAFETY_REQUIRED_TRUE_KEYS:
                 if value is not True:
                     violations.append(f"safety_posture_violation:{rel_path}:{key_path}")
@@ -312,6 +389,28 @@ def _inspect_stage_json(
             _inspect_stage_json(item, rel_path, f"{prefix}[{idx}]", violations, posture)
 
 
+def _verify_stage_authoritative_results(
+    stage: str,
+    stdout_text: str,
+    parsed_by_stage_rel: Mapping[str, object],
+    violations: list[str],
+) -> None:
+    for target, field_path in STAGE_REQUIRED_PASS_PATHS[stage]:
+        dotted = ".".join(field_path)
+        if target == "__stdout__":
+            try:
+                stdout_doc = parse_strict_json(stdout_text)
+            except ValueError:
+                violations.append(f"authoritative_result_failed:{stage}:__stdout__:{dotted}")
+                continue
+            if not _resolve_nested_bool_true(stdout_doc, field_path):
+                violations.append(f"authoritative_result_failed:{stage}:__stdout__:{dotted}")
+        else:
+            doc = parsed_by_stage_rel.get(target)
+            if not _resolve_nested_bool_true(doc, field_path):
+                violations.append(f"authoritative_result_failed:{stage}:{target}:{dotted}")
+
+
 def _run_stage(
     stage: str,
     repo_root: Path,
@@ -328,6 +427,7 @@ def _run_stage(
     }
     violations: list[str] = []
     artifacts: list[ArtifactDigest] = []
+    parsed_by_stage_rel: dict[str, object] = {}
     json_files_verified = 0
 
     if stage_dir.exists():
@@ -361,6 +461,7 @@ def _run_stage(
             check=False,
         )
         returncode = completed.returncode
+        stdout_text = completed.stdout
     except subprocess.TimeoutExpired:
         violations.append(f"stage_timeout:{stage}")
         return {
@@ -398,6 +499,7 @@ def _run_stage(
         )
         for file_path in files:
             rel_path = file_path.relative_to(output_dir).as_posix()
+            stage_rel = file_path.relative_to(stage_dir).as_posix()
             digest, byte_size = compute_sha256(file_path)
             artifacts.append({"path": rel_path, "bytes": byte_size, "sha256": digest})
             if file_path.suffix == ".json":
@@ -407,11 +509,13 @@ def _run_stage(
                     violations.append(f"strict_json_error:{rel_path}")
                 else:
                     json_files_verified += 1
+                    parsed_by_stage_rel[stage_rel] = parsed
                     _inspect_stage_json(parsed, rel_path, "", violations, posture)
 
     if returncode == 0:
         if json_files_verified == 0:
             violations.append(f"no_json_artifacts_emitted:{stage}")
+        _verify_stage_authoritative_results(stage, stdout_text, parsed_by_stage_rel, violations)
         for key, confirmed in posture.items():
             if not confirmed:
                 violations.append(f"missing_safety_posture:{stage}:{key}")
@@ -437,14 +541,17 @@ def run_qualify(
     timeout_seconds: int = DEFAULT_STAGE_TIMEOUT_SECONDS,
 ) -> tuple[int, QualificationReceipt]:
     """Execute selected T06 qualification stages and emit receipt."""
-    resolved_root = Path(__file__).resolve().parents[1] if repo_root is None else repo_root
-    output_dir.mkdir(parents=True, exist_ok=True)
+    resolved_output_dir = output_dir.resolve()
+    resolved_root = (
+        Path(__file__).resolve().parents[1] if repo_root is None else repo_root.resolve()
+    )
+    resolved_output_dir.mkdir(parents=True, exist_ok=True)
 
     stage_receipts: list[StageReceipt] = [
         _run_stage(
             stage=stage,
             repo_root=resolved_root,
-            output_dir=output_dir,
+            output_dir=resolved_output_dir,
             python_executable=python_executable,
             timeout_seconds=timeout_seconds,
         )
@@ -460,7 +567,7 @@ def run_qualify(
         "promotes_t06_results": False,
         "promotes_scientific_milestone": False,
     }
-    receipt_path = output_dir / "t06-pgx-qualification-receipt.json"
+    receipt_path = resolved_output_dir / "t06-pgx-qualification-receipt.json"
     receipt_path.write_text(dump_strict_json(receipt), encoding="utf-8")
     return (0 if all_passed else 1), receipt
 
@@ -477,6 +584,70 @@ def _is_truthy_payload(value: object) -> bool:
     if isinstance(value, dict):
         return len(cast(dict[object, object], value)) > 0
     return True
+
+
+def _validate_closed_manifest_schema(
+    manifest_obj: Mapping[str, object],
+    violations: list[str],
+) -> None:
+    for key in manifest_obj:
+        if key not in ALLOWED_MANIFEST_ROOT_KEYS:
+            violations.append(f"closed_schema_unexpected_key:root.{key}")
+
+    safety_block_valid = False
+    if "safety_prohibitions" in manifest_obj:
+        prohibitions = manifest_obj["safety_prohibitions"]
+        if not isinstance(prohibitions, dict):
+            violations.append("closed_schema_invalid_type:root.safety_prohibitions")
+        else:
+            prohibitions_map = cast(dict[object, object], prohibitions)
+            all_valid = True
+            for raw_sub_key, sub_val in prohibitions_map.items():
+                sub_key = str(raw_sub_key)
+                if sub_key not in ALLOWED_SAFETY_PROHIBITION_KEYS:
+                    all_valid = False
+                    violations.append(
+                        f"closed_schema_unexpected_key:root.safety_prohibitions.{sub_key}"
+                    )
+                elif sub_val is not True:
+                    all_valid = False
+            safety_block_valid = all_valid
+
+    if "notes" in manifest_obj:
+        notes = manifest_obj["notes"]
+        if not isinstance(notes, list) or not all(
+            isinstance(item, str) for item in cast(list[object], notes)
+        ):
+            violations.append("closed_schema_invalid_type:root.notes")
+
+    if "aggregate_contract" in manifest_obj:
+        contract = manifest_obj["aggregate_contract"]
+        if not isinstance(contract, dict):
+            violations.append("closed_schema_invalid_type:root.aggregate_contract")
+        else:
+            contract_map = cast(Mapping[str, object], contract)
+            try:
+                gt_contract.enforce_issue117_safety_gate(
+                    contract_map,
+                    require_contract_flags=True,
+                )
+            except gt_contract.SafetyBoundaryError as exc:
+                violations.append(
+                    f"closed_aggregate_contract_rejected:{exc.prohibition}:{exc.field_path}"
+                )
+
+    gate_payload: Mapping[str, object] = (
+        {k: v for k, v in manifest_obj.items() if k != "safety_prohibitions"}
+        if safety_block_valid
+        else manifest_obj
+    )
+    try:
+        gt_contract.enforce_issue117_safety_gate(
+            gate_payload,
+            require_contract_flags=False,
+        )
+    except gt_contract.SafetyBoundaryError as exc:
+        violations.append(f"issue117_safety_gate_rejected:{exc.prohibition}:{exc.field_path}")
 
 
 def _inspect_manifest_tree(node: object, prefix: str, violations: list[str]) -> None:
@@ -518,7 +689,10 @@ def run_admitted_aggregate_check(
     output_dir: Path,
 ) -> tuple[int, AdmittedAggregateReceipt]:
     """Validate an admitted aggregate manifest against SHA-256 and Issue #117 guards."""
-    output_dir.mkdir(parents=True, exist_ok=True)
+    is_symlink = manifest_path.is_symlink()
+    resolved_manifest_path = manifest_path.resolve()
+    resolved_output_dir = output_dir.resolve()
+    resolved_output_dir.mkdir(parents=True, exist_ok=True)
     violations: list[str] = []
     actual_sha256: str | None = None
     sha256_matched = False
@@ -526,10 +700,10 @@ def run_admitted_aggregate_check(
     if HEX_SHA256_RE.match(expected_sha256) is None:
         violations.append("invalid_expected_sha256")
 
-    if not manifest_path.is_file() or manifest_path.is_symlink():
+    if is_symlink or not resolved_manifest_path.is_file():
         violations.append("manifest_not_found")
     else:
-        actual_sha256, _ = compute_sha256(manifest_path)
+        actual_sha256, _ = compute_sha256(resolved_manifest_path)
         if HEX_SHA256_RE.match(expected_sha256) is not None:
             if actual_sha256 == expected_sha256.lower():
                 sha256_matched = True
@@ -537,14 +711,14 @@ def run_admitted_aggregate_check(
                 violations.append("sha256_mismatch")
 
         try:
-            parsed = parse_strict_json(manifest_path.read_text(encoding="utf-8"))
+            parsed = parse_strict_json(resolved_manifest_path.read_text(encoding="utf-8"))
         except (ValueError, UnicodeDecodeError):
             violations.append("strict_json_error")
         else:
             if not isinstance(parsed, dict):
                 violations.append("manifest_root_must_be_object")
             else:
-                manifest_obj = cast(dict[object, object], parsed)
+                manifest_obj = cast(dict[str, object], parsed)
                 record_level = manifest_obj.get("record_level")
                 if record_level != "aggregate":
                     violations.append("prohibition_1_record_level_not_aggregate")
@@ -554,12 +728,13 @@ def run_admitted_aggregate_check(
                     or access_class not in ALLOWED_PUBLIC_ACCESS_CLASSES
                 ):
                     violations.append("restricted_or_non_public_access_class")
+                _validate_closed_manifest_schema(manifest_obj, violations)
                 _inspect_manifest_tree(manifest_obj, "", violations)
 
     admitted = len(violations) == 0 and sha256_matched
     receipt: AdmittedAggregateReceipt = {
         "schema_version": SCHEMA_VERSION,
-        "manifest_path": str(manifest_path),
+        "manifest_path": str(resolved_manifest_path),
         "expected_sha256": expected_sha256.lower(),
         "actual_sha256": actual_sha256,
         "sha256_matched": sha256_matched,
@@ -569,7 +744,7 @@ def run_admitted_aggregate_check(
         "promotes_t06_results": False,
         "promotes_scientific_milestone": False,
     }
-    receipt_path = output_dir / "t06-pgx-admitted-aggregate-receipt.json"
+    receipt_path = resolved_output_dir / "t06-pgx-admitted-aggregate-receipt.json"
     receipt_path.write_text(dump_strict_json(receipt), encoding="utf-8")
     return (0 if admitted else 1), receipt
 

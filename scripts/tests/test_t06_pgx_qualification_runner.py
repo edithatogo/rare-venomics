@@ -8,6 +8,7 @@ import contextlib
 import hashlib
 import io
 import json
+import os
 import subprocess
 import sys
 import tempfile
@@ -20,6 +21,7 @@ REPO_ROOT = SCRIPTS_DIR.parent
 if str(SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(SCRIPTS_DIR))
 
+import t06_genotype_toxin_contract as gt_contract  # noqa: E402
 import t06_pgx_qualification_runner as runner  # noqa: E402
 
 
@@ -44,13 +46,44 @@ def _valid_manifest_payload() -> dict[str, object]:
             "clinical_advice_prohibited": True,
             "toxin_activity_prediction_prohibited": True,
         },
-        "contains_personal_genotype": False,
-        "contains_clinical_advice": False,
-        "contains_toxin_activity_prediction": False,
-        "restricted_human_data": False,
-        "personal_genotypes": [],
-        "clinical_advice": None,
-        "notes": ["public summary counts", 42],
+        "notes": ["public summary counts"],
+    }
+
+
+def _valid_aggregate_contract() -> dict[str, object]:
+    return {
+        "schema_version": 1,
+        "contract_id": "t06-04-aggregate-demo",
+        "protocol_version": "2026-12-15",
+        "base_revision": "1d522fd257af9602996a8298ee73da4034fbba69",
+        "reference_build": "GRCh38",
+        "aggregation_level": "population_aggregate",
+        "individual_genotypes_present": False,
+        "clinical_treatment_advice_emitted": False,
+        "toxin_activity_prediction": False,
+        "toxin_binding_or_design": False,
+        "toxin_molecular_integration": False,
+        "promotes_t06_results": False,
+        "promotes_t06_susceptibility": False,
+        "admits_real_cohorts": False,
+        "declared_disposition": "held_pending_linked_data",
+        "requested_execution_state": "pre_registration_only",
+        "narrative_summary": "aggregate public benchmark pre-registration",
+        "prerequisites": {
+            "v01_clinical_admission_status": "held",
+            "v02_taxonomy_admission_status": "held",
+            "n0_gate_status": "held",
+            "n1_gate_status": "held",
+            "institutional_gate_status": "held",
+        },
+        "linked_data_status": {
+            "linked_human_genotype_present": False,
+            "linked_exposure_present": False,
+            "linked_clinical_outcome_present": False,
+            "independent_functional_observations_present": False,
+        },
+        "pinned_artifacts": [],
+        "pathway_contrasts": [],
     }
 
 
@@ -78,6 +111,22 @@ class TestStrictJsonAndHelpers(unittest.TestCase):
         self.assertTrue(runner._is_truthy_payload({"k": "v"}))
         self.assertTrue(runner._is_truthy_payload(1))
 
+    def test_resolve_nested_bool_true_handles_non_dict_and_missing_keys(self) -> None:
+        self.assertFalse(runner._resolve_nested_bool_true(None, ("all_checks_passed",)))
+        self.assertFalse(runner._resolve_nested_bool_true({}, ("all_checks_passed",)))
+        self.assertFalse(
+            runner._resolve_nested_bool_true(
+                {"checks_summary": {"all_checks_passed": False}},
+                ("checks_summary", "all_checks_passed"),
+            )
+        )
+        self.assertTrue(
+            runner._resolve_nested_bool_true(
+                {"checks_summary": {"all_checks_passed": True}},
+                ("checks_summary", "all_checks_passed"),
+            )
+        )
+
 
 class TestQualifySuites(unittest.TestCase):
     def test_qualify_replay_qc_happy_path(self) -> None:
@@ -102,6 +151,20 @@ class TestQualifySuites(unittest.TestCase):
             self.assertTrue(receipt_file.is_file())
             loaded = runner.parse_strict_json(receipt_file.read_text(encoding="utf-8"))
             self.assertEqual(loaded, receipt)
+
+    def test_qualify_resolves_relative_output_dir_outside_repo_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp).resolve()
+            prev_cwd = Path.cwd()
+            try:
+                os.chdir(tmp_path)
+                rc, receipt = runner.run_qualify(output_dir=Path("rel_out"), suite="replay_qc")
+            finally:
+                os.chdir(prev_cwd)
+            self.assertEqual(rc, 0)
+            self.assertTrue(receipt["all_stages_passed"])
+            self.assertTrue((tmp_path / "rel_out" / "t06-pgx-qualification-receipt.json").is_file())
+            self.assertFalse((REPO_ROOT / "rel_out").exists())
 
     def test_qualify_contracts_happy_path(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -207,7 +270,9 @@ class TestQualifySuites(unittest.TestCase):
                 stage_dir = out_dir / "pgx_replay_qc"
                 stage_dir.mkdir(parents=True, exist_ok=True)
                 (stage_dir / "bad.json").write_text('{"score": NaN}\n', encoding="utf-8")
-                return subprocess.CompletedProcess(args=argv, returncode=0, stdout="", stderr="")
+                return subprocess.CompletedProcess(
+                    args=argv, returncode=0, stdout="not-json", stderr=""
+                )
 
             with mock.patch.object(runner.subprocess, "run", side_effect=fake_run):
                 rc, receipt = runner.run_qualify(output_dir=out_dir, suite="replay_qc")
@@ -221,8 +286,92 @@ class TestQualifySuites(unittest.TestCase):
                 "no_json_artifacts_emitted:pgx_replay_qc",
                 receipt["stages"][0]["violations"],
             )
+            self.assertIn(
+                "authoritative_result_failed:pgx_replay_qc:__stdout__:all_passed",
+                receipt["stages"][0]["violations"],
+            )
 
-    def test_qualify_rejects_promotion_flag_and_disabled_safety_posture(self) -> None:
+    def test_qualify_rejects_zero_exit_complement_stage_with_all_checks_passed_false(self) -> None:
+        """P1 regression: CLI exit 0 with all_checks_passed=false must fail qualification."""
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp).resolve() / "out"
+
+            def fake_run(argv: list[str], **_kwargs: object) -> subprocess.CompletedProcess[str]:
+                if "t06_complement_pgx_contract.py" in argv[1]:
+                    stage_dir = out_dir / "complement_pgx_contract"
+                    stage_dir.mkdir(parents=True, exist_ok=True)
+                    receipt_payload = {
+                        "all_checks_passed": False,
+                        "promotes_t06": False,
+                        "personal_genotype_blocked": True,
+                        "clinical_advice_blocked": True,
+                        "toxin_design_blocked": True,
+                        "scenarios": {
+                            "non_independent_cpic_clinpgx_dedup": {"passed": False},
+                        },
+                    }
+                    review_payload = {
+                        "checks_summary": {"all_checks_passed": False},
+                        "governance": {
+                            "promotes_t06": False,
+                            "personal_genotype_blocked": True,
+                            "clinical_advice_blocked": True,
+                            "toxin_design_blocked": True,
+                        },
+                    }
+                    (stage_dir / "receipt.json").write_text(
+                        json.dumps(receipt_payload), encoding="utf-8"
+                    )
+                    (stage_dir / "review.json").write_text(
+                        json.dumps(review_payload), encoding="utf-8"
+                    )
+                    return subprocess.CompletedProcess(
+                        args=argv, returncode=0, stdout="", stderr=""
+                    )
+                stage_dir = out_dir / "genotype_toxin_contract"
+                stage_dir.mkdir(parents=True, exist_ok=True)
+                ok_receipt = {
+                    "all_checks_passed": True,
+                    "promotes_t06_results": False,
+                    "controls_verification": {"all_controls_passed": True},
+                    "repo_audit": {"audit_passed": True},
+                    "safety_boundaries": {
+                        "personal_genotype_upload_blocked": True,
+                        "clinical_treatment_advice_blocked": True,
+                        "toxin_molecular_prediction_or_design_blocked": True,
+                    },
+                }
+                ok_review = {
+                    "checks_summary": {"all_checks_passed": True, "repo_audit_passed": True},
+                    "governance": {"promotes_t06_results": False},
+                }
+                (stage_dir / "receipt.json").write_text(json.dumps(ok_receipt), encoding="utf-8")
+                (stage_dir / "review.json").write_text(json.dumps(ok_review), encoding="utf-8")
+                return subprocess.CompletedProcess(args=argv, returncode=0, stdout="", stderr="")
+
+            with mock.patch.object(runner.subprocess, "run", side_effect=fake_run):
+                rc, receipt = runner.run_qualify(output_dir=out_dir, suite="contracts")
+            self.assertEqual(rc, 1)
+            self.assertFalse(receipt["all_stages_passed"])
+            comp = receipt["stages"][0]
+            self.assertEqual(comp["stage"], "complement_pgx_contract")
+            self.assertEqual(comp["returncode"], 0)
+            self.assertFalse(comp["passed"])
+            self.assertIn(
+                "qualification_check_failed:complement_pgx_contract/receipt.json:all_checks_passed",
+                comp["violations"],
+            )
+            self.assertIn(
+                "authoritative_result_failed:complement_pgx_contract:receipt.json:all_checks_passed",
+                comp["violations"],
+            )
+            self.assertIn(
+                "authoritative_result_failed:complement_pgx_contract:review.json:checks_summary.all_checks_passed",
+                comp["violations"],
+            )
+            self.assertTrue(receipt["stages"][1]["passed"])
+
+    def test_qualify_rejects_promotion_flag_disabled_safety_and_stdout_false(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             out_dir = Path(tmp) / "out"
 
@@ -237,7 +386,12 @@ class TestQualifySuites(unittest.TestCase):
                 }
                 (stage_dir / "receipt.json").write_text(json.dumps(payload), encoding="utf-8")
                 (stage_dir / "note.txt").write_text("plain text", encoding="utf-8")
-                return subprocess.CompletedProcess(args=argv, returncode=0, stdout="", stderr="")
+                return subprocess.CompletedProcess(
+                    args=argv,
+                    returncode=0,
+                    stdout='{"all_passed": false}\n',
+                    stderr="",
+                )
 
             with mock.patch.object(runner.subprocess, "run", side_effect=fake_run):
                 rc, receipt = runner.run_qualify(output_dir=out_dir, suite="replay_qc")
@@ -259,13 +413,19 @@ class TestQualifySuites(unittest.TestCase):
                 "missing_safety_posture:pgx_replay_qc:personal_genotype_upload_prohibited",
                 violations,
             )
+            self.assertIn(
+                "authoritative_result_failed:pgx_replay_qc:__stdout__:all_passed",
+                violations,
+            )
 
 
 class TestAdmittedAggregateCheck(unittest.TestCase):
     def test_valid_public_aggregate_manifest_admitted_via_cli(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            raw = runner.dump_strict_json(_valid_manifest_payload())
+            payload = _valid_manifest_payload()
+            payload["aggregate_contract"] = _valid_aggregate_contract()
+            raw = runner.dump_strict_json(payload)
             manifest_path, digest = _write_manifest(tmp_path, "manifest.json", raw)
             out_dir = tmp_path / "out"
             buf = io.StringIO()
@@ -289,6 +449,83 @@ class TestAdmittedAggregateCheck(unittest.TestCase):
             self.assertFalse(receipt["promotes_t06_results"])
             self.assertFalse(receipt["promotes_scientific_milestone"])
             self.assertTrue((out_dir / "t06-pgx-admitted-aggregate-receipt.json").is_file())
+
+    def test_minimal_valid_manifest_without_optional_blocks_admitted(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            payload = {
+                "schema_version": 1,
+                "record_level": "aggregate",
+                "access_class": "public",
+            }
+            manifest_path, digest = _write_manifest(
+                tmp_path, "minimal.json", runner.dump_strict_json(payload)
+            )
+            rc, receipt = runner.run_admitted_aggregate_check(
+                manifest_path=manifest_path,
+                expected_sha256=digest,
+                output_dir=tmp_path / "out",
+            )
+            self.assertEqual(rc, 0)
+            self.assertTrue(receipt["admitted_for_hosted_execution"])
+
+    def test_rejects_closed_schema_per_person_people_diplotypes_payload(self) -> None:
+        """P1 regression: mirrors negative_closed_schema_per_person_payload from T06.04."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            payload = _valid_manifest_payload()
+            payload["people"] = [{"id": "P1", "diplotype": "CYP2D6 *1/*4"}]
+            manifest_path, digest = _write_manifest(
+                tmp_path, "per_person.json", runner.dump_strict_json(payload)
+            )
+            rc, receipt = runner.run_admitted_aggregate_check(
+                manifest_path=manifest_path,
+                expected_sha256=digest,
+                output_dir=tmp_path / "out",
+            )
+            self.assertEqual(rc, 1)
+            self.assertFalse(receipt["admitted_for_hosted_execution"])
+            self.assertIn("closed_schema_unexpected_key:root.people", receipt["violations"])
+            self.assertIn(
+                f"issue117_safety_gate_rejected:{gt_contract.PROHIBITION_PERSONAL_GENOTYPE}:root.people",
+                receipt["violations"],
+            )
+
+    def test_rejects_closed_schema_invalid_nested_blocks_and_contract_violations(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            bad_types = _valid_manifest_payload()
+            bad_types["safety_prohibitions"] = "yes"
+            bad_types["notes"] = [{"hidden_id": "P1"}]
+            bad_types["aggregate_contract"] = "not-a-dict"
+            p1, d1 = _write_manifest(tmp_path, "bad_types.json", runner.dump_strict_json(bad_types))
+            rc1, r1 = runner.run_admitted_aggregate_check(p1, d1, tmp_path / "out1")
+            self.assertEqual(rc1, 1)
+            self.assertIn("closed_schema_invalid_type:root.safety_prohibitions", r1["violations"])
+            self.assertIn("closed_schema_invalid_type:root.notes", r1["violations"])
+            self.assertIn("closed_schema_invalid_type:root.aggregate_contract", r1["violations"])
+
+            bad_nested = _valid_manifest_payload()
+            bad_nested["safety_prohibitions"] = {
+                "personal_genotype_upload_prohibited": True,
+                "unexpected_flag": True,
+            }
+            bad_contract = _valid_aggregate_contract()
+            bad_contract["people"] = [{"id": "P1", "diplotype": "CYP2D6 *1/*4"}]
+            bad_nested["aggregate_contract"] = bad_contract
+            p2, d2 = _write_manifest(
+                tmp_path, "bad_nested.json", runner.dump_strict_json(bad_nested)
+            )
+            rc2, r2 = runner.run_admitted_aggregate_check(p2, d2, tmp_path / "out2")
+            self.assertEqual(rc2, 1)
+            self.assertIn(
+                "closed_schema_unexpected_key:root.safety_prohibitions.unexpected_flag",
+                r2["violations"],
+            )
+            self.assertIn(
+                f"closed_aggregate_contract_rejected:{gt_contract.PROHIBITION_PERSONAL_GENOTYPE}:root.people",
+                r2["violations"],
+            )
 
     def test_sha256_mismatch_and_invalid_hex_and_missing_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

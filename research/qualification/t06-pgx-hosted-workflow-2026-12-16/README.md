@@ -37,21 +37,24 @@ execute `scripts/t06_toxicology_reference_audit.py` or any file under
 - `qualify`: runs the selected suite (`all`, `replay_qc`, `contracts`, or
   `identifiability`) into isolated stage subdirectories, validates strict
   RFC 8259 JSON across all emitted JSON files (rejecting `NaN`, `Infinity`,
-  and `-Infinity`), asserts all `promotes_*` flags are `false`, verifies
-  Issue #117 safety posture, records SHA-256 digests and byte lengths, and
-  emits `t06-pgx-qualification-receipt.json`.
+  and `-Infinity`), verifies each stage's authoritative pass flags
+  (`all_checks_passed`, `all_controls_passed`, `audit_passed`, `all_passed`,
+  `passed`), asserts all `promotes_*` flags are `false`, verifies Issue #117
+  safety posture, records SHA-256 digests and byte lengths, and emits
+  `t06-pgx-qualification-receipt.json`.
 - `admitted-aggregate-check`: verifies the expected 64-character SHA-256 hex
-  digest and strict RFC 8259 JSON structure of a candidate aggregate manifest
-  before enforcing all Issue #117 prohibitions and emitting
-  `t06-pgx-admitted-aggregate-receipt.json`.
+  digest, strict RFC 8259 JSON structure, and a closed aggregate manifest
+  allowlist backed by `t06_genotype_toxin_contract.enforce_issue117_safety_gate`
+  before emitting `t06-pgx-admitted-aggregate-receipt.json`.
 
 ## Issue #117 Safety Prohibitions
 
 Every receipt records and enforces the following safety posture:
 
 - `personal_genotype_upload_prohibited: true`: rejects any non-aggregate
-  `record_level` and any individual, patient, or personal genotype flags,
-  fields, or scope strings.
+  `record_level`, any field outside the closed aggregate allowlist (including
+  `people` or per-person diplotypes), and any individual, patient, or personal
+  genotype markers.
 - `clinical_advice_prohibited: true`: rejects any clinical dosing,
   prescribing, or diagnostic recommendation flags, fields, or scope strings.
 - `toxin_activity_prediction_prohibited: true`: rejects any toxin activity,

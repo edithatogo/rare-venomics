@@ -87,6 +87,7 @@ jobs:
       - name: Run T06 PGx qualification runner unit tests
         shell: bash
         env:
+          PYTHONPATH: scripts
           PYTHONWARNINGS: error
         run: |
           set -euo pipefail
@@ -95,6 +96,7 @@ jobs:
       - name: Execute T06 PGx qualification runner
         shell: bash
         env:
+          PYTHONPATH: scripts
           PYTHONWARNINGS: error
           EVENT_NAME: ${{ github.event_name }}
           RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'qualify' }}
