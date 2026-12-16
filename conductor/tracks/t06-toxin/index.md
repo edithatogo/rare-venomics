@@ -2,6 +2,7 @@
 
 - [Specification](spec.md)
 - [Bounded implementation plan](plan.md)
+- [Optional compact dynamics evaluation](dynamics-evaluation.md)
 - [Accepted N0 study decision](n0.md)
 - [Prospective N1 protocol and synthetic consumer](n1.md)
 - [Project tracks registry](../../tracks.md)
