@@ -1,0 +1,60 @@
+{
+  "id": "WP-A04-HOSTED-GATES-REUSE-01",
+  "objective": "Deliver REUSE 3.3 SPDX mapping, offline REUSE/SPDX auditor, and hosted deterministic A01-A08 assurance workflow on main without promoting A04/A06 or any empirical milestone.",
+  "status": "received",
+  "milestones": [
+    "A04.fair_research_software",
+    "A06.release_assurance"
+  ],
+  "integrator": "root",
+  "branch": "feat/assurance-hosted-gates-reuse-20261216",
+  "pull_request": 354,
+  "acceptance": [
+    "REUSE.toml and LICENSES/Apache-2.0.txt map Apache-2.0 code, CC0-1.0 HGNC, CC-BY-4.0 MONDO, and LicenseRef-SourceSpecific releases under REUSE 3.3 precedence.",
+    "scripts/a04_reuse_spdx_audit.py and tests achieve 100% branch coverage with 7/7 synthetic controls and promotes_a04_a06: false.",
+    ".github/workflows/assurance-deterministic-gates.yml executes deterministic A01-A08 auditors on pull requests, pushes to main, and workflow_dispatch (verified live on main)."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "research/qualification/assurance-hosted-gates-2026-12-16/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A04-HOSTED-GATES-REUSE-01.json",
+        "REUSE.toml",
+        "LICENSES/Apache-2.0.txt",
+        "scripts/a04_reuse_spdx_audit.py",
+        "scripts/tests/test_a04_reuse_spdx_audit.py",
+        ".github/workflows/assurance-deterministic-gates.yml",
+        "research/qualification/assurance-hosted-gates-2026-12-16/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-hosted-gates-2026-12-16/README.md",
+      "sha256": "f5d6dc89a554412667db5d46daf6eece68c7ca119ad2556bd3457c9cd930e3df",
+      "source_sha": "f75af648405a8db451edb7b910d2414eb30a6f10"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "fa46f34fc5f639953630255f57920cf53094cbec"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "f75af648405a8db451edb7b910d2414eb30a6f10"
+    }
+  ],
+  "exclusions": [
+    "Does not promote A04.fair_research_software, A06.release_assurance, or any guarded empirical milestone.",
+    "Leaves WP-ASSURANCE-01 active and preserves all immutable release artifacts."
+  ]
+}

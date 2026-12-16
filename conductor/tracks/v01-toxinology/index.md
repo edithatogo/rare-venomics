@@ -152,7 +152,8 @@ All eight completed `V01.*` milestones (`institutional`, `public_subset_bytes`,
 [pr304-receiving.json][pr304-rec]. Offline non-promoting qualification packages
 received on `main` include `WP-V01-MODEL-SYNTHESIS-01` (PR #295),
 `WP-V01-EXTRACTION-SUCCESSOR-01` (PR #300), `WP-V01-V02-CONCORDANCE-01`
-(PR #320), and `WP-V01-SOURCE-METADATA-AUDIT-01` (PR #341).
+(PR #320), `WP-V01-SOURCE-METADATA-AUDIT-01` (PR #341), and hosted workflow package
+`WP-T05-V01-V02-HOSTED-QUAL-01` (PR #358).
 `V01.source_metadata` remains `in_progress`, `V01.event_source_bytes` remains
 `blocked_external`, and `V01.extraction_method`, `V01.model_reference`,
 `V01.model_successor`, `V01.model_synthesis`, and
