@@ -1,0 +1,59 @@
+{
+  "id": "WP-T03-T04-HOSTED-QUAL-01",
+  "objective": "Deliver hosted GitHub Actions workflow and deterministic CLI runner executing the 8 T03 and T04 qualification suites with numerical invariant checks and cross-/same-disease shared-control bundle admission checks.",
+  "status": "received",
+  "milestones": [
+    "T03.results",
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/t03-t04-hosted-qualification-20261216",
+  "pull_request": 357,
+  "acceptance": [
+    "scripts/t03_t04_qualification_runner.py validates strict RFC 8259 JSON, per-stage numerical outcomes (including refit_invariance_passed), caller-relative path resolution, and shared-control overlap across all distinct cohort pairs.",
+    "scripts/tests/test_t03_t04_qualification_runner.py achieves 100% branch coverage across 24 tests.",
+    ".github/workflows/t03-t04-qualification.yml passes live on main (run 49801286085) with promotes_t03_results: false and promotes_t04_results: false."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/tracks/t03-comparison/index.md",
+    "conductor/tracks/t04-hierarchical/index.md",
+    "research/qualification/t03-t04-hosted-workflow-2026-12-16/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T03-T04-HOSTED-QUAL-01.json",
+        "scripts/t03_t04_qualification_runner.py",
+        "scripts/tests/test_t03_t04_qualification_runner.py",
+        ".github/workflows/t03-t04-qualification.yml",
+        "research/qualification/t03-t04-hosted-workflow-2026-12-16/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/t03-t04-hosted-workflow-2026-12-16/README.md",
+      "sha256": "46f8896aa8c2dbe626c6a7c32c3d72c219b6cd6e50f6e34a54cf8b99e38e047a",
+      "source_sha": "fa46f34fc5f639953630255f57920cf53094cbec"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "fa46f34fc5f639953630255f57920cf53094cbec"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "fa46f34fc5f639953630255f57920cf53094cbec"
+    }
+  ],
+  "exclusions": [
+    "Rejects restricted/clinical cohorts and unguarded shared-control pairs regardless of disease equality.",
+    "Does not promote T03.results or T04.results."
+  ]
+}

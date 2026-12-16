@@ -1,0 +1,127 @@
+# SPDX-License-Identifier: Apache-2.0
+name: A05 hosted fuzz and mutation verification
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/a05-fuzz-and-mutation.yml
+      - fuzz/**
+      - scripts/a05_hosted_verification_runner.py
+      - scripts/a05_statistical_mutation_audit.py
+      - scripts/tests/test_a05_hosted_verification_runner.py
+      - scripts/tests/test_a05_statistical_mutation_audit.py
+      - scripts/tests/test_fuzz_*.py
+      - research/qualification/a05-hosted-verification-2026-12-16/README.md
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/a05-fuzz-and-mutation.yml
+      - fuzz/**
+      - scripts/a05_hosted_verification_runner.py
+      - scripts/a05_statistical_mutation_audit.py
+      - scripts/tests/test_a05_hosted_verification_runner.py
+      - scripts/tests/test_a05_statistical_mutation_audit.py
+      - scripts/tests/test_fuzz_*.py
+      - research/qualification/a05-hosted-verification-2026-12-16/README.md
+  schedule:
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Verification suite (all, mutation, or fuzz)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - mutation
+          - fuzz
+      seed:
+        description: Deterministic PRNG seed (integer >= 0)
+        required: true
+        default: '20261216'
+        type: string
+      iterations:
+        description: Bounded PRNG fuzz iterations per target (1 to 10000)
+        required: true
+        default: '250'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a05-fuzz-and-mutation-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  a05-fuzz-and-mutation:
+    name: A05 deterministic fuzz and mutation verification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run A05 hosted verification runner unit tests
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m unittest scripts/tests/test_a05_hosted_verification_runner.py -v
+      - name: Execute A05 hosted fuzz and mutation verification
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          RUN_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || 'all' }}
+          RUN_SEED: ${{ github.event_name == 'workflow_dispatch' && inputs.seed || '20261216' }}
+          RUN_ITERATIONS: ${{ github.event_name == 'workflow_dispatch' && inputs.iterations || '250' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          case "$RUN_SUITE" in
+            all|mutation|fuzz) ;;
+            *)
+              echo "Unsupported A05 suite: $RUN_SUITE" >&2
+              exit 1
+              ;;
+          esac
+          if [[ ! "$RUN_SEED" =~ ^[0-9]+$ ]]; then
+            echo "Invalid A05 seed (expected integer >= 0): $RUN_SEED" >&2
+            exit 1
+          fi
+          if [[ ! "$RUN_ITERATIONS" =~ ^[0-9]+$ ]] || [ "$RUN_ITERATIONS" -lt 1 ] || [ "$RUN_ITERATIONS" -gt 10000 ]; then
+            echo "Invalid A05 iterations (expected 1..10000): $RUN_ITERATIONS" >&2
+            exit 1
+          fi
+          out_dir="$RUNNER_TEMP/a05-hosted-verification-out"
+          python3 scripts/a05_hosted_verification_runner.py qualify \
+            --output-dir "$out_dir" \
+            --suite "$RUN_SUITE" \
+            --seed "$RUN_SEED" \
+            --iterations "$RUN_ITERATIONS"
+      - name: Upload A05 hosted verification receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: a05-hosted-verification-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/a05-hosted-verification-out/
+          if-no-files-found: error
+          retention-days: 14
