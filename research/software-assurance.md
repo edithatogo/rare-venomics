@@ -44,6 +44,21 @@ was independently read on 15 December 2026. It returned score 7.4 for commit
 `2026-12-15T11:41:37Z` with Scorecard v5.7.0. The README uses the live published
 badge rather than hard-coding that observation as a current score.
 
+Receiving PR #343 exposed an archive compatibility defect in that assessment.
+The [16 December run][archive-scorecard-run] used the action's default
+`file_mode: archive` against commit
+`50c4db6f4e0b79d987c71d1c55936213eecaf996`. The public API published 6/10,
+but reported no workflows, dependencies or tokens because the reviewed source
+preview intentionally excludes those files. This is incomplete full-repository
+coverage, not evidence that those controls are absent. The workflow now selects
+the same pinned action's [supported `file_mode: git`][scorecard-file-mode],
+which reads the Git tree independently of archive export exclusions. The
+original result remains historical; fresh receiving execution and published
+source identity are required before accepting the corrected assessment.
+
+[archive-scorecard-run]: https://github.com/edithatogo/rare-venomics/actions/runs/49685804556
+[scorecard-file-mode]: https://github.com/ossf/scorecard-action/blob/23f22cd43608bae7a1f1fa2603d7314dee9538a5/README.md
+
 Scorecard is heuristic. Recognised review approvals, contributor diversity and
 repository age affect its results. The sole-maintainer policy remains zero
 required human approvals; the existing four app-bound checks, current-base
