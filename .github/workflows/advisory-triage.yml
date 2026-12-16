@@ -66,16 +66,44 @@ jobs:
           python -m unittest
           scripts.tests.test_advisory_triage
           scripts.tests.test_advisory_reranker
-      - name: Install isolated hash-locked CPU runtime
+      - name: Initialise diagnostic output
         run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import platform
+          from pathlib import Path
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "advisory-triage-out"
+          directory.mkdir()
+          lock = Path("tools/triage-reranker/requirements-linux-x64-py312.lock")
+          record = {
+              "schema_version": 1,
+              "stage": "before_dependency_install",
+              "workflow_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "python": platform.python_version(),
+              "requirements_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
+          }
+          (directory / "bootstrap.json").write_text(json.dumps(record, indent=2) + "\n")
+          PY
+      - name: Install isolated hash-locked CPU runtime
+        env:
+          # Show installer warnings normally; project tests and inference keep error.
+          PYTHONWARNINGS: default
+        run: |
+          set -o pipefail
           python -m venv "$RUNNER_TEMP/advisory-triage-venv"
           "$RUNNER_TEMP/advisory-triage-venv/bin/python" -m pip install \
             --require-hashes --only-binary=:all: \
-            -r tools/triage-reranker/requirements-linux-x64-py312.lock
-          "$RUNNER_TEMP/advisory-triage-venv/bin/python" -m pip check
+            -r tools/triage-reranker/requirements-linux-x64-py312.lock 2>&1 | \
+            tee "$RUNNER_TEMP/advisory-triage-out/runtime-install.log"
+          "$RUNNER_TEMP/advisory-triage-venv/bin/python" -m pip check 2>&1 | \
+            tee -a "$RUNNER_TEMP/advisory-triage-out/runtime-install.log"
       - name: Prepare identical bounded candidates and lexical baseline
         run: |
-          mkdir "$RUNNER_TEMP/advisory-triage-out"
           python scripts/advisory_triage.py prepare \
             --snapshot research/qualification/advisory-reranker-2026-12-17/cases.json \
             --catalogue conductor/triage-candidates.json \
