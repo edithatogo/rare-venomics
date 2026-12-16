@@ -129,11 +129,73 @@ class TestQualifySubcommand(unittest.TestCase):
             self.assertTrue(receipt_data["non_promotion_verified"])
             for stage in receipt_data["stages"]:
                 self.assertTrue(stage["passed"])
+                self.assertTrue(stage["stage_checks_passed"])
                 self.assertGreater(stage["json_files_verified"], 0)
                 self.assertGreater(len(stage["artifacts"]), 0)
                 for art in stage["artifacts"]:
                     self.assertRegex(art["sha256"], r"^[0-9a-f]{64}$")
                     self.assertGreater(art["bytes"], 0)
+
+    def test_relative_output_dir_from_caller_cwd_outside_repo_root(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            caller_cwd = Path(tmp) / "outside_caller"
+            caller_cwd.mkdir()
+            rel_qual_out = Path("rel_qual_out")
+            rel_manifest = Path("candidate_manifest.json")
+            rel_manifest_out = Path("rel_manifest_out")
+
+            digest = _write_json(caller_cwd / rel_manifest, _valid_manifest())
+            prev_cwd = Path.cwd()
+            try:
+                os.chdir(caller_cwd)
+                stdout_q = io.StringIO()
+                with contextlib.redirect_stdout(stdout_q):
+                    rc_q = runner.main(
+                        [
+                            "qualify",
+                            "--output-dir",
+                            str(rel_qual_out),
+                            "--suite",
+                            "t05",
+                            "--repo-root",
+                            str(REPO_ROOT),
+                        ]
+                    )
+                self.assertEqual(rc_q, 0)
+
+                stdout_m = io.StringIO()
+                with contextlib.redirect_stdout(stdout_m):
+                    rc_m = runner.main(
+                        [
+                            "check-manifest",
+                            "--manifest",
+                            str(rel_manifest),
+                            "--expected-sha256",
+                            digest,
+                            "--output-dir",
+                            str(rel_manifest_out),
+                        ]
+                    )
+                self.assertEqual(rc_m, 0)
+            finally:
+                os.chdir(prev_cwd)
+
+            expected_qual_dir = (caller_cwd / rel_qual_out).resolve()
+            self.assertTrue((expected_qual_dir / runner.QUALIFICATION_RECEIPT_FILENAME).is_file())
+            self.assertTrue(
+                (expected_qual_dir / "t05_n2_incremental_info" / "receipt.json").is_file()
+            )
+            self.assertFalse((REPO_ROOT / rel_qual_out).exists())
+
+            expected_manifest_receipt = (
+                caller_cwd / rel_manifest_out / runner.MANIFEST_RECEIPT_FILENAME
+            ).resolve()
+            self.assertTrue(expected_manifest_receipt.is_file())
+            manifest_data = json.loads(expected_manifest_receipt.read_text(encoding="utf-8"))
+            self.assertTrue(manifest_data["admitted_for_hosted_execution"])
+            self.assertEqual(
+                manifest_data["manifest_path"], str((caller_cwd / rel_manifest).resolve())
+            )
 
     def test_qualify_subprocess_failure_returns_nonzero(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -236,7 +298,7 @@ class TestQualifySubcommand(unittest.TestCase):
                     "p.add_argument('--out-dir', type=Path, required=True)\n"
                     "a = p.parse_args()\n"
                     "a.out_dir.mkdir(parents=True)\n"
-                    "payload = {'nested': [{'promotes_t05_results': True}], 'promotes_count': 3}\n"
+                    "payload = {'all_checks_passed': True, 'nested': [{'promotes_t05_results': True}], 'promotes_count': 3}\n"
                     "(a.out_dir / 'promo.json').write_text(json.dumps(payload), encoding='utf-8')\n"
                 ),
             )
@@ -273,6 +335,80 @@ class TestQualifySubcommand(unittest.TestCase):
                 receipt["stages"][1]["promotion_violations"],
                 ["promo_stage/promo.json:nested[0].promotes_t05_results=true"],
             )
+
+    def test_qualify_catches_exit_zero_failed_stage_checks(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            fake_repo = tmp_path / "repo"
+            _create_fake_stage_script(
+                fake_repo,
+                "scripts/failed_checks_stage.py",
+                (
+                    "import argparse, json\n"
+                    "from pathlib import Path\n"
+                    "p = argparse.ArgumentParser()\n"
+                    "p.add_argument('--out-dir', type=Path, required=True)\n"
+                    "a = p.parse_args()\n"
+                    "a.out_dir.mkdir(parents=True)\n"
+                    "payload = {\n"
+                    "    'all_checks_passed': False,\n"
+                    "    'checks': {'ctrl_ok': True, 'ctrl_fail': False},\n"
+                    "    'verification_controls': {'all_controls_passed': False},\n"
+                    "}\n"
+                    "(a.out_dir / 'receipt.json').write_text(json.dumps(payload), encoding='utf-8')\n"
+                ),
+            )
+            _create_fake_stage_script(
+                fake_repo,
+                "scripts/missing_pass_signal_stage.py",
+                (
+                    "import argparse, json\n"
+                    "from pathlib import Path\n"
+                    "p = argparse.ArgumentParser()\n"
+                    "p.add_argument('--out-dir', type=Path, required=True)\n"
+                    "a = p.parse_args()\n"
+                    "a.out_dir.mkdir(parents=True)\n"
+                    "(a.out_dir / 'array.json').write_text(json.dumps([1, 2, 3]), encoding='utf-8')\n"
+                    "(a.out_dir / 'meta.json').write_text(json.dumps({'scope': 'only'}), encoding='utf-8')\n"
+                ),
+            )
+            specs = (
+                runner.StageSpec(
+                    stage_id="failed_checks_stage",
+                    suite="t05",
+                    track="t05",
+                    script_rel_path="scripts/failed_checks_stage.py",
+                    cli_style="out_dir",
+                ),
+                runner.StageSpec(
+                    stage_id="missing_pass_signal_stage",
+                    suite="t05",
+                    track="t05",
+                    script_rel_path="scripts/missing_pass_signal_stage.py",
+                    cli_style="out_dir",
+                ),
+            )
+            receipt = runner.run_qualify(
+                tmp_path / "out",
+                suite="t05",
+                repo_root=fake_repo,
+                stage_specs=specs,
+            )
+            self.assertFalse(receipt["all_stages_passed"])
+            self.assertEqual(receipt["failed_stage_count"], 2)
+
+            st0 = receipt["stages"][0]
+            self.assertEqual(st0["returncode"], 0)
+            self.assertFalse(st0["passed"])
+            self.assertFalse(st0["stage_checks_passed"])
+            self.assertIn("all_checks_passed=False", st0["error"] or "")
+            self.assertIn("checks.ctrl_fail=false", st0["error"] or "")
+            self.assertIn("verification_controls.all_controls_passed=False", st0["error"] or "")
+
+            st1 = receipt["stages"][1]
+            self.assertEqual(st1["returncode"], 0)
+            self.assertFalse(st1["passed"])
+            self.assertIn("no affirmative qualification pass flag", st1["error"] or "")
 
     def test_qualify_edge_cases_and_guards(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -328,7 +464,7 @@ class TestQualifySubcommand(unittest.TestCase):
             self.assertIn("zero JSON artifacts", res_zero["error"] or "")
 
             # Missing stage output directory & symlink artifact in inspect_stage_artifacts
-            _, _, missing_errs, _ = runner.inspect_stage_artifacts(tmp_path / "absent", tmp_path)
+            _, _, missing_errs, _, _ = runner.inspect_stage_artifacts(tmp_path / "absent", tmp_path)
             self.assertTrue(missing_errs)
 
             sym_stage = tmp_path / "sym_stage"
@@ -336,7 +472,7 @@ class TestQualifySubcommand(unittest.TestCase):
             target_file = tmp_path / "target.txt"
             target_file.write_text("hi", encoding="utf-8")
             (sym_stage / "link.json").symlink_to(target_file)
-            _, _, sym_errs, _ = runner.inspect_stage_artifacts(sym_stage, tmp_path)
+            _, _, sym_errs, _, _ = runner.inspect_stage_artifacts(sym_stage, tmp_path)
             self.assertTrue(any("Symlink artifact rejected" in err for err in sym_errs))
 
             # Output dir guard: existing file, symlink, and existing receipt
@@ -413,6 +549,7 @@ class TestQualifySubcommand(unittest.TestCase):
                     "error": None,
                     "json_files_verified": 1,
                     "strict_json_passed": True,
+                    "stage_checks_passed": True,
                     "promotion_violations": [],
                     "artifacts": [],
                 }
@@ -460,6 +597,123 @@ class TestCheckManifestSubcommand(unittest.TestCase):
             self.assertTrue(receipt["strict_json_verified"])
             self.assertEqual(receipt["tracks"], ["t05", "v01", "v02"])
             self.assertEqual(receipt["violations"], [])
+
+    def test_affirmative_license_eligibility_rejects_unresolved_and_accepts_reviewed_decision(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+
+            # 1. NOASSERTION must be rejected with exit code 1
+            p_noassert = _valid_manifest()
+            p_noassert["license"] = "NOASSERTION"
+            f_noassert = tmp_path / "noassertion.json"
+            d_noassert = _write_json(f_noassert, p_noassert)
+            stdout_1 = io.StringIO()
+            with contextlib.redirect_stdout(stdout_1):
+                rc_1 = runner.main(
+                    [
+                        "check-manifest",
+                        "--manifest",
+                        str(f_noassert),
+                        "--expected-sha256",
+                        d_noassert,
+                        "--output-dir",
+                        str(tmp_path / "out_noassert"),
+                    ]
+                )
+            self.assertEqual(rc_1, 1)
+            rec_1 = json.loads(
+                (tmp_path / "out_noassert" / runner.MANIFEST_RECEIPT_FILENAME).read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertFalse(rec_1["admitted_for_hosted_execution"])
+            self.assertTrue(any("NOASSERTION" in v for v in rec_1["violations"]))
+
+            # 2. LicenseRef-NonRedistributable must be rejected with exit code 1 (even with decision)
+            p_nonredist = _valid_manifest()
+            p_nonredist["license"] = "LicenseRef-NonRedistributable"
+            p_nonredist["source_rights_decision"] = {
+                "status": "admitted_public",
+                "redistributable": True,
+                "review_ref": "PR-999",
+            }
+            f_nonredist = tmp_path / "nonredist.json"
+            d_nonredist = _write_json(f_nonredist, p_nonredist)
+            stdout_2 = io.StringIO()
+            with contextlib.redirect_stdout(stdout_2):
+                rc_2 = runner.main(
+                    [
+                        "check-manifest",
+                        "--manifest",
+                        str(f_nonredist),
+                        "--expected-sha256",
+                        d_nonredist,
+                        "--output-dir",
+                        str(tmp_path / "out_nonredist"),
+                    ]
+                )
+            self.assertEqual(rc_2, 1)
+            rec_2 = json.loads(
+                (tmp_path / "out_nonredist" / runner.MANIFEST_RECEIPT_FILENAME).read_text(
+                    encoding="utf-8"
+                )
+            )
+            self.assertFalse(rec_2["admitted_for_hosted_execution"])
+            self.assertTrue(any("LicenseRef-NonRedistributable" in v for v in rec_2["violations"]))
+
+            # 3. Unrecognized LicenseRef-SourceSpecific without reviewed decision is held/rejected
+            p_unreviewed = _valid_manifest()
+            p_unreviewed["license"] = "LicenseRef-SourceSpecific"
+            f_unreviewed = tmp_path / "unreviewed.json"
+            d_unreviewed = _write_json(f_unreviewed, p_unreviewed)
+            rec_3 = runner.run_check_manifest(
+                f_unreviewed, d_unreviewed, tmp_path / "out_unreviewed"
+            )
+            self.assertFalse(rec_3["admitted_for_hosted_execution"])
+            self.assertTrue(any("source_rights_decision" in v for v in rec_3["violations"]))
+
+            # 4. Incomplete source_rights_decision (redistributable=False) is rejected
+            p_bad_dec = _valid_manifest()
+            p_bad_dec["license"] = "LicenseRef-SourceSpecific"
+            p_bad_dec["source_rights_decision"] = {
+                "status": "admitted_public",
+                "redistributable": False,
+                "review_ref": "source-archive-rights.md",
+            }
+            f_bad_dec = tmp_path / "bad_dec.json"
+            d_bad_dec = _write_json(f_bad_dec, p_bad_dec)
+            rec_4 = runner.run_check_manifest(f_bad_dec, d_bad_dec, tmp_path / "out_bad_dec")
+            self.assertFalse(rec_4["admitted_for_hosted_execution"])
+
+            # 5. Approved open SPDX license (Apache-2.0 / MIT) AND explicit reviewed source_rights_decision
+            p_reviewed = _valid_manifest()
+            p_reviewed["license"] = "Apache-2.0"
+            p_reviewed["sources"] = [
+                {
+                    "source_id": "mit-reference-001",
+                    "license": "MIT",
+                    "provenance": "Public reference repository",
+                    "access_tier": "public",
+                },
+                {
+                    "source_id": "reviewed-source-specific-002",
+                    "license": "LicenseRef-SourceSpecific",
+                    "source_rights_decision": {
+                        "status": "admitted_public",
+                        "redistributable": True,
+                        "review_ref": "research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md",
+                    },
+                    "provenance": "Reviewed public archive projection",
+                    "access_tier": "public",
+                },
+            ]
+            f_reviewed = tmp_path / "reviewed.json"
+            d_reviewed = _write_json(f_reviewed, p_reviewed)
+            rec_5 = runner.run_check_manifest(f_reviewed, d_reviewed, tmp_path / "out_reviewed")
+            self.assertTrue(rec_5["admitted_for_hosted_execution"])
+            self.assertEqual(rec_5["violations"], [])
 
     def test_valid_manifest_with_singular_track_and_duplicate_dedup(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

@@ -34,7 +34,23 @@ CliStyle = Literal[
 
 ALLOWED_MANIFEST_TRACKS: Final[frozenset[str]] = frozenset({"t05", "v01", "v02"})
 HEX_SHA256_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9a-fA-F]{64}$")
-DISALLOWED_LICENSES: Final[frozenset[str]] = frozenset(
+ELIGIBLE_OPEN_SPDX_LICENSES: Final[frozenset[str]] = frozenset(
+    {
+        "CC0-1.0",
+        "CC-BY-4.0",
+        "CC-BY-3.0",
+        "CC-BY-SA-4.0",
+        "Apache-2.0",
+        "MIT",
+        "BSD-3-Clause",
+        "BSD-2-Clause",
+        "ISC",
+        "OGL-UK-3.0",
+        "Unlicense",
+        "0BSD",
+    }
+)
+HARD_REJECTED_LICENSES: Final[frozenset[str]] = frozenset(
     {
         "proprietary",
         "restricted",
@@ -44,10 +60,29 @@ DISALLOWED_LICENSES: Final[frozenset[str]] = frozenset(
         "unknown",
         "unspecified",
         "none",
+        "noassertion",
         "all-rights-reserved",
         "all rights reserved",
     }
 )
+HARD_REJECTED_LICENSE_SUBSTRINGS: Final[tuple[str, ...]] = (
+    "nonredistributable",
+    "non-redistributable",
+    "non_redistributable",
+    "proprietary",
+    "restricted",
+    "noassertion",
+)
+TOP_LEVEL_PASS_FLAGS: Final[tuple[str, ...]] = (
+    "all_checks_passed",
+    "passed",
+    "all_controls_passed",
+    "all_scenarios_passed",
+    "all_leakage_guards_passed",
+    "audit_passed",
+)
+PRIMARY_STAGE_PASS_FLAGS: Final[frozenset[str]] = frozenset({"all_checks_passed", "passed"})
+NESTED_CONTROL_SECTIONS: Final[tuple[str, ...]] = ("repo_audit", "verification_controls")
 REQUIRED_FALSE_RIGHTS_FLAGS: Final[tuple[str, ...]] = (
     "contains_private_clinical_narratives",
     "contains_patient_level_records",
@@ -170,6 +205,7 @@ class StageResult(TypedDict):
     error: str | None
     json_files_verified: int
     strict_json_passed: bool
+    stage_checks_passed: bool
     promotion_violations: list[str]
     artifacts: list[ArtifactDigest]
 
@@ -234,12 +270,14 @@ def _sha256_bytes(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
 
 
-def _prepare_output_dir(output_dir: Path) -> None:
+def _prepare_output_dir(output_dir: Path) -> Path:
     if output_dir.is_symlink():
         raise ValueError(f"Refusing to write to symlink output directory: {output_dir}")
-    if output_dir.exists() and not output_dir.is_dir():
-        raise ValueError(f"Output path exists and is not a directory: {output_dir}")
-    output_dir.mkdir(parents=True, exist_ok=True)
+    resolved = output_dir.resolve()
+    if resolved.exists() and not resolved.is_dir():
+        raise ValueError(f"Output path exists and is not a directory: {resolved}")
+    resolved.mkdir(parents=True, exist_ok=True)
+    return resolved
 
 
 def select_stages(
@@ -261,18 +299,20 @@ def build_stage_command(
     python_executable: str = sys.executable,
 ) -> tuple[list[str], bool]:
     """Build exact CLI command for a stage and whether stage_dir must be pre-created."""
-    script_path = repo_root / spec.script_rel_path
+    resolved_stage_dir = stage_dir.resolve()
+    resolved_repo_root = repo_root.resolve()
+    script_path = resolved_repo_root / spec.script_rel_path
     if spec.cli_style == "out_dir":
-        return [python_executable, str(script_path), "--out-dir", str(stage_dir)], False
+        return [python_executable, str(script_path), "--out-dir", str(resolved_stage_dir)], False
     if spec.cli_style == "output_json_md_check":
         return (
             [
                 python_executable,
                 str(script_path),
                 "--output-json",
-                str(stage_dir / "receipt.json"),
+                str(resolved_stage_dir / "receipt.json"),
                 "--output-md",
-                str(stage_dir / "README.md"),
+                str(resolved_stage_dir / "README.md"),
                 "--check",
             ],
             True,
@@ -283,9 +323,9 @@ def build_stage_command(
                 python_executable,
                 str(script_path),
                 "--output",
-                str(stage_dir / "receipt.json"),
+                str(resolved_stage_dir / "receipt.json"),
                 "--readme-output",
-                str(stage_dir / "README.md"),
+                str(resolved_stage_dir / "README.md"),
             ],
             True,
         )
@@ -295,11 +335,11 @@ def build_stage_command(
             str(script_path),
             "qualify",
             "--repo-root",
-            str(repo_root),
+            str(resolved_repo_root),
             "--output-json",
-            str(stage_dir / "receipt.json"),
+            str(resolved_stage_dir / "receipt.json"),
             "--output-md",
-            str(stage_dir / "README.md"),
+            str(resolved_stage_dir / "README.md"),
             "--check",
         ],
         True,
@@ -324,18 +364,56 @@ def find_promotion_flag_violations(payload: object, *, prefix: str = "") -> list
     return violations
 
 
+def find_stage_check_failures(payload: object, *, rel_path: str) -> tuple[bool, list[str]]:
+    """Inspect a stage JSON artifact for affirmative pass signals and failed control flags."""
+    if not isinstance(payload, dict):
+        return False, []
+
+    raw_dict = cast(dict[object, object], payload)
+    pass_signal_seen = False
+    failures: list[str] = []
+
+    for flag in TOP_LEVEL_PASS_FLAGS:
+        if flag in raw_dict:
+            val = raw_dict[flag]
+            if val is True:
+                if flag in PRIMARY_STAGE_PASS_FLAGS:
+                    pass_signal_seen = True
+            else:
+                failures.append(f"{rel_path}:{flag}={val!r}")
+
+    checks_obj = raw_dict.get("checks")
+    if isinstance(checks_obj, dict):
+        checks_dict = cast(dict[object, object], checks_obj)
+        for check_key, check_val in checks_dict.items():
+            if isinstance(check_val, bool) and check_val is False:
+                failures.append(f"{rel_path}:checks.{check_key}=false")
+
+    for section in NESTED_CONTROL_SECTIONS:
+        sec_obj = raw_dict.get(section)
+        if isinstance(sec_obj, dict):
+            sec_dict = cast(dict[object, object], sec_obj)
+            for flag in TOP_LEVEL_PASS_FLAGS:
+                if flag in sec_dict and sec_dict[flag] is not True:
+                    failures.append(f"{rel_path}:{section}.{flag}={sec_dict[flag]!r}")
+
+    return pass_signal_seen, failures
+
+
 def inspect_stage_artifacts(
     stage_dir: Path,
     output_dir: Path,
-) -> tuple[list[ArtifactDigest], int, list[str], list[str]]:
-    """Validate strict RFC 8259 JSON, non-promotion flags, and digests for stage outputs."""
+) -> tuple[list[ArtifactDigest], int, list[str], list[str], list[str]]:
+    """Validate strict RFC 8259 JSON, stage pass flags, non-promotion flags, and digests."""
     if not stage_dir.is_dir():
-        return [], 0, [f"Stage output directory missing: {stage_dir.name}"], []
+        return [], 0, [f"Stage output directory missing: {stage_dir.name}"], [], []
 
     artifacts: list[ArtifactDigest] = []
     json_files_verified = 0
     json_errors: list[str] = []
     promotion_violations: list[str] = []
+    stage_check_failures: list[str] = []
+    stage_pass_signal_seen = False
 
     for path in sorted(stage_dir.rglob("*")):
         rel = path.relative_to(output_dir).as_posix()
@@ -361,10 +439,24 @@ def inspect_stage_artifacts(
             json_files_verified += 1
             for violation in find_promotion_flag_violations(parsed):
                 promotion_violations.append(f"{rel}:{violation}")
+            passed_signal, check_failures = find_stage_check_failures(parsed, rel_path=rel)
+            if passed_signal:
+                stage_pass_signal_seen = True
+            stage_check_failures.extend(check_failures)
 
     if json_files_verified == 0 and not json_errors:
         json_errors.append(f"Stage emitted zero JSON artifacts in {stage_dir.name}")
-    return artifacts, json_files_verified, json_errors, promotion_violations
+    elif json_files_verified > 0 and not stage_pass_signal_seen and not stage_check_failures:
+        stage_check_failures.append(
+            f"Stage emitted no affirmative qualification pass flag in {stage_dir.name}"
+        )
+    return (
+        artifacts,
+        json_files_verified,
+        json_errors,
+        promotion_violations,
+        stage_check_failures,
+    )
 
 
 def _build_stage_env(repo_root: Path) -> dict[str, str]:
@@ -389,14 +481,16 @@ def run_stage(
     python_executable: str = sys.executable,
 ) -> StageResult:
     """Execute one qualification stage in an isolated subprocess and validate outputs."""
-    stage_dir = output_dir / spec.stage_id
+    resolved_output_dir = output_dir.resolve()
+    resolved_repo_root = repo_root.resolve()
+    stage_dir = resolved_output_dir / spec.stage_id
     command, precreate_dir = build_stage_command(
         spec,
         stage_dir,
-        repo_root,
+        resolved_repo_root,
         python_executable=python_executable,
     )
-    script_path = repo_root / spec.script_rel_path
+    script_path = resolved_repo_root / spec.script_rel_path
     if not script_path.is_file():
         return {
             "stage_id": spec.stage_id,
@@ -410,6 +504,7 @@ def run_stage(
             "error": f"Qualification script not found: {spec.script_rel_path}",
             "json_files_verified": 0,
             "strict_json_passed": False,
+            "stage_checks_passed": False,
             "promotion_violations": [],
             "artifacts": [],
         }
@@ -427,6 +522,7 @@ def run_stage(
             "error": f"Refusing to overwrite existing stage directory: {spec.stage_id}",
             "json_files_verified": 0,
             "strict_json_passed": False,
+            "stage_checks_passed": False,
             "promotion_violations": [],
             "artifacts": [],
         }
@@ -434,11 +530,11 @@ def run_stage(
     if precreate_dir:
         stage_dir.mkdir(parents=True, exist_ok=False)
 
-    stage_env = _build_stage_env(repo_root)
+    stage_env = _build_stage_env(resolved_repo_root)
     try:
         completed = subprocess.run(
             command,
-            cwd=repo_root,
+            cwd=resolved_repo_root,
             env=stage_env,
             capture_output=True,
             text=True,
@@ -458,6 +554,7 @@ def run_stage(
             "error": f"Stage timed out after {timeout_seconds}s",
             "json_files_verified": 0,
             "strict_json_passed": False,
+            "stage_checks_passed": False,
             "promotion_violations": [],
             "artifacts": [],
         }
@@ -474,6 +571,7 @@ def run_stage(
             "error": f"Failed to execute stage subprocess: {exc}",
             "json_files_verified": 0,
             "strict_json_passed": False,
+            "stage_checks_passed": False,
             "promotion_violations": [],
             "artifacts": [],
         }
@@ -492,20 +590,24 @@ def run_stage(
             "error": f"Stage exited with code {completed.returncode}: {detail[:400]}",
             "json_files_verified": 0,
             "strict_json_passed": False,
+            "stage_checks_passed": False,
             "promotion_violations": [],
             "artifacts": [],
         }
 
-    artifacts, json_count, json_errors, promo_violations = inspect_stage_artifacts(
-        stage_dir, output_dir
+    artifacts, json_count, json_errors, promo_violations, check_failures = inspect_stage_artifacts(
+        stage_dir, resolved_output_dir
     )
     strict_json_passed = len(json_errors) == 0 and json_count > 0
+    stage_checks_passed = strict_json_passed and len(check_failures) == 0
     errors: list[str] = []
     if json_errors:
         errors.append("; ".join(json_errors))
+    if check_failures:
+        errors.append("Stage qualification check failure(s): " + ", ".join(check_failures))
     if promo_violations:
         errors.append("Promotion flag violation(s): " + ", ".join(promo_violations))
-    passed = strict_json_passed and len(promo_violations) == 0
+    passed = stage_checks_passed and len(promo_violations) == 0
 
     return {
         "stage_id": spec.stage_id,
@@ -519,6 +621,7 @@ def run_stage(
         "error": "; ".join(errors) if errors else None,
         "json_files_verified": json_count,
         "strict_json_passed": strict_json_passed,
+        "stage_checks_passed": stage_checks_passed,
         "promotion_violations": promo_violations,
         "artifacts": artifacts,
     }
@@ -534,8 +637,8 @@ def run_qualify(
     python_executable: str = sys.executable,
 ) -> QualificationReceipt:
     """Run selected T05 and/or V01/V02 qualification stages and emit receipt JSON."""
-    _prepare_output_dir(output_dir)
-    receipt_path = output_dir / QUALIFICATION_RECEIPT_FILENAME
+    resolved_output_dir = _prepare_output_dir(output_dir)
+    receipt_path = resolved_output_dir / QUALIFICATION_RECEIPT_FILENAME
     if receipt_path.exists() or receipt_path.is_symlink():
         raise FileExistsError(f"Refusing to overwrite existing receipt: {receipt_path}")
 
@@ -546,7 +649,7 @@ def run_qualify(
     stage_results = [
         run_stage(
             spec,
-            output_dir,
+            resolved_output_dir,
             resolved_root,
             timeout_seconds=timeout_seconds,
             python_executable=python_executable,
@@ -585,11 +688,45 @@ def _is_non_empty_str(value: object) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
-def _is_valid_license(value: object) -> bool:
-    if not isinstance(value, str):
+def _is_valid_source_rights_decision(decision: object) -> bool:
+    if not isinstance(decision, dict):
         return False
-    normalized = value.strip().lower()
-    return bool(normalized) and normalized not in DISALLOWED_LICENSES
+    decision_dict = cast(dict[object, object], decision)
+    return (
+        decision_dict.get("status") == "admitted_public"
+        and decision_dict.get("redistributable") is True
+        and _is_non_empty_str(decision_dict.get("review_ref"))
+    )
+
+
+def _validate_license_eligibility(
+    license_value: object,
+    decision_value: object,
+    *,
+    field_label: str,
+) -> str | None:
+    """Require an allowlisted open SPDX license or an explicit reviewed source-rights decision."""
+    if not isinstance(license_value, str) or not license_value.strip():
+        return f"{field_label} must be an eligible open SPDX license string"
+
+    cleaned = license_value.strip()
+    lowered = cleaned.lower()
+    if lowered in HARD_REJECTED_LICENSES or any(
+        token in lowered for token in HARD_REJECTED_LICENSE_SUBSTRINGS
+    ):
+        return f"{field_label} declares disallowed or unresolved license {cleaned!r}"
+
+    if cleaned in ELIGIBLE_OPEN_SPDX_LICENSES:
+        return None
+
+    if _is_valid_source_rights_decision(decision_value):
+        return None
+
+    return (
+        f"{field_label} license {cleaned!r} is not in the eligible open SPDX allowlist "
+        "and lacks a verified source_rights_decision "
+        "(status='admitted_public', redistributable=true, review_ref)"
+    )
 
 
 def _is_valid_provenance(value: object) -> bool:
@@ -671,8 +808,13 @@ def _validate_manifest_payload(manifest: dict[str, object]) -> tuple[list[str], 
         if manifest.get(flag) is not False:
             violations.append(f"{flag} must be explicitly false for hosted execution")
 
-    if not _is_valid_license(manifest.get("license")):
-        violations.append("Top-level license must be an explicit public/open license string")
+    top_license_err = _validate_license_eligibility(
+        manifest.get("license"),
+        manifest.get("source_rights_decision"),
+        field_label="Top-level license",
+    )
+    if top_license_err is not None:
+        violations.append(top_license_err)
     if not _is_valid_provenance(manifest.get("provenance")):
         violations.append("Top-level provenance must be a non-empty string or object")
 
@@ -688,10 +830,13 @@ def _validate_manifest_payload(manifest: dict[str, object]) -> tuple[list[str], 
             source_obj = cast(dict[object, object], entry)
             if not _is_non_empty_str(source_obj.get("source_id")):
                 violations.append(f"sources[{idx}].source_id must be a non-empty string")
-            if not _is_valid_license(source_obj.get("license")):
-                violations.append(
-                    f"sources[{idx}].license must be an explicit public/open license string"
-                )
+            source_license_err = _validate_license_eligibility(
+                source_obj.get("license"),
+                source_obj.get("source_rights_decision"),
+                field_label=f"sources[{idx}].license",
+            )
+            if source_license_err is not None:
+                violations.append(source_license_err)
             if not _is_valid_provenance(source_obj.get("provenance")):
                 violations.append(f"sources[{idx}].provenance must be a non-empty string or object")
             source_tier = source_obj.get("access_tier")
@@ -713,8 +858,8 @@ def run_check_manifest(
     output_dir: Path,
 ) -> ManifestReceipt:
     """Verify manifest digest, strict JSON, public-only rights, license/provenance, and tracks."""
-    _prepare_output_dir(output_dir)
-    receipt_path = output_dir / MANIFEST_RECEIPT_FILENAME
+    resolved_output_dir = _prepare_output_dir(output_dir)
+    receipt_path = resolved_output_dir / MANIFEST_RECEIPT_FILENAME
     if receipt_path.exists() or receipt_path.is_symlink():
         raise FileExistsError(f"Refusing to overwrite existing receipt: {receipt_path}")
 
@@ -728,10 +873,14 @@ def run_check_manifest(
     if not expected_hex_valid:
         violations.append("expected_sha256 must be a 64-character hexadecimal SHA-256 string")
 
-    if manifest_path.is_symlink() or not manifest_path.is_file():
-        violations.append(f"Manifest file not found or not a regular file: {manifest_path}")
+    manifest_is_symlink = manifest_path.is_symlink()
+    resolved_manifest_path = manifest_path.resolve()
+    if manifest_is_symlink or not resolved_manifest_path.is_file():
+        violations.append(
+            f"Manifest file not found or not a regular file: {resolved_manifest_path}"
+        )
     else:
-        raw_bytes = manifest_path.read_bytes()
+        raw_bytes = resolved_manifest_path.read_bytes()
         actual_sha256 = _sha256_bytes(raw_bytes)
         if expected_hex_valid:
             if actual_sha256 == expected_sha256.lower():
@@ -759,7 +908,7 @@ def run_check_manifest(
         "schema_version": SCHEMA_VERSION,
         "work_package_id": WORK_PACKAGE_ID,
         "mode": "check-manifest",
-        "manifest_path": str(manifest_path),
+        "manifest_path": str(resolved_manifest_path),
         "expected_sha256": expected_sha256,
         "actual_sha256": actual_sha256,
         "sha256_verified": sha256_verified,

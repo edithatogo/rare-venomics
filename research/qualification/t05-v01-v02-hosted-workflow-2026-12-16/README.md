@@ -19,8 +19,9 @@ private clinical records.
   the `qualify` and `check-manifest` subcommands under strict RFC 8259 JSON
   serialization and parsing.
 - `scripts/tests/test_t05_v01_v02_qualification_runner.py`: unit test suite
-  covering happy paths, fail-closed subprocess errors, non-finite JSON
-  rejection, promotion-flag guards, and manifest data-rights checks.
+  covering happy paths, caller-relative path resolution, fail-closed subprocess
+  and stage-check errors, non-finite JSON rejection, promotion-flag guards, and
+  affirmative manifest license/data-rights checks.
 - `.github/workflows/t05-v01-v02-qualification.yml`: hardened, SHA-pinned
   GitHub Actions workflow supporting `push`, `pull_request`, and
   `workflow_dispatch` execution with `umask 077` and `PYTHONWARNINGS=error`.
@@ -45,15 +46,19 @@ Suite `v01_v02` executes five deterministic offline stages:
 - `v01_source_metadata_audit` (`scripts/v01_source_metadata_audit.py`)
 - `v02_irukandji_feasibility` (`scripts/v02_irukandji_feasibility.py`)
 
-Suite `all` runs all nine stages sequentially in isolated subprocesses, checks
-strict RFC 8259 JSON parsing on every emitted JSON artifact, verifies that
-every `promotes_*` boolean field is `false`, records SHA-256 digests and byte
-sizes, and writes `t05-v01-v02-qualification-receipt.json`.
+Suite `all` resolves `--output-dir` against the caller working directory before
+executing all nine stages in isolated subprocesses, checks strict RFC 8259 JSON
+parsing, verifies affirmative stage qualification pass flags and zero failed
+controls, asserts every `promotes_*` boolean field is `false`, records SHA-256
+digests and byte sizes, and writes `t05-v01-v02-qualification-receipt.json`.
 
 ## Manifest Gate
 
-The `check-manifest` subcommand enforces SHA-256 verification, strict RFC 8259
-JSON parsing, explicit `t05`/`v01`/`v02` track scope, public-only data rights
-(rejecting private clinical narratives, patient-level records, and restricted
-human data), and explicit source license and provenance metadata before writing
-`t05-v01-v02-manifest-receipt.json`.
+The `check-manifest` subcommand resolves `--manifest` and `--output-dir`
+against the caller working directory, enforces SHA-256 verification, strict
+RFC 8259 JSON parsing, explicit `t05`/`v01`/`v02` track scope, public-only
+data rights (rejecting private clinical narratives, patient-level records, and
+restricted human data), and affirmative license eligibility (allowlisted open
+SPDX identifiers or a verified `source_rights_decision` record, rejecting
+`NOASSERTION` and non-redistributable or unreviewed licenses) plus explicit
+provenance metadata before writing `t05-v01-v02-manifest-receipt.json`.
