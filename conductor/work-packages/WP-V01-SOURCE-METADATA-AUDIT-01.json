@@ -1,0 +1,69 @@
+{
+  "id": "WP-V01-SOURCE-METADATA-AUDIT-01",
+  "objective": "Implement the offline pure-stdlib V01.source_metadata bibliographic identifier, provenance completeness, deduplication/conflict, and retraction/rights-boundary auditor covering tracked V01 and venomics qualification JSON artifacts and deterministic synthetic verification controls.",
+  "status": "active",
+  "milestones": [
+    "V01.source_metadata"
+  ],
+  "integrator": "root",
+  "branch": "feat/v01-source-metadata-audit-20261215",
+  "pull_request": null,
+  "acceptance": [
+    "Canonical bibliographic identifier normalizer and validator enforces strict DOI, PMID, PMCID, and lowercase 64-hex SHA-256 structure while stripping recognized DOI URL/scheme prefixes and rejecting whitespace or malformed inputs.",
+    "Schema completeness, deduplication, conflict, retraction/hold, and rights-boundary auditor detects duplicate or conflicting canonical IDs, missing provenance or claimed digests, and illegal public-release or clinical-inference admission on retracted, withdrawn, private-only, or logo-bearing records.",
+    "Read-only audit-repo subcommand inspects tracked research/qualification/v01* and venomics-* JSON artifacts without modifying existing files, checking strict JSON duplicate-key integrity, identifier hygiene, cross-file bibliographic consistency, and non-promotion flags.",
+    "Deterministic verify-controls subcommand validates positive and negative controls covering malformed identifiers, duplicate-ID conflicts, retracted promotion refusal, private/logo rights refusal, missing provenance, duplicate JSON keys, and non-promotion invariants.",
+    "Pure Python 3.11+ stdlib implementation passes check_contracts, work_package_receiving_audit, repo_context conflicts, ruff check/format, strict pyright, PYTHONWARNINGS=error unittest with >=98% branch coverage, and MD013/MD022/MD047 Markdown checks."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/v01-toxinology/spec.md",
+    "research/qualification/v01-public-source-2026-11-26.json",
+    "research/qualification/v01-source-metadata-qc-2026-11-27.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-V01-SOURCE-METADATA-AUDIT-01.json",
+        "scripts/v01_source_metadata_audit.py",
+        "scripts/tests/test_v01_source_metadata_audit.py",
+        "research/qualification/v01-source-metadata-audit-2026-12-15/README.md",
+        "research/qualification/v01-source-metadata-audit-2026-12-15/receipt.json",
+        "research/qualification/v01-source-metadata-audit-2026-12-15/review.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/v01_source_metadata_audit.py",
+      "sha256": "0438a8f1ba3ac0fbce3e7b35417503bf8c890e160d3bba2082ed955e2d3a2f70"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_v01_source_metadata_audit.py",
+      "sha256": "f8b4294eb6d6b62e08d21a4c85738049681f5e01d2a4a9b9b46fe7a4b6ec21ee"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v01-source-metadata-audit-2026-12-15/README.md",
+      "sha256": "4f799d6fb71f0e3478e83ddcbbdf5b602029325eea0c2fd708ab66dc5ae2caaf"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v01-source-metadata-audit-2026-12-15/receipt.json",
+      "sha256": "6f1e4feefe22d0e958df2ef6328e7668bd6a0fbc02a3e312892d79a732c44397"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/v01-source-metadata-audit-2026-12-15/review.json",
+      "sha256": "bdfec81b605af709deb8cac6270a7a8ff876b1e5dc0b0c7ad0a3b2caab3566c6"
+    }
+  ],
+  "exclusions": [
+    "Offline read-only metadata audit and synthetic controls only; sets promotes_v01_source_metadata=false, promotes_v01_event_source_bytes=false, admits_event_rows=false, and admits_clinical_inference=false.",
+    "Strictly disjoint owned paths; does not touch conductor/dependencies.json, conductor/tracks.md, existing WP-*.json files, tools/hf-release/**, research/releases/**, or any existing research/qualification/v01-* files."
+  ]
+}
