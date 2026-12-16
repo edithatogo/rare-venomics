@@ -99,3 +99,15 @@ Its synthetic-only triage and model-probe components remain separately scoped;
 this observer does not enable native rare-venomics closure.
 
 [decision-support]: ../../../research/repository-decision-support.md
+
+## 17 December — GLiNER shadow contribution
+
+Continue the existing decision-support evaluation stage with the
+[bounded GLiNER title pilot][gliner-pilot]. It reuses the observer label
+vocabulary and title rules, with a separate pinned CPU runtime and controlled
+receipts. The existing weekly A07 schedule and manual mode provide observation;
+PR and receiving runs exercise the development reference. No new milestone or
+scientific admission follows. Automatic labels remain unimplemented pending
+independent grouped validation and accepted writer controls.
+
+[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md

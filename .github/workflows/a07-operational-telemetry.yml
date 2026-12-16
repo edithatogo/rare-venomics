@@ -38,6 +38,7 @@ on:
         options:
           - audit-workflows
           - triage-snapshot
+          - gliner-shadow
       snapshot_path:
         description: Path to workflow-run snapshot JSON (triage-snapshot mode)
         required: false
@@ -101,7 +102,7 @@ jobs:
           umask 077
           out_dir="$RUNNER_TEMP/a07-operational-telemetry-out"
           mkdir -p "$out_dir"
-          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "audit-workflows" ]; then
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "audit-workflows" ] || [ "$RUN_MODE" = "gliner-shadow" ]; then
             python3 scripts/a07_workflow_health_monitor.py audit-workflows \
               --repo-root . \
               --output-dir "$out_dir" \
@@ -186,3 +187,19 @@ jobs:
           path: ${{ runner.temp }}/triage-observation/
           if-no-files-found: error
           retention-days: 14
+
+  gliner-shadow:
+    name: Optional title extraction and label comparison
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' ||
+       (github.event_name == 'workflow_dispatch' && inputs.mode == 'gliner-shadow'))
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    uses: ./.github/workflows/a07-gliner-shadow.yml
+    with:
+      mode: observe

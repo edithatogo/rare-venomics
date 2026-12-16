@@ -1,0 +1,195 @@
+name: A07 GLiNER shadow qualification
+
+on:
+  pull_request:
+    paths:
+      - .github/workflows/a07-gliner-shadow.yml
+      - scripts/*gliner*.py
+      - scripts/tests/*gliner*.py
+      - conductor/triage-*.json
+      - tools/triage-gliner/**
+      - research/qualification/gliner-triage-2026-12-17/**
+  push:
+    branches: [main, feat/t00-gliner-shadow-20261217]
+    paths:
+      - .github/workflows/a07-gliner-shadow.yml
+      - scripts/*gliner*.py
+      - scripts/tests/*gliner*.py
+      - conductor/triage-*.json
+      - tools/triage-gliner/**
+      - research/qualification/gliner-triage-2026-12-17/**
+  workflow_call:
+    inputs:
+      mode:
+        description: Observe public titles or evaluate the development reference
+        type: string
+        default: observe
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode
+        type: choice
+        default: observe
+        options: [observe, evaluate]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a07-gliner-shadow-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gliner-cpu:
+    name: Bounded GLiNER CPU comparison
+    if: github.repository_id == '1467227964' && github.repository == 'edithatogo/rare-venomics'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up the optional model Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Set up the pinned resolver
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: true
+          cache-dependency-glob: tools/triage-gliner/requirements.txt
+      - name: Test contracts without model dependencies
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+        run: python -m unittest scripts/tests/test_triage_gliner.py scripts/tests/test_triage_gliner_runtime.py -v
+      - name: Install the isolated hash-locked CPU runtime
+        shell: bash
+        env:
+          UV_CONCURRENT_INSTALLS: '1'
+          UV_LINK_MODE: copy
+        run: |
+          set -euo pipefail
+          umask 077
+          uv venv --python python "$RUNNER_TEMP/gliner-runtime"
+          uv pip sync --python "$RUNNER_TEMP/gliner-runtime/bin/python" \
+            --require-hashes --no-build --torch-backend cpu \
+            tools/triage-gliner/requirements.txt
+          uv pip check --python "$RUNNER_TEMP/gliner-runtime/bin/python"
+      - name: Acquire bounded title metadata
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_MODE: ${{ inputs.mode || 'evaluate' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          input_dir="$RUNNER_TEMP/gliner-inputs"
+          mkdir -p "$input_dir"
+          projection='{id,number,title,state,updated_at,repository_url,url,user:{login:.user.login,type:.user.type}} + (if has("pull_request") then {pull_request:{url:.pull_request.url}} else {} end)'
+          if [ "$RUN_MODE" = observe ]; then
+            gh api --method GET \
+              'repos/edithatogo/rare-venomics/issues?state=open&sort=updated&direction=desc&per_page=100' \
+              --jq "map($projection)" > "$input_dir/issues.json" 2> "$input_dir/acquisition.stderr"
+          elif [ "$RUN_MODE" = evaluate ]; then
+            python - <<'PY' > "$input_dir/numbers.txt"
+          import json
+          from pathlib import Path
+          reference = json.loads(Path('research/qualification/gliner-triage-2026-12-17/reference.json').read_text())
+          rows = reference['records']
+          if not 1 <= len(rows) <= 100 or any(type(row['number']) is not int or row['number'] <= 0 for row in rows):
+              raise SystemExit('Invalid reference identifiers')
+          print('\n'.join(str(row['number']) for row in rows))
+          PY
+            while IFS= read -r number; do
+              gh api --method GET "repos/edithatogo/rare-venomics/issues/$number" \
+                --jq "$projection" > "$input_dir/case-$number.json" 2> "$input_dir/acquisition.stderr"
+            done < "$input_dir/numbers.txt"
+            python - "$input_dir" <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          root = Path(sys.argv[1])
+          rows = [json.loads(path.read_text()) for path in sorted(root.glob('case-*.json'))]
+          (root / 'issues.json').write_text(json.dumps(rows, ensure_ascii=False))
+          PY
+          else
+            echo 'Unsupported GLiNER mode' >&2
+            exit 1
+          fi
+      - name: Fetch and verify the pinned five-file model
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          "$RUNNER_TEMP/gliner-runtime/bin/python" scripts/triage_gliner_runtime.py fetch \
+            --contract conductor/triage-gliner.json --model-dir "$RUNNER_TEMP/gliner-model"
+      - name: Run offline inference and retain controlled receipts
+        shell: bash
+        env:
+          RUN_MODE: ${{ inputs.mode || 'evaluate' }}
+          HF_HUB_OFFLINE: '1'
+          TRANSFORMERS_OFFLINE: '1'
+          HF_HUB_DISABLE_TELEMETRY: '1'
+          TOKENIZERS_PARALLELISM: 'false'
+          OMP_NUM_THREADS: '2'
+          MKL_NUM_THREADS: '2'
+        run: |
+          set -euo pipefail
+          umask 077
+          args=("$RUN_MODE" --issues "$RUNNER_TEMP/gliner-inputs/issues.json"
+            --model-dir "$RUNNER_TEMP/gliner-model" --output-dir "$RUNNER_TEMP/gliner-output")
+          if [ "$RUN_MODE" = evaluate ]; then
+            args+=(--reference research/qualification/gliner-triage-2026-12-17/reference.json)
+          fi
+          "$RUNNER_TEMP/gliner-runtime/bin/python" scripts/triage_gliner.py "${args[@]}"
+      - name: Preserve controlled reports
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: a07-gliner-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/gliner-output/
+          if-no-files-found: error
+          retention-days: 14
+
+  format-preview:
+    name: Temporary native formatting receipt
+    if: github.ref == 'refs/heads/feat/t00-gliner-shadow-20261217' && github.event_name == 'push'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+      - name: Produce reviewed-source formatting candidates
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            ruff format scripts/triage_gliner.py scripts/triage_gliner_runtime.py \
+            scripts/tests/test_triage_gliner.py scripts/tests/test_triage_gliner_runtime.py
+          python3 - <<'PY'
+          import base64
+          import json
+          from pathlib import Path
+          for name in ('scripts/triage_gliner.py', 'scripts/triage_gliner_runtime.py',
+                       'scripts/tests/test_triage_gliner.py', 'scripts/tests/test_triage_gliner_runtime.py'):
+              encoded = base64.b64encode(Path(name).read_bytes()).decode('ascii')
+              print('GLINER_FORMATTED ' + json.dumps({'path': name, 'base64': encoded}))
+          PY

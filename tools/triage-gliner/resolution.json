@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-17",
+  "status": "resolved_runtime_unqualified",
+  "runtime_qualified": false,
+  "model_inference_executed": false,
+  "resolver": {
+    "name": "uv",
+    "version": "0.13.15",
+    "python": "3.12",
+    "platform": "x86_64-unknown-linux-gnu",
+    "torch_backend": "cpu",
+    "source_builds_allowed": false,
+    "generated_hashes": true
+  },
+  "earlier_resolution": {
+    "package_count": 48,
+    "lock_sha256": "eb39b11b835b47014b65c7e43633ab0615437687f704c13680f9161e481021c5",
+    "selected_versions": {
+      "gliner2": "2.2.0",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "huggingface-hub": "2.7.0"
+    }
+  },
+  "actual_local_attempts": [
+    {
+      "operation": "compile_with_both_no_build_and_only_binary",
+      "exit_code": 2,
+      "outcome": "uv rejected mutually exclusive options; corrected to no-build only"
+    },
+    {
+      "operation": "cpu_hash_lock_resolution",
+      "exit_code": 0,
+      "outcome": "48-package hash lock resolved"
+    },
+    {
+      "operation": "isolated_tmpfs_dependency_sync",
+      "exit_code": 137,
+      "outcome": "process terminated during installation after large wheel downloads; no inference"
+    },
+    {
+      "operation": "repeat_sync_low_concurrency_copy_mode",
+      "exit_code": 0,
+      "outcome": "48 installed distributions detected; not an import or inference test"
+    },
+    {
+      "operation": "dependency_consistency_check",
+      "exit_code": 0,
+      "outcome": "48 distribution metadata records passed uv pip check"
+    },
+    {
+      "operation": "actual_AutoExtractor_import",
+      "exit_code": 1,
+      "outcome": "ImportError: cannot import name PretrainedConfig from transformers (unknown location)"
+    },
+    {
+      "operation": "executor_restart",
+      "outcome": "temporary environment lost; incomplete installation is a possibility, not a verified diagnosis"
+    },
+    {
+      "operation": "persistent_checkout_lock_regeneration",
+      "exit_code": 0,
+      "outcome": "48-package lock regenerated before subsequent executor volume changed"
+    },
+    {
+      "operation": "API_stage_lock_regeneration",
+      "exit_code": 0,
+      "outcome": "Actual 48-package CPU/Python3.12 hash lock regenerated and preserved as an immutable GitHub blob before executor went offline"
+    }
+  ],
+  "remaining_acceptance": [
+    "clean free hosted CPU installation",
+    "verified model asset acquisition",
+    "actual offline inference",
+    "measured runtime and memory",
+    "reviewed real-case quality comparison"
+  ],
+  "qualification_note": "Resolver and distribution metadata checks do not establish a working import or inference runtime. No model performance or accuracy measurement has been fabricated.",
+  "current_resolution": {
+    "observed_at_utc": "2026-12-16T21:41:38.301623+00:00",
+    "command": [
+      "uv",
+      "pip",
+      "compile",
+      "requirements.in",
+      "--python-version",
+      "3.12",
+      "--python-platform",
+      "x86_64-unknown-linux-gnu",
+      "--generate-hashes",
+      "--torch-backend",
+      "cpu",
+      "--no-build",
+      "--emit-index-url",
+      "--emit-index-annotation",
+      "--no-strip-extras",
+      "--output-file",
+      "requirements.txt",
+      "--quiet"
+    ],
+    "uv_version": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "python_version": "3.12.16",
+    "requirements_sha256": "08adf04a47c48ca633207d7b656462c992665c38cf5eafa7cfad5a2e0b6c8e41",
+    "lock_sha256": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967",
+    "package_count": 48,
+    "selected_versions": {
+      "gliner2": "2.2.0",
+      "huggingface-hub": "2.7.0",
+      "peft": "0.22.0",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    },
+    "exit_code": 0,
+    "resolver_warning": "WARN Fixing invalid version specifier by removing stray quotes (before: `>= '2.7'`; after: `>= 2.7`)"
+  },
+  "rehydrated_source_checks": {
+    "unit_tests": {
+      "count": 22,
+      "exit_code": 0,
+      "python_version": "3.12.16",
+      "seconds": 0.097,
+      "scope": "stored source and tests rehydrated in an isolated temporary directory"
+    },
+    "ruff": {
+      "version": "0.15.13",
+      "exit_code": 0,
+      "scope": "formatted temporary copies; no semantic source changes"
+    },
+    "pyright": {
+      "version": "1.1.414",
+      "exit_code": 247,
+      "outcome": "process exited after temporary venv path warnings; no successful final static-check receipt"
+    },
+    "coverage": {
+      "version": "7.18.0",
+      "outcome": "started, but completion/report lost when executor disconnected; no coverage result claimed"
+    }
+  },
+  "source_blob_identities": {
+    "scripts/triage_gliner_runtime.py": "2f5ffcfb5fbd539a08f841c3a917911c175bad74",
+    "scripts/tests/test_triage_gliner_runtime.py": "a170f2185ddf6bb9c6ead416f4bab0781ab1084c",
+    "tools/triage-gliner/README.md": "d9d132511a848b258599a0961dafbda6ce167981",
+    "tools/triage-gliner/requirements.in": "067a70929c2dd70b650d983b75c4d8197e61a9b4",
+    "tools/triage-gliner/requirements.txt": "3766666db36dafbd5bca2023e7cd4c5f91ba1080"
+  }
+}

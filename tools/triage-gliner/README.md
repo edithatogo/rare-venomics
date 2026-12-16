@@ -1,0 +1,125 @@
+# GLiNER CPU shadow runtime
+
+This isolated runtime supplies the public-title experiment in
+[the model contract](../../conductor/triage-gliner.json).
+The standard-library adapter and its tests do not import Torch or GLiNER.
+Only an explicit inference call loads the local model. Use the dedicated free
+standard hosted CPU workflow for actual qualification.
+
+## Pinned inputs and source verification
+
+The model is fastino/gliner2.5-small-v1 at immutable revision
+b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b, Apache-2.0.
+The distribution is gliner2 2.2.0 with its local extra.
+The complete runtime snapshot contains five files:
+
+| Asset | Bytes | Identity |
+| --- | ---: | --- |
+| config.json | 4,104 | Git blob SHA-1 |
+| encoder_config/config.json | 856 | Git blob SHA-1 |
+| model.safetensors | 295,567,700 | SHA-256 and LFS pointer Git blob SHA-1 |
+| tokenizer.json | 8,341,713 | Git blob SHA-1 |
+| tokenizer_config.json | 645 | Git blob SHA-1 |
+
+The contract contains the full identities. Verification also computes and
+returns SHA-256 for every file. The weight SHA-256 is
+4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b.
+The five payloads total 303,915,018 bytes; that is download size, not RAM use.
+
+Official source evidence:
+
+- [Immutable model tree][model-tree] and [model card][model-card].
+- [Published GLiNER2 2.2.0][pypi] and [release notes][release].
+- [Pinned local loader][loader] and [tokenizer loader][tokenizer-loader].
+- [Exact processor transformation][processor].
+- [Official weight LFS pointer][pointer]. Its Git blob identity matches
+  the target revision's a3ca3da8aaeab701b006da5d093eb3593110ae50.
+
+GLiNER2.5 uses the boundary architecture and AutoExtractor. The pinned library
+loads encoder_config/config.json explicitly. Loading a verified plain local
+directory avoids the upstream tokenizer helper's unforwarded remote revision.
+The worker supplies the supported local-files-only and CPU options; it does
+not pass unsupported trust_remote_code or use_safetensors arguments.
+
+Verification rejects missing, changed, truncated or additional files, plus
+symlinks in the model path or any ancestor. The worker requires the verified
+safetensors payload; no alternative pickle weight file is admitted.
+
+## Isolated installation and explicit acquisition
+
+Use Linux x86_64 and Python 3.12. The hash lock was actually resolved with
+uv 0.13.15. Keep the inference environment separate from tools/hf-release.
+
+~~~sh
+uv venv --python 3.12 "$RUNNER_TEMP/gliner-runtime"
+uv pip sync --python "$RUNNER_TEMP/gliner-runtime/bin/python" \
+  --torch-backend cpu --require-hashes --no-build \
+  tools/triage-gliner/requirements.txt
+uv pip check --python "$RUNNER_TEMP/gliner-runtime/bin/python"
+"$RUNNER_TEMP/gliner-runtime/bin/python" scripts/triage_gliner_runtime.py fetch \
+  --contract conductor/triage-gliner.json \
+  --model-dir "$RUNNER_TEMP/gliner-model"
+~~~
+
+The CPU backend flag is also required at installation: the lock records
+Torch's CPU index as an annotation, not a global extra index. Do not combine
+--no-build with --only-binary; this uv release treats them as conflicting
+options. --no-build prevents source builds.
+
+The fetch command uses only the fixed public Hugging Face model revision
+and five allowlisted paths. It needs no token. It bounds downloads by manifest
+size, verifies temporary files before promotion and refuses to replace an
+existing mismatched file. Normal verification and inference never fetch assets.
+Do not put other files or Hub cache metadata in the model directory.
+
+To deliberately regenerate the transitive lock with the same resolver:
+
+~~~sh
+uv pip compile tools/triage-gliner/requirements.in \
+  --python-version 3.12 --python-platform x86_64-unknown-linux-gnu \
+  --generate-hashes --torch-backend cpu --no-build \
+  --emit-index-url --emit-index-annotation --no-strip-extras \
+  --output-file tools/triage-gliner/requirements.txt
+~~~
+
+Review the resulting dependency changes and qualify the new lock in a clean
+hosted environment before receiving it. A successful resolver run alone does
+not establish successful model loading, inference, accuracy or runtime cost.
+See the [resolution receipt](resolution.json) for actual local outcomes.
+
+## Inference and public output
+
+The worker validates the contract's title byte limit, case count, label and
+entity allowlists and score thresholds. It loads the verified snapshot with
+offline Hub/Transformers settings, CPU standard attention, no compilation or
+FP16 quantization, and evaluation mode. It uses at most two Torch CPU threads.
+
+Before each model call, it runs the library's actual full processor transform
+without truncation. Both the combined schema-plus-title input IDs and the
+title word-token count must fit max_len. Oversize input fails explicitly.
+This matters because the upstream inference max_len option caps word tokens;
+it does not itself guarantee a complete schema-plus-text input.
+
+Outputs contain only case indexes, allowlisted labels, numeric scores,
+allowlisted entity types, character offsets and SHA-256 of verified literals.
+An entity is admitted only when its returned literal exactly equals the
+original title slice. No title or entity text is returned. Dependency stdout,
+stderr and logging are suppressed, and errors use fixed diagnostic codes.
+
+Timing separates model loading from schema preparation, tokenization,
+inference and projection. max_rss_kib is Linux process-wide maximum resident
+memory, including earlier work in that process; it is not incremental model
+RAM. The Python version, checked GLiNER version, CPU device and case count are
+reported. These measurements establish engineering behavior only.
+Advisory thresholds remain uncalibrated until the reviewed real-case
+comparison is accepted. The runtime grants no label-writing, issue-closing,
+scientific admission or clinical authority.
+
+[model-tree]: https://huggingface.co/fastino/gliner2.5-small-v1/tree/b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b
+[model-card]: https://huggingface.co/fastino/gliner2.5-small-v1
+[pypi]: https://pypi.org/project/gliner2/2.2.0/
+[release]: https://github.com/fastino-ai/GLiNER2/releases/tag/v2.2.0
+[loader]: https://github.com/fastino-ai/GLiNER2/blob/v2.2.0/gliner2/models/boundary/model.py
+[tokenizer-loader]: https://github.com/fastino-ai/GLiNER2/blob/v2.2.0/gliner2/models/base.py
+[processor]: https://github.com/fastino-ai/GLiNER2/blob/v2.2.0/gliner2/processor.py
+[pointer]: https://huggingface.co/fastino/gliner2.5-small-v1/raw/0f9bfda3394fe71b6e2cd479b98d08eca5ba6f0b/model.safetensors
