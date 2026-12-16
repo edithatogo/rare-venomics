@@ -598,3 +598,26 @@ receiving evidence; this continuation does not supply them.
 
 [decision-support]: ../../../research/repository-decision-support.md
 [decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
+
+### Routing continuation after the received observer
+
+PR #367 received the deterministic observer at
+`667667dccb4d8f0466f816364540aaa9dd173aba`. Continue the same active
+WP-ASSURANCE-01 with a separate route policy and CPU adapter; retain the
+observer's label contract and canonical readiness graph.
+
+- Implement a bounded rules-first route preparation/report interface, with
+  source/input/policy identities, explicit missing/failed/stale outcomes and
+  controlled artifacts.
+- Add an isolated locked BGE-small CPU runtime and immutable model inventory.
+  Keep Arch inactive until runtime and licence-use qualification exist.
+- Extend A07's existing manual entry point with `routing-shadow`; keep model
+  inference out of PR checks, the issue-event path and scheduled observation.
+- Qualify input, integrity, truncation, non-disclosure and failure handling
+  through actual tests and independent review. Pass native hooks and current
+  hosted gates before receiving this bounded software work.
+- Record actual hosted model execution separately from correctness on a
+  reviewed real-case holdout. The latter and additive label activation remain
+  incomplete; synthetic tests and unlabelled observations cannot close them.
+
+See the [routing qualification](../../../research/qualification/repository-routing-2026-12-17/README.md).

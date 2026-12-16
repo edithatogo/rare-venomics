@@ -116,3 +116,13 @@ existing authority; broader A01–A08 work remains open.
 
 [decision-support]: ../../../research/repository-decision-support.md
 [decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
+
+The observer was received through PR #367 at
+`667667dccb4d8f0466f816364540aaa9dd173aba`. Its
+[routing continuation](../../../research/qualification/repository-routing-2026-12-17/README.md)
+adds a seven-route catalogue, rules-first ephemeral inputs, a pinned CPU
+adapter and a manual trusted-main A07 shadow mode within the same active
+package. Software verification, actual native model execution and adjudicated
+real-case accuracy have separate evidence requirements. Arch is an inactive
+comparator. Automatic advisory labels, scientific promotion and wider A07
+completion remain held pending their own accepted evidence.
