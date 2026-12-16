@@ -1,0 +1,104 @@
+version = 1
+SPDX-PackageName = "Rare Venomics"
+SPDX-PackageSupplier = "Rare Venomics contributors"
+SPDX-PackageDownloadLocation = "https://github.com/edithatogo/rare-venomics"
+
+[[annotations]]
+path = [
+  ".alint.yml",
+  ".bestpractices.json",
+  ".editorconfig",
+  ".env.example",
+  ".gitattributes",
+  ".gitignore",
+  ".gitmodules",
+  ".pre-commit-config.yaml",
+  "AGENTS.md",
+  "CHANGELOG.md",
+  "CITATION.cff",
+  "CODE_OF_CONDUCT.md",
+  "CONTRIBUTING.md",
+  "GEMINI.md",
+  "LICENSE",
+  "README.md",
+  "REUSE.toml",
+  "SECURITY.md",
+  "SOFTWARE_RELEASE.md",
+  "_typos.toml",
+  "codecov.yml",
+  "codemeta.json",
+  "pyproject.toml",
+  "renovate.json",
+  "rust-toolchain.toml",
+  "security-insights.yml",
+  "software-release-manifest.json",
+  "data/README.md",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Rare Venomics contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = "LICENSES/Apache-2.0.txt"
+precedence = "closest"
+SPDX-FileCopyrightText = "The Apache Software Foundation"
+SPDX-License-Identifier = "Apache-2.0"
+SPDX-FileComment = "Byte-identical copy of the root Apache License Version 2.0 text."
+
+[[annotations]]
+path = [
+  ".github/**",
+  ".githooks/**",
+  "scripts/**",
+  "tools/**",
+  "fuzz/**",
+  "conductor/**",
+  "research/*.md",
+  "research/contracts/**",
+  "research/patches/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Rare Venomics contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+[[annotations]]
+path = [
+  "research/acquisition-batches/**",
+  "research/analyses/**",
+  "research/catalogue/**",
+  "research/experiments/**",
+  "research/literature/**",
+  "research/registries/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = "Source-specific; see research/dataset-rights.md and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md"
+SPDX-License-Identifier = "LicenseRef-SourceSpecific"
+SPDX-FileComment = "Retains upstream third-party dataset and source-archive terms documented in research/dataset-rights.md and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md without relicensing under Apache-2.0."
+
+[[annotations]]
+path = "research/registries/hgnc-gene-references.json"
+precedence = "toml"
+SPDX-FileCopyrightText = "HGNC, HUGO Gene Nomenclature Committee, University of Cambridge (RRID:SCR_002827)"
+SPDX-License-Identifier = "CC0-1.0"
+SPDX-FileComment = "HGNC five-record projection (6 October 2026) under CC0-1.0 with source identities and recommended attribution retained; see software-release-manifest.json and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md."
+
+[[annotations]]
+path = "research/registries/initial-disease-crosswalk.tsv"
+precedence = "toml"
+SPDX-FileCopyrightText = "MONDO, Monarch Initiative (release 2026-07-06); Rare Venomics contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+SPDX-FileComment = "MONDO-derived fields are under CC-BY-4.0 with original mapping and HPO aggregate counts retaining acknowledgement, version, and integrity terms; see SOFTWARE_RELEASE.md, software-release-manifest.json, and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md."
+
+[[annotations]]
+path = "research/releases/**"
+precedence = "toml"
+SPDX-FileCopyrightText = "Source-specific; see per-release manifests and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md"
+SPDX-License-Identifier = "LicenseRef-SourceSpecific"
+SPDX-FileComment = "Per-release manifests and dataset artifacts retain their source-specific notices and upstream terms documented in research/dataset-rights.md and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md; Apache-2.0 software rights do not relicense external datasets."
+
+[[annotations]]
+path = "research/qualification/**"
+precedence = "toml"
+SPDX-FileCopyrightText = "Source-specific; see per-bundle qualification records and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md"
+SPDX-License-Identifier = "LicenseRef-SourceSpecific"
+SPDX-FileComment = "Qualification bundles contain mixed project notes and frozen third-party provider artifacts; retain per-bundle source terms and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md without conflating Apache-2.0 code rights with external data rights."

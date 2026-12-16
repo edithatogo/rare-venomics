@@ -1,0 +1,97 @@
+name: T02 regional DMR and CAMERA pathway workflow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/t02-regional-pathway.yml
+      - scripts/t02_regional_pathway_inference.py
+      - scripts/t02_regional_pathway_runner.py
+      - scripts/tests/test_t02_regional_pathway_runner.py
+      - research/qualification/t02-hosted-workflow-2026-12-16/README.md
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode (qualify or admitted-empirical)
+        required: true
+        default: qualify
+        type: choice
+        options:
+          - qualify
+          - admitted-empirical
+      cohort_bundle_path:
+        description: Path to admitted cohort bundle JSON (admitted-empirical mode)
+        required: false
+        default: ''
+        type: string
+      expected_bundle_sha256:
+        description: Expected 64-character SHA-256 hex digest of cohort bundle
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t02-regional-pathway-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  t02-regional-pathway:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Execute T02 regional DMR and CAMERA runner
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'qualify' }}
+          COHORT_BUNDLE_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.cohort_bundle_path || '' }}
+          EXPECTED_BUNDLE_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_bundle_sha256 || '' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          out_dir="$RUNNER_TEMP/t02-regional-pathway-out"
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "qualify" ]; then
+            uv run --project tools/hf-release --frozen --python 3.15.2 python \
+              scripts/t02_regional_pathway_runner.py qualify \
+              --out-dir "$out_dir"
+          elif [ "$RUN_MODE" = "admitted-empirical" ]; then
+            if [ -z "$COHORT_BUNDLE_PATH" ] || [ -z "$EXPECTED_BUNDLE_SHA256" ]; then
+              echo "admitted-empirical mode requires cohort_bundle_path and expected_bundle_sha256" >&2
+              exit 1
+            fi
+            uv run --project tools/hf-release --frozen --python 3.15.2 python \
+              scripts/t02_regional_pathway_runner.py execute-admitted \
+              --cohort-bundle "$COHORT_BUNDLE_PATH" \
+              --expected-sha256 "$EXPECTED_BUNDLE_SHA256" \
+              --out-dir "$out_dir"
+          else
+            echo "Unsupported T02 run mode: $RUN_MODE" >&2
+            exit 1
+          fi
+      - name: Upload T02 workflow receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: t02-regional-pathway-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/t02-regional-pathway-out/
+          if-no-files-found: error
+          retention-days: 14
