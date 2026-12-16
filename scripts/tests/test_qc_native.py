@@ -242,6 +242,15 @@ class NativeFixture(QCFixture):
             return subprocess.CompletedProcess(command, 0)
         # Reuse the existing fake producer only after checking the actual native paths.
         normalized = command.copy()
+        if command[:3] == ["make", "-j2", "sesame"] and len(command) > 3:
+            expected = (
+                "-fsanitize=address,undefined -fno-sanitize-recover=all -fno-omit-frame-pointer"
+            )
+            if command[3:] != ["EXTRA_CFLAGS=" + expected, "EXTRA_LDFLAGS=" + expected]:
+                raise AssertionError("unqualified native compiler/linker flags")
+            if "hard_rss_limit_mb=4096" not in kwargs["env"].get("ASAN_OPTIONS", ""):
+                raise AssertionError("sanitizer native route lost its memory bound")
+            normalized = command[:3]
         if "--mask" in normalized:
             normalized[normalized.index("--mask") + 1] = str(self.assets / prep.ASSETS[3])
         legacy_kwargs = dict(kwargs)
@@ -561,6 +570,47 @@ class NativeQCContracts(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             f.main()
         self.assertEqual((f.output / "qc-contract.json").read_bytes(), saved)
+
+    def test_sanitizers_reach_regression_and_native_build_without_promoting_admission(self):
+        for scenario in ("valid", "compile_failure", "unsupported"):
+            with self.subTest(scenario=scenario):
+                f = self.fixture(scenario)
+                f.scenario = scenario
+                with (
+                    patch.dict(os.environ, RARE_C_SANITIZERS="1"),
+                    patch.object(
+                        qc.sys, "platform", "darwin" if scenario == "unsupported" else "linux"
+                    ),
+                ):
+                    self.assertEqual(f.main(), 0 if scenario == "valid" else 1)
+                receipt = f.receipt()
+                self.assertFalse(receipt["scientific_admitted"])
+                if scenario == "unsupported":
+                    self.assertEqual(f.actual_commands, [])
+                    self.assertIn("requires Linux", receipt["error"])
+                    continue
+                compile_command = next(
+                    command
+                    for command in f.actual_commands
+                    if command[:2] == ["cc", "-D_GNU_SOURCE"]
+                )
+                self.assertIn("-fsanitize=address,undefined", compile_command)
+                self.assertIn("-fno-sanitize-recover=all", compile_command)
+                if scenario == "valid":
+                    build = next(
+                        command
+                        for command in f.actual_commands
+                        if command[:3] == ["make", "-j2", "sesame"]
+                    )
+                    self.assertTrue(
+                        any(value.startswith("EXTRA_CFLAGS=-fsanitize=") for value in build)
+                    )
+                    self.assertTrue(
+                        any(value.startswith("EXTRA_LDFLAGS=-fsanitize=") for value in build)
+                    )
+                    self.assertEqual(len(receipt["exports"]) + len(receipt["raw_q_exports"]), 8)
+                else:
+                    self.assertEqual(receipt["status"], "failed")
 
     def test_wrong_gct_or_old_missing_signal_outputs_keep_failed_receipts_and_beta_checks(self):
         for scenario, values in (("old_counts", ABSENT_SIGNAL_OLD), ("wrong_GCT", {"GCT": "0.5"})):

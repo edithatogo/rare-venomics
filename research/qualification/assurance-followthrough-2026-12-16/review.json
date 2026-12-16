@@ -1,0 +1,1705 @@
+{
+  "schema_version": 1,
+  "assessment_date": "2026-12-16",
+  "status": "source_reviews_complete_runtime_acceptance_pending",
+  "source_base": "9c37b75adde32431664aa82a349d778319daf04e",
+  "reviews": {
+    "release_cross_review": {
+      "report_sha256": "769ce178cb5400184134eb22b3dff660cd6423aaf0e9060920f2a912e141f331",
+      "report": {
+        "schema_version": 1,
+        "assessment_date": "2026-12-16",
+        "reviewer": "release_rights",
+        "repository": "edithatogo/rare-venomics",
+        "working_directory": "/workspace/scratch/1f3f44cbc000/rare-venomics",
+        "source_base": "9c37b75adde32431664aa82a349d778319daf04e",
+        "candidate_is_uncommitted": true,
+        "scope": "Independent final review of native-hook CI restoration, two mock-host test repairs, and hosted source-preview integration. Archive implementation identities are included for integration binding but that implementation was authored by this reviewer.",
+        "status": "no_blocking_defects_found_in_reviewed_scope",
+        "independent_paths": [
+          {
+            "path": ".github/workflows/ci.yml",
+            "bytes": 6220,
+            "sha256": "96141e30a983318edefdfaaf31a8ed912e716a75b7e60e1e30807bcbe1126175"
+          },
+          {
+            "path": ".github/workflows/repository-assurance.yml",
+            "bytes": 21762,
+            "sha256": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4"
+          },
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "bytes": 16278,
+            "sha256": "0b56d5b83aa56c320cd45ba9819bb6a8d78bd8f2bf7c33be6a098f8c24fad6de"
+          },
+          {
+            "path": "scripts/tests/test_v02_molecular_reference.py",
+            "bytes": 22272,
+            "sha256": "5430b253fee4e831cfd4ff5cc4c19b8dbcdb105bb3fde29dc7800e1c4de3246b"
+          }
+        ],
+        "author_lane_paths": [
+          {
+            "path": ".gitattributes",
+            "bytes": 2429,
+            "sha256": "c855a0f959fa99bfbf2ab33120c168bf37240584cad110268c6895afa9155a4b"
+          },
+          {
+            "path": "SOFTWARE_RELEASE.md",
+            "bytes": 5915,
+            "sha256": "03e12b9c2ee127b9ca33ff18c0c53e7d0535611d92c5954fd5be281b54355a96"
+          },
+          {
+            "path": "software-release-manifest.json",
+            "bytes": 8398,
+            "sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895"
+          },
+          {
+            "path": "scripts/software_release.py",
+            "bytes": 10480,
+            "sha256": "08f9155fb744a45c2abb30ad1e2a7ae1201f572a1679e7355cd5a047d66061cc"
+          },
+          {
+            "path": "scripts/tests/test_software_release.py",
+            "bytes": 12683,
+            "sha256": "f944e6f1c93577606d91f6de637599e53af60a7e8bc784955df3711473cd29df"
+          },
+          {
+            "path": "research/software-release.md",
+            "bytes": 10160,
+            "sha256": "7144cd402ab865feed4f70d56c52041fe07d287a31fb866d981d2a6098fa4388"
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md",
+            "bytes": 6241,
+            "sha256": "3465144eeb294c0747bd9809508b9a46f257d8924b4bfeb8206746c58efcc15e"
+          }
+        ],
+        "commands_executed": [
+          {
+            "argv": [
+              "tools/hf-release/.venv/bin/python",
+              "scripts/run_harness_tests.py",
+              "--group",
+              "test_t06_toxicology_reference_audit"
+            ],
+            "exit_code": 0,
+            "tests_passed": 11
+          },
+          {
+            "argv": [
+              "tools/hf-release/.venv/bin/python",
+              "scripts/run_harness_tests.py",
+              "--group",
+              "test_v02_molecular_reference"
+            ],
+            "exit_code": 0,
+            "tests_passed": 15
+          },
+          {
+            "argv": [
+              "python3",
+              "scripts/software_release.py",
+              "check-tree"
+            ],
+            "exit_code": 0,
+            "scope": "Selected archive bytes only"
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "--",
+              ".github/workflows/ci.yml",
+              ".github/workflows/repository-assurance.yml"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "--",
+              "scripts/tests/test_t06_toxicology_reference_audit.py"
+            ],
+            "exit_code": 0
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "--",
+              "scripts/tests/test_v02_molecular_reference.py"
+            ],
+            "exit_code": 0
+          }
+        ],
+        "existing_execution_evidence_reviewed": {
+          "path": "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+          "sections": [
+            "native_hook_regression",
+            "codeql_mock_repair"
+          ],
+          "file_and_log_hashes_match": true,
+          "native_hook_controls": {
+            "cases": 6,
+            "synthetic_hooks": true,
+            "after_failure_exit": 1,
+            "after_tree_mutation_exit": 1,
+            "after_success_exit": 0,
+            "rerun_by_this_reviewer": false
+          },
+          "codeql_mock_validation": {
+            "tests": 26,
+            "ruff_lint_exit": 0,
+            "ruff_format_exit": 0,
+            "recorded_log_hashes_match": true
+          }
+        },
+        "conclusions": [
+          "The restored PR gate propagates actual native-hook commit and pipeline failures under pipefail, checks candidate tree identity before and after replay, and emits its successful receipt only after those checks.",
+          "The seven provider-domain routing predicates use parsed hostname equality; source fixtures, taxonomy condition, production modules and isolated harness structure are preserved.",
+          "The independently executed T06 and V02 groups pass all 26 tests, including hostile hostname suffix, path and query controls.",
+          "The source-preview job verifies exact selected bytes and ZIP entries before extraction, preserves the manifest, builds all extracted catalogue binaries and runs all extracted component tests.",
+          "The source-preview job keeps contents:read and pinned actions, introduces no publisher credential or uploader, and records nonpublication and nonscientific-admission scope."
+        ],
+        "limitations": [
+          "This review covers working-tree identities listed above, not a later changed candidate.",
+          "Synthetic hook shell-control evidence does not replace the actual installed repository native hook, full Strict, privacy, hosted, protected receiving or independent final acceptance gates.",
+          "No current-candidate CodeQL SARIF was executed or inspected by this reviewer, so no zero-finding or provider-closure claim is made.",
+          "The local archive does not establish the exact final GitHub source-download contents, source/tag authentication or Zenodo deposit success.",
+          "No whole-repository REUSE, whole-project rights clearance, SLSA level, DOI, tag or publication claim is made.",
+          "Sanitizer changes are covered by a separate subsequent review."
+        ],
+        "findings": []
+      },
+      "current_applicability": "CI restoration and hosted source-preview integration remain reviewed. The successful mock-routing correction in this historical report was subsequently rejected by the immutable release payload constraint; its two file bindings do not describe the restored current candidate. The original review and digest are preserved."
+    },
+    "sanitizer_cross_review": {
+      "report_sha256": "dd15641564fef0fbb784379b0c23bf6b673b7ac2d79c60947c4cdf33c7860720",
+      "report": {
+        "schema_version": 1,
+        "assessment_date": "2026-12-16",
+        "reviewer": "release_rights",
+        "repository": "edithatogo/rare-venomics",
+        "source_base": "9c37b75adde32431664aa82a349d778319daf04e",
+        "candidate_is_uncommitted": true,
+        "status": "no_blocking_defect_found_in_reviewed_implementation; hosted_completion_holds_preserved",
+        "scope": "Independent read-only review of the three sanitizer workflow changes, EPIC/mapping/QC native drivers, SRS reader diagnostics and new invented C controls. Memory portions of the assurance evidence are reviewed; this is not an independent cryptography audit.",
+        "source_files": [
+          {
+            "path": "scripts/epic_reference.py",
+            "bytes": 38400,
+            "sha256": "151a4d40a4790ae50f5c096dd3d5feb0bd11cb1612d726690592dcee568eb279"
+          },
+          {
+            "path": "scripts/qualify_mapping_comparators.py",
+            "bytes": 16383,
+            "sha256": "74e9da63d0a57fe8ab8355744774bb3c3cf6e991f7d9dde64ecf8f017fd3fc53"
+          },
+          {
+            "path": "scripts/qualify_qc.py",
+            "bytes": 34135,
+            "sha256": "62ceda259efee2478180c64a483d061204ed21a5505aaacaed31af854b641b37"
+          },
+          {
+            "path": "scripts/tests/idat_reader_compare.py",
+            "bytes": 7499,
+            "sha256": "00103c25c1fcdc3a4c94aa07498358d0bbcd78f3df7b309f6ad2d6b2e5c1f858"
+          },
+          {
+            "path": "scripts/tests/test_idat_reader_compare.py",
+            "bytes": 7268,
+            "sha256": "39382d41f1b809834b258db1156ad8b70d5df6984124211c22f8b4e756c96c16"
+          },
+          {
+            "path": "scripts/tests/test_epic_reference.py",
+            "bytes": 38383,
+            "sha256": "ef047c8849a4c357362ed400e5fa4344ee419ee64b24281a7659bafe091c4fd6"
+          },
+          {
+            "path": "scripts/tests/test_qualify_mapping_comparators.py",
+            "bytes": 15601,
+            "sha256": "80aebdeee61bcd3d8ba9c26caebe7c590ad379ab51da3e39a1cbea3477296b00"
+          },
+          {
+            "path": "scripts/tests/test_qc_native.py",
+            "bytes": 31682,
+            "sha256": "43499d26f06412ff4743d7d8ca1849e6cfa3e3b160f9358971fe53ec74201a47"
+          },
+          {
+            "path": "scripts/tests/sanitizer_control.c",
+            "bytes": 719,
+            "sha256": "3ae6f4868c63ee6bcfd7ce13a5243193fe22a41220749cbe6c9349267f4307e9"
+          },
+          {
+            "path": ".github/workflows/rare-disease-foundations.yml",
+            "bytes": 16635,
+            "sha256": "ab67eb84c9d7ab01cd7cdb1c7020772779efc90ae8f119d37a5dce9eaba5135d"
+          },
+          {
+            "path": ".github/workflows/srs01-reader-diagnostics.yml",
+            "bytes": 28487,
+            "sha256": "fb9553cbbcc67ae1134662bcb47a8202501dd47bf5d2973abb9c2d732774ac09"
+          },
+          {
+            "path": ".github/workflows/native-method-qualification.yml",
+            "bytes": 50791,
+            "sha256": "4094c6319881b70f88a89cfb1b35b4cf249b6a3a145df4dc7180e821bc5a6c5a"
+          },
+          {
+            "path": "research/security-assurance.md",
+            "bytes": 14986,
+            "sha256": "d741cb6d1fea1a5776844df8e25a22fdaa977764bfc1eb43de6cf9f2d1fe8055"
+          }
+        ],
+        "unchanged_c_helper_sha256": {
+          "blas_rounding_state.c": "eee64f4a0068136fd464668cb835df2b93b71fa316885721a86a385f2cf012cb",
+          "epic_native_reference.c": "2c92eb9db8b40d9e8aff6a3dbeb227b1e4cc7967ab6309e9484e9dd2dad00067",
+          "mapping_reference.c": "1ce488441cdc7acbeebb5836d04d501e6d363856dbd734ac9889f5ae7f115fac",
+          "srs01_c_dump.c": "9d8fd60146502b771d3a17013d2ad6f93a275927560a3a329c8aa047b3b8260c",
+          "technical_array_reference.c": "292d4c2f74543dde43a7b31b3e326f8991ec6392bc7962cb23d0639acdb079e0",
+          "test_qc_missing_signal.c": "e7f95b76fefb2cd82b42348c766f501068d450811bc63ca670ad8df843217312"
+        },
+        "scientific_fixture_diff": [],
+        "existing_execution_receipts": [
+          {
+            "path": "/workspace/scratch/1f3f44cbc000/openssf-memory-runs/epic-final-receipt.json",
+            "bytes": 46135,
+            "sha256": "ba07a15766f56df00a151f04064269c290371a41f280f14602e9f9f58f0ce2d7"
+          },
+          {
+            "path": "/workspace/scratch/1f3f44cbc000/openssf-memory-runs/qc-mapping-receipt.json",
+            "bytes": 7366,
+            "sha256": "9083ddf254d461d98529f02462eb0743389acd2a28c7da74bb337a0014ea1102"
+          },
+          {
+            "path": "/workspace/scratch/1f3f44cbc000/openssf-memory-runs/srs01-bounds/receipt.json",
+            "bytes": 15567,
+            "sha256": "3c0046bf03d996862c3d6e47666aa733628f6b8db18257ad853143db6c5fc80d"
+          },
+          {
+            "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/verification/rare-disease-platform/technical-memory-receipt.json",
+            "bytes": 2479,
+            "sha256": "41abb601f6971bcea2652be403367bb7cf729f82445c7da70a05b6e58bea3dd6"
+          },
+          {
+            "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/srs01/sanitizer-controls/receipt.json",
+            "bytes": 2690,
+            "sha256": "0eb4891b11b65282d141bb156bf3f8521cf7891961e8022f570fb20a07e9562d"
+          },
+          {
+            "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+            "bytes": 29068,
+            "sha256": "222f85f19b2ad8fced2ba7dcdd7070075c5441aeda78d15e88903d12009cd3d5"
+          }
+        ],
+        "commands_executed": [
+          {
+            "argv": [
+              "tools/hf-release/.venv/bin/python",
+              "-m",
+              "unittest",
+              "-v",
+              "test_epic_reference.NativeReferenceReceiving.test_sanitizers_preserve_physical_and_process_limits_without_shadow_address_cap",
+              "test_epic_reference.NativeReferenceReceiving.test_native_preparation_checks_source_licenses_objects_and_compiler",
+              "test_idat_reader_compare.ReaderComparisonTests.test_sanitizer_findings_and_startup_failures_are_not_parser_rejections",
+              "test_idat_reader_compare.ReaderComparisonTests.test_sanitizer_mode_preserves_resource_bounds_and_rejects_other_platforms",
+              "test_idat_reader_compare.ReaderComparisonTests.test_cli_records_explicit_sanitizer_scope_and_never_qualifies_the_reader",
+              "test_qualify_mapping_comparators.MappingReceivingTests.test_sanitizer_compile_route_keeps_the_full_frozen_mapping_comparison",
+              "test_qc_native.NativeQCContracts.test_sanitizers_reach_regression_and_native_build_without_promoting_admission"
+            ],
+            "environment": {
+              "PYTHONPATH": "scripts:scripts/tests"
+            },
+            "exit_code": 0,
+            "tests_passed": 7,
+            "stdout_stderr": "test_sanitizers_preserve_physical_and_process_limits_without_shadow_address_cap (test_epic_reference.NativeReferenceReceiving.test_sanitizers_preserve_physical_and_process_limits_without_shadow_address_cap) ... ok\ntest_native_preparation_checks_source_licenses_objects_and_compiler (test_epic_reference.NativeReferenceReceiving.test_native_preparation_checks_source_licenses_objects_and_compiler) ... ok\ntest_sanitizer_findings_and_startup_failures_are_not_parser_rejections (test_idat_reader_compare.ReaderComparisonTests.test_sanitizer_findings_and_startup_failures_are_not_parser_rejections) ... ok\ntest_sanitizer_mode_preserves_resource_bounds_and_rejects_other_platforms (test_idat_reader_compare.ReaderComparisonTests.test_sanitizer_mode_preserves_resource_bounds_and_rejects_other_platforms) ... ok\ntest_cli_records_explicit_sanitizer_scope_and_never_qualifies_the_reader (test_idat_reader_compare.ReaderComparisonTests.test_cli_records_explicit_sanitizer_scope_and_never_qualifies_the_reader) ... ok\ntest_sanitizer_compile_route_keeps_the_full_frozen_mapping_comparison (test_qualify_mapping_comparators.MappingReceivingTests.test_sanitizer_compile_route_keeps_the_full_frozen_mapping_comparison) ... ok\ntest_sanitizers_reach_regression_and_native_build_without_promoting_admission (test_qc_native.NativeQCContracts.test_sanitizers_reach_regression_and_native_build_without_promoting_admission) ... ok\n\n----------------------------------------------------------------------\nRan 7 tests in 0.196s\n\nOK\n"
+          },
+          {
+            "argv": [
+              "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/srs01/sanitizer-controls/address-control",
+              "safe"
+            ],
+            "environment_override": {
+              "ASAN_OPTIONS": "help=1:detect_leaks=0"
+            },
+            "timeout_seconds": 10,
+            "exit_code": 0,
+            "scope": "Independent actual installed ASan runtime option documentation check; output confirms RSS monitor semantics",
+            "selected_output": "exit_code 0\n\thalt_on_error\n\t\t- Crash the program after printing the first error report (WARNING: USE AT YOUR OWN RISK!) (Current Value: true)\n\tallocator_frees_and_returns_null_on_realloc_zero\n\thard_rss_limit_mb\n\t\t- Hard RSS limit in Mb. If non-zero, a background thread is spawned at startup which periodically reads RSS and aborts the process if the limit is reached (Current Value: 0x0)\n\tsoft_rss_limit_mb\n\texitcode\n\t\t- Override the program exit status if the tool found an error (Current Value: 1)\n\tabort_on_error\n\t\t- Deduplicate multiple reports for single source location in halt_on_error=false mode (asan only). (Current Value: true)\n\tprint_cmdline\n\t\t- Print command line on crash (asan only). (Current Value: false)\n"
+          },
+          {
+            "argv": [
+              "git",
+              "diff",
+              "HEAD",
+              "--name-only",
+              "--",
+              "research/contracts",
+              "research/patches",
+              "scripts/tests/idat_conformance_cases.py",
+              "scripts/tests/qualify_blas_rounding.R",
+              "research/qualification/rare-disease-foundations-2026-12-14"
+            ],
+            "exit_code": 0,
+            "changed_paths": []
+          }
+        ],
+        "independent_evidence_checks": [
+          "Every current owned source digest matches crypto-memory-evidence.json.",
+          "All six original C helper bytes match HEAD and the evidence digests.",
+          "All five actual execution receipt SHA256 digests match the compact evidence.",
+          "All 16 QC/mapping stdout/stderr hashes match their eight command records; both retained binary hashes match.",
+          "All 48 SRS stdout/stderr hashes match the 24 retained observations. Ordinary expected rejection stderr is reader_error=1, reader_error=2 or reader_error=3.",
+          "All ten sanitizer-control stdout/stderr hashes match the five recorded controls. Actual diagnostics identify ASan heap overflow, ASan shadow-memory startup failure and UBSan signed overflow.",
+          "All fourteen technical-array output digests in the executed receipt exactly equal the unchanged frozen C receipt, independently compared during this review.",
+          "EPIC actual receipt binds the current driver digest and ten successful commands, with original full row counts and no native stderr.",
+          "Upstream pinned Makefile accepts EXTRA_CFLAGS for ordinary and special SeSAMe translation units, and EXTRA_LDFLAGS for final linkage; the code does not claim YAME instrumentation."
+        ],
+        "resource_review": {
+          "epic": {
+            "ordinary_virtual_bytes": 1073741824,
+            "sanitized_rss_mb": 1024,
+            "cpu_seconds": 120,
+            "wall_seconds": 180,
+            "per_file_bytes": 134217728,
+            "uninstrumented_yame_retains_virtual_cap": true
+          },
+          "srs": {
+            "ordinary_virtual_bytes": 4294967296,
+            "sanitized_rss_mb": 4096,
+            "cpu_seconds": 40,
+            "wall_seconds": 45,
+            "per_file_bytes": 1048576
+          },
+          "technical_array": {
+            "sanitized_rss_mb": 4096,
+            "cpu_seconds": 180,
+            "wall_seconds": 300,
+            "per_file_bytes": 536870912,
+            "core_dumps": false
+          },
+          "mapping": {
+            "hosted_sanitized_rss_mb": 4096,
+            "existing_per_command_wall_seconds": 300,
+            "hosted_job_minutes": 35,
+            "limits_source": "The existing runner inherits ASAN_OPTIONS from the instrumented hosted job; no prior CPU or file rlimit was removed."
+          },
+          "qc": {
+            "sanitized_rss_mb": 4096,
+            "existing_driver_per_command_wall_seconds": 1200,
+            "standalone_regression_hosted_job_minutes": 30,
+            "limits_source": "The QC driver sets ASAN_OPTIONS itself; the standalone small invented regression uses the enclosing hosted job deadline."
+          },
+          "blas": {
+            "docker_memory": "3g",
+            "docker_cpus": 2,
+            "sanitized_rss_mb": 2048,
+            "hosted_job_minutes": 25,
+            "preload": "Resolve libasan.so through the same compiler returned by R CMD config CC, require an existing file, record its digest, and set LD_PRELOAD on each actual Rscript observation."
+          },
+          "interpretation": "hard_rss_limit_mb is a periodically sampled in-process ASan RSS monitor, not an exact kernel allocation ceiling. It replaces the incompatible RLIMIT_AS only in explicit instrumented EPIC/SRS routes; their CPU, file and wall limits remain. The R route additionally has Docker's memory ceiling."
+        },
+        "fail_closed_review": [
+          "Compilation and linkage add both address and undefined sanitizers, no recovery and frame pointers; no sanitizer ignorelist or successful-error coercion is introduced.",
+          "GCC non-recovery instrumentation and halt_on_error make findings nonzero; native drivers and workflow shell paths propagate nonzero outcomes.",
+          "SRS checks sanitizer stderr markers after ordinary parser classification, so diagnostic exit 1 with empty stdout becomes sanitizer_failure and contributes to diagnostic failure.",
+          "Actual red controls require both nonzero exit and the intended diagnostic; safe controls require zero exit and empty stderr.",
+          "The technical-array workflow writes a failed receipt on failure, requires zero exit plus empty stderr, retains stage/row assertions and now requires exact frozen C output hashes.",
+          "The BLAS loop records each selected core's exit code and exits failed if any actual R process fails; unsupported-core observations stay explicit rather than claimed execution."
+        ],
+        "preserved_scientific_scope": [
+          "No original C helper, scientific contract, producer patch, invented SRS corpus, frozen rare-disease fixture or numerical tolerance changed.",
+          "The four pre-existing unexpected SRS accepts remain visible; reader_qualified and scientific_admission remain false.",
+          "The full existing mapping C/R/Rust comparison remains in the hosted workflow.",
+          "Technical-array diagnostic success does not alter the prior failed C/R scientific parity assessment."
+        ],
+        "observed_native_scope": {
+          "executed_helpers": 5,
+          "epic_rows": {
+            "EPIC": 866553,
+            "EPICv2": 937690
+          },
+          "mapping_frozen_cells": 22,
+          "srs": {
+            "cases": 24,
+            "numeric_match": 11,
+            "rejected": 9,
+            "unexpected_accept": 4,
+            "sanitizer_failure": 0,
+            "reader_qualified": false
+          },
+          "technical_array": {
+            "platforms": 2,
+            "stages_each": 6,
+            "matched_output_hashes": 14
+          },
+          "missing_signal_regression": {
+            "invented_probes": 512
+          },
+          "controls": {
+            "safe_passes": 2,
+            "asan_overflow_exit": 86,
+            "ubsan_overflow_exit": 87,
+            "asan_shadow_startup_exit": -6
+          }
+        },
+        "findings": [],
+        "remaining_gates_and_limits": [
+          "R/BLAS has not executed locally. The pinned supported hosted container result is required before claiming all six helpers completed; preloading is reviewed configuration, not an observed R pass.",
+          "Local mapping validation exercised C and 22 frozen cells. The full C/R/Rust hosted route still must run.",
+          "The actual technical-array execution used the immediately preceding workflow body. Its newly added final frozen-output assertion was independently evaluated against all fourteen retained output hashes; the complete final step remains for hosted execution.",
+          "Leak detection is deliberately excluded and disclosed because the actual local LeakSanitizer startup failed under ptrace. No leak-detection success is claimed.",
+          "YAME/htslib, the complete R/BLAS runtime, exhaustive memory safety and scientific admission are outside the implemented instrumentation completion claim.",
+          "The seven focused tests and independent retained-evidence checks do not replace full candidate Strict, native hook, privacy, hosted and protected receiving gates.",
+          "Review is bound to the listed working-tree digests; later implementation changes require reassessment."
+        ],
+        "primary_references_reviewed": [
+          "https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html",
+          "https://clang.llvm.org/docs/AddressSanitizer.html"
+        ]
+      }
+    },
+    "fair_cross_review": {
+      "report_sha256": "d9aa91e7cef11e28390ebc657acb38e65bc972625265deec245513c81f8f709f",
+      "report": {
+        "schema_version": 1,
+        "reviewer": "openssf_criteria",
+        "observed_utc": "2026-12-15T22:39:40.717428+00:00",
+        "review_scope": "Independent read-only review of final FAIR source identity repair, requirements and adverse controls. No repository edits.",
+        "verdict": "passed_no_blocking_findings",
+        "findings": [],
+        "reviewed_file_sha256": {
+          "scripts/assurance_fair.py": "09a0ae786757dafc3e16dffe1aba5b534c73156618f5bf54692e5271e34d8495",
+          "scripts/tests/test_assurance_fair.py": "e4d96353ca2d777ac66062a8f41131fe1c5a6800b84f48d9befaad1469d703c6",
+          "tools/assurance-fair/requirements.txt": "2c02bb73e8d73afa5904f4049bccf77f50dd2da92f020cedf3c119b19409d6d9",
+          "tools/assurance-fair/build-requirements.txt": "48bf2e17bda2c02ec47894aa41c31fce748fb1a88520a9a5ed35486a605e0f4e",
+          ".github/workflows/fair-software.yml": "29ea1d973ed81a9bb0c03239a53d8960554e9cc41c559a7ffae6570c4c573e75"
+        },
+        "tests": [
+          {
+            "command": "tools/hf-release/.venv/bin/python scripts/tests/test_assurance_fair.py",
+            "passed": 22,
+            "exit_code": 0
+          },
+          {
+            "command": "/tmp/rare-venomics-fair-upstream/bin/python scripts/tests/test_assurance_fair.py --pinned-upstream",
+            "passed": 2,
+            "exit_code": 0
+          }
+        ],
+        "actual_installation": {
+          "version": "0.14.2",
+          "direct_url": {
+            "url": "https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz",
+            "archive_info": {}
+          },
+          "verified_tool_source": {
+            "revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+            "direct_source_url": "https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz",
+            "checklist_module_sha256": "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9",
+            "archive_hash_present_in_installation_metadata": false,
+            "expected_archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+            "scope": "Installed direct-source URL and changed checklist module verified; whole-archive integrity is enforced by the workflow's hash-locked installation."
+          },
+          "module_sha256": "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9",
+          "module_bytes_equal_hash_locked_archive": true
+        },
+        "upstream_archive": {
+          "path": "/tmp/howfairis-openssf-upstream.tar.gz",
+          "sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+          "matches_requirement_and_runner_pin": true
+        },
+        "old_pypi_control": {
+          "interpreter": "/tmp/rare-venomics-fair-old-identity/bin/python",
+          "actual_version": "0.14.2",
+          "verified_tool_source_rejected": true,
+          "reason": "howfairis direct-source installation metadata is missing or oversized",
+          "unit_test_also_proves_cli_not_launched_and_output_directory_not_created": true
+        },
+        "archive_integrity_assessment": "No false metadata-derived archive-integrity claim found. Real uv metadata has archive_info={}; the result explicitly reports archive_hash_present_in_installation_metadata=false and labels the archive digest expected. Installed-source verification is scoped to the exact direct URL plus the changed checklist module. Whole-archive installation integrity is separately backed by --require-hashes in the workflow and the exact matching archive inspected in this review. This is not a claim that empty metadata independently validates an archive or an arbitrary manually installed full tree.",
+        "package_version_assessment": "Upstream official commit e0282bbc28ab065d27f1afe62c9c5d8d876be032 retains package version 0.14.2. Version and source revision are separately recorded; old PyPI 0.14.2 cannot claim the fix. No claim that this is release 0.15.0.",
+        "requirements_installed_matches": [
+          {
+            "file": "requirements.txt",
+            "name": "backoff",
+            "expected_version": "1.11.1",
+            "installed_version": "1.11.1"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "beautifulsoup4",
+            "expected_version": "4.15.0",
+            "installed_version": "4.15.0"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "certifi",
+            "expected_version": "2026.11.20",
+            "installed_version": "2026.11.20"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "charset-normalizer",
+            "expected_version": "3.5.3",
+            "installed_version": "3.5.3"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "click",
+            "expected_version": "7.1.2",
+            "installed_version": "7.1.2"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "colorama",
+            "expected_version": "0.4.6",
+            "installed_version": "0.4.6"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "docutils",
+            "expected_version": "0.16",
+            "installed_version": "0.16"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "howfairis",
+            "expected_version": "0.14.2",
+            "installed_version": "0.14.2",
+            "source_url": "https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "idna",
+            "expected_version": "3.21",
+            "installed_version": "3.21"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "Pygments",
+            "expected_version": "2.21.0",
+            "installed_version": "2.21.0"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "ratelimit",
+            "expected_version": "2.2.1",
+            "installed_version": "2.2.1"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "requests",
+            "expected_version": "2.34.2",
+            "installed_version": "2.34.2"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "ruamel.yaml",
+            "expected_version": "0.16.13",
+            "installed_version": "0.16.13"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "soupsieve",
+            "expected_version": "4.1.5",
+            "installed_version": "4.1.5"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "typing_extensions",
+            "expected_version": "4.16.0",
+            "installed_version": "4.16.0"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "urllib3",
+            "expected_version": "2.8.0",
+            "installed_version": "2.8.0"
+          },
+          {
+            "file": "requirements.txt",
+            "name": "voluptuous",
+            "expected_version": "0.11.7",
+            "installed_version": "0.11.7"
+          },
+          {
+            "file": "build-requirements.txt",
+            "name": "setuptools",
+            "expected_version": "84.2.1",
+            "installed_version": "84.2.1"
+          }
+        ],
+        "negative_controls_reviewed": [
+          "missing/oversized/malformed metadata",
+          "wrong source URL or archive shape",
+          "contradictory SHA256 or legacy hash",
+          "changed/missing/symlink/oversized checklist module",
+          "same-version old installation rejected before CLI launch",
+          "actual current provider URL recognized and absent badge rejected",
+          "actual upstream swallowed HTTP failures remain operational errors"
+        ],
+        "limits": [
+          "No new live network assessment was executed during this independent review. Root retains the current 4/5 errors=[] assessment and artifact integrity evidence.",
+          "Receipt provenance assumes the trusted workflow installs the isolated runtime as declared; this is not a defense against arbitrary local environment tampering."
+        ],
+        "existing_live_receipt_verified": {
+          "path": "/tmp/rare-venomics-fair-identity-9c37/assessment.json",
+          "sha256": "925042c8df0553f04f9f254b04efbf3ad065055adace1a1fb7309699730112a9",
+          "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+          "runner_sha256": "09a0ae786757dafc3e16dffe1aba5b534c73156618f5bf54692e5271e34d8495",
+          "tool_source_revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+          "status": "assessment_completed_advisory",
+          "calculated_parts": 4,
+          "possible_parts": 5,
+          "errors": [],
+          "verified_artifacts": 3
+        }
+      }
+    },
+    "quality_final_review": {
+      "report_sha256": "9993eed3a0e267b2c803dad6eeea81df35764cdd7406c59bec97ef696dda321d",
+      "report": {
+        "schema_version": 2,
+        "review_id": "rare-venomics-final-quality-review-2026-12-16",
+        "candidate_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+        "candidate_revision_scope": "Base revision of a staged, uncommitted candidate. Exact reviewed files are bound by reviewed_source_bindings; this does not claim review of a future commit or every assembled file.",
+        "scope": "Focused recheck of FAIR source identity and CONTRIBUTING evidence citations; independent review of the source-preview archive validator, default-deny attributes, explicit manifest, tests, hosted job, selected data rights and metadata; final six scoped OpenSSF cryptographic proposals. Initial root prose review is incorporated where source remains unchanged. Own CI, governance and mock-routing edits and the sanitizer implementation are excluded from this reviewer approval.",
+        "execution_mode": "Actual independent child-agent review in a separate context. One reviewer, not simulated multiple reviewers. Shared checkout and index were read-only; only temporary review artifacts were created.",
+        "reviewers": [
+          {
+            "id": "/root/quality_provenance",
+            "model": "GPT-6 Astra Pro",
+            "roles": [
+              "R05 bioinformatics",
+              "R06 reproducibility governance"
+            ],
+            "independence": "Separate context from root and archive implementation. Own CI/governance/mock changes explicitly excluded. Other panel roles are outside this engineering review scope, not passing votes."
+          }
+        ],
+        "review_date": "2026-12-16",
+        "date_timezone": "Australia/Brisbane",
+        "decision": "accept_reviewed_changes_for_integrated_verification",
+        "decision_impact": "No blocking or major open finding remains in the reviewed scope. Root may proceed to the existing actual native-hook, full Strict, hosted and receiving checks. This is not a merge, release, Zenodo deposit, DOI, SLSA-level, badge or scientific-admission decision.",
+        "findings": [
+          {
+            "id": "QPR-ROOT-01",
+            "role_id": "R06",
+            "severity": "major",
+            "claim_or_check": "The FAIR receipt must identify the observed installed upstream source rather than infer a source revision from a nonunique version number.",
+            "evidence": [
+              "/tmp/rare-venomics-root-review/source-identity-probe/probe.json",
+              "/tmp/rare-venomics-final-review-quality/fair-repair-verification.json",
+              "/tmp/rare-venomics-final-review-quality/independent-old-installation-rejection.json",
+              "/tmp/rare-venomics-final-review-quality/fair-runner-tests.log",
+              "/tmp/rare-venomics-final-review-quality/fair-upstream-tests.log"
+            ],
+            "observation": "The original same-version misidentification was reproduced. The repaired runner requires the exact direct-source URL and qualified installed checklist-module bytes, validates an archive hash when installation metadata supplies it, and clearly assigns whole-archive integrity to the hash-locked workflow install. The actual old PyPI 0.14.2 installation was independently rejected without mocks. The actual qualified installed module matches its pinned archive, and the new actual assessment is advisory 4/5 with no errors and three intact raw artifact digests.",
+            "interpretation": "The original evidence-identity defect is resolved within the explicitly stated installed-source-check scope. An absent optional archive digest in uv metadata does not silently become an archive-integrity claim.",
+            "recommended_action": "Retain the repaired source checks and complete existing candidate and hosted gates.",
+            "status": "resolved"
+          },
+          {
+            "id": "QPR-ROOT-02",
+            "role_id": "R06",
+            "severity": "minor",
+            "claim_or_check": "OpenSSF contribution/test-policy evidence must cite the current CONTRIBUTING bytes.",
+            "evidence": [
+              "/tmp/rare-venomics-final-review-quality/fair-repair-verification.json",
+              "/tmp/rare-venomics-final-review-quality/after.json"
+            ],
+            "observation": "Both policy citations now match CONTRIBUTING.md SHA256 f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1. The file remains unchanged through final staged binding verification.",
+            "interpretation": "The stale evidence-citation defect is resolved.",
+            "recommended_action": "Retain the current digest in the final import draft.",
+            "status": "resolved"
+          },
+          {
+            "id": "QPR-ARCHIVE-OBS-01",
+            "role_id": "R06",
+            "severity": "observation",
+            "claim_or_check": "Clarify the boundary between exact listed regular-file verification and authentication of every ancillary byte in a ZIP container.",
+            "evidence": [
+              "/tmp/rare-venomics-final-review-quality/archive-controls/directory-data-probe.json"
+            ],
+            "observation": "A synthetic correctly encoded Unix ZIP containing all 28 approved regular files was accepted both with an empty directory entry and with 33 invented bytes attached to that directory entry. No extra regular file, path traversal, symlink or extraction escape was demonstrated. An earlier reserialization probe failed on unrelated invalid Unix file metadata; the corrected two-case probe is the relevant evidence.",
+            "interpretation": "This does not affect the actual Git-generated source-preview archive, whose directory entries are empty. It confirms that the validator authenticates selected regular-file payloads, while source authentication and the complete downloaded archive digest remain separate gates, as the documentation states.",
+            "recommended_action": "Optional future hardening may reject nonempty directory-entry payloads. No expansion of the frozen candidate is required for this nonblocking container edge case.",
+            "status": "held"
+          }
+        ],
+        "reviewed_source_bindings": [
+          {
+            "path": "scripts/assurance_fair.py",
+            "sha256": "09a0ae786757dafc3e16dffe1aba5b534c73156618f5bf54692e5271e34d8495",
+            "size_bytes": 20672
+          },
+          {
+            "path": "scripts/tests/test_assurance_fair.py",
+            "sha256": "e4d96353ca2d777ac66062a8f41131fe1c5a6800b84f48d9befaad1469d703c6",
+            "size_bytes": 32960
+          },
+          {
+            "path": "tools/assurance-fair/requirements.txt",
+            "sha256": "2c02bb73e8d73afa5904f4049bccf77f50dd2da92f020cedf3c119b19409d6d9",
+            "size_bytes": 2237
+          },
+          {
+            "path": ".bestpractices.json",
+            "sha256": "022e37a08b76078895474c329885f2a05b2cc6fc989c0d2933163050a39d6d2c",
+            "size_bytes": 25629
+          },
+          {
+            "path": "CONTRIBUTING.md",
+            "sha256": "f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1",
+            "size_bytes": 3442
+          },
+          {
+            "path": ".github/workflows/repository-assurance.yml",
+            "sha256": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4",
+            "size_bytes": 21762
+          },
+          {
+            "path": ".gitattributes",
+            "sha256": "c855a0f959fa99bfbf2ab33120c168bf37240584cad110268c6895afa9155a4b",
+            "size_bytes": 2429
+          },
+          {
+            "path": "software-release-manifest.json",
+            "sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895",
+            "size_bytes": 8398
+          },
+          {
+            "path": "scripts/software_release.py",
+            "sha256": "08f9155fb744a45c2abb30ad1e2a7ae1201f572a1679e7355cd5a047d66061cc",
+            "size_bytes": 10480
+          },
+          {
+            "path": "scripts/tests/test_software_release.py",
+            "sha256": "f944e6f1c93577606d91f6de637599e53af60a7e8bc784955df3711473cd29df",
+            "size_bytes": 12683
+          },
+          {
+            "path": "SOFTWARE_RELEASE.md",
+            "sha256": "03e12b9c2ee127b9ca33ff18c0c53e7d0535611d92c5954fd5be281b54355a96",
+            "size_bytes": 5915
+          },
+          {
+            "path": "research/software-release.md",
+            "sha256": "7144cd402ab865feed4f70d56c52041fe07d287a31fb866d981d2a6098fa4388",
+            "size_bytes": 10160
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md",
+            "sha256": "3465144eeb294c0747bd9809508b9a46f257d8924b4bfeb8206746c58efcc15e",
+            "size_bytes": 6241
+          },
+          {
+            "path": "CITATION.cff",
+            "sha256": "fcfb7d103c4c1bda509e44062ed67d11e78bfbdd6c0ad089a69a5c3a7dcc368e",
+            "size_bytes": 977
+          },
+          {
+            "path": "codemeta.json",
+            "sha256": "360ed8a9a57300c6aa0835679f8e925caf83991023683e03a8355625896ab424",
+            "size_bytes": 1235
+          },
+          {
+            "path": "README.md",
+            "sha256": "eba88956a25479519dadaf146bd8a0630ef1e39a8bfeead1dd56ac2ecdd003e5",
+            "size_bytes": 17263
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+            "sha256": "222f85f19b2ad8fced2ba7dcdd7070075c5441aeda78d15e88903d12009cd3d5",
+            "size_bytes": 29068
+          }
+        ],
+        "working_files_match_staged_index": true,
+        "independent_validation": {
+          "commands": [
+            {
+              "name": "fair-runner-tests",
+              "command": [
+                "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+                "scripts/tests/test_assurance_fair.py"
+              ],
+              "exit_code": 0,
+              "log": "/tmp/rare-venomics-final-review-quality/fair-runner-tests.log",
+              "log_sha256": "befed8cf149bafbed7c986c648beed72bf8f93ee8008e9d7d685fa68b9a8f1a2"
+            },
+            {
+              "name": "fair-upstream-tests",
+              "command": [
+                "/tmp/rare-venomics-fair-upstream/bin/python",
+                "scripts/tests/test_assurance_fair.py",
+                "--pinned-upstream"
+              ],
+              "exit_code": 0,
+              "log": "/tmp/rare-venomics-final-review-quality/fair-upstream-tests.log",
+              "log_sha256": "3c8edbf030a3ff1eb2d02e0c04c9dbe2a21b86db90a27341bf86fcf0aae76157"
+            },
+            {
+              "name": "archive-tests",
+              "command": [
+                "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+                "scripts/tests/test_software_release.py"
+              ],
+              "exit_code": 0,
+              "log": "/tmp/rare-venomics-final-review-quality/archive-tests.log",
+              "log_sha256": "ac8b06dea51b5113d82503d86fca79b85930a43fe6e2f945b781c6dd1f26fe08"
+            },
+            {
+              "name": "archive-tree-check",
+              "command": [
+                "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+                "scripts/software_release.py",
+                "check-tree"
+              ],
+              "exit_code": 0,
+              "log": "/tmp/rare-venomics-final-review-quality/archive-tree-check.log",
+              "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+            },
+            {
+              "name": "changed-code-lint",
+              "command": [
+                "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/ruff",
+                "check",
+                "scripts/assurance_fair.py",
+                "scripts/tests/test_assurance_fair.py",
+                "scripts/software_release.py",
+                "scripts/tests/test_software_release.py"
+              ],
+              "exit_code": 0,
+              "log": "/tmp/rare-venomics-final-review-quality/changed-code-lint.log",
+              "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+            }
+          ],
+          "test_counts": {
+            "fair_runner": 22,
+            "actual_pinned_upstream": 2,
+            "archive_validator": 9
+          },
+          "old_same_version_installation": "Actual installed howfairis 0.14.2 without direct_url metadata rejected; no mocks.",
+          "fair_identity": {
+            "upstream_archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+            "installed_module_matches_qualified_archive": true,
+            "module_sha256": "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9",
+            "fresh_assessment": {
+              "source_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+              "runner_sha256": "09a0ae786757dafc3e16dffe1aba5b534c73156618f5bf54692e5271e34d8495",
+              "tool_source_identity": {
+                "archive_hash_present_in_installation_metadata": false,
+                "checklist_module_sha256": "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9",
+                "direct_source_url": "https://github.com/fair-software/howfairis/archive/e0282bbc28ab065d27f1afe62c9c5d8d876be032.tar.gz",
+                "expected_archive_sha256": "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244",
+                "revision": "e0282bbc28ab065d27f1afe62c9c5d8d876be032",
+                "scope": "Installed direct-source URL and changed checklist module verified; whole-archive integrity is enforced by the workflow's hash-locked installation."
+              },
+              "status": "assessment_completed_advisory",
+              "calculated_parts": 4,
+              "errors": []
+            },
+            "fresh_assessment_artifacts_verified": 3,
+            "contributing_sha256": "f3e7c3cbb6bf618248fb2d9c60ecaf4649061f9eb01b8187609d6e99014a8bd1",
+            "both_policy_citations_match": true
+          },
+          "default_deny_archive": {
+            "kind": "Isolated real candidate selected files and actual .gitattributes with four invented unlisted canaries; not the final whole-candidate source commit.",
+            "temporary_tree": "6011bfcae6f9e92e11e7cc714235a661ec291fb8",
+            "approved_files": 28,
+            "unlisted_canaries_excluded": 4,
+            "archive_sha256": "fd43b8f5973d2e8ae8c6e885cf8a5144c578f00846f3d4c9598cf0f2ac2fcb63",
+            "manifest_sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895",
+            "shared_checkout_or_index_mutated": false
+          },
+          "hosted_job_static_review": "Pinned actions, read-only contents permissions, checkout credentials disabled, bash fail-closed, check-tree then git archive/check-zip, external manifest evidence copy, explicit source and tree context with publication/scientific admission false, extracted locked Rust build/tests, artifacts retained even on failure. Both shell blocks passed bash -n in the initial independent review. No publishing step is present.",
+          "crypto_evidence": "Independently matched 14 project/Python source bindings, observed actual Python/OpenSSL default settings, and matched four exact crate archives against Cargo.lock plus eight selected primary crate source-file digests. Redirect, compatibility MD5/Git SHA1 and runtime-override limits remain explicit."
+        },
+        "archive_and_rights_assessment": {
+          "validator": "Bounded duplicate-key-safe manifest; explicit version/shape; normalized relative paths; unique sorted whitelist; exact regular-file sizes, SHA256 and modes; no symlink traversal; one enclosing ZIP directory; bounded entries; duplicate, unexpected, rewritten, encrypted, missing and nonregular members rejected; exact embedded manifest bytes; no publication or extraction performed by validator. No blocking defect found for the intended Git source-archive path.",
+          "global_attributes": "Global export-ignore default deny followed by explicit file and parent-directory allowances. Full clones remain complete. Global source-archive behavior is disclosed in README and SOFTWARE_RELEASE.",
+          "selected_catalogue_scope": "All 14 tracked catalogue files, including integration tests and both fixtures, are selected; source-preview is not the entire research repository.",
+          "selected_data": [
+            {
+              "path": "research/registries/initial-disease-crosswalk.tsv",
+              "git_blob": "59123737c5d22fdf21cf3a5a8ea9bd24f09db66d",
+              "sha256": "98c15bca99e56e297fab1315b99fcad684dfe1bca16971616bc8209c60403d8f",
+              "rows": 5,
+              "assessment": "MONDO labels/identifiers/relationships and attributed external cross-references plus aggregate HPO annotation counts and source versions. No HPO term-level profiles or OMIM prose found in these exact selected bytes. MONDO CC BY attribution and HPO acknowledgement/citation/date/integrity notices are retained. This is not a licence determination for a complete ontology or OMIM dataset."
+            },
+            {
+              "path": "research/registries/hgnc-gene-references.json",
+              "git_blob": "7d423f190a6271113ce536e6f2c2ee0b64122014",
+              "sha256": "541d0d5c34e74287b86b96243011329502efa729ac53746c49de120b4eac8b86",
+              "records": 5,
+              "assessment": "Selected HGNC references retain source generation/hash, CC0 and recommended HGNC/Cambridge/RRID attribution."
+            }
+          ],
+          "metadata": "CFF and CodeMeta explicitly distinguish original software Apache-2.0 from selected data terms. CFF scalar license is interpreted in that documented original-software scope, not a blanket licence for every research artifact. CodeMeta identifies actual bundled Rust and Python components.",
+          "zenodo_provider_evidence": "Pinned primary provider source confirms use of the GitHub release zipball and ingestion into a deposited file. This does not prove the deployed production version, successful publication or actual downloaded deposition contents; a later actual readback is required."
+        },
+        "openssf_import_assessment": {
+          "draft_sha256": "022e37a08b76078895474c329885f2a05b2cc6fc989c0d2933163050a39d6d2c",
+          "six_proposals": [
+            "crypto_keylength",
+            "crypto_working",
+            "crypto_weaknesses",
+            "crypto_pfs",
+            "crypto_random",
+            "delivery_unsigned"
+          ],
+          "assessment": "The six new Met proposals are supportable as scoped implementation/default statements on the reviewed source and actual runtime evidence. They do not assert every remote handshake was observed, arbitrary runtime overrides are safe, compatibility digests provide security, all redirects are HTTPS-only, or future releases/deposits already exist. PFS is supported implementation capability; delivery_unsigned is bound to committed expected hashes and verified downloads. Personal/private-history/release assertions remain unchanged, and test_most/dynamic-analysis limitations remain.",
+          "evidence_path": "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+          "evidence_sha256": "222f85f19b2ad8fced2ba7dcdd7070075c5441aeda78d15e88903d12009cd3d5"
+        },
+        "primary_sources": [
+          {
+            "url": "https://human-phenotype-ontology.github.io/license.html",
+            "scope": "HPO acknowledgement, citation, version/date and integrity terms."
+          },
+          {
+            "url": "https://mondo.monarchinitiative.org/pages/download/",
+            "scope": "MONDO CC BY 4.0 terms."
+          },
+          {
+            "url": "https://www.genenames.org/about/license/",
+            "scope": "HGNC CC0 and recommended attribution."
+          },
+          {
+            "url": "https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives",
+            "scope": "Git source archives, commit content identity and independently variable compression."
+          },
+          {
+            "url": "https://help.zenodo.org/docs/vcs/describe-software/",
+            "scope": "Zenodo support for CFF and metadata precedence."
+          },
+          {
+            "url": "https://www.bestpractices.dev/en/criteria/0?details=true&rationale=true",
+            "scope": "Passing-level cryptographic criteria and scoped implementation interpretation."
+          },
+          {
+            "repository": "inveniosoftware/invenio-vcs",
+            "ref": "v0.7.4",
+            "path": "invenio_vcs/contrib/github.py",
+            "git_blob": "a0385ce5431e7acd4e785edffe76c6ad14c9bdad",
+            "method": "Actual GitHub connector fetch_file; release zipball URL and streamed fetch inspected."
+          },
+          {
+            "repository": "inveniosoftware/invenio-vcs",
+            "ref": "v0.7.4",
+            "path": "invenio_vcs/api.py",
+            "git_blob": "19ebb62cfe5b8b921bb0d00ed71a4cbda20dbd0b",
+            "method": "Actual GitHub connector fetch_file; provider API inspected."
+          },
+          {
+            "repository": "inveniosoftware/invenio-rdm-records",
+            "ref": "v38.2.0",
+            "path": "invenio_rdm_records/services/vcs/release.py",
+            "git_blob": "709a5233ae1a6e9d15f21a70699ad6bff3199684",
+            "method": "Actual GitHub connector fetch_file; zipball-to-file ingestion and publication behavior inspected."
+          }
+        ],
+        "adversarial_findings": [
+          "The original same-version FAIR source-identity failure was reproduced and is now rejected by actual old-installation and negative-control checks.",
+          "Default-deny archive exclusion was challenged with four invented files in separate directory classes; all were excluded.",
+          "Corrected synthetic ZIP directory-payload probe establishes a limited ancillary-container-byte boundary, recorded as a nonblocking observation."
+        ],
+        "strongest_alternative_explanation": "Passing unit tests could only mirror implementation and a green job could conceal a source mismatch, unreviewed archive member or unsupported licence claim. The independent actual old-installation rejection, archive-versus-installed-module digest match, real Git archive canaries, exact selected-byte inspection and primary-source rights review reduce these specific alternatives. They do not replace final source authentication and hosted/deposit readback.",
+        "attempted_falsification": [
+          "Actual old PyPI howfairis 0.14.2 against repaired source-identity checker.",
+          "Qualified installed module compared with the exact hash-locked upstream archive.",
+          "Recomputed three actual FAIR raw-artifact hashes and both CONTRIBUTING policy citations.",
+          "Independent actual Git archive of selected candidate bytes with four unlisted canaries.",
+          "Malformed ZIP metadata and corrected nonempty-directory-payload controls.",
+          "Recomputed Python/project and Rust archive/source evidence bindings for cryptographic proposals."
+        ],
+        "limitations": [
+          "This review is bound to base revision plus the exact listed staged file bytes, not a future committed receiving revision.",
+          "The full actual native pre-commit hook, full Strict run, hosted source-preview execution and receiving-branch checks remain the existing next gates.",
+          "The extracted toolkit build was not independently rerun by this reviewer; the release reviewer and hosted job own that execution evidence.",
+          "No Zenodo deposit was published or downloaded by this reviewer, and pinned provider source is not proof of live production deployment.",
+          "Archive verification explicitly does not establish source-commit authenticity, rights completeness for excluded material or scientific admission.",
+          "No SLSA level, REUSE compliance, OpenSSF passing award, DOI or final FAIR 5/5 achievement is asserted.",
+          "Own CI/governance/mock changes and sanitizer implementation are excluded from this reviewer approval; separate cross-review is required and parent reports it exists.",
+          "The native scanner alerts and held findings remain source-bound until actual receiving scans provide fresh results; no raw finding was suppressed by this review."
+        ],
+        "evidence": [
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/before.json",
+            "sha256": "3dd4b5b3426d63bb33398ed7cde3ef84905d66d9b824ffd650359893b3829413",
+            "size_bytes": 2767
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/after.json",
+            "sha256": "5bb48f265fc5375f08ed90377401871f3aaf8743b82b70260f15650c624b3626",
+            "size_bytes": 5539
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/checks.json",
+            "sha256": "e184c4a522b36aa8f106d21cea2cc4c9921019dcc05793edbce5b1c8f753b3da",
+            "size_bytes": 2043
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/fair-repair-verification.json",
+            "sha256": "5b0892facb2787ba96a6019837fcea1d8e9628a186a5e99deb958768ebf3c294",
+            "size_bytes": 1349
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/independent-old-installation-rejection.json",
+            "sha256": "2860e3aaabab4a744570b12af23202e9047a32da2e72a284febc223ee047078c",
+            "size_bytes": 321
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/crypto-evidence-recheck.json",
+            "sha256": "6ae35560567a07863711cf176900d288585d4dcdad40065429b03bba87c9b795",
+            "size_bytes": 2707
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/crypto-rust-source-recheck.json",
+            "sha256": "908c8949623a0cee99fc6caad872e13712490ffc9102c8d6fa7c3fd474351d71",
+            "size_bytes": 1758
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/archive-controls/receipt.json",
+            "sha256": "ba5eee2c0960f74ab1f277d245c504b3c9177ee4cc393f6fdaabd9e929a975e5",
+            "size_bytes": 1173
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/archive-controls/directory-data-probe.json",
+            "sha256": "525dace1b771ecd414dcfe8f44820ab791aff22a23eea7598dc794dd3a10ed76",
+            "size_bytes": 750
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/fair-runner-tests.log",
+            "sha256": "befed8cf149bafbed7c986c648beed72bf8f93ee8008e9d7d685fa68b9a8f1a2",
+            "size_bytes": 121
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/fair-upstream-tests.log",
+            "sha256": "3c8edbf030a3ff1eb2d02e0c04c9dbe2a21b86db90a27341bf86fcf0aae76157",
+            "size_bytes": 504
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/archive-tests.log",
+            "sha256": "ac8b06dea51b5113d82503d86fca79b85930a43fe6e2f945b781c6dd1f26fe08",
+            "size_bytes": 107
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/archive-tree-check.log",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "size_bytes": 0
+          },
+          {
+            "path": "/tmp/rare-venomics-final-review-quality/changed-code-lint.log",
+            "sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+            "size_bytes": 19
+          }
+        ],
+        "prior_review": {
+          "path": "/tmp/rare-venomics-root-review.json",
+          "sha256": "67d227673b7bf2d6ab1f38188d1baf6b25121ae1bc8f42aec89f2ee7d8fa69eb"
+        }
+      }
+    },
+    "immutable_payload_reconciliation_review": {
+      "report_sha256": "6850e004d0d751cddb9c5dc416a63e77c3f2270cc90d6b1f13a03b9e7e6de318",
+      "report": {
+        "schema_version": 2,
+        "review_id": "rare-venomics-codeql-immutable-reconciliation-2026-12-16",
+        "candidate_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+        "candidate_revision_scope": "Base revision plus exact reconciled working-tree file hashes; root stages and executes the full native hook after this review.",
+        "scope": "Final narrow read-only reconciliation review against saved before snapshots. No source edits, no index writes and no broad tests.",
+        "execution_mode": "Actual independent child-agent checks; one reviewer. This is a reconciliation/provenance review, not independent approval of this reviewer earlier rejected mock implementation.",
+        "reviewers": [
+          {
+            "id": "/root/quality_provenance",
+            "model": "GPT-6 Astra Pro",
+            "roles": [
+              "R05 bioinformatics",
+              "R06 reproducibility governance"
+            ]
+          }
+        ],
+        "decision": "accept_reconciliation_for_fresh_full_native_verification",
+        "findings": [],
+        "actual_checks": [
+          {
+            "name": "Original successful repair report preserved",
+            "passed": true,
+            "detail": {
+              "sha256": "44d09af3cb53b64862563000ce04a4c85568708b1474efa3b51eeab34f8638d1"
+            }
+          },
+          {
+            "name": "Original immutable-boundary report preserved",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Rejected patch text and digest preserved without applying it",
+            "passed": true,
+            "detail": {
+              "sha256": "d2f8b657912a03bed6ea929bc9472d5c848e85db46579ade1ce7a3951706fb0d",
+              "bytes": 5977
+            }
+          },
+          {
+            "name": "Historical release cross-review preserved",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Unrelated sanitizer and FAIR reviews preserved",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Original final quality review preserved",
+            "passed": true,
+            "detail": {
+              "sha256": "9993eed3a0e267b2c803dad6eeea81df35764cdd7406c59bec97ef696dda321d"
+            }
+          },
+          {
+            "name": "Prior initial independent root review preserved",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Crypto receipt changed only the mock-finding disposition",
+            "passed": true,
+            "detail": {
+              "changed_json_pointer": "/static_findings/python_disposition",
+              "current_sha256": "b4510ec7970bec6cb205abb5c40ccb92c733a37d9e6ed7a6192563fb5dd40d08",
+              "current_text": "Seven py/incomplete-url-substring-sanitization findings are offline test mock routers. The parsed-hostname repair and 21 adversarial controls were tested, but the repair was rejected from the current candidate because the two test files are immutable release payloads. The candidate retains their exact original source bytes and all seven native CodeQL warnings at their original severity. No suppression or provider alert closure was applied, and no production exploit was established."
+            }
+          },
+          {
+            "name": "Static-analysis baseline preserved byte-for-byte",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "OpenSSF import unchanged by reconciliation",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Original immutable payload restored: scripts/tests/test_t06_toxicology_reference_audit.py",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Original immutable payload restored: scripts/tests/test_v02_molecular_reference.py",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Historical manifest/packaging/auditor paths unchanged from HEAD",
+            "passed": true,
+            "detail": {
+              "paths": [
+                "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+                "research/releases/2026-12-13-venom-source-contracts/packaging.json",
+                "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+                "research/releases/2026-12-13-v02-molecular-reference/packaging.json",
+                "scripts/a04_a06_fair_release_audit.py",
+                "scripts/tests/test_a04_a06_fair_release_audit.py"
+              ]
+            }
+          },
+          {
+            "name": "Two withdrawn test reservations removed",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Acceptance explicitly preserves native findings and rejected attempt",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "All four followthrough WP evidence digest links match",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Full failed native receipt preserved",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "All three native failure log bindings match",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Failed attempt remains full 44-check run with only two failures",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Failure logs identify the immutable-path assertions",
+            "passed": true,
+            "detail": [
+              {
+                "log": "harness-tests.log",
+                "failure_titles": [
+                  "FAIL: test_marker (test_t06_toxicology_reference_audit.InventedCase.test_marker)",
+                  "FAIL: test_actual_repository_audit_and_determinism (test_a04_a06_fair_release_audit.FairReleaseAuditTests.test_actual_repository_audit_and_determinism)"
+                ],
+                "names_both_restored_test_paths": true
+              },
+              {
+                "log": "publisher-tests.log",
+                "failure_titles": [
+                  "ERROR: test_committed_plan_pins_all_source_manifests_and_tracked_payloads (test_pipeline.RealValidatorTransportTests.test_committed_plan_pins_all_source_manifests_and_tracked_payloads) (release='2026-12-13-v02-molecular-reference')",
+                  "ERROR: test_committed_plan_pins_all_source_manifests_and_tracked_payloads (test_pipeline.RealValidatorTransportTests.test_committed_plan_pins_all_source_manifests_and_tracked_payloads) (release='2026-12-13-venom-source-contracts')"
+                ],
+                "names_both_restored_test_paths": true
+              }
+            ]
+          },
+          {
+            "name": "Active disposition retains seven native findings and withdrawn implementation",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Historical cross-review applicability explicitly narrowed",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Current candidate stays pending full native verification",
+            "passed": true,
+            "detail": null
+          },
+          {
+            "name": "Only reviewed crypto prose receipt differs from prior final quality bindings",
+            "passed": true,
+            "detail": [
+              {
+                "path": "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+                "prior_sha256": "222f85f19b2ad8fced2ba7dcdd7070075c5441aeda78d15e88903d12009cd3d5",
+                "current_sha256": "b4510ec7970bec6cb205abb5c40ccb92c733a37d9e6ed7a6192563fb5dd40d08"
+              }
+            ]
+          }
+        ],
+        "checks_passed": 24,
+        "checks_total": 24,
+        "reviewed_updated_source_bindings": [
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/README.md",
+            "size_bytes": 5707,
+            "sha256": "42b1eae6bc87224150f44dda24e3f3427e09a31c563a58969de706c0ca97847a"
+          },
+          {
+            "path": "research/security-assurance.md",
+            "size_bytes": 15190,
+            "sha256": "1b989f165dc582898581f27fe700e48dc2cb1762ad861220d99db2708d10a9a5"
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+            "size_bytes": 29286,
+            "sha256": "b4510ec7970bec6cb205abb5c40ccb92c733a37d9e6ed7a6192563fb5dd40d08"
+          },
+          {
+            "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+            "size_bytes": 35979,
+            "sha256": "551771ef114bd26cb5c101c1203a774f57d770a18cc1ba89387a14e9594c38a4"
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+            "size_bytes": 134674,
+            "sha256": "e730bf374899837fb053b286316e3bc1f71b1dcfcc607205535e2ce943f0dd5e"
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/review.json",
+            "size_bytes": 64688,
+            "sha256": "8565f9e37cc4febbc2b493d5de7db096236cfcffcd38c41db2532f62187851de"
+          }
+        ],
+        "restored_immutable_source_bindings": [
+          {
+            "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+            "size_bytes": 15060,
+            "sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+            "git_blob": "11d6bad9b259b7d4a5682102d818ece5c029788c",
+            "working_tree_and_index_equal_HEAD": true,
+            "manifest_and_packaging_pins_match": true
+          },
+          {
+            "path": "scripts/tests/test_v02_molecular_reference.py",
+            "size_bytes": 21590,
+            "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+            "git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+            "working_tree_and_index_equal_HEAD": true,
+            "manifest_and_packaging_pins_match": true
+          }
+        ],
+        "wp_evidence_links": [
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+            "claimed_sha256": "e730bf374899837fb053b286316e3bc1f71b1dcfcc607205535e2ce943f0dd5e",
+            "actual_sha256": "e730bf374899837fb053b286316e3bc1f71b1dcfcc607205535e2ce943f0dd5e",
+            "matches": true
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json",
+            "claimed_sha256": "8d8ee2b900a801c97110599ca7c3222d69794f8fa4ba69cb1da32d651f2c218f",
+            "actual_sha256": "8d8ee2b900a801c97110599ca7c3222d69794f8fa4ba69cb1da32d651f2c218f",
+            "matches": true
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+            "claimed_sha256": "b4510ec7970bec6cb205abb5c40ccb92c733a37d9e6ed7a6192563fb5dd40d08",
+            "actual_sha256": "b4510ec7970bec6cb205abb5c40ccb92c733a37d9e6ed7a6192563fb5dd40d08",
+            "matches": true
+          },
+          {
+            "path": "research/qualification/assurance-followthrough-2026-12-16/review.json",
+            "claimed_sha256": "8565f9e37cc4febbc2b493d5de7db096236cfcffcd38c41db2532f62187851de",
+            "actual_sha256": "8565f9e37cc4febbc2b493d5de7db096236cfcffcd38c41db2532f62187851de",
+            "matches": true
+          }
+        ],
+        "failed_native_evidence": {
+          "receipt_path": "/tmp/rare-venomics-native-attempt-1/receipt.json",
+          "receipt_sha256": "db9da2954e95d47e541cf36a6ae34a1676e0d05bfc1d3e54c98e294e376e07a6",
+          "source_tree_sha256": "bcf980fadef02e9137b2ba090b50741ff95d5bb89c72159776859b4d85b013e8",
+          "checks": 44,
+          "passed": 42,
+          "failed": [
+            "harness-tests",
+            "publisher-tests"
+          ],
+          "logs": [
+            {
+              "name": "native-commit.log",
+              "sha256": "ef79c1430252984238cffd36cf2e82f7b089bf2e242cd2316c13cddb1df158ec",
+              "size_bytes": 3178,
+              "matches": true
+            },
+            {
+              "name": "harness-tests.log",
+              "sha256": "b3c78318db2265b4517ac24550d2aa4aed848167df1245bfaf352fefcdc59665",
+              "size_bytes": 259447,
+              "matches": true
+            },
+            {
+              "name": "publisher-tests.log",
+              "sha256": "7eaec330fbef46a8b4cca8ea1923853bf2c1b863401e9824ed10c2662621d3fa",
+              "size_bytes": 23213,
+              "matches": true
+            }
+          ]
+        },
+        "adversarial_findings": [
+          "Previously tested mock correction is now explicitly rejected and its original patch/report preserved; native seven-finding baseline remains unchanged."
+        ],
+        "strongest_alternative_explanation": "The text could describe a rollback while edited tests, stale evidence links, altered historical reports or unsupported current scan claims remain. Exact working/index/HEAD and historical-pin comparisons, full prior-report comparisons and raw native receipt/log hash checks independently reject these specific alternatives.",
+        "attempted_falsification": [
+          "Compared all embedded historical reports and the rejected patch with their actual saved originals.",
+          "Recomputed restored source size/SHA256/Git blob and compared working tree, index, HEAD, manifests and packaging.",
+          "Verified crypto changes are confined to one disposition string and that prior final-review source bindings otherwise remain unchanged.",
+          "Recomputed all four active WP evidence digests and the actual failed native receipt plus three logs."
+        ],
+        "decision_impact": "Reconciliation is acceptable for staging and a fresh actual full native-hook run. The original failed run does not qualify this candidate, and no native CodeQL closure or subsequent receiving result is claimed.",
+        "limitations": [
+          "No broad tests were run by this review; root owns the focused failed-case reruns and fresh full native hook.",
+          "This receipt is tied to the listed working-tree hashes, not an already-created candidate commit.",
+          "Seven native CodeQL findings remain on the exact restored offline fixture source. No production exploit was established; no automatic false-positive certification or suppression is approved.",
+          "The earlier final quality review retains its historical crypto-receipt hash; this narrow review rebinds only the changed disposition text and preserves the remainder."
+        ]
+      }
+    }
+  },
+  "limits": [
+    "Actual installed native hook/full candidate checks and protected receiving remain required.",
+    "The original actual R/BLAS runs failed before loading the instrumented helper; the pinned setup repair requires a new hosted run. Current CodeQL retains all seven immutable offline-test findings.",
+    "A reviewed source archive is not a published release or DOI.",
+    "Historical sanitizer and final quality review receipts retain the original crypto report digest; the final reconciliation independently verifies its sole python_disposition update and the new digest. Historical mock-repair bindings describe the rejected attempt, not the restored candidate."
+  ],
+  "immutable_payload_disposition": {
+    "assessment_sha256": "6dd3ea641fa05b021333e7c04d0856a0b9cf066db3fb05348e0aec84c94dbc56",
+    "decision": "Reject the two mock-routing edits from this candidate and restore their exact HEAD bytes after the running hook finishes. Preserve all seven source-bound native CodeQL findings without suppression or severity rewriting.",
+    "restoration_performed": true,
+    "restored_source_bindings": [
+      {
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "size_bytes": 15060,
+        "sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "git_blob": "11d6bad9b259b7d4a5682102d818ece5c029788c",
+        "matches_historical_payload": true
+      },
+      {
+        "path": "scripts/tests/test_v02_molecular_reference.py",
+        "size_bytes": 21590,
+        "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+        "git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553",
+        "matches_historical_payload": true
+      }
+    ],
+    "review_limit": "The original successful correction and review remain historical evidence; they do not claim the rejected patch is included in the final candidate."
+  },
+  "post_local_metadata_reconciliation": {
+    "crypto_version_correction_receipt_sha256": "aafb6bce00bc956ecafb50ad2422d0ad043d80783fafe9eb07aa9c90a15b4157",
+    "crypto_version_correction_receipt": {
+      "schema_version": 1,
+      "observed_utc": "2026-12-15T23:11:32.984186+00:00",
+      "report": "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+      "old_sha256": "b4510ec7970bec6cb205abb5c40ccb92c733a37d9e6ed7a6192563fb5dd40d08",
+      "new_sha256": "d41ada5ce1a924a1dcba7e2c29bc2b036d10b5b5d2e9283cec013d0447069975",
+      "changes": [
+        {
+          "json_pointer": "/crypto_audit/python_publisher/httpx2",
+          "old": "22.18.1",
+          "new": "2.18.1"
+        },
+        {
+          "json_pointer": "/crypto_audit/python_publisher/httpcore2",
+          "old": "22.18.1",
+          "new": "2.18.1"
+        }
+      ],
+      "all_other_bytes_preserved": true,
+      "actual_source_observation": {
+        "method": "importlib.metadata.version from the installed publisher environment",
+        "interpreter": "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv/bin/python",
+        "prefix": "/workspace/scratch/1f3f44cbc000/rare-venomics/tools/hf-release/.venv",
+        "versions": {
+          "httpx2": "2.18.1",
+          "httpcore2": "2.18.1",
+          "huggingface-hub": "2.4.0"
+        }
+      },
+      "tests_rerun": false,
+      "other_repository_files_modified": []
+    },
+    "direct_owner_confirmations": "Recorded in qualification.json from the owner answers on 16 December 2026. No simulated personal qualification or private history.",
+    "final_gate": "The exact API-staged candidate still requires hosted installed-hook commit replay and protected receiving; earlier local and scoped reviews retain their actual source limits."
+  },
+  "hosted_failure_reconciliation": {
+    "source_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+    "initial_strict_native_replay": {
+      "run_id": 49673120654,
+      "artifact_id": 16941274209,
+      "receipt_sha256": "2ec8bae0d7e8e08c88decd0752258a5d460d49bb42117604841bd361e2ae8bcb",
+      "native_hook_receipt_sha256": "65e42a9afccf12435fdf386b6c808da833b84949dbde02675c43db5427d66074",
+      "status": "passed",
+      "checks_passed": 44,
+      "verification_scope": "full",
+      "source_tree_sha256": "e0be3d0f383c938d9da16ab2c259fbd9c6035887f20183f236cdc3a94a47f6cd",
+      "failed_checks": [],
+      "native_hook": {
+        "base": "9c37b75adde32431664aa82a349d778319daf04e",
+        "candidate": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+        "tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+        "replay_commit": "0fa2833fbbf3c826d099daad8ffffd5e5cf5a03a",
+        "hook_passed": true
+      },
+      "coverage_base_revision": "9c37b75adde32431664aa82a349d778319daf04e",
+      "official_owner_device_accepted": false
+    },
+    "reviewed_repairs": [
+      {
+        "filename": "rare-venomics-source-guide-wrap-review.json",
+        "size_bytes": 2650,
+        "sha256": "4e12827f9edd53d8221d90479ccbc94a154b332f566ac6b01db6ea06208e62bc",
+        "observation": {
+          "schema_version": 1,
+          "assessment_date": "2026-12-16",
+          "reviewer": "release_rights",
+          "repository": "edithatogo/rare-venomics",
+          "purpose": "Repair three MD013 findings in the unreleased source guide after preserving original PR343 hosted archive evidence.",
+          "changed_paths": [
+            "SOFTWARE_RELEASE.md",
+            "software-release-manifest.json"
+          ],
+          "change": "Replaced the four executable/input table rows with wrapped bullets retaining every input requirement. The three reported overlong rows were prose table rows, not shell command blocks.",
+          "guide": {
+            "bytes": 5859,
+            "sha256": "f79ee0b242c4c1d4395f573e0859f5de805999b677891f5bb6a74444567fcef1"
+          },
+          "manifest": {
+            "bytes": 8398,
+            "sha256": "db68c6e7137e941ba5a101aeb54dc67e13f1874a8649161e7efb28e758d39c62",
+            "file_count": 28
+          },
+          "validations": [
+            {
+              "command": [
+                "python3",
+                "scripts/software_release.py",
+                "refresh"
+              ],
+              "exit_code": 0
+            },
+            {
+              "command": [
+                "python3",
+                "scripts/software_release.py",
+                "check-tree"
+              ],
+              "exit_code": 0
+            },
+            {
+              "command": [
+                "git",
+                "diff",
+                "--check",
+                "--",
+                "SOFTWARE_RELEASE.md",
+                "software-release-manifest.json"
+              ],
+              "exit_code": 0
+            },
+            {
+              "check": "Ordered allowlist, rights and modes match original hosted manifest",
+              "passed": true
+            },
+            {
+              "check": "Only SOFTWARE_RELEASE.md selected-member identity changed",
+              "passed": true
+            },
+            {
+              "check": "Every fenced command block is byte-identical to original hosted source.zip",
+              "passed": true
+            }
+          ],
+          "markdown_linter": {
+            "available": false,
+            "checks": [
+              "command -v markdownlint-cli2",
+              "rg file inventory under tools, artifacts and /opt/codex"
+            ],
+            "claim": "No local markdownlint execution claimed; full hosted check remains required."
+          },
+          "preserved_prior_execution_receipt": "/tmp/rare-venomics-pr343-assurance-execution.json",
+          "old_pr_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+          "old_tested_merge": "4ccb9f5e18899cc4b27433d7fea70e0dec933c35",
+          "old_tested_tree": "fa347749defe8c549a3e6d60bc7ae5b01cf28fa8",
+          "old_manifest_sha256": "0d726db40b5a74e80dbf401b9f4aa89a12456ff5b312837d0053a2d58f6c4895",
+          "limits": [
+            "Earlier hosted source-preview pass remains valid only for the original archive bytes.",
+            "Fresh exact-candidate native, hosted and receiving checks remain under root integration.",
+            "No tests, hosted reruns, commits, external changes, tag or release actions performed in this documentation repair."
+          ]
+        }
+      },
+      {
+        "filename": "statmod-setup-repair.json",
+        "size_bytes": 767,
+        "sha256": "03830d2720d0c5abadc65ff19940d81ba96e24598939c3e6c9f9cab9422a5c38",
+        "observation": {
+          "path": ".github/workflows/native-method-qualification.yml",
+          "prior_head": "8cc6609632c2514c536fe0a4f6643b26ecaf8410",
+          "old_sha256": "4094c6319881b70f88a89cfb1b35b4cf249b6a3a145df4dc7180e821bc5a6c5a",
+          "new_sha256": "0cd2c6f1295522d5c6f04211e7fa55a08c93b60ea1580e2f501488ce1b055dcf",
+          "official_statmod_source": {
+            "url": "https://cran.r-project.org/src/contrib/Archive/statmod/statmod_1.5.2.tar.gz",
+            "bytes": 93227,
+            "sha256": "5f83d82043c5e26f1048fc0139580da1b7e40becf95fb4cb26ed3afcd46a581d",
+            "description_version": "1.5.2"
+          },
+          "container_shell_syntax_exit": 0,
+          "native_R_installation_executed_locally": false,
+          "hosted_rerun_requested": false,
+          "prior_failed_run_retained": 49673120866,
+          "diagnostic_R_C_sources_unchanged": true
+        }
+      },
+      {
+        "filename": "availability-repair-validation.json",
+        "size_bytes": 1437,
+        "sha256": "ab275eee6f2c034d197b1ab9c0eb0e206ebd22c4d9f00fdddb2eaaf0b529cf4d",
+        "observation": {
+          "observed_utc": "2026-12-15T23:39:43.255844+00:00",
+          "workflow_path": ".github/workflows/native-method-qualification.yml",
+          "old_sha256_before_availability_repair": "0cd2c6f1295522d5c6f04211e7fa55a08c93b60ea1580e2f501488ce1b055dcf",
+          "new_sha256": "a3c99aad367c34fa409a0dab8a6a44401d79ef6450787021f79700b3e6dc3f4a",
+          "artifact_id": 16289190101,
+          "archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+          "unique_member_assertion": 102,
+          "original_selected_member_hashes_preserved": true,
+          "all_other_sesame_job_bytes_preserved": true,
+          "diagnostic_R_C_sources_changed": false,
+          "actionlint_exit": 0,
+          "workflow_bash_bodies_syntax_checked": 7,
+          "inner_blas_bash_syntax_exit": 0,
+          "git_diff_check_exit": 0,
+          "preserved_receipts": [
+            {
+              "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/assurance-pr343/native/hosted-native-review.json",
+              "bytes": 57528,
+              "sha256": "94ec395875414b7514450252ae7ec7c16572446678aa24b79193e10225b40c05"
+            },
+            {
+              "path": "/workspace/scratch/1f3f44cbc000/rare-venomics/artifacts/assurance-pr343/native/retained-native-availability.json",
+              "bytes": 1723,
+              "sha256": "8de78787d7682bf530e5603a688fc7c846ab8573cd6cfb6211f3d39eced1ac76"
+            }
+          ],
+          "replacement_expires_utc": "2026-12-23T13:16:03Z",
+          "durable_archive_solved": false,
+          "hosted_replay_pending": true,
+          "pushed": false,
+          "rerun_requested": false
+        }
+      },
+      {
+        "filename": "retained-native-availability.json",
+        "size_bytes": 1723,
+        "sha256": "8de78787d7682bf530e5603a688fc7c846ab8573cd6cfb6211f3d39eced1ac76",
+        "observation": {
+          "artifact": {
+            "id": 16289190101,
+            "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+            "size_in_bytes": 53089906,
+            "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101",
+            "archive_download_url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101/zip",
+            "expired": false,
+            "created_at": "2026-12-09T13:16:09Z",
+            "expires_at": "2026-12-23T13:16:03Z",
+            "updated_at": "2026-12-09T13:16:09Z",
+            "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+            "workflow_run": {
+              "id": 48306234909,
+              "repository_id": 1467227964,
+              "head_repository_id": 1467227964,
+              "head_branch": "main",
+              "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5"
+            }
+          },
+          "observed_archive_bytes": 53089906,
+          "observed_archive_sha256": "ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+          "unique_members": 102,
+          "all_crc_valid": true,
+          "selected_exact_old_reference_members": {
+            "technical-cohort-qc-denominator.txt": {
+              "bytes": 4498626,
+              "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"
+            },
+            "technical-control-correction-probes.tsv.gz": {
+              "bytes": 14101677,
+              "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"
+            }
+          },
+          "old_run_current_artifact_list": [],
+          "original_recorded_expiry_utc": "2026-12-13T09:08:57Z",
+          "durable_public_locator_established": false,
+          "replacement_available_now": true,
+          "new_expiry_utc": "2026-12-23T13:16:03Z",
+          "scope": "Read-only verification; no workflow mutation for replacement; no payload changed or new data created."
+        }
+      }
+    ],
+    "initial_hosted_native_review_sha256": "94ec395875414b7514450252ae7ec7c16572446678aa24b79193e10225b40c05",
+    "initial_hosted_assurance_review_sha256": "f2b431ec425282ee6c0ff2d9c8215eaf990a04ad48164b550321b15109d4d5b2",
+    "public_reporting_recovered_receipt_sha256": "a4e9bb734d18b5fba67f65bf40b7886bac5e61e0020ac65be0013fd345024e68",
+    "acceptance": "The old hosted passing checks do not qualify the amended tree. Original native failures and immutable CodeQL findings are retained; current-base hosted replay and receiving remain required."
+  }
+}

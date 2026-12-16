@@ -5,6 +5,7 @@ import gzip
 import hashlib
 import io
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -652,8 +653,52 @@ class NativeReferenceReceiving(unittest.TestCase):
             ):
                 q.native_census(root, "EPICv2", pins, root, root / "driver", [])
 
+    def test_sanitizers_preserve_physical_and_process_limits_without_shadow_address_cap(self):
+        for executable in ("epic-native-reference", "sesame", "yame"):
+            with self.subTest(executable=executable), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                commands = []
+
+                def run(command, executable=executable, **kwargs):
+                    with patch.object(q.resource, "setrlimit") as limits:
+                        kwargs["preexec_fn"]()
+                    resources = [call.args[0] for call in limits.call_args_list]
+                    self.assertIn(q.resource.RLIMIT_CPU, resources)
+                    self.assertIn(q.resource.RLIMIT_FSIZE, resources)
+                    self.assertIn(q.resource.RLIMIT_CORE, resources)
+                    self.assertEqual(q.resource.RLIMIT_AS in resources, executable == "yame")
+                    if executable != "yame":
+                        self.assertIn("hard_rss_limit_mb=1024", kwargs["env"]["ASAN_OPTIONS"])
+                        self.assertIn("exitcode=86", kwargs["env"]["ASAN_OPTIONS"])
+                        self.assertIn("halt_on_error=1", kwargs["env"]["UBSAN_OPTIONS"])
+                    return subprocess.CompletedProcess(command, 0)
+
+                with (
+                    patch.dict(os.environ, RARE_C_SANITIZERS="1"),
+                    patch.object(q.platform, "system", return_value="Linux"),
+                    patch.object(q.subprocess, "run", side_effect=run),
+                ):
+                    q.native_command([executable], root, root / "out", commands)
+                self.assertEqual(commands[0]["status"], "passed")
+        with (
+            patch.dict(os.environ, RARE_C_SANITIZERS="1"),
+            patch.object(q.platform, "system", return_value="Darwin"),
+            self.assertRaisesRegex(ValueError, "requires Linux"),
+        ):
+            q.native_command(["sesame"], Path("unused"), Path("unused"), [])
+
     def test_native_preparation_checks_source_licenses_objects_and_compiler(self):
-        for scenario in ["valid", "revision", "license", "objects", "binary", "compiler", "config"]:
+        for scenario in [
+            "valid",
+            "sanitizers",
+            "unsupported",
+            "revision",
+            "license",
+            "objects",
+            "binary",
+            "compiler",
+            "config",
+        ]:
             with self.subTest(scenario=scenario), tempfile.TemporaryDirectory() as folder:
                 root = Path(folder)
                 checkout = root / "source"
@@ -704,6 +749,15 @@ class NativeReferenceReceiving(unittest.TestCase):
                         Path(command[-1]).write_bytes(b"synthetic adapter")
 
                 with (
+                    patch.dict(
+                        os.environ,
+                        RARE_C_SANITIZERS="1" if scenario in {"sanitizers", "unsupported"} else "0",
+                    ),
+                    patch.object(
+                        q.platform,
+                        "system",
+                        return_value="Darwin" if scenario == "unsupported" else "Linux",
+                    ),
                     patch.object(q, "check_source") as source,
                     patch.object(q, "native_command", side_effect=run),
                     patch.object(
@@ -712,7 +766,7 @@ class NativeReferenceReceiving(unittest.TestCase):
                         return_value=None if scenario == "compiler" else "/usr/bin/cc",
                     ),
                 ):
-                    if scenario == "valid":
+                    if scenario in {"valid", "sanitizers"}:
                         driver = q.prepare_native(
                             checkout, {"native_reference": entry}, root, evidence
                         )
@@ -720,6 +774,11 @@ class NativeReferenceReceiving(unittest.TestCase):
                         source.assert_called_once_with(checkout, entry)
                         self.assertEqual(calls[-1][-4:-2], ["-lz", "-lm"])
                         self.assertEqual(len(evidence["linked_object_sha256"]), 4)
+                        self.assertEqual(
+                            "-fsanitize=address,undefined" in calls[-1], scenario == "sanitizers"
+                        )
+                        if scenario == "sanitizers":
+                            self.assertFalse(evidence["leak_detection"])
                     else:
                         with self.assertRaises(ValueError):
                             q.prepare_native(checkout, {"native_reference": entry}, root, evidence)

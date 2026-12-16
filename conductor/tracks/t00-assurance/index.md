@@ -58,3 +58,10 @@ main checks verified. The bounded follow-up publishes registered OpenSSF
 project 18196's in-progress badge and provider evidence. Passing, an archive
 DOI, per-file REUSE rights mapping and wider A01–A08 obligations remain open
 until their own evidence exists.
+
+## Current bounded continuation
+
+The [16 December followthrough](../../../research/qualification/assurance-followthrough-2026-12-16/README.md)
+continues the received badge work, restores native-hook enforcement, records
+provider settings and prepares a rights-reviewed catalogue source preview.
+A01–A08 remain open where their specific acceptance evidence is incomplete.

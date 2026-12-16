@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
 import json
 import re
@@ -324,7 +325,102 @@ class ObservedEntrypointTests(unittest.TestCase):
             fair.observe_cli(SHA, Path("unused"))
 
 
+class ToolSourceTests(unittest.TestCase):
+    def setUp(self) -> None:
+        temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(temporary.cleanup)
+        self.base = Path(temporary.name)
+        self.module = self.base / "checklist_mixin.py"
+        self.module.write_bytes(b"reviewed upstream checklist fixture\n")
+        self.expected_digest = hashlib.sha256(self.module.read_bytes()).hexdigest()
+        self.metadata = {"url": fair.TOOL_SOURCE_URL, "archive_info": {}}
+        self.raw = json.dumps(self.metadata)
+        distribution = SimpleNamespace(
+            read_text=lambda name: self.raw,
+            locate_file=lambda name: self.module,
+        )
+        mocked = patch.object(fair.importlib.metadata, "distribution", return_value=distribution)
+        mocked.start()
+        self.addCleanup(mocked.stop)
+        digest = patch.object(fair, "TOOL_CHECKLIST_SHA256", self.expected_digest)
+        digest.start()
+        self.addCleanup(digest.stop)
+
+    def test_exact_source_url_module_and_optional_archive_hash(self) -> None:
+        for info in (
+            {},
+            {"hashes": {"sha256": fair.TOOL_ARCHIVE_SHA256}},
+            {"hash": "sha256=" + fair.TOOL_ARCHIVE_SHA256},
+        ):
+            self.raw = json.dumps({"url": fair.TOOL_SOURCE_URL, "archive_info": info})
+            result = fair.verified_tool_source()
+            self.assertEqual(result["revision"], fair.TOOL_SOURCE_REVISION)
+            self.assertEqual(result["checklist_module_sha256"], self.expected_digest)
+            self.assertEqual(result["archive_hash_present_in_installation_metadata"], bool(info))
+
+    def test_missing_malformed_wrong_source_and_digest_are_rejected(self) -> None:
+        for raw in (
+            None,
+            "x" * 8193,
+            "not-json",
+            "[]",
+            "{}",
+            json.dumps({"url": "https://example.invalid/same-version.tar.gz", "archive_info": {}}),
+            json.dumps({"url": fair.TOOL_SOURCE_URL, "archive_info": []}),
+            json.dumps({"url": fair.TOOL_SOURCE_URL, "archive_info": {"hashes": []}}),
+            json.dumps({"url": fair.TOOL_SOURCE_URL, "archive_info": {"hashes": {"sha256": None}}}),
+            json.dumps(
+                {"url": fair.TOOL_SOURCE_URL, "archive_info": {"hashes": {"sha256": "0" * 64}}}
+            ),
+            json.dumps(
+                {"url": fair.TOOL_SOURCE_URL, "archive_info": {"hash": "sha256=" + "0" * 64}}
+            ),
+        ):
+            self.raw = raw
+            with self.subTest(raw=raw), self.assertRaises(ValueError):
+                fair.verified_tool_source()
+
+    def test_changed_missing_symlink_or_oversized_module_is_rejected(self) -> None:
+        self.module.write_bytes(b"old same-version checklist implementation\n")
+        with self.assertRaisesRegex(ValueError, "module differs"):
+            fair.verified_tool_source()
+        self.module.unlink()
+        with self.assertRaises(ValueError):
+            fair.verified_tool_source()
+        target = self.base / "target.py"
+        target.write_bytes(b"reviewed upstream checklist fixture\n")
+        self.module.symlink_to(target)
+        with self.assertRaises(ValueError):
+            fair.verified_tool_source()
+        self.module.unlink()
+        self.module.write_bytes(b"x" * (64 * 1024 + 1))
+        with self.assertRaises(ValueError):
+            fair.verified_tool_source()
+
+    def test_old_same_version_installation_cannot_launch_or_claim_fixed_revision(self) -> None:
+        self.raw = None
+        root = self.base / "repo"
+        root.mkdir()
+        output = self.base / "result"
+        with (
+            patch.object(fair, "source_bindings", return_value=[]),
+            patch.object(fair.importlib.metadata, "version", return_value=fair.TOOL_VERSION),
+            patch.object(fair.subprocess, "run") as launch,
+            self.assertRaisesRegex(ValueError, "installation metadata is missing"),
+        ):
+            fair.run(root, SHA, output)
+        launch.assert_not_called()
+        self.assertFalse(output.exists())
+
+
 class CaptureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        source = patch.object(
+            fair, "verified_tool_source", return_value={"revision": fair.TOOL_SOURCE_REVISION}
+        )
+        source.start()
+        self.addCleanup(source.stop)
+
     def test_source_mismatch_or_mutable_ref_blocks_execution(self) -> None:
         for revision in ("main", SHA):
             with (
@@ -374,7 +470,7 @@ class CaptureTests(unittest.TestCase):
                     },
                     clear=True,
                 ),
-                patch.object(fair.importlib.metadata, "version", return_value="0.14.2"),
+                patch.object(fair.importlib.metadata, "version", return_value=fair.TOOL_VERSION),
                 patch.object(fair.subprocess, "run", side_effect=execute) as run,
             ):
                 result = fair.run(root, SHA, output)
@@ -448,7 +544,7 @@ class CaptureTests(unittest.TestCase):
             error = subprocess.TimeoutExpired([], 300, output=b"partial", stderr=b"timeout")
             with (
                 patch.object(fair, "source_bindings", return_value=[]),
-                patch.object(fair.importlib.metadata, "version", return_value="0.14.2"),
+                patch.object(fair.importlib.metadata, "version", return_value=fair.TOOL_VERSION),
                 patch.object(fair.subprocess, "run", side_effect=error),
             ):
                 result = fair.run(root, SHA, base / "result")
@@ -484,7 +580,9 @@ class CaptureTests(unittest.TestCase):
                 output = base / "result"
                 with (
                     patch.object(fair, "source_bindings", return_value=[]),
-                    patch.object(fair.importlib.metadata, "version", return_value="0.14.2"),
+                    patch.object(
+                        fair.importlib.metadata, "version", return_value=fair.TOOL_VERSION
+                    ),
                     patch.object(fair.subprocess, "run", side_effect=error),
                 ):
                     result = fair.run(root, SHA, output)
@@ -506,6 +604,23 @@ def run_pinned_upstream_regressions() -> None:
     """
 
     class PinnedUpstreamTests(unittest.TestCase):
+        def test_actual_checklist_recognizes_current_provider_url(self) -> None:
+            from howfairis.mixins.checklist_mixin import ChecklistMixin
+
+            class ReadmeChecklist(ChecklistMixin):
+                def __init__(self, readme: str) -> None:
+                    self.readme = readme
+
+                def _eval_regexes(self, regexes: list[str]) -> bool:
+                    return any(re.search(pattern, self.readme) for pattern in regexes)
+
+            self.assertEqual(fair.importlib.metadata.version("howfairis"), fair.TOOL_VERSION)
+            current = "https://www.bestpractices.dev/projects/18196/badge"
+            self.assertTrue(ReadmeChecklist(current).has_core_infrastructures_badge())
+            self.assertFalse(
+                ReadmeChecklist("# No checklist badge").has_core_infrastructures_badge()
+            )
+
         def test_actual_cli_preserves_findings_but_rejects_swallowed_api_failures(self) -> None:
             self.assertEqual(fair.importlib.metadata.version("howfairis"), fair.TOOL_VERSION)
             for repository_status, license_status, private, expected_parts in (
