@@ -1,0 +1,480 @@
+{
+  "admits_real_cohorts": false,
+  "all_checks_passed": true,
+  "all_leakage_guards_passed": true,
+  "all_scenarios_passed": true,
+  "leakage_guard_checks": [
+    {
+      "check_name": "family_straddles_folds",
+      "error_detail": "baseline_e4_e5: family_id 'fam_000' straddles folds 'fold_1' and 'fold_0'",
+      "error_type": "FoldLeakageError",
+      "expected_verdict": "invalid_leakage_or_schema",
+      "observed_verdict": "invalid_leakage_or_schema",
+      "passed": true,
+      "raised_fail_closed": true
+    },
+    {
+      "check_name": "duplicate_subject_in_fold",
+      "error_detail": "baseline_e4_e5: duplicate subject_id 'fam_000_s0' within fold 'fold_0'",
+      "error_type": "FoldLeakageError",
+      "expected_verdict": "invalid_leakage_or_schema",
+      "observed_verdict": "invalid_leakage_or_schema",
+      "passed": true,
+      "raised_fail_closed": true
+    },
+    {
+      "check_name": "mismatched_fold_alignment",
+      "error_detail": "mismatched fold alignment for subject 'fam_000_s0': baseline fold 'fold_0' vs augmented fold 'fold_1'",
+      "error_type": "ValueError",
+      "expected_verdict": "invalid_leakage_or_schema",
+      "observed_verdict": "invalid_leakage_or_schema",
+      "passed": true,
+      "raised_fail_closed": true
+    },
+    {
+      "check_name": "non_finite_probability",
+      "error_detail": "augmented_e4_e5_e6[0].prob must be finite",
+      "error_type": "ValueError",
+      "expected_verdict": "invalid_leakage_or_schema",
+      "observed_verdict": "invalid_leakage_or_schema",
+      "passed": true,
+      "raised_fail_closed": true
+    }
+  ],
+  "milestones": [
+    "T05.results"
+  ],
+  "promotes_t05_results": false,
+  "scenarios": {
+    "collinear_redundant_e6": {
+      "check_passed": true,
+      "description": "E6 is a noisy linear clone of frozen E4/E5 with no independent signal.",
+      "evaluation": {
+        "admits_real_cohorts": false,
+        "augmented": {
+          "brier_score": 0.1806681047714997,
+          "calibration": {
+            "converged": true,
+            "ece": 0.06693580223157956,
+            "intercept": 0.0007660471877368271,
+            "iterations": 4,
+            "n_bins": 10,
+            "slope": 0.9786719103728702
+          },
+          "mean_log_likelihood": -0.5322444697005471,
+          "mean_log_loss": 0.5322444697005471
+        },
+        "baseline": {
+          "brier_score": 0.18093794594158943,
+          "calibration": {
+            "converged": true,
+            "ece": 0.07466895362083176,
+            "intercept": 0.00630200229788198,
+            "iterations": 4,
+            "n_bins": 10,
+            "slope": 1.029228600940865
+          },
+          "mean_log_likelihood": -0.53202803473413,
+          "mean_log_loss": 0.53202803473413
+        },
+        "blocking_reasons": [
+          "insufficient_delta_log_likelihood: -0.0002 < 0.02",
+          "insufficient_delta_brier: 0.0003 < 0.005",
+          "non_significant_log_likelihood_perm_p: 0.5257 > 0.05",
+          "non_significant_brier_perm_p: 0.4583 > 0.05",
+          "log_likelihood_bootstrap_ci_crosses_zero: ci95_low=-0.0131",
+          "brier_bootstrap_ci_crosses_zero: ci95_low=-0.0045"
+        ],
+        "calibration_degraded": false,
+        "dataset_sha256": "42871dbe5b6dfdeae5b5fa65d31e223bf7bb3d70c82d5b365e410416312ed6bf",
+        "delta_brier": {
+          "bootstrap_ci95": {
+            "ci95_high": 0.004659952982001396,
+            "ci95_low": -0.004501610034693941,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": 0.0002698411700897574
+          },
+          "overall_delta": 0.00026984117008974073,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": 0.0002698411700897574,
+            "p_value_one_sided_upper": 0.45827086456771615,
+            "p_value_two_sided": 0.9070464767616192
+          },
+          "unit_mean_delta": 0.0002698411700897574
+        },
+        "delta_ece": -0.007733151389252194,
+        "delta_log_likelihood": {
+          "bootstrap_ci95": {
+            "ci95_high": 0.01138361280013014,
+            "ci95_low": -0.013104188182531121,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": -0.00021643496641709798
+          },
+          "overall_delta": -0.00021643496641710058,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": -0.00021643496641709798,
+            "p_value_one_sided_upper": 0.5257371314342829,
+            "p_value_two_sided": 0.9695152423788106
+          },
+          "unit_mean_delta": -0.00021643496641709798
+        },
+        "leakage_and_schema_valid": true,
+        "n_families": 50,
+        "n_folds": 5,
+        "n_subjects": 125,
+        "promotes_t05_results": false,
+        "scope": "offline_synthetic_qualification_only; promotes_t05_results=False; admits_real_cohorts=False; synthetic_only=True",
+        "synthetic_only": true,
+        "t05_05_publication_role": "hold_or_stop_e6",
+        "thresholds": {
+          "alpha": 0.05,
+          "max_brier_degradation": 0.01,
+          "max_calibration_intercept_abs": 0.4,
+          "max_calibration_slope": 1.5,
+          "max_ece_degradation": 0.05,
+          "max_log_likelihood_degradation": 0.02,
+          "min_calibration_slope": 0.65,
+          "min_delta_brier": 0.005,
+          "min_delta_log_likelihood": 0.02
+        },
+        "verdict": "held_no_incremental_information"
+      },
+      "expected_verdict": "held_no_incremental_information",
+      "observed_verdict": "held_no_incremental_information",
+      "scenario_name": "collinear_redundant_e6"
+    },
+    "orthogonal_true_signal": {
+      "check_passed": true,
+      "description": "E6 carries genuinely independent biological signal beyond frozen E4/E5.",
+      "evaluation": {
+        "admits_real_cohorts": false,
+        "augmented": {
+          "brier_score": 0.17294828859726302,
+          "calibration": {
+            "converged": true,
+            "ece": 0.08566868710468446,
+            "intercept": -0.01491352230010932,
+            "iterations": 5,
+            "n_bins": 10,
+            "slope": 0.8939363417445823
+          },
+          "mean_log_likelihood": -0.5281157100141977,
+          "mean_log_loss": 0.5281157100141977
+        },
+        "baseline": {
+          "brier_score": 0.22755912941049963,
+          "calibration": {
+            "converged": true,
+            "ece": 0.14280727237543847,
+            "intercept": 0.011534629657826223,
+            "iterations": 4,
+            "n_bins": 10,
+            "slope": 0.86657433073361
+          },
+          "mean_log_likelihood": -0.6487463214724072,
+          "mean_log_loss": 0.6487463214724072
+        },
+        "blocking_reasons": [],
+        "calibration_degraded": false,
+        "dataset_sha256": "10500d5fa12a42191d2483ebcba2854e839cd597f1c42dc816f4313c9c5e5b25",
+        "delta_brier": {
+          "bootstrap_ci95": {
+            "ci95_high": 0.08902006219256849,
+            "ci95_low": 0.01667602820882259,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": 0.05461084081323658
+          },
+          "overall_delta": 0.05461084081323661,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": 0.05461084081323658,
+            "p_value_one_sided_upper": 0.00399800099950025,
+            "p_value_two_sided": 0.006496751624187906
+          },
+          "unit_mean_delta": 0.05461084081323658
+        },
+        "delta_ece": -0.05713858527075401,
+        "delta_log_likelihood": {
+          "bootstrap_ci95": {
+            "ci95_high": 0.2147396146901381,
+            "ci95_low": 0.021843120214116014,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": 0.12063061145820944
+          },
+          "overall_delta": 0.12063061145820952,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": 0.12063061145820944,
+            "p_value_one_sided_upper": 0.005997001499250375,
+            "p_value_two_sided": 0.009995002498750625
+          },
+          "unit_mean_delta": 0.12063061145820944
+        },
+        "leakage_and_schema_valid": true,
+        "n_families": 50,
+        "n_folds": 5,
+        "n_subjects": 125,
+        "promotes_t05_results": false,
+        "scope": "offline_synthetic_qualification_only; promotes_t05_results=False; admits_real_cohorts=False; synthetic_only=True",
+        "synthetic_only": true,
+        "t05_05_publication_role": "candidate_join_e4_e5_p2_pending_real_cohort_gate",
+        "thresholds": {
+          "alpha": 0.05,
+          "max_brier_degradation": 0.01,
+          "max_calibration_intercept_abs": 0.4,
+          "max_calibration_slope": 1.5,
+          "max_ece_degradation": 0.05,
+          "max_log_likelihood_degradation": 0.02,
+          "min_calibration_slope": 0.65,
+          "min_delta_brier": 0.005,
+          "min_delta_log_likelihood": 0.02
+        },
+        "verdict": "admit_incremental_e6"
+      },
+      "expected_verdict": "admit_incremental_e6",
+      "observed_verdict": "admit_incremental_e6",
+      "scenario_name": "orthogonal_true_signal"
+    },
+    "overconfident_miscalibrated_e6": {
+      "check_passed": true,
+      "description": "E6 applies sharp overconfident shifts degrading Brier and calibration.",
+      "evaluation": {
+        "admits_real_cohorts": false,
+        "augmented": {
+          "brier_score": 0.24948071069046152,
+          "calibration": {
+            "converged": true,
+            "ece": 0.21935493610433543,
+            "intercept": -0.1729795897945898,
+            "iterations": 6,
+            "n_bins": 10,
+            "slope": 0.29510987780863185
+          },
+          "mean_log_likelihood": -0.8712791961173044,
+          "mean_log_loss": 0.8712791961173044
+        },
+        "baseline": {
+          "brier_score": 0.20612577318233002,
+          "calibration": {
+            "converged": true,
+            "ece": 0.09864515334415637,
+            "intercept": 0.014885047776390948,
+            "iterations": 4,
+            "n_bins": 10,
+            "slope": 0.8997389402952661
+          },
+          "mean_log_likelihood": -0.6000406185934827,
+          "mean_log_loss": 0.6000406185934827
+        },
+        "blocking_reasons": [
+          "ece_degraded: delta_ece=0.1207 > 0.05",
+          "calibration_slope_out_of_bounds: slope_aug=0.2951 (base=0.8997)",
+          "brier_degraded: delta_brier=-0.0434 < -0.01",
+          "log_likelihood_degraded: delta_log_likelihood=-0.2712 < -0.02"
+        ],
+        "calibration_degraded": true,
+        "dataset_sha256": "ed52dcc0a8eedc00543023f90a47ed96e36e27e17cce5f1ce59e6b5442d2e026",
+        "delta_brier": {
+          "bootstrap_ci95": {
+            "ci95_high": -0.011752676387944005,
+            "ci95_low": -0.07775006482455714,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": -0.04335493750813149
+          },
+          "overall_delta": -0.04335493750813149,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": -0.04335493750813149,
+            "p_value_one_sided_upper": 0.992503748125937,
+            "p_value_two_sided": 0.01649175412293853
+          },
+          "unit_mean_delta": -0.04335493750813149
+        },
+        "delta_ece": 0.12070978276017906,
+        "delta_log_likelihood": {
+          "bootstrap_ci95": {
+            "ci95_high": -0.10420187710946395,
+            "ci95_low": -0.4541659163099508,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": -0.27123857752382174
+          },
+          "overall_delta": -0.27123857752382174,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": -0.27123857752382174,
+            "p_value_one_sided_upper": 0.9985007496251874,
+            "p_value_two_sided": 0.004997501249375313
+          },
+          "unit_mean_delta": -0.27123857752382174
+        },
+        "leakage_and_schema_valid": true,
+        "n_families": 50,
+        "n_folds": 5,
+        "n_subjects": 125,
+        "promotes_t05_results": false,
+        "scope": "offline_synthetic_qualification_only; promotes_t05_results=False; admits_real_cohorts=False; synthetic_only=True",
+        "synthetic_only": true,
+        "t05_05_publication_role": "stop_e6_calibration_failure",
+        "thresholds": {
+          "alpha": 0.05,
+          "max_brier_degradation": 0.01,
+          "max_calibration_intercept_abs": 0.4,
+          "max_calibration_slope": 1.5,
+          "max_ece_degradation": 0.05,
+          "max_log_likelihood_degradation": 0.02,
+          "min_calibration_slope": 0.65,
+          "min_delta_brier": 0.005,
+          "min_delta_log_likelihood": 0.02
+        },
+        "verdict": "rejected_calibration_degradation"
+      },
+      "expected_verdict": "rejected_calibration_degradation",
+      "observed_verdict": "rejected_calibration_degradation",
+      "scenario_name": "overconfident_miscalibrated_e6"
+    },
+    "pure_noise_e6": {
+      "check_passed": true,
+      "description": "E6 is pure independent random noise unrelated to outcomes.",
+      "evaluation": {
+        "admits_real_cohorts": false,
+        "augmented": {
+          "brier_score": 0.18462072598814527,
+          "calibration": {
+            "converged": true,
+            "ece": 0.06899057136117356,
+            "intercept": 0.016011766678608392,
+            "iterations": 4,
+            "n_bins": 10,
+            "slope": 1.055182035889033
+          },
+          "mean_log_likelihood": -0.5394235562336875,
+          "mean_log_loss": 0.5394235562336875
+        },
+        "baseline": {
+          "brier_score": 0.1841807798175069,
+          "calibration": {
+            "converged": true,
+            "ece": 0.10442759640446841,
+            "intercept": 0.01854743781675641,
+            "iterations": 4,
+            "n_bins": 10,
+            "slope": 1.0734676429671959
+          },
+          "mean_log_likelihood": -0.5382989091895215,
+          "mean_log_loss": 0.5382989091895215
+        },
+        "blocking_reasons": [
+          "insufficient_delta_log_likelihood: -0.0011 < 0.02",
+          "insufficient_delta_brier: -0.0004 < 0.005",
+          "non_significant_log_likelihood_perm_p: 0.6172 > 0.05",
+          "non_significant_brier_perm_p: 0.6197 > 0.05",
+          "log_likelihood_bootstrap_ci_crosses_zero: ci95_low=-0.0080",
+          "brier_bootstrap_ci_crosses_zero: ci95_low=-0.0035"
+        ],
+        "calibration_degraded": false,
+        "dataset_sha256": "80ebf7991074f34919d135c946daa46531d6753f2c5724bc273d7fe87aee87f8",
+        "delta_brier": {
+          "bootstrap_ci95": {
+            "ci95_high": 0.002393775370787974,
+            "ci95_low": -0.003516795790015527,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": -0.00043994617063836274
+          },
+          "overall_delta": -0.00043994617063836117,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": -0.00043994617063836274,
+            "p_value_one_sided_upper": 0.6196901549225388,
+            "p_value_two_sided": 0.7746126936531734
+          },
+          "unit_mean_delta": -0.00043994617063836274
+        },
+        "delta_ece": -0.03543702504329485,
+        "delta_log_likelihood": {
+          "bootstrap_ci95": {
+            "ci95_high": 0.005508779597914439,
+            "ci95_low": -0.00800883971884675,
+            "n_replicates": 2000,
+            "n_units": 50,
+            "point_estimate": -0.0011246470441661101
+          },
+          "overall_delta": -0.0011246470441660383,
+          "sign_flip": {
+            "method": "monte_carlo_sign_flip",
+            "n_permutations": 2000,
+            "n_units": 50,
+            "observed_mean_delta": -0.0011246470441661101,
+            "p_value_one_sided_upper": 0.617191404297851,
+            "p_value_two_sided": 0.7681159420289855
+          },
+          "unit_mean_delta": -0.0011246470441661101
+        },
+        "leakage_and_schema_valid": true,
+        "n_families": 50,
+        "n_folds": 5,
+        "n_subjects": 125,
+        "promotes_t05_results": false,
+        "scope": "offline_synthetic_qualification_only; promotes_t05_results=False; admits_real_cohorts=False; synthetic_only=True",
+        "synthetic_only": true,
+        "t05_05_publication_role": "hold_or_stop_e6",
+        "thresholds": {
+          "alpha": 0.05,
+          "max_brier_degradation": 0.01,
+          "max_calibration_intercept_abs": 0.4,
+          "max_calibration_slope": 1.5,
+          "max_ece_degradation": 0.05,
+          "max_log_likelihood_degradation": 0.02,
+          "min_calibration_slope": 0.65,
+          "min_delta_brier": 0.005,
+          "min_delta_log_likelihood": 0.02
+        },
+        "verdict": "held_no_incremental_information"
+      },
+      "expected_verdict": "held_no_incremental_information",
+      "observed_verdict": "held_no_incremental_information",
+      "scenario_name": "pure_noise_e6"
+    }
+  },
+  "schema_version": 1,
+  "scope": "offline_synthetic_qualification_only; promotes_t05_results=False; admits_real_cohorts=False; synthetic_only=True",
+  "seed": 20261215,
+  "synthetic_only": true,
+  "thresholds": {
+    "alpha": 0.05,
+    "max_brier_degradation": 0.01,
+    "max_calibration_intercept_abs": 0.4,
+    "max_calibration_slope": 1.5,
+    "max_ece_degradation": 0.05,
+    "max_log_likelihood_degradation": 0.02,
+    "min_calibration_slope": 0.65,
+    "min_delta_brier": 0.005,
+    "min_delta_log_likelihood": 0.02
+  },
+  "tracks": [
+    "T05"
+  ],
+  "work_package": "WP-T05-N2-INCREMENTAL-INFO-01"
+}
