@@ -26,8 +26,9 @@ method-qualification suites:
 - `scripts/t03_t04_qualification_runner.py`: pure Python 3.11+ stdlib CLI
   with `qualify` and `admitted-bundle-check` subcommands.
 - `scripts/tests/test_t03_t04_qualification_runner.py`: offline unit test
-  suite covering qualification execution, strict JSON parsing, non-promotion
-  enforcement, and admitted-bundle guardrails.
+  suite covering qualification execution, numerical outcome assertions,
+  strict JSON parsing, non-promotion enforcement, and admitted-bundle
+  guardrails.
 - `.github/workflows/t03-t04-qualification.yml`: hardened, SHA-pinned hosted
   workflow supporting `push`, `pull_request`, and `workflow_dispatch`.
 - `research/qualification/t03-t04-hosted-workflow-2026-12-16/README.md`: this
@@ -62,13 +63,15 @@ PYTHONWARNINGS=error python3 scripts/t03_t04_qualification_runner.py \
 ## Non-Promotion Boundary
 
 Every stage artifact emitted under `qualify` is parsed as strict RFC 8259
-JSON (`allow_nan=False`, rejecting `NaN`, `Infinity`, and `-Infinity`) and
-recursively audited so any promotion flag must be strictly `false`. The
-aggregated receipt (`t03-t04-qualification-receipt.json`) records SHA-256
-digests, byte sizes, exit codes, and runtimes while fixing
-`promotes_t03_results: false`, `promotes_t04_results: false`, and
-`promotes_scientific_milestone: false`. Independent receiving remains
-required before any scientific milestone promotion.
+JSON (`allow_nan=False`, rejecting `NaN`, `Infinity`, and `-Infinity`),
+audited for stage-specific numerical and invariant pass predicates (including
+`all_checks_passed`, per-regime `refit_invariance_passed`, and negative-
+transfer trap checks), and recursively checked so any promotion flag must be
+strictly `false`. The aggregated receipt
+(`t03-t04-qualification-receipt.json`) records SHA-256 digests, byte sizes,
+exit codes, and runtimes while fixing `promotes_t03_results: false`,
+`promotes_t04_results: false`, and `promotes_scientific_milestone: false`.
+Independent receiving remains required before any milestone promotion.
 
 ## Data-Rights and Shared-Control Guardrails
 
@@ -81,6 +84,7 @@ The `admitted-bundle-check` subcommand fails closed and writes
   rejecting restricted, controlled, clinical, private, or dbGaP/EGA entries.
 - Requires a non-empty `protocol_hash` and a non-empty `cohorts` list with
   unique `cohort_id`, `platform`, and `tissue` metadata.
-- Detects overlapping `control_sample_ids` across distinct disease cohorts,
-  records every pair in `shared_control_pairs`, and rejects unguarded shared
-  controls unless an explicit covariance-aware shared-control guard is set.
+- Detects overlapping `control_sample_ids` across all distinct cohort pairs
+  (including same-disease cohorts), records every pair in
+  `shared_control_pairs`, and rejects unguarded shared controls unless an
+  explicit covariance-aware shared-control guard is set.

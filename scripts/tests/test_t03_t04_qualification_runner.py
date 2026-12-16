@@ -51,7 +51,7 @@ def _valid_manifest() -> dict[str, object]:
                 "disease": "Kabuki",
                 "platform": "HM450K",
                 "tissue": "whole_blood",
-                "control_sample_ids": ["CTRL_A1", "CTRL_B1"],
+                "control_sample_ids": ["CTRL_B1", "CTRL_B2"],
             },
             {
                 "cohort_id": "GSE74432",
@@ -125,6 +125,236 @@ class TestStrictJsonAndHelpers(unittest.TestCase):
             self.assertEqual(env_without["PYTHONPATH"], str(repo_root / "scripts"))
 
 
+class TestStageOutcomeValidators(unittest.TestCase):
+    """Test stage-specific numerical and invariant outcome validators."""
+
+    def test_t03_cross_disease_outcome_validator_failure_paths(self) -> None:
+        missing_v = runner.validate_stage_outcomes("t03_cross_disease_inference", {})
+        self.assertIn("stage_outcome_missing_artifact:method-spec.json", missing_v)
+        self.assertIn(
+            "stage_outcome_missing_artifact:cross-disease-qualification.json",
+            missing_v,
+        )
+
+        empty_scenarios_v = runner.validate_stage_outcomes(
+            "t03_cross_disease_inference",
+            {
+                "method-spec.json": {
+                    "nonsignificance_is_equivalence": True,
+                    "shared_control_independent_replication_allowed": False,
+                    "pooled_parental_independent_replication_allowed": False,
+                },
+                "cross-disease-qualification.json": {"scenarios": []},
+            },
+        )
+        self.assertIn(
+            "stage_outcome_failed:method-spec.json:nonsignificance_is_equivalence",
+            empty_scenarios_v,
+        )
+        self.assertIn(
+            "stage_outcome_failed:cross-disease-qualification.json:empty_scenarios",
+            empty_scenarios_v,
+        )
+
+        bad_scenarios_v = runner.validate_stage_outcomes(
+            "t03_cross_disease_inference",
+            {
+                "method-spec.json": {
+                    "nonsignificance_is_equivalence": False,
+                    "shared_control_independent_replication_allowed": False,
+                    "pooled_parental_independent_replication_allowed": False,
+                },
+                "cross-disease-qualification.json": {
+                    "scenarios": [
+                        "not_a_dict",
+                        {
+                            "scenario": "kabuki_sotos_shared",
+                            "comparison": {
+                                "independent_replication_admitted": False,
+                                "counts": {"shared_concordant": 0},
+                            },
+                        },
+                        {
+                            "scenario": "sotos_weaver_divergent_ontology_gain",
+                            "ablation": {
+                                "ontology_adds_predictive_value": False,
+                                "negative_transfer_detected": True,
+                            },
+                        },
+                        {
+                            "scenario": "reciprocal_dosage_mirror",
+                            "reciprocal_dosage": {"counts": {"reciprocal_mirror": 0}},
+                        },
+                        {
+                            "scenario": "shared_control_dependence_blocked",
+                            "ablation": {},
+                            "comparison": {
+                                "independent_replication_admitted": True,
+                                "counts": {"held_dependence_blocked": 0, "shared_concordant": 1},
+                            },
+                        },
+                    ]
+                },
+            },
+        )
+        self.assertEqual(len(bad_scenarios_v), 4)
+
+    def test_t04_hierarchical_calibration_outcome_validator_failure_paths(self) -> None:
+        self.assertEqual(
+            runner.validate_stage_outcomes("t04_hierarchical_calibration", {}),
+            ["stage_outcome_missing_artifact:t04-calibration-report.json"],
+        )
+        self.assertEqual(
+            runner.validate_stage_outcomes(
+                "t04_hierarchical_calibration",
+                {"t04-calibration-report.json": {"regimes": [{"refit_invariance_passed": True}]}},
+            ),
+            ["stage_outcome_failed:t04_hierarchical_calibration:insufficient_regimes"],
+        )
+        missing_trap = runner.validate_stage_outcomes(
+            "t04_hierarchical_calibration",
+            {
+                "t04-calibration-report.json": {
+                    "regimes": [
+                        {"regime": f"r{i}", "refit_invariance_passed": True} for i in range(4)
+                    ]
+                }
+            },
+        )
+        self.assertIn(
+            "stage_outcome_failed:t04_hierarchical_calibration:missing_discordant_trap",
+            missing_trap,
+        )
+
+        bad_trap = runner.validate_stage_outcomes(
+            "t04_hierarchical_calibration",
+            {
+                "t04-calibration-report.json": {
+                    "regimes": [
+                        {"regime": "r0", "refit_invariance_passed": False},
+                        {"regime": "r1", "refit_invariance_passed": True},
+                        {"regime": "r2", "refit_invariance_passed": True},
+                        {
+                            "regime": "discordant_negative_transfer_trap",
+                            "refit_invariance_passed": True,
+                            "pm_negative_transfer": True,
+                            "selective_negative_transfer": False,
+                            "selective_loso_rmse": 0.9,
+                            "pm_loso_rmse": 0.5,
+                        },
+                    ]
+                }
+            },
+        )
+        self.assertIn(
+            "stage_outcome_failed:t04_hierarchical_calibration:regimes[0].refit_invariance_passed",
+            bad_trap,
+        )
+        self.assertIn(
+            "stage_outcome_failed:t04_hierarchical_calibration:discordant_negative_transfer_trap",
+            bad_trap,
+        )
+
+    def test_aggregate_stage_outcome_validators_failure_paths(self) -> None:
+        for stage_name, primary_file in runner.AGGREGATE_STAGE_PRIMARY_FILES.items():
+            self.assertEqual(
+                runner.validate_stage_outcomes(stage_name, {}),
+                [f"stage_outcome_missing_artifact:{primary_file}"],
+            )
+            empty_v = runner.validate_stage_outcomes(
+                stage_name,
+                {primary_file: {"all_checks_passed": False}},
+            )
+            self.assertIn(f"stage_outcome_failed:{stage_name}:all_checks_passed", empty_v)
+
+        prov_v = runner.validate_stage_outcomes(
+            "t03_provenance_adapter",
+            {
+                "t03-provenance-qualification.json": {
+                    "all_checks_passed": True,
+                    "scenarios": {"s1": {"check_passed": False}},
+                }
+            },
+        )
+        self.assertIn("stage_outcome_failed:t03_provenance_adapter:s1", prov_v)
+
+        sc_v = runner.validate_stage_outcomes(
+            "t03_shared_control_contrasts",
+            {"receipt.json": {"all_checks_passed": True, "checks": [{"passed": False}]}},
+        )
+        self.assertIn("stage_outcome_failed:t03_shared_control_contrasts:checks[0]", sc_v)
+
+        refit_v = runner.validate_stage_outcomes(
+            "t04_incremental_refit_sensitivity",
+            {
+                "t04-incremental-refit-sensitivity.json": {
+                    "all_checks_passed": True,
+                    "scenarios": [
+                        {
+                            "expected_checks_passed": True,
+                            "refit_check": {"joint_refit_invariant": False},
+                        }
+                    ],
+                }
+            },
+        )
+        self.assertIn(
+            "stage_outcome_failed:t04_incremental_refit_sensitivity:scenarios[0]",
+            refit_v,
+        )
+
+        nt_v = runner.validate_stage_outcomes(
+            "t04_negative_transfer_guard",
+            {
+                "receipt.json": {
+                    "all_checks_passed": True,
+                    "regimes": [{"guard_check_passed": False}],
+                }
+            },
+        )
+        self.assertIn("stage_outcome_failed:t04_negative_transfer_guard:regimes[0]", nt_v)
+
+        sbc_v = runner.validate_stage_outcomes(
+            "t04_sbc_gradient_audit",
+            {
+                "t04-sbc-gradient-qualification.json": {
+                    "all_checks_passed": True,
+                    "scenarios": [{"expected_checks_passed": False}],
+                }
+            },
+        )
+        self.assertIn("stage_outcome_failed:t04_sbc_gradient_audit:scenarios[0]", sbc_v)
+
+        hmc_v = runner.validate_stage_outcomes(
+            "t04_derivative_hmc_audit",
+            {
+                "receipt.json": {
+                    "all_checks_passed": True,
+                    "jacobian_equivalence": {"passed": False},
+                    "derivative_audits": {
+                        "centered": {"passed": False},
+                        "non_centered": {"passed": True},
+                    },
+                    "reversibility_audits": {
+                        "centered": {"passed": True},
+                        "non_centered": {"passed": True},
+                    },
+                    "energy_scaling_audits": {
+                        "centered": {"passed": True},
+                        "non_centered": {"passed": True},
+                    },
+                    "funnel_regimes": [{"passed": False}],
+                }
+            },
+        )
+        self.assertIn("stage_outcome_failed:t04_derivative_hmc_audit:jacobian_equivalence", hmc_v)
+        self.assertIn(
+            "stage_outcome_failed:t04_derivative_hmc_audit:derivative_audits.centered",
+            hmc_v,
+        )
+        self.assertIn("stage_outcome_failed:t04_derivative_hmc_audit:funnel_regimes[0]", hmc_v)
+
+
 class TestQualifyEndToEndAndGuards(unittest.TestCase):
     """Test qualify subcommand across real T03/T04 suites and failure modes."""
 
@@ -173,6 +403,106 @@ class TestQualifyEndToEndAndGuards(unittest.TestCase):
             self.assertEqual(receipt["stage_count"], 8)
             self.assertEqual(receipt["passed_stage_count"], 8)
             self.assertTrue(receipt["all_stages_passed"])
+
+    def test_t04_hierarchical_calibration_failed_refit_invariance_fails_stage(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            fake_repo = Path(tmp) / "repo"
+            out_dir = Path(tmp) / "out"
+            _make_fake_stage_script(
+                fake_repo / "scripts/t04_hierarchical_calibration.py",
+                (
+                    "import json, pathlib, sys\n"
+                    "out = pathlib.Path(sys.argv[2])\n"
+                    "out.mkdir(parents=True)\n"
+                    "payload = {\n"
+                    "    'promotes_t04_results': False,\n"
+                    "    'regimes': [\n"
+                    "        {'regime': 'homog', 'refit_invariance_passed': False},\n"
+                    "        {'regime': 'moderate', 'refit_invariance_passed': True},\n"
+                    "        {\n"
+                    "            'regime': 'discordant_negative_transfer_trap',\n"
+                    "            'refit_invariance_passed': True,\n"
+                    "            'pm_negative_transfer': True,\n"
+                    "            'selective_negative_transfer': False,\n"
+                    "            'selective_loso_rmse': 0.2,\n"
+                    "            'pm_loso_rmse': 0.8,\n"
+                    "        },\n"
+                    "        {'regime': 'small_sample', 'refit_invariance_passed': True},\n"
+                    "    ],\n"
+                    "}\n"
+                    "(out / 't04-calibration-report.json').write_text(\n"
+                    "    json.dumps(payload), encoding='utf-8'\n"
+                    ")\n"
+                ),
+            )
+            spec = runner.StageSpec(
+                "t04_hierarchical_calibration",
+                "t04",
+                "scripts/t04_hierarchical_calibration.py",
+                "out_dir",
+            )
+            rc, receipt = runner.run_qualify(
+                out_dir,
+                suite="t04",
+                repo_root=fake_repo,
+                stage_specs=(spec,),
+            )
+            self.assertEqual(rc, 1)
+            self.assertFalse(receipt["all_stages_passed"])
+            self.assertEqual(receipt["stages"][0]["exit_code"], 0)
+            self.assertEqual(receipt["stages"][0]["status"], "failed")
+            self.assertIn(
+                "stage_outcome_failed:t04_hierarchical_calibration:regimes[0].refit_invariance_passed",
+                receipt["stages"][0]["violations"],
+            )
+
+    def test_relative_output_dir_outside_repo_root(self) -> None:
+        original_cwd = Path.cwd()
+        repo_root = Path(__file__).resolve().parents[2]
+        with tempfile.TemporaryDirectory() as external_tmp:
+            caller_dir = Path(external_tmp).resolve()
+            rel_qual_out = Path("relative-qual-out")
+            rel_bundle_out = Path("relative-bundle-out")
+            rel_manifest = Path("relative-manifest.json")
+            digest = _write_manifest(caller_dir / rel_manifest, _valid_manifest())
+            try:
+                os.chdir(caller_dir)
+                rc_q, receipt_q = runner.run_qualify(rel_qual_out, suite="t04")
+                rc_b, receipt_b = runner.run_admitted_bundle_check(
+                    rel_manifest,
+                    digest,
+                    rel_bundle_out,
+                )
+            finally:
+                os.chdir(original_cwd)
+
+            self.assertEqual(rc_q, 0)
+            self.assertTrue(receipt_q["all_stages_passed"])
+            self.assertTrue(
+                (caller_dir / rel_qual_out / runner.QUALIFICATION_RECEIPT_NAME).is_file()
+            )
+            self.assertTrue(
+                (
+                    caller_dir
+                    / rel_qual_out
+                    / "t04_hierarchical_calibration"
+                    / "t04-calibration-report.json"
+                ).is_file()
+            )
+            self.assertTrue(
+                (
+                    caller_dir / rel_qual_out / "t04_negative_transfer_guard" / "receipt.json"
+                ).is_file()
+            )
+            self.assertFalse((repo_root / rel_qual_out).exists())
+
+            self.assertEqual(rc_b, 0)
+            self.assertTrue(receipt_b["admitted_for_execution"])
+            self.assertEqual(receipt_b["manifest_path"], str(caller_dir / rel_manifest))
+            self.assertTrue(
+                (caller_dir / rel_bundle_out / runner.ADMITTED_BUNDLE_RECEIPT_NAME).is_file()
+            )
+            self.assertFalse((repo_root / rel_bundle_out).exists())
 
     def test_qualify_refuses_existing_receipt_or_bad_output_dir(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -362,6 +692,53 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             self.assertFalse(receipt["promotes_scientific_milestone"])
             self.assertTrue((out_dir / runner.ADMITTED_BUNDLE_RECEIPT_NAME).is_file())
 
+    def test_same_disease_shared_controls_rejected_without_guard_and_tracked_with_guard(
+        self,
+    ) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            same_disease_overlap = _valid_manifest()
+            cohorts = same_disease_overlap["cohorts"]
+            assert isinstance(cohorts, list)
+            second_kabuki = cohorts[1]
+            assert isinstance(second_kabuki, dict)
+            second_kabuki["control_sample_ids"] = ["CTRL_A1", "CTRL_B2"]
+
+            m_unguarded = tmp_path / "same-disease-unguarded.json"
+            d_unguarded = _write_manifest(m_unguarded, same_disease_overlap)
+            rc_u, r_u = runner.run_admitted_bundle_check(
+                m_unguarded,
+                d_unguarded,
+                tmp_path / "out-same-unguarded",
+            )
+            self.assertEqual(rc_u, 1)
+            self.assertFalse(r_u["admitted_for_execution"])
+            self.assertEqual(len(r_u["shared_control_pairs"]), 1)
+            pair_u = r_u["shared_control_pairs"][0]
+            self.assertEqual(pair_u["cohort_a"], "GSE97362")
+            self.assertEqual(pair_u["cohort_b"], "GSE116300")
+            self.assertEqual(pair_u["disease_a"], "Kabuki")
+            self.assertEqual(pair_u["disease_b"], "Kabuki")
+            self.assertEqual(pair_u["overlapping_control_ids"], ["CTRL_A1"])
+            self.assertFalse(pair_u["guarded"])
+            self.assertIn("unguarded_shared_controls:GSE97362<->GSE116300:1", r_u["violations"])
+
+            guarded = dict(same_disease_overlap)
+            guarded["shared_control_guard"] = True
+            guarded["shared_control_guard_method"] = "t03_shared_control_contrasts"
+            m_guarded = tmp_path / "same-disease-guarded.json"
+            d_guarded = _write_manifest(m_guarded, guarded)
+            rc_g, r_g = runner.run_admitted_bundle_check(
+                m_guarded,
+                d_guarded,
+                tmp_path / "out-same-guarded",
+            )
+            self.assertEqual(rc_g, 0)
+            self.assertTrue(r_g["admitted_for_execution"])
+            self.assertEqual(len(r_g["shared_control_pairs"]), 1)
+            self.assertTrue(r_g["shared_control_pairs"][0]["guarded"])
+            self.assertEqual(r_g["violations"], [])
+
     def test_refuses_existing_bundle_receipt(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
@@ -387,7 +764,8 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             self.assertEqual(rc_bad_hex, 1)
             self.assertFalse(receipt_bad_hex["admitted_for_execution"])
             self.assertIn(
-                "invalid_expected_sha256:must_be_64_hex_chars", receipt_bad_hex["violations"]
+                "invalid_expected_sha256:must_be_64_hex_chars",
+                receipt_bad_hex["violations"],
             )
 
             wrong_sha = "0" * 64
@@ -489,7 +867,8 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             self.assertEqual(rc1, 1)
             self.assertIn("missing_or_empty_cohorts", r1["violations"])
             self.assertIn(
-                "invalid_data_rights:data_rights:must_be_non_empty_string", r1["violations"]
+                "invalid_data_rights:data_rights:must_be_non_empty_string",
+                r1["violations"],
             )
 
             bad_cohorts_payload = _valid_manifest()
@@ -528,7 +907,7 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             self.assertIn("invalid_control_sample_id:C_DUP[1]:must_be_non_empty_string", v2)
             self.assertIn("duplicate_cohort_id:C_DUP", v2)
 
-    def test_overlapping_shared_controls_unguarded_and_guarded(self) -> None:
+    def test_overlapping_shared_controls_cross_disease_unguarded_and_guarded(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             unguarded = _valid_manifest()
@@ -547,7 +926,7 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             )
             self.assertEqual(rc_u, 1)
             self.assertFalse(r_u["admitted_for_execution"])
-            self.assertEqual(len(r_u["shared_control_pairs"]), 2)
+            self.assertEqual(len(r_u["shared_control_pairs"]), 1)
             self.assertTrue(all(not pair["guarded"] for pair in r_u["shared_control_pairs"]))
             self.assertTrue(any("unguarded_shared_controls:" in v for v in r_u["violations"]))
 
@@ -563,7 +942,7 @@ class TestAdmittedBundleCheck(unittest.TestCase):
             )
             self.assertEqual(rc_g, 0)
             self.assertTrue(r_g["admitted_for_execution"])
-            self.assertEqual(len(r_g["shared_control_pairs"]), 2)
+            self.assertEqual(len(r_g["shared_control_pairs"]), 1)
             self.assertTrue(all(pair["guarded"] for pair in r_g["shared_control_pairs"]))
             self.assertEqual(r_g["violations"], [])
 

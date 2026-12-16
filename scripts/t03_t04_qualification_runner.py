@@ -119,6 +119,15 @@ STAGE_SPECS: Final[tuple[StageSpec, ...]] = (
     ),
 )
 
+AGGREGATE_STAGE_PRIMARY_FILES: Final[dict[str, str]] = {
+    "t03_provenance_adapter": "t03-provenance-qualification.json",
+    "t03_shared_control_contrasts": "receipt.json",
+    "t04_incremental_refit_sensitivity": "t04-incremental-refit-sensitivity.json",
+    "t04_negative_transfer_guard": "receipt.json",
+    "t04_sbc_gradient_audit": "t04-sbc-gradient-qualification.json",
+    "t04_derivative_hmc_audit": "receipt.json",
+}
+
 
 class ArtifactDigest(TypedDict):
     """SHA-256 digest and size metadata for an emitted stage artifact."""
@@ -163,7 +172,7 @@ class QualificationReceipt(TypedDict):
 
 
 class SharedControlPair(TypedDict):
-    """Detected overlap of control sample IDs between distinct disease cohorts."""
+    """Detected overlap of control sample IDs between distinct cohorts."""
 
     cohort_a: str
     disease_a: str
@@ -251,6 +260,270 @@ def find_promotion_violations(
     return checked, violations
 
 
+def _as_dict(value: object) -> dict[str, object] | None:
+    if isinstance(value, dict):
+        return cast(dict[str, object], value)
+    return None
+
+
+def _as_list(value: object) -> list[object] | None:
+    if isinstance(value, list):
+        return cast(list[object], value)
+    return None
+
+
+def _validate_t03_cross_disease_outcomes(
+    parsed_by_name: Mapping[str, object],
+) -> list[str]:
+    """Verify numerical and dependence-guard invariants for t03_cross_disease_inference."""
+    violations: list[str] = []
+    method_spec = _as_dict(parsed_by_name.get("method-spec.json"))
+    if method_spec is None:
+        violations.append("stage_outcome_missing_artifact:method-spec.json")
+    else:
+        for flag in (
+            "nonsignificance_is_equivalence",
+            "shared_control_independent_replication_allowed",
+            "pooled_parental_independent_replication_allowed",
+        ):
+            if method_spec.get(flag) is not False:
+                violations.append(f"stage_outcome_failed:method-spec.json:{flag}")
+
+    report = _as_dict(parsed_by_name.get("cross-disease-qualification.json"))
+    if report is None:
+        violations.append("stage_outcome_missing_artifact:cross-disease-qualification.json")
+        return violations
+
+    scenarios = _as_list(report.get("scenarios"))
+    if not scenarios:
+        violations.append("stage_outcome_failed:cross-disease-qualification.json:empty_scenarios")
+        return violations
+
+    by_name: dict[str, dict[str, object]] = {}
+    for item in scenarios:
+        entry = _as_dict(item)
+        if entry is not None and isinstance(entry.get("scenario"), str):
+            by_name[cast(str, entry["scenario"])] = entry
+
+    shared = by_name.get("kabuki_sotos_shared")
+    shared_cmp = _as_dict(shared.get("comparison")) if shared is not None else None
+    shared_counts = _as_dict(shared_cmp.get("counts")) if shared_cmp is not None else None
+    if (
+        shared_cmp is None
+        or shared_counts is None
+        or shared_cmp.get("independent_replication_admitted") is not True
+        or not isinstance(shared_counts.get("shared_concordant"), int)
+        or cast(int, shared_counts["shared_concordant"]) <= 0
+    ):
+        violations.append("stage_outcome_failed:t03_cross_disease:kabuki_sotos_shared")
+
+    divergent = by_name.get("sotos_weaver_divergent_ontology_gain")
+    div_ablation = _as_dict(divergent.get("ablation")) if divergent is not None else None
+    if (
+        div_ablation is None
+        or div_ablation.get("ontology_adds_predictive_value") is not True
+        or div_ablation.get("negative_transfer_detected") is not False
+    ):
+        violations.append(
+            "stage_outcome_failed:t03_cross_disease:sotos_weaver_divergent_ontology_gain"
+        )
+
+    mirror = by_name.get("reciprocal_dosage_mirror")
+    mirror_dosage = _as_dict(mirror.get("reciprocal_dosage")) if mirror is not None else None
+    mirror_counts = _as_dict(mirror_dosage.get("counts")) if mirror_dosage is not None else None
+    if (
+        mirror_counts is None
+        or not isinstance(mirror_counts.get("reciprocal_mirror"), int)
+        or cast(int, mirror_counts["reciprocal_mirror"]) <= 0
+    ):
+        violations.append("stage_outcome_failed:t03_cross_disease:reciprocal_dosage_mirror")
+
+    blocked = by_name.get("shared_control_dependence_blocked")
+    blocked_cmp = _as_dict(blocked.get("comparison")) if blocked is not None else None
+    blocked_counts = _as_dict(blocked_cmp.get("counts")) if blocked_cmp is not None else None
+    if (
+        blocked is None
+        or blocked.get("ablation") is not None
+        or blocked_cmp is None
+        or blocked_counts is None
+        or blocked_cmp.get("independent_replication_admitted") is not False
+        or not isinstance(blocked_counts.get("held_dependence_blocked"), int)
+        or cast(int, blocked_counts["held_dependence_blocked"]) <= 0
+        or blocked_counts.get("shared_concordant") != 0
+    ):
+        violations.append(
+            "stage_outcome_failed:t03_cross_disease:shared_control_dependence_blocked"
+        )
+
+    return violations
+
+
+def _validate_t04_hierarchical_calibration_outcomes(
+    parsed_by_name: Mapping[str, object],
+) -> list[str]:
+    """Verify refit invariance and negative-transfer traps for t04_hierarchical_calibration."""
+    violations: list[str] = []
+    report = _as_dict(parsed_by_name.get("t04-calibration-report.json"))
+    if report is None:
+        return ["stage_outcome_missing_artifact:t04-calibration-report.json"]
+
+    regimes = _as_list(report.get("regimes"))
+    if not regimes or len(regimes) < 4:
+        return ["stage_outcome_failed:t04_hierarchical_calibration:insufficient_regimes"]
+
+    trap_regime: dict[str, object] | None = None
+    for idx, item in enumerate(regimes):
+        regime = _as_dict(item)
+        if regime is None or regime.get("refit_invariance_passed") is not True:
+            violations.append(
+                f"stage_outcome_failed:t04_hierarchical_calibration:regimes[{idx}].refit_invariance_passed"
+            )
+            continue
+        if regime.get("regime") == "discordant_negative_transfer_trap":
+            trap_regime = regime
+
+    if trap_regime is None:
+        violations.append(
+            "stage_outcome_failed:t04_hierarchical_calibration:missing_discordant_trap"
+        )
+    else:
+        sel_rmse = trap_regime.get("selective_loso_rmse")
+        pm_rmse = trap_regime.get("pm_loso_rmse")
+        if (
+            trap_regime.get("pm_negative_transfer") is not True
+            or trap_regime.get("selective_negative_transfer") is not False
+            or not isinstance(sel_rmse, (int, float))
+            or isinstance(sel_rmse, bool)
+            or not isinstance(pm_rmse, (int, float))
+            or isinstance(pm_rmse, bool)
+            or float(sel_rmse) >= float(pm_rmse)
+        ):
+            violations.append(
+                "stage_outcome_failed:t04_hierarchical_calibration:discordant_negative_transfer_trap"
+            )
+
+    return violations
+
+
+def _validate_aggregate_stage_outcomes(
+    stage_name: str,
+    parsed_by_name: Mapping[str, object],
+) -> list[str]:
+    """Verify aggregate and nested numerical check booleans for stages with all_checks_passed."""
+    primary_file = AGGREGATE_STAGE_PRIMARY_FILES[stage_name]
+    report = _as_dict(parsed_by_name.get(primary_file))
+    if report is None:
+        return [f"stage_outcome_missing_artifact:{primary_file}"]
+
+    violations: list[str] = []
+    if report.get("all_checks_passed") is not True:
+        violations.append(f"stage_outcome_failed:{stage_name}:all_checks_passed")
+
+    if stage_name == "t03_provenance_adapter":
+        scenarios = _as_dict(report.get("scenarios"))
+        if not scenarios:
+            violations.append("stage_outcome_failed:t03_provenance_adapter:empty_scenarios")
+        else:
+            for name, raw_sc in scenarios.items():
+                sc = _as_dict(raw_sc)
+                if (
+                    sc is None
+                    or sc.get("check_passed") is not True
+                    or sc.get("blocked_independent_invariant_ok") is not True
+                ):
+                    violations.append(f"stage_outcome_failed:t03_provenance_adapter:{name}")
+    elif stage_name == "t03_shared_control_contrasts":
+        checks = _as_list(report.get("checks"))
+        if not checks:
+            violations.append("stage_outcome_failed:t03_shared_control_contrasts:empty_checks")
+        else:
+            for idx, raw_chk in enumerate(checks):
+                chk = _as_dict(raw_chk)
+                if chk is None or chk.get("passed") is not True:
+                    violations.append(
+                        f"stage_outcome_failed:t03_shared_control_contrasts:checks[{idx}]"
+                    )
+    elif stage_name == "t04_incremental_refit_sensitivity":
+        scenarios_list = _as_list(report.get("scenarios"))
+        if not scenarios_list:
+            violations.append(
+                "stage_outcome_failed:t04_incremental_refit_sensitivity:empty_scenarios"
+            )
+        else:
+            for idx, raw_sc in enumerate(scenarios_list):
+                sc = _as_dict(raw_sc)
+                refit_chk = _as_dict(sc.get("refit_check")) if sc is not None else None
+                if (
+                    sc is None
+                    or sc.get("expected_checks_passed") is not True
+                    or refit_chk is None
+                    or refit_chk.get("joint_refit_invariant") is not True
+                ):
+                    violations.append(
+                        f"stage_outcome_failed:t04_incremental_refit_sensitivity:scenarios[{idx}]"
+                    )
+    elif stage_name == "t04_negative_transfer_guard":
+        regimes = _as_list(report.get("regimes"))
+        if not regimes:
+            violations.append("stage_outcome_failed:t04_negative_transfer_guard:empty_regimes")
+        else:
+            for idx, raw_reg in enumerate(regimes):
+                reg = _as_dict(raw_reg)
+                if reg is None or reg.get("guard_check_passed") is not True:
+                    violations.append(
+                        f"stage_outcome_failed:t04_negative_transfer_guard:regimes[{idx}]"
+                    )
+    elif stage_name == "t04_sbc_gradient_audit":
+        scenarios_list = _as_list(report.get("scenarios"))
+        if not scenarios_list:
+            violations.append("stage_outcome_failed:t04_sbc_gradient_audit:empty_scenarios")
+        else:
+            for idx, raw_sc in enumerate(scenarios_list):
+                sc = _as_dict(raw_sc)
+                if sc is None or sc.get("expected_checks_passed") is not True:
+                    violations.append(
+                        f"stage_outcome_failed:t04_sbc_gradient_audit:scenarios[{idx}]"
+                    )
+    else:  # t04_derivative_hmc_audit
+        jac = _as_dict(report.get("jacobian_equivalence"))
+        if jac is None or jac.get("passed") is not True:
+            violations.append("stage_outcome_failed:t04_derivative_hmc_audit:jacobian_equivalence")
+        for group_key in ("derivative_audits", "reversibility_audits", "energy_scaling_audits"):
+            group = _as_dict(report.get(group_key))
+            for param in ("centered", "non_centered"):
+                sub = _as_dict(group.get(param)) if group is not None else None
+                if sub is None or sub.get("passed") is not True:
+                    violations.append(
+                        f"stage_outcome_failed:t04_derivative_hmc_audit:{group_key}.{param}"
+                    )
+        funnel_regimes = _as_list(report.get("funnel_regimes"))
+        if not funnel_regimes:
+            violations.append("stage_outcome_failed:t04_derivative_hmc_audit:empty_funnel_regimes")
+        else:
+            for idx, raw_fr in enumerate(funnel_regimes):
+                fr = _as_dict(raw_fr)
+                if fr is None or fr.get("passed") is not True:
+                    violations.append(
+                        f"stage_outcome_failed:t04_derivative_hmc_audit:funnel_regimes[{idx}]"
+                    )
+
+    return violations
+
+
+def validate_stage_outcomes(
+    stage_name: str,
+    parsed_by_name: Mapping[str, object],
+) -> list[str]:
+    """Dispatch stage-specific numerical and invariant acceptance checks."""
+    if stage_name == "t03_cross_disease_inference":
+        return _validate_t03_cross_disease_outcomes(parsed_by_name)
+    if stage_name == "t04_hierarchical_calibration":
+        return _validate_t04_hierarchical_calibration_outcomes(parsed_by_name)
+    if stage_name in AGGREGATE_STAGE_PRIMARY_FILES:
+        return _validate_aggregate_stage_outcomes(stage_name, parsed_by_name)
+    return []
+
+
 def select_stages(
     suite: SuiteChoice,
     specs: Sequence[StageSpec] = STAGE_SPECS,
@@ -277,12 +550,13 @@ def build_stage_command(
     return [python_executable, str(script_path), "--output-json", str(receipt_path), "--check"]
 
 
-def _prepare_output_dir(output_dir: Path) -> None:
+def _prepare_output_dir(output_dir: Path) -> Path:
     if output_dir.is_symlink():
         raise ValueError(f"Output directory must not be a symlink: {output_dir}")
     if output_dir.exists() and not output_dir.is_dir():
         raise ValueError(f"Output path exists and is not a directory: {output_dir}")
     output_dir.mkdir(parents=True, exist_ok=True)
+    return output_dir.resolve()
 
 
 def _stage_environment(repo_root: Path) -> dict[str, str]:
@@ -306,8 +580,10 @@ def run_stage(
     python_executable: str = sys.executable,
 ) -> StageReceipt:
     """Execute one qualification stage and validate its strict JSON and non-promotion flags."""
-    stage_dir = output_dir / spec.name
-    script_path = repo_root / spec.script_relpath
+    resolved_output_dir = output_dir.resolve()
+    resolved_repo_root = repo_root.resolve()
+    stage_dir = resolved_output_dir / spec.name
+    script_path = resolved_repo_root / spec.script_relpath
     violations: list[str] = []
     artifacts: list[ArtifactDigest] = []
     json_verified = 0
@@ -362,8 +638,8 @@ def run_stage(
             capture_output=True,
             text=True,
             timeout=timeout_s,
-            cwd=str(repo_root),
-            env=_stage_environment(repo_root),
+            cwd=str(resolved_repo_root),
+            env=_stage_environment(resolved_repo_root),
         )
         exit_code = int(completed.returncode)
     except (subprocess.TimeoutExpired, OSError) as exc:
@@ -375,9 +651,10 @@ def run_stage(
         violations.append(f"nonzero_exit_code:{exit_code}")
 
     json_errors = 0
+    parsed_by_name: dict[str, object] = {}
     if stage_dir.is_dir():
         for entry in sorted(stage_dir.rglob("*")):
-            rel_path = entry.relative_to(output_dir).as_posix()
+            rel_path = entry.relative_to(resolved_output_dir).as_posix()
             if entry.is_symlink():
                 violations.append(f"symlink_artifact:{rel_path}")
                 continue
@@ -399,6 +676,7 @@ def run_stage(
                     violations.append(f"strict_json_error:{rel_path}:{exc}")
                     continue
                 json_verified += 1
+                parsed_by_name[entry.name] = parsed
                 checked_count, promo_violations = find_promotion_violations(parsed)
                 promotion_checked += checked_count
                 for violation in promo_violations:
@@ -412,6 +690,9 @@ def run_stage(
 
     if exit_code == 0 and json_verified == 0 and json_errors == 0:
         violations.append("no_json_artifacts_emitted")
+
+    if exit_code == 0 and json_errors == 0:
+        violations.extend(validate_stage_outcomes(spec.name, parsed_by_name))
 
     status: StageStatus
     if error_message is not None:
@@ -449,8 +730,8 @@ def run_qualify(
     resolved_root = (
         repo_root.resolve() if repo_root is not None else Path(__file__).resolve().parents[1]
     )
-    _prepare_output_dir(output_dir)
-    receipt_path = output_dir / QUALIFICATION_RECEIPT_NAME
+    resolved_output_dir = _prepare_output_dir(output_dir)
+    receipt_path = resolved_output_dir / QUALIFICATION_RECEIPT_NAME
     if receipt_path.exists() or receipt_path.is_symlink():
         raise FileExistsError(f"Refusing to overwrite existing receipt: {receipt_path}")
 
@@ -458,7 +739,7 @@ def run_qualify(
     stage_receipts = [
         run_stage(
             spec,
-            output_dir,
+            resolved_output_dir,
             repo_root=resolved_root,
             timeout_s=timeout_s,
             python_executable=python_executable,
@@ -548,8 +829,8 @@ def run_admitted_bundle_check(
     output_dir: Path,
 ) -> tuple[int, AdmittedBundleReceipt]:
     """Validate an admitted T03/T04 public cohort manifest and emit a strict JSON receipt."""
-    _prepare_output_dir(output_dir)
-    receipt_path = output_dir / ADMITTED_BUNDLE_RECEIPT_NAME
+    resolved_output_dir = _prepare_output_dir(output_dir)
+    receipt_path = resolved_output_dir / ADMITTED_BUNDLE_RECEIPT_NAME
     if receipt_path.exists() or receipt_path.is_symlink():
         raise FileExistsError(f"Refusing to overwrite existing receipt: {receipt_path}")
 
@@ -568,10 +849,13 @@ def run_admitted_bundle_check(
         violations.append("invalid_expected_sha256:must_be_64_hex_chars")
 
     raw_bytes: bytes | None = None
+    manifest_display_path = str(manifest_path)
     if manifest_path.is_symlink() or not manifest_path.is_file():
         violations.append(f"manifest_missing_or_unreadable:{manifest_path}")
     else:
-        raw_bytes = manifest_path.read_bytes()
+        resolved_manifest = manifest_path.resolve()
+        manifest_display_path = str(resolved_manifest)
+        raw_bytes = resolved_manifest.read_bytes()
         actual_sha256 = sha256_bytes(raw_bytes)
         if expected_valid:
             if actual_sha256 == expected_clean.lower():
@@ -675,8 +959,6 @@ def run_admitted_bundle_check(
                 cohort_a, disease_a, controls_a = parsed_cohorts[idx_a]
                 for idx_b in range(idx_a + 1, len(parsed_cohorts)):
                     cohort_b, disease_b, controls_b = parsed_cohorts[idx_b]
-                    if disease_a == disease_b:
-                        continue
                     overlap = sorted(controls_a & controls_b)
                     if overlap:
                         shared_control_pairs.append(
@@ -700,7 +982,7 @@ def run_admitted_bundle_check(
         schema_version=SCHEMA_VERSION,
         work_package_id=WORK_PACKAGE_ID,
         mode="admitted-bundle-check",
-        manifest_path=str(manifest_path),
+        manifest_path=manifest_display_path,
         expected_sha256=expected_clean,
         actual_sha256=actual_sha256,
         sha256_matched=sha256_matched,
