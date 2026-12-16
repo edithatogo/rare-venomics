@@ -68,3 +68,34 @@ and scope numerical reference checks to their actual fixtures. Whole-project
 REUSE conformance, a software-release DOI and an external certification require
 their own completed checks and provider receipts. No numerical score gate or
 additional required human approver is introduced.
+
+## 17 December — advisory repository decision support
+
+The owner authorises the [decision-support continuation][decision-support]
+within WP-ASSURANCE-01. Existing `A07.operational_maturity` owns operational
+observation; `A05.advanced_verification` owns its relevant qualification.
+Keep the existing dependency graph and milestone statuses.
+
+Cover five related needs: current issue scope and blockers; PR scope, claims
+and advisory labels; receiving reconciliation and overlapping work; CI failure
+grouping; and observed automation identity. Reuse the pinned central context
+engine, local work-package bindings and existing A07 telemetry. Canonical
+readiness and observed evidence remain the inputs to each interpretation.
+
+Phase 1 is a deterministic observer with `model_calls: 0` and
+`writes_performed: false`. It uses bounded public issue/PR metadata and
+current-main push workflow observations. Public outputs contain controlled
+identifiers, categories, canonical statuses, counts and hashes; omit raw issue
+titles, bodies, comments and logs. Reuse the existing A07 schedule and manual
+entry point, add bounded issue events, and keep PR execution to offline tests.
+
+Phase 2 requires adjudicated real-case shadow comparison against the rule
+baseline, with a pinned model and free standard hosted CPU execution at a
+USD 0 service budget. Phase 3 requires a separately tested, additive advisory
+label writer with a finite allowlist, fresh inputs and preserved owner labels.
+Neither phase is accepted by a deterministic or synthetic-only demonstration.
+The central repository's native lifecycle is enabled under its own contract.
+Its synthetic-only triage and model-probe components remain separately scoped;
+this observer does not enable native rare-venomics closure.
+
+[decision-support]: ../../../research/repository-decision-support.md

@@ -555,3 +555,46 @@ repairs do not establish policy adoption or clear the separate SAST hold.
   ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json
 [github-readback]:
   ../../../research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json
+
+## 17 December — decision-support receiving sequence
+
+Continue WP-ASSURANCE-01 under existing A07 and A05 responsibilities using the
+[operating contract][decision-support]. This is one bounded continuation;
+phases do not require separate PRs or a new readiness graph.
+
+The [phase-1 candidate][decision-qualification] implements the bounded observer.
+Real-case semantic evaluation and additive label application remain planned;
+the candidate retains its actual local, independent-review and hosted gates.
+
+1. Bind the actual source, policy, central context engine, package manifest and
+   bounded public GitHub snapshot. Reuse the central `ready` result and
+   manifest loader. Preserve canonical statuses, unknowns, acquisition bounds
+   and source hashes. Exercise malformed, stale and incomplete observations.
+2. Deliver the deterministic observer through the existing A07 workflow and
+   offline PR tests. Reports cover the five recommendation areas at their
+   observed scope, record zero model calls and no writes, and expose no raw
+   issue text or logs. Baseline failures and unavailable outcomes remain
+   visible in the qualification evidence.
+3. Freeze an adjudicated real-case evaluation set for issue scope, PR claims,
+   overlap and CI routing. Compare a pinned model in shadow mode with the
+   deterministic baseline, using free standard hosted CPU execution and a
+   USD 0 service budget. Measure per-category errors, abstention, evidence
+   fidelity and resources; keep related work packages out of opposing splits.
+4. Admit additive advisory labels only after the applicable real-case
+   evaluation and writer controls are accepted. Test allowlists, freshness,
+   preservation of owner labels, idempotency and rejection outcomes. Keep
+   execution labels, issue closure, merge and milestone changes outside this
+   label writer. No phase is complete merely because its plan or fixtures exist.
+5. Review the integrated candidate, apply repairs in the same branch, pass its
+   actual native-hook and applicable hosted gates, then verify changed blobs
+   and receiving main. Retain bounded receiving evidence without marking the
+   parent Assurance package or A07 complete.
+
+The [operating contract][decision-support] separates actual observation,
+semantic evaluation and label application. The central repository's enabled
+native lifecycle and its separate synthetic-only triage/model probes retain
+their own boundaries. Native consumer closure requires its own contract and
+receiving evidence; this continuation does not supply them.
+
+[decision-support]: ../../../research/repository-decision-support.md
+[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md

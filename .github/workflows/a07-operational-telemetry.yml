@@ -9,6 +9,9 @@ on:
       - scripts/a07_ops_telemetry_audit.py
       - scripts/a07_workflow_health_monitor.py
       - scripts/tests/test_a07_workflow_health_monitor.py
+      - scripts/triage_observer.py
+      - scripts/tests/test_triage_observer.py
+      - conductor/triage-policy.json
       - research/qualification/a07-hosted-telemetry-2026-12-16/README.md
   pull_request:
     branches: [main]
@@ -17,7 +20,12 @@ on:
       - scripts/a07_ops_telemetry_audit.py
       - scripts/a07_workflow_health_monitor.py
       - scripts/tests/test_a07_workflow_health_monitor.py
+      - scripts/triage_observer.py
+      - scripts/tests/test_triage_observer.py
+      - conductor/triage-policy.json
       - research/qualification/a07-hosted-telemetry-2026-12-16/README.md
+  issues:
+    types: [opened, edited, reopened]
   schedule:
     - cron: '30 4 * * 1'
   workflow_dispatch:
@@ -45,7 +53,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: a07-operational-telemetry-${{ github.event.pull_request.number || github.ref }}
+  group: a07-operational-telemetry-${{ github.event.pull_request.number || github.event.issue.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -78,6 +86,7 @@ jobs:
           set -euo pipefail
           umask 077
           python3 -m unittest scripts/tests/test_a07_workflow_health_monitor.py -v
+          python3 -m unittest scripts/tests/test_triage_observer.py -v
       - name: Execute A07 workflow health monitor
         shell: bash
         env:
@@ -116,5 +125,64 @@ jobs:
         with:
           name: a07-operational-telemetry-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/a07-operational-telemetry-out/
+          if-no-files-found: error
+          retention-days: 14
+
+  triage-observation:
+    name: Read-only repository triage observation
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+      actions: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout trusted observation source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.15.2'
+      - name: Prepare the existing pinned context engine
+        run: python3 scripts/repo_context.py bootstrap
+      - name: Observe bounded public repository metadata
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          umask 077
+          snapshot_dir="$RUNNER_TEMP/triage-inputs"
+          output_dir="$RUNNER_TEMP/triage-observation"
+          mkdir -p "$snapshot_dir"
+          revision=$(git rev-parse HEAD)
+          api="repos/edithatogo/rare-venomics"
+          gh api --method GET "$api/issues?state=open&sort=updated&direction=desc&per_page=100" \
+            > "$snapshot_dir/issues.json"
+          gh api --method GET "$api/actions/runs?branch=main&event=push&head_sha=$revision&per_page=100" \
+            > "$snapshot_dir/runs.json"
+          python3 scripts/triage_observer.py \
+            --root . --source-revision "$revision" \
+            --issues "$snapshot_dir/issues.json" \
+            --runs "$snapshot_dir/runs.json" --output-dir "$output_dir"
+          cat "$output_dir/triage-observation.md" >> "$GITHUB_STEP_SUMMARY"
+      - name: Preserve controlled observation outputs
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: triage-observation-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/triage-observation/
           if-no-files-found: error
           retention-days: 14
