@@ -1,6 +1,167 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "scope": "synthetic_arithmetic_and_csv_contract_controls",
+  "real_source_run": false,
+  "source_export_qualified": false,
+  "known_nonzero_arithmetic_passed": true,
   "equal_visits_zero_passed": true,
   "visit_swap_sign_reversal_passed": true,
-  "column_permutation_invariance_passed": true
+  "column_permutation_invariance_passed": true,
+  "expected_forward_genes": [
+    {
+      "gene_symbol": "G1",
+      "n_pairs": 2,
+      "median_diff": "0.75",
+      "mean_diff": "0.75",
+      "n_positive": 1,
+      "n_negative": 1,
+      "n_zero": 0
+    },
+    {
+      "gene_symbol": "G2",
+      "n_pairs": 2,
+      "median_diff": "0.5",
+      "mean_diff": "0.5",
+      "n_positive": 1,
+      "n_negative": 0,
+      "n_zero": 1
+    }
+  ],
+  "fixtures": {
+    "equal": {
+      "schema_version": 2,
+      "scope": "caller_declared_synthetic_fixture",
+      "real_source_run": false,
+      "source_export_qualified": false,
+      "unit_label": "difference in invented fixture units",
+      "decimal_precision": 28,
+      "decimal_rounding": "ROUND_HALF_EVEN",
+      "decimal_Emin": -999999,
+      "decimal_Emax": 999999,
+      "overflow_and_underflow_rejected": true,
+      "complete_pairs": 2,
+      "gene_count": 1,
+      "matrix_csv_sha256": "1101a446419ab15a41386c28ef8a88a7d0d85c6b53b207d95d7bdbfe7d6b54e4",
+      "sample_table_sha256": "3a5afd333b3f92d1f9d53664724a4d58af8f6a7dccc1d91a3ee81f307ea7b821",
+      "genes": [
+        {
+          "gene_symbol": "G1",
+          "n_pairs": 2,
+          "median_diff": "0",
+          "mean_diff": "0",
+          "n_positive": 0,
+          "n_negative": 0,
+          "n_zero": 2
+        }
+      ]
+    },
+    "forward": {
+      "schema_version": 2,
+      "scope": "caller_declared_synthetic_fixture",
+      "real_source_run": false,
+      "source_export_qualified": false,
+      "unit_label": "difference in invented fixture units",
+      "decimal_precision": 28,
+      "decimal_rounding": "ROUND_HALF_EVEN",
+      "decimal_Emin": -999999,
+      "decimal_Emax": 999999,
+      "overflow_and_underflow_rejected": true,
+      "complete_pairs": 2,
+      "gene_count": 2,
+      "matrix_csv_sha256": "0b64d408efd97f84e2cbec3037ecb1a36287eae4805741ee5129db22cc19a11c",
+      "sample_table_sha256": "3a5afd333b3f92d1f9d53664724a4d58af8f6a7dccc1d91a3ee81f307ea7b821",
+      "genes": [
+        {
+          "gene_symbol": "G1",
+          "n_pairs": 2,
+          "median_diff": "0.75",
+          "mean_diff": "0.75",
+          "n_positive": 1,
+          "n_negative": 1,
+          "n_zero": 0
+        },
+        {
+          "gene_symbol": "G2",
+          "n_pairs": 2,
+          "median_diff": "0.5",
+          "mean_diff": "0.5",
+          "n_positive": 1,
+          "n_negative": 0,
+          "n_zero": 1
+        }
+      ]
+    },
+    "reverse": {
+      "schema_version": 2,
+      "scope": "caller_declared_synthetic_fixture",
+      "real_source_run": false,
+      "source_export_qualified": false,
+      "unit_label": "difference in invented fixture units",
+      "decimal_precision": 28,
+      "decimal_rounding": "ROUND_HALF_EVEN",
+      "decimal_Emin": -999999,
+      "decimal_Emax": 999999,
+      "overflow_and_underflow_rejected": true,
+      "complete_pairs": 2,
+      "gene_count": 2,
+      "matrix_csv_sha256": "0b64d408efd97f84e2cbec3037ecb1a36287eae4805741ee5129db22cc19a11c",
+      "sample_table_sha256": "4ab7d44e4f81c33cf50e18bdd1100b7cb1cbf3dc7de8bf95c34c2e5efc59859a",
+      "genes": [
+        {
+          "gene_symbol": "G1",
+          "n_pairs": 2,
+          "median_diff": "-0.75",
+          "mean_diff": "-0.75",
+          "n_positive": 1,
+          "n_negative": 1,
+          "n_zero": 0
+        },
+        {
+          "gene_symbol": "G2",
+          "n_pairs": 2,
+          "median_diff": "-0.5",
+          "mean_diff": "-0.5",
+          "n_positive": 0,
+          "n_negative": 1,
+          "n_zero": 1
+        }
+      ]
+    },
+    "permuted": {
+      "schema_version": 2,
+      "scope": "caller_declared_synthetic_fixture",
+      "real_source_run": false,
+      "source_export_qualified": false,
+      "unit_label": "difference in invented fixture units",
+      "decimal_precision": 28,
+      "decimal_rounding": "ROUND_HALF_EVEN",
+      "decimal_Emin": -999999,
+      "decimal_Emax": 999999,
+      "overflow_and_underflow_rejected": true,
+      "complete_pairs": 2,
+      "gene_count": 2,
+      "matrix_csv_sha256": "fc464eeb3336f907940b7b8d686cefc2db345d7c09bac702311cecf23ac05ecd",
+      "sample_table_sha256": "3a5afd333b3f92d1f9d53664724a4d58af8f6a7dccc1d91a3ee81f307ea7b821",
+      "genes": [
+        {
+          "gene_symbol": "G1",
+          "n_pairs": 2,
+          "median_diff": "0.75",
+          "mean_diff": "0.75",
+          "n_positive": 1,
+          "n_negative": 1,
+          "n_zero": 0
+        },
+        {
+          "gene_symbol": "G2",
+          "n_pairs": 2,
+          "median_diff": "0.5",
+          "mean_diff": "0.5",
+          "n_positive": 1,
+          "n_negative": 0,
+          "n_zero": 1
+        }
+      ]
+    }
+  }
 }

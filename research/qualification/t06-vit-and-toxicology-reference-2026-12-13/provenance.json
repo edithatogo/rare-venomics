@@ -1,5 +1,6 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
+  "digest_semantics": "Observed same-buffer SHA-256, not a prospectively pinned response identity",
   "requests": [
     {
       "label": "uniprot:TPSAB1",
@@ -7,15 +8,15 @@
       "status": 200,
       "bytes": 56241,
       "sha256": "09666608db1404bef6c5ed309b846546cd998a0690aa665f87be03e1a957416c",
-      "fetched_at_utc": "2026-12-13T01:56:22.082155+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:16.675666+00:00"
     },
     {
       "label": "clinvar_count:TPSAB1",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=TPSAB1%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 433,
-      "sha256": "5be8c94828b2043f38ab9a8421a5d3c438dbf2816780328f0479aceb8fabb6c6",
-      "fetched_at_utc": "2026-12-13T01:56:22.479564+00:00"
+      "sha256": "7f2a1dbb2975c0f82c8cbc1a6f2b7c75d6e6422928fa53a9fbc6cd8552047d88",
+      "fetched_at_utc": "2026-12-16T09:44:17.420212+00:00"
     },
     {
       "label": "uniprot:KIT",
@@ -23,15 +24,15 @@
       "status": 200,
       "bytes": 185668,
       "sha256": "5a7ee9f7065c3d046f8faab6aee5ce7c91222a9818e3d437c07c1f075bb0e088",
-      "fetched_at_utc": "2026-12-13T01:56:24.891566+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:19.864229+00:00"
     },
     {
       "label": "clinvar_count:KIT",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=KIT%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 429,
-      "sha256": "0fa62f27f9d4cffbc6ead8a99f9ee32140e3a15cc3ab61b5fa9c64cb55db68d6",
-      "fetched_at_utc": "2026-12-13T01:56:25.263278+00:00"
+      "sha256": "c2fe83dfec72f720be51e0c3f967adba2e61924481bb355eb0440a92dc9bb394",
+      "fetched_at_utc": "2026-12-16T09:44:20.625081+00:00"
     },
     {
       "label": "uniprot:F2",
@@ -39,15 +40,15 @@
       "status": 200,
       "bytes": 218694,
       "sha256": "11fd24c5fec8e91fa59fab788fbdd8c0b96776b305ace9e26f6ae27a005c7864",
-      "fetched_at_utc": "2026-12-13T01:56:27.838842+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:23.148346+00:00"
     },
     {
       "label": "clinvar_count:F2",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=F2%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 425,
-      "sha256": "39f543e455956c02ad98af24aed52700edb40fb36b509b599128966b36ea12a8",
-      "fetched_at_utc": "2026-12-13T01:56:28.621067+00:00"
+      "sha256": "a47ea7669cb813c866a3b460d9e67632852a7ca9228d9f22a66bcb0fdbf7021f",
+      "fetched_at_utc": "2026-12-16T09:44:23.914717+00:00"
     },
     {
       "label": "uniprot:F5",
@@ -55,15 +56,15 @@
       "status": 200,
       "bytes": 146895,
       "sha256": "d1f018df77036fd19771a40a47ce5c01530fa96a87f44716414ced499801cb69",
-      "fetched_at_utc": "2026-12-13T01:56:30.986597+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:26.252947+00:00"
     },
     {
       "label": "clinvar_count:F5",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=F5%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 427,
-      "sha256": "cc765688913d730fcdada81cd0a9e8617841cd85781f362171a23addcdb6dacf",
-      "fetched_at_utc": "2026-12-13T01:56:31.782898+00:00"
+      "sha256": "7a02d70a14d489f9bbf0ffea796386c5e0ea98ec2e23b99546f147012bd94369",
+      "fetched_at_utc": "2026-12-16T09:44:27.131773+00:00"
     },
     {
       "label": "uniprot:F10",
@@ -71,15 +72,15 @@
       "status": 200,
       "bytes": 184877,
       "sha256": "24bff39052bdcf71b3059a15c3225ece5145d811376b5d39647ee42ed75c75b8",
-      "fetched_at_utc": "2026-12-13T01:56:34.195183+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:29.571581+00:00"
     },
     {
       "label": "clinvar_count:F10",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=F10%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 428,
-      "sha256": "1de3b1c56d5eedf8e60fa9d5186e2618fdc74c97fd9aa442acbabcca76947eb3",
-      "fetched_at_utc": "2026-12-13T01:56:34.997712+00:00"
+      "sha256": "1320d2c17103982472cc8cb23282620658a8753f1626192798f26314bef71328",
+      "fetched_at_utc": "2026-12-16T09:44:30.319830+00:00"
     },
     {
       "label": "uniprot:FGA",
@@ -87,15 +88,15 @@
       "status": 200,
       "bytes": 115731,
       "sha256": "cf5069ed84facba563f1a1bce5ce0d6fe9da4774f808caf7b80e05b881439304",
-      "fetched_at_utc": "2026-12-13T01:56:37.218440+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:32.548127+00:00"
     },
     {
       "label": "clinvar_count:FGA",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=FGA%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 428,
-      "sha256": "8872d8d0def55522af0ebffad4109aaba29608e89e47150cf8b268fa090488ad",
-      "fetched_at_utc": "2026-12-13T01:56:37.978990+00:00"
+      "sha256": "493f79d980a180f807da557a986c90af5e5096ae4a2d84faf17c3c3f852a9c51",
+      "fetched_at_utc": "2026-12-16T09:44:33.284323+00:00"
     },
     {
       "label": "uniprot:FGB",
@@ -103,15 +104,15 @@
       "status": 200,
       "bytes": 90506,
       "sha256": "176cce808d1af3cf6d07a787d4c4a72e2ec620e29a09e16d8d8100ee7035fe0e",
-      "fetched_at_utc": "2026-12-13T01:56:40.050653+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:35.419947+00:00"
     },
     {
       "label": "clinvar_count:FGB",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=FGB%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 427,
-      "sha256": "30c58cf49369fd53cfaa45af7b0b095469a9b14b7895c35b83f652686ce097a7",
-      "fetched_at_utc": "2026-12-13T01:56:40.805798+00:00"
+      "sha256": "0af49d4e1e01b3fe9be914f4836cbb044f488ba6d187f55d4629e17b09cd78b8",
+      "fetched_at_utc": "2026-12-16T09:44:36.175853+00:00"
     },
     {
       "label": "uniprot:FGG",
@@ -119,15 +120,15 @@
       "status": 200,
       "bytes": 117384,
       "sha256": "740351369f005106970b6be091cd8fd7478da2e56f2c1c2f78cf25a1bd8e5fcb",
-      "fetched_at_utc": "2026-12-13T01:56:43.035657+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:38.408590+00:00"
     },
     {
       "label": "clinvar_count:FGG",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=FGG%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 428,
-      "sha256": "b3733cd36fbcf33accbd6ee173cc5e9793e1879046c0ceca4f9db8783e0ffcfb",
-      "fetched_at_utc": "2026-12-13T01:56:43.795303+00:00"
+      "sha256": "69b7b6cf7be81d77aa3e7f5bc324a5f5b40840011fa0baffbae442aef3a10e73",
+      "fetched_at_utc": "2026-12-16T09:44:39.163196+00:00"
     },
     {
       "label": "uniprot:CYP2D6",
@@ -135,15 +136,15 @@
       "status": 200,
       "bytes": 137609,
       "sha256": "0c8b963c89b8622f05c5bf4c88f7468d28d0536c7b874f808030e92ce93d06e8",
-      "fetched_at_utc": "2026-12-13T01:56:46.082411+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:41.548539+00:00"
     },
     {
       "label": "clinvar_count:CYP2D6",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=CYP2D6%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 433,
-      "sha256": "2b03947950c62d815472fc7194805d102439ff7ea4cb7be605a72ab5dccbc3ec",
-      "fetched_at_utc": "2026-12-13T01:56:46.438006+00:00"
+      "sha256": "e89a87acc7d103dd7c753e857c275a9f4498349bccef5f0d3e8201288daaa385",
+      "fetched_at_utc": "2026-12-16T09:44:42.330282+00:00"
     },
     {
       "label": "uniprot:CYP2C19",
@@ -151,15 +152,15 @@
       "status": 200,
       "bytes": 109423,
       "sha256": "afdf0537fcbf6a8616ac4ac6512f52760b7e3512bb5ca8e354f847b3da630ee6",
-      "fetched_at_utc": "2026-12-13T01:56:48.591946+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:44.529920+00:00"
     },
     {
       "label": "clinvar_count:CYP2C19",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=CYP2C19%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 435,
-      "sha256": "8f862917c3d9d47fd8ff9e47472fbc8f3cc09816b812112268bc10459b4afaf6",
-      "fetched_at_utc": "2026-12-13T01:56:49.336458+00:00"
+      "sha256": "1b6141698f8a47af35186136a50584169da05d9f5620046594148aa29d18e2ac",
+      "fetched_at_utc": "2026-12-16T09:44:45.294479+00:00"
     },
     {
       "label": "uniprot:SLCO1B1",
@@ -167,15 +168,15 @@
       "status": 200,
       "bytes": 111418,
       "sha256": "6d899756210bbed3fe86a31170ec02df9878940bab9ac9c04cce493fe708f140",
-      "fetched_at_utc": "2026-12-13T01:56:51.533570+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:47.524054+00:00"
     },
     {
       "label": "clinvar_count:SLCO1B1",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=SLCO1B1%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 435,
-      "sha256": "ad16cffb21ec559f3646b92ef57341724680bf4082a64c267817bd1d35aa0f6d",
-      "fetched_at_utc": "2026-12-13T01:56:52.267789+00:00"
+      "sha256": "6b1be36136d06e16d07aad61a659a74f33b1ca30c946a2a2ce93334acc9f5c64",
+      "fetched_at_utc": "2026-12-16T09:44:47.933081+00:00"
     },
     {
       "label": "uniprot:HLA-B",
@@ -183,15 +184,15 @@
       "status": 200,
       "bytes": 310522,
       "sha256": "7562d4f10c893063323fe6eca7332958500354cb8440f81ac65166ef2db0e763",
-      "fetched_at_utc": "2026-12-13T01:56:54.881382+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:50.632551+00:00"
     },
     {
       "label": "clinvar_count:HLA-B",
       "url": "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=clinvar&term=HLA-B%5Bgene%5D+AND+pathogenic%5Bclinical_significance%5D&retmax=0&retmode=json",
       "status": 200,
       "bytes": 431,
-      "sha256": "84b5ebf08ddcf38a0c7b7a6eca303f65032f5e6213a43831786bdf415952d5fa",
-      "fetched_at_utc": "2026-12-13T01:56:55.229295+00:00"
+      "sha256": "7f8b2bc01f4bca51070ebb912c3366263a5be5d77dd433a326e6e7315ce332e2",
+      "fetched_at_utc": "2026-12-16T09:44:51.391289+00:00"
     },
     {
       "label": "reactome:Coagulation cascade",
@@ -199,7 +200,7 @@
       "status": 200,
       "bytes": 28261,
       "sha256": "c8fd1358e1aa557a299ee696e1b4c66a8405e49d48b66c140d85917991183fa6",
-      "fetched_at_utc": "2026-12-13T01:56:56.225710+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:53.040065+00:00"
     },
     {
       "label": "reactome:Complement cascade",
@@ -207,7 +208,7 @@
       "status": 200,
       "bytes": 24886,
       "sha256": "e64e1974e500179e7272864c74b77ebd6b532eca0ca913653ee4eea6e9fd6d22",
-      "fetched_at_utc": "2026-12-13T01:56:57.284985+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:54.033210+00:00"
     },
     {
       "label": "reactome:Fc epsilon receptor",
@@ -215,7 +216,7 @@
       "status": 200,
       "bytes": 20493,
       "sha256": "944d7615444fe5d91d28993077f47e89d0d11e5833eab015682e13f4dab43592",
-      "fetched_at_utc": "2026-12-13T01:56:57.855369+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:54.413147+00:00"
     },
     {
       "label": "chembl:epinephrine",
@@ -223,15 +224,15 @@
       "status": 200,
       "bytes": 18193,
       "sha256": "c1d06d0a46f62e4ff2a4ef220117d2d4eb55776797c03cdfe6690d9c3d81ff98",
-      "fetched_at_utc": "2026-12-13T01:56:59.261613+00:00"
+      "fetched_at_utc": "2026-12-16T09:44:56.593638+00:00"
     },
     {
       "label": "openfda:epinephrine_label_count",
       "url": "https://api.fda.gov/drug/label.json?search=openfda.generic_name:epinephrine&limit=1",
       "status": 200,
       "bytes": 34081,
-      "sha256": "ec5b65650b4a6d9eb4ac2254d47b5a4e447a9fa1bb5438bd7635590f8bcc8675",
-      "fetched_at_utc": "2026-12-13T01:57:00.499222+00:00"
+      "sha256": "13f88f4e632c7904e46c507a3665cd6bed30070f8bb9c1daf937886a3e820145",
+      "fetched_at_utc": "2026-12-16T09:44:57.787163+00:00"
     }
   ]
 }
