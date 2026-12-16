@@ -1,0 +1,341 @@
+{
+  "schema_version": 1,
+  "work_package_id": "WP-T04-DERIVATIVE-HMC-AUDIT-01",
+  "track": "T04.08",
+  "scope": "Offline T04.08 derivative, Hessian, symplectic Leapfrog HMC, and centered vs. non-centered Neal's funnel geometry qualification",
+  "promotes_t04_results": false,
+  "admits_real_cohorts": false,
+  "seed": 20261215,
+  "input_sha256": "43fdf6becad98d8acf7d9e9235a02ce7d398154352a82eb925f8350dd0ae6e7d",
+  "all_checks_passed": true,
+  "jacobian_equivalence": {
+    "n_points": 6,
+    "max_abs_err": 3.552713678800501e-15,
+    "tolerance": 1e-12,
+    "passed": true,
+    "points": [
+      {
+        "point_index": 0,
+        "mu": 0.0,
+        "eta": -2.2,
+        "tau": 0.11080315836233387,
+        "centered_log_density": 3.833442820712552,
+        "non_centered_log_density": -7.16655717928745,
+        "jacobian_shift": -11.0,
+        "abs_err": 1.7763568394002505e-15,
+        "passed": true
+      },
+      {
+        "point_index": 1,
+        "mu": 0.45,
+        "eta": -0.75,
+        "tau": 0.4723665527410147,
+        "centered_log_density": -14.406688674884789,
+        "non_centered_log_density": -18.156688674884787,
+        "jacobian_shift": -3.75,
+        "abs_err": 3.552713678800501e-15,
+        "passed": true
+      },
+      {
+        "point_index": 2,
+        "mu": -0.7,
+        "eta": 0.15,
+        "tau": 1.161834242728283,
+        "centered_log_density": -48.943432942413295,
+        "non_centered_log_density": -48.193432942413295,
+        "jacobian_shift": 0.75,
+        "abs_err": 0.0,
+        "passed": true
+      },
+      {
+        "point_index": 3,
+        "mu": 1.1,
+        "eta": 0.85,
+        "tau": 2.3396468519259908,
+        "centered_log_density": -117.18048830230637,
+        "non_centered_log_density": -112.93048830230637,
+        "jacobian_shift": 4.25,
+        "abs_err": 0.0,
+        "passed": true
+      },
+      {
+        "point_index": 4,
+        "mu": -1.25,
+        "eta": -1.5,
+        "tau": 0.22313016014842982,
+        "centered_log_density": -58.38260270376888,
+        "non_centered_log_density": -65.88260270376888,
+        "jacobian_shift": -7.5,
+        "abs_err": 0.0,
+        "passed": true
+      },
+      {
+        "point_index": 5,
+        "mu": 0.2,
+        "eta": 1.2,
+        "tau": 3.3201169227365472,
+        "centered_log_density": -494.16728575788676,
+        "non_centered_log_density": -488.16728575788676,
+        "jacobian_shift": 6.0,
+        "abs_err": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "derivative_audits": {
+    "centered": {
+      "parameterization": "centered",
+      "n_points": 6,
+      "ad_grad_max_abs_err": 1.1102230246251565e-15,
+      "ad_hessian_max_abs_err": 1.7763568394002505e-15,
+      "fd_grad_max_abs_err": 3.8463099372165743e-10,
+      "fd_hessian_max_abs_err": 7.1766851261756415e-06,
+      "grad_max_abs_err": 3.8463099372165743e-10,
+      "hessian_max_abs_err": 7.1766851261756415e-06,
+      "ad_grad_tol": 1e-11,
+      "ad_hess_tol": 1e-11,
+      "fd_grad_tol": 1e-06,
+      "fd_hess_tol": 0.0001,
+      "passed": true
+    },
+    "non_centered": {
+      "parameterization": "non_centered",
+      "n_points": 6,
+      "ad_grad_max_abs_err": 4.440892098500626e-16,
+      "ad_hessian_max_abs_err": 2.842170943040401e-14,
+      "fd_grad_max_abs_err": 1.8162609194405377e-09,
+      "fd_hessian_max_abs_err": 9.031861509356531e-06,
+      "grad_max_abs_err": 1.8162609194405377e-09,
+      "hessian_max_abs_err": 9.031861509356531e-06,
+      "ad_grad_tol": 1e-11,
+      "ad_hess_tol": 1e-11,
+      "fd_grad_tol": 1e-06,
+      "fd_hess_tol": 0.0001,
+      "passed": true
+    }
+  },
+  "reversibility_audits": {
+    "centered": {
+      "parameterization": "centered",
+      "eps": 0.02,
+      "n_steps": 20,
+      "n_trajectories": 3,
+      "reversibility_max_err": 4.440892098500626e-16,
+      "tolerance": 1e-11,
+      "passed": true
+    },
+    "non_centered": {
+      "parameterization": "non_centered",
+      "eps": 0.02,
+      "n_steps": 20,
+      "n_trajectories": 3,
+      "reversibility_max_err": 1.4155343563970746e-15,
+      "tolerance": 1e-11,
+      "passed": true
+    }
+  },
+  "energy_scaling_audits": {
+    "centered": {
+      "parameterization": "centered",
+      "total_time": 0.4,
+      "levels": [
+        {
+          "eps": 0.04,
+          "n_steps": 10,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.054607726027551706,
+          "max_abs_delta_h": 0.09276099279073335
+        },
+        {
+          "eps": 0.02,
+          "n_steps": 20,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.013658106923821597,
+          "max_abs_delta_h": 0.023212121287865983
+        },
+        {
+          "eps": 0.01,
+          "n_steps": 40,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.0034149067885671514,
+          "max_abs_delta_h": 0.005804383877276109
+        },
+        {
+          "eps": 0.005,
+          "n_steps": 80,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.000853750359082639,
+          "max_abs_delta_h": 0.001451180357111781
+        },
+        {
+          "eps": 0.0025,
+          "n_steps": 160,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.0002134390672120882,
+          "max_abs_delta_h": 0.0003628003602536012
+        }
+      ],
+      "pairwise_orders": [
+        1.9993475480775997,
+        1.9998394281954057,
+        1.9999600147309722,
+        1.9999900135208277
+      ],
+      "fitted_order": 1.999807345197599,
+      "asymptotic_order": 1.9999900135208277,
+      "order_bounds": [
+        1.85,
+        2.15
+      ],
+      "passed": true
+    },
+    "non_centered": {
+      "parameterization": "non_centered",
+      "total_time": 0.4,
+      "levels": [
+        {
+          "eps": 0.04,
+          "n_steps": 10,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.03812888916847257,
+          "max_abs_delta_h": 0.07865046437514067
+        },
+        {
+          "eps": 0.02,
+          "n_steps": 20,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.009277491294321058,
+          "max_abs_delta_h": 0.0192198014151721
+        },
+        {
+          "eps": 0.01,
+          "n_steps": 40,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.0023038270920731443,
+          "max_abs_delta_h": 0.004778047602510327
+        },
+        {
+          "eps": 0.005,
+          "n_steps": 80,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.0005749909734997042,
+          "max_abs_delta_h": 0.0011928423448672731
+        },
+        {
+          "eps": 0.0025,
+          "n_steps": 160,
+          "total_time": 0.4,
+          "mean_abs_delta_h": 0.00014368747146953353,
+          "max_abs_delta_h": 0.0002981064235605402
+        }
+      ],
+      "pairwise_orders": [
+        2.039077853525913,
+        2.009702299139223,
+        2.0024212298207424,
+        2.0006050335922563
+      ],
+      "fitted_order": 2.0115736361116237,
+      "asymptotic_order": 2.0006050335922563,
+      "order_bounds": [
+        1.85,
+        2.15
+      ],
+      "passed": true
+    }
+  },
+  "funnel_regimes": [
+    {
+      "regime": "low_information_neals_funnel",
+      "description": "Weak likelihood (sigma_k >> tau) creates a steep Neal's funnel neck; non-centered parameterization must eliminate divergences.",
+      "expected_winner": "non_centered",
+      "observed_winner": "non_centered",
+      "k_groups": 8,
+      "sigma_range": [
+        2.8,
+        4.0
+      ],
+      "centered": {
+        "parameterization": "centered",
+        "eps": 0.14,
+        "n_steps": 12,
+        "n_trajectories": 200,
+        "divergence_threshold": 10.0,
+        "acceptance_rate": 0.7600837930459334,
+        "divergence_count": 25,
+        "overflow_count": 9,
+        "max_abs_delta_h": 2.5164616190005125e+45,
+        "max_finite_abs_delta_h": 2.5164616190005125e+45,
+        "min_eta_reached": -1.6743989885169066,
+        "reversibility_max_err": 1.1102230246251565e-16,
+        "grad_max_abs_err": 2.034639123849047e-11,
+        "hessian_max_abs_err": 9.172185819750212e-07,
+        "derivative_audit_passed": true
+      },
+      "non_centered": {
+        "parameterization": "non_centered",
+        "eps": 0.14,
+        "n_steps": 12,
+        "n_trajectories": 200,
+        "divergence_threshold": 10.0,
+        "acceptance_rate": 0.990767291005159,
+        "divergence_count": 0,
+        "overflow_count": 0,
+        "max_abs_delta_h": 0.1328480872831932,
+        "max_finite_abs_delta_h": 0.1328480872831932,
+        "min_eta_reached": -12.371517341948957,
+        "reversibility_max_err": 6.938893903907228e-18,
+        "grad_max_abs_err": 3.6249447887826136e-11,
+        "hessian_max_abs_err": 1.1466174603125268e-06,
+        "derivative_audit_passed": true
+      },
+      "passed": true
+    },
+    {
+      "regime": "high_information_data_dominated",
+      "description": "Strong likelihood (sigma_k << tau) tightly pins theta_k near y_k; centered parameterization avoids curved ridge divergences.",
+      "expected_winner": "centered",
+      "observed_winner": "centered",
+      "k_groups": 8,
+      "sigma_range": [
+        0.05,
+        0.08
+      ],
+      "centered": {
+        "parameterization": "centered",
+        "eps": 0.04,
+        "n_steps": 12,
+        "n_trajectories": 200,
+        "divergence_threshold": 10.0,
+        "acceptance_rate": 0.9109030412130542,
+        "divergence_count": 0,
+        "overflow_count": 0,
+        "max_abs_delta_h": 0.7985319457744211,
+        "max_finite_abs_delta_h": 0.7985319457744211,
+        "min_eta_reached": -0.42617997712550804,
+        "reversibility_max_err": 0.0,
+        "grad_max_abs_err": 5.800249169851668e-12,
+        "hessian_max_abs_err": 1.1567769320208754e-07,
+        "derivative_audit_passed": true
+      },
+      "non_centered": {
+        "parameterization": "non_centered",
+        "eps": 0.04,
+        "n_steps": 12,
+        "n_trajectories": 200,
+        "divergence_threshold": 10.0,
+        "acceptance_rate": 0.0003734801917314231,
+        "divergence_count": 199,
+        "overflow_count": 1,
+        "max_abs_delta_h": 1000000000000.0,
+        "max_finite_abs_delta_h": 62935.22197827439,
+        "min_eta_reached": 0.2,
+        "reversibility_max_err": 0.0,
+        "grad_max_abs_err": 4.736877556865693e-12,
+        "hessian_max_abs_err": 1.1035783018087386e-05,
+        "derivative_audit_passed": true
+      },
+      "passed": true
+    }
+  ]
+}
