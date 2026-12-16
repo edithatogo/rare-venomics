@@ -1,13 +1,13 @@
 {
   "id": "WP-T04-DERIVATIVE-HMC-AUDIT-01",
   "objective": "Implement the offline T04.08 derivative, exact Hessian, symplectic Leapfrog HMC, and centered vs. non-centered Neal's funnel geometry qualification harness for normal-normal hierarchical models (eta = log(tau) with exact log-Jacobian) using Python 3.11+ standard library only, without admitting real cohorts or promoting T04.results.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T04.results"
   ],
   "integrator": "root",
   "branch": "feat/t04-derivative-hmc-audit-20261215",
-  "pull_request": null,
+  "pull_request": 339,
   "acceptance": [
     "Implement exact analytic gradients and Hessians, forward-mode hyperdual AD gradients and Hessians, and centered finite-difference gradient/Hessian parity checks for both centered (theta_k ~ N(mu, tau^2)) and non-centered (z_k ~ N(0, 1), theta_k = mu + tau * z_k) normal-normal hierarchical parameterizations with eta = log(tau) and exact log-Jacobian.",
     "Verify exact log-density equivalence between centered and non-centered parameterizations modulo the K * eta change-of-variables log-Jacobian.",
@@ -53,6 +53,18 @@
       "kind": "implementation",
       "path": "research/qualification/t04-derivative-hmc-audit-2026-12-15/README.md",
       "sha256": "0f34f86f782477fd77c3b55eee39a0ebcfb9fbb3aeefbc50b80cdde7fc448e5f"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "520e9ec62e07c8e23c450a9c0c1e9fd65cbc1ee6"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "869d86e508b5e46e94c3092330bf5c4ad3fa3305"
     }
   ],
   "exclusions": [

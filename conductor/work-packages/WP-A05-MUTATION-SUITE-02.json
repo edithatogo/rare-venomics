@@ -1,7 +1,7 @@
 {
   "id": "WP-A05-MUTATION-SUITE-02",
   "objective": "Expand A05.advanced_verification with a deterministic, fail-closed in-memory fault-seeding mutation audit covering 12 statistical and safety invariants across six production Wave 5-7 verification harnesses without mutating production bytes on disk.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A05.advanced_verification"
   ],
@@ -64,6 +64,18 @@
       "path": "scripts/tests/test_a05_statistical_mutation_audit.py",
       "sha256": "761c97c5de12b5ff3f667c8554737081310e8a0910dbf5d34f0c7c6b2c30cdee",
       "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "8762f34372feb156134806da70d6313e79b0761e"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "7990812601aeccee23a62c691e444f80178de062"
     }
   ],
   "exclusions": [

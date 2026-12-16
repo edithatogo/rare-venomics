@@ -1,7 +1,7 @@
 {
   "id": "WP-T07-INFERENCE-PARITY-01",
   "objective": "Provide a deterministic, fail-closed offline T07.04 moderated linear-model (limma lmFit + eBayes + full-family BH) inference parity qualification harness in pure Python 3.11+ standard library without promoting T07, promoting milestones, or admitting real cohorts.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T07.selected_backend",
     "T00.strict_code"
@@ -67,6 +67,18 @@
       "path": "research/qualification/t07-inference-parity-2026-12-15/README.md",
       "sha256": "f0317d96cd65ec650cd274c48d05370e792565fae12b6102523ced79628a529c",
       "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "127ac4a02cdd36359c85cb91b2a11c9ae30daa0b"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "6ff7c3d354cf0d52372a86515a87f63f54093c70"
     }
   ],
   "exclusions": [
