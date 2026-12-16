@@ -1,0 +1,119 @@
+{
+  "schema_version": 2,
+  "review_id": "repository-decision-support-2026-12-17",
+  "candidate_revision": "a615dee9ec0462b770a2552c9fd1f093f53414d6 plus the enumerated working candidate hashes",
+  "scope": "Phase-1 deterministic repository observation, code and workflow only; scientific roles R01-R04 not applicable because no research data or analysis changes.",
+  "execution_mode": "Actual separate read-only agent contexts; same inherited model, not independent human or heterogeneous-model review.",
+  "reviewers": [
+    {
+      "agent": "/root/actions_model_options",
+      "role_id": "R05",
+      "authored_implementation": false,
+      "execution": "23 unit tests independently passed under Python 3.12.16 with PYTHONWARNINGS=error; independently rendered both contradictory CI states."
+    },
+    {
+      "agent": "/root/issue_triage_opportunities",
+      "role_id": "R06",
+      "authored_implementation": false,
+      "authored_scope_docs": true,
+      "execution": "Actual pinned-engine offline observation over 71 milestones and 90 packages plus nine helper falsifications passed; did not review own docs as independent evidence."
+    }
+  ],
+  "reviewed_implementation_hashes": {
+    "scripts/triage_observer.py": "21d201aa34b20031c9cf789e63adf5ad0f114f68b5dc72065c730ef8e9c2dab3",
+    "scripts/tests/test_triage_observer.py": "940a3874f80a29958d84666d0debdbbfec92b71c5db9c499ca88c880d9edae36",
+    ".github/workflows/a07-operational-telemetry.yml": "12e9d780f36faa5384809c90fa96bb10c3b035b71273647856c1258ab82a63a3",
+    "conductor/triage-policy.json": "d1fdbfa747439bdd0eb9bb7a418169cbcb1b3cee107a67dfcc5c053c81cf1734",
+    "research/repository-decision-support.md": "8426dd8d7418093c9d1ead884614d22700992b3ac300129672f7b35afff37683"
+  },
+  "findings": [
+    {
+      "id": "TRIAGE-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Observation time and lineage",
+      "evidence": [
+        "scripts/triage_observer.py:observe",
+        "scripts/tests/test_triage_observer.py:test_canonical_readiness_is_reused_and_does_not_become_authority"
+      ],
+      "observation": "Initial output lacked processing time.",
+      "interpretation": "Clarify the tested observation boundary without granting write or acceptance authority.",
+      "recommended_action": "Added observed_at_utc and actual observer digest; freshness stays unverified.",
+      "status": "resolved"
+    },
+    {
+      "id": "TRIAGE-02",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Edited issue coverage",
+      "evidence": [
+        ".github/workflows/a07-operational-telemetry.yml",
+        "research/repository-decision-support.md"
+      ],
+      "observation": "Creation-time sorting could omit an old edited issue.",
+      "interpretation": "Clarify the tested observation boundary without granting write or acceptance authority.",
+      "recommended_action": "Collector now sorts by updated descending and documents bounded concurrent-update coverage.",
+      "status": "resolved"
+    },
+    {
+      "id": "TRIAGE-03",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Contradictory CI state",
+      "evidence": [
+        "scripts/triage_observer.py:_runs",
+        "scripts/triage_observer.py:render_markdown",
+        "scripts/tests/test_triage_observer.py"
+      ],
+      "observation": "Initial implementation accepted in_progress/success and completed/null unchanged.",
+      "interpretation": "Clarify the tested observation boundary without granting write or acceptance authority.",
+      "recommended_action": "Both now expose unknown observed outcome and inconsistent state in JSON and Markdown.",
+      "status": "resolved"
+    },
+    {
+      "id": "TRIAGE-04",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Page and dirty-context semantics",
+      "evidence": [
+        "research/repository-decision-support.md"
+      ],
+      "observation": "A supplied short page is not a remote inventory; enumerated local hashes do not bind every dirty context document.",
+      "interpretation": "Clarify the tested observation boundary without granting write or acceptance authority.",
+      "recommended_action": "Operating contract now explicitly bounds reported_page_complete and dirty-context provenance.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "No remaining material finding for bounded observation; hosted current-candidate and receiving-main verification remain mandatory.",
+  "limitations": [
+    "No real-case classification accuracy or semantic-model comparison established.",
+    "No label writer, issue closure, scientific acceptance or execution eligibility qualified.",
+    "Local synthetic and supplied public snapshot checks do not establish provider freshness or an exhaustive remote inventory.",
+    "Final documentation clarifications were integrated by root after the code reviewers reported; code and tests were unchanged."
+  ],
+  "evidence": [
+    "scripts/tests/test_triage_observer.py",
+    "candidate.json"
+  ],
+  "adversarial_findings": [
+    "Malformed and duplicate metadata refused.",
+    "Provider prose markers absent from controlled outputs.",
+    "Foreign and wrong-revision runs excluded.",
+    "A central response asserting write authority refused.",
+    "Inconsistent CI status/conclusion pairs retained as unknown."
+  ],
+  "strongest_alternative_explanation": "A simple rule baseline may provide most useful routing at this repository scale; later model evaluation may legitimately retain it. Short pages and dirty development receipts have visible scope limits rather than universal inventory or acceptance authority.",
+  "attempted_falsification": {
+    "actual": [
+      "Independent 23-test replay",
+      "Two contradictory-state Markdown probes",
+      "Actual pinned-engine observation with synthetic provider markers",
+      "Nine governance and identity helper probes"
+    ],
+    "unexecuted": [
+      "Semantic model accuracy comparison",
+      "Hosted receiving verification at preparation"
+    ]
+  },
+  "decision_impact": "Receive observation only after existing native and hosted gates; retain the separate model-evaluation and additive-label acceptance stages."
+}

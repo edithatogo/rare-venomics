@@ -94,3 +94,25 @@ A01–A08 remain open where their specific acceptance evidence is incomplete.
 [Current evidence and acceptance]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
 [followthrough]:
   ../../../research/qualification/assurance-followthrough-2026-12-16/README.md
+
+## Advisory decision support — 17 December 2026
+
+The owner-directed [repository decision-support continuation][decision-support]
+extends WP-ASSURANCE-01 under existing A07 and A05 responsibilities. It covers
+issue scope, PR classification, receiving and overlap, CI routing, and observed
+automation identity. The initial receiving boundary is a deterministic public
+metadata observer through the existing A07 workflow, with no model calls or
+GitHub writes.
+
+The [qualification record][decision-qualification] retains the implementation,
+baseline failures, review repairs and receiving requirements.
+
+The [plan](plan.md#17-december--decision-support-receiving-sequence) retains
+separate acceptance for adjudicated real-case model evaluation and additive
+advisory labels. Free standard hosted CPU execution and a USD 0 service budget
+apply. Public reports omit raw issue text and logs. Current dependency statuses,
+scientific acceptance and the native consumer closure contract retain their
+existing authority; broader A01–A08 work remains open.
+
+[decision-support]: ../../../research/repository-decision-support.md
+[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
