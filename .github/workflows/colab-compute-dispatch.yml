@@ -69,6 +69,8 @@ jobs:
       DISPATCH_MODE: ${{ inputs.mode || 'dry-run' }}
       DISPATCH_MAX_CU: ${{ inputs.max_cu_estimate || '5.0' }}
       DISPATCH_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds || '900' }}
+      GITHUB_RUN_ID_STR: ${{ github.run_id }}
+      GITHUB_RUN_ATTEMPT_STR: ${{ github.run_attempt }}
     steps:
       - name: Audit runner egress
         uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
@@ -85,12 +87,13 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      - name: Run credential-free controls and generate dispatch plan
+      - name: Run credential-free controls, generate plan, and verify bundled launcher
         shell: bash
         run: |
           set -euo pipefail
           umask 077
           out_dir="${RUNNER_TEMP}/colab-preflight"
+          session_name="rv-gh-${GITHUB_RUN_ID_STR}-${GITHUB_RUN_ATTEMPT_STR}"
           mkdir -p "$out_dir"
           PYTHONWARNINGS=error python3 scripts/colab_compute_dispatch.py \
             verify-controls \
@@ -102,8 +105,12 @@ jobs:
             --profile "$DISPATCH_PROFILE" \
             --max-cu "$DISPATCH_MAX_CU" \
             --timeout-seconds "$DISPATCH_TIMEOUT_SECONDS" \
+            --session-name "$session_name" \
             --repo-root . \
-            --out "${out_dir}/dispatch-plan.json"
+            --out "${out_dir}/dispatch-plan.json" \
+            --emit-launcher "${out_dir}/colab-launcher.py"
+          PYTHONWARNINGS=error python3 "${out_dir}/colab-launcher.py" \
+            --check-bundle > "${out_dir}/launcher-bundle-check.json"
       - name: Upload sanitized dispatch plan
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
@@ -174,13 +181,14 @@ jobs:
               sys.exit(1)
           print("Verified COLAB_ADC_JSON structure (content redacted).")
           PY
-      - name: Build validated plan and install pinned google-colab-cli
+      - name: Build validated plan, bundle launcher, and install pinned google-colab-cli
         shell: bash
         run: |
           set -euo pipefail
           umask 077
           live_dir="${RUNNER_TEMP}/colab-live"
           venv_dir="${RUNNER_TEMP}/colab-venv"
+          session_name="rv-gh-${GITHUB_RUN_ID_STR}-${GITHUB_RUN_ATTEMPT_STR}"
           mkdir -p "$live_dir"
           PYTHONWARNINGS=error python3 scripts/colab_compute_dispatch.py \
             plan \
@@ -188,8 +196,12 @@ jobs:
             --profile "$DISPATCH_PROFILE" \
             --max-cu "$DISPATCH_MAX_CU" \
             --timeout-seconds "$DISPATCH_TIMEOUT_SECONDS" \
+            --session-name "$session_name" \
             --repo-root . \
-            --out "${live_dir}/dispatch-plan.json"
+            --out "${live_dir}/dispatch-plan.json" \
+            --emit-launcher "${live_dir}/colab-launcher.py"
+          PYTHONWARNINGS=error python3 "${live_dir}/colab-launcher.py" \
+            --check-bundle > "${live_dir}/launcher-bundle-check.json"
           uv venv --python python3 "$venv_dir"
           uv pip install \
             --python "${venv_dir}/bin/python" \
@@ -203,7 +215,6 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          live_dir="${RUNNER_TEMP}/colab-live"
           venv_dir="${RUNNER_TEMP}/colab-venv"
           adc_file="${RUNNER_TEMP}/colab-adc.json"
           printf '%s' "$COLAB_ADC_JSON" > "$adc_file"
@@ -252,7 +263,7 @@ jobs:
           )
           sys.exit(rc)
           PY
-      - name: Cleanup Colab runtime and shred temporary credentials
+      - name: Cleanup owned Colab session and shred temporary credentials
         if: always()
         shell: bash
         run: |
@@ -327,7 +338,9 @@ jobs:
               "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT_STR", ""),
               "workload": os.environ.get("DISPATCH_WORKLOAD", ""),
               "profile": os.environ.get("DISPATCH_PROFILE", ""),
+              "session_name": plan.get("session_name"),
               "cli_package": plan.get("cli_package", "google-colab-cli==0.8.1"),
+              "launcher_sha256": plan.get("launcher_sha256"),
               "plan_sha256": plan.get("plan_sha256"),
               "execution_attempted": exec_status["execution_attempted"],
               "execution_exit_code": exec_status["execution_exit_code"],

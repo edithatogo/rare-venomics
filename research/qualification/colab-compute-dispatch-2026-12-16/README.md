@@ -7,18 +7,19 @@ Promotion state: `promotes_scientific_milestone: false`,
 
 ## Owned Deliverables
 
-- `scripts/colab_compute_dispatch.py`: pure stdlib planner and control suite.
+- `scripts/colab_compute_dispatch.py`: pure stdlib planner, bundler, and tests.
 - `scripts/tests/test_colab_compute_dispatch.py`: branch-covered unit tests.
 - `.github/workflows/colab-compute-dispatch.yml`: preflight and opt-in workflow.
 - `research/qualification/colab-compute-dispatch-2026-12-16/README.md`: runbook.
 
 ## Allowlisted Public Workloads
 
-Only five public or synthetic workloads are permitted:
+Only five self-contained public or synthetic workloads are permitted:
 
-- `t02-regional-resampling`: `scripts/t02_regional_covariance_audit.py`
-  (synthetic regional covariance calibration).
+- `t02-regional-resampling`: `scripts/t02_dmr_pathway_harness.py`
+  (synthetic regional resampling and pathway calibration harness).
 - `t03-t04-hierarchical-calibration`: `scripts/t04_hierarchical_calibration.py`
+  plus bundled `scripts/t02_dmr_pathway_harness.py`
   (synthetic cross-disease and hierarchical calibration).
 - `t05-cross-modal-baselines`: `scripts/t05_cross_modal_baselines.py`
   (synthetic cross-modal paired baseline harness).
@@ -29,6 +30,22 @@ Only five public or synthetic workloads are permitted:
 
 No clinical narratives, patient text, dbGaP files, controlled-access exports,
 or personal genotype datasets are permitted on Colab.
+
+## Remote Module Bundling and CLI Contract
+
+`google-colab-cli==0.8.1` executes a single local Python file body on the
+remote Colab runtime (`colab --auth adc run --session <name> ... <script.py>`)
+and does not upload the repository tree. When `--repo-root` is supplied,
+`scripts/colab_compute_dispatch.py plan` emits a deterministic, revision-bound
+bootstrap launcher (`colab-launcher.py`) alongside `dispatch-plan.json`:
+
+- Embeds every declared module source (base64 + SHA-256) for the workload.
+- Unpacks into a private `tempfile.TemporaryDirectory` on the remote VM.
+- Verifies every module SHA-256 fail-closed before setting `PYTHONPATH`.
+- Supports `--check-bundle` for credential-free preflight smoke verification.
+- Uses global `--auth adc` for unattended `GOOGLE_APPLICATION_CREDENTIALS`
+  execution and tears down only the owned session via top-level
+  `colab --auth adc stop --session <name>` (never `delete --all --yes`).
 
 ## Allowlisted Colab Profiles
 
@@ -52,6 +69,7 @@ Profiles match account discovery run `48650524191` recorded in
 - Ineligible or unknown profiles (including `cuda-h100` and `H100`).
 - `--high-mem` combined with TPU (`tpu-v5e1`) or standard-shape GPU profiles.
 - Unknown workloads outside the five allowlisted public identifiers.
+- Invalid session names or non-`.py` launcher paths.
 - `max_cu_estimate <= 0`, `> 5.0`, or non-finite values.
 - `timeout_seconds < 60` or `> 1800`.
 - `parallel_runtimes != 1`, `allow_fallback=True`, or `allow_retry=True`.
@@ -67,8 +85,9 @@ Default mode is credential-free `dry-run`:
 - Triggered automatically on `push` to `main` for the four owned files
   (runs `preflight` only).
 - Triggered manually via `workflow_dispatch` with `mode: dry-run`.
-- Runs `verify-controls` and `plan` against
-  [execution-profiles.json](../../experiments/execution-profiles.json).
+- Runs `verify-controls`, builds `dispatch-plan.json` + `colab-launcher.py`
+  against [execution-profiles.json](../../experiments/execution-profiles.json),
+  and runs `colab-launcher.py --check-bundle` locally.
 - Uploads sanitized `dispatch-plan.json` (`retention-days: 14`).
 
 ## Live Colab Opt-In Setup
@@ -84,9 +103,11 @@ Live execution stays disabled by default and requires all six gates:
 
 During `live-colab`, the runner installs pinned `google-colab-cli==0.8.1` with
 `--only-binary=:all:` inside an isolated `$RUNNER_TEMP` virtual environment,
-writes temporary ADC credentials under `umask 077`, runs the bounded command
-from `dispatch-plan.json`, executes guaranteed `if: always()` runtime cleanup
-and temporary credential shredding, and uploads a sanitized receipt.
+writes temporary ADC credentials under `umask 077`, runs the bounded
+`colab --auth adc run --session <name> ... colab-launcher.py` command from
+`dispatch-plan.json`, executes guaranteed `if: always()` owned-session teardown
+(`colab --auth adc stop --session <name>`) plus temporary credential shredding,
+and uploads a sanitized receipt.
 
 ## Alternative Producer Route
 

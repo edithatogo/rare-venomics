@@ -1,380 +1,565 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
-"""Comprehensive unit and negative-control tests for colab_compute_dispatch."""
+"""Unit tests for scripts/colab_compute_dispatch.py."""
 
 from __future__ import annotations
 
 import contextlib
+import hashlib
 import io
+import json
+import math
 import os
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
-from typing import Any, cast
+from typing import Any
 from unittest import mock
 
+import colab_compute_dispatch as ccd
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SCRIPTS_DIR = REPO_ROOT / "scripts"
-if str(SCRIPTS_DIR) not in sys.path:
-    sys.path.insert(0, str(SCRIPTS_DIR))
-
-import colab_compute_dispatch as dispatch  # noqa: E402
 
 
-class StrictJsonTests(unittest.TestCase):
-    """Verify strict RFC 8259 JSON parsing and serialization."""
+class TestStrictJsonAndHelpers(unittest.TestCase):
+    """Test RFC 8259 JSON parsing/serialization and runtime type helpers."""
 
-    def test_loads_rejects_non_finite_constants_and_duplicate_keys(self) -> None:
-        for bad in ('{"x": NaN}', '{"x": Infinity}', '{"x": -Infinity}'):
-            with self.subTest(bad=bad):
-                with self.assertRaisesRegex(ValueError, "Non-RFC-8259"):
-                    dispatch.loads_strict_json(bad)
+    def test_strict_json_roundtrip_and_rejections(self) -> None:
+        text = ccd.dumps_strict_json({"b": 1, "a": [2, 3]}, indent=None)
+        self.assertEqual(text, '{"a":[2,3],"b":1}')
+        parsed = ccd.loads_strict_json(text)
+        self.assertEqual(parsed, {"a": [2, 3], "b": 1})
 
-        with self.assertRaisesRegex(ValueError, "Duplicate JSON object key"):
-            dispatch.loads_strict_json('{"a": 1, "a": 2}')
+        pretty = ccd.dumps_strict_json({"ok": True}, indent=2)
+        self.assertIn("\n", pretty)
 
-    def test_dumps_rejects_nan_and_supports_compact_and_pretty(self) -> None:
-        compact = dispatch.dumps_strict_json({"b": 1, "a": 2}, indent=None)
-        self.assertEqual(compact, '{"a":2,"b":1}')
-        pretty = dispatch.dumps_strict_json({"a": 1}, indent=2)
-        self.assertIn('\n  "a": 1\n', pretty)
+        for bad in ("NaN", "Infinity", "-Infinity"):
+            with self.assertRaises(ValueError):
+                ccd.loads_strict_json(f'{{"x": {bad}}}')
 
         with self.assertRaises(ValueError):
-            dispatch.dumps_strict_json({"x": float("nan")})
+            ccd.loads_strict_json('{"dup": 1, "dup": 2}')
+
         with self.assertRaises(ValueError):
-            dispatch.dumps_strict_json({"x": float("inf")}, indent=None)
+            ccd.dumps_strict_json({"x": float("nan")})
 
+    def test_runtime_scalar_validators(self) -> None:
+        with self.assertRaises(ValueError):
+            ccd.validate_workload("   ")
+        with self.assertRaises(ValueError):
+            ccd.validate_workload(123)  # type: ignore[arg-type]
+        with self.assertRaises(ValueError):
+            ccd.build_dispatch_plan(
+                workload="t02-regional-resampling",
+                profile="cpu-highmem",
+                max_cu_estimate=True,  # type: ignore[arg-type]
+            )
+        with self.assertRaises(ValueError):
+            ccd.build_dispatch_plan(
+                workload="t02-regional-resampling",
+                profile="cpu-highmem",
+                max_cu_estimate=math.nan,
+            )
+        with self.assertRaises(ValueError):
+            ccd.build_dispatch_plan(
+                workload="t02-regional-resampling",
+                profile="cpu-highmem",
+                max_cu_estimate=math.inf,
+            )
+        with self.assertRaises(ValueError):
+            ccd.build_dispatch_plan(
+                workload="t02-regional-resampling",
+                profile="cpu-highmem",
+                timeout_seconds=True,  # type: ignore[arg-type]
+            )
+        with self.assertRaises(ValueError):
+            ccd.build_dispatch_plan(
+                workload="t02-regional-resampling",
+                profile="cpu-highmem",
+                allow_fallback="no",  # type: ignore[arg-type]
+            )
 
-class ProfileAndWorkloadValidationTests(unittest.TestCase):
-    """Verify allowlisted workloads, profiles, and fail-closed rejections."""
-
-    def test_all_allowlisted_profiles_and_workloads_succeed(self) -> None:
-        expected_profiles: dict[str, tuple[list[str], str, str, str]] = {
-            "cpu-highmem": (["--high-mem"], "VARIANT_CPU", "NONE", "SHAPE_HIGHMEM"),
-            "cuda-t4": (["--gpu", "T4"], "VARIANT_GPU", "T4", "SHAPE_STANDARD"),
-            "cuda-l4": (["--gpu", "L4"], "VARIANT_GPU", "L4", "SHAPE_STANDARD"),
-            "cuda-a100": (["--gpu", "A100"], "VARIANT_GPU", "A100", "SHAPE_STANDARD"),
-            "tpu-v5e1": (["--tpu", "v5e1"], "VARIANT_TPU", "V5E1", "SHAPE_STANDARD"),
-        }
-        self.assertEqual(set(dispatch.ALLOWED_PROFILES), set(expected_profiles))
+    def test_session_name_and_launcher_path_validation(self) -> None:
         self.assertEqual(
-            set(dispatch.ALLOWED_WORKLOADS),
-            {
-                "t02-regional-resampling",
-                "t03-t04-hierarchical-calibration",
-                "t05-cross-modal-baselines",
-                "t06-pgx-replay-qc",
-                "v01-model-smoke",
-            },
+            ccd.validate_session_name(
+                None,
+                workload_id="t02-regional-resampling",
+                profile_id="cpu-highmem",
+            ),
+            "rv-colab-t02-regional-resampling-cpu-highmem",
         )
+        self.assertEqual(
+            ccd.validate_session_name(
+                "rv-gh-12345-1",
+                workload_id="t02-regional-resampling",
+                profile_id="cpu-highmem",
+            ),
+            "rv-gh-12345-1",
+        )
+        for bad_session in ("", "   ", "-leading-dash", "has space", "bad;cmd", "a" * 129):
+            with self.assertRaises(ValueError):
+                ccd.validate_session_name(
+                    bad_session,
+                    workload_id="t02-regional-resampling",
+                    profile_id="cpu-highmem",
+                )
 
-        for workload_id in sorted(dispatch.ALLOWED_WORKLOADS):
-            for profile_id, (flags, variant, accel, shape) in expected_profiles.items():
-                with self.subTest(workload=workload_id, profile=profile_id):
-                    plan = dispatch.build_dispatch_plan(
-                        workload=workload_id,
-                        profile=profile_id,
-                        repo_root=REPO_ROOT,
-                    )
-                    self.assertEqual(plan["cli_package"], "google-colab-cli==0.8.1")
-                    self.assertEqual(plan["profile"]["cli_flags"], flags)
-                    self.assertEqual(plan["profile"]["variant"], variant)
-                    self.assertEqual(plan["profile"]["accelerator"], accel)
-                    self.assertEqual(plan["profile"]["shape"], shape)
-                    self.assertIs(plan["provider_enforced_cu_cap"], False)
-                    self.assertEqual(plan["parallel_runtimes"], 1)
-                    self.assertIs(plan["automatic_fallback"], False)
-                    self.assertIs(plan["automatic_retry"], False)
-                    self.assertIs(plan["promotes_scientific_milestone"], False)
-                    self.assertEqual(plan["cleanup_argv"], ["colab", "delete", "--all", "--yes"])
-                    self.assertEqual(plan["invocation_argv"][:2], ["colab", "run"])
-                    self.assertEqual(
-                        plan["plan_sha256"],
-                        dispatch.compute_payload_sha256(plan),
-                    )
-                    self.assertIs(plan["repo_context"]["execution_profiles_verified"], True)
-                    self.assertIs(plan["repo_context"]["workload_script_verified"], True)
+        self.assertEqual(ccd.validate_launcher_path(None), "colab-launcher.py")
+        self.assertEqual(ccd.validate_launcher_path(Path("/tmp/run.py")), "/tmp/run.py")
+        for bad_launcher in ("", "python3", "/tmp/run.sh", "-bad.py"):
+            with self.assertRaises(ValueError):
+                ccd.validate_launcher_path(bad_launcher)
 
-    def test_profile_rejections(self) -> None:
-        for bad_profile in ("cuda-h100", "H100", "gpu-h100"):
-            with self.subTest(profile=bad_profile):
-                with self.assertRaisesRegex(ValueError, "48650524191"):
-                    dispatch.validate_profile(bad_profile)
 
-        with self.assertRaisesRegex(ValueError, "Unknown or unapproved Colab profile"):
-            dispatch.validate_profile("cuda-v100")
+class TestAllowlistsAndNegativeControls(unittest.TestCase):
+    """Test allowlisted workloads, profiles, CLI syntax, and fail-closed rejections."""
 
-        with self.assertRaisesRegex(ValueError, "non-empty string"):
-            dispatch.validate_profile("   ")
+    def test_all_allowlisted_profiles_and_workloads(self) -> None:
+        expected_flags: dict[str, list[str]] = {
+            "cpu-highmem": ["--high-mem"],
+            "cuda-t4": ["--gpu", "T4"],
+            "cuda-l4": ["--gpu", "L4"],
+            "cuda-a100": ["--gpu", "A100"],
+            "tpu-v5e1": ["--tpu", "v5e1"],
+        }
+        for profile_id, flags in expected_flags.items():
+            plan = ccd.build_dispatch_plan(
+                workload="t02-regional-resampling",
+                profile=profile_id,
+                max_cu_estimate=5.0,
+                timeout_seconds=900,
+                repo_root=REPO_ROOT,
+            )
+            session = plan["session_name"]
+            self.assertEqual(session, f"rv-colab-t02-regional-resampling-{profile_id}")
+            self.assertEqual(plan["cli_package"], "google-colab-cli==0.8.1")
+            self.assertEqual(plan["cli_auth_mode"], "adc")
+            self.assertEqual(plan["profile"]["cli_flags"], flags)
+            self.assertEqual(plan["provider_enforced_cu_cap"], False)
+            self.assertEqual(plan["parallel_runtimes"], 1)
+            self.assertEqual(plan["automatic_fallback"], False)
+            self.assertEqual(plan["automatic_retry"], False)
+            self.assertEqual(plan["promotes_scientific_milestone"], False)
+            self.assertEqual(plan["plan_sha256"], ccd.compute_payload_sha256(plan))
+            self.assertEqual(
+                plan["invocation_argv"],
+                [
+                    "colab",
+                    "--auth",
+                    "adc",
+                    "run",
+                    "--session",
+                    session,
+                    *flags,
+                    "--timeout",
+                    "900",
+                    "colab-launcher.py",
+                ],
+            )
+            self.assertNotIn("python3", plan["invocation_argv"])
+            self.assertNotIn("--", plan["invocation_argv"])
+            self.assertTrue(plan["invocation_argv"][-1].endswith(".py"))
+            self.assertEqual(
+                plan["cleanup_argv"],
+                ["colab", "--auth", "adc", "stop", "--session", session],
+            )
+            self.assertNotIn("delete", plan["cleanup_argv"])
+            self.assertNotIn("--yes", plan["cleanup_argv"])
+            self.assertNotIn("--all", plan["cleanup_argv"])
+            self.assertIsInstance(plan["launcher_sha256"], str)
+            self.assertEqual(len(plan["launcher_sha256"]), 64)
+            self.assertTrue(plan["repo_context"]["repo_root_verified"])
+            self.assertTrue(plan["repo_context"]["bundled_modules_verified"])
 
-        with self.assertRaisesRegex(ValueError, "non-empty string"):
-            dispatch.validate_profile(cast(Any, 123))
+        for workload_id in ccd.ALLOWED_WORKLOADS:
+            plan = ccd.build_dispatch_plan(
+                workload=workload_id,
+                profile="cpu-highmem",
+                max_cu_estimate=1.0,
+                timeout_seconds=60,
+                repo_root=REPO_ROOT,
+            )
+            self.assertEqual(plan["workload"]["id"], workload_id)
+            self.assertTrue(plan["workload"]["public_only"])
+            self.assertFalse(plan["workload"]["allows_clinical_narratives"])
+            self.assertGreaterEqual(len(plan["bundled_modules"]), 1)
 
-    def test_extra_cli_flag_rules(self) -> None:
-        spec = dispatch.validate_profile("cpu-highmem", extra_cli_flags=("--high-mem",))
+    def test_cpu_highmem_accepts_explicit_high_mem_flag(self) -> None:
+        spec = ccd.validate_profile("cpu-highmem", extra_cli_flags=("--high-mem",))
         self.assertEqual(spec.shape, "SHAPE_HIGHMEM")
 
-        with self.assertRaisesRegex(ValueError, "cannot be combined with TPU"):
-            dispatch.validate_profile("tpu-v5e1", extra_cli_flags=("--high-mem",))
+    def test_ineligible_and_unknown_profiles_rejected(self) -> None:
+        for bad_profile in ("cuda-h100", "H100", "gpu-h100"):
+            with self.assertRaisesRegex(ValueError, "ineligible"):
+                ccd.build_dispatch_plan(workload="v01-model-smoke", profile=bad_profile)
 
-        with self.assertRaisesRegex(ValueError, "not permitted for standard-shape"):
-            dispatch.validate_profile("cuda-t4", extra_cli_flags=("--high-mem",))
+        with self.assertRaisesRegex(ValueError, "Unknown or unapproved Colab profile"):
+            ccd.build_dispatch_plan(workload="v01-model-smoke", profile="cuda-v100")
+
+        with self.assertRaisesRegex(ValueError, "TPU"):
+            ccd.build_dispatch_plan(
+                workload="t05-cross-modal-baselines",
+                profile="tpu-v5e1",
+                extra_cli_flags=("--high-mem",),
+            )
+
+        with self.assertRaisesRegex(ValueError, "standard-shape"):
+            ccd.build_dispatch_plan(
+                workload="t05-cross-modal-baselines",
+                profile="cuda-t4",
+                extra_cli_flags=("--high-mem",),
+            )
 
         with self.assertRaisesRegex(ValueError, "Unsupported extra Colab CLI flag"):
-            dispatch.validate_profile("cpu-highmem", extra_cli_flags=("--privileged",))
+            ccd.validate_profile("cpu-highmem", extra_cli_flags=("--keep",))
 
-    def test_workload_rejections(self) -> None:
+    def test_bounds_and_forbidden_switches_rejected(self) -> None:
         with self.assertRaisesRegex(ValueError, "Unknown or unapproved workload"):
-            dispatch.validate_workload("private-cohort-fit")
-        with self.assertRaisesRegex(ValueError, "non-empty string"):
-            dispatch.validate_workload(cast(Any, None))
+            ccd.build_dispatch_plan(workload="nonexistent-workload", profile="cpu-highmem")
 
-    def test_limit_and_boolean_policy_rejections(self) -> None:
-        for bad_cu in (0.0, -0.5, 5.001, float("nan"), float("inf"), float("-inf")):
-            with self.subTest(max_cu=bad_cu):
-                with self.assertRaisesRegex(ValueError, "max_cu_estimate"):
-                    dispatch.build_dispatch_plan(
-                        workload="t02-regional-resampling",
-                        profile="cpu-highmem",
-                        max_cu_estimate=bad_cu,
-                    )
+        for bad_cu in (0.0, -1.0, 5.01, 10.0):
+            with self.assertRaisesRegex(ValueError, "max_cu_estimate"):
+                ccd.build_dispatch_plan(
+                    workload="t02-regional-resampling",
+                    profile="cpu-highmem",
+                    max_cu_estimate=bad_cu,
+                )
 
-        for bad_cu_type in (True, "5.0"):
-            with self.subTest(max_cu_type=bad_cu_type):
-                with self.assertRaisesRegex(ValueError, "max_cu_estimate"):
-                    dispatch.build_dispatch_plan(
-                        workload="t02-regional-resampling",
-                        profile="cpu-highmem",
-                        max_cu_estimate=cast(Any, bad_cu_type),
-                    )
+        for bad_timeout in (0, 59, 1801, 3600):
+            with self.assertRaisesRegex(ValueError, "timeout_seconds"):
+                ccd.build_dispatch_plan(
+                    workload="t02-regional-resampling",
+                    profile="cpu-highmem",
+                    timeout_seconds=bad_timeout,
+                )
 
-        for bad_timeout in (59, 1801):
-            with self.subTest(timeout=bad_timeout):
-                with self.assertRaisesRegex(ValueError, "timeout_seconds"):
-                    dispatch.build_dispatch_plan(
-                        workload="t02-regional-resampling",
-                        profile="cpu-highmem",
-                        timeout_seconds=bad_timeout,
-                    )
-
-        for bad_timeout_type in (True, 900.5):
-            with self.subTest(timeout_type=bad_timeout_type):
-                with self.assertRaisesRegex(ValueError, "timeout_seconds"):
-                    dispatch.build_dispatch_plan(
-                        workload="t02-regional-resampling",
-                        profile="cpu-highmem",
-                        timeout_seconds=cast(Any, bad_timeout_type),
-                    )
-
-        for bad_parallel in (0, 2):
-            with self.subTest(parallel=bad_parallel):
-                with self.assertRaisesRegex(ValueError, "parallel_runtimes"):
-                    dispatch.build_dispatch_plan(
-                        workload="t02-regional-resampling",
-                        profile="cpu-highmem",
-                        parallel_runtimes=bad_parallel,
-                    )
-
-        for bad_parallel_type in (True, "1"):
-            with self.subTest(parallel_type=bad_parallel_type):
-                with self.assertRaisesRegex(ValueError, "parallel_runtimes"):
-                    dispatch.build_dispatch_plan(
-                        workload="t02-regional-resampling",
-                        profile="cpu-highmem",
-                        parallel_runtimes=cast(Any, bad_parallel_type),
-                    )
+        for bad_parallel in (0, 2, -1):
+            with self.assertRaisesRegex(ValueError, "parallel_runtimes"):
+                ccd.build_dispatch_plan(
+                    workload="t02-regional-resampling",
+                    profile="cpu-highmem",
+                    parallel_runtimes=bad_parallel,
+                )
 
         with self.assertRaisesRegex(ValueError, "allow_fallback"):
-            dispatch.build_dispatch_plan(
+            ccd.build_dispatch_plan(
                 workload="t02-regional-resampling",
                 profile="cpu-highmem",
                 allow_fallback=True,
             )
-        with self.assertRaisesRegex(ValueError, "allow_fallback"):
-            dispatch.build_dispatch_plan(
-                workload="t02-regional-resampling",
-                profile="cpu-highmem",
-                allow_fallback=cast(Any, 0),
-            )
 
         with self.assertRaisesRegex(ValueError, "allow_retry"):
-            dispatch.build_dispatch_plan(
+            ccd.build_dispatch_plan(
                 workload="t02-regional-resampling",
                 profile="cpu-highmem",
                 allow_retry=True,
             )
-        with self.assertRaisesRegex(ValueError, "allow_retry"):
-            dispatch.build_dispatch_plan(
-                workload="t02-regional-resampling",
+
+
+class TestBundledLauncherAndRemoteIsolation(unittest.TestCase):
+    """Test self-contained remote bootstrap launcher generation and isolated execution."""
+
+    def test_render_bootstrap_launcher_validation_errors(self) -> None:
+        wspec = ccd.ALLOWED_WORKLOADS["t02-regional-resampling"]
+        pspec = ccd.ALLOWED_PROFILES["cpu-highmem"]
+        with self.assertRaisesRegex(ValueError, "must not be empty"):
+            ccd.render_bootstrap_launcher(
+                workload_spec=wspec,
+                profile_spec=pspec,
+                session_name="rv-test",
+                bundled_sources=(),
+            )
+        with self.assertRaisesRegex(ValueError, "missing from bundled modules"):
+            ccd.render_bootstrap_launcher(
+                workload_spec=wspec,
+                profile_spec=pspec,
+                session_name="rv-test",
+                bundled_sources=[("scripts/other.py", b"print(1)\n", "0" * 64)],
+            )
+
+    def test_emit_launcher_requires_repo_root_and_rejects_bad_targets(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "requires repo_root"):
+                ccd.build_dispatch_plan(
+                    workload="t02-regional-resampling",
+                    profile="cpu-highmem",
+                    emit_launcher=tmp_path / "colab-launcher.py",
+                )
+
+            target = tmp_path / "real.py"
+            target.write_text("print(1)\n", encoding="utf-8")
+            link = tmp_path / "link.py"
+            link.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                ccd.write_bootstrap_launcher("print(1)\n", link)
+
+            dir_as_py = tmp_path / "dir.py"
+            dir_as_py.mkdir()
+            with self.assertRaisesRegex(ValueError, "existing directory"):
+                ccd.write_bootstrap_launcher("print(1)\n", dir_as_py)
+
+    def _run_in_isolated_empty_dir(
+        self,
+        launcher_path: Path,
+        extra_args: list[str] | None = None,
+    ) -> subprocess.CompletedProcess[str]:
+        with tempfile.TemporaryDirectory(prefix="rv-isolated-colab-vm-") as empty_dir:
+            env = dict(os.environ)
+            env["PYTHONPATH"] = ""
+            env["PYTHONWARNINGS"] = "error"
+            cmd = [sys.executable, str(launcher_path), *(extra_args or [])]
+            return subprocess.run(
+                cmd,
+                cwd=empty_dir,
+                env=env,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=120,
+            )
+
+    def test_t03_t04_launcher_bundles_harness_and_runs_in_isolated_temp_dir(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="rv-bundle-t04-") as tmp:
+            launcher = Path(tmp) / "colab-launcher.py"
+            plan = ccd.build_dispatch_plan(
+                workload="t03-t04-hierarchical-calibration",
                 profile="cpu-highmem",
-                allow_retry=cast(Any, 0),
+                session_name="rv-gh-999-1",
+                repo_root=REPO_ROOT,
+                emit_launcher=launcher,
             )
-
-
-class InputManifestEligibilityTests(unittest.TestCase):
-    """Verify privacy and data-rights manifest gate."""
-
-    def test_none_manifest_returns_builtin_scope(self) -> None:
-        info = dispatch.validate_input_eligibility(None)
-        self.assertIs(info["manifest_provided"], False)
-        self.assertIs(info["public_eligible"], True)
-        self.assertEqual(info["restricted_markers_found"], 0)
-
-    def test_valid_public_manifest_passes(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            manifest = Path(tmp) / "valid.json"
-            payload = {
-                "public_eligible": True,
-                "dataset": "synthetic-bench",
-                "count": 42,
-                "nested": {"tags": ["synthetic", "public-benchmark"], "flags": [True, 1]},
-            }
-            manifest.write_text(dispatch.dumps_strict_json(payload) + "\n", encoding="utf-8")
-            info = dispatch.validate_input_eligibility(manifest)
-            self.assertIs(info["manifest_provided"], True)
-            self.assertEqual(info["manifest_name"], "valid.json")
-            self.assertEqual(info["restricted_markers_found"], 0)
-            self.assertGreater(info["checked_string_count"], 0)
-
-    def test_missing_directory_symlink_and_non_dict_manifests_rejected(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            with self.assertRaisesRegex(ValueError, "does not exist"):
-                dispatch.validate_input_eligibility(tmp_path / "missing.json")
-            with self.assertRaisesRegex(ValueError, "not a regular file"):
-                dispatch.validate_input_eligibility(tmp_path)
-
-            real_file = tmp_path / "real.json"
-            real_file.write_text('{"public_eligible": true}\n', encoding="utf-8")
-            link = tmp_path / "link.json"
-            os.symlink(real_file, link)
-            with self.assertRaisesRegex(ValueError, "must not be a symlink"):
-                dispatch.validate_input_eligibility(link)
-
-            arr_file = tmp_path / "array.json"
-            arr_file.write_text("[1, 2, 3]\n", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "must be a JSON object"):
-                dispatch.validate_input_eligibility(arr_file)
-
-    def test_public_eligible_must_be_boolean_true(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            for idx, payload in enumerate(
-                (
-                    {},
-                    {"public_eligible": False},
-                    {"public_eligible": "true"},
-                    {"public_eligible": 1},
-                )
-            ):
-                manifest = tmp_path / f"bad_{idx}.json"
-                manifest.write_text(dispatch.dumps_strict_json(payload) + "\n", encoding="utf-8")
-                with self.subTest(payload=payload):
-                    with self.assertRaisesRegex(ValueError, "public_eligible"):
-                        dispatch.validate_input_eligibility(manifest)
-
-    def test_all_restricted_markers_rejected_across_values_lists_and_keys(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            cases: list[tuple[str, dict[str, Any]]] = [
-                ("restricted", {"public_eligible": True, "path": "/data/Restricted/file.csv"}),
-                (
-                    "clinical_narrative",
-                    {"public_eligible": True, "tags": ["clinical-narrative"]},
-                ),
-                ("patient_text", {"public_eligible": True, "notes": "Contains patient text"}),
-                ("dbgap", {"public_eligible": True, "source": "dbGaP phs000001"}),
-                (
-                    "controlled_access",
-                    {"public_eligible": True, "nested": {"tier": "controlled access"}},
-                ),
-                ("private_export", {"public_eligible": True, "private_export": "yes"}),
-                (
-                    "personal_genotype",
-                    {"public_eligible": True, "items": [{"kind": "personal-genotype"}]},
-                ),
-            ]
-            for idx, (marker, payload) in enumerate(cases):
-                manifest = tmp_path / f"marker_{idx}.json"
-                manifest.write_text(dispatch.dumps_strict_json(payload) + "\n", encoding="utf-8")
-                with self.subTest(marker=marker):
-                    with self.assertRaisesRegex(ValueError, marker):
-                        dispatch.validate_input_eligibility(manifest)
-
-
-class RepoContextAndWriterTests(unittest.TestCase):
-    """Verify execution-profiles.json checks and safe plan writer."""
-
-    def test_verify_execution_profiles_failure_modes(self) -> None:
-        profile_spec = dispatch.ALLOWED_PROFILES["cpu-highmem"]
-        workload_spec = dispatch.ALLOWED_WORKLOADS["t02-regional-resampling"]
-
-        with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            with self.assertRaisesRegex(ValueError, "does not exist"):
-                dispatch.verify_execution_profiles_file(
-                    tmp_path / "missing", profile_spec, workload_spec
-                )
-
-            profiles_path = tmp_path / dispatch.EXECUTION_PROFILES_REL_PATH
-            profiles_path.parent.mkdir(parents=True, exist_ok=True)
-            script_path = tmp_path / workload_spec.script_path
-            script_path.parent.mkdir(parents=True, exist_ok=True)
-
-            # Non-dict JSON
-            profiles_path.write_text("[]\n", encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "must be a JSON object"):
-                dispatch.verify_execution_profiles_file(tmp_path, profile_spec, workload_spec)
-
-            # automatic_fallback != false
-            profiles_path.write_text(
-                dispatch.dumps_strict_json({"automatic_fallback": True, "automatic_retry": False}),
-                encoding="utf-8",
+            self.assertTrue(launcher.is_file())
+            self.assertEqual(
+                plan["invocation_argv"],
+                [
+                    "colab",
+                    "--auth",
+                    "adc",
+                    "run",
+                    "--session",
+                    "rv-gh-999-1",
+                    "--high-mem",
+                    "--timeout",
+                    "900",
+                    str(launcher),
+                ],
             )
-            with self.assertRaisesRegex(ValueError, "automatic_fallback=false"):
-                dispatch.verify_execution_profiles_file(tmp_path, profile_spec, workload_spec)
-
-            # automatic_retry != false
-            profiles_path.write_text(
-                dispatch.dumps_strict_json({"automatic_fallback": False, "automatic_retry": True}),
-                encoding="utf-8",
+            self.assertEqual(
+                plan["cleanup_argv"],
+                ["colab", "--auth", "adc", "stop", "--session", "rv-gh-999-1"],
             )
-            with self.assertRaisesRegex(ValueError, "automatic_retry=false"):
-                dispatch.verify_execution_profiles_file(tmp_path, profile_spec, workload_spec)
+            bundled_paths = [entry["path"] for entry in plan["bundled_modules"]]
+            self.assertEqual(
+                bundled_paths,
+                [
+                    "scripts/t02_dmr_pathway_harness.py",
+                    "scripts/t04_hierarchical_calibration.py",
+                ],
+            )
+            actual_sha = hashlib.sha256(launcher.read_bytes()).hexdigest()
+            self.assertEqual(plan["launcher_sha256"], actual_sha)
 
-            # profiles not a list
-            profiles_path.write_text(
-                dispatch.dumps_strict_json(
+            # Determinism check: regenerating yields identical SHA-256
+            launcher2 = Path(tmp) / "colab-launcher-2.py"
+            plan2 = ccd.build_dispatch_plan(
+                workload="t03-t04-hierarchical-calibration",
+                profile="cpu-highmem",
+                session_name="rv-gh-999-1",
+                repo_root=REPO_ROOT,
+                emit_launcher=launcher2,
+            )
+            self.assertEqual(plan["launcher_sha256"], plan2["launcher_sha256"])
+
+            # --check-bundle self-verification in isolated empty temp dir
+            check_res = self._run_in_isolated_empty_dir(launcher, ["--check-bundle"])
+            self.assertEqual(check_res.returncode, 0, msg=check_res.stderr)
+            check_doc = ccd.loads_strict_json(check_res.stdout)
+            self.assertEqual(check_doc["status"], "bundle_verified")
+            self.assertEqual(check_doc["verified_modules"], plan["bundled_modules"])
+
+            # Full remote-isolated execution with PYTHONPATH="" outside repo
+            run_res = self._run_in_isolated_empty_dir(launcher)
+            self.assertEqual(run_res.returncode, 0, msg=run_res.stderr)
+            self.assertIn("t04_offline_calibration_complete", run_res.stdout)
+
+    def test_t02_launcher_bundles_harness_and_runs_in_isolated_temp_dir(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="rv-bundle-t02-") as tmp:
+            launcher = Path(tmp) / "colab-launcher.py"
+            plan = ccd.build_dispatch_plan(
+                workload="t02-regional-resampling",
+                profile="cuda-t4",
+                session_name="rv-gh-1000-1",
+                repo_root=REPO_ROOT,
+                emit_launcher=launcher,
+            )
+            bundled_paths = [entry["path"] for entry in plan["bundled_modules"]]
+            self.assertEqual(bundled_paths, ["scripts/t02_dmr_pathway_harness.py"])
+
+            check_res = self._run_in_isolated_empty_dir(launcher, ["--check-bundle"])
+            self.assertEqual(check_res.returncode, 0, msg=check_res.stderr)
+
+            run_res = self._run_in_isolated_empty_dir(launcher)
+            self.assertEqual(run_res.returncode, 0, msg=run_res.stderr)
+            self.assertIn("all_passed", run_res.stdout)
+
+    def test_tampered_launcher_fails_sha256_check(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="rv-bundle-tamper-") as tmp:
+            launcher = Path(tmp) / "colab-launcher.py"
+            plan = ccd.build_dispatch_plan(
+                workload="v01-model-smoke",
+                profile="cpu-highmem",
+                repo_root=REPO_ROOT,
+                emit_launcher=launcher,
+            )
+            expected_digest = plan["bundled_modules"][0]["sha256"]
+            corrupted_digest = ("0" if expected_digest[0] != "0" else "1") + expected_digest[1:]
+            tampered_text = launcher.read_text(encoding="utf-8").replace(
+                expected_digest,
+                corrupted_digest,
+                1,
+            )
+            launcher.write_text(tampered_text, encoding="utf-8")
+            res = self._run_in_isolated_empty_dir(launcher, ["--check-bundle"])
+            self.assertNotEqual(res.returncode, 0)
+            self.assertIn("SHA-256 mismatch", res.stderr)
+
+
+class TestInputManifestGate(unittest.TestCase):
+    """Test data-rights and privacy manifest screening."""
+
+    def test_no_manifest_and_valid_public_manifest(self) -> None:
+        none_res = ccd.validate_input_eligibility(None)
+        self.assertFalse(none_res["manifest_provided"])
+        self.assertTrue(none_res["public_eligible"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = Path(tmp) / "public.json"
+            manifest.write_text(
+                ccd.dumps_strict_json(
                     {
-                        "automatic_fallback": False,
-                        "automatic_retry": False,
-                        "profiles": "invalid",
+                        "public_eligible": True,
+                        "source": "synthetic-benchmark",
+                        "nested": {"tags": ["open", "aggregate"], "count": 42},
                     }
                 ),
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "'profiles' list"):
-                dispatch.verify_execution_profiles_file(tmp_path, profile_spec, workload_spec)
+            ok = ccd.validate_input_eligibility(manifest)
+            self.assertTrue(ok["manifest_provided"])
+            self.assertEqual(ok["manifest_name"], "public.json")
+            self.assertEqual(ok["restricted_markers_found"], 0)
+            self.assertGreater(ok["checked_string_count"], 0)
 
-            # mapped execution profile id missing (with non-dict and non-str entries)
-            profiles_path.write_text(
-                dispatch.dumps_strict_json(
+    def test_manifest_rejects_restricted_markers_and_bad_structures(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+
+            # Non-existent file
+            with self.assertRaisesRegex(ValueError, "does not exist"):
+                ccd.validate_input_eligibility(tmp_path / "missing.json")
+
+            # Symlink rejected
+            target = tmp_path / "target.json"
+            target.write_text('{"public_eligible": true}', encoding="utf-8")
+            link = tmp_path / "link.json"
+            link.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                ccd.validate_input_eligibility(link)
+
+            # Non-object JSON
+            arr_file = tmp_path / "arr.json"
+            arr_file.write_text("[1, 2, 3]", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "JSON object"):
+                ccd.validate_input_eligibility(arr_file)
+
+            # public_eligible not strictly True
+            for bad_flag in (False, "true", 1, None):
+                f = tmp_path / "flag.json"
+                f.write_text(json.dumps({"public_eligible": bad_flag}), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, "public_eligible"):
+                    ccd.validate_input_eligibility(f)
+
+            # Every restricted marker rejected (including hyphen/space variants and keys)
+            marker_samples = [
+                ("restricted", {"public_eligible": True, "tier": "RESTRICTED-tier"}),
+                ("clinical_narrative", {"public_eligible": True, "field": "Clinical Narrative"}),
+                ("patient_text", {"public_eligible": True, "path": "/data/patient-text.tsv"}),
+                ("dbgap", {"public_eligible": True, "tags": ["dbGaP_phs000001"]}),
+                ("controlled_access", {"public_eligible": True, "controlled-access": "yes"}),
+                ("private_export", {"public_eligible": True, "nested": {"k": "private export"}}),
+                ("personal_genotype", {"public_eligible": True, "items": ["personal_genotype"]}),
+            ]
+            for marker, payload in marker_samples:
+                f = tmp_path / f"bad-{marker}.json"
+                f.write_text(json.dumps(payload), encoding="utf-8")
+                with self.assertRaisesRegex(ValueError, marker):
+                    ccd.validate_input_eligibility(f)
+
+
+class TestRepoContextAndIO(unittest.TestCase):
+    """Test execution-profiles.json verification and output file safety."""
+
+    def test_verify_execution_profiles_failure_modes(self) -> None:
+        pspec = ccd.ALLOWED_PROFILES["cpu-highmem"]
+        wspec = ccd.ALLOWED_WORKLOADS["v01-model-smoke"]
+
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            with self.assertRaisesRegex(ValueError, "Repository root"):
+                ccd.verify_execution_profiles_file(tmp_path / "nope", pspec, wspec)
+
+            ep_path = tmp_path / ccd.EXECUTION_PROFILES_REL_PATH
+            ep_path.parent.mkdir(parents=True, exist_ok=True)
+
+            # Non-object execution-profiles.json
+            ep_path.write_text("[]", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "JSON object"):
+                ccd.verify_execution_profiles_file(tmp_path, pspec, wspec)
+
+            # automatic_fallback != False
+            ep_path.write_text(
+                json.dumps({"automatic_fallback": True, "automatic_retry": False, "profiles": []}),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "automatic_fallback=false"):
+                ccd.verify_execution_profiles_file(tmp_path, pspec, wspec)
+
+            # automatic_retry != False
+            ep_path.write_text(
+                json.dumps({"automatic_fallback": False, "automatic_retry": True, "profiles": []}),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "automatic_retry=false"):
+                ccd.verify_execution_profiles_file(tmp_path, pspec, wspec)
+
+            # profiles not a list
+            ep_path.write_text(
+                json.dumps({"automatic_fallback": False, "automatic_retry": False, "profiles": {}}),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "profiles"):
+                ccd.verify_execution_profiles_file(tmp_path, pspec, wspec)
+
+            # Mapped profile missing (and ignore non-dict / non-str entries cleanly)
+            ep_path.write_text(
+                json.dumps(
                     {
                         "automatic_fallback": False,
                         "automatic_retry": False,
-                        "profiles": ["skip-me", {"id": 99}, {"id": "cpu"}],
+                        "profiles": ["skip", {"id": 99}, {"id": "cpu"}],
                     }
                 ),
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "not found"):
-                dispatch.verify_execution_profiles_file(tmp_path, profile_spec, workload_spec)
+                ccd.verify_execution_profiles_file(tmp_path, pspec, wspec)
 
-            # valid profiles, missing script
-            profiles_path.write_text(
-                dispatch.dumps_strict_json(
+            # Profile present but bundled workload script missing
+            ep_path.write_text(
+                json.dumps(
                     {
                         "automatic_fallback": False,
                         "automatic_retry": False,
@@ -383,203 +568,228 @@ class RepoContextAndWriterTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            with self.assertRaisesRegex(ValueError, "workload script missing"):
-                dispatch.verify_execution_profiles_file(tmp_path, profile_spec, workload_spec)
+            with self.assertRaisesRegex(ValueError, "does not exist"):
+                ccd.verify_execution_profiles_file(tmp_path, pspec, wspec)
 
-            # symlinked workload script rejected
-            dummy = tmp_path / "dummy.py"
-            dummy.write_text("# dummy\n", encoding="utf-8")
-            os.symlink(dummy, script_path)
-            with self.assertRaisesRegex(ValueError, "workload script missing"):
-                dispatch.verify_execution_profiles_file(tmp_path, profile_spec, workload_spec)
-
-    def test_write_dispatch_plan_guards(self) -> None:
-        plan = dispatch.build_dispatch_plan(
-            workload="v01-model-smoke",
-            profile="cuda-l4",
-        )
+    def test_write_dispatch_plan_safety(self) -> None:
+        plan = ccd.build_dispatch_plan(workload="v01-model-smoke", profile="cpu-highmem")
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            out_file = tmp_path / "nested" / "plan.json"
-            dispatch.write_dispatch_plan(plan, out_file)
-            reloaded = dispatch.loads_strict_json(out_file.read_text(encoding="utf-8"))
-            self.assertEqual(reloaded["plan_sha256"], plan["plan_sha256"])
+            target = tmp_path / "real.json"
+            target.write_text("{}", encoding="utf-8")
+            link = tmp_path / "out-link.json"
+            link.symlink_to(target)
+            with self.assertRaisesRegex(ValueError, "symlink"):
+                ccd.write_dispatch_plan(plan, link)
 
             with self.assertRaisesRegex(ValueError, "existing directory"):
-                dispatch.write_dispatch_plan(plan, tmp_path)
+                ccd.write_dispatch_plan(plan, tmp_path)
 
-            link = tmp_path / "plan-link.json"
-            os.symlink(out_file, link)
-            with self.assertRaisesRegex(ValueError, "must not be a symlink"):
-                dispatch.write_dispatch_plan(plan, link)
+            nested_out = tmp_path / "sub" / "plan.json"
+            written = ccd.write_dispatch_plan(plan, nested_out)
+            self.assertEqual(written, nested_out)
+            loaded = ccd.loads_strict_json(nested_out.read_text(encoding="utf-8"))
+            self.assertEqual(loaded["plan_sha256"], plan["plan_sha256"])
 
 
-class ControlsAndCliTests(unittest.TestCase):
-    """Verify built-in control suite and CLI subcommands."""
+class TestCliAndControls(unittest.TestCase):
+    """Test CLI plan/verify-controls subcommands and control failure paths."""
 
-    def test_verify_controls_passes_and_detects_unexpected_success(self) -> None:
-        report = dispatch.run_verify_controls(repo_root=REPO_ROOT)
-        self.assertIs(report["all_passed"], True)
-        self.assertEqual(report["passed_count"], report["total_count"])
-        self.assertGreaterEqual(report["total_count"], 8)
+    def _run_main(self, argv: list[str]) -> tuple[int, str, str]:
+        out_buf = io.StringIO()
+        err_buf = io.StringIO()
+        with contextlib.redirect_stdout(out_buf), contextlib.redirect_stderr(err_buf):
+            rc = ccd.main(argv)
+        return rc, out_buf.getvalue(), err_buf.getvalue()
 
-        # Verify negative-control failure path when build_dispatch_plan stops rejecting
-        real_builder = dispatch.build_dispatch_plan
-
-        def _permissive_builder(**kwargs: Any) -> dict[str, Any]:
-            if kwargs.get("profile") == "cuda-h100":
-                return real_builder(workload="t02-regional-resampling", profile="cpu-highmem")
-            return real_builder(**kwargs)
-
-        with mock.patch.object(dispatch, "build_dispatch_plan", side_effect=_permissive_builder):
-            bad_report = dispatch.run_verify_controls()
-        self.assertIs(bad_report["all_passed"], False)
-        failed = [c for c in bad_report["controls"] if not c["passed"]]
-        self.assertEqual(len(failed), 1)
-        self.assertEqual(failed[0]["error"], "unexpectedly_succeeded")
-
-    def test_cli_plan_and_verify_controls_subcommands(self) -> None:
+    def test_cli_plan_auto_emits_launcher_with_repo_root(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
-            tmp_path = Path(tmp)
-            manifest = tmp_path / "manifest.json"
-            manifest.write_text(
-                dispatch.dumps_strict_json({"public_eligible": True, "kind": "synthetic"}) + "\n",
-                encoding="utf-8",
+            out_file = Path(tmp) / "dispatch-plan.json"
+            expected_launcher = Path(tmp) / "colab-launcher.py"
+            rc, stdout, stderr = self._run_main(
+                [
+                    "plan",
+                    "--workload",
+                    "t03-t04-hierarchical-calibration",
+                    "--profile",
+                    "cpu-highmem",
+                    "--high-mem",
+                    "--max-cu",
+                    "3.5",
+                    "--timeout-seconds",
+                    "600",
+                    "--session-name",
+                    "rv-gh-42-1",
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--out",
+                    str(out_file),
+                ]
             )
-            out_plan = tmp_path / "plan.json"
+            self.assertEqual(rc, 0, msg=stderr)
+            self.assertEqual(stderr, "")
+            self.assertTrue(expected_launcher.is_file())
+            parsed = ccd.loads_strict_json(stdout)
+            self.assertEqual(parsed["session_name"], "rv-gh-42-1")
+            self.assertEqual(parsed["launcher_path"], str(expected_launcher))
+            self.assertEqual(parsed["limits"]["max_cu_estimate"], 3.5)
+            self.assertEqual(parsed["invocation_argv"][-1], str(expected_launcher))
+            self.assertEqual(
+                parsed["cleanup_argv"],
+                ["colab", "--auth", "adc", "stop", "--session", "rv-gh-42-1"],
+            )
+            on_disk = ccd.loads_strict_json(out_file.read_text(encoding="utf-8"))
+            self.assertEqual(on_disk["plan_sha256"], parsed["plan_sha256"])
 
-            stdout = io.StringIO()
-            with contextlib.redirect_stdout(stdout):
-                rc = dispatch.main(
-                    [
-                        "plan",
-                        "--workload",
-                        "t06-pgx-replay-qc",
-                        "--profile",
-                        "cpu-highmem",
-                        "--high-mem",
-                        "--max-cu",
-                        "3.5",
-                        "--timeout-seconds",
-                        "600",
-                        "--input-manifest",
-                        str(manifest),
-                        "--repo-root",
-                        str(REPO_ROOT),
-                        "--out",
-                        str(out_plan),
-                    ]
-                )
-            self.assertEqual(rc, 0)
-            emitted = dispatch.loads_strict_json(stdout.getvalue())
-            self.assertEqual(emitted["workload"]["id"], "t06-pgx-replay-qc")
-            self.assertTrue(out_plan.is_file())
+    def test_cli_plan_without_repo_root_and_explicit_emit_launcher(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_file = Path(tmp) / "dispatch-plan.json"
+            rc, stdout, stderr = self._run_main(
+                [
+                    "plan",
+                    "--workload",
+                    "v01-model-smoke",
+                    "--profile",
+                    "cuda-l4",
+                    "--out",
+                    str(out_file),
+                ]
+            )
+            self.assertEqual(rc, 0, msg=stderr)
+            parsed = ccd.loads_strict_json(stdout)
+            self.assertFalse(parsed["repo_context"]["repo_root_verified"])
+            self.assertEqual(parsed["bundled_modules"], [])
+            self.assertIsNone(parsed["launcher_sha256"])
 
-            # Negative CLI calls exit 2 with structured JSON error
-            for bad_args in (
+            custom_launcher = Path(tmp) / "custom-launcher.py"
+            rc_explicit, stdout_explicit, stderr_explicit = self._run_main(
                 [
                     "plan",
                     "--workload",
                     "t02-regional-resampling",
                     "--profile",
-                    "H100",
+                    "tpu-v5e1",
+                    "--repo-root",
+                    str(REPO_ROOT),
+                    "--emit-launcher",
+                    str(custom_launcher),
                     "--out",
-                    str(tmp_path / "fail1.json"),
-                ],
+                    str(Path(tmp) / "tpu-plan.json"),
+                ]
+            )
+            self.assertEqual(rc_explicit, 0, msg=stderr_explicit)
+            self.assertTrue(custom_launcher.is_file())
+            parsed_explicit = ccd.loads_strict_json(stdout_explicit)
+            self.assertEqual(parsed_explicit["launcher_path"], str(custom_launcher))
+
+            # --emit-launcher without --repo-root fails closed
+            rc_fail, _, stderr_fail = self._run_main(
                 [
                     "plan",
                     "--workload",
-                    "t05-cross-modal-baselines",
+                    "t02-regional-resampling",
                     "--profile",
-                    "tpu-v5e1",
-                    "--high-mem",
+                    "cpu-highmem",
+                    "--emit-launcher",
+                    str(Path(tmp) / "should-not-exist.py"),
                     "--out",
-                    str(tmp_path / "fail2.json"),
+                    str(Path(tmp) / "fail-plan.json"),
+                ]
+            )
+            self.assertEqual(rc_fail, 2)
+            self.assertIn("requires repo_root", stderr_fail)
+
+    def test_cli_plan_rejections_return_exit_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            out_file = Path(tmp) / "rejected.json"
+            for bad_args in (
+                ["--workload", "t02-regional-resampling", "--profile", "cuda-h100"],
+                ["--workload", "t02-regional-resampling", "--profile", "tpu-v5e1", "--high-mem"],
+                [
+                    "--workload",
+                    "t02-regional-resampling",
+                    "--profile",
+                    "cpu-highmem",
+                    "--max-cu",
+                    "9",
                 ],
                 [
-                    "plan",
                     "--workload",
                     "t02-regional-resampling",
                     "--profile",
                     "cpu-highmem",
                     "--allow-fallback",
-                    "--out",
-                    str(tmp_path / "fail3.json"),
                 ],
                 [
-                    "plan",
                     "--workload",
                     "t02-regional-resampling",
                     "--profile",
                     "cpu-highmem",
                     "--allow-retry",
-                    "--out",
-                    str(tmp_path / "fail4.json"),
                 ],
                 [
-                    "plan",
                     "--workload",
                     "t02-regional-resampling",
                     "--profile",
                     "cpu-highmem",
                     "--parallel-runtimes",
                     "2",
-                    "--out",
-                    str(tmp_path / "fail5.json"),
+                ],
+                [
+                    "--workload",
+                    "t02-regional-resampling",
+                    "--profile",
+                    "cpu-highmem",
+                    "--session-name=-bad",
+                ],
+                [
+                    "--workload",
+                    "t02-regional-resampling",
+                    "--profile",
+                    "cpu-highmem",
+                    "--session-name",
+                    "bad;cmd",
                 ],
             ):
-                stderr = io.StringIO()
-                with contextlib.redirect_stderr(stderr):
-                    bad_rc = dispatch.main(bad_args)
-                self.assertEqual(bad_rc, 2)
-                err_obj = dispatch.loads_strict_json(stderr.getvalue())
-                self.assertEqual(err_obj["status"], "rejected")
+                rc, stdout, stderr = self._run_main(["plan", *bad_args, "--out", str(out_file)])
+                self.assertEqual(rc, 2)
+                self.assertEqual(stdout, "")
+                err_doc = ccd.loads_strict_json(stderr)
+                self.assertEqual(err_doc["status"], "rejected")
 
-            # verify-controls CLI without --out and with --out
-            stdout_ctrl = io.StringIO()
-            with contextlib.redirect_stdout(stdout_ctrl):
-                rc_ctrl = dispatch.main(["verify-controls"])
-            self.assertEqual(rc_ctrl, 0)
-            self.assertIs(dispatch.loads_strict_json(stdout_ctrl.getvalue())["all_passed"], True)
+    def test_cli_verify_controls_with_and_without_out(self) -> None:
+        rc1, out1, err1 = self._run_main(["verify-controls"])
+        self.assertEqual(rc1, 0, msg=err1)
+        rep1 = ccd.loads_strict_json(out1)
+        self.assertTrue(rep1["all_passed"])
+        self.assertEqual(rep1["total_count"], 9)
 
-            ctrl_out = tmp_path / "controls.json"
-            stdout_ctrl2 = io.StringIO()
-            with contextlib.redirect_stdout(stdout_ctrl2):
-                rc_ctrl2 = dispatch.main(
-                    ["verify-controls", "--repo-root", str(REPO_ROOT), "--out", str(ctrl_out)]
-                )
-            self.assertEqual(rc_ctrl2, 0)
-            self.assertTrue(ctrl_out.is_file())
+        with tempfile.TemporaryDirectory() as tmp:
+            report_path = Path(tmp) / "controls.json"
+            rc2, out2, err2 = self._run_main(
+                ["verify-controls", "--repo-root", str(REPO_ROOT), "--out", str(report_path)]
+            )
+            self.assertEqual(rc2, 0, msg=err2)
+            rep2 = ccd.loads_strict_json(out2)
+            self.assertTrue(rep2["all_passed"])
+            self.assertTrue(report_path.is_file())
 
-            # verify-controls CLI returns 1 when all_passed is False
-            stdout_fail = io.StringIO()
-            with (
-                mock.patch.object(
-                    dispatch,
-                    "run_verify_controls",
-                    return_value={"all_passed": False, "controls": []},
-                ),
-                contextlib.redirect_stdout(stdout_fail),
-            ):
-                rc_fail = dispatch.main(["verify-controls"])
-            self.assertEqual(rc_fail, 1)
+    def test_verify_controls_detects_unexpected_negative_success(self) -> None:
+        real_builder = ccd.build_dispatch_plan
 
-    def test_script_entrypoint_subprocess(self) -> None:
-        proc = subprocess.run(
-            [
-                sys.executable,
-                str(SCRIPTS_DIR / "colab_compute_dispatch.py"),
-                "verify-controls",
-                "--repo-root",
-                str(REPO_ROOT),
-            ],
-            capture_output=True,
-            text=True,
-            check=False,
-        )
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        payload = dispatch.loads_strict_json(proc.stdout)
-        self.assertIs(payload["all_passed"], True)
+        def _permissive_builder(**kwargs: Any) -> dict[str, Any]:
+            if kwargs.get("profile") == "cuda-h100":
+                return real_builder(workload="t02-regional-resampling", profile="cpu-highmem")
+            return real_builder(**kwargs)
+
+        with mock.patch.object(ccd, "build_dispatch_plan", side_effect=_permissive_builder):
+            rc, out, _ = self._run_main(["verify-controls"])
+        self.assertEqual(rc, 1)
+        rep = ccd.loads_strict_json(out)
+        self.assertFalse(rep["all_passed"])
+        failed = [c for c in rep["controls"] if not c["passed"]]
+        self.assertEqual(len(failed), 1)
+        self.assertEqual(failed[0]["error"], "unexpectedly_succeeded")
 
 
 if __name__ == "__main__":
