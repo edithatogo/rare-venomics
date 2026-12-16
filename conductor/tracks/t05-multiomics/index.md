@@ -4,5 +4,21 @@
 - [Bounded implementation plan](plan.md)
 - [Project tracks registry](../../tracks.md)
 
-Status: **planned, not executed**. No person or agent currently owns
-implementation. A future receiving owner must explicitly accept scope.
+**Empirical status: `T05.results`, `T05.regulatory_model_eval`, and
+`T05.structure_context` remain conditional** in
+[dependencies.json](../../dependencies.json). No empirical matched multimodal
+validation has executed.
+
+## Received offline qualification packages
+
+Five non-promoting offline multimodal harness work packages have been received
+on `main`:
+
+- `WP-SYNTHETIC-GUARDS-01` (PR #268) — synthetic guard rails.
+- `WP-T05-CROSS-MODAL-BASELINES-01` (PR #278) — cross-modal baseline harness.
+- `WP-T05-REGULATORY-STRUCTURE-01` (PR #292) — regulatory and structure
+  context harness.
+- `WP-T05-E6-ESCALATION-01` (PR #313) — E6 escalation gate harness.
+- `WP-T05-N2-INCREMENTAL-INFO-01` (PR #340) — N2 incremental information audit.
+
+None of these offline harnesses promotes any `T05.*` milestone.

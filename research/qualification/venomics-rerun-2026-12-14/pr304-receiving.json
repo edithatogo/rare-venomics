@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "package": "WP-VENOMICS-RERUN-01",
+  "status": "received",
+  "pull_request": 304,
+  "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/304",
+  "accepted_head": "8e6fbfae6e9ac7cd27e6a1f2d070bccc1744a4b9",
+  "receiving_commit": "a0f3156a75c1a152396c6d9c504043e5a50db42b",
+  "merged_at": "2026-12-15T13:24:17Z",
+  "accepted_and_receiving_tree": "33dcdd3b93bd09d708e477b0d620e73dbd7a74db",
+  "tree_identity_verified": true,
+  "promotes_milestones": false,
+  "hosted_workflows": [
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "name": "Strict CI",
+      "run_id": 49550381151,
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "strict-verification",
+          "id": 152562729659,
+          "conclusion": "success"
+        },
+        {
+          "name": "privacy-and-secrets",
+          "id": 152562730301,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/venomics-first-results.yml",
+      "name": "Frozen venomics first results",
+      "run_id": 49550381261,
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "fixed-consumers",
+          "id": 152562730078,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/venomics-vit-results.yml",
+      "name": "Frozen VIT paired results",
+      "run_id": 49550381046,
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "fixed-consumer",
+          "id": 152562729107,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/scorecard.yml",
+      "name": "Scorecard supply-chain security",
+      "run_id": 49550381379,
+      "conclusion": "success"
+    },
+    {
+      "workflow": ".github/workflows/fair-software.yml",
+      "name": "FAIR software advisory assessment",
+      "run_id": 49550381130,
+      "conclusion": "success"
+    },
+    {
+      "workflow": ".github/workflows/repository-assurance.yml",
+      "name": "Repository assurance qualification",
+      "run_id": 49550381944,
+      "conclusion": "failure",
+      "note": "Failed on unrelated historical Markdown health check 152562734464 prior to PR #329/#346/#347; subsequently passing on main at aded0e6d57662f173d91787128336ff97ced1543 (check 153250426911)."
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "name": "Publish reviewed medallion release",
+      "run_id": 49550381009,
+      "conclusion": "failure",
+      "note": "hosted-pipeline job 152567403698 failed on a0f3156a; unrelated to frozen venomics/VIT reruns and subsequently resolved on main."
+    }
+  ],
+  "notes": "All four target milestones (V01.results, V02.results, T06.host_response_results, T06.allergy_response_results) were already complete before this reproducibility requalification. Both main-only frozen rerun workflows (49550381261 and 49550381046) passed complete immutable-input readback and byte-identical historical-output checks."
+}

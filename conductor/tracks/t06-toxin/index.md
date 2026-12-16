@@ -102,3 +102,20 @@ ADR eligibility, or close the clinical benchmark gate. Milestone statuses and
 prerequisite edges remain unchanged. WP-VENOM-EVIDENCE-RELEASE-01 owns the
 receiving publication boundary; actual current-base checks, protected merge,
 main verification and immutable Hub read-back establish delivery separately.
+
+## 16 December reconciliation
+
+`T06.host_response_admission`, `T06.host_response_results`,
+`T06.allergy_response_admission`, and `T06.allergy_response_results` are
+complete, with `WP-VENOMICS-RERUN-01` (PR #304) closed to received via
+[pr304-receiving.json][pr304-rec] after both frozen-consumer workflows passed.
+Offline non-promoting qualification packages received on `main` include
+`WP-T06-RIGHTS-01` (PR #266), `WP-T06-PGX-REPLAY-QC-01` (PR #281),
+`WP-T06-SUSCEPTIBILITY-FEASIBILITY-01` (PR #291),
+`WP-T06-KINETIC-IDENTIFIABILITY-01` (PR #307), `WP-T06-COMPLEMENT-PGX-01`
+(PR #324), and `WP-T06-GENOTYPE-TOXIN-CONTRACT-01` (PR #342).
+`T06.pgx_reference` and `T06.toxicology_sources` remain `in_progress`;
+`T06.pgx_benchmark`, `T06.clinical_susceptibility_feasibility`, and
+`T06.results` remain `conditional`.
+
+[pr304-rec]: ../../../research/qualification/venomics-rerun-2026-12-14/pr304-receiving.json

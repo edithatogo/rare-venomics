@@ -1,7 +1,7 @@
 {
   "id": "WP-VENOMICS-RERUN-01",
   "objective": "Requalify the frozen first-results and VIT execution dependencies while preserving original science, and demonstrate exact immutable-input/historical-output reproduction through the existing trusted workflows.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V01.results",
     "V02.results",
@@ -56,6 +56,18 @@
       "path": "research/qualification/venomics-rerun-2026-12-14/verification-receipt-2026-12-15.json",
       "sha256": "11aab6b283b0636f2bbd581da9fa3b39a6aa55019e3daa098e9f6b9b2b9c16cf",
       "source_sha": "2043a51896f6999103bee2c1982a0547680291d9"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/venomics-rerun-2026-12-14/independent-review.json",
+      "sha256": "a27592cb73bb5c08d2caabd5215308de6c5fe43a5e5b6ad9ef8f063a305d4688",
+      "source_sha": "8e6fbfae6e9ac7cd27e6a1f2d070bccc1744a4b9"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/venomics-rerun-2026-12-14/pr304-receiving.json",
+      "sha256": "0c6b3787b3f9e1218111e188977bcd8d1b3e75e8f17a9cf328450603757e98c6",
+      "source_sha": "a0f3156a75c1a152396c6d9c504043e5a50db42b"
     }
   ],
   "exclusions": [
