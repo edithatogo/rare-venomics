@@ -31,7 +31,7 @@ A07_AUDIT_RELPATH: Final[str] = "scripts/a07_ops_telemetry_audit.py"
 HEX_SHA_40_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9a-f]{40}$")
 HEX_SHA_64_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9a-fA-F]{64}$")
 BLOCK_SCALAR_RE: Final[re.Pattern[str]] = re.compile(r"^[|>][+-]?[1-9]?$")
-EXPR_RE: Final[re.Pattern[str]] = re.compile(r"\$\{\{([^}]*)\}\}")
+EXPR_RE: Final[re.Pattern[str]] = re.compile(r"\$\{\{(.*?)\}\}", re.DOTALL)
 UNSAFE_PR_EXPR_RE: Final[re.Pattern[str]] = re.compile(
     r"\b(?:github\.event\.pull_request\.(?:title|body|head\.ref)"
     r"|github\.event\.issue\.(?:title|body)"
@@ -282,23 +282,26 @@ def _check_run_expressions(
     *,
     rel_path: str,
     job_name: str,
-    line_no: int,
-    text: str,
+    lines: list[tuple[int, str]],
     hard_violations: list[FindingRecord],
     advisory_gaps: list[FindingRecord],
 ) -> None:
-    """Inspect a run: shell line for unsafe GitHub Actions expression interpolation."""
-    for match in EXPR_RE.finditer(text):
+    """Inspect a complete run: scalar for unsafe GitHub Actions expression interpolation."""
+    combined = "\n".join(line_text for _, line_text in lines)
+    line_numbers = [line_no for line_no, _ in lines]
+    for match in EXPR_RE.finditer(combined):
         expr = match.group(1).strip()
+        compact_expr = " ".join(expr.split())
+        expr_line = line_numbers[combined.count("\n", 0, match.start())]
         if UNSAFE_PR_EXPR_RE.search(expr) is not None:
             hard_violations.append(
                 FindingRecord(
                     code="unsafe_run_expression_interpolation",
                     path=rel_path,
-                    line=line_no,
+                    line=expr_line,
                     subject=f"job:{job_name}",
                     detail=(
-                        f"Untrusted event expression '${{{{ {expr} }}}}' interpolated "
+                        f"Untrusted event expression '${{{{ {compact_expr} }}}}' interpolated "
                         "directly in run: block; bind via env: instead."
                     ),
                 )
@@ -309,7 +312,7 @@ def _check_run_expressions(
                     FindingRecord(
                         code="guarded_inputs_ternary_in_run",
                         path=rel_path,
-                        line=line_no,
+                        line=expr_line,
                         subject=f"job:{job_name}",
                         detail=(
                             "Guarded inputs ternary in run: block evaluates only to static "
@@ -322,10 +325,10 @@ def _check_run_expressions(
                     FindingRecord(
                         code="unsafe_run_expression_interpolation",
                         path=rel_path,
-                        line=line_no,
+                        line=expr_line,
                         subject=f"job:{job_name}",
                         detail=(
-                            f"Direct inputs expression '${{{{ {expr} }}}}' interpolated "
+                            f"Direct inputs expression '${{{{ {compact_expr} }}}}' interpolated "
                             "in run: block; bind via env: instead."
                         ),
                     )
@@ -396,26 +399,37 @@ def audit_workflow_file(
 
     block_indent: int | None = None
     block_is_run = False
+    run_block_job: str | None = None
+    run_block_lines: list[tuple[int, str]] = []
+
+    def _flush_run_block() -> None:
+        nonlocal block_indent, block_is_run, run_block_job, run_block_lines
+        if block_is_run and run_block_job is not None:
+            _check_run_expressions(
+                rel_path=rel_path,
+                job_name=run_block_job,
+                lines=run_block_lines,
+                hard_violations=hard_violations,
+                advisory_gaps=advisory_gaps,
+            )
+        block_indent = None
+        block_is_run = False
+        run_block_job = None
+        run_block_lines = []
 
     for line_no, raw_line in enumerate(text.splitlines(), 1):
         stripped_raw = raw_line.strip()
         if not stripped_raw:
+            if block_is_run:
+                run_block_lines.append((line_no, raw_line))
             continue
         indent = len(raw_line) - len(raw_line.lstrip(" "))
         if block_indent is not None:
             if indent > block_indent:
-                if block_is_run and current_job is not None:
-                    _check_run_expressions(
-                        rel_path=rel_path,
-                        job_name=current_job.name,
-                        line_no=line_no,
-                        text=raw_line,
-                        hard_violations=hard_violations,
-                        advisory_gaps=advisory_gaps,
-                    )
+                if block_is_run:
+                    run_block_lines.append((line_no, raw_line))
                 continue
-            block_indent = None
-            block_is_run = False
+            _flush_run_block()
 
         if stripped_raw.startswith("#"):
             continue
@@ -500,18 +514,12 @@ def audit_workflow_file(
                                 current_step.uses_line = line_no
                                 current_step.uses_value = _unquote_scalar(s_val)
                             elif s_key == "run":
-                                if _is_block_scalar(s_val):
-                                    block_indent = key_col
-                                    block_is_run = True
-                                else:
-                                    _check_run_expressions(
-                                        rel_path=rel_path,
-                                        job_name=current_job.name,
-                                        line_no=line_no,
-                                        text=s_val,
-                                        hard_violations=hard_violations,
-                                        advisory_gaps=advisory_gaps,
-                                    )
+                                block_indent = key_col
+                                block_is_run = True
+                                run_block_job = current_job.name
+                                run_block_lines = (
+                                    [] if _is_block_scalar(s_val) else [(line_no, s_val)]
+                                )
                             elif s_key == "with" and s_val == "":
                                 in_step_with = True
                                 with_indent = key_col
@@ -542,18 +550,10 @@ def audit_workflow_file(
                             current_step.uses_line = line_no
                             current_step.uses_value = _unquote_scalar(s_val)
                         elif s_key == "run":
-                            if _is_block_scalar(s_val):
-                                block_indent = indent
-                                block_is_run = True
-                            else:
-                                _check_run_expressions(
-                                    rel_path=rel_path,
-                                    job_name=current_job.name,
-                                    line_no=line_no,
-                                    text=s_val,
-                                    hard_violations=hard_violations,
-                                    advisory_gaps=advisory_gaps,
-                                )
+                            block_indent = indent
+                            block_is_run = True
+                            run_block_job = current_job.name
+                            run_block_lines = [] if _is_block_scalar(s_val) else [(line_no, s_val)]
                         elif s_key == "with" and s_val == "":
                             in_step_with = True
                             with_indent = indent
@@ -593,6 +593,9 @@ def audit_workflow_file(
         elif _is_block_scalar(val):
             block_indent = indent
             block_is_run = False
+
+    if block_indent is not None:
+        _flush_run_block()
 
     if not top_permissions:
         hard_violations.append(

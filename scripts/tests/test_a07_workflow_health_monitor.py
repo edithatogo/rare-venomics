@@ -281,6 +281,72 @@ class TestStaticWorkflowAudit(unittest.TestCase):
             )
             self.assertEqual(rc_nocheck, 0)
 
+    def test_multiline_run_expressions_detected_with_accurate_lines(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "repo"
+            out = Path(tmp) / "out"
+            wf_content = (
+                "name: Multiline expressions\n"  # line 1
+                "permissions:\n"  # line 2
+                "  contents: read\n"  # line 3
+                "jobs:\n"  # line 4
+                "  inject:\n"  # line 5
+                "    runs-on: ubuntu-24.04\n"  # line 6
+                "    steps:\n"  # line 7
+                f"      - uses: {PINNED_HARDEN}\n"  # line 8
+                "      - name: Block scalar multiline inputs\n"  # line 9
+                "        run: |\n"  # line 10
+                "          echo 'start'\n"  # line 11
+                "\n"  # line 12 (blank line inside run block)
+                "          echo ${{\n"  # line 13
+                "            inputs.message\n"  # line 14
+                "          }}\n"  # line 15
+                "          echo ${{\n"  # line 16
+                "            inputs.mode == 'a' &&\n"  # line 17
+                "            'val_a' ||\n"  # line 18
+                "            'val_b'\n"  # line 19
+                "          }}\n"  # line 20
+                "      - name: Plain multiline run scalar\n"  # line 21
+                "        run: echo ${{\n"  # line 22
+                "          inputs.payload\n"  # line 23
+                "          }}\n"  # line 24
+                "      - name: Folded EOF multiline PR title\n"  # line 25
+                "        run: >-\n"  # line 26
+                "          echo ${{\n"  # line 27
+                "            github.event.pull_request.title\n"  # line 28
+                "          }}\n"  # line 29
+            )
+            _write_workflow(root, "multiline.yml", wf_content)
+            rc = mon.main(
+                [
+                    "audit-workflows",
+                    "--repo-root",
+                    str(root),
+                    "--output-dir",
+                    str(out),
+                    "--check",
+                ]
+            )
+            self.assertEqual(rc, 1)
+            receipt = json.loads((out / mon.WORKFLOW_HEALTH_RECEIPT_NAME).read_text("utf-8"))
+            self.assertFalse(receipt["all_checks_passed"])
+
+            hard = receipt["hard_violations"]
+            self.assertEqual(len(hard), 3)
+            self.assertEqual([item["line"] for item in hard], [13, 22, 27])
+            self.assertTrue(
+                all(item["code"] == "unsafe_run_expression_interpolation" for item in hard)
+            )
+            self.assertIn("inputs.message", hard[0]["detail"])
+            self.assertNotIn("\n", hard[0]["detail"])
+            self.assertIn("inputs.payload", hard[1]["detail"])
+            self.assertIn("github.event.pull_request.title", hard[2]["detail"])
+
+            adv = receipt["advisory_gaps"]
+            self.assertEqual(len(adv), 1)
+            self.assertEqual(adv[0]["code"], "guarded_inputs_ternary_in_run")
+            self.assertEqual(adv[0]["line"], 16)
+
     def test_missing_and_overbroad_permissions_fail_check(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "repo"
