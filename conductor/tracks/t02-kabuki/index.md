@@ -73,7 +73,11 @@ admitted regional (Brown DMR) and pathway (CAMERA) empirical execution on
 GSE97362 and GSE116300. Offline non-promoting preparation packages received on
 `main` include `WP-T02-FREEZE-ATOMIC-01` (PR #248), `WP-SYNTHETIC-GUARDS-01`
 (PR #268), `WP-T02-SENSITIVITY-AUDIT-01` (PR #294), and
-`WP-T02-E1-COVARIATE-01` (PR #311), and hosted workflow package
-`WP-T02-HOSTED-WORKFLOW-01` (PR #353). `WP-T02-REGIONAL-PATHWAY-01` (PR #298
+`WP-T02-E1-COVARIATE-01` (PR #311), hosted workflow package
+`WP-T02-HOSTED-WORKFLOW-01` (PR #353), and provenance-bound bundle builder
+package `WP-T02-SELECTED40-BUNDLE-BUILDER-01` (PR #363,
+[wave12-receiving][wave12-rec]). `WP-T02-REGIONAL-PATHWAY-01` (PR #298
 synthetic calibration merged) remains active until real cohort admission and
 empirical execution are independently received.
+
+[wave12-rec]: ../../../research/qualification/wave12-receiving-2026-12-16/receiving.json
