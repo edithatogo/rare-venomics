@@ -32,6 +32,14 @@ checks that receipt before loading the local assets and enables Hugging Face
 offline mode. A missing or changed asset returns a failed JSON result and a
 nonzero exit code. The cache is partitioned by backend and model-lock hash.
 
+Preparation output includes the observed per-file hashes and sizes. Inference
+also records the SHA-256 of that preparation manifest, so the uploaded
+preparation and inference receipts can be joined. These hashes verify stability
+after downloading from a pinned revision; they do not independently authenticate
+the initial bytes. This pilot uses a fresh controlled cache. Externally supplied
+or reused caches require separately pinned expected asset hashes and explicit
+path, regular-file and complete-inventory checks before admission.
+
 The lock targets the optional Python environment only. No model weights are
 committed. CPU wheels come from PyTorch's official CPU index. System Tesseract
 is deliberately external: each Docling result records its executable version

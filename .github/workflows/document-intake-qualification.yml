@@ -23,7 +23,7 @@ permissions:
 
 concurrency:
   group: document-intake-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   synthetic-document-intake:

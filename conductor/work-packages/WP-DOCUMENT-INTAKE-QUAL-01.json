@@ -1,14 +1,14 @@
 {
   "id": "WP-DOCUMENT-INTAKE-QUAL-01",
   "objective": "Qualify native-PDF and bounded CPU document extraction on fixed synthetic controls, with source-bound evidence and advisory receipts, without changing scientific readiness or issue state.",
-  "status": "active",
+  "status": "review",
   "milestones": [
     "T01.source_curation",
     "T08.api_catalogue"
   ],
   "integrator": "root",
   "branch": "feat/document-intake-ocr-20261217",
-  "pull_request": null,
+  "pull_request": 373,
   "acceptance": [
     "Validate a bounded local input manifest, exact source sizes and SHA-256 identities, eligible source scope, fixed document selections and explicit extraction failures before processing. Workflow execution accepts no arbitrary public-data input.",
     "Qualify fixed synthetic native-PDF and one-page raster controls, preserving native extraction when adequate and making model-based extraction an explicit optional route.",

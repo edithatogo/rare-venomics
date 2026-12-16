@@ -389,11 +389,14 @@ def main(argv: list[str] | None = None) -> int:
         root = cache_root(args.cache_dir.resolve(), args.backend, lock_hash)
         if args.prepare:
             prepare(root, spec, lock_hash)
+            payload["prepared_assets"] = json.loads((root / "prepared.json").read_text(encoding="utf-8"))
+            payload["model_identity"]["prepared_manifest_sha256"] = sha256_file(root / "prepared.json")
             payload["model_identity"]["phase"] = "preparation"
             payload["status"] = "complete"
         else:
             configure_offline()
             verify_prepared(root, spec, lock_hash)
+            payload["model_identity"]["prepared_manifest_sha256"] = sha256_file(root / "prepared.json")
             image = open_png(args.input.resolve())
             try:
                 payload["model_identity"]["input_sha256"] = sha256_file(args.input)
