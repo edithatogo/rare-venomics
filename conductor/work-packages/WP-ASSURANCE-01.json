@@ -1,6 +1,6 @@
 {
   "id": "WP-ASSURANCE-01",
-  "objective": "Continue the received PR299 assurance package: repair FAIR API-failure reporting, qualify ALint and RepoHealth using native upstream semantics, expose evidence-backed badges, and prepare complete Best Practices and software-release metadata while retaining external account, rights and scientific holds.",
+  "objective": "Continue received assurance increments with enforced native-hook replay, native FAIR OpenSSF detection, evidence-backed Best Practices answers, scoped C memory-safety qualification and a rights-reviewed catalogue source preview with actual archive/build/receiving verification.",
   "status": "active",
   "milestones": [
     "A01.registry_policy",
@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "maintenance/assurance-format-repair-20261215",
-  "pull_request": 329,
+  "branch": "maintenance/assurance-followthrough-20261216",
+  "pull_request": null,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -22,7 +22,7 @@
     "One current-base candidate receives actual installed native-hook replay, full Strict/privacy/dependency/Codecov and applicable assurance checks, followed by changed-blob and main receiving verification.",
     "Existing trusted publisher alone receives the reviewed bounded metadata release, authenticates its actual release artifact, and verifies immutable readback without changing historical objects.",
     "No invented FAIR certification, release DOI, scan coverage, account-setting proof, biological independence or scientific admission; unresolved controls remain open.",
-    "Preserve all 18 exact FAIR requirement versions and hashes while making both files discoverable by the pinned requirements extractor; qualify actual pip semantics and retain the separate provider readback gate.",
+    "The prior dependency-discovery increment preserves its historical 18-version/hash evidence. This continuation changes only howfairis to the exact official merged OpenSSF URL fix, retains the other 17 dependency versions/hashes and qualifies installation, vulnerability audit and native assessment without overriding recommendations.",
     "Reconcile accepted PR212 source/design and PR213 synthetic Colab packages from exact receiving evidence without changing scientific milestone statuses or activating planned-science adapters.",
     "Observe actual post-repair provider coverage and reconcile only this consumer's stale central registry row in the separately governed central repository.",
     "The bounded HTTP lifecycle increment closes responses in the three unpinned T02, T05 and V01 fetchers on successful and failed reads, preserving status, body and digest.",
@@ -31,7 +31,9 @@
     "Actual howfairis HTTP failures cannot be counted as negative recommendations or successful assessments; fresh source-bound results and negative controls must verify the repaired capture.",
     "Signed/pinned ALint and checksum-pinned RepoHealth execute on the candidate with native failure semantics, retained raw findings, source/date identities and no score threshold, suppressions or automatic fixes.",
     "README badges link only to existing execution, verified published Scorecard results, licence and citation evidence. No FAIR numeric result, external registration, DOI or compliance level is fabricated.",
-    "Best Practices native import and complete criterion-level draft retain unknowns; software release metadata and rights/readiness instructions remain preparation until actual account, release and DOI receipts exist."
+    "Best Practices native import and complete criterion-level draft retain unknowns; software release metadata and rights/readiness instructions remain preparation until actual account, release and DOI receipts exist.",
+    "The owner-authorized continuation verifies saved provider settings and prepares an exact allowlisted catalogue archive; publication requires reviewed reference rights, extracted build/tests, current-base protected integration and actual receiving evidence.",
+    "Retain the seven exact-source native CodeQL findings in immutable T06/V02 offline mock payloads. Preserve the successfully tested but rejected parsed-host correction, full native failure, original hashes and explicit offline-fixture disposition without changing historical manifests, suppressing diagnostics or claiming provider closure."
   ],
   "context": [
     "AGENTS.md",
@@ -45,9 +47,7 @@
     {
       "owner": "supply_chain",
       "paths": [
-        "SECURITY.md",
         "security-insights.yml",
-        "research/security-assurance.md",
         "research/qualification/assurance-2026-12-11/supply-chain-sources.json",
         "research/qualification/assurance-2026-12-11/supply-chain-assessment.json",
         "research/qualification/assurance-2026-12-11/supply-chain-security-insights-v2.2.0.cue",
@@ -71,8 +71,6 @@
         "research/qualification/assurance-2026-12-11/fair-hub-retained-attempts.json",
         "research/qualification/assurance-2026-12-11/fair-hub-software-metadata-validation.json",
         "research/qualification/assurance-2026-12-11/fair-hub-source-pins.json",
-        "scripts/assurance_fair.py",
-        "scripts/tests/test_assurance_fair.py",
         "research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
         "research/qualification/assurance-2026-12-11/fair-hub-link-repair.json",
         "research/qualification/assurance-2026-12-11/fair-hub-pr209-notice-receiving.json",
@@ -107,8 +105,6 @@
     {
       "owner": "root",
       "paths": [
-        "conductor/tracks/t00-assurance/plan.md",
-        "conductor/tracks/t00-assurance/index.md",
         ".github/workflows/repository-assurance.yml",
         "scripts/operational_health.py",
         "scripts/tests/test_operational_health.py",
@@ -156,8 +152,6 @@
         ".github/actions/publisher-runtime-sbom/",
         "research/qualification/assurance-2026-12-11/runtime-inventory-qualification.json",
         "research/qualification/assurance-2026-12-11/review-runtime-inventory.json",
-        "tools/assurance-fair/requirements.txt",
-        "tools/assurance-fair/build-requirements.txt",
         "research/qualification/assurance-continuity-2026-12-11/README.md",
         "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
         "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
@@ -165,14 +159,12 @@
         "research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json",
         "research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json",
         "research/qualification/assurance-continuity-2026-12-11/requirements-repair.json",
-        "conductor/dependencies.json",
         "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
         "scripts/verify.py",
         "scripts/tests/test_verify.py",
         "research/ci-plan.md",
         "research/acquisition-batches/README.md",
         ".github/actions/acquisition-runtime/action.yml",
-        ".github/workflows/ci.yml",
         ".github/workflows/colab-qualification-preflight.yml",
         ".github/workflows/historical-platform-reference.yml",
         ".github/workflows/local-qualification.yml",
@@ -181,10 +173,8 @@
         ".github/workflows/publish-hf.yml",
         ".github/workflows/scorecard.yml",
         ".github/workflows/sesame-rs-exchange-qualification.yml",
-        ".github/workflows/srs01-reader-diagnostics.yml",
         "conductor/work-packages/WP-V01-CLINICAL-INFORMATION-01.json",
         "research/qualification/dependency-refresh-2026-12-13/",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
         "scripts/t02_regional_covariance_audit.py",
         "scripts/t05_multiomics_reconcile.py",
         "scripts/v01_literature_audit.py",
@@ -192,27 +182,32 @@
         "scripts/run_harness_tests.py",
         "scripts/tests/test_harness_processes.py",
         "conductor/work-packages/WP-VENOMICS-RERUN-01.json",
-        "README.md",
-        "research/software-assurance.md",
         "research/qualification/assurance-badges-2026-12-15/README.md",
         "research/qualification/assurance-badges-2026-12-15/baseline.json",
         "research/qualification/assurance-badges-2026-12-15/prior-receiving.json",
         "research/qualification/assurance-badges-2026-12-15/review.json",
+        "scripts/assurance_fair.py",
+        "scripts/tests/test_assurance_fair.py",
+        "tools/assurance-fair/requirements.txt",
+        "tools/assurance-fair/build-requirements.txt",
+        "README.md",
         "CONTRIBUTING.md",
+        "SECURITY.md",
         "CITATION.cff",
         "codemeta.json",
-        "scripts/t02_heterogeneity_sensitivity.py",
-        "scripts/tests/test_t02_heterogeneity_sensitivity.py",
-        "research/qualification/t02-heterogeneity-sensitivity-2026-12-15/README.md",
-        "_typos.toml",
-        "conductor/work-packages/WP-T03-SHARED-CONTROL-01.json",
-        "research/qualification/t03-shared-control-2026-12-15/review.json",
-        "scripts/a07_ops_telemetry_audit.py",
-        "research/qualification/a07-ops-telemetry-2026-12-15/review.json",
-        "conductor/work-packages/WP-A07-OPS-TELEMETRY-01.json",
-        "scripts/t07_sesame_parity_audit.py",
-        "research/qualification/t07-sesame-parity-audit-2026-12-15/review.json",
-        "conductor/work-packages/WP-T07-SESAME-PARITY-AUDIT-01.json"
+        "CHANGELOG.md",
+        ".bestpractices.json",
+        "research/software-assurance.md",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-RD-NATIVE-PARITY-01.json",
+        "conductor/dependencies.json",
+        "conductor/tracks.md",
+        "conductor/tracks/t00-assurance/plan.md",
+        "conductor/tracks/t00-assurance/index.md",
+        "research/qualification/assurance-followthrough-2026-12-16/README.md",
+        "research/qualification/assurance-followthrough-2026-12-16/review.json",
+        "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+        "research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json"
       ]
     },
     {
@@ -226,10 +221,46 @@
     {
       "owner": "badge_standards",
       "paths": [
-        ".bestpractices.json",
-        "CHANGELOG.md",
-        "research/software-release.md",
         "research/qualification/badge-readiness-2026-12-15/"
+      ]
+    },
+    {
+      "owner": "release_rights",
+      "paths": [
+        ".gitattributes",
+        "SOFTWARE_RELEASE.md",
+        "software-release-manifest.json",
+        "scripts/software_release.py",
+        "scripts/tests/test_software_release.py",
+        "research/software-release.md",
+        "research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md"
+      ]
+    },
+    {
+      "owner": "quality_provenance",
+      "paths": [
+        ".github/workflows/ci.yml",
+        ".github/CODEOWNERS",
+        "CODE_OF_CONDUCT.md"
+      ]
+    },
+    {
+      "owner": "openssf_criteria",
+      "paths": [
+        "scripts/epic_reference.py",
+        "scripts/qualify_mapping_comparators.py",
+        "scripts/qualify_qc.py",
+        ".github/workflows/rare-disease-foundations.yml",
+        ".github/workflows/srs01-reader-diagnostics.yml",
+        ".github/workflows/native-method-qualification.yml",
+        "scripts/tests/sanitizer_control.c",
+        "scripts/tests/idat_reader_compare.py",
+        "scripts/tests/test_idat_reader_compare.py",
+        "research/security-assurance.md",
+        "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+        "scripts/tests/test_epic_reference.py",
+        "scripts/tests/test_qualify_mapping_comparators.py",
+        "scripts/tests/test_qc_native.py"
       ]
     }
   ],
@@ -348,6 +379,30 @@
       "kind": "execution",
       "path": "research/qualification/badge-readiness-2026-12-15/validation.json",
       "sha256": "67bc9f2af05b5c84423757aadc11b824763ed8b90607bb6d6267b0b7d6bffee9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
+      "sha256": "85442f462c52fcad4e71304cac182db10b906225904db087258cb0a38a0ce445",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json",
+      "sha256": "8d8ee2b900a801c97110599ca7c3222d69794f8fa4ba69cb1da32d651f2c218f",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json",
+      "sha256": "d41ada5ce1a924a1dcba7e2c29bc2b036d10b5b5d2e9283cec013d0447069975",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/assurance-followthrough-2026-12-16/review.json",
+      "sha256": "02b60b8101c9b4215543638b97a7b3b5efb47e5e19c378cdbbd319ccab04779e",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
     }
   ],
   "exclusions": [
@@ -376,6 +431,10 @@
     "PR329 also reserves _typos.toml for three verified ISO alpha2 identifiers in the concordance script received in PR320. Extend only the existing finite, case-sensitive, exact-basename identifier mechanism; preserve the source country set and all prior spelling configuration. Historical owners are received and no active overlap was observed. The header-only T02 README repair received in PR321 is reconciled with the already reviewed generator-consistent split tables. All original numerical outputs, A08 additions, scientific and wider assurance limits remain unchanged.",
     "For PR329 only, the T03 manifest edit reservation and qualification review.json transfer serially to root in WP-ASSURANCE-01 for the native spelling repair and review-digest refresh. T03's remaining four reservations, branch, acceptance boundary, scientific conclusions and unresolved cohort-admission conditions remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved.",
     "For PR329 only, the A07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. A07's remaining three reservations, branch, acceptance boundary, historical inputs, telemetry conclusions and timestamp-proxy limitations remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved.",
-    "For PR329 only, the T07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. The historical directory reservation is narrowed to its unchanged README and receipt; T07 retains those files and its test file. Its branch, prior PR, frozen tolerances, scientific admission and Rust-replacement boundaries remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved."
+    "For PR329 only, the T07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. The historical directory reservation is narrowed to its unchanged README and receipt; T07 retains those files and its test file. Its branch, prior PR, frozen tolerances, scientific admission and Rust-replacement boundaries remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved.",
+    "16 December followthrough: PR329 was received at1de18a28fa591722af080705d2937ee127a4f223 with identical treebf51f07d26fa3bb767bd1963205a27ccf78ecad5, fourteen matching blobs, full44/44 Strict and nine assurance checks. The original publisher429 attempt is retained; its sole authorised retry passed with immutable readback. Its twelve temporary scientific-format/manifest reservations are released, while wider A01-A08 obligations remain active. Current exact-main baseline is acff81187f583a468b25f25f383148b44ec2cdd0; no prior source receipt qualifies this changed candidate.",
+    "16 December: PR269 is received at d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69. Only epic_reference.py, qualify_mapping_comparators.py, rare-disease-foundations.yml and that package manifest edit transfer serially from WP-RD-NATIVE-PARITY-01 to the current Assurance continuation for memory-safety instrumentation. Its scientific/reference inputs, comparisons, tolerances, original C sources, active status and remaining reservations are unchanged.",
+    "The owner continuation authorises the narrowly described catalogue software prerelease and its enabled Zenodo integration after rights, exact archive membership, component build/tests, complete repository gates and protected receiving. A new DOI, provider score or SLSA level may be reported only after actual evidence. Personal knowledge and private response-history claims remain unknown unless the owner supplies them.",
+    "16 December full native verification exposed immutable release-payload constraints on both proposed T06/V02 mock-test repairs. Only those two task-owned edits were restored to exact HEAD bytes, and their temporary writer reservations are released. The tested correction remains rejected-attempt evidence. Seven native CodeQL findings remain visible with their original severity and exact-source offline-fixture disposition; historical manifests and audit contracts are unchanged."
   ]
 }

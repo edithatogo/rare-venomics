@@ -5,6 +5,7 @@ Read the [README](README.md), [agent instructions](AGENTS.md), selected
 issues, pull requests and [path ownership][packages] before implementation.
 The [shared contribution guide][shared] applies with these repository-specific
 commands and boundaries.
+Follow the adopted [code of conduct](CODE_OF_CONDUCT.md) in project spaces.
 
 ## Prepare a change
 

@@ -35,3 +35,34 @@ receipts do not establish a repository software release. The first
 release needs a reviewed source, actual checks, a unique tag and final
 human-readable notes. Dependency or scientific changes outside this
 maintenance increment remain in their owning records.
+
+## 0.1.0-alpha.1 — catalogue toolkit source preview
+
+Prepared for the first prerelease on 16 December 2026. Publication is established
+by the actual GitHub release and its verified archival record, not this entry.
+
+### Included software
+
+- The Rust public-metadata catalogue and the sample-contract, ontology-context
+  and pharmacogenomics reference command-line tools.
+- All catalogue integration tests and the two exact reference projections
+  required by the ontology-context test, with source-specific rights notices.
+- A bounded source archive, exhaustive member manifest and independent archive
+  verification instructions. Rust 1.95.0 and locked dependencies are required.
+
+### Assurance changes
+
+- Restored failure propagation for the installed native pre-commit replay after
+  a recent workflow regression.
+- Adopted the shared conduct policy, declared actual repository ownership, and
+  documented the verified private vulnerability-reporting route.
+- Qualified the official howfairis OpenSSF URL fix with the existing audited
+  runtime, preserving real provider-error handling and native recommendations.
+
+### Compatibility and limits
+
+This is an alpha source preview, with no stable command-line compatibility
+promise. It contains no participant inputs, full research results, publisher
+credentials, or clinical decision system. The complete development checkout
+retains the broader tests and research qualifications. Dataset and reference
+terms remain separate from the original software's Apache-2.0 licence.

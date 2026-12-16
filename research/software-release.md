@@ -51,6 +51,27 @@ metadata file would add avoidable duplication.
 
 ## Prepare the concrete release
 
+The `v0.1.0-alpha.1` candidate selects a usable catalogue source preview:
+all catalogue source/tests, their two narrowly reviewed reference projections,
+metadata and the archive verifier. See the
+[release guide](../SOFTWARE_RELEASE.md),
+[exhaustive manifest](../software-release-manifest.json) and
+[exact source-rights review](qualification/assurance-followthrough-2026-12-16/source-archive-rights.md).
+Committed `.gitattributes` restricts every generated source ZIP/tarball of
+commits carrying that policy, including main's Download ZIP. Full research and
+development consumers must use Git clones. The root README discloses this
+compatibility change; existing Git checkouts and complete repository tests remain.
+
+For this candidate, run `python3 scripts/software_release.py check-tree`,
+generate the exact commit ZIP with `git archive --format=zip`, and verify it
+with `python3 scripts/software_release.py check-zip --archive /path/to/source.zip`.
+Also verify the actual GitHub ZIP for that commit and build/test the extracted
+catalogue with its pinned toolchain and lockfile. The archive verifier does not
+authenticate source, adjudicate rights, extract, upload, create a tag or publish.
+Its self-entry is checked against the independently supplied manifest bytes;
+the external receipt records the manifest and archive hashes without a circular
+manifest hash. Do not infer acceptance from a refreshed manifest alone.
+
 1. Select the current reviewed source and a coherent release scope. Inspect
    open work and preserve existing path ownership and all unrelated
    scientific holds.
@@ -84,10 +105,13 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/verify.py --deep
 ```
 
-The present preparation environment could not install the frozen runtime
-because of filesystem capacity, and the native hook lacked its required
-scanner paths. Those local failures do not justify bypassing the hosted
-current-base hook replay or existing required checks.
+The initial preparation could not install the frozen runtime because of
+filesystem capacity, and the native hook lacked its required scanner paths.
+The 16 December continuation repaired the environment and completed all 44
+strict checks through the installed native hook. The
+[follow-through record](qualification/assurance-followthrough-2026-12-16/README.md)
+preserves the earlier failures and their resolution. Fresh hosted current-base
+hook replay and receiving checks remain required for the final candidate.
 
 The existing trusted publisher owns research-data publication. A GitHub
 software release does not publish a new data manifest, change source
@@ -103,11 +127,13 @@ new releases from an enabled repository. Use an existing authenticated
 Zenodo account linked to the authorized GitHub account if available.
 The authenticated GitHub App connection alone is not a Zenodo login.
 
-Before enabling automatic ingestion, verify the exact full-release archive
-scope and inherited notices. The standard integration does not select only
-the original-code directories. If a narrower software-only archive is
-needed, prepare and review its explicit usable file selection before
-creating a deposit; do not add a parallel automatic uploader.
+Before publishing a release into the enabled integration, verify the exact
+GitHub source ZIP and inherited notices. Zenodo's current VCS route consumes
+the release's `zipball_url`; attached release assets do not replace that ZIP.
+The committed archive attributes define this candidate's narrower selection.
+Keep `prerelease=true` for the alpha preview: the inspected provider accepts
+published non-draft prereleases. Preserve the implementation references in the
+rights review and obtain actual deposit read-back; no parallel uploader is needed.
 
 After a real release is ingested:
 

@@ -7,6 +7,12 @@ security certification. Its initial repository observation is
 `97cdfe1d05c004f2b516219c934961b84e823315`; receiving the integrated candidate
 requires its own current checks and review.
 
+The [16 December follow-through][followthrough] records later provider settings,
+scanner runs and candidate changes. The [crypto and memory evidence][memory]
+adds source-bound TLS review and actual native memory diagnostics. Historical
+observations below retain their original source scope; later evidence does not
+retroactively qualify an earlier tree.
+
 ## Control ownership and observed coverage
 
 Central [repository standards][central] classifies this repository as a public
@@ -80,9 +86,12 @@ unavailable account or provider settings.
 - **QA-05.02:** the only detected tracked binary was the retained Hub
   screenshot, visually reviewed as readable historical publication evidence. This
   is not a malware scan or review of external submodule contents.
-- **VM-02.01:** SECURITY.md names the maintainer and an explicit route to obtain
-  a private reporting contact. Provider private-reporting enablement remains
-  unobserved; the policy does not claim it is available.
+- **VM-02.01:** the authenticated owner UI was checked on 16 December 2026 and
+  confirmed private vulnerability reporting enabled. SECURITY.md now links to
+  the verified private reporting form. Secret scanning, push protection and
+  the dependency graph were also enabled; Dependabot alerts were enabled and
+  read back during this follow-through. No private report content was read and
+  no historical response-time claim follows from those settings.
 
 Higher levels are assessed only where relevant to actual releases and the
 sole-maintainer model. No blanket Level 1 conformity claim follows while account
@@ -98,26 +107,70 @@ authority for this file. Actual CUE validation and deliberately invalid cases
 are recorded in the machine assessment. Validation checks document structure;
 it does not establish the truth or independence of its declarations.
 
-CodeQL is applicable to supported Python, Rust and GitHub Actions components;
-R scientific semantics still need their specialist tests and reference
-qualification. The connector rejected the default-setup read endpoint, and no
-CodeQL run appeared in the bounded 50-run sample. Neither observation proves
-that provider-managed CodeQL is disabled. [GitHub documentation][codeql]
-requires administrative access for default setup and warns that default setup
-can block advanced uploads. Any separate read-only qualification must preserve
-that distinction and cannot claim provider alerts or enforcement without
-actual provider evidence.
+[CodeQL][codeql] now has actual Python, Rust and GitHub Actions runs. The digest-verified
+artifacts from [run 49654392862][current-health] on
+`acff81187f583a468b25f25f383148b44ec2cdd0` contain seven Python findings and no
+Rust or Actions findings. The Python findings concern URL-substring dispatch
+in two offline test mocks. A parsed-host correction passed hostile-host tests,
+but full verification rejected it because both test files are pinned immutable
+payloads in historical releases. Their exact original bytes are preserved.
+The seven findings remain visible with their native severity and source-bound
+offline-fixture disposition; no production exploit was established and no
+alert is claimed cleared. The [static analysis baseline][static-baseline]
+retains the native findings and individual
+OpenGrep/Qodana applicability reviews. R scientific semantics still require
+their specialist tests. A successful job does not mean every diagnostic is
+resolved or that provider alert state was independently verified.
 
-The optional [alint candidate][alint] overlaps the existing structure, licence,
-workflow-pin and toolchain controls. Exact live source qualification is held:
-the original GitHub API path redirected, direct public resolution returned
-404, and the original Git clone requested unavailable authentication. Cached
-upstream documentation was readable, but did not supply a verifiable current
-source or release binary. A similarly named repository was a different project
-and was not substituted. No installer, mirror, new gate, baseline suppression
-or automatic fixer was adopted. Its checksum and negative-fixture execution
-remain unperformed; the existing qualified six-tool health route remains in
-place. This is an explicit deferred candidate, not an alint pass.
+[ALint][alint] is implemented with the qualified 0.24.0 tool and a retained
+native report. At the same observed source it reported 13 notes: two missing
+governance documents and eleven formatting notes on preserved evidence or
+upstream source. The candidate addresses the governance gaps; native rerun
+remains required. Those preserved-byte findings are not silently reformatted
+or suppressed. RepoHealth 0.5.3 also ran its 36 checks and reported 72/B-.
+That diagnostic score has no newly imposed acceptance threshold. See the
+follow-through record for exact versions, artifacts and source identities.
+
+## Cryptographic configuration and native memory diagnostics
+
+The [source audit][memory] traces the catalogue's locked reqwest/Rustls/AWS-LC
+route and the publisher's installed Python/OpenSSL and Hugging Face HTTP
+route. It verifies the Rust crate archives against the committed Cargo lock
+checksums. The inspected TLS defaults verify certificates and hostnames,
+provide TLS 1.2/1.3 and forward-secret key exchange, and delegate key/nonce
+randomness to their cryptographic libraries. The actual Python 3.15.2 context
+used OpenSSL 3.5.10, minimum TLS 1.2, security level 2 and required peer
+certificates. These are configuration and source observations; they do not
+claim measured negotiation with every remote endpoint or FIPS certification.
+
+Full payload SHA-256 and size checks remain mandatory. Git-format SHA-1 and
+optional provider MD5 values are compatibility identities marked
+`usedforsecurity=False`, with individual native scanner dispositions retained.
+They do not replace the stronger payload check. Publisher/acquisition URLs
+use verified HTTPS and reject redirects. The general catalogue and Hub clients
+retain their library redirect behavior, so the audit does not assert an
+enforced HTTPS-only policy for every possible redirect. Runtime trust-root
+configuration remains an explicit trusted input.
+
+Five unchanged C helpers have actually executed under AddressSanitizer and
+UndefinedBehaviorSanitizer in the local Linux qualification. They cover the
+complete EPIC/EPICv2 reference census, the frozen 22-cell mapping fixture,
+the 24-case invented IDAT corpus, the existing 512-probe QC regression, and
+all six technical-array stages on both frozen public GM12878 cell-line inputs.
+All fourteen technical output hashes match the historical C execution.
+The four pre-existing malformed IDAT accepts remain visible; neither reader
+qualification nor scientific admission is promoted by a clean memory run.
+
+Separate intentional ASan and UBSan defects fail, their safe controls pass,
+and an actual ASan shadow-memory startup failure is retained as a failure.
+Explicit sanitizer mode replaces only the incompatible virtual-address cap
+with an ASan physical-memory bound and retains other process limits. Ordinary
+routes keep their previous limits. The sixth helper, the R/BLAS state probe,
+has instrumentation wired into its existing pinned hosted job; no local R
+runtime was available, so its actual supported hosted execution remains a
+hold. LeakSanitizer failed in the ptrace environment and is explicitly outside
+this qualification. These diagnostics provide bounded memory-access evidence,
+not complete memory-safety, leak, third-party-library or scientific assurance.
 
 ## Dependency and release policy
 
@@ -168,6 +221,10 @@ This establishes the procedure without claiming that account recovery, provider
 settings changes or a live destructive recovery exercise occurred.
 
 [assessment]: qualification/assurance-2026-12-11/supply-chain-assessment.json
+[followthrough]: qualification/assurance-followthrough-2026-12-16/qualification.json
+[memory]: qualification/assurance-followthrough-2026-12-16/crypto-memory-evidence.json
+[static-baseline]: qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json
+[current-health]: https://github.com/edithatogo/rare-venomics/actions/runs/49654392862
 [central]: https://github.com/edithatogo/repository-standards/tree/57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
 [ruleset]: https://github.com/edithatogo/rare-venomics/rules/28329335
 [strict]: https://github.com/edithatogo/rare-venomics/actions/runs/48640245893

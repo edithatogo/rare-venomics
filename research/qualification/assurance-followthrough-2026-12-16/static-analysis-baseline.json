@@ -1,0 +1,1159 @@
+{
+  "schema_version": 1,
+  "purpose": "Independent read-only source-bound baseline audit for assurance follow-through; raw native findings preserved",
+  "audited_source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+  "audited_git_tree": "b0f19d26bfe6c9c1e912e154d6ea8c6af65c55e2",
+  "tracked_edits_during_audit": [],
+  "baseline": {
+    "run_id": 49654392193,
+    "run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49654392193",
+    "strict_job_id": 152935613095,
+    "artifact_id": 16933727979,
+    "receipt_sha256": "d7c5905cf0d7afe26f02de995bf6f5d728d0686a75544bb5aafeda31169cda2b",
+    "status": "passed",
+    "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "coverage_base_revision": "e98c1b70c6886d70b6b6b0df14438268adcb5ac1",
+    "source_tree_sha256": "be0dd14a7a4c6157157559ee442817afc6403cbffeda4fe63df16bf2d877a54d",
+    "dirty_paths": [],
+    "verification_scope": "full",
+    "not_applicable_checks": [],
+    "failed_checks": [],
+    "started_at": "2026-12-15T21:42:09.363273+00:00",
+    "completed_at": "2026-12-15T21:48:09.052759+00:00",
+    "elapsed_seconds": 359.69,
+    "checks_passed": 44,
+    "checks_total": 44,
+    "patch_coverage": "Native patch report has no changed lines with coverage information (EOF-only workflow change); this is not a 100 percent measured patch-coverage result.",
+    "native_hook_limit": "This baseline was a push run. The PR-only native-hook replay was skipped by event design. It does not qualify the restored candidate PR hook."
+  },
+  "artifact_integrity": [
+    {
+      "id": 16933727979,
+      "bytes": 425183,
+      "sha256": "ace1a3308612bcee8281c68f3feac486453443f92bab956270618f7c8088b0c6",
+      "files": [
+        "cargo-audit-version.log",
+        "cargo-llvm-cov-version.log",
+        "actionlint-version.log",
+        "complete-history.log",
+        "contracts.log",
+        "diff.log",
+        "gitleaks-version.log",
+        "harness-tests.log",
+        "history-secrets.log",
+        "limma-consumer-contract.log",
+        "limma-contract.json",
+        "limma-exchange-toy5pu2u/complete-log2_expression/estimates.csv",
+        "limma-exchange-toy5pu2u/complete-log2_expression/metadata.json",
+        "limma-exchange-toy5pu2u/complete-log2_expression.log",
+        "limma-exchange-toy5pu2u/missing-log2_expression/metadata.json",
+        "limma-exchange-toy5pu2u/missing-log2_expression/estimates.csv",
+        "limma-exchange-toy5pu2u/missing-log2_expression.log",
+        "limma-exchange-toy5pu2u/missing-log2_methylation_odds/estimates.csv",
+        "limma-exchange-toy5pu2u/missing-log2_methylation_odds/metadata.json",
+        "limma-exchange-toy5pu2u/missing-log2_methylation_odds.log",
+        "patch-coverage.log",
+        "publisher-tests.log",
+        "python-advisories.log",
+        "python-coverage-summary.log",
+        "python-coverage.log",
+        "python-coverage.xml",
+        "python-format.log",
+        "python-lint.log",
+        "python-lock.log",
+        "python-types.log",
+        "python-version.log",
+        "python-sbom.json",
+        "rust-advisories.log",
+        "receipt.json",
+        "rust-clippy.log",
+        "rust-coverage-xml.log",
+        "rust-coverage.log",
+        "rust-coverage.xml",
+        "rust-dependency-inventory.log",
+        "rust-docs.log",
+        "rust-format.log",
+        "rust-doctests.log",
+        "rust-lcov.info",
+        "rust-test-debug.log",
+        "rust-test-release.log",
+        "rust-version.log",
+        "sbom.spdx.json",
+        "sesame-rust-advisories.log",
+        "sesame-rust-clippy.log",
+        "sesame-rust-coverage-xml.log",
+        "sesame-rust-coverage.log",
+        "sesame-rust-coverage.xml",
+        "sesame-rust-dependency-inventory.log",
+        "sesame-rust-docs.log",
+        "sesame-rust-doctests.log",
+        "sesame-rust-format.log",
+        "sesame-rust-lcov.info",
+        "sesame-rust-test-debug.log",
+        "sesame-rust-test-release.log",
+        "source-secrets.log",
+        "uv-version.log",
+        "workflow-lint.log"
+      ]
+    },
+    {
+      "id": 16934615503,
+      "bytes": 29881,
+      "sha256": "b2c8c3a6003f4016aa992383408c16966b59f5438eb0e6cf6d7fe59a33a5bcf8",
+      "files": [
+        "actions.sarif"
+      ]
+    },
+    {
+      "id": 16934440951,
+      "bytes": 58101,
+      "sha256": "40f4969c3d4c27cb225fb8d85ee7e551a3a442fb54e04ee72e91981b00764a46",
+      "files": [
+        "python.sarif"
+      ]
+    },
+    {
+      "id": 16932683430,
+      "bytes": 34788,
+      "sha256": "344cdd89648bf7eef8d4ba7a811d5f03fdfb80838e9a476df9ea147fdda66385",
+      "files": [
+        "rust.sarif"
+      ]
+    },
+    {
+      "id": 16934401404,
+      "bytes": 28804,
+      "sha256": "249ebd8d6f216878f0c52e4826ef402db17e8b13034042cd17797454fd6baa6a",
+      "files": [
+        "SHA256SUMS",
+        "db-status.stderr.log",
+        "db-status.json",
+        "db-update.log",
+        "db-update.stderr.log",
+        "grype-version.json",
+        "grype-version.stderr.log",
+        "input.sbom.json",
+        "policy.json",
+        "report.json",
+        "scan.stderr.log"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "suite": "python",
+      "evidence": "python-coverage.xml",
+      "evidence_sha256": "7cbae3cc9a8add2852ed20be585b5c644cec38a1e79fe1e3279bed3b5c34f6bf",
+      "lines": {
+        "covered": 30696,
+        "valid": 30970,
+        "percentage": 99.1152728446884,
+        "measurement": "measured"
+      },
+      "branches": {
+        "covered": 9820,
+        "valid": 10074,
+        "percentage": 97.47865793130832,
+        "measurement": "measured"
+      }
+    },
+    {
+      "suite": "catalogue_rust",
+      "evidence": "rust-coverage.xml",
+      "evidence_sha256": "ab58560f7da0747342d5b44e84db58994f133c3c7a1cf40e666701874cceeb30",
+      "lines": {
+        "covered": 919,
+        "valid": 1162,
+        "percentage": 79.08777969018932,
+        "measurement": "measured"
+      },
+      "branches": {
+        "covered": 0,
+        "valid": 0,
+        "percentage": null,
+        "measurement": "unmeasured"
+      }
+    },
+    {
+      "suite": "sesame_rust",
+      "evidence": "sesame-rust-coverage.xml",
+      "evidence_sha256": "f889ee80904e99398ea3bb42108815d7015ed1672497211e7bb664db8b464ce5",
+      "lines": {
+        "covered": 2179,
+        "valid": 2198,
+        "percentage": 99.13557779799818,
+        "measurement": "measured"
+      },
+      "branches": {
+        "covered": 0,
+        "valid": 0,
+        "percentage": null,
+        "measurement": "unmeasured"
+      }
+    }
+  ],
+  "openssf_test_most": {
+    "criterion_url": "https://www.bestpractices.dev/en/criteria/0?details=true#test_most",
+    "criterion": "SUGGESTED automated test coverage of most branches, input fields and functionality. No fixed 80 percent threshold is specified.",
+    "supported_claim": "High measured Python line and branch coverage; measured Rust line coverage as recorded above.",
+    "remaining_limit": "Both Rust XML branch denominators are zero, meaning unmeasured. These reports alone do not establish coverage of most branches and input functionality across the whole repository. Do not describe the whole project as 99 percent covered."
+  },
+  "secrets_and_privacy": {
+    "criterion_url": "https://www.bestpractices.dev/en/criteria/0?details=true#no_leaked_credentials",
+    "source": {
+      "status": "no_leaks_found",
+      "scanned_bytes_approx": 37080725,
+      "check": {
+        "name": "source-secrets",
+        "command": [
+          "gitleaks",
+          "dir",
+          "/tmp/atlas-source-scan-yjs1k2dg/source",
+          "--no-banner",
+          "--redact=100",
+          "--config",
+          "/tmp/atlas-source-scan-yjs1k2dg/default.toml",
+          "--gitleaks-ignore-path",
+          "/tmp/atlas-source-scan-yjs1k2dg/empty-ignore",
+          "--ignore-gitleaks-allow"
+        ],
+        "exit_code": 0,
+        "status": "passed",
+        "elapsed_seconds": 2.32,
+        "log": "source-secrets.log"
+      },
+      "local_suppressions": "Empty ignore file and --ignore-gitleaks-allow were passed; native default config."
+    },
+    "complete_history_check": {
+      "name": "complete-history",
+      "command": [
+        "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv/bin/python",
+        "-c",
+        "import subprocess; assert subprocess.check_output(['git','rev-parse','--is-shallow-repository'],text=True).strip() == 'false'"
+      ],
+      "exit_code": 0,
+      "status": "passed",
+      "elapsed_seconds": 0.027,
+      "log": "complete-history.log"
+    },
+    "history": {
+      "counts_by_rule": {},
+      "detected_finding_count": 8,
+      "finding_count": 0,
+      "findings": [],
+      "mode": "full_history",
+      "reviewed_nonsecret_count": 8,
+      "scanner": "gitleaks",
+      "status": "reviewed_nonsecret",
+      "summary_truncated": false
+    },
+    "separate_privacy_job": {
+      "job_id": 152935613674,
+      "gitleaks_version": "8.30.1",
+      "mode": "commit_range",
+      "detected_finding_count": 0,
+      "finding_count": 0,
+      "reviewed_nonsecret_count": 0,
+      "summary_truncated": false,
+      "presidio_changed_text_scope": {
+        "selected": 1,
+        "scanned": 1,
+        "advisory_findings": 0,
+        "blocking_findings": 0,
+        "skipped": 0,
+        "coverage_complete": true
+      }
+    },
+    "assessment": "No valid leaked credential evidenced by these actual scans. History had eight detections accepted by the source-bound reviewed-nonsecret mechanism, not zero native detections.",
+    "limits": [
+      "Provider credential inventories and revocation were not inspected.",
+      "Changed-text privacy scan excludes binary images, LFS contents, submodules and runtime data.",
+      "These privacy detectors do not establish safety of clinical narratives, all names/addresses, or reidentification risk."
+    ]
+  },
+  "codeql": {
+    "run_id": 49654392862,
+    "tool_version": "2.27.6",
+    "suite": "Default queries plus security-extended",
+    "languages": [
+      {
+        "artifact": 16934615503,
+        "file": "actions.sarif",
+        "tool_version": "2.27.6",
+        "rules": 23,
+        "result_count": 0,
+        "results": [],
+        "invocation_execution_successful": [
+          true
+        ],
+        "warning_error_notifications": [],
+        "suite": {
+          "disableDefaultQueries": false,
+          "queries": [
+            {
+              "type": "builtinSuite",
+              "uses": "security-extended"
+            }
+          ]
+        },
+        "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+        "artifact_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49654392862/artifacts/16934615503"
+      },
+      {
+        "artifact": 16934440951,
+        "file": "python.sarif",
+        "tool_version": "2.27.6",
+        "rules": 50,
+        "result_count": 7,
+        "results": [
+          {
+            "ruleId": "py/incomplete-url-substring-sanitization",
+            "level": null,
+            "message": {
+              "text": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                    "uriBaseId": "%SRCROOT%",
+                    "index": 0
+                  },
+                  "region": {
+                    "startLine": 33,
+                    "startColumn": 12,
+                    "endColumn": 37
+                  }
+                }
+              }
+            ],
+            "suppressions": null,
+            "rule_properties": {
+              "tags": [
+                "correctness",
+                "security",
+                "external/cwe/cwe-020"
+              ],
+              "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+              "id": "py/incomplete-url-substring-sanitization",
+              "kind": "problem",
+              "name": "Incomplete URL substring sanitization",
+              "precision": "high",
+              "problem.severity": "warning",
+              "security-severity": "7.8"
+            }
+          },
+          {
+            "ruleId": "py/incomplete-url-substring-sanitization",
+            "level": null,
+            "message": {
+              "text": "The string [reactome.org](1) may be at an arbitrary position in the sanitized URL."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                    "uriBaseId": "%SRCROOT%",
+                    "index": 0
+                  },
+                  "region": {
+                    "startLine": 51,
+                    "startColumn": 12,
+                    "endColumn": 33
+                  }
+                }
+              }
+            ],
+            "suppressions": null,
+            "rule_properties": {
+              "tags": [
+                "correctness",
+                "security",
+                "external/cwe/cwe-020"
+              ],
+              "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+              "id": "py/incomplete-url-substring-sanitization",
+              "kind": "problem",
+              "name": "Incomplete URL substring sanitization",
+              "precision": "high",
+              "problem.severity": "warning",
+              "security-severity": "7.8"
+            }
+          },
+          {
+            "ruleId": "py/incomplete-url-substring-sanitization",
+            "level": null,
+            "message": {
+              "text": "The string [api.fda.gov](1) may be at an arbitrary position in the sanitized URL."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                    "uriBaseId": "%SRCROOT%",
+                    "index": 0
+                  },
+                  "region": {
+                    "startLine": 57,
+                    "startColumn": 12,
+                    "endColumn": 32
+                  }
+                }
+              }
+            ],
+            "suppressions": null,
+            "rule_properties": {
+              "tags": [
+                "correctness",
+                "security",
+                "external/cwe/cwe-020"
+              ],
+              "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+              "id": "py/incomplete-url-substring-sanitization",
+              "kind": "problem",
+              "name": "Incomplete URL substring sanitization",
+              "precision": "high",
+              "problem.severity": "warning",
+              "security-severity": "7.8"
+            }
+          },
+          {
+            "ruleId": "py/incomplete-url-substring-sanitization",
+            "level": null,
+            "message": {
+              "text": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                    "uriBaseId": "%SRCROOT%",
+                    "index": 0
+                  },
+                  "region": {
+                    "startLine": 136,
+                    "startColumn": 20,
+                    "endColumn": 45
+                  }
+                }
+              }
+            ],
+            "suppressions": null,
+            "rule_properties": {
+              "tags": [
+                "correctness",
+                "security",
+                "external/cwe/cwe-020"
+              ],
+              "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+              "id": "py/incomplete-url-substring-sanitization",
+              "kind": "problem",
+              "name": "Incomplete URL substring sanitization",
+              "precision": "high",
+              "problem.severity": "warning",
+              "security-severity": "7.8"
+            }
+          },
+          {
+            "ruleId": "py/incomplete-url-substring-sanitization",
+            "level": null,
+            "message": {
+              "text": "The string [reactome.org](1) may be at an arbitrary position in the sanitized URL."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "scripts/tests/test_t06_toxicology_reference_audit.py",
+                    "uriBaseId": "%SRCROOT%",
+                    "index": 0
+                  },
+                  "region": {
+                    "startLine": 136,
+                    "startColumn": 49,
+                    "endColumn": 70
+                  }
+                }
+              }
+            ],
+            "suppressions": null,
+            "rule_properties": {
+              "tags": [
+                "correctness",
+                "security",
+                "external/cwe/cwe-020"
+              ],
+              "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+              "id": "py/incomplete-url-substring-sanitization",
+              "kind": "problem",
+              "name": "Incomplete URL substring sanitization",
+              "precision": "high",
+              "problem.severity": "warning",
+              "security-severity": "7.8"
+            }
+          },
+          {
+            "ruleId": "py/incomplete-url-substring-sanitization",
+            "level": null,
+            "message": {
+              "text": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "scripts/tests/test_v02_molecular_reference.py",
+                    "uriBaseId": "%SRCROOT%",
+                    "index": 1
+                  },
+                  "region": {
+                    "startLine": 75,
+                    "startColumn": 12,
+                    "endColumn": 37
+                  }
+                }
+              }
+            ],
+            "suppressions": null,
+            "rule_properties": {
+              "tags": [
+                "correctness",
+                "security",
+                "external/cwe/cwe-020"
+              ],
+              "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+              "id": "py/incomplete-url-substring-sanitization",
+              "kind": "problem",
+              "name": "Incomplete URL substring sanitization",
+              "precision": "high",
+              "problem.severity": "warning",
+              "security-severity": "7.8"
+            }
+          },
+          {
+            "ruleId": "py/incomplete-url-substring-sanitization",
+            "level": null,
+            "message": {
+              "text": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL."
+            },
+            "locations": [
+              {
+                "physicalLocation": {
+                  "artifactLocation": {
+                    "uri": "scripts/tests/test_v02_molecular_reference.py",
+                    "uriBaseId": "%SRCROOT%",
+                    "index": 1
+                  },
+                  "region": {
+                    "startLine": 95,
+                    "startColumn": 12,
+                    "endColumn": 37
+                  }
+                }
+              }
+            ],
+            "suppressions": null,
+            "rule_properties": {
+              "tags": [
+                "correctness",
+                "security",
+                "external/cwe/cwe-020"
+              ],
+              "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+              "id": "py/incomplete-url-substring-sanitization",
+              "kind": "problem",
+              "name": "Incomplete URL substring sanitization",
+              "precision": "high",
+              "problem.severity": "warning",
+              "security-severity": "7.8"
+            }
+          }
+        ],
+        "invocation_execution_successful": [
+          true
+        ],
+        "warning_error_notifications": [],
+        "suite": {
+          "disableDefaultQueries": false,
+          "queries": [
+            {
+              "type": "builtinSuite",
+              "uses": "security-extended"
+            }
+          ]
+        },
+        "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+        "artifact_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49654392862/artifacts/16934440951"
+      },
+      {
+        "artifact": 16932683430,
+        "file": "rust.sarif",
+        "tool_version": "2.27.6",
+        "rules": 29,
+        "result_count": 0,
+        "results": [],
+        "invocation_execution_successful": [
+          true
+        ],
+        "warning_error_notifications": [],
+        "suite": {
+          "disableDefaultQueries": false,
+          "queries": [
+            {
+              "type": "builtinSuite",
+              "uses": "security-extended"
+            }
+          ]
+        },
+        "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+        "artifact_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49654392862/artifacts/16932683430"
+      }
+    ],
+    "seven_native_findings": [
+      {
+        "rule_id": "py/incomplete-url-substring-sanitization",
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "startLine": 33,
+        "startColumn": 12,
+        "endColumn": 37,
+        "source_sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "native_security_severity": "7.8",
+        "native_problem_severity": "warning",
+        "message": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL.",
+        "native_suppression": null,
+        "scope_assessment": "Offline test-double URL routing. Substring check can choose the wrong invented provider response. No production URL authorization is performed at this site; native finding retained pending repair and rerun."
+      },
+      {
+        "rule_id": "py/incomplete-url-substring-sanitization",
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "startLine": 51,
+        "startColumn": 12,
+        "endColumn": 33,
+        "source_sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "native_security_severity": "7.8",
+        "native_problem_severity": "warning",
+        "message": "The string [reactome.org](1) may be at an arbitrary position in the sanitized URL.",
+        "native_suppression": null,
+        "scope_assessment": "Offline test-double URL routing. Substring check can choose the wrong invented provider response. No production URL authorization is performed at this site; native finding retained pending repair and rerun."
+      },
+      {
+        "rule_id": "py/incomplete-url-substring-sanitization",
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "startLine": 57,
+        "startColumn": 12,
+        "endColumn": 32,
+        "source_sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "native_security_severity": "7.8",
+        "native_problem_severity": "warning",
+        "message": "The string [api.fda.gov](1) may be at an arbitrary position in the sanitized URL.",
+        "native_suppression": null,
+        "scope_assessment": "Offline test-double URL routing. Substring check can choose the wrong invented provider response. No production URL authorization is performed at this site; native finding retained pending repair and rerun."
+      },
+      {
+        "rule_id": "py/incomplete-url-substring-sanitization",
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "startLine": 136,
+        "startColumn": 20,
+        "endColumn": 45,
+        "source_sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "native_security_severity": "7.8",
+        "native_problem_severity": "warning",
+        "message": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL.",
+        "native_suppression": null,
+        "scope_assessment": "Offline test-double URL routing. Substring check can choose the wrong invented provider response. No production URL authorization is performed at this site; native finding retained pending repair and rerun."
+      },
+      {
+        "rule_id": "py/incomplete-url-substring-sanitization",
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "startLine": 136,
+        "startColumn": 49,
+        "endColumn": 70,
+        "source_sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "native_security_severity": "7.8",
+        "native_problem_severity": "warning",
+        "message": "The string [reactome.org](1) may be at an arbitrary position in the sanitized URL.",
+        "native_suppression": null,
+        "scope_assessment": "Offline test-double URL routing. Substring check can choose the wrong invented provider response. No production URL authorization is performed at this site; native finding retained pending repair and rerun."
+      },
+      {
+        "rule_id": "py/incomplete-url-substring-sanitization",
+        "path": "scripts/tests/test_v02_molecular_reference.py",
+        "startLine": 75,
+        "startColumn": 12,
+        "endColumn": 37,
+        "source_sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+        "native_security_severity": "7.8",
+        "native_problem_severity": "warning",
+        "message": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL.",
+        "native_suppression": null,
+        "scope_assessment": "Offline test-double URL routing. Substring check can choose the wrong invented provider response. No production URL authorization is performed at this site; native finding retained pending repair and rerun."
+      },
+      {
+        "rule_id": "py/incomplete-url-substring-sanitization",
+        "path": "scripts/tests/test_v02_molecular_reference.py",
+        "startLine": 95,
+        "startColumn": 12,
+        "endColumn": 37,
+        "source_sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+        "native_security_severity": "7.8",
+        "native_problem_severity": "warning",
+        "message": "The string [rest.uniprot.org](1) may be at an arbitrary position in the sanitized URL.",
+        "native_suppression": null,
+        "scope_assessment": "Offline test-double URL routing. Substring check can choose the wrong invented provider response. No production URL authorization is performed at this site; native finding retained pending repair and rerun."
+      }
+    ],
+    "minimal_repair": {
+      "owned_paths_to_coordinate": [
+        "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "scripts/tests/test_v02_molecular_reference.py"
+      ],
+      "change": "Parse URL with urllib.parse.urlsplit once per fixture dispatcher; compare .hostname by equality to rest.uniprot.org, reactome.org and api.fda.gov. At T06 line 136 use exact hostname membership in the two-host set. Add urllib.parse import to V02. Keep native scanner configuration and all raw prior SARIF unchanged.",
+      "taxonomy_condition": "V02 taxonomy-specific fixture routing is separate from the seven reported host checks. The minimal host repair can retain it; if changed, parse the query field according to the exact production query and add focused positive/negative controls.",
+      "validation": [
+        "Run both existing offline unittest modules in the repository pinned Python environment.",
+        "Exercise a genuine negative routing case with rest.uniprot.org.example.invalid and trusted-host text only in the path/query; assert it cannot select the invented trusted-provider response.",
+        "Retain official-host positive cases.",
+        "Run the same native CodeQL 2.27.6 default plus security-extended suite and preserve resulting SARIF.",
+        "Follow the repository full Strict and actual native pre-commit replay contract on the assembled exact candidate."
+      ]
+    },
+    "assessment": "Seven native 7.8 findings remain in this baseline. Their sites are offline invented response routing, and source inspection did not establish a production exploitable authorization flaw. They are genuine weak routing logic that can be repaired without suppression. This report does not dismiss or relabel native alerts.",
+    "provider_open_alert_inventory": {
+      "status": "not_obtained",
+      "reason": "GitHub connector fetch rejected code-scanning/alerts as an unsupported endpoint; job artifacts are the evidence used here."
+    }
+  },
+  "opengrep": {
+    "run_id": 49654392862,
+    "job_id": 152935618861,
+    "engine_version": "1.33.1",
+    "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "registry_scan": {
+      "scope": "tools/hf-release top-level Python source files",
+      "scanned_files": 2,
+      "findings": 2,
+      "analysis_errors": 0,
+      "reviewed_not_applicable": 2,
+      "undisposed": 0,
+      "source_bound_review": {
+        "schema_version": 1,
+        "engine_version": "1.33.1",
+        "source_path": "tools/hf-release",
+        "files": [
+          {
+            "path": "tools/hf-release/pipeline.py",
+            "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+          },
+          {
+            "path": "tools/hf-release/publisher.py",
+            "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+          }
+        ],
+        "findings": [
+          {
+            "path": "tools/hf-release/publisher.py",
+            "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+            "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
+            "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+          },
+          {
+            "path": "tools/hf-release/publisher.py",
+            "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+            "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
+            "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+          }
+        ]
+      },
+      "raw_current_findings_retained_by_hosted_workflow": false,
+      "evidence_limit": "Hosted job retains counts and enforces exact source/finding fingerprints; it does not upload the raw registry report. Existing disposition is format-required Git SHA1 with mandatory full payload SHA256 and size verification."
+    },
+    "qodana_supplement": {
+      "hosted_native_advisory_findings": 6,
+      "hosted_analysis_errors": 0,
+      "replay_receipt": {
+        "mode": "supplemental-advisory",
+        "rules_revision": "ef50bd41b9200455901676fa816c9597e5b3b3a0",
+        "engine_version": "1.33.1",
+        "rules_loaded": 68,
+        "tracked_python_files": 7,
+        "scanned_python_files": 7,
+        "advisory_findings": 6,
+        "analysis_errors": 0,
+        "historical_registry_parity": "unavailable",
+        "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+        "source_bindings": [
+          {
+            "path": "tools/hf-release/pipeline.py",
+            "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+          },
+          {
+            "path": "tools/hf-release/publisher.py",
+            "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+          },
+          {
+            "path": "tools/hf-release/tests/test_metadata_verification.py",
+            "sha256": "2c22bf19a674e8dc3afdca6b54d96c923341916535bf2a757aa413aeeddb6b83"
+          },
+          {
+            "path": "tools/hf-release/tests/test_pipeline.py",
+            "sha256": "32534eaa05ca067d4e11a61e31d31fdcfdb6a77621484ec953c3bbfb4b6b2497"
+          },
+          {
+            "path": "tools/hf-release/tests/test_publisher.py",
+            "sha256": "20dc01a04ef9492b650fdfe4c769080e989ef9a0b8aca7a53e75a2845ae62d67"
+          },
+          {
+            "path": "tools/hf-release/tests/test_publisher_receipt.py",
+            "sha256": "3ad1bc1bdfc32cf136561e08ce15b4c3bd736f1c8c0ebfd109a4a383cef1c51e"
+          },
+          {
+            "path": "tools/hf-release/tests/test_verifier_pins.py",
+            "sha256": "ec9bc2216f6e23045c65530cc6b58e320c8c720447c0fea5fe7869ff3c73f3ae"
+          }
+        ],
+        "command": [
+          "/tmp/rare-venomics-followthrough-baseline/opengrep-1.33.1",
+          "scan",
+          "--json",
+          "--strict",
+          "--time",
+          "--verbose",
+          "--disable-version-check",
+          "--no-rewrite-rule-ids",
+          "--config",
+          "/tmp/rare-venomics-followthrough-baseline/qodana-rules-r2tmp7yi/rules",
+          "--no-git-ignore",
+          "--x-ignore-semgrepignore-files",
+          "--",
+          "tools/hf-release/pipeline.py",
+          "tools/hf-release/publisher.py",
+          "tools/hf-release/tests/test_metadata_verification.py",
+          "tools/hf-release/tests/test_pipeline.py",
+          "tools/hf-release/tests/test_publisher.py",
+          "tools/hf-release/tests/test_publisher_receipt.py",
+          "tools/hf-release/tests/test_verifier_pins.py"
+        ],
+        "scanner_action_revision": "d96a4678761f7170560a323cab8185a17e3c199c",
+        "scanner_source_sha256": "b241e9c193aa36201e5a0d4366de466ac024b7c199ee36156cedd28593dcbafd",
+        "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+        "source_unchanged": true,
+        "manifest_sha256": "a004b78f0f7cbe4594fdfeed85e6238e5fb3b405a9d7df4b71e42f2db0ea532b",
+        "compatibility_transforms": [
+          {
+            "name": "python-wildcard-call-selector",
+            "rule_id": "python_exec_rule-linux-command-wildcard-injection",
+            "original_git_blob_sha1": "aa774d89ce7d7419d8970148fc6b1c47eecbc215",
+            "original_sha256": "c78b58400f82dfb4b16f6d84549d0a587fc7ee00323159fdbee87e7991deb045",
+            "derived_git_blob_sha1": "2b44d5e6a9d1db67b7613e726966ad8b9a0dbc05",
+            "derived_sha256": "1af468e26295af00a2d736207de6550d972f9c031471832772e67cc713f71b5e"
+          }
+        ],
+        "accepted_option_notices": 1,
+        "raw_report_sha256": "59509f522c0aa5a8bdcb3dcf50c8f5a585fa1b89879dd82bac914be1477986f8",
+        "diagnostics_sha256": "d36296d5baa944cee49a94063f844a826f970378a5da6d812d7755447947c6c1",
+        "execution_scope": "Independent actual local static replay; target code not executed. Same exact engine, scanner source, rules and source files as hosted summary."
+      },
+      "current_source_findings": [
+        {
+          "rule_id": "python_crypto_rule-hash-md5",
+          "path": "tools/hf-release/publisher.py",
+          "start": {
+            "line": 516,
+            "col": 18,
+            "offset": 34016
+          },
+          "end": {
+            "line": 516,
+            "col": 52,
+            "offset": 34050
+          },
+          "native_severity": "WARNING",
+          "source_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+          "assessment": "Optional provider MD5 compatibility checksum; verify_file always computes full payload SHA256 and checks mandatory manifest SHA256 plus size before returning. MD5 is explicitly usedforsecurity=False. No password, signature or replacement for the SHA256 check at this site.",
+          "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+        },
+        {
+          "rule_id": "python_crypto_rule-hash-sha1",
+          "path": "tools/hf-release/publisher.py",
+          "start": {
+            "line": 518,
+            "col": 9,
+            "offset": 34104
+          },
+          "end": {
+            "line": 518,
+            "col": 71,
+            "offset": 34166
+          },
+          "native_severity": "WARNING",
+          "source_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+          "assessment": "Format-required Git blob SHA1 identity, explicitly usedforsecurity=False. verify_file separately requires full payload SHA256 and size. The native warning is retained; the SHA1 is not the sole integrity predicate.",
+          "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+        },
+        {
+          "rule_id": "python_crypto_rule-hash-sha1",
+          "path": "tools/hf-release/publisher.py",
+          "start": {
+            "line": 604,
+            "col": 9,
+            "offset": 37745
+          },
+          "end": {
+            "line": 606,
+            "col": 10,
+            "offset": 37847
+          },
+          "native_severity": "WARNING",
+          "source_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+          "assessment": "Format-required Git blob SHA1 returned alongside full payload SHA256 and byte length by bytes_payload, explicitly usedforsecurity=False. Native warning retained.",
+          "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+        },
+        {
+          "rule_id": "python_crypto_rule-hash-md5",
+          "path": "tools/hf-release/tests/test_pipeline.py",
+          "start": {
+            "line": 227,
+            "col": 21,
+            "offset": 8016
+          },
+          "end": {
+            "line": 227,
+            "col": 66,
+            "offset": 8061
+          },
+          "native_severity": "WARNING",
+          "source_sha256": "32534eaa05ca067d4e11a61e31d31fdcfdb6a77621484ec953c3bbfb4b6b2497",
+          "assessment": "Invented offline test payload optional provider MD5 fixture. This constructs expected test metadata rather than authenticating external input.",
+          "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+        },
+        {
+          "rule_id": "python_tmpdir_rule-hardcodedtmp",
+          "path": "tools/hf-release/tests/test_pipeline.py",
+          "start": {
+            "line": 1351,
+            "col": 17,
+            "offset": 62208
+          },
+          "end": {
+            "line": 1351,
+            "col": 42,
+            "offset": 62233
+          },
+          "native_severity": "WARNING",
+          "source_sha256": "32534eaa05ca067d4e11a61e31d31fdcfdb6a77621484ec953c3bbfb4b6b2497",
+          "assessment": "Path(\"/tmp/pinned-cache\") is only an expected return-value assertion. hf_hub_download is patched to return that string; this site does not create, open or write the temporary path.",
+          "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+        },
+        {
+          "rule_id": "python_crypto_rule-hash-sha1",
+          "path": "tools/hf-release/tests/test_publisher.py",
+          "start": {
+            "line": 311,
+            "col": 13,
+            "offset": 16228
+          },
+          "end": {
+            "line": 311,
+            "col": 71,
+            "offset": 16286
+          },
+          "native_severity": "WARNING",
+          "source_sha256": "20dc01a04ef9492b650fdfe4c769080e989ef9a0b8aca7a53e75a2845ae62d67",
+          "assessment": "SHA1 of an invented literal Git blob is the expected-format oracle in an offline assertion. Not a password/signature or security boundary.",
+          "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+        }
+      ],
+      "historical_review": "The older T00 review source hashes were stale; this independent actual scan regenerated and retained all six current findings before inspecting their exact source sites.",
+      "historical_registry_parity": "unavailable"
+    },
+    "assessment": "Native findings are two registry findings with exact current reviewed fingerprints plus six retained advisory findings. Current source inspection found compatibility hashes and offline fixture assertions at the six advisory sites; no unresolved medium-or-higher exploitable production issue is established there. Do not call the scan zero findings."
+  },
+  "grype": {
+    "run_id": 49654392862,
+    "artifact_id": 16934401404,
+    "native_match_count": 0,
+    "policy": {
+      "blocking_matches": 0,
+      "coverage_claim": "identified package versions; not completeness, reachability or exploitability",
+      "database": {
+        "built": "2026-12-15T06:25:18Z",
+        "from": "https://grype.anchore.io/databases/v6/vulnerability-db_v6.1.10_2026-12-15T00:24:49Z_1797315918.tar.zst?checksum=sha256%3A12fa62a9471914b1380ed63adce1fa09f16b3d7fdbe176120aea25fa204e164f",
+        "path": "/home/runner/work/_temp/grype-tools-fjq01ljs/db/6/vulnerability.db",
+        "schemaVersion": "v6.1.10",
+        "valid": true
+      },
+      "database_age_hours": 15.294,
+      "database_sha256": "43fdae4dcd256598cbbcf7c5c0078ed62a389420ce4f6fe79d138beab84d87a5",
+      "finished_at": "2026-12-15T21:43:01.117024+00:00",
+      "grype": {
+        "archive_sha256": "f1ba7e2917ee1395618de20a98da0aa7c0fb1788927797651047c50502a37538",
+        "binary_sha256": "322a7839c1c9f6c1b6ac0aa6b61a7d94139b7f24780b82a05b63caab56d4286b",
+        "url": "https://github.com/anchore/grype/releases/download/v0.122.1/grype_0.122.1_linux_amd64.tar.gz",
+        "version": "0.122.1"
+      },
+      "identified_packages": 50,
+      "input": {
+        "kind": "sbom",
+        "original_filename": "publisher-runtime.cyclonedx.json",
+        "sha256": "056c429226da39dbd0dcbd6bcf6a0de54507c39184f091344f68f2bf710d96de"
+      },
+      "matches": 0,
+      "mode": "enforce",
+      "outcome": "pass",
+      "report_sha256": "162a58ec097d5c98d7f237bd291ee35423aabd75b69a99d1431b6cef3f03a148",
+      "repository": "edithatogo/rare-venomics",
+      "run_attempt": "1",
+      "run_id": "49654392862",
+      "scanner_exit_code": 0,
+      "schema_version": 1,
+      "severities": {
+        "critical": 0,
+        "high": 0,
+        "low": 0,
+        "medium": 0,
+        "negligible": 0,
+        "unknown": 0
+      },
+      "severity_cutoff": "critical",
+      "source_role": "build-source",
+      "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0",
+      "started_at": "2026-12-15T21:41:55.779769+00:00",
+      "unmatchable_components": []
+    },
+    "sbom_scope": {
+      "bom-ref": "2cafd8806c4a7723",
+      "type": "file",
+      "name": "/home/runner/work/rare-venomics/rare-venomics/tools/hf-release/.venv"
+    },
+    "assessment": "Actual report has zero matches at every severity among 50 identified installed publisher-runtime packages. This is stronger evidence than job success alone, but only for the stated runtime snapshot and vulnerability database.",
+    "limits": [
+      "Not a whole-repository or data-archive SBOM.",
+      "Package version matching does not prove package inventory completeness, reachability or exploitability.",
+      "Policy cutoff is critical; the observed all-severity zero result was read from the report rather than inferred from cutoff success."
+    ]
+  },
+  "static_analysis_fixed_criterion": {
+    "url": "https://www.bestpractices.dev/en/criteria/0?details=true#static_analysis_fixed",
+    "interpretation": "The criterion concerns medium-and-higher exploitable confirmed vulnerabilities. A native severity label and a green workflow are both insufficient to decide applicability by themselves.",
+    "status": "Do not claim all scanners have zero findings or all provider alerts are closed. Keep the seven CodeQL test-routing findings pending genuine repair and rerun; retain the reviewed OpenGrep warnings and their exact source basis."
+  },
+  "qualification_scope": "Hosted artifact inspection plus an independent actual static Qodana replay on exactly the seven acff source files. No target publisher code executed by that scan; no tracked files changed during this audit. This report is baseline evidence, not assembled candidate acceptance.",
+  "qodana_current_applicability": {
+    "source_revision": "acff81187f583a468b25f25f383148b44ec2cdd0",
+    "raw_report_sha256": "59509f522c0aa5a8bdcb3dcf50c8f5a585fa1b89879dd82bac914be1477986f8",
+    "findings": [
+      {
+        "rule_id": "python_crypto_rule-hash-md5",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 516,
+          "col": 18,
+          "offset": 34016
+        },
+        "end": {
+          "line": 516,
+          "col": 52,
+          "offset": 34050
+        },
+        "native_severity": "WARNING",
+        "source_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+        "assessment": "Optional provider MD5 compatibility checksum; verify_file always computes full payload SHA256 and checks mandatory manifest SHA256 plus size before returning. MD5 is explicitly usedforsecurity=False. No password, signature or replacement for the SHA256 check at this site.",
+        "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+      },
+      {
+        "rule_id": "python_crypto_rule-hash-sha1",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 518,
+          "col": 9,
+          "offset": 34104
+        },
+        "end": {
+          "line": 518,
+          "col": 71,
+          "offset": 34166
+        },
+        "native_severity": "WARNING",
+        "source_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+        "assessment": "Format-required Git blob SHA1 identity, explicitly usedforsecurity=False. verify_file separately requires full payload SHA256 and size. The native warning is retained; the SHA1 is not the sole integrity predicate.",
+        "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+      },
+      {
+        "rule_id": "python_crypto_rule-hash-sha1",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 604,
+          "col": 9,
+          "offset": 37745
+        },
+        "end": {
+          "line": 606,
+          "col": 10,
+          "offset": 37847
+        },
+        "native_severity": "WARNING",
+        "source_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+        "assessment": "Format-required Git blob SHA1 returned alongside full payload SHA256 and byte length by bytes_payload, explicitly usedforsecurity=False. Native warning retained.",
+        "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+      },
+      {
+        "rule_id": "python_crypto_rule-hash-md5",
+        "path": "tools/hf-release/tests/test_pipeline.py",
+        "start": {
+          "line": 227,
+          "col": 21,
+          "offset": 8016
+        },
+        "end": {
+          "line": 227,
+          "col": 66,
+          "offset": 8061
+        },
+        "native_severity": "WARNING",
+        "source_sha256": "32534eaa05ca067d4e11a61e31d31fdcfdb6a77621484ec953c3bbfb4b6b2497",
+        "assessment": "Invented offline test payload optional provider MD5 fixture. This constructs expected test metadata rather than authenticating external input.",
+        "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+      },
+      {
+        "rule_id": "python_tmpdir_rule-hardcodedtmp",
+        "path": "tools/hf-release/tests/test_pipeline.py",
+        "start": {
+          "line": 1351,
+          "col": 17,
+          "offset": 62208
+        },
+        "end": {
+          "line": 1351,
+          "col": 42,
+          "offset": 62233
+        },
+        "native_severity": "WARNING",
+        "source_sha256": "32534eaa05ca067d4e11a61e31d31fdcfdb6a77621484ec953c3bbfb4b6b2497",
+        "assessment": "Path(\"/tmp/pinned-cache\") is only an expected return-value assertion. hf_hub_download is patched to return that string; this site does not create, open or write the temporary path.",
+        "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+      },
+      {
+        "rule_id": "python_crypto_rule-hash-sha1",
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "start": {
+          "line": 311,
+          "col": 13,
+          "offset": 16228
+        },
+        "end": {
+          "line": 311,
+          "col": 71,
+          "offset": 16286
+        },
+        "native_severity": "WARNING",
+        "source_sha256": "20dc01a04ef9492b650fdfe4c769080e989ef9a0b8aca7a53e75a2845ae62d67",
+        "assessment": "SHA1 of an invented literal Git blob is the expected-format oracle in an offline assertion. Not a password/signature or security boundary.",
+        "disposition": "No exploitable defect established at this source-bound site; native advisory retained. This is a local applicability review, not a provider alert dismissal or a claim of whole-project safety."
+      }
+    ]
+  }
+}

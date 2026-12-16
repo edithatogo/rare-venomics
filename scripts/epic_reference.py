@@ -28,6 +28,7 @@ from collections import Counter
 from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
+from functools import partial
 from itertools import zip_longest
 from pathlib import Path
 from typing import cast
@@ -474,9 +475,10 @@ def compare_groups(left: dict[str, Group], right: dict[str, Group]) -> dict[str,
     }
 
 
-def native_limits() -> None:
+def native_limits(*, sanitizers: bool = False) -> None:
     """Apply process limits before executing any native reader or adapter."""
-    resource.setrlimit(resource.RLIMIT_AS, (NATIVE_MEMORY_BYTES, NATIVE_MEMORY_BYTES))
+    if not sanitizers:
+        resource.setrlimit(resource.RLIMIT_AS, (NATIVE_MEMORY_BYTES, NATIVE_MEMORY_BYTES))
     resource.setrlimit(resource.RLIMIT_CPU, (TIMEOUT_SECONDS, TIMEOUT_SECONDS))
     resource.setrlimit(resource.RLIMIT_FSIZE, (MAX_TSV_BYTES, MAX_TSV_BYTES))
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
@@ -487,7 +489,21 @@ def native_command(
 ) -> None:
     """Bound native output on disk, not in a captured Python string."""
     error_path = output.with_suffix(output.suffix + ".stderr")
+    sanitizers = os.environ.get("RARE_C_SANITIZERS") == "1" and Path(command[0]).name in {
+        "epic-native-reference",
+        "sesame",
+    }
+    require(not sanitizers or platform.system() == "Linux", "sanitizer route requires Linux")
     evidence: dict[str, object] = {"command": command, "status": "failed"}
+    environment = {**os.environ, "LC_ALL": "C", "YAME_DATA_HOME": str(work / "empty-assets")}
+    if sanitizers:
+        # Reserve ASan shadow address space while retaining the 1 GiB physical
+        # memory budget, CPU, wall-time and output limits for instrumented tools.
+        environment.update(
+            ASAN_OPTIONS="halt_on_error=1:abort_on_error=0:exitcode=86:detect_leaks=0:hard_rss_limit_mb=1024",
+            UBSAN_OPTIONS="halt_on_error=1:exitcode=87:print_stacktrace=1",
+        )
+        evidence["memory_limit_mechanism"] = "asan_hard_rss_limit"
     commands.append(evidence)
     started = time.monotonic()
     try:
@@ -500,8 +516,8 @@ def native_command(
                 stdin=subprocess.DEVNULL,
                 timeout=NATIVE_TIMEOUT_SECONDS,
                 check=False,
-                preexec_fn=native_limits,
-                env={**os.environ, "LC_ALL": "C", "YAME_DATA_HOME": str(work / "empty-assets")},
+                preexec_fn=partial(native_limits, sanitizers=True) if sanitizers else native_limits,
+                env=environment,
             )
         evidence["returncode"] = result.returncode
         require(error_path.stat().st_size <= CHUNK, "native stderr exceeds bound")
@@ -577,6 +593,28 @@ def prepare_native(
     require(config.stat().st_size <= 8192, "native linker configuration exceeds bound")
     compiler = shutil.which("cc")
     require(compiler is not None, "C compiler unavailable")
+    sanitizers = os.environ.get("RARE_C_SANITIZERS") == "1"
+    require(not sanitizers or platform.system() == "Linux", "sanitizer route requires Linux")
+    sanitizer_flags = (
+        ["-fsanitize=address,undefined", "-fno-sanitize-recover=all", "-fno-omit-frame-pointer"]
+        if sanitizers
+        else []
+    )
+    evidence["sanitizer_flags"] = sanitizer_flags
+    if sanitizers:
+        evidence["build_requirement"] = (
+            "caller builds clean pinned checkout with the unchanged upstream Makefile; "
+            "SeSAMe objects require the recorded sanitizer flags; YAME remains uninstrumented"
+        )
+        evidence["build_command"] = [
+            "make",
+            "CURL=0",
+            "-j2",
+            "sesame",
+            "EXTRA_CFLAGS=" + " ".join(sanitizer_flags),
+            "EXTRA_LDFLAGS=" + " ".join(sanitizer_flags),
+        ]
+        evidence["leak_detection"] = False
     driver = work / "epic-native-reference"
     native_command(
         [
@@ -586,6 +624,7 @@ def prepare_native(
             "-Wall",
             "-Wextra",
             "-Werror",
+            *sanitizer_flags,
             "-I",
             str(checkout / "include"),
             str(NATIVE_DRIVER),

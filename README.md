@@ -27,6 +27,15 @@ dataset](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
 > classifier. Broader regional, pathway and cross-disease work remains open.
 > See the [CpG results][cpg-results].
 
+## Source archive scope
+
+GitHub **Download ZIP** and the source archives for this revision contain the
+[catalogue toolkit source preview](SOFTWARE_RELEASE.md), its complete component
+tests and two reviewed reference projections. The archive excludes the wider
+research corpus and other components with separate rights and qualification
+requirements. Use `git clone` for the complete development and research tree.
+The archive guide records exact contents, source verification and build commands.
+
 ## Research streams
 
 1. Stream: **Rare Disease (Rare Omics Atlas)**
