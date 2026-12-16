@@ -1,13 +1,13 @@
 {
   "id": "WP-T05-N2-INCREMENTAL-INFO-01",
   "objective": "Implement the offline T05.05 N2 incremental information harness evaluating whether E6 multi-omic predictors add statistically and practically independent out-of-fold predictive information beyond frozen E4/E5 baselines on identical family/participant-grouped holdouts using Python 3.11+ stdlib only, without admitting real cohorts or promoting T05.results.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T05.results"
   ],
   "integrator": "root",
   "branch": "feat/t05-n2-incremental-info-20261215",
-  "pull_request": null,
+  "pull_request": 340,
   "acceptance": [
     "Strictly enforce family/participant-grouped out-of-fold evaluation, failing closed on duplicate subject_id within folds, subject_id or family_id straddling folds, non-finite or boundary/out-of-range probabilities, non-binary labels, and mismatched subject, family, fold, or outcome alignments between E4/E5 baseline and E4/E5+E6 augmented arms.",
     "Compute exact out-of-fold log-likelihood delta (delta_log_likelihood), Brier score delta (delta_brier), pure-stdlib damped Newton-Raphson logistic recalibration slope and intercept, Expected Calibration Error (ECE) before vs after E6, paired subject/family sign-flip permutation p-values (exact enumeration for n_units <= 16 and seeded Monte Carlo with Phipson-Smyth (count + 1)/(B + 1) correction for n_units > 16), and paired cluster-bootstrap 95% confidence intervals.",
@@ -54,6 +54,18 @@
       "kind": "implementation",
       "path": "research/qualification/t05-n2-incremental-info-2026-12-15/README.md",
       "sha256": "61ec44dc54ef2860f9e940b46f211f35e78e5e689205f9e8ee42c29e52e25f1e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "0a8cd7711d11a7d3ce6a3b0db3a021fc490e5ded"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "37d32b965627686fc33cdbb970974f541a5373b7"
     }
   ],
   "exclusions": [

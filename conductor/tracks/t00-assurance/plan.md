@@ -1,5 +1,26 @@
 # A01–A08 execution plan
 
+## 16 December — assurance and catalogue source preview
+
+Continue WP-ASSURANCE-01 with the [bounded followthrough receipt][followthrough].
+PR329 is received with exact-tree and full receiving evidence; its temporary
+scientific-format reservations are released. Wider A01–A08 work remains active.
+
+This increment restores fail-closed native-hook replay, adopts the shared
+conduct policy and sole-maintainer ownership, qualifies the upstream FAIR
+OpenSSF URL fix, reconciles actual security/provider evidence and adds bounded
+C memory-safety execution. Historical findings and scientific limits remain.
+
+The first software preview contains the catalogue toolkit, all its integration
+tests and two specifically reviewed reference projections. Exact archive
+membership, source-specific rights, extracted build/tests and complete
+repository qualification precede tagging. Only a real published record can
+supply the DOI or advance release-dependent OpenSSF/ARDC answers. Registry
+membership and personal or private-history attestations retain their own
+remaining evidence requirements.
+
+[followthrough]: ../../../research/qualification/assurance-followthrough-2026-12-16/README.md
+
 ## Current boundary — 15 December 2026
 
 WP-ASSURANCE-01 received the badge implementation in PR #316 at

@@ -1,13 +1,13 @@
 {
   "id": "WP-V01-SOURCE-METADATA-AUDIT-01",
   "objective": "Implement the offline pure-stdlib V01.source_metadata bibliographic identifier, provenance completeness, deduplication/conflict, and retraction/rights-boundary auditor covering tracked V01 and venomics qualification JSON artifacts and deterministic synthetic verification controls.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "V01.source_metadata"
   ],
   "integrator": "root",
   "branch": "feat/v01-source-metadata-audit-20261215",
-  "pull_request": null,
+  "pull_request": 341,
   "acceptance": [
     "Canonical bibliographic identifier normalizer and validator enforces strict DOI, PMID, PMCID, and lowercase 64-hex SHA-256 structure while stripping recognized DOI URL/scheme prefixes and rejecting whitespace or malformed inputs.",
     "Schema completeness, deduplication, conflict, retraction/hold, and rights-boundary auditor detects duplicate or conflicting canonical IDs, missing provenance or claimed digests, and illegal public-release or clinical-inference admission on retracted, withdrawn, private-only, or logo-bearing records.",
@@ -60,6 +60,18 @@
       "kind": "implementation",
       "path": "research/qualification/v01-source-metadata-audit-2026-12-15/review.json",
       "sha256": "bdfec81b605af709deb8cac6270a7a8ff876b1e5dc0b0c7ad0a3b2caab3566c6"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "42a366bdcb8fbc2635040a39ceac7183de640ccd"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "aaf09454bd353936bfa622532c351eb28e95ffff"
     }
   ],
   "exclusions": [

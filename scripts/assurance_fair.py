@@ -24,6 +24,12 @@ REPOSITORY = "https://github.com/edithatogo/rare-venomics"
 REPOSITORY_API = "https://api.github.com/repos/edithatogo/rare-venomics"
 REPOSITORY_ID = 1467227964
 TOOL_VERSION = "0.14.2"
+TOOL_SOURCE_REVISION = "e0282bbc28ab065d27f1afe62c9c5d8d876be032"
+TOOL_SOURCE_URL = (
+    "https://github.com/fair-software/howfairis/archive/" + TOOL_SOURCE_REVISION + ".tar.gz"
+)
+TOOL_ARCHIVE_SHA256 = "55c782443c84f8ce57d871ee8fec1eab00e9e05694548ff875b7e0d0563a9244"
+TOOL_CHECKLIST_SHA256 = "87161b0f9a0e8de216264912d2284e92194dd9240ad1b79bac3327265f0cb8c9"
 CATEGORIES = ("repository", "license", "registry", "citation", "checklist")
 SOURCE_FILES = ("README.md", "LICENSE", "CITATION.cff", "codemeta.json", ".howfairis.yml")
 HTTP_EVIDENCE = "http-evidence.json"
@@ -307,6 +313,50 @@ def source_bindings(root: Path, revision: str) -> list[Record]:
     return result
 
 
+def verified_tool_source() -> Record:
+    """Bind the installed same-version fix to its direct URL and changed module."""
+    distribution = importlib.metadata.distribution("howfairis")
+    raw = distribution.read_text("direct_url.json")
+    if raw is None or len(raw) > 8192:
+        raise ValueError("howfairis direct-source installation metadata is missing or oversized")
+    data: object = json.loads(raw)
+    if not isinstance(data, dict):
+        raise ValueError("howfairis direct-source installation metadata is invalid")
+    metadata = cast(Record, data)
+    archive = metadata.get("archive_info")
+    if metadata.get("url") != TOOL_SOURCE_URL or not isinstance(archive, dict):
+        raise ValueError("howfairis installed source differs from the qualified upstream fix")
+    archive = cast(Record, archive)
+    hashes = archive.get("hashes", {})
+    if not isinstance(hashes, dict):
+        raise ValueError("howfairis installation archive hashes are invalid")
+    hashes = cast(Record, hashes)
+    declared_hash = hashes.get("sha256")
+    legacy_hash = archive.get("hash")
+    if ("sha256" in hashes and declared_hash != TOOL_ARCHIVE_SHA256) or (
+        "hash" in archive and legacy_hash != "sha256=" + TOOL_ARCHIVE_SHA256
+    ):
+        raise ValueError("howfairis installation archive digest differs")
+    module = Path(str(distribution.locate_file("howfairis/mixins/checklist_mixin.py")))
+    if module.is_symlink() or not module.is_file() or module.stat().st_size > 64 * 1024:
+        raise ValueError("howfairis checklist module is not a bounded regular file")
+    if hashlib.sha256(module.read_bytes()).hexdigest() != TOOL_CHECKLIST_SHA256:
+        raise ValueError("howfairis checklist module differs from the qualified upstream fix")
+    return {
+        "revision": TOOL_SOURCE_REVISION,
+        "direct_source_url": TOOL_SOURCE_URL,
+        "checklist_module_sha256": TOOL_CHECKLIST_SHA256,
+        "archive_hash_present_in_installation_metadata": (
+            declared_hash is not None or legacy_hash is not None
+        ),
+        "expected_archive_sha256": TOOL_ARCHIVE_SHA256,
+        "scope": (
+            "Installed direct-source URL and changed checklist module verified; "
+            "whole-archive integrity is enforced by the workflow's hash-locked installation."
+        ),
+    }
+
+
 def run(root: Path, revision: str, output: Path) -> Record:
     """Capture exact-source findings, HTTP evidence and original CLI disposition."""
     root = root.resolve()
@@ -316,6 +366,7 @@ def run(root: Path, revision: str, output: Path) -> Record:
     bindings = source_bindings(root, revision)
     if importlib.metadata.version("howfairis") != TOOL_VERSION:
         raise ValueError("howfairis version differs from the qualified pin")
+    tool_source = verified_tool_source()
     output.mkdir(parents=True)
     command = [
         sys.executable,
@@ -401,6 +452,8 @@ def run(root: Path, revision: str, output: Path) -> Record:
         schema_version=1,
         tool="howfairis",
         tool_version=TOOL_VERSION,
+        tool_source_revision=tool_source["revision"],
+        tool_source_identity=tool_source,
         execution_outcome=execution_outcome,
         launch_error_type=launch_error_type,
         source_files=bindings,
