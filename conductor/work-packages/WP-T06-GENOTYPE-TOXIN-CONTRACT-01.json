@@ -1,7 +1,7 @@
 {
   "id": "WP-T06-GENOTYPE-TOXIN-CONTRACT-01",
   "objective": "Implement the offline Track T06.04 and Issue #117 aggregate population-level genotype-by-toxin pathway pre-registration, 18-resource ClinPGx and clinical toxicology portfolio version-pin and source-isolation validator, and fail-closed three-prohibition safety-boundary contract using Python 3.11+ standard library only.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T06.results",
     "T06.toxicology_sources",
@@ -9,7 +9,7 @@
   ],
   "integrator": "root",
   "branch": "feat/t06-genotype-toxin-contract-20261215",
-  "pull_request": null,
+  "pull_request": 342,
   "acceptance": [
     "Enforce the exact Issue #117 three-prohibition safety gate fail-closed: reject personal/individual genotype uploads or per-person diplotype/VCF rows, reject clinical treatment advice or dosing/prescribing recommendation verbs/flags, and reject toxin molecular data integration, activity/binding/interaction prediction, sequence-function modeling, or molecular design.",
     "Parse and cross-check conductor/tracks/t06-toxin/reference-resources.md read-only to verify all 18 Issue #117 planned resources have explicit non-empty disposition, rights, and scope records and enforce cross-consumer source isolation so held sources do not block unrelated qualified consumers.",
@@ -63,6 +63,18 @@
       "kind": "implementation",
       "path": "research/qualification/t06-genotype-toxin-contract-2026-12-15/review.json",
       "sha256": "cfa6cd1386577c9c3f5dfbfcc314b707ef19be192c797e4ec9c64d295f3fd6ed"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "4a8688ae73bb9a08f9aa8566f69913004b4d915c"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "ceaef8087a1c23281604dfc2c912424655e39ff0"
     }
   ],
   "exclusions": [

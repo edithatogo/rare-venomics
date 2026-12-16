@@ -1,7 +1,7 @@
 {
   "id": "WP-A01-REGISTRY-POLICY-AUDIT-01",
   "objective": "Deliver a deterministic, fail-closed offline A01.registry_policy governance, dependency-DAG, empirical non-promotion, and branch-protection ruleset safety auditor with >=98% branch coverage and SHA-256 bound qualification artifacts on main, without promoting A01.registry_policy or any empirical milestone.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A01.registry_policy"
   ],
@@ -52,6 +52,18 @@
       "path": "research/qualification/a01-registry-policy-audit-2026-12-15/README.md",
       "sha256": "4d9b817609f881d380cfe224f2b476f94bc16d041b833f7ad106a98c4d6c4fb8",
       "source_sha": "acff81187f583a468b25f25f383148b44ec2cdd0"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "18ae25d6cc7e4a5eaec097cfc242fa774c5415aa"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
     }
   ],
   "exclusions": [

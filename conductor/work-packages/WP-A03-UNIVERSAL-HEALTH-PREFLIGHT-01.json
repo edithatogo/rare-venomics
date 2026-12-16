@@ -1,7 +1,7 @@
 {
   "id": "WP-A03-UNIVERSAL-HEALTH-PREFLIGHT-01",
   "objective": "Deliver a deterministic, fail-closed offline A03.universal_health repository preflight auditor with positive and negative unittest controls (>=98% branch coverage) and SHA-256 bound qualification artifacts on main, preserving real mutable findings verbatim without relabeling or promoting A03.universal_health.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "A03.universal_health"
   ],
@@ -51,6 +51,18 @@
       "path": "research/qualification/a03-universal-health-preflight-2026-12-15/README.md",
       "sha256": "da2e27d2316e935a51b4a9dc4ebed618049c7d375d1db3424bafa26285d731be",
       "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "7291fce91c71b2ff6f2cfc4a065fe1b741971bee"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave8-receiving-2026-12-15/receiving.json",
+      "sha256": "ec7fe942d265c22c13a7e6858282028dd0514f3d8695e0d05845a83279635301",
+      "source_sha": "dd7bf9ddfd8aa614b289ba20a747d8ab5dae1d2e"
     }
   ],
   "exclusions": [
