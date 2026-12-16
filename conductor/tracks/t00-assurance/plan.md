@@ -249,6 +249,8 @@ requirement/hash semantics for all 18 pins and exact pinned-extractor
 qualification from 0+0 to 17+1 discoveries. The bounded harness is distinct
 from full Renovate execution and hosted provider readback.
 
+[repair]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/requirements-repair.json
+
 The exact-base local full Strict baseline failed in this executor, including
 missing native tools; its retained SHA-256 and check dispositions are in the
 receiving reconciliation. This is a failed baseline, not a current-source
