@@ -1,7 +1,9 @@
 # Effective project policy
 
-Central [repository standards][repo-standards] owns shared policy.
-[AGENTS.md](../../AGENTS.md) is the agent entry point and
+Central [repository standards](
+  https://github.com/edithatogo/repository-standards
+)
+owns shared policy. [AGENTS.md](../../AGENTS.md) is the agent entry point and
 [the workflow](../workflow.md) applies delivery rules here. Read the sections
 relevant to the selected package. [Conductor dependencies](../dependencies.json)
 and exact receiving evidence own current state. [Historical
@@ -86,7 +88,9 @@ supply scientific admission.
 Apply [the backend audit](../../research/methylation-backend-audit.md),
 [replacement policy](../../research/backend-replacement-policy.md) and selected
 track. Limma owns its numerical specification; this repository pins
-and receives the exchange under [repository integration][repo-integration].
+and receives the exchange under [repository integration](
+  ../../research/repository-integration.md
+).
 Optional ports, models and annotations stay off unrelated critical paths.
 
 ## Sources, rights and storage
@@ -145,6 +149,7 @@ Python and R. Use
 [the candidate audit](../../research/rust-candidate-audit.md);
 distinguish engine, wrapper, runtime and oracle.
 Specialist exceptions need an actual capability or deployment benefit.
+Keep R isolated as reference or necessary fallback. Avoid
 preemptive ports, speculative GPU kernels, mandatory candidate collections and
 unvalidated statistical substitutions. Performance claims require measurements.
 
@@ -176,6 +181,3 @@ become a separate paper. Combine, reframe as justified
 replication, retain as infrastructure or stop when novelty overlaps. Check live
 journal scope, categories, APCs, indexing and policies at submission; fit does
 not predict acceptance.
-
-[repo-standards]: https://github.com/edithatogo/repository-standards
-[repo-integration]: ../../research/repository-integration.md

@@ -501,7 +501,7 @@ def evaluate_loso_holdout(
     i2_threshold: float = 0.5,
     prior_null_sd: float = 1.0,
 ) -> HoldoutAuditResult:
-    """Evaluate each region with whole-study holdouts and detect negative transfer."""
+    """Evaluate whole-study leave-one-study-out predictions and detect negative transfer."""
     clean = validate_effect_rows(rows)
     unique_studies = sorted({row["study_id"] for row in clean})
     if len(unique_studies) < 2:
@@ -523,16 +523,6 @@ def evaluate_loso_holdout(
         held_rows = [row for row in clean if row["study_id"] == held_study]
 
         for held in held_rows:
-            region_train = [row for row in train if row["region_id"] == held["region_id"]]
-            if not region_train:
-                raise ValueError(
-                    f"No independent training rows for region {held['region_id']!r} "
-                    f"when holding out study {held_study!r}"
-                )
-            cp = fit_complete_pooling(region_train)
-            hdl = fit_hierarchical_normal_normal(region_train, estimator="dl")
-            hpm = fit_hierarchical_normal_normal(region_train, estimator="pm")
-
             obs_y = held["effect"]
             obs_var = held["se"] ** 2
             region_train = [row for row in train if row["region_id"] == held["region_id"]]

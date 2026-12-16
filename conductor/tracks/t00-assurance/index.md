@@ -31,7 +31,7 @@ FAIR opt-in. The remaining A01–A08 requirements are assessed separately in
 the [current reconciliation][t00-t01-receiving]; no advisory score,
 provider setting or broader security coverage is inferred.
 
-[t00-t01-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t00-t01-reconciliation-2026-12-11.md
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
 
 ## Consolidated continuation
 
@@ -41,10 +41,10 @@ candidate. The current [plan](plan.md) separates actual component checks,
 reviewed implementation, hosted/main receiving, external settings and original
 object scan coverage. Historical failed attempts remain preserved.
 
-[obs-baseline-crosswalk]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/repository-hub-assurance-2026-12-09.md
-[machine-readable-baseline]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/repository-hub-assurance-2026-12-09.json
-[markdown-remediation]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t00-markdown-remediation-2026-12-10/README.md
-[wp-assurance-evidence]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-2026-12-11/README.md
+[obs-baseline-crosswalk]: ../../../research/qualification/repository-hub-assurance-2026-12-09.md
+[machine-readable-baseline]: ../../../research/qualification/repository-hub-assurance-2026-12-09.json
+[markdown-remediation]: ../../../research/qualification/t00-markdown-remediation-2026-12-10/README.md
+[wp-assurance-evidence]: ../../../research/qualification/assurance-2026-12-11/README.md
 
 ## Current continuation — 15 December 2026
 
@@ -66,11 +66,11 @@ until their own evidence exists.
 
 ## Current bounded continuation
 
-The [16 December followthrough][followthrough-16dec] continues the received
-badge work, restores native-hook enforcement, records
+The [16 December followthrough][followthrough]
+continues the received badge work, restores native-hook enforcement, records
 provider settings and prepares a rights-reviewed catalogue source preview.
 A01–A08 remain open where their specific acceptance evidence is incomplete.
 
-[Current evidence and acceptance]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-badges-2026-12-15/README.md
-[followthrough-16dec]:
+[Current evidence and acceptance]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
+[followthrough]:
   ../../../research/qualification/assurance-followthrough-2026-12-16/README.md

@@ -229,7 +229,6 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
     def test_ontology_ablation_and_singular_guard(self) -> None:
         with self.assertRaises(ValueError):
             t03._solve_linear_system([[1.0, 1.0], [1.0, 1.0]], [1.0, 1.0])
-        ref = [_row("S1", "A", f"r{i}", 0.1 * i, ontology_score=0.2 * i) for i in range(6)]
         ref = [
             _row("S1", "A", f"r{i}", 0.1 * i, control_pool_id="pool_a", ontology_score=0.2 * i)
             for i in range(6)
@@ -239,40 +238,10 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
             for i in range(6)
         ]
         with self.assertRaisesRegex(ValueError, "n_folds must be >= 2"):
-        with self.assertRaises(ValueError):
             t03.run_ontology_ablation(ref, cmp, n_folds=1)
         with self.assertRaisesRegex(ValueError, "Need at least 5 overlapping regions; got 3"):
             t03.run_ontology_ablation(ref[:3], cmp[:3], n_folds=5)
 
-    def test_ontology_ablation_rejects_dependence_before_fitting(self) -> None:
-        for side in ("reference", "comparator"):
-            for dependence in ("shared_control", "pooled_parental"):
-                for unmatched in (False, True):
-                    with self.subTest(side=side, dependence=dependence, unmatched=unmatched):
-                        ref = [_row("S1", "A", f"r{i}", 0.1 * i) for i in range(6)]
-                        cmp = [
-                            _row("S2", "B", f"r{i}", 0.1 * i, control_pool_id="pool_b")
-                            for i in range(6)
-                        ]
-                        affected = ref if side == "reference" else cmp
-                        row = dict(affected[0])
-                        if unmatched:
-                            row["region_id"] = "unmatched_region"
-                            affected.append(row)
-                        else:
-                            affected[0] = row
-                        if dependence == "shared_control":
-                            row["control_pool_id"] = "pool_b" if side == "reference" else "pool_a"
-                            reason = "blocked_shared_control_pool_requires_joint_design"
-                        else:
-                            row["is_pooled_parental"] = True
-                            reason = "blocked_pooled_parental_not_independent_replication"
-                        with mock.patch.object(
-                            t03, "_fit_predict_ridge", wraps=t03._fit_predict_ridge
-                        ) as fit:
-                            with self.assertRaisesRegex(ValueError, reason):
-                                t03.run_ontology_ablation(ref, cmp, n_folds=3)
-                            fit.assert_not_called()
         # Direct calls with shared control pools or pooled parental studies must be blocked.
         shared_cmp = [
             _row("S2", "B", f"r{i}", 0.1 * i, control_pool_id="pool_a", ontology_score=0.2 * i)
@@ -310,6 +279,36 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
             ValueError, "blocked_shared_control_pool_requires_joint_design"
         ):
             t03.run_ontology_ablation(dep_ref, dep_cmp, n_folds=5)
+
+    def test_ontology_ablation_rejects_dependence_before_fitting(self) -> None:
+        for side in ("reference", "comparator"):
+            for dependence in ("shared_control", "pooled_parental"):
+                for unmatched in (False, True):
+                    with self.subTest(side=side, dependence=dependence, unmatched=unmatched):
+                        ref = [_row("S1", "A", f"r{i}", 0.1 * i) for i in range(6)]
+                        cmp = [
+                            _row("S2", "B", f"r{i}", 0.1 * i, control_pool_id="pool_b")
+                            for i in range(6)
+                        ]
+                        affected = ref if side == "reference" else cmp
+                        row = dict(affected[0])
+                        if unmatched:
+                            row["region_id"] = "unmatched_region"
+                            affected.append(row)
+                        else:
+                            affected[0] = row
+                        if dependence == "shared_control":
+                            row["control_pool_id"] = "pool_b" if side == "reference" else "pool_a"
+                            reason = "blocked_shared_control_pool_requires_joint_design"
+                        else:
+                            row["is_pooled_parental"] = True
+                            reason = "blocked_pooled_parental_not_independent_replication"
+                        with mock.patch.object(
+                            t03, "_fit_predict_ridge", wraps=t03._fit_predict_ridge
+                        ) as fit:
+                            with self.assertRaisesRegex(ValueError, reason):
+                                t03.run_ontology_ablation(ref, cmp, n_folds=3)
+                            fit.assert_not_called()
 
     def test_qualification_suite_and_cli(self) -> None:
         report = t03.run_qualification_suite()

@@ -728,9 +728,6 @@ def run_ontology_ablation(
         raise ValueError(f"n_folds must be >= 2; got {n_folds}")
     ref_clean = validate_disease_rows(reference_rows)
     cmp_clean = validate_disease_rows(comparator_rows)
-    independent, reason, _, _ = _independence_status(ref_clean, cmp_clean)
-    if not independent:
-        raise ValueError(f"Ontology ablation requires independent replication: {reason}")
     admitted, reason, shared_pools, pooled_parental = _independence_status(ref_clean, cmp_clean)
     if not admitted:
         detail = (

@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "maintenance/assurance-followthrough-20261216",
-  "pull_request": null,
+  "branch": "review/scientific-guard-repairs-20261216",
+  "pull_request": 347,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -33,7 +33,8 @@
     "README badges link only to existing execution, verified published Scorecard results, licence and citation evidence. No FAIR numeric result, external registration, DOI or compliance level is fabricated.",
     "Best Practices native import and complete criterion-level draft retain unknowns; software release metadata and rights/readiness instructions remain preparation until actual account, release and DOI receipts exist.",
     "The owner-authorized continuation verifies saved provider settings and prepares an exact allowlisted catalogue archive; publication requires reviewed reference rights, extracted build/tests, current-base protected integration and actual receiving evidence.",
-    "Retain the seven exact-source native CodeQL findings in immutable T06/V02 offline mock payloads. Preserve the successfully tested but rejected parsed-host correction, full native failure, original hashes and explicit offline-fixture disposition without changing historical manifests, suppressing diagnostics or claiming provider closure."
+    "Retain the seven exact-source native CodeQL findings in immutable T06/V02 offline mock payloads. Preserve the successfully tested but rejected parsed-host correction, full native failure, original hashes and explicit offline-fixture disposition without changing historical manifests, suppressing diagnostics or claiming provider closure.",
+    "PR347 restores base rendered content, relative link destinations, historical heading anchors, policy wording and ownership history after PR346; retain its accepted scientific implementation and add missing direct-entry/whole-study regression cases. Qualify the refreshed source-preview manifest and actual GitHub archive on the current-base candidate."
   ],
   "context": [
     "AGENTS.md",
@@ -59,7 +60,6 @@
       "paths": [
         "scripts/assurance_metadata.py",
         "scripts/tests/test_assurance_metadata.py",
-        "research/qualification/assurance-2026-12-11/fair-hub.md",
         "research/qualification/assurance-2026-12-11/fair-hub.json",
         "research/qualification/assurance-2026-12-11/fair-hub-croissant-validation.json",
         "research/qualification/assurance-2026-12-11/fair-hub-howfairis-environment.json",
@@ -97,9 +97,7 @@
         "scripts/tests/test_assurance_invariants.py",
         "scripts/tests/qualify_assurance_mutations.py",
         "scripts/tests/test_assurance_mutations.py",
-        "research/qualification/assurance-2026-12-11/a05-mutation-execution.json",
-        "research/qualification/assurance-2026-12-11/a05-advanced-verification.md",
-        "research/qualification/assurance-2026-12-11/a06-release-contract.md"
+        "research/qualification/assurance-2026-12-11/a05-mutation-execution.json"
       ]
     },
     {
@@ -207,7 +205,15 @@
         "research/qualification/assurance-followthrough-2026-12-16/README.md",
         "research/qualification/assurance-followthrough-2026-12-16/review.json",
         "research/qualification/assurance-followthrough-2026-12-16/qualification.json",
-        "research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json"
+        "research/qualification/assurance-followthrough-2026-12-16/static-analysis-baseline.json",
+        "conductor/policy/current.md",
+        "research/qualification/assurance-2026-12-11/a05-advanced-verification.md",
+        "research/qualification/assurance-2026-12-11/a06-release-contract.md",
+        "research/qualification/assurance-2026-12-11/fair-hub.md",
+        "software-release-manifest.json",
+        "research/qualification/assurance-markdown-repair-2026-12-16/candidate.json",
+        "scripts/tests/test_t03_cross_disease_inference.py",
+        "scripts/tests/test_t04_hierarchical_calibration.py"
       ]
     },
     {
@@ -229,7 +235,6 @@
       "paths": [
         ".gitattributes",
         "SOFTWARE_RELEASE.md",
-        "software-release-manifest.json",
         "scripts/software_release.py",
         "scripts/tests/test_software_release.py",
         "research/software-release.md",
@@ -403,13 +408,18 @@
       "path": "research/qualification/assurance-followthrough-2026-12-16/review.json",
       "sha256": "02b60b8101c9b4215543638b97a7b3b5efb47e5e19c378cdbbd319ccab04779e",
       "source_sha": "9c37b75adde32431664aa82a349d778319daf04e"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/assurance-markdown-repair-2026-12-16/candidate.json",
+      "sha256": "0b584476f86bf01035c741f04f1df2c5fd453e734ad4463c8b4a62eadbef0d5f"
     }
   ],
   "exclusions": [
     "Preserve the seven numerical/backend paths independently owned by PR188 and all frozen scientific sources, protocols, results and private exports.",
     "No new publisher, scheduler, autonomous merge writer, paid service, token, third-party submission or communication. The Irukandji email remains unsent.",
     "Existing four app-bound required contexts and zero required human approvals remain; browser-unavailable settings and unobserved account recovery stay explicit.",
-    "Only the current-source qualified bounded increment may be received; wider A01–A08 controls with absent external evidence remain unresolved.",
+    "Only the current-source qualified bounded increment may be received; wider A01\u2013A08 controls with absent external evidence remain unresolved.",
     "Preserve received PR209 source and policy changes at4fe932bbf3e5baf8d86bbac39d33de197232cd33. The shared Conductor paths are integrated serially here; refreshed Hub card/inventory must receive all registered releases at actual immutable revisions.",
     "PR211's bounded maintenance and immutable assurance-metadata increment is received at 555af36ee85daabaa2c5e3d2e6cfd4b5ade30523, with release revision 2d950e9df47000e35efdaa61681150156bc25805. Only conductor/work-packages.json transfers serially to WP-VENOMICS-DESIGNS-01; source-bound acceptance and receiving are recorded in research/qualification/venomics-designs-2026-12-11/integration-handoff-2026-12-11.json. The assurance package remains active with all other path reservations and unresolved external, scientific and Colab conditions preserved.",
     "At the 11 December continuity start, PR212 source/design and PR213 synthetic Colab acceptance are complete and their packages are received. The shared register returns serially from WP-COLAB-R-01 to this existing continuation. All 98 previous assurance path reservations remain in its union; the two requirements paths transfer internally to root for the bounded repair. Four new evidence paths and the register make 103 reservations. Historical PR211 source and receiving identities remain above; the current branch and eventual PR require fresh qualification. Scientific, external-account, provider readback and central registry conditions remain unresolved.",
@@ -420,6 +430,7 @@
     "Only the previously received V01 clinical-information package is marked received. No A01-A08 completion, canonical scientific milestone change, frozen release edit or unrelated optional qualification is implied.",
     "PR259 preserves the existing Renovate workflow/action changes, repairs the current uv version contract and retains failed attempts. All existing strict, privacy, coverage, provider and current-base native-hook gates still apply.",
     "PR265 succeeds renovate/github-actions (PR259). Only the provider readback and consumer registry gaps are reconciled against cac228d and central PR423. Previous receipts retain their original bindings. Account and recovery evidence, the three separate failed main jobs and all current receiving gates remain outstanding.",
+    "14 December 2026: only the two frozen venom/VIT workflow paths and the temporary edit of this manifest for their handoff transfer to WP-VENOMICS-RERUN-01. PR271 and its existing integrator retain all remaining Assurance reservations and obligations. This records a distinct execution requalification; no Assurance completion or scientific milestone change is implied.",
     "14 December 2026: owner-authorized CodeQL SARIF upload enabled in .github/workflows/repository-assurance.yml strictly for trusted push-to-main and same-repository pull_request runs (retaining upload: never for fork PRs) to remediate OpenSSF Scorecard SASTID (alert #3). All remaining Assurance reservations and unresolved external controls stay unchanged.",
     "15 December 2026: PR299 is the bounded HTTP lifecycle and harness-isolation continuation of this existing package. The prior rv-s3/assurance-integrated-e777a1c branch context remains historical; all existing reservations, evidence, active status and unresolved A01-A08 obligations are retained. The unreceived duplicate WP-CI-HTTP-LIFECYCLE-01 declaration is withdrawn. No frozen release inputs, scientific dependency status, warning policy, privacy assertion, publication authority or merge authority changes.",
     "15 December 2026: for PR299 only, the two work-package manifest edit reservations (WP-ASSURANCE-01.json and WP-VENOMICS-RERUN-01.json) return serially to root in the existing active Assurance package for the bounded shared CI repair. All rerun runtime/test/evidence reservations, active status, branch, acceptance and unresolved execution conditions are unchanged. This metadata handoff does not run or complete the rerun package, promote science, publish, or authorise merging.",
@@ -434,6 +445,7 @@
     "16 December followthrough: PR329 was received at1de18a28fa591722af080705d2937ee127a4f223 with identical treebf51f07d26fa3bb767bd1963205a27ccf78ecad5, fourteen matching blobs, full44/44 Strict and nine assurance checks. The original publisher429 attempt is retained; its sole authorised retry passed with immutable readback. Its twelve temporary scientific-format/manifest reservations are released, while wider A01-A08 obligations remain active. Current exact-main baseline is acff81187f583a468b25f25f383148b44ec2cdd0; no prior source receipt qualifies this changed candidate.",
     "16 December: PR269 is received at d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69. Only epic_reference.py, qualify_mapping_comparators.py, rare-disease-foundations.yml and that package manifest edit transfer serially from WP-RD-NATIVE-PARITY-01 to the current Assurance continuation for memory-safety instrumentation. Its scientific/reference inputs, comparisons, tolerances, original C sources, active status and remaining reservations are unchanged.",
     "The owner continuation authorises the narrowly described catalogue software prerelease and its enabled Zenodo integration after rights, exact archive membership, component build/tests, complete repository gates and protected receiving. A new DOI, provider score or SLSA level may be reported only after actual evidence. Personal knowledge and private response-history claims remain unknown unless the owner supplies them.",
-    "16 December full native verification exposed immutable release-payload constraints on both proposed T06/V02 mock-test repairs. Only those two task-owned edits were restored to exact HEAD bytes, and their temporary writer reservations are released. The tested correction remains rejected-attempt evidence. Seven native CodeQL findings remain visible with their original severity and exact-source offline-fixture disposition; historical manifests and audit contracts are unchanged."
+    "16 December full native verification exposed immutable release-payload constraints on both proposed T06/V02 mock-test repairs. Only those two task-owned edits were restored to exact HEAD bytes, and their temporary writer reservations are released. The tested correction remains rejected-attempt evidence. Seven native CodeQL findings remain visible with their original severity and exact-source offline-fixture disposition; historical manifests and audit contracts are unchanged.",
+    "16 December 2026: PR346 merged concurrently at ec444f06e160842e9684672b869dca4248072f1a, including separate T03/T04 guard fixes. PR347 retains that accepted production implementation and continues this active Assurance package with five remaining Markdown semantic repairs, restored ownership history and two strengthened test modules. The unaccepted duplicate WP-SCIENTIFIC-REVIEW-GUARDS-01 declaration and duplicate production edits are withdrawn. The changed documentation, release manifest, candidate receipt and test paths transfer serially to root; all other reservations and prior scientific receipts remain intact. No A01-A08 completion, scientific promotion or publication follows."
   ]
 }
