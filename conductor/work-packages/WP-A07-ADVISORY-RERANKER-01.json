@@ -1,0 +1,89 @@
+{
+  "id": "WP-A07-ADVISORY-RERANKER-01",
+  "objective": "Qualify an optional, read-only CPU reranking pilot for public issue and PR metadata, existing work-package routing and prior CI-failure context, retaining deterministic rules and a lexical baseline.",
+  "status": "active",
+  "milestones": [
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "branch": "feat/advisory-reranker-20261217",
+  "pull_request": 368,
+  "acceptance": [
+    "Resolve explicit provenance, issue references, track and work-package identifiers, and path ownership before semantic ranking; do not infer AI authorship or authority from prose.",
+    "Read bounded public-metadata snapshots with explicit current text and source identities. Preserve historical-body boundaries and unknown provenance; reject malformed or ambiguous inputs instead of treating old issue text as current readiness.",
+    "Build a bounded candidate set from the current package catalogue and reviewed informational label or precedent descriptions. Record deterministic and lexical baseline outputs independently from optional model outputs.",
+    "Keep the core CLI offline and standard-library-only. Isolate the optional immutable MiniLM ONNX CPU model and locked runtime under tools/triage-reranker without adding a dependency to scientific execution.",
+    "Bind each request, catalogue, package inventory, model revision, runtime and configuration to exact identities. Reject missing, duplicate, nonfinite or mismatched score pairs; retain unavailable model execution as unavailable rather than success.",
+    "Use only free standard ubuntu-24.04 hosted execution for eligible public metadata, bounded resources, read-only permissions and advisory JSON/summary artifacts. Do not write labels, comments, assignments, approvals, issue state, branches or Conductor readiness.",
+    "Qualify deterministic behaviour and integrity with offline regressions and explicitly identified development cases. Retain separate baseline/model comparisons; do not present development examples as held-out task accuracy or claim a calibrated probability from a relevance score.",
+    "Record independent source review, actual current-base native-hook and required hosted checks, changed-blob verification and receiving-main evidence before marking this bounded package received. Preserve failures and any unexecuted model or hosted evaluation.",
+    "Keep future independently adjudicated real-task evaluation, grouped temporal holdouts, ModernBERT comparison, per-label calibration and any optional informational-label write policy as separately qualified phases. Automatic action labels, closure and milestone promotion remain outside this pilot."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/t00-advisory-reranker/plan.md",
+    "conductor/work-packages/WP-A07-HOSTED-TELEMETRY-01.json",
+    "scripts/a07_workflow_health_monitor.py",
+    "research/ci-plan.md",
+    "research/qualification/advisory-reranker-2026-12-17/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "workflow_fit",
+      "paths": [
+        "scripts/advisory_triage.py",
+        "scripts/tests/test_advisory_triage.py"
+      ]
+    },
+    {
+      "owner": "reranker_models",
+      "paths": [
+        "scripts/advisory_reranker.py",
+        "scripts/tests/test_advisory_reranker.py",
+        "tools/triage-reranker/model-lock.json",
+        "tools/triage-reranker/requirements-linux-x64-py312.lock"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        ".github/workflows/advisory-triage.yml",
+        "tools/triage-reranker/README.md",
+        "conductor/triage-candidates.json",
+        "research/qualification/advisory-reranker-2026-12-17/cases.json",
+        "research/qualification/advisory-reranker-2026-12-17/expectations.json",
+        "research/qualification/advisory-reranker-2026-12-17/review.json",
+        "research/qualification/advisory-reranker-2026-12-17/qualification.json",
+        "research/qualification/advisory-reranker-2026-12-17/receiving.json",
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+        "conductor/tracks/t00-advisory-reranker/plan.md",
+        "conductor/tracks/t00-advisory-reranker/index.md",
+        "research/qualification/advisory-reranker-2026-12-17/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/advisory-reranker-2026-12-17/review.json",
+      "sha256": "d957852f81026f0ceeb123dcc474edbd05f2c97015156ddd979ea0866224e65b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/advisory-reranker-2026-12-17/qualification.json",
+      "sha256": "69eccc1baf9a0afb48847f87f1066e77a7de81198584345bc4b5cf3cf004c7f0"
+    }
+  ],
+  "exclusions": [
+    "This optional pilot has a separate read-only runtime and acceptance boundary. It does not replace the received WP-A07-HOSTED-TELEMETRY-01 monitor or introduce a second scientific scheduler or publisher.",
+    "conductor/dependencies.json remains the sole mutable milestone-readiness record. No milestone status or dependency changes, generated tracks.md edits or A07 completion follow from this pilot.",
+    "No automatic Amazon Q development agent label, coding-agent dispatch, execution permission, approval, merge, issue closure, branch deletion or scientific admission.",
+    "No clinical narratives, restricted source data, participant records, private repository payloads, paid or larger runners, GPUs, external model API or unapproved publication.",
+    "No inferred human-versus-AI authorship, quantified workload saving, held-out accuracy, calibration or successful model/hosted run without actual corresponding evidence.",
+    "issue_triage_review authored the initial package and Conductor documentation, then handed those paths back to root before independent read-only review of the workflow, catalogue and development cases.",
+    "After concurrent observer PR367 appeared, navigation moved to disjoint t00-advisory-reranker paths. WP-ASSURANCE-01, its T00 assurance files and live observer workflow retain their own ownership. This package supplies optional development evaluation, not another live collector."
+  ]
+}

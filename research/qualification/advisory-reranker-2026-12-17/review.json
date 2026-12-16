@@ -1,0 +1,189 @@
+{
+  "schema_version": 2,
+  "review_id": "A07-advisory-reranker-engineering-20261217",
+  "candidate_revision": {
+    "base": "a615dee9ec0462b770a2552c9fd1f093f53414d6",
+    "source_sha256": {
+      "scripts/advisory_triage.py": "638003003fbe8dc3b6ba85fc657081d5da5ecd1536ec9cc9b67f7ed00d367f0e",
+      "scripts/tests/test_advisory_triage.py": "791477cf2a051685cd7c10890fa9b710eb01e6d04084851550398ae6821f329f",
+      "scripts/advisory_reranker.py": "6356193d132ac6fdb333706c3b8ea55ec7fded07e28d0d00cf7702b882b2a08a",
+      "scripts/tests/test_advisory_reranker.py": "c18abe0acc1583a0efecfe1ac92581bdc4b6251540e83dc8d742b98edf187345",
+      "conductor/triage-candidates.json": "d0281f0369c3be9509b996a78c85aca556325cb26dab9e6207b63c5c291b5be0",
+      ".github/workflows/advisory-triage.yml": "838d69b7ff54385b5f3473a5cd8ff1a11af7804840e5170fbb8dbf6378b8b9b3",
+      "tools/triage-reranker/model-lock.json": "d74ad0d3ae3311e49dc061253d68e54434bb5bf2ea8ce44c6294bf9a350ec5a2",
+      "tools/triage-reranker/requirements-linux-x64-py312.lock": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52",
+      "research/qualification/advisory-reranker-2026-12-17/cases.json": "4bde5e240e98d4a3cd0d3c24c6b1d3870518b0262928aa8bf5f0a1a2ea04a49f",
+      "research/qualification/advisory-reranker-2026-12-17/expectations.json": "5c527d2a196294793ce0871de63c61a711965e2287eccf493717f284002ae230"
+    }
+  },
+  "scope": "Bounded advisory implementation; no scientific or production labelling qualification.",
+  "execution_mode": "actual independent read-only agent contexts plus integrator checks",
+  "reviewers": [
+    {
+      "role_id": "R05",
+      "agent": "reranker_models",
+      "scope": "Core authored by workflow_fit; final16-test replay and malformed-rule recheck. Runtime authored by this reviewer and reviewed separately.",
+      "model_identity": "Inherited agent model; exact runtime model identifier not exposed by collaboration tools."
+    },
+    {
+      "role_id": "R06",
+      "agent": "issue_triage_review",
+      "scope": "Runtime, workflow, catalogue, fixtures and ownership. Initial Conductor docs authored before review handoff; those original docs are not claimed independently reviewed.",
+      "model_identity": "Inherited agent model; exact runtime model identifier not exposed by collaboration tools."
+    }
+  ],
+  "findings": [
+    {
+      "id": "F01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Catalogue prefix routing",
+      "evidence": {
+        "recheck": "Five catalogue path fixtures now pass.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "Literal prefixes did not match intended paths.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Use explicit globs and root lock-file alternatives.",
+      "status": "resolved"
+    },
+    {
+      "id": "F02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Evaluation completeness",
+      "evidence": {
+        "recheck": "All18 fixtures covered and47 assertions pass; false suggestions retained.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "Earlier expectations omitted five control cases.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Evaluate controls and negatives separately from ranking hits.",
+      "status": "resolved"
+    },
+    {
+      "id": "F03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Current ownership",
+      "evidence": {
+        "recheck": "Received V01 retains context/status but no current paths.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "Received package reservations could receive current ownership priority.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Only active statuses supply ownership paths.",
+      "status": "resolved"
+    },
+    {
+      "id": "F04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Runtime JSON ingress",
+      "evidence": {
+        "recheck": "Root/nested duplicate-key probes and targeted regressions pass.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "Plain JSON parsing discarded duplicate keys.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Reject duplicate keys at every nesting depth.",
+      "status": "resolved"
+    },
+    {
+      "id": "F05",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Input file type",
+      "evidence": {
+        "recheck": "Nonregular input probes reject before open;24 runtime tests pass.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "A nonregular input could block before bounded reading.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Require regular nonsymlink files before open.",
+      "status": "resolved"
+    },
+    {
+      "id": "F06",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Small label retrieval",
+      "evidence": {
+        "recheck": "Workflow top_k10 includes all7 labels on non-Renovate cases.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "Zero-overlap labels could be excluded before model ranking.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Include curated labels within existing bounds.",
+      "status": "resolved"
+    },
+    {
+      "id": "F07",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Request rules schema",
+      "evidence": {
+        "recheck": "Final16-test suite and independent targeted malformed-rule probes pass.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "Recomputed digests permitted malformed provenance/rules types.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Validate complete bounded rules structure.",
+      "status": "resolved"
+    },
+    {
+      "id": "F08",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Path reservations",
+      "evidence": {
+        "recheck": "Pilot ownership audit and context conflict check report no errors.",
+        "identity_index": "candidate_revision.source_sha256"
+      },
+      "observation": "New runtime/test/expectation paths were absent, then a duplicate writer entry failed validation.",
+      "interpretation": "Implementation contract needed correction.",
+      "recommended_action": "Reserve all paths and consolidate each writer.",
+      "status": "resolved"
+    }
+  ],
+  "decision": "No remaining blocking finding within reviewed engineering scope; full hosted/native-hook and receiving evidence remain required.",
+  "limitations": [
+    "Development fixtures were authored by implementers.",
+    "No independently adjudicated task accuracy or calibration.",
+    "Model comparison and native/hosted receiving are outside independent source-review acceptance.",
+    "Clinical genetics, epidemiology, assay science and scientific statistical admission are not applicable: no scientific analysis or restricted inputs changed."
+  ],
+  "evidence": {
+    "source_sha256": {
+      "scripts/advisory_triage.py": "638003003fbe8dc3b6ba85fc657081d5da5ecd1536ec9cc9b67f7ed00d367f0e",
+      "scripts/tests/test_advisory_triage.py": "791477cf2a051685cd7c10890fa9b710eb01e6d04084851550398ae6821f329f",
+      "scripts/advisory_reranker.py": "6356193d132ac6fdb333706c3b8ea55ec7fded07e28d0d00cf7702b882b2a08a",
+      "scripts/tests/test_advisory_reranker.py": "c18abe0acc1583a0efecfe1ac92581bdc4b6251540e83dc8d742b98edf187345",
+      "conductor/triage-candidates.json": "d0281f0369c3be9509b996a78c85aca556325cb26dab9e6207b63c5c291b5be0",
+      ".github/workflows/advisory-triage.yml": "838d69b7ff54385b5f3473a5cd8ff1a11af7804840e5170fbb8dbf6378b8b9b3",
+      "tools/triage-reranker/model-lock.json": "d74ad0d3ae3311e49dc061253d68e54434bb5bf2ea8ce44c6294bf9a350ec5a2",
+      "tools/triage-reranker/requirements-linux-x64-py312.lock": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52",
+      "research/qualification/advisory-reranker-2026-12-17/cases.json": "4bde5e240e98d4a3cd0d3c24c6b1d3870518b0262928aa8bf5f0a1a2ea04a49f",
+      "research/qualification/advisory-reranker-2026-12-17/expectations.json": "5c527d2a196294793ce0871de63c61a711965e2287eccf493717f284002ae230"
+    },
+    "integrator_tests": 40,
+    "independent_core_tests": 16,
+    "independent_runtime_tests": 24,
+    "fixture_items": 18,
+    "fixture_pairs": 353,
+    "contract_assertions_passed": 47,
+    "contract_assertions_failed": 0
+  },
+  "adversarial_findings": [
+    "Unrelated request still receives irrelevant candidates; negative-case counts expose this and all outputs abstain from actions.",
+    "Canonical digests bind interpreted content but do not authenticate caller-supplied origin metadata.",
+    "Package/runbook recall is limited by initial lexical/rule retrieval."
+  ],
+  "strongest_alternative_explanation": "The deterministic and lexical baseline may be sufficient. Improvement on implementer-authored fixtures would not demonstrate real-task benefit.",
+  "attempted_falsification": [
+    "Duplicate and nonfinite JSON, nonregular input before open, tampered request identity, missing/duplicate/nonfinite score pairs.",
+    "Received versus active path ownership, prose claiming bot origin, app submission metadata, unrelated topic and execution-label request.",
+    "Recomputed request digest with unsupported origin, object actor metadata or string matches; final validator rejects all three."
+  ],
+  "decision_impact": "Receive only an advisory development pilot after existing repository gates. Keep real-task evaluation and any label writer incomplete."
+}
