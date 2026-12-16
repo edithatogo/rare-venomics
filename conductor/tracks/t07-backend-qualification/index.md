@@ -61,8 +61,9 @@ have been received without modifying frozen Kabuki results:
   closed to received via [pr269-receiving.json][pr269-rec]) — native EPIC
   mask/mapping references and public technical-array C/R/Rust measurements.
 - `WP-T07-BACKEND-PARITY-01` (PR #308), `WP-T07-SESAME-PARITY-AUDIT-01`
-  (PR #328), `WP-T07-INFERENCE-PARITY-01` (PR #337), and PR #336
-  (`sesame-rs` SRS-04 two-channel `detection_poobah` repair).
+  (PR #328), `WP-T07-INFERENCE-PARITY-01` (PR #337), PR #336 (`sesame-rs`
+  SRS-04 two-channel `detection_poobah` repair), and hosted qualification
+  workflow `WP-T01-T07-HOSTED-QUAL-01` (PR #360).
 
 Unqualified experimental Rust preprocessing stages remain held separate from
 the qualified native C/R reference route.
