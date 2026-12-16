@@ -628,10 +628,11 @@ def generate_fuzz_payloads(seed: int, iterations: int) -> list[tuple[str, bytes]
             blob = bytes(rng.getrandbits(8) for _ in range(rng.randint(1, 128)))
             payloads.append(("prng_raw_bytes", blob))
         elif mode == 1:
-            base = bytearray(_STRUCTURED_SEEDS[idx % len(_STRUCTURED_SEEDS)])
+            structured_round = idx // 5
+            base = bytearray(_STRUCTURED_SEEDS[structured_round % len(_STRUCTURED_SEEDS)])
             pos = rng.randrange(len(base))
             base[pos] = rng.randrange(0, 128)
-            if idx % 2 == 0 and len(base) > 4:
+            if structured_round % 2 == 1 and len(base) > 4:
                 cut = rng.randint(1, len(base) - 1)
                 blob = bytes(base[:cut])
             else:

@@ -804,6 +804,32 @@ class A05HostedVerificationRunnerTests(unittest.TestCase):
                 any("no_fuzz_inputs_executed" in v for v in rec_weird["fuzz_summary"]["violations"])
             )
 
+    def test_structured_seeds_cycle_across_all_families_independently_of_mode(self) -> None:
+        # 25 iterations yield 5 mode==1 rounds (one per structured seed family).
+        payloads_25 = runner.generate_fuzz_payloads(seed=20261216, iterations=25)
+        mutated_25 = [blob for cat, blob in payloads_25 if cat == "prng_mutated_json"]
+        self.assertEqual(len(mutated_25), len(runner._STRUCTURED_SEEDS))
+        for round_idx, seed_bytes in enumerate(runner._STRUCTURED_SEEDS):
+            blob = mutated_25[round_idx]
+            self.assertGreaterEqual(len(blob), 1)
+            self.assertLessEqual(len(blob), len(seed_bytes))
+            diff = sum(a != b for a, b in zip(blob, seed_bytes[: len(blob)], strict=True))
+            self.assertLessEqual(diff, 1)
+
+        # 50 iterations yield 10 mode==1 rounds so every family gets both full and truncated forms.
+        payloads_50 = runner.generate_fuzz_payloads(seed=20261216, iterations=50)
+        mutated_50 = [blob for cat, blob in payloads_50 if cat == "prng_mutated_json"]
+        self.assertEqual(len(mutated_50), 2 * len(runner._STRUCTURED_SEEDS))
+        matched_full_families: set[int] = set()
+        for idx, seed_bytes in enumerate(runner._STRUCTURED_SEEDS):
+            if any(
+                len(blob) == len(seed_bytes)
+                and sum(a != b for a, b in zip(blob, seed_bytes, strict=True)) <= 1
+                for blob in mutated_50
+            ):
+                matched_full_families.add(idx)
+        self.assertEqual(matched_full_families, set(range(len(runner._STRUCTURED_SEEDS))))
+
 
 if __name__ == "__main__":
     unittest.main()
