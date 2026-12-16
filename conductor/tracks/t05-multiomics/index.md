@@ -20,5 +20,7 @@ on `main`:
   context harness.
 - `WP-T05-E6-ESCALATION-01` (PR #313) — E6 escalation gate harness.
 - `WP-T05-N2-INCREMENTAL-INFO-01` (PR #340) — N2 incremental information audit.
+- `WP-T05-V01-V02-HOSTED-QUAL-01` (PR #358) — hosted T05/V01/V02 qualification
+  workflow and affirmative-license manifest checker.
 
 None of these offline harnesses promotes any `T05.*` milestone.

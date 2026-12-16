@@ -1,0 +1,147 @@
+# SPDX-License-Identifier: Apache-2.0
+name: T01-T07 hosted qualification workflow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/t01-t07-qualification.yml
+      - scripts/t01_multidisease_intake.py
+      - scripts/t07_backend_parity_audit.py
+      - scripts/t07_inference_parity_audit.py
+      - scripts/t07_sesame_parity_audit.py
+      - scripts/t01_t07_qualification_runner.py
+      - scripts/tests/test_t01_*.py
+      - scripts/tests/test_t07_*.py
+      - research/qualification/t01-t07-hosted-workflow-2026-12-16/README.md
+      - research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json
+      - research/qualification/rare-disease-foundations-2026-12-14/**
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/t01-t07-qualification.yml
+      - scripts/t01_multidisease_intake.py
+      - scripts/t07_backend_parity_audit.py
+      - scripts/t07_inference_parity_audit.py
+      - scripts/t07_sesame_parity_audit.py
+      - scripts/t01_t07_qualification_runner.py
+      - scripts/tests/test_t01_*.py
+      - scripts/tests/test_t07_*.py
+      - research/qualification/t01-t07-hosted-workflow-2026-12-16/README.md
+      - research/qualification/t07-inference-parity-2026-12-15/limma_reference_fixtures.json
+      - research/qualification/rare-disease-foundations-2026-12-14/**
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode (qualify or check-intake-manifest)
+        required: true
+        default: qualify
+        type: choice
+        options:
+          - qualify
+          - check-intake-manifest
+      suite:
+        description: Qualification suite (all, t01, or t07)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - t01
+          - t07
+      manifest_path:
+        description: Path to candidate cohort intake manifest JSON
+        required: false
+        default: ''
+        type: string
+      expected_sha256:
+        description: Expected 64-character SHA-256 hex digest of the manifest
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t01-t07-qualification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  t01-t07-qualification:
+    name: T01-T07 deterministic qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run T01-T07 qualification runner unit tests
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          PYTHONNOUSERSITE: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m unittest scripts/tests/test_t01_t07_qualification_runner.py -v
+      - name: Execute T01-T07 qualification runner
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          PYTHONNOUSERSITE: '1'
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'qualify' }}
+          RUN_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || 'all' }}
+          MANIFEST_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.manifest_path || '' }}
+          EXPECTED_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha256 || '' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          out_dir="${RUNNER_TEMP}/t01-t07-qualification-out"
+          if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
+            case "${RUN_SUITE}" in
+              all|t01|t07) ;;
+              *)
+                echo "Unsupported T01-T07 suite: ${RUN_SUITE}" >&2
+                exit 1
+                ;;
+            esac
+            python3 scripts/t01_t07_qualification_runner.py qualify \
+              --output-dir "${out_dir}" \
+              --suite "${RUN_SUITE}"
+          elif [ "${RUN_MODE}" = "check-intake-manifest" ]; then
+            if [ -z "${MANIFEST_PATH}" ] || [ -z "${EXPECTED_SHA256}" ]; then
+              echo "check-intake-manifest requires manifest_path and expected_sha256" >&2
+              exit 1
+            fi
+            python3 scripts/t01_t07_qualification_runner.py check-intake-manifest \
+              --manifest "${MANIFEST_PATH}" \
+              --expected-sha256 "${EXPECTED_SHA256}" \
+              --output-dir "${out_dir}"
+          else
+            echo "Unsupported T01-T07 run mode: ${RUN_MODE}" >&2
+            exit 1
+          fi
+      - name: Upload T01-T07 qualification receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: t01-t07-qualification-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/t01-t07-qualification-out/
+          if-no-files-found: error
+          retention-days: 14

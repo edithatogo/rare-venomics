@@ -1,0 +1,129 @@
+name: T06 PGx qualification workflow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/t06-pgx-qualification.yml
+      - scripts/t06_pgx_replay_qc.py
+      - scripts/t06_complement_pgx_contract.py
+      - scripts/t06_genotype_toxin_contract.py
+      - scripts/t06_kinetic_identifiability.py
+      - scripts/t06_susceptibility_feasibility.py
+      - scripts/t06_pgx_qualification_runner.py
+      - scripts/tests/test_t06_pgx_qualification_runner.py
+      - research/qualification/t06-pgx-hosted-workflow-2026-12-16/README.md
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/t06-pgx-qualification.yml
+      - scripts/t06_pgx_replay_qc.py
+      - scripts/t06_complement_pgx_contract.py
+      - scripts/t06_genotype_toxin_contract.py
+      - scripts/t06_kinetic_identifiability.py
+      - scripts/t06_susceptibility_feasibility.py
+      - scripts/t06_pgx_qualification_runner.py
+      - scripts/tests/test_t06_pgx_qualification_runner.py
+      - research/qualification/t06-pgx-hosted-workflow-2026-12-16/README.md
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode (qualify or admitted-aggregate-check)
+        required: true
+        default: qualify
+        type: choice
+        options:
+          - qualify
+          - admitted-aggregate-check
+      suite:
+        description: Qualification suite subset (qualify mode)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - replay_qc
+          - contracts
+          - identifiability
+      manifest_path:
+        description: Path to public aggregate manifest JSON (admitted-aggregate-check)
+        required: false
+        default: ''
+        type: string
+      expected_sha256:
+        description: Expected 64-character SHA-256 hex digest of manifest
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t06-pgx-qualification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  t06-pgx-qualification:
+    name: T06 PGx hosted qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run T06 PGx qualification runner unit tests
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m unittest scripts/tests/test_t06_pgx_qualification_runner.py -v
+      - name: Execute T06 PGx qualification runner
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'qualify' }}
+          RUN_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || 'all' }}
+          MANIFEST_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.manifest_path || '' }}
+          EXPECTED_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha256 || '' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          out_dir="$RUNNER_TEMP/t06-pgx-qualification-out"
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "qualify" ]; then
+            python scripts/t06_pgx_qualification_runner.py qualify               --output-dir "$out_dir"               --suite "$RUN_SUITE"
+          elif [ "$RUN_MODE" = "admitted-aggregate-check" ]; then
+            if [ -z "$MANIFEST_PATH" ] || [ -z "$EXPECTED_SHA256" ]; then
+              echo "admitted-aggregate-check requires manifest_path and expected_sha256" >&2
+              exit 1
+            fi
+            python scripts/t06_pgx_qualification_runner.py admitted-aggregate-check               --manifest "$MANIFEST_PATH"               --expected-sha256 "$EXPECTED_SHA256"               --output-dir "$out_dir"
+          else
+            echo "Unsupported T06 PGx run mode: $RUN_MODE" >&2
+            exit 1
+          fi
+      - name: Upload T06 PGx qualification receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: t06-pgx-qualification-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/t06-pgx-qualification-out/
+          if-no-files-found: error
+          retention-days: 14
