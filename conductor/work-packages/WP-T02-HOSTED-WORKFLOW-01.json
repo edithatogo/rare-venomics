@@ -1,0 +1,58 @@
+{
+  "id": "WP-T02-HOSTED-WORKFLOW-01",
+  "objective": "Deliver hosted GitHub Actions workflow and deterministic CLI runner for T02 regional DMR and CAMERA pathway qualification and admitted-empirical execution without promoting T02.results.",
+  "status": "received",
+  "milestones": [
+    "T02.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/t02-hosted-workflow-20261216",
+  "pull_request": 353,
+  "acceptance": [
+    "scripts/t02_regional_pathway_runner.py supports qualify and execute-admitted modes with frozen discovery RegionBin membership, eligible-pathway CAMERA estimation, and strict RFC 8259 JSON.",
+    "scripts/tests/test_t02_regional_pathway_runner.py achieves >=99% branch coverage across 9 tests.",
+    ".github/workflows/t02-regional-pathway.yml passes live on main in qualify mode (run 49787570206) with promotes_t02_results: false."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/tracks/t02-kabuki/spec.md",
+    "research/qualification/t02-hosted-workflow-2026-12-16/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T02-HOSTED-WORKFLOW-01.json",
+        "scripts/t02_regional_pathway_runner.py",
+        "scripts/tests/test_t02_regional_pathway_runner.py",
+        ".github/workflows/t02-regional-pathway.yml",
+        "research/qualification/t02-hosted-workflow-2026-12-16/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/t02-hosted-workflow-2026-12-16/README.md",
+      "sha256": "7e86d0fae4315dc8f6fdbf8e74f7b10f38de317a88b82b7b3f6871dbac61ebc4",
+      "source_sha": "d7e94f7611fa768659268f834a378ec46baa0cca"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "fa46f34fc5f639953630255f57920cf53094cbec"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "d7e94f7611fa768659268f834a378ec46baa0cca"
+    }
+  ],
+  "exclusions": [
+    "Does not promote T02.results; WP-T02-REGIONAL-PATHWAY-01 remains active pending admitted empirical execution and independent receiving.",
+    "Zero restricted human data processed on GitHub Actions."
+  ]
+}

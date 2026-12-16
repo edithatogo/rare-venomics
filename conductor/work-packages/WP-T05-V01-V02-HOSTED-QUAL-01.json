@@ -1,0 +1,59 @@
+{
+  "id": "WP-T05-V01-V02-HOSTED-QUAL-01",
+  "objective": "Deliver hosted GitHub Actions workflow and deterministic CLI runner executing the 9 T05, V01, and V02 offline qualification suites and affirmative-license public manifest checks without promoting any empirical milestone.",
+  "status": "received",
+  "milestones": [
+    "T05.results",
+    "V01.source_metadata"
+  ],
+  "integrator": "root",
+  "branch": "feat/t05-v01-v02-hosted-qualification-20261216",
+  "pull_request": 358,
+  "acceptance": [
+    "scripts/t05_v01_v02_qualification_runner.py validates strict RFC 8259 JSON, stage-level pass predicates, affirmative SPDX/source-rights eligibility, and caller-relative output resolution.",
+    "scripts/tests/test_t05_v01_v02_qualification_runner.py achieves 99% branch coverage across 15 tests.",
+    ".github/workflows/t05-v01-v02-qualification.yml passes live on main (run 49797695614) with promotes_scientific_milestone: false."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/tracks/t05-multiomics/index.md",
+    "conductor/tracks/v01-toxinology/index.md",
+    "research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T05-V01-V02-HOSTED-QUAL-01.json",
+        "scripts/t05_v01_v02_qualification_runner.py",
+        "scripts/tests/test_t05_v01_v02_qualification_runner.py",
+        ".github/workflows/t05-v01-v02-qualification.yml",
+        "research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md",
+      "sha256": "198c9e3ea86d730889760ff506b84d41decae1e500c296e203b5fc5e6de583e6",
+      "source_sha": "459722c750fa7b0bd8601f54b7b95f306af57fa1"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "fa46f34fc5f639953630255f57920cf53094cbec"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "459722c750fa7b0bd8601f54b7b95f306af57fa1"
+    }
+  ],
+  "exclusions": [
+    "Rejects private clinical narratives, patient-level records, NOASSERTION, and non-redistributable licenses.",
+    "Does not promote any T05.*, V01.*, or V02.* milestone."
+  ]
+}

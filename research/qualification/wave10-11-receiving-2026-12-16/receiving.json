@@ -1,0 +1,237 @@
+{
+  "schema_version": 1,
+  "record_type": "wave10_11_receiving_reconciliation",
+  "date": "2026-12-16",
+  "base_main_sha": "fa46f34fc5f639953630255f57920cf53094cbec",
+  "promotes_scientific_milestone": false,
+  "promotes_assurance_milestone": false,
+  "packages": [
+    {
+      "work_package_id": "WP-A04-HOSTED-GATES-REUSE-01",
+      "pull_request": 354,
+      "branch": "feat/assurance-hosted-gates-reuse-20261216",
+      "merge_commit_sha": "f75af648405a8db451edb7b910d2414eb30a6f10",
+      "live_main_workflow_runs": [
+        "49787569861",
+        "49789718154",
+        "49797695609",
+        "49799288794",
+        "49801286060"
+      ],
+      "milestones": [
+        "A04.fair_research_software",
+        "A06.release_assurance"
+      ],
+      "deliverables": [
+        {
+          "path": "REUSE.toml",
+          "sha256": "906add3dd482293da3127705c424a0625c97700301ba99517df2d50a5436116d",
+          "bytes": 4368
+        },
+        {
+          "path": "LICENSES/Apache-2.0.txt",
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+          "bytes": 11358
+        },
+        {
+          "path": "scripts/a04_reuse_spdx_audit.py",
+          "sha256": "8a737b19b0d6851e70f1cfb0e2e71846952c6390e3d22913e68bea5228f0e5ee",
+          "bytes": 30977
+        },
+        {
+          "path": "scripts/tests/test_a04_reuse_spdx_audit.py",
+          "sha256": "5bcafd447c1e3c609e62e15f02453e6782fd3956e8e7fd352512d919fe005b19",
+          "bytes": 18733
+        },
+        {
+          "path": ".github/workflows/assurance-deterministic-gates.yml",
+          "sha256": "0e8470763466df65fc3d341a3f1ffec6007902513341b8ce6a1cf45115deaa0f",
+          "bytes": 6014
+        },
+        {
+          "path": "research/qualification/assurance-hosted-gates-2026-12-16/README.md",
+          "sha256": "f5d6dc89a554412667db5d46daf6eece68c7ca119ad2556bd3457c9cd930e3df",
+          "bytes": 3915
+        }
+      ],
+      "status": "received"
+    },
+    {
+      "work_package_id": "WP-T02-HOSTED-WORKFLOW-01",
+      "pull_request": 353,
+      "branch": "feat/t02-hosted-workflow-20261216",
+      "merge_commit_sha": "d7e94f7611fa768659268f834a378ec46baa0cca",
+      "live_main_workflow_runs": [
+        "49787570206"
+      ],
+      "milestones": [
+        "T02.results"
+      ],
+      "deliverables": [
+        {
+          "path": "scripts/t02_regional_pathway_runner.py",
+          "sha256": "9ff2ee5d1d1e1212ad05e7c288ad7a801c753465f188dae13eff73c3d7971859",
+          "bytes": 46359
+        },
+        {
+          "path": "scripts/tests/test_t02_regional_pathway_runner.py",
+          "sha256": "4aafad2d609f2974a1fa173d851e0a902299e69efba77155b76ad236fd9258be",
+          "bytes": 45598
+        },
+        {
+          "path": ".github/workflows/t02-regional-pathway.yml",
+          "sha256": "1d0d7f21d53c11bb4138871932854ebfec85257ebab0b070cc0758a2104628fb",
+          "bytes": 3713
+        },
+        {
+          "path": "research/qualification/t02-hosted-workflow-2026-12-16/README.md",
+          "sha256": "7e86d0fae4315dc8f6fdbf8e74f7b10f38de317a88b82b7b3f6871dbac61ebc4",
+          "bytes": 2096
+        }
+      ],
+      "status": "received"
+    },
+    {
+      "work_package_id": "WP-COLAB-COMPUTE-DISPATCH-01",
+      "pull_request": 355,
+      "branch": "feat/colab-compute-dispatch-20261216",
+      "merge_commit_sha": "1d522fd257af9602996a8298ee73da4034fbba69",
+      "live_main_workflow_runs": [
+        "49789718093"
+      ],
+      "milestones": [
+        "A07.operational_maturity"
+      ],
+      "deliverables": [
+        {
+          "path": "scripts/colab_compute_dispatch.py",
+          "sha256": "f0df8e93afe9dd9dde4de061aa00a4a79a50114417b9b8f806007bf1fb10d9ca",
+          "bytes": 42217
+        },
+        {
+          "path": "scripts/tests/test_colab_compute_dispatch.py",
+          "sha256": "8bfd32fa4c2648a172cc187ed521f52a1372e48a54a9b06f42d3b2bde8384ad2",
+          "bytes": 33845
+        },
+        {
+          "path": ".github/workflows/colab-compute-dispatch.yml",
+          "sha256": "a5ae9c4e0fd5765990af954ee514dcc5e4a85393841712f963a00b98a581353d",
+          "bytes": 14079
+        },
+        {
+          "path": "research/qualification/colab-compute-dispatch-2026-12-16/README.md",
+          "sha256": "7b62720a68b86a741b8a38f412780c0d2c681c084c7b5aa506493bae1526a059",
+          "bytes": 6191
+        }
+      ],
+      "status": "received"
+    },
+    {
+      "work_package_id": "WP-T05-V01-V02-HOSTED-QUAL-01",
+      "pull_request": 358,
+      "branch": "feat/t05-v01-v02-hosted-qualification-20261216",
+      "merge_commit_sha": "459722c750fa7b0bd8601f54b7b95f306af57fa1",
+      "live_main_workflow_runs": [
+        "49797695614"
+      ],
+      "milestones": [
+        "T05.results",
+        "V01.source_metadata"
+      ],
+      "deliverables": [
+        {
+          "path": "scripts/t05_v01_v02_qualification_runner.py",
+          "sha256": "d68a2db6b69b7bfc6f46674cbddcaabe01774767907070c5fff6c89129b3e6c4",
+          "bytes": 36760
+        },
+        {
+          "path": "scripts/tests/test_t05_v01_v02_qualification_runner.py",
+          "sha256": "e06edb8e9dd033065a15d6e8080fdaff88b2f804cbbbd1ee93a28ffed296ce56",
+          "bytes": 39652
+        },
+        {
+          "path": ".github/workflows/t05-v01-v02-qualification.yml",
+          "sha256": "cdf2b948bcf77ac4640ac6c029827aeeb58ab2c2da168e566dbd4562cfb833c7",
+          "bytes": 5392
+        },
+        {
+          "path": "research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md",
+          "sha256": "198c9e3ea86d730889760ff506b84d41decae1e500c296e203b5fc5e6de583e6",
+          "bytes": 3252
+        }
+      ],
+      "status": "received"
+    },
+    {
+      "work_package_id": "WP-T06-PGX-HOSTED-QUAL-01",
+      "pull_request": 356,
+      "branch": "feat/t06-pgx-hosted-qualification-20261216",
+      "merge_commit_sha": "7cae6853e204a4e7086aa1838488c89ca3b9b2fd",
+      "live_main_workflow_runs": [
+        "49799288462"
+      ],
+      "milestones": [
+        "T06.pgx_reference"
+      ],
+      "deliverables": [
+        {
+          "path": "scripts/t06_pgx_qualification_runner.py",
+          "sha256": "fc0964eeb08e62732805e72e78cb15503342574f1d6268640001248fa91936d6",
+          "bytes": 30265
+        },
+        {
+          "path": "scripts/tests/test_t06_pgx_qualification_runner.py",
+          "sha256": "eb97234e36f6879fdd32922963defcdb12238b8a54fcb76a7986ae6dbddf6779",
+          "bytes": 31848
+        },
+        {
+          "path": ".github/workflows/t06-pgx-qualification.yml",
+          "sha256": "f4e1624866691865e18e2568c114939c3218222b296d3c17604987840a760800",
+          "bytes": 4971
+        },
+        {
+          "path": "research/qualification/t06-pgx-hosted-workflow-2026-12-16/README.md",
+          "sha256": "3c23341ab243759e7b0f5a63dae21f145b6938b2eda0c291fd053248b2d8bf3c",
+          "bytes": 3244
+        }
+      ],
+      "status": "received"
+    },
+    {
+      "work_package_id": "WP-T03-T04-HOSTED-QUAL-01",
+      "pull_request": 357,
+      "branch": "feat/t03-t04-hosted-qualification-20261216",
+      "merge_commit_sha": "fa46f34fc5f639953630255f57920cf53094cbec",
+      "live_main_workflow_runs": [
+        "49801286085"
+      ],
+      "milestones": [
+        "T03.results",
+        "T04.results"
+      ],
+      "deliverables": [
+        {
+          "path": "scripts/t03_t04_qualification_runner.py",
+          "sha256": "df9c09b736cbfd846f4439621b82556ad618dea852f98f3a0e05928844dca6e4",
+          "bytes": 41184
+        },
+        {
+          "path": "scripts/tests/test_t03_t04_qualification_runner.py",
+          "sha256": "3d97d1e454560bf0861e2139cb9266217694d8eee603f2df8282c41142932d41",
+          "bytes": 43811
+        },
+        {
+          "path": ".github/workflows/t03-t04-qualification.yml",
+          "sha256": "30c487d20db81de706fdc77b8a0bcf4a7e96f69b9789108904d668794e39a1b3",
+          "bytes": 5491
+        },
+        {
+          "path": "research/qualification/t03-t04-hosted-workflow-2026-12-16/README.md",
+          "sha256": "46f8896aa8c2dbe626c6a7c32c3d72c219b6cd6e50f6e34a54cf8b99e38e047a",
+          "bytes": 3923
+        }
+      ],
+      "status": "received"
+    }
+  ]
+}
