@@ -1,0 +1,59 @@
+{
+  "id": "WP-T01-T07-HOSTED-QUAL-01",
+  "objective": "Deliver hosted GitHub Actions workflow and deterministic CLI runner executing T01 multi-disease intake and T07 backend, SeSAMe, and inference parity qualification suites with retained fixture path filters and strict non-promotion boundaries.",
+  "status": "received",
+  "milestones": [
+    "T01.analysis_admission",
+    "T07.selected_backend"
+  ],
+  "integrator": "root",
+  "branch": "feat/t01-t07-hosted-qualification-20261216",
+  "pull_request": 360,
+  "acceptance": [
+    "scripts/t01_t07_qualification_runner.py validates strict RFC 8259 JSON, authoritative stage outcomes, caller-relative path resolution, and retained T07 oracle fixture inputs.",
+    "scripts/tests/test_t01_t07_qualification_runner.py achieves 100% branch coverage across 16 tests.",
+    ".github/workflows/t01-t07-qualification.yml passes live on main (run 49809347952) with promotes_t01_intake: false and promotes_scientific_milestone: false."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/tracks/t01-sources/index.md",
+    "conductor/tracks/t07-backend-qualification/index.md",
+    "research/qualification/t01-t07-hosted-workflow-2026-12-16/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T01-T07-HOSTED-QUAL-01.json",
+        "scripts/t01_t07_qualification_runner.py",
+        "scripts/tests/test_t01_t07_qualification_runner.py",
+        ".github/workflows/t01-t07-qualification.yml",
+        "research/qualification/t01-t07-hosted-workflow-2026-12-16/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/t01-t07-hosted-workflow-2026-12-16/README.md",
+      "sha256": "f055d22e5476da19e30144aa4afd814fcba008284401ec09908d208016cf381c",
+      "source_sha": "7deb7f4418ad828cf112c0364692cb6f74f6adc7"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave12-receiving-2026-12-16/receiving.json",
+      "sha256": "23fe76d31bc566ecf0095221ffa4a7775b71386437702d73bb3437cc20b5740f",
+      "source_sha": "7deb7f4418ad828cf112c0364692cb6f74f6adc7"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave12-receiving-2026-12-16/receiving.json",
+      "sha256": "23fe76d31bc566ecf0095221ffa4a7775b71386437702d73bb3437cc20b5740f",
+      "source_sha": "7deb7f4418ad828cf112c0364692cb6f74f6adc7"
+    }
+  ],
+  "exclusions": [
+    "Rejects restricted/clinical datasets and symlinks prior to caller-relative resolution.",
+    "Does not promote T01 or T07 milestones or modify frozen Kabuki outputs."
+  ]
+}

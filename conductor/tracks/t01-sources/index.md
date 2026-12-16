@@ -107,3 +107,12 @@ recorded separately and does not rewrite that original receipt.
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 
 [t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
+
+## 16 December reconciliation
+
+Hosted deterministic multi-disease intake and T07 parity qualification is
+received under `WP-T01-T07-HOSTED-QUAL-01` (PR #360,
+[wave12-receiving][wave12-rec]). No additional cohort admission or empirical
+milestone promotion is claimed by this hosted qualification workflow.
+
+[wave12-rec]: ../../../research/qualification/wave12-receiving-2026-12-16/receiving.json
