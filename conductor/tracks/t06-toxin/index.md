@@ -113,7 +113,8 @@ Offline non-promoting qualification packages received on `main` include
 `WP-T06-RIGHTS-01` (PR #266), `WP-T06-PGX-REPLAY-QC-01` (PR #281),
 `WP-T06-SUSCEPTIBILITY-FEASIBILITY-01` (PR #291),
 `WP-T06-KINETIC-IDENTIFIABILITY-01` (PR #307), `WP-T06-COMPLEMENT-PGX-01`
-(PR #324), and `WP-T06-GENOTYPE-TOXIN-CONTRACT-01` (PR #342).
+(PR #324), `WP-T06-GENOTYPE-TOXIN-CONTRACT-01` (PR #342), and hosted workflow
+package `WP-T06-PGX-HOSTED-QUAL-01` (PR #356).
 `T06.pgx_reference` and `T06.toxicology_sources` remain `in_progress`;
 `T06.pgx_benchmark`, `T06.clinical_susceptibility_feasibility`, and
 `T06.results` remain `conditional`.

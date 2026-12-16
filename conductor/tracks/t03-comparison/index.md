@@ -20,5 +20,7 @@ been received on `main`:
   harness.
 - `WP-T03-PROVENANCE-ADAPTER-01` (PR #306) — provenance adapter qualification.
 - `WP-T03-SHARED-CONTROL-01` (PR #323) — shared-control overlap qualification.
+- `WP-T03-T04-HOSTED-QUAL-01` (PR #357) — hosted T03/T04 qualification workflow
+  and shared-control bundle admission checker.
 
 None of these offline harnesses promotes `T03.results`.

@@ -19,5 +19,7 @@ received on `main`:
 - `WP-T04-SBC-GRADIENT-01` (PR #310) — simulation-based calibration gradients.
 - `WP-T04-NEG-TRANSFER-GUARD-01` (PR #325) — negative-transfer guard suite.
 - `WP-T04-DERIVATIVE-HMC-AUDIT-01` (PR #339) — derivative and HMC diagnostics.
+- `WP-T03-T04-HOSTED-QUAL-01` (PR #357) — hosted T03/T04 qualification workflow
+  and numerical-invariant runner.
 
 None of these synthetic harnesses promotes `T04.results`.

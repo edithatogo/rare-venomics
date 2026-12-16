@@ -1,0 +1,58 @@
+{
+  "id": "WP-COLAB-COMPUTE-DISPATCH-01",
+  "objective": "Deliver hardened google-colab-cli 0.8.1 public heavy-compute dispatch contract, self-contained SHA-256 launcher bundler, and opt-in GitHub Actions workflow with credential-free preflight.",
+  "status": "received",
+  "milestones": [
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "branch": "feat/colab-compute-dispatch-20261216",
+  "pull_request": 355,
+  "acceptance": [
+    "scripts/colab_compute_dispatch.py enforces 5 allowlisted public workloads, 5 eligible Colab profiles, --auth adc, top-level stop teardown, and SHA-256-verified self-contained colab-launcher.py bundling.",
+    "scripts/tests/test_colab_compute_dispatch.py achieves 99% branch coverage across 21 tests.",
+    ".github/workflows/colab-compute-dispatch.yml passes live preflight on main (run 49789718093) while keeping live-colab opt-in and promotes_scientific_milestone: false."
+  ],
+  "context": [
+    "AGENTS.md",
+    "research/local-development.md",
+    "research/experiments/execution-profiles.json",
+    "research/qualification/colab-compute-dispatch-2026-12-16/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-COLAB-COMPUTE-DISPATCH-01.json",
+        "scripts/colab_compute_dispatch.py",
+        "scripts/tests/test_colab_compute_dispatch.py",
+        ".github/workflows/colab-compute-dispatch.yml",
+        "research/qualification/colab-compute-dispatch-2026-12-16/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/colab-compute-dispatch-2026-12-16/README.md",
+      "sha256": "7b62720a68b86a741b8a38f412780c0d2c681c084c7b5aa506493bae1526a059",
+      "source_sha": "1d522fd257af9602996a8298ee73da4034fbba69"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "fa46f34fc5f639953630255f57920cf53094cbec"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave10-11-receiving-2026-12-16/receiving.json",
+      "sha256": "50d80fbce1ee8a6645c3bf6c5fa6212fc42fbca381ca60cdf9a75b723fe48be4",
+      "source_sha": "1d522fd257af9602996a8298ee73da4034fbba69"
+    }
+  ],
+  "exclusions": [
+    "Rejects restricted/clinical manifests, H100, TPU+high-mem, >5.0 CU, >1800s, and >1 parallel runtime.",
+    "Does not promote any assurance or empirical milestone."
+  ]
+}
