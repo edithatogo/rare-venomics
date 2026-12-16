@@ -1,7 +1,7 @@
 # Effective project policy
 
-Central [repository standards](https://github.com/edithatogo/repository-standards)
-owns shared policy. [AGENTS.md](../../AGENTS.md) is the agent entry point and
+Central [repository standards][repo-standards] owns shared policy.
+[AGENTS.md](../../AGENTS.md) is the agent entry point and
 [the workflow](../workflow.md) applies delivery rules here. Read the sections
 relevant to the selected package. [Conductor dependencies](../dependencies.json)
 and exact receiving evidence own current state. [Historical
@@ -69,12 +69,13 @@ submission under [the novelty/priority
 protocol](../../research/novelty-priority-protocol.md). Check actual literature,
 preprints, new datasets, overlap and journal fit; freeze contrast, estimand,
 covariates, outcomes, negative controls, splits and provisional journal.
-Unexecuted searches remain holds. Later literature cannot justify revising
-frozen outcomes.
+Unexecuted searches remain holds. Later literature cannot justify
+revising frozen outcomes.
 
 Before inference resolve source-to-assay identity, molecular eligibility,
-platform/tissue, uncertainty, technical QC, biological independence, missingness,
-post-QC rank/residual degrees of freedom and the method's actual-export contract.
+platform/tissue, uncertainty, technical QC, biological independence,
+missingness, post-QC rank/residual degrees of freedom and the
+method's actual-export contract.
 QC failure blocks affected analyses. Source-reported independent recruitment can
 support the stated comparison without inaccessible private names or genetic
 unrelatedness certificates; retain its evidence tier and material unresolved
@@ -84,8 +85,8 @@ supply scientific admission.
 
 Apply [the backend audit](../../research/methylation-backend-audit.md),
 [replacement policy](../../research/backend-replacement-policy.md) and selected
-track. Limma owns its numerical specification; this repository pins and receives
-the exchange under [repository integration](../../research/repository-integration.md).
+track. Limma owns its numerical specification; this repository pins
+and receives the exchange under [repository integration][repo-integration].
 Optional ports, models and annotations stay off unrelated critical paths.
 
 ## Sources, rights and storage
@@ -95,9 +96,10 @@ and institutional classification separately. Keep provenance and explicit
 unknowns. Apply [source access](../../research/source-access-ethics.md),
 [dataset rights](../../research/dataset-rights.md) and
 [resource/hosting decisions](../../research/resources-hosting-reuse.md).
-Affirmative source policy can support public intake without new blanket ethics,
-consent-form or author-permission requirements. Actual source-specific conditions
-remain. Transformation and medallion promotion do not expand rights.
+Affirmative source policy can support public intake without new
+blanket ethics, consent-form or author-permission requirements.
+Actual source-specific conditions remain. Transformation and medallion
+promotion do not expand rights.
 
 Use logical Bronze for originals/rights/hash, Silver for qualified observations
 and mappings, and Gold for analysis tables/results. Source-linked Bronze is
@@ -109,43 +111,48 @@ catalogues and additional orchestration stay deferred until materially needed.
 
 Follow [hosted-first execution](../../research/local-development.md): free
 standard public GitHub-hosted runners for eligible workloads, with actual
-revision/input-bound execution and resource evidence. Use an official self-hosted
-or approved private environment for documented resource, OS, access, privacy or
-governance requirements. Hosted results cannot qualify a required actual device.
+revision/input-bound execution and resource evidence.
+Use an official self-hosted or approved private environment for documented
+resource, OS, access, privacy or governance requirements.
+Hosted results cannot qualify a required actual device.
 Keep restricted human inputs out of public hosted jobs and untrusted PR code off
 personal machines. Gated artifacts and paid/larger runners retain their access
 and authority conditions.
 
 The [existing manifest pipeline](../../research/experiments/README.md) owns
-eligible acquisition/publication and arrival-triggered execution. Use exact
-reviewed manifests, the trusted `publish-hf.yml` identity, current-main Strict CI,
-immutable identities and verified read-back. Registered inputs trigger only
-fixed repository-owned consumers; outputs cannot trigger themselves. Transport,
+eligible acquisition/publication and arrival-triggered execution.
+Use exact reviewed manifests, the trusted `publish-hf.yml` identity,
+current-main Strict CI, immutable identities and verified read-back.
+Registered inputs trigger only fixed repository-owned consumers; outputs
+cannot trigger themselves. Transport,
 frozen protocols and scientific/institutional admission remain separate.
 
 A reviewed acquisition batch can contain multiple eligible sources and stages.
 Execute per-source prerequisites, resource bounds and receipts without a PR
 merely to advance an unchanged reviewed stage. Changed sources, rights, code or
-acceptance boundaries retain applicable review. Reuse the publisher; no second
-upload path or scheduler. Historical one-shot V01 authority remains in
-[history](history/README.md); its current route is `publish-hf.yml` `hosted-v01`.
+acceptance boundaries retain applicable review.
+Reuse the publisher; no second upload path or scheduler.
+Historical one-shot V01 authority remains in [history](history/README.md);
+its current route is `publish-hf.yml` `hosted-v01`.
 
 ## Engineering, review and receiving
 
-Follow Ponytail and the [capability crosswalk](../capability-crosswalk.md): reuse
-the simplest suitable implementation at its current owner. Among scientifically
-suitable implementations prefer Rust, then Julia, Python and R. Use
+Follow Ponytail and the [capability crosswalk](../capability-crosswalk.md):
+reuse the simplest suitable implementation at its current owner.
+Among scientifically suitable implementations prefer Rust, then Julia,
+Python and R. Use
 [language triage](../../research/language-dependency-triage.md) and
-[the candidate audit](../../research/rust-candidate-audit.md); distinguish engine,
-wrapper, runtime and oracle. Specialist exceptions need an actual capability or
-deployment benefit. Keep R isolated as reference or necessary fallback. Avoid
+[the candidate audit](../../research/rust-candidate-audit.md);
+distinguish engine, wrapper, runtime and oracle.
+Specialist exceptions need an actual capability or deployment benefit.
 preemptive ports, speculative GPU kernels, mandatory candidate collections and
 unvalidated statistical substitutions. Performance claims require measurements.
 
-[The strict CI contract](../../research/ci-plan.md) owns commands, pins, coverage,
-installed native-hook replay, separate privacy/provider checks and exact
-receipts. Missing tools/checks remain failures or holds. Package/context/workflow
-optimisation cannot waive those requirements. Apply
+[The strict CI contract](../../research/ci-plan.md) owns commands,
+pins, coverage, installed native-hook replay, separate privacy/provider
+checks and exact receipts. Missing tools/checks remain failures or
+holds. Package/context/workflow optimisation cannot waive those
+requirements. Apply
 [panel v2](../../research/agentic-panel-review.md) proportionately to the exact
 candidate, with independent contexts when available, retained dissent,
 alternatives and attempted falsification. Identify actual versus simulated
@@ -161,10 +168,14 @@ bounded work while retaining unresolved parent tracks and downstream holds.
 ## Publication coherence
 
 Apply [publication bundles](../../research/experiment-publication-plan.md) and
-[journal routing](../../research/journals.md). E0/E2/E3 form the initial clinical
-bundle; E1/backend comparisons ordinarily support it. E4–E6 remain conditional
-extensions or a combined later study. A capability, port, ontology or track does
-not automatically become a separate paper. Combine, reframe as justified
+[journal routing](../../research/journals.md). E0/E2/E3 form the initial
+clinical bundle; E1/backend comparisons ordinarily support it.
+E4–E6 remain conditional extensions or a combined later study.
+A capability, port, ontology or track does not automatically
+become a separate paper. Combine, reframe as justified
 replication, retain as infrastructure or stop when novelty overlaps. Check live
 journal scope, categories, APCs, indexing and policies at submission; fit does
 not predict acceptance.
+
+[repo-standards]: https://github.com/edithatogo/repository-standards
+[repo-integration]: ../../research/repository-integration.md

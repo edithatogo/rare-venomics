@@ -2,7 +2,8 @@
 
 ## 16 December — assurance and catalogue source preview
 
-Continue WP-ASSURANCE-01 with the [bounded followthrough receipt][followthrough].
+Continue WP-ASSURANCE-01 with the [bounded followthrough
+receipt][followthrough].
 PR329 is received with exact-tree and full receiving evidence; its temporary
 scientific-format reservations are released. Wider A01–A08 work remains active.
 
@@ -19,7 +20,7 @@ supply the DOI or advance release-dependent OpenSSF/ARDC answers. Registry
 membership and personal or private-history attestations retain their own
 remaining evidence requirements.
 
-[followthrough]: ../../../research/qualification/assurance-followthrough-2026-12-16/README.md
+[followthrough]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-followthrough-2026-12-16/README.md
 
 ## Current boundary — 15 December 2026
 
@@ -44,15 +45,17 @@ mapping and broader scientific admission remain separate requirements.
 
 The [prior receiving receipt][badge-prior] verifies PR #299 ancestry and records
 successful Strict, assurance, FAIR-capture and Scorecard runs alongside the
-failed publisher run. It does not turn that failed publication into acceptance.
-The prior [receiving reconciliation][receiving], [continuation evidence][continuity],
+failed publisher run. It does not turn that failed
+publication into acceptance.
+The prior [receiving reconciliation][receiving],
+[continuation evidence][continuity],
 [assurance evidence][evidence], [Renovate observation][renovate] and
 [Hub refresh][refresh] retain their exact source boundaries.
 [Conductor dependencies](../../dependencies.json) remains the sole milestone
 readiness record. No milestone status or dependency edge changes here.
 
-[badges]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
-[badge-prior]: ../../../research/qualification/assurance-badges-2026-12-15/prior-receiving.json
+[badges]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-badges-2026-12-15/README.md
+[badge-prior]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-badges-2026-12-15/prior-receiving.json
 
 ## A01 — registry policy
 
@@ -61,7 +64,7 @@ classification, real Codecov OIDC upload and advisory FAIR opt-in are received
 through central PR #392; they are no longer unresolved. PR #207 is received at
 6074b9fb3fa28931b7521069782aab98ae49dde1 with four successful app-bound
 candidate checks and successful receiving-main Strict. The 13 December
-[GitHub readback](../../../research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json)
+[GitHub readback][github-readback]
 confirms required review-thread resolution, four app-bound current-base
 checks, no bypass actors and zero required approvals. The owner is the only
 listed collaborator (admin); no invitations are pending. The recovery
@@ -116,9 +119,11 @@ by catching HTTP errors as negative answers; the original HTTP status was not
 retained.
 A successful capture workflow alone cannot establish a valid FAIR measurement.
 The current repair observes actual HTTP attempts, applies the existing
-read-only GitHub token only to exact repository API requests, distinguishes
+read-only GitHub token only to exact repository API requests,
+distinguishes
 missing licence metadata from service/authentication failures, and rejects an
-unavailable or private repository as a public-assessment success. Bounded retries
+unavailable or private repository as a public-assessment
+success. Bounded retries
 and actual pinned-CLI negative controls retain failed attempts. Only a fresh
 completed assessment can support a new score; prior receipts are unchanged.
 
@@ -150,7 +155,7 @@ The [14 December offline replay][mutations] binds the unchanged scripts at
 temporary directory the ten baseline tests passed and all eleven faults
 were detected. Neither attempt changes the production safeguards.
 
-[mutations]: ../../../research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json
+[mutations]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json
 
 ## A06 — release assurance
 
@@ -177,8 +182,9 @@ distinct from queue CPU and incident MTTR. PR #211 removes duplicate
 Dependabot after actual merged Renovate updates and shared-policy inheritance
 were verified. Dashboard #18 updated at 2026-12-10T23:54:11Z after removal and
 reflects the changed FAIR, publisher and assurance workflows: 34 applicable
-Actions paths, 39 dependency files and 231 declarations. That observation omitted
-the two FAIR requirements files. PR #214 repaired discovery. Central PR #423
+Actions paths, 39 dependency files and 231 declarations. That observation
+omitted the two FAIR requirements files. PR #214 repaired
+discovery. Central PR #423
 received the consumer row at `ea335c0cead1` on 12 December. A separate
 [13 December readback][provider] matches all 17 runtime pins and the build
 pin at `cac228d` after the PR #258 update. These observations supersede
@@ -186,7 +192,7 @@ only the earlier discovery and registry gaps. Preserve prior failures,
 HTTP 429 history, schedules and incomplete storage samples. No estate-wide
 coverage or acceptance of failed scientific jobs is implied.
 
-[provider]: ../../../research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json
+[provider]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json
 
 ## A08 — Hub assurance
 
@@ -205,7 +211,7 @@ Both unknowns now report safe; 26 remain queued. Antivirus sub-results
 cannot substitute for the aggregate disposition. The other 245 were not
 rechecked.
 
-[scan]: ../../../research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
+[scan]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
 
 BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
 activation, new source rights and new scientific admission are not claimed.
@@ -217,8 +223,8 @@ Unobserved provider coverage and the current continuation remain open.
   publisher, immutable six-object readback and attestation verification.
 - [x] Reconcile the completed PR #212 source/design package using its exact
   independent review, 44/44 installed-hook and receiving checks.
-- [x] Reconcile PR #213 using its 44/44 receiving checks and actual first-attempt
-  main-only manual consumer preflight: six suites and 145 tests.
+- [x] Reconcile PR #213 using its 44/44 receiving checks and actual
+  first-attempt main-only manual consumer preflight: six suites and 145 tests.
 - [x] Observe actual post-removal Renovate workflow continuity and retain the
   newly detected gap for 17 runtime pins and one build pin.
 - [x] Preserve the existing Kabuki CpG completion and all scientific holds;
@@ -236,6 +242,8 @@ Root's separate [repair receipt][repair] records actual identical pip
 requirement/hash semantics for all 18 pins and exact pinned-extractor
 qualification from 0+0 to 17+1 discoveries. The bounded harness is distinct
 from full Renovate execution and hosted provider readback.
+
+[repair]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/requirements-repair.json
 
 The exact-base local full Strict baseline failed in this executor, including
 missing native tools; its retained SHA-256 and check dispositions are in the
@@ -258,10 +266,11 @@ The dated entries below retain their original pending states and failures.
 The current boundary above supersedes their status descriptions without
 rewriting their evidence.
 
-[evidence]: ../../../research/qualification/assurance-2026-12-11/README.md
-[continuity]: ../../../research/qualification/assurance-continuity-2026-12-11/README.md
-[receiving]: ../../../research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json
-[repair]: ../../../research/qualification/assurance-continuity-2026-12-11/requirements-repair.json
+[evidence]:
+  ../../../research/qualification/assurance-2026-12-11/README.md
+[continuity]:
+  ../../../research/qualification/assurance-continuity-2026-12-11/README.md
+[receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json
 
 ## Observed first qualification failures — 9 December
 
@@ -334,7 +343,7 @@ information-only entry. It no longer triggers automatically, reads a Hub secret
 or executes publication code. Its historical file URL and prior failed receipts
 remain available. The existing `publish-hf.yml` `hosted-v01` route already
 completed the [six-object Trusted Publisher
-acceptance](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+acceptance][hf-trusted-publisher]
 at source `3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3`, Hub revision
 `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`. It retains manifest SHA-256
 `4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6`, the same
@@ -514,5 +523,10 @@ Strict checks must run on the integrated candidate. Keep this PR a
 qualification draft while actual consumer health fails; these component
 repairs do not establish policy adoption or clear the separate SAST hold.
 
-[renovate]: ../../../research/qualification/assurance-2026-12-11/review-renovate-gate.json
-[refresh]: ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json
+[renovate]:
+  ../../../research/qualification/assurance-2026-12-11/review-renovate-gate.json
+[refresh]:
+  ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json
+[github-readback]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json
+[hf-trusted-publisher]:
+  ../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md

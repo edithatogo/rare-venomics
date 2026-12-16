@@ -522,13 +522,19 @@ def evaluate_loso_holdout(
         train = [row for row in clean if row["study_id"] != held_study]
         held_rows = [row for row in clean if row["study_id"] == held_study]
 
-        cp = fit_complete_pooling(train)
-        hdl = fit_hierarchical_normal_normal(train, estimator="dl")
-        hpm = fit_hierarchical_normal_normal(train, estimator="pm")
-
         for held in held_rows:
             obs_y = held["effect"]
             obs_var = held["se"] ** 2
+            region_train = [row for row in train if row["region_id"] == held["region_id"]]
+            if not region_train:
+                raise ValueError(
+                    "LOSO holdout requires at least 2 distinct studies per region; "
+                    f"region {held['region_id']!r} only appears in {held_study!r}"
+                )
+
+            cp = fit_complete_pooling(region_train)
+            hdl = fit_hierarchical_normal_normal(region_train, estimator="dl")
+            hpm = fit_hierarchical_normal_normal(region_train, estimator="pm")
 
             preds["zero_null_baseline"].append((obs_y, 0.0, obs_var + prior_null_sd**2))
             preds["complete_pooling"].append(
@@ -541,7 +547,7 @@ def evaluate_loso_holdout(
                 (obs_y, hpm["grand_mean"], obs_var + hpm["tau_squared"] + hpm["grand_se"] ** 2)
             )
 
-            same_group = [r for r in train if r["ontology_group"] == held["ontology_group"]]
+            same_group = [r for r in region_train if r["ontology_group"] == held["ontology_group"]]
             if len(same_group) >= 2:
                 gfit = fit_hierarchical_normal_normal(same_group, estimator="pm")
                 if gfit["i_squared"] <= i2_threshold:
