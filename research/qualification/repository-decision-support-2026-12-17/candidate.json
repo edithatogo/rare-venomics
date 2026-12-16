@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "timezone": "Australia/Brisbane",
+  "package": "WP-ASSURANCE-01",
+  "base_revision": "a615dee9ec0462b770a2552c9fd1f093f53414d6",
+  "status": "prepared_for_hosted_qualification",
+  "scope": "Deterministic read-only metadata observation; semantic evaluation and label application remain planned.",
+  "baseline": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+    "receipt_sha256": "1c00ffba037e71eb45b90b71ce4c5e47daa81f538403f3a7b5872cd2e95ae295",
+    "status": "failed",
+    "failed_checks": [
+      "rust-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "gitleaks-version",
+      "actionlint-version",
+      "contracts",
+      "workflow-lint",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "sesame-rust-format",
+      "sesame-rust-clippy",
+      "sesame-rust-test-debug",
+      "sesame-rust-test-release",
+      "sesame-rust-doctests",
+      "sesame-rust-docs",
+      "harness-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "sesame-rust-coverage",
+      "sesame-rust-advisories",
+      "sesame-rust-coverage-xml",
+      "sesame-rust-dependency-inventory",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "source-secrets",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml",
+      "artifact-sesame-rust-lcov.info",
+      "artifact-sesame-rust-coverage.xml"
+    ],
+    "elapsed_seconds": 155.11,
+    "initial_environment_limits": [
+      "Missing pinned native tools",
+      "Missing context engine cache",
+      "Native privacy hook not yet installed",
+      "Git trust bundle not selected for limma checkout"
+    ],
+    "retained_local_artifact": "artifacts/verification/triage-baseline-20261217/receipt.json"
+  },
+  "preparation": {
+    "context_engine_sha256": "0db1a37e166485437ac2081fae237b7a84276fb6677bc98e7be7c0d2dc7f4c1f",
+    "context_engine_repin": false,
+    "privacy_revision": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+    "native_hook_installed": true,
+    "rust": "1.95.0",
+    "python": "3.15.2",
+    "gitleaks": "8.30.1",
+    "actionlint": "1.7.12",
+    "cargo_llvm_cov": "0.8.7",
+    "cargo_audit": "0.23.0",
+    "certificate_verification_disabled": false
+  },
+  "validation": [
+    {
+      "command": "Pinned project Python:23 focused observer tests",
+      "status": "passed",
+      "tests": 23,
+      "coverage": {
+        "covered_lines": 253,
+        "num_statements": 254,
+        "percent_covered": 99.71098265895954,
+        "percent_covered_display": "99",
+        "missing_lines": 1,
+        "excluded_lines": 0,
+        "percent_statements_covered": 99.60629921259843,
+        "percent_statements_covered_display": "99",
+        "num_branches": 92,
+        "num_partial_branches": 0,
+        "covered_branches": 92,
+        "missing_branches": 0,
+        "percent_branches_covered": 100,
+        "percent_branches_covered_display": "100"
+      }
+    },
+    {
+      "command": "Pinned Ruff formatting/lint and strict Pyright",
+      "status": "passed",
+      "type_errors": 0,
+      "type_warnings": 0
+    },
+    {
+      "command": "python3 scripts/check_contracts.py",
+      "status": "passed",
+      "milestones": 71
+    },
+    {
+      "command": "python3 scripts/work_package_receiving_audit.py --check",
+      "status": "passed",
+      "packages": 90,
+      "findings": 0
+    },
+    {
+      "command": "python3 scripts/repo_context.py --changed-from origin/main conflicts WP-ASSURANCE-01",
+      "status": "passed",
+      "errors": []
+    },
+    {
+      "command": "actionlint .github/workflows/a07-operational-telemetry.yml",
+      "status": "passed"
+    },
+    {
+      "command": "Existing A07 monitor tests and workflow audit",
+      "status": "passed",
+      "tests": 16
+    },
+    {
+      "command": "PATH=/home/agent/.cargo/bin:$PATH GIT_SSL_CAINFO=$SSL_CERT_FILE uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/triage-candidate-20261217",
+      "status": "failed",
+      "retained_local_artifact": "artifacts/verification/triage-candidate-20261217/receipt.json",
+      "note": "The first full local attempt failed; implementation bytes were unchanged, but documentation/evidence and PR linkage were finalised during execution. Complete frozen hosted replay remains mandatory."
+    }
+  ],
+  "review": {
+    "status": "bounded_source_review_complete",
+    "path": "review.json",
+    "sha256": "16885d70e3170c286e16b97e18152941db7639d81681821b00f1767750a74311",
+    "mode": "Actual separate read-only agent contexts; same inherited model, not independent human or heterogeneous-model review."
+  },
+  "hosted_candidate_verified": false,
+  "receiving_main_verified": false,
+  "model_calls": 0,
+  "labels_applied": [],
+  "scientific_promotion": false,
+  "implementation_sha256": {
+    "scripts/triage_observer.py": "21d201aa34b20031c9cf789e63adf5ad0f114f68b5dc72065c730ef8e9c2dab3",
+    "scripts/tests/test_triage_observer.py": "940a3874f80a29958d84666d0debdbbfec92b71c5db9c499ca88c880d9edae36",
+    ".github/workflows/a07-operational-telemetry.yml": "12e9d780f36faa5384809c90fa96bb10c3b035b71273647856c1258ab82a63a3",
+    "conductor/triage-policy.json": "d1fdbfa747439bdd0eb9bb7a418169cbcb1b3cee107a67dfcc5c053c81cf1734",
+    "research/repository-decision-support.md": "8426dd8d7418093c9d1ead884614d22700992b3ac300129672f7b35afff37683"
+  },
+  "preliminary_public_snapshot_observation": {
+    "issue_pr_count": 5,
+    "run_count": 6,
+    "status": "passed",
+    "implementation_sha256": "be31f3a2f66c14cb934d185acb89c3e4d2e3837328f8ba60f3c0ece7a9412c42",
+    "note": "Pre-format working implementation smoke; independent final-source integration used the pinned engine with synthetic metadata. Current hosted observation remains a separate receiving gate."
+  },
+  "post_change_local_attempt": {
+    "status": "failed",
+    "checks": 46,
+    "failed_checks": [
+      "sesame-rust-coverage-xml",
+      "patch-coverage",
+      "source-secrets",
+      "source-unchanged",
+      "artifact-sesame-rust-coverage.xml"
+    ],
+    "passed_main_harness_tests": 1787,
+    "expected_harness_skips": 5,
+    "passed_publisher_tests": 124,
+    "source_changed_during_execution": true,
+    "remaining_limit": "The executor went offline before the coverage-conversion log could be read. The missing XML, dependent patch check and changed-source failure are retained as failures.",
+    "receipt_digest": null,
+    "receipt_digest_status": "not captured before executor disconnect"
+  },
+  "hosted_attempts": [
+    {
+      "head": "706dbd00102d589e89c120a670210c4362e58a7b",
+      "base": "a615dee9ec0462b770a2552c9fd1f093f53414d6",
+      "tree": "d98fca795ad0617bfd1b5a244d604fe626b84229",
+      "strict_run_id": 49905712087,
+      "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/49905712087",
+      "status": "failed",
+      "findings": {
+        "rule": "generic-api-key",
+        "path": "research/qualification/repository-decision-support-2026-12-17/README.md",
+        "line": 44,
+        "commit_range_count": 2,
+        "staged_count": 1,
+        "disposition": "ordinary qualification prose; wording repaired without scanner changes"
+      },
+      "native_hook_passed": false,
+      "native_hook_artifact": {
+        "id": 17048243263,
+        "sha256": "ef682a1ecd82c486f9098a04268628044ee04eaac0416c0519a47d87b19bc043",
+        "contents": [
+          "native-hook.log"
+        ]
+      },
+      "a07_run_id": 49905712220,
+      "a07_status": "success",
+      "live_observer_on_pr": "skipped_as_designed"
+    }
+  ],
+  "repair": {
+    "changed_scope": "Qualification prose and truthful failure evidence; implementation, tests, workflow, policy and scanner configuration unchanged.",
+    "history": "Reprepare a single current-base candidate commit so the obsolete prose does not remain in the candidate commit-range scan; retain failed execution references here.",
+    "qualification": "Current frozen source must pass the existing hosted installed-hook replay and protected checks."
+  }
+}
