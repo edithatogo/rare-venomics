@@ -1,0 +1,356 @@
+name: Colab compute dispatch
+
+on:
+  workflow_dispatch:
+    inputs:
+      workload:
+        description: Allowlisted public/synthetic compute workload
+        required: true
+        type: choice
+        default: 't02-regional-resampling'
+        options:
+          - t02-regional-resampling
+          - t03-t04-hierarchical-calibration
+          - t05-cross-modal-baselines
+          - t06-pgx-replay-qc
+          - v01-model-smoke
+      profile:
+        description: Allowlisted Colab runtime profile (discovery run 48650524191)
+        required: true
+        type: choice
+        default: 'cpu-highmem'
+        options:
+          - cpu-highmem
+          - cuda-t4
+          - cuda-l4
+          - cuda-a100
+          - tpu-v5e1
+      mode:
+        description: Execution mode (dry-run preflight or opt-in live-colab)
+        required: true
+        type: choice
+        default: 'dry-run'
+        options:
+          - dry-run
+          - live-colab
+      max_cu_estimate:
+        description: Maximum compute-unit estimate in (0, 5.0]
+        required: true
+        type: string
+        default: '5.0'
+      timeout_seconds:
+        description: Bounded execution timeout in [60, 1800] seconds
+        required: true
+        type: string
+        default: '900'
+  push:
+    branches:
+      - main
+    paths:
+      - 'scripts/colab_compute_dispatch.py'
+      - 'scripts/tests/test_colab_compute_dispatch.py'
+      - '.github/workflows/colab-compute-dispatch.yml'
+      - 'research/qualification/colab-compute-dispatch-2026-12-16/README.md'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: colab-compute-dispatch-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  preflight:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      DISPATCH_WORKLOAD: ${{ inputs.workload || 't02-regional-resampling' }}
+      DISPATCH_PROFILE: ${{ inputs.profile || 'cpu-highmem' }}
+      DISPATCH_MODE: ${{ inputs.mode || 'dry-run' }}
+      DISPATCH_MAX_CU: ${{ inputs.max_cu_estimate || '5.0' }}
+      DISPATCH_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds || '900' }}
+    steps:
+      - name: Audit runner egress
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 1
+      - name: Install pinned uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Run credential-free controls and generate dispatch plan
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          out_dir="${RUNNER_TEMP}/colab-preflight"
+          mkdir -p "$out_dir"
+          PYTHONWARNINGS=error python3 scripts/colab_compute_dispatch.py \
+            verify-controls \
+            --repo-root . \
+            --out "${out_dir}/controls-report.json"
+          PYTHONWARNINGS=error python3 scripts/colab_compute_dispatch.py \
+            plan \
+            --workload "$DISPATCH_WORKLOAD" \
+            --profile "$DISPATCH_PROFILE" \
+            --max-cu "$DISPATCH_MAX_CU" \
+            --timeout-seconds "$DISPATCH_TIMEOUT_SECONDS" \
+            --repo-root . \
+            --out "${out_dir}/dispatch-plan.json"
+      - name: Upload sanitized dispatch plan
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: colab-dispatch-plan
+          path: ${{ runner.temp }}/colab-preflight/dispatch-plan.json
+          retention-days: 14
+          if-no-files-found: error
+
+  live-colab:
+    needs: preflight
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.mode == 'live-colab' &&
+      vars.COLAB_COMPUTE_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      DISPATCH_WORKLOAD: ${{ inputs.workload }}
+      DISPATCH_PROFILE: ${{ inputs.profile }}
+      DISPATCH_MAX_CU: ${{ inputs.max_cu_estimate }}
+      DISPATCH_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+      SOURCE_REVISION: ${{ github.sha }}
+      GITHUB_RUN_ID_STR: ${{ github.run_id }}
+      GITHUB_RUN_ATTEMPT_STR: ${{ github.run_attempt }}
+    steps:
+      - name: Audit runner egress
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+          fetch-depth: 1
+      - name: Install pinned uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Verify opt-in Colab ADC secret presence
+        shell: bash
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -z "${COLAB_ADC_JSON:-}" ]; then
+            echo "ERROR: secrets.COLAB_ADC_JSON is empty or not configured." >&2
+            exit 1
+          fi
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+
+          raw = os.environ.get("COLAB_ADC_JSON", "")
+          try:
+              parsed = json.loads(raw)
+          except json.JSONDecodeError:
+              print("ERROR: COLAB_ADC_JSON is not valid JSON.", file=sys.stderr)
+              sys.exit(1)
+          if not isinstance(parsed, dict) or not parsed:
+              print("ERROR: COLAB_ADC_JSON must be a non-empty JSON object.", file=sys.stderr)
+              sys.exit(1)
+          print("Verified COLAB_ADC_JSON structure (content redacted).")
+          PY
+      - name: Build validated plan and install pinned google-colab-cli
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          live_dir="${RUNNER_TEMP}/colab-live"
+          venv_dir="${RUNNER_TEMP}/colab-venv"
+          mkdir -p "$live_dir"
+          PYTHONWARNINGS=error python3 scripts/colab_compute_dispatch.py \
+            plan \
+            --workload "$DISPATCH_WORKLOAD" \
+            --profile "$DISPATCH_PROFILE" \
+            --max-cu "$DISPATCH_MAX_CU" \
+            --timeout-seconds "$DISPATCH_TIMEOUT_SECONDS" \
+            --repo-root . \
+            --out "${live_dir}/dispatch-plan.json"
+          uv venv --python python3 "$venv_dir"
+          uv pip install \
+            --python "${venv_dir}/bin/python" \
+            --only-binary=:all: \
+            "google-colab-cli==0.8.1"
+      - name: Authenticate and execute bounded Colab workload
+        shell: bash
+        env:
+          COLAB_ADC_JSON: ${{ secrets.COLAB_ADC_JSON }}
+          COLAB_QUOTA_PROJECT: ${{ secrets.COLAB_QUOTA_PROJECT }}
+        run: |
+          set -euo pipefail
+          umask 077
+          live_dir="${RUNNER_TEMP}/colab-live"
+          venv_dir="${RUNNER_TEMP}/colab-venv"
+          adc_file="${RUNNER_TEMP}/colab-adc.json"
+          printf '%s' "$COLAB_ADC_JSON" > "$adc_file"
+          chmod 600 "$adc_file"
+          export GOOGLE_APPLICATION_CREDENTIALS="$adc_file"
+          if [ -n "${COLAB_QUOTA_PROJECT:-}" ]; then
+            export GOOGLE_CLOUD_QUOTA_PROJECT="$COLAB_QUOTA_PROJECT"
+          fi
+          export PATH="${venv_dir}/bin:${PATH}"
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          live_dir = Path(os.environ["RUNNER_TEMP"]) / "colab-live"
+          plan = json.loads((live_dir / "dispatch-plan.json").read_text(encoding="utf-8"))
+          argv = plan["invocation_argv"]
+          timeout_seconds = int(plan["limits"]["timeout_seconds"])
+          status_path = live_dir / "exec-status.json"
+          rc = 1
+          timed_out = False
+          try:
+              completed = subprocess.run(
+                  argv,
+                  check=False,
+                  timeout=timeout_seconds,
+              )
+              rc = int(completed.returncode)
+          except subprocess.TimeoutExpired:
+              timed_out = True
+              rc = 124
+          status_path.write_text(
+              json.dumps(
+                  {
+                      "execution_attempted": True,
+                      "execution_exit_code": rc,
+                      "timed_out": timed_out,
+                  },
+                  sort_keys=True,
+                  allow_nan=False,
+              )
+              + "\n",
+              encoding="utf-8",
+          )
+          sys.exit(rc)
+          PY
+      - name: Cleanup Colab runtime and shred temporary credentials
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          live_dir="${RUNNER_TEMP}/colab-live"
+          venv_dir="${RUNNER_TEMP}/colab-venv"
+          adc_file="${RUNNER_TEMP}/colab-adc.json"
+          mkdir -p "$live_dir"
+          export GOOGLE_APPLICATION_CREDENTIALS="$adc_file"
+          export PATH="${venv_dir}/bin:${PATH}"
+          python3 - <<'PY'
+          import json
+          import os
+          import shutil
+          import subprocess
+          from pathlib import Path
+
+          runner_temp = Path(os.environ["RUNNER_TEMP"])
+          live_dir = runner_temp / "colab-live"
+          venv_dir = runner_temp / "colab-venv"
+          adc_file = runner_temp / "colab-adc.json"
+          plan_path = live_dir / "dispatch-plan.json"
+          exec_path = live_dir / "exec-status.json"
+
+          plan = (
+              json.loads(plan_path.read_text(encoding="utf-8"))
+              if plan_path.is_file()
+              else {}
+          )
+          exec_status = (
+              json.loads(exec_path.read_text(encoding="utf-8"))
+              if exec_path.is_file()
+              else {"execution_attempted": False, "execution_exit_code": None, "timed_out": False}
+          )
+
+          cleanup_attempted = False
+          cleanup_exit_code = None
+          if plan and adc_file.is_file() and (venv_dir / "bin" / "colab").is_file():
+              cleanup_attempted = True
+              cleanup_argv = plan["cleanup_argv"]
+              cleanup_timeout = int(plan["limits"]["cleanup_timeout_seconds"])
+              try:
+                  res = subprocess.run(
+                      cleanup_argv,
+                      check=False,
+                      timeout=cleanup_timeout,
+                  )
+                  cleanup_exit_code = int(res.returncode)
+              except subprocess.TimeoutExpired:
+                  cleanup_exit_code = 124
+
+          credentials_shredded = False
+          if adc_file.is_file():
+              shred_bin = shutil.which("shred")
+              if shred_bin is not None:
+                  subprocess.run([shred_bin, "-u", "-z", str(adc_file)], check=False)
+              if adc_file.exists():
+                  adc_file.unlink()
+              credentials_shredded = not adc_file.exists()
+          else:
+              credentials_shredded = True
+
+          if venv_dir.exists():
+              shutil.rmtree(venv_dir, ignore_errors=True)
+
+          receipt = {
+              "schema_version": 1,
+              "record_type": "colab_live_dispatch_receipt",
+              "source_revision": os.environ.get("SOURCE_REVISION", ""),
+              "github_run_id": os.environ.get("GITHUB_RUN_ID_STR", ""),
+              "github_run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT_STR", ""),
+              "workload": os.environ.get("DISPATCH_WORKLOAD", ""),
+              "profile": os.environ.get("DISPATCH_PROFILE", ""),
+              "cli_package": plan.get("cli_package", "google-colab-cli==0.8.1"),
+              "plan_sha256": plan.get("plan_sha256"),
+              "execution_attempted": exec_status["execution_attempted"],
+              "execution_exit_code": exec_status["execution_exit_code"],
+              "timed_out": exec_status["timed_out"],
+              "cleanup_attempted": cleanup_attempted,
+              "cleanup_exit_code": cleanup_exit_code,
+              "credentials_shredded": credentials_shredded,
+              "provider_enforced_cu_cap": False,
+              "parallel_runtimes": 1,
+              "automatic_fallback": False,
+              "automatic_retry": False,
+              "promotes_scientific_milestone": False,
+          }
+          (live_dir / "live-dispatch-receipt.json").write_text(
+              json.dumps(receipt, indent=2, sort_keys=True, allow_nan=False) + "\n",
+              encoding="utf-8",
+          )
+          PY
+      - name: Upload sanitized live dispatch receipt
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: colab-live-dispatch-receipt
+          path: ${{ runner.temp }}/colab-live/live-dispatch-receipt.json
+          retention-days: 14
+          if-no-files-found: error
