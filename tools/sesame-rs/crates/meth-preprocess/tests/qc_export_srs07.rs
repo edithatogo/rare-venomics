@@ -625,7 +625,7 @@ fn limma_m_value_exchange_exposes_zero_copy_aligned_views_and_rejects_bad_axes()
 
 #[test]
 fn run_qcdpb_preserves_main_pipeline_and_counts_weak_unmasked_failures() {
-    // Weak real-signal probe cg_weak_g has MG=100, UG=90, below OOB G=[150, 200] -> fails P!
+    // Weak real-signal probe cg_weak_g sits below both OOB G=[150, 200] and OOB R max (140) -> fails P!
     let green_rows = vec![
         (301, 5000, 10, 5),
         (302, 1000, 10, 5),
@@ -635,8 +635,8 @@ fn run_qcdpb_preserves_main_pipeline_and_counts_weak_unmasked_failures() {
         (306, 90, 10, 5),
     ];
     let red_rows = vec![
-        (301, 100, 10, 5),
-        (302, 120, 10, 5),
+        (301, 120, 10, 5),
+        (302, 140, 10, 5),
         (303, 4500, 10, 5),
         (304, 1500, 10, 5),
         (305, 110, 10, 5),
