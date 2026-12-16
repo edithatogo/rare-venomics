@@ -252,7 +252,7 @@ def _independence_status(
     reference_rows: Sequence[DiseaseRegionEffect],
     comparator_rows: Sequence[DiseaseRegionEffect],
 ) -> tuple[bool, str, list[str], list[str]]:
-    """Apply the same source-dependence guard to cross-disease consumers."""
+    """Apply the same source-dependence guard to all contrast and transfer consumers."""
     shared_pools = sorted(
         {r["control_pool_id"] for r in reference_rows}
         & {r["control_pool_id"] for r in comparator_rows}
@@ -731,6 +731,16 @@ def run_ontology_ablation(
     independent, reason, _, _ = _independence_status(ref_clean, cmp_clean)
     if not independent:
         raise ValueError(f"Ontology ablation requires independent replication: {reason}")
+    admitted, reason, shared_pools, pooled_parental = _independence_status(ref_clean, cmp_clean)
+    if not admitted:
+        detail = (
+            f"pooled_parental={pooled_parental}"
+            if pooled_parental
+            else f"shared_control_pools={shared_pools}"
+        )
+        raise ValueError(
+            f"Ontology transfer ablation blocked by independence guard ({reason}; {detail})"
+        )
     ref_map = _unique_region_map(ref_clean, "reference_rows")
     cmp_map = _unique_region_map(cmp_clean, "comparator_rows")
     common = sorted(set(ref_map) & set(cmp_map))

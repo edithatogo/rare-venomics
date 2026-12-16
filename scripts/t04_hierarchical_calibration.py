@@ -535,6 +535,16 @@ def evaluate_loso_holdout(
 
             obs_y = held["effect"]
             obs_var = held["se"] ** 2
+            region_train = [row for row in train if row["region_id"] == held["region_id"]]
+            if not region_train:
+                raise ValueError(
+                    "LOSO holdout requires at least 2 distinct studies per region; "
+                    f"region {held['region_id']!r} only appears in {held_study!r}"
+                )
+
+            cp = fit_complete_pooling(region_train)
+            hdl = fit_hierarchical_normal_normal(region_train, estimator="dl")
+            hpm = fit_hierarchical_normal_normal(region_train, estimator="pm")
 
             preds["zero_null_baseline"].append((obs_y, 0.0, obs_var + prior_null_sd**2))
             preds["complete_pooling"].append(

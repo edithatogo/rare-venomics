@@ -230,11 +230,16 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             t03._solve_linear_system([[1.0, 1.0], [1.0, 1.0]], [1.0, 1.0])
         ref = [_row("S1", "A", f"r{i}", 0.1 * i, ontology_score=0.2 * i) for i in range(6)]
+        ref = [
+            _row("S1", "A", f"r{i}", 0.1 * i, control_pool_id="pool_a", ontology_score=0.2 * i)
+            for i in range(6)
+        ]
         cmp = [
             _row("S2", "B", f"r{i}", 0.1 * i, control_pool_id="pool_b", ontology_score=0.2 * i)
             for i in range(6)
         ]
         with self.assertRaisesRegex(ValueError, "n_folds must be >= 2"):
+        with self.assertRaises(ValueError):
             t03.run_ontology_ablation(ref, cmp, n_folds=1)
         with self.assertRaisesRegex(ValueError, "Need at least 5 overlapping regions; got 3"):
             t03.run_ontology_ablation(ref[:3], cmp[:3], n_folds=5)
@@ -268,6 +273,43 @@ class T03CrossDiseaseInferenceTests(unittest.TestCase):
                             with self.assertRaisesRegex(ValueError, reason):
                                 t03.run_ontology_ablation(ref, cmp, n_folds=3)
                             fit.assert_not_called()
+        # Direct calls with shared control pools or pooled parental studies must be blocked.
+        shared_cmp = [
+            _row("S2", "B", f"r{i}", 0.1 * i, control_pool_id="pool_a", ontology_score=0.2 * i)
+            for i in range(6)
+        ]
+        with self.assertRaisesRegex(
+            ValueError, "blocked_shared_control_pool_requires_joint_design"
+        ):
+            t03.run_ontology_ablation(ref, shared_cmp, n_folds=5)
+
+        pooled_cmp = [
+            _row(
+                "S2",
+                "B",
+                f"r{i}",
+                0.1 * i,
+                control_pool_id="pool_b",
+                is_pooled_parental=True,
+                ontology_score=0.2 * i,
+            )
+            for i in range(6)
+        ]
+        with self.assertRaisesRegex(
+            ValueError, "blocked_pooled_parental_not_independent_replication"
+        ):
+            t03.run_ontology_ablation(ref, pooled_cmp, n_folds=5)
+
+        # Verify the synthetic shared-control scenario itself is rejected directly.
+        scenarios = dict(
+            (name, (r_rows, c_rows))
+            for name, r_rows, c_rows, _ in t03._build_synthetic_scenarios(t03.CALIBRATION_SEED)
+        )
+        dep_ref, dep_cmp = scenarios["shared_control_dependence_blocked"]
+        with self.assertRaisesRegex(
+            ValueError, "blocked_shared_control_pool_requires_joint_design"
+        ):
+            t03.run_ontology_ablation(dep_ref, dep_cmp, n_folds=5)
 
     def test_qualification_suite_and_cli(self) -> None:
         report = t03.run_qualification_suite()

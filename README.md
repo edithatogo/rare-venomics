@@ -34,7 +34,8 @@ GitHub **Download ZIP** and the source archives for this revision contain the
 tests and two reviewed reference projections. The archive excludes the wider
 research corpus and other components with separate rights and qualification
 requirements. Use `git clone` for the complete development and research tree.
-The archive guide records exact contents, source verification and build commands.
+The archive guide records exact contents, source verification
+and build commands.
 
 ## Research streams
 
@@ -112,9 +113,7 @@ follow [Conductor](conductor/index.md) and the
    Evidence and remaining limitation: [Named-artifact verifier and complete
    regional results](scripts/named_artifact_receiving.py), including held
    regions and separate ordinary and moderated uncertainty. [Actual receiving
-   evidence and
-   diagrams](research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md)
-   document the synthetic replay.
+   evidence and diagrams][actual-example] document the synthetic replay.
 
 4. Capability: Clinical normalisation
 
@@ -126,24 +125,24 @@ follow [Conductor](conductor/index.md) and the
 
 5. Capability: Comparative evidence
 
-   Evidence and remaining limitation: The [V02 track](conductor/tracks/v02-comparative-venomics/index.md)
+   Evidence and remaining limitation: The [V02 track][v02-track]
    links the received 14-animal descriptive result, its contribution to the
    same 14-pair clinical pilot, and later bounded source and aggregate results.
-   The [source catalogue](research/qualification/v02-data-inclusion-2026-12-14/README.md)
+   The [source catalogue][source-catalogue]
    distinguishes preserved originals, sources available by reference and
-   unresolved inputs. [Current-use rights](research/qualification/v02-owner-rights-2026-12-14.json)
+   unresolved inputs. [Current-use rights][current-use-rights]
    are owner-confirmed. Additional comparisons retain their own evidence
    requirements; these receipts do not establish extra clinical pairs or a
    general species-level effect.
-   The [15 December source-definition review](research/qualification/v02-source-semantics-2026-12-15/README.md)
+   The [15 December source-definition review][source-definition-review]
    distinguishes Crotalus count and coverage terminology from the unresolved
    export mapping needed for another comparison.
-   The [MuseumVenomics qualification](research/qualification/v02-source-route-2026-12-15/README.md)
-   verifies the exact released archive and reconciles its sample labels,
-   documented exclusions and five authored pairs. Eight summary records have
-   no counterpart in the archived protein-level table. Animal independence,
-   parts of the measurement provenance and source count discrepancies remain
-   unresolved; the N0 decision remains benchmark-only.
+   The [MuseumVenomics qualification][v02-route] verifies the exact released
+   archive and reconciles its sample labels, documented exclusions and five
+   authored pairs. Eight summary records have no counterpart in the archived
+   protein-level table. Animal independence, parts of the measurement
+   provenance and source count discrepancies remain unresolved; the N0 decision
+   remains benchmark-only.
 
 6. Capability: Literature and publication
 
@@ -172,8 +171,7 @@ separately governed.
 remaining assurance controls and source-specific holds.
 
 The owner confirmed the institutional determination for current use on
-8 December 2026; see the [current-use
-record](research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json).
+8 December 2026; see the [current-use record][current-use-record].
 No new blanket institutional or device permission is missing for that current
 use. Source-specific conditions and the separate clinical/animal scientific
 gates remain applicable. Later source changes require their own qualification
@@ -245,10 +243,8 @@ See the [integration contract](research/repository-integration.md).
 
 5. Looking for: Reproducible research
 
-   Start here: [Evidence
-   standard](https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md)
-   · [Actual
-   example](research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md)
+   Start here: [Evidence standard][evidence-standard]
+   · [Actual example][actual-example]
 
 6. Looking for: Historical milestones
 
@@ -269,7 +265,8 @@ their stated scope; they do not establish scientific or clinical validity.
 [FAIR software assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
 reports the five software recommendations separately. Missing recommendations
 remain advisory findings; failed API observations invalidate the assessment.
-The [OpenSSF Best Practices entry][best-practices] is registered and in progress.
+The [OpenSSF Best Practices entry][best-practices] is registered
+and in progress.
 The [source-bound assessment](.bestpractices.json) records proposed answers and
 evidence, with unverified criteria left explicit. Passing has not been achieved.
 
@@ -336,9 +333,17 @@ original Hugging Face dataset identifier is retained for immutable release
 continuity.
 
 [n1-status]: conductor/tracks/t07-backend-qualification/n1.md
-[canonical-history]: research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
+[canonical-history]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 [t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
 [cpg-results]: research/qualification/kabuki-cpg-completion-2026-12-10.md
-[pr203-receiving]: https://github.com/edithatogo/rare-venomics/pull/203
+[pr203-receiving]: <https://github.com/edithatogo/rare-venomics/pull/203>
 
-[t00-t01-receiving]: research/qualification/t00-t01-reconciliation-2026-12-11.md
+[t00-t01-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t00-t01-reconciliation-2026-12-11.md
+[v02-track]: https://github.com/edithatogo/rare-venomics/blob/main/conductor/tracks/v02-comparative-venomics/index.md
+[source-catalogue]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/v02-data-inclusion-2026-12-14/README.md
+[source-definition-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/v02-source-semantics-2026-12-15/README.md
+[evidence-standard]: <https://github.com/edithatogo/repository-standards/blob/2806127b19b0f0d50a457586a553cf1b18c72351/docs/research-experiment-evidence-standard.md>
+[actual-example]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md
+[current-use-rights]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/v02-owner-rights-2026-12-14.json
+[current-use-record]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json
+[v02-route]: research/qualification/v02-source-route-2026-12-15/README.md

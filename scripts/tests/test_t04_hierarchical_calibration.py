@@ -254,6 +254,36 @@ class TestT04HierarchicalCalibration(unittest.TestCase):
         self.assertEqual(res_multi["k_studies"], 2)
         self.assertEqual(res_multi["n_holdouts"], 4)
 
+        # Multi-region LOSO must pool strictly within the held region, never across regions.
+        distinct_regions = [
+            {**rows[0], "study_id": "S1", "region_id": "r_pos", "effect": 5.0, "se": 0.1},
+            {**rows[0], "study_id": "S1", "region_id": "r_neg", "effect": -5.0, "se": 0.1},
+            {**rows[1], "study_id": "S2", "region_id": "r_pos", "effect": 5.05, "se": 0.1},
+            {**rows[1], "study_id": "S2", "region_id": "r_neg", "effect": -5.05, "se": 0.1},
+            {**rows[2], "study_id": "S3", "region_id": "r_pos", "effect": 4.95, "se": 0.1},
+            {**rows[2], "study_id": "S3", "region_id": "r_neg", "effect": -4.95, "se": 0.1},
+        ]
+        res_distinct = t04.evaluate_loso_holdout(distinct_regions)
+        self.assertEqual(res_distinct["k_studies"], 3)
+        self.assertEqual(res_distinct["n_holdouts"], 6)
+        for model_name in (
+            "complete_pooling",
+            "hierarchical_dl",
+            "hierarchical_pm",
+            "selective_pooling",
+        ):
+            self.assertLess(res_distinct["models"][model_name]["rmse"], 0.15)
+            self.assertFalse(res_distinct["models"][model_name]["negative_transfer_detected"])
+
+        # A region present in only one study cannot be evaluated under LOSO.
+        singleton_region = [
+            {**rows[0], "study_id": "S1", "region_id": "r1", "effect": 1.0, "se": 0.1},
+            {**rows[0], "study_id": "S1", "region_id": "r_only_s1", "effect": 2.0, "se": 0.1},
+            {**rows[1], "study_id": "S2", "region_id": "r1", "effect": 1.0, "se": 0.1},
+        ]
+        with self.assertRaisesRegex(ValueError, "r_only_s1"):
+            t04.evaluate_loso_holdout(singleton_region)
+
         het_group = [
             {**rows[0], "study_id": "D1", "ontology_group": "g1", "effect": 2.5, "se": 0.1},
             {**rows[1], "study_id": "D2", "ontology_group": "g1", "effect": -2.5, "se": 0.1},

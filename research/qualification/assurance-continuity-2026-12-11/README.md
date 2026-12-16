@@ -49,14 +49,16 @@ provider-wide resource maximum or private-cohort admission.
 Renovate updates before duplicate Dependabot removal in PR #211.
 Dashboard #18 updated at `2026-12-10T23:54:11Z`, after removal, and reflects
 the changed FAIR, publisher and assurance workflows. It lists 39 dependency
-files with 231 declarations, including all 34 applicable Actions paths. The additional
-composite action has no external action or runner-image dependency to detect.
+files with 231 declarations, including all 34 applicable Actions paths.
+The additional composite action has no external action or runner-image
+dependency to detect.
 
 The dashboard does not list the two new FAIR requirement files: 17 runtime
 pins and one build pin. Their received format puts the hash on the same line
 as the exact version. Inspection of Renovate source at
-`6d9f102be45443b657a80a505693eb1593b24422` identifies why its anchored extractor
-rejects that form and accepts conventional backslash-newline continuation.
+`6d9f102be45443b657a80a505693eb1593b24422` identifies why its anchored
+extractor rejects that form and accepts conventional backslash-newline
+continuation.
 The provider does not expose its deployed Renovate revision in this record.
 
 Root's separate [requirement repair evidence](requirements-repair.json)
