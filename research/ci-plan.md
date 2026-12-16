@@ -24,7 +24,8 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
 
 [Bootstrap](../scripts/bootstrap.py) installs pinned Rust/Cargo/native tools and
 the central engine from [its source lock](../conductor/context-engine.json).
-Revision, file, size and SHA-256 must match. [The adapter](../scripts/repo_context.py)
+Revision, file, size and SHA-256 must match. [The adapter](../scripts/
+repo_context.py)
 rechecks cached `.tools/work-package-engine/` or explicit offline bytes; no new
 writer, scheduler or readiness authority follows.
 
@@ -56,7 +57,8 @@ profile exists. Its required checks cover:
 
 - Catalogue Rust formatting, all-target/all-feature Clippy, locked debug/release
   tests, doctests/docs and warnings-as-errors.
-- The separate SeSAMe Rust workspace's locked CPU route with no default features:
+- The separate SeSAMe Rust workspace's locked CPU route with no
+  default features:
   formatting, Clippy, debug/release tests, doctests/docs, coverage, audit and
   dependency inventory, including during planning-only checks.
 - Python lint/format, strict Pyright, actual harness/publisher regressions and
@@ -76,7 +78,8 @@ Gitleaks defaults cannot be waived by config, ignores or inline comments.
 Hash symlinks without following them; snapshot scans exclude their targets.
 Retain redacted diagnostics and the separate central Presidio/Gitleaks guard.
 
-The native `history-secrets` check invokes `scripts/hooks.py scan-history`, which
+The native `history-secrets` check invokes `scripts/hooks.py scan-history`,
+which
 validates the configured external checkout and isolated tools before calling the
 pinned central scanner's full-history entry. Missing, dirty, differently pinned
 or invalid tooling, scanner errors and invalid summaries remain failures. The
