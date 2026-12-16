@@ -1,0 +1,55 @@
+{
+  "id": "WP-A05-HOSTED-VERIFICATION-01",
+  "objective": "Deliver hosted GitHub Actions workflow and deterministic CLI runner executing A05 statistical mutation controls (12/12 mutants killed) and parser fuzzing across all five structured seed families in isolated subprocesses.",
+  "status": "received",
+  "milestones": [
+    "A05.advanced_verification"
+  ],
+  "integrator": "root",
+  "branch": "feat/a05-hosted-fuzz-mutation-20261216",
+  "pull_request": 361,
+  "acceptance": [
+    "scripts/a05_hosted_verification_runner.py kills 12/12 statistical mutants with byte-identical restoration and fuzzes all fuzz/fuzz_*.py targets across all 5 structured JSON seed families.",
+    "scripts/tests/test_a05_hosted_verification_runner.py achieves 100% branch coverage across 11 tests.",
+    ".github/workflows/a05-fuzz-and-mutation.yml passes live on main (run 49814002661) with promotes_a05: false and promotes_scientific_milestone: false."
+  ],
+  "context": [
+    "AGENTS.md",
+    "research/qualification/a05-hosted-verification-2026-12-16/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-A05-HOSTED-VERIFICATION-01.json",
+        "scripts/a05_hosted_verification_runner.py",
+        "scripts/tests/test_a05_hosted_verification_runner.py",
+        ".github/workflows/a05-fuzz-and-mutation.yml",
+        "research/qualification/a05-hosted-verification-2026-12-16/README.md"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/qualification/a05-hosted-verification-2026-12-16/README.md",
+      "sha256": "a538ede6c39f93e2ee1330cd42cd0e00c3183eddea588e5f3fc55fb5af0f29d4",
+      "source_sha": "7deb7f4418ad828cf112c0364692cb6f74f6adc7"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/wave12-receiving-2026-12-16/receiving.json",
+      "sha256": "23fe76d31bc566ecf0095221ffa4a7775b71386437702d73bb3437cc20b5740f",
+      "source_sha": "7deb7f4418ad828cf112c0364692cb6f74f6adc7"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/wave12-receiving-2026-12-16/receiving.json",
+      "sha256": "23fe76d31bc566ecf0095221ffa4a7775b71386437702d73bb3437cc20b5740f",
+      "source_sha": "7deb7f4418ad828cf112c0364692cb6f74f6adc7"
+    }
+  ],
+  "exclusions": [
+    "Does not claim OSS-Fuzz registration or promote A05.advanced_verification."
+  ]
+}
