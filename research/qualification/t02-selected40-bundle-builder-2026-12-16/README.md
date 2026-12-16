@@ -40,6 +40,18 @@ required for empirical scientific promotion.
   (`22` unique samples, `0` case/control overlap).
 - `GSE116300` replication cohort: exactly `9` cases and `9` native controls
   (`18` unique samples, `0` case/control overlap, `0` cross-cohort overlap).
+- Strict cohort export provenance binding (JSON root object, CSV/TSV sibling
+  `.provenance.json` sidecar with exact `export_sha256`, or inline CSV/TSV
+  provenance columns): every export must declare matching `protocol_sha256`,
+  `cohort_id` (or `geo_accession`), `cases`, `controls`, explicit
+  `cohort_admission_approved: true`, and exact admitted sample-ID sets
+  (`sample_ids` or `case_sample_ids` + `control_sample_ids`) matching the
+  sample sheet. Contradictory metadata is rejected rather than overwritten.
+- Strict synthetic isolation: standard `build-bundle` rejects any input
+  declaring `synthetic_roundtrip_fixture: true`, `is_synthetic: true`,
+  `promotes_t02_results: true`, or `promotes_scientific_milestone: true`.
+  Synthetic fixtures require explicit `--allow-synthetic-roundtrip` opt-in
+  and are stamped `synthetic_roundtrip_fixture: true` in bundle and receipt.
 - Public-only `access_class` verification plus affirmative open-license or
   reviewed GEO admission verification, rejecting private or restricted cohorts.
 - Finite numeric statistics (`NaN`/`Inf` rejected), unique probe IDs per
@@ -52,10 +64,12 @@ required for empirical scientific promotion.
 ## Round-Trip Qualification (`verify-roundtrip`)
 
 `verify-roundtrip` generates deterministic synthetic `selected40`-shaped
-native exports (`synthetic_roundtrip_fixture: true`), seals the bundle via
-`build-bundle`, and invokes `scripts/t02_regional_pathway_runner.py` in
-`execute-admitted` mode with the bundle's SHA-256 digest. It asserts exit code
-`0`, strict RFC 8259 JSON across all emitted files, `promotes_t02_results:
-false`, discovery-frozen region membership preservation, and explicit
-`held_missing_probes` rows before writing
+native exports with SHA-256-bound `.provenance.json` sidecars
+(`synthetic_roundtrip_fixture: true`), seals the bundle via `build-bundle`
+with `--allow-synthetic-roundtrip`, and invokes
+`scripts/t02_regional_pathway_runner.py` in `execute-admitted` mode with the
+bundle's SHA-256 digest. It asserts exit code `0`, strict RFC 8259 JSON across
+all emitted files, `synthetic_roundtrip_fixture: true` labeling,
+`promotes_t02_results: false`, discovery-frozen region membership preservation,
+and explicit `held_missing_probes` rows before writing
 `t02-selected40-roundtrip-receipt.json`.

@@ -43,6 +43,7 @@ EXPECTED_TOTAL_SAMPLES: Final[int] = (
 BUNDLE_FILENAME: Final[str] = "t02-selected40-admitted-bundle.json"
 BUNDLE_RECEIPT_FILENAME: Final[str] = "t02-selected40-bundle-receipt.json"
 ROUNDTRIP_RECEIPT_FILENAME: Final[str] = "t02-selected40-roundtrip-receipt.json"
+PROVENANCE_SIDECAR_SUFFIX: Final[str] = ".provenance.json"
 
 HEX_SHA256_RE: Final[re.Pattern[str]] = re.compile(r"^[0-9a-fA-F]{64}$")
 VALID_CHROM_RE: Final[re.Pattern[str]] = re.compile(r"^(?:chr)?(?:[1-9]|1[0-9]|2[0-2]|X|Y|M|MT)$")
@@ -113,6 +114,10 @@ FORBIDDEN_BOOL_RIGHTS_FLAGS: Final[tuple[str, ...]] = (
     "contains_pii",
     "restricted_access",
 )
+FORBIDDEN_PROMOTION_FLAGS: Final[tuple[str, ...]] = (
+    "promotes_t02_results",
+    "promotes_scientific_milestone",
+)
 REQUIRED_RUNNER_FILES: Final[tuple[str, ...]] = (
     "frozen-discovery-config.json",
     "discovery-results.json",
@@ -171,10 +176,14 @@ class SampleAuditSummary(TypedDict):
     discovery_cases: int
     discovery_controls: int
     discovery_samples: int
+    discovery_case_sample_ids: list[str]
+    discovery_control_sample_ids: list[str]
     replication_cohort_id: str
     replication_cases: int
     replication_controls: int
     replication_samples: int
+    replication_case_sample_ids: list[str]
+    replication_control_sample_ids: list[str]
     total_unique_samples: int
     intra_cohort_overlap_count: Literal[0]
     cross_cohort_overlap_count: Literal[0]
@@ -222,6 +231,9 @@ class BundleAdmissionChecks(TypedDict):
     zero_cross_cohort_overlap: Literal[True]
     public_rights_verified: Literal[True]
     open_license_or_geo_admission_verified: Literal[True]
+    cohort_export_provenance_bound: Literal[True]
+    cohort_sample_ids_bound: Literal[True]
+    non_synthetic_policy_enforced: Literal[True]
     finite_statistics_verified: Literal[True]
     region_probe_mappings_verified: Literal[True]
     pathway_mappings_verified: Literal[True]
@@ -341,12 +353,21 @@ def _require_absent(path: Path, *, label: str) -> None:
         raise FileExistsError(f"Refusing to overwrite existing {label}: {path}")
 
 
-def _validate_protocol_sha256(value: object, *, label: str = "protocol_sha256") -> str:
+def _validate_sha256_hex(value: object, *, label: str) -> str:
     if not isinstance(value, str) or HEX_SHA256_RE.fullmatch(value.strip()) is None:
         raise ValueError(f"{label} must be a 64-character hexadecimal SHA-256 string")
-    normalized = value.strip().lower()
-    if normalized != EXPECTED_PROTOCOL_SHA256:
-        raise ValueError(f"{label} mismatch: expected {EXPECTED_PROTOCOL_SHA256}, got {normalized}")
+    return value.strip().lower()
+
+
+def _validate_protocol_sha256(
+    value: object,
+    *,
+    label: str = "protocol_sha256",
+    expected: str = EXPECTED_PROTOCOL_SHA256,
+) -> str:
+    normalized = _validate_sha256_hex(value, label=label)
+    if normalized != expected:
+        raise ValueError(f"{label} mismatch: expected {expected}, got {normalized}")
     return normalized
 
 
@@ -434,6 +455,21 @@ def _parse_delimited_ids(value: object, label: str) -> list[str]:
     return parsed
 
 
+def _parse_unique_id_set(value: object, label: str) -> frozenset[str]:
+    parsed = _parse_delimited_ids(value, label)
+    unique = frozenset(parsed)
+    if len(unique) != len(parsed):
+        raise ValueError(f"{label} contains duplicate identifiers")
+    return unique
+
+
+def _has_value(record: Mapping[str, object], key: str) -> bool:
+    if key not in record:
+        return False
+    val = record[key]
+    return val is not None and not (isinstance(val, str) and not val.strip())
+
+
 def _read_tabular_rows(path: Path, *, label: str) -> tuple[list[str], list[dict[str, str]]]:
     suffix = path.suffix.lower()
     if suffix == ".csv":
@@ -497,6 +533,167 @@ def _validate_forbidden_rights_flags(record: Mapping[str, object], label: str) -
             raise ValueError(f"{label}.{flag} must not be true for public-only admission")
 
 
+def _validate_non_promotion_flags(record: Mapping[str, object], label: str) -> None:
+    for flag in FORBIDDEN_PROMOTION_FLAGS:
+        if flag in record and _parse_bool(record[flag], f"{label}.{flag}", default=False):
+            raise ValueError(
+                f"{label}.{flag} must not be true; this builder never promotes results "
+                "or scientific milestones"
+            )
+
+
+def _validate_synthetic_policy(
+    record: Mapping[str, object],
+    *,
+    label: str,
+    allow_synthetic_roundtrip: bool,
+    required_when_allowed: bool,
+) -> bool:
+    has_syn = _has_value(record, "synthetic_roundtrip_fixture")
+    syn_flag = (
+        _parse_bool(record["synthetic_roundtrip_fixture"], f"{label}.synthetic_roundtrip_fixture")
+        if has_syn
+        else False
+    )
+    is_syn = (
+        _parse_bool(record["is_synthetic"], f"{label}.is_synthetic")
+        if _has_value(record, "is_synthetic")
+        else False
+    )
+    if not allow_synthetic_roundtrip:
+        if syn_flag or is_syn:
+            raise ValueError(
+                f"{label} declares a synthetic fixture, which is rejected unless "
+                "--allow-synthetic-roundtrip is set"
+            )
+        return False
+    if is_syn and not syn_flag:
+        raise ValueError(f"{label} sets is_synthetic=true without synthetic_roundtrip_fixture=true")
+    if required_when_allowed and not syn_flag:
+        raise ValueError(
+            f"{label} must explicitly declare synthetic_roundtrip_fixture=true when "
+            "--allow-synthetic-roundtrip is set"
+        )
+    if has_syn and not syn_flag:
+        raise ValueError(
+            f"{label}.synthetic_roundtrip_fixture must be true when "
+            "--allow-synthetic-roundtrip is set"
+        )
+    return syn_flag
+
+
+def _validate_cohort_provenance_mapping(
+    record: Mapping[str, object],
+    *,
+    label: str,
+    expected_cohort_id: str,
+    expected_case_ids: frozenset[str],
+    expected_control_ids: frozenset[str],
+    expected_protocol_sha256: str,
+    allow_synthetic_roundtrip: bool,
+    strict_booleans: bool,
+    require_all_fields: bool,
+) -> None:
+    """Bind cohort export metadata strictly to frozen protocol and sample-sheet admission."""
+    _validate_forbidden_rights_flags(record, label)
+    _validate_non_promotion_flags(record, label)
+    if _has_value(record, "access_class"):
+        _validate_access_class(record["access_class"], f"{label}.access_class")
+    if _has_value(record, "license_or_admission"):
+        _validate_license_or_admission(
+            record["license_or_admission"], f"{label}.license_or_admission"
+        )
+    _validate_synthetic_policy(
+        record,
+        label=label,
+        allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+        required_when_allowed=require_all_fields,
+    )
+
+    if _has_value(record, "protocol_sha256"):
+        _validate_protocol_sha256(
+            record["protocol_sha256"],
+            label=f"{label}.protocol_sha256",
+            expected=expected_protocol_sha256,
+        )
+    elif require_all_fields:
+        raise ValueError(f"{label}.protocol_sha256 is required to bind export to frozen protocol")
+
+    has_cid = _has_value(record, "cohort_id")
+    has_geo = _has_value(record, "geo_accession")
+    if require_all_fields and not (has_cid or has_geo):
+        raise ValueError(
+            f"{label} must declare cohort_id or geo_accession matching {expected_cohort_id!r}"
+        )
+    if has_cid:
+        cid = _require_non_empty_str(record["cohort_id"], f"{label}.cohort_id")
+        if cid != expected_cohort_id:
+            raise ValueError(f"{label}.cohort_id must be {expected_cohort_id!r}; got {cid!r}")
+    if has_geo:
+        geo = _require_non_empty_str(record["geo_accession"], f"{label}.geo_accession")
+        if geo != expected_cohort_id:
+            raise ValueError(f"{label}.geo_accession must be {expected_cohort_id!r}; got {geo!r}")
+
+    for field, expected_n in (
+        ("cases", len(expected_case_ids)),
+        ("controls", len(expected_control_ids)),
+    ):
+        if _has_value(record, field):
+            observed_n = _parse_non_negative_int(record[field], f"{label}.{field}")
+            if observed_n != expected_n:
+                raise ValueError(
+                    f"{label}.{field} mismatch: expected {expected_n}, got {observed_n}"
+                )
+        elif require_all_fields:
+            raise ValueError(f"{label}.{field} is required")
+
+    if _has_value(record, "cohort_admission_approved"):
+        approved_val = record["cohort_admission_approved"]
+        approved = (
+            approved_val is True
+            if strict_booleans
+            else _parse_bool(approved_val, f"{label}.cohort_admission_approved")
+        )
+        if not approved:
+            raise ValueError(f"{label}.cohort_admission_approved must be explicitly true")
+    elif require_all_fields:
+        raise ValueError(f"{label}.cohort_admission_approved must be explicitly true")
+
+    has_case_ids = _has_value(record, "case_sample_ids")
+    has_ctrl_ids = _has_value(record, "control_sample_ids")
+    has_all_ids = _has_value(record, "sample_ids")
+    if has_case_ids != has_ctrl_ids:
+        raise ValueError(
+            f"{label} must declare both case_sample_ids and control_sample_ids together"
+        )
+    if require_all_fields and not (has_case_ids or has_all_ids):
+        raise ValueError(
+            f"{label} must bind sample_ids or (case_sample_ids + control_sample_ids) "
+            "to the admitted sample sheet"
+        )
+    if has_case_ids:
+        obs_cases = _parse_unique_id_set(record["case_sample_ids"], f"{label}.case_sample_ids")
+        obs_ctrls = _parse_unique_id_set(
+            record["control_sample_ids"], f"{label}.control_sample_ids"
+        )
+        if obs_cases != expected_case_ids:
+            raise ValueError(
+                f"{label}.case_sample_ids does not match admitted sample sheet "
+                f"for {expected_cohort_id}"
+            )
+        if obs_ctrls != expected_control_ids:
+            raise ValueError(
+                f"{label}.control_sample_ids does not match admitted sample sheet "
+                f"for {expected_cohort_id}"
+            )
+    if has_all_ids:
+        obs_all = _parse_unique_id_set(record["sample_ids"], f"{label}.sample_ids")
+        if obs_all != (expected_case_ids | expected_control_ids):
+            raise ValueError(
+                f"{label}.sample_ids does not match admitted sample sheet for {expected_cohort_id}"
+            )
+
+
 def _parse_sample_group(value: object, label: str) -> Literal["case", "control"]:
     text = _require_non_empty_str(value, label).lower()
     if text == "case":
@@ -510,37 +707,40 @@ def _load_and_validate_sample_sheet(
     path: Path,
     *,
     expected_protocol_sha256: str,
-) -> SampleAuditSummary:
+    allow_synthetic_roundtrip: bool = False,
+) -> tuple[SampleAuditSummary, dict[str, tuple[frozenset[str], frozenset[str]]]]:
     """Parse sample sheet (CSV/TSV/JSON) and enforce exact selected40 admission rules."""
     records: list[Mapping[str, object]] = []
     top_access: str | None = None
     top_license: str | None = None
-    synthetic_fixture = False
+    is_json_sheet = path.suffix.lower() == ".json"
 
-    if path.suffix.lower() == ".json":
+    if is_json_sheet:
         parsed = loads_strict_json(path.read_text(encoding="utf-8"))
         if not isinstance(parsed, dict):
             raise ValueError("sample_sheet JSON root must be an object")
         root = cast(dict[str, object], parsed)
         _validate_forbidden_rights_flags(root, "sample_sheet")
+        _validate_non_promotion_flags(root, "sample_sheet")
         if "cohort_admission_approved" in root and root["cohort_admission_approved"] is not True:
             raise ValueError("sample_sheet.cohort_admission_approved must not be false")
         if "protocol_sha256" in root:
-            sheet_proto = _validate_protocol_sha256(
-                root["protocol_sha256"], label="sample_sheet.protocol_sha256"
+            _validate_protocol_sha256(
+                root["protocol_sha256"],
+                label="sample_sheet.protocol_sha256",
+                expected=expected_protocol_sha256,
             )
-            if sheet_proto != expected_protocol_sha256:
-                raise ValueError("sample_sheet.protocol_sha256 mismatch")
         if "access_class" in root:
             top_access = _validate_access_class(root["access_class"], "sample_sheet.access_class")
         if "license_or_admission" in root:
             top_license = _validate_license_or_admission(
                 root["license_or_admission"], "sample_sheet.license_or_admission"
             )
-        synthetic_fixture = _parse_bool(
-            root.get("synthetic_roundtrip_fixture"),
-            "sample_sheet.synthetic_roundtrip_fixture",
-            default=False,
+        _validate_synthetic_policy(
+            root,
+            label="sample_sheet",
+            allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+            required_when_allowed=True,
         )
         raw_samples = root.get("samples")
         if not isinstance(raw_samples, list) or not raw_samples:
@@ -573,14 +773,29 @@ def _load_and_validate_sample_sheet(
     for idx, rec in enumerate(records):
         row_label = f"sample_sheet[{idx}]"
         _validate_forbidden_rights_flags(rec, row_label)
-        if "protocol_sha256" in rec and str(rec["protocol_sha256"]).strip():
-            _validate_protocol_sha256(rec["protocol_sha256"], label=f"{row_label}.protocol_sha256")
-        if "synthetic_roundtrip_fixture" in rec and _parse_bool(
-            rec["synthetic_roundtrip_fixture"],
-            f"{row_label}.synthetic_roundtrip_fixture",
-            default=False,
-        ):
-            synthetic_fixture = True
+        _validate_non_promotion_flags(rec, row_label)
+        if _has_value(rec, "cohort_admission_approved"):
+            approved_ok = (
+                rec["cohort_admission_approved"] is True
+                if is_json_sheet
+                else _parse_bool(
+                    rec["cohort_admission_approved"], f"{row_label}.cohort_admission_approved"
+                )
+            )
+            if not approved_ok:
+                raise ValueError(f"{row_label}.cohort_admission_approved must not be false")
+        if _has_value(rec, "protocol_sha256"):
+            _validate_protocol_sha256(
+                rec["protocol_sha256"],
+                label=f"{row_label}.protocol_sha256",
+                expected=expected_protocol_sha256,
+            )
+        _validate_synthetic_policy(
+            rec,
+            label=row_label,
+            allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+            required_when_allowed=not is_json_sheet,
+        )
 
         sample_id = _require_non_empty_str(rec.get("sample_id"), f"{row_label}.sample_id")
         cohort_id = _require_non_empty_str(rec.get("cohort_id"), f"{row_label}.cohort_id")
@@ -650,22 +865,37 @@ def _load_and_validate_sample_sheet(
             f"{REPLICATION_CONTROLS} controls; got {rep_cases_n} cases and {rep_ctrl_n} controls"
         )
 
-    return {
+    audit: SampleAuditSummary = {
         "discovery_cohort_id": DISCOVERY_COHORT_ID,
         "discovery_cases": disc_cases_n,
         "discovery_controls": disc_ctrl_n,
         "discovery_samples": len(disc_samples),
+        "discovery_case_sample_ids": sorted(cohort_cases[DISCOVERY_COHORT_ID]),
+        "discovery_control_sample_ids": sorted(cohort_controls[DISCOVERY_COHORT_ID]),
         "replication_cohort_id": REPLICATION_COHORT_ID,
         "replication_cases": rep_cases_n,
         "replication_controls": rep_ctrl_n,
         "replication_samples": len(rep_samples),
+        "replication_case_sample_ids": sorted(cohort_cases[REPLICATION_COHORT_ID]),
+        "replication_control_sample_ids": sorted(cohort_controls[REPLICATION_COHORT_ID]),
         "total_unique_samples": len(disc_samples) + len(rep_samples),
         "intra_cohort_overlap_count": 0,
         "cross_cohort_overlap_count": 0,
         "access_classes": sorted(access_classes),
         "licenses_or_admissions": sorted(licenses),
-        "synthetic_roundtrip_fixture": synthetic_fixture,
+        "synthetic_roundtrip_fixture": allow_synthetic_roundtrip,
     }
+    bindings: dict[str, tuple[frozenset[str], frozenset[str]]] = {
+        DISCOVERY_COHORT_ID: (
+            frozenset(cohort_cases[DISCOVERY_COHORT_ID]),
+            frozenset(cohort_controls[DISCOVERY_COHORT_ID]),
+        ),
+        REPLICATION_COHORT_ID: (
+            frozenset(cohort_cases[REPLICATION_COHORT_ID]),
+            frozenset(cohort_controls[REPLICATION_COHORT_ID]),
+        ),
+    }
+    return audit, bindings
 
 
 def _parse_probe_record(
@@ -762,42 +992,99 @@ def _load_cohort_export(
     *,
     label: str,
     expected_cohort_id: str,
-    expected_cases: int,
-    expected_controls: int,
-) -> BundleCohort:
-    """Parse native CpG export (CSV/TSV/JSON) into a validated BundleCohort."""
+    expected_case_ids: frozenset[str],
+    expected_control_ids: frozenset[str],
+    expected_protocol_sha256: str,
+    allow_synthetic_roundtrip: bool = False,
+) -> tuple[BundleCohort, Path | None]:
+    """Parse native CpG export (CSV/TSV/JSON) bound strictly to selected40 admission evidence."""
     probe_records: list[Mapping[str, object]] = []
     explicit_genes: list[BundleGene] | None = None
+    sidecar_path: Path | None = None
 
     if path.suffix.lower() == ".json":
         parsed = loads_strict_json(path.read_text(encoding="utf-8"))
-        if isinstance(parsed, dict):
-            root = cast(Mapping[str, object], parsed)
-            if "cohort_id" in root:
-                cid = _require_non_empty_str(root["cohort_id"], f"{label}.cohort_id")
-                if cid != expected_cohort_id:
-                    raise ValueError(
-                        f"{label}.cohort_id must be {expected_cohort_id!r}; got {cid!r}"
-                    )
-            raw_probes = root.get("probes")
-            if not isinstance(raw_probes, list) or not raw_probes:
-                raise ValueError(f"{label}.probes must be a non-empty JSON array")
-            for idx, item in enumerate(cast(list[object], raw_probes)):
-                if not isinstance(item, dict):
-                    raise ValueError(f"{label}.probes[{idx}] must be a JSON object")
-                probe_records.append(cast(Mapping[str, object], item))
-            if "genes" in root and root["genes"] is not None:
-                explicit_genes = _parse_explicit_genes(root["genes"], label)
-        elif isinstance(parsed, list) and parsed:
-            for idx, item in enumerate(cast(list[object], parsed)):
-                if not isinstance(item, dict):
-                    raise ValueError(f"{label}[{idx}] must be a JSON object")
-                probe_records.append(cast(Mapping[str, object], item))
-        else:
-            raise ValueError(f"{label} JSON must be an object or non-empty array")
+        if not isinstance(parsed, dict):
+            raise ValueError(
+                f"{label} JSON must be an object carrying cohort provenance metadata and probes"
+            )
+        root = cast(Mapping[str, object], parsed)
+        _validate_cohort_provenance_mapping(
+            root,
+            label=label,
+            expected_cohort_id=expected_cohort_id,
+            expected_case_ids=expected_case_ids,
+            expected_control_ids=expected_control_ids,
+            expected_protocol_sha256=expected_protocol_sha256,
+            allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+            strict_booleans=True,
+            require_all_fields=True,
+        )
+        raw_probes = root.get("probes")
+        if not isinstance(raw_probes, list) or not raw_probes:
+            raise ValueError(f"{label}.probes must be a non-empty JSON array")
+        for idx, item in enumerate(cast(list[object], raw_probes)):
+            if not isinstance(item, dict):
+                raise ValueError(f"{label}.probes[{idx}] must be a JSON object")
+            probe_records.append(cast(Mapping[str, object], item))
+        if "genes" in root and root["genes"] is not None:
+            explicit_genes = _parse_explicit_genes(root["genes"], label)
     else:
         fieldnames, rows = _read_tabular_rows(path, label=label)
         _require_columns(fieldnames, ("probe_id", "chrom", "pos", "pval", "effect"), label)
+        sidecar_candidate = path.with_name(path.name + PROVENANCE_SIDECAR_SUFFIX)
+        if sidecar_candidate.exists() or sidecar_candidate.is_symlink():
+            sidecar_path = _resolve_input_file(sidecar_candidate, label=f"{label}_provenance")
+            sidecar_parsed = loads_strict_json(sidecar_path.read_text(encoding="utf-8"))
+            if not isinstance(sidecar_parsed, dict):
+                raise ValueError(f"{label}_provenance JSON root must be an object")
+            sidecar_root = cast(Mapping[str, object], sidecar_parsed)
+            declared_sha = _validate_sha256_hex(
+                sidecar_root.get("export_sha256"),
+                label=f"{label}_provenance.export_sha256",
+            )
+            actual_sha = _sha256_bytes(path.read_bytes())
+            if declared_sha != actual_sha:
+                raise ValueError(
+                    f"{label}_provenance.export_sha256 mismatch: expected {actual_sha}, "
+                    f"got {declared_sha}"
+                )
+            _validate_cohort_provenance_mapping(
+                sidecar_root,
+                label=f"{label}_provenance",
+                expected_cohort_id=expected_cohort_id,
+                expected_case_ids=expected_case_ids,
+                expected_control_ids=expected_control_ids,
+                expected_protocol_sha256=expected_protocol_sha256,
+                allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+                strict_booleans=True,
+                require_all_fields=True,
+            )
+            for idx, row in enumerate(rows):
+                _validate_cohort_provenance_mapping(
+                    row,
+                    label=f"{label}.rows[{idx}]",
+                    expected_cohort_id=expected_cohort_id,
+                    expected_case_ids=expected_case_ids,
+                    expected_control_ids=expected_control_ids,
+                    expected_protocol_sha256=expected_protocol_sha256,
+                    allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+                    strict_booleans=False,
+                    require_all_fields=False,
+                )
+        else:
+            for idx, row in enumerate(rows):
+                _validate_cohort_provenance_mapping(
+                    row,
+                    label=f"{label}.rows[{idx}]",
+                    expected_cohort_id=expected_cohort_id,
+                    expected_case_ids=expected_case_ids,
+                    expected_control_ids=expected_control_ids,
+                    expected_protocol_sha256=expected_protocol_sha256,
+                    allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+                    strict_booleans=False,
+                    require_all_fields=True,
+                )
         probe_records.extend(rows)
 
     probes: list[BundleProbe] = []
@@ -830,19 +1117,22 @@ def _load_cohort_export(
             for gid, vals in sorted(gene_buckets.items())
         ]
 
-    return {
+    cohort: BundleCohort = {
         "cohort_id": expected_cohort_id,
-        "cases": expected_cases,
-        "controls": expected_controls,
+        "cases": len(expected_case_ids),
+        "controls": len(expected_control_ids),
         "probes": probes,
         "genes": genes,
     }
+    return cohort, sidecar_path
 
 
 def _load_and_validate_regions(
     path: Path,
     *,
     discovery_probes: Mapping[str, BundleProbe],
+    expected_protocol_sha256: str = EXPECTED_PROTOCOL_SHA256,
+    allow_synthetic_roundtrip: bool = False,
 ) -> list[BundleRegion]:
     """Parse region definitions (CSV/TSV/JSON) and verify all probe mappings in discovery."""
     raw_records: list[Mapping[str, object]] = []
@@ -850,7 +1140,21 @@ def _load_and_validate_regions(
         parsed = loads_strict_json(path.read_text(encoding="utf-8"))
         raw_list: object
         if isinstance(parsed, dict):
-            raw_list = cast(Mapping[str, object], parsed).get("regions")
+            root = cast(Mapping[str, object], parsed)
+            _validate_non_promotion_flags(root, "regions")
+            _validate_synthetic_policy(
+                root,
+                label="regions",
+                allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+                required_when_allowed=False,
+            )
+            if _has_value(root, "protocol_sha256"):
+                _validate_protocol_sha256(
+                    root["protocol_sha256"],
+                    label="regions.protocol_sha256",
+                    expected=expected_protocol_sha256,
+                )
+            raw_list = root.get("regions")
         else:
             raw_list = parsed
         if not isinstance(raw_list, list) or not raw_list:
@@ -924,6 +1228,8 @@ def _load_and_validate_pathways(
     *,
     discovery_genes: Mapping[str, BundleGene],
     discovery_probes: Mapping[str, BundleProbe],
+    expected_protocol_sha256: str = EXPECTED_PROTOCOL_SHA256,
+    allow_synthetic_roundtrip: bool = False,
 ) -> list[BundlePathway]:
     """Parse pathway definitions (CSV/TSV/JSON) and verify gene/probe mappings in discovery."""
     raw_records: list[Mapping[str, object]] = []
@@ -931,7 +1237,21 @@ def _load_and_validate_pathways(
         parsed = loads_strict_json(path.read_text(encoding="utf-8"))
         raw_list: object
         if isinstance(parsed, dict):
-            raw_list = cast(Mapping[str, object], parsed).get("pathways")
+            root = cast(Mapping[str, object], parsed)
+            _validate_non_promotion_flags(root, "pathways")
+            _validate_synthetic_policy(
+                root,
+                label="pathways",
+                allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+                required_when_allowed=False,
+            )
+            if _has_value(root, "protocol_sha256"):
+                _validate_protocol_sha256(
+                    root["protocol_sha256"],
+                    label="pathways.protocol_sha256",
+                    expected=expected_protocol_sha256,
+                )
+            raw_list = root.get("pathways")
         else:
             raw_list = parsed
         if not isinstance(raw_list, list) or not raw_list:
@@ -1003,6 +1323,7 @@ def build_bundle(
     sample_sheet_path: Path,
     output_dir: Path,
     protocol_sha256: str = EXPECTED_PROTOCOL_SHA256,
+    allow_synthetic_roundtrip: bool = False,
 ) -> BundleReceipt:
     """Assemble and SHA-256-seal a T02 selected40 bundle for execute-admitted."""
     validated_protocol = _validate_protocol_sha256(protocol_sha256)
@@ -1019,32 +1340,48 @@ def build_bundle(
     _require_absent(bundle_out, label="bundle file")
     _require_absent(receipt_out, label="bundle receipt")
 
-    sample_audit = _load_and_validate_sample_sheet(
-        sheet_file, expected_protocol_sha256=validated_protocol
+    sample_audit, cohort_bindings = _load_and_validate_sample_sheet(
+        sheet_file,
+        expected_protocol_sha256=validated_protocol,
+        allow_synthetic_roundtrip=allow_synthetic_roundtrip,
     )
-    discovery = _load_cohort_export(
+    disc_case_ids, disc_ctrl_ids = cohort_bindings[DISCOVERY_COHORT_ID]
+    rep_case_ids, rep_ctrl_ids = cohort_bindings[REPLICATION_COHORT_ID]
+
+    discovery, disc_sidecar = _load_cohort_export(
         disc_file,
         label="discovery_export",
         expected_cohort_id=DISCOVERY_COHORT_ID,
-        expected_cases=DISCOVERY_CASES,
-        expected_controls=DISCOVERY_CONTROLS,
+        expected_case_ids=disc_case_ids,
+        expected_control_ids=disc_ctrl_ids,
+        expected_protocol_sha256=validated_protocol,
+        allow_synthetic_roundtrip=allow_synthetic_roundtrip,
     )
-    replication = _load_cohort_export(
+    replication, rep_sidecar = _load_cohort_export(
         rep_file,
         label="replication_export",
         expected_cohort_id=REPLICATION_COHORT_ID,
-        expected_cases=REPLICATION_CASES,
-        expected_controls=REPLICATION_CONTROLS,
+        expected_case_ids=rep_case_ids,
+        expected_control_ids=rep_ctrl_ids,
+        expected_protocol_sha256=validated_protocol,
+        allow_synthetic_roundtrip=allow_synthetic_roundtrip,
     )
 
     discovery_probe_map = {probe["probe_id"]: probe for probe in discovery["probes"]}
     discovery_gene_map = {gene["gene_id"]: gene for gene in discovery["genes"]}
 
-    regions = _load_and_validate_regions(reg_file, discovery_probes=discovery_probe_map)
+    regions = _load_and_validate_regions(
+        reg_file,
+        discovery_probes=discovery_probe_map,
+        expected_protocol_sha256=validated_protocol,
+        allow_synthetic_roundtrip=allow_synthetic_roundtrip,
+    )
     pathways = _load_and_validate_pathways(
         path_file,
         discovery_genes=discovery_gene_map,
         discovery_probes=discovery_probe_map,
+        expected_protocol_sha256=validated_protocol,
+        allow_synthetic_roundtrip=allow_synthetic_roundtrip,
     )
 
     bundle: AdmittedBundle = {
@@ -1052,7 +1389,7 @@ def build_bundle(
         "work_package_id": WORK_PACKAGE_ID,
         "cohort_admission_approved": True,
         "protocol_sha256": validated_protocol,
-        "synthetic_roundtrip_fixture": sample_audit["synthetic_roundtrip_fixture"],
+        "synthetic_roundtrip_fixture": allow_synthetic_roundtrip,
         "promotes_t02_results": False,
         "promotes_scientific_milestone": False,
         "selected40_sample_audit": sample_audit,
@@ -1064,25 +1401,31 @@ def build_bundle(
     bundle_bytes, bundle_sha256 = _write_strict_json_file(bundle_out, bundle)
     verify_strict_json_file(bundle_out)
 
+    input_digests: dict[str, InputFileDigest] = {
+        "discovery_export": _digest_file(disc_file),
+        "replication_export": _digest_file(rep_file),
+        "regions": _digest_file(reg_file),
+        "pathways": _digest_file(path_file),
+        "sample_sheet": _digest_file(sheet_file),
+    }
+    if disc_sidecar is not None:
+        input_digests["discovery_export_provenance"] = _digest_file(disc_sidecar)
+    if rep_sidecar is not None:
+        input_digests["replication_export_provenance"] = _digest_file(rep_sidecar)
+
     receipt: BundleReceipt = {
         "schema_version": SCHEMA_VERSION,
         "work_package_id": WORK_PACKAGE_ID,
         "mode": "build-bundle",
         "protocol_sha256": validated_protocol,
-        "synthetic_roundtrip_fixture": sample_audit["synthetic_roundtrip_fixture"],
+        "synthetic_roundtrip_fixture": allow_synthetic_roundtrip,
         "promotes_t02_results": False,
         "promotes_scientific_milestone": False,
         "strict_json_verified": True,
         "bundle_path": BUNDLE_FILENAME,
         "bundle_bytes": bundle_bytes,
         "bundle_sha256": bundle_sha256,
-        "input_digests": {
-            "discovery_export": _digest_file(disc_file),
-            "replication_export": _digest_file(rep_file),
-            "regions": _digest_file(reg_file),
-            "pathways": _digest_file(path_file),
-            "sample_sheet": _digest_file(sheet_file),
-        },
+        "input_digests": input_digests,
         "counts": {
             "discovery_cases": DISCOVERY_CASES,
             "discovery_controls": DISCOVERY_CONTROLS,
@@ -1106,6 +1449,9 @@ def build_bundle(
             "zero_cross_cohort_overlap": True,
             "public_rights_verified": True,
             "open_license_or_geo_admission_verified": True,
+            "cohort_export_provenance_bound": True,
+            "cohort_sample_ids_bound": True,
+            "non_synthetic_policy_enforced": True,
             "finite_statistics_verified": True,
             "region_probe_mappings_verified": True,
             "pathway_mappings_verified": True,
@@ -1119,6 +1465,11 @@ def build_bundle(
 def _generate_synthetic_roundtrip_fixtures(fixture_dir: Path) -> dict[str, Path]:
     """Write deterministic synthetic selected40-shaped native exports for round-trip checks."""
     fixture_dir.mkdir(parents=True, exist_ok=False)
+
+    disc_case_ids = [f"SYN_GSE97362_CASE_{idx:02d}" for idx in range(1, DISCOVERY_CASES + 1)]
+    disc_ctrl_ids = [f"SYN_GSE97362_CTRL_{idx:02d}" for idx in range(1, DISCOVERY_CONTROLS + 1)]
+    rep_case_ids = [f"SYN_GSE116300_CASE_{idx:02d}" for idx in range(1, REPLICATION_CASES + 1)]
+    rep_ctrl_ids = [f"SYN_GSE116300_CTRL_{idx:02d}" for idx in range(1, REPLICATION_CONTROLS + 1)]
 
     discovery_tsv = fixture_dir / "gse97362-synthetic-discovery.tsv"
     discovery_rows = [
@@ -1139,6 +1490,23 @@ def _generate_synthetic_roundtrip_fixtures(fixture_dir: Path) -> dict[str, Path]
         writer = csv.writer(handle, delimiter="\t")
         writer.writerow(["probe_id", "chrom", "pos", "pval", "effect", "se", "masked", "gene_id"])
         writer.writerows(discovery_rows)
+    _write_strict_json_file(
+        discovery_tsv.with_name(discovery_tsv.name + PROVENANCE_SIDECAR_SUFFIX),
+        {
+            "schema_version": SCHEMA_VERSION,
+            "cohort_id": DISCOVERY_COHORT_ID,
+            "protocol_sha256": EXPECTED_PROTOCOL_SHA256,
+            "cases": DISCOVERY_CASES,
+            "controls": DISCOVERY_CONTROLS,
+            "cohort_admission_approved": True,
+            "synthetic_roundtrip_fixture": True,
+            "access_class": "public_geo",
+            "license_or_admission": "geo_reviewed_public_admission",
+            "case_sample_ids": disc_case_ids,
+            "control_sample_ids": disc_ctrl_ids,
+            "export_sha256": _sha256_bytes(discovery_tsv.read_bytes()),
+        },
+    )
 
     replication_csv = fixture_dir / "gse116300-synthetic-replication.csv"
     replication_rows = [
@@ -1160,6 +1528,23 @@ def _generate_synthetic_roundtrip_fixtures(fixture_dir: Path) -> dict[str, Path]
         writer = csv.writer(handle)
         writer.writerow(["probe_id", "chrom", "pos", "pval", "effect", "se", "masked", "gene_id"])
         writer.writerows(replication_rows)
+    _write_strict_json_file(
+        replication_csv.with_name(replication_csv.name + PROVENANCE_SIDECAR_SUFFIX),
+        {
+            "schema_version": SCHEMA_VERSION,
+            "cohort_id": REPLICATION_COHORT_ID,
+            "protocol_sha256": EXPECTED_PROTOCOL_SHA256,
+            "cases": REPLICATION_CASES,
+            "controls": REPLICATION_CONTROLS,
+            "cohort_admission_approved": True,
+            "synthetic_roundtrip_fixture": True,
+            "access_class": "public_geo",
+            "license_or_admission": "geo_reviewed_public_admission",
+            "case_sample_ids": rep_case_ids,
+            "control_sample_ids": rep_ctrl_ids,
+            "export_sha256": _sha256_bytes(replication_csv.read_bytes()),
+        },
+    )
 
     regions_tsv = fixture_dir / "selected40-regions.tsv"
     with regions_tsv.open("w", encoding="utf-8", newline="") as handle:
@@ -1185,6 +1570,8 @@ def _generate_synthetic_roundtrip_fixtures(fixture_dir: Path) -> dict[str, Path]
     _write_strict_json_file(
         pathways_json,
         {
+            "protocol_sha256": EXPECTED_PROTOCOL_SHA256,
+            "synthetic_roundtrip_fixture": True,
             "pathways": [
                 {
                     "pathway_id": "R-HSA-000001",
@@ -1203,45 +1590,45 @@ def _generate_synthetic_roundtrip_fixtures(fixture_dir: Path) -> dict[str, Path]
                     "pathway_name": "Synthetic Small Held Set",
                     "gene_ids": ["G11", "G12"],
                 },
-            ]
+            ],
         },
     )
 
     samples: list[dict[str, object]] = []
-    for idx in range(1, DISCOVERY_CASES + 1):
+    for sample_id in disc_case_ids:
         samples.append(
             {
-                "sample_id": f"SYN_GSE97362_CASE_{idx:02d}",
+                "sample_id": sample_id,
                 "cohort_id": DISCOVERY_COHORT_ID,
                 "group": "case",
                 "access_class": "public_geo",
                 "license_or_admission": "geo_reviewed_public_admission",
             }
         )
-    for idx in range(1, DISCOVERY_CONTROLS + 1):
+    for sample_id in disc_ctrl_ids:
         samples.append(
             {
-                "sample_id": f"SYN_GSE97362_CTRL_{idx:02d}",
+                "sample_id": sample_id,
                 "cohort_id": DISCOVERY_COHORT_ID,
                 "group": "native_control",
                 "access_class": "public_geo",
                 "license_or_admission": "geo_reviewed_public_admission",
             }
         )
-    for idx in range(1, REPLICATION_CASES + 1):
+    for sample_id in rep_case_ids:
         samples.append(
             {
-                "sample_id": f"SYN_GSE116300_CASE_{idx:02d}",
+                "sample_id": sample_id,
                 "cohort_id": REPLICATION_COHORT_ID,
                 "group": "case",
                 "access_class": "public_geo",
                 "license_or_admission": "geo_reviewed_public_admission",
             }
         )
-    for idx in range(1, REPLICATION_CONTROLS + 1):
+    for sample_id in rep_ctrl_ids:
         samples.append(
             {
-                "sample_id": f"SYN_GSE116300_CTRL_{idx:02d}",
+                "sample_id": sample_id,
                 "cohort_id": REPLICATION_COHORT_ID,
                 "group": "native_control",
                 "access_class": "public_geo",
@@ -1255,6 +1642,7 @@ def _generate_synthetic_roundtrip_fixtures(fixture_dir: Path) -> dict[str, Path]
         {
             "schema_version": SCHEMA_VERSION,
             "protocol_sha256": EXPECTED_PROTOCOL_SHA256,
+            "cohort_admission_approved": True,
             "synthetic_roundtrip_fixture": True,
             "access_class": "public_geo",
             "license_or_admission": "geo_reviewed_public_admission",
@@ -1326,6 +1714,7 @@ def run_verify_roundtrip(
         sample_sheet_path=fixtures["sample_sheet"],
         output_dir=bundle_dir,
         protocol_sha256=EXPECTED_PROTOCOL_SHA256,
+        allow_synthetic_roundtrip=True,
     )
     bundle_path = bundle_dir / BUNDLE_FILENAME
     bundle_sha256 = bundle_receipt["bundle_sha256"]
@@ -1362,6 +1751,16 @@ def run_verify_roundtrip(
     def record(name: str, passed: bool, detail: str) -> None:
         checks.append({"check": name, "passed": passed, "detail": detail})
 
+    record(
+        "synthetic_fixture_labeled",
+        bundle_receipt["synthetic_roundtrip_fixture"] is True
+        and bundle_receipt["promotes_t02_results"] is False
+        and bundle_receipt["promotes_scientific_milestone"] is False,
+        (
+            "Sealed round-trip bundle and receipt assert synthetic_roundtrip_fixture=true "
+            "and non-promotion flags"
+        ),
+    )
     record(
         "execute_admitted_exit_zero",
         completed.returncode == 0,
@@ -1570,6 +1969,15 @@ def build_parser() -> argparse.ArgumentParser:
         default=EXPECTED_PROTOCOL_SHA256,
         help="Expected 64-character frozen protocol SHA-256 hex digest",
     )
+    build_parser_cmd.add_argument(
+        "--allow-synthetic-roundtrip",
+        action="store_true",
+        default=False,
+        help=(
+            "Explicit opt-in for synthetic_roundtrip_fixture inputs; forbidden for admitted "
+            "empirical builds"
+        ),
+    )
 
     rt_parser = subparsers.add_parser(
         "verify-roundtrip",
@@ -1592,6 +2000,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                 sample_sheet_path=args.sample_sheet,
                 output_dir=args.output_dir,
                 protocol_sha256=args.protocol_sha256,
+                allow_synthetic_roundtrip=args.allow_synthetic_roundtrip,
             )
             print(
                 dumps_strict_json(
@@ -1600,6 +2009,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                         "bundle_path": receipt["bundle_path"],
                         "bundle_sha256": receipt["bundle_sha256"],
                         "protocol_sha256": receipt["protocol_sha256"],
+                        "synthetic_roundtrip_fixture": receipt["synthetic_roundtrip_fixture"],
                         "promotes_t02_results": receipt["promotes_t02_results"],
                         "promotes_scientific_milestone": receipt["promotes_scientific_milestone"],
                     },
@@ -1616,6 +2026,7 @@ def main(argv: Sequence[str] | None = None) -> int:
                     "all_checks_passed": rt_receipt["all_checks_passed"],
                     "bundle_sha256": rt_receipt["bundle_sha256"],
                     "runner_exit_code": rt_receipt["runner_exit_code"],
+                    "synthetic_roundtrip_fixture": rt_receipt["synthetic_roundtrip_fixture"],
                     "promotes_t02_results": rt_receipt["promotes_t02_results"],
                     "promotes_scientific_milestone": rt_receipt["promotes_scientific_milestone"],
                 },

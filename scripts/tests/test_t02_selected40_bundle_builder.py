@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import contextlib
 import csv
+import hashlib
 import io
 import json
 import os
@@ -73,6 +74,35 @@ def _make_sample_rows(
     return rows
 
 
+DISC_CASE_IDS: list[str] = [f"GSM_D_CASE_{idx:02d}" for idx in range(1, 12)]
+DISC_CTRL_IDS: list[str] = [f"GSM_D_CTRL_{idx:02d}" for idx in range(1, 12)]
+REP_CASE_IDS: list[str] = [f"GSM_R_CASE_{idx:02d}" for idx in range(1, 10)]
+REP_CTRL_IDS: list[str] = [f"GSM_R_CTRL_{idx:02d}" for idx in range(1, 10)]
+
+
+def _make_provenance_meta(
+    *,
+    cohort_id: str = "GSE97362",
+    synthetic: bool = False,
+) -> dict[str, object]:
+    if cohort_id == "GSE97362":
+        cases, ctrls = DISC_CASE_IDS, DISC_CTRL_IDS
+    else:
+        cases, ctrls = REP_CASE_IDS, REP_CTRL_IDS
+    return {
+        "cohort_id": cohort_id,
+        "protocol_sha256": builder.EXPECTED_PROTOCOL_SHA256,
+        "cases": len(cases),
+        "controls": len(ctrls),
+        "cohort_admission_approved": True,
+        "synthetic_roundtrip_fixture": synthetic,
+        "access_class": "public_geo",
+        "license_or_admission": "geo_reviewed_public_admission",
+        "case_sample_ids": list(cases),
+        "control_sample_ids": list(ctrls),
+    }
+
+
 def _write_csv(
     path: Path, fieldnames: list[str], rows: list[dict[str, object]], delimiter: str = ","
 ) -> None:
@@ -83,7 +113,7 @@ def _write_csv(
             writer.writerow({k: "" if row.get(k) is None else str(row[k]) for k in fieldnames})
 
 
-def _make_standard_csv_inputs(root: Path) -> dict[str, Path]:
+def _make_standard_csv_inputs(root: Path, *, synthetic: bool = False) -> dict[str, Path]:
     disc_path = root / "disc.csv"
     rep_path = root / "rep.tsv"
     reg_path = root / "regions.csv"
@@ -158,7 +188,13 @@ def _make_standard_csv_inputs(root: Path) -> dict[str, Path]:
         disc_rows,
         ",",
     )
+    disc_sidecar = _make_provenance_meta(cohort_id="GSE97362", synthetic=synthetic)
+    disc_sidecar["export_sha256"] = hashlib.sha256(disc_path.read_bytes()).hexdigest()
+    disc_path.with_name(disc_path.name + builder.PROVENANCE_SIDECAR_SUFFIX).write_text(
+        json.dumps(disc_sidecar) + "\n", encoding="utf-8"
+    )
 
+    rep_all_ids = ";".join(REP_CASE_IDS + REP_CTRL_IDS)
     rep_rows: list[dict[str, object]] = [
         {
             "probe_id": "cg01",
@@ -206,9 +242,32 @@ def _make_standard_csv_inputs(root: Path) -> dict[str, Path]:
             "gene_id": "G5",
         },
     ]
+    for row in rep_rows:
+        row["geo_accession"] = "GSE116300"
+        row["protocol_sha256"] = builder.EXPECTED_PROTOCOL_SHA256
+        row["cases"] = 9
+        row["controls"] = 9
+        row["cohort_admission_approved"] = "true"
+        row["synthetic_roundtrip_fixture"] = "true" if synthetic else "false"
+        row["sample_ids"] = rep_all_ids
     _write_csv(
         rep_path,
-        ["probe_id", "chrom", "pos", "pval", "effect", "masked", "gene_id"],
+        [
+            "probe_id",
+            "chrom",
+            "pos",
+            "pval",
+            "effect",
+            "masked",
+            "gene_id",
+            "geo_accession",
+            "protocol_sha256",
+            "cases",
+            "controls",
+            "cohort_admission_approved",
+            "synthetic_roundtrip_fixture",
+            "sample_ids",
+        ],
         rep_rows,
         "\t",
     )
@@ -257,7 +316,8 @@ def _make_standard_csv_inputs(root: Path) -> dict[str, Path]:
     sample_rows = _make_sample_rows()
     for row in sample_rows:
         row["protocol_sha256"] = builder.EXPECTED_PROTOCOL_SHA256
-        row["synthetic_roundtrip_fixture"] = "false"
+        row["cohort_admission_approved"] = "true"
+        row["synthetic_roundtrip_fixture"] = "true" if synthetic else "false"
     _write_csv(
         sheet_path,
         [
@@ -267,6 +327,7 @@ def _make_standard_csv_inputs(root: Path) -> dict[str, Path]:
             "access_class",
             "license_or_admission",
             "protocol_sha256",
+            "cohort_admission_approved",
             "synthetic_roundtrip_fixture",
         ],
         sample_rows,
@@ -281,15 +342,15 @@ def _make_standard_csv_inputs(root: Path) -> dict[str, Path]:
     }
 
 
-def _make_json_inputs(root: Path) -> dict[str, Path]:
+def _make_json_inputs(root: Path, *, synthetic: bool = False) -> dict[str, Path]:
     disc_path = root / "disc.json"
     rep_path = root / "rep.json"
     reg_path = root / "regions.json"
     pw_path = root / "pathways.json"
     sheet_path = root / "samples.json"
 
-    disc_payload = {
-        "cohort_id": "GSE97362",
+    disc_payload: dict[str, object] = {
+        **_make_provenance_meta(cohort_id="GSE97362", synthetic=synthetic),
         "probes": [
             {
                 "probe_id": "cg01",
@@ -331,44 +392,53 @@ def _make_json_inputs(root: Path) -> dict[str, Path]:
             {"gene_id": "G4", "stat": -1.8, "residuals": None},
         ],
     }
-    rep_payload = [
-        {
-            "probe_id": "cg01",
-            "chrom": "chr1",
-            "pos": 1000,
-            "pval": 0.002,
-            "effect": 0.55,
-            "se": 0.2,
-            "gene_id": "G1",
-        },
-        {
-            "probe_id": "cg02",
-            "chrom": "chr1",
-            "pos": 1200,
-            "pval": 0.004,
-            "effect": 0.45,
-            "se": 0.2,
-            "gene_id": "G2",
-        },
-        {
-            "probe_id": "cg03",
-            "chrom": "chr1",
-            "pos": 1500,
-            "pval": 0.006,
-            "effect": 0.35,
-            "se": 0.2,
-            "gene_id": "G3",
-        },
-        {
-            "probe_id": "cg04",
-            "chrom": "chr2",
-            "pos": 5000,
-            "pval": 0.08,
-            "effect": -0.25,
-            "se": 0.2,
-            "gene_id": "G4",
-        },
-    ]
+    rep_payload: dict[str, object] = {
+        "geo_accession": "GSE116300",
+        "protocol_sha256": builder.EXPECTED_PROTOCOL_SHA256,
+        "cases": 9,
+        "controls": 9,
+        "cohort_admission_approved": True,
+        "synthetic_roundtrip_fixture": synthetic,
+        "sample_ids": REP_CASE_IDS + REP_CTRL_IDS,
+        "probes": [
+            {
+                "probe_id": "cg01",
+                "chrom": "chr1",
+                "pos": 1000,
+                "pval": 0.002,
+                "effect": 0.55,
+                "se": 0.2,
+                "gene_id": "G1",
+            },
+            {
+                "probe_id": "cg02",
+                "chrom": "chr1",
+                "pos": 1200,
+                "pval": 0.004,
+                "effect": 0.45,
+                "se": 0.2,
+                "gene_id": "G2",
+            },
+            {
+                "probe_id": "cg03",
+                "chrom": "chr1",
+                "pos": 1500,
+                "pval": 0.006,
+                "effect": 0.35,
+                "se": 0.2,
+                "gene_id": "G3",
+            },
+            {
+                "probe_id": "cg04",
+                "chrom": "chr2",
+                "pos": 5000,
+                "pval": 0.08,
+                "effect": -0.25,
+                "se": 0.2,
+                "gene_id": "G4",
+            },
+        ],
+    }
     reg_payload = [
         {
             "region_id": "r1",
@@ -390,7 +460,7 @@ def _make_json_inputs(root: Path) -> dict[str, Path]:
         "cohort_admission_approved": True,
         "access_class": "public",
         "license_or_admission": "CC-BY-4.0",
-        "synthetic_roundtrip_fixture": False,
+        "synthetic_roundtrip_fixture": synthetic,
         "samples": sheet_samples,
     }
 
@@ -422,6 +492,7 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             self.assertEqual(summary["mode"], "verify-roundtrip")
             self.assertTrue(summary["all_checks_passed"])
             self.assertEqual(summary["runner_exit_code"], 0)
+            self.assertTrue(summary["synthetic_roundtrip_fixture"])
             self.assertFalse(summary["promotes_t02_results"])
             self.assertFalse(summary["promotes_scientific_milestone"])
 
@@ -437,6 +508,19 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             self.assertGreaterEqual(receipt["frozen_region_count"], 3)
             self.assertGreaterEqual(receipt["held_missing_probes_region_count"], 1)
             self.assertGreaterEqual(receipt["json_files_verified"], 5)
+
+            sealed_bundle = builder.verify_strict_json_file(
+                out_dir / "bundle" / builder.BUNDLE_FILENAME
+            )
+            assert isinstance(sealed_bundle, dict)
+            self.assertTrue(sealed_bundle["synthetic_roundtrip_fixture"])
+            sealed_receipt = builder.verify_strict_json_file(
+                out_dir / "bundle" / builder.BUNDLE_RECEIPT_FILENAME
+            )
+            assert isinstance(sealed_receipt, dict)
+            self.assertTrue(sealed_receipt["synthetic_roundtrip_fixture"])
+            self.assertIn("discovery_export_provenance", sealed_receipt["input_digests"])
+            self.assertIn("replication_export_provenance", sealed_receipt["input_digests"])
 
             # Verify repo_root explicit path + runner_environment with pre-existing PYTHONPATH
             out_dir_2 = Path(tmp) / "roundtrip-out-2"
@@ -487,6 +571,7 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             self.assertEqual(rc, 0)
             summary = json.loads(stdout_buf.getvalue())
             self.assertEqual(summary["mode"], "build-bundle")
+            self.assertFalse(summary["synthetic_roundtrip_fixture"])
             self.assertFalse(summary["promotes_t02_results"])
             self.assertFalse(summary["promotes_scientific_milestone"])
 
@@ -494,11 +579,17 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
                 tmp_path / "csv_out" / builder.BUNDLE_RECEIPT_FILENAME
             )
             assert isinstance(receipt, dict)
+            self.assertFalse(receipt["synthetic_roundtrip_fixture"])
             self.assertEqual(receipt["counts"]["total_unique_samples"], 40)
             self.assertEqual(receipt["counts"]["discovery_cases"], 11)
             self.assertEqual(receipt["counts"]["discovery_controls"], 11)
             self.assertEqual(receipt["counts"]["replication_cases"], 9)
             self.assertEqual(receipt["counts"]["replication_controls"], 9)
+            self.assertTrue(receipt["admission_checks"]["cohort_export_provenance_bound"])
+            self.assertTrue(receipt["admission_checks"]["cohort_sample_ids_bound"])
+            self.assertTrue(receipt["admission_checks"]["non_synthetic_policy_enforced"])
+            self.assertIn("discovery_export_provenance", receipt["input_digests"])
+            self.assertNotIn("replication_export_provenance", receipt["input_digests"])
 
             # Refusing to overwrite existing bundle file
             stderr_buf = io.StringIO()
@@ -539,35 +630,331 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             self.assertEqual(j_receipt["counts"]["discovery_genes"], 4)
             self.assertEqual(j_receipt["counts"]["replication_genes"], 4)
 
-            # Also cover JSON regions/pathways wrapped in objects & CSV synthetic_roundtrip_fixture=true
-            (json_dir / "regions_obj.json").write_text(
-                json.dumps({"regions": json.loads((json_dir / "regions.json").read_text())}),
+            # Synthetic opt-in via --allow-synthetic-roundtrip with wrapped regions/pathways JSON
+            syn_dir = tmp_path / "syn_inputs"
+            syn_dir.mkdir()
+            s_inputs = _make_standard_csv_inputs(syn_dir, synthetic=True)
+            (syn_dir / "regions_obj.json").write_text(
+                json.dumps(
+                    {
+                        "protocol_sha256": builder.EXPECTED_PROTOCOL_SHA256,
+                        "synthetic_roundtrip_fixture": True,
+                        "regions": [
+                            {
+                                "region_id": "r1",
+                                "chrom": "chr1",
+                                "start": 1000,
+                                "end": 1500,
+                                "probe_ids": ["cg01", "cg02", "cg03"],
+                            }
+                        ],
+                    }
+                ),
                 encoding="utf-8",
             )
-            sample_rows = _make_sample_rows()
-            for r in sample_rows:
-                r["synthetic_roundtrip_fixture"] = "true"
-            _write_csv(
-                json_dir / "samples_syn.csv",
-                [
-                    "sample_id",
-                    "cohort_id",
-                    "group",
-                    "access_class",
-                    "license_or_admission",
-                    "synthetic_roundtrip_fixture",
-                ],
-                sample_rows,
+            (syn_dir / "pathways_obj.json").write_text(
+                json.dumps(
+                    {
+                        "synthetic_roundtrip_fixture": True,
+                        "pathways": [
+                            {
+                                "pathway_id": "P1",
+                                "pathway_name": "Pathway One",
+                                "gene_ids": ["G1", "G2", "G3"],
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
             )
-            syn_receipt = builder.build_bundle(
+            stdout_syn = io.StringIO()
+            with contextlib.redirect_stdout(stdout_syn):
+                rc_syn = builder.main(
+                    [
+                        "build-bundle",
+                        "--discovery-export",
+                        str(s_inputs["discovery_export"]),
+                        "--replication-export",
+                        str(s_inputs["replication_export"]),
+                        "--regions",
+                        str(syn_dir / "regions_obj.json"),
+                        "--pathways",
+                        str(syn_dir / "pathways_obj.json"),
+                        "--sample-sheet",
+                        str(s_inputs["sample_sheet"]),
+                        "--output-dir",
+                        str(tmp_path / "syn_out"),
+                        "--allow-synthetic-roundtrip",
+                    ]
+                )
+            self.assertEqual(rc_syn, 0)
+            syn_summary = json.loads(stdout_syn.getvalue())
+            self.assertTrue(syn_summary["synthetic_roundtrip_fixture"])
+            syn_bundle = builder.verify_strict_json_file(
+                tmp_path / "syn_out" / builder.BUNDLE_FILENAME
+            )
+            assert isinstance(syn_bundle, dict)
+            self.assertTrue(syn_bundle["synthetic_roundtrip_fixture"])
+
+            # Wrapped regions JSON object without optional protocol_sha256 field
+            reg_no_proto = json_dir / "regions_no_proto.json"
+            reg_no_proto.write_text(
+                json.dumps(
+                    {
+                        "regions": [
+                            {
+                                "region_id": "r1",
+                                "chrom": "chr1",
+                                "start": 1000,
+                                "end": 1500,
+                                "probe_ids": ["cg01", "cg02", "cg03"],
+                            }
+                        ]
+                    }
+                ),
+                encoding="utf-8",
+            )
+            j_receipt_2 = builder.build_bundle(
                 discovery_export=j_inputs["discovery_export"],
                 replication_export=j_inputs["replication_export"],
-                regions_path=json_dir / "regions_obj.json",
+                regions_path=reg_no_proto,
                 pathways_path=j_inputs["pathways"],
-                sample_sheet_path=json_dir / "samples_syn.csv",
+                sample_sheet_path=j_inputs["sample_sheet"],
                 output_dir=tmp_path / "json_out_2",
             )
-            self.assertTrue(syn_receipt["synthetic_roundtrip_fixture"])
+            self.assertFalse(j_receipt_2["synthetic_roundtrip_fixture"])
+
+    def test_cohort_export_provenance_binding_and_synthetic_isolation(self) -> None:
+        """Regression tests for Codex P1: reject contradictory/unbound/synthetic exports."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+
+            def run_mutated_disc_json(
+                name: str,
+                mutate: dict[str, object],
+                *,
+                remove_keys: tuple[str, ...] = (),
+                allow_synthetic: bool = False,
+                synthetic_base: bool = False,
+            ) -> None:
+                case_dir = tmp_path / name
+                case_dir.mkdir()
+                inputs = _make_json_inputs(case_dir, synthetic=synthetic_base)
+                disc_obj = json.loads(inputs["discovery_export"].read_text(encoding="utf-8"))
+                for key in remove_keys:
+                    disc_obj.pop(key, None)
+                disc_obj.update(mutate)
+                inputs["discovery_export"].write_text(json.dumps(disc_obj), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    builder.build_bundle(
+                        discovery_export=inputs["discovery_export"],
+                        replication_export=inputs["replication_export"],
+                        regions_path=inputs["regions"],
+                        pathways_path=inputs["pathways"],
+                        sample_sheet_path=inputs["sample_sheet"],
+                        output_dir=case_dir / "out",
+                        allow_synthetic_roundtrip=allow_synthetic,
+                    )
+
+            # Exact Codex P1 attack: valid selected40 sample sheet + contradictory discovery JSON
+            run_mutated_disc_json(
+                "codex_p1_combined",
+                {
+                    "protocol_sha256": "a" * 64,
+                    "cases": 1,
+                    "controls": 1,
+                    "cohort_admission_approved": False,
+                    "synthetic_roundtrip_fixture": True,
+                },
+            )
+            # Isolated single-field contradictions & omissions
+            run_mutated_disc_json("bad_proto", {"protocol_sha256": "b" * 64})
+            run_mutated_disc_json("missing_proto", {}, remove_keys=("protocol_sha256",))
+            run_mutated_disc_json("bad_cohort_id", {"cohort_id": "GSE116300"})
+            run_mutated_disc_json("bad_geo_accession", {"geo_accession": "GSE99999"})
+            run_mutated_disc_json("missing_cohort_and_geo", {}, remove_keys=("cohort_id",))
+            run_mutated_disc_json("bad_cases_1", {"cases": 1})
+            run_mutated_disc_json("bad_controls_1", {"controls": 1})
+            run_mutated_disc_json("missing_cases", {}, remove_keys=("cases",))
+            run_mutated_disc_json("unapproved_false", {"cohort_admission_approved": False})
+            run_mutated_disc_json("unapproved_str", {"cohort_admission_approved": "true"})
+            run_mutated_disc_json(
+                "missing_approved", {}, remove_keys=("cohort_admission_approved",)
+            )
+            run_mutated_disc_json("synthetic_in_standard", {"synthetic_roundtrip_fixture": True})
+            run_mutated_disc_json("is_synthetic_in_standard", {"is_synthetic": True})
+            run_mutated_disc_json("promotes_t02_true", {"promotes_t02_results": True})
+            run_mutated_disc_json(
+                "promotes_milestone_true", {"promotes_scientific_milestone": True}
+            )
+            run_mutated_disc_json(
+                "non_synthetic_with_opt_in",
+                {"synthetic_roundtrip_fixture": False},
+                allow_synthetic=True,
+                synthetic_base=True,
+            )
+            run_mutated_disc_json(
+                "omitted_synthetic_with_opt_in",
+                {},
+                remove_keys=("synthetic_roundtrip_fixture",),
+                allow_synthetic=True,
+                synthetic_base=True,
+            )
+            run_mutated_disc_json(
+                "is_synthetic_without_fixture_flag",
+                {"is_synthetic": True, "synthetic_roundtrip_fixture": False},
+                allow_synthetic=True,
+                synthetic_base=True,
+            )
+            run_mutated_disc_json(
+                "mismatched_case_ids",
+                {"case_sample_ids": ["GSM_WRONG_01"] + DISC_CASE_IDS[1:]},
+            )
+            run_mutated_disc_json(
+                "mismatched_ctrl_ids",
+                {"control_sample_ids": ["GSM_WRONG_01"] + DISC_CTRL_IDS[1:]},
+            )
+            run_mutated_disc_json(
+                "duplicate_case_ids",
+                {"case_sample_ids": [DISC_CASE_IDS[0]] + DISC_CASE_IDS[:-1]},
+            )
+            run_mutated_disc_json(
+                "only_case_ids_without_ctrl_ids",
+                {},
+                remove_keys=("control_sample_ids",),
+            )
+            run_mutated_disc_json(
+                "missing_all_sample_ids",
+                {},
+                remove_keys=("case_sample_ids", "control_sample_ids"),
+            )
+            run_mutated_disc_json(
+                "mismatched_combined_sample_ids",
+                {"sample_ids": ["GSM_WRONG_01"] + DISC_CASE_IDS[1:] + DISC_CTRL_IDS},
+                remove_keys=("case_sample_ids", "control_sample_ids"),
+            )
+
+            # Standard build-bundle rejects synthetic_roundtrip_fixture=true on sample sheet
+            syn_sheet_dir = tmp_path / "syn_sheet_blocked"
+            syn_sheet_dir.mkdir()
+            syn_inputs = _make_json_inputs(syn_sheet_dir, synthetic=True)
+            with self.assertRaises(ValueError):
+                builder.build_bundle(
+                    discovery_export=syn_inputs["discovery_export"],
+                    replication_export=syn_inputs["replication_export"],
+                    regions_path=syn_inputs["regions"],
+                    pathways_path=syn_inputs["pathways"],
+                    sample_sheet_path=syn_inputs["sample_sheet"],
+                    output_dir=syn_sheet_dir / "out",
+                )
+
+            # CSV/TSV sidecar and inline provenance negative controls
+            csv_dir = tmp_path / "csv_neg"
+            csv_dir.mkdir()
+            c_inputs = _make_standard_csv_inputs(csv_dir)
+            disc_csv = c_inputs["discovery_export"]
+            sidecar_path = disc_csv.with_name(disc_csv.name + builder.PROVENANCE_SIDECAR_SUFFIX)
+
+            # 1) Mismatched export_sha256 in sidecar
+            bad_sha_sc = json.loads(sidecar_path.read_text(encoding="utf-8"))
+            bad_sha_sc["export_sha256"] = "0" * 64
+            sidecar_path.write_text(json.dumps(bad_sha_sc), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                builder.build_bundle(
+                    discovery_export=c_inputs["discovery_export"],
+                    replication_export=c_inputs["replication_export"],
+                    regions_path=c_inputs["regions"],
+                    pathways_path=c_inputs["pathways"],
+                    sample_sheet_path=c_inputs["sample_sheet"],
+                    output_dir=csv_dir / "out_bad_sha",
+                )
+
+            # 2) Non-object JSON sidecar
+            sidecar_path.write_text("[]\n", encoding="utf-8")
+            with self.assertRaises(ValueError):
+                builder.build_bundle(
+                    discovery_export=c_inputs["discovery_export"],
+                    replication_export=c_inputs["replication_export"],
+                    regions_path=c_inputs["regions"],
+                    pathways_path=c_inputs["pathways"],
+                    sample_sheet_path=c_inputs["sample_sheet"],
+                    output_dir=csv_dir / "out_arr_sc",
+                )
+
+            # 3) Symlink sidecar rejected
+            real_sc = csv_dir / "real_sc.json"
+            good_sc = _make_provenance_meta(cohort_id="GSE97362")
+            good_sc["export_sha256"] = hashlib.sha256(disc_csv.read_bytes()).hexdigest()
+            real_sc.write_text(json.dumps(good_sc), encoding="utf-8")
+            sidecar_path.unlink()
+            sidecar_path.symlink_to(real_sc)
+            with self.assertRaises(ValueError):
+                builder.build_bundle(
+                    discovery_export=c_inputs["discovery_export"],
+                    replication_export=c_inputs["replication_export"],
+                    regions_path=c_inputs["regions"],
+                    pathways_path=c_inputs["pathways"],
+                    sample_sheet_path=c_inputs["sample_sheet"],
+                    output_dir=csv_dir / "out_sym_sc",
+                )
+
+            # 4) Bare CSV without sidecar and without inline provenance columns rejected
+            sidecar_path.unlink()
+            with self.assertRaises(ValueError):
+                builder.build_bundle(
+                    discovery_export=c_inputs["discovery_export"],
+                    replication_export=c_inputs["replication_export"],
+                    regions_path=c_inputs["regions"],
+                    pathways_path=c_inputs["pathways"],
+                    sample_sheet_path=c_inputs["sample_sheet"],
+                    output_dir=csv_dir / "out_bare_csv",
+                )
+
+            # 5) Valid sidecar + contradictory inline column in CSV row rejected
+            contra_dir = tmp_path / "csv_contra"
+            contra_dir.mkdir()
+            contra_inputs = _make_standard_csv_inputs(contra_dir, synthetic=True)
+            contra_disc = contra_inputs["discovery_export"]
+            # Rewrite CSV adding a contradictory synthetic_roundtrip_fixture=false column
+            lines = contra_disc.read_text(encoding="utf-8").splitlines()
+            updated_lines = [lines[0] + ",synthetic_roundtrip_fixture"] + [
+                line + ",false" for line in lines[1:]
+            ]
+            contra_disc.write_text("\n".join(updated_lines) + "\n", encoding="utf-8")
+            contra_sc_path = contra_disc.with_name(
+                contra_disc.name + builder.PROVENANCE_SIDECAR_SUFFIX
+            )
+            contra_sc = json.loads(contra_sc_path.read_text(encoding="utf-8"))
+            contra_sc["export_sha256"] = hashlib.sha256(contra_disc.read_bytes()).hexdigest()
+            contra_sc_path.write_text(json.dumps(contra_sc), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                builder.build_bundle(
+                    discovery_export=contra_inputs["discovery_export"],
+                    replication_export=contra_inputs["replication_export"],
+                    regions_path=contra_inputs["regions"],
+                    pathways_path=contra_inputs["pathways"],
+                    sample_sheet_path=contra_inputs["sample_sheet"],
+                    output_dir=contra_dir / "out",
+                    allow_synthetic_roundtrip=True,
+                )
+
+            # 6) Inline CSV cohort_admission_approved=false rejected
+            rep_bad_dir = tmp_path / "csv_rep_unapproved"
+            rep_bad_dir.mkdir()
+            rb_inputs = _make_standard_csv_inputs(rep_bad_dir)
+            rb_text = rb_inputs["replication_export"].read_text(encoding="utf-8")
+            rb_inputs["replication_export"].write_text(
+                rb_text.replace("\ttrue\t", "\tfalse\t", 1), encoding="utf-8"
+            )
+            with self.assertRaises(ValueError):
+                builder.build_bundle(
+                    discovery_export=rb_inputs["discovery_export"],
+                    replication_export=rb_inputs["replication_export"],
+                    regions_path=rb_inputs["regions"],
+                    pathways_path=rb_inputs["pathways"],
+                    sample_sheet_path=rb_inputs["sample_sheet"],
+                    output_dir=rep_bad_dir / "out",
+                )
 
     def test_symlink_and_path_safety_rejections(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -665,12 +1052,16 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
 
-            def check_sheet(payload: object, name: str = "sheet.json") -> None:
+            def check_sheet(
+                payload: object, name: str = "sheet.json", *, allow_synthetic: bool = False
+            ) -> None:
                 p = tmp_path / name
                 p.write_text(json.dumps(payload), encoding="utf-8")
                 with self.assertRaises(ValueError):
                     builder._load_and_validate_sample_sheet(
-                        p, expected_protocol_sha256=builder.EXPECTED_PROTOCOL_SHA256
+                        p,
+                        expected_protocol_sha256=builder.EXPECTED_PROTOCOL_SHA256,
+                        allow_synthetic_roundtrip=allow_synthetic,
                     )
 
             # Malformed JSON roots and samples arrays
@@ -682,10 +1073,42 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
                 "unapproved.json",
             )
             check_sheet(
+                {"promotes_t02_results": True, "samples": _make_sample_rows()},
+                "promo_sheet.json",
+            )
+            check_sheet(
                 {"protocol_sha256": "a" * 64, "samples": _make_sample_rows()},
                 "bad_proto.json",
             )
-            # Protocol mismatch against caller override (valid expected vs different sheet not possible if expected==EXPECTED, cover mismatch branch directly)
+            # Row-level cohort_admission_approved=false in JSON sample sheet
+            bad_row_app = _make_sample_rows()
+            bad_row_app[0]["cohort_admission_approved"] = False
+            check_sheet({"samples": bad_row_app}, "row_unapproved_json.json")
+
+            # Row-level cohort_admission_approved=false in CSV sample sheet
+            bad_csv_app_rows = _make_sample_rows()
+            for r in bad_csv_app_rows:
+                r["cohort_admission_approved"] = "true"
+            bad_csv_app_rows[0]["cohort_admission_approved"] = "false"
+            bad_csv_app = tmp_path / "row_unapproved.csv"
+            _write_csv(
+                bad_csv_app,
+                [
+                    "sample_id",
+                    "cohort_id",
+                    "group",
+                    "access_class",
+                    "license_or_admission",
+                    "cohort_admission_approved",
+                ],
+                bad_csv_app_rows,
+            )
+            with self.assertRaises(ValueError):
+                builder._load_and_validate_sample_sheet(
+                    bad_csv_app, expected_protocol_sha256=builder.EXPECTED_PROTOCOL_SHA256
+                )
+
+            # Protocol mismatch against caller override
             p_proto = tmp_path / "proto_ok.json"
             p_proto.write_text(
                 json.dumps(
@@ -718,7 +1141,6 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             check_sheet({"samples": overlap_1}, "overlap_cc1.json")
 
             overlap_2 = list(reversed(_make_sample_rows()))
-            # Put a control before a case with same ID in GSE97362
             gse97 = [r for r in overlap_2 if r["cohort_id"] == "GSE97362"]
             ctrl_row = next(r for r in gse97 if r["group"] == "control")
             case_row = next(r for r in gse97 if r["group"] == "case")
@@ -770,6 +1192,8 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
     def test_cohort_export_regions_and_pathways_negative_controls(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
+            disc_case_set = frozenset(DISC_CASE_IDS)
+            disc_ctrl_set = frozenset(DISC_CTRL_IDS)
 
             # Unsupported extension, empty CSV, missing header, extra column, missing column, missing required column
             bad_ext = tmp_path / "data.txt"
@@ -804,11 +1228,11 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
                     missing_cols,
                     label="disc",
                     expected_cohort_id="GSE97362",
-                    expected_cases=11,
-                    expected_controls=11,
+                    expected_case_ids=disc_case_set,
+                    expected_control_ids=disc_ctrl_set,
+                    expected_protocol_sha256=builder.EXPECTED_PROTOCOL_SHA256,
                 )
 
-            # Duplicate probe_id, invalid pval, masked invalid pval, se <= 0, no genes
             def check_export(payload: object, name: str) -> None:
                 p = tmp_path / name
                 p.write_text(json.dumps(payload), encoding="utf-8")
@@ -817,80 +1241,108 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
                         p,
                         label="disc",
                         expected_cohort_id="GSE97362",
-                        expected_cases=11,
-                        expected_controls=11,
+                        expected_case_ids=disc_case_set,
+                        expected_control_ids=disc_ctrl_set,
+                        expected_protocol_sha256=builder.EXPECTED_PROTOCOL_SHA256,
                     )
 
+            valid_meta = _make_provenance_meta(cohort_id="GSE97362")
             check_export("not-obj", "str_root.json")
             check_export([], "empty_arr.json")
-            check_export(["bad"], "bad_arr_item.json")
-            check_export({"cohort_id": "WRONG", "probes": []}, "wrong_cid.json")
-            check_export({"cohort_id": "GSE97362", "probes": []}, "empty_probes.json")
-            check_export({"cohort_id": "GSE97362", "probes": ["bad"]}, "bad_probe_item.json")
             check_export(
-                [
-                    {
-                        "probe_id": "cg1",
-                        "chrom": "chr1",
-                        "pos": 100,
-                        "pval": 0.01,
-                        "effect": 0.2,
-                        "gene_id": "G1",
-                    },
-                    {
-                        "probe_id": "cg1",
-                        "chrom": "chr1",
-                        "pos": 200,
-                        "pval": 0.02,
-                        "effect": 0.3,
-                        "gene_id": "G1",
-                    },
-                ],
+                [{"probe_id": "cg1", "chrom": "chr1", "pos": 100, "pval": 0.01, "effect": 0.2}],
+                "bare_arr.json",
+            )
+            check_export({**valid_meta, "cohort_id": "WRONG", "probes": []}, "wrong_cid.json")
+            check_export({**valid_meta, "probes": []}, "empty_probes.json")
+            check_export({**valid_meta, "probes": ["bad"]}, "bad_probe_item.json")
+            check_export(
+                {
+                    **valid_meta,
+                    "probes": [
+                        {
+                            "probe_id": "cg1",
+                            "chrom": "chr1",
+                            "pos": 100,
+                            "pval": 0.01,
+                            "effect": 0.2,
+                            "gene_id": "G1",
+                        },
+                        {
+                            "probe_id": "cg1",
+                            "chrom": "chr1",
+                            "pos": 200,
+                            "pval": 0.02,
+                            "effect": 0.3,
+                            "gene_id": "G1",
+                        },
+                    ],
+                },
                 "dup_probe.json",
             )
             check_export(
-                [
-                    {
-                        "probe_id": "cg1",
-                        "chrom": "chr1",
-                        "pos": 100,
-                        "pval": 0.0,
-                        "effect": 0.2,
-                        "gene_id": "G1",
-                    }
-                ],
+                {
+                    **valid_meta,
+                    "probes": [
+                        {
+                            "probe_id": "cg1",
+                            "chrom": "chr1",
+                            "pos": 100,
+                            "pval": 0.0,
+                            "effect": 0.2,
+                            "gene_id": "G1",
+                        }
+                    ],
+                },
                 "zero_pval.json",
             )
             check_export(
-                [
-                    {
-                        "probe_id": "cg1",
-                        "chrom": "chr1",
-                        "pos": 100,
-                        "pval": 1.5,
-                        "effect": 0.2,
-                        "masked": True,
-                        "gene_id": "G1",
-                    }
-                ],
+                {
+                    **valid_meta,
+                    "probes": [
+                        {
+                            "probe_id": "cg1",
+                            "chrom": "chr1",
+                            "pos": 100,
+                            "pval": 1.5,
+                            "effect": 0.2,
+                            "masked": True,
+                            "gene_id": "G1",
+                        }
+                    ],
+                },
                 "masked_bad_pval.json",
             )
             check_export(
-                [
-                    {
-                        "probe_id": "cg1",
-                        "chrom": "chr1",
-                        "pos": 100,
-                        "pval": 0.05,
-                        "effect": 0.2,
-                        "se": 0.0,
-                        "gene_id": "G1",
-                    }
-                ],
+                {
+                    **valid_meta,
+                    "probes": [
+                        {
+                            "probe_id": "cg1",
+                            "chrom": "chr1",
+                            "pos": 100,
+                            "pval": 0.05,
+                            "effect": 0.2,
+                            "se": 0.0,
+                            "gene_id": "G1",
+                        }
+                    ],
+                },
                 "zero_se.json",
             )
             check_export(
-                [{"probe_id": "cg1", "chrom": "chr1", "pos": 100, "pval": 0.05, "effect": 0.2}],
+                {
+                    **valid_meta,
+                    "probes": [
+                        {
+                            "probe_id": "cg1",
+                            "chrom": "chr1",
+                            "pos": 100,
+                            "pval": 0.05,
+                            "effect": 0.2,
+                        }
+                    ],
+                },
                 "no_genes.json",
             )
 
@@ -898,10 +1350,13 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             base_probes = [
                 {"probe_id": "cg1", "chrom": "chr1", "pos": 100, "pval": 0.05, "effect": 0.2}
             ]
-            check_export({"probes": base_probes, "genes": []}, "empty_genes.json")
-            check_export({"probes": base_probes, "genes": ["bad"]}, "bad_gene_item.json")
+            check_export({**valid_meta, "probes": base_probes, "genes": []}, "empty_genes.json")
+            check_export(
+                {**valid_meta, "probes": base_probes, "genes": ["bad"]}, "bad_gene_item.json"
+            )
             check_export(
                 {
+                    **valid_meta,
                     "probes": base_probes,
                     "genes": [{"gene_id": "G1", "stat": 1.0}, {"gene_id": "G1", "stat": 2.0}],
                 },
@@ -909,6 +1364,7 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             )
             check_export(
                 {
+                    **valid_meta,
                     "probes": base_probes,
                     "genes": [{"gene_id": "G1", "stat": 1.0, "residuals": [1.0]}],
                 },
@@ -916,6 +1372,7 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             )
             check_export(
                 {
+                    **valid_meta,
                     "probes": base_probes,
                     "genes": [
                         {"gene_id": "G1", "stat": 1.0, "residuals": [1.0, 2.0]},
@@ -925,7 +1382,7 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
                 "mismatch_res.json",
             )
 
-            # Regions negative controls
+            # Regions negative controls (including wrapper protocol/synthetic mismatch)
             disc_probes: dict[str, builder.BundleProbe] = {
                 "cg1": {
                     "probe_id": "cg1",
@@ -947,6 +1404,36 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             for name, payload in (
                 ("reg_empty.json", []),
                 ("reg_bad_item.json", ["bad"]),
+                (
+                    "reg_bad_proto.json",
+                    {
+                        "protocol_sha256": "c" * 64,
+                        "regions": [
+                            {
+                                "region_id": "r1",
+                                "chrom": "chr1",
+                                "start": 900,
+                                "end": 1100,
+                                "probe_ids": ["cg1"],
+                            }
+                        ],
+                    },
+                ),
+                (
+                    "reg_syn_blocked.json",
+                    {
+                        "synthetic_roundtrip_fixture": True,
+                        "regions": [
+                            {
+                                "region_id": "r1",
+                                "chrom": "chr1",
+                                "start": 900,
+                                "end": 1100,
+                                "probe_ids": ["cg1"],
+                            }
+                        ],
+                    },
+                ),
                 (
                     "reg_dup.json",
                     [
@@ -1046,13 +1533,27 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 builder._load_and_validate_regions(reg_no_end, discovery_probes=disc_probes)
 
-            # Pathways negative controls
+            # Pathways negative controls (including wrapper protocol/synthetic mismatch)
             disc_genes: dict[str, builder.BundleGene] = {
                 "G1": {"gene_id": "G1", "stat": 1.0, "residuals": None},
             }
             for name, payload in (
                 ("pw_empty.json", []),
                 ("pw_bad_item.json", ["bad"]),
+                (
+                    "pw_bad_proto.json",
+                    {
+                        "protocol_sha256": "d" * 64,
+                        "pathways": [{"pathway_id": "P1", "pathway_name": "A", "gene_ids": ["G1"]}],
+                    },
+                ),
+                (
+                    "pw_syn_blocked.json",
+                    {
+                        "synthetic_roundtrip_fixture": True,
+                        "pathways": [{"pathway_id": "P1", "pathway_name": "A", "gene_ids": ["G1"]}],
+                    },
+                ),
                 (
                     "pw_dup.json",
                     [
@@ -1088,7 +1589,7 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
             no_explicit_genes.write_text(
                 json.dumps(
                     {
-                        "cohort_id": "GSE97362",
+                        **valid_meta,
                         "probes": [
                             {
                                 "probe_id": "cg1",
@@ -1103,14 +1604,16 @@ class T02Selected40BundleBuilderTests(unittest.TestCase):
                 ),
                 encoding="utf-8",
             )
-            parsed_cohort = builder._load_cohort_export(
+            parsed_cohort, sidecar_used = builder._load_cohort_export(
                 no_explicit_genes,
                 label="disc",
                 expected_cohort_id="GSE97362",
-                expected_cases=11,
-                expected_controls=11,
+                expected_case_ids=disc_case_set,
+                expected_control_ids=disc_ctrl_set,
+                expected_protocol_sha256=builder.EXPECTED_PROTOCOL_SHA256,
             )
             self.assertEqual(len(parsed_cohort["genes"]), 1)
+            self.assertIsNone(sidecar_used)
 
     def test_verify_roundtrip_downstream_failure_controls(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
