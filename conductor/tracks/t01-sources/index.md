@@ -131,3 +131,14 @@ received under `WP-T01-T07-HOSTED-QUAL-01` (PR #360,
 milestone promotion is claimed by this hosted qualification workflow.
 
 [wave12-rec]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/wave12-receiving-2026-12-16/receiving.json
+
+## Optional document-intake qualification, 17 December
+
+The [document-intake package][document-intake] qualifies native-PDF and
+CPU extraction on fixed synthetic controls before any real-source study.
+Path-scoped PR smoke covers native and Docling routes; Paddle is manual
+only. The workflow accepts no arbitrary public-data input. Execution needs
+its own observed receipt; this plan changes no scientific milestone, source
+admission or issue label.
+
+[document-intake]: ../../../research/qualification/document-intake-2026-12-17/README.md

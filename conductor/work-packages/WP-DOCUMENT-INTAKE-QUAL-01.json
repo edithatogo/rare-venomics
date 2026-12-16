@@ -1,0 +1,52 @@
+{
+  "id": "WP-DOCUMENT-INTAKE-QUAL-01",
+  "objective": "Qualify native-PDF and bounded CPU document extraction on fixed synthetic controls, with source-bound evidence and advisory receipts, without changing scientific readiness or issue state.",
+  "status": "active",
+  "milestones": [
+    "T01.source_curation",
+    "T08.api_catalogue"
+  ],
+  "integrator": "root",
+  "branch": "feat/document-intake-ocr-20261217",
+  "pull_request": null,
+  "acceptance": [
+    "Validate a bounded local input manifest, exact source sizes and SHA-256 identities, eligible source scope, fixed document selections and explicit extraction failures before processing. Workflow execution accepts no arbitrary public-data input.",
+    "Qualify fixed synthetic native-PDF and one-page raster controls, preserving native extraction when adequate and making model-based extraction an explicit optional route.",
+    "Provide an isolated locked Python 3.12 Docling CPU runtime with pinned Heron and TableFormer assets, preserving Heron's Apache-2.0 and TableFormer's CDLA-Permissive-2.0 model terms separately from software licensing; keep heavyweight dependencies out of default Strict CI imports.",
+    "Provide path-scoped pull-request native/Docling synthetic smoke and manual native, docling or paddle choices on standard ubuntu-24.04 runners, with read-only contents permission, finite resource bounds and small evidence artifacts. Paddle remains manual only; no label writing or publication occurs.",
+    "Bind extraction outputs to source, code, model and runtime identities; distinguish exact identifier/value checks from table cell, header and structure metrics and preserve unmeasured outcomes explicitly.",
+    "Record actual local validation and observed hosted synthetic native/Docling execution before claiming those boundaries complete. Keep an optional PaddleOCR-VL-1.8 CPU crop-recognition result separate from full document-pipeline qualification.",
+    "Receive the exact candidate through the existing installed-hook, hosted-check and receiving-main requirements, retaining failed attempts and independently scoped review. Synthetic smoke does not replace mandatory checks, real-source evaluation or scientific admission."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/t01-sources/index.md",
+    "conductor/tracks/v01-toxinology/index.md",
+    "tools/catalogue/README.md",
+    "research/qualification/document-intake-2026-12-17/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json",
+        "conductor/tracks/t01-sources/index.md",
+        "scripts/document_intake.py",
+        "scripts/tests/test_document_intake.py",
+        "tools/document-intake/",
+        ".github/workflows/document-intake-qualification.yml",
+        "research/qualification/document-intake-2026-12-17/"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "No changes to conductor/dependencies.json, generated track readiness, scientific acceptance, existing frozen source results or source-specific institutional determinations.",
+    "No edits to WP-ASSURANCE-01, T00 triage or A07 observer paths. Any later observer integration needs a coordinated path handoff.",
+    "No public processing of private clinical narratives, arbitrary public-data or attachment intake, automatic issue labels, issue closure, source publication, paid runner or external inference service.",
+    "No automatic Paddle execution on pull requests and no claim that synthetic fixtures, a CPU smoke run or crop recognition establishes real-document accuracy, complete table recovery, clinical validity or a full Paddle document pipeline.",
+    "The proposed 30-50-page difficult public-source evaluation and subsequent label-writing qualification remain follow-on work requiring actual eligible inputs and measured results."
+  ]
+}
