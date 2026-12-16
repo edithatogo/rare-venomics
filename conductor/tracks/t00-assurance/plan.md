@@ -2,7 +2,8 @@
 
 ## 16 December — assurance and catalogue source preview
 
-Continue WP-ASSURANCE-01 with the [bounded followthrough receipt][followthrough].
+Continue WP-ASSURANCE-01 with the [bounded followthrough
+receipt][followthrough].
 PR329 is received with exact-tree and full receiving evidence; its temporary
 scientific-format reservations are released. Wider A01–A08 work remains active.
 
@@ -19,7 +20,7 @@ supply the DOI or advance release-dependent OpenSSF/ARDC answers. Registry
 membership and personal or private-history attestations retain their own
 remaining evidence requirements.
 
-[followthrough]: ../../../research/qualification/assurance-followthrough-2026-12-16/README.md
+[followthrough]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-followthrough-2026-12-16/README.md
 
 ## Current boundary — 15 December 2026
 
@@ -44,15 +45,17 @@ mapping and broader scientific admission remain separate requirements.
 
 The [prior receiving receipt][badge-prior] verifies PR #299 ancestry and records
 successful Strict, assurance, FAIR-capture and Scorecard runs alongside the
-failed publisher run. It does not turn that failed publication into acceptance.
-The prior [receiving reconciliation][receiving], [continuation evidence][continuity],
+failed publisher run. It does not turn that failed
+publication into acceptance.
+The prior [receiving reconciliation][receiving],
+[continuation evidence][continuity],
 [assurance evidence][evidence], [Renovate observation][renovate] and
 [Hub refresh][refresh] retain their exact source boundaries.
 [Conductor dependencies](../../dependencies.json) remains the sole milestone
 readiness record. No milestone status or dependency edge changes here.
 
-[badges]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
-[badge-prior]: ../../../research/qualification/assurance-badges-2026-12-15/prior-receiving.json
+[badges]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-badges-2026-12-15/README.md
+[badge-prior]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-badges-2026-12-15/prior-receiving.json
 
 ## A01 — registry policy
 
@@ -116,9 +119,11 @@ by catching HTTP errors as negative answers; the original HTTP status was not
 retained.
 A successful capture workflow alone cannot establish a valid FAIR measurement.
 The current repair observes actual HTTP attempts, applies the existing
-read-only GitHub token only to exact repository API requests, distinguishes
+read-only GitHub token only to exact repository API requests,
+distinguishes
 missing licence metadata from service/authentication failures, and rejects an
-unavailable or private repository as a public-assessment success. Bounded retries
+unavailable or private repository as a public-assessment
+success. Bounded retries
 and actual pinned-CLI negative controls retain failed attempts. Only a fresh
 completed assessment can support a new score; prior receipts are unchanged.
 

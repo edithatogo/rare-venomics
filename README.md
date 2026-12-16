@@ -34,7 +34,8 @@ GitHub **Download ZIP** and the source archives for this revision contain the
 tests and two reviewed reference projections. The archive excludes the wider
 research corpus and other components with separate rights and qualification
 requirements. Use `git clone` for the complete development and research tree.
-The archive guide records exact contents, source verification and build commands.
+The archive guide records exact contents, source verification
+and build commands.
 
 ## Research streams
 
@@ -139,13 +140,13 @@ README.md)
    The [15 December source-definition review][source-definition-review]
    distinguishes Crotalus count and coverage terminology from the unresolved
    export mapping needed for another comparison.
-<<<<<<< HEAD
-   The [MuseumVenomics qualification](research/qualification/v02-source-route-2026-12-15/README.md)
-   verifies the exact released archive and reconciles its sample labels,
-   documented exclusions and five authored pairs. Eight summary records have
-   no counterpart in the archived protein-level table. Animal independence,
-   parts of the measurement provenance and source count discrepancies remain
-   unresolved; the N0 decision remains benchmark-only.
+The [MuseumVenomics qualification]
+(research/qualification/v02-source-route-2026-12-15/README.md)
+verifies the exact released archive and reconciles its sample labels,
+documented exclusions and five authored pairs. Eight summary records have
+no counterpart in the archived protein-level table. Animal independence,
+parts of the measurement provenance and source count discrepancies remain
+unresolved; the N0 decision remains benchmark-only.
 
 6. Capability: Literature and publication
 
@@ -268,7 +269,8 @@ their stated scope; they do not establish scientific or clinical validity.
 [FAIR software assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
 reports the five software recommendations separately. Missing recommendations
 remain advisory findings; failed API observations invalidate the assessment.
-The [OpenSSF Best Practices entry][best-practices] is registered and in progress.
+The [OpenSSF Best Practices entry][best-practices] is registered
+and in progress.
 The [source-bound assessment](.bestpractices.json) records proposed answers and
 evidence, with unverified criteria left explicit. Passing has not been achieved.
 
