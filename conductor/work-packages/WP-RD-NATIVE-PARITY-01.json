@@ -1,7 +1,7 @@
 {
   "id": "WP-RD-NATIVE-PARITY-01",
   "objective": "Receive native EPIC mask semantics, explicit C/R/Rust mapping and complete public technical-array stage measurements with honest backend qualification boundaries",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T00.strict_code",
     "T07.technical_preprocessing"
@@ -105,12 +105,19 @@
     {
       "kind": "acceptance",
       "path": "research/qualification/rare-disease-foundations-2026-12-14/review-panel.json",
-      "sha256": "a2bf6c438bd53ec1bb850643765b4a3d12c570e3d0583d95887ee100cb64ea78"
+      "sha256": "a2bf6c438bd53ec1bb850643765b4a3d12c570e3d0583d95887ee100cb64ea78",
+      "source_sha": "e777a1ceee6973081394f72423eabaff21bd8f6b"
     },
     {
       "kind": "acceptance",
       "path": "research/qualification/rare-disease-foundations-2026-12-14/native-verification.json",
       "sha256": "6fc5da965bd3dbeba66999d35a808738d95eefb937fffbfd6aa283a458f66b67"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/rare-disease-foundations-2026-12-14/pr269-receiving.json",
+      "sha256": "4e7d252c22b0cf7da3e7c8b59669b2825e1583a654aca4bcd0fc9a7f88cc15e4",
+      "source_sha": "d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69"
     }
   ],
   "exclusions": [

@@ -65,3 +65,13 @@ and [source/result/review identities](../../../research/qualification/scientific
 record this increment. Full source-derived outputs remain private.
 WP-SCIENTIFIC-USE-06 owns repository receiving of this candidate; scientific
 execution does not replace native-hook, hosted and receiving-main checks.
+## 16 December reconciliation
+
+`T02.ready` is complete and `T02.results` remains `in_progress` pending
+admitted regional (Brown DMR) and pathway (CAMERA) empirical execution on
+GSE97362 and GSE116300. Offline non-promoting preparation packages received on
+`main` include `WP-T02-FREEZE-ATOMIC-01` (PR #248), `WP-SYNTHETIC-GUARDS-01`
+(PR #268), `WP-T02-SENSITIVITY-AUDIT-01` (PR #294), and
+`WP-T02-E1-COVARIATE-01` (PR #311). `WP-T02-REGIONAL-PATHWAY-01` (PR #298
+synthetic calibration merged) remains active until real cohort admission and
+empirical execution are independently received.

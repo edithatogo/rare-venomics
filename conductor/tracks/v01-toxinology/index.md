@@ -142,3 +142,19 @@ package and receiving PR. No parent scientific milestone is promoted by a
 documentation inventory.
 
 [clinical-information]: ../../../research/analyses/irukandji-clinical-information-2026-12-13/README.md
+## 16 December reconciliation
+
+All eight completed `V01.*` milestones (`institutional`, `public_subset_bytes`,
+`clinical_source_qc`, `hf_metadata`, `aggregate_admission`,
+`aggregate_results`, `n1_admission`, `results`) remain intact, and
+`WP-VENOMICS-RERUN-01` (PR #304) is closed to received via
+[pr304-receiving.json][pr304-rec]. Offline non-promoting qualification packages
+received on `main` include `WP-V01-MODEL-SYNTHESIS-01` (PR #295),
+`WP-V01-EXTRACTION-SUCCESSOR-01` (PR #300), `WP-V01-V02-CONCORDANCE-01`
+(PR #320), and `WP-V01-SOURCE-METADATA-AUDIT-01` (PR #341).
+`V01.source_metadata` remains `in_progress`, `V01.event_source_bytes` remains
+`blocked_external`, and `V01.extraction_method`, `V01.model_reference`,
+`V01.model_successor`, `V01.model_synthesis`, and
+`V01.therapeutic_evidence_model` remain `conditional`.
+
+[pr304-rec]: ../../../research/qualification/venomics-rerun-2026-12-14/pr304-receiving.json

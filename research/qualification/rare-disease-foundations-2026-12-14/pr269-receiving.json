@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "package": "WP-RD-NATIVE-PARITY-01",
+  "status": "received",
+  "pull_request": 269,
+  "pull_request_url": "https://github.com/edithatogo/rare-venomics/pull/269",
+  "accepted_head": "e5b18b3f8f7fa0e478db3e052810630a07712a0e",
+  "receiving_commit": "d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69",
+  "merged_at": "2026-12-13T23:06:52Z",
+  "accepted_and_receiving_tree": "a996636ee52be3bd7902e6e9dac182b709da5260",
+  "tree_identity_verified": true,
+  "promotes_milestones": false,
+  "hosted_workflows": [
+    {
+      "workflow": ".github/workflows/ci.yml",
+      "name": "Strict CI",
+      "run_id": 49176668170,
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "strict-verification",
+          "id": 151279653144,
+          "conclusion": "success"
+        },
+        {
+          "name": "privacy-and-secrets",
+          "id": 151279652902,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/rare-disease-foundations.yml",
+      "name": "Rare Disease foundations",
+      "run_id": 49176668130,
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "platform-references",
+          "id": 151279652661,
+          "conclusion": "success"
+        },
+        {
+          "name": "synthetic-integration",
+          "id": 151279652371,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/repository-assurance.yml",
+      "name": "Repository assurance qualification",
+      "run_id": 49176668352,
+      "conclusion": "success",
+      "checks": [
+        {
+          "name": "Universal repository health qualification",
+          "id": 151279653852,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "workflow": ".github/workflows/fair-software.yml",
+      "name": "FAIR software advisory assessment",
+      "run_id": 49176668090,
+      "conclusion": "success"
+    },
+    {
+      "workflow": ".github/workflows/scorecard.yml",
+      "name": "Scorecard supply-chain security",
+      "run_id": 49176668065,
+      "conclusion": "success"
+    },
+    {
+      "workflow": ".github/workflows/publish-hf.yml",
+      "name": "Publish reviewed medallion release",
+      "run_id": 49176668094,
+      "conclusion": "success"
+    }
+  ],
+  "notes": "All six receiving-main workflows on d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69 completed with conclusion success and byte-identical Git tree a996636ee52be3bd7902e6e9dac182b709da5260. Both target milestones (T00.strict_code, T07.technical_preprocessing) are complete. Unqualified experimental Rust stages remain explicitly held per technical-array-comparison/receipt.json."
+}

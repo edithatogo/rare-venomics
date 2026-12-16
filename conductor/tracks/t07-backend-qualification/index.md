@@ -1,6 +1,9 @@
 # T07: Selected backend qualification
 
-**Status: in progress.** Source identity, the historical corpus baseline,
+**Status: all 10 T07 milestones complete** in [dependencies.json][deps]
+(see [tracks registry](../../tracks.md)); optional Rust stages beyond
+qualified boundaries remain held. Source identity, the historical corpus
+baseline,
 independent reference and named-fixture receiving are complete. The [actual
 private selected40
 execution](../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json)
@@ -44,3 +47,25 @@ route.
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 
 [streaming-runtime]: ../../../research/qualification/t07-streaming-m-reader-2026-12-10/README.md
+## 16 December reconciliation
+
+All ten `T07.*` milestones (`fork_baseline`, `fresh_reference`,
+`synthetic_consumer`, `selected_contract`, `consumer_contract`,
+`protocol_freeze`, `selected_backend`, `hm450_raw_q`, `hm450_qc_receiver`,
+`technical_preprocessing`) are recorded **complete** in
+[dependencies.json][deps]. Subsequent offline parity and qualification packages
+have been received without modifying frozen Kabuki results:
+
+- `WP-RD-FOUNDATIONS-01` (PR #267) and `WP-RD-NATIVE-PARITY-01` (PR #269,
+  closed to received via [pr269-receiving.json][pr269-rec]) — native EPIC
+  mask/mapping references and public technical-array C/R/Rust measurements.
+- `WP-T07-BACKEND-PARITY-01` (PR #308), `WP-T07-SESAME-PARITY-AUDIT-01`
+  (PR #328), `WP-T07-INFERENCE-PARITY-01` (PR #337), and PR #336
+  (`sesame-rs` SRS-04 two-channel `detection_poobah` repair).
+
+Unqualified experimental Rust preprocessing stages remain held separate from
+the qualified native C/R reference route.
+
+[deps]: ../../dependencies.json
+
+[pr269-rec]: ../../../research/qualification/rare-disease-foundations-2026-12-14/pr269-receiving.json
