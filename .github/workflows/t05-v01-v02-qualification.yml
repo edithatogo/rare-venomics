@@ -1,0 +1,134 @@
+name: T05, V01, and V02 hosted qualification workflow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/t05-v01-v02-qualification.yml
+      - scripts/t05_v01_v02_qualification_runner.py
+      - scripts/tests/test_t05_v01_v02_qualification_runner.py
+      - research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md
+      - scripts/t05_cross_modal_baselines.py
+      - scripts/t05_regulatory_structure_eval.py
+      - scripts/t05_e6_escalation_gate.py
+      - scripts/t05_n2_incremental_info.py
+      - scripts/v01_extraction_successor_gate.py
+      - scripts/v01_therapeutic_evidence_synthesis.py
+      - scripts/v01_v02_concordance_audit.py
+      - scripts/v01_source_metadata_audit.py
+      - scripts/v02_irukandji_feasibility.py
+      - scripts/tests/test_t05_*.py
+      - scripts/tests/test_v01_*.py
+      - scripts/tests/test_v02_*.py
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/t05-v01-v02-qualification.yml
+      - scripts/t05_v01_v02_qualification_runner.py
+      - scripts/tests/test_t05_v01_v02_qualification_runner.py
+      - research/qualification/t05-v01-v02-hosted-workflow-2026-12-16/README.md
+      - scripts/t05_cross_modal_baselines.py
+      - scripts/t05_regulatory_structure_eval.py
+      - scripts/t05_e6_escalation_gate.py
+      - scripts/t05_n2_incremental_info.py
+      - scripts/v01_extraction_successor_gate.py
+      - scripts/v01_therapeutic_evidence_synthesis.py
+      - scripts/v01_v02_concordance_audit.py
+      - scripts/v01_source_metadata_audit.py
+      - scripts/v02_irukandji_feasibility.py
+      - scripts/tests/test_t05_*.py
+      - scripts/tests/test_v01_*.py
+      - scripts/tests/test_v02_*.py
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode (qualify or check-manifest)
+        required: true
+        default: qualify
+        type: choice
+        options:
+          - qualify
+          - check-manifest
+      suite:
+        description: Qualification suite to execute in qualify mode
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - t05
+          - v01_v02
+      manifest_path:
+        description: Path to candidate public manifest JSON (check-manifest mode)
+        required: false
+        default: ''
+        type: string
+      expected_sha256:
+        description: Expected 64-character SHA-256 hex digest of the manifest
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t05-v01-v02-qualification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  t05-v01-v02-qualification:
+    name: T05, V01, and V02 hosted qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      PYTHONWARNINGS: error
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Execute T05, V01, and V02 qualification runner
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'qualify' }}
+          RUN_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || 'all' }}
+          MANIFEST_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.manifest_path || '' }}
+          EXPECTED_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha256 || '' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          out_dir="${RUNNER_TEMP}/t05-v01-v02-qualification-out"
+          if [ "${EVENT_NAME}" != "workflow_dispatch" ] || [ "${RUN_MODE}" = "qualify" ]; then
+            python3 -m unittest scripts/tests/test_t05_v01_v02_qualification_runner.py -v
+            python3 scripts/t05_v01_v02_qualification_runner.py qualify               --output-dir "${out_dir}"               --suite "${RUN_SUITE}"
+          elif [ "${RUN_MODE}" = "check-manifest" ]; then
+            if [ -z "${MANIFEST_PATH}" ] || [ -z "${EXPECTED_SHA256}" ]; then
+              echo "check-manifest mode requires manifest_path and expected_sha256" >&2
+              exit 1
+            fi
+            python3 scripts/t05_v01_v02_qualification_runner.py check-manifest               --manifest "${MANIFEST_PATH}"               --expected-sha256 "${EXPECTED_SHA256}"               --output-dir "${out_dir}"
+          else
+            echo "Unsupported T05-V01-V02 run mode: ${RUN_MODE}" >&2
+            exit 1
+          fi
+      - name: Upload T05, V01, and V02 qualification receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: t05-v01-v02-qualification-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/t05-v01-v02-qualification-out/
+          if-no-files-found: error
+          retention-days: 14
