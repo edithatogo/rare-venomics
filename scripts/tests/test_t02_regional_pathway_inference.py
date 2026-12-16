@@ -721,6 +721,61 @@ class T02CalibrationBoundaryTests(unittest.TestCase):
         )
         self.assertFalse(t02._expect_value_error(lambda: None))
 
+    def test_strict_json_sanitizer_maps_non_finite_floats_to_null(self) -> None:
+        payload = {
+            "nan_val": float("nan"),
+            "pos_inf": float("inf"),
+            "neg_inf": float("-inf"),
+            "finite": 0.25,
+            "nested_list": [1, float("nan"), {"inner": float("inf")}],
+            "nested_tuple": (float("-inf"), "ok", True, None),
+        }
+        serialized = t02._dumps_strict_json(payload, indent=2)
+
+        def reject_constant(token: str) -> None:
+            raise ValueError(f"Non-standard JSON constant: {token}")
+
+        parsed = json.loads(serialized, parse_constant=reject_constant)
+        self.assertIsNone(parsed["nan_val"])
+        self.assertIsNone(parsed["pos_inf"])
+        self.assertIsNone(parsed["neg_inf"])
+        self.assertEqual(parsed["finite"], 0.25)
+        self.assertEqual(parsed["nested_list"], [1, None, {"inner": None}])
+        self.assertEqual(parsed["nested_tuple"], [None, "ok", True, None])
+
+    def test_write_qualification_bundle_emits_strict_rfc8259_json(self) -> None:
+        repo_root = Path(__file__).resolve().parents[2]
+        bundle = t02.run_regional_pathway_analysis(repo_root)
+        report = t02.run_falsification_checks(bundle)
+        with tempfile.TemporaryDirectory() as tmp:
+            out_dir = Path(tmp) / "strict-bundle"
+            t02.write_qualification_bundle(out_dir, bundle, report)
+
+            def reject_constant(token: str) -> None:
+                raise ValueError(f"Non-standard JSON constant: {token}")
+
+            for name in (
+                "regional-results.json",
+                "pathway-results.json",
+                "regional-bh.json",
+                "pathway-bh.json",
+                "regional-transfer.json",
+                "pathway-transfer.json",
+                "falsification-checks.json",
+            ):
+                raw = (out_dir / name).read_text(encoding="utf-8")
+                self.assertTrue(raw.endswith("\n"), f"{name} must end with newline")
+                parsed = json.loads(raw, parse_constant=reject_constant)
+                self.assertIsNotNone(parsed)
+
+            regions = json.loads(
+                (out_dir / "regional-results.json").read_text(encoding="utf-8"),
+                parse_constant=reject_constant,
+            )
+            held = [row for row in regions if row["disposition"] == "held_insufficient_probes"]
+            self.assertTrue(held)
+            self.assertIsNone(held[0]["p_brown"])
+
     def test_empty_synthetic_correlation_helpers(self) -> None:
         self.assertEqual(t02._estimate_probe_correlation([]), [])
         self.assertEqual(t02._estimate_inter_gene_correlation([]), 0.0)

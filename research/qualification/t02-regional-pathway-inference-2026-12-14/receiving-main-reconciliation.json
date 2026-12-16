@@ -1,14 +1,18 @@
 {
   "schema_version": 1,
   "scope": "receiving-main reconciliation for T02 regional/pathway synthetic calibration",
-  "status": "pending_merge",
-  "pr_number": null,
-  "merge_commit_sha": null,
-  "receiving_main_workflow_run_id": null,
-  "strict_verification_run_id": null,
-  "source_tree_sha": null,
-  "candidate_tree_sha": null,
-  "tree_identity_verified": false,
-  "changed_blobs_verified": false,
-  "notes": "This reconciliation record will be populated after PR merge and receiving-main verification passes."
+  "status": "synthetic_calibration_merged_empirical_pending",
+  "pr_number": 298,
+  "merge_commit_sha": "e4eed0753cee97957403a3cc6b535d2a18627923",
+  "accepted_head_sha": "057814cfb5359fb83f8034030164a465777b167b",
+  "merged_at": "2026-12-15T06:55:04Z",
+  "receiving_main_workflow_run_id": 49483333937,
+  "strict_verification_run_id": 152331967503,
+  "universal_health_check_id": 152331970626,
+  "source_tree_sha": "c76efe4ffe5af104a0909658244a73c1443b5a61",
+  "candidate_tree_sha": "c76efe4ffe5af104a0909658244a73c1443b5a61",
+  "tree_identity_verified": true,
+  "changed_blobs_verified": true,
+  "promotes_t02_results": false,
+  "notes": "PR #298 synthetic calibration merged cleanly to main at e4eed0753cee97957403a3cc6b535d2a18627923 with byte-identical Git tree c76efe4ffe5af104a0909658244a73c1443b5a61 and all five main push workflows green. WP-T02-REGIONAL-PATHWAY-01 remains active and T02.results remains in_progress pending admitted GSE97362/GSE116300 regional/pathway empirical execution."
 }
