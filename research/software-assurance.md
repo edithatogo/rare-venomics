@@ -123,13 +123,25 @@ Use [CITATION.cff](../CITATION.cff) and the exact source revision for citation.
 The [release guide](software-release.md) and
 [source preview guide](../SOFTWARE_RELEASE.md) define the selected catalogue
 archive, its complete component tests and source-specific reference rights.
-Prepared metadata is not a published release or DOI. Existing trusted metadata
-attestations retain their exact subject and workflow scope; no SLSA level is asserted.
+The first [software prerelease][preview-release] was published on 16 December
+2026 at `4da47a7cdea5ff0b85e11957d8a7c367718939af`. All five receiving-main
+workflows passed, including 44 full Strict checks. The extracted catalogue
+built all four executables and passed 30 tests using Rust 1.95.0.
 
-Zenodo's GitHub connection is enabled for this repository after the owner's
-authorization, and its saved settings show ON. No software release or DOI has
-been created. Review the archive's source-specific rights and release metadata
-before publishing the first tagged release, which will trigger preservation.
+Zenodo's enabled GitHub integration published [the versioned record][preview-doi].
+Its 84,414-byte ZIP is byte-identical to the released GitHub ZIP; all 28 file
+payloads also match the tested archive and released tarball. Title, software
+type, author/ORCID, date, version and separate reference-rights description
+were read back from the actual record. The [publication receipt][preview-proof]
+records the source, checks, review and archive identities.
+
+The DOI badge and citation metadata identify that released source preview.
+Existing trusted metadata attestations retain their own subject and workflow
+scope; no SLSA level or whole-project licensing compliance is asserted.
+
+[preview-release]: https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1
+[preview-doi]: https://doi.org/10.5281/zenodo.25273637
+[preview-proof]: qualification/software-release-2026-12-16/publication.json
 
 ## Current verification and provider settings
 

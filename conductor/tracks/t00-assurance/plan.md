@@ -1,5 +1,22 @@
 # A01–A08 execution plan
 
+## 16 December — published preview and citation readback
+
+The existing WP-ASSURANCE-01 receives the [software publication][publication].
+PR347 is received at `4da47a7cdea5ff0b85e11957d8a7c367718939af`; all five main
+workflows passed. The reviewed `v0.1.0-alpha.1` tag binds that exact source.
+Zenodo published version DOI `10.5281/zenodo.25273637`, with the deposited
+ZIP byte-identical to the reviewed GitHub archive and all 28 file payloads
+matching the extracted, tested catalogue source.
+
+Add the verified DOI/release badges and citation identity through the existing
+protected route. Record actual release-dependent Best Practices evidence,
+preserve unresolved criteria and retain the original release/tag. The prepared
+Research Software Directory email remains unsent. Broader assurance and
+scientific milestones retain their existing status and dependencies.
+
+[publication]: ../../../research/qualification/software-release-2026-12-16/publication.json
+
 ## 16 December — assurance and catalogue source preview
 
 Continue WP-ASSURANCE-01 with the [bounded followthrough
@@ -23,6 +40,9 @@ remaining evidence requirements.
 [followthrough]: ../../../research/qualification/assurance-followthrough-2026-12-16/README.md
 
 ## Current boundary — 15 December 2026
+
+This section preserves the preparation state observed on 15 December. The
+16 December publication receipt above supersedes its release/deposit gap.
 
 WP-ASSURANCE-01 received the badge implementation in PR #316 at
 `2043a51896f6999103bee2c1982a0547680291d9`. The current bounded follow-up on
@@ -109,9 +129,9 @@ adoption is called received; the earlier deferred observations stay historical.
 
 Central advisory FAIR opt-in and the CFF/CodeMeta route are received. Official
 CFF schema and pinned CodeMeta JSON-LD checks, ARDC question-by-question review
-and pyOpenSci component applicability retain their earlier evidence. The CFF
-remains the single metadata source for a future Zenodo software deposit; its
-author ORCID matches CodeMeta.
+and pyOpenSci component applicability retain their earlier evidence. CFF was
+the metadata source for the actual Zenodo deposit; its author and ORCID were
+verified against the published record and remain consistent with CodeMeta.
 
 The earlier howfairis 0.14.2 capture recorded 3/5. Later runs recorded 1/5
 with incorrect repository/licence negatives. Upstream can produce that pattern
@@ -129,11 +149,13 @@ completed assessment can support a new score; prior receipts are unchanged.
 
 The full native `.bestpractices.json` proposal covers the official Passing
 criteria separately from the existing nine-group readiness overview and OSPS
-control map. Unknowns and unmet release/account conditions remain explicit.
-The [release procedure](../../../research/software-release.md) and Unreleased
-changelog prepare a citable version. ARDC release-version evidence remains open
-until an actual tagged release. No external Best Practices award, DOI, FAIR
-certification or peer-review acceptance is inferred from these files.
+control map. Unknowns and unresolved account/history conditions remain explicit.
+The [release procedure](../../../research/software-release.md) now records the
+published `v0.1.0-alpha.1` tag, version DOI and verified archival readback.
+The four release-dependent Best Practices answers and ARDC release-version
+evidence can cite [that actual publication][publication]. Earlier dated
+assessments are preserved; no complete ARDC assessment, external Best Practices
+award, FAIR certification or peer-review acceptance follows from this increment.
 
 ## A05 — advanced verification
 

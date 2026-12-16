@@ -7,15 +7,29 @@ rights and scientific acceptance. It adds no release credential or uploader.
 
 ## Current state
 
+The first [catalogue source prerelease][published-preview] was published on
+16 December 2026 from commit
+`4da47a7cdea5ff0b85e11957d8a7c367718939af`. Its version DOI is
+[10.5281/zenodo.25273637][published-doi]; the all-versions DOI is
+[10.5281/zenodo.25273636](https://doi.org/10.5281/zenodo.25273636).
+Use the version DOI for reproducible citation of this exact preview.
+
+The [publication receipt][publication-proof] verifies the tag, actual release
+metadata, all five receiving workflows, 28-file membership, extracted build
+and tests, and the byte-identical Zenodo ZIP. Citation metadata added afterward
+does not rewrite the original tag or deposit. The reference-specific notices
+and all scientific admission boundaries remain in force.
+
 The 15 December 2026 [assessment][assessment] inspected revision
 `0364ee3d7f768924a6b8fbb1e98eab3c7074ba6b`. GitHub's releases collection
-and tag-ref collection were empty. The source manifests contain component
-versions, but they do not prove that a repository software release exists.
+and tag-ref collection were empty at that historical observation. The actual
+16 December publication supersedes that release gap for this bounded preview.
+[CITATION.cff](../CITATION.cff) and [CodeMeta](../codemeta.json) now identify
+the verified version DOI alongside the actual version and release date.
 
-[CITATION.cff](../CITATION.cff) and [CodeMeta](../codemeta.json) already
-describe the software. No release version, release date or DOI is invented
-to fill the missing records. Cite the exact source revision until a
-versioned release has actually been received.
+[published-preview]: https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1
+[published-doi]: https://doi.org/10.5281/zenodo.25273637
+[publication-proof]: qualification/software-release-2026-12-16/publication.json
 
 The operational Python environment uses `package = false`; the Rust
 components use `publish = false`. Those are intentional deployment

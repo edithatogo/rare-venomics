@@ -13,6 +13,21 @@ holds are unchanged.
 - [Dependency graph](../../dependencies.json)
 - [Parent T00 governance](../t00-governance/plan.md)
 
+## Published source preview — 16 December 2026
+
+The [publication receipt][software-publication] receives `v0.1.0-alpha.1` at
+`4da47a7cdea5ff0b85e11957d8a7c367718939af` and its verified Zenodo deposit,
+[10.5281/zenodo.25273637](https://doi.org/10.5281/zenodo.25273637).
+The released 28-file catalogue archive built all four tools and passed 30 tests;
+the source passed all five main workflows and 44 full Strict checks.
+
+This continuation adds the issued DOI and release links to citation metadata
+and badges, preserving the original tag and archive. It extends the existing
+WP-ASSURANCE-01. Broader A01–A08 controls, registry membership and scientific
+or actual-device acceptance remain separate; no milestone status changes.
+
+[software-publication]: ../../../research/qualification/software-release-2026-12-16/publication.json
+
 Initial candidate contains three security/health lanes (Scorecard; Zizmor and
 OpenGrep qualification; central universal health) using existing upstream or
 central pinned tools. They are not added to the server ruleset until execution,
@@ -48,6 +63,9 @@ object scan coverage. Historical failed attempts remain preserved.
 
 ## Current continuation — 15 December 2026
 
+This section retains the 15 December preparation snapshot. The verified
+16 December publication above supersedes its former archive DOI gap.
+
 The owner requested implementation of the badge/assurance recommendations.
 [The current work package](../../work-packages/WP-ASSURANCE-01.json) receives
 PR #299 and consolidates FAIR HTTP-failure handling, native ALint
@@ -61,14 +79,16 @@ checks and receiving-main verification. PR #316 is received at
 `2043a51896f6999103bee2c1982a0547680291d9`, with the qualified tree and actual
 main checks verified. The bounded follow-up publishes registered OpenSSF
 project 18196's in-progress badge and provider evidence. Passing, an archive
-DOI, per-file REUSE rights mapping and wider A01–A08 obligations remain open
-until their own evidence exists.
+DOI, per-file REUSE rights mapping and wider A01–A08 obligations were open at
+that observation. Only the bounded release and DOI have since been received;
+the other obligations retain their separate evidence requirements.
 
 ## Current bounded continuation
 
-The [16 December followthrough][followthrough]
-continues the received badge work, restores native-hook enforcement, records
-provider settings and prepares a rights-reviewed catalogue source preview.
+The [16 December followthrough][followthrough] prepared the source preview,
+restored native-hook enforcement and recorded provider settings. Its subsequent
+[publication][software-publication] is now received; the current continuation
+adds the issued DOI to citation metadata and badges through protected review.
 A01–A08 remain open where their specific acceptance evidence is incomplete.
 
 [Current evidence and acceptance]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
