@@ -66,10 +66,11 @@ until their own evidence exists.
 
 ## Current bounded continuation
 
-The [16 December followthrough]
-(../../../research/qualification/assurance-followthrough-2026-12-16/README.md)
-continues the received badge work, restores native-hook enforcement, records
+The [16 December followthrough][followthrough-16dec] continues the received
+badge work, restores native-hook enforcement, records
 provider settings and prepares a rights-reviewed catalogue source preview.
 A01–A08 remain open where their specific acceptance evidence is incomplete.
 
 [Current evidence and acceptance]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-badges-2026-12-15/README.md
+[followthrough-16dec]:
+  ../../../research/qualification/assurance-followthrough-2026-12-16/README.md

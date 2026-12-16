@@ -113,10 +113,7 @@ follow [Conductor](conductor/index.md) and the
    Evidence and remaining limitation: [Named-artifact verifier and complete
    regional results](scripts/named_artifact_receiving.py), including held
    regions and separate ordinary and moderated uncertainty. [Actual receiving
-   evidence and
-   diagrams](research/qualification/t07-synthetic-native-receiving-2026-12-07/
-README.md)
-   document the synthetic replay.
+   evidence and diagrams][actual-example] document the synthetic replay.
 
 4. Capability: Clinical normalisation
 
@@ -140,13 +137,12 @@ README.md)
    The [15 December source-definition review][source-definition-review]
    distinguishes Crotalus count and coverage terminology from the unresolved
    export mapping needed for another comparison.
-The [MuseumVenomics qualification]
-(research/qualification/v02-source-route-2026-12-15/README.md)
-verifies the exact released archive and reconciles its sample labels,
-documented exclusions and five authored pairs. Eight summary records have
-no counterpart in the archived protein-level table. Animal independence,
-parts of the measurement provenance and source count discrepancies remain
-unresolved; the N0 decision remains benchmark-only.
+   The [MuseumVenomics qualification][v02-route] verifies the exact released
+   archive and reconciles its sample labels, documented exclusions and five
+   authored pairs. Eight summary records have no counterpart in the archived
+   protein-level table. Animal independence, parts of the measurement
+   provenance and source count discrepancies remain unresolved; the N0 decision
+   remains benchmark-only.
 
 6. Capability: Literature and publication
 
@@ -350,3 +346,4 @@ continuity.
 [actual-example]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t07-synthetic-native-receiving-2026-12-07/README.md
 [current-use-rights]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/v02-owner-rights-2026-12-14.json
 [current-use-record]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json
+[v02-route]: research/qualification/v02-source-route-2026-12-15/README.md

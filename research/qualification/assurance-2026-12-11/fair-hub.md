@@ -125,8 +125,8 @@ separate from this local format qualification.
 Actual provider metadata covers **209 unique current registered
 payload paths**: **201 antivirus-safe**, **8 unscanned**, and **0
 unknown**. Seven unscanned files are at least 2 GB; one smaller
-GSE269416 processed matrix is also unscanned. The [scan record](
-fair-hub-provider-scan-coverage.json) preserves the exact paths,
+GSE269416 processed matrix is also unscanned. The [scan record][scan-record]
+preserves the exact paths,
 sizes, provider results, query times and narrower follow-ups that
 resolved omitted metadata. Nothing converted an unscanned status into a pass.
 
@@ -168,3 +168,4 @@ claimed.
   https://github.com/mlcommons/BioCroissant/blob/96ea8442268eee08a35e28e5736a8c418fc5e70a/src/biocroissant/validation/README.md
 [malware]:
   https://huggingface.co/docs/hub/security-malware
+[scan-record]: fair-hub-provider-scan-coverage.json

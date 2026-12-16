@@ -155,9 +155,7 @@ The [14 December offline replay][mutations] binds the unchanged scripts at
 temporary directory the ten baseline tests passed and all eleven faults
 were detected. Neither attempt changes the production safeguards.
 
-[mutations]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/
-  mutation-replay-2026-12-14.json
+[mutations]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json
 
 ## A06 — release assurance
 
@@ -194,9 +192,7 @@ only the earlier discovery and registry gaps. Preserve prior failures,
 HTTP 429 history, schedules and incomplete storage samples. No estate-wide
 coverage or acceptance of failed scientific jobs is implied.
 
-[provider]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/
-  provider-readback-receiving.json
+[provider]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json
 
 ## A08 — Hub assurance
 
@@ -215,9 +211,7 @@ Both unknowns now report safe; 26 remain queued. Antivirus sub-results
 cannot substitute for the aggregate disposition. The other 245 were not
 rechecked.
 
-[scan]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/
-  hub-scan-followup-2026-12-14.json
+[scan]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
 
 BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
 activation, new source rights and new scientific admission are not claimed.
@@ -276,12 +270,7 @@ rewriting their evidence.
   ../../../research/qualification/assurance-2026-12-11/README.md
 [continuity]:
   ../../../research/qualification/assurance-continuity-2026-12-11/README.md
-[receiving]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/
-  receiving-reconciliation.json
-[repair]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/
-  requirements-repair.json
+[receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json
 
 ## Observed first qualification failures — 9 December
 
@@ -354,8 +343,7 @@ information-only entry. It no longer triggers automatically, reads a Hub secret
 or executes publication code. Its historical file URL and prior failed receipts
 remain available. The existing `publish-hf.yml` `hosted-v01` route already
 completed the [six-object Trusted Publisher
-acceptance](../../../research/qualification/hf-trusted-publisher-2026-12-08/
-README.md)
+acceptance][hf-trusted-publisher]
 at source `3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3`, Hub revision
 `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`. It retains manifest SHA-256
 `4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6`, the same
@@ -539,6 +527,6 @@ repairs do not establish policy adoption or clear the separate SAST hold.
   ../../../research/qualification/assurance-2026-12-11/review-renovate-gate.json
 [refresh]:
   ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json
-[github-readback]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/
-  main-policy-2026-12-13.json
+[github-readback]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json
+[hf-trusted-publisher]:
+  ../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md

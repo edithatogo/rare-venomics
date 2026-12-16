@@ -43,16 +43,12 @@ all source observations and limitations.
 
 ## Native command contract review
 
-The official [gh run download manual](
-  https://cli.github.com/manual/gh_run_download
-)
-confirms explicit run/name selection and single-artifact extraction directly
+The official [gh run download manual][gh-run-download] confirms explicit
+run/name selection and single-artifact extraction directly
 under the requested directory, matching the following manifest path.
 
-The official [gh attestation verify manual](
-  https://cli.github.com/manual/gh_attestation_verify
-)
-confirms repository/certificate identity checks, source/signer options, hosted
+The official [gh attestation verify manual][gh-attestation-verify] confirms
+repository/certificate identity checks, source/signer options, hosted
 builder rejection policy and the verified JSON certificate structure consumed
 by the pinned central adapter. The workflow uses online lookup, not a supplied
 trust root. The expected digest comes from reviewed source. The central adapter
@@ -72,3 +68,6 @@ PR167/HTTP429 history and original immutable objects remain preserved.
 The reviewer did not obtain a working local actionlint invocation;
 the integrator reported its own actionlint pass. No independent
 lint success is claimed.
+
+[gh-run-download]: https://cli.github.com/manual/gh_run_download
+[gh-attestation-verify]: https://cli.github.com/manual/gh_attestation_verify
