@@ -24,9 +24,8 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
 
 [Bootstrap](../scripts/bootstrap.py) installs pinned Rust/Cargo/native tools and
 the central engine from [its source lock](../conductor/context-engine.json).
-Revision, file, size and SHA-256 must match.
-[The adapter](../scripts/repo_context.py) rechecks cached
-`.tools/work-package-engine/` or explicit offline bytes; no new
+Revision, file, size and SHA-256 must match. [The adapter](../scripts/repo_context.py)
+rechecks cached `.tools/work-package-engine/` or explicit offline bytes; no new
 writer, scheduler or readiness authority follows.
 
 Hosted Linux x86_64 uses `scripts/bootstrap.py --hosted-prebuilt`: pinned Cargo
@@ -247,11 +246,11 @@ attest today's changed bytes or instruct repetition of completed repairs.
 
 [Historical scope candidate and failures][hist-4dec-scope].
 
-### 4 December — accepted full-scope implementation & first planning-only canary
+### 4 December — accepted full-scope implementation and first planning-only canary
 
 [Historical receiving and canary criteria][hist-4dec-receiving].
 
-### 5 December — observed planning-only qualification & hosted bootstrap
+### 5 December — observed planning-only qualification and hosted bootstrap candidate
 
 [Historical planning result and bootstrap candidate][hist-5dec-planning].
 
@@ -278,4 +277,5 @@ attest today's changed bytes or instruct repetition of completed repairs.
 [hist-5dec-t0011]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
 [hist-7dec-diag]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
 [hist-7dec-repair]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
-[ruleset-evidence]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement
+[ruleset-evidence]:
+  qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement

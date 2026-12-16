@@ -1,0 +1,219 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-16",
+  "pull_request": 347,
+  "current_base": "ec444f06e160842e9684672b869dca4248072f1a",
+  "prior_pr": {
+    "number": 346,
+    "initial_review_head": "0fa6f1ad92cb9710c51ca14a1113b46331ae54a9",
+    "accepted_head": "8b1067efcd17dc7b922d617cb291aaf4a75b7f19",
+    "receiving_commit": "ec444f06e160842e9684672b869dca4248072f1a",
+    "merged_at": "2026-12-16T06:12:32Z"
+  },
+  "reconciliation": "PR346 merged concurrently with production repairs for both scientific findings. This continuation retains those accepted production bytes, strengthens their regressions, restores the remaining document semantics and withdraws the duplicate unaccepted scientific work-package declaration.",
+  "remaining_document_findings": [
+    "R reference/fallback and avoidance policy text removed",
+    "14 December ownership handoff removed",
+    "Historical compatibility heading text and anchors changed",
+    "Relative evidence links changed to moving main URLs",
+    "MuseumVenomics paragraph detached from its original list item"
+  ],
+  "changed_markdown": [
+    "README.md",
+    "conductor/policy/current.md",
+    "conductor/tracks/t00-assurance/index.md",
+    "conductor/tracks/t00-assurance/plan.md",
+    "research/ci-plan.md"
+  ],
+  "rendering": {
+    "base": "21ae9893d871c1e40896ec912ac04687f5b8636e",
+    "original_head": "0fa6f1ad92cb9710c51ca14a1113b46331ae54a9",
+    "parser": "markdown-it-py4.0.0 commonmark",
+    "normalisation": "Whitespace collapsed in rendered HTML; destinations, structure and heading text retained.",
+    "files": [
+      {
+        "path": "README.md",
+        "render_equivalent": true,
+        "base_links": 87,
+        "candidate_links": 87,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "eba88956a25479519dadaf146bd8a0630ef1e39a8bfeead1dd56ac2ecdd003e5",
+        "candidate_sha256": "8d4b6a51d3a8f965535d35a44f026024f09e3bf5a7e35239ff89d1ec667fa9a0"
+      },
+      {
+        "path": "conductor/policy/current.md",
+        "render_equivalent": true,
+        "base_links": 26,
+        "candidate_links": 26,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "497e40a334be7512a20cc51fac26ac48c2e1a17d09fee3c4196a0b327b46b520",
+        "candidate_sha256": "0ab7aed28529afd9af476280aee2cd4a07e3829dff2bda096a6a85e7732c3158"
+      },
+      {
+        "path": "conductor/tracks/t00-assurance/index.md",
+        "render_equivalent": true,
+        "base_links": 13,
+        "candidate_links": 13,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "d4db49bad7064f947baa7af481f63ad3a883287e08cf58bc96d8edea7fdec4a5",
+        "candidate_sha256": "8ea80d7797732dff78f1c1212a39648b3bfa9984cf689a6d4fd35e1a07204669"
+      },
+      {
+        "path": "conductor/tracks/t00-assurance/plan.md",
+        "render_equivalent": true,
+        "base_links": 30,
+        "candidate_links": 30,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "6e30244cb072062e831086d282b2f4e55413b5d8233ee9d03b928a59d9265e2a",
+        "candidate_sha256": "8b854ca27bf63d5668eb233e0fe15d11ab5d436b3c3397ce935bde610f0b8e16"
+      },
+      {
+        "path": "research/ci-plan.md",
+        "render_equivalent": true,
+        "base_links": 37,
+        "candidate_links": 37,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "8864581f7c629dd805a1c87daf80e1c74464b786f0dd352030caa6e3c70f9924",
+        "candidate_sha256": "3a78c869a25ab1dbc353665577af231df0512d3fe7aaa3f18fa5036728501dc8"
+      },
+      {
+        "path": "research/qualification/assurance-2026-12-11/README.md",
+        "render_equivalent": true,
+        "base_links": 26,
+        "candidate_links": 26,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "4c11422116b42ccbc9ec0bc3f7bf2ff5a8b34eaae84ca8e87a618f894b714e77",
+        "candidate_sha256": "593f3433c5d9c8eced31a8351f4677cb9c234d0809406d8572d30cd0b030227d"
+      },
+      {
+        "path": "research/qualification/assurance-2026-12-11/a05-advanced-verification.md",
+        "render_equivalent": true,
+        "base_links": 1,
+        "candidate_links": 1,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "30214795e0a528d31e2afa679b78a412b4090ef15745ef69869d5b7013bb07fa",
+        "candidate_sha256": "86ca95910530fed850cefab80f16220647a15b2334a32aeb8ef0690116456384"
+      },
+      {
+        "path": "research/qualification/assurance-2026-12-11/a06-release-contract.md",
+        "render_equivalent": true,
+        "base_links": 7,
+        "candidate_links": 7,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "04cc3c5058b01b6d7311f7ed606cb38b34a85e5b4a65528574007d2976f332bf",
+        "candidate_sha256": "ec7f4abfb9f207a105b5c0375287d7c4f756b59e6ab170200bbd1b3e7343f157"
+      },
+      {
+        "path": "research/qualification/assurance-2026-12-11/fair-hub.md",
+        "render_equivalent": true,
+        "base_links": 8,
+        "candidate_links": 8,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "0e97caddb75b06368acaaaa4811d0714128d9a88e8207da62697f4a91f7fc333",
+        "candidate_sha256": "8cfab56d84fe8b54fe9052bd8d6dad6575fc9651f2c224fb377fc36534f925a7"
+      },
+      {
+        "path": "research/qualification/assurance-2026-12-11/workflow-review-final.md",
+        "render_equivalent": true,
+        "base_links": 2,
+        "candidate_links": 2,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "bfd50939854dd7ed576571ad2c2f1c5ffac086dfeb7fe4addced6dd92ed6a8b1",
+        "candidate_sha256": "aa28fb7749ba7a298d905ca1d8a23339b41885adbb1e1319d5ead6d8e46355fb"
+      },
+      {
+        "path": "research/qualification/assurance-continuity-2026-12-11/README.md",
+        "render_equivalent": true,
+        "base_links": 3,
+        "candidate_links": 3,
+        "removed_links": [],
+        "added_links": [],
+        "base_sha256": "d10c60eda2c75dba671d942e5c1ac821260778bb9e86e121a1cdc640b788d8c3",
+        "candidate_sha256": "0352995172986d7cddab5028ac9c9777521d13b1bef4e37edb96f5779513f971"
+      }
+    ],
+    "all_equivalent": true
+  },
+  "markdownlint": {
+    "action_commit": "21c1be1b93ad9ed58fa840aacc3f279cde2a72ff",
+    "package_git_blob": "32d1520b4ad781fd02de1f2736556c2d5478c5cb",
+    "lock_git_blob": "724261d54dbcf4ccd5f4c61b1266002d1590224a",
+    "cli_version": "0.23.2",
+    "engine_version": "0.41.1",
+    "invocation": "markdownlint-cli2 --no-globs <five changed Markdown paths>",
+    "isolation": "Only the five Markdown files copied to an empty temporary directory; no repository configuration loaded.",
+    "issues": 0
+  },
+  "source_preview": {
+    "refresh_command": "python scripts/software_release.py refresh",
+    "verification_command": "python scripts/software_release.py check-tree",
+    "outcome": "passed",
+    "manifest_sha256": "f2366e7ada5816f463adedec0f034de050176396dd8abbc91dbdf476ce6d0afa"
+  },
+  "accepted_production_files": [
+    {
+      "path": "scripts/t03_cross_disease_inference.py",
+      "git_blob": "3e8c7d67dd13f32c17ff54799913deac505229b6",
+      "sha256": "d4d49a014502007d51ec0c380d2fae36158e35762f5bcac2000bfd68e095f12e"
+    },
+    {
+      "path": "scripts/t04_hierarchical_calibration.py",
+      "git_blob": "96c653d831950b4033923a945bc6a6c74c518c6b",
+      "sha256": "80aa8e5b6e05fc84610eeda88159e278ceaade46cfce429bfdf305c6c021270f"
+    }
+  ],
+  "regression_verification": {
+    "baseline_tests": 16,
+    "candidate_tests": 19,
+    "outcome": "passed with warnings as errors",
+    "t03_branches": {
+      "covered": 125,
+      "total": 126
+    },
+    "t04_branches": {
+      "covered": 88,
+      "total": 90
+    },
+    "python": "3.15.2",
+    "ruff": "0.15.13",
+    "lint": "passed",
+    "format": "both files already formatted",
+    "scope": "New regressions exercise both input sides and unmatched dependence before fitting, exact two-study regional predictions and held-study exclusion. Accepted three-study and unsupported-region tests retained."
+  },
+  "regression_files": [
+    {
+      "path": "scripts/tests/test_t03_cross_disease_inference.py",
+      "git_blob": "571cac494b1a0971cd943545e1083982615a560f",
+      "sha256": "7ae3deb74f04c437487e6c0b5ed9eb3aa7741b1507935ed1e50ad51ba79e1036"
+    },
+    {
+      "path": "scripts/tests/test_t04_hierarchical_calibration.py",
+      "git_blob": "ef984c39e3bd4f941f8ebdac58a2a6f678ff8af8",
+      "sha256": "86683b438571415774aa6655d224248cb5e274499c14517e093f52c68f0d1841"
+    }
+  ],
+  "pending_acceptance": [
+    "Independent integrated source review",
+    "Actual current-base installed-hook replay",
+    "All protected and applicable hosted checks",
+    "Actual source-archive qualification",
+    "Changed-blob and receiving-main verification"
+  ],
+  "scope": {
+    "frozen_receipts_changed": false,
+    "scientific_milestones_promoted": false,
+    "new_dependencies": false,
+    "provider_settings_changed": false,
+    "publication": false
+  }
+}
