@@ -1,0 +1,120 @@
+# SPDX-License-Identifier: Apache-2.0
+name: A07 hosted operational telemetry
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/*.yml
+      - scripts/a07_ops_telemetry_audit.py
+      - scripts/a07_workflow_health_monitor.py
+      - scripts/tests/test_a07_workflow_health_monitor.py
+      - research/qualification/a07-hosted-telemetry-2026-12-16/README.md
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/*.yml
+      - scripts/a07_ops_telemetry_audit.py
+      - scripts/a07_workflow_health_monitor.py
+      - scripts/tests/test_a07_workflow_health_monitor.py
+      - research/qualification/a07-hosted-telemetry-2026-12-16/README.md
+  schedule:
+    - cron: '30 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode (audit-workflows or triage-snapshot)
+        required: true
+        default: audit-workflows
+        type: choice
+        options:
+          - audit-workflows
+          - triage-snapshot
+      snapshot_path:
+        description: Path to workflow-run snapshot JSON (triage-snapshot mode)
+        required: false
+        default: ''
+        type: string
+      expected_sha256:
+        description: Expected 64-character SHA-256 hex digest of snapshot
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: a07-operational-telemetry-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  a07-operational-telemetry:
+    name: A07 workflow health and telemetry monitor
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run A07 workflow health monitor unit tests
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m unittest scripts/tests/test_a07_workflow_health_monitor.py -v
+      - name: Execute A07 workflow health monitor
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'audit-workflows' }}
+          SNAPSHOT_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.snapshot_path || '' }}
+          EXPECTED_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha256 || '' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          out_dir="$RUNNER_TEMP/a07-operational-telemetry-out"
+          mkdir -p "$out_dir"
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "audit-workflows" ]; then
+            python3 scripts/a07_workflow_health_monitor.py audit-workflows \
+              --repo-root . \
+              --output-dir "$out_dir" \
+              --check
+          elif [ "$RUN_MODE" = "triage-snapshot" ]; then
+            if [ -z "$SNAPSHOT_PATH" ] || [ -z "$EXPECTED_SHA256" ]; then
+              echo "triage-snapshot requires snapshot_path and expected_sha256" >&2
+              exit 1
+            fi
+            python3 scripts/a07_workflow_health_monitor.py triage-snapshot \
+              --snapshot "$SNAPSHOT_PATH" \
+              --expected-sha256 "$EXPECTED_SHA256" \
+              --output-dir "$out_dir"
+          else
+            echo "Unsupported A07 operational telemetry mode: $RUN_MODE" >&2
+            exit 1
+          fi
+      - name: Upload A07 operational telemetry receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: a07-operational-telemetry-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/a07-operational-telemetry-out/
+          if-no-files-found: error
+          retention-days: 14
