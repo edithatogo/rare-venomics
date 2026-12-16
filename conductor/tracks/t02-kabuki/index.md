@@ -84,4 +84,4 @@ package `WP-T02-SELECTED40-BUNDLE-BUILDER-01` (PR #363,
 synthetic calibration merged) remains active until real cohort admission and
 empirical execution are independently received.
 
-[wave12-rec]: ../../../research/qualification/wave12-receiving-2026-12-16/receiving.json
+[wave12-rec]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/wave12-receiving-2026-12-16/receiving.json

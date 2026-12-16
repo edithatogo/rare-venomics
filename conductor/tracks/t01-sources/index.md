@@ -106,24 +106,22 @@ recorded separately and does not rewrite that original receipt.
 
 [canonical-history]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 
-[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
-
-[lysosomal-metadata-search]: ../../../research/qualification/lysosomal-metadata-search-2026-12-05.md
-[lysosomal-primary-screen]: ../../../research/qualification/lysosomal-primary-screen-2026-12-05.md
-[lysosomal-methylation-manifest]: ../../../research/registries/lysosomal-methylation-query-manifest-2026-12-05-r4.json
-[lysosomal-workbook-receipt]: ../../../research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md
-[lysosomal-nmost-input]: ../../../research/registries/lysosomal-nmost-design-input-2026-12-05.json
-[lysosomal-nmost-receipt]: ../../../research/qualification/lysosomal-nmost-design-receipt-2026-12-05.md
-[lysosomal-cellosaurus-receipt]: ../../../research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.md
-
-[kabuki-cpg-completion]: ../../../research/qualification/kabuki-cpg-completion-2026-12-10.md
-[t01-selected40-qc]: ../../../research/qualification/t01-selected40-qc-execution-2026-12-10.json
-[selected40-adjudication]: ../../../research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md
-[selected40-design-review]: ../../../research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md
-[selected40-primary-m]: ../../../research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
-[selected40-array-row]: ../../../research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
-[selected40-fixed-column]: ../../../research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
-[t00-rights-reconciliation]: ../../../research/qualification/t00-rights-reconciliation-2026-12-10.md
+[t00-t01-receiving]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t00-t01-reconciliation-2026-12-11.md
+[lysosomal-metadata-search]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/lysosomal-metadata-search-2026-12-05.md
+[lysosomal-primary-screen]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/lysosomal-primary-screen-2026-12-05.md
+[lysosomal-methylation-manifest]: https://github.com/edithatogo/rare-venomics/blob/main/research/registries/lysosomal-methylation-query-manifest-2026-12-05-r4.json
+[lysosomal-workbook-receipt]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md
+[lysosomal-nmost-input]: https://github.com/edithatogo/rare-venomics/blob/main/research/registries/lysosomal-nmost-design-input-2026-12-05.json
+[lysosomal-nmost-receipt]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/lysosomal-nmost-design-receipt-2026-12-05.md
+[lysosomal-cellosaurus-receipt]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.md
+[kabuki-cpg-completion]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/kabuki-cpg-completion-2026-12-10.md
+[t01-selected40-qc]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t01-selected40-qc-execution-2026-12-10.json
+[selected40-adjudication]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-component-assay-adjudication-addendum-v2-2026-12-10.md
+[selected40-design-review]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-post-qc-design-independent-review-v2-2026-12-10.md
+[selected40-primary-m]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-primary-m-independent-review-v2-2026-12-10.json
+[selected40-array-row]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-array-row-M-failed-attempt-2026-12-10.json
+[selected40-fixed-column]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/selected40-fixed-column-loo-independent-addendum-2026-12-10.json
+[t00-rights-reconciliation]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/t00-rights-reconciliation-2026-12-10.md
 
 ## 16 December reconciliation
 
@@ -132,4 +130,4 @@ received under `WP-T01-T07-HOSTED-QUAL-01` (PR #360,
 [wave12-receiving][wave12-rec]). No additional cohort admission or empirical
 milestone promotion is claimed by this hosted qualification workflow.
 
-[wave12-rec]: ../../../research/qualification/wave12-receiving-2026-12-16/receiving.json
+[wave12-rec]: https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/wave12-receiving-2026-12-16/receiving.json
