@@ -1,0 +1,149 @@
+# SPDX-License-Identifier: Apache-2.0
+name: T03-T04 hosted qualification workflow
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/t03-t04-qualification.yml
+      - scripts/t03_cross_disease_inference.py
+      - scripts/t03_provenance_adapter.py
+      - scripts/t03_shared_control_contrasts.py
+      - scripts/t04_hierarchical_calibration.py
+      - scripts/t04_incremental_refit_sensitivity.py
+      - scripts/t04_negative_transfer_guard.py
+      - scripts/t04_sbc_gradient_audit.py
+      - scripts/t04_derivative_hmc_audit.py
+      - scripts/t03_t04_qualification_runner.py
+      - scripts/tests/test_t03_*.py
+      - scripts/tests/test_t04_*.py
+      - research/qualification/t03-t04-hosted-workflow-2026-12-16/README.md
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/t03-t04-qualification.yml
+      - scripts/t03_cross_disease_inference.py
+      - scripts/t03_provenance_adapter.py
+      - scripts/t03_shared_control_contrasts.py
+      - scripts/t04_hierarchical_calibration.py
+      - scripts/t04_incremental_refit_sensitivity.py
+      - scripts/t04_negative_transfer_guard.py
+      - scripts/t04_sbc_gradient_audit.py
+      - scripts/t04_derivative_hmc_audit.py
+      - scripts/t03_t04_qualification_runner.py
+      - scripts/tests/test_t03_*.py
+      - scripts/tests/test_t04_*.py
+      - research/qualification/t03-t04-hosted-workflow-2026-12-16/README.md
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Execution mode (qualify or admitted-bundle-check)
+        required: true
+        default: qualify
+        type: choice
+        options:
+          - qualify
+          - admitted-bundle-check
+      suite:
+        description: Qualification suite (all, t03, or t04)
+        required: true
+        default: all
+        type: choice
+        options:
+          - all
+          - t03
+          - t04
+      bundle_path:
+        description: Path to candidate public bundle manifest JSON (admitted-bundle-check)
+        required: false
+        default: ''
+        type: string
+      expected_sha256:
+        description: Expected 64-character SHA-256 hex digest of the manifest
+        required: false
+        default: ''
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: t03-t04-qualification-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  t03-t04-qualification:
+    name: T03-T04 deterministic qualification
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Run T03-T04 qualification runner unit tests
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+        run: |
+          set -euo pipefail
+          umask 077
+          python3 -m unittest scripts/tests/test_t03_t04_qualification_runner.py -v
+      - name: Execute T03-T04 qualification runner
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+          PYTHONWARNINGS: error
+          EVENT_NAME: ${{ github.event_name }}
+          RUN_MODE: ${{ github.event_name == 'workflow_dispatch' && inputs.mode || 'qualify' }}
+          RUN_SUITE: ${{ github.event_name == 'workflow_dispatch' && inputs.suite || 'all' }}
+          BUNDLE_PATH: ${{ github.event_name == 'workflow_dispatch' && inputs.bundle_path || '' }}
+          EXPECTED_SHA256: ${{ github.event_name == 'workflow_dispatch' && inputs.expected_sha256 || '' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          out_dir="$RUNNER_TEMP/t03-t04-qualification-out"
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "qualify" ]; then
+            case "$RUN_SUITE" in
+              all|t03|t04) ;;
+              *)
+                echo "Unsupported T03-T04 suite: $RUN_SUITE" >&2
+                exit 1
+                ;;
+            esac
+            python3 scripts/t03_t04_qualification_runner.py qualify \
+              --output-dir "$out_dir" \
+              --suite "$RUN_SUITE"
+          elif [ "$RUN_MODE" = "admitted-bundle-check" ]; then
+            if [ -z "$BUNDLE_PATH" ] || [ -z "$EXPECTED_SHA256" ]; then
+              echo "admitted-bundle-check requires bundle_path and expected_sha256" >&2
+              exit 1
+            fi
+            python3 scripts/t03_t04_qualification_runner.py admitted-bundle-check \
+              --manifest "$BUNDLE_PATH" \
+              --expected-sha256 "$EXPECTED_SHA256" \
+              --output-dir "$out_dir"
+          else
+            echo "Unsupported T03-T04 run mode: $RUN_MODE" >&2
+            exit 1
+          fi
+      - name: Upload T03-T04 qualification receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: t03-t04-qualification-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/t03-t04-qualification-out/
+          if-no-files-found: error
+          retention-days: 14
