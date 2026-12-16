@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "package": "WP-ASSURANCE-01",
+  "pull_request": 370,
+  "reviewed_code_commit": "3c2dd9c40e83ca63f8e7864a238632d2bb6d1e58",
+  "reviewed_code_tree": "99e42643ea317c591c2451400bec3fbbdc4a3c92",
+  "prerequisite": {
+    "pull_request": 369,
+    "head": "ba228995b49dba0819ea61e691f4ce900ea6b3b8",
+    "receiving_verified": false
+  },
+  "source_blobs": [
+    {
+      "path": ".github/workflows/a07-operational-telemetry.yml",
+      "git_blob_sha1": "ecfa389adf4d2c19054e5473648bcf1534ae9061"
+    },
+    {
+      "path": "conductor/tracks/t00-assurance/index.md",
+      "git_blob_sha1": "8355779ddf2433097ebef2ab194aaae05f9e66da"
+    },
+    {
+      "path": "conductor/tracks/t00-assurance/plan.md",
+      "git_blob_sha1": "50039d8d343864f986f3858906801fb3ff742efc"
+    },
+    {
+      "path": "conductor/tracks/t00-assurance/spec.md",
+      "git_blob_sha1": "82e1ddda7120cecb1924722ecc940e0deb833a4c"
+    },
+    {
+      "path": "research/repository-decision-support.md",
+      "git_blob_sha1": "2e1dfa56a5ca76a9bc06eeec96b91211bcfa754d"
+    },
+    {
+      "path": "research/qualification/repository-routing-2026-12-17/README.md",
+      "git_blob_sha1": "58175d563eb291c6741c607fe7e8c6dfc01709f5"
+    },
+    {
+      "path": "scripts/triage_route_evaluation.py",
+      "git_blob_sha1": "0cec4ac7c3a6b57c7b52ae9fa22ba9e0ea137d52"
+    },
+    {
+      "path": "scripts/tests/test_triage_route_evaluation.py",
+      "git_blob_sha1": "5e68b9360ea6e353ac2a4851a4503c4ff8bb3772"
+    },
+    {
+      "path": "conductor/triage-routes.json",
+      "git_blob_sha1": "d24fe6e38975b0cbf87ad51dd87092ede33b3230"
+    },
+    {
+      "path": "scripts/triage_route_model.py",
+      "git_blob_sha1": "da12dda4ef4fc2066f49445bd015662853901b96"
+    },
+    {
+      "path": "scripts/tests/test_triage_route_model.py",
+      "git_blob_sha1": "c99f52b23717d4adde619b7c0fad6193b7273ed4"
+    },
+    {
+      "path": "conductor/triage-models.json",
+      "git_blob_sha1": "c2c0c58c05fa90edc5a24ae2f58b37a627999ebf"
+    },
+    {
+      "path": "tools/triage-routing/pyproject.toml",
+      "git_blob_sha1": "60612373a9cada237612175109a9537be8196724"
+    },
+    {
+      "path": "tools/triage-routing/uv.lock",
+      "git_blob_sha1": "176c83cf2cad1aac9e376cf2ebdb1da91f7685f9"
+    },
+    {
+      "path": "tools/triage-routing/README.md",
+      "git_blob_sha1": "85c10b4d743be773a67450bbd25b26352a3917ed"
+    }
+  ],
+  "local_verification": {
+    "evaluator": {
+      "tests": 24,
+      "coverage_percent": 100,
+      "statements": 298,
+      "branches": 106,
+      "pyright": "passed",
+      "ruff": "passed"
+    },
+    "adapter": {
+      "tests": 22,
+      "combined_coverage_percent": 99,
+      "statements": 360,
+      "missing_statements": 1,
+      "partial_branches": 2,
+      "pyright": "passed",
+      "ruff": "passed",
+      "backend": "mocked"
+    },
+    "independent": {
+      "evaluator_tests": 24,
+      "additional_synthetic_controls": 3,
+      "offline_lock_check": "passed",
+      "native_inference": "not_executed"
+    },
+    "limitations": [
+      "Local tests preceded the final API integration and do not replace current-base hosted gates.",
+      "Repeated executor disconnections prevented the final local combined run; no success is inferred."
+    ]
+  },
+  "full_verification": {
+    "initial_prechange": "failed: native/context/hook tools absent",
+    "final_hosted": "pending",
+    "installed_hook_replay": "pending",
+    "receiving": "pending"
+  },
+  "model_execution": {
+    "native_calls_observed": 0,
+    "qualified": false,
+    "real_case_accuracy_evaluated": false,
+    "live_freshness_rechecked": false
+  },
+  "authority": {
+    "writes_performed_by_feature": false,
+    "automatic_labels": false,
+    "issue_closure": false,
+    "workflow_dispatch": false,
+    "scientific_promotion": false
+  },
+  "review": {
+    "path": "research/qualification/repository-routing-2026-12-17/review.json",
+    "sha256": "2d84a6d7415baaae67415f67208d49ca055866db23d8ea92139f531ad67c397b"
+  },
+  "disposition": "Bounded advisory software candidate; native operation, empirical accuracy, additive labels and wider A07 acceptance remain separate."
+}

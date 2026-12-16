@@ -91,3 +91,9 @@ Independent engineering review applies the R05/R06 portions of panel-v2.
 Unrelated scientific roles are not applicable to this metadata-only increment.
 Preserve findings, repairs, failures and unknown reviewer-model build details.
 Keep WP-ASSURANCE-01 and wider A01–A08 work open.
+
+## Retained candidate and review
+
+See [candidate.json](candidate.json), [review.md](review.md) and
+[review.json](review.json) for source identities, actual focused checks,
+independent failure controls, repaired findings and incomplete acceptance.

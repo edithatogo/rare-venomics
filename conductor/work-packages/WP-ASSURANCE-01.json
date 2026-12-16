@@ -14,7 +14,7 @@
   ],
   "integrator": "root",
   "branch": "feat/t00-routing-shadow-20261217",
-  "pull_request": null,
+  "pull_request": 370,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -55,7 +55,8 @@
     "conductor/triage-policy.json",
     ".github/workflows/a07-operational-telemetry.yml",
     "conductor/triage-routes.json",
-    "conductor/triage-models.json"
+    "conductor/triage-models.json",
+    "research/qualification/repository-routing-2026-12-17/README.md"
   ],
   "writers": [
     {
@@ -490,6 +491,11 @@
       "kind": "execution",
       "path": "research/qualification/repository-decision-support-2026-12-17/pr-visibility-repair.json",
       "sha256": "ca79538fb24736f8ffe3a6fb32387eefe8b4412b75db4e17c0ba004dcc7c0a09"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/repository-routing-2026-12-17/candidate.json",
+      "sha256": "d01239b1c194419bdde92336edab74ae5c3f38070c296099b103e8ff2c197217"
     }
   ],
   "exclusions": [
