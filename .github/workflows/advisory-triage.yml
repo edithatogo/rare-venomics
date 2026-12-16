@@ -1,0 +1,173 @@
+name: A07 advisory reranker pilot
+
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/advisory-triage.yml'
+      - 'scripts/advisory_triage.py'
+      - 'scripts/advisory_reranker.py'
+      - 'scripts/tests/test_advisory_triage.py'
+      - 'scripts/tests/test_advisory_reranker.py'
+      - 'conductor/triage-candidates.json'
+      - 'conductor/work-packages/*.json'
+      - 'tools/triage-reranker/**'
+      - 'research/qualification/advisory-reranker-2026-12-17/cases.json'
+      - 'research/qualification/advisory-reranker-2026-12-17/expectations.json'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/advisory-triage.yml'
+      - 'scripts/advisory_triage.py'
+      - 'scripts/advisory_reranker.py'
+      - 'scripts/tests/test_advisory_triage.py'
+      - 'scripts/tests/test_advisory_reranker.py'
+      - 'conductor/triage-candidates.json'
+      - 'conductor/work-packages/*.json'
+      - 'tools/triage-reranker/**'
+      - 'research/qualification/advisory-reranker-2026-12-17/cases.json'
+      - 'research/qualification/advisory-reranker-2026-12-17/expectations.json'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: advisory-triage-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  development-evaluation:
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      PYTHONPATH: scripts
+      PYTHONWARNINGS: error
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+      PIP_INDEX_URL: https://pypi.org/simple
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab
+        with:
+          egress-policy: audit
+      - name: Check out candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up optional runtime Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12.16'
+      - name: Run offline contracts without optional dependencies
+        run: >-
+          python -m unittest
+          scripts.tests.test_advisory_triage
+          scripts.tests.test_advisory_reranker
+      - name: Initialise diagnostic output
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import platform
+          from pathlib import Path
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "advisory-triage-out"
+          directory.mkdir()
+          lock = Path("tools/triage-reranker/requirements-linux-x64-py312.lock")
+          record = {
+              "schema_version": 1,
+              "stage": "before_dependency_install",
+              "workflow_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "python": platform.python_version(),
+              "requirements_sha256": hashlib.sha256(lock.read_bytes()).hexdigest(),
+          }
+          (directory / "bootstrap.json").write_text(json.dumps(record, indent=2) + "\n")
+          PY
+      - name: Install isolated hash-locked CPU runtime
+        env:
+          # Show installer warnings normally; project tests and inference keep error.
+          PYTHONWARNINGS: default
+        run: |
+          set -o pipefail
+          python -m venv "$RUNNER_TEMP/advisory-triage-venv"
+          "$RUNNER_TEMP/advisory-triage-venv/bin/python" -m pip install \
+            --require-hashes --only-binary=:all: \
+            -r tools/triage-reranker/requirements-linux-x64-py312.lock 2>&1 | \
+            tee "$RUNNER_TEMP/advisory-triage-out/runtime-install.log"
+          "$RUNNER_TEMP/advisory-triage-venv/bin/python" -m pip check 2>&1 | \
+            tee -a "$RUNNER_TEMP/advisory-triage-out/runtime-install.log"
+      - name: Prepare identical bounded candidates and lexical baseline
+        run: |
+          python scripts/advisory_triage.py prepare \
+            --snapshot research/qualification/advisory-reranker-2026-12-17/cases.json \
+            --catalogue conductor/triage-candidates.json \
+            --repo-root . --top-k 10 \
+            --output "$RUNNER_TEMP/advisory-triage-out/request.json"
+          python scripts/advisory_triage.py finish \
+            --request "$RUNNER_TEMP/advisory-triage-out/request.json" \
+            --output "$RUNNER_TEMP/advisory-triage-out/lexical.json"
+      - name: Run immutable optional CPU reranker
+        run: |
+          "$RUNNER_TEMP/advisory-triage-venv/bin/python" scripts/advisory_reranker.py \
+            --request "$RUNNER_TEMP/advisory-triage-out/request.json" \
+            --model-lock tools/triage-reranker/model-lock.json \
+            --cache-dir "$RUNNER_TEMP/advisory-triage-model" \
+            --output "$RUNNER_TEMP/advisory-triage-out/scores.json"
+          python scripts/advisory_triage.py finish \
+            --request "$RUNNER_TEMP/advisory-triage-out/request.json" \
+            --scores "$RUNNER_TEMP/advisory-triage-out/scores.json" \
+            --output "$RUNNER_TEMP/advisory-triage-out/reranked.json"
+      - name: Evaluate development cases and negative controls
+        run: |
+          python scripts/advisory_triage.py evaluate \
+            --report "$RUNNER_TEMP/advisory-triage-out/lexical.json" \
+            --expectations research/qualification/advisory-reranker-2026-12-17/expectations.json \
+            --output "$RUNNER_TEMP/advisory-triage-out/lexical-evaluation.json"
+          python scripts/advisory_triage.py evaluate \
+            --report "$RUNNER_TEMP/advisory-triage-out/reranked.json" \
+            --expectations research/qualification/advisory-reranker-2026-12-17/expectations.json \
+            --output "$RUNNER_TEMP/advisory-triage-out/reranked-evaluation.json"
+      - name: Publish measured development summary
+        run: |
+          python - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+
+          directory = Path(os.environ["RUNNER_TEMP"]) / "advisory-triage-out"
+          names = ["lexical-evaluation.json", "reranked-evaluation.json", "scores.json"]
+          reports = {name: json.loads((directory / name).read_text()) for name in names}
+          summary = {
+              "scope": "development fixtures; no label-writing qualification",
+              "workflow_revision": os.environ["GITHUB_SHA"],
+              "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "metrics": {name: reports[name]["metrics"] for name in names[:2]},
+              "runtime": reports["scores.json"]["metadata"],
+              "artifacts": {
+                  path.name: hashlib.sha256(path.read_bytes()).hexdigest()
+                  for path in sorted(directory.glob("*.json"))
+              },
+          }
+          payload = json.dumps(summary, indent=2, sort_keys=True)
+          print(payload)
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as handle:
+              handle.write("# Advisory development comparison\n\n")
+              handle.write("Synthetic development cases; no automatic decisions.\n\n")
+              handle.write("```json\n" + payload + "\n```\n")
+          PY
+      - name: Retain actual outputs, including partial failed runs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: advisory-triage-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/advisory-triage-out/
+          if-no-files-found: error
+          retention-days: 14
