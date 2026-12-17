@@ -136,15 +136,15 @@ separate follow-on work. The current package emits no issue labels, changes
 no issue state and introduces no new scientific readiness condition.
 
 ## Measurement contract
-|
+
 | Dimension | Record separately |
 | --- | --- |
-| Native control | Exact expected identifiers and literal values; route and source identity. |
-| Raster control | Recovered vs expected identifiers/values; omissions and invented content. |
-| Table content | Cell values, row retention, header associations and footnotes. |
+| Native control | Exact expected identifiers and literal values; route and source ID. |
+| Raster control | Recovered vs expected IDs/values; omissions and invented content. |
+| Table content | Cell values, row retention, header associations, footnotes. |
 | Table structure | Detected regions, row/column structure vs reference. |
-| Provenance | Correct source, page and region; explicit coordinate system. |
-| Failure and abstention | Failed routes, incomplete output, unreadable inputs, assertions withheld. |
+| Provenance | Correct source, page, region; explicit coordinate system. |
+| Failure and abstention | Failed routes, incomplete output, unreadable inputs, withheld. |
 | Resources | Actual cold/warm runtime and observed memory or disk use. |
 
 An identifier match is not a table-structure score. A recognizer that emits
