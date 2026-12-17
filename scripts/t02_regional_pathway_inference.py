@@ -215,7 +215,7 @@ def load_cpg_effects(path: Path) -> list[dict[str, object]]:
 KABUKI_COMPLETION_PATH = "research/qualification/kabuki-cpg-completion-2026-12-10.json"
 KABUKI_COMPLETION_SHA256 = "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89"
 PROTOCOL_SHA256 = "86911df6d17efa330ac4fc02f20f94bde9b8a86fc5756ab03a38c80929df0417"
-ANALYSIS_SEED = 20261216
+ANALYSIS_SEED = 20261215
 SCOPE_LABEL = "synthetic_method_calibration_only"
 
 
@@ -358,7 +358,7 @@ def _create_synthetic_discovery_probes() -> list[SyntheticProbe]:
             masked = False if dense_control else rng.random() < 0.02
             probes.append(
                 {
-                    "probe_id": f"cg_{probe_idx:04x}",
+                    "probe_id": f"cg{probe_idx:08d}",
                     "chrom": chrom,
                     "pos": pos,
                     "pval": None if masked else pval,
@@ -616,16 +616,9 @@ def run_regional_pathway_analysis(root: Path) -> InferenceBundle:
 
 
 def _sanitize_json_value(value: object) -> object:
-    """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON.
-    Also limit float precision to avoid spurious credit-card-like digit sequences
-    in synthetic calibration artifacts.
-    """
+    """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON."""
     if isinstance(value, float):
-        if math.isnan(value) or math.isinf(value):
-            return None
-        # Limit to 8 significant digits to prevent Luhn-valid digit sequences
-        # that trigger false-positive credit-card detection in synthetic data.
-        return float(f"{value:.8g}")
+        return None if (math.isnan(value) or math.isinf(value)) else value
     if isinstance(value, Mapping):
         mapping_val = cast(Mapping[object, object], value)
         return {str(k): _sanitize_json_value(v) for k, v in mapping_val.items()}
@@ -635,34 +628,9 @@ def _sanitize_json_value(value: object) -> object:
     return value
 
 
-def _sanitize_config_json_value(value: object) -> object:
-    """Recursively convert non-finite floats (NaN/Inf) to None for RFC 8259 JSON.
-    Preserves full float precision for configuration/spec output.
-    """
-    if isinstance(value, float):
-        if math.isnan(value) or math.isinf(value):
-            return None
-        return value
-    if isinstance(value, Mapping):
-        mapping_val = cast(Mapping[object, object], value)
-        return {str(k): _sanitize_config_json_value(v) for k, v in mapping_val.items()}
-    if isinstance(value, (list, tuple)):
-        seq_val = cast(Sequence[object], value)
-        return [_sanitize_config_json_value(item) for item in seq_val]
-    return value
-
-
 def _dumps_strict_json(payload: object, *, indent: int | None = 2) -> str:
     """Serialize payload as strict RFC 8259 JSON with non-finite floats mapped to null."""
     sanitized = _sanitize_json_value(payload)
-    return json.dumps(sanitized, indent=indent, allow_nan=False)
-
-
-def _dumps_config_json(payload: object, *, indent: int | None = 2) -> str:
-    """Serialize configuration/spec payload as strict RFC 8259 JSON with non-finite floats mapped to null.
-    Preserves full float precision (no precision limiting).
-    """
-    sanitized = _sanitize_config_json_value(payload)
     return json.dumps(sanitized, indent=indent, allow_nan=False)
 
 
@@ -905,7 +873,7 @@ def render_readme(
         f"Scope: `{SCOPE_LABEL}`.",
         f"Reference CpG protocol: `{PROTOCOL_SHA256[:16]}...` (86911df6).",
         f"Reference CpG completion: `{KABUKI_COMPLETION_SHA256[:16]}...`.",
-        "No clinical data is read or fitted here; synthetic fixtures\nfor calibration only.",
+        "No clinical data is read or fitted here; synthetic fixtures for calibration only.",
         "Does not promote T02.results. Scientific regional/pathway execution is held.",
         "The CpG reference hashes do not supply regional/pathway admission.",
         "",
@@ -1162,7 +1130,7 @@ def run_freeze_mode(args: argparse.Namespace) -> int:
         "pathway": pathway_cfg,
     }
     (args.out_dir / "inference-config.json").write_text(
-        _dumps_config_json(config_payload, indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(config_payload, indent=2) + "\n", encoding="utf-8"
     )
 
     spec = {
@@ -1191,7 +1159,7 @@ def run_freeze_mode(args: argparse.Namespace) -> int:
         "requires_cohort_admission": True,
     }
     (args.out_dir / "method-spec.json").write_text(
-        _dumps_config_json(spec, indent=2) + "\n", encoding="utf-8"
+        _dumps_strict_json(spec, indent=2) + "\n", encoding="utf-8"
     )
 
     readme = [

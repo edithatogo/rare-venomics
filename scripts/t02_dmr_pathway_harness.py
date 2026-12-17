@@ -350,10 +350,8 @@ def bin_probes_to_regions(
     current_group: list[tuple[int, str, str, float | None]] = []
     current_chrom = normalized[0][3]
     prev_pos = normalized[0][1]
-    bin_index = 0
 
     def flush_group(group: list[tuple[int, str, str, float | None]], chrom_name: str) -> None:
-        nonlocal bin_index
         start_bp = group[0][0]
         end_bp = group[-1][0]
         obs_ids: list[str] = []
@@ -369,7 +367,7 @@ def bin_probes_to_regions(
                 obs_pvals.append(g_pval)
         bins.append(
             {
-                "region_id": f"{chrom_name}_region_{bin_index:03d}",
+                "region_id": f"{chrom_name}:{start_bp}-{end_bp}",
                 "chrom": chrom_name,
                 "start_bp": start_bp,
                 "end_bp": end_bp,
@@ -383,7 +381,6 @@ def bin_probes_to_regions(
                 "imputed": False,
             }
         )
-        bin_index += 1
 
     for _, pos, probe_id, chrom, pval in normalized:
         if not current_group:

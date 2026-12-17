@@ -130,13 +130,13 @@ class ProbeBinningTests(unittest.TestCase):
         ]
         bins = t02.bin_probes_to_regions(probes, max_gap_bp=1000)
         self.assertEqual([b["chrom"] for b in bins], ["chr2", "chr2", "chr10", "chrX"])
-        self.assertEqual(bins[0]["region_id"], "chr2_region_000")
+        self.assertEqual(bins[0]["region_id"], "chr2:1000-2000")
         self.assertEqual(bins[0]["observed_count"], 1)
         self.assertEqual(bins[0]["missing_count"], 1)
         self.assertEqual(bins[0]["missing_probe_ids"], ["p_2b"])
         self.assertFalse(bins[0]["imputed"])
 
-        self.assertEqual(bins[1]["region_id"], "chr2_region_001")
+        self.assertEqual(bins[1]["region_id"], "chr2:3001-3200")
         self.assertEqual(bins[1]["observed_count"], 0)
         self.assertEqual(bins[1]["missing_count"], 2)
         self.assertEqual(bins[1]["missing_probe_ids"], ["p_2c", "chr2:3200"])
