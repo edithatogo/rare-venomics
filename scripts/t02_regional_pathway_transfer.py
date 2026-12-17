@@ -256,20 +256,35 @@ def run_transfer(
                 raise ValueError(f"missing required columns in {path}: {sorted(missing)}")
             if id_key not in reader.fieldnames:
                 raise ValueError(f"missing id column '{id_key}' in {path}")
-            rows = list(reader)
-            for i, row in enumerate(rows):
-                for col in ("effect", "ci_lower", "ci_upper", "p", "bh"):
-                    try:
-                        float(row[col])
-                    except (ValueError, KeyError) as e:
-                        raise ValueError(f"invalid {col} at row {i + 1} in {path}: {e}") from e
+            rows: list[dict[str, Any]] = []
+            for i, row in enumerate(reader):
+                converted: dict[str, Any] = {}
+                for col in reader.fieldnames:
+                    if col in ("effect", "ci_lower", "ci_upper", "p", "bh"):
+                        try:
+                            val = float(row[col])
+                        except (ValueError, KeyError) as e:
+                            raise ValueError(f"invalid {col} at row {i + 1} in {path}: {e}") from e
+                        if not math.isfinite(val):
+                            raise ValueError(
+                                f"non-finite {col} at row {i + 1} in {path}: {row[col]}"
+                            )
+                        converted[col] = val
+                    else:
+                        converted[col] = row[col]
+                # Validate probability bounds for p and bh
+                for col in ("p", "bh"):
+                    val = float(converted[col])
+                    if not 0 <= val <= 1:
+                        raise ValueError(
+                            f"{col} out of bounds [0,1] at row {i + 1} in {path}: {val}"
+                        )
+                rows.append(converted)
             return rows
 
     def load_selection(path: Path) -> list[str]:
         with path.open(encoding="utf-8") as f:
             ids = [line.strip() for line in f if line.strip()]
-        if not ids:
-            raise ValueError(f"empty selection file: {path}")
         if len(set(ids)) != len(ids):
             raise ValueError(f"duplicate ids in selection file: {path}")
         return ids

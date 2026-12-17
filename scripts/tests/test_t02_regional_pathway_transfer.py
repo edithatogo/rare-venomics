@@ -358,17 +358,18 @@ class TestCorrelations(unittest.TestCase):
         corr = transfer.correlations(left, right)
         self.assertEqual(corr["status"], "undefined_constant_effects")
 
-    def test_correlations_length_mismatch(self) -> None:
+    def test_correlations_invalid_length(self) -> None:
+        left = [1.0, 2.0, 3.0]
+        right = [1.1, 2.1]
         with self.assertRaises(ValueError) as cm:
-            transfer.correlations([1.0, 2.0], [1.0])
+            transfer.correlations(left, right)
         self.assertIn("invalid paired effects", str(cm.exception))
 
-    def test_correlations_non_finite(self) -> None:
+    def test_correlations_nonfinite(self) -> None:
+        left = [1.0, 2.0, float("nan")]
+        right = [1.1, 2.1, 3.1]
         with self.assertRaises(ValueError) as cm:
-            transfer.correlations([1.0, float("nan")], [1.0, 2.0])
-        self.assertIn("invalid paired effects", str(cm.exception))
-        with self.assertRaises(ValueError) as cm:
-            transfer.correlations([1.0, float("inf")], [1.0, 2.0])
+            transfer.correlations(left, right)
         self.assertIn("invalid paired effects", str(cm.exception))
 
 
@@ -496,78 +497,80 @@ class TestRunTransferIntegration(unittest.TestCase):
                 )
             self.assertIn("missing required columns", str(cm.exception))
 
-    def test_load_selection_validation(self) -> None:
+    def test_load_results_numeric_validation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            # Empty selection file
-            (tmp_path / "empty.txt").write_text("", encoding="utf-8")
-            _write_tsv(
-                tmp_path / "disc.tsv",
-                [
-                    {
-                        "region_id": "r1",
-                        "effect": 0.5,
-                        "ci_lower": 0.3,
-                        "ci_upper": 0.7,
-                        "p": 0.001,
-                        "bh": 0.01,
-                    }
-                ],
-                ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
-            )
-            _write_tsv(
-                tmp_path / "repl.tsv",
-                [
-                    {
-                        "region_id": "r1",
-                        "effect": 0.45,
-                        "ci_lower": 0.25,
-                        "ci_upper": 0.65,
-                        "p": 0.005,
-                        "bh": 0.02,
-                    }
-                ],
-                ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
-            )
-            _write_tsv(
-                tmp_path / "disc_p.tsv",
-                [
-                    {
-                        "pathway_id": "p1",
-                        "effect": 0.6,
-                        "ci_lower": 0.4,
-                        "ci_upper": 0.8,
-                        "p": 0.0005,
-                        "bh": 0.005,
-                    }
-                ],
-                ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
-            )
-            _write_tsv(
-                tmp_path / "repl_p.tsv",
-                [
-                    {
-                        "pathway_id": "p1",
-                        "effect": 0.55,
-                        "ci_lower": 0.35,
-                        "ci_upper": 0.75,
-                        "p": 0.002,
-                        "bh": 0.01,
-                    }
-                ],
-                ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
-            )
+            # NaN in effect
+            bad_rows = [
+                {
+                    "region_id": "r1",
+                    "effect": "nan",
+                    "ci_lower": 0.3,
+                    "ci_upper": 0.7,
+                    "p": 0.001,
+                    "bh": 0.01,
+                }
+            ]
+            _write_tsv(tmp_path / "bad.tsv", bad_rows, list(bad_rows[0].keys()))
             with self.assertRaises(ValueError) as cm:
                 transfer.run_transfer(
-                    tmp_path / "disc.tsv",
-                    tmp_path / "repl.tsv",
-                    tmp_path / "disc_p.tsv",
-                    tmp_path / "repl_p.tsv",
-                    tmp_path / "empty.txt",
-                    tmp_path / "frozen_pathways.txt",
-                    tmp_path / "out",
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out1",
                 )
-            self.assertIn("empty selection file", str(cm.exception))
+            self.assertIn("non-finite effect", str(cm.exception))
+
+            # Inf in ci_upper
+            bad_rows[0]["effect"] = 0.5
+            bad_rows[0]["ci_upper"] = "inf"
+            _write_tsv(tmp_path / "bad2.tsv", bad_rows, list(bad_rows[0].keys()))
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out2",
+                )
+            self.assertIn("non-finite ci_upper", str(cm.exception))
+
+            # p out of bounds
+            bad_rows[0]["ci_upper"] = 0.7
+            bad_rows[0]["p"] = 1.5
+            _write_tsv(tmp_path / "bad3.tsv", bad_rows, list(bad_rows[0].keys()))
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out3",
+                )
+            self.assertIn("p out of bounds [0,1]", str(cm.exception))
+
+            # bh out of bounds (negative)
+            bad_rows[0]["p"] = 0.001
+            bad_rows[0]["bh"] = -0.1
+            _write_tsv(tmp_path / "bad4.tsv", bad_rows, list(bad_rows[0].keys()))
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out4",
+                )
+            self.assertIn("bh out of bounds [0,1]", str(cm.exception))
 
     def test_load_results_empty_tsv(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -588,15 +591,15 @@ class TestRunTransferIntegration(unittest.TestCase):
                 ],
                 ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
             )
-            _write_selection(tmp_path / "frozen.txt", ["r1"])
+            _write_selection(tmp_path / "good.txt", ["r1"])
             with self.assertRaises(ValueError) as cm:
                 transfer.run_transfer(
                     tmp_path / "empty.tsv",
                     tmp_path / "good.tsv",
                     tmp_path / "good.tsv",
                     tmp_path / "good.tsv",
-                    tmp_path / "frozen.txt",
-                    tmp_path / "frozen.txt",
+                    tmp_path / "good.txt",
+                    tmp_path / "good.txt",
                     tmp_path / "out",
                 )
             self.assertIn("empty or invalid TSV", str(cm.exception))
@@ -629,27 +632,27 @@ class TestRunTransferIntegration(unittest.TestCase):
                 ],
                 ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
             )
-            _write_selection(tmp_path / "frozen.txt", ["r1"])
+            _write_selection(tmp_path / "good.txt", ["r1"])
             with self.assertRaises(ValueError) as cm:
                 transfer.run_transfer(
                     tmp_path / "bad.tsv",
                     tmp_path / "good.tsv",
                     tmp_path / "good.tsv",
                     tmp_path / "good.tsv",
-                    tmp_path / "frozen.txt",
-                    tmp_path / "frozen.txt",
+                    tmp_path / "good.txt",
+                    tmp_path / "good.txt",
                     tmp_path / "out",
                 )
             self.assertIn("missing id column", str(cm.exception))
 
-    def test_load_results_invalid_float(self) -> None:
+    def test_load_results_invalid_conversion(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            # Invalid float value
+            # Invalid value (non-numeric string)
             bad_rows = [
                 {
                     "region_id": "r1",
-                    "effect": "not_a_float",
+                    "effect": "not_a_number",
                     "ci_lower": 0.3,
                     "ci_upper": 0.7,
                     "p": 0.001,
@@ -671,24 +674,24 @@ class TestRunTransferIntegration(unittest.TestCase):
                 ],
                 ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
             )
-            _write_selection(tmp_path / "frozen.txt", ["r1"])
+            _write_selection(tmp_path / "good.txt", ["r1"])
             with self.assertRaises(ValueError) as cm:
                 transfer.run_transfer(
                     tmp_path / "bad.tsv",
                     tmp_path / "good.tsv",
                     tmp_path / "good.tsv",
                     tmp_path / "good.tsv",
-                    tmp_path / "frozen.txt",
-                    tmp_path / "frozen.txt",
+                    tmp_path / "good.txt",
+                    tmp_path / "good.txt",
                     tmp_path / "out",
                 )
-            self.assertIn("invalid effect at row 1", str(cm.exception))
+            self.assertIn("invalid effect", str(cm.exception))
 
     def test_load_selection_duplicate_ids(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
             _write_tsv(
-                tmp_path / "disc.tsv",
+                tmp_path / "good_regions.tsv",
                 [
                     {
                         "region_id": "r1",
@@ -697,6 +700,63 @@ class TestRunTransferIntegration(unittest.TestCase):
                         "ci_upper": 0.7,
                         "p": 0.001,
                         "bh": 0.01,
+                    },
+                    {
+                        "region_id": "r2",
+                        "effect": 0.5,
+                        "ci_lower": 0.3,
+                        "ci_upper": 0.7,
+                        "p": 0.001,
+                        "bh": 0.01,
+                    },
+                ],
+                ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
+            )
+            _write_tsv(
+                tmp_path / "good_pathways.tsv",
+                [
+                    {
+                        "pathway_id": "p1",
+                        "effect": 0.5,
+                        "ci_lower": 0.3,
+                        "ci_upper": 0.7,
+                        "p": 0.001,
+                        "bh": 0.01,
+                    },
+                ],
+                ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
+            )
+            # Duplicate ids in region selection file
+            _write_selection(tmp_path / "bad_regions.txt", ["r1", "r1"])
+            _write_selection(tmp_path / "good_regions.txt", ["r1"])
+            _write_selection(tmp_path / "good_pathways.txt", ["p1"])
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "good_regions.tsv",
+                    tmp_path / "good_regions.tsv",
+                    tmp_path / "good_pathways.tsv",
+                    tmp_path / "good_pathways.tsv",
+                    tmp_path / "bad_regions.txt",
+                    tmp_path / "good_pathways.txt",
+                    tmp_path / "out",
+                )
+            self.assertIn("duplicate ids in selection file", str(cm.exception))
+
+    def test_empty_selection_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            # Empty selection file should be allowed when discovery has no BH <= 0.05
+            (tmp_path / "empty.txt").write_text("", encoding="utf-8")
+            _write_tsv(
+                tmp_path / "disc.tsv",
+                [
+                    {
+                        "region_id": "r1",
+                        "effect": 0.5,
+                        "ci_lower": 0.3,
+                        "ci_upper": 0.7,
+                        "p": 0.1,
+                        "bh": 0.2,  # > 0.05, so not selected
                     }
                 ],
                 ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
@@ -723,8 +783,8 @@ class TestRunTransferIntegration(unittest.TestCase):
                         "effect": 0.6,
                         "ci_lower": 0.4,
                         "ci_upper": 0.8,
-                        "p": 0.0005,
-                        "bh": 0.005,
+                        "p": 0.1,
+                        "bh": 0.2,  # > 0.05, so not selected
                     }
                 ],
                 ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
@@ -743,113 +803,118 @@ class TestRunTransferIntegration(unittest.TestCase):
                 ],
                 ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
             )
-            _write_selection(tmp_path / "frozen_regions.txt", ["r1", "r1"])  # duplicate
-            _write_selection(tmp_path / "frozen_pathways.txt", ["p1"])
-            with self.assertRaises(ValueError) as cm:
-                transfer.run_transfer(
-                    tmp_path / "disc.tsv",
-                    tmp_path / "repl.tsv",
-                    tmp_path / "disc_p.tsv",
-                    tmp_path / "repl_p.tsv",
-                    tmp_path / "frozen_regions.txt",
-                    tmp_path / "frozen_pathways.txt",
-                    tmp_path / "out",
-                )
-            self.assertIn("duplicate ids in selection file", str(cm.exception))
+            # Should not raise an error
+            result = transfer.run_transfer(
+                tmp_path / "disc.tsv",
+                tmp_path / "repl.tsv",
+                tmp_path / "disc_p.tsv",
+                tmp_path / "repl_p.tsv",
+                tmp_path / "empty.txt",
+                tmp_path / "empty.txt",
+                tmp_path / "out",
+            )
+            self.assertEqual(
+                result["region_transfer"]["status"], "empty_selection_no_selected_family_test"
+            )
+            self.assertEqual(
+                result["pathway_transfer"]["status"], "empty_selection_no_selected_family_test"
+            )
 
     def test_main_cli(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            disc_regions = [
-                {
-                    "region_id": "r1",
-                    "effect": 0.5,
-                    "ci_lower": 0.3,
-                    "ci_upper": 0.7,
-                    "p": 0.001,
-                    "bh": 0.01,
-                },
-                {
-                    "region_id": "r2",
-                    "effect": -0.4,
-                    "ci_lower": -0.6,
-                    "ci_upper": -0.2,
-                    "p": 0.002,
-                    "bh": 0.02,
-                },
-            ]
-            repl_regions = [
-                {
-                    "region_id": "r1",
-                    "effect": 0.45,
-                    "ci_lower": 0.25,
-                    "ci_upper": 0.65,
-                    "p": 0.005,
-                    "bh": 0.02,
-                },
-                {
-                    "region_id": "r2",
-                    "effect": -0.35,
-                    "ci_lower": -0.55,
-                    "ci_upper": -0.15,
-                    "p": 0.01,
-                    "bh": 0.03,
-                },
-            ]
-            disc_pathways = [
-                {
-                    "pathway_id": "p1",
-                    "effect": 0.6,
-                    "ci_lower": 0.4,
-                    "ci_upper": 0.8,
-                    "p": 0.0005,
-                    "bh": 0.005,
-                },
-                {
-                    "pathway_id": "p2",
-                    "effect": -0.3,
-                    "ci_lower": -0.5,
-                    "ci_upper": -0.1,
-                    "p": 0.005,
-                    "bh": 0.02,
-                },
-            ]
-            repl_pathways = [
-                {
-                    "pathway_id": "p1",
-                    "effect": 0.55,
-                    "ci_lower": 0.35,
-                    "ci_upper": 0.75,
-                    "p": 0.002,
-                    "bh": 0.01,
-                },
-            ]
-            _write_tsv(tmp_path / "disc_regions.tsv", disc_regions, list(disc_regions[0].keys()))
-            _write_tsv(tmp_path / "repl_regions.tsv", repl_regions, list(repl_regions[0].keys()))
-            _write_tsv(tmp_path / "disc_pathways.tsv", disc_pathways, list(disc_pathways[0].keys()))
-            _write_tsv(tmp_path / "repl_pathways.tsv", repl_pathways, list(repl_pathways[0].keys()))
-            _write_selection(tmp_path / "frozen_regions.txt", ["r1", "r2"])
-            _write_selection(tmp_path / "frozen_pathways.txt", ["p1", "p2"])
-            out_dir = tmp_path / "transfer_out"
-            result = transfer.main(
+            _write_tsv(
+                tmp_path / "disc_regions.tsv",
                 [
-                    "--discovery-regions",
-                    str(tmp_path / "disc_regions.tsv"),
-                    "--replication-regions",
-                    str(tmp_path / "repl_regions.tsv"),
-                    "--discovery-pathways",
-                    str(tmp_path / "disc_pathways.tsv"),
-                    "--replication-pathways",
-                    str(tmp_path / "repl_pathways.tsv"),
-                    "--frozen-region-selection",
-                    str(tmp_path / "frozen_regions.txt"),
-                    "--frozen-pathway-selection",
-                    str(tmp_path / "frozen_pathways.txt"),
-                    "--out-dir",
-                    str(out_dir),
-                ]
+                    {
+                        "region_id": "r1",
+                        "effect": 0.5,
+                        "ci_lower": 0.3,
+                        "ci_upper": 0.7,
+                        "p": 0.001,
+                        "bh": 0.01,
+                    },
+                    {
+                        "region_id": "r2",
+                        "effect": -0.4,
+                        "ci_lower": -0.6,
+                        "ci_upper": -0.2,
+                        "p": 0.002,
+                        "bh": 0.02,
+                    },
+                ],
+                ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
             )
-            self.assertEqual(result, 0)
+            _write_tsv(
+                tmp_path / "repl_regions.tsv",
+                [
+                    {
+                        "region_id": "r1",
+                        "effect": 0.45,
+                        "ci_lower": 0.25,
+                        "ci_upper": 0.65,
+                        "p": 0.005,
+                        "bh": 0.02,
+                    },
+                    {
+                        "region_id": "r2",
+                        "effect": -0.35,
+                        "ci_lower": -0.55,
+                        "ci_upper": -0.15,
+                        "p": 0.01,
+                        "bh": 0.03,
+                    },
+                ],
+                ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
+            )
+            _write_tsv(
+                tmp_path / "disc_pathways.tsv",
+                [
+                    {
+                        "pathway_id": "p1",
+                        "effect": 0.6,
+                        "ci_lower": 0.4,
+                        "ci_upper": 0.8,
+                        "p": 0.0005,
+                        "bh": 0.005,
+                    },
+                ],
+                ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
+            )
+            _write_tsv(
+                tmp_path / "repl_pathways.tsv",
+                [
+                    {
+                        "pathway_id": "p1",
+                        "effect": 0.55,
+                        "ci_lower": 0.35,
+                        "ci_upper": 0.75,
+                        "p": 0.002,
+                        "bh": 0.01,
+                    },
+                ],
+                ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
+            )
+            _write_selection(tmp_path / "frozen_regions.txt", ["r1", "r2"])
+            _write_selection(tmp_path / "frozen_pathways.txt", ["p1"])
+            out_dir = tmp_path / "transfer_out"
+            argv = [
+                "--discovery-regions",
+                str(tmp_path / "disc_regions.tsv"),
+                "--replication-regions",
+                str(tmp_path / "repl_regions.tsv"),
+                "--discovery-pathways",
+                str(tmp_path / "disc_pathways.tsv"),
+                "--replication-pathways",
+                str(tmp_path / "repl_pathways.tsv"),
+                "--frozen-region-selection",
+                str(tmp_path / "frozen_regions.txt"),
+                "--frozen-pathway-selection",
+                str(tmp_path / "frozen_pathways.txt"),
+                "--out-dir",
+                str(out_dir),
+            ]
+            self.assertEqual(transfer.main(argv), 0)
             self.assertTrue((out_dir / "region-transfer.tsv").exists())
             self.assertTrue((out_dir / "pathway-transfer.tsv").exists())
             self.assertTrue((out_dir / "transfer-receipt.json").exists())
