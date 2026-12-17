@@ -72,6 +72,11 @@ jobs:
             tools/document-intake/model-lock.json tools/document-intake/uv.lock \
             > "$OUT/source-sha256.txt"
           python --version > "$OUT/python-version.txt"
+      - name: Remove Microsoft apt sources (pre-configured on ubuntu-24.04 runner)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/azure-cli.list || true
       - name: Install native document utilities
         id: native
         shell: bash
