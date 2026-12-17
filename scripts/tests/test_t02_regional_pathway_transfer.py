@@ -483,10 +483,85 @@ class TestRunTransferIntegration(unittest.TestCase):
                 )
             self.assertIn("missing required columns", str(cm.exception))
 
-    def test_load_selection_validation(self) -> None:
+    def test_load_results_numeric_validation(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)
-            # Empty selection file
+            # NaN in effect
+            bad_rows = [
+                {
+                    "region_id": "r1",
+                    "effect": "nan",
+                    "ci_lower": 0.3,
+                    "ci_upper": 0.7,
+                    "p": 0.001,
+                    "bh": 0.01,
+                }
+            ]
+            _write_tsv(tmp_path / "bad.tsv", bad_rows, list(bad_rows[0].keys()))
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out1",
+                )
+            self.assertIn("non-finite effect", str(cm.exception))
+
+            # Inf in ci_upper
+            bad_rows[0]["effect"] = 0.5
+            bad_rows[0]["ci_upper"] = "inf"
+            _write_tsv(tmp_path / "bad2.tsv", bad_rows, list(bad_rows[0].keys()))
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad2.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out2",
+                )
+            self.assertIn("non-finite ci_upper", str(cm.exception))
+
+            # p out of bounds
+            bad_rows[0]["ci_upper"] = 0.7
+            bad_rows[0]["p"] = 1.5
+            _write_tsv(tmp_path / "bad3.tsv", bad_rows, list(bad_rows[0].keys()))
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad3.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out3",
+                )
+            self.assertIn("p out of bounds [0,1]", str(cm.exception))
+
+            # bh out of bounds (negative)
+            bad_rows[0]["p"] = 0.001
+            bad_rows[0]["bh"] = -0.1
+            _write_tsv(tmp_path / "bad4.tsv", bad_rows, list(bad_rows[0].keys()))
+            with self.assertRaises(ValueError) as cm:
+                transfer.run_transfer(
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad4.tsv",
+                    tmp_path / "bad.txt",
+                    tmp_path / "bad.txt",
+                    tmp_path / "out4",
+                )
+            self.assertIn("bh out of bounds [0,1]", str(cm.exception))
+
+    def test_empty_selection_allowed(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            # Empty selection file should be allowed when discovery has no BH <= 0.05
             (tmp_path / "empty.txt").write_text("", encoding="utf-8")
             _write_tsv(
                 tmp_path / "disc.tsv",
@@ -496,8 +571,8 @@ class TestRunTransferIntegration(unittest.TestCase):
                         "effect": 0.5,
                         "ci_lower": 0.3,
                         "ci_upper": 0.7,
-                        "p": 0.001,
-                        "bh": 0.01,
+                        "p": 0.1,
+                        "bh": 0.2,  # > 0.05, so not selected
                     }
                 ],
                 ["region_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
@@ -524,8 +599,8 @@ class TestRunTransferIntegration(unittest.TestCase):
                         "effect": 0.6,
                         "ci_lower": 0.4,
                         "ci_upper": 0.8,
-                        "p": 0.0005,
-                        "bh": 0.005,
+                        "p": 0.1,
+                        "bh": 0.2,  # > 0.05, so not selected
                     }
                 ],
                 ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
@@ -544,17 +619,22 @@ class TestRunTransferIntegration(unittest.TestCase):
                 ],
                 ["pathway_id", "effect", "ci_lower", "ci_upper", "p", "bh"],
             )
-            with self.assertRaises(ValueError) as cm:
-                transfer.run_transfer(
-                    tmp_path / "disc.tsv",
-                    tmp_path / "repl.tsv",
-                    tmp_path / "disc_p.tsv",
-                    tmp_path / "repl_p.tsv",
-                    tmp_path / "empty.txt",
-                    tmp_path / "frozen_pathways.txt",
-                    tmp_path / "out",
-                )
-            self.assertIn("empty selection file", str(cm.exception))
+            # Should not raise an error
+            result = transfer.run_transfer(
+                tmp_path / "disc.tsv",
+                tmp_path / "repl.tsv",
+                tmp_path / "disc_p.tsv",
+                tmp_path / "repl_p.tsv",
+                tmp_path / "empty.txt",
+                tmp_path / "empty.txt",
+                tmp_path / "out",
+            )
+            self.assertEqual(
+                result["region_transfer"]["status"], "empty_selection_no_selected_family_test"
+            )
+            self.assertEqual(
+                result["pathway_transfer"]["status"], "empty_selection_no_selected_family_test"
+            )
 
 
 if __name__ == "__main__":

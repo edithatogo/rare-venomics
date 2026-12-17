@@ -260,16 +260,23 @@ def run_transfer(
             for i, row in enumerate(rows):
                 for col in ("effect", "ci_lower", "ci_upper", "p", "bh"):
                     try:
-                        float(row[col])
+                        val = float(row[col])
                     except (ValueError, KeyError) as e:
                         raise ValueError(f"invalid {col} at row {i + 1} in {path}: {e}") from e
+                    if not math.isfinite(val):
+                        raise ValueError(f"non-finite {col} at row {i + 1} in {path}: {row[col]}")
+                # Validate probability bounds for p and bh
+                for col in ("p", "bh"):
+                    val = float(row[col])
+                    if not 0 <= val <= 1:
+                        raise ValueError(
+                            f"{col} out of bounds [0,1] at row {i + 1} in {path}: {val}"
+                        )
             return rows
 
     def load_selection(path: Path) -> list[str]:
         with path.open(encoding="utf-8") as f:
             ids = [line.strip() for line in f if line.strip()]
-        if not ids:
-            raise ValueError(f"empty selection file: {path}")
         if len(set(ids)) != len(ids):
             raise ValueError(f"duplicate ids in selection file: {path}")
         return ids
