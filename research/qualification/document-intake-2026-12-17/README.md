@@ -139,12 +139,12 @@ no issue state and introduces no new scientific readiness condition.
 
 | Dimension | Record separately |
 | --- | --- |
-| Native control | Exact expected identifiers and literal values; route and source ID. |
-| Raster control | Recovered vs expected IDs/values; omissions and invented content. |
+| Native control | Expected identifiers and literal values; route, source ID. |
+| Raster control | Recovered vs expected IDs/values; omissions and invented. |
 | Table content | Cell values, row retention, header associations, footnotes. |
 | Table structure | Detected regions, row/column structure vs reference. |
 | Provenance | Correct source, page, region; explicit coordinate system. |
-| Failure and abstention | Failed routes, incomplete output, unreadable inputs, withheld. |
+| Failure and abstention | Failed routes, incomplete output, unreadable. |
 | Resources | Actual cold/warm runtime and observed memory or disk use. |
 
 An identifier match is not a table-structure score. A recognizer that emits
