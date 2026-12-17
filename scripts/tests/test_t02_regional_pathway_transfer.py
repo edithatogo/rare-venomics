@@ -1,0 +1,464 @@
+#!/usr/bin/env python3
+"""Offline unit tests for T02 regional/pathway E2/E3 transfer."""
+
+from __future__ import annotations
+
+import csv
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import t02_regional_pathway_transfer as transfer
+
+
+def _write_tsv(path: Path, rows: list[dict[str, Any]], fieldnames: list[str]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames, delimiter="\t")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def _write_selection(path: Path, ids: list[str]) -> None:
+    path.write_text("\n".join(ids) + "\n", encoding="utf-8")
+
+
+class TestTransferFamily(unittest.TestCase):
+    def test_transfer_family_basic(self) -> None:
+        discovery = [
+            {
+                "region_id": "r1",
+                "effect": 0.5,
+                "ci_lower": 0.3,
+                "ci_upper": 0.7,
+                "p": 0.001,
+                "bh": 0.01,
+            },
+            {
+                "region_id": "r2",
+                "effect": -0.4,
+                "ci_lower": -0.6,
+                "ci_upper": -0.2,
+                "p": 0.002,
+                "bh": 0.02,
+            },
+            {
+                "region_id": "r3",
+                "effect": 0.1,
+                "ci_lower": -0.1,
+                "ci_upper": 0.3,
+                "p": 0.02,
+                "bh": 0.03,
+            },
+            {
+                "region_id": "r4",
+                "effect": 0.2,
+                "ci_lower": 0.0,
+                "ci_upper": 0.4,
+                "p": 0.1,
+                "bh": 0.2,
+            },
+            {
+                "region_id": "r5",
+                "effect": -0.1,
+                "ci_lower": -0.3,
+                "ci_upper": 0.1,
+                "p": 0.3,
+                "bh": 0.4,
+            },
+        ]
+        replication = [
+            {
+                "region_id": "r1",
+                "effect": 0.45,
+                "ci_lower": 0.25,
+                "ci_upper": 0.65,
+                "p": 0.005,
+                "bh": 0.02,
+            },
+            {
+                "region_id": "r2",
+                "effect": -0.35,
+                "ci_lower": -0.55,
+                "ci_upper": -0.15,
+                "p": 0.01,
+                "bh": 0.03,
+            },
+            {
+                "region_id": "r3",
+                "effect": 0.08,
+                "ci_lower": -0.12,
+                "ci_upper": 0.28,
+                "p": 0.03,
+                "bh": 0.04,
+            },
+            {
+                "region_id": "r4",
+                "effect": 0.15,
+                "ci_lower": -0.05,
+                "ci_upper": 0.35,
+                "p": 0.2,
+                "bh": 0.3,
+            },
+            {
+                "region_id": "r5",
+                "effect": -0.05,
+                "ci_lower": -0.25,
+                "ci_upper": 0.15,
+                "p": 0.6,
+                "bh": 0.7,
+            },
+        ]
+        selected = ["r1", "r2", "r3"]
+        rows, summary = transfer.transfer_family(discovery, replication, selected)
+        self.assertEqual(len(rows), 3)
+        self.assertEqual(summary["discovery_tested"], 5)
+        self.assertEqual(summary["replication_tested"], 5)
+        self.assertEqual(summary["discovery_selected"], 3)
+        self.assertEqual(summary["replication_eligible"], 3)
+        self.assertEqual(summary["replication_missing"], 0)
+        self.assertEqual(summary["selected_family_bh_le_0_05"], 3)
+        self.assertEqual(summary["same_direction"], 3)
+        self.assertEqual(summary["opposite_direction"], 0)
+        self.assertEqual(summary["zero_effect_pairs"], 0)
+        self.assertEqual(summary["direction_denominator"], 3)
+        self.assertEqual(summary["direction_agreement"], 1.0)
+        self.assertEqual(summary["correlation"]["status"], "descriptive_only")
+        self.assertEqual(summary["correlation"]["pairs"], 3)
+
+    def test_transfer_family_missing_replication(self) -> None:
+        discovery = [
+            {
+                "region_id": "r1",
+                "effect": 0.5,
+                "ci_lower": 0.3,
+                "ci_upper": 0.7,
+                "p": 0.001,
+                "bh": 0.01,
+            },
+            {
+                "region_id": "r2",
+                "effect": -0.4,
+                "ci_lower": -0.6,
+                "ci_upper": -0.2,
+                "p": 0.002,
+                "bh": 0.02,
+            },
+        ]
+        replication = [
+            {
+                "region_id": "r1",
+                "effect": 0.45,
+                "ci_lower": 0.25,
+                "ci_upper": 0.65,
+                "p": 0.005,
+                "bh": 0.02,
+            },
+        ]
+        selected = ["r1", "r2"]
+        rows, summary = transfer.transfer_family(discovery, replication, selected)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(summary["replication_eligible"], 1)
+        self.assertEqual(summary["replication_missing"], 1)
+        r1_row = next(r for r in rows if r["id"] == "r1")
+        self.assertEqual(r1_row["replication_status"], "eligible")
+        r2_row = next(r for r in rows if r["id"] == "r2")
+        self.assertEqual(r2_row["replication_status"], "not_eligible")
+
+    def test_transfer_family_opposite_direction(self) -> None:
+        discovery = [
+            {
+                "region_id": "r1",
+                "effect": 0.5,
+                "ci_lower": 0.3,
+                "ci_upper": 0.7,
+                "p": 0.001,
+                "bh": 0.01,
+            },
+            {
+                "region_id": "r2",
+                "effect": -0.4,
+                "ci_lower": -0.6,
+                "ci_upper": -0.2,
+                "p": 0.002,
+                "bh": 0.02,
+            },
+        ]
+        replication = [
+            {
+                "region_id": "r1",
+                "effect": -0.3,
+                "ci_lower": -0.5,
+                "ci_upper": -0.1,
+                "p": 0.01,
+                "bh": 0.03,
+            },
+            {
+                "region_id": "r2",
+                "effect": 0.2,
+                "ci_lower": 0.0,
+                "ci_upper": 0.4,
+                "p": 0.05,
+                "bh": 0.1,
+            },
+        ]
+        selected = ["r1", "r2"]
+        rows, summary = transfer.transfer_family(discovery, replication, selected)
+        self.assertEqual(summary["same_direction"], 0)
+        self.assertEqual(summary["opposite_direction"], 2)
+        self.assertEqual(summary["direction_agreement"], 0.0)
+
+    def test_transfer_family_zero_effect(self) -> None:
+        discovery = [
+            {
+                "region_id": "r1",
+                "effect": 0.0,
+                "ci_lower": -0.2,
+                "ci_upper": 0.2,
+                "p": 0.01,
+                "bh": 0.02,
+            },
+        ]
+        replication = [
+            {
+                "region_id": "r1",
+                "effect": 0.1,
+                "ci_lower": -0.1,
+                "ci_upper": 0.3,
+                "p": 0.3,
+                "bh": 0.5,
+            },
+        ]
+        selected = ["r1"]
+        rows, summary = transfer.transfer_family(discovery, replication, selected)
+        self.assertEqual(summary["zero_effect_pairs"], 1)
+        self.assertEqual(summary["direction_denominator"], 0)
+        self.assertIsNone(summary["direction_agreement"])
+
+    def test_transfer_family_invalid_selection(self) -> None:
+        discovery = [
+            {
+                "region_id": "r1",
+                "effect": 0.5,
+                "ci_lower": 0.3,
+                "ci_upper": 0.7,
+                "p": 0.001,
+                "bh": 0.01,
+            },
+        ]
+        replication = [
+            {
+                "region_id": "r1",
+                "effect": 0.45,
+                "ci_lower": 0.25,
+                "ci_upper": 0.65,
+                "p": 0.005,
+                "bh": 0.02,
+            },
+        ]
+        selected = ["r2"]
+        with self.assertRaises(ValueError) as cm:
+            transfer.transfer_family(discovery, replication, selected)
+        self.assertIn("selection differs", str(cm.exception))
+
+    def test_transfer_family_duplicate_discovery(self) -> None:
+        discovery = [
+            {
+                "region_id": "r1",
+                "effect": 0.5,
+                "ci_lower": 0.3,
+                "ci_upper": 0.7,
+                "p": 0.001,
+                "bh": 0.01,
+            },
+            {
+                "region_id": "r1",
+                "effect": 0.4,
+                "ci_lower": 0.2,
+                "ci_upper": 0.6,
+                "p": 0.002,
+                "bh": 0.02,
+            },
+        ]
+        replication = [
+            {
+                "region_id": "r1",
+                "effect": 0.45,
+                "ci_lower": 0.25,
+                "ci_upper": 0.65,
+                "p": 0.005,
+                "bh": 0.02,
+            },
+        ]
+        selected = ["r1"]
+        with self.assertRaises(ValueError) as cm:
+            transfer.transfer_family(discovery, replication, selected)
+        self.assertIn("duplicate fitted feature", str(cm.exception))
+
+
+class TestAdjustBH(unittest.TestCase):
+    def test_adjust_bh_basic(self) -> None:
+        pvals = [0.01, 0.02, 0.03, 0.04, 0.05]
+        adjusted = transfer.adjust_bh(pvals)
+        self.assertEqual(len(adjusted), 5)
+        self.assertTrue(all(a >= p for a, p in zip(adjusted, pvals, strict=False)))
+        # BH adjusted p-values are monotonic non-decreasing in original order
+        self.assertTrue(all(adjusted[i] <= adjusted[i + 1] for i in range(len(adjusted) - 1)))
+
+    def test_adjust_bh_ties(self) -> None:
+        pvals = [0.01, 0.01, 0.02]
+        adjusted = transfer.adjust_bh(pvals)
+        self.assertEqual(adjusted[0], adjusted[1])
+
+    def test_adjust_bh_invalid(self) -> None:
+        with self.assertRaises(ValueError):
+            transfer.adjust_bh([0.01, 1.5])
+        with self.assertRaises(ValueError):
+            transfer.adjust_bh([0.01, float("nan")])
+
+
+class TestAverageRanks(unittest.TestCase):
+    def test_average_ranks_basic(self) -> None:
+        values = [1.0, 2.0, 3.0]
+        ranks = transfer.average_ranks(values)
+        self.assertEqual(ranks, [1.0, 2.0, 3.0])
+
+    def test_average_ranks_ties(self) -> None:
+        values = [1.0, 1.0, 2.0]
+        ranks = transfer.average_ranks(values)
+        self.assertEqual(ranks, [1.5, 1.5, 3.0])
+
+    def test_average_ranks_invalid(self) -> None:
+        with self.assertRaises(ValueError):
+            transfer.average_ranks([1.0, float("nan")])
+
+
+class TestCorrelations(unittest.TestCase):
+    def test_correlations_basic(self) -> None:
+        left = [1.0, 2.0, 3.0, 4.0, 5.0]
+        right = [1.1, 2.1, 2.9, 4.1, 5.0]
+        corr = transfer.correlations(left, right)
+        self.assertEqual(corr["status"], "descriptive_only")
+        self.assertEqual(corr["pairs"], 5)
+        self.assertGreater(corr["pearson"], 0.9)
+        self.assertGreater(corr["spearman"], 0.9)
+
+    def test_correlations_few_pairs(self) -> None:
+        left = [1.0, 2.0]
+        right = [1.1, 2.1]
+        corr = transfer.correlations(left, right)
+        self.assertEqual(corr["status"], "undefined_fewer_than_three_pairs")
+        self.assertEqual(corr["pairs"], 2)
+
+    def test_correlations_constant(self) -> None:
+        left = [1.0, 1.0, 1.0]
+        right = [2.0, 3.0, 4.0]
+        corr = transfer.correlations(left, right)
+        self.assertEqual(corr["status"], "undefined_constant_effects")
+
+
+class TestRunTransferIntegration(unittest.TestCase):
+    def test_full_transfer_pipeline(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            # Write synthetic discovery region results
+            disc_regions = [
+                {
+                    "region_id": "r1",
+                    "effect": 0.5,
+                    "ci_lower": 0.3,
+                    "ci_upper": 0.7,
+                    "p": 0.001,
+                    "bh": 0.01,
+                },
+                {
+                    "region_id": "r2",
+                    "effect": -0.4,
+                    "ci_lower": -0.6,
+                    "ci_upper": -0.2,
+                    "p": 0.002,
+                    "bh": 0.02,
+                },
+                {
+                    "region_id": "r3",
+                    "effect": 0.1,
+                    "ci_lower": -0.1,
+                    "ci_upper": 0.3,
+                    "p": 0.2,
+                    "bh": 0.3,
+                },
+            ]
+            repl_regions = [
+                {
+                    "region_id": "r1",
+                    "effect": 0.45,
+                    "ci_lower": 0.25,
+                    "ci_upper": 0.65,
+                    "p": 0.005,
+                    "bh": 0.02,
+                },
+                {
+                    "region_id": "r2",
+                    "effect": -0.35,
+                    "ci_lower": -0.55,
+                    "ci_upper": -0.15,
+                    "p": 0.01,
+                    "bh": 0.03,
+                },
+            ]
+            disc_pathways = [
+                {
+                    "pathway_id": "p1",
+                    "effect": 0.6,
+                    "ci_lower": 0.4,
+                    "ci_upper": 0.8,
+                    "p": 0.0005,
+                    "bh": 0.005,
+                },
+                {
+                    "pathway_id": "p2",
+                    "effect": -0.3,
+                    "ci_lower": -0.5,
+                    "ci_upper": -0.1,
+                    "p": 0.005,
+                    "bh": 0.02,
+                },
+            ]
+            repl_pathways = [
+                {
+                    "pathway_id": "p1",
+                    "effect": 0.55,
+                    "ci_lower": 0.35,
+                    "ci_upper": 0.75,
+                    "p": 0.002,
+                    "bh": 0.01,
+                },
+            ]
+            _write_tsv(tmp_path / "disc_regions.tsv", disc_regions, list(disc_regions[0].keys()))
+            _write_tsv(tmp_path / "repl_regions.tsv", repl_regions, list(repl_regions[0].keys()))
+            _write_tsv(tmp_path / "disc_pathways.tsv", disc_pathways, list(disc_pathways[0].keys()))
+            _write_tsv(tmp_path / "repl_pathways.tsv", repl_pathways, list(repl_pathways[0].keys()))
+            _write_selection(tmp_path / "frozen_regions.txt", ["r1", "r2"])
+            _write_selection(tmp_path / "frozen_pathways.txt", ["p1", "p2"])
+            out_dir = tmp_path / "transfer_out"
+            result = transfer.run_transfer(
+                tmp_path / "disc_regions.tsv",
+                tmp_path / "repl_regions.tsv",
+                tmp_path / "disc_pathways.tsv",
+                tmp_path / "repl_pathways.tsv",
+                tmp_path / "frozen_regions.txt",
+                tmp_path / "frozen_pathways.txt",
+                out_dir,
+            )
+            self.assertEqual(result["scope"], transfer.SCOPE_LABEL)
+            self.assertIn("region_transfer", result)
+            self.assertIn("pathway_transfer", result)
+            self.assertTrue((out_dir / "region-transfer.tsv").exists())
+            self.assertTrue((out_dir / "pathway-transfer.tsv").exists())
+            self.assertTrue((out_dir / "transfer-receipt.json").exists())
+
+
+if __name__ == "__main__":
+    unittest.main()
