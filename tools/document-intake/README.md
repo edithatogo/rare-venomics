@@ -47,11 +47,11 @@ and the English trained-data hash. The system package version is not
 cryptographically pinned by the Python lock.
 
 ## Backends and licences
-
+|
 | Backend | Components | Scope |
 | --- | --- | --- |
-| Docling | Docling slim 2.159.1, Heron, TableFormer accurate,<br>Tesseract CLI English | Full-page OCR, layout regions and<br>reconstructed table cells |
-| Paddle | PaddleOCR-VL-1.8 recognition model through native<br>Transformers 5.25.0 | One image or element crop using the<br>fixed `OCR:` prompt |
+| Docling | Docling 2.159.1, Heron, TableFormer | Full-page OCR, layout, tables |
+| Paddle | PaddleOCR-VL-1.8 via Transformers | Single crop, `OCR:` prompt |
 
 Heron and Paddle weights use Apache-2.0. The selected TableFormer revision uses
 **CDLA-Permissive-2.0**. That explicit component entry is limited
