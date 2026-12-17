@@ -10,9 +10,9 @@ model, performs no training and changes no scientific readiness. The
 
 ## Existing capability and consumer
 
-The [received kinetic package][kinetic-package] supplies an offline synthetic
-[analytic/RK4 and identifiability harness][kinetic] with an explicit
-[method contract][method]. Reuse this independent oracle; do not build a
+The [received kinetic package][kp] supplies an offline synthetic
+[analytic/RK4 and identifiability harness][kin] with an explicit
+[method contract][m]. Reuse this independent oracle; do not build a
 second solver or learn its exactly solvable system solely to add a model.
 A prospective forecasting, missing-observation or model-discrepancy question
 must explain what a learned comparator would test beyond the current method.
@@ -76,7 +76,7 @@ No learned-model training, inference or performance result is asserted here.
 
 ## Runtime and resource boundary
 
-Apply [language triage][language] and the [capability crosswalk][reuse].
+Apply [language triage][lt] and the [capability crosswalk][cc].
 Retain the current standard-library Python oracle. Prefer suitable existing
 Rust solver/tensor capabilities, then Julia SciML; use a specialist Python
 route only for a demonstrated missing capability. Identify engine, wrapper
@@ -114,11 +114,11 @@ V-JEPA and EgoAgent vision/motion weights. An architecture reference is not
 a biological model, exhaustive literature review or permission to expand
 the existing research boundaries.
 
-[kinetic-package]: ../../work-packages/WP-T06-KINETIC-IDENTIFIABILITY-01.json
-[kinetic]: ../../../scripts/t06_kinetic_identifiability.py
-[method]: ../../../research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json
-[language]: ../../../research/language-dependency-triage.md
-[reuse]: ../../capability-crosswalk.md
+[kp]: ../../work-packages/WP-T06-KINETIC-IDENTIFIABILITY-01.json
+[kin]: ../../../scripts/t06_kinetic_identifiability.py
+[m]:/research/qualification/t06-kinetic-identifiability-2026-12-15/method-spec.json#https://internal
+[lt]: ../../../research/language-dependency-triage.md
+[cc]: ../../capability-crosswalk.md
 [mosim]: https://arxiv.org/html/2504.07095v1
 [mosim-code]: https://github.com/sailab-ai/MoSim
 [iris]: https://arxiv.org/html/2209.00588v2

@@ -6,11 +6,26 @@ milestone readiness remains in `conductor/dependencies.json`.
 
 ## Selected opportunities
 
-| Consumer | Smallest useful increment | Neural extension |
-| --- | --- | --- |
-| A07 operational evidence, A05 verification | Offline chronological rate and transition baselines | Optional compact recurrent predictor after stronger prospective evidence |
-| T06.03 host-response methods | Preserve the existing analytic/RK4 synthetic reference | Conditional small neural ODE or residual for an identifiable admitted question |
-| T05.03 cross-modal evaluation | Preserve paired-data admission and grouped simple baselines | Conditional JEPA-style cross-view predictor with matched held-out evaluation |
+### A07 operational evidence, A05 verification
+
+**Smallest useful increment:** Offline chronological rate and transition
+baselines
+**Neural extension:** Optional compact recurrent predictor after stronger
+prospective evidence
+
+### T06.03 host-response methods
+
+**Smallest useful increment:** Preserve the existing analytic/RK4 synthetic
+reference
+**Neural extension:** Conditional small neural ODE or residual for an
+identifiable admitted question
+
+### T05.03 cross-modal evaluation
+
+**Smallest useful increment:** Preserve paired-data admission and grouped simple
+baselines
+**Neural extension:** Conditional JEPA-style cross-view predictor with matched
+held-out evaluation
 
 The [A07 plan][a07], [T05 plan][t05] and [T06 plan][t06] define the next actual
 consumer, comparison, evidence and stop conditions. They do not create new
@@ -18,21 +33,48 @@ scientific milestones or put optional models on unrelated critical paths.
 
 ## Architecture and checkpoint decisions
 
-| Family | Decision for this repository |
-| --- | --- |
-| RSSM / DreamerV3 | Relevant architecture for compact temporal prediction; defer training pending a demonstrated gap beyond simple baselines |
-| DayDreamer | Robot-learning system; no matching robot consumer or operational action-outcome dataset |
-| TD-MPC2 | Latent control/planning method, not a drop-in RSSM; no current control objective |
-| JEPA / V-JEPA / V-JEPA 2 | Consider the cross-view learning objective for admitted paired omics; video checkpoints are not omics encoders |
-| EgoAgent | Video and motion consumer absent; defer |
-| Neural ODE / MoSim ideas | Consider a small learned residual only where an admitted dynamics question needs it; robot motion weights do not transfer by assumption |
-| IRIS | Image/action token simulation has no current consumer; defer |
-| DIAMOND | Image diffusion simulation has no current consumer; defer |
+### RSSM / DreamerV3
+
+Relevant architecture for compact temporal prediction; defer training pending a
+demonstrated gap beyond simple baselines.
+
+### DayDreamer
+
+Robot-learning system; no matching robot consumer or operational action-outcome
+dataset.
+
+### TD-MPC2
+
+Latent control/planning method, not a drop-in RSSM; no current control
+objective.
+
+### JEPA / V-JEPA / V-JEPA 2
+
+Consider the cross-view learning objective for admitted paired omics; video
+checkpoints are not omics encoders.
+
+### EgoAgent
+
+Video and motion consumer absent; defer.
+
+### Neural ODE / MoSim ideas
+
+Consider a small learned residual only where an admitted dynamics question needs
+it; robot motion weights do not transfer by assumption.
+
+### IRIS
+
+Image/action token simulation has no current consumer; defer.
+
+### DIAMOND
+
+Image diffusion simulation has no current consumer; defer.
 
 Small parameter count alone does not establish training cost, CPU feasibility
 or domain validity. Model weights trained on games or robot video do not supply
 the repository's missing longitudinal, paired or intervention observations.
-No model zoo, generic training service or reinforcement-learning policy is added.
+No model zoo, generic training service or reinforcement-learning policy is
+added.
 
 ## Execution and evidence
 

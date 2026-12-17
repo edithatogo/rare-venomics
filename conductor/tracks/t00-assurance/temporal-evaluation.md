@@ -2,7 +2,7 @@
 
 Owner direction: 17 December 2026. This bounded contribution belongs to
 `A07.operational_maturity` and `A05.advanced_verification`. It does not update
-milestone readiness. The [work package][package] owns its exact paths;
+milestone readiness. The [work package][p] owns its exact paths;
 `WP-ASSURANCE-01` continues to own the live observer and scheduled workflow.
 
 ## Purpose and receiving boundary
@@ -25,7 +25,7 @@ later scheduled integration must return to the assurance owner after review.
 
 ## Fixed first benchmark
 
-Input: the immutable [captured run metadata][snapshot], observed on
+Input: the immutable [captured run metadata][s], observed on
 10 December 2026 at 20:38:55 UTC. The enclosing directory date does not make
 these current observations. Retain its SHA-256 in the result.
 
@@ -50,9 +50,10 @@ observe each other's outcomes. Equal-time updates are unavailable. Historical
 transitions must use the predecessor available at that historical prediction,
 not the final retrospective order of outcomes.
 
-This is a **prequential backtest**: fixed rules may learn from earlier evaluation
-outcomes after those outcomes become observable. It is not an independent frozen
-test set. No hyperparameter selection is performed on the evaluation period.
+This is a **prequential backtest**: fixed rules may learn from earlier
+evaluation outcomes after those outcomes become observable. It is not an
+independent frozen test set. No hyperparameter selection is performed on the
+evaluation period.
 
 The source inventory and outcomes were inspected before this demonstrator's
 rules were chosen. Its performance estimates are exploratory retrospective
@@ -90,7 +91,7 @@ across independent failure episodes or repositories.
 - Retain independent review, failed attempts and exact candidate verification.
   The native hook, hosted checks and receiving-main evidence remain required.
 
-The [qualification record][qualification] contains actual execution and review
+The [qualification record][q] contains actual execution and review
 evidence. Engineering acceptance does not complete A07, admit a scientific
 cohort or qualify a neural world model.
 
@@ -109,19 +110,21 @@ from development and record workflow changes and cold starts.
 
 Only if simple baselines leave a useful, measurable gap should the owner select
 one small GRU, state-space or RSSM comparator. Bound parameters, input history,
-wall time and memory; pin code, weights and licence. Compare on the same eligible
-rows against the retained simple methods, including uncertainty and actual CPU
-cost. A toy training pass is execution evidence only. No model is selected by
-this plan, and no neural dependency is added to the current package.
+wall time and memory; pin code, weights and licence. Compare on the same
+eligible rows against the retained simple methods, including uncertainty and
+actual CPU cost. A toy training pass is execution evidence only. No model is
+selected by this plan, and no neural dependency is added to the current package.
 
 DreamerV3's small configurable RSSM is an architecture reference. Its policy
-learning, reward objective and imagined rollouts are unnecessary for the current
-observational question. DayDreamer and TD-MPC2 do not supply missing operational
-action-outcome evidence. A smaller conventional temporal model may be sufficient.
+learning, reward objective and imagined rollouts are unnecessary for the
+current observational question. DayDreamer and TD-MPC2 do not supply missing
+operational action-outcome evidence. A smaller conventional temporal model may
+be sufficient.
 
 Keep the external service budget at USD 0. Only eligible public metadata or
 synthetic fixtures may run on free standard public CPU runners. If the selected
-experiment cannot fit, retain the hold; this plan authorises no paid or GPU lane.
+experiment cannot fit, retain the hold; this plan authorises no paid or GPU
+lane.
 
 ## Interpretation limits
 
@@ -131,11 +134,11 @@ retry or repair. Metadata update intervals are neither verified incident MTTR
 nor queue time or CPU usage. Better pooled loss does not establish operational
 benefit, biological validity or an autonomous remediation policy.
 
-Scientific extensions remain in [T05][t05] and [T06][t06], with their own
+Scientific extensions remain in [T05][5] and [T06][6], with their own
 question-specific admission and existing analysis controls.
 
-[package]: ../../work-packages/WP-A07-TEMPORAL-BASELINE-01.json
-[snapshot]: ../../../research/qualification/assurance-2026-12-11/operations-input.json
-[qualification]: ../../../research/qualification/a07-temporal-baseline-2026-12-17/README.md
-[t05]: ../t05-multiomics/world-model-evaluation.md
-[t06]: ../t06-toxin/dynamics-evaluation.md
+[p]: ../../work-packages/WP-A07-TEMPORAL-BASELINE-01.json
+[s]: ../../../research/qualification/assurance-2026-12-11/operations-input.json
+[q]: ../../../research/qualification/a07-temporal-baseline-2026-12-17/README.md
+[5]: ../t05-multiomics/world-model-evaluation.md
+[6]: ../t06-toxin/dynamics-evaluation.md
