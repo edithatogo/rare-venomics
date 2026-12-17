@@ -50,7 +50,7 @@ cryptographically pinned by the Python lock.
 
 | Backend | Components | Scope |
 | --- | --- | --- |
-| Docling | Docling 2.159.1, Heron, TableFormer | Full-page OCR, layout & tables |
+| Docling | Docling 2.159.1, Heron, TableFormer | Full-page OCR; layout,tables |
 | Paddle | PaddleOCR-VL-1.8 via Transformers | Single crop, `OCR:` prompt |
 
 Heron and Paddle weights use Apache-2.0. The selected TableFormer revision uses
