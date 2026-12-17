@@ -14,7 +14,7 @@ import hashlib
 import json
 import math
 import statistics
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -126,8 +126,8 @@ def correlations(left: list[float], right: list[float]) -> dict[str, Any]:
 
 
 def transfer_family(
-    discovery: list[Mapping[str, Any]],
-    replication: list[Mapping[str, Any]],
+    discovery: Sequence[Mapping[str, Any]],
+    replication: Sequence[Mapping[str, Any]],
     selected_ids: list[str],
     id_key: str = "region_id",
 ) -> tuple[list[TransferFamilyRow], TransferSummary]:
@@ -246,7 +246,7 @@ def run_transfer(
                 h.update(chunk)
         return h.hexdigest()
 
-    def load_results(path: Path, id_key: str) -> list[Mapping[str, Any]]:
+    def load_results(path: Path, id_key: str) -> Sequence[Mapping[str, Any]]:
         with path.open(encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f, delimiter="\t")
             if reader.fieldnames is None:
