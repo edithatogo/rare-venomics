@@ -14,7 +14,7 @@ import hashlib
 import json
 import math
 import statistics
-from collections.abc import Mapping
+from collections.abc import Mapping, Sequence
 from pathlib import Path
 from typing import Any, TypedDict
 
@@ -126,8 +126,8 @@ def correlations(left: list[float], right: list[float]) -> dict[str, Any]:
 
 
 def transfer_family(
-    discovery: list[Mapping[str, Any]],
-    replication: list[Mapping[str, Any]],
+    discovery: Sequence[Mapping[str, Any]],
+    replication: Sequence[Mapping[str, Any]],
     selected_ids: list[str],
     id_key: str = "region_id",
 ) -> tuple[list[TransferFamilyRow], TransferSummary]:
@@ -246,7 +246,7 @@ def run_transfer(
                 h.update(chunk)
         return h.hexdigest()
 
-    def load_results(path: Path, id_key: str) -> list[Mapping[str, Any]]:
+    def load_results(path: Path, id_key: str) -> Sequence[Mapping[str, Any]]:
         with path.open(encoding="utf-8", newline="") as f:
             reader = csv.DictReader(f, delimiter="\t")
             if reader.fieldnames is None:
@@ -256,22 +256,30 @@ def run_transfer(
                 raise ValueError(f"missing required columns in {path}: {sorted(missing)}")
             if id_key not in reader.fieldnames:
                 raise ValueError(f"missing id column '{id_key}' in {path}")
-            rows = list(reader)
-            for i, row in enumerate(rows):
-                for col in ("effect", "ci_lower", "ci_upper", "p", "bh"):
-                    try:
-                        val = float(row[col])
-                    except (ValueError, KeyError) as e:
-                        raise ValueError(f"invalid {col} at row {i + 1} in {path}: {e}") from e
-                    if not math.isfinite(val):
-                        raise ValueError(f"non-finite {col} at row {i + 1} in {path}: {row[col]}")
+            rows: list[dict[str, Any]] = []
+            for i, row in enumerate(reader):
+                converted: dict[str, Any] = {}
+                for col in reader.fieldnames:
+                    if col in ("effect", "ci_lower", "ci_upper", "p", "bh"):
+                        try:
+                            val = float(row[col])
+                        except (ValueError, KeyError) as e:
+                            raise ValueError(f"invalid {col} at row {i + 1} in {path}: {e}") from e
+                        if not math.isfinite(val):
+                            raise ValueError(
+                                f"non-finite {col} at row {i + 1} in {path}: {row[col]}"
+                            )
+                        converted[col] = val
+                    else:
+                        converted[col] = row[col]
                 # Validate probability bounds for p and bh
                 for col in ("p", "bh"):
-                    val = float(row[col])
+                    val = float(converted[col])
                     if not 0 <= val <= 1:
                         raise ValueError(
                             f"{col} out of bounds [0,1] at row {i + 1} in {path}: {val}"
                         )
+                rows.append(converted)
             return rows
 
     def load_selection(path: Path) -> list[str]:
