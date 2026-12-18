@@ -508,7 +508,7 @@ class PrivateReplayOutputs(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "checksum differs"):
             self.seal(frozen_inventory=path, frozen_inventory_sha256="9" * 64)
 
-    def test_failed_replay_retains_an_unparseable_inventory_without_promoting_it(self):
+    def test_failed_replay_retains_an_unparsable_inventory_without_promoting_it(self):
         self.receipt.update(status="failed", reason="invalid_input")
         self.write(self.output / "replay.local.json", self.receipt)
         self.write(self.inventory, "unparseable failed input\n")
