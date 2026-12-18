@@ -526,7 +526,7 @@ def _inspect_workflows(reader: _TreeReader) -> dict[str, Any]:
                         if (
                             re.fullmatch(r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", action_path)
                             and not any(part in (".", "..") for part in action_path[2:].split("/"))
-                            and ACTION_SHA_RE.search(ref) is not None
+                            and COMMIT_SHA_RE.fullmatch(ref) is not None
                         ):
                             pinned_uses += 1
                         else:
