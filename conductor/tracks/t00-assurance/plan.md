@@ -599,6 +599,46 @@ receiving evidence; this continuation does not supply them.
 [decision-support]: ../../../research/repository-decision-support.md
 [decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
 
+## 17 December — GLiNER shadow contribution
+
+Continue the existing decision-support evaluation stage with the
+[bounded GLiNER title pilot][gliner-pilot]. It reuses the observer label
+vocabulary and title rules, with a separate pinned CPU runtime and controlled
+receipts. The existing weekly A07 schedule and manual mode provide observation;
+PR and receiving runs exercise the development reference. No new milestone or
+scientific admission follows. Automatic labels remain unimplemented pending
+independent grouped validation and accepted writer controls.
+
+The first execution batch contains 20 retrospectively observed public titles,
+with 19 scored label references and one unresolved case. Its acceptance
+boundary covers the bounded runtime and comparison mechanism. It does not
+complete the wider public-text evaluation proposed in the assessment.
+
+Continue the same acceptance sequence only where the measured first batch
+supports further work:
+
+1. Expand to an independently annotated, grouped reference with useful
+   per-label support, a later-time holdout and literal entity-span labels.
+   Preserve all failed cases and compare against the existing title rules and
+   a simple lexical baseline before adding another model.
+2. Admit bounded current issue/PR sections and cleared diagnostic excerpts
+   only with source-span, quotation, chronology and omission handling. Reuse
+   exact IDs and known-error rules; a model-suggested failure category remains
+   separate from a reproduced cause. This title-only candidate introduces no
+   raw-log collector.
+3. Use accepted descriptive-label precision, coverage and correction burden
+   to decide whether the existing planned label writer is warranted. Preserve
+   maintainer labels, current-input checks and the explicit execution-label
+   exclusion; insufficient evidence retains advisory output.
+4. Reuse the existing T08 catalogue and T01/V02 owners for a public study-text
+   comparator only after a concrete metadata-review gap is observed. Reuse the
+   V01 extraction-run and source-span contracts for a separate clinical
+   comparison in its approved processing environment, with assertion, time,
+   subject and an informative independent reference. Neither downstream
+   application is admitted by repository-title performance.
+
+[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md
+
 ### Routing continuation after the received observer
 
 PR #367 received the deterministic observer at

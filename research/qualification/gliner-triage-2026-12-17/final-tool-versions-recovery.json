@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "artifact_kind": "derived_recovery_receipt_not_original_file",
+  "recovered_at_utc": "2026-12-16T22:48:28Z",
+  "repository": "edithatogo/rare-venomics",
+  "original_file": {
+    "path": "/home/agent/rare-venomics-native-cb53769/receipts/final-tool-versions.json",
+    "sha256": "4f12e23142f52ac50a8ff2d4a60d8fd8f64b4b78fed3ce3994c12732b6a69ef4",
+    "exact_original_bytes_available": false,
+    "reproduced_exactly": false,
+    "reason": "The exact JSON bytes were not retained. Actual command outputs and original digest remain in the agent's tool observations. The unprinted original observed_at_utc and head fields were not reconstructed."
+  },
+  "reconstruction_sources": [
+    "Actual exec_command output chunk 9c1ade containing ten command results",
+    "Original final-tool-versions.json digest printed by the same completed command",
+    "Exact recovered native installation and initial verification receipts"
+  ],
+  "observed_commands": [
+    {
+      "command": [
+        "rustup",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "rustup 1.29.3 (edbc831ce 2026-11-02)\n",
+      "stderr": "info: This is the version for the rustup toolchain manager, not the rustc compiler.\ninfo: the currently active `rustc` version is `rustc 1.95.0 (59807616e 2026-04-14)`\n"
+    },
+    {
+      "command": [
+        "rustc",
+        "+1.95.0",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "rustc 1.95.0 (59807616e 2026-04-14)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo 1.95.0 (f2d3ce0bd 2026-03-21)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "rustup",
+        "component",
+        "list",
+        "--toolchain",
+        "1.95.0",
+        "--installed"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-x86_64-unknown-linux-gnu\nclippy-x86_64-unknown-linux-gnu\nllvm-tools-x86_64-unknown-linux-gnu\nrust-std-x86_64-unknown-linux-gnu\nrustc-x86_64-unknown-linux-gnu\nrustfmt-x86_64-unknown-linux-gnu\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "fmt",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "rustfmt 1.9.0-stable (59807616e1 2026-04-14)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "clippy",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "clippy 0.1.95 (59807616e1 2026-04-14)\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "llvm-cov",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-llvm-cov 0.8.7\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "cargo",
+        "+1.95.0",
+        "audit",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-audit-audit 0.23.0\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "gitleaks",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "8.30.1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "actionlint",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "1.7.12\ninstalled by downloading from release page\nbuilt with go1.26.1 compiler for linux/amd64\n",
+      "stderr": ""
+    }
+  ],
+  "all_observed_version_commands_passed": true,
+  "environment_used": {
+    "CARGO_HOME": "/home/agent/rare-venomics-native-cb53769/cargo",
+    "RUSTUP_HOME": "/home/agent/rare-venomics-native-cb53769/rustup",
+    "RUSTUP_AUTO_INSTALL": "0",
+    "path_prepend": [
+      "/home/agent/rare-venomics-native-cb53769/bin",
+      "/home/agent/rare-venomics-native-cb53769/cargo/bin"
+    ]
+  },
+  "exact_recovered_artifacts": [
+    {
+      "filename": "lightweight-verification.json",
+      "git_blob_sha": "a862db51b49da638da5ab15fdc1f856a20c15af5",
+      "sha256": "9f9925aa441b50927c247c2a409b157700bca5202deab1e582e71d6a0e45af83",
+      "exact_original_bytes_recovered": true,
+      "readback_verified": true
+    },
+    {
+      "filename": "rust-low-resource-retry.json",
+      "git_blob_sha": "32b95a33e460cb5870b08a4286fa0832516d6d3b",
+      "sha256": "0418df3b1ae8bb34b185404953d9cde3abbb12f7b0090b87e20919d29bf01797",
+      "exact_original_bytes_recovered": true,
+      "readback_verified": true
+    },
+    {
+      "filename": "rust-low-resource-retry.log",
+      "git_blob_sha": "35055307d6c864f5a55066901cfbcc7ca8bab4ce",
+      "sha256": "98934e516a208ab950b505d372430d4f955b884e41e59d71bf36a80ba60273b0",
+      "exact_original_bytes_recovered": true,
+      "readback_verified": true
+    }
+  ],
+  "qualification_boundaries": {
+    "compiler_installation_succeeded": true,
+    "full_verification_executed_by_this_agent": false,
+    "full_verification_pass_claimed": false,
+    "native_hook_pass_claimed": false,
+    "model_inference_pass_claimed": false,
+    "receiving_main_acceptance_claimed": false
+  },
+  "later_parent_report": {
+    "provenance": "Root task message received after executor became unavailable",
+    "observation": "Executor went offline during the native hook after a Rust compiler SIGKILL; the full hook result was unavailable.",
+    "independently_replayed_by_this_agent": false,
+    "overall_hook_success": null
+  },
+  "recovery_actions": {
+    "executor_retry_performed": false,
+    "repository_source_edits_performed": false,
+    "commits_created": 0,
+    "refs_changed": 0
+  },
+  "limitation": "This derived receipt preserves observed tool-version facts and failure boundaries. It cannot substitute for unavailable original bytes or qualify a later source tree."
+}

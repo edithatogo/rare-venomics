@@ -196,6 +196,33 @@ class TestRealRepoAudit(unittest.TestCase):
 class TestStaticWorkflowAudit(unittest.TestCase):
     """Test static security and hygiene rules on synthetic workflows."""
 
+    def test_commit_bound_self_repository_references(self) -> None:
+        cases = (
+            ("$/.github/workflows/local.yml", (False, True)),
+            ("$/.github/actions/local-helper", (False, True)),
+            ("./.github/workflows/local.yml", (False, True)),
+            ("owner/action@" + "a" * 40, (True, True)),
+            ("owner/action@main", (True, False)),
+            ("$/", (True, False)),
+            ("$/../outside", (True, False)),
+            ("$/./local", (True, False)),
+            ("$/local//action", (True, False)),
+            ("$/local action", (True, False)),
+            ("$/.github/workflows/local.yml@" + "a" * 40, (True, False)),
+        )
+        for reference, expected in cases:
+            with self.subTest(reference=reference):
+                findings = []
+                actual = mon._check_uses_pinning(
+                    rel_path=".github/workflows/caller.yml",
+                    job_name="check",
+                    line_no=7,
+                    uses_value=reference,
+                    hard_violations=findings,
+                )
+                self.assertEqual(actual, expected)
+                self.assertEqual(len(findings), int(not expected[1]))
+
     def test_unpinned_action_fails_check(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp) / "repo"

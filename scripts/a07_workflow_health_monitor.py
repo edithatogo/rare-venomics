@@ -346,8 +346,15 @@ def _check_uses_pinning(
     """Check whether a uses: reference is external and pinned to a 40-hex commit SHA."""
     if uses_value.startswith("./"):
         return (False, True)
+    is_self = uses_value.startswith("$/")
+    if (
+        is_self
+        and re.fullmatch(r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", uses_value)
+        and not any(part in (".", "..") for part in uses_value[2:].split("/"))
+    ):
+        return (False, True)
     action_name, sep, ref = uses_value.partition("@")
-    if not sep or not action_name or HEX_SHA_40_RE.fullmatch(ref) is None:
+    if is_self or not sep or not action_name or HEX_SHA_40_RE.fullmatch(ref) is None:
         hard_violations.append(
             FindingRecord(
                 code="unpinned_action_ref",
