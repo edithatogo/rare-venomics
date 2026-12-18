@@ -127,7 +127,8 @@ class RareDiseaseBatchTests(unittest.TestCase):
             code["content_revision"], batch.ep.digest(batch.ep.canonical(code["files"]))
         )
         self.assertEqual(
-            {row["path"] for row in code["files"]}, set(batch.CODE_PATHS + batch.ENVIRONMENT_PATHS)
+            {row["path"] for row in code["files"]},
+            set((*batch.CODE_PATHS, *batch.ENVIRONMENT_PATHS, *batch.graph_api.provenance_paths())),
         )
         self.assertEqual(len(code["revision"]), 40)
         self.assertEqual(len(code["tree"]), 40)

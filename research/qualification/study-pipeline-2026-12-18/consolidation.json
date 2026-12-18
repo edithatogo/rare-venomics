@@ -1,0 +1,494 @@
+{
+  "schema_version": 1,
+  "record_type": "rare_disease_graph_orchestration_consolidation",
+  "observed_on": "2026-12-18",
+  "status": "focused_and_bounded_independent_review_passed; native_hosted_and_receiving_main_held",
+  "staging_parent": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+  "main_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+  "upstream": {
+    "pull_request": 386,
+    "work_package": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
+    "revision": "98e990dce7cd4b80b6e047895c4fca32ceac0802",
+    "source_identity_receipt_sha256": "c35bae2f96e03af189fbf40e2d51ef9a036b1a19291a3b3c38e40ac29484c0d4",
+    "receipt_scope": "exact source receiving; not full code or scientific acceptance",
+    "graph_core_content_revision": "2a14414eb4891047d6444966f16bec5853f71f58",
+    "scope_note": "Exact shared graph prerequisite, including finite source-title compatibility receiving and isolated hosted-route test repair; no duplicate design implementation.",
+    "all_upstream_changed_paths_byte_identical": 83,
+    "compatibility_revision": "d4ccd3d569d1fa631e1df383446471fbb2e61bdc",
+    "merged_to_main": "174b30aaa408dcf2921fdd586852ea1c31423a24"
+  },
+  "integration": {
+    "pull_request": 390,
+    "work_package": "WP-RD-ORCHESTRATION-01",
+    "base_dependency": "main",
+    "numbered_study_aliases_added": false,
+    "canonical_sequence": [
+      "T02/E2-E3",
+      "T03/E4",
+      "T04/E5"
+    ],
+    "retired_duplicate_design_engine": true,
+    "compatibility_graph_envelope_version": 2,
+    "legacy_version_1_runs": "immutable historical outputs; require their recorded verifier, excluded from new version 2 index",
+    "frozen_graph_source_paths": 19,
+    "previous_pull_request": 383,
+    "previous_merge_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+    "branch": "feat/rd-graph-orchestration-20261218",
+    "continuation_reason": "Original PR383 merged while final integration was in progress. Continue the same package in one true child of the existing graph PR386, preserving all received workflow and catalogue paths.",
+    "graph_pr_merged": true
+  },
+  "public_graph": {
+    "nodes": 612,
+    "links": 625,
+    "assay_records": 588,
+    "cohorts": 8,
+    "file_references": 16,
+    "measurement_references": 13,
+    "metadata_references": 3,
+    "reconciled_objects": 20,
+    "same_immutable_measurement_objects": 13,
+    "context_only_catalogue_objects": 7,
+    "projection_count": 12,
+    "admitted_sample_rows": 0,
+    "all_public_projections_held": true,
+    "assays_are_not_independent_participants": true
+  },
+  "holds": [
+    "No public catalogue assertion supplies approved participant identity, clinical group, batch, QC or fixed private factor levels.",
+    "Actual E3 independence checks include the discovery/replication comparison scope; unused optional cohorts stay out of scope.",
+    "Fresh private QC and retained-M/design benchmark replay remain distinct branches.",
+    "Full current-base native-hook, hosted and receiving-main acceptance are required.",
+    "Existing private runtime memory floor is unmet; full accepted Kabuki replay and cross-disease inference remain held."
+  ],
+  "historical_evidence": {
+    "validation": "validation.json",
+    "review": "review.json",
+    "source_literal_receiving": "source-literal-receiving.json",
+    "note": "Their exact source/configuration identities remain historical; their old graph/test counts do not qualify this consolidated candidate."
+  },
+  "full_repository_acceptance": false,
+  "native_hook_commit_replay": false,
+  "hosted_acceptance": false,
+  "receiving_main_verified": false,
+  "scientific_admission": false,
+  "published": false,
+  "source_literal_policy": {
+    "ownership": "existing WP-RD-ORCHESTRATION-01 root writer, after the upstream serial handoff at98e990d; combined configuration bytes unchanged",
+    "revision": "d4ccd3d569d1fa631e1df383446471fbb2e61bdc",
+    "configuration_sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d",
+    "independent_review_sha256": "864599515f822d66e0a6f4c5369c49406b3967838b9c5f60cf1489a006e59b4e",
+    "controls": "15 fixtures under prior and adopted pinned native configurations, plus unchanged actual Hub observation under both",
+    "finding": "Superseded: upstream2a14414 replaced global expressions with finite basename and complete native-identifier mappings. The combined configuration adds only the previously reviewed hub-observation.json basename to the existing source-title type.",
+    "acceptance": "Finite applicability controls passed independently on the exact combined configuration; full current-candidate native/hosted receiving remains required.",
+    "historical_review_scope": "Adopted upstream exact literal regular expressions apply across filenames and match a title or evidence-ID prefix; they are broader than the earlier named-file identifier mapping. Bare misspelling, wrong case, unrelated typo and changed hash remain detected.",
+    "upstream_repair_revision": "2a14414eb4891047d6444966f16bec5853f71f58",
+    "final_independent_review_sha256": "89b1373f557d955f2696e42e042bd88efa6fb097ded918331c4325945e493571"
+  },
+  "integration_repairs": [
+    {
+      "finding": "Duplicated per-projection exclusions made the new frozen inventory exceed the existing4MiB JSON limit.",
+      "initial_frozen_bytes": 4449293,
+      "repaired_frozen_bytes": 3062816,
+      "repair": "Remove duplicate per-design eligible/exclusion arrays; retain complete stage-level per-assay and per-projection reasons plus per-design counts, matrices and diagnostics.",
+      "read_limit_changed": false,
+      "evidence": "Completeness reconstruction assertions and actual-run size regression in the focused tests.",
+      "final_frozen_bytes": 3136731
+    },
+    {
+      "finding": "Rehashed catalogue bindings could contradict the original input content.",
+      "repair": "Retain the small public catalogue snapshot and recompute content hash and all graph/catalogue joins; final batch receiving also binds exact raw input bytes.",
+      "scientific_admission_before_or_after": false
+    },
+    {
+      "finding": "Rehashed projection definitions could invent a projection while retaining the original plan pin.",
+      "repair": "Require exact definition equality to the canonical Conductor and shared projection plan, not only self-consistent hashes.",
+      "scientific_admission_before_or_after": false
+    },
+    {
+      "finding": "Per-file accession/repository fields could override their validated containing record.",
+      "repair": "Reject contradictory per-file identities, then assign authoritative accession and fixed Hub after copying accepted file metadata.",
+      "scientific_admission_before_or_after": false
+    },
+    {
+      "finding": "Technical interactions alone do not adjust their reference strata for a varying platform, batch or tissue.",
+      "repair": "Adopt the upstream exact main-effect requirement and its additional controls at2a14414 without maintaining a second design engine.",
+      "scientific_admission_before_or_after": false
+    }
+  ],
+  "concurrent_orchestration_receiving": {
+    "revision": "5d4af50c1f4414c6819a7ff8529aa2002af9972f",
+    "incoming_changed_paths": 68,
+    "new_component": "scripts/cohort_input_inventory.py",
+    "scoped_cohort_arrivals_preserved": true,
+    "stricter_catalogue_validation_preserved": true,
+    "historical_v1_dry_run_bundle": "research/qualification/rare-disease-orchestration-2026-12-18/dry-run/",
+    "retired_components": [
+      "version1flat sample declarations",
+      "duplicate version1graph/design engine"
+    ],
+    "replacement": "shared typed biological-unit, source-file and independence contracts; version2orchestration adapter",
+    "scientific_admission": false
+  },
+  "adapter_source_sha256": "a167adcb679756c095f384fd0f558eeedcad269457d03852ab94e4367ca3c8d5",
+  "adapter_controls": {
+    "tests_passed": 23,
+    "upstream_controls_passed": 69,
+    "full_combined_receiving": "224 tests passed on exact final source hashes",
+    "initial_size_and_test_variable_failures_retained": true
+  },
+  "current_focused": {
+    "test_count": 224,
+    "all_checks_passed": true,
+    "source_unchanged_during_checks": true,
+    "checks": [
+      {
+        "name": "tests",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-W",
+          "error",
+          "-m",
+          "coverage",
+          "run",
+          "--branch",
+          "--source=methylation_catalogue_reconcile,rare_disease_graph,rare_disease_batch,studies_orchestrator,cohort_qc_orchestration,cohort_input_inventory,kabuki_benchmark_replay,study_evidence_graph,study_graph_sources,study_design",
+          "-m",
+          "unittest",
+          "test_methylation_catalogue_reconcile",
+          "test_rare_disease_graph",
+          "test_rare_disease_batch",
+          "test_studies_orchestrator",
+          "test_cohort_qc_orchestration",
+          "test_cohort_input_inventory",
+          "test_kabuki_benchmark_replay",
+          "test_study_evidence_graph",
+          "test_study_graph_sources",
+          "test_study_design",
+          "test_rare_disease_integration"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 121.478,
+        "log": "tests-current.log",
+        "log_sha256": "4b7dc3df9565808ce652ccb2c5df817d1de26b78f52c09543c13e3288778b352"
+      },
+      {
+        "name": "coverage",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "json",
+          "-o",
+          "/workspace/scratch/1841f241030e/rare-venomics/artifacts/verification/study-pipeline-consolidation/coverage-current.json"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.503,
+        "log": "coverage-current.log",
+        "log_sha256": "bbf201011371b0cc93b598b66e304fd4b6f213737c03645ed59004a5a2748d55"
+      },
+      {
+        "name": "ruff",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "--no-cache",
+          "scripts/methylation_catalogue_reconcile.py",
+          "scripts/rare_disease_graph.py",
+          "scripts/rare_disease_batch.py",
+          "scripts/studies_orchestrator.py",
+          "scripts/cohort_qc_orchestration.py",
+          "scripts/cohort_input_inventory.py",
+          "scripts/kabuki_benchmark_replay.py",
+          "scripts/study_evidence_graph.py",
+          "scripts/study_graph_sources.py",
+          "scripts/study_design.py",
+          "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "scripts/tests/test_rare_disease_graph.py",
+          "scripts/tests/test_rare_disease_batch.py",
+          "scripts/tests/test_studies_orchestrator.py",
+          "scripts/tests/test_cohort_qc_orchestration.py",
+          "scripts/tests/test_cohort_input_inventory.py",
+          "scripts/tests/test_kabuki_benchmark_replay.py",
+          "scripts/tests/test_study_evidence_graph.py",
+          "scripts/tests/test_study_graph_sources.py",
+          "scripts/tests/test_study_design.py",
+          "scripts/tests/test_rare_disease_integration.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.083,
+        "log": "ruff-current.log",
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "name": "format",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "--no-cache",
+          "scripts/methylation_catalogue_reconcile.py",
+          "scripts/rare_disease_graph.py",
+          "scripts/rare_disease_batch.py",
+          "scripts/studies_orchestrator.py",
+          "scripts/cohort_qc_orchestration.py",
+          "scripts/cohort_input_inventory.py",
+          "scripts/kabuki_benchmark_replay.py",
+          "scripts/study_evidence_graph.py",
+          "scripts/study_graph_sources.py",
+          "scripts/study_design.py",
+          "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "scripts/tests/test_rare_disease_graph.py",
+          "scripts/tests/test_rare_disease_batch.py",
+          "scripts/tests/test_studies_orchestrator.py",
+          "scripts/tests/test_cohort_qc_orchestration.py",
+          "scripts/tests/test_cohort_input_inventory.py",
+          "scripts/tests/test_kabuki_benchmark_replay.py",
+          "scripts/tests/test_study_evidence_graph.py",
+          "scripts/tests/test_study_graph_sources.py",
+          "scripts/tests/test_study_design.py",
+          "scripts/tests/test_rare_disease_integration.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.115,
+        "log": "format-current.log",
+        "log_sha256": "ba72d5ff990b6755459efa6266bf58b9f38733d193f2c3339b32245e476e5994"
+      },
+      {
+        "name": "pyright",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "pyright",
+          "scripts/methylation_catalogue_reconcile.py",
+          "scripts/rare_disease_graph.py",
+          "scripts/rare_disease_batch.py",
+          "scripts/studies_orchestrator.py",
+          "scripts/cohort_qc_orchestration.py",
+          "scripts/cohort_input_inventory.py",
+          "scripts/kabuki_benchmark_replay.py",
+          "scripts/study_evidence_graph.py",
+          "scripts/study_graph_sources.py",
+          "scripts/study_design.py",
+          "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "scripts/tests/test_rare_disease_graph.py",
+          "scripts/tests/test_rare_disease_batch.py",
+          "scripts/tests/test_studies_orchestrator.py",
+          "scripts/tests/test_cohort_qc_orchestration.py",
+          "scripts/tests/test_cohort_input_inventory.py",
+          "scripts/tests/test_kabuki_benchmark_replay.py",
+          "scripts/tests/test_study_evidence_graph.py",
+          "scripts/tests/test_study_graph_sources.py",
+          "scripts/tests/test_study_design.py",
+          "scripts/tests/test_rare_disease_integration.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 5.805,
+        "log": "pyright-current.log",
+        "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      },
+      {
+        "name": "workflow",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/artifacts/tools/bin/actionlint",
+          ".github/workflows/rare-disease-orchestration.yml"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.02,
+        "log": "workflow-current.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "contracts",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/check_contracts.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.181,
+        "log": "contracts-current.log",
+        "log_sha256": "f0f695de2507eeecb43a2c52e56f556947cff2d71519610e8263629845f31f42"
+      },
+      {
+        "name": "diff",
+        "command": [
+          "git",
+          "diff",
+          "--check"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.007,
+        "log": "diff-current.log",
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "source_bindings": [
+      {
+        "path": "scripts/methylation_catalogue_reconcile.py",
+        "sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda"
+      },
+      {
+        "path": "scripts/rare_disease_graph.py",
+        "sha256": "a167adcb679756c095f384fd0f558eeedcad269457d03852ab94e4367ca3c8d5"
+      },
+      {
+        "path": "scripts/rare_disease_batch.py",
+        "sha256": "38f2882c375768c3f77f2ce24f1ef448840a6807d2f07821118eaf862aae5cea"
+      },
+      {
+        "path": "scripts/studies_orchestrator.py",
+        "sha256": "c5b66d607879fcc732653ce9ee942bc36f49f3b07746c369eb72ef17c08c98c4"
+      },
+      {
+        "path": "scripts/cohort_qc_orchestration.py",
+        "sha256": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0"
+      },
+      {
+        "path": "scripts/cohort_input_inventory.py",
+        "sha256": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e"
+      },
+      {
+        "path": "scripts/kabuki_benchmark_replay.py",
+        "sha256": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3"
+      },
+      {
+        "path": "scripts/study_evidence_graph.py",
+        "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+      },
+      {
+        "path": "scripts/study_graph_sources.py",
+        "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+      },
+      {
+        "path": "scripts/study_design.py",
+        "sha256": "9448b6326247b7c99ca011e4a2d7fe60a15da088239bc1c7604fbfa26fa5b9d5"
+      },
+      {
+        "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+        "sha256": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_graph.py",
+        "sha256": "fe77f4f738f4c8745d4addab96eeab4c720b90b066666be06e81b619f418f43a"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_batch.py",
+        "sha256": "1f9a4fde48f38ed5a8ba2d8519d9a583a2803924cdae8b55da6defd9571517a3"
+      },
+      {
+        "path": "scripts/tests/test_studies_orchestrator.py",
+        "sha256": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82"
+      },
+      {
+        "path": "scripts/tests/test_cohort_qc_orchestration.py",
+        "sha256": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d"
+      },
+      {
+        "path": "scripts/tests/test_cohort_input_inventory.py",
+        "sha256": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7"
+      },
+      {
+        "path": "scripts/tests/test_kabuki_benchmark_replay.py",
+        "sha256": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27"
+      },
+      {
+        "path": "scripts/tests/test_study_evidence_graph.py",
+        "sha256": "d3ee552743b2c92963e7018339372e519a87bd3eefbea7ce31af471643558e18"
+      },
+      {
+        "path": "scripts/tests/test_study_graph_sources.py",
+        "sha256": "2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58"
+      },
+      {
+        "path": "scripts/tests/test_study_design.py",
+        "sha256": "4385e6cba0d3c4c9c1f96b7bfa65807b89147273f63efb9c74a4a8ae379636fe"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_integration.py",
+        "sha256": "e0f621a63e6ce471ddb73bb70b1b2a5c7eb3b802cb41afac20c8fab742d9f872"
+      },
+      {
+        "path": ".github/workflows/rare-disease-orchestration.yml",
+        "sha256": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58"
+      }
+    ],
+    "coverage": {
+      "covered_lines": 2319,
+      "num_statements": 2346,
+      "percent_covered": 98.11565951916829,
+      "percent_covered_display": "98",
+      "missing_lines": 27,
+      "excluded_lines": 0,
+      "percent_statements_covered": 98.84910485933504,
+      "percent_statements_covered_display": "99",
+      "num_branches": 732,
+      "num_partial_branches": 31,
+      "covered_branches": 701,
+      "missing_branches": 31,
+      "percent_branches_covered": 95.76502732240438,
+      "percent_branches_covered_display": "96"
+    },
+    "receipt_sha256": "376ac856f84a18121dc5c9c84919b88e25b031d433efbde8481d4f70ec7ceb1c",
+    "coverage_sha256": "dab00102deda932a66b7b063990e3aa352a3ff5ef09dac8077d19b6c25233808",
+    "scope_note": "This224-test receipt predates the final upstream technical-main-effect refinement at2a14414. Unchanged component evidence is retained; the exact affected core/adapter/batch/integration follow-up is separately required."
+  },
+  "independent_receiving": {
+    "reviewer": "/root/landing",
+    "receipt_sha256": "f3667af2430ddd9b58eefe71cbb3cbe91dc5cec5e48566be347749a69b9d7b02",
+    "open_bounded_findings": 0,
+    "public_run_objects": 57,
+    "source_freeze_pins": 61,
+    "code_manifest_pins": 40,
+    "graph_source_pins_in_both": 19,
+    "largest_json_bytes": 3136731,
+    "unchanged_json_limit_bytes": 4194304,
+    "all_12_projection_reconstructions_match": true,
+    "all_stages_held": true,
+    "eligible_studies": 0,
+    "scientific_admission": false,
+    "published": false
+  },
+  "full_local_verification": "Previous full failure retained in validation.json; a current clean-commit full follow-up will be retained separately. This staged source does not claim that gate passed.",
+  "current_core_followup": {
+    "tests_passed": 133,
+    "hosted_route_isolation_tests_passed": 1,
+    "receipt_sha256": "29a72b73af4f07b298ca580df3fca688f1906ebc0499e2659d9017b85855a0bc",
+    "exact_content_revision": "b2cb48cc907309cba3b905c6327e615cbccb66175acc2dddd74d6ffbcfd74e46",
+    "source_pins_unchanged": 179,
+    "scope": "Shared core72, adapter23, batch19, workflow integration19; unchanged orchestration unit evidence retained from224suite.",
+    "coverage_scope_note": "94.0137% branch-aware across receiving subset. Does not replace the broader224suite coverage denominator.",
+    "disk_capacity_failure_preserved": true
+  },
+  "resource_recovery": {
+    "action": "Evicted only the task-generated unqualified OCI rootfs cache after workspace ENOSPC.",
+    "recovered_matrices_and_retained_results_preserved": true,
+    "failed_attempt_archives_preserved": true,
+    "private_runtime_qualification": "held; requires adequate approved environment and immutable runtime reprovisioning",
+    "scientific_replay_executed": false
+  },
+  "current_base_receiving": {
+    "main_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+    "previous_head": "9f6badd2488cfdb7a8d19b974d43f3dea991dc5d",
+    "prior_hosted_checks": {
+      "count": 17,
+      "all_completed_successfully": true,
+      "native_hook_check": "strict-verification",
+      "scope": "Previous PR390 base521f5e4; not acceptance of the new main merge tree."
+    },
+    "incoming_test_sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1",
+    "production_graph_code_changed": false,
+    "prior_saved_run": "20261218-9f6badd-reviewed-dry-run",
+    "prior_saved_run_manifest_sha256": "c6df10b06fad6226b4e3b4825d6be0654925caf29d14784015aad3fc632017f9",
+    "prior_run_immutable": true,
+    "local_full_verifier": "Interrupted at9f6badd; raw incomplete receipt and explicit failure record retained. No full local acceptance.",
+    "new_current_base_native_and_hosted_receiving": "required",
+    "documentation_receiving": "Current graph README relationship section now describes the reviewed shared-core adapter; historical audits retain their recorded source scope.",
+    "bounded_controls_sha256": "7b429c6cbe3b2d456ec1637d9c1d8f58cecbcf901fbbf25c193aad34c46e3644",
+    "bounded_controls_passed": true,
+    "saved_run_source_pins_unchanged": 61,
+    "saved_run_code_pins_unchanged": 40
+  }
+}
