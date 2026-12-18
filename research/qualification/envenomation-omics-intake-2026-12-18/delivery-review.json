@@ -1,0 +1,2243 @@
+{
+  "schema_version": 2,
+  "review_id": "envenomation-omics-intake-delivery-review-2026-12-18",
+  "candidate_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "candidate_state": "Uncommitted candidate over HEAD; exact reviewed identity is the 14-file SHA-256 index, not HEAD alone. Later qualification receipts are not silently included.",
+  "original_comparison_base": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+  "scope": "Independent R05 bioinformatics and R06 reproducibility/governance review of the 18-record source preservation intake, two originals, five metadata objects, registrations, exact publisher URL additions, regression test and companion operational pin.",
+  "execution_mode": "actual_separate_agent_read_only",
+  "reviewers": [
+    {
+      "agent": "/root/delivery_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model": "GPT-6 Astra Pro",
+      "independent_of_author": true,
+      "repository_mutations": false,
+      "full_verifier_executed": false,
+      "qualification": "Actual separate agent context, same exposed model family; no claim of independent human peer review or model diversity."
+    }
+  ],
+  "reviewed_at_utc": "2026-12-18T08:24:16.573642+00:00",
+  "findings": [
+    {
+      "id": "DELIVERY-R05-001",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Payload, references and registration integrity",
+      "observation": "All 18 unique source identities and exported CSV fields agree. Five metadata files, both ZIPs and nested workbook sizes/hashes/CRCs/members/sheets match. Three existing references match prior manifests and are excluded from upload; fourteen records remain metadata-only. Both plan readers accept the release with zero consumers. All prior registry entries are semantically unchanged. The actual publisher prepares nine unique payloads.",
+      "interpretation": "The source preservation boundary is intact; no scientific admission or duplicate upload is introduced.",
+      "recommended_action": "Retain these exact bytes and recheck material changes.",
+      "status": "resolved",
+      "evidence": [
+        "evidence.independent_audit",
+        "evidence.provider_identity_checks"
+      ]
+    },
+    {
+      "id": "DELIVERY-R05-002",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Publisher policy and companion operational hash",
+      "observation": "Full publisher AST comparison differs only by the two exact PMC URL literals. All prior reviewed URLs remain accepted; 24 nearby URL variants are rejected. All 44 publisher tests pass under Python 3.15.2. The metadata verifier loads the actual publisher; only its operational hash changes and the historical baseline hash remains unchanged.",
+      "interpretation": "No broader URL, redirect, credential, checkout, overwrite or readback behavior changes. No second uploader or scheduler.",
+      "recommended_action": "Preserve existing publication controls. If concurrent publisher work lands first, refresh the operational hash and requalify the combined bytes.",
+      "status": "resolved",
+      "evidence": [
+        "evidence.independent_audit",
+        "evidence.publisher_tests"
+      ]
+    },
+    {
+      "id": "DELIVERY-R06-001",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Rights and reverse trace to original bytes",
+      "observation": "The original inventory hash matches. Both retained official PMC version records match each DOI and original ZIP MD5. Both primary publisher pages state CC BY 4.0. NOTICE preserves attribution and unchanged-byte status. The integrator-run final network dry-run matches the final manifest; this reviewer inspected its receipt without claiming to have executed that network run.",
+      "interpretation": "Selected supplements have an attributed preservation basis. Raw-deposit rights, scientific eligibility and participant linkage are not supplied by catalogue inclusion. Existing Hub references were checked against accepted manifests, not independently redownloaded here.",
+      "recommended_action": "Retain the explicit source/rights limits and prior-object reference state.",
+      "status": "resolved",
+      "evidence": [
+        "evidence.provider_identity_checks",
+        "evidence.primary_web_sources",
+        "evidence.final_network_dry_run",
+        "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md"
+      ]
+    },
+    {
+      "id": "DELIVERY-R06-002",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Final delivery requires the existing exact-candidate receiving gates",
+      "observation": "The complete local verifier is reported failed/interrupted; broader tests and the final source fetch do not replace it. No completed exact-current-base installed-hook/hosted receiving or immutable Hub publication was supplied at this review. core.hooksPath=.githooks is installation configuration, not execution.",
+      "interpretation": "Only the claim of completed delivery is held. This is not an implementation defect and does not prevent protected candidate staging.",
+      "recommended_action": "Require the exact-current-base native-hook replay, existing protected hosted privacy/dependency/coverage checks, receiving-main changed-blob/run verification and trusted immutable nine-object Hub publication before claiming delivery.",
+      "status": "held",
+      "evidence": [
+        "AGENTS.md",
+        "research/ci-plan.md",
+        "conductor/workflow.md",
+        "evidence.local_verification_reports"
+      ]
+    }
+  ],
+  "decision": {
+    "candidate": "accept_for_gated_integration",
+    "implementation_blockers": 0,
+    "delivery_claim": "held_pending_mandatory_receiving_gates",
+    "scientific_admission": "not_granted",
+    "manifest_sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c"
+  },
+  "limitations": [
+    "This reviewer ran no full verifier, native-hook commit, GitHub mutation, merge or HF upload.",
+    "Existing Hub references were compared with retained accepted manifest hashes and immutable URL identities; these three remote files were not redownloaded by this reviewer.",
+    "The integrator/source-agent network and broader test receipts remain attributed to their executors. Only the local audit and 44-test run were independently executed here.",
+    "The concurrent Searchright provenance/runtime receiving changes in the separate workspace were inspected read-only and are disjoint from the two URL literals. Preserve both changes during serial integration; this receipt does not approve their future combined tree.",
+    "Scientific classifications beyond release-consistency checks, raw-data licences, participant linkage and assay admission are outside this engineering review."
+  ],
+  "adversarial_findings": [
+    {
+      "id": "AD-R05-01",
+      "execution": "actual_local_negative_controls",
+      "observation": "24 nearby URL mutations rejected; exact source URLs accepted; no other publisher AST change.",
+      "impact": "No expanded URL policy found."
+    },
+    {
+      "id": "AD-R06-01",
+      "execution": "actual_byte_and_registry_checks",
+      "observation": "No changed/swapped original, duplicate destination, stale manifest pin or scientific consumer found, including after the late source limitation repair.",
+      "impact": "Preservation-only selection remains coherent."
+    },
+    {
+      "id": "AD-R06-02",
+      "execution": "actual_evidence_review",
+      "observation": "Successful local tests or fetch cannot establish pending mandatory receiving gates.",
+      "impact": "Final delivery claim remains held."
+    }
+  ],
+  "strongest_alternative_explanation": "An internally consistent catalogue and successful local fetch could be mistaken for a scientifically admitted, published release, while old references could be mistaken for new uploads. Exact selection, immutable references, empty consumers and false admission flags address the latter risks. Actual hosted and immutable receiving evidence remains necessary for final delivery.",
+  "attempted_falsification": [
+    {
+      "challenge": "Hidden URL or upload policy expansion",
+      "method": "Compare full publisher AST after removing two exact source literals; run 24 nearby malformed URL cases and 44 publisher tests.",
+      "execution": "actual",
+      "outcome": "All checks pass; no wider behavior change."
+    },
+    {
+      "challenge": "Changed or swapped originals",
+      "method": "ZIP and workbook size/SHA-256/CRC/member/sheet checks plus official PMC DOI/version/media MD5 comparison.",
+      "execution": "actual",
+      "outcome": "Both originals match."
+    },
+    {
+      "challenge": "Duplicate upload, stale pin or unintended scientific execution",
+      "method": "CSV/JSON/disposition crosschecks, prior-manifest destination scan and both canonical plan readers.",
+      "execution": "actual",
+      "outcome": "Two originals, five metadata files, three existing references excluded, fourteen metadata-only records, zero consumers."
+    },
+    {
+      "challenge": "Late taxonomy-limit amendment leaves stale identities",
+      "method": "Repeat entire independent audit after the final PXD073641 limitation amendment.",
+      "execution": "actual",
+      "outcome": "303 field/content/contract checks pass on final manifest f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c."
+    },
+    {
+      "challenge": "Confuse local evidence with final delivery",
+      "method": "Compare receipt kinds to native-hook/current-main/immutable Hub acceptance requirements.",
+      "execution": "actual_evidence_inspection",
+      "outcome": "Final delivery remains held."
+    }
+  ],
+  "decision_impact": "Proceed to protected staging with no implementation repair required by this review. Final delivery remains held on existing mandatory exact-candidate gates. No scientific or institutional admission is granted.",
+  "evidence": {
+    "contract": {
+      "path": "research/contracts/agentic-panel-review-v2.json",
+      "size_bytes": 5853,
+      "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53"
+    },
+    "candidate_files": [
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "size_bytes": 3244,
+        "sha256": "9113adda088cb39989baeb96b7774b2b51ed1974800c7c864182cb323e122c7a"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "size_bytes": 34198,
+        "sha256": "7deb2b88531a3b5231a9acf603496c9e0963cf68c234013111e14e2e14a95441"
+      },
+      {
+        "path": "research/experiments/source-dispositions.json",
+        "size_bytes": 104967,
+        "sha256": "9b5cc4b19afb67f705d6eeb1246de9eacbf606438216db0ee46182118c614517"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+        "size_bytes": 2811,
+        "sha256": "c653aa0a4d898503bc63cbc157bfef7821fb80b80f9a7e7aa24d16b521f50a1e"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+        "size_bytes": 2850,
+        "sha256": "097e004781d590abfb34d69c0423ae23ce4e6e78aee63ff318c8024c71eef662"
+      },
+      {
+        "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        "size_bytes": 12085,
+        "sha256": "fe4dd9b6686a7ff6bad69eb93d58ec47f2816bf0812526908990f8e738cdce2f"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+        "size_bytes": 2837,
+        "sha256": "3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/README.md",
+        "size_bytes": 4264,
+        "sha256": "9a2540c63b9ea0babe8a7008d625b218dc97b2695fb6000db57afbe00196aec0"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+        "size_bytes": 3736,
+        "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+        "size_bytes": 4738,
+        "sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.csv",
+        "size_bytes": 5773,
+        "sha256": "23fadb6ec02e37b7f615d19448cb06958a2bc51db4bf34174402c7fffea88bfe"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "size_bytes": 42766,
+        "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "size_bytes": 53053,
+        "sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382"
+      },
+      {
+        "path": "tools/hf-release/tests/test_publisher.py",
+        "size_bytes": 46907,
+        "sha256": "531af5b644e576873b3f4667669af0899ea90b571e13a25c4e129dc6e882b506"
+      }
+    ],
+    "independent_audit": {
+      "schema_version": 1,
+      "started_and_completed_utc": "2026-12-18T08:18:35.334592+00:00",
+      "runtime": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+      "executable": "/tmp/rare-venomics-intake-7fef/hf-release-venv/bin/python",
+      "source_head": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+      "comparison_base": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+      "worktree_status": "M research/experiments/pipeline.json\n M research/experiments/source-dispositions.json\n M research/releases/2026-11-22/hub-staging/verify-metadata.py\n M tools/hf-release/publisher.py\n M tools/hf-release/tests/test_publisher.py\n?? conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json\n?? research/qualification/envenomation-omics-intake-2026-12-18/\n?? research/releases/2026-12-18-envenomation-omics-intake/",
+      "check_count": 303,
+      "all_passed": true,
+      "checks": [
+        {
+          "name": "source identities unique and count 18",
+          "passed": true
+        },
+        {
+          "name": "all 18 source records preserve non-admission",
+          "passed": true
+        },
+        {
+          "name": "three human clinical sources",
+          "passed": true
+        },
+        {
+          "name": "archive dispositions: 2 new, 2 existing, 14 metadata only",
+          "passed": true,
+          "detail": {
+            "original_supplement_selected": 2,
+            "reference_existing_hub_objects": 2,
+            "metadata_only": 14
+          }
+        },
+        {
+          "name": "cohort count summary matches all records",
+          "passed": true
+        },
+        {
+          "name": "original inventory identity",
+          "passed": true
+        },
+        {
+          "name": "exact payload kinds and sizes",
+          "passed": true
+        },
+        {
+          "name": "metadata bytes: research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+          "passed": true
+        },
+        {
+          "name": "metadata bytes: research/releases/2026-12-18-envenomation-omics-intake/sources.csv",
+          "passed": true
+        },
+        {
+          "name": "metadata bytes: research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+          "passed": true
+        },
+        {
+          "name": "metadata bytes: research/releases/2026-12-18-envenomation-omics-intake/README.md",
+          "passed": true
+        },
+        {
+          "name": "metadata bytes: research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+          "passed": true
+        },
+        {
+          "name": "CSV has same 18 identities in same order",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC6563188/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8618272/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD041548/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PRJNA855360/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS9306/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: MTBLS5430/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC8473211/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC9503785/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: 10.1021/pr101208f/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD016503/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021561/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD021060/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD056368/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD040300/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD066016/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD057613/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PXD073641/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/source_id",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/doi",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/pmcid",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/accessions",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/cohort_class",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/host_organism",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/specimen",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/modality",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/human_clinical_source",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/analysis_admitted",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/owner_stream",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/archive_disposition",
+          "passed": true
+        },
+        {
+          "name": "CSV value: PMC13480627/evidence_urls",
+          "passed": true
+        },
+        {
+          "name": "one acquisition record per new original: bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "passed": true
+        },
+        {
+          "name": "acquisition locator/hash/size match manifest: PMC6563188",
+          "passed": true
+        },
+        {
+          "name": "ZIP CRC: PMC6563188",
+          "passed": true
+        },
+        {
+          "name": "ZIP exact workbook member: PMC6563188",
+          "passed": true
+        },
+        {
+          "name": "workbook size/hash: PMC6563188",
+          "passed": true
+        },
+        {
+          "name": "XLSX CRC: PMC6563188",
+          "passed": true
+        },
+        {
+          "name": "workbook sheet identity: PMC6563188",
+          "passed": true
+        },
+        {
+          "name": "source-to-manifest exact original mapping: PMC6563188",
+          "passed": true
+        },
+        {
+          "name": "one acquisition record per new original: bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "passed": true
+        },
+        {
+          "name": "acquisition locator/hash/size match manifest: PMC8618272",
+          "passed": true
+        },
+        {
+          "name": "ZIP CRC: PMC8618272",
+          "passed": true
+        },
+        {
+          "name": "ZIP exact workbook member: PMC8618272",
+          "passed": true
+        },
+        {
+          "name": "workbook size/hash: PMC8618272",
+          "passed": true
+        },
+        {
+          "name": "XLSX CRC: PMC8618272",
+          "passed": true
+        },
+        {
+          "name": "workbook sheet identity: PMC8618272",
+          "passed": true
+        },
+        {
+          "name": "source-to-manifest exact original mapping: PMC8618272",
+          "passed": true
+        },
+        {
+          "name": "prior manifest reference: bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "passed": true
+        },
+        {
+          "name": "immutable reference URI: bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "passed": true
+        },
+        {
+          "name": "prior manifest reference: bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "passed": true
+        },
+        {
+          "name": "immutable reference URI: bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "passed": true
+        },
+        {
+          "name": "prior manifest reference: bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "passed": true
+        },
+        {
+          "name": "immutable reference URI: bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: MTBLS9306",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: MTBLS5430",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PMC8473211",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PMC9503785",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: 10.1021/pr101208f",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD016503",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD021561",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD021060",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD056368",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD040300",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD066016",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD057613",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PXD073641",
+          "passed": true
+        },
+        {
+          "name": "metadata-only has no archived payload: PMC13480627",
+          "passed": true
+        },
+        {
+          "name": "three existing references are omitted from upload manifest",
+          "passed": true
+        },
+        {
+          "name": "new upload destinations absent from earlier checked-in manifests",
+          "passed": true,
+          "detail": []
+        },
+        {
+          "name": "one manifest-hash-bound registered release",
+          "passed": true
+        },
+        {
+          "name": "selected release has no consumers",
+          "passed": true
+        },
+        {
+          "name": "no stage selects new release",
+          "passed": true
+        },
+        {
+          "name": "registry pin: research/experiments/pipeline.json",
+          "passed": true
+        },
+        {
+          "name": "all prior registry entries and stages unchanged: research/experiments/pipeline.json",
+          "passed": true
+        },
+        {
+          "name": "registry pin: research/experiments/source-dispositions.json",
+          "passed": true
+        },
+        {
+          "name": "exact new source disposition record",
+          "passed": true
+        },
+        {
+          "name": "disposition source-evidence digest: research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+          "passed": true
+        },
+        {
+          "name": "disposition source-evidence digest: research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+          "passed": true
+        },
+        {
+          "name": "disposition source-evidence digest: research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+          "passed": true
+        },
+        {
+          "name": "all prior registry entries and stages unchanged: research/experiments/source-dispositions.json",
+          "passed": true
+        },
+        {
+          "name": "exact two new reviewed source URLs only",
+          "passed": true
+        },
+        {
+          "name": "publisher logic unchanged outside added literals",
+          "passed": true
+        },
+        {
+          "name": "all prior exact reviewed URLs still accepted",
+          "passed": true,
+          "detail": {
+            "prior_count": 198
+          }
+        },
+        {
+          "name": "nearby URL mutations all rejected",
+          "passed": true,
+          "detail": {
+            "count": 24
+          }
+        },
+        {
+          "name": "operational metadata helper pin equals actual publisher",
+          "passed": true
+        },
+        {
+          "name": "historical helper changes only operational hash; baseline unchanged",
+          "passed": true
+        },
+        {
+          "name": "real publisher prepares exactly nine payloads without network",
+          "passed": true
+        }
+      ],
+      "candidate_files": [
+        {
+          "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+          "size_bytes": 3244,
+          "sha256": "9113adda088cb39989baeb96b7774b2b51ed1974800c7c864182cb323e122c7a"
+        },
+        {
+          "path": "research/experiments/pipeline.json",
+          "size_bytes": 34198,
+          "sha256": "7deb2b88531a3b5231a9acf603496c9e0963cf68c234013111e14e2e14a95441"
+        },
+        {
+          "path": "research/experiments/source-dispositions.json",
+          "size_bytes": 104967,
+          "sha256": "9b5cc4b19afb67f705d6eeb1246de9eacbf606438216db0ee46182118c614517"
+        },
+        {
+          "path": "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+          "size_bytes": 2811,
+          "sha256": "c653aa0a4d898503bc63cbc157bfef7821fb80b80f9a7e7aa24d16b521f50a1e"
+        },
+        {
+          "path": "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+          "size_bytes": 2850,
+          "sha256": "097e004781d590abfb34d69c0423ae23ce4e6e78aee63ff318c8024c71eef662"
+        },
+        {
+          "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+          "size_bytes": 12085,
+          "sha256": "fe4dd9b6686a7ff6bad69eb93d58ec47f2816bf0812526908990f8e738cdce2f"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+          "size_bytes": 2837,
+          "sha256": "3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/README.md",
+          "size_bytes": 4264,
+          "sha256": "9a2540c63b9ea0babe8a7008d625b218dc97b2695fb6000db57afbe00196aec0"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+          "size_bytes": 3736,
+          "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+          "size_bytes": 4738,
+          "sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.csv",
+          "size_bytes": 5773,
+          "sha256": "23fadb6ec02e37b7f615d19448cb06958a2bc51db4bf34174402c7fffea88bfe"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+          "size_bytes": 42766,
+          "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+        },
+        {
+          "path": "tools/hf-release/publisher.py",
+          "size_bytes": 53053,
+          "sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382"
+        },
+        {
+          "path": "tools/hf-release/tests/test_publisher.py",
+          "size_bytes": 46907,
+          "sha256": "531af5b644e576873b3f4667669af0899ea90b571e13a25c4e129dc6e882b506"
+        }
+      ],
+      "original_archives": [
+        {
+          "source_id": "PMC6563188",
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+          "workbook": {
+            "name": "toxins-494006 SPM.xlsx",
+            "size_bytes": 95174,
+            "sha256": "0dc675a49808184160ac3860dbaf5c4337ba9a9da06fbc00e0a532d1a5b31bed",
+            "sheet_names": [
+              "S1 Table"
+            ]
+          },
+          "selected_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip"
+        },
+        {
+          "source_id": "PMC8618272",
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+          "workbook": {
+            "name": "toxins-1433010-supplementary.xlsx",
+            "size_bytes": 65658,
+            "sha256": "136f799bb4696828caf4850f3fe6ffa986618583528ca8b8d37c65edb12fbd07",
+            "sheet_names": [
+              "Fox_BAF_JWF_2266_SwissProt"
+            ]
+          },
+          "selected_source_url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip"
+        }
+      ],
+      "existing_hub_references": [
+        {
+          "repo_id": "edithatogo/rare-omics-atlas",
+          "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "size_bytes": 357982,
+          "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17",
+          "hash_evidence": "research/releases/2026-12-08-plos-supplements/manifest.json",
+          "remote_observation": "immutable Hub file listing and size matched on 2026-12-18; checksum retained from accepted prior release"
+        },
+        {
+          "repo_id": "edithatogo/rare-omics-atlas",
+          "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "size_bytes": 825630,
+          "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa",
+          "hash_evidence": "research/releases/2026-12-08-plos-supplements/manifest.json",
+          "remote_observation": "immutable Hub file listing and size matched on 2026-12-18; checksum retained from accepted prior release"
+        },
+        {
+          "repo_id": "edithatogo/rare-omics-atlas",
+          "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "size_bytes": 1280254,
+          "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+          "hash_evidence": "research/releases/2026-12-08-skin-supplement/manifest.json",
+          "remote_observation": "immutable Hub file listing and size matched on 2026-12-18; checksum retained from accepted prior release"
+        }
+      ],
+      "url_mutations": [
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip?download=1",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip#other",
+          "rejected": true
+        },
+        {
+          "url": "http://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s002.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.2/toxins-11-00246-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com.example/PMC6563188.1/toxins-11-00246-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://user@pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com//PMC6563188.1/toxins-11-00246-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/pmc6563188.1/toxins-11-00246-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip/",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.ZIP",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip%00",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip?download=1",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip#other",
+          "rejected": true
+        },
+        {
+          "url": "http://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s002.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.2/toxins-13-00800-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com.example/PMC8618272.1/toxins-13-00800-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://user@pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com//PMC8618272.1/toxins-13-00800-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/pmc8618272.1/toxins-13-00800-s001.zip",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip/",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.ZIP",
+          "rejected": true
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip%00",
+          "rejected": true
+        }
+      ],
+      "prepared_payloads": [
+        {
+          "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e"
+        },
+        {
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc"
+        },
+        {
+          "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/sources.json",
+          "size_bytes": 42766,
+          "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+        },
+        {
+          "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/sources.csv",
+          "size_bytes": 5773,
+          "sha256": "23fadb6ec02e37b7f615d19448cb06958a2bc51db4bf34174402c7fffea88bfe"
+        },
+        {
+          "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+          "size_bytes": 3736,
+          "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+        },
+        {
+          "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/README.md",
+          "size_bytes": 4264,
+          "sha256": "9a2540c63b9ea0babe8a7008d625b218dc97b2695fb6000db57afbe00196aec0"
+        },
+        {
+          "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+          "size_bytes": 2837,
+          "sha256": "3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222"
+        },
+        {
+          "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/manifest.json",
+          "size_bytes": 4738,
+          "sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c"
+        },
+        {
+          "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/provenance.json",
+          "size_bytes": 2252,
+          "sha256": "e33980d70369bb93bb42cfd98fb1bf3721c26f1666643cf37de3f5a356a36190"
+        }
+      ],
+      "script": {
+        "path": "/tmp/rare-venomics-intake-delivery-review/check.py",
+        "size_bytes": 14104,
+        "sha256": "7e0e2d18a6be1e5a60becc9d6e9f5cafa5978b947072e57a13aba24fef2da21e"
+      }
+    },
+    "independent_audit_command": [
+      "/tmp/rare-venomics-intake-7fef/hf-release-venv/bin/python",
+      "-B",
+      "/tmp/rare-venomics-intake-delivery-review/check.py"
+    ],
+    "independent_audit_script": {
+      "identity": {
+        "path": "/tmp/rare-venomics-intake-delivery-review/check.py",
+        "size_bytes": 14104,
+        "sha256": "7e0e2d18a6be1e5a60becc9d6e9f5cafa5978b947072e57a13aba24fef2da21e"
+      },
+      "source": "from __future__ import annotations\nimport ast, copy, csv, hashlib, importlib.util, io, json, re, shutil, subprocess, sys, tempfile, zipfile\nfrom collections import Counter\nfrom datetime import datetime, timezone\nfrom pathlib import Path\nfrom xml.etree import ElementTree\n\nROOT = Path('/workspace/scratch/7fefc87eb61d/rare-venomics')\nWORK = ROOT.parent\nOUT = Path('/tmp/rare-venomics-intake-delivery-review')\nBASE = 'd2ebb02f5ca976fc031a822063255a2d9ccc7ff2'\nRELEASE = '2026-12-18-envenomation-omics-intake'\nRDIR = ROOT / 'research/releases' / RELEASE\nsys.path[:0] = [str(ROOT / 'tools/hf-release'), str(ROOT / 'scripts')]\nimport publisher\nimport pipeline\nimport experiment_pipeline\n\ndef git(*args):\n    return subprocess.check_output(['git', '-C', str(ROOT), *args]).decode().strip()\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\ndef identity(path):\n    data = path.read_bytes()\n    return {'path': str(path.relative_to(ROOT)) if path.is_relative_to(ROOT) else str(path), 'size_bytes': len(data), 'sha256': sha(data)}\n\nchecks = []\ndef check(name, passed, detail=None):\n    row = {'name': name, 'passed': bool(passed)}\n    if detail is not None:\n        row['detail'] = detail\n    checks.append(row)\n\nmanifest_bytes = (RDIR / 'manifest.json').read_bytes()\nmanifest = publisher.read_manifest(manifest_bytes)\nsources = json.loads((RDIR / 'sources.json').read_bytes())\nrecords = sources['records']\nacquisition = json.loads((RDIR / 'acquisition.json').read_bytes())\nsource_rows = {r['source_id']: r for r in records}\nnew_objects = [o for o in manifest['objects'] if o['kind'] == 'external_source']\nmetadata = [o for o in manifest['objects'] if o['kind'] == 'metadata']\ncheck('source identities unique and count 18', len(records) == len(source_rows) == 18)\ncheck('all 18 source records preserve non-admission', all(r['analysis_admitted'] is False for r in records))\ncheck('three human clinical sources', sum(r['human_clinical_source'] for r in records) == 3)\ncounts = Counter(r['archive_disposition'] for r in records)\ncheck('archive dispositions: 2 new, 2 existing, 14 metadata only', counts == {'original_supplement_selected': 2, 'reference_existing_hub_objects': 2, 'metadata_only': 14}, dict(counts))\ncheck('cohort count summary matches all records', dict(Counter(r['cohort_class'] for r in records)) == sources['counts']['cohort_classes'])\ncheck('original inventory identity', sha((WORK / 'upload/Pasted text(3).txt').read_bytes()) == sources['source_inventory_sha256'])\ncheck('exact payload kinds and sizes', len(new_objects) == 2 and len(metadata) == 5 and sum(o['size_bytes'] for o in new_objects) == 154663)\nfor obj in metadata:\n    actual = publisher.verify_file(ROOT / obj['source_path'], obj)\n    check('metadata bytes: ' + obj['source_path'], actual.sha256 == obj['sha256'] and actual.size_bytes == obj['size_bytes'])\nwith (RDIR / 'sources.csv').open(newline='') as stream:\n    csv_rows = list(csv.DictReader(stream))\ncheck('CSV has same 18 identities in same order', [r['source_id'] for r in csv_rows] == [r['source_id'] for r in records])\nfor csv_row in csv_rows:\n    source = source_rows[csv_row['source_id']]\n    for key, value in csv_row.items():\n        expected = source[key]\n        expected = '; '.join(expected) if isinstance(expected, list) else '' if expected is None else str(expected)\n        check('CSV value: ' + csv_row['source_id'] + '/' + key, value == expected)\n\narchive_reports = []\nfor obj in new_objects:\n    match = [a for a in acquisition['objects'] if a['path_in_repo'] == obj['path_in_repo']]\n    check('one acquisition record per new original: ' + obj['path_in_repo'], len(match) == 1)\n    item = match[0]\n    check('acquisition locator/hash/size match manifest: ' + item['source_id'], all(item[k] == obj[k] for k in ('source_url', 'sha256', 'size_bytes', 'path_in_repo')))\n    original = WORK / 'clinical_sources' / Path(obj['path_in_repo']).name\n    payload = publisher.verify_file(original, obj)\n    expected_workbook = item['contained_workbook']\n    with zipfile.ZipFile(original) as archive:\n        check('ZIP CRC: ' + item['source_id'], archive.testzip() is None)\n        check('ZIP exact workbook member: ' + item['source_id'], archive.namelist() == [expected_workbook['name']])\n        workbook_bytes = archive.read(expected_workbook['name'])\n    check('workbook size/hash: ' + item['source_id'], len(workbook_bytes) == expected_workbook['size_bytes'] and sha(workbook_bytes) == expected_workbook['sha256'])\n    with zipfile.ZipFile(io.BytesIO(workbook_bytes)) as workbook:\n        check('XLSX CRC: ' + item['source_id'], workbook.testzip() is None)\n        tree = ElementTree.fromstring(workbook.read('xl/workbook.xml'))\n        sheets = [x.attrib['name'] for x in tree.findall('.//{http://schemas.openxmlformats.org/spreadsheetml/2006/main}sheet')]\n    check('workbook sheet identity: ' + item['source_id'], sheets == expected_workbook['sheet_names'])\n    selected = source_rows[item['source_id']]['archive_objects']\n    check('source-to-manifest exact original mapping: ' + item['source_id'], len(selected) == 1 and all(selected[0][k] == obj[k] for k in ('path_in_repo','size_bytes','sha256')) and selected[0]['release_id'] == RELEASE)\n    archive_reports.append({'source_id': item['source_id'], **identity(original), 'workbook': expected_workbook, 'selected_source_url': obj['source_url']})\n\nexisting = []\nfor row in records:\n    if row['archive_disposition'] == 'metadata_only':\n        check('metadata-only has no archived payload: ' + row['source_id'], row['archive_objects'] == [])\n    if row['archive_disposition'] != 'reference_existing_hub_objects':\n        continue\n    for ref in row['archive_objects']:\n        prior = json.loads((ROOT / ref['hash_evidence']).read_bytes())\n        prior_matches = [o for o in prior['objects'] if o['path_in_repo'] == ref['path_in_repo']]\n        check('prior manifest reference: ' + ref['path_in_repo'], len(prior_matches) == 1 and all(prior_matches[0][k] == ref[k] for k in ('path_in_repo', 'size_bytes', 'sha256')))\n        expected_url = 'https://huggingface.co/datasets/' + ref['repo_id'] + '/blob/' + ref['revision'] + '/' + ref['path_in_repo']\n        check('immutable reference URI: ' + ref['path_in_repo'], ref['url'] == expected_url and re.fullmatch('[0-9a-f]{40}', ref['revision']) is not None and ref['repo_id'] == manifest['repo_id'])\n        existing.append(ref)\ncheck('three existing references are omitted from upload manifest', len(existing) == 3 and not ({r['path_in_repo'] for r in existing} & {o['path_in_repo'] for o in manifest['objects']}))\nnew_destinations = {o['path_in_repo'] for o in manifest['objects']}\noverlap = []\nfor path in sorted((ROOT / 'research/releases').rglob('manifest.json')):\n    if path == RDIR / 'manifest.json':\n        continue\n    prior = json.loads(path.read_bytes())\n    if not isinstance(prior, dict):\n        continue\n    for obj in prior.get('objects', []):\n        if isinstance(obj, dict) and obj.get('path_in_repo') in new_destinations:\n            overlap.append({'manifest': str(path.relative_to(ROOT)), 'path_in_repo': obj['path_in_repo']})\ncheck('new upload destinations absent from earlier checked-in manifests', not overlap, overlap)\n\nplan = pipeline.read_plan(ROOT, 'research/experiments/pipeline.json')\nconfig = experiment_pipeline.read_config(ROOT / 'research/experiments/pipeline.json')\nselected_releases = [r for r in plan.releases if r.id == RELEASE]\ncheck('one manifest-hash-bound registered release', len(selected_releases) == 1)\ncheck('selected release has no consumers', selected_releases[0].consumers == [] and config.releases[RELEASE]['consumer_stages'] == [])\ncheck('no stage selects new release', not any(s.input_release == RELEASE for s in config.stages))\nfor relpath, key in [('research/experiments/pipeline.json','input_releases'), ('research/experiments/source-dispositions.json','registered_releases')]:\n    current = json.loads((ROOT / relpath).read_bytes())\n    previous = json.loads(subprocess.check_output(['git','-C',str(ROOT),'show',BASE + ':' + relpath]))\n    actual = [r for r in current[key] if r['id'] == RELEASE]\n    check('registry pin: ' + relpath, len(actual) == 1 and actual[0]['manifest_sha256'] == sha(manifest_bytes) and actual[0]['mode'] == 'publish')\n    stripped = copy.deepcopy(current)\n    stripped[key] = [r for r in stripped[key] if r['id'] != RELEASE]\n    if relpath.endswith('source-dispositions.json'):\n        added = [r for r in stripped['additional_sources'] if r.get('registered_release') == RELEASE]\n        check('exact new source disposition record', len(added) == 1 and added[0]['source_ids'] == [r['source_id'] for r in records] and added[0]['original_files'] == 2 and added[0]['original_bytes'] == 154663 and added[0]['analysis_admitted'] is False)\n        for ref in added[0]['source_evidence']:\n            check('disposition source-evidence digest: ' + ref['path'], sha((ROOT / ref['path']).read_bytes()) == ref['sha256'])\n        stripped['additional_sources'] = [r for r in stripped['additional_sources'] if r.get('registered_release') != RELEASE]\n    check('all prior registry entries and stages unchanged: ' + relpath, stripped == previous)\n\nbefore_ast = ast.parse(subprocess.check_output(['git','-C',str(ROOT),'show',BASE + ':tools/hf-release/publisher.py']))\nafter_ast = ast.parse((ROOT / 'tools/hf-release/publisher.py').read_bytes())\ndef assignment(tree, name):\n    return next(n for n in tree.body if isinstance(n, ast.Assign) and any(isinstance(t,ast.Name) and t.id == name for t in n.targets))\nbefore_urls = ast.literal_eval(assignment(before_ast, 'REVIEWED_DATA_SOURCES').value)\nafter_urls = ast.literal_eval(assignment(after_ast, 'REVIEWED_DATA_SOURCES').value)\nadded_urls = set(after_urls) - set(before_urls)\ncheck('exact two new reviewed source URLs only', added_urls == {o['source_url'] for o in new_objects} and len(added_urls) == 2 and set(before_urls) <= set(after_urls))\nnode = assignment(after_ast, 'REVIEWED_DATA_SOURCES')\nnode.value.elts = [n for n in node.value.elts if ast.literal_eval(n) not in added_urls]\ncheck('publisher logic unchanged outside added literals', ast.dump(before_ast, include_attributes=False) == ast.dump(after_ast, include_attributes=False))\nfor url in before_urls:\n    publisher.validate_external_source(url)\ncheck('all prior exact reviewed URLs still accepted', True, {'prior_count': len(before_urls)})\nmutations = []\nfor url in sorted(added_urls):\n    publisher.validate_external_source(url)\n    variants = [url+'?download=1', url+'#other', url.replace('https://','http://',1), url.replace('s001.zip','s002.zip'), url.replace('.1/','.2/'), url.replace('amazonaws.com','amazonaws.com.example'), url.replace('https://','https://user@',1), url.replace('https://','https://',1).replace('/PMC','//PMC'), url.replace('PMC','pmc'), url+'/', url.replace('.zip','.ZIP'), url.replace('s001.zip','s001.zip%00')]\n    for changed in variants:\n        try:\n            publisher.validate_external_source(changed)\n        except publisher.ReleaseError:\n            rejected = True\n        else:\n            rejected = False\n        mutations.append({'url': changed, 'rejected': rejected})\ncheck('nearby URL mutations all rejected', all(r['rejected'] for r in mutations), {'count': len(mutations)})\n\nhelper_path = ROOT / 'research/releases/2026-11-22/hub-staging/verify-metadata.py'\nspec = importlib.util.spec_from_file_location('delivery_metadata_helper', helper_path)\nhelper = importlib.util.module_from_spec(spec)\nspec.loader.exec_module(helper)\nhelper.load_reviewed_publisher(ROOT)\ncheck('operational metadata helper pin equals actual publisher', helper.REVIEWED_PUBLISHER_SHA256 == sha((ROOT/'tools/hf-release/publisher.py').read_bytes()))\nold_helper = ast.parse(subprocess.check_output(['git','-C',str(ROOT),'show',BASE+':research/releases/2026-11-22/hub-staging/verify-metadata.py']))\nnew_helper = ast.parse(helper_path.read_bytes())\nassignment(new_helper,'REVIEWED_PUBLISHER_SHA256').value = assignment(old_helper,'REVIEWED_PUBLISHER_SHA256').value\ncheck('historical helper changes only operational hash; baseline unchanged', ast.dump(new_helper,include_attributes=False) == ast.dump(old_helper,include_attributes=False))\n\nwith tempfile.TemporaryDirectory(dir=OUT) as temporary:\n    cache = Path(temporary)\n    for obj in new_objects:\n        target = cache / obj['cache_path']\n        target.parent.mkdir(parents=True, exist_ok=True)\n        shutil.copyfile(WORK / 'clinical_sources' / Path(obj['path_in_repo']).name, target)\n    payloads = publisher.prepare(manifest,manifest_bytes,ROOT,cache,False,None)\n    check('real publisher prepares exactly nine payloads without network', len(payloads) == 9 and len({p.path_in_repo for p in payloads}) == 9)\n    prepared = [{'path_in_repo':p.path_in_repo, 'size_bytes':p.size_bytes, 'sha256':p.sha256} for p in payloads]\n\nchanged = git('diff','--name-only','HEAD').splitlines()\npaths = changed + [str(p.relative_to(ROOT)) for p in sorted(RDIR.iterdir()) if p.is_file()] + ['conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json', 'research/qualification/envenomation-omics-intake-2026-12-18/README.md', 'research/qualification/envenomation-omics-intake-2026-12-18/baseline.json']\nidentities = [identity(ROOT / p) for p in sorted(set(paths))]\nreport = {'schema_version':1,'started_and_completed_utc':datetime.now(timezone.utc).isoformat(), 'runtime':sys.version,'executable':sys.executable,'source_head':git('rev-parse','HEAD'),'comparison_base':BASE,'worktree_status':git('status','--short'),'check_count':len(checks),'all_passed':all(c['passed'] for c in checks),'checks':checks,'candidate_files':identities,'original_archives':archive_reports,'existing_hub_references':existing,'url_mutations':mutations,'prepared_payloads':prepared,'script':identity(Path(__file__))}\n(OUT/'audit.json').write_text(json.dumps(report,indent=2)+'\\n')\nprint(json.dumps({'all_passed':report['all_passed'],'check_count':len(checks),'failed':[c for c in checks if not c['passed']],'source_head':report['source_head'],'candidate_files':identities},indent=2))\nraise SystemExit(0 if report['all_passed'] else 1)\n"
+    },
+    "publisher_tests": {
+      "command": [
+        "/tmp/rare-venomics-intake-7fef/hf-release-venv/bin/python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-p",
+        "test_publisher.py",
+        "-v"
+      ],
+      "cwd": "/workspace/scratch/7fefc87eb61d/rare-venomics",
+      "returncode": 0,
+      "elapsed_seconds": 1.3927708560004248,
+      "output": "/tmp/rare-venomics-intake-delivery-review/publisher-tests.log",
+      "test_count": 44,
+      "log_identity": {
+        "path": "/tmp/rare-venomics-intake-delivery-review/publisher-tests.log",
+        "size_bytes": 6440,
+        "sha256": "0c818ed69cf7a682ff86913c6d25011fa243e59d8add44d025ba835a4885af99"
+      },
+      "retained_output": "test_accepts_only_expected_geo_archive (test_publisher.Contracts.test_accepts_only_expected_geo_archive) ... ok\ntest_blister_supplements_allow_only_reviewed_original_urls (test_publisher.Contracts.test_blister_supplements_allow_only_reviewed_original_urls) ... ok\ntest_dry_run_generates_exact_manifest_and_deterministic_provenance (test_publisher.Contracts.test_dry_run_generates_exact_manifest_and_deterministic_provenance) ... ok\ntest_early_vit_sources_remain_exact_url_and_checksum_bounded (test_publisher.Contracts.test_early_vit_sources_remain_exact_url_and_checksum_bounded) ... ok\ntest_early_vit_supplements_reject_unreviewed_neighbors (test_publisher.Contracts.test_early_vit_supplements_reject_unreviewed_neighbors) ... ok\ntest_exact_reviewed_geo_matrix_urls (test_publisher.Contracts.test_exact_reviewed_geo_matrix_urls) ... ok\ntest_exact_reviewed_processed_methylation_original_urls (test_publisher.Contracts.test_exact_reviewed_processed_methylation_original_urls) ... ok\ntest_exact_reviewed_remaining_small_original_urls (test_publisher.Contracts.test_exact_reviewed_remaining_small_original_urls) ... ok\ntest_exact_reviewed_wave7_matrix_urls (test_publisher.Contracts.test_exact_reviewed_wave7_matrix_urls) ... ok\ntest_rejects_auto_generated_path_collision (test_publisher.Contracts.test_rejects_auto_generated_path_collision) ... ok\ntest_rejects_duplicate_destinations (test_publisher.Contracts.test_rejects_duplicate_destinations) ... ok\ntest_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) ... ok\ntest_rejects_path_escape_and_aliases (test_publisher.Contracts.test_rejects_path_escape_and_aliases) ... ok\ntest_rejects_symlink_source (test_publisher.Contracts.test_rejects_symlink_source) ... ok\ntest_rejects_unsupported_source_or_query (test_publisher.Contracts.test_rejects_unsupported_source_or_query) ... ok\ntest_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) ... ok\ntest_rejects_wrong_hash_and_size (test_publisher.Contracts.test_rejects_wrong_hash_and_size) ... ok\ntest_venomics_curation_sources_reject_adjacent_unreviewed_urls (test_publisher.Contracts.test_venomics_curation_sources_reject_adjacent_unreviewed_urls) ... ok\ntest_upload_requires_matching_clean_tracked_source (test_publisher.GitSourceContracts.test_upload_requires_matching_clean_tracked_source) ... ok\ntest_bad_lfs_hash_cannot_fall_back_to_git_blob (test_publisher.HubContracts.test_bad_lfs_hash_cannot_fall_back_to_git_blob) ... ok\ntest_changed_input_between_validation_and_commit_is_rejected (test_publisher.HubContracts.test_changed_input_between_validation_and_commit_is_rejected) ... ok\ntest_cli_passes_no_overwrite_to_publisher (test_publisher.HubContracts.test_cli_passes_no_overwrite_to_publisher) ... ok\ntest_commit_is_parent_guarded_and_pinned_readback_is_verified (test_publisher.HubContracts.test_commit_is_parent_guarded_and_pinned_readback_is_verified) ... ok\ntest_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) ... ok\ntest_downloader_reports_only_exclusively_created_source_files (test_publisher.HubContracts.test_downloader_reports_only_exclusively_created_source_files) ... ok\ntest_existing_bad_file_is_not_overwritten (test_publisher.HubContracts.test_existing_bad_file_is_not_overwritten) ... ok\ntest_failed_download_removes_only_its_partial (test_publisher.HubContracts.test_failed_download_removes_only_its_partial) ... ok\ntest_failed_postcheck_retains_observed_commit (test_publisher.HubContracts.test_failed_postcheck_retains_observed_commit) ... ok\ntest_manual_publish_can_create_missing_public_repository (test_publisher.HubContracts.test_manual_publish_can_create_missing_public_repository) ... ok\ntest_new_release_uses_observed_parent_when_paths_absent (test_publisher.HubContracts.test_new_release_uses_observed_parent_when_paths_absent) ... ok\ntest_no_overwrite_exact_existing_release_is_read_only (test_publisher.HubContracts.test_no_overwrite_exact_existing_release_is_read_only) ... ok\ntest_no_overwrite_never_creates_missing_target (test_publisher.HubContracts.test_no_overwrite_never_creates_missing_target) ... ok\ntest_no_overwrite_rejects_partial_or_mismatching_release (test_publisher.HubContracts.test_no_overwrite_rejects_partial_or_mismatching_release) ... ok\ntest_private_target_is_never_changed (test_publisher.HubContracts.test_private_target_is_never_changed) ... ok\ntest_source_archive_preparation_preserves_bytes_and_uses_explicit_cache (test_publisher.HubContracts.test_source_archive_preparation_preserves_bytes_and_uses_explicit_cache) ... ok\ntest_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks (test_publisher.MetadataVerifierReceiptContract.test_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks) ... ok\ntest_download_or_local_io_failure_cannot_produce_a_verified_result (test_publisher.RemoteReadbackContracts.test_download_or_local_io_failure_cannot_produce_a_verified_result) ... ok\ntest_download_read_has_a_hard_bound_even_if_cached_size_changes (test_publisher.RemoteReadbackContracts.test_download_read_has_a_hard_bound_even_if_cached_size_changes) ... ok\ntest_large_non_lfs_object_is_rejected_even_with_a_known_git_oid (test_publisher.RemoteReadbackContracts.test_large_non_lfs_object_is_rejected_even_with_a_known_git_oid) ... ok\ntest_lfs_still_requires_sha256_without_an_ordinary_blob_download (test_publisher.RemoteReadbackContracts.test_lfs_still_requires_sha256_without_an_ordinary_blob_download) ... ok\ntest_matching_metadata_does_not_replace_download_hash_or_size_checks (test_publisher.RemoteReadbackContracts.test_matching_metadata_does_not_replace_download_hash_or_size_checks) ... ok\ntest_mutable_or_malformed_revision_is_rejected_before_remote_access (test_publisher.RemoteReadbackContracts.test_mutable_or_malformed_revision_is_rejected_before_remote_access) ... ok\ntest_regular_git_objects_require_pinned_download_and_sha256 (test_publisher.RemoteReadbackContracts.test_regular_git_objects_require_pinned_download_and_sha256) ... ok\ntest_wrong_metadata_is_rejected_before_download (test_publisher.RemoteReadbackContracts.test_wrong_metadata_is_rejected_before_download) ... ok\n\n----------------------------------------------------------------------\nRan 44 tests in 1.104s\n\nOK\n"
+    },
+    "prior_pmc_selection_audit": {
+      "path": "/tmp/rare-venomics-intake-delivery-review/audit-initial-pmc-selection.json",
+      "size_bytes": 40157,
+      "sha256": "ee7c66fab22601e57d0e14cccfa4023ff8a9119f125756573c9c825a3823e924"
+    },
+    "provider_identity_checks": [
+      {
+        "source_id": "PMC6563188",
+        "passed": true,
+        "metadata": {
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/PMC6563188.1.json",
+          "size_bytes": 1291,
+          "sha256": "b942f5ec2fe94b8fea7ae3aacde32f84b9c8f54b8ca8cf443d01e60e0fa66752"
+        },
+        "original_md5": "287cc9322c687234763936a7aaabbd20",
+        "doi": "10.3390/toxins11050246",
+        "version": 1,
+        "licence": "CC BY"
+      },
+      {
+        "source_id": "PMC8618272",
+        "passed": true,
+        "metadata": {
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/PMC8618272.1.json",
+          "size_bytes": 1056,
+          "sha256": "b4096fa607d4e32c6cd587f1ed5f08e12bfd94b075278a2d087c66205a204d2f"
+        },
+        "original_md5": "10fdf1f6244542f0e240fd61f338282b",
+        "doi": "10.3390/toxins13110800",
+        "version": 1,
+        "licence": "CC BY"
+      }
+    ],
+    "primary_web_sources": [
+      {
+        "url": "https://www.mdpi.com/2072-6651/11/5/246",
+        "retrieval_refs": [
+          "turn768844844view0",
+          "turn151379065view1"
+        ],
+        "observation": "Primary CC BY 4.0 notice and supplementary Table S1 link."
+      },
+      {
+        "url": "https://www.mdpi.com/2072-6651/13/11/800",
+        "retrieval_refs": [
+          "turn151379065view0",
+          "turn973995006view0"
+        ],
+        "observation": "Primary CC BY 4.0 notice."
+      }
+    ],
+    "final_network_dry_run": {
+      "identity": {
+        "path": "/workspace/scratch/7fefc87eb61d/intake-publisher-final-network-dry-run.json",
+        "size_bytes": 2688,
+        "sha256": "2aa149b9d53f4b29b22f804900ef8aa35254e9ac2557d975db8b852d46b3824d"
+      },
+      "execution_by_this_reviewer": false,
+      "receipt": {
+        "completed_at": "2026-12-18T08:17:38.336083+00:00",
+        "elapsed_seconds": 11.851230689999284,
+        "local_objects": [
+          {
+            "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+            "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+            "size_bytes": 92224,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+            "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+            "size_bytes": 62439,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/sources.json",
+            "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+            "size_bytes": 42766,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/sources.csv",
+            "sha256": "23fadb6ec02e37b7f615d19448cb06958a2bc51db4bf34174402c7fffea88bfe",
+            "size_bytes": 5773,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+            "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b",
+            "size_bytes": 3736,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/README.md",
+            "sha256": "9a2540c63b9ea0babe8a7008d625b218dc97b2695fb6000db57afbe00196aec0",
+            "size_bytes": 4264,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+            "sha256": "3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222",
+            "size_bytes": 2837,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/manifest.json",
+            "sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c",
+            "size_bytes": 4738,
+            "status": "verified"
+          },
+          {
+            "path_in_repo": "releases/2026-12-18-envenomation-omics-intake/provenance.json",
+            "sha256": "e33980d70369bb93bb42cfd98fb1bf3721c26f1666643cf37de3f5a356a36190",
+            "size_bytes": 2252,
+            "status": "verified"
+          }
+        ],
+        "manifest_sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c",
+        "mode": "dry_run",
+        "python_version": "3.15.2",
+        "release_id": "2026-12-18-envenomation-omics-intake",
+        "repo_id": "edithatogo/rare-omics-atlas",
+        "schema_version": 1,
+        "source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+        "source_revision": null,
+        "started_at": "2026-12-18T08:17:26.484876+00:00",
+        "status": "dry_run_verified"
+      }
+    },
+    "local_verification_reports": [
+      {
+        "identity": {
+          "path": "research/qualification/envenomation-omics-intake-2026-12-18/local-full-verification.json",
+          "size_bytes": 5851,
+          "sha256": "7bcf9b4b43fb976ad29bdb97393d72391b542daf1ae8d45846507bb7f6de56ab"
+        },
+        "record": {
+          "schema_version": 1,
+          "quality_level": "strict",
+          "status": "interrupted_after_failed_rust_compilation",
+          "started_at": "2026-12-18T08:17:40.727346+00:00",
+          "source_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+          "coverage_base_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+          "source_tree_sha256": "d2feab886edde8f46a4a8d7cf8f68d97bea8be66bbb378208c75fc70f800d908",
+          "dirty_paths": [
+            "M research/experiments/pipeline.json",
+            " M research/experiments/source-dispositions.json",
+            " M research/releases/2026-11-22/hub-staging/verify-metadata.py",
+            " M tools/hf-release/publisher.py",
+            " M tools/hf-release/tests/test_publisher.py",
+            "?? conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+            "?? research/qualification/envenomation-omics-intake-2026-12-18/",
+            "?? research/releases/2026-12-18-envenomation-omics-intake/"
+          ],
+          "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+          "architecture": "x86_64",
+          "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+          "official_owner_device_accepted": false,
+          "github_run_id": null,
+          "github_workflow_ref": null,
+          "runner_name": null,
+          "peak_rss_bytes": null,
+          "limitations": [
+            "Code gates do not establish scientific or owner-device acceptance.",
+            "Local secret scan covers the source snapshot; the central privacy guard is a separate gate.",
+            "Apache-2.0 code does not grant dataset rights or Community Standards acceptance."
+          ],
+          "verification_scope": "full",
+          "not_applicable_checks": [],
+          "checks": [
+            {
+              "name": "rust-version",
+              "command": [
+                "rustc",
+                "+1.95.0",
+                "--version",
+                "--verbose"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.301,
+              "log": "rust-version.log"
+            },
+            {
+              "name": "python-version",
+              "command": [
+                "/tmp/rare-venomics-intake-7fef/hf-release-venv/bin/python",
+                "--version"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.004,
+              "log": "python-version.log"
+            },
+            {
+              "name": "uv-version",
+              "command": [
+                "uv",
+                "--version"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.01,
+              "log": "uv-version.log"
+            },
+            {
+              "name": "cargo-llvm-cov-version",
+              "command": [
+                "cargo",
+                "+1.95.0",
+                "llvm-cov",
+                "--version"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.067,
+              "log": "cargo-llvm-cov-version.log"
+            },
+            {
+              "name": "cargo-audit-version",
+              "command": [
+                "cargo-audit",
+                "--version"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.016,
+              "log": "cargo-audit-version.log"
+            },
+            {
+              "name": "gitleaks-version",
+              "command": [
+                "gitleaks",
+                "version"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.464,
+              "log": "gitleaks-version.log"
+            },
+            {
+              "name": "actionlint-version",
+              "command": [
+                "actionlint",
+                "-version"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.021,
+              "log": "actionlint-version.log"
+            },
+            {
+              "name": "diff",
+              "command": [
+                "git",
+                "diff",
+                "--check"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.035,
+              "log": "diff.log"
+            },
+            {
+              "name": "python-lock",
+              "command": [
+                "uv",
+                "lock",
+                "--check",
+                "--project",
+                "tools/hf-release"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.02,
+              "log": "python-lock.log"
+            },
+            {
+              "name": "contracts",
+              "command": [
+                "/tmp/rare-venomics-intake-7fef/hf-release-venv/bin/python",
+                "scripts/check_contracts.py"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 2.556,
+              "log": "contracts.log"
+            },
+            {
+              "name": "workflow-lint",
+              "command": [
+                "actionlint",
+                "-shellcheck="
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.057,
+              "log": "workflow-lint.log"
+            },
+            {
+              "name": "rust-format",
+              "command": [
+                "cargo",
+                "+1.95.0",
+                "fmt",
+                "--manifest-path",
+                "tools/catalogue/Cargo.toml",
+                "--all",
+                "--",
+                "--check"
+              ],
+              "exit_code": 0,
+              "status": "passed",
+              "elapsed_seconds": 0.647,
+              "log": "rust-format.log"
+            },
+            {
+              "name": "rust-clippy",
+              "command": [
+                "cargo",
+                "+1.95.0",
+                "clippy",
+                "--manifest-path",
+                "tools/catalogue/Cargo.toml",
+                "--locked",
+                "--all-features",
+                "--all-targets",
+                "--",
+                "-D",
+                "warnings"
+              ],
+              "exit_code": 101,
+              "status": "failed",
+              "elapsed_seconds": 59.325,
+              "log": "rust-clippy.log"
+            },
+            {
+              "name": "rust-test-debug",
+              "command": [
+                "cargo",
+                "+1.95.0",
+                "test",
+                "--manifest-path",
+                "tools/catalogue/Cargo.toml",
+                "--locked",
+                "--all-features",
+                "--all-targets"
+              ],
+              "exit_code": 101,
+              "status": "failed",
+              "elapsed_seconds": 59.848,
+              "log": "rust-test-debug.log"
+            }
+          ],
+          "command_exit_code": 130,
+          "completion_note": "The local full verifier was interrupted after rust-clippy failed with rustc SIGKILL and subsequent native compilation remained active. It did not establish full verification. Exact-current-base hosted native-hook replay and complete hosted checks remain mandatory.",
+          "observed_rust_clippy_log_sha256": "ef1f7db6e45d810a347672c189c2f0f98d471fb9acb3d1e53b6c02b678f213d3"
+        },
+        "execution_by_this_reviewer": false
+      },
+      {
+        "identity": {
+          "path": "research/qualification/envenomation-omics-intake-2026-12-18/validation.json",
+          "size_bytes": 3236,
+          "sha256": "5bbcee8d562dd0d86df46f35d972c07f657558cfbc13ac75d63a25bf2c11337d"
+        },
+        "record": {
+          "schema_version": 1,
+          "candidate_base_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+          "release_manifest_sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c",
+          "publisher_sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382",
+          "python_version": "3.15.2",
+          "checks": [
+            {
+              "name": "all-publisher-tests",
+              "command": "TMPDIR=/dev/shm UV_PROJECT_ENVIRONMENT=<qualified-venv> uv run --frozen --project tools/hf-release --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -v",
+              "exit_code": 0,
+              "tests": 125,
+              "log_sha256": "fabd83f15982c2d3b9a3a6db6329ee8c41862f115ed11ba0bd099108a8f729e4"
+            },
+            {
+              "name": "contracts",
+              "command": "uv run --frozen --project tools/hf-release --python 3.15.2 python scripts/check_contracts.py",
+              "exit_code": 0,
+              "result": "Local links, JSON, MD013, work packages and 71 milestones passed"
+            },
+            {
+              "name": "ownership-conflicts",
+              "command": "uv run --frozen --project tools/hf-release --python 3.15.2 python scripts/repo_context.py conflicts WP-T09-ENVENOMATION-INTAKE-01 --changed-from ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+              "exit_code": 0,
+              "errors": []
+            },
+            {
+              "name": "changed-python-lint-and-format",
+              "command": "python -m ruff check; python -m ruff format --check (publisher, publisher tests, companion verifier)",
+              "exit_code": 0,
+              "files": 3
+            },
+            {
+              "name": "publisher-network-dry-run",
+              "command": "python tools/hf-release/publisher.py --manifest research/releases/2026-12-18-envenomation-omics-intake/manifest.json --root . --data-root <empty-source-cache> --fetch-sources --receipt <receipt>",
+              "exit_code": 0,
+              "status": "dry_run_verified",
+              "objects": 9,
+              "evidence": "publisher-network-dry-run.json"
+            },
+            {
+              "name": "full-local-verification",
+              "exit_code": 130,
+              "status": "interrupted_after_failure",
+              "evidence": "local-full-verification.json"
+            }
+          ],
+          "retained_failures": [
+            {
+              "stage": "initial-full-baseline",
+              "evidence": "baseline.json"
+            },
+            {
+              "stage": "initial-publisher-suite",
+              "reason": "Missing historical Git objects and stale operational publisher pin; recovered full Git history and updated only the reviewed operational pin."
+            },
+            {
+              "stage": "default-temporary-location-suite",
+              "reason": "Temporary filesystem free space below the unchanged 2 GB source reserve. Rerun on a filesystem with adequate space passed all 125 tests.",
+              "log_sha256": "fd0d83dd9ec904a0c3cbf9abee5194192155d924c5c4fab0b0f4a7542cc29acb"
+            },
+            {
+              "stage": "initial-ebi-source-fetch",
+              "reason": "Root publisher HTTP errors; no weakened TLS or redirect policy. Independently verified exact versioned PMC mirrors, re-pinned both literal URLs, and the final actual network dry-run passed."
+            }
+          ],
+          "acceptance_limit": "Focused source and publisher checks passed. Full local/native, hosted current-base, receiving-main and immutable Hub publication are distinct required acceptance boundaries; this receipt does not claim they have completed.",
+          "scientific_admission": false
+        },
+        "execution_by_this_reviewer": false
+      }
+    ],
+    "mirror_probe": {
+      "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/pmc_s3_download_probe.json",
+      "size_bytes": 3789,
+      "sha256": "6155f64ee59326103dc7af5d9cc7482f54207c0b991132dd8f5d720526744013"
+    },
+    "original_inventory": {
+      "path": "/workspace/scratch/7fefc87eb61d/upload/Pasted text(3).txt",
+      "size_bytes": 11708,
+      "sha256": "bbb1ab6d4ab8101eed564f5974f1c83a6ed53842c6e6c26f0ae123e1ba15cad7"
+    },
+    "native_hook_configuration_observed": ".githooks"
+  }
+}

@@ -1,0 +1,1958 @@
+{
+  "schema_version": 1,
+  "record_type": "source_artifact_dispositions",
+  "source_revision": "c61f5d8684912f8171c34d9f56336f117dab5284",
+  "purpose": "Finite object/publication decisions for the reviewed engineering pipeline, not a second scientific readiness or licence registry.",
+  "rights_registry": {
+    "path": "research/registries/dataset-rights.json",
+    "git_blob": "3833dd5cc0068735a5143fd7eed30f3553134385",
+    "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff"
+  },
+  "readiness_source": "conductor/dependencies.json",
+  "execution_plan": "research/experiments/pipeline.json",
+  "interpretation": [
+    "10 December owner confirmation: research-use rights are resolved for all 29 accessions in the pinned rights register. See research/qualification/t00-rights-reconciliation-2026-12-10.json. Historical source-level licence assessments, exact artifact distribution decisions, file receipt and scientific admission remain distinct.",
+    "Publication selection, actual byte receipt, immutable Hub read-back and scientific admission are separate evidence.",
+    "Registered publish is an authorised planned action, not an assertion that upload already succeeded. Runtime receipts record the observed outcome.",
+    "Registered reuse binds a known immutable public snapshot; generated analysis outputs have role output and cannot create an input-release registration.",
+    "Eligible manifest preparation identifies autonomous bounded administrative work after this first accepted loop, not a claim that source science is admitted or a new human approval requirement.",
+    "The owner-authorised hosted route supersedes historical blanket local-runner or task-scope no-redistribution statements; actual source-specific restrictions remain.",
+    "Do not duplicate Conductor statuses here. Resolve readiness using the canonical milestone IDs at execution."
+  ],
+  "registered_releases": [
+    {
+      "id": "2026-12-08-t07-synthetic",
+      "manifest": "research/releases/2026-12-08-t07-synthetic/manifest.json",
+      "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-22-metadata-subset",
+      "manifest": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+      "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+      "mode": "reuse",
+      "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
+    },
+    {
+      "id": "2026-12-08-geo-originals",
+      "manifest": "research/releases/2026-12-08-geo-originals/manifest.json",
+      "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cpic-change-history",
+      "manifest": "research/releases/2026-12-08-cpic-change-history/manifest.json",
+      "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-lysosomal-engineered",
+      "manifest": "research/releases/2026-12-08-lysosomal-engineered/manifest.json",
+      "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-25-v01",
+      "manifest": "research/releases/2026-11-25-v01/manifest.json",
+      "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "mode": "reuse",
+      "revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94"
+    },
+    {
+      "id": "2026-12-08-pipeline-notices",
+      "manifest": "research/releases/2026-12-08-pipeline-notices/manifest.json",
+      "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "mode": "reuse",
+      "revision": "d942d13b421aa25b50903229aee1a19f8ecf4926"
+    },
+    {
+      "id": "2026-12-08-lysosomal-additional",
+      "manifest": "research/releases/2026-12-08-lysosomal-additional/manifest.json",
+      "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cellosaurus-reference",
+      "manifest": "research/releases/2026-12-08-cellosaurus-reference/manifest.json",
+      "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cpic-diplotypes",
+      "manifest": "research/releases/2026-12-08-cpic-diplotypes/manifest.json",
+      "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-venomseq-originals",
+      "manifest": "research/releases/2026-12-08-venomseq-originals/manifest.json",
+      "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-skin-supplement",
+      "manifest": "research/releases/2026-12-08-skin-supplement/manifest.json",
+      "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-acquisition-notices",
+      "manifest": "research/releases/2026-12-08-acquisition-notices/manifest.json",
+      "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+      "mode": "reuse",
+      "revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7"
+    },
+    {
+      "id": "2026-12-08-plos-supplements",
+      "manifest": "research/releases/2026-12-08-plos-supplements/manifest.json",
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-catalogue-refresh",
+      "manifest": "research/releases/2026-12-08-catalogue-refresh/manifest.json",
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-reconciliation-notices",
+      "manifest": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "mode": "reuse",
+      "revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521"
+    },
+    {
+      "id": "2026-12-08-methylation-reference-leads",
+      "manifest": "research/releases/2026-12-08-methylation-reference-leads/manifest.json",
+      "manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-methylation-originals-wave1",
+      "manifest": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-methylation-matrices-wave2",
+      "manifest": "research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-methylation-originals-wave3",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-methylation-originals-wave4",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-native-method-diagnostics",
+      "manifest": "research/releases/2026-12-09-native-method-diagnostics/manifest.json",
+      "manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-originals-wave5",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-originals-wave6",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+      "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-v01-aihw-animals",
+      "manifest": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-matrices-wave7",
+      "manifest": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-rare-disease-processed-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-kabuki-neural-chip-original",
+      "manifest": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-processed-originals",
+      "manifest": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-venomics-notices",
+      "manifest": "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-v01-public-sources",
+      "manifest": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+      "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-v02-animal-originals",
+      "manifest": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-t06-response-originals",
+      "manifest": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+      "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+      "mode": "publish"
+    }
+  ],
+  "registered_dataset_count": 29,
+  "datasets": [
+    {
+      "accession": "GSE97362",
+      "source_context": "Kabuki/CHARGE 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE97362",
+      "rights_registry_pointer": "/datasets/0",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-geo-originals",
+        "reason": "The original exact archive already has full byte qualification, source-specific distribution support and owner-authorised mirroring. The eligible hosted storage route supersedes the old blanket local-runner transfer hold."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE116300",
+      "source_context": "Kabuki phenotypic cohort 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE116300",
+      "rights_registry_pointer": "/datasets/1",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-geo-originals",
+        "reason": "The original exact archive already has full byte qualification, source-specific distribution support and owner-authorised mirroring. The eligible hosted storage route supersedes the old blanket local-runner transfer hold."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE218186",
+      "source_context": "Kabuki IC1 EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE218186",
+      "rights_registry_pointer": "/datasets/2",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-geo-originals",
+        "reason": "The original exact archive already has full byte qualification, source-specific distribution support and owner-authorised mirroring. The eligible hosted storage route supersedes the old blanket local-runner transfer hold."
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE74432",
+      "source_context": "Sotos/Weaver 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE74432",
+      "rights_registry_pointer": "/datasets/3",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave3",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE191276",
+      "source_context": "Sotos EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191276",
+      "rights_registry_pointer": "/datasets/4",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-08-methylation-originals-wave1",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE191274",
+      "source_context": "Sotos RNA-seq",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE191274",
+      "rights_registry_pointer": "/datasets/5",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "selected_original_files": 1,
+        "selected_original_bytes": 4175499
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE167230",
+      "source_context": "ICF/TBRS/SETD2 mixed 450K/EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE167230",
+      "rights_registry_pointer": "/datasets/6",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE66552",
+      "source_context": "7q11.23 deletion/duplication 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE66552",
+      "rights_registry_pointer": "/datasets/7",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE125367",
+      "source_context": "SMARCA2/Nicolaides-Baraitser EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE125367",
+      "rights_registry_pointer": "/datasets/8",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave3",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE152427",
+      "source_context": "ADNP methylation",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152427",
+      "rights_registry_pointer": "/datasets/9",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "selected_original_files": 1,
+        "selected_original_bytes": 244254905
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE152421",
+      "source_context": "ADNP RNA-seq",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE152421",
+      "rights_registry_pointer": "/datasets/10",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "selected_original_files": 2,
+        "selected_original_bytes": 5580726
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE221644",
+      "source_context": "Aicardi-Gouti\u00e8res PBMC EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE221644",
+      "rights_registry_pointer": "/datasets/11",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE269416",
+      "source_context": "Mixed DEE/CHD2 EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE269416",
+      "rights_registry_pointer": "/datasets/12",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-methylation-originals-wave5",
+        "reason": "Exact unchanged public original archive published in successful run 48470172571; immutable Hub manifest/provenance and size readback at d7e1909f6b3c274844876ce2325a91e85a62828e. No added participant linkage or scientific admission.",
+        "source_review": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+        "publication_evidence": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE261305",
+      "source_context": "C3 glomerulopathy kidney NanoString panel",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE261305",
+      "rights_registry_pointer": "/datasets/13",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "selected_original_files": 2,
+        "selected_original_bytes": 1227028
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "PXD003403",
+      "source_context": "King cobra venom proteomics",
+      "source_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD003403",
+      "rights_registry_pointer": "/datasets/14",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "held_exact_source_rights",
+        "release_id": null,
+        "reason": "The refreshed exact 2016 PRIDE project still records EBI terms of use; the eight file metadata records establish no separate affirmative redistribution grant. The later prospective PRIDE CC0 policy is not applied retrospectively. Original publication is now linked, but its article licence is not assigned to the archive.",
+        "qualification_evidence": "research/qualification/legacy-source-disposition-review-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.results"
+      ],
+      "original_publication": {
+        "pmid": "27178327",
+        "doi": "10.1074/mcp.M115.056523",
+        "pmcid": "PMC4937514"
+      }
+    },
+    {
+      "accession": "GSE86829",
+      "source_context": "Paired technical 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86829",
+      "rights_registry_pointer": "/datasets/15",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE86831",
+      "source_context": "Paired technical EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86831",
+      "rights_registry_pointer": "/datasets/16",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE86833",
+      "source_context": "Paired technical SuperSeries; not additional independent cohort",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE86833",
+      "rights_registry_pointer": "/datasets/17",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "Current receiving, 10 December 2026: the parent remains source-linked and is not selected as another original archive or independent cohort. The already selected GSE86829 HM450 and GSE86831 EPIC children retain their original release identities. The exact separately supplied processed matrices and the GSE86832_bigTable.tsv.gz technical WGBS table are now byte/CRC qualified and selected in 2026-12-10-methylation-processed-originals. Parent TAR and SRA reads remain unselected; registration is not an immutable publication receipt.",
+        "selected_constituents": [
+          "GSE86829",
+          "GSE86831",
+          "GSE86832"
+        ],
+        "unselected_constituents": [],
+        "qualification_evidence": "research/qualification/legacy-source-disposition-review-2026-12-10.json",
+        "subsequent_processed_originals_review": "research/qualification/methylation-processed-originals-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ],
+      "independence_boundary": "SuperSeries organisation is not another independent cohort."
+    },
+    {
+      "accession": "GSE92580",
+      "source_context": "Paediatric tumour technical SuperSeries",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92580",
+      "rights_registry_pointer": "/datasets/18",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "conditional_source_linked",
+        "release_id": null,
+        "reason": "Official parent membership is the exact union of the separately selected GSE92577 and GSE92579 array sources. Retain this source-linked container; do not mirror it or count it as another independent cohort solely to increase accession coverage.",
+        "selected_constituents": [
+          "GSE92577",
+          "GSE92579"
+        ],
+        "qualification_evidence": "research/qualification/legacy-source-disposition-review-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ],
+      "independence_boundary": "SuperSeries organisation is not another independent cohort."
+    },
+    {
+      "accession": "GSE92577",
+      "source_context": "Paediatric tumour technical 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92577",
+      "rights_registry_pointer": "/datasets/19",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE92579",
+      "source_context": "Paediatric tumour technical EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE92579",
+      "rights_registry_pointer": "/datasets/20",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    },
+    {
+      "accession": "GSE289159",
+      "source_context": "Kabuki neural iPSC/NP/CN RNA",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289159",
+      "rights_registry_pointer": "/datasets/21",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "selected_original_files": 1,
+        "selected_original_bytes": 5769025
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ],
+      "independence_boundary": "Keep donor, engineered-cell context and technical/biological replicate relationships distinct."
+    },
+    {
+      "accession": "GSE289158",
+      "source_context": "Kabuki neural H3K4me1 ChIP companion lead",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE289158",
+      "rights_registry_pointer": "/datasets/22",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-kabuki-neural-chip-original",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/chip-source-qualification-2026-12-10.json",
+        "selected_original_files": 1,
+        "selected_original_bytes": 13139374080
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE299394",
+      "source_context": "NSD1/DNMT3A engineered-cell discovery lead",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE299394",
+      "rights_registry_pointer": "/datasets/23",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "selected_original_files": 2,
+        "selected_original_bytes": 545121772
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE309381",
+      "source_context": "NSD1/DNMT3A engineered-cell RNA-seq discovery lead",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE309381",
+      "rights_registry_pointer": "/datasets/24",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-processed-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/processed-source-qualification-2026-12-10.json",
+        "selected_original_files": 1,
+        "selected_original_bytes": 2742546
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE128801",
+      "source_context": "TBRS related-family blood 450K",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE128801",
+      "rights_registry_pointer": "/datasets/25",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ],
+      "independence_boundary": "Preserve related-family and specimen structure; assays are not independent people."
+    },
+    {
+      "accession": "GSE120428",
+      "source_context": "HESJAS/DNMT3A gain-of-function human blood/fibroblast EPIC",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE120428",
+      "rights_registry_pointer": "/datasets/26",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-09-methylation-originals-wave4",
+        "reason": "The exact unchanged original archive is published and immutable remote verification is received. This original-only preservation does not add participant linkage or scientific admission. Controlled EGA companion sequencing is excluded and is not released by association with the public arrays.",
+        "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE301386",
+      "source_context": "Wild-type H1 hESC CUT&RUN chromatin reference",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE301386",
+      "rights_registry_pointer": "/datasets/27",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "registered_publish",
+        "release_id": "2026-12-10-rare-disease-array-chromatin-originals",
+        "reason": "Exact unchanged public GEO original files are now directly source-qualified with complete received-byte SHA-256, size, source attribution and applicable distribution review. This registration selects storage only; actual publisher fetch, immutable read-back and scientific acceptance remain separate.",
+        "qualification_evidence": "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+        "selected_original_files": 1,
+        "selected_original_bytes": 1081815040
+      },
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ]
+    },
+    {
+      "accession": "GSE154566",
+      "source_context": "E-Risk adolescent blood paired 450K/EPIC technical calibration",
+      "source_url": "https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE154566",
+      "rights_registry_pointer": "/datasets/28",
+      "metadata_release": "2026-11-22-metadata-subset",
+      "metadata_scope": "Allowlisted public factual catalogue projection only",
+      "originals": {
+        "selection": "metadata_only_selected",
+        "release_id": null,
+        "reason": "Public allowlisted catalogue facts are selected. Raw or individual-phenotype mirroring is not selected; any later source file needs its own notices, disclosure scope and named technical consumer.",
+        "qualification_evidence": "research/qualification/legacy-source-disposition-review-2026-12-10.json"
+      },
+      "scientific_readiness_milestones": [
+        "T07.selected_contract",
+        "T07.technical_preprocessing"
+      ]
+    }
+  ],
+  "additional_sources": [
+    {
+      "source_id": "T07_retained_native_synthetic",
+      "artifact_scope": "28 invented original TSV exports plus receiving contract and attribution notice",
+      "release_selection": "registered_publish",
+      "reason": "The owner explicitly authorised these source-reviewed synthetic regression inputs. Every selected file matches the retained producer receipt and current Git blob. The full mixed CI archive is a different object.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/retained-inputs.json",
+          "git_blob": "e9363149d192c12d534f5de27d71c7773c6fd396"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T07.synthetic_consumer"
+      ],
+      "registered_release": "2026-12-08-t07-synthetic",
+      "original_files": 28,
+      "original_bytes": 30833,
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "T07_complete_native_artifact",
+      "artifact_scope": "Original 88-member native-reference CI ZIP",
+      "release_selection": "not_selected_member_specific_review",
+      "reason": "Only the 28 synthetic members are selected. The full artifact includes other technical/reference payloads whose source notices and preservation decisions are not interchangeable with synthetic-fixture authority.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/retained-inputs.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T07.consumer_contract"
+      ],
+      "registered_release": null,
+      "artifact_id": 15303996739,
+      "bytes": 39441568,
+      "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+      "expires_at": "2026-12-13T09:08:57Z"
+    },
+    {
+      "source_id": "CPIC_change_history_v1_61_0",
+      "artifact_scope": "Original data.tsv and upstream LICENSE.md at bb3fe1ff0513e1bd3aac396ef273ccfeb1601137",
+      "release_selection": "registered_publish",
+      "reason": "The exact two public files have explicit upstream CC0-1.0, full size/SHA-256/Git-blob pins and an attribution notice. This is change-history/reference preservation, not a complete CPIC database or clinical validation.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-12-06-cpic-change-history/source-manifest.json",
+          "git_blob": "a7bb84692ec8e1262815aeb520cb8d66d26271f7"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference"
+      ],
+      "registered_release": "2026-12-08-cpic-change-history",
+      "original_files": 2,
+      "original_bytes": 100119,
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "CPIC_diplotype_workbooks",
+      "artifact_scope": "15 exact received reference workbooks; one additional reference identity held; other 769 catalogue entries metadata-only",
+      "release_selection": "registered_publish",
+      "reason": "Official CPIC-specific licensing and pharmacogene-table pages checked 8 December 2026 establish CC0 for CPIC-curated content including the 15 exactly identified workbooks. This basis is independent of the change-history GitHub licence. Preserve attribution and exact editions; unresolved source identity 1405723 stays excluded, and broader ClinPGx/PharmGKB/PharmVar rights are not inferred.",
+      "source_evidence": [
+        {
+          "path": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
+          "git_blob": "8fd175f12dc369f81a2e847a0e032421cc67b76f",
+          "sha256": "849a9f953f2ff4d17e9772bfcff4bcf65ebfe0d2d56e4dc5447a5801dbf4e777"
+        },
+        {
+          "path": "research/releases/2026-12-08-cpic-diplotypes/NOTICE.md",
+          "sha256": "6579c49c878bea6b1fdf18421ea235838af3c74268b39b47cc18e3ee72b616d2"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference",
+        "T06.pgx_benchmark"
+      ],
+      "registered_release": "2026-12-08-cpic-diplotypes",
+      "original_files": 15,
+      "original_bytes": 2209435,
+      "genes": [
+        "CACNA1S",
+        "CYP2B6",
+        "CYP2C19",
+        "CYP2C9",
+        "CYP2D6",
+        "CYP3A5",
+        "DPYD",
+        "NUDT15",
+        "RYR1",
+        "SLCO1B1",
+        "TPMT",
+        "UGT1A1",
+        "ABCG2",
+        "G6PD",
+        "NAT2"
+      ],
+      "unresolved_reference_ids": [
+        1405723
+      ],
+      "next_action": "Continue T06 reference and method qualification using the verified publication; scientific readiness stays with the existing milestones.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "CPIC_SQL_database_dump",
+      "artifact_scope": "Unacquired complete CPIC SQL dump",
+      "release_selection": "not_selected_unverified_bytes",
+      "reason": "The source receipt records a failed acquisition and no full byte/scope verification. No database object is selected or executed by this pipeline.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-12-06-cpic-change-history/source-manifest.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.pgx_reference"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Lysosomal_engineered_original_13",
+      "artifact_scope": "Six nMOST-v0.1 and seven neuronal-v2 public processed engineered-model workbooks",
+      "release_selection": "registered_publish",
+      "reason": "All 13 original bytes and structures were inspected; explicit CC BY 4.0 and original per-file size/SHA-256/MD5 are retained. The current owner-authorised mirror supersedes the historical task-scope redistribute:false. No patient admission is required merely to preserve these public model tables.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/lysosomal-engineered-workbook-byte-receipt-2026-12-05.json",
+          "git_blob": "dde8d9b575ed443c003f08a26f5677a15580bed1",
+          "sha256": "d7aff89dfcfe9e3bbb8da0ce64e7624d0092993c2839d524e321fe33a1cfc6cb"
+        },
+        {
+          "path": "research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md",
+          "git_blob": "31ead583b9b27c0d14e2021a0ebfaa847854eb6e"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-08-lysosomal-engineered",
+      "original_files": 13,
+      "original_bytes": 77212783,
+      "scientific_boundary": "Resolve genotype, line, clone, culture, assay, shared measurement/version, missing/error semantics and N0/N1 before a scientific contrast. Storage does not resolve these joins.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "Lysosomal_five_additional_workbooks",
+      "artifact_scope": "Five further CC BY 4.0 workbooks from Zenodo 13905094 and 19193703",
+      "release_selection": "registered_publish",
+      "reason": "Five exact size/SHA256/MD5 pins recovered from the retained structure receipt and matched to current official CC BY 4.0 record metadata. A separate manifest now selects the originals with source attribution; actual publication and immutable read-back are received in the final publication receipt.",
+      "source_evidence": [
+        {
+          "path": "research/registries/lysosomal-additional-workbook-allowlist-2026-12-05.json",
+          "git_blob": "1ef352a5b663a6d1a5a60749f394704af2213943",
+          "sha256": "89991a4bdf4031e1fe74e0322f83fd749cffa97e01cdeec81ec00e9723320c16"
+        },
+        {
+          "path": "research/qualification/lysosomal-workbook-structure-receipt-2026-12-05.md"
+        },
+        {
+          "path": "research/releases/2026-12-08-lysosomal-additional/NOTICE.md",
+          "sha256": "0ef46162d028e4f131e508366c33f5f1a89eb18a670fd9272bf7a461e30167a6"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-08-lysosomal-additional",
+      "original_files": 5,
+      "scientific_boundary": "nMOST S2 and S5 have the same measured cells despite different workbook bytes; preserve the one source family rather than claim independent replication.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "Cellosaurus_lysosomal_reference_projection",
+      "artifact_scope": "Minimised version-57.0 public reference records for 59 primary model IDs",
+      "release_selection": "registered_publish",
+      "reason": "The exact existing minimised reference receipt is selected with CC BY 4.0 attribution and full byte pins. Original API responses are not selected, and no workbook-sample-to-cell-line join is inferred.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/lysosomal-cellosaurus-reference-receipt-2026-12-06.json",
+          "git_blob": "20ce901eed248fc19643fd8d2ee0c9a0a3b72ac3",
+          "sha256": "c9220c359ca99100b275c76268d3bad542808cb338e9392c0486bd4f4a6ff9cb"
+        },
+        {
+          "path": "research/releases/2026-12-08-cellosaurus-reference/NOTICE.md",
+          "sha256": "81ca8e3cd2f7f5993dc2db4c5fd11d20a6e5e031c315f78914de3b048dfa956e"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.reference_assets"
+      ],
+      "registered_release": "2026-12-08-cellosaurus-reference",
+      "scientific_boundary": "59 public model IDs and 192 matched workbook keys are different denominators; source-reference agreement does not establish cultures or genotype for every measurement.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "GSE126575_VenomSeq",
+      "artifact_scope": "Pinned processed counts and 192-assay public metadata in an IMR-32 cell-line deposit",
+      "release_selection": "registered_publish",
+      "reason": "Exact previously acquired counts and 192-assay GEO metadata pins are selected under the documented source-specific public GEO policy. Mutable metadata responses must match the historical whole-byte pin or receive a separately reviewed revision. The descriptive 150-contrast protocol remains unfrozen.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        },
+        {
+          "path": "conductor/tracks/t06-toxin/n1.md"
+        },
+        {
+          "path": "research/releases/2026-12-08-venomseq-originals/NOTICE.md",
+          "sha256": "33b7f96feecb3b762509564faf62131c60f717e0c59cb09e1064b2e3a098d240"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.results"
+      ],
+      "registered_release": "2026-12-08-venomseq-originals",
+      "count_bytes": 3039015,
+      "count_sha256": "1877765d38ca56f6e1fc1c18965647222f6e026eb6821ec7b9a3dcaaceb003d4",
+      "metadata_bytes": 588248,
+      "metadata_sha256": "5d7c6c616b85e765c545affeca1a2cf0dbd5ade5fb20c945e94843d4cf741bd2",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "PXD041548_and_article_supplements",
+      "artifact_scope": "Two exact PLOS supporting workbooks only; separate PXD041548 SEARCH publication retains a source-path disclosure and transport hold",
+      "release_selection": "registered_publish",
+      "reason": "PLOS supporting workbooks S1 and S2 for DOI 10.1371/journal.pntd.0012072 have exact original byte identities and CC BY 4.0 article/supplement evidence. The official PMC mirror returns the same complete files with matching provider MD5s. Register these independently of the separate CC0 PXD041548 SEARCH file. Its unique source selector is now reverified against the original official file-list digest, but the existing public record deliberately omits a basename containing personal-name and run/sample tokens. The current literal-URL publisher does not yet provide the reviewed source-selection route that preserves that omission. This is a transport/disclosure hold, not missing institutional permission; no PXD003403 legacy rights are inferred.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/plos-supplements-acquisition.json",
+          "sha256": "3e65edb6cebdd8a9c1d4a48724e958cddb5260feee900ea1dd4f428dd41c3e25"
+        },
+        {
+          "path": "research/releases/2026-12-08-plos-supplements/NOTICE.md",
+          "sha256": "03b1b661b60f83696e5a641bf26831fc247045fecaebe39dd56cb36e4ebfe16e"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json",
+          "sha256": "a69afa91429a5a437f56ff935d855b9540059e89addd2ea530ab611cc4bd97c3"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.toxicology_sources"
+      ],
+      "registered_release": "2026-12-08-plos-supplements",
+      "search_file_bytes": 21493014,
+      "search_file_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+      "original_files": 2,
+      "original_bytes": 1183612,
+      "next_action": "The two workbooks are published and verified. Separately qualify a source-selection and provenance route for the exact SEARCH bytes that preserves the existing withheld basename. T06 scientific admission remains held.",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "Skin_article_supplement",
+      "artifact_scope": "Original MDPI supplementary ZIP with verified member CRC and PDF structure",
+      "release_selection": "registered_publish",
+      "reason": "Original publisher acquisition failed with HTTPError; a separate normal request observed HTTP 403. Official NLM cloud metadata explicitly lists the same licensed supplementary ZIP. Complete normal download matches the original 1,280,254-byte SHA256, provider MD5 and extracted-PDF checksum. The registered locator now uses that exact public NCBI mirror; original byte pins and destination remain unchanged. Corrected hosted publication and immutable read-back succeeded in run 47924139249 and were verified again in run 47926345010; no scientific admission follows.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        },
+        {
+          "path": "research/releases/2026-12-08-skin-supplement/NOTICE.md",
+          "sha256": "ab51fbea9a79ff9e9576616cf6a636374dc614e5e470f57baedebc25972a5e9f"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/skin-source-recovery.json",
+          "sha256": "b92974e2aec16e82f7b09e4a8a6c7f26bf8253263601c80ed0b589fd54efe532"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.toxicology_sources"
+      ],
+      "registered_release": "2026-12-08-skin-supplement",
+      "original_bytes": 1280254,
+      "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "V01_public_metadata_aggregates",
+      "artifact_scope": "Four reviewed public metadata and AIHW aggregate objects",
+      "release_selection": "registered_reuse",
+      "reason": "The actual trusted publisher completed immutable read-back at the configured Hub revision. These are reference/aggregate files, not source narratives or event-level observations.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-11-25-v01/manifest.json",
+          "git_blob": "26d38b81432942cb1894af560ae7bd207ed8165b"
+        },
+        {
+          "path": "research/qualification/hf-trusted-publisher-2026-12-08/publication.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
+      "registered_release": "2026-11-25-v01",
+      "observed_hub_revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "V01_clinical_event_or_narrative_sources",
+      "artifact_scope": "Human event-level data or patient narratives",
+      "release_selection": "held_source_access_and_admission",
+      "reason": "Current receiving, 10 December 2026: the institutional determination for current use is received. The exact expanded 2018 CSV and distinct historical-layer WFS service projection are privately received with structural profiles of 1,081 rows/51 fields and 265 rows/48 fields. The expanded bytes have a strict lossless cp1252 round trip; the service response declares UTF-8. Exact source-key containment is received, not patient/event linkage or original narrative equivalence. Both snapshots are available for V01.02 source QC on the approved private route. The exact original October 2017 workbook remains unrecovered; that artifact-specific gap does not block QC of the received snapshots. Clinical source QC, independent units, annotation, method qualification and N1 remain separate. No public event payload, clinical interpretation or scientific admission is selected by this package.",
+      "source_evidence": [
+        {
+          "path": "conductor/tracks/v01-toxinology/acquisition.md"
+        },
+        {
+          "path": "conductor/tracks/v01-toxinology/spec.md"
+        },
+        {
+          "path": "research/qualification/v01-eatlas-acquired-source-2026-12-10.json",
+          "sha256": "58574c061768fbf627676d6062a3b132e156e86fa7dd672d224eb876d5df3f9d"
+        },
+        {
+          "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+          "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+          "bytes": 14093
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.institutional",
+        "V01.n1_admission"
+      ],
+      "registered_release": null,
+      "structural_profile_received": true,
+      "source_key_comparison_received": true,
+      "original_historical_workbook_received": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "V02_public_source_feasibility",
+      "artifact_scope": "Already received public provider feasibility metadata and source interpretation",
+      "release_selection": "source_linked_reference",
+      "reason": "Reuse the accepted metadata and source provenance at their existing owner. No joined animal-genotype, venom and patient-outcome dataset is selected by this pipeline.",
+      "source_evidence": [
+        {
+          "path": "conductor/archive/v02_source_feasibility_20261129/index.md"
+        },
+        {
+          "path": "research/qualification/v02-provenance-reconciliation-2026-11-29.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.results"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Catalogue_published_projection",
+      "artifact_scope": "Thirteen reviewed published objects including four JSONL tables and summary.json",
+      "release_selection": "registered_reuse",
+      "reason": "Reuse the original metadata snapshot at its actual immutable Hub commit as historical context. The fixed catalogue adapter now receives the separate exact December refresh; original metadata and publication evidence are preserved.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+          "git_blob": "ce4440a7993f1e50b245796fc6512269473d357e"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T08.api_catalogue"
+      ],
+      "registered_release": "2026-11-22-metadata-subset",
+      "observed_hub_revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05",
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json"
+    },
+    {
+      "source_id": "Catalogue_December_allowlisted_projection",
+      "artifact_scope": "Five exact reviewed factual catalogue outputs and original acquisition receipt",
+      "release_selection": "registered_publish",
+      "reason": "Exact-main metadata acquisition 47859547649 completed all 29 accessions through 114 successful requests. Its five allowlisted artifact 16077767183 outputs are retained byte-for-byte in the dated release. Publication 47926345010 verified all nine release objects at 6e3e8d4b8cb9cfe1e1b0ea52f36db51bcdb36a8d, and the existing catalogue adapter actually consumed the four December JSONL tables. November remains preserved. The metadata lists original files; it does not acquire or scientifically admit them.",
+      "source_evidence": [
+        {
+          "path": "research/acquisition-orchestration-2026-12-07.md"
+        },
+        {
+          "path": "tools/catalogue/README.md"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/receipt.json"
+        },
+        {
+          "path": "research/qualification/acquisition-admission-2026-12-08/catalogue-refresh-preparation.json",
+          "sha256": "67c5f26225d398191bea8cf25030c3843c656e76020776f888f1d27c907cc39c"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T08.api_catalogue"
+      ],
+      "registered_release": "2026-12-08-catalogue-refresh",
+      "original_files": 5,
+      "original_bytes": 2191208,
+      "publication_evidence": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json",
+      "expanded_35_catalogue": {
+        "release_id": "2026-12-08-catalogue-35",
+        "publication_route": "existing separate hosted catalogue-preservation step; not a new pipeline input registration",
+        "observed_hub_revision": "8d5d6a7803b3ab9be3a60e0b07c6de3bfacde200",
+        "publication_evidence": "research/qualification/catalogue-35-published-receiving-2026-12-10.json",
+        "independently_verified_objects": 8,
+        "interpretation": "Actual metadata preservation does not alter the canonical 29-accession source registry or supply original molecular files or scientific admission."
+      }
+    },
+    {
+      "source_id": "Catalogue_raw_API_cache",
+      "artifact_scope": "Unfiltered upstream API responses and richer contact/source fields",
+      "release_selection": "excluded_from_public_release",
+      "reason": "Only the allowlisted factual projection is authorised for public release. Raw cache content is not selected by the catalogue input manifest or generated output uploader.",
+      "source_evidence": [
+        {
+          "path": "research/acquisition-orchestration-2026-12-07.md"
+        },
+        {
+          "path": "tools/catalogue/README.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T08.api_catalogue"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Existing_ontology_and_annotation_assets",
+      "artifact_scope": "Selected MONDO, HPO/HPOA, Uberon/CL, HGNC, Reactome and other existing versioned references",
+      "release_selection": "reuse_existing_source_bound_assets",
+      "reason": "Use the existing resource/estate and per-source qualification records. Do not duplicate already preserved snapshots or extend a code licence to annotation data. Additional resources need a named actual consumer.",
+      "source_evidence": [
+        {
+          "path": "research/resources-hosting-reuse.md"
+        },
+        {
+          "path": "research/qualification/ontology-context-2026-11-24.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.reference_assets"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Model_weights_and_candidate_annotations",
+      "artifact_scope": "Conditional model weights, author maps and optional model/reference assets",
+      "release_selection": "not_selected",
+      "reason": "Metadata inspection, an article or a software licence does not establish complete weight/data rights or scientific suitability. No new model runtime, gated source acquisition or weight mirror is selected by this finite engineering plan.",
+      "source_evidence": [
+        {
+          "path": "research/model-selection-2026-11-28.md"
+        },
+        {
+          "path": "research/qualification/t06-input-readiness-2026-12-02.json",
+          "git_blob": "85bc4d2842f6dc5ff64dd75ed5280ce91617cfa3",
+          "sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.model_reference",
+        "T05.regulatory_model_eval"
+      ],
+      "registered_release": null
+    },
+    {
+      "source_id": "Methylation_source_discovery_and_frozen_reference_regions",
+      "artifact_scope": "Project-authored candidate inventory, three nonindividual EpiSignaLR BED software assets and original MIT notice",
+      "release_selection": "registered_publish",
+      "reason": "Exact nonindividual source/reference objects published and remotely verified in the existing 22-input inventory. Storage does not qualify a scientific consumer.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-methylation-acquisition-2026-12-08.json"
+        },
+        {
+          "path": "research/releases/2026-12-08-methylation-reference-leads/manifest.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.reference_assets"
+      ],
+      "registered_release": "2026-12-08-methylation-reference-leads",
+      "original_files": 4,
+      "original_bytes": 159846,
+      "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+    },
+    {
+      "source_id": "Methylation_exact_originals_wave1",
+      "artifact_scope": "GSE199836 complete public COV TAR; GSE191276 complete public IDAT TAR; normalized 33-file qualification receipt and notice",
+      "release_selection": "registered_publish",
+      "reason": "Exact object-specific original-byte review received for the 49 coverage-only and 14 IDAT-only regular-member archives. Publication/readback verified. The original next-31 hold describes that wave's historical review boundary; later waves have separate dispositions.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-methylation-receiving-2026-12-08.json"
+        },
+        {
+          "path": "research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-08-methylation-originals-wave1",
+      "original_files": 2,
+      "original_bytes": 3880468480,
+      "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+    },
+    {
+      "source_id": "Methylation_original_processed_matrices_wave2",
+      "artifact_scope": "Eleven public original numerical source supplementary gzip files and 31-file review/notice",
+      "release_selection": "registered_publish",
+      "reason": "Eleven exact public original numerical gzip files with full integrity and source-specific release review were published and remotely verified. The historical other-20 hold belongs to that review; subsequent waves retain their separate decisions.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/remaining-methylation-originals-review-2026-12-08.json"
+        },
+        {
+          "path": "research/releases/2026-12-08-methylation-matrices-wave2/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-08-methylation-matrices-wave2",
+      "original_files": 11,
+      "original_bytes": 544892902,
+      "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+    },
+    {
+      "source_id": "Methylation_originals_wave3",
+      "artifact_scope": "Four original public HM450/EPIC arrays with exact platform ancillary identity and source-specific attribution",
+      "release_selection": "registered_publish",
+      "reason": "Four exact public original archives, reviewed notices and ancillary comparison received and published; immutable remote verification is observed in the 22-input inventory. No additional participant linkage or scientific admission.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-platform-source-release-review-2026-12-09.json"
+        },
+        {
+          "path": "research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-09-methylation-originals-wave3",
+      "original_files": 4,
+      "original_bytes": 3346933760,
+      "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+    },
+    {
+      "source_id": "Methylation_originals_wave4",
+      "artifact_scope": "Nine exact original public HM450/EPIC measurement-bearing archives",
+      "release_selection": "registered_publish",
+      "reason": "Nine exact public original measurement-bearing archives, official listings, prior rights and original/ancillary receipts received and published; immutable remote verification is observed. No new linkage, standalone vendor-only mirror or scientific admission.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-originals-wave4-review-2026-12-09.json"
+        },
+        {
+          "path": "research/releases/2026-12-09-methylation-originals-wave4/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-09-methylation-originals-wave4",
+      "original_files": 9,
+      "original_bytes": 3471267840,
+      "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+    },
+    {
+      "source_id": "Native_method_diagnostics_2026_12_09",
+      "artifact_scope": "18 exact invented/aggregate historical diagnostic members, one aggregate projection and project-authored notice",
+      "release_selection": "registered_publish",
+      "reason": "Finite historical diagnostic preservation, separately verified in the 22-input publisher inventory; no scientific consumer or numerical acceptance. Original failures and unselected artifact members remain retained/excluded as documented.",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-12-09-native-method-diagnostics/manifest.json",
+          "git_blob": "35c89caa0e89bc759972ac7c7298f0a0b43402a7",
+          "sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T07.consumer_contract"
+      ],
+      "registered_release": "2026-12-09-native-method-diagnostics",
+      "original_files": 18,
+      "original_bytes": 217592,
+      "aggregate_projections": 1,
+      "aggregate_projection_bytes": 2894,
+      "publication_evidence": "research/qualification/acquisition-admission-reconciliation-2026-12-10.json"
+    },
+    {
+      "source_id": "Methylation_originals_wave5",
+      "artifact_scope": "One exact unchanged public GSE269416 original EPIC measurement-bearing archive",
+      "release_selection": "registered_publish",
+      "reason": "Actual protected-main publication received; immutable manifest and provenance matched and 4,478,484,480-byte archive listing confirmed. No new scientific admission.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+          "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
+        },
+        {
+          "path": "research/releases/2026-12-10-methylation-originals-wave5/NOTICE.md"
+        },
+        {
+          "path": "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-10-methylation-originals-wave5",
+      "original_files": 1,
+      "original_bytes": 4478484480,
+      "scientific_admission": false,
+      "publication_evidence": "research/qualification/wave5-publication-wave6-activation-2026-12-10.json",
+      "observed_hub_revision": "d7e1909f6b3c274844876ce2325a91e85a62828e"
+    },
+    {
+      "source_id": "Methylation_originals_wave6",
+      "artifact_scope": "One exact unchanged public GSE132181 original EPIC measurement-bearing archive; no extra metadata or matrices",
+      "release_selection": "registered_publish",
+      "reason": "Actual publisher48476135659 completed on protected main be722d5e4e6ead79a0169af1bccd9f1f9e9de180. The complete selected release is immutable-verified at HF53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8, with independent selected-object/provenance read-back. Large archive read-back uses immutable LFS size/SHA metadata, not a new full archive download. No scientific admission follows.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+          "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
+        },
+        {
+          "path": "research/releases/2026-12-10-methylation-originals-wave6/NOTICE.md"
+        },
+        {
+          "path": "research/qualification/wave5-publication-wave6-activation-2026-12-10.json"
+        },
+        {
+          "path": "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
+          "sha256": "7250c9ffb33f51c9e08935cee8d6c870dd2045cbeea1873f9e7b5ebe36e8e35c"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-10-methylation-originals-wave6",
+      "original_files": 1,
+      "original_bytes": 5923256320,
+      "scientific_admission": false,
+      "observed_hub_revision": "53d72b8aff5ebf4cb7a3e1b278d4120f304e56a8",
+      "publication_evidence": "research/qualification/wave6-independent-receiving-2026-12-10.json"
+    },
+    {
+      "source_id": "V01_AIHW_contact_with_animals_2021_22_tables",
+      "artifact_scope": "1,366 exact populated cells from ten public AIHW aggregate tables, retaining 25 suppression markers and source notes",
+      "release_selection": "registered_publish",
+      "reason": "The existing reviewed aggregate-only AIHW projection, attribution notice and source review were actually published by protected-main run48482397692 and independently verified at immutable HF c0c1c8816aa0f101a3cc147c472592c884ad8210. All1,366 populated cells and25 suppression literals remain preserved. The logo-bearing original workbook and clinical event microdata remain outside the public payload. No scientific admission follows.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v01-aihw-source-rights-projection-review-2026-12-10.json",
+          "sha256": "337b2c81f9a8c8682064ebeb80daaa2313bcd308cf8ce2d9e81c1a2ac145a02a"
+        },
+        {
+          "path": "research/releases/2026-12-10-v01-aihw-animals/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
+      "registered_release": "2026-12-10-v01-aihw-animals",
+      "source_original_bytes": 169784,
+      "source_original_sha256": "55ef1591de30092a741f6de7c19fe4c3765942b1e68328f3cda4d374e9dfe8a5",
+      "selected_projection_bytes": 46195,
+      "original_workbook_in_public_release": false,
+      "scientific_admission": false,
+      "publication_evidence": "research/qualification/v01-aihw-published-receiving-2026-12-10.json",
+      "observed_hub_revision": "c0c1c8816aa0f101a3cc147c472592c884ad8210"
+    },
+    {
+      "source_id": "V01_eAtlas_expanded_20181130_private_original",
+      "artifact_scope": "Exact expanded November 2018 source ZIP, accompanying metadata and structurally received CSV; no clinical interpretation or scientific admission",
+      "release_selection": "not_selected_member_specific_review",
+      "reason": "Current receiving, 10 December 2026: original archive bytes remain privately preserved, and the selected CSV is received as 1,081 rows with 51 fields and a strict lossless cp1252 round trip. This supersedes the earlier metadata-only scope for those exact bytes, without treating the shapefile .cpg as a CSV encoding declaration. Exact trimmed source-key containment with the separately received historical service projection is established; full source/artifact or original narrative equivalence is not. The exact original October 2017 workbook remains unrecovered, but its artifact-specific gap does not block V01.02 source QC of this received snapshot on the approved private route. No public event-level release or scientific admission is selected.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v01-eatlas-expanded-acquisition-aggregate.json",
+          "sha256": "9bf8675e143f0d84d9dc8a827ee24a75ff4be2c729564e1e8d7624a8db8b047d"
+        },
+        {
+          "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+          "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+          "bytes": 14093
+        }
+      ],
+      "source_original_bytes": 1391675,
+      "source_original_sha256": "0e6964eebcf4afe5296ddf1afdff60a7ea314d11065a71a3f51f40a34b469515",
+      "archive_members_received": 17,
+      "event_rows_parsed": true,
+      "source_version_comparison_complete": false,
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
+      "scientific_admission": false,
+      "row_processing_scope": "Structural row shape, source-key and literal record-type checks only; no clinical interpretation, person/event linkage or scientific admission.",
+      "structural_profile_received": true,
+      "source_key_comparison_received": true,
+      "original_narrative_byte_equivalence_established": false,
+      "original_historical_workbook_received": false,
+      "selected_csv_bytes": 523416,
+      "selected_csv_sha256": "df52a028be50de80035cfceda427716b56c0ffaaeb4caa65606a77b44af7f61d",
+      "observed_lossless_codec": "cp1252",
+      "source_snapshot_contract": "research/contracts/v01-eatlas-source-snapshots-v1.json"
+    },
+    {
+      "source_id": "Methylation_original_processed_matrices_wave7",
+      "artifact_scope": "Two exact public GSE132181 processed matrix originals; no extra source metadata",
+      "release_selection": "registered_publish",
+      "reason": "Exact complete source pins and independent qualification received for this storage-only selection. Registration is an authorised planned publisher action; actual matching fetch and immutable read-back are required before claiming publication. No scientific consumer is added.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/bronze-large-originals-review-2026-12-10.json",
+          "sha256": "1c95ba86ea4e2cf8627cd7a19f34b3dd875b1e71f6cb2c02c461593d3b0c70c4"
+        },
+        {
+          "path": "research/releases/2026-12-10-methylation-matrices-wave7/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-10-methylation-matrices-wave7",
+      "original_files": 2,
+      "original_bytes": 5812694831,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "Rare_disease_processed_originals_2026_12_10",
+      "artifact_scope": "Seven exact public numerical/count/NanoString originals from five existing accessions",
+      "release_selection": "registered_publish",
+      "reason": "Exact complete source pins and independent qualification received for this storage-only selection. Registration is an authorised planned publisher action; actual matching fetch and immutable read-back are required before claiming publication. No scientific consumer is added.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/processed-source-qualification-2026-12-10.json",
+          "sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060"
+        },
+        {
+          "path": "research/releases/2026-12-10-rare-disease-processed-originals/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-10-rare-disease-processed-originals",
+      "original_files": 7,
+      "original_bytes": 19494824,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "Rare_disease_array_chromatin_originals_2026_12_10",
+      "artifact_scope": "Four exact public array and reference-chromatin originals from three existing accessions",
+      "release_selection": "registered_publish",
+      "reason": "Exact complete source pins and independent qualification received for this storage-only selection. Registration is an authorised planned publisher action; actual matching fetch and immutable read-back are required before claiming publication. No scientific consumer is added.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/array-chromatin-source-qualification-2026-12-10.json",
+          "sha256": "1d9ae05a46bf1f8cb139454a258cf64cfcf049e7b5a477914db60ec019ec7271"
+        },
+        {
+          "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-10-rare-disease-array-chromatin-originals",
+      "original_files": 4,
+      "original_bytes": 1871191717,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "Kabuki_neural_chip_original_2026_12_10",
+      "artifact_scope": "One exact public GSE289158 H3K4me1 TAR; 18 bigWig-signature members and 20 source assay records remain distinct",
+      "release_selection": "registered_publish",
+      "reason": "Exact complete source pins and independent qualification received for this storage-only selection. Registration is an authorised planned publisher action; actual matching fetch and immutable read-back are required before claiming publication. No scientific consumer is added.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/chip-source-qualification-2026-12-10.json",
+          "sha256": "04af244c900d0a5850a0216c1b102ddbd23dc433e300be4c5488f0a88e010889"
+        },
+        {
+          "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission"
+      ],
+      "registered_release": "2026-12-10-kabuki-neural-chip-original",
+      "original_files": 1,
+      "original_bytes": 13139374080,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "V01_eAtlas_historical_2017_service_projection_private_snapshot",
+      "artifact_scope": "Distinct historical-layer WFS CSV received on 10 December 2026; 265 source rows and 48 service fields, not recovered original workbook bytes",
+      "release_selection": "not_selected_member_specific_review",
+      "reason": "The public service advertises the October 2017 layer and returned a complete pinned UTF-8 projection. Source-key containment in the expanded 2018 snapshot is received, not independent cohorts, person/event linkage or original narrative byte equivalence. Preserve truncated service headers and unestablished original precision/completeness. This snapshot is available for V01.02 source QC on the approved private route; the missing original workbook does not block that work. No public event payload or scientific admission is selected.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+          "sha256": "eb81cf3ad1eb290dcb81eb8ff16c399786201f696ae6d61f94d2be21b5137531",
+          "bytes": 14093
+        }
+      ],
+      "source_snapshot_bytes": 137849,
+      "source_snapshot_sha256": "1434a0b6c68b4295b0787624c30bf3bc7381a31f0a7de916461b1b4d36a26946",
+      "source_layer": "Public WFS feature explicitly advertised as October2017 extract",
+      "received_at_utc": "2026-12-10T06:01:52.507373+00:00",
+      "observed_content_type": "text/csv;charset=UTF-8",
+      "structural_profile_received": true,
+      "event_rows_parsed": true,
+      "row_processing_scope": "Structural row shape, source-key and literal record-type checks only; no clinical interpretation, person/event linkage or scientific admission.",
+      "source_rows": 265,
+      "source_fields": 48,
+      "source_key_comparison_received": true,
+      "source_version_comparison_complete": false,
+      "original_historical_workbook_received": false,
+      "original_narrative_byte_equivalence_established": false,
+      "source_snapshot_contract": "research/contracts/v01-eatlas-source-snapshots-v1.json",
+      "source_terms_evidence": "research/qualification/v01-eatlas-event-source-2026-12-10.json",
+      "scientific_readiness_milestones": [
+        "V01.event_source_bytes",
+        "V01.clinical_source_qc",
+        "V01.n1_admission"
+      ],
+      "registered_release": null,
+      "scientific_admission": false,
+      "clinical_effects_fitted": false,
+      "n1_frozen": false
+    },
+    {
+      "source_id": "Methylation_processed_originals_2026_12_10",
+      "artifact_scope": "Fourteen exact separately supplied public GEO matrices: thirteen files from ten existing core accessions and one source-linked WGBS technical table",
+      "release_selection": "registered_publish",
+      "reason": "All fourteen complete source byte streams and gzip CRCs are qualified. Exact source-specific use/distribution review, original attribution, distinct technical-source identity and unchanged scientific admission are retained. Existing raw releases and all 29 canonical accessions remain unchanged; protected publication and immutable readback remain pending for this registration.",
+      "source_evidence": [
+        {
+          "path": "research/qualification/methylation-processed-originals-2026-12-10.json",
+          "bytes": 42382,
+          "sha256": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3"
+        },
+        {
+          "path": "research/releases/2026-12-10-methylation-processed-originals/NOTICE.md",
+          "bytes": 5810,
+          "sha256": "5e888a0b753b7024ca0d9ebe197e4adbaefd0282f45cf36b46ec0622e34b89a3"
+        }
+      ],
+      "existing_core_accessions": [
+        "GSE116300",
+        "GSE125367",
+        "GSE128801",
+        "GSE167230",
+        "GSE191276",
+        "GSE218186",
+        "GSE221644",
+        "GSE269416",
+        "GSE86829",
+        "GSE86831"
+      ],
+      "additional_technical_accessions": [
+        "GSE86832"
+      ],
+      "registered_release": "2026-12-10-methylation-processed-originals",
+      "original_files": 14,
+      "original_bytes": 3404959220,
+      "scientific_readiness_milestones": [
+        "T01.analysis_admission",
+        "T07.protocol_freeze"
+      ],
+      "scientific_admission": false,
+      "scientific_consumers_added": []
+    },
+    {
+      "source_id": "v01-avip-2025-published-tables",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v01-public-sources",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v01-public-sources",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V01",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.aggregate_admission",
+        "V01.aggregate_results"
+      ]
+    },
+    {
+      "source_id": "v01-ncsbc-zenodo-24753265-v2",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v01-public-sources",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v01-public-sources",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V01",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v01-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V01.clinical_source_qc",
+        "V01.n1_admission",
+        "V01.results"
+      ]
+    },
+    {
+      "source_id": "morbakka",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "alatina-transcriptome",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "alatina-supplements",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "bothrops-pairs",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ],
+      "optional_linked_route": {
+        "milestone": "V02.results",
+        "requires": "Same V01-owned frozen question with qualified direct pair linkage and one shared results receipt; not a prerequisite for independent animal work."
+      }
+    },
+    {
+      "source_id": "chironex-proteome",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "alatina-genome",
+      "artifact_scope": "Exact selected original files in 2026-12-11-v02-animal-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-v02-animal-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/v02-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ]
+    },
+    {
+      "source_id": "GSE248215",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
+    },
+    {
+      "source_id": "GSE287744",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
+    },
+    {
+      "source_id": "GSE334138",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
+    },
+    {
+      "source_id": "GSE92866",
+      "artifact_scope": "Exact selected original files in 2026-12-11-t06-response-originals",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-11-t06-response-originals",
+      "reason": "11 December source-specific acquisition and rights review; storage only, scientific admission remains pending.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/qualification/venomics-source-expansion-2026-12-11/t06-acquisition.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.host_response_admission",
+        "T06.host_response_results"
+      ]
+    },
+    {
+      "source_id": "dowell-2025-crotalus-atrox-individual-source",
+      "artifact_scope": "Three exact public source tables and provider metadata, private reviewed aliases and source relationship projection; aggregate and code public selection only.",
+      "release_selection": "source_linked_reference",
+      "registered_release": "2026-12-13-v02-crotalus-source",
+      "reason": "Nine source-reported individual animals qualified for source identity. The owner confirmed rights for current V02 use on 14 December 2026. Retained Figshare licence fields remain null; the historical source-linked release selection is unchanged. The private exact-source re-receipt adds no public raw mirroring, row-level redistribution or biological analysis.",
+      "owner_stream": "V02",
+      "source_evidence": [
+        {
+          "path": "research/qualification/v02-crotalus-source-2026-12-13/source-contract.json"
+        },
+        {
+          "path": "research/qualification/v02-crotalus-source-2026-12-13/crosswalk-summary.json"
+        },
+        {
+          "path": "research/qualification/v02-crotalus-source-2026-12-13/paper-assessment.json"
+        },
+        {
+          "path": "research/qualification/v02-owner-rights-2026-12-14.json"
+        },
+        {
+          "path": "research/qualification/v02-public-source-recheck-2026-12-14.md"
+        },
+        {
+          "path": "research/qualification/v02-data-inclusion-2026-12-14/source-inclusion.json"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "V02.animal_evidence",
+        "V02.animal_n1_admission",
+        "V02.animal_results"
+      ],
+      "source_reported_individual_animals": 9,
+      "source_specimen_labels": 9,
+      "sequencing_runs": 27,
+      "biosamples": 15,
+      "clinical_pairs_added": 0,
+      "analysis_admitted": false
+    }
+  ],
+  "publication_receipt": "research/qualification/acquisition-admission-2026-12-08/receipt.json",
+  "subsequent_publication_receipt": "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json",
+  "publication_history": [
+    "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-1.json",
+    "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-2.json",
+    "research/qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json",
+    "research/qualification/acquisition-admission-reconciliation-2026-12-10.json",
+    "research/qualification/wave5-publication-wave6-activation-2026-12-10.json",
+    "research/qualification/methylation-originals-wave5-receiving-2026-12-10.json",
+    "research/qualification/pr191-main-receiving-2026-12-10.json",
+    "research/qualification/pr192-wave6-main-receiving-2026-12-10.json",
+    "research/qualification/wave6-independent-receiving-2026-12-10.json",
+    "research/qualification/catalogue-35-published-receiving-2026-12-10.json",
+    "research/qualification/v01-aihw-published-receiving-2026-12-10.json",
+    "research/qualification/source-delivery-pr200-received-2026-12-10.json"
+  ],
+  "current_publication_receipt": "research/qualification/source-delivery-pr200-received-2026-12-10.json",
+  "delivery_contract": "research/experiments/source-delivery.md"
+}

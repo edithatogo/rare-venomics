@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "candidate_head": "0226c57c04b0284b770f24f1e70937a3b4239178",
+  "base_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+  "merge_revision": "3b81ed692fbaeb77a01d94dbb1ee0d6e766dcd02",
+  "tree": "a279c0a8dba64d16b204e0e31725c6c56847bb20",
+  "failures": [
+    {
+      "run_id": 50257538237,
+      "job_id": 155007780532,
+      "check": "Universal repository health",
+      "diagnostic": "One release README table row exceeded MD013 by one column.",
+      "repair": "Shorten the table description, update manifest/registry pins and rerun the actual publisher."
+    },
+    {
+      "run_id": 50257538237,
+      "job_id": 155007780622,
+      "check": "Python SAST/OpenGrep",
+      "diagnostic": "Reviewed source bytes changed.",
+      "repair": "Independent actual pinned-engine baseline/candidate replay; exact updated source/finding declaration; no rule or threshold change.",
+      "evidence": "opengrep-triage.json"
+    },
+    {
+      "run_id": 50257537560,
+      "job_id": 155007778069,
+      "check": "Strict CI native-hook replay",
+      "diagnostic": "Historical public-source replay fixtures read current registries/publisher instead of their explicitly pinned earlier bytes.",
+      "harness": {
+        "tests": 2258,
+        "failures": 15,
+        "errors": 8
+      },
+      "repair": "Versioned historical source bytes and explicit test fixture roots, preserving production rejection of stale current inputs and original scientific records."
+    }
+  ],
+  "strict_checks_observed_passing": [
+    "publisher tests",
+    "contracts",
+    "lint",
+    "format",
+    "types",
+    "Rust tests and documentation",
+    "Rust coverage",
+    "Python coverage",
+    "patch coverage",
+    "source and history secrets",
+    "advisory checks"
+  ],
+  "status": "retained_failed_candidate",
+  "scientific_admission": false,
+  "publication_performed": false,
+  "harness_log_sha256": "4a48c158922826bed8a9b23e4141b8ad40780770323b23ca1495e7d0da0bd470"
+}

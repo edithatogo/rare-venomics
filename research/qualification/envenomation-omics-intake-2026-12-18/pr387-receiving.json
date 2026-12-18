@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "previous_main": "a9d60ef11a0f006bcd946cdc6aff67c31f650e24",
+  "receiving_main": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+  "receiving_tree": "f4666873bc0359c6714f89260d13a8d93e4237d3",
+  "files": [
+    {
+      "path": ".github/opengrep-reviewed-findings.json",
+      "incoming_git_blob": "9ed5ce6579367dcc43f6b8851789f2f5768627a6",
+      "status": "pending_exact_independent_scan_review_merge"
+    },
+    {
+      "path": ".github/workflows/assurance-deterministic-gates.yml",
+      "incoming_git_blob": "bf4819fed9044e72333d62e9f38fe7e6f5cc718f",
+      "sha256": "0418b0868f1d3c515e1d292ae3ff51bf0c92e91e3d193adee2d1de20f67324da",
+      "status": "exact_received"
+    },
+    {
+      "path": "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json",
+      "incoming_git_blob": "7d030e9a74b6fec8a6b258d5c54397a52f7e7c91",
+      "sha256": "8e75266df87418cf1c8134b6a4aa129b1522c07705a43be4f1844787744a9281",
+      "status": "exact_received"
+    },
+    {
+      "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+      "incoming_git_blob": "3627eda00c36f16f123b4927f91af19bb3ba9c8a",
+      "sha256": "5481928243589b8d799b90cefcc2ca95df708ee888f218639c5aea71161cef4e",
+      "status": "exact_received"
+    },
+    {
+      "path": "research/qualification/assurance-followthrough-2026-12-16/codeql-fixture-repair-2026-12-18.json",
+      "incoming_git_blob": "2e542bdec81e654d30ca1be4b7f208410d685a02",
+      "sha256": "a23bb014563df07f8cc307fda9eadba7d7c1aec766d2b2178c33e352c77ed8e4",
+      "status": "exact_received"
+    },
+    {
+      "path": "research/qualification/assurance-followthrough-2026-12-16/codeql-historical-source-repair.json",
+      "incoming_git_blob": "cb9b2f3480976f936272ce522f46e4211f8ec10a",
+      "sha256": "0d8b12addfdc22ebb90b984f4d6dd9c6cc97765163402946335dcc8f2bf53d55",
+      "status": "exact_received"
+    },
+    {
+      "path": "scripts/a04_a06_fair_release_audit.py",
+      "incoming_git_blob": "d198eaaae2ad201e5c52be599377ca5543bc9c1b",
+      "sha256": "d43fac3e41d316d6116974e746412b539ff50630a4d215eb73e4c55fda775c70",
+      "status": "exact_received"
+    },
+    {
+      "path": "scripts/historical_release_source.py",
+      "incoming_git_blob": "79e48340ec9730c766ecf770a1c1dc0f942ec3d0",
+      "sha256": "a2e4017b02662af9e9adfb553e29520b9a718ffe51805f72906dee5f1c214915",
+      "status": "exact_received"
+    },
+    {
+      "path": "scripts/tests/test_a04_a06_fair_release_audit.py",
+      "incoming_git_blob": "be20ee363fa58afb3e5592ff5aa33885f18153db",
+      "sha256": "8323e131e58a93614c392d95a915e28831bf5152c4d74296add72ade37a037e6",
+      "status": "exact_received"
+    },
+    {
+      "path": "scripts/tests/test_historical_release_source.py",
+      "incoming_git_blob": "27ff9e0d485056cbf531449bf391d1d9c3a31af6",
+      "sha256": "6164393b0ea382224183387e7288fe1cd69954d162fea7f5348ace3e5c797eac",
+      "status": "exact_received"
+    },
+    {
+      "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+      "incoming_git_blob": "8dd78256382592ea3377e2c409c0e63db9a7a5ca",
+      "sha256": "d6dd9681254d66360fde76e638fb612f54d91bf41c8d50886cb3f52173c8bb80",
+      "status": "exact_received"
+    },
+    {
+      "path": "scripts/tests/test_v02_molecular_reference.py",
+      "incoming_git_blob": "b8d84abff123ae9769d123d04744062b40872e34",
+      "sha256": "7b618bbba91566aac3602746316d5221e7fd6d456c932fe66fc107244736ab33",
+      "status": "exact_received"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "incoming_git_blob": "14022f49524ef0abefe5d928b1919d0dc2d3711e",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+      "status": "exact_received"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "incoming_git_blob": "9830fa448cd9121d3b4669da5d64c32e9a40c2a2",
+      "sha256": "bf65c68866001c7293331ebc8aafc04824a8c5682cbc2fa453043057d7f78ac6",
+      "status": "exact_received"
+    }
+  ],
+  "input_manifest_sha256": "4ef9b88c3285688d963d018f599224c442482e2f7309ac8b3654436ad09ab7e8",
+  "new_release_selection_changed": false,
+  "required_follow_up": "Combine the exact reviewed OpenGrep declaration after independent actual current-base/candidate scans; full hosted verification on this receiving base."
+}

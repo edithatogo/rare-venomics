@@ -228,6 +228,12 @@
       "manifest": "research/releases/2026-12-11-t06-response-originals/manifest.json",
       "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
       "mode": "publish"
+    },
+    {
+      "id": "2026-12-18-envenomation-omics-intake",
+      "manifest": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+      "manifest_sha256": "4ef9b88c3285688d963d018f599224c442482e2f7309ac8b3654436ad09ab7e8",
+      "mode": "publish"
     }
   ],
   "registered_dataset_count": 29,
@@ -1934,6 +1940,55 @@
       "sequencing_runs": 27,
       "biosamples": 15,
       "clinical_pairs_added": 0,
+      "analysis_admitted": false
+    },
+    {
+      "source_id": "envenomation_omics_inventory_20261218",
+      "artifact_scope": "18 source records, two original published blister-fluid supplementary ZIPs, and immutable metadata references to three already archived files.",
+      "release_selection": "registered_publish",
+      "registered_release": "2026-12-18-envenomation-omics-intake",
+      "reason": "Owner-requested source intake. Clinical, ex-vivo, mouse host-response, venom, antivenom and unrelated pharmacology sources retain separate classifications. Only the two newly acquired CC-BY-4.0 supplements are selected as new original files; fourteen other records remain metadata-only.",
+      "owner_stream": "T06",
+      "source_evidence": [
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+          "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+          "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+        },
+        {
+          "path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+          "sha256": "3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222"
+        }
+      ],
+      "scientific_readiness_milestones": [
+        "T06.toxicology_sources",
+        "V02.animal_evidence"
+      ],
+      "source_ids": [
+        "PMC6563188",
+        "PMC8618272",
+        "PXD041548",
+        "PRJNA855360",
+        "MTBLS9306",
+        "MTBLS5430",
+        "PMC8473211",
+        "PMC9503785",
+        "10.1021/pr101208f",
+        "PXD016503",
+        "PXD021561",
+        "PXD021060",
+        "PXD056368",
+        "PXD040300",
+        "PXD066016",
+        "PXD057613",
+        "PXD073641",
+        "PMC13480627"
+      ],
+      "original_files": 2,
+      "original_bytes": 154663,
       "analysis_admitted": false
     }
   ],

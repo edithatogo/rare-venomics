@@ -1,0 +1,143 @@
+{
+  "base": {
+    "version": "1.33.1",
+    "findings": [
+      {
+        "path": "tools/hf-release/publisher.py",
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "start": {
+          "line": 518,
+          "col": 9,
+          "offset": 34104
+        },
+        "end": {
+          "line": 518,
+          "col": 71,
+          "offset": 34166
+        },
+        "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+        "lines": "        hashlib.sha1(f\"blob {size}\\0\".encode(), usedforsecurity=False)",
+        "severity": "WARNING"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "start": {
+          "line": 604,
+          "col": 9,
+          "offset": 37745
+        },
+        "end": {
+          "line": 606,
+          "col": 10,
+          "offset": 37847
+        },
+        "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+        "lines": "        hashlib.sha1(\n            f\"blob {len(content)}\\0\".encode() + content, usedforsecurity=False\n        ).hexdigest(),",
+        "severity": "WARNING"
+      }
+    ],
+    "errors": [],
+    "scanned": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py"
+    ],
+    "guard": {
+      "exit_code": 0,
+      "stdout": "Scanned files: 2, findings: 2, analysis errors: 0\nOpenGrep reviewed not applicable: 2, undisposed: 0\n",
+      "stderr": ""
+    }
+  },
+  "candidate": {
+    "version": "1.33.1",
+    "findings": [
+      {
+        "path": "tools/hf-release/publisher.py",
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "start": {
+          "line": 520,
+          "col": 9,
+          "offset": 34276
+        },
+        "end": {
+          "line": 520,
+          "col": 71,
+          "offset": 34338
+        },
+        "finding_sha256": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+        "lines": "        hashlib.sha1(f\"blob {size}\\0\".encode(), usedforsecurity=False)",
+        "severity": "WARNING"
+      },
+      {
+        "path": "tools/hf-release/publisher.py",
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "start": {
+          "line": 606,
+          "col": 9,
+          "offset": 37917
+        },
+        "end": {
+          "line": 608,
+          "col": 10,
+          "offset": 38019
+        },
+        "finding_sha256": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+        "lines": "        hashlib.sha1(\n            f\"blob {len(content)}\\0\".encode() + content, usedforsecurity=False\n        ).hexdigest(),",
+        "severity": "WARNING"
+      }
+    ],
+    "errors": [],
+    "scanned": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py"
+    ],
+    "guard": {
+      "exit_code": 1,
+      "stdout": "Scanned files: 2, findings: 2, analysis errors: 0\n",
+      "stderr": "OpenGrep reviewed disposition rejected: Reviewed source bytes changed\n"
+    }
+  },
+  "base_matches_existing_fingerprints": true,
+  "result_differences": [
+    {
+      "path": "/results/0/end/line",
+      "base": 518,
+      "candidate": 520
+    },
+    {
+      "path": "/results/0/end/offset",
+      "base": 34166,
+      "candidate": 34338
+    },
+    {
+      "path": "/results/0/start/line",
+      "base": 518,
+      "candidate": 520
+    },
+    {
+      "path": "/results/0/start/offset",
+      "base": 34104,
+      "candidate": 34276
+    },
+    {
+      "path": "/results/1/end/line",
+      "base": 606,
+      "candidate": 608
+    },
+    {
+      "path": "/results/1/end/offset",
+      "base": 37847,
+      "candidate": 38019
+    },
+    {
+      "path": "/results/1/start/line",
+      "base": 604,
+      "candidate": 606
+    },
+    {
+      "path": "/results/1/start/offset",
+      "base": 37745,
+      "candidate": 37917
+    }
+  ]
+}

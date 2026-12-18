@@ -1,0 +1,875 @@
+{
+  "schema_version": 2,
+  "review_id": "envenomation-intake-source-r02-r03-r06-2026-12-18",
+  "reviewed_at_utc": "2026-12-18T08:22:50.011549+00:00",
+  "candidate_revision": {
+    "requested_base": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+    "observed_checkout_head": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+    "binding": "Exact working-tree file hashes below; checkout HEAD alone is not the candidate identity.",
+    "manifest_sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c",
+    "sources_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+    "files": [
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+        "size_bytes": 2837,
+        "sha256": "3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/README.md",
+        "size_bytes": 4264,
+        "sha256": "9a2540c63b9ea0babe8a7008d625b218dc97b2695fb6000db57afbe00196aec0"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+        "size_bytes": 3736,
+        "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+        "size_bytes": 4738,
+        "sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.csv",
+        "size_bytes": 5773,
+        "sha256": "23fadb6ec02e37b7f615d19448cb06958a2bc51db4bf34174402c7fffea88bfe"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "size_bytes": 42766,
+        "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+        "size_bytes": 2811,
+        "sha256": "c653aa0a4d898503bc63cbc157bfef7821fb80b80f9a7e7aa24d16b521f50a1e"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+        "size_bytes": 2850,
+        "sha256": "097e004781d590abfb34d69c0423ae23ce4e6e78aee63ff318c8024c71eef662"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "size_bytes": 34198,
+        "sha256": "7deb2b88531a3b5231a9acf603496c9e0963cf68c234013111e14e2e14a95441"
+      },
+      {
+        "path": "research/experiments/source-dispositions.json",
+        "size_bytes": 104967,
+        "sha256": "9b5cc4b19afb67f705d6eeb1246de9eacbf606438216db0ee46182118c614517"
+      }
+    ]
+  },
+  "scope": "Read-only independent source/intake review of all 18 submitted identifiable records, two selected public clinical supplements, source-specific rights/attribution, existing-file deduplication, biological-unit cautions and receiving limits. No assay reanalysis or new participant linkage.",
+  "execution_mode": "actual_separate_agent_review",
+  "reviewers": [
+    {
+      "agent_id": "/root/source_intake_review",
+      "role_ids": [
+        "R02",
+        "R03",
+        "R06"
+      ],
+      "model_as_exposed": "GPT-6 Astra Pro; precise backend build not exposed",
+      "actual_or_simulated": "actual",
+      "relationship": "Separate read-only context from integrator; no repository edits; not human peer review."
+    },
+    {
+      "agent_id": "/root/source_intake_review/pxd_primary_check",
+      "role_ids": [
+        "R03",
+        "R06"
+      ],
+      "model_as_exposed": "Inherited parent model; precise backend build not exposed",
+      "actual_or_simulated": "actual",
+      "relationship": "Separate bounded primary metadata check for PXD040300/IPX0005955000 and PMID 21306181; no raw assays or repository edits."
+    }
+  ],
+  "findings": [
+    {
+      "id": "SRC-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Submitted-record completeness and accurate counts",
+      "evidence": [
+        "sources.json",
+        "sources.csv",
+        "manifest.json",
+        "audit.counts",
+        "audit.csv"
+      ],
+      "observation": "The attachment hash matches. There are 18 unique records, three human clinical sources, two newly selected ZIPs totaling 154663 bytes, two existing-source records referencing three files, and 14 metadata-only records. All 234 CSV fields match JSON after documented Boolean/list normalization.",
+      "interpretation": "This is complete for the supplied identifiable-source list, not an exhaustive literature census or 18 newly mirrored clinical datasets.",
+      "recommended_action": "Retain the bounded scope and separate source/file counts.",
+      "status": "resolved"
+    },
+    {
+      "id": "SRC-02",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Exact original supplement identity",
+      "evidence": [
+        "acquisition.json",
+        "manifest.json",
+        "audit.selected_archives"
+      ],
+      "observation": "Both ZIPs pass CRC checks and each contains one intact XLSX. ZIP/workbook SHA-256 and sizes match the acquisition record. Versioned PMC metadata confirms DOI, CC BY and the supplemental media key; its MD5 matches the supplied ZIP. The retained independent probe records HTTP 200 without redirects and matching bytes. All five metadata payload pins match the final manifest.",
+      "interpretation": "Two unchanged published protein tables are supported for exact-byte Bronze preservation. Integrity is separate from assay QC.",
+      "recommended_action": "Use the final exact manifest through the established publisher and preserve attribution.",
+      "status": "resolved"
+    },
+    {
+      "id": "SRC-03",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Attribution, source-specific rights and bounded disclosure inspection",
+      "evidence": [
+        "NOTICE.md",
+        "https://www.mdpi.com/2072-6651/11/5/246",
+        "https://www.mdpi.com/2072-6651/13/11/800",
+        "audit.selected_archives"
+      ],
+      "observation": "Primary articles identify the S1 tables and carry CC BY 4.0 notices. The notice preserves authors, titles, DOI/source links, licence, unchanged status and non-endorsement. Bounded workbook header checks found no direct-name, contact, medical-record or birth-date header patterns. No hidden sheets, macros, external workbook links, comment parts or restrictive-notice patterns were found. No cell contents were emitted.",
+      "interpretation": "The exact public supplements have an attributed source basis. This is not an anonymity guarantee, permission for new linkage, or a licence for unrelated raw deposits.",
+      "recommended_action": "Keep the original files, source notice, no-linkage boundary and separate raw-data rights limits.",
+      "status": "resolved"
+    },
+    {
+      "id": "SRC-04",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Existing-source deduplication",
+      "evidence": [
+        "research/releases/2026-12-08-plos-supplements/manifest.json",
+        "research/releases/2026-12-08-skin-supplement/manifest.json",
+        "audit.existing_objects"
+      ],
+      "observation": "The two PXD041548 workbooks and PRJNA855360 HypoSkin ZIP match prior manifest path/size/hash triples and have immutable Hub locators. None is selected again in the new manifest. The separate SEARCH-file disclosure/transport and raw linkage holds remain explicit.",
+      "interpretation": "Three existing references must not be reported as new originals. No repeated Hub byte download was performed by this reviewer.",
+      "recommended_action": "Retain immutable references and unchanged source holds.",
+      "status": "resolved"
+    },
+    {
+      "id": "SRC-05",
+      "role_id": "R02",
+      "severity": "observation",
+      "claim_or_check": "Biological units and comparator semantics",
+      "evidence": [
+        "sources.json",
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012072",
+        "https://www.mdpi.com/2072-6651/16/6/276",
+        "conductor/tracks/t06-toxin/feasibility.md"
+      ],
+      "observation": "The blister sources report six and five patients. The Brazilian comparator is serum, not healthy blister fluid. Urinary proteomics has 10 AKI, 10 non-AKI and 10 healthy controls with technical duplicates; 60 RAW files do not mean 60 people. HypoSkin is ex-vivo tissue from two source-reported donors; the retained 25-run inventory still lacks a donor/library map.",
+      "interpretation": "Matrix, sampling time, antivenom exposure, selection and repeated assays preclude unqualified clinical or replication claims. Source-reported donors are not a validated independent-donor denominator for the deposited runs.",
+      "recommended_action": "Maintain analysis_admitted=false and require analysis-specific mapping, comparability, QC and protocol qualification before inference.",
+      "status": "held"
+    },
+    {
+      "id": "SRC-06",
+      "role_id": "R03",
+      "severity": "observation",
+      "claim_or_check": "Classification by assayed specimen and population",
+      "evidence": [
+        "sources.json",
+        "primary_evidence",
+        "source_classification_review"
+      ],
+      "observation": "Primary evidence supports mouse pharmacology for MTBLS9306, mouse muscle for PXD040300, bumblebee venom sacs for PXD066016, horse antivenom product for PXD057613, and cobra venom for PXD073641. PXD056368 and companion MTBLS11304 remain one study record. The final iProX identifier is preserved as IPX0018067000 without inventing PXD digits.",
+      "interpretation": "Keyword matches, intervention components, source-animal labels and in-vitro human cell assays do not create human clinical cohorts.",
+      "recommended_action": "Retain separate cohort classes, aliases, explicit rights uncertainty and non-admission.",
+      "status": "resolved"
+    },
+    {
+      "id": "SRC-07",
+      "role_id": "R03",
+      "severity": "minor",
+      "claim_or_check": "Preserve PXD073641 repository-taxonomy discordance",
+      "evidence": [
+        "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+        "web ref turn171153544search2",
+        "sources.json: PXD073641 limitations",
+        "audit.taxonomy_repair"
+      ],
+      "observation": "The indexed primary repository record lists Trimeresurus, taxid 8764, while its title/description and linked paper identify Naja cobra venom. The initial candidate omitted this conflict. Root added a limitation, independently verified on final sources.json SHA-256 47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a.",
+      "interpretation": "Cobra-venom classification remains supported, but the source taxonomy is discordant. This is a repaired metadata limitation, not evidence of human samples.",
+      "recommended_action": "Retain the annotation and resolve the repository field before any future sample-level curation.",
+      "status": "resolved"
+    },
+    {
+      "id": "SRC-08",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Source acceptance is separate from receiving/publication",
+      "evidence": [
+        "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+        "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+        "audit.pipeline"
+      ],
+      "observation": "Every record has analysis_admitted=false. The pipeline has an empty consumer_stages list and the final manifest hash. The qualification retains the failed local baseline and requires exact-current-base hook replay, hosted gates, receiving-main verification and immutable Hub readback. This reviewer did not execute those delivery gates.",
+      "interpretation": "Bounded source-preservation acceptance does not claim publication, scientific admission or clinical validation.",
+      "recommended_action": "Complete the existing mandatory delivery gates and attach actual receipts before claiming delivery.",
+      "status": "held"
+    }
+  ],
+  "decision": "accept_bounded_source_preservation_after_verified_minor_repair; receiving_publication_and_scientific_gates_remain_separate",
+  "limitations": [
+    "Actual separate-agent review is not human scientific peer review, institutional determination or clinical oversight.",
+    "No full raw spectra/reads or unselected payloads downloaded; no reidentification, author contact, or new participant linkage.",
+    "Disclosure inspection is bounded to selected published workbook headers/structure and notice patterns; no irreversible-anonymity claim.",
+    "Existing Hub references were reconciled to accepted prior manifests, not independently redownloaded.",
+    "The retained source review supplies the 25-run skin inventory and pre-existing SEARCH/linkage holds; no renewed raw-assay qualification is claimed.",
+    "Some primary HTML/API routes were unavailable to the web renderer. PXD040300 was resolved through standard-TLS official XML/PROXI responses by a separate agent; ACS/PubMed original abstract metadata was checked separately.",
+    "The final file hashes govern this review. Later material changes require affected re-verification.",
+    "No statistical estimand, source-independent biological cohort, assay QC, frozen N1, model admission or clinical use is granted."
+  ],
+  "adversarial_findings": [
+    {
+      "finding_id": "SRC-07",
+      "challenge": "Disprove the curated species classification using original repository taxonomy.",
+      "outcome": "Actual discordance found, escalated, repaired and reread on the exact final candidate.",
+      "impact": "Source conflict retained; no change to supported nonclinical classification."
+    },
+    {
+      "finding_id": "SRC-01",
+      "challenge": "Inflate new data by counting accession aliases, companion modalities or existing objects twice.",
+      "outcome": "18 unique source records; two new ZIPs; three prior objects are not reselected.",
+      "impact": "Intake and archive counts remain distinct."
+    },
+    {
+      "finding_id": "SRC-05",
+      "challenge": "Treat runs as independent people or serum as matched blister controls.",
+      "outcome": "Primary Methods and retained source constraints contradict those interpretations; candidate cautions remain explicit.",
+      "impact": "Scientific inference stays held."
+    },
+    {
+      "finding_id": "SRC-03",
+      "challenge": "Treat public article licensing as blanket permission for all raw deposits or new linkage.",
+      "outcome": "Exact manifest selects two attributed published supplements; raw sources/rights remain separately limited.",
+      "impact": "Acceptance remains artifact-specific."
+    }
+  ],
+  "strongest_alternative_explanation": "The catalogue could be misread as 18 fully archived, independent clinical omics datasets ready for analysis. Fourteen records are only source-linked metadata; most describe nonhuman, venom, venom-apparatus, antivenom or pharmacology evidence. Three existing files are references, not new acquisitions. Clinical protein differences could reflect specimen matrix, collection time, antivenom exposure, selection and repeated technical assays rather than independent or transferable biological signals. The final candidate counters this interpretation with explicit classifications and dispositions, only two exact original selections, retained source conflict/uncertainty, no scientific consumer and analysis_admitted=false throughout.",
+  "attempted_falsification": [
+    {
+      "id": "AF-01",
+      "mode": "actual",
+      "test": "Enumerate the supplied identifiable sources and reconcile JSON/CSV.",
+      "result": "18 unique records; all 234 CSV fields match; no invented generic-narrative accession.",
+      "evidence": "audit.counts; audit.csv"
+    },
+    {
+      "id": "AF-02",
+      "mode": "actual",
+      "test": "Recompute ZIP/workbook hashes and CRCs; check official PMC media metadata.",
+      "result": "Both originals and contained workbooks match; versioned PMC DOI/licence/media MD5 evidence agrees.",
+      "evidence": "audit.selected_archives"
+    },
+    {
+      "id": "AF-03",
+      "mode": "actual",
+      "test": "Check workbook headers, structures and restrictive-notice patterns without outputting cell contents.",
+      "result": "No direct-identifier header patterns or hidden sheets/macros/external workbook links/comments/restrictive strings detected.",
+      "evidence": "audit.selected_archives"
+    },
+    {
+      "id": "AF-04",
+      "mode": "actual",
+      "test": "Compare existing archive references to accepted manifests and new selection.",
+      "result": "All three path/size/hash triples match prior manifests; none reselected.",
+      "evidence": "audit.existing_objects"
+    },
+    {
+      "id": "AF-05",
+      "mode": "actual",
+      "test": "Challenge source populations and biological denominators against primary evidence.",
+      "result": "Clinical and adjacent-source corrections supported. PXD073641 conflict found and repaired. Official PXD040300 XML/PROXI resolves mouse-muscle versus snake-serum confusion.",
+      "evidence": "SRC-05; SRC-06; SRC-07; primary_evidence"
+    },
+    {
+      "id": "AF-06",
+      "mode": "actual",
+      "test": "Recheck final manifest, metadata hashes and scientific consumers after repair.",
+      "result": "Exact stable hashes agree; all payload pins match; consumer_stages empty.",
+      "evidence": "audit.manifest_metadata; audit.pipeline; audit.taxonomy_repair"
+    },
+    {
+      "id": "AF-07",
+      "mode": "not_executed",
+      "test": "Raw reprocessing, individual linkage, biological replication or assay QC.",
+      "result": "Outside preservation scope; no such acceptance claimed."
+    }
+  ],
+  "decision_impact": {
+    "source_blockers": 0,
+    "major_findings": 0,
+    "minor_findings_found": 1,
+    "minor_findings_resolved": 1,
+    "accepted": "Exact 18-record metadata intake and two original public supplements within source-preservation scope.",
+    "remaining": "Existing exact-current-base native hook, hosted CI, receiving-main and immutable Hub readback gates; no waiver. All scientific admission remains separate."
+  },
+  "evidence": {
+    "audit_command": "python3 /workspace/scratch/7fefc87eb61d/intake-source-checks.py",
+    "audit_exit_code": 0,
+    "audit_script": {
+      "path": "/workspace/scratch/7fefc87eb61d/intake-source-checks.py",
+      "sha256": "e6da4145ee42ab686e268e1cbb78708fc1d6fbcd255abe63db8d4dbdddddff7a",
+      "size_bytes": 8829
+    },
+    "audit_results": {
+      "path": "/workspace/scratch/7fefc87eb61d/intake-source-checks.json",
+      "sha256": "32f0ace7d3736332dbb38513e0b4510844beea38fbe84ad14fa95798414fb8d9",
+      "size_bytes": 8248
+    },
+    "review_contract": {
+      "path": "research/contracts/agentic-panel-review-v2.json",
+      "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+      "size_bytes": 5853
+    },
+    "source_attachment": {
+      "path": "/workspace/scratch/7fefc87eb61d/upload/Pasted text(3).txt",
+      "sha256": "bbb1ab6d4ab8101eed564f5974f1c83a6ed53842c6e6c26f0ae123e1ba15cad7",
+      "size_bytes": 11708
+    },
+    "mirror_probe": {
+      "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/pmc_s3_download_probe.json",
+      "sha256": "6155f64ee59326103dc7af5d9cc7482f54207c0b991132dd8f5d720526744013",
+      "size_bytes": 3789
+    },
+    "prior_manifests": [
+      {
+        "path": "research/releases/2026-12-08-plos-supplements/manifest.json",
+        "sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+        "size_bytes": 3587
+      },
+      {
+        "path": "research/releases/2026-12-08-skin-supplement/manifest.json",
+        "sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+        "size_bytes": 2500
+      }
+    ],
+    "policies_read": [
+      "AGENTS.md",
+      "conductor/index.md",
+      "conductor/policy/current.md",
+      "conductor/workflow.md",
+      "research/source-access-ethics.md",
+      "research/dataset-rights.md",
+      "research/agentic-panel-review.md",
+      "research/contracts/agentic-panel-review-v2.json"
+    ],
+    "baseline_outcome": "Failed; retained and not converted to a pass."
+  },
+  "audit": {
+    "review_base": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+    "observed_head": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+    "runtime": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "audit_script": {
+      "path": "/workspace/scratch/7fefc87eb61d/intake-source-checks.py",
+      "size_bytes": 8829,
+      "sha256": "e6da4145ee42ab686e268e1cbb78708fc1d6fbcd255abe63db8d4dbdddddff7a"
+    },
+    "candidate_files": [
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+        "size_bytes": 2837,
+        "sha256": "3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/README.md",
+        "size_bytes": 4264,
+        "sha256": "9a2540c63b9ea0babe8a7008d625b218dc97b2695fb6000db57afbe00196aec0"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+        "size_bytes": 3736,
+        "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+        "size_bytes": 4738,
+        "sha256": "f1dd58018b42655eadd090b6bcdff8b52f9db186367bc688ff771a651a4df97c"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.csv",
+        "size_bytes": 5773,
+        "sha256": "23fadb6ec02e37b7f615d19448cb06958a2bc51db4bf34174402c7fffea88bfe"
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "size_bytes": 42766,
+        "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+        "size_bytes": 2811,
+        "sha256": "c653aa0a4d898503bc63cbc157bfef7821fb80b80f9a7e7aa24d16b521f50a1e"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+        "size_bytes": 2850,
+        "sha256": "097e004781d590abfb34d69c0423ae23ce4e6e78aee63ff318c8024c71eef662"
+      },
+      {
+        "path": "research/experiments/pipeline.json",
+        "size_bytes": 34198,
+        "sha256": "7deb2b88531a3b5231a9acf603496c9e0963cf68c234013111e14e2e14a95441"
+      },
+      {
+        "path": "research/experiments/source-dispositions.json",
+        "size_bytes": 104967,
+        "sha256": "9b5cc4b19afb67f705d6eeb1246de9eacbf606438216db0ee46182118c614517"
+      }
+    ],
+    "counts": {
+      "records": 18,
+      "unique_sources": 18,
+      "clinical_sources": 3,
+      "dispositions": {
+        "original_supplement_selected": 2,
+        "reference_existing_hub_objects": 2,
+        "metadata_only": 14
+      },
+      "cohort_classes": {
+        "human_clinical_host_response": 3,
+        "human_ex_vivo_host_response": 1,
+        "nonhuman_pharmacology_not_envenomation": 1,
+        "nonhuman_host_response": 4,
+        "nonhuman_host_response_and_venom": 1,
+        "venom_only": 5,
+        "venom_apparatus": 1,
+        "antivenom_product": 1,
+        "venom_only_with_animal_pathology": 1
+      },
+      "new_bytes": 154663,
+      "all_analysis_admitted_false": true,
+      "counts_match_declared": true,
+      "attachment_hash_matches": true
+    },
+    "csv": {
+      "rows": 18,
+      "same_source_order": true,
+      "compared_fields": 234,
+      "mismatches": [],
+      "normalization": "Boolean spellings case-insensitive; list fields semicolon-delimited with surrounding whitespace stripped."
+    },
+    "manifest_metadata": [
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+        "sha256_matches": true,
+        "size_matches": true
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.csv",
+        "sha256_matches": true,
+        "size_matches": true
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+        "sha256_matches": true,
+        "size_matches": true
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/README.md",
+        "sha256_matches": true,
+        "size_matches": true
+      },
+      {
+        "path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+        "sha256_matches": true,
+        "size_matches": true
+      }
+    ],
+    "existing_objects": [
+      {
+        "source_id": "PXD041548",
+        "path": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+        "prior_manifest_match_count": 1,
+        "hash_and_size_match": true,
+        "reselected": false
+      },
+      {
+        "source_id": "PXD041548",
+        "path": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+        "prior_manifest_match_count": 1,
+        "hash_and_size_match": true,
+        "reselected": false
+      },
+      {
+        "source_id": "PRJNA855360",
+        "path": "bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+        "prior_manifest_match_count": 1,
+        "hash_and_size_match": true,
+        "reselected": false
+      }
+    ],
+    "selected_archives": [
+      {
+        "source_id": "PMC6563188",
+        "zip": {
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/toxins-11-00246-s001.zip",
+          "size_bytes": 92224,
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e"
+        },
+        "zip_hash_and_size_match": true,
+        "entries": 1,
+        "zip_crc_ok": true,
+        "workbook_hash_and_size_match": true,
+        "workbook_crc_ok": true,
+        "header_checks": [
+          {
+            "part": "xl/worksheets/sheet1.xml",
+            "nonempty_rows_checked": 8,
+            "string_cells_checked": 23,
+            "direct_identifier_header_pattern_counts": {
+              "personal_name": 0,
+              "contact": 0,
+              "direct_health_identifier": 0,
+              "birth_date": 0
+            }
+          }
+        ],
+        "hidden_sheets": 0,
+        "macros_or_external_links": false,
+        "comment_parts": 0,
+        "restrictive_notice_pattern_count": 0,
+        "pmc_metadata_file": {
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/PMC6563188.1.json",
+          "size_bytes": 1291,
+          "sha256": "b942f5ec2fe94b8fea7ae3aacde32f84b9c8f54b8ca8cf443d01e60e0fa66752"
+        },
+        "pmc_doi_and_version_match": true,
+        "pmc_listed_media_md5_matches": true,
+        "recorded_pmc_probe_matches": true,
+        "manifest_acquisition_match": true,
+        "cell_contents_emitted": false
+      },
+      {
+        "source_id": "PMC8618272",
+        "zip": {
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/toxins-13-00800-s001.zip",
+          "size_bytes": 62439,
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc"
+        },
+        "zip_hash_and_size_match": true,
+        "entries": 1,
+        "zip_crc_ok": true,
+        "workbook_hash_and_size_match": true,
+        "workbook_crc_ok": true,
+        "header_checks": [
+          {
+            "part": "xl/worksheets/sheet1.xml",
+            "nonempty_rows_checked": 8,
+            "string_cells_checked": 24,
+            "direct_identifier_header_pattern_counts": {
+              "personal_name": 0,
+              "contact": 0,
+              "direct_health_identifier": 0,
+              "birth_date": 0
+            }
+          }
+        ],
+        "hidden_sheets": 0,
+        "macros_or_external_links": false,
+        "comment_parts": 0,
+        "restrictive_notice_pattern_count": 0,
+        "pmc_metadata_file": {
+          "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/PMC8618272.1.json",
+          "size_bytes": 1056,
+          "sha256": "b4096fa607d4e32c6cd587f1ed5f08e12bfd94b075278a2d087c66205a204d2f"
+        },
+        "pmc_doi_and_version_match": true,
+        "pmc_listed_media_md5_matches": true,
+        "recorded_pmc_probe_matches": true,
+        "manifest_acquisition_match": true,
+        "cell_contents_emitted": false
+      }
+    ],
+    "pipeline": [
+      {
+        "file": "research/experiments/pipeline.json",
+        "release_count": 1,
+        "hashes_match": true,
+        "consumer_stages": []
+      },
+      {
+        "file": "research/experiments/source-dispositions.json",
+        "release_count": 1,
+        "hashes_match": true,
+        "consumer_stages": null
+      }
+    ],
+    "taxonomy_repair": {
+      "source_id": "PXD073641",
+      "discrepancy_retained": true
+    },
+    "expected_final_manifest_matches": true,
+    "expected_final_sources_matches": true
+  },
+  "primary_evidence": {
+    "clinical_articles": [
+      "https://www.mdpi.com/2072-6651/11/5/246",
+      "https://www.mdpi.com/2072-6651/13/11/800",
+      "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012072",
+      "https://www.mdpi.com/2072-6651/16/6/276"
+    ],
+    "selected_pmc_metadata": [
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/PMC6563188.1.json",
+        "sha256": "b942f5ec2fe94b8fea7ae3aacde32f84b9c8f54b8ca8cf443d01e60e0fa66752",
+        "size_bytes": 1291
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/clinical_sources/PMC8618272.1.json",
+        "sha256": "b4096fa607d4e32c6cd587f1ed5f08e12bfd94b075278a2d087c66205a204d2f",
+        "size_bytes": 1056
+      }
+    ],
+    "pxd040300_official_metadata": [
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/source-review-primary/PXD040300-iprox-proxi.json",
+        "sha256": "637acc07939bfe7a6d45cfd1f721b0d2e47810ad4deb7f19c19bc008f6dd85b0",
+        "size_bytes": 7161
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/source-review-primary/PXD040300-metadata-receipt.json",
+        "sha256": "e1edd6e9e6662974902b1363c73b410bdb6b8ff4ffb1fb380a9d9cb7455266da",
+        "size_bytes": 3041
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/source-review-primary/PXD040300-proteomecentral.xml",
+        "sha256": "971ee4cbedb9845134b09aa07366dc44a71b443f84c86146e14e7646dc61cadf",
+        "size_bytes": 12924
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/source-review-primary/retrieve_pxd040300_metadata.py",
+        "sha256": "4547b0275dbd2779b0a24d5416ceaf1eab51ed81768c88eb186d1dfc8a3bbb5e",
+        "size_bytes": 2663
+      }
+    ],
+    "pxd040300_urls": [
+      "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD040300&outputMode=XML",
+      "https://www.iprox.cn/proxi/datasets/PXD040300"
+    ],
+    "pxd040300_interpretation": "Official metadata explicitly links PXD040300/IPX0005955000, lists Mus genus taxid 10088 and names envenomed mouse muscle. Snake serum is intervention. Exact muscle site, strain and preparation remain unverified.",
+    "acs_2011": [
+      "https://pubmed.ncbi.nlm.nih.gov/21306181/",
+      "https://pubs.acs.org/doi/10.1021/pr101208f"
+    ],
+    "acs_2011_interpretation": "Primary abstract identifies wound exudate from mouse gastrocnemius injury; gastrocnemius is injury site, not an excuse to relabel exudate as muscle tissue.",
+    "taxonomy_discordance": "https://proteomecentral.proteomexchange.org/?pxid=PXD073641"
+  },
+  "source_classification_review": [
+    {
+      "source_id": "PMC6563188",
+      "cohort_class": "human_clinical_host_response",
+      "archive_disposition": "original_supplement_selected",
+      "human_clinical_source": true,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://www.mdpi.com/2072-6651/11/5/246",
+        "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/PMC6563188.1.json"
+      ]
+    },
+    {
+      "source_id": "PMC8618272",
+      "cohort_class": "human_clinical_host_response",
+      "archive_disposition": "original_supplement_selected",
+      "human_clinical_source": true,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://www.mdpi.com/2072-6651/13/11/800",
+        "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/PMC8618272.1.json"
+      ]
+    },
+    {
+      "source_id": "PXD041548",
+      "cohort_class": "human_clinical_host_response",
+      "archive_disposition": "reference_existing_hub_objects",
+      "human_clinical_source": true,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012072",
+        "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548"
+      ]
+    },
+    {
+      "source_id": "PRJNA855360",
+      "cohort_class": "human_ex_vivo_host_response",
+      "archive_disposition": "reference_existing_hub_objects",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://www.mdpi.com/2072-6651/16/6/276",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11209077/"
+      ]
+    },
+    {
+      "source_id": "MTBLS9306",
+      "cohort_class": "nonhuman_pharmacology_not_envenomation",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://www.ebi.ac.uk/metabolights/editor/MTBLS9306",
+        "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2023.1324418/full"
+      ]
+    },
+    {
+      "source_id": "MTBLS5430",
+      "cohort_class": "nonhuman_host_response",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://www.mdpi.com/2072-6651/14/10/657",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9610966/"
+      ]
+    },
+    {
+      "source_id": "PMC8473211",
+      "cohort_class": "nonhuman_host_response_and_venom",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://www.mdpi.com/2072-6651/13/9/654",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473211/"
+      ]
+    },
+    {
+      "source_id": "PMC9503785",
+      "cohort_class": "nonhuman_host_response",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9503785/",
+        "https://www.mdpi.com/2072-6651/14/9/613/pdf?version=1662041763"
+      ]
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "cohort_class": "nonhuman_host_response",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://pubs.acs.org/doi/10.1021/pr101208f",
+        "https://pubmed.ncbi.nlm.nih.gov/21306181/"
+      ]
+    },
+    {
+      "source_id": "PXD016503",
+      "cohort_class": "venom_only",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://groups.google.com/g/proteomexchange/c/nodIrDGZ2Cc",
+        "https://pubmed.ncbi.nlm.nih.gov/32028038/",
+        "https://www.sciencedirect.com/science/article/pii/S1874391920300488"
+      ]
+    },
+    {
+      "source_id": "PXD021561",
+      "cohort_class": "venom_only",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD021561",
+        "https://pubs.acs.org/doi/10.1021/acs.jproteome.0c00737"
+      ]
+    },
+    {
+      "source_id": "PXD021060",
+      "cohort_class": "venom_only",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD021060",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7993602/"
+      ]
+    },
+    {
+      "source_id": "PXD056368",
+      "cohort_class": "venom_only",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD056368",
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.73724"
+      ]
+    },
+    {
+      "source_id": "PXD040300",
+      "cohort_class": "nonhuman_host_response",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD040300"
+      ]
+    },
+    {
+      "source_id": "PXD066016",
+      "cohort_class": "venom_apparatus",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://proteomecentral.proteomexchange.org/?pxid=PXD066016",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13740374/",
+        "https://pubmed.ncbi.nlm.nih.gov/42996460/"
+      ]
+    },
+    {
+      "source_id": "PXD057613",
+      "cohort_class": "antivenom_product",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD057613",
+        "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=784bb70064bc4bb4884f8a402f77df6f"
+      ]
+    },
+    {
+      "source_id": "PXD073641",
+      "cohort_class": "venom_only",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+        "https://www.sciencedirect.com/science/article/pii/S0001706X26000999"
+      ]
+    },
+    {
+      "source_id": "PMC13480627",
+      "cohort_class": "venom_only_with_animal_pathology",
+      "archive_disposition": "metadata_only",
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "primary_locators": [
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014640",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13480627/"
+      ]
+    }
+  ],
+  "required_trace_applicability": {
+    "claim_or_actual_result": "Source-preservation claims SRC-01 through SRC-08; no analytical results.",
+    "complete_tested_family_and_all_dispositions": "All 18 sources and seven selected payload objects retained; 14 records remain metadata-only.",
+    "frozen_protocol_and_selection_rules": "Exact final manifest is bounded source selection; no scientific protocol claimed.",
+    "admitted_cohort_and_exclusions": "No admitted cohort; all analysis_admitted=false.",
+    "original_input_bytes_or_governed_locator_with_hash": "Original ZIP/workbook hashes, primary metadata hashes, exact source URLs and prior immutable Hub references retained.",
+    "exact_commands_and_runtime_dependency_reference_identity": "Retained audit script and command, standard-library Python 3.12.16; not a substitute for repository CI runtime.",
+    "retained_run_and_outputs": "Embedded audit plus exact checked-file hashes; publication/receiving runs remain separate."
+  }
+}
