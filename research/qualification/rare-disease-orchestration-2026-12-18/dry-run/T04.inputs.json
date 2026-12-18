@@ -1,0 +1,52 @@
+{
+  "benchmark": {
+    "reason_codes": [
+      "dry_run_does_not_replay_benchmark"
+    ],
+    "status": "held"
+  },
+  "cohorts": [],
+  "freeze_id": "e4322358a5ca5c9c2b2a7c413e65ad4b8c23a94a70701192a49987e5e6e1735e",
+  "graph_sha256": "f2c34fb6735db4e0f80d7c520a7ab922ea975b315bb8bf24a39aecab5fce886e",
+  "publication_enabled": false,
+  "schema_version": 1,
+  "scientific_promotion": false,
+  "stages": [
+    {
+      "adapter": "planned-science",
+      "axes": {
+        "model": [
+          "independent",
+          "complete_pooling",
+          "simple_partial_pooling",
+          "conditional_network_prior"
+        ]
+      },
+      "hold_reason": "The conditional model comparison needs admitted independent studies, frozen train/test boundaries and current N0/N1; no network/model execution is selected yet.",
+      "id": "E5",
+      "input_release": null,
+      "label": "Transfer and uncertainty across admitted disorders",
+      "milestones": [
+        "T03.results"
+      ],
+      "parameters": {
+        "evaluation": [
+          "whole-study holdout",
+          "whole-disease holdout",
+          "train-only feature and prior construction",
+          "ontology ablation",
+          "negative transfer",
+          "abstention and uncertainty"
+        ],
+        "network_condition": "Only after simpler baselines and a concrete defensible network prior; not an obligatory model or independent paper.",
+        "protocol": "conductor/tracks/t04-hierarchical/spec.md",
+        "unit_rule": "Hold related participants, families and repeated specimens together; no leakage through ontology-selected outcomes."
+      },
+      "requires": [
+        "E4"
+      ],
+      "scope": "scientific"
+    }
+  ],
+  "track": "T04"
+}

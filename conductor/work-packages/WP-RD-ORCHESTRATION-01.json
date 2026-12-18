@@ -1,0 +1,89 @@
+{
+  "id": "WP-RD-ORCHESTRATION-01",
+  "objective": "Orchestrate the existing E0, T02/E2-E3, T03/E4 and T04/E5 definitions through one manual entry point, with immutable reviewed inventory, parallel private cohort QC, retained Kabuki replay and scoped explicit holds.",
+  "status": "active",
+  "milestones": [
+    "T01.analysis_admission",
+    "T07.technical_preprocessing",
+    "T02.results",
+    "T03.results",
+    "T04.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/studies-orchestration-20261218",
+  "pull_request": null,
+  "acceptance": [
+    "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
+    "Default manual execution is a read-only dry run without publication, credentials for publication, data acquisition or scientific promotion.",
+    "Whole selected40 integrity precedes bounded parallel cohort native QC, reusable content-bound private output validation and complete failed-attempt retention.",
+    "Actual replay of all accepted Kabuki cells and retained full results precedes any cross-disease eligibility; aggregate checks and synthetic qualification cannot pass this gate.",
+    "Required input, design, runtime, benchmark and canonical milestone failures hold the affected study with explicit reasons; optional cohorts do not block unrelated scopes.",
+    "The exact current-base candidate passes native-hook replay, strict/privacy/dependency/coverage and applicable hosted checks, followed by changed-blob and receiving-main verification before delivery is claimed."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/dependencies.json",
+    "research/experiments/pipeline.json",
+    "research/experiments/source-dispositions.json",
+    "research/experiments/rare-disease-orchestration.md",
+    "research/qualification/first-science-2026-12-10/protocol.md",
+    "research/qualification/kabuki-cpg-completion-2026-12-10.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "scripts/studies_orchestrator.py",
+        "scripts/tests/test_studies_orchestrator.py",
+        ".github/workflows/rare-disease-orchestration.yml",
+        "research/qualification/rare-disease-orchestration-2026-12-18/"
+      ]
+    },
+    {
+      "owner": "study_mapping",
+      "paths": [
+        "research/experiments/rare-disease-orchestration.md"
+      ]
+    },
+    {
+      "owner": "runtime_reuse",
+      "paths": [
+        "scripts/cohort_qc_orchestration.py",
+        "scripts/tests/test_cohort_qc_orchestration.py"
+      ]
+    },
+    {
+      "owner": "kabuki_replay",
+      "paths": [
+        "scripts/kabuki_benchmark_replay.py",
+        "scripts/tests/test_kabuki_benchmark_replay.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/review.json",
+      "sha256": "5e19e6c6769863a421025b9012110100fb7f320f488db097958fbf707277dffd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/validation.json",
+      "sha256": "92d07eb47269eebae4a6d9609c62b5922a2009aec925c54dcec69816dbafd77b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.json",
+      "sha256": "9ed03293c149f71ebe68cb2cb44ac867f9f72b30b81f5c0ed2006ca1dea1b596"
+    }
+  ],
+  "exclusions": [
+    "Do not alter frozen scientific sources, N1, historical evidence, Conductor milestone statuses, the catalogue or existing publisher.",
+    "T03/T04 synthetic qualification is not an empirical study consumer; absent admitted fixed consumers remain held.",
+    "Private source, assay, covariate, QC and full result bytes never enter public hosted execution or public Actions artifacts.",
+    "No new cohorts, venom-specific acquisition, publication route, scheduler, paid compute or user-device configuration."
+  ]
+}

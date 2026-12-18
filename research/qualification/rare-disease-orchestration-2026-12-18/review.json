@@ -1,0 +1,200 @@
+{
+  "schema_version": 2,
+  "review_id": "rare-disease-orchestration-2026-12-18",
+  "candidate_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf plus the exact added source blobs below",
+  "scope": "Engineering orchestration of existing definitions; no empirical result or scientific admission",
+  "execution_mode": "Actual separate agent contexts; same inherited model, not independent human peer review",
+  "reviewers": [
+    {
+      "id": "study_mapping",
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "assignment": "Read-only mapping and source/falsification review; did not author adapters."
+    },
+    {
+      "id": "kabuki_replay",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "assignment": "Independent review and tests of parent orchestrator; authored replay adapter, so its self-check is not independent review."
+    }
+  ],
+  "findings": [
+    {
+      "id": "RDO-01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Frozen integrity and scoped execution",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
+          ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+          "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+          "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+        },
+        "tests": "focused-tests.log"
+      },
+      "observation": "Prepared QC receipt accepted its own rewritten producer hash.",
+      "interpretation": "A successful engineering record could misstate the frozen input/output boundary or incorrectly block unrelated work.",
+      "recommended_action": "Require the independently retained preparation hash before parsing or invoking runtime.",
+      "status": "resolved",
+      "repair_verification": "Changed producer and rehashed preparation rejected before native calls."
+    },
+    {
+      "id": "RDO-02",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Frozen integrity and scoped execution",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
+          ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+          "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+          "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+        },
+        "tests": "focused-tests.log"
+      },
+      "observation": "Fresh benchmark outputs were not rechecked after subsequent stages.",
+      "interpretation": "A successful engineering record could misstate the frozen input/output boundary or incorrectly block unrelated work.",
+      "recommended_action": "Accumulate fresh table, audit, selection, log and receipt hashes and recheck before subsequent stages and final pass.",
+      "status": "resolved",
+      "repair_verification": "Later discovery corruption stops before replication; late transfer corruption fails final receipt."
+    },
+    {
+      "id": "RDO-03",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Frozen integrity and scoped execution",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
+          ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+          "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+          "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+        },
+        "tests": "focused-tests.log"
+      },
+      "observation": "Cache metadata allowed a wrong cohort or per-assay admission claim.",
+      "interpretation": "A successful engineering record could misstate the frozen input/output boundary or incorrectly block unrelated work.",
+      "recommended_action": "Validate exact cohort, strict schema and false per-assay admission flags.",
+      "status": "resolved",
+      "repair_verification": "Tampered cohort/admission metadata rejected; unaffected cache remains reusable."
+    },
+    {
+      "id": "RDO-04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Frozen integrity and scoped execution",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
+          ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+          "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+          "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+        },
+        "tests": "focused-tests.log"
+      },
+      "observation": "Parent initially omitted arrival gating, transitive E0 requirements and semantic freeze verification.",
+      "interpretation": "A successful engineering record could misstate the frozen input/output boundary or incorrectly block unrelated work.",
+      "recommended_action": "Check required arrivals before private consumers and compare frozen definitions against canonical pinned sources.",
+      "status": "resolved",
+      "repair_verification": "Missing required arrivals, rehashed semantic edits and omitted pins rejected; E0/transitive reasons retained."
+    },
+    {
+      "id": "RDO-05",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Frozen integrity and scoped execution",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
+          ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+          "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+          "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+        },
+        "tests": "focused-tests.log"
+      },
+      "observation": "A failed optional Hub inspection globally blocked verified required sources in the initial workflow.",
+      "interpretation": "A successful engineering record could misstate the frozen input/output boundary or incorrectly block unrelated work.",
+      "recommended_action": "Retain structurally valid partial inventory despite inspector failure; let required source checks determine holds.",
+      "status": "resolved",
+      "repair_verification": "Workflow repair independently accepted; failed optional inventory regression preserves required selected40 dispatch."
+    },
+    {
+      "id": "RDO-06",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Frozen integrity and scoped execution",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
+          ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+          "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+          "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+        },
+        "tests": "focused-tests.log"
+      },
+      "observation": "Public projection named a canonicalized object digest as a receipt-file digest.",
+      "interpretation": "A successful engineering record could misstate the frozen input/output boundary or incorrectly block unrelated work.",
+      "recommended_action": "Require returned result to equal retained replay.local.json and hash its actual bytes.",
+      "status": "resolved",
+      "repair_verification": "Actual-file hash asserted; contradictory passed return and failed saved receipt rejected."
+    }
+  ],
+  "decision": "No remaining material source-review finding; full native/current-base/hosted and receiving acceptance remain separate required gates.",
+  "limitations": [
+    "All new process tests use explicitly invented fixtures or test doubles.",
+    "No actual private R preprocessing or full Kabuki benchmark replay was available.",
+    "T02 wider results remains in progress; T03 and T04 empirical consumers remain planned.",
+    "Clinical genetics/assay/age scientific re-adjudication not performed: original frozen semantics and decisions are unchanged."
+  ],
+  "evidence": {
+    "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+    "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+    "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
+    ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+    "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+    "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+    "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+  },
+  "adversarial_findings": [
+    "RDO-01",
+    "RDO-02",
+    "RDO-03",
+    "RDO-04",
+    "RDO-05",
+    "RDO-06"
+  ],
+  "strongest_alternative_explanation": "Passing control tests or matching retained aggregate counts could be mistaken for reproducing real private scientific results; explicit holds and full-table replay prevent that claim.",
+  "attempted_falsification": [
+    "Mutated producer plus self-rehashed freeze",
+    "Corrupted earlier fresh results during later replay",
+    "Tampered cache cohort and admission flags",
+    "Rehashed stage/graph definitions with unchanged source pins",
+    "Failed optional Hub inspection with verified required sources",
+    "Returned status differing from retained receipt"
+  ],
+  "decision_impact": "Repairs required before code integration; no scientific milestone or publication promoted."
+}

@@ -1,0 +1,155 @@
+{
+  "benchmark": {
+    "reason_codes": [
+      "dry_run_does_not_replay_benchmark"
+    ],
+    "status": "held"
+  },
+  "cohorts": [
+    {
+      "accession": "GSE116300",
+      "preprocessing": {
+        "reason_codes": [
+          "dry_run_private_preprocessing_not_executed"
+        ],
+        "status": "held"
+      },
+      "releases": [
+        "2026-12-08-geo-originals"
+      ],
+      "required": true,
+      "required_original_release": "2026-12-08-geo-originals"
+    },
+    {
+      "accession": "GSE218186",
+      "preprocessing": {
+        "reason_codes": [
+          "cohort_preprocessing_not_admitted"
+        ],
+        "status": "held"
+      },
+      "releases": [
+        "2026-12-08-geo-originals"
+      ],
+      "required": false,
+      "required_original_release": "2026-12-08-geo-originals"
+    },
+    {
+      "accession": "GSE97362",
+      "preprocessing": {
+        "reason_codes": [
+          "dry_run_private_preprocessing_not_executed"
+        ],
+        "status": "held"
+      },
+      "releases": [
+        "2026-12-08-geo-originals"
+      ],
+      "required": true,
+      "required_original_release": "2026-12-08-geo-originals"
+    }
+  ],
+  "freeze_id": "e4322358a5ca5c9c2b2a7c413e65ad4b8c23a94a70701192a49987e5e6e1735e",
+  "graph_sha256": "f2c34fb6735db4e0f80d7c520a7ab922ea975b315bb8bf24a39aecab5fce886e",
+  "publication_enabled": false,
+  "schema_version": 1,
+  "scientific_promotion": false,
+  "stages": [
+    {
+      "adapter": "planned-science",
+      "axes": {},
+      "hold_reason": "The frozen three GSE97362 discovery models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. This generic planned-science adapter remains inactive and does not rerun or publish private effects. Additional age-sensitive, regional, pathway or classifier arms require their separate source, support and prospective protocol decisions; this continuation admits none.",
+      "id": "E2",
+      "input_release": null,
+      "label": "Within-study Kabuki discovery effects",
+      "milestones": [
+        "T02.ready",
+        "T07.protocol_freeze"
+      ],
+      "parameters": {
+        "cohort": "GSE97362",
+        "definitions_before_E3": [
+          "discovery testing family",
+          "region membership",
+          "pathway family",
+          "effect and uncertainty rules"
+        ],
+        "design_rule": "Study-specific primary and sensitivity models are separate estimands, not a Cartesian factor search.",
+        "estimand": "Within-study case-minus-native-control coefficient conditional on declared covariates",
+        "primary_design": [
+          "intercept",
+          "case",
+          "sex",
+          "chip"
+        ],
+        "primary_family": "Finite complete-case M values after admitted prospective QC",
+        "prospective_design_sensitivities": [
+          "no-chip",
+          "mixed-chip",
+          "categorical array row",
+          "categorical row plus column",
+          "conditional discovery-only age adjustment with explicit source timing assumption and common support"
+        ],
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "reference_method": "Native R limma lmFit and eBayes with trend=false and robust=false",
+        "scale": "M = log2(beta / (1 - beta))",
+        "sensitivity_family": "At least 80 percent valid observations per arm; full rank and residual df >= 5"
+      },
+      "requires": [
+        "E0"
+      ],
+      "scope": "scientific"
+    },
+    {
+      "adapter": "planned-science",
+      "axes": {
+        "candidate_cohort": [
+          "GSE116300",
+          "GSE218186"
+        ]
+      },
+      "hold_reason": "The frozen three GSE116300 replication models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. GSE218186 remains a conditional EPIC candidate; regional, pathway and other extensions retain their independent admission and frozen-family conditions. This generic planned-science adapter remains inactive and does not repeat completed transfer automatically.",
+      "id": "E3",
+      "input_release": null,
+      "label": "Independent study transfer of frozen effects",
+      "milestones": [
+        "T02.ready",
+        "T07.selected_backend"
+      ],
+      "parameters": {
+        "age_rule": "No diagnosis-age substitution or age imputation; source timing remains distinct.",
+        "common_member_rule": "Recompute both study scores on the same frozen common members; retain original discovery effects separately; no replication-only probe substitution.",
+        "complete_family": "Keep all discovery-defined regions and every null/held reason; unresolved same-ID coordinate conflict holds the affected region.",
+        "discovery_selection": "Prospective BH <= 0.05 definition must be frozen before replication effects are accessed.",
+        "outputs": [
+          "direction",
+          "effect magnitude",
+          "confidence interval",
+          "coverage",
+          "full testing-family BH adjustment"
+        ],
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "region_rule": "Fixed 1 kb autosomal hg38 bins; at least three distinct anchors; equal-weight means over exact shared, valid CpG IDs.",
+        "sequence": "Qualify same-platform GSE116300 first; GSE218186 is a conditional EPIC candidate, not an automatic replicate.",
+        "study_designs": {
+          "GSE116300": [
+            "intercept",
+            "case",
+            "sex",
+            "chip"
+          ],
+          "GSE218186": [
+            "intercept",
+            "case",
+            "chip"
+          ]
+        }
+      },
+      "requires": [
+        "E2"
+      ],
+      "scope": "scientific"
+    }
+  ],
+  "track": "T02"
+}

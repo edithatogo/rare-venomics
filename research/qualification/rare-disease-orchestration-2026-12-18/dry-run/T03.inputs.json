@@ -1,0 +1,73 @@
+{
+  "benchmark": {
+    "reason_codes": [
+      "dry_run_does_not_replay_benchmark"
+    ],
+    "status": "held"
+  },
+  "cohorts": [
+    {
+      "accession": "GSE191276",
+      "preprocessing": {
+        "reason_codes": [
+          "cohort_preprocessing_not_admitted"
+        ],
+        "status": "held"
+      },
+      "releases": [
+        "2026-12-08-methylation-originals-wave1"
+      ],
+      "required": false,
+      "required_original_release": "2026-12-08-methylation-originals-wave1"
+    },
+    {
+      "accession": "GSE74432",
+      "preprocessing": {
+        "reason_codes": [
+          "cohort_preprocessing_not_admitted"
+        ],
+        "status": "held"
+      },
+      "releases": [
+        "2026-12-09-methylation-originals-wave3"
+      ],
+      "required": true,
+      "required_original_release": "2026-12-09-methylation-originals-wave3"
+    }
+  ],
+  "freeze_id": "e4322358a5ca5c9c2b2a7c413e65ad4b8c23a94a70701192a49987e5e6e1735e",
+  "graph_sha256": "f2c34fb6735db4e0f80d7c520a7ab922ea975b315bb8bf24a39aecab5fce886e",
+  "publication_enabled": false,
+  "schema_version": 1,
+  "scientific_promotion": false,
+  "stages": [
+    {
+      "adapter": "planned-science",
+      "axes": {},
+      "hold_reason": "Source and disease-specific admission, shared-control method acceptance, practical margins and N1 remain unresolved; small corroboration is not presumed independent replication.",
+      "id": "E4",
+      "input_release": null,
+      "label": "Shared and distinct overgrowth methylation effects",
+      "milestones": [
+        "T02.results"
+      ],
+      "parameters": {
+        "comparison": "Direct within-study Sotos versus Weaver joint model, preserving the covariance from shared controls; compare frozen Kabuki-region effects.",
+        "corroboration_candidate": "GSE191276",
+        "primary_source": "GSE74432",
+        "protocol": "conductor/tracks/t03-comparison/spec.md",
+        "restrictions": [
+          "blood context only for the proposed contrast",
+          "verify cross-study independence",
+          "freeze equivalence/difference margins",
+          "no significance-only overlap or classifier claim"
+        ]
+      },
+      "requires": [
+        "E3"
+      ],
+      "scope": "scientific"
+    }
+  ],
+  "track": "T03"
+}
