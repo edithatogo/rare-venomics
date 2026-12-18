@@ -1,0 +1,211 @@
+{
+  "script_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+  "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+  "controls_script_sha256": "8a22d6012fc642c69bca5ae3236575da951d1caa31915745f8b7934cf9c651ca",
+  "results": [
+    {
+      "name": "optimization_flag",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "-O",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/optimized"
+      ],
+      "environment_override": {},
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 480, in main\n    raise RuntimeError(\"qualification requires enabled assertions; remove -O/PYTHONOPTIMIZE\")\nRuntimeError: qualification requires enabled assertions; remove -O/PYTHONOPTIMIZE\n",
+      "passed": true
+    },
+    {
+      "name": "optimization_environment_fresh_read",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--read",
+        "ducklake",
+        "--freeze",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04/ducklake_local/freeze.json"
+      ],
+      "environment_override": {
+        "PYTHONOPTIMIZE": "1"
+      },
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 480, in main\n    raise RuntimeError(\"qualification requires enabled assertions; remove -O/PYTHONOPTIMIZE\")\nRuntimeError: qualification requires enabled assertions; remove -O/PYTHONOPTIMIZE\n",
+      "passed": true
+    },
+    {
+      "name": "missing_freeze",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--read",
+        "jsonl"
+      ],
+      "environment_override": {},
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "usage: qualify_storage.py [-h] [--output OUTPUT]\n                          [--read {jsonl,parquet,iceberg,ducklake}]\n                          [--freeze FREEZE]\nqualify_storage.py: error: --read and --freeze must be supplied together\n",
+      "passed": true
+    },
+    {
+      "name": "missing_read",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--freeze",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04/ducklake_local/freeze.json"
+      ],
+      "environment_override": {},
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "usage: qualify_storage.py [-h] [--output OUTPUT]\n                          [--read {jsonl,parquet,iceberg,ducklake}]\n                          [--freeze FREEZE]\nqualify_storage.py: error: --read and --freeze must be supplied together\n",
+      "passed": true
+    },
+    {
+      "name": "read_output_conflict",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--read",
+        "ducklake",
+        "--freeze",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04/ducklake_local/freeze.json",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/conflict"
+      ],
+      "environment_override": {},
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "usage: qualify_storage.py [-h] [--output OUTPUT]\n                          [--read {jsonl,parquet,iceberg,ducklake}]\n                          [--freeze FREEZE]\nqualify_storage.py: error: --output cannot be combined with --read\n",
+      "passed": true
+    },
+    {
+      "name": "wrong_extension_size",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_extension_size-output"
+      ],
+      "environment_override": {
+        "RV_STORAGE_EXTENSION_DIRECTORY": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_extension_size"
+      },
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 491, in main\n    verify_extension(environment)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 59, in verify_extension\n    raise RuntimeError(\"DuckLake extension size mismatch\")\nRuntimeError: DuckLake extension size mismatch\n",
+      "passed": true
+    },
+    {
+      "name": "wrong_extension_sha256",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_extension_sha256-output"
+      ],
+      "environment_override": {
+        "RV_STORAGE_EXTENSION_DIRECTORY": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_extension_sha256"
+      },
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 491, in main\n    verify_extension(environment)\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 61, in verify_extension\n    raise RuntimeError(\"DuckLake extension SHA-256 mismatch\")\nRuntimeError: DuckLake extension SHA-256 mismatch\n",
+      "passed": true
+    },
+    {
+      "name": "package_pin",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_package/qualify_storage.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong-pin-output"
+      ],
+      "environment_override": {},
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_package/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_package/qualify_storage.py\", line 490, in main\n    environment = verify_environment()\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_package/qualify_storage.py\", line 43, in verify_environment\n    raise RuntimeError(f\"package pin mismatch: {name} {actual} != {version}\")\nRuntimeError: package pin mismatch: duckdb 2.0.1 != 2.0.0\n",
+      "passed": true
+    },
+    {
+      "name": "requirements_hash",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_requirements_hash/qualify_storage.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong-hash-output"
+      ],
+      "environment_override": {},
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_requirements_hash/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_requirements_hash/qualify_storage.py\", line 490, in main\n    environment = verify_environment()\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_requirements_hash/qualify_storage.py\", line 34, in verify_environment\n    raise RuntimeError(\"requirements SHA-256 mismatch\")\nRuntimeError: requirements SHA-256 mismatch\n",
+      "passed": true
+    },
+    {
+      "name": "python_pin",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_python_pin/qualify_storage.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong-python-output"
+      ],
+      "environment_override": {},
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_python_pin/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_python_pin/qualify_storage.py\", line 490, in main\n    environment = verify_environment()\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_python_pin/qualify_storage.py\", line 31, in verify_environment\n    raise RuntimeError(f\"Python pin mismatch: {actual_python} != {expected['python_version']}\")\nRuntimeError: Python pin mismatch: 3.15.2 != 3.15.1\n",
+      "passed": true
+    },
+    {
+      "name": "loaded_extension_version",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_loaded_extension_version/qualify_storage.py",
+        "--read",
+        "ducklake",
+        "--freeze",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04/ducklake_local/freeze.json"
+      ],
+      "environment_override": {
+        "RV_STORAGE_EXTENSION_DIRECTORY": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/extensions"
+      },
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_loaded_extension_version/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_loaded_extension_version/qualify_storage.py\", line 493, in main\n    read_only(args.read, args.freeze)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_loaded_extension_version/qualify_storage.py\", line 472, in read_only\n    c = lake_connect(m)\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/wrong_loaded_extension_version/qualify_storage.py\", line 363, in lake_connect\n    raise RuntimeError(\"loaded DuckLake extension identity mismatch\")\nRuntimeError: loaded DuckLake extension identity mismatch\n",
+      "passed": true
+    },
+    {
+      "name": "valid_portable_extension_override",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/controls-run04/valid_portable_entry/qualify_storage.py",
+        "--read",
+        "ducklake",
+        "--freeze",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04/ducklake_local/freeze.json"
+      ],
+      "environment_override": {
+        "RV_STORAGE_EXTENSION_DIRECTORY": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/extensions"
+      },
+      "returncode": 0,
+      "stdout": "{\"eligible_count\": 200, \"ordered_ids_sha256\": \"44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942\"}\n",
+      "stderr": "",
+      "passed": true
+    },
+    {
+      "name": "existing_output",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04"
+      ],
+      "environment_override": {},
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 560, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 498, in main\n    out.mkdir(exist_ok=False)\n    ~~~~~~~~~^^^^^^^^^^^^^^^^\n  File \"/home/agent/.local/share/uv/python/cpython-3.15.2-linux-x86_64-gnu/lib/python3.15/pathlib/__init__.py\", line 1210, in mkdir\n    os.mkdir(self, mode)\n    ~~~~~~~~^^^^^^^^^^^^\nFileExistsError: [Errno 17] File exists: '/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04'\n",
+      "passed": true
+    }
+  ],
+  "all_passed": true
+}

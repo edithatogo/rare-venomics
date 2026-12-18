@@ -1,10 +1,37 @@
-# Minimal medallion storage
+# Medallion storage and qualification
 
-**Ponytail decision: use logical Bronze/Silver/Gold boundaries now; defer a
-service-backed lakehouse.** The useful feature is traceable promotion from
-originals to qualified data to analysis outputs. Current cohort scale and a
-single researcher do not justify Delta/Iceberg, a distributed catalogue or a new
-orchestration service.
+**18 December 2026 decision: retain the existing immutable file/manifest
+backend; qualify a storage change against a named consumer.** Bronze/Silver/Gold
+describe evidence and admission boundaries. Iceberg and DuckLake are optional
+table-format candidates, and neither is selected for production. The
+[storage comparison and adoption criteria](storage-evolution-2026-12-18.md)
+replace the earlier assumption that researcher count alone settles this choice.
+
+The existing [study freeze](../scripts/studies_orchestrator.py),
+[unchanged-analysis reuse](../scripts/experiment_pipeline.py) and
+[immutable output receiving](../scripts/rare_disease_batch.py) already provide
+the current workflow's identity, reuse and readback controls. Reuse them under
+any future table backend. A database snapshot does not replace source rights,
+biological identity, an external matrix, code or a frozen study protocol.
+
+## Current scientific and operational status
+
+The [accepted Kabuki CpG comparison][kabuki-results] and
+[venom and host-response results][venomics-results] establish scientific
+outputs in their stated scopes. Broader cohort admission, clinical deployment
+and new analyses retain their own requirements. The original T09 estate and
+scheduled-publication scope was [received and archived][t09-received]. Later
+source registrations each require their own immutable receiving evidence.
+
+The layer descriptions below preserve their **initial setup status**. Dated
+engineering receipts and historical zero-result statements do not supersede
+the current [Conductor readiness record](../conductor/dependencies.json).
+
+[kabuki-results]: qualification/kabuki-cpg-completion-2026-12-10.md
+[venomics-results]: releases/2026-12-11-venomics-first-results/N2.md
+[t09-received]: qualification/t09-estate-schedule-2026-12-08.md
+
+## Layer contracts and initial setup status
 
 1. Layer: Bronze
 
@@ -61,10 +88,11 @@ Synthetic engineering Gold and the metadata audit result are preserved through
 the existing publication pipeline. The [actual receiving
 receipt](qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json)
 verifies all 16 registered input releases and the 20-object output bundle, with
-two engineering/reference checks passed and 164 scientific cells held. No
-admitted-cohort Silver beta/M matrix or scientific Gold result has been
-produced. A cross-language Arrow/Parquet round-trip still requires its own
-actual consumer and qualification.
+two engineering/reference checks passed and 164 scientific cells held.
+This engineering receipt did not produce an admitted-cohort Silver beta/M
+matrix or scientific Gold result. Later scientific results are linked above.
+Each new cross-language Arrow/Parquet consumer still needs its own round-trip
+qualification.
 
 ## A versioned result
 
@@ -94,8 +122,9 @@ completes all 16 registered inputs, including 26 additional source/reference
 payloads and five December catalogue tables. It does not complete original-file
 acquisition for all 29 catalogue accessions. The owner-confirmed institutional
 determination covers current use; scientific source eligibility, QC and N1
-remain separate. Full T09 remains open for the estate correction and observation
-of the scheduled trigger.
+remain separate. The estate correction and scheduled-trigger hold in that
+earlier increment was subsequently resolved by the [T09 receiving
+record][t09-received]; it is not an outstanding blanket storage prerequisite.
 
 Use one atlas metadata/results dataset if a release is made and register it in
 the existing account catalogue. Repository visibility is not a folder-level

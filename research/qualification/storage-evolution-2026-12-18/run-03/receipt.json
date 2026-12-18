@@ -1,0 +1,150 @@
+{
+  "scope": "synthetic functional qualification; one writer; not a performance benchmark or production migration",
+  "fixture": {
+    "assays": 1000,
+    "qc_rows": 1000,
+    "participants": 500,
+    "note": "repeated assays intentionally present; no independent-participant inference or scientific admission",
+    "sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94"
+  },
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "versions": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "sqlalchemy": "2.1.10"
+  },
+  "script_sha256": "6f50272101f1b5e5b4d7674f0bbd84fd94462dbbc147f34fcbfe50de51a264d6",
+  "results": {
+    "jsonl_manifest": {
+      "status": "pass",
+      "initial": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "after_append": {
+        "eligible_count": 201,
+        "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+      },
+      "after_qc_correction": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+      },
+      "rows_after_replay": 1001,
+      "idempotence": "application same-key/same-content preflight; replay performs no write",
+      "partial_update": "application rejected unpaired staged rows; frozen manifest unchanged",
+      "nullable_annotation": "pass; existing identifiers/query preserved",
+      "fresh_process_old_freeze": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "freeze": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-03/jsonl_manifest/r0.json",
+      "schema_evolution": "new immutable file version; no in-place update",
+      "functional_run_wall_seconds": 0.162783,
+      "retained_file_count": 12,
+      "retained_bytes": 622968
+    },
+    "duckdb_parquet_manifest": {
+      "status": "pass",
+      "initial": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "after_append": {
+        "eligible_count": 201,
+        "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+      },
+      "after_qc_correction": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+      },
+      "rows_after_replay": 1001,
+      "idempotence": "application same-key/same-content preflight; replay performs no write",
+      "partial_update": "application rejected unpaired staged rows; frozen manifest unchanged",
+      "nullable_annotation": "pass; existing identifiers/query preserved",
+      "fresh_process_old_freeze": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "freeze": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-03/duckdb_parquet_manifest/r0.json",
+      "schema_evolution": "new immutable file version; no in-place update",
+      "functional_run_wall_seconds": 1.309087,
+      "retained_file_count": 10,
+      "retained_bytes": 67161
+    },
+    "pyiceberg_sqlite": {
+      "status": "pass",
+      "initial": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "after_append": {
+        "eligible_count": 201,
+        "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+      },
+      "after_qc_correction": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+      },
+      "rows_after_replay": 1001,
+      "idempotence": "application same-key/same-content preflight; not exactly-once or concurrent guarantee",
+      "partial_update": "mixed latest snapshots observed; application coherence check rejects; old freeze readable",
+      "nullable_annotation": "pass; native nullable string schema evolution",
+      "fresh_process_old_freeze": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "freeze": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-03/pyiceberg_sqlite/freeze.json",
+      "catalog_scope": "PyIceberg SQLite development catalogue, single writer",
+      "retention": "study-freeze tags created; expiry/physical cleanup not exercised",
+      "functional_run_wall_seconds": 4.287039,
+      "retained_file_count": 31,
+      "retained_bytes": 101120
+    },
+    "ducklake_local": {
+      "status": "pass",
+      "initial": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "after_append": {
+        "eligible_count": 201,
+        "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+      },
+      "after_qc_correction": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+      },
+      "rows_after_replay": 1001,
+      "idempotence": "application same-key/same-content preflight; not database-enforced uniqueness",
+      "partial_update": "uncommitted assay-only insert invisible to second connection; ROLLBACK restored pair",
+      "nullable_annotation": "pass; native ADD COLUMN VARCHAR",
+      "fresh_process_old_freeze": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "freeze": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-03/ducklake_local/freeze.json",
+      "extension": [
+        [
+          "ducklake",
+          "08089b16dc",
+          "core"
+        ]
+      ],
+      "catalog_scope": "local DuckDB catalogue; one process/writer",
+      "retention": "old snapshot queried; snapshot expiry/cleanup not exercised",
+      "functional_run_wall_seconds": 2.169264,
+      "retained_file_count": 4,
+      "retained_bytes": 5007874
+    }
+  },
+  "limitations": [
+    "file baseline is a minimal analogue, not execution of current repository publishers/readers",
+    "timings include setup and validation and are not comparable query benchmarks",
+    "same-key replay rejection is application-owned for every candidate; one writer only",
+    "no multi-process write contention, remote publication, credentials, paid services or clinical data",
+    "no process-kill crash test, snapshot garbage collection, compaction, matrix transport or numerical inference",
+    "all original frozen data and catalogue state must remain available for recovery"
+  ]
+}

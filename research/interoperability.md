@@ -39,9 +39,15 @@ OMIM/MONDO ID, HPO evidence source, raw rights, provenance pointer, array
 version, reference genome, feature ID, M-value vs beta-value flag, adjusted
 effect estimates, uncertainty, originating model version.
 
-**Lakehouse decision:** local Bronze / Silver / Gold logical folders and typed
-outputs are enough. No Delta, Iceberg, Fabric, Spark, Databricks, catalog
-service or streaming until actual collaboration, scale or lineage demands them.
+**18 December storage decision:** retain immutable files and the existing
+study/release manifests. The [measured candidate comparison and adoption
+criteria](storage-evolution-2026-12-18.md) distinguish direct Parquet queries,
+DuckLake multi-table transactions and Iceberg table interoperability. Select a
+backend only for a demonstrated consumer requirement and qualified
+engine/catalogue pair. Keep the coherent study manifest binding tables,
+external matrices, graph, annotations, rights, code and protocol under every
+option. No production migration, new catalogue service or default dependency
+is selected by the local synthetic comparison.
 
 **Precision decision:** qualify the actual production export and import path,
 not only an internal float64 test helper. SeSAMe2's compact beta and text
