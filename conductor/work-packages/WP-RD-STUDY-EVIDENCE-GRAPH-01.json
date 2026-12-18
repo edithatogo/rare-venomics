@@ -1,0 +1,136 @@
+{
+  "id": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
+  "objective": "Connect the existing rare-disease catalogue, scoped acceptance, source rights, linkage assertions and immutable Hub read-back evidence in one versioned metadata graph, then generate structural eligible/excluded sample tables, requested contrasts, fixed design matrices and missing/non-estimable combination reports for the existing study plan.",
+  "status": "review",
+  "milestones": [
+    "T01.sample_contract",
+    "T01.analysis_admission",
+    "T03.results",
+    "T04.results",
+    "T05.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/study-evidence-graph-20261218",
+  "pull_request": null,
+  "acceptance": [
+    "Audit existing catalogue, sample contract, cohort provenance, post-QC design, execution graph and publisher before adding the smallest metadata adapter; reuse exact rational rank and existing protected writers without new dependencies or services.",
+    "Bind real public cohort and assay metadata to exact reviewed manifests and retained immutable Hub read-back tuples. Preserve null identities, source-literal tissue, assay measurement, rights, access and historical scoped Kabuki acceptance.",
+    "Generate a complete deterministic per-study bundle with structural eligible rows, all exclusions/holds, requested contrasts, fixed design columns, missing combinations, rank, residual degrees of freedom and contrast-specific estimability. Preserve unresolved specifications instead of inferring private factor levels.",
+    "Synthetic fixtures reject disease confounded with platform, prevent repeated participants/specimens/families from being counted independently, and prevent uncertain identity assertions from establishing matches. Include positive controls and provenance, QC, rights and stale-input failure cases.",
+    "Run focused warnings-as-errors tests, lint, format, strict typing, genuine branch coverage and current repository contracts. Preserve strict baseline failures and require the existing installed-hook/current-base hosted checks before receiving acceptance.",
+    "Independent cross-review checks the exact combined candidate and generated outputs. Scientific admission, private-row availability, method acceptance and historical accepted results remain distinct from graph engineering completion."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/t01-sources/spec.md",
+    "conductor/tracks/t03-comparison/spec.md",
+    "research/experiments/pipeline.json",
+    "research/agentic-panel-review.md",
+    "research/ci-plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "graph_audit",
+      "paths": [
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ]
+    },
+    {
+      "owner": "design_audit",
+      "paths": [
+        "scripts/study_design.py",
+        "scripts/tests/test_study_design.py"
+      ]
+    },
+    {
+      "owner": "study_sources",
+      "paths": [
+        "scripts/study_graph_sources.py",
+        "scripts/tests/test_study_graph_sources.py",
+        "research/study-evidence/studies.json"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+        "research/experiments/README.md",
+        "research/study-evidence/README.md",
+        "research/study-evidence/v1/",
+        "research/qualification/study-evidence-graph-2026-12-18/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/study_evidence_graph.py",
+      "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/study_design.py",
+      "sha256": "452236e826022c674103287ecb7a1077aafb6793ca11e049e8c8639360230546"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/study_graph_sources.py",
+      "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_evidence_graph.py",
+      "sha256": "d3ee552743b2c92963e7018339372e519a87bd3eefbea7ce31af471643558e18"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_design.py",
+      "sha256": "d539ed73189ee370817913b670f2c1ceae96ff4a14c269d1c57176709304f9c4"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "sha256": "2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/study-evidence/studies.json",
+      "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/study-evidence/v1/manifest.json",
+      "sha256": "e727f936744093c35499869670e229243e12bf0c5c590f54e446981b65ad16d9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/audit.md",
+      "sha256": "8422ef5d6983752157a333a20b25c4b105ce07e4181397774782e917756a5ba2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/validation.json",
+      "sha256": "9f0abde91af756bff5bc2a891d6f480eb81da8084b2f85b2fc82593f9911ece4"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/review.json",
+      "sha256": "07908c1d38748c5f7c35f2eaca5f1b7b6d9d955dab4e9101f91697e258cc4af9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/native-cache-attempt.json",
+      "sha256": "358ab2b087f16e893dc8b428694c9527e96fb3f304b7c83b5d3b4ecf18afd7ee"
+    }
+  ],
+  "exclusions": [
+    "No new acquisition, mirroring, Hub publication, upload path, scheduler, ontology service, outcome-matrix storage or scientific model fitting.",
+    "Do not reconstruct private Kabuki rows, participant IDs, sample membership, QC decisions or frozen factor levels from public aggregate counts. Preserve the accepted PR206 CpG scope and distinct canonical and no-fit lineages.",
+    "No change to conductor/dependencies.json, frozen protocols, existing cohort admission, publisher, source-rights decisions, numerical methods, assurance paths or competing work packages.",
+    "Private graph classification and structural eligibility do not grant institutional permission, scientific admission or specimen linkage. Existing approved private consumers remain the admission authority.",
+    "The receiving boundary is the evidence-graph adapter and reproducible public/synthetic study bundle. Parent T03-T05 scientific work remains conditional; this package creates no scientific completion claim."
+  ]
+}

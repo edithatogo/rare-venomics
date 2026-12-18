@@ -1,0 +1,138 @@
+{
+  "candidate_declared_unit_count": 0,
+  "code_sha256": {
+    "scripts/cohort_m_receive.py": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "scripts/cohort_native_qc.py": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "scripts/experiment_pipeline.py": "a3cf46b92f2eb941d94c31d01ea7fe56d4801df93561acf2b49a016a78ed9801",
+    "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "scripts/study_design.py": "452236e826022c674103287ecb7a1077aafb6793ca11e049e8c8639360230546",
+    "scripts/study_evidence_graph.py": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865",
+    "scripts/study_graph_sources.py": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+  },
+  "columns": [
+    "intercept",
+    "disease=Sotos"
+  ],
+  "contrasts": [
+    {
+      "estimable": false,
+      "id": "Sotos_vs_native_control",
+      "reasons": [
+        "contrast_not_estimable"
+      ],
+      "vector": [
+        0,
+        1
+      ],
+      "weights": {
+        "disease=Sotos": 1,
+        "intercept": 0
+      }
+    }
+  ],
+  "eligible_sample_count": 0,
+  "excluded_or_held_count": 7,
+  "factor_combinations": [],
+  "factor_levels": {
+    "batch": [],
+    "disease": [
+      "control",
+      "Sotos"
+    ],
+    "platform": [
+      "GPL23976"
+    ],
+    "tissue": [
+      "blood"
+    ]
+  },
+  "independent_unit_count": 0,
+  "input_sha256": {
+    "graph_canonical": "6462794616125138f6f9df59838eb8630444341d35bf9fd848a6cbc20bb30bdf",
+    "graph_input": "2326101f5c8bb030255dcaab1b6d8656b1be37b8fac2026127ed448379a216a4",
+    "study_plan": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+  },
+  "linkage_evidence_basis": "reviewed_assertion_not_reidentification",
+  "minimum_residual_df": 5,
+  "missing_combinations": [],
+  "non_estimable_combinations": [],
+  "rank": 0,
+  "ready": false,
+  "reasons": [
+    "Biological links, independent recruitment, QC, covariates and N1 remain unresolved.",
+    "Three source cases and three individual controls plus pooled parental DNA do not establish seven independent participants.",
+    "factor_levels_unresolved:batch",
+    "insufficient_residual_df",
+    "no_eligible_samples",
+    "non_estimable_contrast:Sotos_vs_native_control",
+    "rank_deficient"
+  ],
+  "repeated_groups": [],
+  "repeated_row_count": 0,
+  "requested_spec": {
+    "allowed_unit_bases": [
+      "verified_participant",
+      "source_reported_distinct_recruitment"
+    ],
+    "cohort_ids": [
+      "cohort.GSE191276"
+    ],
+    "contrasts": [
+      {
+        "id": "Sotos_vs_native_control",
+        "weights": {
+          "disease=Sotos": 1
+        }
+      }
+    ],
+    "design_status": "requested_not_admitted",
+    "factors": {
+      "batch": [],
+      "disease": [
+        "control",
+        "Sotos"
+      ],
+      "platform": [
+        "GPL23976"
+      ],
+      "tissue": [
+        "blood"
+      ]
+    },
+    "historical_acceptance": null,
+    "holds": [
+      "Three source cases and three individual controls plus pooled parental DNA do not establish seven independent participants.",
+      "Biological links, independent recruitment, QC, covariates and N1 remain unresolved."
+    ],
+    "id": "E4.GSE191276.corroboration",
+    "measurement": "DNA_methylation",
+    "minimum_residual_df": 5,
+    "required_factors": [
+      "disease",
+      "platform",
+      "tissue",
+      "batch"
+    ],
+    "terms": [
+      [
+        "disease"
+      ],
+      [
+        "batch"
+      ]
+    ],
+    "tissue": "blood"
+  },
+  "residual_df": 0,
+  "sample_tables": {
+    "contrasts": "contrasts.tsv",
+    "design": "design.tsv",
+    "eligible": "eligible.tsv",
+    "exclusions": "exclusions.tsv"
+  },
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "metadata_design_only",
+  "study_id": "E4.GSE191276.corroboration",
+  "study_spec_sha256": "5f881fa54a74084fe4c3bff39c29f6cf9441d1981a3d37246fd082961905bbef"
+}

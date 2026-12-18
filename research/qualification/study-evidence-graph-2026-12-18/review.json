@@ -1,0 +1,200 @@
+{
+  "adversarial_findings": [
+    "EG-F01",
+    "EG-F02",
+    "EG-F05",
+    "EG-F06"
+  ],
+  "attempted_falsification": [
+    {
+      "attempt": "Remove required release; alter payload/manifest hash/size/source path and source accession membership.",
+      "outcome": "Missing release gap repaired and independently rejected; other altered proof cases rejected.",
+      "reviewer": "design_audit"
+    },
+    {
+      "attempt": "64 deterministic small-design cases compared with a separate modular Gaussian-elimination oracle using prime 1009.",
+      "outcome": "All rank/estimability classifications matched, including missing groups and fractional contrasts.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Confounded disease/platform, omitted technical factor, absent reference category, repeats and transitive participant/specimen/family paths.",
+      "outcome": "Confounding/non-estimability held; fixed columns retained; repeated rows excluded; label-count finding repaired.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Missing private evidence path with synthetic identifier; synthetic scope with reviewed identity basis; public diagnosis/QC/approval insertion; file revision/hash/rights changes; uncertain identity and uncertain cohort paths.",
+      "outcome": "First two gaps repaired and independently rejected; other unsupported assertions rejected or remained unresolved without matches.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Final report export change checked against the previously reviewed exact core. Independently compare full API exclusions with parsed TSV reasons, four relative table references, report and manifest counts, byte counts, hashes and private file permissions.",
+      "outcome": "Only the report-construction block changed. Synthetic 13 eligible/3 held and private 0 eligible/16 held bundles matched all table and manifest assertions. Duplicate JSON exclusions removed without changing API, complete TSV, scope, linkage basis or scientific-admission behavior.",
+      "reviewer": "study_sources"
+    }
+  ],
+  "candidate_identity_note": "Revision is the audited integration base; reviewed file hashes below identify the changed source. Receiving and merge acceptance require separate observed checks.",
+  "candidate_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "decision": "No remaining blocking finding in examined code, source, privacy, linkage and design scope; current-base native/hosted and receiving acceptance remain separate.",
+  "decision_impact": "Accept only bounded metadata/design engineering after complete candidate gates; keep real source and scientific holds explicit.",
+  "evidence": [
+    {
+      "path": "scripts/study_graph_sources.py",
+      "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+    },
+    {
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "sha256": "2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58"
+    },
+    {
+      "path": "research/study-evidence/studies.json",
+      "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+    },
+    {
+      "path": "scripts/study_design.py",
+      "sha256": "452236e826022c674103287ecb7a1077aafb6793ca11e049e8c8639360230546"
+    },
+    {
+      "path": "scripts/tests/test_study_design.py",
+      "sha256": "d539ed73189ee370817913b670f2c1ceae96ff4a14c269d1c57176709304f9c4"
+    },
+    {
+      "path": "scripts/study_evidence_graph.py",
+      "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+    },
+    {
+      "path": "scripts/tests/test_study_evidence_graph.py",
+      "sha256": "d3ee552743b2c92963e7018339372e519a87bd3eefbea7ce31af471643558e18"
+    }
+  ],
+  "execution_mode": "separate_read_only_cross_reviews_of_other_agents_work_plus_integrator_review",
+  "findings": [
+    {
+      "claim_or_check": "Every mandatory release remains represented in the source graph.",
+      "evidence": [
+        "scripts/study_graph_sources.py:_verified_files",
+        "scripts/tests/test_study_graph_sources.py"
+      ],
+      "id": "EG-F01",
+      "interpretation": "Existing pinned normal input was complete; the gap affected an inconsistent future/rebound inventory, not current source-byte identity.",
+      "observation": "Independent in-memory deletion of a required release from a still-complete inventory silently reduced immutable files from 16 to 13 before repair.",
+      "recheck": "Source author added membership requirement; independent reviewer repeated deletion and observed required verified release missing. All 13 source tests pass.",
+      "recommended_action": "Require all selected releases and preserve a regression.",
+      "role_id": "R06",
+      "severity": "minor",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Candidate labels must not be described as independent biological units.",
+      "evidence": [
+        "scripts/study_design.py:_select",
+        "scripts/tests/test_study_design.py"
+      ],
+      "id": "EG-F02",
+      "interpretation": "Eligible design was protected; the candidate statistic label overstated the evidence.",
+      "observation": "Eight unit labels with two assays sharing one participant correctly excluded both repeats, but candidate_independent_unit_count still reported eight.",
+      "recheck": "Independent reviewer repeated eight-label/seven-person counterexample on repaired hashes: eight declared labels, six eligible independent units, two repeated rows, old field absent.",
+      "recommended_action": "Rename to candidate_declared_unit_count and retain eligible independent_unit_count.",
+      "role_id": "R04",
+      "severity": "minor",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Historical Kabuki acceptance and unavailable private graph inputs remain separate.",
+      "evidence": [
+        "research/study-evidence/studies.json",
+        "scripts/study_graph_sources.py"
+      ],
+      "id": "EG-F03",
+      "interpretation": "Zero eligible public rows is a coverage result for this replay and does not revoke the canonical CpG study.",
+      "observation": "Selected40 acceptance is retained only at cohort context; all public catalogue rows have clinical group, identity, batch, QC and molecular eligibility unresolved.",
+      "recommended_action": "Retain scoped acceptance, canonical lineage and explicit missing input reasons.",
+      "role_id": "R01",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Structural estimability does not establish scientific validity or verified pairing.",
+      "evidence": [
+        "scripts/study_design.py",
+        "research/study-evidence/studies.json"
+      ],
+      "id": "EG-F04",
+      "interpretation": "Actual clinical design completion and matched multiomics analysis still need their existing source, pairing, QC and protocol evidence.",
+      "observation": "E5/E6 keep conditional performance comparisons with no invented coefficient contrast. Scientific admission remains false.",
+      "recommended_action": "Preserve these external scientific conditions without representing synthetic tests as clinical validation.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "held"
+    },
+    {
+      "claim_or_check": "Private identifiers must not appear in CLI failure output.",
+      "evidence": [
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ],
+      "id": "EG-F05",
+      "interpretation": "The read-only diagnostic path still needed error sanitization before processing any private payload.",
+      "observation": "An independent temporary approved-private input with a missing synthetic identifier-bearing evidence path leaked the path through str(OSError) before repair. No real private data was used.",
+      "recheck": "Author repaired errors; independent reviewer observed exit 1 with only input_or_output_unavailable and no identifier/path. All 29 core tests passed.",
+      "recommended_action": "Emit safe error categories without exception text and add the exact regression.",
+      "role_id": "R06",
+      "severity": "major",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Synthetic scope must not relabel reviewed identity provenance.",
+      "evidence": [
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ],
+      "id": "EG-F06",
+      "interpretation": "Graph scope and identity provenance must agree; a scope label cannot transform real reviewed assertions into invented fixtures.",
+      "observation": "A synthetic graph accepted reviewed_assertion_not_reidentification identity declarations and reported synthetic_fixture before repair.",
+      "recheck": "Independent reviewer repeated synthetic/reviewed basis mutation; repaired code rejected it. Proper reviewed approved-private data remains structurally valid and explicitly held.",
+      "recommended_action": "Enforce identity basis by scope with contradictory-input regression.",
+      "role_id": "R05",
+      "severity": "minor",
+      "status": "resolved"
+    }
+  ],
+  "limitations": [
+    "Same model family in separate contexts; not human scientific peer review.",
+    "No private participant inputs were available or consumed.",
+    "Engineering checks do not supply N1, rights, assay QC or scientific admission."
+  ],
+  "review_id": "rare-disease-study-evidence-graph-20261218",
+  "reviewers": [
+    {
+      "agent": "design_audit",
+      "reviewed_own_implementation": false,
+      "reviewed_paths": [
+        "scripts/study_graph_sources.py",
+        "scripts/tests/test_study_graph_sources.py",
+        "research/study-evidence/studies.json"
+      ],
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "agent": "study_sources",
+      "reviewed_own_implementation": false,
+      "reviewed_paths": [
+        "scripts/study_design.py",
+        "scripts/tests/test_study_design.py",
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ],
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Metadata-only evidence graph, public catalogue projection and synthetic categorical design diagnostics; no scientific fit or admission.",
+  "strongest_alternative_explanation": "An algebraically estimable synthetic model can still lack valid source ascertainment, QC, independence or transportability. Empty-cell additive estimates are extrapolation, not observations."
+}

@@ -1,0 +1,275 @@
+{
+  "bundle": {
+    "all_object_hashes_verified": true,
+    "bootstrap_exit": 2,
+    "file_count": 62,
+    "interpretation": "Completed diagnostics with explicit study holds; not failed schema verification or scientific acceptance.",
+    "manifest_sha256": "e727f936744093c35499869670e229243e12bf0c5c590f54e446981b65ad16d9",
+    "path": "research/study-evidence/v1",
+    "replay_byte_differences": [],
+    "replay_exit": 2,
+    "reports_use_complete_manifest_bound_tables": true
+  },
+  "checks": {
+    "full_project_strict_pyright_resource_preflight": "passed_zero_errors_zero_warnings",
+    "repository_contracts": "passed",
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "strict_pyright": "passed",
+    "work_package_ownership": "passed"
+  },
+  "coverage": {
+    "modules": {
+      "scripts/study_design.py": {
+        "covered_branches": 118,
+        "covered_lines": 211,
+        "excluded_lines": 0,
+        "missing_branches": 2,
+        "missing_lines": 2,
+        "num_branches": 120,
+        "num_partial_branches": 2,
+        "num_statements": 213,
+        "percent_branches_covered": 98.33333333333333,
+        "percent_branches_covered_display": "98",
+        "percent_covered": 98.7987987987988,
+        "percent_covered_display": "99",
+        "percent_statements_covered": 99.06103286384976,
+        "percent_statements_covered_display": "99"
+      },
+      "scripts/study_evidence_graph.py": {
+        "covered_branches": 118,
+        "covered_lines": 373,
+        "excluded_lines": 0,
+        "missing_branches": 0,
+        "missing_lines": 0,
+        "num_branches": 118,
+        "num_partial_branches": 0,
+        "num_statements": 373,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100",
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "scripts/study_graph_sources.py": {
+        "covered_branches": 36,
+        "covered_lines": 146,
+        "excluded_lines": 0,
+        "missing_branches": 0,
+        "missing_lines": 0,
+        "num_branches": 36,
+        "num_partial_branches": 0,
+        "num_statements": 146,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100",
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      }
+    },
+    "totals": {
+      "covered_branches": 272,
+      "covered_lines": 730,
+      "excluded_lines": 0,
+      "missing_branches": 2,
+      "missing_lines": 2,
+      "num_branches": 274,
+      "num_partial_branches": 2,
+      "num_statements": 732,
+      "percent_branches_covered": 99.27007299270073,
+      "percent_branches_covered_display": "99",
+      "percent_covered": 99.6023856858847,
+      "percent_covered_display": "99",
+      "percent_statements_covered": 99.72677595628416,
+      "percent_statements_covered_display": "99"
+    }
+  },
+  "focused_tests": {
+    "command": "PYTHONWARNINGS=error PYTHONPATH=scripts coverage run --branch --source=study_evidence_graph,study_design,study_graph_sources -m unittest discover -s scripts/tests -p test_study*.py -v",
+    "exit_code": 0,
+    "log_sha256": "aabd22a5e34ed65e0ba8044d547b1a8ae4338af03fe288f8be357a6f83b34ea1",
+    "result": "passed",
+    "tests": 68
+  },
+  "limits": [
+    "No private curated assay rows were supplied.",
+    "Graph private classification does not approve real sample admission; existing upstream contracts remain required.",
+    "Actual matrices stay external; no outcome matrix or model fit was read or executed."
+  ],
+  "numerical_execution": false,
+  "public_graph": {
+    "links": 625,
+    "node_counts": {
+      "assay": 588,
+      "cohort": 8,
+      "file": 16
+    },
+    "study_outputs": [
+      {
+        "eligible": 0,
+        "excluded_or_held": 235,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E2.GSE97362.primary"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 235,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E2.GSE97362.array_row"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 235,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E2.GSE97362.array_row_column"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 44,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE116300.primary"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 44,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE116300.array_row"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 44,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE116300.array_row_column"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 62,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE218186.primary"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 122,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E4.GSE74432.joint"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 7,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E4.GSE191276.corroboration"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 470,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E5.transfer"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 32,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E6.Sotos"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 93,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E6.ADNP"
+      }
+    ]
+  },
+  "python": "3.15.2",
+  "receiving": {
+    "current_candidate_native_commit": "retry_pending_at_receipt_creation",
+    "hosted_checks": "pending",
+    "integration_base_changes": "README presentation and matching curated release manifest; four biomedical-embedding plan/intake files. No source graph input, schema, implementation or overlapping ownership changed.",
+    "integration_base_revision": "dfd07a1d692b4f25b7923d66df75d3c3427da54e",
+    "local_installed_hook": "installed_exact_pinned_tools",
+    "merged_to_main": false,
+    "node_max_old_space_size_mb": 2048
+  },
+  "retained_failed_attempts": [
+    {
+      "outcome": "strict baseline failed before native/context/privacy setup and full historical Git materialization",
+      "path": "baseline.json"
+    },
+    {
+      "attempt": "pre-review coverage append through graph replay",
+      "outcome": "wrapper failed because declared study_graph_sources module was not imported by replay; retained output remained held. Final coverage append uses bootstrap and imports all declared modules."
+    },
+    {
+      "attempt": "actual installed native pre-commit before current-main integration",
+      "diagnostic_log_sha256": "3fcab8d7894b2064e7a49ff737ef564011ddbd973ab065f05a60935dde94b914",
+      "outcome": "Stopped before commit when the workspace filesystem filled during existing Rust release builds. rust-clippy and debug tests passed; verify receipt finalization also failed with OSError Errno 28. This is not a full native pass.",
+      "recovery": "Moved this task generated Cargo target cache to a separate filesystem; retry uses the standard CARGO_TARGET_DIR setting without gate or compiler-profile changes."
+    },
+    {
+      "attempt": "current-base installed native hook with relocated Cargo cache",
+      "outcome": "43 of 44 checks passed; only the existing Rust debug CLI test failed because its cached executable embedded the previous absolute target path. Fresh release and instrumented coverage builds passed. Independent binary/dependency-file inspection confirmed the old missing path.",
+      "path": "native-cache-attempt.json",
+      "recovery": "Clean only rare-omics-catalogue development-profile artifacts using cargo clean --package rare-omics-catalogue --profile dev, preserving dependencies and release artifacts; rerun unchanged installed hook."
+    },
+    {
+      "attempt": "installed native hook after targeted development-cache rebuild",
+      "outcome": "Rust debug tests passed. Full project Pyright terminated with exit 247 and no diagnostics, so the remaining attempt was interrupted. The direct memory-bounded repeat initially did the same. The exact cause was not directly reported by the terminated process.",
+      "receipt_sha256": "5acd651c2d5b9f2e32002d6b2a22e0c1617ed4747f39c96f39d70fe47124c672",
+      "recovery": "Removed only generated Cargo LLVM-coverage build cache from the memory-backed filesystem, then ran the entire unchanged strict project type check with NODE_OPTIONS=--max-old-space-size=2048; it completed with zero errors and zero warnings. The same bounded Node runtime is used for the final unchanged hook."
+    }
+  ],
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "public_metadata_and_synthetic_design_engineering",
+  "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "synthetic_scenarios": [
+    {
+      "case": "balanced_positive_control",
+      "contrast_estimable": true,
+      "eligible": 16,
+      "rank": 4,
+      "ready": true,
+      "residual_df": 12
+    },
+    {
+      "case": "disease_confounded_with_platform",
+      "contrast_estimable": false,
+      "eligible": 16,
+      "rank": 3,
+      "ready": false,
+      "reasons": [
+        "non_estimable_contrast:case-control",
+        "rank_deficient"
+      ],
+      "residual_df": 13
+    },
+    {
+      "candidate_declared_unit_count": 16,
+      "case": "repeated_confirmed_participant",
+      "eligible_independent_unit_count": 14,
+      "repeated_rows": 2
+    },
+    {
+      "affected_row_excluded": true,
+      "case": "uncertain_participant_link",
+      "family_id": null,
+      "participant_id": null,
+      "reasons": [
+        "uncertain_link:from_participant"
+      ]
+    }
+  ]
+}
