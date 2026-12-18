@@ -233,8 +233,12 @@ contracts remain responsible for those additional scientific requirements.
 The [executed comparison][qualification] passes ordered-identifier equality,
 one append/replay, one QC correction, the earlier freeze in a fresh process,
 one all-null annotation and the constructed incomplete-update checks for all
-four candidates. Export/retention testing in step 7 and per-operation workload
-measurement in step 6 remain future requirements. Replay receipts, failed
+four candidates. The [portable-export continuation][portability] additionally
+passes all eight original/current exports, 17 adverse controls and fresh reads
+with only PyArrow installed while generated native source paths are unavailable.
+It checks complete typed rows and declared logical export schemas. Native
+catalogue recovery, retention after expiry/cleanup and representative workload
+measurement remain future requirements. Replay receipts, failed
 harness attempts, exact versions and independent review are retained. The 11
 existing repository tests also pass for source identity, unchanged-analysis
 reuse, freeze integrity, output sealing and index rebuilding. These are
@@ -287,3 +291,4 @@ scientific runtime or default dependency lock.
 [hf-integration]: https://huggingface.co/docs/hub/en/storage-buckets-integrations
 [hf-buckets]: https://huggingface.co/docs/hub/storage-buckets
 [qualification]: qualification/storage-evolution-2026-12-18/README.md
+[portability]: qualification/storage-portability-2026-12-18/README.md
