@@ -1,0 +1,178 @@
+{
+  "id": "WP-T08-SEARCHRIGHT-CATALOGUE-01",
+  "objective": "Reuse Searchright's pinned public dataset discovery export in the existing catalogue and trusted publisher workflow, preserving reusable metadata snapshots and explicit candidate, source-failure and scientific-admission boundaries.",
+  "status": "active",
+  "milestones": [
+    "T08.api_catalogue",
+    "T09.metadata_publication"
+  ],
+  "integrator": "root",
+  "branch": "work/t08-searchright-catalogue-20261218",
+  "pull_request": 389,
+  "acceptance": [
+    "Exact versioned Searchright export bytes and full producer revision bind to the tracked collection and filter profiles; every approved request has exactly one outcome and every returned observation matches its source receipt count before filtering.",
+    "Metadata candidate filtering retains explicit exclusions, unknown taxonomy, incomplete queries, failures, source-reported relations and counts without asserting participant independence, molecular eligibility, rights clearance or scientific admission.",
+    "The fixed immutable snapshot includes the original sanitized export and both reviewed profiles, plus catalogue, source receipts and native GEO/PRIDE metadata-enrichment accessions, allowing replay after transient job artifacts expire.",
+    "The existing source refresh and trusted HF publisher reuse the pinned Searchright operation; publication regenerates and compares the complete snapshot under the reviewed checkout and retains existing immutable publication/readback gates.",
+    "Focused positive and adversarial controls, complete native verification and installed-hook replay, independent review, hosted protected checks and receiving-main evidence qualify this bounded increment. Fixture checks do not establish live source coverage or Hub transfer."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/archive/t08_catalogue_20261122/spec.md",
+    "conductor/archive/t09_hf_medallion_20261122/spec.md",
+    "research/catalogue/searchright-receiving.md",
+    "research/ci-plan.md"
+  ],
+  "writers": [
+    {
+      "owner": "rare_venomics_audit",
+      "paths": [
+        "scripts/experiment_pipeline.py",
+        "scripts/searchright_catalogue_receive.py",
+        "scripts/tests/test_searchright_catalogue_receive.py",
+        "research/registries/searchright-catalogue-profile.json",
+        "research/catalogue/searchright-receiving.md",
+        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+        "research/qualification/searchright-catalogue-2026-12-18/"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "tools/hf-release/catalogue.py",
+        ".github/workflows/catalogue-source-refresh.yml",
+        "research/registries/searchright-collection.json",
+        "pyproject.toml",
+        "scripts/tests/test_publisher_strict_gate.py",
+        ".github/opengrep-reviewed-findings.json"
+      ]
+    },
+    {
+      "owner": "source_fact_check",
+      "paths": [
+        "tools/hf-release/tests/test_catalogue_publication.py",
+        ".github/actionlint.yaml",
+        "scripts/tests/test_actionlint_self_repository.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/searchright_catalogue_receive.py",
+      "sha256": "17677374d4989037f02a66c55b92efa3c5f600f5345ba44d3623043add68b86b"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_searchright_catalogue_receive.py",
+      "sha256": "eabc152cf1723c16d86a785b3ea0e83df56d2efaf093c11dbc1baed8b2569730"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/receiver-checks.json",
+      "sha256": "5479e0a48af920c935bb440e98027b2ead529430170dcccbc022eb09e4ba1367"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/README.md",
+      "sha256": "f3f98c6ee98956137a7b58dc607b9c092d3329b191266fdfadcb09068c03c751"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/receiver-review.json",
+      "sha256": "f7df8328e167530367a5b41a133ddd477ec284de7e9e7b0966e3bfc2b37e8b1c"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/publisher-operational-pin-review.json",
+      "sha256": "8e5961d482eaea3880f7688f096d0701a3e94679df2e8f5c0e6f4e7d852929e9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/registries/searchright-catalogue-profile.json",
+      "sha256": "414914d719b61f26d7c9ebf8b47644406ecb451d2bce76a213cd29437b2613b8"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/registries/searchright-collection.json",
+      "sha256": "0b445ecffc79976ac87a6463027dbdd6a1a7d4bc11b5c966768695a2b9d86a3b"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_catalogue_publication.py",
+      "sha256": "01375fd2771b4068206156b4114b31807b2669779e60c7d1fa25949f125592a8"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/actionlint.yaml",
+      "sha256": "b8d5caf13402c5d10153df1d8982e7b36f5e960ff844db5f23c8f6020de01f8b"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_actionlint_self_repository.py",
+      "sha256": "741c41cedcc9e82afd3337988ac4e78ce749ea866f631295abed613cea2278cf"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/opengrep-reviewed-findings.json",
+      "sha256": "d4b09e9bc08892c501e9a37125c45e988a7d38183bc10fb44593551407f0b4dd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/publisher-restoration-checks.json",
+      "sha256": "4be84757bd6a0c7893d27c2a46517b7eb0bb981ee8f9fa9b48a266152de85f33"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/opengrep-restored-publisher-review.json",
+      "sha256": "548ac4752623d9f9419f16293eb658252748b17ad6f00a0382ac4a4a6446e1f5"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/actionlint-path-repair.json",
+      "sha256": "c02926f8429a3b08f7955757c635fecaa3ef8f82ba65b2bfe2487f13d46c4e02"
+    },
+    {
+      "kind": "implementation",
+      "path": "_typos.toml",
+      "sha256": "43bdb034877df562bb6aed700408d3b31cb29f683d5b123554a00030b0f650a6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/pyright-spelling-repair.json",
+      "sha256": "5cce7ef8ab1babe071e123c8a358715c368b9e7b8596995dd08f818c522b72f5"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/opengrep-receiving-main-2a687981-review.json",
+      "sha256": "a0968f33b90bcbb7b36154cd1e978777d0c8c1a7c3aab9eee7663004cfda18da"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/producer-receiving.json",
+      "sha256": "036a394aa013640a138dce0156de5b89699e47a3b265b3abc61dccaa91b8593d"
+    }
+  ],
+  "exclusions": [
+    "No change to canonical milestone status, frozen scientific protocols, numerical methods, cohort admission, individual linkage or source payload redistribution decisions.",
+    "Reuse the existing Searchright provider runtime, native GEO/PRIDE enrichment and trusted HF publisher; no second provider implementation, upload path, scheduler or metadata-driven command execution.",
+    "The existing WP-ASSURANCE-01 root reservation retains .github/workflows/publish-hf.yml. Root integrates this compatible catalogue publication change serially through that current owner; this package does not duplicate its path reservation or close broader Assurance work.",
+    "The Searchright producer is a separate prerequisite receiving boundary. Its full reviewed revision replaces the draft pin before live execution or protected integration; an old revision cannot qualify new producer code.",
+    "Parent T08/T09 historical acceptance remains scoped to its original evidence. This active package needs new exact-source acceptance and receiving evidence and does not reopen or promote unrelated scientific milestones.",
+    "The existing publisher and active metadata verifier remain byte-for-byte unchanged. Catalogue-specific checkout validation belongs to the new adapter. Earlier attempted operational-pin changes remain historical evidence only; scientific freeze and review bindings are not revised. API staging requires actual installed-hook replay on the current-base merge tree and protected candidate checks before merging.",
+    "Existing WP-RD-ORCHESTRATION-01 retains the root writer reservation for _typos.toml. Root integrates the narrow retained-tool-output spelling compatibility serially under that current owner; this package does not duplicate the shared-config reservation or change orchestration status. The graph package current implementation identity follows the reviewed successor configuration while its historical qualification remains unchanged."
+  ]
+}

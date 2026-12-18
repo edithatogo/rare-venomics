@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "status": "actual_scan_completed_pending_independent_root_review",
+  "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897",
+  "workflow_repository": "edithatogo/repository-standards",
+  "workflow_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+  "workflow_path": ".github/workflows/reusable-opengrep-sast.yml",
+  "engine_version": "1.33.1",
+  "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+  "command": [
+    "opengrep",
+    "scan",
+    "--json",
+    "--strict",
+    "--error",
+    "--config",
+    "p/python",
+    "--severity",
+    "WARNING",
+    "--severity",
+    "ERROR",
+    "tools/hf-release"
+  ],
+  "rule_selection_note": "The unchanged p/python registry selector is not a claim of an immutable whole-rulepack content pin. Both actual scans report the same SHA1 rule version w8TRoE7.",
+  "baseline_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "baseline_disposition_sha256": "bccece82c52b77b4f0e3df1c84170a154c781c351991db14338e8d41224d84ae",
+  "historical_review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088",
+  "source_files": [
+    {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "975ca9654ef5b881caeb71659a961916b39a630a7c3cda1a5241d89c01f79ad5"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "c97fe6762ff9232a765afe460b74434fdf3ac66633d3330fb0a480dd912e7121"
+    }
+  ],
+  "scan_results": {
+    "baseline": {
+      "report_sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90",
+      "scanner_exit_code": 1,
+      "scanned_paths": [
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/publisher.py"
+      ],
+      "finding_count": 2,
+      "analysis_error_count": 0
+    },
+    "candidate": {
+      "report_sha256": "e09a53611af48c6db842e371c31b1fddd24041eb7532b3465ab2c09dd6e285b2",
+      "scanner_exit_code": 1,
+      "scanned_paths": [
+        "tools/hf-release/catalogue.py",
+        "tools/hf-release/pipeline.py",
+        "tools/hf-release/publisher.py"
+      ],
+      "finding_count": 2,
+      "analysis_error_count": 0
+    }
+  },
+  "finding_comparison": [
+    {
+      "baseline_finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+      "candidate_finding_sha256": "3b078cc5d424fd218c9842f14e568de87669f38f2eeeaf0255ffd4fc1eb3a789",
+      "baseline_start": {
+        "line": 518,
+        "col": 9,
+        "offset": 34104
+      },
+      "baseline_end": {
+        "line": 518,
+        "col": 71,
+        "offset": 34166
+      },
+      "candidate_start": {
+        "line": 519,
+        "col": 9,
+        "offset": 34201
+      },
+      "candidate_end": {
+        "line": 519,
+        "col": 71,
+        "offset": 34263
+      }
+    },
+    {
+      "baseline_finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+      "candidate_finding_sha256": "5bb3c0b7c3bc98a14f3891c891236cd12d4041ab360070244819e05aebb5eee3",
+      "baseline_start": {
+        "line": 604,
+        "col": 9,
+        "offset": 37745
+      },
+      "baseline_end": {
+        "line": 606,
+        "col": 10,
+        "offset": 37847
+      },
+      "candidate_start": {
+        "line": 605,
+        "col": 9,
+        "offset": 37842
+      },
+      "candidate_end": {
+        "line": 607,
+        "col": 10,
+        "offset": 37944
+      }
+    }
+  ],
+  "unchanged_ast_functions": [
+    "verify_file",
+    "bytes_payload",
+    "verify_remote"
+  ],
+  "findings_identical_except_start_and_end": true,
+  "new_catalogue_findings": 0,
+  "positive_and_safe_controls": {
+    "positive": {
+      "exit_code": 1,
+      "stdout_bytes": 335,
+      "stderr_bytes": 0
+    },
+    "safe": {
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  },
+  "disposition_sha256": "c5c223be7af913349b0ee19a6605f6fae5fbab83613e696179e6a96ef8fe81e6",
+  "qualification_limitations": [
+    "This records the exact scanned source bytes, not a final merge or current-main qualification.",
+    "Raw scanner reports remain local; the tracked note retains only counts, identities and reviewed rationale.",
+    "The gate must pass again after the independently reviewed declaration is staged; no source, finding or scanner threshold check has been relaxed."
+  ]
+}

@@ -4,11 +4,45 @@ on:
   pull_request:
     paths:
       - .github/workflows/catalogue-source-refresh.yml
+      - scripts/searchright_catalogue_receive.py
+      - scripts/experiment_pipeline.py
+      - scripts/tests/test_searchright_catalogue_receive.py
+      - tools/hf-release/catalogue.py
+      - tools/hf-release/publisher.py
+      - tools/hf-release/pyproject.toml
+      - tools/hf-release/uv.lock
+      - tools/hf-release/tests/test_catalogue_publication.py
+      - research/registries/searchright-catalogue-profile.json
+      - research/registries/searchright-collection.json
   push:
     branches: [main]
     paths:
       - .github/workflows/catalogue-source-refresh.yml
+      - scripts/searchright_catalogue_receive.py
+      - scripts/experiment_pipeline.py
+      - scripts/tests/test_searchright_catalogue_receive.py
+      - tools/hf-release/catalogue.py
+      - tools/hf-release/publisher.py
+      - tools/hf-release/pyproject.toml
+      - tools/hf-release/uv.lock
+      - tools/hf-release/tests/test_catalogue_publication.py
+      - research/registries/searchright-catalogue-profile.json
+      - research/registries/searchright-collection.json
   workflow_dispatch:
+    inputs:
+      discovery_only:
+        description: Collect the reviewed Searchright profile and prepare a catalogue snapshot
+        type: boolean
+        default: true
+  workflow_call:
+    inputs:
+      discovery_only:
+        type: boolean
+        default: true
+    outputs:
+      artifact:
+        description: Immutable artifact containing the verified catalogue bundle
+        value: ${{ jobs.discovery.outputs.artifact }}
 
 permissions:
   contents: read
@@ -20,6 +54,7 @@ concurrency:
 jobs:
   catalogue-metadata:
     if: >-
+      !inputs.discovery_only &&
       github.repository == 'edithatogo/rare-venomics' &&
       ((github.event_name == 'pull_request' && github.event.pull_request.head.repo.id == 1467227964 && github.base_ref == 'main') ||
       (github.event_name != 'pull_request' && github.ref == 'refs/heads/main'))
@@ -98,5 +133,267 @@ jobs:
             ${{ runner.temp }}/catalogue-refresh-tables/files.jsonl
             ${{ runner.temp }}/catalogue-refresh-tables/requests.jsonl
             ${{ runner.temp }}/catalogue-refresh-tables/summary.json
+          if-no-files-found: error
+          retention-days: 14
+
+  discovery:
+    if: >-
+      inputs.discovery_only &&
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    outputs:
+      artifact: ${{ steps.profile.outputs.artifact }}
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Read the reviewed producer pin
+        id: profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(jq -er '.producer_revision | select(test("^[0-9a-f]{40}$"))' research/registries/searchright-catalogue-profile.json)
+          printf 'producer_revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
+          printf 'artifact=searchright-catalogue-%s-%s\n' "$GITHUB_SHA" "$GITHUB_RUN_ID" >> "$GITHUB_OUTPUT"
+      - name: Check out the exact Searchright producer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: edithatogo/searchright
+          ref: ${{ steps.profile.outputs.producer_revision }}
+          path: .tools/searchright
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Collect through Searchright and receive the metadata snapshot
+        env:
+          PRODUCER_REVISION: ${{ steps.profile.outputs.producer_revision }}
+          SOURCE_REVISION: ${{ github.sha }}
+          CARGO_TARGET_DIR: ${{ runner.temp }}/searchright-target
+          CATALOGUE_WORK: ${{ runner.temp }}/searchright-catalogue
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$CATALOGUE_WORK"
+          test "$(git -C .tools/searchright rev-parse HEAD)" = "$PRODUCER_REVISION"
+          rustup toolchain install 1.97.1 --profile minimal
+          cargo +1.97.1 run --locked --manifest-path .tools/searchright/Cargo.toml \
+            -p searchright-cli --features searchright/live -- source collect \
+            research/registries/searchright-collection.json \
+            --producer-revision "$PRODUCER_REVISION" --live \
+            > "$CATALOGUE_WORK/source-export.json"
+          export_sha=$(sha256sum "$CATALOGUE_WORK/source-export.json" | cut -d ' ' -f 1)
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/searchright_catalogue_receive.py \
+            --export "$CATALOGUE_WORK/source-export.json" --export-sha256 "$export_sha" \
+            --producer-revision "$PRODUCER_REVISION" \
+            --profile research/registries/searchright-catalogue-profile.json \
+            --source-revision "$SOURCE_REVISION" --output-dir "$CATALOGUE_WORK/bundle"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            tools/hf-release/catalogue.py --root . --bundle "$CATALOGUE_WORK/bundle" \
+            --source-revision "$SOURCE_REVISION" --receipt "$CATALOGUE_WORK/dry-run.json"
+      - name: Retain the exact catalogue bundle
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: ${{ steps.profile.outputs.artifact }}
+          path: ${{ runner.temp }}/searchright-catalogue/bundle/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Retain the collection and dry-run outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: searchright-discovery-receipts-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/searchright-catalogue/source-export.json
+            ${{ runner.temp }}/searchright-catalogue/dry-run.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  fixture-handoff:
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.event_name == 'pull_request' &&
+      github.event.pull_request.head.repo.id == 1467227964 &&
+      github.base_ref == 'main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    env:
+      CARGO_BUILD_JOBS: '2'
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Read the exact producer revision from the reviewed profile
+        id: fixture-profile
+        shell: bash
+        run: |
+          set -euo pipefail
+          revision=$(jq -er '.producer_revision | select(test("^[0-9a-f]{40}$"))' research/registries/searchright-catalogue-profile.json)
+          printf 'producer_revision=%s\n' "$revision" >> "$GITHUB_OUTPUT"
+      - name: Check out the pinned Searchright fixture producer
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          repository: edithatogo/searchright
+          ref: ${{ steps.fixture-profile.outputs.producer_revision }}
+          path: .tools/searchright
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Pass the actual CLI fixture export through receiving and publication dry-run
+        env:
+          PRODUCER_REVISION: ${{ steps.fixture-profile.outputs.producer_revision }}
+          SOURCE_REVISION: ${{ github.sha }}
+          CARGO_TARGET_DIR: ${{ runner.temp }}/searchright-fixture-target
+          HANDOFF_WORK: ${{ runner.temp }}/searchright-fixture-handoff
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$HANDOFF_WORK"
+          jq -n --arg producer "$PRODUCER_REVISION" --arg receiver "$SOURCE_REVISION" \
+            '{schema_version: 1, status: "not_completed", execution_mode: "fixture",
+              producer_revision: $producer, receiver_revision: $receiver,
+              scientific_admission: false, publication: false}' \
+            > "$HANDOFF_WORK/fixture-handoff-receipt.json"
+          test "$(git rev-parse HEAD)" = "$SOURCE_REVISION"
+          test "$(git -C .tools/searchright rev-parse HEAD)" = "$PRODUCER_REVISION"
+          rustup toolchain install 1.97.1 --profile minimal
+          cargo +1.97.1 run --locked --manifest-path .tools/searchright/Cargo.toml \
+            -p searchright-cli -- source collect \
+            .tools/searchright/contracts/examples/dataset-collection-manifest.v1.json \
+            --producer-revision "$PRODUCER_REVISION" \
+            --fixtures .tools/searchright/tests/fixtures/dataset-collection-pages.json \
+            > "$HANDOFF_WORK/source-export.json"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python - <<'PY'
+          import hashlib
+          import json
+          import os
+          import sys
+          from pathlib import Path
+          from unittest import mock
+
+          root = Path.cwd()
+          sys.path.insert(0, str(root / "tools/hf-release"))
+          import catalogue
+
+          receiver = catalogue.receiver
+          work = Path(os.environ["HANDOFF_WORK"])
+          receipt_path = work / "fixture-handoff-receipt.json"
+          receipt = json.loads(receipt_path.read_bytes())
+          try:
+              export_path = work / "source-export.json"
+              raw = export_path.read_bytes()
+              export_sha256 = hashlib.sha256(raw).hexdigest()
+              (work / "source-export.sha256").write_text(export_sha256 + "\n")
+              receipt.update(export_sha256=export_sha256, export_size_bytes=len(raw))
+              exported = json.loads(raw)
+              sources = exported["sources"]
+              assert len(sources) == 3
+              assert {source["provider_id"] for source in sources} == {"omicsdi", "geo", "datacite"}
+              assert all(source["status"] == "complete" for source in sources)
+              assert all(source["receipt"]["execution_mode"] == "fixture" for source in sources)
+              assert all(source["receipt"]["records_retrieved"] == 1 for source in sources)
+              assert all(source["request"]["policy"]["live_enabled"] is False for source in sources)
+              assert len(exported["records"]) == 3
+              assert exported["scientific_admission"] is False
+
+              fixture_manifest = root / ".tools/searchright/contracts/examples/dataset-collection-manifest.v1.json"
+              collection_raw = fixture_manifest.read_bytes()
+              collection = json.loads(collection_raw)
+              receiving_root = work / "receiving-root"
+              collection_path = receiving_root / receiver.COLLECTION_PATH
+              collection_path.parent.mkdir(parents=True)
+              collection_path.write_bytes(collection_raw)
+              profile = json.loads((root / catalogue.PROFILE).read_bytes())
+              assert profile["producer_revision"] == os.environ["PRODUCER_REVISION"]
+              profile["profile_id"] = "fixture-handoff"
+              profile["collection_profile_id"] = collection["profile_id"]
+              profile_path = receiving_root / catalogue.PROFILE
+              profile_path.write_bytes(receiver.canonical(profile) + b"\n")
+              bundle = work / "bundle"
+              received = receiver.receive(
+                  export_path, export_sha256, os.environ["PRODUCER_REVISION"],
+                  profile_path, os.environ["SOURCE_REVISION"], bundle,
+                  repository_root=receiving_root,
+              )
+              assert received["status"] == "received"
+              assert received["source_counts"] == {"complete": 3, "partial": 0, "failed": 0}
+              assert received["observation_count"] == 3
+              assert received["scientific_admission"] is False
+              assert received["publication"] is False
+              projected = [json.loads(line) for line in (bundle / "catalogue.jsonl").read_text().splitlines()]
+              expected = {
+                  (record["source_receipt_id"], record["record_id"]):
+                  record["provider_metadata"].get("related_identifiers", [])
+                  for record in exported["records"]
+              }
+              observed = {
+                  (record["source_receipt_id"], record["record_id"]): record["related_identifiers"]
+                  for record in projected
+              }
+              assert len(projected) == 3 and observed == expected
+              with (
+                  mock.patch("huggingface_hub.HfApi", side_effect=AssertionError("fixture called Hub API")) as api,
+                  mock.patch.object(catalogue.pub, "publish", side_effect=AssertionError("fixture attempted publication")) as publish,
+              ):
+                  dry_run = catalogue.publish_catalogue(
+                      receiving_root, bundle, os.environ["SOURCE_REVISION"], upload=False
+                  )
+                  api.assert_not_called()
+                  publish.assert_not_called()
+              assert dry_run["status"] == "dry_run_verified"
+              assert dry_run["scientific_admission"] is False
+              receipt.update(
+                  status="fixture_handoff_verified", snapshot_id=received["snapshot_id"],
+                  collection_manifest_sha256=hashlib.sha256(collection_raw).hexdigest(),
+                  filter_profile_sha256=hashlib.sha256(profile_path.read_bytes()).hexdigest(),
+                  observation_count=3, source_counts=received["source_counts"],
+                  dry_run_status=dry_run["status"], hub_calls=0,
+              )
+          except Exception as error:
+              receipt.update(status="failed", failure_type=type(error).__name__)
+              raise
+          finally:
+              receipt_path.write_bytes(receiver.canonical(receipt) + b"\n")
+          PY
+      - name: Retain bounded fixture handoff evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: searchright-fixture-handoff-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/searchright-fixture-handoff/source-export.sha256
+            ${{ runner.temp }}/searchright-fixture-handoff/fixture-handoff-receipt.json
           if-no-files-found: error
           retention-days: 14
