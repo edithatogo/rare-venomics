@@ -15,6 +15,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, cast
 
+from a02_supply_chain_audit import classify_uses_scalar
+
 SCHEMA_VERSION = 1
 REPOSITORY = "edithatogo/rare-venomics"
 REPOSITORY_URL = "https://github.com/edithatogo/rare-venomics"
@@ -30,7 +32,7 @@ README_ARTIFACT_NAME = "README.md"
 COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 ACTION_USES_RE = re.compile(r"^[ \t]*-?[ \t]*uses:[ \t]*([^\s#]+)")
-ACTION_SHA_RE = re.compile(r"@[0-9a-f]{40}$")
+SELF_WORKFLOW_RE = re.compile(r"\$/\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml")
 RUNS_ON_RE = re.compile(r"^[ \t]*runs-on:[ \t]*([^\s#]+)")
 UV_VERSION_LINE_RE = re.compile(r"^[ \t]+version:[ \t]*['\"]?([0-9.]+)['\"]?[ \t]*(?:#.*)?$")
 DASHBOARD_ITEM_RE = re.compile(
@@ -504,36 +506,14 @@ def _inspect_workflows(reader: _TreeReader) -> dict[str, Any]:
         for lineno, line in enumerate(text.splitlines(), 1):
             uses_match = ACTION_USES_RE.match(line)
             if uses_match is not None:
-                action_ref = uses_match.group(1).strip("'\"")
-                if action_ref.startswith("./"):
+                action_ref, is_external, is_pinned = classify_uses_scalar(
+                    line[uses_match.start(1) :]
+                )
+                if action_ref.startswith("$") and SELF_WORKFLOW_RE.fullmatch(action_ref) is None:
+                    is_external, is_pinned = True, False
+                if not is_external:
                     local_uses += 1
-                elif action_ref.startswith("$/"):
-                    # Self-repository reusable workflow: $/path or $/path@<40-hex-sha>
-                    # Both are treated as pinned (local)
-                    action_path, sep, ref = action_ref.partition("@")
-                    if not sep:
-                        # Bare $/path - local reusable workflow, pinned
-                        if re.fullmatch(
-                            r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", action_path
-                        ) and not any(part in (".", "..") for part in action_path[2:].split("/")):
-                            pinned_uses += 1
-                        else:
-                            unpinned_uses.append(
-                                {"file": rel_path, "line": lineno, "ref": action_ref}
-                            )
-                    else:
-                        # $/path@ref - validate path and 40-hex SHA
-                        if (
-                            re.fullmatch(r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", action_path)
-                            and not any(part in (".", "..") for part in action_path[2:].split("/"))
-                            and COMMIT_SHA_RE.fullmatch(ref) is not None
-                        ):
-                            pinned_uses += 1
-                        else:
-                            unpinned_uses.append(
-                                {"file": rel_path, "line": lineno, "ref": action_ref}
-                            )
-                elif ACTION_SHA_RE.search(action_ref) is not None:
+                elif is_pinned:
                     pinned_uses += 1
                 else:
                     unpinned_uses.append({"file": rel_path, "line": lineno, "ref": action_ref})

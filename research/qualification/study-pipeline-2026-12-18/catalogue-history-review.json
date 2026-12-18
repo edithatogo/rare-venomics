@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-18T10:46:36.005884+00:00",
+  "classification": "independently_recomputed_public_source_checksum",
+  "identity": {
+    "commit": "cb37131b1daad796d1e028c5967430b6e26d327e",
+    "path": "research/qualification/searchright-catalogue-2026-12-18/shared-history-review-receiving.json",
+    "rule_id": "generic-api-key",
+    "line": 61,
+    "value_sha256": "0d360461c51c57c62946e1b941c358ba1656303243b20084b3210bbd9e53855d"
+  },
+  "path_sha256": "cb42b26a873bbda01218f2f71d74e13ec1947b2ee25fe3e89adbbfcbbd20dc1d",
+  "field_path": [
+    "consumer_source_sha256",
+    "scripts/tests/test_history_secrets.py"
+  ],
+  "receipt_bytes": 4796,
+  "receipt_git_blob": "12337657141fa2d495786c3ab328ef7e02d46f2b",
+  "receipt_sha256": "39ffbad2d5e27ada8cf7d8e9ad4ce94bc701bfa943217adc3684ad0d844d1c2b",
+  "source_path": "scripts/tests/test_history_secrets.py",
+  "source_bytes": 9074,
+  "source_git_blob": "a72fa1cfdfbf44b662e500b1fc4bc4a011814078",
+  "source_checksum_matches_exact_immutable_bytes": true,
+  "both_git_blob_identities_independently_recomputed": true,
+  "raw_matched_value_in_review": false,
+  "introduction_api_commit_count": 1,
+  "current_candidate_source_contains_receipt": false,
+  "existing_producer_dependency": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 570,
+    "head": "4ed32290c684ca78e8c39394cc1fa64e97fb2cd3",
+    "base": "ce78a3992d9ed2c4f62d20fce4a1607152f151a4",
+    "status": "open_at_review",
+    "exact_row_matches": true
+  },
+  "limits": [
+    "Hosted public projection omits the commit and value. Immutable file, exact line and field, sole introduction and source-checksum reconstruction bind the finding.",
+    "Consumer main receiving requires the protected accepted producer pin and a fresh complete installed-hook run against all fetched refs."
+  ],
+  "source_modified": false,
+  "registry_modified": false
+}

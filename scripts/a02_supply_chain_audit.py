@@ -634,6 +634,19 @@ def _check_uses_reference(
     return (True, True)
 
 
+def classify_uses_scalar(value: str) -> tuple[str, bool, bool]:
+    """Reuse the reference checker on a complete YAML scalar, retaining invalid text."""
+    reference = _unquote_yaml_scalar(_strip_yaml_comment(value))
+    external, pinned = _check_uses_reference(
+        rel_path="",
+        job_name="",
+        line_no=0,
+        uses_value=reference,
+        findings=[],
+    )
+    return reference, external, pinned
+
+
 def audit_workflow_file(
     repo_root: Path, workflow_path: Path
 ) -> tuple[dict[str, Any], list[AuditFinding]]:

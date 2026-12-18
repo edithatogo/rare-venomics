@@ -17,7 +17,7 @@ if str(ROOT / "scripts") not in sys.path:
 
 import study_evidence_graph as core  # noqa: E402
 import study_graph_sources as sources  # noqa: E402
-from experiment_pipeline import canonical, digest  # noqa: E402
+from experiment_pipeline import canonical, digest, regular  # noqa: E402
 from historical_source_fixture import (  # noqa: E402
     HISTORICAL_REGISTRY_SHA256,
     SNAPSHOT_DIRECTORY,
@@ -54,10 +54,8 @@ class PublicGraphSourcesTests(unittest.TestCase):
     def test_real_public_projection_is_repeatable_and_has_no_patient_inference(self) -> None:
         graph = sources.build_public_graph(self.root)
         self.assertEqual(canonical(graph), canonical(sources.build_public_graph(self.root)))
-        committed = json.loads((ROOT / "research/study-evidence/v1/graph.json").read_bytes())
-        self.assertEqual(canonical(graph), canonical(committed))
         self.assertEqual(
-            canonical(core.validate_graph(committed, self.root).document), canonical(graph)
+            canonical(core.validate_graph(graph, self.root).document), canonical(graph)
         )
         self.assertEqual(
             Counter(n["kind"] for n in graph["nodes"]), {"cohort": 8, "assay": 588, "file": 16}
@@ -91,24 +89,6 @@ class PublicGraphSourcesTests(unittest.TestCase):
             if n["kind"] == "file" and "/GSE152427/" in n["attrs"]["path"]
         ]
         self.assertEqual(adnp, ["bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz"])
-
-    def test_current_registry_versions_do_not_satisfy_historical_source_pins(self) -> None:
-        committed = json.loads((ROOT / "research/study-evidence/v1/graph.json").read_bytes())
-        for name, expected in HISTORICAL_REGISTRY_SHA256.items():
-            with self.subTest(path=name):
-                target = self.root / name
-                historical = target.read_bytes()
-                current = (ROOT / name).read_bytes()
-                self.assertEqual(digest(historical), expected)
-                self.assertNotEqual(digest(current), expected)
-                target.write_bytes(current)
-                try:
-                    with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
-                        sources.build_public_graph(self.root)
-                    with self.assertRaisesRegex(ValueError, "source evidence checksum differs"):
-                        core.validate_graph(committed, self.root)
-                finally:
-                    target.write_bytes(historical)
 
     def test_changed_pinned_bytes_are_rejected(self) -> None:
         with (self.root / sources.RIGHTS).open("ab") as handle:
@@ -303,6 +283,59 @@ class PublicGraphSourcesTests(unittest.TestCase):
         self.assertTrue(
             all(s["paired_measurements"] == ["DNA_methylation", "RNA_expression"] for s in paired)
         )
+
+
+class HistoricalGraphSourcesTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.committed = json.loads((ROOT / "research/study-evidence/v1/graph.json").read_bytes())
+        expected = next(
+            row["sha256"] for row in self.committed["evidence"] if row["path"] == sources.PLAN
+        )
+        raw = regular(
+            ROOT,
+            "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json",
+        ).read_bytes()
+        self.assertEqual(digest(raw), expected)
+        plan = json.loads(raw)
+        pins = {row["path"]: row["sha256"] for row in plan["evidence"]}
+        self.assertEqual(
+            {name: pins[name] for name in HISTORICAL_REGISTRY_SHA256},
+            dict(HISTORICAL_REGISTRY_SHA256),
+        )
+        copy_historical_sources(ROOT, self.root, pins, expected_sha256=pins)
+        target = self.root / sources.PLAN
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+
+    def test_immutable_v1_replays_its_original_plan_and_registry_sources(self) -> None:
+        graph = sources.build_public_graph(self.root)
+        self.assertEqual(canonical(graph), canonical(self.committed))
+        self.assertEqual(
+            canonical(core.validate_graph(self.committed, self.root).document), canonical(graph)
+        )
+        with self.assertRaisesRegex(ValueError, "source evidence checksum differs"):
+            core.validate_graph(self.committed, ROOT)
+
+    def test_current_registry_versions_do_not_satisfy_historical_source_pins(self) -> None:
+        committed = json.loads((ROOT / "research/study-evidence/v1/graph.json").read_bytes())
+        for name, expected in HISTORICAL_REGISTRY_SHA256.items():
+            with self.subTest(path=name):
+                target = self.root / name
+                historical = target.read_bytes()
+                current = (ROOT / name).read_bytes()
+                self.assertEqual(digest(historical), expected)
+                self.assertNotEqual(digest(current), expected)
+                target.write_bytes(current)
+                try:
+                    with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
+                        sources.build_public_graph(self.root)
+                    with self.assertRaisesRegex(ValueError, "source evidence checksum differs"):
+                        core.validate_graph(committed, self.root)
+                finally:
+                    target.write_bytes(historical)
 
 
 class HistoricalSourceFixtureTests(unittest.TestCase):

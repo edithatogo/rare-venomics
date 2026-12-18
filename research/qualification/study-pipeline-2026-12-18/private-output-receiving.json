@@ -1,0 +1,242 @@
+{
+  "schema_version": 1,
+  "recorded_date": "2026-12-18",
+  "scope": "Private accepted-benchmark output receiving and current-source integration",
+  "status": "focused_software_checks_passed_full_current_base_acceptance_pending",
+  "receiving_base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "source_files": [
+    {
+      "path": "scripts/kabuki_replay_outputs.py",
+      "sha256": "3c4b2cf719cd22d139dc0c10540a2b84cbbe2d8d16af0b5f360eca50b6d2d645"
+    },
+    {
+      "path": "scripts/kabuki_benchmark_replay.py",
+      "sha256": "78b4f9960ccfacc8fca1b0b4493d3f32fc25440a12a8f31f2f0df07cd81c245c"
+    },
+    {
+      "path": "scripts/rare_disease_batch.py",
+      "sha256": "c7d5f8c9664dbb2adbd5f76195991952262e2e813d2275d860091c65d24d34da"
+    },
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "sha256": "4ea70089fa3b2d1d4a2879655c7eb75b12bc9c7307fccbc27c77f3db9fc08e20"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_replay_outputs.py",
+      "sha256": "0c78bd105a5d0c9e66a3ef0994d666da1d6efb2ebb096e035fe4f487adf263de"
+    },
+    {
+      "path": "scripts/tests/test_studies_orchestrator.py",
+      "sha256": "99b0a24124728918b5ec6b46d784ee6b33c4252e8f6c92fec5538f3bc45efd55"
+    },
+    {
+      "path": ".github/workflows/rare-disease-orchestration.yml",
+      "sha256": "38ad05f3b523abf69e7e2bd4436507c8192212f7f111103da7fd2965cd930764"
+    },
+    {
+      "path": "research/study-evidence/studies.json",
+      "sha256": "ee7eba3fdc512ea2c30299e31713f6d3b2b6bac6108c9917438d2e1e0d13df7b"
+    },
+    {
+      "path": "scripts/a02_supply_chain_audit.py",
+      "sha256": "84a5323bac1e821d170993d033a999f1da1537eb9c48615cf8a5341f0a14b0fc"
+    },
+    {
+      "path": "scripts/cii_renovate_readiness.py",
+      "sha256": "146dc437f309703b1dcb329e4c7e93a8bc08db28d0ba957388fd122696b4cb10"
+    },
+    {
+      "path": "scripts/tests/test_cii_renovate_readiness.py",
+      "sha256": "519a849acbbe61bac03e51f11d4849a1362a3a9c53a5406844a1b9096f13a9ea"
+    }
+  ],
+  "prior_receiving": {
+    "pull_request": 390,
+    "merge": "a9d60ef11a0f006bcd946cdc6aff67c31f650e24",
+    "tree": "8466fe611b6ab6c10e1767f2e931fe89a63dc222",
+    "changed_blobs_verified": 11,
+    "strict_run": 50261177537,
+    "strict_status": "success",
+    "publisher_run": 50261177649,
+    "publisher_status": "failed_immutable_release_registration",
+    "receipt": {
+      "path": "artifacts/verification/continuation-20261218/pr390-receiving-blobs.json",
+      "sha256": "e47bc2886eb592057ffe590ec31bde2a269ad9c7043efb0ecf18dc5645f9fbf7"
+    }
+  },
+  "implementation": [
+    "Reuse rare_disease_run schema1 and the common checksum inventory verifier for private-replay output, complete and partial attempts, and a separate private summary index.",
+    "Receive nine ordered native and transfer attempts, all twelve fit cells and six transfer families through the accepted completion, original outer execution, native wrapper and full output chain.",
+    "Preserve original bounded admission, N1, review, selections, audits and session evidence; retain large matrices as external immutable references.",
+    "Reconstruct transfer tables with the existing transfer implementation, check accepted feature counts and original native resource semantics on portable readback.",
+    "Confine the private manifest and index to the guarded local data route, preserve restrictive permissions, and reject private manifests in the existing public release staging function.",
+    "A passed replay status must also pass complete output receiving. Public projections contain only fixed dispositions and hashes.",
+    "The frozen graph remains preparation context; historical execution_graph_revision stays null and no current scientific admission or batch inference eligibility is granted.",
+    "Every valid sealed attempt enters the private summary index, including an original replay pass rejected by complete output receiving. The public projection preserves its failed disposition and manifest/index hashes."
+  ],
+  "independent_review": {
+    "reviewer": "/root/publisher_audit",
+    "actual_review": true,
+    "findings_resolved": 4,
+    "controls": "Invented fixtures, including coherent rehashing, original-source removal and oversized held inputs; no human-data fit.",
+    "receipt": {
+      "path": "artifacts/verification/continuation-20261218/private-output-review/review.json",
+      "sha256": "016937126d309b8a4b29290a0ce9595683a29840a6caa825058847a4f0295b52"
+    }
+  },
+  "validation": [
+    {
+      "suite": "Private replay receiving",
+      "tests": 23,
+      "status": "passed",
+      "covered_statements": 245,
+      "total_statements": 245,
+      "covered_branches": 46,
+      "total_branches": 46,
+      "receipt": {
+        "path": "artifacts/verification/continuation-20261218/study-consumer-audit/private-replay-implementation-validation.json",
+        "sha256": "abee0dbe5191579771f6d519dc669f125e3190e7da08d310581dddcfd691481c"
+      }
+    },
+    {
+      "suite": "Combined current-base orchestration, private outputs, benchmark adapter and historical resolver",
+      "tests": 73,
+      "elapsed_seconds": 4.451,
+      "status": "passed",
+      "command": "PYTHONPATH=scripts:scripts/tests tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_studies_orchestrator scripts.tests.test_kabuki_replay_outputs scripts.tests.test_kabuki_benchmark_replay scripts.tests.test_historical_release_source"
+    },
+    {
+      "suite": "Current catalogue graph, batch and integration fixtures",
+      "tests": 61,
+      "status": "passed",
+      "additional_historical_plan_rejection_tests": 1,
+      "receipt": {
+        "path": "artifacts/verification/continuation-20261218/study-consumer-audit/catalogue-current-validation.json",
+        "sha256": "54b42cb339493bf187a495cfd0532b4bdf957ad3658eb2fffefe742fd039f4b4"
+      }
+    },
+    {
+      "suite": "Repository Ruff lint and format",
+      "status": "passed",
+      "formatted_files": 351
+    },
+    {
+      "suite": "Work-package schema and current-base path ownership",
+      "status": "passed",
+      "errors": 0
+    },
+    {
+      "suite": "Index failure handling and common-index import repair",
+      "status": "passed",
+      "targeted_pyright_errors": 0,
+      "receipt": {
+        "path": "artifacts/verification/continuation-20261218/current-base-focused-repair.json",
+        "sha256": "d57ea329b637ad7725ec4cbf9af39633a020c41a9efbb8ee7005e9245c3e3d68"
+      }
+    },
+    {
+      "suite": "CII, shared A02 reference checking and unchanged actionlint compatibility",
+      "tests": 31,
+      "elapsed_seconds": 15.218,
+      "status": "passed",
+      "targeted_pyright_errors": 0,
+      "independent_controls": 27
+    },
+    {
+      "suite": "Local links, JSON, MD013, work-package and milestone contracts",
+      "status": "passed",
+      "milestones": 71
+    }
+  ],
+  "source_receiving": {
+    "immutable_release_correction": {
+      "path": "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json",
+      "sha256": "e77015c3bafb5e07ffcb8febe46f82329db664cec730d57297413b07715c8cbf"
+    },
+    "current_catalogue": {
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+      "sha256": "90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9"
+    },
+    "catalogue_lineage": {
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+      "sha256": "96c9a30ad94561918772c7fa175dcf3465732fc874c5e336a118cd8c03661307"
+    },
+    "incoming_searchright": {
+      "path": "artifacts/verification/continuation-20261218/incoming-389-final-readback.json",
+      "sha256": "9afc97e13c29fae4421eef82718f40b4d90bf9bde6def484d57982c420de0606"
+    },
+    "incoming_paths_exact": 30,
+    "incoming_serial_metadata_merges": 1,
+    "historical_saved_run_manifest_sha256": "c6df10b06fad6226b4e3b4825d6be0654925caf29d14784015aad3fc632017f9",
+    "historical_run_handling": "All58 files preserved. Use the recorded original source and verifier; current source correctly rejects the older pipeline evidence pin."
+  },
+  "runtime_candidate": {
+    "scope": "Public software and invented16-feature fixture only",
+    "producer_repository": "edithatogo/liquid-finetune",
+    "producer_revision": "0c7653ba757720dff7d7f375595aca2d3798fa60",
+    "installed_packages": 111,
+    "prefit_controls": 46,
+    "total_controls": 58,
+    "full_qualification": "not_run",
+    "actual_cohort_fit": false,
+    "numerical_equivalence": "Not byte-identical to the retained synthetic runtime; exact accepted-benchmark gate unchanged.",
+    "review": {
+      "path": "artifacts/verification/continuation-20261218/runtime-audit/independent-review.json",
+      "sha256": "15e303870486e2e26a4de11e2430952648d123ed3abb645f3abee580945c7732"
+    },
+    "temporary_runtime_removed": true,
+    "original_private_inputs_and_failed_attempts_retained": true
+  },
+  "preserved_failures_and_limits": [
+    "Initial full local deep verification failed for absent Rust tooling, an uninstalled native hook, a source-clone TLS chain error and missing Rust coverage. Its receipt remains unchanged; this is not a local full pass.",
+    "The pinned privacy tooling and native hook were subsequently installed and the17 verifier controls passed with the pinned scanner PATH. Rust remains absent locally. Actual current-base hosted installed-hook replay and all applicable gates remain required before merge.",
+    "An initial dependent integration check ran while incoming main files were still copying; it failed. Final receiving after completion verifies all31 incoming paths and retains the incident.",
+    "Original focused review failures, initial fixture import and stale-plan failures, and the oversized held-input failure remain in their evidence records.",
+    "Complete accepted Kabuki native replay and actual-device qualification remain held. The bounded runtime candidate does not change original execution, admission, N1 or session bindings.",
+    "E4 and E5 remain planned science without admitted fixed empirical consumers. All twelve public graph projections remain held; no scientific milestone is promoted.",
+    "The first current-base deep run was interrupted with exit130 after strict Pyright found a possibly unbound local import and independent review found a valid failed attempt omitted from the private index. Its partial receipt is preserved. Both bounded repairs passed73 focused tests and targeted strict type checking; final full receiving is separate.",
+    "The second current-base deep run passed strict type checking but was interrupted with exit130 before the known incoming CII regression was repaired. Its full partial receipt and original main failed runs remain intact. Two Markdown length errors from the source-pin documentation update were corrected with line wrapping; contract receiving then passed."
+  ],
+  "publication": false,
+  "data_acquisition": false,
+  "venom_specific_acquisition": false,
+  "scientific_admission": false,
+  "acceptance_pending": [
+    "full current-base local verification record",
+    "actual installed native-hook replay on the exact PR merge tree",
+    "current hosted checks",
+    "protected merge and receiving-main verification"
+  ],
+  "current_base_review": {
+    "reviewer": "/root/study_consumer_audit",
+    "actual_review": true,
+    "path": "artifacts/verification/continuation-20261218/final-integration-review/final-review.json",
+    "sha256": "848c8639476e9108deaddd5778ac6c57a7cac762adf9090cd05e8ddde98073df",
+    "findings_resolved": 1,
+    "result": "Actual complete output indexes as passed; a sealed receiving failure indexes as failed with redacted public hashes; a seal exception does not index. Private output remains excluded from public indexing."
+  },
+  "current_main_compatibility_repair": {
+    "base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+    "failed_strict_run": 50267630438,
+    "failed_publisher_gate_run": 50267630801,
+    "cause": "The CII auditor classified the valid commit-bound self-repository workflow reference as unpinned. The publisher then correctly stopped at Strict CI.",
+    "repair": "Expose a pure A02 scalar/reference adapter and reuse it in CII with the complete scalar. Preserve the original three helper bodies and all workflows, actionlint rules and A07 source.",
+    "diagnosis": {
+      "path": "artifacts/verification/continuation-20261218/current-main-audit/findings.json",
+      "sha256": "ad1f13e1f364b238e11d83743c20ec0202b0a27d6edefeef107b3ae44ba0bafa"
+    },
+    "independent_review": {
+      "path": "artifacts/verification/continuation-20261218/current-main-audit/repair-review.json",
+      "sha256": "e5fa3552a4989e0ed3d9a8124cc94c92c63f01fb68747e80a09c9ca71d423f6e"
+    },
+    "checks": {
+      "path": "artifacts/verification/continuation-20261218/current-main-audit/classifier-repair-checks.json",
+      "sha256": "cab8a0796c7cba339d437c4cbe2d1cc56853e40d6aaf77ea631fcd435ac17aec"
+    },
+    "independent_scalar_controls": 27,
+    "pinned_external_references": 323,
+    "local_references": 1,
+    "unpinned_references": 0,
+    "exact_python_dependency_pins": 7
+  }
+}

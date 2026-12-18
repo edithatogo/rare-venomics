@@ -14,12 +14,10 @@ from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rare_disease_graph as graph
-from rare_disease_historical_fixture import catalogue_source_root, graph_source_context
 from test_study_evidence_graph import edge, fixture, node
 
-REPOSITORY = graph.ROOT
 CATALOGUE = (
-    REPOSITORY / "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json"
+    graph.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json"
 )
 
 
@@ -80,38 +78,9 @@ def synthetic_cohorts():
 class EvidenceGraphAdapterTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.workspace = tempfile.TemporaryDirectory()
-        cls.addClassCleanup(cls.workspace.cleanup)
-        cls.source_root = catalogue_source_root(
-            REPOSITORY, Path(cls.workspace.name).resolve() / "historical-source"
-        )
-        fixture_graph = cls.enterClassContext(graph_source_context(cls.source_root))
-        # Select the explicit fixture root for actual repository functions,
-        # retaining their real validation, explicit-root checks and CLI.
-        cls.enterClassContext(patch.object(sys.modules[__name__], "graph", fixture_graph))
-        cls.enterClassContext(
-            patch.object(
-                sys.modules[__name__],
-                "CATALOGUE",
-                cls.source_root / CATALOGUE.relative_to(REPOSITORY),
-            )
-        )
         cls.public = build()
         cls.definitions = graph.study_definitions()
         cls.stages = {item["id"]: item for item in cls.definitions["stages"]}
-
-    def test_current_checkout_cannot_satisfy_the_historical_graph_source_pins(self):
-        source = public_inventory()
-        with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
-            graph.build_graph(
-                source,
-                inventory_sha256=graph.ep.digest(graph.ep.canonical(source)),
-                root=REPOSITORY,
-            )
-        with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
-            graph.validate_graph(self.public, root=REPOSITORY)
-        with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
-            graph.provenance_paths(REPOSITORY)
 
     def test_public_envelope_uses_one_shared_graph_and_retains_all_twenty_objects(self):
         value = self.public
@@ -166,6 +135,15 @@ class EvidenceGraphAdapterTests(unittest.TestCase):
             changed.write_bytes(changed.read_bytes() + b" ")
             with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
                 graph.provenance_paths(root)
+            source = public_inventory()
+            with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
+                graph.build_graph(
+                    source,
+                    inventory_sha256=graph.ep.digest(graph.ep.canonical(source)),
+                    root=root,
+                )
+            with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
+                graph.validate_graph(self.public, root=root)
 
     def test_mutable_wrong_duplicate_and_invalid_catalogue_objects_reject(self):
         changes = (

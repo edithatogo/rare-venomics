@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "record_type": "storage_contribution_receiving",
+  "status": "prepared_for_existing_pr_integration",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 395,
+  "owning_work_package": "WP-RD-ORCHESTRATION-01",
+  "initial_review_parent": "db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5",
+  "integration_parent": "8be9ccf028aa06dc19f4a5e35b67afb77422e9cb",
+  "decision": "Receive the existing historical release correction in PR395 unchanged. Add one real published-provenance transport regression and source-bound receiving closure for the already accepted storage assessment. Do not create a competing repair or change the current plan.",
+  "contribution": {
+    "test_path": "tools/hf-release/tests/test_pipeline.py",
+    "test_sha256": "0d9ff48071be8083816fca0930dadd429967258761acc2dbcf0bcb674c432d1e",
+    "test": "RealValidatorTransportTests.test_published_venom_identity_rejects_changed_and_missing_remote_objects",
+    "fixture_path": "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json",
+    "fixture_sha256": "e99fa506feff530d3fc18153cfca92cc8afc01ef791bbbe52942640f6c9f93b8",
+    "positive_control": "Existing actual manifest, historical resolver and retained publication provenance agree through inspect_input at a fixed synthetic Hub revision carrying the original reviewed identities.",
+    "negative_controls": [
+      "Changed original T06 implementation bytes",
+      "Changed original T06 test bytes",
+      "Changed release manifest bytes",
+      "Valid provenance JSON with a different manifest digest",
+      "Missing release manifest"
+    ],
+    "transport_boundary": "Hub access is an explicit in-memory test double. These tests do not assert live remote receiving. Existing historical-publication tests independently retain incomplete-release upload refusal.",
+    "existing_test_ast_unchanged_after_removing_new_method": true,
+    "storage_receiving_record": "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+    "storage_receiving_sha256": "cd2c50826443d3df28c739ac7645715a4186cecc80ffe4291d19a5d93372ff34",
+    "storage_package_status": "received",
+    "storage_scope": "PR392 storage assessment and optional qualification only; no production backend selection or new scientific acceptance."
+  },
+  "independent_review": {
+    "reviewer": "/root/medallion_audit",
+    "path": "research/qualification/study-pipeline-2026-12-18/storage-followthrough-review.json",
+    "sha256": "b0616e3a4ae37a9a7afbb18d58ea641b457207bb8a1c4d21784b2c5e363c4e06",
+    "pipeline_tests_passed": 62,
+    "historical_source_tests_passed": 3,
+    "test_failures": 0,
+    "unresolved_contribution_findings": 0,
+    "source_context": "Actual canonical 46-input plan, without a substituted plan. The later seven-file incoming privacy change leaves the tested source, plan, runtime, fixture and all existing pipeline tests unchanged."
+  },
+  "protected_sources": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "523df3f03590da626c8e162993a410585f5867af9166640344de5b8075b299a8",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "research/study-evidence/studies.json",
+      "sha256": "ee7eba3fdc512ea2c30299e31713f6d3b2b6bac6108c9917438d2e1e0d13df7b",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "conductor/dependencies.json",
+      "sha256": "f2c34fb6735db4e0f80d7c520a7ab922ea975b315bb8bf24a39aecab5fce886e",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/historical_release_source.py",
+      "sha256": "4555eaae209aaae5d20dd4a5ade557084daabbbe730dd244a38359248aa2edb0",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/tests/test_historical_release_source.py",
+      "sha256": "9f072a1d6cf332aae24f55ee71dac1d80e41daf7f4c002c822a504d3288a8d2b",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/t06_toxicology_reference_audit.py",
+      "sha256": "a9ed94309c979db6ba974cdbdb2daf59aaad3c0a974c164e98651cf6e3e63334",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+      "sha256": "d6dd9681254d66360fde76e638fb612f54d91bf41c8d50886cb3f52173c8bb80",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/rare_disease_batch.py",
+      "sha256": "c7d5f8c9664dbb2adbd5f76195991952262e2e813d2275d860091c65d24d34da",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "sha256": "4ea70089fa3b2d1d4a2879655c7eb75b12bc9c7307fccbc27c77f3db9fc08e20",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/kabuki_benchmark_replay.py",
+      "sha256": "78b4f9960ccfacc8fca1b0b4493d3f32fc25440a12a8f31f2f0df07cd81c245c",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "scripts/kabuki_replay_outputs.py",
+      "sha256": "3c4b2cf719cd22d139dc0c10540a2b84cbbe2d8d16af0b5f360eca50b6d2d645",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+      "sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "research/releases/2026-12-13-venom-source-contracts/packaging.json",
+      "sha256": "e1743c32f7b42fccbef734ba26b08148efeaa1b6adac761e5f0ab4369cb248f3",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json",
+      "sha256": "e77015c3bafb5e07ffcb8febe46f82329db664cec730d57297413b07715c8cbf",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+      "sha256": "90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9",
+      "equals_integration_parent": true
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+      "sha256": "96c9a30ad94561918772c7fa175dcf3465732fc874c5e336a118cd8c03661307",
+      "equals_integration_parent": true
+    }
+  ],
+  "existing_remote_evidence": {
+    "record": "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json",
+    "receipt_sha256": "fe261f118cd6c9f1a1aa0e8b3c01479c00945b31bcec54f4141a78d1180d0ee8",
+    "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "source_objects": 22,
+    "payloads_including_manifest": 23,
+    "provenance_separately_verified": true,
+    "all_six_recorded_receiver_source_bindings_still_match": true,
+    "new_network_receiving_performed_by_this_addition": false,
+    "reusable_as_pipeline_inventory": false
+  },
+  "hosted_prechange_baseline": {
+    "run_id": 50273607481,
+    "job_id": 155062028354,
+    "head_revision": "db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5",
+    "merge_revision": "38ae359e1409f515742b27fe06cb017de6954640",
+    "merge_tree": "a124a63279e6f52dc906bf3aafa9e13c6be2a5db",
+    "receipt_source_revision": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+    "receipt_source_tree_sha256": "dd1fc617351e566d6d31eeb2ac0bd68ce1a6bf61937268aaf7d2f45efb6f23d9",
+    "verification_scope": "full",
+    "check_count": 44,
+    "passed_check_count": 43,
+    "failed_checks": [
+      "history-secrets"
+    ],
+    "native_hook_outcome": "failed",
+    "native_hook_json_present": false,
+    "artifact": {
+      "id": 17216676485,
+      "file": "pr395-parent-strict-50273607481.zip",
+      "size_bytes": 419188,
+      "sha256": "6ad8f679ef70da25cc9ec0013f20e00802813536780164638f3c286ea795f723",
+      "zip_entries": 62,
+      "size_sha256_and_crc_verified": true
+    }
+  },
+  "incoming_receiving": {
+    "prior_parent": "db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5",
+    "new_parent": "8be9ccf028aa06dc19f4a5e35b67afb77422e9cb",
+    "incoming_paths": 7,
+    "unchanged_incoming_files": [
+      {
+        "path": ".github/workflows/ci.yml",
+        "sha256": "28a9e2ae0f6d334b93197f4940ada5cc0eee441aaa85457df0bf2a3b72d4b81c"
+      },
+      {
+        "path": "research/ci-plan.md",
+        "sha256": "e40196e999f3647bccaf256013491aa52543efb8b716c897f24bef581f98b389"
+      },
+      {
+        "path": "research/qualification/study-pipeline-2026-12-18/privacy-tooling-receiving.json",
+        "sha256": "f48781a580b25d9a6455b99eac072510ac62ca13dd9723062a2d18d91595e99d"
+      },
+      {
+        "path": "scripts/hooks.py",
+        "sha256": "0330873ab74396719aa9c3055cd46e445290e39324642caba1f76eb83892223d"
+      },
+      {
+        "path": "scripts/tests/test_history_secrets.py",
+        "sha256": "2f7a188d652c7982b9a92eae1ce53ac60417226b80abc2f83be125257bae19e0"
+      }
+    ],
+    "serial_metadata_merges": [
+      "conductor/work-packages/WP-ASSURANCE-01.json",
+      "conductor/work-packages/WP-RD-ORCHESTRATION-01.json"
+    ],
+    "strategy": "Apply only existing contribution list additions and its one test-path removal onto exact incoming metadata; preserve every other incoming value. No remote ref changed."
+  },
+  "scope_decisions": [
+    "Explicit reuse mode would change current plan and catalogue/graph source bindings. The existing historical guard already rejects uploads to incomplete releases; preserve those bindings and the qualified implementation.",
+    "Keep all previous received source-contract and storage evidence; only close the bounded accepted storage package. The broad orchestration and Assurance obligations remain active.",
+    "The earlier separate local preparation is superseded, including its unreceived 47-entry plan. No separate PR, source-intake adoption, duplicate publisher or new backend is published.",
+    "Incoming privacy tooling is the existing candidate owner’s received dependency change. Preserve its complete full-SHA pins and exact review evidence; retain the original failed history scan."
+  ],
+  "remaining_acceptance": [
+    "Ordinary fast-forward integration into existing PR395 with expected-head validation.",
+    "Actual installed native-hook replay on the complete current-base merge tree.",
+    "All protected hosted, privacy, dependency, coverage and applicable assurance gates.",
+    "Changed-blob and receiving-main verification, followed by the existing trusted publisher’s actual immutable receiving outcome."
+  ],
+  "authority_limits": {
+    "new_production_dependency": false,
+    "new_service_or_credentials": false,
+    "new_dataset_acquisition_or_publication": false,
+    "scientific_status_changed": false,
+    "scanner_rule_or_gate_bypassed": false,
+    "native_hook_acceptance_claimed": false,
+    "receiving_main_claimed": false
+  }
+}

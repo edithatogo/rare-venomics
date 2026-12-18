@@ -38,6 +38,7 @@ CODE_PATHS = (
     "scripts/cohort_qc_orchestration.py",
     "scripts/cohort_input_inventory.py",
     "scripts/kabuki_benchmark_replay.py",
+    "scripts/kabuki_replay_outputs.py",
     "scripts/experiment_pipeline.py",
     "scripts/post_qc_design.py",
     "scripts/cohort_native_qc.py",
@@ -212,7 +213,7 @@ def retain_design(output: Path, result: Record) -> None:
         )
 
 
-def finish_manifest(output: Path, metadata: Record) -> Record:
+def finish_manifest(output: Path, metadata: Record, *, private_root: Path | None = None) -> Record:
     ep.require(not (output / "output-manifest.json").exists(), "run already sealed")
     objects = [
         file_pin(output, path.relative_to(output).as_posix())
@@ -225,14 +226,19 @@ def finish_manifest(output: Path, metadata: Record) -> Record:
         **metadata,
         "objects": objects,
     }
-    write_json(output, "output-manifest.json", manifest)
+    if manifest.get("mode") == "private-replay":
+        import cohort_native_qc
+
+        cohort_native_qc.private_json(output / "output-manifest.json", manifest)
+    else:
+        write_json(output, "output-manifest.json", manifest)
     # Reopen every retained file. A successful write is not a clean readback.
-    verify_run(output)
+    verify_run(output, private_root=private_root)
     return manifest
 
 
-def verify_run(output: Path) -> Record:
-    manifest, _ = read_json(ep.regular(output, "output-manifest.json"))
+def verify_objects(output: Path, manifest: Record) -> dict[str, Record]:
+    """Verify the common immutable manifest and every member, for either lane."""
     ep.require(
         type(manifest.get("schema_version")) is int
         and manifest["schema_version"] == 1
@@ -254,6 +260,17 @@ def verify_run(output: Path) -> Record:
         if path.is_file() or path.is_symlink()
     }
     ep.require(actual == set(expected) | {"output-manifest.json"}, "output inventory differs")
+    return expected
+
+
+def verify_run(output: Path, *, private_root: Path | None = None) -> Record:
+    manifest, _ = read_json(ep.regular(output, "output-manifest.json"))
+    if manifest.get("mode") == "private-replay":
+        import kabuki_replay_outputs
+
+        # The private route guard runs before reading any native result bytes.
+        return kabuki_replay_outputs.verify(output, manifest, root=private_root or ROOT)
+    expected = verify_objects(output, manifest)
     graph, _ = read_json(ep.regular(output, "graph.json"))
     graph_api.validate_graph(graph)
     inventory, inventory_raw = read_json(ep.regular(output, "input-inventory.json"))
@@ -594,17 +611,28 @@ def finalize_orchestration(root: Path, output: Path, run_id: str) -> Record:
     )
 
 
-def build_index(runs: list[Path], output: Path) -> Record:
+def build_index(runs: list[Path], output: Path, *, private_root: Path | None = None) -> Record:
     """Replace only a derived index; run directories and manifests stay immutable."""
+    import kabuki_replay_outputs
+
     rows: dict[str, Record] = {}
     output = output.absolute()
     ep.require(output.resolve() == output, "linked summary index")
+    if private_root is not None:
+        kabuki_replay_outputs.require_private_path(private_root, output)
     for folder in runs:
         folder = folder.absolute()
         ep.require(
             not output.is_relative_to(folder), "summary index must be outside immutable runs"
         )
-        manifest = verify_run(folder)
+        candidate, _ = read_json(ep.regular(folder, "output-manifest.json"))
+        ep.require(
+            candidate.get("mode") != "private-replay" or private_root is not None,
+            "private replay requires an explicitly private summary index",
+        )
+        if private_root is not None:
+            kabuki_replay_outputs.require_private_path(private_root, folder)
+        manifest = verify_run(folder, private_root=private_root)
         pin = file_pin(folder, "output-manifest.json")
         row: Record = {
             "run_id": manifest["run_id"],
@@ -615,6 +643,19 @@ def build_index(runs: list[Path], output: Path) -> Record:
             "eligible_studies": [],
             "held_or_failed_studies": len(manifest["studies"]),
         }
+        if manifest["mode"] == "private-replay":
+            row.update(
+                benchmark_result_eligible=manifest["benchmark_result_eligible"],
+                retained_benchmark_studies=[
+                    study["study_id"]
+                    for study in manifest["studies"]
+                    if study["benchmark_result_eligible"]
+                ],
+                held_or_failed_studies=sum(
+                    study["status"] in {"held", "failed"} for study in manifest["studies"]
+                ),
+                batch_inference_ineligible_studies=len(manifest["studies"]),
+            )
         ep.require(
             row["run_id"] not in rows or rows[row["run_id"]] == row,
             "conflicting immutable run identity",
@@ -623,19 +664,33 @@ def build_index(runs: list[Path], output: Path) -> Record:
     value = {
         "schema_version": 1,
         "record_type": "rare_disease_batch_index",
-        "scope": "derived locator index; held runs cannot supply inference inputs",
+        "scope": (
+            "private retained benchmark index; no cross-disease admission"
+            if private_root is not None
+            else "derived locator index; held runs cannot supply inference inputs"
+        ),
         "runs": [rows[key] for key in sorted(rows)],
     }
-    output.parent.mkdir(parents=True, exist_ok=True)
+    output.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
     with tempfile.TemporaryDirectory(dir=output.parent) as temporary:
         candidate = Path(temporary) / "index.json"
-        ep.write_json(candidate, value)
+        if private_root is not None:
+            import cohort_native_qc
+
+            cohort_native_qc.private_json(candidate, value)
+        else:
+            ep.write_json(candidate, value)
         candidate.replace(output)
     return value
 
 
 def stage_approved(run_dir: Path, approval_path: Path, output: Path) -> Record:
     """Create the existing publisher's allowlist, never upload or assume approval."""
+    candidate, _ = read_json(ep.regular(run_dir, "output-manifest.json"))
+    ep.require(
+        candidate.get("mode") != "private-replay",
+        "private replay outputs cannot enter the public release allowlist",
+    )
     manifest = verify_run(run_dir)
     approval, _ = read_json(approval_path)
     ep.require(
@@ -700,9 +755,11 @@ def main() -> None:
     finalize.add_argument("--run-id", required=True)
     verify = commands.add_parser("verify")
     verify.add_argument("--run", type=Path, required=True)
+    verify.add_argument("--private-root", type=Path)
     index = commands.add_parser("index")
     index.add_argument("--run", type=Path, action="append", required=True)
     index.add_argument("--output", type=Path, required=True)
+    index.add_argument("--private-root", type=Path)
     stage = commands.add_parser("stage-approved")
     stage.add_argument("--run", type=Path, required=True)
     stage.add_argument("--approval", type=Path, required=True)
@@ -713,9 +770,9 @@ def main() -> None:
     elif args.command == "finalize":
         result = finalize_orchestration(ROOT, args.run, args.run_id)
     elif args.command == "verify":
-        result = verify_run(args.run)
+        result = verify_run(args.run, private_root=args.private_root)
     elif args.command == "index":
-        result = build_index(args.run, args.output)
+        result = build_index(args.run, args.output, private_root=args.private_root)
     else:
         result = stage_approved(args.run, args.approval, args.output)
     print(

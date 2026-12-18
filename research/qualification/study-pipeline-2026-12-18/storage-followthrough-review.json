@@ -1,0 +1,217 @@
+{
+  "schema_version": 1,
+  "record_type": "pr395_storage_contribution_review",
+  "reviewer": "/root/medallion_audit",
+  "review_mode": "actual source comparison and independent executed regression tests",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 395,
+  "base_revision": "db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5",
+  "scope": "Six-file additive contribution: one real published-provenance transport regression, its exact retained fixture, two work-package ownership edits and the source-bound PR392 storage closure.",
+  "disposition": "The bounded contribution passes independent functional, preservation and ownership review. The sole wording finding was repaired and verified. Complete fresh native/hosted/current-main receiving remains required.",
+  "reviewer_independence": "The reviewer did not author the new PR395 transport test, production implementation or ownership changes. The reviewer previously authored the initial separate PR392 closure record; inspection of that authored record here is source/evidence reconciliation, not a second independent authorship review.",
+  "source_manifest": {
+    "conductor/work-packages/WP-ASSURANCE-01.json": {
+      "bytes": 51630,
+      "sha256": "f9fd9e3747b33b31e82cf1e4c167f269f0b57ae730534290b720652e140780bd"
+    },
+    "conductor/work-packages/WP-RD-ORCHESTRATION-01.json": {
+      "bytes": 22941,
+      "sha256": "2769883b9749bd1ad05561b0aa979a1b4fc43e8cf54266839a981e117e86efe6"
+    },
+    "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json": {
+      "bytes": 9388,
+      "sha256": "90b34238320aef7ff3616566c3a3f690a7c924fc857115de6f04cb75a5935b4b"
+    },
+    "research/qualification/storage-evolution-2026-12-18/receiving-main.json": {
+      "bytes": 19614,
+      "sha256": "cd2c50826443d3df28c739ac7645715a4186cecc80ffe4291d19a5d93372ff34"
+    },
+    "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json": {
+      "bytes": 5942,
+      "sha256": "e99fa506feff530d3fc18153cfca92cc8afc01ef791bbbe52942640f6c9f93b8"
+    },
+    "tools/hf-release/tests/test_pipeline.py": {
+      "bytes": 82390,
+      "sha256": "0d9ff48071be8083816fca0930dadd429967258761acc2dbcf0bcb674c432d1e"
+    }
+  },
+  "findings": [
+    {
+      "id": "PR395-STORAGE-01",
+      "severity": "nonblocking documentation",
+      "status": "repaired and verified",
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "observation": "The final exclusion says the new storage contribution 'is received within existing PR395 at parent db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5'. At this review it is an uncommitted additive candidate on that parent, with new native/hosted receiving still required.",
+      "recommended_change": "Use 'is prepared for integration within existing PR395 on parent db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5' or equally precise preparation wording. Keep actual PR392 received status unchanged.",
+      "functional_impact": "None; the package remains active and its acceptance rules already require the missing gates.",
+      "verified_wording": "18 December storage contribution is prepared for integration within existing PR395 on parent db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5. Its earlier separate local repair is superseded by this existing candidate, not published as a competing PR. Only the transport test reservation transfers from Assurance. Storage PR392 is received from its actual evidence and releases its active reservations. The original source-contract package remains received. No PR391 intake, separate 47-entry plan, explicit reuse-mode rewrite, new backend, publication or scientific admission is introduced.",
+      "verified_package_sha256": "2769883b9749bd1ad05561b0aa979a1b4fc43e8cf54266839a981e117e86efe6"
+    }
+  ],
+  "execution": [
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s tools/hf-release/tests -p test_pipeline.py -v",
+      "cwd": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-pr395",
+      "exit_code": 0,
+      "tests_run": 62,
+      "status": "passed",
+      "output": "test_bundle_rejects_extra_missing_or_mutated_files_and_source_bindings (test_pipeline.OutputTransportTests.test_bundle_rejects_extra_missing_or_mutated_files_and_source_bindings) ... ok\ntest_bundle_snapshots_are_bytes_and_require_current_semantic_validation (test_pipeline.OutputTransportTests.test_bundle_snapshots_are_bytes_and_require_current_semantic_validation) ... ok\ntest_cli_can_publish_all_held_bundle_with_no_input_receipts (test_pipeline.OutputTransportTests.test_cli_can_publish_all_held_bundle_with_no_input_receipts) ... ok\ntest_failed_attempts_are_retained_separately_without_blocking_retry (test_pipeline.OutputTransportTests.test_failed_attempts_are_retained_separately_without_blocking_retry) ... ok\ntest_immutable_output_publication_and_new_source_retry_preserve_original_run (test_pipeline.OutputTransportTests.test_immutable_output_publication_and_new_source_retry_preserve_original_run) ... ok\ntest_output_allowlist_rejects_invalid_types_duplicates_paths_and_limits (test_pipeline.OutputTransportTests.test_output_allowlist_rejects_invalid_types_duplicates_paths_and_limits) ... ok\ntest_output_dry_run_private_repo_and_failed_readback_receipt (test_pipeline.OutputTransportTests.test_output_dry_run_private_repo_and_failed_readback_receipt) ... ok\ntest_output_inventory_rejects_unregistered_paths_and_excessive_batches (test_pipeline.OutputTransportTests.test_output_inventory_rejects_unregistered_paths_and_excessive_batches) ... ok\ntest_output_orphans_extra_files_and_partial_commits_fail_closed (test_pipeline.OutputTransportTests.test_output_orphans_extra_files_and_partial_commits_fail_closed) ... ok\ntest_output_readback_reuses_single_immutable_inventory (test_pipeline.OutputTransportTests.test_output_readback_reuses_single_immutable_inventory) ... ok\ntest_output_remote_hash_identity_and_semantics_are_verified_before_dedup (test_pipeline.OutputTransportTests.test_output_remote_hash_identity_and_semantics_are_verified_before_dedup) ... ok\ntest_official_download_is_explicitly_public_and_pinned (test_pipeline.PublicReadTests.test_official_download_is_explicitly_public_and_pinned) ... ok\ntest_committed_plan_pins_all_source_manifests_and_tracked_payloads (test_pipeline.RealValidatorTransportTests.test_committed_plan_pins_all_source_manifests_and_tracked_payloads) ... ok\ntest_current_and_historical_validation_bind_real_all_held_bundle (test_pipeline.RealValidatorTransportTests.test_current_and_historical_validation_bind_real_all_held_bundle) ... ok\ntest_published_venom_identity_rejects_changed_and_missing_remote_objects (test_pipeline.RealValidatorTransportTests.test_published_venom_identity_rejects_changed_and_missing_remote_objects) ... ok\ntest_cleanup_cli_is_scoped_to_input_publication (test_pipeline.TransportTests.test_cleanup_cli_is_scoped_to_input_publication) ... ok\ntest_cleanup_keeps_no_fetch_and_already_published_cache (test_pipeline.TransportTests.test_cleanup_keeps_no_fetch_and_already_published_cache) ... ok\ntest_cleanup_releases_budget_before_the_next_registered_release (test_pipeline.TransportTests.test_cleanup_releases_budget_before_the_next_registered_release) ... ok\ntest_cleanup_retains_changed_files_and_symlinks_after_verified_publication (test_pipeline.TransportTests.test_cleanup_retains_changed_files_and_symlinks_after_verified_publication) ... ok\ntest_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success (test_pipeline.TransportTests.test_cleanup_unlink_and_measurement_errors_do_not_hide_remote_success) ... ok\ntest_cli_reports_selection_errors_and_does_not_overwrite_sources (test_pipeline.TransportTests.test_cli_reports_selection_errors_and_does_not_overwrite_sources) ... ok\ntest_download_rejects_unverified_selection_revision_and_consumer (test_pipeline.TransportTests.test_download_rejects_unverified_selection_revision_and_consumer) ... ok\ntest_dry_run_does_not_commit_and_input_mutation_fails_before_commit (test_pipeline.TransportTests.test_dry_run_does_not_commit_and_input_mutation_fails_before_commit) ... ok\ntest_external_fetch_uses_the_same_exclusive_bounded_downloader (test_pipeline.TransportTests.test_external_fetch_uses_the_same_exclusive_bounded_downloader) ... ok\ntest_external_sources_accept_only_fixed_urls_and_provider_checksums (test_pipeline.TransportTests.test_external_sources_accept_only_fixed_urls_and_provider_checksums) ... ok\ntest_historical_release_missing_or_unavailable_is_held (test_pipeline.TransportTests.test_historical_release_missing_or_unavailable_is_held) ... ok\ntest_historical_release_verifies_existing_objects_without_republication (test_pipeline.TransportTests.test_historical_release_verifies_existing_objects_without_republication) ... ok\ntest_hub_throttle_status_is_preserved_at_both_inventory_boundaries (test_pipeline.TransportTests.test_hub_throttle_status_is_preserved_at_both_inventory_boundaries) ... ok\ntest_inventory_marks_absent_without_hiding_a_conflict (test_pipeline.TransportTests.test_inventory_marks_absent_without_hiding_a_conflict) ... ok\ntest_known_transient_source_errors_retry_once_and_return_created_identity (test_pipeline.TransportTests.test_known_transient_source_errors_retry_once_and_return_created_identity) ... ok\ntest_legacy_catalogue_can_only_be_reused_at_a_pinned_revision (test_pipeline.TransportTests.test_legacy_catalogue_can_only_be_reused_at_a_pinned_revision) ... ok\ntest_lfs_inventory_uses_declared_hash_without_refetching_archives (test_pipeline.TransportTests.test_lfs_inventory_uses_declared_hash_without_refetching_archives) ... ok\ntest_missing_external_source_is_fetched_once_and_regular_blob_is_reverified (test_pipeline.TransportTests.test_missing_external_source_is_fetched_once_and_regular_blob_is_reverified) ... ok\ntest_new_release_then_new_source_head_preserves_original_provenance (test_pipeline.TransportTests.test_new_release_then_new_source_head_preserves_original_provenance) ... ok\ntest_nontransient_source_errors_do_not_retry_or_expose_details (test_pipeline.TransportTests.test_nontransient_source_errors_do_not_retry_or_expose_details) ... ok\ntest_notice_replacement_requires_exact_reviewed_preimage (test_pipeline.TransportTests.test_notice_replacement_requires_exact_reviewed_preimage) ... ok\ntest_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache (test_pipeline.TransportTests.test_opt_in_cleanup_preserves_existing_files_and_deduplicates_new_cache) ... ok\ntest_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback (test_pipeline.TransportTests.test_opt_in_cleanup_retains_dry_run_and_failed_commit_or_readback) ... ok\ntest_parent_conflict_private_repo_and_postcommit_failure_are_retained (test_pipeline.TransportTests.test_parent_conflict_private_repo_and_postcommit_failure_are_retained) ... ok\ntest_partial_conflict_and_unavailable_input_are_distinct (test_pipeline.TransportTests.test_partial_conflict_and_unavailable_input_are_distinct) ... ok\ntest_partial_exact_release_adds_only_missing_paths (test_pipeline.TransportTests.test_partial_exact_release_adds_only_missing_paths) ... ok\ntest_post_publication_disk_measurement_failure_preserves_verified_result (test_pipeline.TransportTests.test_post_publication_disk_measurement_failure_preserves_verified_result) ... ok\ntest_provenance_and_manifest_conflicts_never_get_rewritten (test_pipeline.TransportTests.test_provenance_and_manifest_conflicts_never_get_rewritten) ... ok\ntest_real_bounded_downloader_reports_ownership_for_verified_cleanup (test_pipeline.TransportTests.test_real_bounded_downloader_reports_ownership_for_verified_cleanup) ... ok\ntest_registered_plan_rejects_bad_identity_paths_pins_and_consumers (test_pipeline.TransportTests.test_registered_plan_rejects_bad_identity_paths_pins_and_consumers) ... ok\ntest_remote_record_bounds_are_checked_before_and_after_download (test_pipeline.TransportTests.test_remote_record_bounds_are_checked_before_and_after_download) ... ok\ntest_remote_record_reuses_immutable_metadata_and_checks_bytes (test_pipeline.TransportTests.test_remote_record_reuses_immutable_metadata_and_checks_bytes) ... ok\ntest_reviewed_source_files_require_exact_url_size_and_sha256 (test_pipeline.TransportTests.test_reviewed_source_files_require_exact_url_size_and_sha256) ... ok\ntest_selected_download_rechecks_remote_and_preserves_existing_exact_files (test_pipeline.TransportTests.test_selected_download_rechecks_remote_and_preserves_existing_exact_files) ... ok\ntest_selected_download_uses_verified_release_pin_not_repeated_remote_metadata (test_pipeline.TransportTests.test_selected_download_uses_verified_release_pin_not_repeated_remote_metadata) ... ok\ntest_small_non_lfs_download_checks_expected_size_hash_and_blob (test_pipeline.TransportTests.test_small_non_lfs_download_checks_expected_size_hash_and_blob) ... ok\ntest_source_checkout_requires_exact_identity_and_clean_tracked_sources (test_pipeline.TransportTests.test_source_checkout_requires_exact_identity_and_clean_tracked_sources) ... ok\ntest_source_disk_budget_counts_only_uncached_files_and_retains_them (test_pipeline.TransportTests.test_source_disk_budget_counts_only_uncached_files_and_retains_them) ... ok\ntest_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged (test_pipeline.TransportTests.test_source_disk_budget_leaves_no_fetch_and_warm_paths_unchanged) ... ok\ntest_source_disk_budget_rejects_whole_release_before_any_fetch (test_pipeline.TransportTests.test_source_disk_budget_rejects_whole_release_before_any_fetch) ... ok\ntest_source_disk_budget_retains_dry_run_and_failed_publication_cache (test_pipeline.TransportTests.test_source_disk_budget_retains_dry_run_and_failed_publication_cache) ... ok\ntest_source_http_failure_is_safe_and_independent_releases_continue (test_pipeline.TransportTests.test_source_http_failure_is_safe_and_independent_releases_continue) ... ok\ntest_source_retries_never_overwrite_an_existing_partial_or_mismatched_cache (test_pipeline.TransportTests.test_source_retries_never_overwrite_an_existing_partial_or_mismatched_cache) ... ok\ntest_source_retry_exhaustion_retains_all_attempts_and_next_release_continues (test_pipeline.TransportTests.test_source_retry_exhaustion_retains_all_attempts_and_next_release_continues) ... ok\ntest_strict_json_and_digests_fail_closed (test_pipeline.TransportTests.test_strict_json_and_digests_fail_closed) ... ok\ntest_transient_hub_commit_failure_is_never_retried_by_source_retry (test_pipeline.TransportTests.test_transient_hub_commit_failure_is_never_retried_by_source_retry) ... ok\ntest_transient_source_failure_restarts_only_its_own_partial_and_preserves_cleanup (test_pipeline.TransportTests.test_transient_source_failure_restarts_only_its_own_partial_and_preserves_cleanup) ... ok\n\n----------------------------------------------------------------------\nRan 62 tests in 0.935s\n\nOK\n"
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_historical_release_source -v",
+      "cwd": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-pr395",
+      "exit_code": 0,
+      "tests_run": 3,
+      "status": "passed",
+      "output": "test_frozen_source_verifies_original_bytes_after_worktree_change (scripts.tests.test_historical_release_source.HistoricalReleaseSourceTests.test_frozen_source_verifies_original_bytes_after_worktree_change) ... ok\ntest_post_publication_manifest_rebinding_is_rejected_before_git_access (scripts.tests.test_historical_release_source.HistoricalReleaseSourceTests.test_post_publication_manifest_rebinding_is_rejected_before_git_access) ... ok\ntest_registered_release_preserves_actual_published_manifest_and_sources (scripts.tests.test_historical_release_source.HistoricalReleaseSourceTests.test_registered_release_preserves_actual_published_manifest_and_sources) ... ok\n\n----------------------------------------------------------------------\nRan 3 tests in 0.044s\n\nOK\n"
+    }
+  ],
+  "regression_assessment": {
+    "new_test": "RealValidatorTransportTests.test_published_venom_identity_rejects_changed_and_missing_remote_objects",
+    "source_test_sha256": "0d9ff48071be8083816fca0930dadd429967258761acc2dbcf0bcb674c432d1e",
+    "existing_test_ast_preserved": true,
+    "real_provenance_sha256": "e99fa506feff530d3fc18153cfca92cc8afc01ef791bbbe52942640f6c9f93b8",
+    "original_fixture_bytes_preserved": true,
+    "controls": [
+      "Successful immutable input inspection using the original published provenance",
+      "Changed release manifest bytes rejected",
+      "Changed original T06 script bytes rejected",
+      "Changed original T06 test bytes rejected",
+      "Valid provenance JSON with a mismatched manifest digest rejected",
+      "Missing remote manifest rejected",
+      "No Hub commit calls and no source-cache directory created"
+    ],
+    "semantics": "The regression calls inspect_input on an offline Hub double at the immutable revision. It neither changes the committed publication mode nor claims to test an upload. The original guarded historical publication tests remain unchanged and also passed.",
+    "scope_limit": "No live Hub readback or full-current-candidate native acceptance is inferred from this local suite."
+  },
+  "preservation": {
+    "protected_parent_paths": {
+      "research/experiments/pipeline.json": "523df3f03590da626c8e162993a410585f5867af9166640344de5b8075b299a8",
+      "research/experiments/source-dispositions.json": "2d473542a63023044180181e25125b885c5a862bffb7c5a1f85e9980e8cccad7",
+      "research/study-evidence/studies.json": "ee7eba3fdc512ea2c30299e31713f6d3b2b6bac6108c9917438d2e1e0d13df7b",
+      "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json": "90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9",
+      "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json": "96c9a30ad94561918772c7fa175dcf3465732fc874c5e336a118cd8c03661307",
+      "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json": "e77015c3bafb5e07ffcb8febe46f82329db664cec730d57297413b07715c8cbf",
+      "research/qualification/study-pipeline-2026-12-18/private-output-receiving.json": "535d636a51c3702ed650c1de266c4df23918f8fd8f9b403cbc3a2605d535e46b",
+      "research/releases/2026-12-13-venom-source-contracts/manifest.json": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+      "scripts/historical_release_source.py": "4555eaae209aaae5d20dd4a5ade557084daabbbe730dd244a38359248aa2edb0",
+      "scripts/tests/test_historical_release_source.py": "9f072a1d6cf332aae24f55ee71dac1d80e41daf7f4c002c822a504d3288a8d2b",
+      "scripts/studies_orchestrator.py": "4ea70089fa3b2d1d4a2879655c7eb75b12bc9c7307fccbc27c77f3db9fc08e20",
+      "scripts/rare_disease_batch.py": "c7d5f8c9664dbb2adbd5f76195991952262e2e813d2275d860091c65d24d34da",
+      "scripts/kabuki_replay_outputs.py": "3c4b2cf719cd22d139dc0c10540a2b84cbbe2d8d16af0b5f360eca50b6d2d645",
+      "scripts/cii_renovate_readiness.py": "146dc437f309703b1dcb329e4c7e93a8bc08db28d0ba957388fd122696b4cb10",
+      "scripts/a02_supply_chain_audit.py": "84a5323bac1e821d170993d033a999f1da1537eb9c48615cf8a5341f0a14b0fc",
+      "tools/hf-release/pipeline.py": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+      "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "conductor/dependencies.json": "f2c34fb6735db4e0f80d7c520a7ab922ea975b315bb8bf24a39aecab5fce886e",
+      "conductor/work-packages/WP-VENOM-SOURCE-CONTRACTS-02.json": "d8d60b22a34c66c03a5d4f31e6b6283ef880509cb13322af62ff25f52419dc5a"
+    },
+    "verification_method": "Compared each listed path byte-for-byte with git show db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5:path; inspected the complete tracked and untracked delta to confirm only the six listed source paths.",
+    "production_plan_graph_and_science_unchanged": true,
+    "source_fix_and_stronger_history_tests_unchanged": true,
+    "new_test_only_ast_change": true,
+    "pr391_intake_not_imported": true,
+    "standalone_duplicate_core_patch_not_imported": true,
+    "historical_VENOM_package_remains_received": true,
+    "current_plan_sha256": "523df3f03590da626c8e162993a410585f5867af9166640344de5b8075b299a8",
+    "current_catalogue_and_graph_bindings_preserved": true
+  },
+  "metadata": {
+    "package_review": {
+      "WP-ASSURANCE-01": {
+        "status_before": "active",
+        "status_after": "active",
+        "removed_reservations": [
+          "tools/hf-release/tests/test_pipeline.py"
+        ],
+        "added_reservations": [],
+        "original_evidence_entries_preserved": 33,
+        "current_evidence_entries": 33
+      },
+      "WP-RD-ORCHESTRATION-01": {
+        "status_before": "active",
+        "status_after": "active",
+        "removed_reservations": [],
+        "added_reservations": [
+          "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+          "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+          "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json",
+          "research/qualification/study-pipeline-2026-12-18/storage-followthrough-review.json",
+          "research/qualification/study-pipeline-2026-12-18/storage-followthrough.json",
+          "tools/hf-release/tests/test_pipeline.py"
+        ],
+        "original_evidence_entries_preserved": 16,
+        "current_evidence_entries": 17
+      },
+      "WP-T09-STORAGE-QUALIFICATION-01": {
+        "status_before": "active",
+        "status_after": "received",
+        "removed_reservations": [],
+        "added_reservations": [],
+        "original_evidence_entries_preserved": 26,
+        "current_evidence_entries": 28
+      }
+    },
+    "package_count": 99,
+    "active_ownership_overlaps": [],
+    "method": "Read all active/in_progress writer paths and compare exact and directory-prefix reservations. Verify all evidence hashes in the three changed work packages and their preserved original evidence prefixes.",
+    "storage_receipt_sha256": "cd2c50826443d3df28c739ac7645715a4186cecc80ffe4291d19a5d93372ff34",
+    "storage_original_blobs_matching_parent": 31,
+    "storage_ownership": "The storage package retains historical writer declarations. Received status releases its active reservations, and only the two closure paths are reserved by the existing orchestration integrator.",
+    "storage_acceptance_boundary": "PR392 acceptance remains distinct from this candidate and from its historical publisher failure. The receiving record's delivery unit now names WP-RD-ORCHESTRATION-01.",
+    "library_archive_version": "The receiving record explicitly names version 2; the underlying archive size/hash is unchanged from the previously independently inspected local evidence. This review did not query Library metadata again."
+  },
+  "parent_baseline": {
+    "scope": "Pre-contribution hosted baseline; failed staged native replay, not acceptance",
+    "run_id": 50273607481,
+    "run_attempt": 1,
+    "head_revision": "db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5",
+    "merge_revision": "38ae359e1409f515742b27fe06cb017de6954640",
+    "merge_tree": "a124a63279e6f52dc906bf3aafa9e13c6be2a5db",
+    "receipt_source_revision": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+    "source_binding": "The retained hosted replay staged the candidate on its base. Its receipt names the base and candidate source fingerprint; it is not a clean head-checkout receipt.",
+    "artifact": {
+      "sha256": "6ad8f679ef70da25cc9ec0013f20e00802813536780164638f3c286ea795f723",
+      "bytes": 419188,
+      "crc": "passed",
+      "receipt_matches_extracted": true,
+      "receipt_sha256": "b49fede2b303bb3f9bd706fe5bf5a3f08ee4dd0c591d893cce1c306134e22035",
+      "checks": 44,
+      "passed": 43,
+      "failed_checks": [
+        "history-secrets"
+      ]
+    },
+    "summary_path": "artifacts/storage-contribution/pr395-parent-baseline-summary.json",
+    "summary_sha256": "0c21b92a80f788dcfe68abcb305702369548b3d51fd1d670796ee74935b80a7d",
+    "receipt_source_tree_sha256": "dd1fc617351e566d6d31eeb2ac0bd68ce1a6bf61937268aaf7d2f45efb6f23d9",
+    "status": "failed",
+    "native_hook_acceptance": false,
+    "historical_secret_finding": "Unresolved in the retained baseline. This review did not inspect or expose secret values, alter scanner policy or convert its failure into success."
+  },
+  "remaining_acceptance": [
+    "Recheck the live PR395 head lease before integrating the additive contribution; this review binds local parent db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5 and does not establish current remote ownership.",
+    "Qualify the complete API-staged candidate through the actual installed native hook and all required hosted gates, preserving the existing history-secrets failure until resolved through the existing process.",
+    "Observe changed-blob and receiving-main results before claiming candidate delivery or a new publication outcome."
+  ],
+  "limitations": [
+    "The two earlier unavailable full local preparations and the exact parent's failed hosted baseline remain historical failures. No new full local run was performed.",
+    "This review covers the six source paths present at inspection. Root will add current contribution/review/readback evidence afterward; those additions and the final candidate still require their stated complete verification.",
+    "No production backend, publication mode, graph plan, source disposition, numerical or scientific gate was changed by this contribution.",
+    "No source file, branch, remote reference, publication or external message was changed by this reviewer. Only the requested artifact review file was written."
+  ],
+  "post_test_metadata_repair": {
+    "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+    "before": {
+      "bytes": 22925,
+      "sha256": "da82a34cb8e1400528ff915f2937c98116cbc557437582131c25a518db082baa"
+    },
+    "after": {
+      "bytes": 22941,
+      "sha256": "2769883b9749bd1ad05561b0aa979a1b4fc43e8cf54266839a981e117e86efe6"
+    },
+    "change": "Contribution status wording only; prepared for integration replaces premature received wording.",
+    "test_fixture_and_other_reviewed_source_bytes_unchanged": true,
+    "tests_not_rerun_for_wording_only_change": true
+  }
+}

@@ -7,8 +7,9 @@ import hashlib
 import subprocess
 from pathlib import Path
 
-# Exact pre-repair main revision and independently checked manifest/source identities.
+# Exact historical sources and independently checked published manifest identities.
 REVISION = "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2"
+VENOM_SOURCE_REVISION = "8f0fbe9ae27120325a006c78bed83d1f714f1ec6"
 PINS: dict[tuple[str, str], tuple[str, str, int, str, str]] = {
     (
         "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
@@ -22,13 +23,23 @@ PINS: dict[tuple[str, str], tuple[str, str, int, str, str]] = {
     ),
     (
         "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+        "scripts/t06_toxicology_reference_audit.py",
+    ): (
+        "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+        VENOM_SOURCE_REVISION,
+        15218,
+        "65fd28996aee50c96154a763fd47d91cb10c2bda0505dd8c6d36e2c88d87721a",
+        "489c3ebc960554b777800631499abe364806fdaa",
+    ),
+    (
+        "research/releases/2026-12-13-venom-source-contracts/manifest.json",
         "scripts/tests/test_t06_toxicology_reference_audit.py",
     ): (
-        "a6b0bcbd64b451bdf86a5eaf0dc6d9a9e76f5f4b2e317c816f65fede8f70b1d9",
-        REVISION,
-        15332,
-        "6d5d1e3feee3c8dd179ed62003124176698f3c426704922471bdbea2315d18e0",
-        "ff9d0fe4f28a2757f55e308fc568fb89ee7b9c63",
+        "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+        VENOM_SOURCE_REVISION,
+        15060,
+        "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+        "11d6bad9b259b7d4a5682102d818ece5c029788c",
     ),
 }
 

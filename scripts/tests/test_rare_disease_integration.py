@@ -16,23 +16,16 @@ from unittest.mock import patch
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import rare_disease_batch as batch
 import studies_orchestrator as orchestration
-from rare_disease_historical_fixture import (
-    CATALOGUE_PATH,
-    HUB_PATH,
-    catalogue_source_root,
-    graph_source_context,
-)
 
 ROOT = batch.ROOT
-CATALOGUE = ROOT / "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json"
-# Historical whole-release evidence is a fixture, not a fresh source-bound
-# cohort inspection. Scoped current-checkout receipts have separate regressions.
+CATALOGUE = ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json"
+# Historical whole-release evidence seeds an explicitly synthetic current-plan
+# fixture below. It remains unchanged and is never a fresh Hub observation.
+# Scoped current-checkout receipts have separate regressions.
 HUB = (
     ROOT
     / "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.whole-release.json"
 )
-
-_DEFAULT = object()
 
 
 class RareDiseaseIntegrationTests(unittest.TestCase):
@@ -43,22 +36,32 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         cls.environment = patch.dict(os.environ, {"GITHUB_ACTIONS": "false"})
         cls.environment.start()
         cls.addClassCleanup(cls.environment.stop)
-        cls.source_root = catalogue_source_root(
-            ROOT, Path(cls.workspace.name).resolve() / "historical-source"
-        )
-        cls.enterClassContext(graph_source_context(cls.source_root))
-        cls.catalogue = cls.source_root / CATALOGUE_PATH
-        cls.hub = cls.source_root / HUB_PATH
         cls.base = Path(cls.workspace.name).resolve() / "unsealed-public-run"
-        cls.catalogue_sha = batch.ep.digest(cls.catalogue.read_bytes())
+        cls.catalogue_sha = batch.ep.digest(CATALOGUE.read_bytes())
+        cls.hub = Path(cls.workspace.name).resolve() / "invented-current-plan-inventory.json"
+        retained = cls.read(HUB)
+        plan = orchestration.pin(ROOT, orchestration.PLAN)["sha256"]
+        _, _, releases = orchestration.source_selection(ROOT)
+        for entry in retained["releases"]:
+            release = releases[entry["release_id"]]
+            if entry.get("status") == "remote_verified":
+                manifest = cls.read(ROOT / release["manifest"]["path"])
+                assert entry["manifest_sha256"] == release["manifest"]["sha256"]
+                assert [batch.ep.object_pin(row, receipt=True) for row in entry["objects"]] == [
+                    batch.ep.object_pin(row, receipt=False) for row in manifest["objects"]
+                ]
+            entry["plan_sha256"] = plan
+        retained["plan_sha256"] = plan
+        retained["fixture_scope"] = "invented current-plan binding; no fresh network observation"
+        cls.save(cls.hub, retained)
         with patch.object(
             orchestration, "private_adapters", side_effect=AssertionError("native work forbidden")
         ):
             orchestration.run(
-                cls.source_root,
+                ROOT,
                 cls.base,
                 inventory=cls.hub,
-                catalogue=cls.catalogue,
+                catalogue=CATALOGUE,
                 catalogue_sha256=cls.catalogue_sha,
             )
 
@@ -84,27 +87,45 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
     def catalogue_fixture(self, change):
         # The production receiver requires catalogue locators inside its source
         # root. These temporary, ignored fixtures never alter the reviewed file.
-        parent = self.source_root / "artifacts/verification"
+        parent = ROOT / "artifacts/verification"
         parent.mkdir(parents=True, exist_ok=True)
         temporary = tempfile.TemporaryDirectory(prefix="rd-integration-", dir=parent)
         self.addCleanup(temporary.cleanup)
         path = Path(temporary.name) / "invented-catalogue.json"
-        document = self.read(self.catalogue)
+        document = self.read(CATALOGUE)
         change(document)
         self.save(path, document)
         return path, batch.ep.digest(path.read_bytes())
 
-    def freeze(self, catalogue=_DEFAULT, expected=None, inventory=_DEFAULT):
-        if catalogue is _DEFAULT:
-            catalogue = self.catalogue
-        if inventory is _DEFAULT:
-            inventory = self.hub
+    def freeze(self, catalogue=CATALOGUE, expected=None, inventory=None):
         return orchestration.freeze(
-            self.source_root,
-            inventory,
+            ROOT,
+            self.hub if inventory is None else inventory,
             catalogue=catalogue,
             catalogue_sha256=self.catalogue_sha if expected is None else expected,
         )
+
+    def test_historical_plan_receipt_remains_stale_without_fixture_projection(self):
+        retained = self.read(HUB)
+        fixture = self.read(self.hub)
+        self.assertNotIn("fixture_scope", retained)
+        self.assertNotEqual(retained["plan_sha256"], fixture["plan_sha256"])
+        with self.assertRaisesRegex(ValueError, "stale inventory plan"):
+            self.freeze(inventory=HUB)
+
+    def test_current_plan_rejects_historical_catalogue_evidence(self):
+        for name in (
+            "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
+            "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+        ):
+            with self.subTest(catalogue=name):
+                catalogue = ROOT / name
+                with self.assertRaisesRegex(ValueError, "catalogue source binding changed"):
+                    orchestration.freeze(
+                        ROOT,
+                        catalogue=catalogue,
+                        catalogue_sha256=batch.ep.digest(catalogue.read_bytes()),
+                    )
 
     def replace_frozen_and_derived_status(self, frozen):
         body = {key: value for key, value in frozen.items() if key != "freeze_id"}
@@ -124,7 +145,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
 
     def test_all_catalogue_and_definition_sources_are_pinned_and_checked_for_dirt(self):
         frozen = self.freeze()
-        expected = {row["path"] for row in self.read(self.catalogue)["source_bindings"]}
+        expected = {row["path"] for row in self.read(CATALOGUE)["source_bindings"]}
         definitions = frozen["evidence_definitions"]
         expected.add(definitions["publication_plan_source"]["path"])
         expected.update(stage["source"]["protocol_path"] for stage in definitions["stages"])
@@ -151,14 +172,6 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
                 ):
                     self.freeze()
 
-    def test_current_plan_rejects_old_inventory_and_catalogue_evidence(self):
-        with self.assertRaisesRegex(ValueError, "stale inventory plan"):
-            orchestration.freeze(
-                ROOT, HUB, catalogue=CATALOGUE, catalogue_sha256=self.catalogue_sha
-            )
-        with self.assertRaisesRegex(ValueError, "catalogue source binding changed"):
-            orchestration.freeze(ROOT, catalogue=CATALOGUE, catalogue_sha256=self.catalogue_sha)
-
     def test_actual_public_run_seals_existing_artifacts_and_separate_index(self):
         frozen = self.read(self.run_dir / "frozen-inventory.json")
         self.assertLess(
@@ -180,9 +193,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
             ),
             patch.object(batch, "run", side_effect=AssertionError("second scheduler forbidden")),
         ):
-            result = batch.finalize_orchestration(
-                self.source_root, self.run_dir, "integration-public"
-            )
+            result = batch.finalize_orchestration(ROOT, self.run_dir, "integration-public")
         self.assertEqual(batch.verify_run(self.run_dir), result)
         self.assertEqual(result["orchestration"]["freeze_id"], frozen["freeze_id"])
         self.assertEqual(result["graph_revision"], frozen["evidence_graph"]["graph_revision"])
@@ -218,7 +229,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
     def test_identical_objects_can_be_bound_at_different_immutable_hub_revisions(self):
         arrival = self.read(self.hub)
         arrival["hub_revision"] = "a" * 40
-        _, _, releases = orchestration.source_selection(self.source_root)
+        _, _, releases = orchestration.source_selection(ROOT)
         for entry in arrival["releases"]:
             if entry["release_id"] in releases:
                 registration = releases[entry["release_id"]]["registration"]
@@ -234,7 +245,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         self.assertNotEqual(
             frozen["catalogue_cohorts"]["GSE97362"]["catalogue_hub_revision"], "a" * 40
         )
-        orchestration.verify_freeze(self.source_root, frozen)
+        orchestration.verify_freeze(ROOT, frozen)
 
     def test_wrong_catalogue_hash_or_changed_source_binding_rejects(self):
         with self.assertRaisesRegex(ValueError, "catalogue digest"):
@@ -284,12 +295,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
             frozen_path = output / "frozen-inventory.json"
             if frozen_path.exists():
                 freeze_id = self.read(frozen_path)["freeze_id"]
-                path = (
-                    self.source_root
-                    / "data/silver/orchestration-attempts"
-                    / freeze_id
-                    / output.name
-                )
+                path = ROOT / "data/silver/orchestration-attempts" / freeze_id / output.name
                 shutil.rmtree(path, ignore_errors=True)
 
         self.addCleanup(cleanup_attempt)
@@ -299,7 +305,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
             return_value=({}, orchestration.held("invented_boundary_double")),
         ) as native:
             result = orchestration.run(
-                self.source_root,
+                ROOT,
                 output,
                 mode="execute-private",
                 inventory=self.hub,
@@ -329,13 +335,13 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
     def test_frozen_inputs_cannot_be_combined_with_replacement_catalogue(self):
         with self.assertRaisesRegex(ValueError, "catalogue must come from the frozen"):
             orchestration.run(
-                self.source_root,
+                ROOT,
                 self.folder / "conflicting-inputs",
                 frozen_inventory=self.run_dir / "frozen-inventory.json",
                 frozen_inventory_sha256=batch.file_pin(self.run_dir, "frozen-inventory.json")[
                     "sha256"
                 ],
-                catalogue=self.catalogue,
+                catalogue=CATALOGUE,
                 catalogue_sha256=self.catalogue_sha,
             )
 
@@ -351,7 +357,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
                 change(value)
                 self.save(directory / name, value)
                 with self.assertRaises(ValueError):
-                    batch.finalize_orchestration(self.source_root, directory, "changed-status")
+                    batch.finalize_orchestration(ROOT, directory, "changed-status")
 
     def test_rehashed_semantic_freeze_still_requires_canonical_definitions(self):
         frozen = self.read(self.run_dir / "frozen-inventory.json")
@@ -360,7 +366,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         )
         self.replace_frozen_and_derived_status(frozen)
         with self.assertRaisesRegex(ValueError, "frozen definition differs"):
-            batch.finalize_orchestration(self.source_root, self.run_dir, "changed-freeze")
+            batch.finalize_orchestration(ROOT, self.run_dir, "changed-freeze")
 
     def test_changed_design_report_is_rejected_before_sealing(self):
         path = self.run_dir / "studies/E2/design-report.json"
@@ -368,7 +374,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         value["reasons"] = []
         self.save(path, value)
         with self.assertRaisesRegex(ValueError, "design .*differ"):
-            batch.finalize_orchestration(self.source_root, self.run_dir, "changed-design")
+            batch.finalize_orchestration(ROOT, self.run_dir, "changed-design")
 
     def test_derived_design_exports_must_match_frozen_design_before_sealing(self):
         for name in ("eligible-samples.tsv", "exclusions.tsv", "design-00.tsv", "contrasts.json"):
@@ -377,7 +383,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
                 path = directory / "studies/E2" / name
                 path.write_bytes(path.read_bytes() + b"invented changed exported row\n")
                 with self.assertRaises(ValueError):
-                    batch.finalize_orchestration(self.source_root, directory, "changed-export")
+                    batch.finalize_orchestration(ROOT, directory, "changed-export")
 
     def test_missing_or_extra_design_exports_are_rejected_before_sealing(self):
         for action in ("missing", "extra"):
@@ -388,18 +394,16 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
                 else:
                     (directory / "studies/E2/invented-extra.tsv").write_text("invented\n")
                 with self.assertRaisesRegex(ValueError, "design export inventory"):
-                    batch.finalize_orchestration(
-                        self.source_root, directory, "changed-export-inventory"
-                    )
+                    batch.finalize_orchestration(ROOT, directory, "changed-export-inventory")
 
     def test_unbound_catalogue_cannot_be_promoted_to_a_sealed_graph_run(self):
         directory = self.folder / "without-catalogue"
-        orchestration.run(self.source_root, directory, inventory=self.hub)
+        orchestration.run(ROOT, directory, inventory=self.hub)
         with self.assertRaisesRegex(ValueError, "reviewed catalogue not bound"):
-            batch.finalize_orchestration(self.source_root, directory, "missing-catalogue")
+            batch.finalize_orchestration(ROOT, directory, "missing-catalogue")
 
     def test_sealed_design_receiving_checks_semantics_after_object_hash_recalculation(self):
-        manifest = batch.finalize_orchestration(self.source_root, self.run_dir, "sealed-design")
+        manifest = batch.finalize_orchestration(ROOT, self.run_dir, "sealed-design")
         name = "studies/E2/design-report.json"
         value = self.read(self.run_dir / name)
         value["reasons"] = []
@@ -413,7 +417,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
             batch.verify_run(self.run_dir)
 
     def test_frozen_inventory_corruption_fails_clean_readback(self):
-        batch.finalize_orchestration(self.source_root, self.run_dir, "corrupted-frozen")
+        batch.finalize_orchestration(ROOT, self.run_dir, "corrupted-frozen")
         path = self.run_dir / "frozen-inventory.json"
         path.write_bytes(path.read_bytes() + b" ")
         with self.assertRaisesRegex(ValueError, "checksum or size"):
@@ -425,14 +429,14 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
             orchestration, "private_adapters", side_effect=AssertionError("native work forbidden")
         ):
             orchestration.run(
-                self.source_root,
+                ROOT,
                 out,
                 mode="execute-private",
                 inventory=self.hub,
-                catalogue=self.catalogue,
+                catalogue=CATALOGUE,
                 catalogue_sha256=self.catalogue_sha,
             )
-        manifest = batch.finalize_orchestration(self.source_root, out, "private-held")
+        manifest = batch.finalize_orchestration(ROOT, out, "private-held")
         result = self.read(out / "result.json")
         self.assertEqual(manifest["mode"], "private-status")
         self.assertIsNone(result["scientific_fits_ran"])
@@ -448,12 +452,11 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         graph["samples"] = [{"assay_accession": "invented-private-observation"}]
         self.save(path, graph)
         with self.assertRaisesRegex(ValueError, "omit private sample rows"):
-            batch.finalize_orchestration(self.source_root, self.run_dir, "private-rows")
+            batch.finalize_orchestration(ROOT, self.run_dir, "private-rows")
         self.assertFalse((self.run_dir / "output-manifest.json").exists())
 
     def test_cli_finalizer_receives_existing_run_without_execution(self):
         with (
-            patch.object(batch, "ROOT", self.source_root),
             patch.object(
                 sys,
                 "argv",

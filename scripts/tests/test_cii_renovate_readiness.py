@@ -339,14 +339,61 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
             by_id = {c["criterion_id"]: c for c in report["criteria"]}
             self.assertEqual(by_id["dependency_pinning"]["status"], "gap_detected")
 
-    def test_self_repository_workflow_references(self) -> None:
-        """Test $/ self-repository reusable workflow reference handling."""
+    def test_self_repository_refs_reuse_full_scalar_pinning_checks(self) -> None:
+        reference = "$/.github/workflows/catalogue-source-refresh.yml"
+        pinned = "actions/checkout@" + "a" * 40
+        cases = (
+            (reference, 1, 0, 0),
+            ('"' + reference + '" # same commit', 1, 0, 0),
+            ("'" + reference + "' # same commit", 1, 0, 0),
+            ("./local-action", 1, 0, 0),
+            (pinned, 0, 1, 0),
+            ('"' + pinned + '" # exact commit', 0, 1, 0),
+            ("actions/checkout@main", 0, 0, 1),
+            (reference + "@main", 0, 0, 1),
+            (reference + "@" + "a" * 40, 0, 0, 1),
+            ("$/.github/workflows/../catalogue-source-refresh.yml", 0, 0, 1),
+            ("$/.github/workflows/./catalogue-source-refresh.yml", 0, 0, 1),
+            ("$//.github/workflows/catalogue-source-refresh.yml", 0, 0, 1),
+            ('"' + reference + ' extra"', 0, 0, 1),
+            ('"' + reference + ' # literal inside quotes"', 0, 0, 1),
+            (reference + " extra", 0, 0, 1),
+            (pinned + " extra", 0, 0, 1),
+        )
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            wf_dir = root / ".github" / "workflows"
-            wf_dir.mkdir(parents=True)
+            workflow = root / ".github/workflows/ci.yml"
+            workflow.parent.mkdir(parents=True)
+            for value, local, external_pinned, unpinned in cases:
+                with self.subTest(value=value):
+                    workflow.write_text("jobs:\n  candidate:\n    uses: " + value + "\n")
+                    result = cii._inspect_workflows(cii._TreeReader.open(root, None))
+                    self.assertEqual(result["local_uses"], local)
+                    self.assertEqual(result["external_uses_pinned"], external_pinned)
+                    self.assertEqual(len(result["external_uses_unpinned"]), unpinned)
+                    if " extra" in value:
+                        self.assertIn(" extra", result["external_uses_unpinned"][0]["ref"])
 
-            # Valid bare $/path references (treated as pinned/local)
+    def test_self_repository_workflows_are_commit_bound(self) -> None:
+        for reference in (
+            "$/.github/workflows/catalogue-source-refresh.yml",
+            "'$/.github/workflows/another_job.yaml'",
+            '"$/.github/workflows/qualified.v1.yml"',
+        ):
+            with self.subTest(reference=reference), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                workflow = root / ".github" / "workflows" / "ci.yml"
+                workflow.parent.mkdir(parents=True)
+                workflow.write_text(
+                    f"jobs:\n  call:\n    uses: {reference}\n"
+                    "  test:\n    steps:\n      - uses: ./local-action\n"
+                    f"      - uses: actions/checkout@{NONEXISTENT_SHA}\n",
+                    encoding="utf-8",
+                )
+                result = cii._inspect_workflows(cii._TreeReader.open(root, None))
+                self.assertEqual(result["local_uses"], 2)
+                self.assertEqual(result["external_uses_pinned"], 1)
+                self.assertEqual(result["external_uses_unpinned"], [])
             (wf_dir / "bare_valid.yml").write_text(
                 "jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml\n",
                 encoding="utf-8",

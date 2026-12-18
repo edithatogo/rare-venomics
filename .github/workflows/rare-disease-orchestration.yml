@@ -84,8 +84,8 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             scripts/studies_orchestrator.py run --mode dry-run \
             --hub-inventory "$inventory" --out "$output" \
-            --catalogue research/qualification/methylation-catalogue-2026-12-18/reconciliation.json \
-            --catalogue-sha256 0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25
+            --catalogue research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json \
+            --catalogue-sha256 e099571f89e0ada40a0dd6f8e13442b522cc49bc57d2dc88e85fde93b87e95f1
           uv run --no-project --python 3.15.2 python - <<'PY'
           import hashlib
           import os
