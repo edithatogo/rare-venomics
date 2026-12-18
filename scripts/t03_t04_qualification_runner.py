@@ -807,10 +807,14 @@ def _extract_control_sample_ids(
     violations: list[str],
 ) -> set[str]:
     if "control_sample_ids" not in cohort:
+        violations.append(f"missing_control_sample_ids:{cohort_label}")
         return set()
     raw_controls = cohort["control_sample_ids"]
     if not isinstance(raw_controls, list):
         violations.append(f"invalid_control_sample_ids:{cohort_label}:must_be_list")
+        return set()
+    if not raw_controls:
+        violations.append(f"empty_control_sample_ids:{cohort_label}")
         return set()
     controls: set[str] = set()
     for idx, sample_id in enumerate(cast(Sequence[object], raw_controls)):
@@ -883,10 +887,8 @@ def run_admitted_bundle_check(
         violations.extend(promo_violations)
 
         raw_protocol_hash = parsed_manifest.get("protocol_hash")
-        if (
-            not isinstance(raw_protocol_hash, str)
-            or not raw_protocol_hash.strip()
-            or any(ch.isspace() for ch in raw_protocol_hash.strip())
+        if not isinstance(raw_protocol_hash, str) or not is_valid_sha256_hex(
+            raw_protocol_hash.strip()
         ):
             violations.append("missing_or_invalid_protocol_hash")
         else:
