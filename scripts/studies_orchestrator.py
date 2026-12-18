@@ -34,6 +34,9 @@ CODE = (
     "scripts/studies_orchestrator.py",
     "scripts/cohort_qc_orchestration.py",
     "scripts/kabuki_benchmark_replay.py",
+    "scripts/methylation_catalogue_reconcile.py",
+    "scripts/rare_disease_graph.py",
+    "scripts/rare_disease_batch.py",
     "scripts/experiment_pipeline.py",
     "scripts/cohort_archive_preflight.py",
     "scripts/cohort_native_qc.py",
@@ -162,7 +165,92 @@ def arrival_states(root: Path, releases: dict[str, Record], inventory: Path | No
     return states
 
 
-def freeze(root: Path, inventory: Path | None = None) -> Record:
+def catalogue_evidence(
+    root: Path,
+    catalogue: Path | None,
+    expected_sha256: str | None,
+    cohorts: list[Record],
+    releases: dict[str, Record],
+) -> Record:
+    """Bind the reviewed source graph without promoting it to cohort admission."""
+    if catalogue is None:
+        pipeline.require(expected_sha256 is None, "catalogue path missing")
+        return {
+            "catalogue": None,
+            "evidence_graph": None,
+            "evidence_definitions": None,
+            "evidence_designs": {},
+            "catalogue_cohorts": {},
+        }
+    import rare_disease_graph as evidence
+
+    name = catalogue.absolute().relative_to(root.absolute()).as_posix()
+    binding = pin(root, name)
+    pipeline.require(
+        expected_sha256 is not None and binding["sha256"] == pipeline.sha(expected_sha256),
+        "reviewed catalogue digest differs",
+    )
+    document = read(root / name)
+    pipeline.require(
+        document.get("record_type") == "methylation_catalogue_reconciliation"
+        and document["hub"]["repo_id"] == pipeline.HUB_REPOSITORY,
+        "unreviewed catalogue type or destination",
+    )
+    for source in document["source_bindings"]:
+        pipeline.require(
+            pin(root, source["path"])["sha256"] == source["sha256"],
+            "catalogue source binding changed",
+        )
+    graph = evidence.build_graph(document, inventory_sha256=binding["sha256"])
+    definitions = evidence.study_definitions(root)
+    records = {item["accession"]: item for item in document["accessions"]}
+    states: Record = {}
+    for cohort in cohorts:
+        accession = cohort["accession"]
+        files = {item["path_in_repo"]: item for item in records.get(accession, {}).get("files", [])}
+        expected = [
+            item
+            for release in releases.values()
+            for item in release["objects"]
+            if item["accession"] == accession
+        ]
+        matched = all(
+            item["path_in_repo"] in files
+            and all(
+                files[item["path_in_repo"]][key] == item[key] for key in ("sha256", "size_bytes")
+            )
+            and files[item["path_in_repo"]]["presence"] == "present"
+            and files[item["path_in_repo"]]["verification"].get("tier")
+            == "immutable_LFS_metadata_hash_and_size"
+            and files[item["path_in_repo"]]["verification"].get("intake_action") == "skip_exact"
+            for item in expected
+        )
+        states[accession] = {
+            "status": "verified" if matched and expected else "held",
+            "reason": "immutable_object_identities_match"
+            if matched and expected
+            else "selected_objects_missing_or_different_in_reviewed_catalogue",
+            "catalogue_hub_revision": document["hub"]["revision"],
+            "scientific_admission": False,
+        }
+    return {
+        "catalogue": binding,
+        "evidence_graph": graph,
+        "evidence_definitions": definitions,
+        "evidence_designs": {
+            stage["id"]: evidence.prepare_study(graph, stage) for stage in definitions["stages"]
+        },
+        "catalogue_cohorts": states,
+    }
+
+
+def freeze(
+    root: Path,
+    inventory: Path | None = None,
+    *,
+    catalogue: Path | None = None,
+    catalogue_sha256: str | None = None,
+) -> Record:
     config, cohorts, releases = source_selection(root)
     graph = pipeline.milestone_snapshot(root, config)
     source_revision = subprocess.check_output(
@@ -185,6 +273,9 @@ def freeze(root: Path, inventory: Path | None = None) -> Record:
         *protocols,
     }
     paths.update(release["manifest"]["path"] for release in releases.values())
+    evidence = catalogue_evidence(root, catalogue, catalogue_sha256, cohorts, releases)
+    if evidence["catalogue"] is not None:
+        paths.add(evidence["catalogue"]["path"])
     source_dirty = bool(
         subprocess.check_output(
             ["git", "status", "--porcelain", "--", *sorted(paths)], cwd=root, text=True
@@ -209,6 +300,7 @@ def freeze(root: Path, inventory: Path | None = None) -> Record:
         "runtime": {"python": platform.python_version(), "system": platform.system()},
         "publication_enabled": False,
         "scientific_promotion": False,
+        **evidence,
     }
     frozen["freeze_id"] = pipeline.digest(pipeline.canonical(frozen))
     return frozen
@@ -233,7 +325,12 @@ def verify_freeze(root: Path, frozen: Record) -> None:
         pipeline.require(
             frozen["source_tree_dirty"] is False, "development freeze cannot execute on Actions"
         )
-    current = freeze(root)
+    catalogue = frozen.get("catalogue")
+    current = freeze(
+        root,
+        catalogue=None if catalogue is None else root / catalogue["path"],
+        catalogue_sha256=None if catalogue is None else catalogue["sha256"],
+    )
     for key in (
         "source_files",
         "canonical_studies",
@@ -244,6 +341,11 @@ def verify_freeze(root: Path, frozen: Record) -> None:
         "releases",
         "publication_enabled",
         "scientific_promotion",
+        "catalogue",
+        "evidence_graph",
+        "evidence_definitions",
+        "evidence_designs",
+        "catalogue_cohorts",
     ):
         pipeline.require(
             frozen[key] == current[key], "frozen definition differs from canonical source"
@@ -273,11 +375,20 @@ def study_inputs(frozen: Record, track: str, qc: Record, benchmark: Record) -> R
                 "releases": row["releases"],
                 "required_original_release": row["disposition"]["originals"]["release_id"],
                 "preprocessing": qc[row["accession"]],
+                "catalogue_evidence": frozen["catalogue_cohorts"].get(row["accession"]),
             }
             for row in cohorts
         ],
         "benchmark": benchmark,
         "graph_sha256": frozen["graph"]["source_sha256"],
+        "evidence_graph_revision": None
+        if frozen["evidence_graph"] is None
+        else frozen["evidence_graph"]["graph_revision"],
+        "evidence_designs": {
+            stage_id: frozen["evidence_designs"][stage_id]
+            for stage_id in STUDIES[track]
+            if stage_id in frozen["evidence_designs"]
+        },
         "publication_enabled": False,
         "scientific_promotion": False,
     }
@@ -287,6 +398,9 @@ def disposition(frozen: Record, inputs: Record, previous: dict[str, Record]) -> 
     """Retain every unmet condition; optional cohorts never become global gates."""
     reasons: list[str] = []
     for cohort in inputs["cohorts"]:
+        catalogue = cohort.get("catalogue_evidence")
+        if cohort["required"] and catalogue is not None and catalogue["status"] != "verified":
+            reasons.append(f"required_catalogue:{cohort['accession']}:held")
         if cohort["required"] and cohort["preprocessing"]["status"] != "passed":
             reasons.append(
                 f"required_cohort:{cohort['accession']}:{cohort['preprocessing']['status']}"
@@ -326,6 +440,9 @@ def disposition(frozen: Record, inputs: Record, previous: dict[str, Record]) -> 
                     reasons.append(f"required_stage:{parent}:held")
 
     for stage in inputs["stages"]:
+        design = inputs.get("evidence_designs", {}).get(stage["id"])
+        if design is not None and design["status"] != "ready_for_design_review":
+            reasons.append(f"evidence_design:{stage['id']}:{design['status']}")
         prerequisites(stage)
         # No configuration or receipt may select code or promote planned science.
         pipeline.require(stage["adapter"] == "planned-science", "unreviewed scientific adapter")
@@ -428,6 +545,8 @@ def run(
     private_inventory_sha256: str | None = None,
     frozen_inventory: Path | None = None,
     frozen_inventory_sha256: str | None = None,
+    catalogue: Path | None = None,
+    catalogue_sha256: str | None = None,
 ) -> Record:
     pipeline.require(mode in {"dry-run", "execute-private"}, "invalid mode")
     pipeline.require(output.absolute().resolve() == output.absolute(), "linked output")
@@ -437,15 +556,28 @@ def run(
     )
     if frozen_inventory is not None:
         pipeline.require(
+            catalogue is None and catalogue_sha256 is None,
+            "catalogue must come from the frozen inventory",
+        )
+        pipeline.require(
             frozen_inventory_sha256 is not None, "independent frozen inventory hash required"
         )
         frozen = read(
             private_input(root, {"path": str(frozen_inventory), "sha256": frozen_inventory_sha256})
         )
     else:
-        frozen = freeze(root, inventory)
+        frozen = freeze(root, inventory, catalogue=catalogue, catalogue_sha256=catalogue_sha256)
     verify_freeze(root, frozen)
     write(output / "frozen-inventory.json", frozen)
+    if frozen["catalogue"] is not None:
+        import rare_disease_batch as bundle
+
+        with (output / "input-inventory.json").open("xb") as stream:
+            stream.write((root / frozen["catalogue"]["path"]).read_bytes())
+        write(output / "graph.json", frozen["evidence_graph"])
+        write(output / "study-definitions.json", frozen["evidence_definitions"])
+        for design in frozen["evidence_designs"].values():
+            bundle.retain_design(output, design)
     qc = {row["accession"]: held("cohort_preprocessing_not_admitted") for row in frozen["cohorts"]}
     benchmark = held("dry_run_does_not_replay_benchmark")
     if mode == "execute-private":
@@ -459,13 +591,22 @@ def run(
             if "T02" in row["required_by"]
         ):
             benchmark = held("immutable_selected40_arrival_unverified")
+        elif frozen["catalogue"] is not None and any(
+            frozen["catalogue_cohorts"][row["accession"]]["status"] != "verified"
+            for row in frozen["cohorts"]
+            if "T02" in row["required_by"]
+        ):
+            benchmark = held("reviewed_selected40_catalogue_unverified")
         else:
             document = read(
                 private_input(
                     root, {"path": str(private_inventory), "sha256": private_inventory_sha256}
                 )
             )
-            pipeline.require(document.get("schema_version") == 1, "private inventory schema")
+            pipeline.require(
+                type(document.get("schema_version")) is int and document["schema_version"] == 1,
+                "private inventory schema",
+            )
             work = root / "data/silver/orchestration-attempts" / frozen["freeze_id"] / output.name
             work.mkdir(parents=True, mode=0o700, exist_ok=False)
             write(work / "frozen-inventory.local.json", frozen)
@@ -533,6 +674,8 @@ def main() -> int:
     parser.add_argument("--mode", choices=("dry-run", "execute-private"), default="dry-run")
     parser.add_argument("--private-inventory", type=Path)
     parser.add_argument("--private-inventory-sha256")
+    parser.add_argument("--catalogue", type=Path)
+    parser.add_argument("--catalogue-sha256")
     args = parser.parse_args()
     os.umask(0o077)
     try:
@@ -547,6 +690,8 @@ def main() -> int:
             private_inventory_sha256=args.private_inventory_sha256,
             frozen_inventory=args.frozen_inventory,
             frozen_inventory_sha256=args.frozen_inventory_sha256,
+            catalogue=args.catalogue,
+            catalogue_sha256=args.catalogue_sha256,
         )
         print(
             json.dumps(

@@ -159,6 +159,20 @@ separately reviewed retained-benchmark inventory described by
 `kabuki_benchmark_replay.py`. An absent section is held. This locator cannot
 replace the original admission, N1, independent receiving or runtime evidence.
 
+Each retained model additionally locates `discovery_execution` and
+`replication_execution` as `{path, sha256}` records. These are the outer
+private-driver executions pinned by the accepted completion record. Their
+wrapper hashes then bind `receipt.local.json` and the native outputs; the
+outer execution hash must never be substituted for the wrapper hash. Exact
+session information is compared alongside the full result families.
+
+The [catalogue and graph increment][graph-increment] supplies the reviewed
+inventory digest, separate evidence graph, canonical design exports and
+immutable output manifest. Its finalizer receives the existing scheduler's
+output, then builds a derived index outside that run. A private public-status
+projection contains no private numerical tables and cannot certify unseen
+native results or graph-driven scientific admission.
+
 Completed cohort caches persist below ignored `data/silver` on the selected
 device. They are content-versioned, revalidated and reused only for unchanged
 inputs, source and runtime. An evicted cache is recomputed; Actions artifacts
@@ -178,5 +192,6 @@ from orchestration or a green engineering check.
 [graph]: ../../conductor/dependencies.json
 [pipeline]: pipeline.json
 [sources]: source-dispositions.json
+[graph-increment]: ../qualification/study-pipeline-2026-12-18/README.md
 [benchmark]: ../qualification/kabuki-cpg-completion-2026-12-10.json
 [protocol]: ../qualification/first-science-2026-12-10/protocol.md

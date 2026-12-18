@@ -3,7 +3,13 @@
 The reviewed inventory is a locator for existing private evidence, never a source
 of commands or a replacement for the frozen admission/N1 contracts. Resource and
 elapsed-time receipts are retained but not expected to be byte-identical. Every
-full numerical family, eligibility audit and selected list must be identical.
+full numerical family, eligibility audit, selected list and native session must
+be identical.
+The accepted outer execution record binds its separate wrapper receipt, which
+binds the native outputs. Each model therefore supplies pinned discovery and
+replication execution-record locators as well as the retained output roots.
+Runtime/path rebinding still requires independent receiving; this adapter does
+not rewrite records or substitute successor admission/N1 pins for old results.
 """
 
 from __future__ import annotations
@@ -28,8 +34,10 @@ MODEL_KEYS = {
     "n1_sha256",
     "rscript",
     "discovery_root",
+    "discovery_execution",
     "discovery_review",
     "replication_root",
+    "replication_execution",
     "replication_review",
     "transfer_root",
     "transfer_receipt_sha256",
@@ -108,15 +116,39 @@ def _inventory(root: Path, path: Path, expected: str) -> tuple[list[Record], dic
         }
         for role in ("discovery", "replication"):
             retained = _directory(item[f"{role}_root"])
-            outer = retained / "receipt.local.json"
+            outer, outer_pin = _pin(item[f"{role}_execution"])
             accepted = next(
                 row
                 for row in completion["runtime_measurements"]
                 if row["model"] == model and row["role"] == role
             )
-            pins[outer] = accepted["execution_receipt_sha256"]
-            strict.require(qc.digest(outer) == pins[outer], "retained execution is not accepted")
-            original = strict.load(outer)[0]
+            strict.require(
+                outer_pin == accepted["execution_receipt_sha256"],
+                "retained execution is not accepted",
+            )
+            pins[outer] = outer_pin
+            execution = strict.load(outer)[0]
+            strict.require(
+                type(execution.get("schema_version")) is int
+                and execution["schema_version"] == 1
+                and execution["model"] == model
+                and execution["role"] == role
+                and execution["status"] == "completed_pending_independent_receiving"
+                and execution["source_commit"] == completion["source_commit"]
+                and execution["source_tree"] == completion["source_tree"]
+                and strict.mapping(execution["admission"])["sha256"] == admission_pin
+                and strict.mapping(execution["n1"])["sha256"] == n1_pin
+                and execution["scientific_choices_changed"] is False
+                and execution["outer_bindings_rechecked_after_execution"] is True
+                and execution["wrapper_status"] == "completed_pending_independent_export_receiving",
+                "retained execution contract differs",
+            )
+            wrapper = retained / "receipt.local.json"
+            pins[wrapper] = strict.sha(execution["wrapper_receipt_sha256"])
+            strict.require(
+                qc.digest(wrapper) == pins[wrapper], "accepted execution wrapper differs"
+            )
+            original = strict.load(wrapper)[0]
             strict.require(
                 original["model"] == model
                 and original["role"] == role
@@ -220,7 +252,7 @@ def _fit(root: Path, entry: Record, role: str, output: Path) -> tuple[Record, di
     )
     fresh = _fresh_outputs(output)
     retained = entry[f"{role}_root"]
-    for name in ("primary.tsv", "sensitivity.tsv", "audit.tsv"):
+    for name in ("primary.tsv", "sensitivity.tsv", "audit.tsv", "session-info.txt"):
         _identical(output / role / name, retained / role / name)
     if role == "discovery":
         for family in transfer.FAMILIES:

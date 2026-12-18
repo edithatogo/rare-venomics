@@ -23,7 +23,13 @@ class ReplayBoundary(unittest.TestCase):
         self.calls = []
         self.entries = {}
         models = []
-        completion = {"protocol_sha256": "1" * 64, "runtime_measurements": [], "transfer_cells": []}
+        completion = {
+            "protocol_sha256": "1" * 64,
+            "source_commit": "a" * 40,
+            "source_tree": "b" * 40,
+            "runtime_measurements": [],
+            "transfer_cells": [],
+        }
         for model in replay.MODELS:
             folder = self.root / model
             folder.mkdir()
@@ -41,15 +47,39 @@ class ReplayBoundary(unittest.TestCase):
                 retained = folder / role
                 native = retained / role
                 native.mkdir(parents=True)
-                for name in ("primary.tsv", "sensitivity.tsv", "audit.tsv", "receipt.tsv"):
+                for name in (
+                    "primary.tsv",
+                    "sensitivity.tsv",
+                    "audit.tsv",
+                    "receipt.tsv",
+                    "session-info.txt",
+                ):
                     (native / name).write_text(f"invented {model} {role} {name}\n")
-                outer = {
+                wrapper = {
                     "model": model,
                     "role": role,
                     "status": "completed_pending_independent_export_receiving",
                     "studies": [{"output_sha256": self.output_pins(native)}],
                 }
-                outer_path = retained / "receipt.local.json"
+                wrapper_path = retained / "receipt.local.json"
+                self.write(wrapper_path, wrapper)
+                # The accepted public receipt pins the driver's execution record.
+                # That separate record pins the native wrapper, which pins tables.
+                outer = {
+                    "schema_version": 1,
+                    "model": model,
+                    "role": role,
+                    "status": "completed_pending_independent_receiving",
+                    "source_commit": completion["source_commit"],
+                    "source_tree": completion["source_tree"],
+                    "admission": entry["admission"],
+                    "n1": {"sha256": entry["n1_sha256"]},
+                    "scientific_choices_changed": False,
+                    "outer_bindings_rechecked_after_execution": True,
+                    "wrapper_status": wrapper["status"],
+                    "wrapper_receipt_sha256": replay.qc.digest(wrapper_path),
+                }
+                outer_path = folder / f"{role}.execution.json"
                 self.write(outer_path, outer)
                 completion["runtime_measurements"].append(
                     {
@@ -62,6 +92,7 @@ class ReplayBoundary(unittest.TestCase):
                 review.write_text(f"invented retained {model} {role} independent review\n")
                 entry[f"{role}_root"] = str(retained)
                 entry[f"{role}_review"] = self.pin(review)
+                entry[f"{role}_execution"] = self.pin(outer_path)
             discovery = Path(entry["discovery_root"])
             (discovery / "discovery-selection.tsv").write_text("invented frozen selection\n")
             for family in replay.transfer.FAMILIES:
@@ -171,6 +202,11 @@ class ReplayBoundary(unittest.TestCase):
         return replay.run(self.root, self.inventory, self.output, **kwargs)
 
     def test_complete_families_run_all_discoveries_before_replication(self):
+        entry = self.entries["primary"]
+        self.assertNotEqual(
+            entry["discovery_execution"]["sha256"],
+            replay.qc.digest(Path(entry["discovery_root"]) / "receipt.local.json"),
+        )
         result = self.run_replay()
         self.assertEqual(result["status"], "passed")
         self.assertEqual(
@@ -227,11 +263,49 @@ class ReplayBoundary(unittest.TestCase):
         self.assertEqual(self.calls, [])
 
     def test_original_outer_execution_cannot_be_relabeled_accepted(self):
-        outer = Path(self.entries["primary"]["discovery_root"]) / "receipt.local.json"
+        outer = Path(self.entries["primary"]["discovery_execution"]["path"])
         self.write(outer, {"status": "passed"})
         result = self.run_replay()
         self.assertEqual(result["status"], "held")
-        self.assertIn("not accepted", result["error"])
+        self.assertIn("hash differs", result["error"])
+
+    def test_wrapper_cannot_replace_outer_execution_or_change_after_receiving(self):
+        entry = self.entries["primary"]
+        wrapper = Path(entry["discovery_root"]) / "receipt.local.json"
+        original_locator = entry["discovery_execution"]
+        entry["discovery_execution"] = self.pin(wrapper)
+        self.write(self.inventory, self.document)
+        result = self.run_replay()
+        self.assertEqual(result["status"], "held")
+        self.assertIn("execution is not accepted", result["error"])
+        entry["discovery_execution"] = original_locator
+        self.write(self.inventory, self.document)
+        self.output = self.output.with_name("changed-wrapper")
+        self.write(wrapper, {"status": "completed_pending_independent_export_receiving"})
+        result = self.run_replay()
+        self.assertEqual(result["status"], "held")
+        self.assertIn("wrapper differs", result["error"])
+        self.assertEqual(self.calls, [])
+
+    def test_successor_n1_cannot_relabel_original_retained_execution(self):
+        self.entries["primary"]["n1_sha256"] = "3" * 64
+        self.write(self.inventory, self.document)
+        result = self.run_replay()
+        self.assertEqual(result["status"], "held")
+        self.assertIn("execution contract differs", result["error"])
+        self.assertEqual(self.calls, [])
+
+    def test_session_difference_stops_before_remaining_fits(self):
+        def changed(*args, **kwargs):
+            result = self.fit_double(*args, **kwargs)
+            (args[2] / args[4] / "session-info.txt").write_text("different native session\n")
+            return result
+
+        with patch.object(replay.inference, "run", changed):
+            result = self.run_replay()
+        self.assertEqual(result["status"], "failed")
+        self.assertEqual(self.calls, [("primary", "discovery")])
+        self.assertIn("benchmark bytes differ", result["error"])
 
     def test_discovery_mismatch_blocks_every_replication(self):
         def changed(*args, **kwargs):

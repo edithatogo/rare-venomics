@@ -83,7 +83,9 @@ jobs:
           fi
           uv run --project tools/hf-release --frozen --python 3.15.2 python \
             scripts/studies_orchestrator.py run --mode dry-run \
-            --hub-inventory "$inventory" --out "$output"
+            --hub-inventory "$inventory" --out "$output" \
+            --catalogue research/qualification/methylation-catalogue-2026-12-18/reconciliation.json \
+            --catalogue-sha256 0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25
           uv run --no-project --python 3.15.2 python - <<'PY'
           import hashlib
           import os
@@ -92,6 +94,23 @@ jobs:
           with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
               stream.write("inventory_sha256=" + hashlib.sha256(path.read_bytes()).hexdigest() + "\n")
           PY
+      - name: Seal and receive the public graph and study output manifest
+        if: always()
+        shell: bash
+        env:
+          RUN_ID: rd-plan-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$RUNNER_TEMP/rare-disease-plan"
+          test -f "$output/run.json"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py finalize --run "$output" --run-id "$RUN_ID"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py verify --run "$output"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py index --run "$output" \
+            --output "$RUNNER_TEMP/rare-disease-summary-index.json"
       - name: Retain public source inventory and explicit study holds
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -100,6 +119,7 @@ jobs:
           path: |
             ${{ runner.temp }}/rare-disease-plan/
             ${{ runner.temp }}/rare-disease-hub-inventory.json
+            ${{ runner.temp }}/rare-disease-summary-index.json
           if-no-files-found: error
           retention-days: 14
 
@@ -186,6 +206,24 @@ jobs:
             --frozen-inventory-sha256 "$FROZEN_SHA256" \
             --out "$RUNNER_TEMP/rare-disease-public-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
             "${args[@]}"
+      - name: Seal the public status projection after the private attempt
+        if: always()
+        working-directory: rare-disease-orchestration
+        shell: bash
+        env:
+          RUN_ID: rd-private-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$RUNNER_TEMP/rare-disease-public-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test -f "$output/run.json"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py finalize --run "$output" --run-id "$RUN_ID"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py verify --run "$output"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py index --run "$output" \
+            --output "$RUNNER_TEMP/rare-disease-private-status-index.json"
       - name: Retain public status projection only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -196,5 +234,15 @@ jobs:
             ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/preprocessing.json
             ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/benchmark.json
             ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/T*.receipt.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/T*.inputs.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/frozen-inventory.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/input-inventory.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/graph.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/study-definitions.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/environment.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/result.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/output-manifest.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/studies/
+            ${{ runner.temp }}/rare-disease-private-status-index.json
           if-no-files-found: error
           retention-days: 14
