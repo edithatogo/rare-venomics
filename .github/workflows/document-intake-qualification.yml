@@ -1,0 +1,168 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Document intake qualification
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/document-intake-qualification.yml
+      - scripts/document_intake.py
+      - scripts/tests/test_document_intake.py
+      - tools/document-intake/**
+  workflow_dispatch:
+    inputs:
+      backend:
+        description: Synthetic CPU comparison (Paddle is crop recognition)
+        type: choice
+        default: docling
+        options: [native, docling, paddle]
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: document-intake-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-document-intake:
+    name: Synthetic document intake on CPU
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    env:
+      BACKEND: ${{ github.event_name == 'workflow_dispatch' && inputs.backend || 'docling' }}
+      PYTHONNOUSERSITE: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+      MKL_NUM_THREADS: '2'
+      UV_CACHE_DIR: /tmp/rare-venomics-document-intake/uv-cache
+      OUT: /tmp/rare-venomics-document-intake/results
+      FIXTURE: /tmp/rare-venomics-document-intake/fixture
+      MODELS: /tmp/rare-venomics-document-intake/models
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Check out exact candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up supported Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Set up pinned uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Record source identity
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$OUT"
+          git rev-parse HEAD > "$OUT/source-commit.txt"
+          sha256sum scripts/document_intake.py tools/document-intake/run_model.py \
+            tools/document-intake/model-lock.json tools/document-intake/uv.lock \
+            > "$OUT/source-sha256.txt"
+          python --version > "$OUT/python-version.txt"
+      - name: Remove Microsoft apt sources (pre-configured on ubuntu-24.04 runner)
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo rm -f /etc/apt/sources.list.d/microsoft*.list /etc/apt/sources.list.d/azure-cli.list || true
+      - name: Install native document utilities
+        id: native
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends \
+            poppler-utils tesseract-ocr tesseract-ocr-eng
+          dpkg-query -W poppler-utils tesseract-ocr tesseract-ocr-eng \
+            > "$OUT/native-package-versions.txt"
+      - name: Exercise intake contracts
+        shell: bash
+        env:
+          PYTHONPATH: scripts
+        run: |
+          set -euo pipefail
+          python -m unittest scripts/tests/test_document_intake.py -v
+          python -m unittest discover -s tools/document-intake -p 'test_*.py' -v
+      - name: Generate fixed synthetic controls and run native extraction
+        id: baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/document_intake.py fixture --output-dir "$FIXTURE" \
+            > "$OUT/fixture-identity.json"
+          manifest_sha="$(sha256sum "$FIXTURE/manifest.json" | cut -d ' ' -f 1)"
+          python scripts/document_intake.py qualify \
+            --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
+            --output-dir "$OUT/native"
+          cp "$FIXTURE/manifest.json" "$OUT/synthetic-manifest.json"
+      - name: Install selected CPU runtime from lock
+        id: runtime
+        if: env.BACKEND != 'native'
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "$BACKEND" in docling|paddle) ;; *) exit 1 ;; esac
+          uv lock --project tools/document-intake --check --python 3.12
+          uv sync --project tools/document-intake --frozen --extra "$BACKEND" --python 3.12
+      - name: Prepare immutable model files
+        id: prepare
+        if: env.BACKEND != 'native'
+        shell: bash
+        run: |
+          set -euo pipefail
+          timeout 480s tools/document-intake/.venv/bin/python \
+            tools/document-intake/run_model.py --backend "$BACKEND" --prepare \
+            --cache-dir "$MODELS" --output "$OUT/model-preparation.json"
+      - name: Run selected OCR against the synthetic raster
+        id: inference
+        if: env.BACKEND != 'native'
+        shell: bash
+        run: |
+          set -euo pipefail
+          manifest_sha="$(sha256sum "$FIXTURE/manifest.json" | cut -d ' ' -f 1)"
+          python scripts/document_intake.py qualify \
+            --manifest "$FIXTURE/manifest.json" --manifest-sha256 "$manifest_sha" \
+            --output-dir "$OUT/$BACKEND" --backend "$BACKEND" \
+            --runtime-python "$GITHUB_WORKSPACE/tools/document-intake/.venv/bin/python" \
+            --cache-dir "$MODELS"
+      - name: Retain step outcomes
+        if: always()
+        shell: bash
+        env:
+          NATIVE_OUTCOME: ${{ steps.native.outcome }}
+          BASELINE_OUTCOME: ${{ steps.baseline.outcome }}
+          RUNTIME_OUTCOME: ${{ steps.runtime.outcome }}
+          PREPARE_OUTCOME: ${{ steps.prepare.outcome }}
+          INFERENCE_OUTCOME: ${{ steps.inference.outcome }}
+        run: |
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          output = Path(os.environ['OUT'])
+          output.mkdir(parents=True, exist_ok=True)
+          stages = ('NATIVE', 'BASELINE', 'RUNTIME', 'PREPARE', 'INFERENCE')
+          result = {s.lower(): os.environ[s + '_OUTCOME'] for s in stages}
+          result['backend'] = os.environ['BACKEND']
+          result['scientific_qualification'] = False
+          (output / 'workflow-outcomes.json').write_text(json.dumps(result, indent=2) + '\n')
+          PY
+      - name: Upload synthetic evidence and failed attempt receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: document-intake-${{ github.sha }}-${{ github.run_id }}
+          path: /tmp/rare-venomics-document-intake/results/
+          if-no-files-found: error
+          retention-days: 14
