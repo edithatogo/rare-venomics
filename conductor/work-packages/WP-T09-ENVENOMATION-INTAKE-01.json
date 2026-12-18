@@ -1,0 +1,102 @@
+{
+  "id": "WP-T09-ENVENOMATION-INTAKE-01",
+  "objective": "Receive the owner-supplied 18-record envenomation omics inventory, preserve two exact clinical supplements and reuse existing archive objects through the established trusted publisher.",
+  "status": "active",
+  "milestones": [
+    "T08.api_catalogue",
+    "T09.hf_publication",
+    "T06.toxicology_sources",
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "work/envenomation-source-intake-20261218",
+  "acceptance": [
+    "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
+    "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
+    "The existing publisher accepts only the two exact additional source URLs and retains every prior source, current-main CI, scoped OIDC, guarded-parent and immutable-readback boundary.",
+    "Actual separate-agent review, exact-current-base native-hook replay, protected hosted gates, receiving-main verification and immutable Hub publication establish this bounded delivery."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "tools/hf-release/README.md",
+    "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/releases/2026-12-18-envenomation-omics-intake/",
+        "research/qualification/envenomation-omics-intake-2026-12-18/",
+        "research/experiments/pipeline.json",
+        "research/experiments/source-dispositions.json",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/tests/test_publisher.py",
+        "research/releases/2026-11-22/hub-staging/verify-metadata.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+      "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+      "sha256": "097e004781d590abfb34d69c0423ae23ce4e6e78aee63ff318c8024c71eef662"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+      "sha256": "696e2fd1f9cb34ea9d190ed3166a1ebf5601d89f5f470c6ebfb5a178bdedd02d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/delivery-review.json",
+      "sha256": "abfcc331a811b30c26b7bfe93e8d9aab634349c69f565f40ed1b9f84e3cec3ef"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/validation.json",
+      "sha256": "ef4cece894b85d7233911031aec39c6b7bc3801f1853f98df5f8e635710f5538"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-network-dry-run.json",
+      "sha256": "2aa149b9d53f4b29b22f804900ef8aa35254e9ac2557d975db8b852d46b3824d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/prior-publisher-state.json",
+      "sha256": "95bfe3cc19f932f82a62e29ff638d69aca3532d10e19da06439784b98c6f9e8d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/line-ending-review.json",
+      "sha256": "bb93516ff7a528543850f4987c2c0ecc86bb8fa8eea0b95dad41e59ac96670a4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/git-normalization.json",
+      "sha256": "5fec2c7ff0e31bee080bdc4ee4f7a1263301c61ec037f48e19b2ca117db63a2d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-git-final-network-dry-run.json",
+      "sha256": "bde616fe1ff25e03437e96e16d0d99e96a076cd1b76ce4a9509de316a9b1fac8"
+    }
+  ],
+  "exclusions": [
+    "No new scientific execution, cohort admission, participant/run linkage, toxin modelling or change to frozen results or Conductor readiness.",
+    "No unreviewed raw-MS, sequence-read or paywalled article mirroring; all metadata-only records retain their source-specific rights.",
+    "No separate HF Collection object, second publisher, workflow, scheduler, credentials, paid services or account-setting changes.",
+    "Preserve concurrent Searchright work; only disjoint literal allowlist additions are owned in publisher.py, and ordinary current-main integration retains both implementations."
+  ],
+  "pull_request": null
+}

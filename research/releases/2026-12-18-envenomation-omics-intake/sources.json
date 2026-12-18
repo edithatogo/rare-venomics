@@ -1,0 +1,977 @@
+{
+  "schema_version": 1,
+  "release_id": "2026-12-18-envenomation-omics-intake",
+  "reviewed_on": "2026-12-18",
+  "scope": "All 18 individually identifiable records in the owner-supplied envenomation-omics inventory; not an exhaustive search of the literature.",
+  "source_inventory_sha256": "bbb1ab6d4ab8101eed564f5974f1c83a6ed53842c6e6c26f0ae123e1ba15cad7",
+  "dataset_repo_id": "edithatogo/rare-omics-atlas",
+  "interpretation": [
+    "human_clinical_source classifies the source population; analysis_admitted remains false for every entry in this preservation-only release.",
+    "Source-linked metadata, selected original files, already published files and scientific admission are separate states.",
+    "Repeated specimens, technical assays, runs and time points do not create independent people or animals.",
+    "Unidentified generic organism examples in the narrative are not invented dataset accessions.",
+    "The rare-venomics GitHub repository retains the rare-omics-atlas Hub dataset identifier."
+  ],
+  "counts": {
+    "records": 18,
+    "cohort_classes": {
+      "antivenom_product": 1,
+      "human_clinical_host_response": 3,
+      "human_ex_vivo_host_response": 1,
+      "nonhuman_host_response": 4,
+      "nonhuman_host_response_and_venom": 1,
+      "nonhuman_pharmacology_not_envenomation": 1,
+      "venom_apparatus": 1,
+      "venom_only": 5,
+      "venom_only_with_animal_pathology": 1
+    },
+    "human_clinical_sources": 3,
+    "new_original_supplements": 2,
+    "new_original_bytes": 154663,
+    "existing_hub_source_records": 2,
+    "existing_hub_files_referenced": 3,
+    "metadata_only_source_records": 14,
+    "scientific_consumers_enabled": 0
+  },
+  "records": [
+    {
+      "source_id": "PMC6563188",
+      "title": "Proteomic Analysis of Human Blister Fluids Following Envenomation by Three Snake Species in India: Differential Markers for Venom Mechanisms of Action",
+      "doi": "10.3390/toxins11050246",
+      "pmid": "31052189",
+      "pmcid": "PMC6563188",
+      "accessions": [
+        "S-EPMC6563188"
+      ],
+      "cohort_class": "human_clinical_host_response",
+      "host_organism": "Homo sapiens",
+      "host_taxon_id": 9606,
+      "specimen": "blister fluid / wound exudate",
+      "modality": "LC-MS/MS proteomics",
+      "source_reported_cohort": {
+        "patients": 6,
+        "species_counts": {
+          "Daboia russelii": 3,
+          "Hypnale hypnale": 2,
+          "Naja naja": 1
+        }
+      },
+      "human_clinical_source": true,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "primary_sources_reviewed",
+      "evidence_urls": [
+        "https://www.mdpi.com/2072-6651/11/5/246",
+        "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC6563188",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/PMC6563188.1.json"
+      ],
+      "rights": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://www.mdpi.com/2072-6651/11/5/246",
+        "redistribution": "permitted with attribution; preserve original files and licence"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC6563188/toxins-11-00246-s001.zip",
+          "description": "Supplementary Table S1: total proteins identified by proteomic analysis"
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip",
+          "description": "Versioned official PMC mirror; exact bytes and SHA-256 match the independently acquired BioStudies original."
+        }
+      ],
+      "archive_disposition": "original_supplement_selected",
+      "archive_objects": [
+        {
+          "path_in_repo": "bronze/toxinology/mdpi/toxins11050246/toxins-11-00246-s001.zip",
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "size_bytes": 92224,
+          "sha256": "de70fcdd95de9d38d145478dd28c7780561344bfb54d312ef1ecc38b97486a9e",
+          "publication_status": "pending_trusted_publisher"
+        }
+      ],
+      "limitations": [
+        "Small observational cohort; no identified raw MS accession.",
+        "Separate human host proteins from venom-derived proteins; do not count technical measures as participants."
+      ],
+      "raw_accession_status": "not identified in reviewed primary article",
+      "attribution": "Macedo JKA; Joseph JK; Menon J; Escalante T; Rucavado A; Gutierrez JM; Fox JW. Proteomic Analysis of Human Blister Fluids Following Envenomation by Three Snake Species in India: Differential Markers for Venom Mechanisms of Action. Toxins (2019). https://doi.org/10.3390/toxins11050246. CC BY 4.0."
+    },
+    {
+      "source_id": "PMC8618272",
+      "title": "Observation of Bothrops atrox Snake Envenoming Blister Formation from Five Patients: Pathophysiological Insights",
+      "doi": "10.3390/toxins13110800",
+      "pmid": "34822585",
+      "pmcid": "PMC8618272",
+      "accessions": [
+        "S-EPMC8618272"
+      ],
+      "cohort_class": "human_clinical_host_response",
+      "host_organism": "Homo sapiens",
+      "host_taxon_id": 9606,
+      "specimen": "blister fluid; serum comparator",
+      "modality": "LC-MS/MS proteomics",
+      "source_reported_cohort": {
+        "patients": 5,
+        "venom_species": "Bothrops atrox"
+      },
+      "human_clinical_source": true,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "primary_sources_reviewed",
+      "evidence_urls": [
+        "https://www.mdpi.com/2072-6651/13/11/800",
+        "https://www.ebi.ac.uk/biostudies/api/v1/studies/S-EPMC8618272",
+        "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/PMC8618272.1.json"
+      ],
+      "rights": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+        "redistribution": "permitted with attribution; preserve original files and licence"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/biostudies/files/S-EPMC8618272/toxins-13-00800-s001.zip",
+          "description": "Supplementary Table S1: protein identification in patient blister fluids and control volunteer serum"
+        },
+        {
+          "url": "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip",
+          "description": "Versioned official PMC mirror; exact bytes and SHA-256 match the independently acquired BioStudies original."
+        }
+      ],
+      "archive_disposition": "original_supplement_selected",
+      "archive_objects": [
+        {
+          "path_in_repo": "bronze/toxinology/mdpi/toxins13110800/toxins-13-00800-s001.zip",
+          "release_id": "2026-12-18-envenomation-omics-intake",
+          "size_bytes": 62439,
+          "sha256": "4b59912b145f65544c9276ddd8ccd2fc322ad8bc79057a713a15d89d28654abc",
+          "publication_status": "pending_trusted_publisher"
+        }
+      ],
+      "limitations": [
+        "Serum is not a matched healthy blister-fluid control; specimen matrix must remain explicit.",
+        "Five patients received antivenom; venom and antivenom detected in blister samples."
+      ],
+      "raw_accession_status": "not identified in reviewed primary article",
+      "attribution": "Gimenes SNC; Sachett JAG; Colombini M; Freitas-de-Sousa LA; Ibiapina HNS; Costa AG; Santana MF; Park JJ; Sherman NE; Ferreira LCL; Wen FH; Monteiro WM; Moura-da-Silva AM; Fox JW. Observation of Bothrops atrox Snake Envenoming Blister Formation from Five Patients: Pathophysiological Insights. Toxins (2021). https://doi.org/10.3390/toxins13110800. CC BY 4.0."
+    },
+    {
+      "source_id": "PXD041548",
+      "title": "Urinary proteomics reveals biological processes related to acute kidney injury in Bothrops atrox envenomings",
+      "doi": "10.1371/journal.pntd.0012072",
+      "pmid": "38536893",
+      "pmcid": "PMC11020875",
+      "accessions": [
+        "PXD041548"
+      ],
+      "cohort_class": "human_clinical_host_response",
+      "host_organism": "Homo sapiens",
+      "host_taxon_id": 9606,
+      "specimen": "urine",
+      "modality": "label-free LC-MS/MS proteomics",
+      "source_reported_cohort": {
+        "patients": 20,
+        "healthy_controls": 10,
+        "aki": 10,
+        "no_aki": 10
+      },
+      "human_clinical_source": true,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "primary_sources_reviewed",
+      "evidence_urls": [
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0012072",
+        "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548"
+      ],
+      "rights": {
+        "pride_deposit": "CC0",
+        "article_and_supplements": "CC-BY-4.0",
+        "evidence": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files?pageSize=100",
+          "description": "Primary file inventory; 60 .raw files and one .yada.ctxt file"
+        },
+        {
+          "url": "https://journals.plos.org/plosntds/article/file?id=10.1371%2Fjournal.pntd.0012072.s001&type=supplementary",
+          "description": "S1 File full identified protein list XLSX"
+        },
+        {
+          "url": "https://journals.plos.org/plosntds/article/file?id=10.1371%2Fjournal.pntd.0012072.s002&type=supplementary",
+          "description": "S2 File renal-status protein list XLSX"
+        }
+      ],
+      "archive_disposition": "reference_existing_hub_objects",
+      "archive_objects": [
+        {
+          "repo_id": "edithatogo/rare-omics-atlas",
+          "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s001.xlsx",
+          "size_bytes": 357982,
+          "sha256": "8c55fa053526e15ff34adf30576f9589832c00b42e60b82b228ad86b246bba17",
+          "hash_evidence": "research/releases/2026-12-08-plos-supplements/manifest.json",
+          "remote_observation": "immutable Hub file listing and size matched on 2026-12-18; checksum retained from accepted prior release"
+        },
+        {
+          "repo_id": "edithatogo/rare-omics-atlas",
+          "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "path_in_repo": "bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/toxinology/plos/pntd0012072/journal.pntd.0012072.s002.xlsx",
+          "size_bytes": 825630,
+          "sha256": "aa78293d8852809c6a77249908874e0d08ba97b34e6c017fd432d8b48ae820aa",
+          "hash_evidence": "research/releases/2026-12-08-plos-supplements/manifest.json",
+          "remote_observation": "immutable Hub file listing and size matched on 2026-12-18; checksum retained from accepted prior release"
+        }
+      ],
+      "limitations": [
+        "Attached inventory incorrectly stated no raw accession.",
+        "Each participant has two technical replicates; 60 raw files represent 30 biological subjects.",
+        "The manuscript reports 30 biological subjects and 60 technical RAW files; a qualified person/run crosswalk is still absent.",
+        "The separate SEARCH-file source-selection and disclosure hold remains unchanged; no raw-MS files are newly mirrored by this release."
+      ],
+      "raw_accession_status": "verified"
+    },
+    {
+      "source_id": "PRJNA855360",
+      "title": "Investigating Snake-Venom-Induced Dermonecrosis and Inflammation Using an Ex Vivo Human Skin Model",
+      "doi": "10.3390/toxins16060276",
+      "pmid": "38922170",
+      "pmcid": "PMC11209077",
+      "accessions": [
+        "PRJNA855360",
+        "SRP384752",
+        "SAMN29490060"
+      ],
+      "cohort_class": "human_ex_vivo_host_response",
+      "host_organism": "Homo sapiens",
+      "host_taxon_id": 9606,
+      "specimen": "ex-vivo human skin biopsies (HypoSkin)",
+      "modality": "RNA-seq",
+      "source_reported_cohort": {
+        "donors": 2,
+        "venom_species": [
+          "Echis ocellatus",
+          "Bitis arietans",
+          "Naja nigricollis",
+          "Naja haje"
+        ],
+        "naja_haje_role": "non-necrotic control venom"
+      },
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "primary_sources_reviewed",
+      "evidence_urls": [
+        "https://www.mdpi.com/2072-6651/16/6/276",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC11209077/"
+      ],
+      "rights": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "raw_read_specific_licence": "not separately assessed in this task",
+        "evidence": "https://www.mdpi.com/2072-6651/16/6/276"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ncbi.nlm.nih.gov/bioproject/PRJNA855360",
+          "description": "NCBI BioProject raw sequence reference"
+        },
+        {
+          "url": "https://www.mdpi.com/article/10.3390/toxins16060276/s1",
+          "description": "Article supplement landing page"
+        }
+      ],
+      "archive_disposition": "reference_existing_hub_objects",
+      "archive_objects": [
+        {
+          "repo_id": "edithatogo/rare-omics-atlas",
+          "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+          "path_in_repo": "bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/toxinology/mdpi/toxins16060276/toxins16060276_s1.zip",
+          "size_bytes": 1280254,
+          "sha256": "e7f4db9bca5d6fba5538491c1c109245f5792ce91d69a075b36d242c596db1f2",
+          "hash_evidence": "research/releases/2026-12-08-skin-supplement/manifest.json",
+          "remote_observation": "immutable Hub file listing and size matched on 2026-12-18; checksum retained from accepted prior release"
+        }
+      ],
+      "limitations": [
+        "Attached inventory incorrectly stated no raw accession.",
+        "This is ex-vivo human tissue, not a clinical patient cohort.",
+        "Two donors; repeated biopsies/time points/runs must not become independent individuals.",
+        "The retained source inventory has 25 RNA runs; donor-to-library mapping remains unresolved.",
+        "Published supplementary ZIP is already archived; raw sequence reads are source-linked only in this intake."
+      ],
+      "raw_accession_status": "BioProject and BioSample confirmed directly in primary article; SRP resolved in retained T06 source review"
+    },
+    {
+      "source_id": "MTBLS9306",
+      "title": "Characterization of active peptides derived from three leeches and comparison of their anti-thrombotic mechanisms using the tail vein thrombosis model in mice and metabonomics",
+      "doi": "10.3389/fphar.2023.1324418",
+      "pmid": "38333223",
+      "pmcid": "PMC10851270",
+      "accessions": [
+        "MTBLS9306"
+      ],
+      "cohort_class": "nonhuman_pharmacology_not_envenomation",
+      "host_organism": "Mus musculus",
+      "host_taxon_id": 10090,
+      "specimen": "mouse plasma",
+      "modality": "untargeted LC-MS metabolomics",
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "primary_sources_reviewed",
+      "evidence_urls": [
+        "https://www.ebi.ac.uk/metabolights/editor/MTBLS9306",
+        "https://www.frontiersin.org/journals/pharmacology/articles/10.3389/fphar.2023.1324418/full"
+      ],
+      "rights": {
+        "article": "CC-BY-4.0",
+        "metabolights_data": "EMBL-EBI terms; not separately evaluated for raw mirroring"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/metabolights/MTBLS9306",
+          "description": "Primary MetaboLights deposit"
+        }
+      ],
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Attached report wrongly suggests human plasma envenomation scope.",
+        "Experimental leech-derived peptides treat chemically induced thrombosis in mice; no envenomed patients.",
+        "Do not conflate mention of Human Metabolome Database or a human-plasma methods reference with specimen host."
+      ]
+    },
+    {
+      "source_id": "MTBLS5430",
+      "title": "Longitudinal Metabolomics and Lipidomics Analyses Reveal Alterations Associated with Envenoming by Bothrops asper and Daboia russelii in an Experimental Murine Model",
+      "doi": "10.3390/toxins14100657",
+      "pmid": null,
+      "pmcid": "PMC9610966",
+      "accessions": [
+        "MTBLS5430"
+      ],
+      "cohort_class": "nonhuman_host_response",
+      "host_organism": "Mus musculus",
+      "host_taxon_id": null,
+      "specimen": "blood plasma",
+      "modality": "untargeted LC-MS metabolomics and lipidomics",
+      "venom_taxa": [
+        "Bothrops asper",
+        "Daboia russelii"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_publication_and_accession",
+      "evidence_urls": [
+        "https://www.mdpi.com/2072-6651/14/10/657",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9610966/"
+      ],
+      "rights": {
+        "article": "open_access_MDPI; check specific file licence before mirror",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/metabolights/MTBLS5430/descriptors",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Publisher confirms all original MS data archived in MetaboLights. Portal JS prevented file-level verification.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Mice sampled at 1,3,6,24 hours and non-envenomed controls; not human patients.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PMC8473211",
+      "title": "Proteomic Identification and Quantification of Snake Venom Biomarkers in Venom and Plasma Extracellular Vesicles",
+      "doi": "10.3390/toxins13090654",
+      "pmid": null,
+      "pmcid": "PMC8473211",
+      "accessions": [],
+      "cohort_class": "nonhuman_host_response_and_venom",
+      "host_organism": "Mus musculus (BALB/c)",
+      "host_taxon_id": null,
+      "specimen": "plasma extracellular vesicles; separate crude venom extracellular vesicles",
+      "modality": "quantitative LC-MS proteomics",
+      "venom_taxa": [
+        "Crotalus atrox",
+        "Crotalus oreganus helleri"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_publication",
+      "evidence_urls": [
+        "https://www.mdpi.com/2072-6651/13/9/654",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473211/"
+      ],
+      "rights": {
+        "article": "CC-BY-4.0",
+        "raw_data": "not_applicable_no_verified_raw_deposit"
+      },
+      "data_references": [
+        {
+          "url": "https://www.mdpi.com/article/10.3390/toxins13090654/s1",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Supplemental Data S1 venom composition, S2 venom EV composition, S3 heatmap, S4 plasma EV quantification. Data Availability says 'Not applicable'; no raw accession verified.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Keep venom EV and mouse plasma EV tables distinct; do not count as human.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PMC9503785",
+      "title": "Experimental Bothrops atrox Envenomation: Blood Plasma Proteome Effects after Local Tissue Damage and Perspectives on Thromboinflammation",
+      "doi": "10.3390/toxins14090613",
+      "pmid": null,
+      "pmcid": "PMC9503785",
+      "accessions": [
+        "MSV000089455"
+      ],
+      "cohort_class": "nonhuman_host_response",
+      "host_organism": "Mus musculus",
+      "host_taxon_id": null,
+      "specimen": "blood plasma",
+      "modality": "shotgun proteomics; accompanying hematologic and lipid assays",
+      "venom_taxa": [
+        "Bothrops atrox"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_publication",
+      "evidence_urls": [
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC9503785/",
+        "https://www.mdpi.com/2072-6651/14/9/613/pdf?version=1662041763"
+      ],
+      "rights": {
+        "article": "CC-BY-4.0",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "ftp://massive.ucsd.edu/MSV000089455/",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "https://www.mdpi.com/article/10.3390/toxins14090613/s1",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Publisher Data Availability explicitly gives MassIVE MSV000089455. Supplementary Table S1 contains protein quantification by extracted ion chromatograms.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Attachment omitted raw accession; add MSV000089455 as publication-reported, files not inspected.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "title": "Proteomics of Wound Exudate in Snake Venom-Induced Pathology: Search for Biomarkers To Assess Tissue Damage and Therapeutic Success",
+      "doi": "10.1021/pr101208f",
+      "pmid": null,
+      "pmcid": null,
+      "accessions": [],
+      "cohort_class": "nonhuman_host_response",
+      "host_organism": "Mus musculus",
+      "host_taxon_id": null,
+      "specimen": "gastrocnemius wound exudate",
+      "modality": "mass spectrometry proteomics",
+      "venom_taxa": [
+        "Bothrops asper"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_publication",
+      "evidence_urls": [
+        "https://pubs.acs.org/doi/10.1021/pr101208f",
+        "https://pubmed.ncbi.nlm.nih.gov/21306181/"
+      ],
+      "rights": {
+        "article": "copyright_ACS_2011_available_to_purchase",
+        "raw_data": "not_verified"
+      },
+      "data_references": [],
+      "data_availability": "No raw accession or reusable file download independently verified.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Metadata-only catalogue record; do not mirror paywalled article. Study compares inhibitor-treated mouse tissue injury.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD016503",
+      "title": "Interrogating the higher order structures of snake venom proteins using an integrated mass spectrometric approach",
+      "doi": "10.1016/j.jprot.2020.103680",
+      "pmid": null,
+      "pmcid": null,
+      "accessions": [
+        "PXD016503"
+      ],
+      "cohort_class": "venom_only",
+      "host_organism": null,
+      "host_taxon_id": null,
+      "specimen": "snake venom",
+      "modality": "bottom-up proteomics and native mass spectrometry",
+      "venom_taxa": [
+        "Pseudechis colletti",
+        "Bitis arietans"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository_announcement_and_publication",
+      "evidence_urls": [
+        "https://groups.google.com/g/proteomexchange/c/nodIrDGZ2Cc",
+        "https://pubmed.ncbi.nlm.nih.gov/32028038/",
+        "https://www.sciencedirect.com/science/article/pii/S1874391920300488"
+      ],
+      "rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD016503",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Public PRIDE accession; 2024 repository announcement confirms metadata revision.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Repository higher-level taxon Vertebrata does not imply human samples.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD021561",
+      "title": "Venom Profiling of the Insular Species Bothrops alcatraz: Characterization of Proteome, Glycoproteome, and N-Terminome Using Terminal Amine Isotopic Labeling of Substrates",
+      "doi": "10.1021/acs.jproteome.0c00737",
+      "pmid": null,
+      "pmcid": null,
+      "accessions": [
+        "PXD021561"
+      ],
+      "cohort_class": "venom_only",
+      "host_organism": null,
+      "host_taxon_id": null,
+      "specimen": "snake venom",
+      "modality": "proteomics, glycoproteomics, TAILS N-terminomics",
+      "venom_taxa": [
+        "Bothrops alcatraz"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository_and_publication",
+      "evidence_urls": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD021561",
+        "https://pubs.acs.org/doi/10.1021/acs.jproteome.0c00737"
+      ],
+      "rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD021561",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2021/01/PXD021561",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Public raw PRIDE files and publisher supplementary material linked.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Species taxid 320549; LTQ Orbitrap Velos; not human clinical.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD021060",
+      "title": "Biogeographic venom variation in Russell's viper (Daboia russelii) and the preclinical inefficacy of antivenom therapy in snakebite hotspots",
+      "doi": "10.1371/journal.pntd.0009247",
+      "pmid": null,
+      "pmcid": "PMC7993602",
+      "accessions": [
+        "PXD021060"
+      ],
+      "cohort_class": "venom_only",
+      "host_organism": null,
+      "host_taxon_id": null,
+      "specimen": "snake venom",
+      "modality": "mass spectrometry proteomics",
+      "venom_taxa": [
+        "Daboia russelii"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository_and_publication",
+      "evidence_urls": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD021060",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC7993602/"
+      ],
+      "rights": {
+        "article": "CC-BY",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD021060",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2021/02/PXD021060",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "PRIDE raw MS deposition and S1 Data HTML proteomics results archive confirmed by publication.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "Venom samples across five Indian biogeographic zones; excludes human host-response cohort.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD056368",
+      "title": "Multi-Omics Analyses Elucidate the Venom Components of the Wasp Vespa mandarinia",
+      "doi": "10.1002/ece3.73724",
+      "pmid": null,
+      "pmcid": "PMC13240240",
+      "accessions": [
+        "PXD056368",
+        "MTBLS11304"
+      ],
+      "cohort_class": "venom_only",
+      "host_organism": null,
+      "host_taxon_id": null,
+      "specimen": "wasp venom",
+      "modality": "LC-MS proteomics; companion metabolomics",
+      "venom_taxa": [
+        "Vespa mandarinia"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository_and_publication",
+      "evidence_urls": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD056368",
+        "https://onlinelibrary.wiley.com/doi/full/10.1002/ece3.73724"
+      ],
+      "rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD056368",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2026/06/PXD056368",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "https://www.ebi.ac.uk/metabolights/MTBLS11304",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Publication names PRIDE proteomics and MetaboLights metabolomics; supplementary XLSX protein annotation and enrichment tables.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "MTBLS11304 is additional linked accession; keep under same study, not a new human cohort.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD040300",
+      "title": "Proteome alteration of envenomed muscle in mice and the antidotal effect of a novel metalloproteinase inhibitor from Sinonatrix annularis",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "accessions": [
+        "PXD040300",
+        "IPX0005955000"
+      ],
+      "cohort_class": "nonhuman_host_response",
+      "host_organism": "Mus (repository taxid 10088; experimental mice)",
+      "host_taxon_id": null,
+      "specimen": "envenomed mouse muscle",
+      "modality": "TMT quantitative proteomics",
+      "venom_taxa": [
+        "Deinagkistrodon acutus"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "T06",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository",
+      "evidence_urls": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD040300"
+      ],
+      "rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.iprox.cn/page/project.html?id=IPX0005955000",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "iProX deposit publicly announced 2023-02-21; Q Exactive.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "CORRECTION: deposited proteomics are mouse muscle, not Sinonatrix annularis serum; snake serum/inhibitor is intervention.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD066016",
+      "title": "Time course analysis of venom sac proteomes post-envenomation in bumblebee workers",
+      "doi": "10.1002/ece3.74629",
+      "pmid": null,
+      "pmcid": "PMC13740374",
+      "accessions": [
+        "PXD066016"
+      ],
+      "cohort_class": "venom_apparatus",
+      "host_organism": null,
+      "host_taxon_id": null,
+      "specimen": "bumblebee venom sac",
+      "modality": "label-free quantitative proteomics",
+      "venom_taxa": [
+        "Bombus terrestris"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository_and_publication",
+      "evidence_urls": [
+        "https://proteomecentral.proteomexchange.org/?pxid=PXD066016",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13740374/",
+        "https://pubmed.ncbi.nlm.nih.gov/42996460/"
+      ],
+      "rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD066016",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2026/08/PXD066016",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Public PRIDE 27 files: 25 raw, MaxQuant output zip and associated file; source lists counts, bytes not downloaded.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "CORRECTION: bumblebee venom-sac recovery after venom usage, not scorpion or human patient. Prior bioRxiv 10.1101/2025.07.25.666811.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD057613",
+      "title": "Enhancing the bothropic antivenom through a reverse antivenomics approach",
+      "doi": null,
+      "pmid": null,
+      "pmcid": null,
+      "accessions": [
+        "PXD057613",
+        "MSV000096324"
+      ],
+      "cohort_class": "antivenom_product",
+      "host_organism": "Equus caballus (source animal, not clinical host)",
+      "host_taxon_id": null,
+      "specimen": "horse-derived bothropic antivenom formulations",
+      "modality": "proteomics",
+      "venom_taxa": [
+        "Bothrops jararaca"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository",
+      "evidence_urls": [
+        "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD057613",
+        "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=784bb70064bc4bb4884f8a402f77df6f"
+      ],
+      "rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://massive.ucsd.edu/ProteoSAFe/dataset.jsp?task=784bb70064bc4bb4884f8a402f77df6f",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "ftp://massive.ucsd.edu/v07/MSV000096324/",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "MassIVE Complete Public dataset; repository lists horse taxid 9796.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "CORRECTION: serum proteins refer to contaminants of horse-derived antivenom, not envenomed patient serum.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PXD073641",
+      "title": "Interspecific and intraspecific variation in venom proteomics, composition, and antivenom efficacy of Thai cobras (Naja spp.): Highlighting the distinct profile of the newly identified Naja fuxi",
+      "doi": "10.1016/j.actatropica.2026.108065",
+      "pmid": null,
+      "pmcid": null,
+      "accessions": [
+        "PXD073641"
+      ],
+      "cohort_class": "venom_only",
+      "host_organism": null,
+      "host_taxon_id": null,
+      "specimen": "cobra venom",
+      "modality": "mass spectrometry proteomics",
+      "venom_taxa": [
+        "Naja kaouthia",
+        "Naja fuxi",
+        "Naja spp."
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_repository_and_publication",
+      "evidence_urls": [
+        "https://proteomecentral.proteomexchange.org/?pxid=PXD073641",
+        "https://www.sciencedirect.com/science/article/pii/S0001706X26000999"
+      ],
+      "rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.ebi.ac.uk/pride/archive/projects/PXD073641",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "ftp://ftp.pride.ebi.ac.uk/pride/data/archive/2026/04/PXD073641",
+          "description": "Public source locator; not a new archive-byte receipt"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/bigbio/sdrf-annotated-datasets/refs/heads/master/datasets/PXD073641/PXD073641.sdrf.tsv",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Public PRIDE; curated SDRF lists 6 samples and 18 assays. Community SDRF is a separate metadata source requiring pinned revision if mirrored.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "CORRECTION: venom profiles; human fibroblasts/mouse myoblasts are cytotoxicity assays, not clinical patient sampling.",
+        "Repository taxonomy discrepancy: the primary ProteomeXchange Species List identifies Trimeresurus (taxon 8764), while the project title, description and linked publication concern Naja cobra venoms. The catalogue follows the publication and project description and preserves this unresolved source-metadata inconsistency.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    },
+    {
+      "source_id": "PMC13480627",
+      "title": "Geographic heterogeneity of Deinagkistrodon acutus venom: A multi-regional study of toxicity, proteomics, and antivenom efficacy",
+      "doi": "10.1371/journal.pntd.0014640",
+      "pmid": null,
+      "pmcid": "PMC13480627",
+      "accessions": [
+        "IPX0018067000"
+      ],
+      "cohort_class": "venom_only_with_animal_pathology",
+      "host_organism": null,
+      "host_taxon_id": null,
+      "specimen": "pooled snake venom; accompanying experimental mouse pathology",
+      "modality": "venom proteomics; associated animal physiological data",
+      "venom_taxa": [
+        "Deinagkistrodon acutus"
+      ],
+      "source_reported_cohort": null,
+      "human_clinical_source": false,
+      "analysis_admitted": false,
+      "owner_stream": "V02",
+      "verification_date": "2026-12-18",
+      "verification_status": "confirmed_primary_publication_accession_reported",
+      "evidence_urls": [
+        "https://journals.plos.org/plosntds/article?id=10.1371/journal.pntd.0014640",
+        "https://pmc.ncbi.nlm.nih.gov/articles/PMC13480627/"
+      ],
+      "rights": {
+        "article": "CC-BY",
+        "raw_data": "not_verified"
+      },
+      "data_references": [
+        {
+          "url": "https://www.iprox.cn/page/SCV017.html?query=IPX0018067000",
+          "description": "Public source locator; not a new archive-byte receipt"
+        }
+      ],
+      "data_availability": "Publisher names IPX0018067000. iProX project page not retrievable in this run; raw files not independently verified.",
+      "archive_disposition": "metadata_only",
+      "archive_objects": [],
+      "limitations": [
+        "CORRECTION: exact reported ID is IPX0018067000; publisher's label 'PXD:' is not an actual PXD accession. Do not invent PXD digits. Proteomics is venom, not human or mouse host-response proteomics.",
+        "Catalogue inclusion does not establish raw-file redistribution rights, biological independence, QC or analytical admission."
+      ]
+    }
+  ]
+}

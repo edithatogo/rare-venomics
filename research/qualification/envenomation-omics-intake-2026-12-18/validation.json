@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "candidate_base_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "release_manifest_sha256": "9d9c8028cc4451a6205aba96bb78d4cd08f27fd01a733cb0ebe2667d5bebbead",
+  "publisher_sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382",
+  "python_version": "3.15.2",
+  "checks": [
+    {
+      "name": "all-publisher-tests",
+      "command": "TMPDIR=/dev/shm UV_PROJECT_ENVIRONMENT=<qualified-venv> uv run --frozen --project tools/hf-release --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -v",
+      "exit_code": 0,
+      "tests": 125,
+      "log_sha256": "fabd83f15982c2d3b9a3a6db6329ee8c41862f115ed11ba0bd099108a8f729e4"
+    },
+    {
+      "name": "contracts",
+      "command": "uv run --frozen --project tools/hf-release --python 3.15.2 python scripts/check_contracts.py",
+      "exit_code": 0,
+      "result": "Local links, JSON, MD013, work packages and 71 milestones passed"
+    },
+    {
+      "name": "ownership-conflicts",
+      "command": "uv run --frozen --project tools/hf-release --python 3.15.2 python scripts/repo_context.py conflicts WP-T09-ENVENOMATION-INTAKE-01 --changed-from ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+      "exit_code": 0,
+      "errors": []
+    },
+    {
+      "name": "changed-python-lint-and-format",
+      "command": "python -m ruff check; python -m ruff format --check (publisher, publisher tests, companion verifier)",
+      "exit_code": 0,
+      "files": 3
+    },
+    {
+      "name": "publisher-network-dry-run",
+      "command": "python tools/hf-release/publisher.py --manifest research/releases/2026-12-18-envenomation-omics-intake/manifest.json --root . --data-root <empty-source-cache> --fetch-sources --receipt <receipt>",
+      "exit_code": 0,
+      "status": "dry_run_verified",
+      "objects": 9,
+      "evidence": "publisher-network-dry-run.json"
+    },
+    {
+      "name": "full-local-verification",
+      "exit_code": 130,
+      "status": "interrupted_after_failure",
+      "evidence": "local-full-verification.json"
+    },
+    {
+      "name": "git-normalized-selection",
+      "status": "passed",
+      "evidence": "line-ending-review.json",
+      "staged_blobs_match": 8
+    },
+    {
+      "name": "publisher-final-git-network-dry-run",
+      "exit_code": 0,
+      "status": "dry_run_verified",
+      "objects": 9,
+      "evidence": "publisher-git-final-network-dry-run.json"
+    }
+  ],
+  "retained_failures": [
+    {
+      "stage": "initial-full-baseline",
+      "evidence": "baseline.json"
+    },
+    {
+      "stage": "initial-publisher-suite",
+      "reason": "Missing historical Git objects and stale operational publisher pin; recovered full Git history and updated only the reviewed operational pin."
+    },
+    {
+      "stage": "default-temporary-location-suite",
+      "reason": "Temporary filesystem free space below the unchanged 2 GB source reserve. Rerun on a filesystem with adequate space passed all 125 tests.",
+      "log_sha256": "fd0d83dd9ec904a0c3cbf9abee5194192155d924c5c4fab0b0f4a7542cc29acb"
+    },
+    {
+      "stage": "initial-ebi-source-fetch",
+      "reason": "Root publisher HTTP errors; no weakened TLS or redirect policy. Independently verified exact versioned PMC mirrors, re-pinned both literal URLs, and the final actual network dry-run passed."
+    }
+  ],
+  "acceptance_limit": "Focused source and publisher checks passed. Full local/native, hosted current-base, receiving-main and immutable Hub publication are distinct required acceptance boundaries; this receipt does not claim they have completed.",
+  "scientific_admission": false
+}
