@@ -71,5 +71,17 @@
     "https://github.com/edithatogo/rare-venomics/security/code-scanning/7"
   ],
   "provider_state": "not independently readable through connected GitHub interface; no alert dismissed",
-  "current_candidate_verification": "Pending full hosted tests, CodeQL SARIF and native-hook receiving checks."
+  "current_candidate_verification": "Pending full hosted tests, CodeQL SARIF and native-hook receiving checks.",
+  "pr": 387,
+  "source_commit": "b74d5e7c5363ec5d91a98b65f8b9b1368f7cb8b1",
+  "source_blobs_after": {
+    "scripts/tests/test_t06_toxicology_reference_audit.py": {
+      "git_blob": "8dd78256382592ea3377e2c409c0e63db9a7a5ca",
+      "sha256": "d6dd9681254d66360fde76e638fb612f54d91bf41c8d50886cb3f52173c8bb80"
+    },
+    "scripts/tests/test_v02_molecular_reference.py": {
+      "git_blob": "b8d84abff123ae9769d123d04744062b40872e34",
+      "sha256": "7b618bbba91566aac3602746316d5221e7fd6d456c932fe66fc107244736ab33"
+    }
+  }
 }

@@ -14,7 +14,7 @@
   ],
   "integrator": "root",
   "branch": "fix/assurance-codeql-fixtures-20261218",
-  "pull_request": null,
+  "pull_request": 387,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -521,6 +521,12 @@
       "kind": "execution",
       "path": "research/qualification/repository-routing-2026-12-17/candidate.json",
       "sha256": "d01239b1c194419bdde92336edab74ae5c3f38070c296099b103e8ff2c197217"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/assurance-followthrough-2026-12-16/codeql-fixture-repair-2026-12-18.json",
+      "sha256": "a23bb014563df07f8cc307fda9eadba7d7c1aec766d2b2178c33e352c77ed8e4",
+      "source_sha": "b74d5e7c5363ec5d91a98b65f8b9b1368f7cb8b1"
     }
   ],
   "exclusions": [
