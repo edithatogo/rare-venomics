@@ -1,0 +1,78 @@
+# Biomedical embedding qualification
+
+## Integration boundary
+
+[WP-BIOMED-EMBEDDINGS-01](../../work-packages/WP-BIOMED-EMBEDDINGS-01.json)
+registers the biomedical model as a priority challenger, not an enabled
+encoder. Its gated access, optional runtime and scientific qualification
+form a distinct receiving boundary. The existing
+[PR 371](https://github.com/edithatogo/rare-venomics/pull/371)
+owns the shared dense retrieval pilot. Do not edit that live candidate or
+duplicate its encoder, retrieval logic, model lock or advisory reranker.
+After PR 371 is received on main, recheck path ownership and extend the
+existing model lock and adapter in a reviewed follow-on increment.
+
+The [candidate record][candidate] is non-executable intake metadata.
+The [qualification protocol][protocol] specifies the evidence gates.
+Read the [effective policy](../../policy/current.md) and
+[capability crosswalk](../../capability-crosswalk.md) before implementation.
+The dependency graph remains the sole mutable readiness authority.
+
+[candidate]: ../../../research/qualification/biomed-embeddings-2026-12-18/candidate.json
+[protocol]: ../../../research/qualification/biomed-embeddings-2026-12-18/README.md
+
+## Phase 1: access and model intake
+
+- [x] Register the publisher model, license, official documentation,
+  reported modality/size limits and initial runtime choices.
+- [ ] Confirm the access agreement and permitted execution, storage and
+  publication conditions for the precise full or text-only artifact.
+- [ ] Resolve the immutable repository revision, each required asset's
+  SHA-256 and bytes, tokenizer/config, runtime version and provenance.
+- [ ] Receive the shared dense retrieval pilot on main; confirm its
+  actual model execution and existing validation boundaries.
+
+## Phase 2: optional CPU execution
+
+- [ ] Qualify the smallest appropriate text-only runtime, with the
+  publisher implementation as numerical reference. Reuse the existing
+  optional lock where technically suitable; otherwise justify isolation.
+- [ ] Measure cold and offline-warm CPU time, peak resident memory,
+  download size, effective token truncation and vector index size.
+- [ ] Verify task prompts, finite unit vectors and matched 768/512/256
+  dimension indexes; normalize truncated vectors in float32.
+- [ ] Record actual execution, numerical equivalence and independent
+  quality as separate dispositions. An unavailable route remains held.
+
+## Phase 3: independent retrieval evaluation
+
+- [ ] Freeze and independently adjudicate a rights-cleared biomedical
+  corpus and queries, grouped by study, source lineage and phenotype.
+- [ ] Compare lexical, MiniLM, BGE, generic EmbeddingGemma 2 when
+  qualified, and the biomedical challenger on identical eligible inputs.
+- [ ] Report per-stream performance, hard negatives and paired uncertainty.
+  Compare biomedical and repository triage evaluation separately.
+- [ ] Retain source identifiers and evidence spans; use embeddings only
+  to nominate candidates for independent original-source review.
+
+## Phase 4: conditional research consumers
+
+- [ ] Qualify literature, phenotype and evidence deduplication first.
+  T01/rare disease, V01 human events and V02 animal evidence preserve
+  separate source and identity ownership.
+- [ ] Evaluate rights-cleared single-cell RNA-seq only under the
+  publisher serialization contract and separately frozen scientific plan.
+- [ ] Consider medical imaging only for an actual eligible research
+  consumer with independent modality-specific validation.
+- [ ] Hold bulk RNA-seq, methylation, venom proteomics and other assay
+  representations until a separate method and scientific protocol
+  establishes suitability. Do not infer cross-assay equivalence.
+
+## Receiving and promotion
+
+Use the existing native-hook and required hosted gates; read back the
+changed blobs on receiving main. This initial intake can be reviewed
+independently of the gated runtime. The parent work package stays active
+until its evidence boundaries are satisfied. Do not promote scientific
+milestones, clinical inference, automatic labels, dispatch or issue
+closure on the basis of similarity or a model-card benchmark.
