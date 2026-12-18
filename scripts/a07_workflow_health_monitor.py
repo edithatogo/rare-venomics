@@ -347,14 +347,51 @@ def _check_uses_pinning(
     if uses_value.startswith("./"):
         return (False, True)
     is_self = uses_value.startswith("$/")
-    if (
-        is_self
-        and re.fullmatch(r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", uses_value)
-        and not any(part in (".", "..") for part in uses_value[2:].split("/"))
-    ):
+    if is_self:
+        # Support commit-bound self-repository references: $/path@<40-hex-sha>
+        # Also accept bare $/path without ref (treated as local, pinned)
+        action_path, sep, ref = uses_value.partition("@")
+        if not sep:
+            # Bare $/path - treat as local reusable workflow
+            if re.fullmatch(r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", action_path) and not any(
+                part in (".", "..") for part in action_path[2:].split("/")
+            ):
+                return (False, True)
+            hard_violations.append(
+                FindingRecord(
+                    code="unpinned_action_ref",
+                    path=rel_path,
+                    line=line_no,
+                    subject=f"job:{job_name}",
+                    detail=(
+                        f"Self-repository reference '{uses_value}' has an invalid path. "
+                        "Valid format: $/<path> or $/<path>@<40-hex-sha>."
+                    ),
+                )
+            )
+            return (True, False)
+        # $/path@ref - validate path and ref
+        if not (
+            re.fullmatch(r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", action_path)
+            and not any(part in (".", "..") for part in action_path[2:].split("/"))
+            and HEX_SHA_40_RE.fullmatch(ref) is not None
+        ):
+            hard_violations.append(
+                FindingRecord(
+                    code="unpinned_action_ref",
+                    path=rel_path,
+                    line=line_no,
+                    subject=f"job:{job_name}",
+                    detail=(
+                        f"Self-repository reference '{uses_value}' must have a valid path "
+                        "and be pinned to a 40-character lowercase hexadecimal commit SHA."
+                    ),
+                )
+            )
+            return (True, False)
         return (False, True)
     action_name, sep, ref = uses_value.partition("@")
-    if is_self or not sep or not action_name or HEX_SHA_40_RE.fullmatch(ref) is None:
+    if not sep or not action_name or HEX_SHA_40_RE.fullmatch(ref) is None:
         hard_violations.append(
             FindingRecord(
                 code="unpinned_action_ref",
