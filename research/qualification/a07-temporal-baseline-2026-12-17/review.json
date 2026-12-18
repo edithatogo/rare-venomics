@@ -1,0 +1,120 @@
+{
+  "schema_version": 2,
+  "review_id": "a07-temporal-baseline-2026-12-17",
+  "candidate_revision": "Prepared on base 667667dccb4d8f0466f816364540aaa9dd173aba; staged on current main d6b07221df25a424060c68f822016cb9bddc62ef in PR372. Reviewed source objects below bind the repaired candidate; full hosted and receiving evidence remain required.",
+  "scope": "Bounded A07 engineering benchmark and conditional T05/T06 planning. No scientific data admission or neural-model execution.",
+  "execution_mode": "Actual separate agent contexts using the same inherited model; not human review or a heterogeneous-model panel.",
+  "reviewers": [
+    {
+      "agent": "/root/repository_fit_review",
+      "role_id": "R06",
+      "authored_implementation": false,
+      "authored_scope_docs": false,
+      "status": "scoped_exact_blob_documentation_review_completed",
+      "execution": "Independently read all eight exact staged documentation objects after the original local SHA-256 check. No material finding. Earlier interrupted attempt retained; execution-history logs were not independently rerun."
+    },
+    {
+      "agent": "/root/jepa_simulation_research",
+      "role_id": "R04/R05",
+      "authored_implementation": false,
+      "authored_scope_docs": true,
+      "status": "source_and_independent_arithmetic_review_completed_with_repaired_findings",
+      "execution": "Read exact implementation/test/helper/snapshot blobs, reconstructed all 148 predictions independently in JavaScript, checked history and transition availability and adversarial examples. Re-read repaired source objects and verified the predictive algorithm was unchanged. No Python execution claimed."
+    }
+  ],
+  "reviewed_document_git_blobs": {
+    "conductor/work-packages/WP-A07-TEMPORAL-BASELINE-01.json": "6a0e63f59d97b5a792d3b792f9ea2d379cf1a113",
+    "conductor/tracks/t00-assurance/temporal-evaluation.md": "7730c6ccd70d12ab5f44a299ae7a95d3bab580a7",
+    "research/world-model-evaluation-2026-12-17.md": "38f4ada0585958a5eb6d0eb88ab3d8c63697b6ef",
+    "conductor/tracks/t05-multiomics/world-model-evaluation.md": "9a1f5f4f675089d36a5d3e3eb9fb0fdb2caaeac9",
+    "conductor/tracks/t06-toxin/dynamics-evaluation.md": "6912eedd08ad2736da8ced9aa1c8bd8f7e4c0331",
+    "conductor/tracks/t05-multiomics/index.md": "dd0590c19ec6823b701b611012671fd7732c6016",
+    "conductor/tracks/t06-toxin/index.md": "1d0d8a6ef0e2904fe5af01b4f6a2340cde81a82e",
+    "research/qualification/a07-temporal-baseline-2026-12-17/README.md": "0fabfae3be526772ec58ca9b53419922c12493b2"
+  },
+  "findings": [
+    {
+      "id": "R05-M01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Future-record append invariance",
+      "evidence": [
+        "../../../scripts/tests/test_a07_temporal_baseline.py",
+        "../../../conductor/tracks/t00-assurance/temporal-evaluation.md"
+      ],
+      "observation": "The original test name implied broad append invariance. Adding future records can move the retrospective 70 percent boundary and change purged history.",
+      "interpretation": "This is cohort selection rather than future-label leakage. The claim must be conditional on the unchanged cohort and split.",
+      "recommended_action": "Renamed the invariant test, asserted unchanged cutoff, added the independently worked 10-to-12-run shifted-boundary case and documented new-analysis semantics.",
+      "status": "resolved",
+      "verification": "Independent reviewer read repaired blobs and reconciled expected probabilities 1/9 and 1/8 versus 1/5. Python execution remains a separate required gate."
+    },
+    {
+      "id": "R04-M01",
+      "role_id": "R04",
+      "severity": "minor",
+      "claim_or_check": "Historical information-set reconstruction",
+      "evidence": [
+        "../../../scripts/a07_temporal_baseline.py",
+        "README.md"
+      ],
+      "observation": "A first-attempt result can disappear from the captured subset if that run is later retried before snapshot capture.",
+      "interpretation": "Scores concern completed decisive first attempts unrepeated at capture, not the complete information historically available to an online agent.",
+      "recommended_action": "Added explicit cohort and cutoff-change protocol fields and preserved the source selection limitation in the module, plan and qualification record.",
+      "status": "resolved",
+      "verification": "Independent reviewer read repaired blobs; source-level clarification accepted. The underlying data limitation remains and no broader forecast claim is admitted."
+    }
+  ],
+  "decision": "No remaining material source-review finding for the bounded retrospective benchmark and conditional plans. Exact current-candidate hosted execution and receiving acceptance remain held until observed.",
+  "limitations": [
+    "The workspace disconnected repeatedly. No unreturned local command is counted as a pass.",
+    "No Python candidate unit-test, Ruff, Pyright or focused-coverage pass is claimed in this preparation record.",
+    "Earlier baseline failures remain failures. Subsequent 14-test publisher replay passed only that existing module.",
+    "The evaluation failures are concentrated in a single workflow; correlated runs are not independent incidents.",
+    "R01-R03 scientific admission checks are not applicable to this engineering increment; no biological result is promoted.",
+    "Current-candidate actual native-hook replay, required hosted checks and receiving-main verification remain necessary."
+  ],
+  "evidence": [
+    "README.md",
+    "reference-arithmetic.json",
+    "../../../scripts/a07_temporal_baseline.py",
+    "../../../scripts/tests/test_a07_temporal_baseline.py"
+  ],
+  "adversarial_findings": [
+    "Manual governance review found no optional-model prerequisite, invented paired evidence or conversion of solver agreement into biological validity.",
+    "The A07 plan explicitly distinguishes prequential observations from an untouched test set and excludes causal retry and autonomous repair claims.",
+    "Independent inline JavaScript arithmetic matched the earlier Python reference calculation within floating-point rounding.",
+    "Independent reconstruction found zero availability, same-commit, workflow-identity, self-inclusion or transition-timing violations across 148 predictions.",
+    "Appending two future records shifted a synthetic cutoff and changed selected history; the repaired test now records this limit.",
+    "Later-attempt selection was shown to remove formerly observable history; the estimand is explicitly narrowed."
+  ],
+  "strongest_alternative_explanation": "A persistent repository-assurance failure sequence can account for the pooled Markov improvement. Simple operational baselines may remain sufficient without any neural world model.",
+  "attempted_falsification": {
+    "actual": [
+      "R06 optional-model gate and scientific-admission challenges",
+      "R06 static/unpaired-data, action-authority and free-CPU-boundary challenges",
+      "Independent raw-snapshot arithmetic reconciliation",
+      "Exact-source R04/R05 review and 148-row independent arithmetic reconstruction",
+      "Unavailable-label mutation left the target prediction unchanged",
+      "Shifted-cutoff and later-rerun selection counterexamples",
+      "Exact repaired-source recheck, including unchanged predictive algorithm"
+    ],
+    "not_yet_executed": [
+      "Integrated Python negative-test and coverage qualification",
+      "Current-base hosted native-hook replay",
+      "Receiving-main verification"
+    ]
+  },
+  "decision_impact": "Both review findings are closed at source level. Proceed to full hosted engineering qualification while preserving scientific, autonomous-action and neural-model holds.",
+  "reviewed_implementation_git_blobs": {
+    "scripts/a07_temporal_baseline.py": "c3753f4df183f35d375ebe3926770f73c68ad2ac",
+    "scripts/tests/test_a07_temporal_baseline.py": "ba45fd6d1e7a58a2cbb78c60da7eaf1c81209749",
+    "scripts/a07_workflow_health_monitor.py": "954a6f1f65667d22f5a7c1acd283182f9769733d",
+    "scripts/a07_ops_telemetry_audit.py": "d93518ff6e169fa7904e4e4d6f3c12fcb9f1a9d8",
+    "research/qualification/assurance-2026-12-11/operations-input.json": "375a97c662470348ec9e416da97e65888e8c4886"
+  },
+  "affected_document_recheck_git_blobs": {
+    "conductor/tracks/t00-assurance/temporal-evaluation.md": "b0c1ca29a98d81b34520804ff33a267212f9c1e8",
+    "research/qualification/a07-temporal-baseline-2026-12-17/README.md": "1729df52c394867348e4d6c8fd4f8393cc43f5a5"
+  },
+  "integrator_followup": "The package PR pointer was set to 372 and the three qualification context paths were added after the scoped review. These mechanical bindings require final-tree contract checking; no additional scientific authority follows."
+}
