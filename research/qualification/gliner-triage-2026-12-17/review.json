@@ -1,0 +1,115 @@
+{
+  "schema_version": 2,
+  "review_id": "a07-gliner-title-pilot-2026-12-17",
+  "candidate_revision": "611ac0e24ba2b42ef14c0f6d09feabce74740ec9",
+  "scope": "Engineering-only title extraction and label development comparison in WP-ASSURANCE-01; no clinical or scientific admission",
+  "execution_mode": "separate_agent_source_reviews_with_integrator_reconciliation",
+  "reviewers": [
+    {
+      "agent": "repo_automation",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Runtime and runtime tests",
+      "source_blobs": [
+        "2f5ffcfb5fbd539a08f841c3a917911c175bad74",
+        "a170f2185ddf6bb9c6ead416f4bab0781ab1084c"
+      ],
+      "executed_tests": false
+    },
+    {
+      "agent": "gliner_research",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Adapter, adapter tests, model contract and reference",
+      "source_blobs": [
+        "6cb59dca668840db393ad932b1e4b78b407abaa3",
+        "0a3b6790df54fc360542532beb2f6b5ca860331a",
+        "704c37984c5d0aa949e6ccc6942462a567839cc5",
+        "180d9c03686850eea637f2456382a7aca18cb218"
+      ],
+      "executed_tests": false
+    }
+  ],
+  "findings": [
+    {
+      "id": "R05-duplicate-confidence-filter",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Malformed duplicate labels are rejected before threshold filtering",
+      "evidence": [
+        "runtime blob 2f5ffcfb5fbd539a08f841c3a917911c175bad74 _project",
+        "repair blob fae52f2d95622037e0f7d6a7bafc59134f99b4f6",
+        "regression tests blob 9a11be4f3da70ce267f15052e5650df88c3fbf11"
+      ],
+      "observation": "The initial filtered label map did not remember a low-confidence first occurrence. A later duplicate could escape validation.",
+      "interpretation": "The adapter cannot recover a duplicate discarded by the worker. No evidence shows the pinned upstream decoder normally emits duplicates.",
+      "recommended_action": "Track all seen labels before thresholding; test low/low, low/high and high/high pairs.",
+      "status": "held",
+      "repair_state": "source_fix_present_regression_execution_pending"
+    },
+    {
+      "id": "R06-quality-admission",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Development measurements do not admit automatic labelling",
+      "evidence": [
+        "reference blob 180d9c03686850eea637f2456382a7aca18cb218",
+        "adapter blob 6cb59dca668840db393ad932b1e4b78b407abaa3"
+      ],
+      "observation": "Nineteen of twenty purposively selected agent-adjudicated cases are scored; one unresolved case is excluded. Baseline exposure, fourteen groups, no human review and no holdout remain explicit.",
+      "interpretation": "Agreement cannot establish generalisation or model superiority. Entity accuracy has no adjudicated reference.",
+      "recommended_action": "Keep all label-write and scientific authority false; require independent grouped validation and writer qualification before any later automation.",
+      "status": "held"
+    },
+    {
+      "id": "R06-execution-gates",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Runtime and repository acceptance require actual current-source execution",
+      "evidence": [
+        "tools/triage-gliner/resolution.json",
+        "workflow run 49914050321"
+      ],
+      "observation": "A genuine 48-package CPU lock exists. Local installation/import attempts failed and executor state was lost. Hosted execution was queued at preparation.",
+      "interpretation": "Resolution, unit tests, inference and receiving are distinct outcomes.",
+      "recommended_action": "Require clean locked installation, model inference, measured resources, strict native-hook replay, coverage, privacy and applicable hosted checks on the final candidate.",
+      "status": "held"
+    }
+  ],
+  "decision": "hold_for_actual_execution_and_protected_receiving",
+  "limitations": [
+    "Same model family in separate agent contexts; no human or external peer review",
+    "Reviews were source inspection, not live model execution",
+    "R01-R04 scientific checks are not applicable to this engineering-only increment",
+    "Formatting and substantive repairs require the relevant exact-source verification"
+  ],
+  "evidence": {
+    "base_revision": "d6b07221df25a424060c68f822016cb9bddc62ef",
+    "reference_sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+    "runtime_lock_sha256": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967",
+    "hosted_run": 49914050321
+  },
+  "adversarial_findings": [
+    "Low-confidence first occurrence defeats duplicate detection in the initial worker",
+    "An all-negative or unresolved reference must not create perfect performance",
+    "An injected test predictor must not establish actual model execution"
+  ],
+  "strongest_alternative_explanation": "Any apparent advantage on the exposed small reference may reflect selected title patterns, annotation exposure or a gap that simpler deterministic rules could close.",
+  "attempted_falsification": [
+    {
+      "method": "Static counterexample",
+      "case": "Repeated label with scores below then above threshold",
+      "outcome": "Validation gap identified; source repair prepared; execution pending"
+    },
+    {
+      "method": "Independent source inspection",
+      "case": "Closed historical items, one unresolved annotation and undefined metric rates",
+      "outcome": "Adapter preserves source state and explicit denominators; no material defect found in this reviewed scope"
+    }
+  ],
+  "decision_impact": "No acceptance by consensus. Actual tests and source-bound hosted receiving determine whether the bounded shadow pilot is receivable."
+}

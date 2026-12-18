@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "repository_id": 1467227964,
+  "model": {
+    "id": "fastino/gliner2.5-small-v1",
+    "revision": "b5d42bf7dc7d01c40304ae4ed43c2f13c325a75b",
+    "license": "Apache-2.0",
+    "runtime_version": "2.2.0",
+    "assets": [
+      {
+        "path": "config.json",
+        "size_bytes": 4104,
+        "git_blob_sha1": "cfd76c9f59461050dd1c00ac0b670eaac7d1495d"
+      },
+      {
+        "path": "encoder_config/config.json",
+        "size_bytes": 856,
+        "git_blob_sha1": "cdaf6bb43684ee0c7623598df371099ed8b453e6"
+      },
+      {
+        "path": "model.safetensors",
+        "size_bytes": 295567700,
+        "git_blob_sha1": "a3ca3da8aaeab701b006da5d093eb3593110ae50",
+        "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b"
+      },
+      {
+        "path": "tokenizer.json",
+        "size_bytes": 8341713,
+        "git_blob_sha1": "a93077b30f99647415b09c3534fed78681ffc853"
+      },
+      {
+        "path": "tokenizer_config.json",
+        "size_bytes": 645,
+        "git_blob_sha1": "5efd586306801b08ca13390b0619a94c943046e4"
+      }
+    ]
+  },
+  "label_descriptions": {
+    "area:t00": "The title explicitly names track T00; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t01": "The title explicitly names track T01; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t02": "The title explicitly names track T02; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t03": "The title explicitly names track T03; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t04": "The title explicitly names track T04; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t05": "The title explicitly names track T05; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t06": "The title explicitly names track T06; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t07": "The title explicitly names track T07; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t08": "The title explicitly names track T08; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:t09": "The title explicitly names track T09; do not infer a track from its subject or an A-series assurance identifier.",
+    "area:v01": "The title explicitly names track V01, including a V01 token in a work-package identifier.",
+    "area:v02": "The title explicitly names track V02, including a V02 token in a work-package identifier.",
+    "kind:dependencies": "A package or action version update, dependency repair, dependency dashboard, or dependency-management configuration.",
+    "kind:qualification": "A validation, test, calibration, parity, concordance audit, or qualification harness change. Merely mentioning QC as the subject of formatting is insufficient.",
+    "kind:receiving": "Acceptance, source reconciliation, or work-package receiving is part of the change.",
+    "kind:documentation": "An explicit prose, README, or documentation change.",
+    "kind:maintenance": "CI or workflow plumbing, formatting, refactoring, or explicit maintenance or chore work. A generic bug fix alone is insufficient."
+  },
+  "entity_types": {
+    "software_dependency": "A named software package or GitHub action whose dependency version or installation is discussed.",
+    "software_tool": "A named software tool used by the repository.",
+    "workflow_name": "The literal name of a CI or GitHub Actions workflow.",
+    "error_type": "A literal error or failure category, such as numeric overflow or a missing dependency.",
+    "work_package_id": "An explicit work-package identifier beginning WP-.",
+    "version_identifier": "An explicit software version or revision identifier."
+  },
+  "thresholds": {
+    "label": 0.8,
+    "entity": 0.5
+  },
+  "max_title_bytes": 4096,
+  "max_cases": 100,
+  "max_len": 4096,
+  "mode": "shadow_only"
+}

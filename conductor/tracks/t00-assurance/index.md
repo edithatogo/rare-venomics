@@ -117,6 +117,18 @@ existing authority; broader A01–A08 work remains open.
 [decision-support]: ../../../research/repository-decision-support.md
 [decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
 
+## 17 December — GLiNER shadow contribution
+
+Continue the existing decision-support evaluation stage with the
+[bounded GLiNER title pilot][gliner-pilot]. It reuses the observer label
+vocabulary and title rules, with a separate pinned CPU runtime and controlled
+receipts. The existing weekly A07 schedule and manual mode provide observation;
+PR and receiving runs exercise the development reference. No new milestone or
+scientific admission follows. Automatic labels remain unimplemented pending
+independent grouped validation and accepted writer controls.
+
+[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md
+
 The observer was received through PR #367 at
 `667667dccb4d8f0466f816364540aaa9dd173aba`. Its
 [routing continuation](../../../research/qualification/repository-routing-2026-12-17/README.md)

@@ -1,0 +1,248 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-16T22:14:17.315814+00:00",
+  "head": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+  "source_bootstrap_sha256": "7c14c28edbf712ee3bf2d0280257eb1b868f57c10e95ad6c54b034cd15fd7a9c",
+  "workflow_hashes_before": {
+    ".github/workflows/a05-fuzz-and-mutation.yml": "1b8853ca45f394b7e39363cbeb44951f0700115a0b4ee58489307a6a0fae2a74",
+    ".github/workflows/a07-gliner-shadow.yml": "a0b3c6a6128d221cd1b8ee560a65e72473d83d53182c075a72b117eac233c6de",
+    ".github/workflows/a07-operational-telemetry.yml": "b804342dda6b456354d899666ee5bc6a47e34d08fcd29de917c016df3e1d231e",
+    ".github/workflows/advisory-triage.yml": "4270341a71a730ccc6329c39bbe135304dcb7f4580e3806f680c5d3e04530909",
+    ".github/workflows/assurance-deterministic-gates.yml": "0e8470763466df65fc3d341a3f1ffec6007902513341b8ce6a1cf45115deaa0f",
+    ".github/workflows/bronze-ancillary-review.yml": "757515977ec78ea69f75bfff34a6c61df1165cec41518d21a39373c1b3788028",
+    ".github/workflows/bronze-methylation-intake.yml": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+    ".github/workflows/bronze-platform-reference-check.yml": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd",
+    ".github/workflows/catalogue-source-refresh.yml": "f8031e0a57034a94c7a4e1b623768023ecbd0bf2360925d4ced85dc6a98d6981",
+    ".github/workflows/ci.yml": "96141e30a983318edefdfaaf31a8ed912e716a75b7e60e1e30807bcbe1126175",
+    ".github/workflows/colab-compute-dispatch.yml": "a5ae9c4e0fd5765990af954ee514dcc5e4a85393841712f963a00b98a581353d",
+    ".github/workflows/colab-qualification-preflight.yml": "1171bf03b2d47b5ca9aafe6e5a162ff9c2577082be75abfa50865031455c60e6",
+    ".github/workflows/fair-software.yml": "29ea1d973ed81a9bb0c03239a53d8960554e9cc41c559a7ffae6570c4c573e75",
+    ".github/workflows/historical-platform-reference.yml": "7afad2c2c92bffc004a2290e27398412a3cb5dcf512dfbcff75019c47859a8f2",
+    ".github/workflows/local-qualification.yml": "3d2a8b4e177b71894ba8187e46bbb08715c87fb08440bd25b6ea87bec928f1ee",
+    ".github/workflows/model-reference-replay.yml": "37c886d67a607d05a2c86fcbc94c603d01b4501060fd33c1ee475fc4c1aa89bc",
+    ".github/workflows/molecular-source.yml": "8076ffaf22313b65ae824bd9efbca92a0f5fd2d8699cd17e8e52e84a4943c7ef",
+    ".github/workflows/native-method-qualification.yml": "a3c99aad367c34fa409a0dab8a6a44401d79ef6450787021f79700b3e6dc3f4a",
+    ".github/workflows/native-methylaid-qc.yml": "7f5b142aab1e1c41a20677d12c84b3a66fcb6126d228d51fc0ba5503f00fd7a8",
+    ".github/workflows/native-named-scale.yml": "ec10b4491dfd4b4fb300d67be1829f1b88c20f0ece8b15ff945b40ef2ea50b05",
+    ".github/workflows/native-qc-export-replay.yml": "0c4c246fc7c6456df852788ffd210c87b1c6e54322b00a4e52e556701a46a76f",
+    ".github/workflows/native-reference.yml": "52c8cc0cb057f8759e12fa1bd2f7697e219f03ba255a6b54459d8560d34db626",
+    ".github/workflows/prune-merged-20261124.yml": "e296526f2b56b3da1307f516ecbd397619f345dba8ef78ca989b695677d6ba61",
+    ".github/workflows/publish-hf.yml": "ae7c394051d04afa13986c560f4e1acda2d7409d516f44ed01404e9d8d36c529",
+    ".github/workflows/publish-v01-public-metadata.yml": "2cb95b676ecea6e1ac25ecffcea77d58d37793c1ebbbc717c207079968589371",
+    ".github/workflows/rare-disease-foundations.yml": "ab67eb84c9d7ab01cd7cdb1c7020772779efc90ae8f119d37a5dce9eaba5135d",
+    ".github/workflows/repository-assurance.yml": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4",
+    ".github/workflows/scorecard.yml": "10ad8f429c422bdb131f08d2d08854d0564083bb2032b557fc866223ed2dfaac",
+    ".github/workflows/sesame-rs-exchange-qualification.yml": "971f0f604bef9c9da169505612f48a88080599c7c06803457cf300f7357e502a",
+    ".github/workflows/srs01-reader-diagnostics.yml": "fb9553cbbcc67ae1134662bcb47a8202501dd47bf5d2973abb9c2d732774ac09",
+    ".github/workflows/t01-cellosaurus-reference.yml": "e1a289d4e0483a5f0a8378895b8e8e79628aea83289681ee0ff6116ac1ccd065",
+    ".github/workflows/t01-lysosomal-design-reconciliation.yml": "ed9ceb8d0d638e8650e0aebac17a4397c74db233b67c14d5c2524bbdc25da313",
+    ".github/workflows/t01-lysosomal-metadata-search.yml": "8556c0c38afebd94b7dbfe84cd9ab494a36f02e950941919eb6ac341650767a4",
+    ".github/workflows/t01-lysosomal-primary-screen.yml": "3658a125435bd444dfc95b1f1ad2ca972e824be2649041fa9ad22b13894e1c96",
+    ".github/workflows/t01-lysosomal-project-preflight.yml": "cbf27ae114301bdd3cd7bd3d3e367c9ed9c4c5bc8beae33196d7d410e6335eec",
+    ".github/workflows/t01-lysosomal-source-followup.yml": "f8f09edcef2ec2032853fff1d8ec4ca29585277258a4bcf9e1ba825d26362fc1",
+    ".github/workflows/t01-lysosomal-workbook-structure.yml": "0c03310eaabace9ca227f11ef853e9065c68a1891d93241f2c688a25d84a2c01",
+    ".github/workflows/t01-t07-qualification.yml": "cb874bbbc34977f67c15f9ce5d92b771be919eca5d019717ea74af8caea18934",
+    ".github/workflows/t02-regional-pathway.yml": "1d0d7f21d53c11bb4138871932854ebfec85257ebab0b070cc0758a2104628fb",
+    ".github/workflows/t02-selected40-bundle-check.yml": "bb5cf2853f08f2b430b41a495a33da1c5e865f9229ef87b093e78ea40a1ab94c",
+    ".github/workflows/t03-t04-qualification.yml": "30c487d20db81de706fdc77b8a0bcf4a7e96f69b9789108904d668794e39a1b3",
+    ".github/workflows/t05-v01-v02-qualification.yml": "cdf2b948bcf77ac4640ac6c029827aeeb58ab2c2da168e566dbd4562cfb833c7",
+    ".github/workflows/t06-benchmark.yml": "f0bed04daa0da6d7c190863a37b421b48f77a7f7f1d3cd5c9393332979a1127d",
+    ".github/workflows/t06-cpic-source.yml": "e4fe6fdfe39330700307ae8ff8bdc38c011eab10e955d19ac33b5f1b569f1242",
+    ".github/workflows/t06-pgx-qualification.yml": "f4e1624866691865e18e2568c114939c3218222b296d3c17604987840a760800",
+    ".github/workflows/v01-public-source.yml": "65ee4c221dcb33e44bf9ef643b5dc47f69c57e263f85d691f549b978525ec918",
+    ".github/workflows/venomics-first-results.yml": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+    ".github/workflows/venomics-vit-results.yml": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144"
+  },
+  "workflow_hashes_after": {
+    ".github/workflows/a05-fuzz-and-mutation.yml": "1b8853ca45f394b7e39363cbeb44951f0700115a0b4ee58489307a6a0fae2a74",
+    ".github/workflows/a07-gliner-shadow.yml": "a0b3c6a6128d221cd1b8ee560a65e72473d83d53182c075a72b117eac233c6de",
+    ".github/workflows/a07-operational-telemetry.yml": "b804342dda6b456354d899666ee5bc6a47e34d08fcd29de917c016df3e1d231e",
+    ".github/workflows/advisory-triage.yml": "4270341a71a730ccc6329c39bbe135304dcb7f4580e3806f680c5d3e04530909",
+    ".github/workflows/assurance-deterministic-gates.yml": "0e8470763466df65fc3d341a3f1ffec6007902513341b8ce6a1cf45115deaa0f",
+    ".github/workflows/bronze-ancillary-review.yml": "757515977ec78ea69f75bfff34a6c61df1165cec41518d21a39373c1b3788028",
+    ".github/workflows/bronze-methylation-intake.yml": "e3d561b9c5f07a11c788c34c8c32ebfe5e9bc90c1416d0662d3956813dd441e6",
+    ".github/workflows/bronze-platform-reference-check.yml": "24037ec88966059f36f2c8515c352a6385578fd25c34d8cfe31cabe588940fcd",
+    ".github/workflows/catalogue-source-refresh.yml": "f8031e0a57034a94c7a4e1b623768023ecbd0bf2360925d4ced85dc6a98d6981",
+    ".github/workflows/ci.yml": "96141e30a983318edefdfaaf31a8ed912e716a75b7e60e1e30807bcbe1126175",
+    ".github/workflows/colab-compute-dispatch.yml": "a5ae9c4e0fd5765990af954ee514dcc5e4a85393841712f963a00b98a581353d",
+    ".github/workflows/colab-qualification-preflight.yml": "1171bf03b2d47b5ca9aafe6e5a162ff9c2577082be75abfa50865031455c60e6",
+    ".github/workflows/fair-software.yml": "29ea1d973ed81a9bb0c03239a53d8960554e9cc41c559a7ffae6570c4c573e75",
+    ".github/workflows/historical-platform-reference.yml": "7afad2c2c92bffc004a2290e27398412a3cb5dcf512dfbcff75019c47859a8f2",
+    ".github/workflows/local-qualification.yml": "3d2a8b4e177b71894ba8187e46bbb08715c87fb08440bd25b6ea87bec928f1ee",
+    ".github/workflows/model-reference-replay.yml": "37c886d67a607d05a2c86fcbc94c603d01b4501060fd33c1ee475fc4c1aa89bc",
+    ".github/workflows/molecular-source.yml": "8076ffaf22313b65ae824bd9efbca92a0f5fd2d8699cd17e8e52e84a4943c7ef",
+    ".github/workflows/native-method-qualification.yml": "a3c99aad367c34fa409a0dab8a6a44401d79ef6450787021f79700b3e6dc3f4a",
+    ".github/workflows/native-methylaid-qc.yml": "7f5b142aab1e1c41a20677d12c84b3a66fcb6126d228d51fc0ba5503f00fd7a8",
+    ".github/workflows/native-named-scale.yml": "ec10b4491dfd4b4fb300d67be1829f1b88c20f0ece8b15ff945b40ef2ea50b05",
+    ".github/workflows/native-qc-export-replay.yml": "0c4c246fc7c6456df852788ffd210c87b1c6e54322b00a4e52e556701a46a76f",
+    ".github/workflows/native-reference.yml": "52c8cc0cb057f8759e12fa1bd2f7697e219f03ba255a6b54459d8560d34db626",
+    ".github/workflows/prune-merged-20261124.yml": "e296526f2b56b3da1307f516ecbd397619f345dba8ef78ca989b695677d6ba61",
+    ".github/workflows/publish-hf.yml": "ae7c394051d04afa13986c560f4e1acda2d7409d516f44ed01404e9d8d36c529",
+    ".github/workflows/publish-v01-public-metadata.yml": "2cb95b676ecea6e1ac25ecffcea77d58d37793c1ebbbc717c207079968589371",
+    ".github/workflows/rare-disease-foundations.yml": "ab67eb84c9d7ab01cd7cdb1c7020772779efc90ae8f119d37a5dce9eaba5135d",
+    ".github/workflows/repository-assurance.yml": "df7f8c1fea5a7716c7a47174d11e6c3dbdfbfb579a346082b7972c06ea5b19d4",
+    ".github/workflows/scorecard.yml": "10ad8f429c422bdb131f08d2d08854d0564083bb2032b557fc866223ed2dfaac",
+    ".github/workflows/sesame-rs-exchange-qualification.yml": "971f0f604bef9c9da169505612f48a88080599c7c06803457cf300f7357e502a",
+    ".github/workflows/srs01-reader-diagnostics.yml": "fb9553cbbcc67ae1134662bcb47a8202501dd47bf5d2973abb9c2d732774ac09",
+    ".github/workflows/t01-cellosaurus-reference.yml": "e1a289d4e0483a5f0a8378895b8e8e79628aea83289681ee0ff6116ac1ccd065",
+    ".github/workflows/t01-lysosomal-design-reconciliation.yml": "ed9ceb8d0d638e8650e0aebac17a4397c74db233b67c14d5c2524bbdc25da313",
+    ".github/workflows/t01-lysosomal-metadata-search.yml": "8556c0c38afebd94b7dbfe84cd9ab494a36f02e950941919eb6ac341650767a4",
+    ".github/workflows/t01-lysosomal-primary-screen.yml": "3658a125435bd444dfc95b1f1ad2ca972e824be2649041fa9ad22b13894e1c96",
+    ".github/workflows/t01-lysosomal-project-preflight.yml": "cbf27ae114301bdd3cd7bd3d3e367c9ed9c4c5bc8beae33196d7d410e6335eec",
+    ".github/workflows/t01-lysosomal-source-followup.yml": "f8f09edcef2ec2032853fff1d8ec4ca29585277258a4bcf9e1ba825d26362fc1",
+    ".github/workflows/t01-lysosomal-workbook-structure.yml": "0c03310eaabace9ca227f11ef853e9065c68a1891d93241f2c688a25d84a2c01",
+    ".github/workflows/t01-t07-qualification.yml": "cb874bbbc34977f67c15f9ce5d92b771be919eca5d019717ea74af8caea18934",
+    ".github/workflows/t02-regional-pathway.yml": "1d0d7f21d53c11bb4138871932854ebfec85257ebab0b070cc0758a2104628fb",
+    ".github/workflows/t02-selected40-bundle-check.yml": "bb5cf2853f08f2b430b41a495a33da1c5e865f9229ef87b093e78ea40a1ab94c",
+    ".github/workflows/t03-t04-qualification.yml": "30c487d20db81de706fdc77b8a0bcf4a7e96f69b9789108904d668794e39a1b3",
+    ".github/workflows/t05-v01-v02-qualification.yml": "cdf2b948bcf77ac4640ac6c029827aeeb58ab2c2da168e566dbd4562cfb833c7",
+    ".github/workflows/t06-benchmark.yml": "f0bed04daa0da6d7c190863a37b421b48f77a7f7f1d3cd5c9393332979a1127d",
+    ".github/workflows/t06-cpic-source.yml": "e4fe6fdfe39330700307ae8ff8bdc38c011eab10e955d19ac33b5f1b569f1242",
+    ".github/workflows/t06-pgx-qualification.yml": "f4e1624866691865e18e2568c114939c3218222b296d3c17604987840a760800",
+    ".github/workflows/v01-public-source.yml": "65ee4c221dcb33e44bf9ef643b5dc47f69c57e263f85d691f549b978525ec918",
+    ".github/workflows/venomics-first-results.yml": "dad133efcbd4f30df433fe7f43f519631661c8cb5a78175bce7e150687f71371",
+    ".github/workflows/venomics-vit-results.yml": "eb1c8c82a0d6a82d48732c7a7434d5c102ad41a200610fe94f3fdc55080e6144"
+  },
+  "workflow_bytes_unchanged_during_checks": true,
+  "commands": [
+    {
+      "command": [
+        "uv",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "uv 0.13.15 (x86_64-unknown-linux-gnu)\n",
+      "stderr": "",
+      "elapsed_seconds": 0.007
+    },
+    {
+      "command": [
+        "/home/agent/rare-venomics-native-cb53769/cargo/bin/rustup",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "rustup 1.29.3 (edbc831ce 2026-11-02)\n",
+      "stderr": "info: This is the version for the rustup toolchain manager, not the rustc compiler.\ninfo: no `rustc` is currently active\n",
+      "elapsed_seconds": 0.006
+    },
+    {
+      "command": [
+        "/home/agent/rare-venomics-native-cb53769/bin/gitleaks",
+        "version"
+      ],
+      "exit_code": 0,
+      "stdout": "8.30.1\n",
+      "stderr": "",
+      "elapsed_seconds": 0.203
+    },
+    {
+      "command": [
+        "/home/agent/rare-venomics-native-cb53769/bin/actionlint",
+        "-version"
+      ],
+      "exit_code": 0,
+      "stdout": "1.7.12\ninstalled by downloading from release page\nbuilt with go1.26.1 compiler for linux/amd64\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "command": [
+        "/home/agent/rare-venomics-native-cb53769/cargo/bin/cargo-llvm-cov",
+        "--version"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "error: expected subcommand 'llvm-cov', found argument '--version'\n",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "command": [
+        "/home/agent/rare-venomics-native-cb53769/cargo/bin/cargo-audit",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-audit 0.23.0\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "command": [
+        "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/tools/hf-release/.venv/bin/python",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "Python 3.15.2\n",
+      "stderr": "",
+      "elapsed_seconds": 0.003
+    },
+    {
+      "command": [
+        "/home/agent/rare-venomics-native-cb53769/bin/actionlint",
+        "-shellcheck="
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": "",
+      "elapsed_seconds": 0.022
+    },
+    {
+      "command": [
+        "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/tools/hf-release/.venv/bin/python",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "stdout": "Local links, JSON, MD013, work packages and 71 milestones passed\n",
+      "stderr": "",
+      "elapsed_seconds": 0.629
+    }
+  ],
+  "installed_binary_sha256": {
+    "/home/agent/rare-venomics-native-cb53769/downloads/rustup-init": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+    "/home/agent/rare-venomics-native-cb53769/cargo/bin/rustup": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+    "/home/agent/rare-venomics-native-cb53769/bin/gitleaks": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "/home/agent/rare-venomics-native-cb53769/bin/actionlint": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+    "/home/agent/rare-venomics-native-cb53769/cargo/bin/cargo-llvm-cov": "8bff2fb8e14655f92d50afe7873945c6e46981505f3f3469683bf11da1ff8042",
+    "/home/agent/rare-venomics-native-cb53769/cargo/bin/cargo-audit": "bff43720181d3927b7907cdb4f32026dd1d1f032b802278cab102f382d4d8ddc",
+    "/workspace/scratch/f008ec8d62ba/privacy-runtime/bin/gitleaks": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509"
+  },
+  "rust_toolchain_install_exit_code": 137,
+  "rust_toolchain_qualified": false,
+  "large_install_retry_status": "paused_until_model_qualification_complete",
+  "tls_verification_disabled": false,
+  "initial_setup_failures": [
+    "External /usr/local directory was read-only.",
+    "Python download using /etc CA bundle failed certificate verification; successful native retry used the environment supplied SSL_CERT_FILE."
+  ],
+  "repository_source_edits_performed": false,
+  "repository_refs_changed": false,
+  "followup_version_checks": [
+    {
+      "command": [
+        "/home/agent/rare-venomics-native-cb53769/cargo/bin/cargo-llvm-cov",
+        "llvm-cov",
+        "--version"
+      ],
+      "exit_code": 0,
+      "stdout": "cargo-llvm-cov 0.8.7\n",
+      "stderr": ""
+    }
+  ],
+  "original_receipt_sha256": "c8fa268b60116e6c24d7b4e7ab3ac30bdcc75eca8ba7311126599140736d7f97",
+  "rustup_installer": {
+    "source": "https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init",
+    "official_checksum_source": "https://static.rust-lang.org/rustup/dist/x86_64-unknown-linux-gnu/rustup-init.sha256",
+    "sha256": "b1c8cb14e30889e7e2999e6b69e62d9e9b9ffc0f4df8180564d306d9680e6c55",
+    "version": "1.29.3",
+    "profile_modified": false
+  },
+  "successful_native_download_ca_bundle": "/opt/codex/browser-runtime/acs-proxy-ca-bundle.pem",
+  "prepared_lower_resource_retry": {
+    "source": "https://rust-lang.github.io/rustup/environment-variables.html",
+    "environment": {
+      "RUSTUP_IO_THREADS": "1",
+      "RUSTUP_UNPACK_RAM": "220200960",
+      "RUSTUP_CONCURRENT_DOWNLOADS": "1"
+    },
+    "executed": false
+  }
+}

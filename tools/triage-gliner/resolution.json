@@ -1,0 +1,466 @@
+{
+  "schema_version": 1,
+  "observed_date": "2026-12-17",
+  "status": "installed_assets_verified_local_inference_killed",
+  "runtime_qualified": false,
+  "model_inference_executed": null,
+  "resolver": {
+    "name": "uv",
+    "version": "0.13.15",
+    "python": "3.12",
+    "platform": "x86_64-unknown-linux-gnu",
+    "torch_backend": "cpu",
+    "source_builds_allowed": false,
+    "generated_hashes": true
+  },
+  "earlier_resolution": {
+    "package_count": 48,
+    "lock_sha256": "eb39b11b835b47014b65c7e43633ab0615437687f704c13680f9161e481021c5",
+    "selected_versions": {
+      "gliner2": "2.2.0",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1",
+      "peft": "0.22.0",
+      "huggingface-hub": "2.7.0"
+    }
+  },
+  "actual_local_attempts": [
+    {
+      "operation": "compile_with_both_no_build_and_only_binary",
+      "exit_code": 2,
+      "outcome": "uv rejected mutually exclusive options; corrected to no-build only"
+    },
+    {
+      "operation": "cpu_hash_lock_resolution",
+      "exit_code": 0,
+      "outcome": "48-package hash lock resolved"
+    },
+    {
+      "operation": "isolated_tmpfs_dependency_sync",
+      "exit_code": 137,
+      "outcome": "process terminated during installation after large wheel downloads; no inference"
+    },
+    {
+      "operation": "repeat_sync_low_concurrency_copy_mode",
+      "exit_code": 0,
+      "outcome": "48 installed distributions detected; not an import or inference test"
+    },
+    {
+      "operation": "dependency_consistency_check",
+      "exit_code": 0,
+      "outcome": "48 distribution metadata records passed uv pip check"
+    },
+    {
+      "operation": "actual_AutoExtractor_import",
+      "exit_code": 1,
+      "outcome": "ImportError: cannot import name PretrainedConfig from transformers (unknown location)"
+    },
+    {
+      "operation": "executor_restart",
+      "outcome": "temporary environment lost; incomplete installation is a possibility, not a verified diagnosis"
+    },
+    {
+      "operation": "persistent_checkout_lock_regeneration",
+      "exit_code": 0,
+      "outcome": "48-package lock regenerated before subsequent executor volume changed"
+    },
+    {
+      "operation": "API_stage_lock_regeneration",
+      "exit_code": 0,
+      "outcome": "Actual 48-package CPU/Python3.12 hash lock regenerated and preserved as an immutable GitHub blob before executor went offline"
+    },
+    {
+      "operation": "external_overlay_venv_creation",
+      "exit_code": 2,
+      "outcome": "/usr/local was read-only; no packages installed there."
+    },
+    {
+      "operation": "clean_cpu_hash_sync_and_import",
+      "exit_code": 0,
+      "outcome": "48 pinned distributions installed cleanly; dependency consistency and actual AutoExtractor import passed."
+    },
+    {
+      "operation": "five_asset_fetch_and_verification",
+      "exit_code": 0,
+      "outcome": "All five immutable public model assets verified; SHA-256 measured for every file."
+    },
+    {
+      "operation": "actual_reference_evaluation_01",
+      "exit_code": -9,
+      "outcome": "SIGKILL after 4.858 seconds; empty stdout/stderr; no report; child maximum RSS unknown."
+    },
+    {
+      "operation": "actual_reference_evaluation_02_hosted_environment",
+      "exit_code": -9,
+      "outcome": "SIGKILL after 11.566 seconds with hosted OMP/MKL bounds; wait4 maximum RSS 1085492 KiB; no report."
+    }
+  ],
+  "remaining_acceptance": [
+    "successful standard free GitHub-hosted CPU installation and actual offline inference on the protected candidate",
+    "completed source-bound runtime and memory receipt",
+    "development comparison against the frozen 19-scored/one-excluded reference",
+    "separate reviewed real-case calibration and grouped holdout before any future label admission"
+  ],
+  "qualification_note": "The clean executor installation, actual AutoExtractor import and five-asset verification passed. Both real evaluation processes were killed; the reached model stage and exact cause remain unknown. No successful inference, completed quality comparison or GitHub-hosted qualification is claimed. Source privacy controls and unit tests are engineering evidence only.",
+  "current_resolution": {
+    "observed_at_utc": "2026-12-16T21:41:38.301623+00:00",
+    "command": [
+      "uv",
+      "pip",
+      "compile",
+      "requirements.in",
+      "--python-version",
+      "3.12",
+      "--python-platform",
+      "x86_64-unknown-linux-gnu",
+      "--generate-hashes",
+      "--torch-backend",
+      "cpu",
+      "--no-build",
+      "--emit-index-url",
+      "--emit-index-annotation",
+      "--no-strip-extras",
+      "--output-file",
+      "requirements.txt",
+      "--quiet"
+    ],
+    "uv_version": "uv 0.13.15 (x86_64-unknown-linux-gnu)",
+    "python_version": "3.12.16",
+    "requirements_sha256": "08adf04a47c48ca633207d7b656462c992665c38cf5eafa7cfad5a2e0b6c8e41",
+    "lock_sha256": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967",
+    "package_count": 48,
+    "selected_versions": {
+      "gliner2": "2.2.0",
+      "huggingface-hub": "2.7.0",
+      "peft": "0.22.0",
+      "torch": "2.16.0+cpu",
+      "transformers": "5.27.1"
+    },
+    "exit_code": 0,
+    "resolver_warning": "WARN Fixing invalid version specifier by removing stray quotes (before: `>= '2.7'`; after: `>= 2.7`)"
+  },
+  "rehydrated_source_checks": {
+    "unit_tests": {
+      "count": 22,
+      "exit_code": 0,
+      "python_version": "3.12.16",
+      "seconds": 0.097,
+      "scope": "stored source and tests rehydrated in an isolated temporary directory"
+    },
+    "ruff": {
+      "version": "0.15.13",
+      "exit_code": 0,
+      "scope": "formatted temporary copies; no semantic source changes"
+    },
+    "pyright": {
+      "version": "1.1.414",
+      "exit_code": 247,
+      "outcome": "process exited after temporary venv path warnings; no successful final static-check receipt"
+    },
+    "coverage": {
+      "version": "7.18.0",
+      "outcome": "started, but completion/report lost when executor disconnected; no coverage result claimed"
+    }
+  },
+  "source_blob_identities": {
+    "scripts/triage_gliner_runtime.py": "2f5ffcfb5fbd539a08f841c3a917911c175bad74",
+    "scripts/tests/test_triage_gliner_runtime.py": "a170f2185ddf6bb9c6ead416f4bab0781ab1084c",
+    "tools/triage-gliner/README.md": "d9d132511a848b258599a0961dafbda6ce167981",
+    "tools/triage-gliner/requirements.in": "067a70929c2dd70b650d983b75c4d8197e61a9b4",
+    "tools/triage-gliner/requirements.txt": "3766666db36dafbd5bca2023e7cd4c5f91ba1080"
+  },
+  "model_inference_attempted": true,
+  "model_inference_completed": false,
+  "inference_attempted_count": 2,
+  "inference_completed_count": 0,
+  "predictions_available": false,
+  "evaluation_report_available": false,
+  "model_inference_execution_scope": "Two actual evaluation invocations reached an unknown model stage before SIGKILL; no completed prediction or evaluation report is claimed.",
+  "source_blob_identity_scope": "source_blob_identities preserves the initial API-staging objects, not the later repaired working tree.",
+  "current_source_checks": {
+    "observed_at_utc": "2026-12-16T22:30:42.673403+00:00",
+    "base_revision": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+    "source_sha256": {
+      "scripts/triage_gliner_runtime.py": "f8ca69ffd64e732ff6f22921878a77a09475761597ed70f001a8ff9a67fc8978",
+      "scripts/tests/test_triage_gliner_runtime.py": "ea73742765b21d9fa17a64a168dc99d0d1d83e46590e1a6c13dc5a00271d6eff",
+      "tools/triage-gliner/README.md": "27f68ee8f4e296ac12a82e91ee805259d9c081fca656df642a83dd5d85c496cc",
+      "tools/triage-gliner/requirements.in": "08adf04a47c48ca633207d7b656462c992665c38cf5eafa7cfad5a2e0b6c8e41",
+      "tools/triage-gliner/requirements.txt": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967"
+    },
+    "runtime_unit_tests": {
+      "count": 25,
+      "exit_code": 0,
+      "python_version": "3.15.2",
+      "elapsed_seconds": 0.182
+    },
+    "ruff_check": {
+      "version": "0.15.13",
+      "exit_code": 0
+    },
+    "ruff_format_check": {
+      "version": "0.15.13",
+      "exit_code": 0
+    },
+    "pyright": {
+      "version": "1.1.414",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0
+    },
+    "coverage": {
+      "version": "7.18.0",
+      "exit_code": 0,
+      "test_count": 25,
+      "summary": {
+        "covered_lines": 292,
+        "num_statements": 294,
+        "percent_covered": 98.79807692307692,
+        "percent_covered_display": "99",
+        "missing_lines": 2,
+        "excluded_lines": 0,
+        "percent_statements_covered": 99.31972789115646,
+        "percent_statements_covered_display": "99",
+        "num_branches": 122,
+        "num_partial_branches": 3,
+        "covered_branches": 119,
+        "missing_branches": 3,
+        "percent_branches_covered": 97.54098360655738,
+        "percent_branches_covered_display": "98"
+      },
+      "report_sha256": "2024797c9d48baa2c4e171bdf807ccabd899607ff5334800bc67da2cc81b5bf4"
+    },
+    "native_diagnostics_regression": {
+      "direct_descriptor_writes": "Passed for success and exception restoration.",
+      "buffered_libc_printf_before_repair": {
+        "exit_code": 1,
+        "outcome": "Synthetic buffered output escaped after descriptor restoration."
+      },
+      "buffered_libc_printf_after_repair": {
+        "exit_code": 0,
+        "outcome": "Native buffers drain while descriptors remain redirected; outer native output and exception restoration are preserved."
+      },
+      "scope": "Synchronous in-process boundaries; hosted complete-process diagnostic capture separately covers finalization."
+    }
+  },
+  "executor_runtime_attempt": {
+    "environment_kind": "isolated_executor_cpu_not_github_hosted",
+    "cpu_install": {
+      "operation": "clean_cpu_sync",
+      "command": [
+        "uv",
+        "pip",
+        "sync",
+        "--python",
+        "/tmp/rare-venomics-gliner-cb53769-20261217/venv/bin/python",
+        "--torch-backend",
+        "cpu",
+        "--require-hashes",
+        "--no-build",
+        "--link-mode",
+        "hardlink",
+        "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/tools/triage-gliner/requirements.txt"
+      ],
+      "environment_overrides": {
+        "UV_CACHE_DIR": "/tmp/rare-venomics-gliner-cb53769-20261217/uv-cache",
+        "UV_CONCURRENT_INSTALLS": "1",
+        "UV_CONCURRENT_DOWNLOADS": "1"
+      },
+      "started_at_utc": "2026-12-16T22:10:55.850383+00:00",
+      "lock_sha256": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967",
+      "completed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 24.46634703000018,
+      "completed_at_utc": "2026-12-16T22:11:20.317132+00:00",
+      "log_sha256": "f7a8e81b3ff56178d0d2276d67f07fb00f800672362968a69a9418190820ad46"
+    },
+    "environment_checks": [
+      {
+        "operation": "dependency_check",
+        "command": [
+          "uv",
+          "pip",
+          "check",
+          "--python",
+          "/tmp/rare-venomics-gliner-cb53769-20261217/venv/bin/python"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.04878050900015296,
+        "log_sha256": "9bcef30dce8184bc80c3cb3855c9b0eca8ef95ad87693c9a9ba77f00c3fa78ab"
+      },
+      {
+        "operation": "runtime_import",
+        "command": [
+          "/tmp/rare-venomics-gliner-cb53769-20261217/venv/bin/python",
+          "-c",
+          "import importlib.metadata,json; import torch; from gliner2 import AutoExtractor; print(json.dumps({\"gliner2\":importlib.metadata.version(\"gliner2\"),\"torch\":torch.__version__,\"transformers\":importlib.metadata.version(\"transformers\"),\"loader\":AutoExtractor.__name__,\"cpu_tensor\":float(torch.tensor([1.0]).sum())}))"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.825793266000346,
+        "log_sha256": "c5cf054fa988e1991283ccb332ac27ff798fdb2eb8679439ee52cdc8f5d11a5f"
+      }
+    ],
+    "model_fetch": {
+      "command": [
+        "/tmp/rare-venomics-gliner-cb53769-20261217/venv/bin/python",
+        "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/scripts/triage_gliner_runtime.py",
+        "fetch",
+        "--contract",
+        "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/conductor/triage-gliner.json",
+        "--model-dir",
+        "/home/agent/rare-venomics-gliner-cb53769/model"
+      ],
+      "started_at_utc": "2026-12-16T22:13:37.805713+00:00",
+      "completed": true,
+      "exit_code": 0,
+      "elapsed_seconds": 49.77672231900033,
+      "completed_at_utc": "2026-12-16T22:14:27.582627+00:00",
+      "assets_receipt_sha256": "bc7946d5a0e3941592a7aaa7d2818edf2f75c2be90826dde03d0e3dd874e3703",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "verified_model_assets": [
+      {
+        "git_blob_sha1": "cfd76c9f59461050dd1c00ac0b670eaac7d1495d",
+        "path": "config.json",
+        "sha256": "1b4e63ac964dc4204165bd1420735cd4c2e4bce97394d0b69fa3f7ea192a8e97",
+        "size_bytes": 4104
+      },
+      {
+        "git_blob_sha1": "cdaf6bb43684ee0c7623598df371099ed8b453e6",
+        "path": "encoder_config/config.json",
+        "sha256": "db837d0dc587f5858687ef860c1f400de10f3c3e44f88daef8cbda80d74e4c9c",
+        "size_bytes": 856
+      },
+      {
+        "git_blob_sha1": "a3ca3da8aaeab701b006da5d093eb3593110ae50",
+        "path": "model.safetensors",
+        "sha256": "4ee982787ace270d4bf15dbcb28ced38e0aa201372347114ceedd6336055de2b",
+        "size_bytes": 295567700
+      },
+      {
+        "git_blob_sha1": "a93077b30f99647415b09c3534fed78681ffc853",
+        "path": "tokenizer.json",
+        "sha256": "cbc8ae6037812709c9c26f2a160f8dc48b0440bcb79c8141804259ae2d6adac3",
+        "size_bytes": 8341713
+      },
+      {
+        "git_blob_sha1": "5efd586306801b08ca13390b0619a94c943046e4",
+        "path": "tokenizer_config.json",
+        "sha256": "0bf3ea0873234bd9bfdd3853c440395009ac6365a925b91654daed5396d655e1",
+        "size_bytes": 645
+      }
+    ],
+    "inference_attempts": [
+      {
+        "command": [
+          "/tmp/rare-venomics-gliner-cb53769-20261217/venv/bin/python",
+          "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/scripts/triage_gliner.py",
+          "evaluate",
+          "--root",
+          "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner",
+          "--issues",
+          "/workspace/scratch/f008ec8d62ba/gliner-live-reference-inputs.json",
+          "--reference",
+          "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/research/qualification/gliner-triage-2026-12-17/reference.json",
+          "--model-dir",
+          "/home/agent/rare-venomics-gliner-cb53769/model",
+          "--output-dir",
+          "/workspace/scratch/f008ec8d62ba/gliner-runtime-qualification-2026-12-17/evaluation-01"
+        ],
+        "environment_kind": "isolated_executor_cpu",
+        "source_revision": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+        "source_sha256": {
+          "scripts/triage_gliner.py": "e30414cc748734d92b22aabea4b465280315f4e6ec84253e57bb499c91a9cb60",
+          "scripts/triage_gliner_runtime.py": "09d6955ebd18306c4544ccb3e2103b99363d381655015dd841d8a7fce3935866",
+          "scripts/triage_observer.py": "25a7387cdce2d838d3313539e7d6209b4ed638c3f14ca9ca606bdb3541215b32",
+          "conductor/triage-gliner.json": "8e3a4dc6fe58a6e70c1dc9d9fe2d0f3aa49bc1a0e46c2d7b6c261a756b8186b4",
+          "conductor/triage-policy.json": "d1fdbfa747439bdd0eb9bb7a418169cbcb1b3cee107a67dfcc5c053c81cf1734",
+          "tools/triage-gliner/requirements.txt": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967"
+        },
+        "input_sha256": "d43adb3c32d7e3e2e24a0dddb5affc00fe671656834f7fc4c83a407c4d493547",
+        "reference_sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+        "started_at_utc": "2026-12-16T22:15:43.477049+00:00",
+        "completed": true,
+        "exit_code": -9,
+        "elapsed_seconds": 4.858468680999977,
+        "completed_at_utc": "2026-12-16T22:15:48.336112+00:00",
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "child_max_rss_kib": null,
+        "kill_cause_confirmed": false,
+        "model_inference_completed": false,
+        "report_produced": false,
+        "inference_stage_reached": "unknown",
+        "receipt_sha256": "1c0fd35f4bc805fb52de4c7bf31cb4690f263473c38e3435640da61c12c104d4"
+      },
+      {
+        "command": [
+          "/tmp/rare-venomics-gliner-cb53769-20261217/venv/bin/python",
+          "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/scripts/triage_gliner.py",
+          "evaluate",
+          "--root",
+          "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner",
+          "--issues",
+          "/workspace/scratch/f008ec8d62ba/gliner-live-reference-inputs.json",
+          "--reference",
+          "/workspace/scratch/f008ec8d62ba/rare-venomics-gliner/research/qualification/gliner-triage-2026-12-17/reference.json",
+          "--model-dir",
+          "/home/agent/rare-venomics-gliner-cb53769/model",
+          "--output-dir",
+          "/workspace/scratch/f008ec8d62ba/gliner-runtime-qualification-2026-12-17/evaluation-02"
+        ],
+        "environment_kind": "isolated_executor_cpu",
+        "environment_overrides": {
+          "HF_HUB_OFFLINE": "1",
+          "TRANSFORMERS_OFFLINE": "1",
+          "HF_HUB_DISABLE_TELEMETRY": "1",
+          "HF_HUB_DISABLE_PROGRESS_BARS": "1",
+          "TOKENIZERS_PARALLELISM": "false",
+          "OMP_NUM_THREADS": "2",
+          "MKL_NUM_THREADS": "2"
+        },
+        "source_revision": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+        "source_sha256": {
+          "scripts/triage_gliner.py": "e30414cc748734d92b22aabea4b465280315f4e6ec84253e57bb499c91a9cb60",
+          "scripts/triage_gliner_runtime.py": "f8ca69ffd64e732ff6f22921878a77a09475761597ed70f001a8ff9a67fc8978",
+          "scripts/triage_observer.py": "25a7387cdce2d838d3313539e7d6209b4ed638c3f14ca9ca606bdb3541215b32",
+          "conductor/triage-gliner.json": "8e3a4dc6fe58a6e70c1dc9d9fe2d0f3aa49bc1a0e46c2d7b6c261a756b8186b4",
+          "conductor/triage-policy.json": "d1fdbfa747439bdd0eb9bb7a418169cbcb1b3cee107a67dfcc5c053c81cf1734",
+          "tools/triage-gliner/requirements.txt": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967"
+        },
+        "input_sha256": "d43adb3c32d7e3e2e24a0dddb5affc00fe671656834f7fc4c83a407c4d493547",
+        "reference_sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+        "started_at_utc": "2026-12-16T22:26:02.959096+00:00",
+        "completed": true,
+        "retry_reason": "Match hosted OMP/MKL thread bounds before process startup; collect child resource usage without changing model/schema/precision",
+        "exit_code": -9,
+        "elapsed_seconds": 11.566170746999887,
+        "completed_at_utc": "2026-12-16T22:26:14.525452+00:00",
+        "child_max_rss_kib": 1085492,
+        "child_user_seconds": 11.838965,
+        "child_system_seconds": 3.5915049999999997,
+        "minimum_sampled_vm_mem_available_kib": 1012380,
+        "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "kill_cause_confirmed": false,
+        "model_inference_completed": false,
+        "report_produced": false,
+        "inference_stage_reached": "unknown",
+        "receipt_sha256": "f5e444f50bd782bda8ce19cec0d2261eca416e0af705ffe49d1de157a708fd57"
+      }
+    ],
+    "resource_observation_after_first_kill": {
+      "vm_mem_total_kib": 10206448,
+      "vm_mem_available_kib": 2377836,
+      "vm_shmem_kib": 4662684,
+      "swap_total_kib": 0,
+      "rlimit_as": "unlimited",
+      "rlimit_data": "unlimited",
+      "rlimit_rss": "unlimited",
+      "cgroup_memory_events": "Unavailable because /sys/fs/cgroup was absent.",
+      "first_child_max_rss_kib": null,
+      "kill_cause": "Unconfirmed; memory pressure is consistent with observations but not established by cgroup evidence."
+    },
+    "second_memory_samples_sha256": "b7f6559e10be9c9f2a9a122ca0edeb0feff0a4765e1d9a5a586671b8a0b0f207",
+    "model_precision_schema_lock_changed": false
+  }
+}

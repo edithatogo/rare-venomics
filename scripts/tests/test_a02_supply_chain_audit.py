@@ -135,6 +135,33 @@ class ActualRepositoryAuditTests(unittest.TestCase):
 class WorkflowNegativeControlTests(unittest.TestCase):
     """Fault-injection tests for workflow pinning, permissions, and hardening."""
 
+    def test_commit_bound_self_repository_references(self) -> None:
+        cases = (
+            ("$/.github/workflows/local.yml", (False, True)),
+            ("$/.github/actions/local-helper", (False, True)),
+            ("./.github/workflows/local.yml", (False, True)),
+            ("owner/action@" + "a" * 40, (True, True)),
+            ("owner/action@main", (True, False)),
+            ("$/", (True, False)),
+            ("$/../outside", (True, False)),
+            ("$/./local", (True, False)),
+            ("$/local//action", (True, False)),
+            ("$/local action", (True, False)),
+            ("$/.github/workflows/local.yml@" + "a" * 40, (True, False)),
+        )
+        for reference, expected in cases:
+            with self.subTest(reference=reference):
+                findings = []
+                actual = audit._check_uses_reference(
+                    rel_path=".github/workflows/caller.yml",
+                    job_name="check",
+                    line_no=7,
+                    uses_value=reference,
+                    findings=findings,
+                )
+                self.assertEqual(actual, expected)
+                self.assertEqual(len(findings), int(not expected[1]))
+
     def test_unpinned_tag_branch_and_reusable_workflow(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
