@@ -1,0 +1,211 @@
+{
+  "schema_version": 2,
+  "review_id": "rare-venomics-routing-r05-r06-20261217",
+  "candidate_revision": "3c2dd9c40e83ca63f8e7864a238632d2bb6d1e58",
+  "candidate_tree": "99e42643ea317c591c2451400bec3fbbdc4a3c92",
+  "scope": "Engineering-only advisory routing preparation, controlled reporting, pinned CPU runtime and A07 integration.",
+  "execution_mode": "Actual separate reviewer agent context and executed synthetic checks; R05/R06 role simulation within one reviewer model. No human expert panel or multi-model independence is claimed.",
+  "reviewers": [
+    {
+      "id": "assessment_review",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "model_label": "GPT-6 Astra Pro as declared by session",
+      "runtime_model_build": "unknown_not_exposed",
+      "separate_agent_context": true,
+      "human_expert": false,
+      "distinct_model_independence": false
+    }
+  ],
+  "scientific_checks": {
+    "R01": "not_applicable: no molecular or phenotype admission",
+    "R02": "not_applicable: no clinical epidemiological inference",
+    "R03": "not_applicable: no assay processing",
+    "R04": "not_applicable to scientific analysis; routing accuracy remains unmeasured"
+  },
+  "evidence": {
+    "reviewed_git_blobs": [
+      {
+        "path": ".github/workflows/a07-operational-telemetry.yml",
+        "git_blob_sha1": "ecfa389adf4d2c19054e5473648bcf1534ae9061"
+      },
+      {
+        "path": "conductor/tracks/t00-assurance/index.md",
+        "git_blob_sha1": "8355779ddf2433097ebef2ab194aaae05f9e66da"
+      },
+      {
+        "path": "conductor/tracks/t00-assurance/plan.md",
+        "git_blob_sha1": "50039d8d343864f986f3858906801fb3ff742efc"
+      },
+      {
+        "path": "conductor/tracks/t00-assurance/spec.md",
+        "git_blob_sha1": "82e1ddda7120cecb1924722ecc940e0deb833a4c"
+      },
+      {
+        "path": "research/repository-decision-support.md",
+        "git_blob_sha1": "2e1dfa56a5ca76a9bc06eeec96b91211bcfa754d"
+      },
+      {
+        "path": "research/qualification/repository-routing-2026-12-17/README.md",
+        "git_blob_sha1": "58175d563eb291c6741c607fe7e8c6dfc01709f5"
+      },
+      {
+        "path": "scripts/triage_route_evaluation.py",
+        "git_blob_sha1": "0cec4ac7c3a6b57c7b52ae9fa22ba9e0ea137d52"
+      },
+      {
+        "path": "scripts/tests/test_triage_route_evaluation.py",
+        "git_blob_sha1": "5e68b9360ea6e353ac2a4851a4503c4ff8bb3772"
+      },
+      {
+        "path": "conductor/triage-routes.json",
+        "git_blob_sha1": "d24fe6e38975b0cbf87ad51dd87092ede33b3230"
+      },
+      {
+        "path": "scripts/triage_route_model.py",
+        "git_blob_sha1": "da12dda4ef4fc2066f49445bd015662853901b96"
+      },
+      {
+        "path": "scripts/tests/test_triage_route_model.py",
+        "git_blob_sha1": "c99f52b23717d4adde619b7c0fad6193b7273ed4"
+      },
+      {
+        "path": "conductor/triage-models.json",
+        "git_blob_sha1": "c2c0c58c05fa90edc5a24ae2f58b37a627999ebf"
+      },
+      {
+        "path": "tools/triage-routing/pyproject.toml",
+        "git_blob_sha1": "60612373a9cada237612175109a9537be8196724"
+      },
+      {
+        "path": "tools/triage-routing/uv.lock",
+        "git_blob_sha1": "176c83cf2cad1aac9e376cf2ebdb1da91f7685f9"
+      },
+      {
+        "path": "tools/triage-routing/README.md",
+        "git_blob_sha1": "85c10b4d743be773a67450bbd25b26352a3917ed"
+      }
+    ],
+    "independent_checks": [
+      {
+        "command": "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=scripts python3 -m unittest scripts/tests/test_triage_route_evaluation.py -v",
+        "runtime": "Python 3.12.16",
+        "result": "24 passed",
+        "exit_code": 0,
+        "source_sha256": "33f81f82765144cd57f1dbedffccfdef9337d8b320e7613adf517116870a662f"
+      },
+      {
+        "command": "uv lock --check --offline --project tools/triage-routing",
+        "result": "passed; 23 packages",
+        "exit_code": 0,
+        "lock_sha256": "75bdc919e3a0b5fbe61364443016df9f83fdfc941b22ec7226eac075de4f2391"
+      }
+    ],
+    "final_delta": "Static review of the immutable candidate; attempted exact-byte combined replay did not dispatch because the executor returned HTTP 502."
+  },
+  "findings": [
+    {
+      "id": "ROUTE-R06-001",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Preserve controlled reports after failed predictions",
+      "evidence": [
+        "Original workflow SHA256 09f1de85653e6239cdafa1b8b2635f61c3db97e47d6ef649af75821e81b2290a",
+        "Frozen workflow Git blob ecfa389adf4d2c19054e5473648bcf1534ae9061"
+      ],
+      "observation": "Original set -e flow skipped summary and receipt on report exit1. Frozen repair captures status, appends summary, preserves available model receipt and returns the original status.",
+      "interpretation": "Expected missing/invalid outcomes remain failures and retain their available evidence.",
+      "recommended_action": "Retain the repair; verify applicable hosted gates.",
+      "status": "resolved"
+    },
+    {
+      "id": "ROUTE-R05-001",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Finite advisory outputs and source binding",
+      "evidence": [
+        "Independent 24-test evaluator run",
+        "Frozen evaluator and model test blobs"
+      ],
+      "observation": "Unknown, duplicate, malformed, missing and mismatched predictions retain controlled dispositions. Tests reject arbitrary prose and explanations. Completed model tests use mock assets and modules.",
+      "interpretation": "Supports the software contract, not native execution or accuracy.",
+      "recommended_action": "Preserve finite output schemas and non-disclosure tests.",
+      "status": "resolved"
+    },
+    {
+      "id": "ROUTE-R06-002",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Restricted execution and isolated dependency audit",
+      "evidence": [
+        "Frozen workflow Git blob ecfa389adf4d2c19054e5473648bcf1534ae9061"
+      ],
+      "observation": "Manual trusted-main public-only job uses read permissions, frozen no-build installation and installed-runtime pip-audit before inference. Process/job and virtual-memory limits bound execution.",
+      "interpretation": "No issue, label, workflow, merge or readiness writer is introduced.",
+      "recommended_action": "Retain gates and inspect actual hosted execution before native qualification.",
+      "status": "resolved"
+    },
+    {
+      "id": "ROUTE-R05-002",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Native CPU model compatibility",
+      "evidence": [
+        "Pinned upstream BGE pooling config at 5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+        "Model Git blob da12dda4ef4fc2066f49445bd015662853901b96"
+      ],
+      "observation": "CLS pooling and384 dimensions agree with upstream config. First ONNX output is selected and shape checked; native graph compatibility has not been executed.",
+      "interpretation": "Mocked tests cannot establish native compatibility or measured resource use.",
+      "recommended_action": "Retain unqualified shadow status until a permitted hosted run makes at least one actual model call.",
+      "status": "held"
+    },
+    {
+      "id": "ROUTE-R06-003",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Real-case accuracy, calibration and labels",
+      "evidence": [
+        "Decision-support operating contract",
+        "accuracy_evaluated=false; live freshness not_rechecked"
+      ],
+      "observation": "Independent annotations, grouped holdout metrics and calibrated thresholds are absent. Snapshot bindings reject mismatches but do not recheck live GitHub freshness.",
+      "interpretation": "No empirical routing benefit, current-input guarantee or automatic label authority is established.",
+      "recommended_action": "Freeze independent real-case annotations and group splits before model results; qualify an additive writer separately.",
+      "status": "held"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "check": "Backend exception contains source prose",
+      "execution": "actual synthetic control",
+      "outcome": "passed; marker absent from output files and captured console"
+    },
+    {
+      "check": "Case text differs from declared digest",
+      "execution": "actual synthetic control",
+      "outcome": "passed; invalid disposition, backend not called, model_calls0"
+    },
+    {
+      "check": "Truncated route-reference embedding",
+      "execution": "actual synthetic control",
+      "outcome": "passed; unavailable/held"
+    },
+    {
+      "check": "Report returns nonzero after writing failure receipt",
+      "execution": "actual evaluator test plus frozen shell static review",
+      "outcome": "controlled receipt written, failure status preserved; no independent shell replay"
+    }
+  ],
+  "strongest_alternative_explanation": "Nearest-cosine ranking can look sensible while adding little beyond deterministic rules; other is not calibrated rejection.",
+  "attempted_falsification": "Independent malformed/stale controls plus injected exception, truncated reference and mismatched input; native accuracy/output ordering were not experimentally tested.",
+  "decision_impact": "Supports bounded advisory software design after repair. Does not admit native inference, empirical accuracy, automatic labels or scientific promotion.",
+  "decision": "No remaining blocking finding in the frozen code delta; existing exact-source hosted/native-hook and receiving gates remain mandatory.",
+  "limitations": [
+    "One reviewer agent simulated two engineering roles; no human or multi-model review.",
+    "Final combined test replay failed before dispatch with HTTP502.",
+    "Native model inference and real-case accuracy were not tested.",
+    "Initial local executor failure logs could not all be recovered; their failures remain recorded without invented successful outcomes."
+  ]
+}

@@ -260,7 +260,10 @@ def run_toxicology_audit(
             provenance,
         )
         cv_result = _object(cv_json.get("esearchresult"))
-        if cv_result.get("errorlist") or "ERROR" in cv_result or "error" in cv_result:
+        errorlist = cv_result.get("errorlist")
+        if errorlist and any(errorlist.values()):
+            raise ValueError("ClinVar returned query errors")
+        if "ERROR" in cv_result or "error" in cv_result:
             raise ValueError("ClinVar returned query errors")
         cv_count = _count(cv_result.get("count"))
         gene_rows.append(

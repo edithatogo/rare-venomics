@@ -12,6 +12,7 @@ import socket
 import ssl
 import sys
 import tempfile
+import time
 import unittest
 from http.client import IncompleteRead
 from pathlib import Path
@@ -924,6 +925,7 @@ class TransportTests(unittest.TestCase):
                 def commit(*args, change=change, path=path):
                     original(*args)
                     if change == "modified":
+                        time.sleep(0.01)
                         path.write_bytes(b"x" * len(self.data))
                     else:
                         # Keeping the old inode live prevents inode reuse in this fixture.
