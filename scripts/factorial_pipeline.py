@@ -124,12 +124,28 @@ def _extract_datasets_and_bridges(
     return datasets, anchors_by_node
 
 
+def _input_graph_rev(snapshot: dict[str, Any]) -> str:
+    """Hash only input Layers 0-2 so Layer 3 Gold writes do not bust caches."""
+    layers = cast(dict[str, Any], snapshot["layers"])
+    return _canonical_sha256(
+        {
+            "schema_version": snapshot.get("schema_version"),
+            "hub_repository": snapshot.get("hub_repository"),
+            "layer_0_provenance": layers.get("layer_0_provenance"),
+            "layer_1_biological_anchors": layers.get("layer_1_biological_anchors"),
+            "layer_2_study_context": layers.get("layer_2_study_context"),
+        }
+    )
+
+
 def plan_factorial_cells(
     snapshot: dict[str, Any],
     tranches_cfg: dict[str, Any],
     *,
     existing_cell_ids: set[str] | None = None,
     shard_size: int | None = None,
+    tier: str = "exploratory_atlas",
+    freeze_sha256: str | None = None,
 ) -> dict[str, Any]:
     """Plan gated, content-addressed factorial cells and shards."""
     ok, errs = lhg.verify_graph_gate(snapshot)
@@ -144,7 +160,7 @@ def plan_factorial_cells(
         raise ValueError("shard_size must be positive")
     max_matrix_jobs = int(tranches_cfg["max_matrix_jobs"])
 
-    graph_rev = cast(str, snapshot["snapshot_id"])
+    graph_rev = _input_graph_rev(snapshot)
     datasets, anchors_by_node = _extract_datasets_and_bridges(snapshot)
     tranches = cast(list[dict[str, Any]], tranches_cfg["tranches"])
 
@@ -162,7 +178,11 @@ def plan_factorial_cells(
         mode = cast(str, tranche["mode"])
         req_mods = set(cast(list[str], tranche["required_modalities"]))
         requires_bridge = bool(tranche.get("requires_graph_bridge", False))
-        params = cast(dict[str, Any], tranche.get("default_params", {}))
+        params = {
+            **cast(dict[str, Any], tranche.get("default_params", {})),
+            "tier": tier,
+            "freeze_sha256": freeze_sha256,
+        }
 
         if mode == "single_dataset":
             for ds in datasets:
@@ -252,6 +272,8 @@ def plan_factorial_cells(
     return {
         "schema_version": 1,
         "graph_rev": graph_rev,
+        "tier": tier,
+        "freeze_sha256": freeze_sha256,
         "total_cells": len(cells),
         "status_counts": status_counts,
         "shard_count": len(shards),
@@ -287,12 +309,26 @@ def execute_shard(
 
     gold_edges: list[dict[str, Any]] = []
     receipts: list[dict[str, Any]] = []
+    same_context = tier == plan.get("tier", "exploratory_atlas") and freeze_sha256 == plan.get(
+        "freeze_sha256"
+    )
     for cell in cast(list[dict[str, Any]], plan["cells"]):
         if cell["cell_id"] not in target_cell_ids:
             continue
+        result_cell_id = (
+            cast(str, cell["cell_id"])
+            if same_context
+            else _canonical_sha256(
+                {
+                    "planned_cell_id": cell["cell_id"],
+                    "tier": tier,
+                    "freeze_sha256": freeze_sha256,
+                }
+            )
+        )
         ev_sha = _canonical_sha256(
             {
-                "cell_id": cell["cell_id"],
+                "cell_id": result_cell_id,
                 "tier": tier,
                 "freeze_sha256": freeze_sha256,
                 "graph_rev": plan["graph_rev"],
@@ -300,7 +336,7 @@ def execute_shard(
         )
         gold_edges.append(
             {
-                "cell_id": cell["cell_id"],
+                "cell_id": result_cell_id,
                 "tranche_id": cell["tranche_id"],
                 "source_dataset_id": cell["source_dataset_id"],
                 "target_dataset_id": cell["target_dataset_id"],
@@ -312,7 +348,7 @@ def execute_shard(
         )
         receipts.append(
             {
-                "cell_id": cell["cell_id"],
+                "cell_id": result_cell_id,
                 "tranche_id": cell["tranche_id"],
                 "tier": tier,
                 "scientific_admission": False,

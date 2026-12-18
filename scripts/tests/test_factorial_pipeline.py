@@ -63,6 +63,26 @@ class TestFactorialPipeline(unittest.TestCase):
         )
         self.assertGreater(conf["executed_count"], 0)
 
+        # Re-planning against updated_snapshot preserves input graph_rev & skips cached cells
+        done_ids = {e["cell_id"] for e in res["gold_edges"]}
+        replan = fp.plan_factorial_cells(res["updated_snapshot"], cfg, existing_cell_ids=done_ids)
+        self.assertEqual(replan["graph_rev"], plan["graph_rev"])
+        self.assertEqual(replan["status_counts"]["skipped_cached"], res["executed_count"])
+
+        # Confirmatory run on same tranche does not overwrite exploratory Gold edges
+        conf_same = fp.execute_shard(
+            res["updated_snapshot"],
+            plan,
+            tranche_id="methylation_cpg",
+            shard_index=0,
+            tier="confirmatory",
+            freeze_sha256="e" * 64,
+        )
+        self.assertEqual(
+            len(conf_same["updated_snapshot"]["layers"]["layer_3_gold_results"]["edges"]),
+            res["executed_count"] + conf_same["executed_count"],
+        )
+
     def test_error_branches_and_validation(self) -> None:
         cfg = fp.load_analysis_tranches(ROOT)
         snap = lhg.build_layered_graphrag(ROOT)
