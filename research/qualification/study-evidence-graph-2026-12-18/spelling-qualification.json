@@ -1,0 +1,229 @@
+{
+  "actual_source_check": {
+    "baseline_error_records": 73,
+    "baseline_exit": 2,
+    "candidate_exit": 0,
+    "candidate_stderr_empty": true,
+    "candidate_stdout_empty": true,
+    "paths": [
+      "research/study-evidence/v1/graph.json",
+      "research/study-evidence/studies.json"
+    ],
+    "source_bytes_changed": false
+  },
+  "configuration": {
+    "added_types": 2,
+    "base_revision": "f81e30eba13b6efabbed7610c70a84e7e5920c35",
+    "base_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+    "complete_prior_configuration_byte_prefix_preserved": true,
+    "concurrent_repair": "Replaced the three newly added global regular expressions with finite generated-token types. Existing source-title mapping remains byte-identical; the new source-title expression was redundant.",
+    "distinct_identifiers": 2,
+    "new_check_disabling_flags": 0,
+    "new_file_exclusions": 0,
+    "new_global_identifiers": 0,
+    "new_regular_expressions": 0,
+    "new_word_mappings": 0,
+    "path": "_typos.toml",
+    "scope_boundary": "Exact basename and complete case-sensitive native identifier, not a directory or content-hash boundary. Four tracked files share graph.json; only the new graph contains these tokens. One tracked file has studies.json. Future matching basenames inherit only these finite identifiers and require normal review.",
+    "scoped_identifier_mappings": 3,
+    "sha256": "4f138c47153f84e1ccb6e96dd575e74fb7cf07ffb1c8c626a979dbdb19cd232c"
+  },
+  "control_summary": {
+    "all_expected_results_observed": true,
+    "already_accepted_baseline_variants": 1,
+    "baseline_detected_variants_still_rejected": 5,
+    "direct_cases": 15,
+    "temporary_fixture_cleanup": true,
+    "variant_comparisons": 6
+  },
+  "date": "2026-12-18",
+  "independent_review": {
+    "baseline_source_errors": 73,
+    "binary_identity_verified": true,
+    "candidate_source_errors": 0,
+    "direct_cases_reproduced": 15,
+    "disposition": "passed",
+    "execution_mode": "separate_agent_read_only_review_with_actual_native_replay",
+    "minor_receipt_repair": "Changed the ordinal description to configuration order; mappings follow insertion order rather than lexical token order. No source or configuration change was required.",
+    "prior_configuration_preserved": true,
+    "reviewed_own_configuration": false,
+    "reviewer": "graph_audit",
+    "source_identities_and_occurrences_verified": true,
+    "variant_comparisons_reproduced": 6
+  },
+  "limitations": [
+    "This is a focused spelling applicability check, not a claim that the entire universal health action or current native/hosted receiving gates passed.",
+    "The initial failing health job remains failed; source graph identities, source titles, manifests, privacy controls and scientific admission are unchanged."
+  ],
+  "mappings": [
+    {
+      "basename": "graph.json",
+      "complete_native_identifier_verified": true,
+      "controls": {
+        "baseline_exact_exit": 2,
+        "named_exact_exit": 0,
+        "named_internal_word_exit": 2,
+        "named_unrelated_typo_exit": 2,
+        "other_filename_exit": 2,
+        "variant_comparisons": [
+          {
+            "baseline_exit": 2,
+            "candidate_exit": 2,
+            "counts_as_negative_control": true,
+            "kind": "case"
+          },
+          {
+            "baseline_exit": 2,
+            "candidate_exit": 2,
+            "counts_as_negative_control": true,
+            "kind": "near_miss"
+          }
+        ]
+      },
+      "identifier_sha256": "ff4f59d2d8c34cf5023646fb714f3b6fd70802b14d686302fd23c7372b25be2d",
+      "native_type": "study_evidence_graph_identifiers",
+      "ordinal": 1,
+      "tracked_basename_matches": [
+        {
+          "identifier_occurrences": 0,
+          "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/graph.json",
+          "sha256": "ffea84d938e297765eb4d91f09416217a982a82d364008dbf6bf4429ba413527"
+        },
+        {
+          "identifier_occurrences": 0,
+          "path": "research/qualification/t07-synthetic-native-receiving-2026-12-07/graph.json",
+          "sha256": "6ebc451a74c04409a7dfe4f6d60f565d6feceaa4a0c43b8803f1fa48518671d6"
+        },
+        {
+          "identifier_occurrences": 0,
+          "path": "research/qualification/v01-paired-retrospective-2026-12-07/graph.json",
+          "sha256": "1068a31b11f1caa4de0a61e95954b2dc807426e87d24d119e57d7446cd19ec07"
+        },
+        {
+          "identifier_occurrences": 70,
+          "path": "research/study-evidence/v1/graph.json",
+          "sha256": "2326101f5c8bb030255dcaab1b6d8656b1be37b8fac2026127ed448379a216a4"
+        }
+      ]
+    },
+    {
+      "basename": "graph.json",
+      "complete_native_identifier_verified": true,
+      "controls": {
+        "baseline_exact_exit": 2,
+        "named_exact_exit": 0,
+        "named_internal_word_exit": 2,
+        "named_unrelated_typo_exit": 2,
+        "other_filename_exit": 2,
+        "variant_comparisons": [
+          {
+            "baseline_exit": 2,
+            "candidate_exit": 2,
+            "counts_as_negative_control": true,
+            "kind": "case"
+          },
+          {
+            "baseline_exit": 0,
+            "candidate_exit": 0,
+            "counts_as_negative_control": false,
+            "kind": "near_miss"
+          }
+        ]
+      },
+      "identifier_sha256": "26af1ad6b8967da95f45608e6d5eaa79cba85b03489982bfbd0d234926c5e09d",
+      "native_type": "study_evidence_graph_identifiers",
+      "ordinal": 2,
+      "tracked_basename_matches": [
+        {
+          "identifier_occurrences": 0,
+          "path": "research/qualification/t07-synthetic-native-acceptance-2026-12-07/graph.json",
+          "sha256": "ffea84d938e297765eb4d91f09416217a982a82d364008dbf6bf4429ba413527"
+        },
+        {
+          "identifier_occurrences": 0,
+          "path": "research/qualification/t07-synthetic-native-receiving-2026-12-07/graph.json",
+          "sha256": "6ebc451a74c04409a7dfe4f6d60f565d6feceaa4a0c43b8803f1fa48518671d6"
+        },
+        {
+          "identifier_occurrences": 0,
+          "path": "research/qualification/v01-paired-retrospective-2026-12-07/graph.json",
+          "sha256": "1068a31b11f1caa4de0a61e95954b2dc807426e87d24d119e57d7446cd19ec07"
+        },
+        {
+          "identifier_occurrences": 2,
+          "path": "research/study-evidence/v1/graph.json",
+          "sha256": "2326101f5c8bb030255dcaab1b6d8656b1be37b8fac2026127ed448379a216a4"
+        }
+      ]
+    },
+    {
+      "basename": "studies.json",
+      "complete_native_identifier_verified": true,
+      "controls": {
+        "baseline_exact_exit": 2,
+        "named_exact_exit": 0,
+        "named_internal_word_exit": 2,
+        "named_unrelated_typo_exit": 2,
+        "other_filename_exit": 2,
+        "variant_comparisons": [
+          {
+            "baseline_exit": 2,
+            "candidate_exit": 2,
+            "counts_as_negative_control": true,
+            "kind": "case"
+          },
+          {
+            "baseline_exit": 2,
+            "candidate_exit": 2,
+            "counts_as_negative_control": true,
+            "kind": "near_miss"
+          }
+        ]
+      },
+      "identifier_sha256": "ff4f59d2d8c34cf5023646fb714f3b6fd70802b14d686302fd23c7372b25be2d",
+      "native_type": "study_evidence_plan_identifiers",
+      "ordinal": 3,
+      "tracked_basename_matches": [
+        {
+          "identifier_occurrences": 1,
+          "path": "research/study-evidence/studies.json",
+          "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+        }
+      ]
+    }
+  ],
+  "method": [
+    "Pinned binary; isolated explicit baseline and candidate configs; JSON output.",
+    "Verified each complete native identifier and original source derivation; inventoried every matching tracked basename.",
+    "For each mapping tested baseline exact, candidate exact, other filename, unrelated typo and bare internal word. Compared case and appended-character variants under both configs.",
+    "Identifier references use ordinal positions in the configuration and complete SHA-256 values; short source identifiers are not copied into this receipt."
+  ],
+  "record_type": "finite_generated_identifier_spelling_qualification",
+  "schema_version": 1,
+  "source_derivations": [
+    {
+      "algorithm": "SHA-256 of UTF-8 relative path, first 24 hexadecimal characters",
+      "complete_digest": "e181ba7e9bfecfabdc7fd42ae6e9a37814928fb91bc4799a1db3da839df1b3b9",
+      "identifier_ordinal": 1,
+      "source": "research/qualification/assurance-2026-12-11/fair-hub-refresh34-input-readback.json"
+    },
+    {
+      "algorithm": "SHA-256 of canonical repository/revision/path tuple, first 24 hexadecimal characters",
+      "complete_digest": "30c471204f07daf38fa977ba98fc9a005a23bf90d8b3147d81b5d2d82b2d22f2",
+      "identifier_ordinal": 2,
+      "source_tuple": [
+        "edithatogo/rare-omics-atlas",
+        "872983372a3a7d3f3d63df5f6c97c3832623ecc5",
+        "bronze/geo/GSE116300/GSE116300_RAW.tar"
+      ]
+    }
+  ],
+  "source_parent": "a0954559d237b070fde11c1a9a08279b0cf79632",
+  "timezone": "Australia/Brisbane",
+  "tool": {
+    "archive_sha256": "d255f509aca7d43a50854cdc5ea94480b13918459992e3b5f2d0d8c4eadddb49",
+    "bytes": 29978240,
+    "sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+    "version": "typos-cli 1.36.2"
+  }
+}

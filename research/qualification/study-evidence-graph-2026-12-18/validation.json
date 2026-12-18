@@ -1,0 +1,367 @@
+{
+  "bundle": {
+    "all_object_hashes_verified": true,
+    "bootstrap_exit": 2,
+    "file_count": 62,
+    "interpretation": "Completed diagnostics with explicit study holds; not failed schema verification or scientific acceptance.",
+    "manifest_sha256": "91333dd01fb9856dadff5e2d9e0b474ca3163ff3c26730d32fcceef3d8c48220",
+    "path": "research/study-evidence/v1",
+    "post_review_replay": "After integrating the stronger adjustment rule and concurrent regression, a fresh pinned bootstrap reproduced all 62 committed files byte-for-byte. Only twelve report code bindings and their manifest hashes changed from the pre-repair bundle.",
+    "replay_byte_differences": [],
+    "replay_exit": 2,
+    "reports_use_complete_manifest_bound_tables": true
+  },
+  "checks": {
+    "finite_spelling_applicability": "passed_actual_source_and_positive_negative_controls",
+    "full_project_strict_pyright_resource_preflight": "passed_zero_errors_zero_warnings",
+    "repository_contracts": "passed",
+    "ruff": "passed",
+    "ruff_format": "passed",
+    "strict_pyright": "passed",
+    "work_package_ownership": "passed"
+  },
+  "coverage": {
+    "coverage_report_sha256": "daafba65640f5ece9ccbe048f8899ac943dbefdf50a9b4434b092d76e777e0bc",
+    "modules": {
+      "scripts/study_design.py": {
+        "covered_branches": 118,
+        "covered_lines": 212,
+        "excluded_lines": 0,
+        "missing_branches": 2,
+        "missing_lines": 2,
+        "num_branches": 120,
+        "num_partial_branches": 2,
+        "num_statements": 214,
+        "percent_branches_covered": 98.33333333333333,
+        "percent_branches_covered_display": "98",
+        "percent_covered": 98.80239520958084,
+        "percent_covered_display": "99",
+        "percent_statements_covered": 99.06542056074767,
+        "percent_statements_covered_display": "99"
+      },
+      "scripts/study_evidence_graph.py": {
+        "covered_branches": 118,
+        "covered_lines": 373,
+        "excluded_lines": 0,
+        "missing_branches": 0,
+        "missing_lines": 0,
+        "num_branches": 118,
+        "num_partial_branches": 0,
+        "num_statements": 373,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100",
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      },
+      "scripts/study_graph_sources.py": {
+        "covered_branches": 36,
+        "covered_lines": 146,
+        "excluded_lines": 0,
+        "missing_branches": 0,
+        "missing_lines": 0,
+        "num_branches": 36,
+        "num_partial_branches": 0,
+        "num_statements": 146,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100",
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      }
+    },
+    "totals": {
+      "covered_branches": 272,
+      "covered_lines": 731,
+      "excluded_lines": 0,
+      "missing_branches": 2,
+      "missing_lines": 2,
+      "num_branches": 274,
+      "num_partial_branches": 2,
+      "num_statements": 733,
+      "percent_branches_covered": 99.27007299270073,
+      "percent_branches_covered_display": "99",
+      "percent_covered": 99.60278053624627,
+      "percent_covered_display": "99",
+      "percent_statements_covered": 99.72714870395635,
+      "percent_statements_covered_display": "99"
+    }
+  },
+  "focused_tests": {
+    "command": "PYTHONWARNINGS=error PYTHONPATH=scripts coverage run --branch --source=study_evidence_graph,study_design,study_graph_sources -m unittest discover -s scripts/tests -p test_study*.py -v",
+    "environment": {
+      "GITHUB_ACTIONS": "true",
+      "GITHUB_EVENT_NAME": "pull_request",
+      "GITHUB_REF": "refs/pull/386/merge",
+      "RUNNER_ENVIRONMENT": "github-hosted"
+    },
+    "exit_code": 0,
+    "log_sha256": "9728973ce2bba7c20df88c842c71a2dd97ca30032766d87bc08f22b1c0a6f1e0",
+    "result": "passed",
+    "tests": 72
+  },
+  "hosted_fixture_repair": {
+    "path": "hosted-fixture-repair.json",
+    "sha256": "9c74b0a2df155ea1e31ad519cc96870b87ed5462ae3c3b1f2af66701a1ce3148"
+  },
+  "limits": [
+    "No private curated assay rows were supplied.",
+    "Graph private classification does not approve real sample admission; existing upstream contracts remain required.",
+    "Actual matrices stay external; no outcome matrix or model fit was read or executed."
+  ],
+  "numerical_execution": false,
+  "public_graph": {
+    "links": 625,
+    "node_counts": {
+      "assay": 588,
+      "cohort": 8,
+      "file": 16
+    },
+    "study_outputs": [
+      {
+        "eligible": 0,
+        "excluded_or_held": 235,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E2.GSE97362.primary"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 235,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E2.GSE97362.array_row"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 235,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E2.GSE97362.array_row_column"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 44,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE116300.primary"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 44,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE116300.array_row"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 44,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE116300.array_row_column"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 62,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E3.GSE218186.primary"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 122,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E4.GSE74432.joint"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 7,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E4.GSE191276.corroboration"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 470,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E5.transfer"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 32,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E6.Sotos"
+      },
+      {
+        "eligible": 0,
+        "excluded_or_held": 93,
+        "ready": false,
+        "scientific_admission": false,
+        "study_id": "E6.ADNP"
+      }
+    ]
+  },
+  "python": "3.15.2",
+  "receiving": {
+    "candidate_parent": "521f5e4bc1e563ed16b6e040ae35e309df008d14",
+    "current_candidate_native_commit": "current_combined_receiving_candidate_pending_at_receipt_creation",
+    "hosted_checks": "current_combined_receiving_candidate_pending_at_receipt_creation",
+    "integration_base_changes": "Earlier README, embedding, dense-retrieval, temporal and GLiNER increments are preserved. PR383 adds overlapping graph/design functionality under the sole existing study orchestrator; the independent audit records distinct schemas, admission and factor-coding contracts and no automatic substitution. All nineteen source inputs and public eligibility holds remain unchanged. Incoming fixture/comment, finite source-title applicability and their historical records are preserved.",
+    "integration_base_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+    "local_installed_hook": "installed_exact_pinned_tools",
+    "merged_to_main": false,
+    "node_max_old_space_size_mb": 2048,
+    "prior_candidate_native_pass": {
+      "checks_passed": 44,
+      "checks_total": 44,
+      "commit": "ec56d0d930efe00728d2fe4120a052659bdb808b",
+      "receipt_sha256": "1a0fdbabc76e15c9f83f0b018e60d7ee82b5038034ac52ef2f00d418e8a67130",
+      "scope": "Actual installed hook before the substantive interaction repair; not current-candidate qualification.",
+      "tree": "026cba8a79401e88af6de3e6de647e5700405369"
+    },
+    "prior_hosted_fixture_native_pass": {
+      "checks_passed": 44,
+      "checks_total": 44,
+      "commit": "e519f3822997be079f2c456dc7e8bd8203e4bf8a",
+      "receipt_sha256": "10329a6c3ffb21094dba4cf509188f3bc579a2b9e55b4f050ed08e2a1f174ac2",
+      "scope": "Actual local installed hook on the test-only fixture repair before PR383 receiving integration. Current-base hosted replay remains required.",
+      "source_tree_sha256": "265b877893609d4a373c121794e034aa18d560672a5443764ba2fe46f60f55e1",
+      "tree": "c6e731e8126cb5478274005b49439fab44318df6"
+    },
+    "prior_interaction_repair_native_pass": {
+      "checks_passed": 44,
+      "checks_total": 44,
+      "commit": "58e041258d86c32d12ba745353c710dbadfc9e68",
+      "receipt_sha256": "70b932c70e037ca905fd396a472c6f16d648f98785a2b727fccc31b04b3966ea",
+      "scope": "Actual local native hook before the hosted fixture assumption was discovered; not a substitute for the new current-candidate hosted replay.",
+      "tree": "35a5e0db4cae0e696c74a841ab7866873d4918b2"
+    }
+  },
+  "receiving_integration": {
+    "path": "receiving-integration.json",
+    "sha256": "61cffdd5c001ce66fc16d9755e205f19fa6e8e2d31ec5872233c7b285ab98afb"
+  },
+  "retained_failed_attempts": [
+    {
+      "outcome": "strict baseline failed before native/context/privacy setup and full historical Git materialization",
+      "path": "baseline.json"
+    },
+    {
+      "attempt": "pre-review coverage append through graph replay",
+      "outcome": "wrapper failed because declared study_graph_sources module was not imported by replay; retained output remained held. Final coverage append uses bootstrap and imports all declared modules."
+    },
+    {
+      "attempt": "actual installed native pre-commit before current-main integration",
+      "diagnostic_log_sha256": "3fcab8d7894b2064e7a49ff737ef564011ddbd973ab065f05a60935dde94b914",
+      "outcome": "Stopped before commit when the workspace filesystem filled during existing Rust release builds. rust-clippy and debug tests passed; verify receipt finalization also failed with OSError Errno 28. This is not a full native pass.",
+      "recovery": "Moved this task generated Cargo target cache to a separate filesystem; retry uses the standard CARGO_TARGET_DIR setting without gate or compiler-profile changes."
+    },
+    {
+      "attempt": "current-base installed native hook with relocated Cargo cache",
+      "outcome": "43 of 44 checks passed; only the existing Rust debug CLI test failed because its cached executable embedded the previous absolute target path. Fresh release and instrumented coverage builds passed. Independent binary/dependency-file inspection confirmed the old missing path.",
+      "path": "native-cache-attempt.json",
+      "recovery": "Clean only rare-omics-catalogue development-profile artifacts using cargo clean --package rare-omics-catalogue --profile dev, preserving dependencies and release artifacts; rerun unchanged installed hook."
+    },
+    {
+      "attempt": "installed native hook after targeted development-cache rebuild",
+      "outcome": "Rust debug tests passed. Full project Pyright terminated with exit 247 and no diagnostics, so the remaining attempt was interrupted. The direct memory-bounded repeat initially did the same. The exact cause was not directly reported by the terminated process.",
+      "receipt_sha256": "5acd651c2d5b9f2e32002d6b2a22e0c1617ed4747f39c96f39d70fe47124c672",
+      "recovery": "Removed only generated Cargo LLVM-coverage build cache from the memory-backed filesystem, then ran the entire unchanged strict project type check with NODE_OPTIONS=--max-old-space-size=2048; it completed with zero errors and zero warnings. The same bounded Node runtime is used for the final unchanged hook."
+    },
+    {
+      "attempt": "Full tracked spelling invocation with automatic thread count before final receiving",
+      "outcome": "Native process terminated with signal 9 and an empty log; this is not a spelling pass.",
+      "recovery": "Cleared only generated Cargo LLVM coverage cache from the memory-backed filesystem and retried the complete tracked scope using two checker threads; source scope and spelling configuration unchanged."
+    },
+    {
+      "attempt": "Hosted installed native-hook replay on PR386 head 2a14414eb4891047d6444966f16bec5853f71f58",
+      "outcome": "43 of 44 checks passed. The single shared-harness failure was the synthetic path test inheriting hosted execution variables; the earlier route guard correctly rejected the context.",
+      "path": "hosted-harness-attempt.json",
+      "recovery": "Declare fixture execution environments; retain explicit hosted/PR rejection and no-output assertions. Production guards and CI are unchanged; rerun the current candidate."
+    }
+  ],
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "public_metadata_and_synthetic_design_engineering",
+  "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "spelling_qualification": {
+    "path": "spelling-qualification.json",
+    "sha256": "c43f2d885565cd3dfaead2bc5cd32be374eff36e93f38e091828d0279d847fce"
+  },
+  "synthetic_scenarios": [
+    {
+      "case": "balanced_positive_control",
+      "contrast_estimable": true,
+      "eligible": 16,
+      "rank": 4,
+      "ready": true,
+      "residual_df": 12
+    },
+    {
+      "case": "disease_confounded_with_platform",
+      "contrast_estimable": false,
+      "eligible": 16,
+      "rank": 3,
+      "ready": false,
+      "reasons": [
+        "non_estimable_contrast:case-control",
+        "rank_deficient"
+      ],
+      "residual_df": 13
+    },
+    {
+      "candidate_declared_unit_count": 16,
+      "case": "repeated_confirmed_participant",
+      "eligible_independent_unit_count": 14,
+      "repeated_rows": 2
+    },
+    {
+      "affected_row_excluded": true,
+      "case": "uncertain_participant_link",
+      "family_id": null,
+      "participant_id": null,
+      "reasons": [
+        "uncertain_link:from_participant"
+      ]
+    },
+    {
+      "case": "singleton_interaction_with_confounded_platform",
+      "columns": [
+        "intercept",
+        "disease=Kabuki"
+      ],
+      "contrast_estimable": true,
+      "rank": 2,
+      "ready": false,
+      "reasons": [
+        "unmodelled_varying_factor:platform"
+      ],
+      "residual_df": 6
+    },
+    {
+      "balanced_and_confounded_cases": true,
+      "case": "nonempty_interaction_without_technical_main_effect",
+      "contrast_estimable": true,
+      "rank": 4,
+      "ready": false,
+      "reason": "unmodelled_varying_factor for the affected technical factor",
+      "residual_df": 4,
+      "technical_factors_tested": [
+        "platform",
+        "batch",
+        "tissue"
+      ]
+    },
+    {
+      "balanced_ready": true,
+      "case": "explicit_technical_main_effect_with_interaction",
+      "confounded_contrast_estimable": false,
+      "confounded_ready": false
+    }
+  ]
+}

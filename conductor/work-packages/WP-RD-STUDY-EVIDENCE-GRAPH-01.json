@@ -1,0 +1,184 @@
+{
+  "id": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
+  "objective": "Connect the existing rare-disease catalogue, scoped acceptance, source rights, linkage assertions and immutable Hub read-back evidence in one versioned metadata graph, then generate structural eligible/excluded sample tables, requested contrasts, fixed design matrices and missing/non-estimable combination reports for the existing study plan.",
+  "status": "review",
+  "milestones": [
+    "T01.sample_contract",
+    "T01.analysis_admission",
+    "T03.results",
+    "T04.results",
+    "T05.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/study-evidence-graph-20261218",
+  "pull_request": 386,
+  "acceptance": [
+    "Audit existing catalogue, sample contract, cohort provenance, post-QC design, execution graph and publisher before adding the smallest metadata adapter; reuse exact rational rank and existing protected writers without new dependencies or services.",
+    "Bind real public cohort and assay metadata to exact reviewed manifests and retained immutable Hub read-back tuples. Preserve null identities, source-literal tissue, assay measurement, rights, access and historical scoped Kabuki acceptance.",
+    "Generate a complete deterministic per-study bundle with structural eligible rows, all exclusions/holds, requested contrasts, fixed design columns, missing combinations, rank, residual degrees of freedom and contrast-specific estimability. Preserve unresolved specifications instead of inferring private factor levels.",
+    "Synthetic fixtures reject disease confounded with platform, prevent repeated participants/specimens/families from being counted independently, and prevent uncertain identity assertions from establishing matches. Include positive controls and provenance, QC, rights and stale-input failure cases.",
+    "Run focused warnings-as-errors tests, lint, format, strict typing, genuine branch coverage and current repository contracts. Preserve strict baseline failures and require the existing installed-hook/current-base hosted checks before receiving acceptance.",
+    "Independent cross-review checks the exact combined candidate and generated outputs. Scientific admission, private-row availability, method acceptance and historical accepted results remain distinct from graph engineering completion.",
+    "Require an effective main effect for every varying platform, batch or tissue, including singleton and nonempty interaction-only regressions. Preserve concurrent partial-repair history and require current-candidate native and hosted replay.",
+    "Preserve generated graph identities through finite exact native identifier mappings in named basename types, with actual pinned-checker positive and negative controls; no global regex, word allowance or file exclusion."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/t01-sources/spec.md",
+    "conductor/tracks/t03-comparison/spec.md",
+    "research/experiments/pipeline.json",
+    "research/agentic-panel-review.md",
+    "research/ci-plan.md",
+    "research/experiments/rare-disease-orchestration.md",
+    "scripts/rare_disease_graph.py",
+    "scripts/studies_orchestrator.py"
+  ],
+  "writers": [
+    {
+      "owner": "graph_audit",
+      "paths": [
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ]
+    },
+    {
+      "owner": "design_audit",
+      "paths": [
+        "scripts/study_design.py",
+        "scripts/tests/test_study_design.py"
+      ]
+    },
+    {
+      "owner": "study_sources",
+      "paths": [
+        "scripts/study_graph_sources.py",
+        "scripts/tests/test_study_graph_sources.py",
+        "research/study-evidence/studies.json"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+        "research/experiments/README.md",
+        "research/study-evidence/README.md",
+        "research/study-evidence/v1/",
+        "research/qualification/study-evidence-graph-2026-12-18/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/study_evidence_graph.py",
+      "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/study_design.py",
+      "sha256": "a6f2f5ee7be87dc111c6d02103f810d5b9953803480adaa3351370f62f79b791"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/study_graph_sources.py",
+      "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_evidence_graph.py",
+      "sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_design.py",
+      "sha256": "cb37ee100d8c5202ca5eed7a8e43d5c6d2676c60a8f012a6667457d8ca005d90"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "sha256": "2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/study-evidence/studies.json",
+      "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/study-evidence/v1/manifest.json",
+      "sha256": "91333dd01fb9856dadff5e2d9e0b474ca3163ff3c26730d32fcceef3d8c48220"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/audit.md",
+      "sha256": "eea581968e244d773eb90820bd9f69bc047118e60aadb62603ccb6a75f83fbab"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/validation.json",
+      "sha256": "b4791f0193b3380f52feb6fa66a2f53cd62df13a77fe0cbfc8ec310ca2de700b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/review.json",
+      "sha256": "8bf5fa227a61be9add3d473c246ea483c9d9f7da6bf66690ad8da835262640d4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/native-cache-attempt.json",
+      "sha256": "358ab2b087f16e893dc8b428694c9527e96fb3f304b7c83b5d3b4ecf18afd7ee"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/interaction-review-repair.json",
+      "sha256": "5e63d09580339f0d1c9d26094e7d372d5d28802472fbfc3ce0daf3d642375d9f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/spelling-qualification.json",
+      "sha256": "c43f2d885565cd3dfaead2bc5cd32be374eff36e93f38e091828d0279d847fce"
+    },
+    {
+      "kind": "implementation",
+      "path": "_typos.toml",
+      "sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-fixture-repair.json",
+      "sha256": "9c74b0a2df155ea1e31ad519cc96870b87ed5462ae3c3b1f2af66701a1ce3148"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-harness-attempt.json",
+      "sha256": "53ecad08d92ab0c8b438388ebaef4c5c2edfb2344c301af94fe29aadd9f1f190"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-route-test-repair.json",
+      "sha256": "7c4d1dff498519ed65e9d6ae2179a0467e039b4f41285ee1237428367c01d01c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/orchestration-title-receiving.json",
+      "sha256": "f4fef67d63feb395bc35a806bae2e8055c177a5e8825548e97f011008ab107d3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/receiving-integration.json",
+      "sha256": "61cffdd5c001ce66fc16d9755e205f19fa6e8e2d31ec5872233c7b285ab98afb"
+    }
+  ],
+  "exclusions": [
+    "No new acquisition, mirroring, Hub publication, upload path, scheduler, ontology service, outcome-matrix storage or scientific model fitting.",
+    "Do not reconstruct private Kabuki rows, participant IDs, sample membership, QC decisions or frozen factor levels from public aggregate counts. Preserve the accepted PR206 CpG scope and distinct canonical and no-fit lineages.",
+    "No change to conductor/dependencies.json, frozen protocols, existing cohort admission, publisher, source-rights decisions, numerical methods or competing work packages. The finite spelling applicability repair retains the unchanged health invocation and all scanner gates.",
+    "Private graph classification and structural eligibility do not grant institutional permission, scientific admission or specimen linkage. Existing approved private consumers remain the admission authority.",
+    "The receiving boundary is the evidence-graph adapter and reproducible public/synthetic study bundle. Parent T03-T05 scientific work remains conditional; this package creates no scientific completion claim.",
+    "Serial compatibility receiving for the existing PR383 child adds only the already reviewed hub-observation.json basename to the existing retained GEO title type. Independent pinned native controls passed; source evidence bytes and the finite graph identifier rules remain unchanged. Full current-candidate native/hosted receiving remains required.",
+    "Current-main PR383 overlaps graph, structural eligibility and categorical design functionality. Its studies_orchestrator remains the sole manual execution owner. This package remains the pinned catalogue-evidence and fixed-design diagnostic projection; its schema does not automatically replace, admit inputs to or trigger the existing private consumers.",
+    "Release the completed _typos.toml writer reservation serially to existing WP-RD-ORCHESTRATION-01 after its exact source-title compatibility receiving. This package retains both historical finite-token qualification and successor configuration evidence but makes no further shared-config writes. The orchestration package status and all its other reservations remain unchanged."
+  ]
+}
