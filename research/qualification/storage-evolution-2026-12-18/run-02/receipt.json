@@ -1,0 +1,123 @@
+{
+  "scope": "synthetic functional qualification; one writer; not a performance benchmark or production migration",
+  "fixture": {
+    "assays": 1000,
+    "qc_rows": 1000,
+    "participants": 500,
+    "note": "repeated assays intentionally present; no independent-participant inference or scientific admission",
+    "sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94"
+  },
+  "python": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "versions": {
+    "duckdb": "2.0.1",
+    "pyarrow": "26.0.1",
+    "pyiceberg": "0.12.0",
+    "sqlalchemy": "2.1.10"
+  },
+  "script_sha256": "aef99b6de072551fa82caffbda25b7e855dab8f28ad3720720d62c32110a8834",
+  "results": {
+    "jsonl_manifest": {
+      "status": "pass",
+      "initial": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "after_append": {
+        "eligible_count": 201,
+        "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+      },
+      "after_qc_correction": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+      },
+      "rows_after_replay": 1001,
+      "idempotence": "application same-key/same-content preflight; replay performs no write",
+      "partial_update": "application rejected unpaired staged rows; frozen manifest unchanged",
+      "nullable_annotation": "pass; existing identifiers/query preserved",
+      "fresh_process_old_freeze": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "freeze": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-02/jsonl_manifest/r0.json",
+      "schema_evolution": "new immutable file version; no in-place update",
+      "functional_run_wall_seconds": 0.278111,
+      "retained_file_count": 12,
+      "retained_bytes": 622968
+    },
+    "duckdb_parquet_manifest": {
+      "status": "pass",
+      "initial": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "after_append": {
+        "eligible_count": 201,
+        "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+      },
+      "after_qc_correction": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+      },
+      "rows_after_replay": 1001,
+      "idempotence": "application same-key/same-content preflight; replay performs no write",
+      "partial_update": "application rejected unpaired staged rows; frozen manifest unchanged",
+      "nullable_annotation": "pass; existing identifiers/query preserved",
+      "fresh_process_old_freeze": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "freeze": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-02/duckdb_parquet_manifest/r0.json",
+      "schema_evolution": "new immutable file version; no in-place update",
+      "functional_run_wall_seconds": 1.961408,
+      "retained_file_count": 10,
+      "retained_bytes": 67161
+    },
+    "pyiceberg_sqlite": {
+      "status": "pass",
+      "initial": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "after_append": {
+        "eligible_count": 201,
+        "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+      },
+      "after_qc_correction": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+      },
+      "rows_after_replay": 1001,
+      "idempotence": "application same-key/same-content preflight; not exactly-once or concurrent guarantee",
+      "partial_update": "mixed latest snapshots observed; application coherence check rejects; old freeze readable",
+      "nullable_annotation": "pass; native nullable string schema evolution",
+      "fresh_process_old_freeze": {
+        "eligible_count": 200,
+        "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+      },
+      "freeze": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-02/pyiceberg_sqlite/freeze.json",
+      "catalog_scope": "PyIceberg SQLite development catalogue, single writer",
+      "retention": "study-freeze tags created; expiry/physical cleanup not exercised",
+      "functional_run_wall_seconds": 4.378959,
+      "retained_file_count": 31,
+      "retained_bytes": 101136
+    },
+    "ducklake_local": {
+      "status": "failed",
+      "error_type": "ParserException",
+      "error": "Parser Error: syntax error at or near \"a\"\n\nLINE 1: SELECT a.assay_id FROM lake.assays AT (VERSION => 1) a JOIN lake.qc AT (VERSION => 1) q USING(assay_id) WHERE...\n                                                             ^",
+      "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 388, in main\n    result = function(path)\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 319, in run_ducklake\n    assert lake_query(c, m[\"snapshot_id\"]) == original\n           ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py\", line 276, in lake_query\n    return [row[0] for row in c.execute(\n                              ~~~~~~~~~^\n        \"SELECT a.assay_id FROM lake.assays\" + suffix + \" a JOIN lake.qc\" + suffix + \" q USING(assay_id) \"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"WHERE a.disease='kabuki' AND a.tissue='blood' AND q.qc_pass ORDER BY a.assay_id\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    ).fetchall()]\n    ^\n_duckdb.ParserException: Parser Error: syntax error at or near \"a\"\n\nLINE 1: SELECT a.assay_id FROM lake.assays AT (VERSION => 1) a JOIN lake.qc AT (VERSION => 1) q USING(assay_id) WHERE...\n                                                             ^\n",
+      "functional_run_wall_seconds": 1.206824,
+      "retained_file_count": 4,
+      "retained_bytes": 5007874
+    }
+  },
+  "limitations": [
+    "file baseline is a minimal analogue, not execution of current repository publishers/readers",
+    "timings include setup and validation and are not comparable query benchmarks",
+    "same-key replay rejection is application-owned for every candidate; one writer only",
+    "no multi-process write contention, remote publication, credentials, paid services or clinical data",
+    "no process-kill crash test, snapshot garbage collection, compaction, matrix transport or numerical inference",
+    "all original frozen data and catalogue state must remain available for recovery"
+  ]
+}
