@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "previous_intake": {
+    "pr": 381,
+    "merged": true,
+    "receiving_commit": "dfd07a1d692b4f25b7923d66df75d3c3427da54e",
+    "main_blob_readback": true,
+    "receiving_full_checks_verified": false
+  },
+  "hub": {
+    "authenticated": true,
+    "canonical_config_read": "denied for connected token",
+    "cpu_bundle_binary_download": "not attempted; connector does not expose binary weight download",
+    "revisions_and_sizes_observed": true,
+    "sha256_of_bytes_observed": false,
+    "terms_accepted_by_agent": false
+  },
+  "local": {
+    "scope": "stdlib helper unit tests only, not actual model execution",
+    "python": "3.13",
+    "red": "ModuleNotFoundError before implementation",
+    "green": "4 tests passed",
+    "command": "python -m unittest test_biomed_litert_smoke -v",
+    "files": [
+      {
+        "path": "scripts/biomed_litert_smoke.py",
+        "git_blob_sha1": "36cbf602f7e3c36d48240c1f5db44e695e8c35d5",
+        "sha256": "416efc5a4124bce637d5c95aee68900e2ee783996de73a4adbed1dc74d946fe8"
+      },
+      {
+        "path": "scripts/tests/test_biomed_litert_smoke.py",
+        "git_blob_sha1": "f1bec9671fe648e2956012e9a68d2a7f7dee6b78",
+        "sha256": "7ba63c2c454af2e25e8e412da848a6838a5fd341fc3aa28d8c311516cead961b"
+      }
+    ],
+    "full_suite": false,
+    "native_hook_replay": false,
+    "actual_runtime": false,
+    "independent_review": false
+  },
+  "holds": [
+    "PR 371 shared retrieval receiving-main acceptance",
+    "gated model access and reviewed byte digest",
+    "isolated hash-locked runtime qualification",
+    "reference comparison",
+    "independent retrieval evaluation"
+  ],
+  "paid_jobs_created": false,
+  "credentials_transferred": false
+}
