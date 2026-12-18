@@ -618,3 +618,13 @@ The earlier CPIC publication holds are historical for the history/licence
 files and the 15 selected workbooks only. For any selected source, retain the
 version, rights, coverage and admission checks above. No change to readiness
 in the [dependency graph](../../dependencies.json).
+
+## 18 December — versioned CPIC snapshots and factorial tranches
+
+- [ ] Adopt versioned dated external CPIC snapshot pins (decoupling live
+  `2026-12-11` drift from code PRs) and wire `pgx_corpus_replay` plus
+  `transcriptomics_response` tranches into `T08.factorial_analysis_pipeline`
+  after `T08.layered_hybrid_graphrag` Layers 0–2 complete, writing summary
+  edges to Layer 3: see [the GraphRAG and factorial track][t08-graphrag-t06].
+
+[t08-graphrag-t06]: ../t08-graphrag-factorial/index.md

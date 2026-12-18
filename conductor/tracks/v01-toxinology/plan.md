@@ -609,3 +609,13 @@ Negative feasibility and evidence-backed scientific stop outcomes are valid.
 Keep all original milestone statuses/edges and unrelated cohort acceptances.
 The existing institutional determination remains accepted; every reviewing agent
 still needs the already approved private processing route for actual narratives.
+
+## 18 December — envenomation archive backup and GraphRAG layer
+
+- [ ] Complete the 18-source envenomation archive review and Hugging Face
+  backup (`T09.complete_dataset_backup`), represent clinical (`V01`) records
+  as a distinct GraphRAG layer (`T08.layered_hybrid_graphrag`), and require
+  verified linkage edges before cross-layer `clinical_toxinology` factorial
+  combinations run: see [the GraphRAG and factorial track][t08-graphrag-v01].
+
+[t08-graphrag-v01]: ../t08-graphrag-factorial/index.md

@@ -45,7 +45,7 @@ command took 25.160247 seconds, including fixture generation and validation;
 this is not a query benchmark or a basis for ranking engines. See the exact
 [command and exit status](receipts/run-01-command.json).
 
-| Native candidate | Frozen assay/QC rows | Current assay/QC rows | Exported states |
+| Native candidate | Frozen assay/QC | Current assay/QC | States |
 | --- | --- | --- | --- |
 | JSONL with manifests | 1,000 each | 1,001 each | Both passed |
 | DuckDB over Parquet | 1,000 each | 1,001 each | Both passed |

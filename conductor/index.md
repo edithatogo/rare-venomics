@@ -18,6 +18,8 @@ Current delivery policy is in [workflow.md](workflow.md), domain rules in
 - [Tracks and execution dependencies](tracks.md)
 - [A01–A08 repository and Hub assurance](tracks/t00-assurance/index.md)
 -
+  [Medallion-first layered GraphRAG and factorial pipeline][t08-graphrag-track]
+-
   [Cross-stream capability crosswalk and just-in-time reuse](capability-crosswalk.md)
 - [Machine-readable milestones](dependencies.json)
 - [Setup receipt](../research/qualification/setup-receipt.md)
@@ -160,3 +162,17 @@ results have applicable admission milestones in the existing dependency graph.
 The original joint V01/V02 question and conditional genetic-susceptibility
 question retain their linked evidence requirements. Source preservation does
 not trigger scientific execution.
+
+## 18 December — graph-first medallion and factorial architecture
+
+Owner direction on 18 December 2026 specifies hosted-only GitHub Actions
+execution and Hugging Face Hub backup with zero local repository or dataset
+retention. In medallion order, Bronze backup
+(`T09.complete_dataset_backup`), harmonized Silver Parquet feature tables
+(`T08.silver_feature_lake`), and Layers 0–2 of the Layered Hybrid GraphRAG
+(`T08.layered_hybrid_graphrag`) complete before scaling modular workflows
+(`T00.modular_workflows`) and the incremental two-tier factorial pipeline
+(`T08.factorial_analysis_pipeline`). See the [GraphRAG and factorial
+track][t08-graphrag-track].
+
+[t08-graphrag-track]: tracks/t08-graphrag-factorial/index.md
