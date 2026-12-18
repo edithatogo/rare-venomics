@@ -160,13 +160,13 @@ author-consent or institutional gate for eligible public storage.
 ## 10 December — processed originals and V01 receiving
 
 The
-[source follow-up package](../qualification/source-followup-integration-2026-12-10.md)
+[source follow-up package][source-followup-package]
 adds one registration, `2026-12-10-methylation-processed-originals`, to the
 29 existing releases. Its fourteen exact originals total 3,404,959,220 bytes:
 thirteen supplied matrices from ten existing accessions and one processed
 WGBS technical-reference table from GSE86832. Complete source SHA-256 and gzip
 checks are received in the
-[qualification record](../qualification/methylation-processed-originals-2026-12-10.json)
+[qualification record][qualification-record]
 .
 The
 [manifest](../releases/2026-12-10-methylation-processed-originals/manifest.json)
@@ -176,7 +176,7 @@ consumer; publication and immutable receiving remain separate outcomes.
 The canonical 29-accession list and every prior registration remain unchanged.
 GSE86832 is an additional technical source; its SuperSeries parent is not a new
 cohort. Existing raw archives retain their own release identities. The
-[received PR200 summary](../qualification/source-delivery-pr200-received-2026-12-10.json)
+[received PR200 summary][received-pr200-summary]
 records the previous package's actual four-release publication and read-back,
 including its historical assurance failure without retrospective relabelling.
 
@@ -428,7 +428,7 @@ plan](../qualification/cross-measurement-integration-2026-12-08.md).
 high-RAM CPU, CUDA and TPU **planning candidates**, with live Colab routes held.
 They are intentionally not yet executable by `pipeline.json` or its current
 consumers. Use the [dependency capability
-decisions](../language-dependency-triage.md#9-december-2026--optional-accelerator-capability-and-execution-decisions)
+decisions][dependency-decisions]
 and [actual CPU
 baseline](../qualification/accelerator-cpu-baseline-2026-12-09.json). Reuse the
 central optional preflight and separate protected live-consumer contract; no
@@ -453,7 +453,7 @@ Hub release.
 ## 11 December 2026 acquisition batch
 
 The
-[independent-stream source package](../qualification/venomics-source-expansion-2026-12-11/README.md)
+[independent-stream source package][independent-source-package]
 registers four releases: dataset-card/licence notices first, followed by V01
 public clinical/aggregate originals, V02 animal originals and T06
 existing-response originals. All use the existing exact-source allowlist,
@@ -462,3 +462,9 @@ immutable read-back. All new `consumer_stages` lists are empty: preservation
 never runs a downloaded source script or admits a scientific analysis.
 Independent stream readiness lives in Conductor; any future joint consumer must
 name its linkage basis and shared frozen question.
+
+[source-followup-package]: ../qualification/source-followup-integration-2026-12-10.md
+[qualification-record]: ../qualification/methylation-processed-originals-2026-12-10.json
+[received-pr200-summary]: ../qualification/source-delivery-pr200-received-2026-12-10.json
+[independent-source-package]: ../qualification/venomics-source-expansion-2026-12-11/README.md
+[dependency-decisions]: ../language-dependency-triage.md#9-december-2026--optional-accelerator-capability-and-execution-decisions
