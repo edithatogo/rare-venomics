@@ -141,17 +141,6 @@ fn phased_diplotype_parsing_and_resolution() {
     fs::create_dir(&root).unwrap();
     let path = root.join("reference.json");
 
-    let call = |digest: &str, diplotype: &str, version: &str| -> Output {
-        Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
-            .arg("--reference")
-            .arg(&path)
-            .args(["--sha256", digest, "--source-version", version])
-            .arg("--diplotype")
-            .arg(diplotype)
-            .output()
-            .unwrap()
-    };
-
     let phased_fixture = json!({
         "gene": "CYP2D6",
         "version": "invented-phased-v1",
