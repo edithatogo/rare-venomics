@@ -1,0 +1,256 @@
+{
+  "adversarial_findings": [
+    "EG-F01",
+    "EG-F02",
+    "EG-F05",
+    "EG-F06",
+    "EG-F07",
+    "EG-F08"
+  ],
+  "attempted_falsification": [
+    {
+      "attempt": "Remove required release; alter payload/manifest hash/size/source path and source accession membership.",
+      "outcome": "Missing release gap repaired and independently rejected; other altered proof cases rejected.",
+      "reviewer": "design_audit"
+    },
+    {
+      "attempt": "64 deterministic small-design cases compared with a separate modular Gaussian-elimination oracle using prime 1009.",
+      "outcome": "All rank/estimability classifications matched, including missing groups and fractional contrasts.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Confounded disease/platform, omitted technical factor, absent reference category, repeats and transitive participant/specimen/family paths.",
+      "outcome": "Confounding/non-estimability held; fixed columns retained; repeated rows excluded; label-count finding repaired.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Missing private evidence path with synthetic identifier; synthetic scope with reviewed identity basis; public diagnosis/QC/approval insertion; file revision/hash/rights changes; uncertain identity and uncertain cohort paths.",
+      "outcome": "First two gaps repaired and independently rejected; other unsupported assertions rejected or remained unresolved without matches.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Final report export change checked against the previously reviewed exact core. Independently compare full API exclusions with parsed TSV reasons, four relative table references, report and manifest counts, byte counts, hashes and private file permissions.",
+      "outcome": "Only the report-construction block changed. Synthetic 13 eligible/3 held and private 0 eligible/16 held bundles matched all table and manifest assertions. Duplicate JSON exclusions removed without changing API, complete TSV, scope, linkage basis or scientific-admission behavior.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "48-case independent challenge of singleton/non-singleton technical interactions with and without main effects; compare all fields and all twelve public projected designs.",
+      "outcome": "All unsupported technical adjustments held; genuine main-effect adjustment and numerical aliasing preserved. Only readiness/reasons changed in affected synthetic cases. All twelve public design results were unchanged; regenerated reports rebind the changed code hash.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Run the synthetic private-route/path guard test with inherited local, hosted, PR and self-hosted environments; check that route rejections produce no output and environment changes are restored.",
+      "outcome": "The original hosted failure was reproduced and the fixture repaired. Production guards are unchanged; all independent environment controls pass.",
+      "reviewer": "study_sources"
+    }
+  ],
+  "candidate_identity_note": "The candidate revision is the original audited source integration base and remains the source graph identity. The external review reproduced the original published source; concurrent partial repair is retained separately at a0954559d237b070fde11c1a9a08279b0cf79632. Final reviewed source hashes below bind the effective-main-effect repair. Native, hosted and receiving acceptance require separately observed current-candidate checks.",
+  "candidate_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "decision": "No remaining blocking finding in examined code, source, privacy, linkage and design scope; current-base native/hosted and receiving acceptance remain separate.",
+  "decision_impact": "Accept only bounded metadata/design engineering after complete candidate gates; keep real source and scientific holds explicit.",
+  "evidence": [
+    {
+      "path": "scripts/study_graph_sources.py",
+      "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+    },
+    {
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "sha256": "2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58"
+    },
+    {
+      "path": "research/study-evidence/studies.json",
+      "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+    },
+    {
+      "path": "scripts/study_design.py",
+      "sha256": "a6f2f5ee7be87dc111c6d02103f810d5b9953803480adaa3351370f62f79b791"
+    },
+    {
+      "path": "scripts/tests/test_study_design.py",
+      "sha256": "cb37ee100d8c5202ca5eed7a8e43d5c6d2676c60a8f012a6667457d8ca005d90"
+    },
+    {
+      "path": "scripts/study_evidence_graph.py",
+      "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+    },
+    {
+      "path": "scripts/tests/test_study_evidence_graph.py",
+      "sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1"
+    }
+  ],
+  "execution_mode": "separate_read_only_cross_reviews_of_other_agents_work_plus_integrator_review",
+  "findings": [
+    {
+      "claim_or_check": "Every mandatory release remains represented in the source graph.",
+      "evidence": [
+        "scripts/study_graph_sources.py:_verified_files",
+        "scripts/tests/test_study_graph_sources.py"
+      ],
+      "id": "EG-F01",
+      "interpretation": "Existing pinned normal input was complete; the gap affected an inconsistent future/rebound inventory, not current source-byte identity.",
+      "observation": "Independent in-memory deletion of a required release from a still-complete inventory silently reduced immutable files from 16 to 13 before repair.",
+      "recheck": "Source author added membership requirement; independent reviewer repeated deletion and observed required verified release missing. All 13 source tests pass.",
+      "recommended_action": "Require all selected releases and preserve a regression.",
+      "role_id": "R06",
+      "severity": "minor",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Candidate labels must not be described as independent biological units.",
+      "evidence": [
+        "scripts/study_design.py:_select",
+        "scripts/tests/test_study_design.py"
+      ],
+      "id": "EG-F02",
+      "interpretation": "Eligible design was protected; the candidate statistic label overstated the evidence.",
+      "observation": "Eight unit labels with two assays sharing one participant correctly excluded both repeats, but candidate_independent_unit_count still reported eight.",
+      "recheck": "Independent reviewer repeated eight-label/seven-person counterexample on repaired hashes: eight declared labels, six eligible independent units, two repeated rows, old field absent.",
+      "recommended_action": "Rename to candidate_declared_unit_count and retain eligible independent_unit_count.",
+      "role_id": "R04",
+      "severity": "minor",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Historical Kabuki acceptance and unavailable private graph inputs remain separate.",
+      "evidence": [
+        "research/study-evidence/studies.json",
+        "scripts/study_graph_sources.py"
+      ],
+      "id": "EG-F03",
+      "interpretation": "Zero eligible public rows is a coverage result for this replay and does not revoke the canonical CpG study.",
+      "observation": "Selected40 acceptance is retained only at cohort context; all public catalogue rows have clinical group, identity, batch, QC and molecular eligibility unresolved.",
+      "recommended_action": "Retain scoped acceptance, canonical lineage and explicit missing input reasons.",
+      "role_id": "R01",
+      "severity": "observation",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Structural estimability does not establish scientific validity or verified pairing.",
+      "evidence": [
+        "scripts/study_design.py",
+        "research/study-evidence/studies.json"
+      ],
+      "id": "EG-F04",
+      "interpretation": "Actual clinical design completion and matched multiomics analysis still need their existing source, pairing, QC and protocol evidence.",
+      "observation": "E5/E6 keep conditional performance comparisons with no invented coefficient contrast. Scientific admission remains false.",
+      "recommended_action": "Preserve these external scientific conditions without representing synthetic tests as clinical validation.",
+      "role_id": "R04",
+      "severity": "observation",
+      "status": "held"
+    },
+    {
+      "claim_or_check": "Private identifiers must not appear in CLI failure output.",
+      "evidence": [
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ],
+      "id": "EG-F05",
+      "interpretation": "The read-only diagnostic path still needed error sanitization before processing any private payload.",
+      "observation": "An independent temporary approved-private input with a missing synthetic identifier-bearing evidence path leaked the path through str(OSError) before repair. No real private data was used.",
+      "recheck": "Author repaired errors; independent reviewer observed exit 1 with only input_or_output_unavailable and no identifier/path. All 29 core tests passed.",
+      "recommended_action": "Emit safe error categories without exception text and add the exact regression.",
+      "role_id": "R06",
+      "severity": "major",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Synthetic scope must not relabel reviewed identity provenance.",
+      "evidence": [
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ],
+      "id": "EG-F06",
+      "interpretation": "Graph scope and identity provenance must agree; a scope label cannot transform real reviewed assertions into invented fixtures.",
+      "observation": "A synthetic graph accepted reviewed_assertion_not_reidentification identity declarations and reported synthetic_fixture before repair.",
+      "recheck": "Independent reviewer repeated synthetic/reviewed basis mutation; repaired code rejected it. Proper reviewed approved-private data remains structurally valid and explicitly held.",
+      "recommended_action": "Enforce identity basis by scope with contradictory-input regression.",
+      "role_id": "R05",
+      "severity": "minor",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "A varying technical factor needs effective main-effect adjustment; declared or emitted interaction-only terms cannot establish readiness.",
+      "evidence": [
+        "scripts/study_design.py",
+        "scripts/tests/test_study_design.py",
+        "research/qualification/study-evidence-graph-2026-12-18/interaction-review-repair.json"
+      ],
+      "external_review": "https://github.com/edithatogo/rare-venomics/pull/386#discussion_r4974224347",
+      "id": "EG-F07",
+      "interpretation": "This is an unsupported-adjustment readiness error, not a reason to falsify numerical rank or estimability. The concurrent effective-column partial repair handles singleton interactions but still admits the nonempty interaction variant.",
+      "observation": "The external review identified an interaction with a singleton modifier that emits no technical columns. Independent source review also reproduced nonempty interaction-only terms that leave reference strata unadjusted while the reduced disease contrast is algebraically estimable.",
+      "recheck": "The source reviewer independently challenged 48 combinations of technical factor, modifier cardinality, disease confounding, interaction order and main-effect presence. Interaction-only cases remained held, balanced explicit-main-effect cases stayed ready, and explicit confounding stayed non-estimable. All fields except readiness and reasons were unchanged. The integrator retained the concurrent main-effect transition regression; the final integrated suite passes 72 tests.",
+      "recommended_action": "Require every varying platform, batch or tissue to have its own nonempty main-effect coding; retain fixed columns, ranks, contrast diagnostics and all scientific holds.",
+      "role_id": "R04",
+      "severity": "P2",
+      "status": "resolved"
+    },
+    {
+      "claim_or_check": "Synthetic route/path tests must declare their intended execution environment while preserving real hosted and PR restrictions.",
+      "evidence": [
+        "scripts/tests/test_study_evidence_graph.py",
+        "research/qualification/study-evidence-graph-2026-12-18/hosted-fixture-repair.json",
+        "research/qualification/study-evidence-graph-2026-12-18/hosted-harness-attempt.json"
+      ],
+      "id": "EG-F08",
+      "interpretation": "The production route guard behaved correctly; the earlier local pass did not expose this ambient hosted-fixture assumption.",
+      "observation": "A synthetic test inherited hosted execution variables and expected the later ignored-data/silver path error. The production route guard correctly rejected hosted execution first.",
+      "recheck": "Author reproduced the failure, then passed all 30 core tests under three environments. An independent reviewer passed the repaired method under five inherited environments and verified restoration. The integrator passed all 72 focused tests under hosted PR variables; all 62 public bundle files remained identical.",
+      "recommended_action": "Only the fixture now declares a local context for the path check. Three fully specified negative cases independently cover a hosted runner, PR event and PR ref, and assert that no output directory is created. The local held-private result remains required.",
+      "role_id": "R06",
+      "severity": "minor",
+      "status": "resolved"
+    }
+  ],
+  "limitations": [
+    "Same model family in separate contexts; not human scientific peer review.",
+    "No private participant inputs were available or consumed.",
+    "Engineering checks do not supply N1, rights, assay QC or scientific admission."
+  ],
+  "receiving_overlap_audit": {
+    "decision": "Functional overlap is acknowledged; preserve the sole canonical orchestration owner and the bounded catalogue diagnostic contract without automatic schema/admission translation.",
+    "path": "receiving-integration.json",
+    "reviewer": "study_sources",
+    "sha256": "61cffdd5c001ce66fc16d9755e205f19fa6e8e2d31ec5872233c7b285ab98afb"
+  },
+  "retained_partial_repair": {
+    "interpretation": "Historical concurrent singleton-interaction repair; its source/test hashes and pending verification statement remain unchanged. It does not qualify the stronger final main-effect rule.",
+    "path": "interaction-review-repair.json",
+    "sha256": "5e63d09580339f0d1c9d26094e7d372d5d28802472fbfc3ce0daf3d642375d9f"
+  },
+  "review_id": "rare-disease-study-evidence-graph-20261218",
+  "reviewers": [
+    {
+      "agent": "design_audit",
+      "reviewed_own_implementation": false,
+      "reviewed_paths": [
+        "scripts/study_graph_sources.py",
+        "scripts/tests/test_study_graph_sources.py",
+        "research/study-evidence/studies.json"
+      ],
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ]
+    },
+    {
+      "agent": "study_sources",
+      "reviewed_own_implementation": false,
+      "reviewed_paths": [
+        "scripts/study_design.py",
+        "scripts/tests/test_study_design.py",
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ],
+      "roles": [
+        "R04",
+        "R05",
+        "R06"
+      ]
+    }
+  ],
+  "schema_version": 2,
+  "scope": "Metadata-only evidence graph, public catalogue projection and synthetic categorical design diagnostics; no scientific fit or admission.",
+  "strongest_alternative_explanation": "An algebraically estimable synthetic model can still lack valid source ascertainment, QC, independence or transportability. Empty-cell additive estimates are extrapolation, not observations."
+}

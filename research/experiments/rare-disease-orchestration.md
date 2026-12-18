@@ -7,8 +7,8 @@ admission, replaces no protocol, and publishes no datasets or results.
 
 ## Canonical study mapping
 
-The inspected definitions do not assign the aliases **Study 1**, **Study 2** and
-**Study 3**. Until the owner confirms those aliases, use the established IDs:
+The owner confirmed this sequence on 18 December 2026 using the established
+Conductor IDs. No new numbered study aliases are added:
 
 | Canonical track | Existing experiment | Scientific boundary |
 | --- | --- | --- |
@@ -197,16 +197,21 @@ output, then builds a derived index outside that run. A private public-status
 projection contains no private numerical tables and cannot certify unseen
 native results or graph-driven scientific admission.
 
-Local sample declarations can retain the existing source-reported recruitment
-tier without inventing participant or specimen identities. When those identity
-links are unavailable, structural design review requires an explicit
-`source_recruitment_unit_id`, its `source_recruitment_evidence_sha256`, a
-verified `source_assay_binding_status` and its `source_assay_binding_sha256`.
-These fields accompany the existing admission, QC and immutable file evidence;
-the label `source_reported` alone is insufficient. No private identity edges
-are created from a recruitment unit. Duplicate units, known overlap and
-uncertain links remain held. Restricted sample manifests are opened only after
-the execution route and private output destination have been validated.
+The shared typed graph and design consumer are supplied by
+[the study evidence component](../study-evidence/README.md). The orchestration
+adapter binds its 12 projections to the canonical stage IDs and freezes all
+graph source/projection-plan inputs. Public assay records remain distinct from
+admitted biological units. The version 2 adapter rejects historical version 1
+envelopes explicitly; retain those runs with their recorded verifier and use a
+separate index for the new versioned outputs.
+
+Source-reported recruitment is represented by the shared graph's biological
+unit and evidence-backed independent-unit/source-file links. It never invents
+participant or specimen identities. Duplicate units and uncertain links remain
+held, and private graph classification does not issue scientific admission.
+The former flat declaration fields are not translated into typed approval.
+Restricted graph inputs remain behind the existing execution-route and private
+output guards.
 
 Completed cohort caches persist below ignored `data/silver` on the selected
 device. They are content-versioned, revalidated and reused only for unchanged

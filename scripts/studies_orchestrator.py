@@ -38,6 +38,9 @@ CODE = (
     "scripts/kabuki_benchmark_replay.py",
     "scripts/methylation_catalogue_reconcile.py",
     "scripts/rare_disease_graph.py",
+    "scripts/study_evidence_graph.py",
+    "scripts/study_graph_sources.py",
+    "scripts/study_design.py",
     "scripts/rare_disease_batch.py",
     "scripts/experiment_pipeline.py",
     "scripts/cohort_archive_preflight.py",
@@ -239,7 +242,7 @@ def catalogue_evidence(
             pin(root, source["path"])["sha256"] == source["sha256"],
             "catalogue source binding changed",
         )
-    graph = evidence.build_graph(document, inventory_sha256=binding["sha256"])
+    graph = evidence.build_graph(document, inventory_sha256=binding["sha256"], root=root)
     definitions = evidence.study_definitions(root)
     records = {item["accession"]: item for item in document["accessions"]}
     states: Record = {}
@@ -328,7 +331,10 @@ def freeze(
     paths.update(release["manifest"]["path"] for release in releases.values())
     evidence = catalogue_evidence(root, catalogue, catalogue_sha256, cohorts, releases)
     if evidence["catalogue"] is not None:
+        import rare_disease_graph as evidence_api
+
         paths.add(evidence["catalogue"]["path"])
+        paths.update(evidence_api.provenance_paths(root))
         paths.update(
             item["path"] for item in read(root / evidence["catalogue"]["path"])["source_bindings"]
         )
