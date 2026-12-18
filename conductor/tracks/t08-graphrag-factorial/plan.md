@@ -5,15 +5,15 @@ layered graph exist before scaling automated analyses.
 
 ## Phase 1 — Complete dataset backup (`T09.complete_dataset_backup`)
 
-- [ ] Audit all 29 core datasets, 49 additional sources, 18 pending
-  envenomation sources (`envenomation-archive-2026-12-18/coverage.json`), and
-  external reference portfolios (`T06` CPIC) against `pipeline.json`.
-- [ ] Complete source inventory and rights checks for pending sources; adopt
-  versioned dated external snapshot pins (fixing upstream `2026-12-11` CPIC
-  drift without altering immutable historical `2026-12-06` pins).
-- [ ] Decouple declarative dataset/tranche registries from runner code and
-  unblock `MAX_PACKAGES = 100` via received-package archival or central limit
-  update in `edithatogo/repository-standards`.
+- [x] Register cross-stream audit and versioned external CPIC snapshot pin
+  metadata in `research/registries/dataset-backup-inventory.json` and
+  `scripts/dataset_backup_inventory.py` (audit + deterministic `plan-backup`,
+  identifying `received` work packages eligible for archival under
+  `MAX_PACKAGES = 100`).
+- [ ] Complete source inventory and rights checks for the 18 pending
+  envenomation sources (`envenomation-archive-2026-12-18/coverage.json`) and
+  qualify the `2026-12-11` CPIC pin increment without altering immutable
+  historical `2026-12-06` pins.
 - [ ] Run `publish-hf.yml` (`hosted-pipeline`) so 100% of eligible raw/source
   datasets are backed up immutably to Hugging Face Hub.
 
