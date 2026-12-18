@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-18T10:25:43.876566+00:00",
+  "status": "accepted_central_pin_local_contracts_passed_consumer_hosted_pending",
+  "consumer_base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "consumer_previous_candidate": "6480072b4ee8efae5011fe7271b5f9586fa1c357",
+  "original_consumer_failure": {
+    "run": 50270465176,
+    "job": 155051307180,
+    "artifact": 17214961998,
+    "archive_sha256": "d1312318072c3fca4dcae4ec4bfdb35d656a78b89e9621465aba2d4a7bb2da56",
+    "detected_findings": 9,
+    "reviewed_nonsecrets": 8,
+    "remaining_findings": 1,
+    "scope": "full_reachable_history_including_concurrent_intake_branch"
+  },
+  "central": {
+    "pr": 566,
+    "repository": "edithatogo/repository-standards",
+    "old_pin": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+    "reviewed_candidate": "417df90b33965a72e6179be3774d6b29d3033621",
+    "accepted_revision": "f2a28b091a850750aca2be904dbf958fea4ffb8a",
+    "identical_tree": "132703e63b92b0e2d1f50911a83049123ae375a7",
+    "protected_merge_observed": true,
+    "all_consumed_scanner_code_action_installers_and_locks_unchanged": true,
+    "secret_registry_old_count": 290,
+    "secret_registry_new_count": 298,
+    "privacy_registry_old_count": 220,
+    "privacy_registry_new_count": 256,
+    "all_previous_records_preserved": true,
+    "registry_source_sha256": "9e7d86834aa06612892d17c46054280c70cb36daac4ea6a1ff430e4044cae0ca",
+    "exact_new_finding": {
+      "commit": "9f834da083e66b1c52d44324e8724234b6301b47",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+      "line": 78,
+      "rule_id": "generic-api-key",
+      "value_sha256": "29ec5c1c4a15658b0c57b7f2c80933bf221c813d6fed1aa19a06fab63f98dd04",
+      "role": "Public Git commit identifier for the observed verification base; independently reconstructed signed Git object."
+    },
+    "root_independent_native_replay": {
+      "test_source_sha256": "6090bf6d00a911b073d75409a154435e55b1f72d47351a40d9d1b5e7ac30567d",
+      "python": "3.15.3",
+      "gitleaks": "8.30.1",
+      "gitleaks_binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+      "archive_verified_by_unchanged_installer": true,
+      "methods": 4,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "elapsed_seconds": 8.053
+    },
+    "receiving_privacy_run": 50275397061,
+    "receiving_native_behavior_run": 50275397051,
+    "receiving_privacy_and_behavior_observed": "passed",
+    "other_receiving_checks_at_record": "Main policy run50275396350 and Python/Actions CodeQL run50275396279 passed; separate offline image qualification is outside this receiving change.",
+    "receiving_policy_run": 50275396350
+  },
+  "consumer_source_sha256": {
+    "scripts/hooks.py": "0330873ab74396719aa9c3055cd46e445290e39324642caba1f76eb83892223d",
+    ".github/workflows/ci.yml": "28a9e2ae0f6d334b93197f4940ada5cc0eee441aaa85457df0bf2a3b72d4b81c",
+    "scripts/tests/test_history_secrets.py": "d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c"
+  },
+  "consumer_checks": {
+    "command": "PYTHONPATH=scripts:scripts/tests PYTHONWARNINGS=error TMPDIR=/dev/shm tools/hf-release/.venv/bin/python -m unittest test_hooks test_history_secrets test_cii_renovate_readiness -v",
+    "methods": 32,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "elapsed_seconds": 22.246,
+    "pin_drift_negative_control": "Previously undetected stale privacy action fails exactly one new assertion; in-memory patches restored and workflow bytes unchanged.",
+    "independent_test_review": "source_fact_check accepted the exact seven-line consistency assertion.",
+    "contracts": "Local links, JSON, MD013, work packages and all71 milestone identities passed.",
+    "ruff_lint_format_and_whitespace": "passed"
+  },
+  "limits": [
+    "The exact central history admission does not admit staged copies, new merge occurrences or any changed identity coordinate.",
+    "No scanner rule, default, history scope, scientific freeze or local allowlist is changed.",
+    "Actual current-base installed-hook replay, required hosted consumer checks and receiving-main Strict remain mandatory.",
+    "The first live catalogue archive and immutable Hub readback remain unverified.",
+    "The central dedicated four-method file is locally qualified; the existing hosted privacy job does not explicitly execute it. Do not attribute its native execution to that hosted job."
+  ],
+  "scientific_admission": false,
+  "publication": false,
+  "independent_adoption_review": {
+    "reviewer": "source_fact_check",
+    "result": "accepted",
+    "scope": "Exact three pins, consistency test, runtime closure, retained registries and central tree equality; no repeat full-suite execution claimed."
+  }
+}

@@ -39,7 +39,8 @@
         "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
         "research/qualification/searchright-catalogue-2026-12-18/",
         "scripts/cii_renovate_readiness.py",
-        "scripts/tests/test_cii_renovate_readiness.py"
+        "scripts/tests/test_cii_renovate_readiness.py",
+        "scripts/tests/test_history_secrets.py"
       ]
     },
     {
@@ -50,7 +51,8 @@
         "research/registries/searchright-collection.json",
         "pyproject.toml",
         "scripts/tests/test_publisher_strict_gate.py",
-        ".github/opengrep-reviewed-findings.json"
+        ".github/opengrep-reviewed-findings.json",
+        "scripts/hooks.py"
       ]
     },
     {
@@ -187,6 +189,26 @@
       "kind": "execution",
       "path": "research/qualification/searchright-catalogue-2026-12-18/cii-self-reference-repair.json",
       "sha256": "9f3f30de18eb03c8612f887fa841417798c26afdbff1f9ce6c083d80cacc75b9"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/hooks.py",
+      "sha256": "0330873ab74396719aa9c3055cd46e445290e39324642caba1f76eb83892223d"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "28a9e2ae0f6d334b93197f4940ada5cc0eee441aaa85457df0bf2a3b72d4b81c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_history_secrets.py",
+      "sha256": "d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/shared-history-review-receiving.json",
+      "sha256": "39ffbad2d5e27ada8cf7d8e9ad4ce94bc701bfa943217adc3684ad0d844d1c2b"
     }
   ],
   "exclusions": [
@@ -197,6 +219,7 @@
     "Parent T08/T09 historical acceptance remains scoped to its original evidence. This active package needs new exact-source acceptance and receiving evidence and does not reopen or promote unrelated scientific milestones.",
     "The existing publisher and active metadata verifier remain byte-for-byte unchanged. Catalogue-specific checkout validation belongs to the new adapter. Earlier attempted operational-pin changes remain historical evidence only; scientific freeze and review bindings are not revised. API staging requires actual installed-hook replay on the current-base merge tree and protected candidate checks before merging.",
     "Existing WP-RD-ORCHESTRATION-01 retains the root writer reservation for _typos.toml. Root integrates the narrow retained-tool-output spelling compatibility serially under that current owner; this package does not duplicate the shared-config reservation or change orchestration status. The graph package current implementation identity follows the reviewed successor configuration while its historical qualification remains unchanged.",
-    "PR389 is merged at 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the identical tested tree, but receiving-main Strict CI found a CII parser/test observation gap and blocked the first live catalogue publication. This substantive continuation owns only the two formerly received CII source/test paths and existing T08 records. WP-A04-CII-READINESS-01 retains its original received evidence and status; disjoint PR388 A02/A07 changes are untouched. The new candidate needs fresh native-hook, protected checks, receiving-main and actual Hub readback evidence."
+    "PR389 is merged at 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the identical tested tree, but receiving-main Strict CI found a CII parser/test observation gap and blocked the first live catalogue publication. This substantive continuation owns only the two formerly received CII source/test paths and existing T08 records. WP-A04-CII-READINESS-01 retains its original received evidence and status; disjoint PR388 A02/A07 changes are untouched. The new candidate needs fresh native-hook, protected checks, receiving-main and actual Hub readback evidence.",
+    "The existing WP-ASSURANCE-01 reservation retains .github/workflows/ci.yml. Root integrates the exact accepted shared-scanner pin serially under that owner while T08 owns hooks.py and the workflow consistency test. All scanner defaults and full-history scope remain intact. Central PR566 is separately protected and source-reviewed; this consumer still needs actual installed-hook, receiving-main and immutable Hub evidence. No frozen review or historical package acceptance is rebound."
   ]
 }
