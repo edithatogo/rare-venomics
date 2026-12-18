@@ -320,6 +320,6 @@ jobs:
       issues: read
       pull-requests: read
     # Pin the exact reviewed workflow while actionlint lacks self-repository syntax.
-    uses: $/.github/workflows/a07-gliner-shadow.yml@1d8b25f8fb6deed53fd54a4b4c56f842052d7b2d
+    uses: "$/.github/workflows/a07-gliner-shadow.yml@1d8b25f8fb6deed53fd54a4b4c56f842052d7b2d"
     with:
       mode: observe
