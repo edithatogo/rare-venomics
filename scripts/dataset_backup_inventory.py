@@ -84,12 +84,13 @@ def audit_backup_inventory(root: Path = ROOT) -> dict[str, Any]:
     cov_records = coverage.get("records")
     if not isinstance(cov_records, list):
         raise ValueError("coverage.json records must be a list")
-    pending_envenomation = sum(
-        1 for rec in cast(list[dict[str, Any]], cov_records) if rec.get("state") == "pending"
+    non_pending = sum(
+        1
+        for rec in cast(list[dict[str, Any]], cov_records)
+        if rec.get("state") not in (None, "pending")
     )
-    if not cov_records:
-        # Empty initial coverage.json means all 18 intake sources remain pending.
-        pending_envenomation = 18
+    # Unlisted sources in the 18-source envenomation archive default to pending.
+    pending_envenomation = max(0, 18 - non_pending)
 
     snapshots_raw = inv.get("external_snapshots")
     if not isinstance(snapshots_raw, dict) or not snapshots_raw:

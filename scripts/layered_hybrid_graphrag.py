@@ -1,0 +1,510 @@
+#!/usr/bin/env python3
+"""Materialize and query the 4-layer Hybrid GraphRAG snapshot on Hugging Face."""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import math
+import re
+import sys
+from pathlib import Path
+from typing import Any, cast
+
+SCRIPTS_DIR = Path(__file__).resolve().parent
+if str(SCRIPTS_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPTS_DIR))
+
+import dataset_backup_inventory as dbi  # noqa: E402
+import silver_feature_lake as sfl  # noqa: E402
+import study_graph_sources as sgs  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+EMBED_DIM = 32
+_TOKEN_RE = re.compile(r"[a-z0-9]+")
+_GOLD_REQUIRED_FIELDS = (
+    "cell_id",
+    "tranche_id",
+    "source_dataset_id",
+    "target_dataset_id",
+    "tier",
+    "metric",
+    "direction",
+    "evidence_sha256",
+)
+
+
+def _canonical_sha256(obj: Any) -> str:
+    raw = json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
+    return hashlib.sha256(raw).hexdigest()
+
+
+def _tokenize(text: str) -> list[str]:
+    return _TOKEN_RE.findall(text.lower())
+
+
+def _dense_vector(text: str, dim: int = EMBED_DIM) -> list[float]:
+    vec = [0.0] * dim
+    tokens = _tokenize(text)
+    if not tokens:
+        return vec
+    for tok in tokens:
+        digest = hashlib.sha256(tok.encode("utf-8")).digest()
+        idx = int.from_bytes(digest[:2], "big") % dim
+        sign = 1.0 if (digest[2] & 1) == 0 else -1.0
+        vec[idx] += sign
+    norm = math.sqrt(sum(v * v for v in vec))
+    if norm == 0.0:
+        return vec
+    return [round(v / norm, 6) for v in vec]
+
+
+def _cosine(a: list[float], b: list[float]) -> float:
+    if len(a) != len(b):
+        return 0.0
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def _slug(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", "_", value.lower()).strip("_") or "unknown"
+
+
+def _build_indices(
+    nodes_by_layer: dict[str, list[dict[str, Any]]],
+) -> tuple[dict[str, Any], dict[str, list[float]]]:
+    postings: dict[str, dict[str, int]] = {}
+    doc_lengths: dict[str, int] = {}
+    dense_vectors: dict[str, list[float]] = {}
+    total_len = 0
+    doc_count = 0
+
+    for layer_name, nodes in sorted(nodes_by_layer.items()):
+        for node in nodes:
+            node_id = cast(str, node["id"])
+            text = f"{node_id} {layer_name} {node.get('label', '')} {node.get('summary', '')}"
+            tokens = _tokenize(text)
+            doc_lengths[node_id] = len(tokens)
+            total_len += len(tokens)
+            doc_count += 1
+            for tok in tokens:
+                bucket = postings.setdefault(tok, {})
+                bucket[node_id] = bucket.get(node_id, 0) + 1
+            dense_vectors[node_id] = _dense_vector(text)
+
+    avgdl = round(total_len / doc_count, 4) if doc_count else 0.0
+    bm25_index = {
+        "doc_count": doc_count,
+        "avgdl": avgdl,
+        "doc_lengths": dict(sorted(doc_lengths.items())),
+        "postings": {tok: dict(sorted(df.items())) for tok, df in sorted(postings.items())},
+    }
+    return bm25_index, dict(sorted(dense_vectors.items()))
+
+
+def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
+    """Build the immutable 4-layer Hybrid GraphRAG snapshot (Layers 0-2 + Layer 3 schema)."""
+    backup_audit = dbi.audit_backup_inventory(root)
+    backup_plan = dbi.plan_backup_batch(root)
+    silver_plan = sfl.plan_silver_layers(root)
+    schemas = sfl.load_silver_schemas(root)
+    public_graph = sgs.build_public_graph(root)
+
+    pipeline_raw = json.loads(
+        (root / "research/experiments/pipeline.json").read_text(encoding="utf-8")
+    )
+    releases = cast(list[dict[str, Any]], pipeline_raw["input_releases"])
+
+    # Layer 0 — Provenance
+    l0_nodes: list[dict[str, Any]] = []
+    l0_edges: list[dict[str, Any]] = []
+    for rel in releases:
+        rel_id = cast(str, rel["id"])
+        l0_nodes.append(
+            {
+                "id": f"release:{rel_id}",
+                "kind": "hf_release",
+                "label": rel_id,
+                "mode": rel["mode"],
+                "manifest_sha256": rel["manifest_sha256"],
+                "owner_milestone": rel["owner_milestone"],
+                "consumer_stages": rel.get("consumer_stages", []),
+                "summary": f"HF release {rel_id} mode {rel['mode']} milestone {rel['owner_milestone']}",
+            }
+        )
+    for tbl in cast(list[dict[str, Any]], silver_plan["tables"]):
+        ds_id = cast(str, tbl["dataset_id"])
+        ds_node_id = f"dataset:{ds_id}"
+        l0_nodes.append(
+            {
+                "id": ds_node_id,
+                "kind": "silver_dataset",
+                "label": ds_id,
+                "modality": tbl["modality"],
+                "features_uri": tbl["features_uri"],
+                "summary": f"Silver dataset {ds_id} modality {tbl['modality']} {tbl['source_accession']}",
+            }
+        )
+        l0_edges.append(
+            {
+                "source": ds_node_id,
+                "target": f"hub:{backup_audit['hub_repository']}",
+                "relation": "archived_in",
+            }
+        )
+    l0_nodes.append(
+        {
+            "id": f"hub:{backup_audit['hub_repository']}",
+            "kind": "hf_hub",
+            "label": backup_audit["hub_repository"],
+            "publish_count": len(backup_plan["publish_releases"]),
+            "reuse_count": len(backup_plan["reuse_releases"]),
+            "summary": f"Hugging Face hub {backup_audit['hub_repository']} medallion archive",
+        }
+    )
+
+    # Layer 1 — Biological Anchors
+    l1_anchors: dict[str, dict[str, Any]] = {}
+    l1_edges: list[dict[str, Any]] = []
+    ontologies = cast(dict[str, list[str]], schemas["anchor_ontologies"])
+    for anchor_type, prefixes in sorted(ontologies.items()):
+        aid = f"anchor:{anchor_type}:ontology_root"
+        l1_anchors[aid] = {
+            "id": aid,
+            "kind": "ontology_anchor",
+            "anchor_type": anchor_type,
+            "label": f"{anchor_type} ({', '.join(prefixes)})",
+            "prefixes": prefixes,
+            "summary": f"Biological anchor {anchor_type} ontologies {' '.join(prefixes)}",
+        }
+
+    for tbl in cast(list[dict[str, Any]], silver_plan["tables"]):
+        ds_node_id = f"dataset:{tbl['dataset_id']}"
+        anchor_type = cast(str, tbl["anchor_entity_type"])
+        aid = f"anchor:{anchor_type}:{tbl['modality']}"
+        l1_anchors.setdefault(
+            aid,
+            {
+                "id": aid,
+                "kind": "modality_anchor",
+                "anchor_type": anchor_type,
+                "label": f"{tbl['modality']} -> {anchor_type}",
+                "summary": f"Biological anchor {anchor_type} modality {tbl['modality']}",
+            },
+        )
+        l1_edges.append(
+            {
+                "source": ds_node_id,
+                "target": aid,
+                "relation": "has_anchor_bridge",
+            }
+        )
+
+    # Layer 2 — Study & Clinical Context + Hybrid Indices
+    l2_nodes: list[dict[str, Any]] = []
+    l2_edges: list[dict[str, Any]] = []
+    for node in cast(list[dict[str, Any]], public_graph["nodes"]):
+        attrs = cast(dict[str, Any], node.get("attrs", {}))
+        node_id = cast(str, node["id"])
+        kind = cast(str, node["kind"])
+        disease_ctx = str(attrs.get("disease_context") or attrs.get("measurement") or "")
+        l2_nodes.append(
+            {
+                "id": node_id,
+                "kind": kind,
+                "label": str(attrs.get("accession") or attrs.get("assay_accession") or node_id),
+                "attrs": attrs,
+                "evidence": cast(list[str], node.get("evidence", [])),
+                "summary": f"{kind} {node_id} {disease_ctx} {attrs.get('platform', '')}".strip(),
+            }
+        )
+        if kind == "cohort":
+            disease_slug = _slug(str(attrs.get("disease_context", "rare_disease")))
+            aid = f"anchor:disease:{disease_slug}"
+            l1_anchors.setdefault(
+                aid,
+                {
+                    "id": aid,
+                    "kind": "disease_anchor",
+                    "anchor_type": "disease",
+                    "label": str(attrs.get("disease_context", disease_slug)),
+                    "summary": f"Disease anchor {attrs.get('disease_context', disease_slug)}",
+                },
+            )
+            l1_edges.append(
+                {
+                    "source": node_id,
+                    "target": aid,
+                    "relation": "has_anchor_bridge",
+                }
+            )
+    for link in cast(list[dict[str, Any]], public_graph["links"]):
+        l2_edges.append(
+            {
+                "source": link["source"],
+                "target": link["target"],
+                "relation": link["relation"],
+                "status": str(link.get("status", "")),
+                "reason": str(link.get("reason", "")),
+                "evidence": cast(list[str], link.get("evidence", [])),
+            }
+        )
+
+    l0_nodes.sort(key=lambda n: n["id"])
+    l0_edges.sort(key=lambda e: (e["source"], e["relation"], e["target"]))
+    l1_nodes = sorted(l1_anchors.values(), key=lambda n: n["id"])
+    l1_edges.sort(key=lambda e: (e["source"], e["relation"], e["target"]))
+    l2_nodes.sort(key=lambda n: n["id"])
+    l2_edges.sort(key=lambda e: (e["source"], e["relation"], e["target"]))
+
+    bm25_index, dense_vectors = _build_indices(
+        {
+            "layer_0_provenance": l0_nodes,
+            "layer_1_biological_anchors": l1_nodes,
+            "layer_2_study_context": l2_nodes,
+        }
+    )
+
+    layers: dict[str, Any] = {
+        "layer_0_provenance": {"nodes": l0_nodes, "edges": l0_edges},
+        "layer_1_biological_anchors": {"nodes": l1_nodes, "edges": l1_edges},
+        "layer_2_study_context": {
+            "nodes": l2_nodes,
+            "edges": l2_edges,
+            "evidence": cast(list[dict[str, Any]], public_graph["evidence"]),
+            "evidence_count": len(cast(list[Any], public_graph["evidence"])),
+            "bm25_index": bm25_index,
+            "dense_vectors": dense_vectors,
+        },
+        "layer_3_gold_results": {
+            "schema_version": 1,
+            "edges": [],
+            "receipts": [],
+        },
+    }
+
+    core: dict[str, Any] = {
+        "schema_version": 1,
+        "hub_repository": backup_audit["hub_repository"],
+        "layers": layers,
+    }
+    return {
+        **core,
+        "snapshot_id": _canonical_sha256(core),
+        "graph_complete": True,
+        "scientific_admission": False,
+        "zero_local_retention": True,
+        "embedding_backend": "deterministic_hash_projection_v1",
+    }
+
+
+def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
+    """Verify graph completeness, layer integrity, and snapshot_id before analysis."""
+    errors: list[str] = []
+    if snapshot.get("schema_version") != 1:
+        errors.append("schema_version must be 1")
+    if snapshot.get("graph_complete") is not True:
+        errors.append("graph_complete must be true")
+    layers_raw = snapshot.get("layers")
+    if not isinstance(layers_raw, dict):
+        return False, [*errors, "layers must be a mapping"]
+    layers = cast(dict[str, Any], layers_raw)
+
+    for required_layer in (
+        "layer_0_provenance",
+        "layer_1_biological_anchors",
+        "layer_2_study_context",
+    ):
+        layer_obj = layers.get(required_layer)
+        if not isinstance(layer_obj, dict):
+            errors.append(f"missing {required_layer}")
+            continue
+        layer_map = cast(dict[str, Any], layer_obj)
+        nodes = layer_map.get("nodes")
+        edges = layer_map.get("edges")
+        if not isinstance(nodes, list) or not nodes:
+            errors.append(f"{required_layer} nodes must be non-empty")
+        if not isinstance(edges, list) or not edges:
+            errors.append(f"{required_layer} edges must be non-empty")
+
+    gold_raw = layers.get("layer_3_gold_results")
+    if not isinstance(gold_raw, dict):
+        errors.append("invalid layer_3_gold_results structure")
+    else:
+        gold_map = cast(dict[str, Any], gold_raw)
+        if (
+            gold_map.get("schema_version") != 1
+            or not isinstance(gold_map.get("edges"), list)
+            or not isinstance(gold_map.get("receipts"), list)
+        ):
+            errors.append("invalid layer_3_gold_results structure")
+
+    expected_id = _canonical_sha256(
+        {
+            "schema_version": snapshot.get("schema_version"),
+            "hub_repository": snapshot.get("hub_repository"),
+            "layers": layers,
+        }
+    )
+    if snapshot.get("snapshot_id") != expected_id:
+        errors.append("snapshot_id integrity mismatch")
+
+    return len(errors) == 0, errors
+
+
+def hybrid_query(
+    snapshot: dict[str, Any],
+    query_text: str,
+    *,
+    top_k: int = 5,
+    layers: list[str] | None = None,
+) -> list[dict[str, Any]]:
+    """Run deterministic BM25 + dense cosine + 1-hop neighbor retrieval."""
+    ok, errs = verify_graph_gate(snapshot)
+    if not ok:
+        raise ValueError("Graph gate failed: " + "; ".join(errs))
+    if top_k <= 0:
+        raise ValueError("top_k must be positive")
+
+    snap_layers = cast(dict[str, Any], snapshot["layers"])
+    target_layers = layers or [
+        "layer_0_provenance",
+        "layer_1_biological_anchors",
+        "layer_2_study_context",
+    ]
+    l2 = cast(dict[str, Any], snap_layers["layer_2_study_context"])
+    bm25 = cast(dict[str, Any], l2["bm25_index"])
+    postings = cast(dict[str, dict[str, int]], bm25["postings"])
+    doc_lengths = cast(dict[str, int], bm25["doc_lengths"])
+    dense_vectors = cast(dict[str, list[float]], l2["dense_vectors"])
+    doc_count = max(1, int(bm25["doc_count"]))
+    avgdl = max(1.0, float(bm25["avgdl"]))
+
+    neighbors: dict[str, set[str]] = {}
+    for lname in ("layer_0_provenance", "layer_1_biological_anchors", "layer_2_study_context"):
+        for edge in cast(list[dict[str, Any]], snap_layers[lname]["edges"]):
+            s = cast(str, edge["source"])
+            t = cast(str, edge["target"])
+            neighbors.setdefault(s, set()).add(t)
+            neighbors.setdefault(t, set()).add(s)
+
+    q_tokens = _tokenize(query_text)
+    q_vec = _dense_vector(query_text)
+    k1 = 1.5
+    b = 0.75
+    hits: list[dict[str, Any]] = []
+
+    for lname in target_layers:
+        layer_obj = snap_layers.get(lname)
+        if not isinstance(layer_obj, dict):
+            raise ValueError(f"Unknown layer: {lname}")
+        layer_map = cast(dict[str, Any], layer_obj)
+        for node in cast(list[dict[str, Any]], layer_map.get("nodes", [])):
+            nid = cast(str, node["id"])
+            dl = doc_lengths.get(nid, 1)
+            lex_score = 0.0
+            for tok in q_tokens:
+                df_map = postings.get(tok, {})
+                tf = df_map.get(nid, 0)
+                if tf == 0:
+                    continue
+                df = len(df_map)
+                idf = math.log(1.0 + (doc_count - df + 0.5) / (df + 0.5))
+                lex_score += idf * (tf * (k1 + 1.0)) / (tf + k1 * (1.0 - b + b * dl / avgdl))
+            vec_score = max(0.0, _cosine(q_vec, dense_vectors.get(nid, [])))
+            combined = round(0.65 * lex_score + 0.35 * vec_score, 6)
+            if combined > 0.0:
+                hits.append(
+                    {
+                        "node_id": nid,
+                        "layer": lname,
+                        "kind": node.get("kind", ""),
+                        "label": node.get("label", ""),
+                        "score": combined,
+                        "neighbors": sorted(neighbors.get(nid, set()))[:5],
+                    }
+                )
+
+    hits.sort(key=lambda item: (-float(item["score"]), cast(str, item["node_id"])))
+    return hits[:top_k]
+
+
+def merge_gold_edges(
+    snapshot: dict[str, Any],
+    gold_edges: list[dict[str, Any]],
+    receipts: list[dict[str, Any]] | None = None,
+) -> dict[str, Any]:
+    """Return a new immutable snapshot with validated Layer 3 Gold edges merged."""
+    ok, errs = verify_graph_gate(snapshot)
+    if not ok:
+        raise ValueError("Graph gate failed: " + "; ".join(errs))
+
+    snap_copy = cast(dict[str, Any], json.loads(json.dumps(snapshot)))
+    snap_copy_layers = cast(dict[str, Any], snap_copy["layers"])
+    gold = cast(dict[str, Any], snap_copy_layers["layer_3_gold_results"])
+    by_cell: dict[str, dict[str, Any]] = {
+        cast(str, e["cell_id"]): e for e in cast(list[dict[str, Any]], gold["edges"])
+    }
+    for edge in gold_edges:
+        for req in _GOLD_REQUIRED_FIELDS:
+            if req not in edge or not isinstance(edge[req], str) or not edge[req].strip():
+                raise ValueError(f"Invalid Gold edge field: {req}")
+        by_cell[edge["cell_id"]] = dict(edge)
+
+    gold["edges"] = [by_cell[k] for k in sorted(by_cell)]
+    if receipts:
+        gold_receipts = cast(list[dict[str, Any]], gold["receipts"])
+        gold["receipts"] = [*gold_receipts, *receipts]
+    snap_copy["snapshot_id"] = _canonical_sha256(
+        {
+            "schema_version": snap_copy["schema_version"],
+            "hub_repository": snap_copy["hub_repository"],
+            "layers": snap_copy["layers"],
+        }
+    )
+    return snap_copy
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("command", choices=("build", "verify-gate", "query"))
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--out", type=Path)
+    parser.add_argument("--query", default="Kabuki methylation")
+    parser.add_argument("--top-k", type=int, default=5)
+    args = parser.parse_args(argv)
+
+    try:
+        if args.command == "build":
+            result: Any = build_layered_graphrag(args.root)
+        elif args.command == "verify-gate":
+            if args.snapshot is None or not args.snapshot.is_file():
+                raise ValueError("--snapshot file is required for verify-gate")
+            snap = json.loads(args.snapshot.read_text(encoding="utf-8"))
+            ok, errs = verify_graph_gate(snap)
+            if not ok:
+                raise ValueError("; ".join(errs))
+            result = {"graph_complete": True, "snapshot_id": snap["snapshot_id"]}
+        else:
+            snap = (
+                json.loads(args.snapshot.read_text(encoding="utf-8"))
+                if args.snapshot is not None
+                else build_layered_graphrag(args.root)
+            )
+            result = {"results": hybrid_query(snap, args.query, top_k=args.top_k)}
+    except (ValueError, json.JSONDecodeError, OSError) as exc:
+        print(f"Layered Hybrid GraphRAG error: {exc}", file=sys.stderr)
+        return 1
+
+    payload = json.dumps(result, indent=2, sort_keys=True) + "\n"
+    if args.out is not None:
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        args.out.write_text(payload, encoding="utf-8")
+    else:
+        print(payload, end="")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
