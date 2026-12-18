@@ -32,7 +32,7 @@ layered graph exist before scaling automated analyses.
 
 ## Phase 3 — Modular 4-workflow spine (`T00.modular_workflows`)
 
-- [ ] Stand up reusable `workflow_call` modules (`_discovery-intake`,
+- [x] Stand up reusable `workflow_call` modules (`_discovery-intake`,
   `_hf-backup`, `_graphrag-build`, `_analysis-tranche`) using `$/`
   self-repository references.
 - [ ] Consolidate redundant single-purpose workflows onto the four modules and
@@ -40,13 +40,13 @@ layered graph exist before scaling automated analyses.
 
 ## Phase 4 — Incremental factorial pipeline (`T08.factorial_analysis_pipeline`)
 
-- [ ] Standardize existing stream consumers (`methylation_cpg`,
+- [x] Standardize existing stream consumers (`methylation_cpg`,
   `regional_pathway`, `transcriptomics_response`, `venom_proteomics`,
   `clinical_toxinology`, `pgx_corpus_replay`, `cross_layer_concordance`) under
   one tranche CLI contract and declarative tranche registry.
-- [ ] Implement the content-addressed factorial planner diffing desired cells
+- [x] Implement the content-addressed factorial planner diffing desired cells
   against `gold/results_index.parquet`, emitting `not_applicable`/`held`
   receipts for unlinked/incompatible pairs, and sharding delta cells across
   GitHub Actions matrix workers.
-- [ ] Wire completed Tier 1 `exploratory_atlas` and Tier 2 frozen confirmatory
+- [x] Wire completed Tier 1 `exploratory_atlas` and Tier 2 frozen confirmatory
   Gold summaries back into Layer 3 of the Layered Hybrid GraphRAG snapshot.
