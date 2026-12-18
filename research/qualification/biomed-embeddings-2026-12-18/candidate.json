@@ -50,7 +50,7 @@
   },
   "observed": {
     "publisher_metadata": true,
-    "exact_revision": null,
+    "exact_revision": "a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
     "asset_sha256": [],
     "gated_access_authorized": false,
     "weights_downloaded": false,
@@ -58,7 +58,11 @@
     "numerical_reference_qualified": false,
     "independent_retrieval_qualified": false,
     "scientific_qualified": false,
-    "actual_device_qualified": false
+    "actual_device_qualified": false,
+    "hub_inventory_verified": true,
+    "authenticated_hub_session": true,
+    "canonical_config_read": "access_denied_for_connected_oauth_token",
+    "litert_weight_read": "not_attempted_binary_not_supported_by_connector"
   },
   "execution": {
     "enabled": false,
@@ -84,5 +88,35 @@
     "approved credential-free or isolated authorized execution route",
     "public or synthetic inputs with documented rights",
     "bounded CPU reference and candidate protocol"
-  ]
+  ],
+  "artifact_inventory": {
+    "canonical": {
+      "repo": "google/embeddinggemma-biomed",
+      "revision": "a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56",
+      "path": "model.safetensors",
+      "size_bytes": 1488915288,
+      "hub_git_oid": "efe7bcd00d4560ad9092962c7c389328322eb6c3",
+      "sha256": null,
+      "gated": "auto",
+      "source": "https://huggingface.co/google/embeddinggemma-biomed/tree/a25d1dc4e8aa30d1c18f0dec5562e8fdeb08ef56"
+    },
+    "cpu_bundle": {
+      "repo": "litert-community/embeddinggemma-biomed-text-270m-litert-lm",
+      "revision": "9464e89ab31f12a5084fd587bad1f7d7f4fda1c2",
+      "path": "embeddinggemma-biomed-text-270m.litertlm",
+      "size_bytes": 164282368,
+      "hub_git_oid": "0e3ae9ed337407e0d6f4238a5915d43f44fc8f3f",
+      "sha256": null,
+      "gated": "auto",
+      "source": "https://huggingface.co/litert-community/embeddinggemma-biomed-text-270m-litert-lm/tree/9464e89ab31f12a5084fd587bad1f7d7f4fda1c2"
+    }
+  },
+  "runtime_candidate": {
+    "name": "litert-lm",
+    "version": "0.21.0",
+    "backend": "cpu",
+    "dependency_hash_lock_qualified": false,
+    "source": "https://developers.google.com/edge/litert-lm/models/embeddinggemma-biomed",
+    "scope": "fixed_synthetic_smoke_only"
+  }
 }

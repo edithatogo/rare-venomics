@@ -11,9 +11,12 @@ biomedical results; those are not Rare Venomics validation.
 
 The [Hugging Face card][hf] requires acceptance of access conditions.
 The [publisher card][card] identifies HAI-DEF terms and a smaller
-text-only LiteRT-LM candidate. Exact revisions and hashes were not
-verified. No weights, access grants, model runs or inference results
-were acquired in this intake. The public listing is not a model lock.
+text-only LiteRT-LM candidate. Both immutable revisions and listed
+asset sizes were observed through the authenticated Hub connector.
+The canonical configuration read was denied for the connected token.
+No model bytes or verified SHA-256 were obtained; the Hub Git object
+IDs are not SHA-256 hashes. No model execution or inference is claimed.
+See [access and smoke evidence](access-smoke-receipt.json).
 
 [hf]: https://huggingface.co/google/embeddinggemma-biomed
 [card]: https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card
@@ -141,3 +144,31 @@ No execution, independent review or receiving-main check is claimed
 by this document. Retain actual outcomes and missing evidence in
 the work package; do not edit generated milestones or archive the
 unqualified parent.
+
+## Fixed-synthetic smoke harness
+
+The disjoint smoke harness is `scripts/biomed_litert_smoke.py`.
+It performs no downloads or network calls, verifies size and a reviewed
+SHA-256 before loading the optional CPU runtime, and tests the three
+trained dimensions using fixed synthetic text. It reports only norms,
+dimensions, timing and provenance, not text or vectors.
+
+Run the offline helper controls using the repository test convention:
+
+```sh
+python -m unittest scripts/tests/test_biomed_litert_smoke.py -v
+```
+
+After access, artifact and runtime qualification, invoke the smoke test
+in an approved isolated environment with the reviewed local model and
+its independently obtained SHA-256:
+
+```sh
+python scripts/biomed_litert_smoke.py \
+  --model /path/to/approved/model.litertlm \
+  --sha256 REVIEWED_MODEL_SHA256
+```
+
+LiteRT-LM 0.21.0 is the proposed publisher-documented runtime; it is
+not yet dependency-hash-locked or executed. A smoke success would not
+qualify numerical reference equivalence or scientific retrieval.
