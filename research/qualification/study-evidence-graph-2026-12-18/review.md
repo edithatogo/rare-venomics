@@ -19,6 +19,9 @@ not human scientific peer review.
   Disposition: Safe error category; no path or identifier emitted.
 - **EG-F06:** Synthetic scope accepted reviewed identity provenance.
   Disposition: Scope and evidence basis must agree.
+- **EG-F07:** Interaction-only terms could falsely satisfy adjustment.
+  Disposition: Each varying technical factor needs its own effective
+  main-effect coding; independent singleton and nonempty cases held.
 
 Every repair has a regression and an independent recheck. The privacy
 reproduction used an invented identifier in a temporary fixture; no real
@@ -28,7 +31,7 @@ inconsistent future or rebound inventory.
 
 ## Actual checks
 
-The integrated suite passes 68 tests under pinned Python 3.15.2 with
+The integrated suite passes 72 tests under pinned Python 3.15.2 with
 warnings treated as errors. The measured combined statement/branch
 coverage is 99.6%; graph and source adapters reach 100%, and the design
 adapter reaches 99%. Ruff, format and strict Pyright checks pass.
@@ -49,6 +52,27 @@ leaves participant and family unresolved and excludes the affected assay.
 The independent statistical reviewer also checked 64 small deterministic
 designs against a separate modular Gaussian-elimination oracle, including
 absent groups and fractional contrasts. All classifications agreed.
+
+The external PR review identified an interaction that generates no columns.
+An independent 48-case challenge also tested nonempty interactions across
+platform, batch and tissue, both interaction orders, confounded and balanced
+disease groups, and explicit main-effect presence. The repair holds every
+interaction-only case without changing columns, rank or contrast estimability.
+Balanced models with technical main effects remain ready; actual aliasing
+remains non-estimable. All twelve public design results remain unchanged.
+
+The concurrent [partial repair](interaction-review-repair.json) is retained
+with its original hashes and verification limits. Its additional regression
+checks the transition from an unsupported-adjustment hold to an aliasing
+hold after adding a genuine platform main effect. The final source and test
+hashes in the review receipt identify the stronger integrated candidate.
+
+The [spelling qualification](spelling-qualification.json) checks the exact
+generated identifiers using the pinned native checker. It replaces new
+global regex allowances with finite, case-sensitive identifier mappings in
+two basename types. Exact tokens pass only in those types; unrelated text
+and every baseline-detected near miss still fail. Source IDs and source text
+remain unchanged. This is not a directory or content-hash exemption.
 
 The final export was independently checked again: report counts and four
 relative table references agree with the complete TSVs and manifest. Only

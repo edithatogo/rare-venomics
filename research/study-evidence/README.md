@@ -101,7 +101,9 @@ The design consumer uses the existing exact rational rank implementation.
 Declared levels fix treatment coding, including zero and aliased columns.
 Each contrast is tested against the row space of the design. Missing cells,
 non-estimable cell means and non-estimable contrasts are reported separately.
-An omitted varying platform, batch or tissue factor also holds the design.
+Each varying platform, batch or tissue requires its own effective
+main-effect coding. An interaction-only occurrence does not satisfy this
+adjustment rule, even when the interaction produces nonzero columns.
 
 All observations sharing a declared unit, participant, specimen or family
 are held unless a separately supported dependence strategy exists. This
@@ -121,7 +123,7 @@ outputs use the existing guarded, exclusive writer beneath ignored
 Synthetic fixtures exercise the complete graph-to-design route and the
 specified failure cases. The bounded implementation is tracked in
 [WP-RD-STUDY-EVIDENCE-GRAPH-01](../../conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json).
-The [validation receipt][validation] records 68 passing tests, genuine
+The [validation receipt][validation] records 72 passing tests, genuine
 coverage and byte-identical public replay. The [review record][review]
 retains independent challenges, repaired findings and scientific limits.
 Required installed-hook, hosted, privacy and receiving checks remain

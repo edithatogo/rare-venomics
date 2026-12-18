@@ -3,7 +3,8 @@
     "EG-F01",
     "EG-F02",
     "EG-F05",
-    "EG-F06"
+    "EG-F06",
+    "EG-F07"
   ],
   "attempted_falsification": [
     {
@@ -30,9 +31,14 @@
       "attempt": "Final report export change checked against the previously reviewed exact core. Independently compare full API exclusions with parsed TSV reasons, four relative table references, report and manifest counts, byte counts, hashes and private file permissions.",
       "outcome": "Only the report-construction block changed. Synthetic 13 eligible/3 held and private 0 eligible/16 held bundles matched all table and manifest assertions. Duplicate JSON exclusions removed without changing API, complete TSV, scope, linkage basis or scientific-admission behavior.",
       "reviewer": "study_sources"
+    },
+    {
+      "attempt": "48-case independent challenge of singleton/non-singleton technical interactions with and without main effects; compare all fields and all twelve public projected designs.",
+      "outcome": "All unsupported technical adjustments held; genuine main-effect adjustment and numerical aliasing preserved. Only readiness/reasons changed in affected synthetic cases. All twelve public design results were unchanged; regenerated reports rebind the changed code hash.",
+      "reviewer": "study_sources"
     }
   ],
-  "candidate_identity_note": "Revision is the audited integration base; reviewed file hashes below identify the changed source. Receiving and merge acceptance require separate observed checks.",
+  "candidate_identity_note": "The candidate revision is the original audited source integration base and remains the source graph identity. The external review reproduced the original published source; concurrent partial repair is retained separately at a0954559d237b070fde11c1a9a08279b0cf79632. Final reviewed source hashes below bind the effective-main-effect repair. Native, hosted and receiving acceptance require separately observed current-candidate checks.",
   "candidate_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
   "decision": "No remaining blocking finding in examined code, source, privacy, linkage and design scope; current-base native/hosted and receiving acceptance remain separate.",
   "decision_impact": "Accept only bounded metadata/design engineering after complete candidate gates; keep real source and scientific holds explicit.",
@@ -51,11 +57,11 @@
     },
     {
       "path": "scripts/study_design.py",
-      "sha256": "452236e826022c674103287ecb7a1077aafb6793ca11e049e8c8639360230546"
+      "sha256": "a6f2f5ee7be87dc111c6d02103f810d5b9953803480adaa3351370f62f79b791"
     },
     {
       "path": "scripts/tests/test_study_design.py",
-      "sha256": "d539ed73189ee370817913b670f2c1ceae96ff4a14c269d1c57176709304f9c4"
+      "sha256": "cb37ee100d8c5202ca5eed7a8e43d5c6d2676c60a8f012a6667457d8ca005d90"
     },
     {
       "path": "scripts/study_evidence_graph.py",
@@ -155,6 +161,23 @@
       "role_id": "R05",
       "severity": "minor",
       "status": "resolved"
+    },
+    {
+      "claim_or_check": "A varying technical factor needs effective main-effect adjustment; declared or emitted interaction-only terms cannot establish readiness.",
+      "evidence": [
+        "scripts/study_design.py",
+        "scripts/tests/test_study_design.py",
+        "research/qualification/study-evidence-graph-2026-12-18/interaction-review-repair.json"
+      ],
+      "external_review": "https://github.com/edithatogo/rare-venomics/pull/386#discussion_r4974224347",
+      "id": "EG-F07",
+      "interpretation": "This is an unsupported-adjustment readiness error, not a reason to falsify numerical rank or estimability. The concurrent effective-column partial repair handles singleton interactions but still admits the nonempty interaction variant.",
+      "observation": "The external review identified an interaction with a singleton modifier that emits no technical columns. Independent source review also reproduced nonempty interaction-only terms that leave reference strata unadjusted while the reduced disease contrast is algebraically estimable.",
+      "recheck": "The source reviewer independently challenged 48 combinations of technical factor, modifier cardinality, disease confounding, interaction order and main-effect presence. Interaction-only cases remained held, balanced explicit-main-effect cases stayed ready, and explicit confounding stayed non-estimable. All fields except readiness and reasons were unchanged. The integrator retained the concurrent main-effect transition regression; the final integrated suite passes 72 tests.",
+      "recommended_action": "Require every varying platform, batch or tissue to have its own nonempty main-effect coding; retain fixed columns, ranks, contrast diagnostics and all scientific holds.",
+      "role_id": "R04",
+      "severity": "P2",
+      "status": "resolved"
     }
   ],
   "limitations": [
@@ -162,6 +185,11 @@
     "No private participant inputs were available or consumed.",
     "Engineering checks do not supply N1, rights, assay QC or scientific admission."
   ],
+  "retained_partial_repair": {
+    "interpretation": "Historical concurrent singleton-interaction repair; its source/test hashes and pending verification statement remain unchanged. It does not qualify the stronger final main-effect rule.",
+    "path": "interaction-review-repair.json",
+    "sha256": "5e63d09580339f0d1c9d26094e7d372d5d28802472fbfc3ce0daf3d642375d9f"
+  },
   "review_id": "rare-disease-study-evidence-graph-20261218",
   "reviewers": [
     {

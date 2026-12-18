@@ -234,6 +234,8 @@ def build_design(rows: object, spec: object) -> Record:
     main effects/interactions, and sparse ``weights`` refer to named columns.
     Empty level lists explicitly hold an incomplete specification. A requested
     cell mean is assessed only when every factor used by the model is supplied.
+    Varying technical factors require their own main-effect coding; interaction
+    terms alone do not support technical adjustment in this bounded consumer.
     Candidate declared-unit counts count labels before identity conflicts are
     resolved; only eligible rows contribute to the independent-unit count.
     """
@@ -262,11 +264,11 @@ def build_design(rows: object, spec: object) -> Record:
     if residual_df < minimum:
         reasons.add("insufficient_residual_df")
     model_factors = set(itertools.chain.from_iterable(terms))
-    # A declared interaction with a single-level factor can generate no columns.
-    coded_factors = {factor for column in coding for factor, _ in column}
+    # Treatment-coded interactions leave their reference strata unadjusted.
+    main_effect_factors = {cell[0][0] for cell in coding if len(cell) == 1}
     for factor in TECHNICAL_FACTORS:
         values = {_value(row, factor) for row in eligible}
-        if len(values - {None}) > 1 and factor not in coded_factors:
+        if len(values - {None}) > 1 and factor not in main_effect_factors:
             reasons.add(f"unmodelled_varying_factor:{factor}")
     for contrast in contrasts:
         contrast["estimable"] = rank([*matrix, contrast.pop("integer_vector")]) == matrix_rank

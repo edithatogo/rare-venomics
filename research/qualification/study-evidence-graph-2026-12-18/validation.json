@@ -4,13 +4,15 @@
     "bootstrap_exit": 2,
     "file_count": 62,
     "interpretation": "Completed diagnostics with explicit study holds; not failed schema verification or scientific acceptance.",
-    "manifest_sha256": "e727f936744093c35499869670e229243e12bf0c5c590f54e446981b65ad16d9",
+    "manifest_sha256": "91333dd01fb9856dadff5e2d9e0b474ca3163ff3c26730d32fcceef3d8c48220",
     "path": "research/study-evidence/v1",
+    "post_review_replay": "After integrating the stronger adjustment rule and concurrent regression, a fresh pinned bootstrap reproduced all 62 committed files byte-for-byte. Only twelve report code bindings and their manifest hashes changed from the pre-repair bundle.",
     "replay_byte_differences": [],
     "replay_exit": 2,
     "reports_use_complete_manifest_bound_tables": true
   },
   "checks": {
+    "finite_spelling_applicability": "passed_actual_source_and_positive_negative_controls",
     "full_project_strict_pyright_resource_preflight": "passed_zero_errors_zero_warnings",
     "repository_contracts": "passed",
     "ruff": "passed",
@@ -19,21 +21,22 @@
     "work_package_ownership": "passed"
   },
   "coverage": {
+    "coverage_report_sha256": "d7b05f698d6e5ceaf973293ba01d1c3664451282cf2c60abb1b625f3fc2206ba",
     "modules": {
       "scripts/study_design.py": {
         "covered_branches": 118,
-        "covered_lines": 211,
+        "covered_lines": 212,
         "excluded_lines": 0,
         "missing_branches": 2,
         "missing_lines": 2,
         "num_branches": 120,
         "num_partial_branches": 2,
-        "num_statements": 213,
+        "num_statements": 214,
         "percent_branches_covered": 98.33333333333333,
         "percent_branches_covered_display": "98",
-        "percent_covered": 98.7987987987988,
+        "percent_covered": 98.80239520958084,
         "percent_covered_display": "99",
-        "percent_statements_covered": 99.06103286384976,
+        "percent_statements_covered": 99.06542056074767,
         "percent_statements_covered_display": "99"
       },
       "scripts/study_evidence_graph.py": {
@@ -71,27 +74,27 @@
     },
     "totals": {
       "covered_branches": 272,
-      "covered_lines": 730,
+      "covered_lines": 731,
       "excluded_lines": 0,
       "missing_branches": 2,
       "missing_lines": 2,
       "num_branches": 274,
       "num_partial_branches": 2,
-      "num_statements": 732,
+      "num_statements": 733,
       "percent_branches_covered": 99.27007299270073,
       "percent_branches_covered_display": "99",
-      "percent_covered": 99.6023856858847,
+      "percent_covered": 99.60278053624627,
       "percent_covered_display": "99",
-      "percent_statements_covered": 99.72677595628416,
+      "percent_statements_covered": 99.72714870395635,
       "percent_statements_covered_display": "99"
     }
   },
   "focused_tests": {
     "command": "PYTHONWARNINGS=error PYTHONPATH=scripts coverage run --branch --source=study_evidence_graph,study_design,study_graph_sources -m unittest discover -s scripts/tests -p test_study*.py -v",
     "exit_code": 0,
-    "log_sha256": "aabd22a5e34ed65e0ba8044d547b1a8ae4338af03fe288f8be357a6f83b34ea1",
+    "log_sha256": "f594833fee9ce5b3d8a0cd88343332acc7501dfe1f899f2584d83a5ff6700cfb",
     "result": "passed",
-    "tests": 68
+    "tests": 72
   },
   "limits": [
     "No private curated assay rows were supplied.",
@@ -195,13 +198,22 @@
   },
   "python": "3.15.2",
   "receiving": {
-    "current_candidate_native_commit": "retry_pending_at_receipt_creation",
-    "hosted_checks": "pending",
-    "integration_base_changes": "README presentation and matching curated release manifest; four biomedical-embedding plan/intake files. No source graph input, schema, implementation or overlapping ownership changed.",
-    "integration_base_revision": "dfd07a1d692b4f25b7923d66df75d3c3427da54e",
+    "candidate_parent": "6234abd7423a9e720727e3540d9be7ebd78ec88e",
+    "current_candidate_native_commit": "pending_for_final_repair_at_receipt_creation",
+    "hosted_checks": "current_final_repair_pending_at_receipt_creation",
+    "integration_base_changes": "Existing README/release manifest, biomedical embedding intake, dense retrieval and temporal-model work are disjoint from the graph inputs and implementations. Concurrent PR386 formatting and singleton-interaction regression are preserved; the final repair strengthens effective technical adjustment and narrows exact spelling applicability. The subsequent biomedical model-pin and offline smoke harness increment changes seven disjoint plan, evidence, implementation and test paths; graph sources, gates and pinned runtime remain unchanged.",
+    "integration_base_revision": "3cd90e9cab2d71e891497cfab0ed1bf886729daf",
     "local_installed_hook": "installed_exact_pinned_tools",
     "merged_to_main": false,
-    "node_max_old_space_size_mb": 2048
+    "node_max_old_space_size_mb": 2048,
+    "prior_candidate_native_pass": {
+      "checks_passed": 44,
+      "checks_total": 44,
+      "commit": "ec56d0d930efe00728d2fe4120a052659bdb808b",
+      "receipt_sha256": "1a0fdbabc76e15c9f83f0b018e60d7ee82b5038034ac52ef2f00d418e8a67130",
+      "scope": "Actual installed hook before the substantive interaction repair; not current-candidate qualification.",
+      "tree": "026cba8a79401e88af6de3e6de647e5700405369"
+    }
   },
   "retained_failed_attempts": [
     {
@@ -229,12 +241,21 @@
       "outcome": "Rust debug tests passed. Full project Pyright terminated with exit 247 and no diagnostics, so the remaining attempt was interrupted. The direct memory-bounded repeat initially did the same. The exact cause was not directly reported by the terminated process.",
       "receipt_sha256": "5acd651c2d5b9f2e32002d6b2a22e0c1617ed4747f39c96f39d70fe47124c672",
       "recovery": "Removed only generated Cargo LLVM-coverage build cache from the memory-backed filesystem, then ran the entire unchanged strict project type check with NODE_OPTIONS=--max-old-space-size=2048; it completed with zero errors and zero warnings. The same bounded Node runtime is used for the final unchanged hook."
+    },
+    {
+      "attempt": "Full tracked spelling invocation with automatic thread count before final receiving",
+      "outcome": "Native process terminated with signal 9 and an empty log; this is not a spelling pass.",
+      "recovery": "Cleared only generated Cargo LLVM coverage cache from the memory-backed filesystem and retried the complete tracked scope using two checker threads; source scope and spelling configuration unchanged."
     }
   ],
   "schema_version": 1,
   "scientific_admission": false,
   "scope": "public_metadata_and_synthetic_design_engineering",
   "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "spelling_qualification": {
+    "path": "spelling-qualification.json",
+    "sha256": "c43f2d885565cd3dfaead2bc5cd32be374eff36e93f38e091828d0279d847fce"
+  },
   "synthetic_scenarios": [
     {
       "case": "balanced_positive_control",
@@ -270,6 +291,40 @@
       "reasons": [
         "uncertain_link:from_participant"
       ]
+    },
+    {
+      "case": "singleton_interaction_with_confounded_platform",
+      "columns": [
+        "intercept",
+        "disease=Kabuki"
+      ],
+      "contrast_estimable": true,
+      "rank": 2,
+      "ready": false,
+      "reasons": [
+        "unmodelled_varying_factor:platform"
+      ],
+      "residual_df": 6
+    },
+    {
+      "balanced_and_confounded_cases": true,
+      "case": "nonempty_interaction_without_technical_main_effect",
+      "contrast_estimable": true,
+      "rank": 4,
+      "ready": false,
+      "reason": "unmodelled_varying_factor for the affected technical factor",
+      "residual_df": 4,
+      "technical_factors_tested": [
+        "platform",
+        "batch",
+        "tissue"
+      ]
+    },
+    {
+      "balanced_ready": true,
+      "case": "explicit_technical_main_effect_with_interaction",
+      "confounded_contrast_estimable": false,
+      "confounded_ready": false
     }
   ]
 }

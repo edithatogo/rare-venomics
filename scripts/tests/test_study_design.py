@@ -102,6 +102,55 @@ class StudyDesign(unittest.TestCase):
         self.assertFalse(adjusted["contrasts"][0]["estimable"])
         self.assertNotIn("unmodelled_varying_factor:platform", adjusted["reasons"])
 
+    def test_collapsed_interaction_cannot_hide_confounded_platform(self):
+        rows, spec = fixture()
+        for row in rows:
+            row["platform"] = "EPIC" if row["disease"] == "Kabuki" else "HM450"
+        spec["factors"]["tissue"] = ["blood"]
+        spec["terms"] = [["disease"], ["platform", "tissue"]]
+        result = build_design(rows, spec)
+        self.assertEqual(result["columns"], ["intercept", "disease=Kabuki"])
+        self.assertEqual((result["rank"], result["residual_df"]), (2, 6))
+        self.assertTrue(result["contrasts"][0]["estimable"])
+        self.assertFalse(result["ready"])
+        self.assertEqual(result["reasons"], ["unmodelled_varying_factor:platform"])
+
+    def test_nonempty_interactions_do_not_replace_technical_main_effects(self):
+        for factor in ("platform", "batch", "tissue"):
+            for confounded in (False, True):
+                with self.subTest(factor=factor, confounded=confounded):
+                    rows, spec = fixture()
+                    for row in rows:
+                        other_level = (
+                            row["disease"] == "Kabuki" if confounded else row["platform"] == "EPIC"
+                        )
+                        row.update(platform="HM450", batch="one-batch", tissue="blood")
+                        row[factor] = "other" if other_level else "reference"
+                    spec["factors"] = {
+                        "disease": ["control", "Kabuki"],
+                        factor: ["reference", "other"],
+                        "sex": ["f", "m"],
+                    }
+                    spec["required_factors"] = ["disease", factor, "sex"]
+                    spec["terms"] = [["disease"], ["sex"], [factor, "sex"]]
+                    result = build_design(rows, spec)
+                    self.assertIn(f"{factor}=other:sex=m", result["columns"])
+                    self.assertEqual((result["rank"], result["residual_df"]), (4, 4))
+                    self.assertTrue(result["contrasts"][0]["estimable"])
+                    self.assertFalse(result["ready"])
+                    self.assertEqual(result["reasons"], [f"unmodelled_varying_factor:{factor}"])
+
+    def test_explicit_main_effects_and_interaction_are_supported(self):
+        rows, spec = fixture()
+        spec["terms"].append(["disease", "platform"])
+        result = build_design(rows, spec)
+        self.assertTrue(result["ready"])
+        self.assertFalse(result["scientific_admission"])
+        self.assertIn("disease=Kabuki:platform=EPIC", result["columns"])
+        self.assertEqual((result["rank"], result["residual_df"]), (4, 4))
+        self.assertTrue(result["contrasts"][0]["estimable"])
+        self.assertTrue(all(cell["mean_estimable"] for cell in result["factor_combinations"]))
+
     def test_all_repeated_samples_are_held_without_arbitrary_selection(self):
         rows, spec = fixture()
         for field in ("independent_unit", "participant_id", "specimen_id"):
