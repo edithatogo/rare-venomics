@@ -854,15 +854,14 @@ class SubprocessTests(IntakeFixture):
             )
 
         for filename, backend in (("native.pdf", "native"), ("scan.png", "docling")):
-            with self.subTest(backend=backend), mock.patch.object(
-                intake, "execute", side_effect=failed_child
+            with (
+                self.subTest(backend=backend),
+                mock.patch.object(intake, "execute", side_effect=failed_child),
             ):
                 row = self.source(filename)
                 path, digest = self.manifest([row])
                 destination = self.destination()
-                intake.qualify(
-                    path, digest, destination, backend, Path(sys.executable), self.root
-                )
+                intake.qualify(path, digest, destination, backend, Path(sys.executable), self.root)
                 receipt = intake.read_json(destination / "receipt.json")
                 failure = receipt["sources"][0]["pages"][0]["failure"]
                 self.assertEqual(receipt["status"], "failed")
