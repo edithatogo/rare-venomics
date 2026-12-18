@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_intake_review",
+  "review_type": "actual independent separate-agent source/finding/policy review; not human peer review",
+  "observed_at_utc": "2026-12-18T10:05:44.559124+00:00",
+  "decision": "Verified nonsecret historical commit-provenance finding. Exact central historical review process is applicable; staged admission is prohibited. Accept the transparent current key clarification. Central publication, consumer pin review and hosted receiving remain required.",
+  "authorization": {
+    "new_owner_confirmation_required_by_reviewed_policy": false,
+    "basis": "Pinned central AGENTS states that automated review, tests and security gates replace mandatory human approvals. privacy/reviewed-findings.md Change process requires independent immutable-source review, exact identity, behavioral tests and normal central gates, then a separately reviewed consumer pin. It does not require new per-case owner approval. This conclusion operates within the existing task authorization and grants no bypass or merge authority."
+  },
+  "pinned_tooling": {
+    "repository": "edithatogo/repository-standards",
+    "commit": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+    "policy_files_independently_matched_to_immutable_git_blobs": 6,
+    "policy_identities_sha256": "3183da8e3e67dc71cc6a03f7935a2d183747ddb149c66c7bf082199d999c3155",
+    "gitleaks_version": "8.30.1",
+    "binary_sha256": "88f91962aa2f93ac6ab281d553b9e125f5197bbbce38f9f2437f7299c32e5509",
+    "config_sha256": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330"
+  },
+  "hosted_observation": {
+    "run_id": 50270236653,
+    "candidate": "9f834da083e66b1c52d44324e8724234b6301b47",
+    "strict_job": 155050446288,
+    "staged_blocking_findings": 1,
+    "privacy_job": 155050446336,
+    "commit_range_blocking_findings": 2,
+    "rule": "generic-api-key",
+    "receipt_line": 78,
+    "privacy_blocking_findings": 0,
+    "privacy_coverage_complete": true
+  },
+  "actual_local_identity_replay": {
+    "path": "actual-historical-identities.json",
+    "sha256": "19f8641a4cdc342355093f5336ec72f60eb22590439346f5bf818908af0fef90",
+    "scope": "exact two immutable commits, first-parent diffs of one receipt path in a verified partial Git object database; not full history",
+    "scanner_exit": 1,
+    "identities": [
+      {
+        "commit": "7118121b6b18ccf4474c33dcf8b7fe93ea12f334",
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+        "rule_id": "generic-api-key",
+        "line": 78,
+        "value_sha256": "29ec5c1c4a15658b0c57b7f2c80933bf221c813d6fed1aa19a06fab63f98dd04"
+      },
+      {
+        "commit": "9f834da083e66b1c52d44324e8724234b6301b47",
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+        "rule_id": "generic-api-key",
+        "line": 78,
+        "value_sha256": "29ec5c1c4a15658b0c57b7f2c80933bf221c813d6fed1aa19a06fab63f98dd04"
+      }
+    ],
+    "stderr_bytes": 0,
+    "raw_reports": "Kept mode0600 in mode0700 temporary directories and deleted. No raw matched value, scanner report, source snippet or author fields are included in this public review."
+  },
+  "immutable_source_proof": {
+    "receipt_sha256": "f398a5e5118de2b9949de4669c159a6a20c12df3d54097925522bec1dfe23c4c",
+    "receipt_git_blob": "ada02ef989069c38e977ff6f49dcd7df396bc090",
+    "receipt_source_commit": "9f834da083e66b1c52d44324e8724234b6301b47",
+    "public_commit_object_bytes": 1329,
+    "public_commit_object_sha256": "2e41e8dd0598a4e6403536e6fc8ea41ecc96b8c718cc2038f4e12c9d15a01e56",
+    "git_commit_identifier_recomputed_exactly": true,
+    "actual_match_equals_recomputed_identifier": true,
+    "pull_request": 392,
+    "merged_to_main_confirmed_by_primary_api": true,
+    "evidence_urls": [
+      "https://github.com/edithatogo/rare-venomics/blob/9f834da083e66b1c52d44324e8724234b6301b47/research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json#L78",
+      "https://api.github.com/repos/edithatogo/rare-venomics/git/commits/516cdd3491df8c3b2f8af2266278f814fbe9c9ee"
+    ]
+  },
+  "admission_boundary": {
+    "proposed_entry_path": "proposed-exact-historical-entry.json",
+    "proposed_entry_sha256": "26ed65ea2aa5d32db49271518dbedd7e2a8e7060c765e68351fee4ea77476d6f",
+    "durable_introducing_commit_only": "9f834da083e66b1c52d44324e8724234b6301b47",
+    "temporary_merge_observation": "7118121b6b18ccf4474c33dcf8b7fe93ea12f334",
+    "temporary_merge_recommendation": "Retain as measured evidence. Do not admit by analogy; only reconsider its own exact identity if actual later reachable history requires it.",
+    "staged_findings_never_admitted": true,
+    "target_allowlists_cannot_add_admission": true
+  },
+  "representation_review": {
+    "exact_byte_delta": "One occurrence of current_run_api_pr_base renamed to observed_pull_request_base; every other byte and every value unchanged.",
+    "current_sha256": "e06eda8bea1226c7c3b30dd9b43aab55e619a4bb6c9c644aa70a0aad59422db3",
+    "original_outside_repo_preserved": true,
+    "original_immutable_url_retained": true,
+    "amendment_sha256": "75f817ae466afb6c5dd0cd63076c98826def9206b04c64b02311630168b7d17b",
+    "work_package_current_pins_verified": true,
+    "qualification_readme_explains_historical_hold": true,
+    "integrator_current_scan_receipt": "/workspace/scratch/7fefc87eb61d/pr391-nonsecret-current-representation/actual-current-scan.json",
+    "integrator_current_scan_sha256": "57e6d7bd451071c6bbc424841f0d99ff658988b78a0f758e68eb433de55ab967"
+  },
+  "attempted_falsification": [
+    "Public visibility alone would not establish that a token is nonsecret. Independent signed Git-object reconstruction, merged-PR provenance and exact equality to the actual scanner Secret establish its revision role.",
+    "Changing the current key does not remove the historical detection. Actual unchanged-rule scanning still reports both immutable occurrences; the central registry must independently admit any needed historical case.",
+    "The old staged finding cannot be made clean by the historical registry: pinned source explicitly disables admissions in staged mode.",
+    "Standard-TLS fetch failed on the environment certificate chain. No TLS bypass was used. Actual objects were reconstructed from primary GitHub data, their complete Git object hashes verified, and only the targeted path was scanned."
+  ],
+  "next_action": "Central writer may propose the single exact introducing-commit registry entry, add real-scanner exact/mismatch/staged/neighbor controls and run normal central gates. After central acceptance, independently receive the immutable consumer pin and rerun actual staged, commit-range/full-history and full native/hosted gates. Preserve original receipt history and current representation linkage.",
+  "limits": [
+    "The reconstructed object database is deliberately partial. This targeted scan establishes exact finding identities, not full-history cleanliness.",
+    "No central or consumer repository mutation, GitHub write, new registry admission, owner approval or hosted passing result was performed by this reviewer."
+  ]
+}

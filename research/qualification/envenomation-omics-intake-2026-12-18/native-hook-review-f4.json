@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_intake_review",
+  "review_type": "independent separate-agent receiving review, not human peer review",
+  "observed_at_utc": "2026-12-18T09:40:39.200546+00:00",
+  "decision": "accepted for final exact-tree hosted Strict and assurance receiving evidence; no blocker identified in this bounded review",
+  "candidate": {
+    "sha": "f4f240980e0e17ba780c2ef451508079be384055",
+    "tree": "bc305e945783f55823f9dfed63c3eef0be12ef2c",
+    "parent": "549a209cd382447de0b311fed8f9ee39c6d63620"
+  },
+  "tested_merge": {
+    "sha": "4a244fe8c1cdc2709e78f8fb47382824ae109848",
+    "tree": "bc305e945783f55823f9dfed63c3eef0be12ef2c",
+    "parents": [
+      "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+      "f4f240980e0e17ba780c2ef451508079be384055"
+    ]
+  },
+  "ancestry_evidence": "Commit API independently confirms the candidate/merge tree equality. Candidate parent549a directly includes main516; tested merge directly includes main516 and f4.",
+  "artifact": {
+    "id": 17212184758,
+    "run_id": 50267114656,
+    "run_attempt": 1,
+    "run_head": "f4f240980e0e17ba780c2ef451508079be384055",
+    "run_conclusion": "success",
+    "size_bytes": 519242,
+    "zip_sha256": "23307a338d48920cd4f68e311f8eb9354d8c7057c5d0a08676b3b9947515c716",
+    "independent_zip_hash_matches_api_digest": true,
+    "reviewed_extracted_files_match_zip_bytes": true,
+    "directory": "/workspace/scratch/7fefc87eb61d/pr391-native-receiving-f4",
+    "zip_path": "/workspace/scratch/7fefc87eb61d/pr391-native-final-17212184758.zip",
+    "file_sha256": {
+      "native-hook.json": "1ce8471a57b902f58189e8ca516acd4a3441fd7dd4d88ea9404653e957161b7b",
+      "receipt.json": "6692737e81f9b7706c6cc45e0deac88da2a8ebac45170fa053a433cb4e9c425f",
+      "native-hook.log": "25075d12e457611f769e8943095fcdd9179a4eb1edf358e063866ffb1879f302",
+      "patch-coverage.log": "068f8ee4c46790d06d769e3974ccbd711961ec79b054fda94a29088cb932d54c"
+    }
+  },
+  "native_hook": {
+    "base": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+    "candidate": "4a244fe8c1cdc2709e78f8fb47382824ae109848",
+    "tree": "bc305e945783f55823f9dfed63c3eef0be12ef2c",
+    "replay_commit": "80432b2d1cb9a588949fb4b2e27a35e1acc3d3be",
+    "hook_passed": true
+  },
+  "strict": {
+    "scope": "full",
+    "status": "passed",
+    "checks": 44,
+    "all_status_passed_exit_zero": true,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "source_tree_sha256": "756c266ee07c384eed70fe68c7591ff5b258a1bbf279de758e7cc70266754f9c",
+    "dirty_path_count": 120,
+    "official_owner_device_accepted": false
+  },
+  "assurance": {
+    "run_id": 50267115425,
+    "independently_observed_completed_success_jobs": 10,
+    "health_job": 155039822427,
+    "opengrep_job": 155039823487,
+    "all_jobs_ids": [
+      155039822427,
+      155039822982,
+      155039823040,
+      155039823050,
+      155039823067,
+      155039823082,
+      155039823108,
+      155039823466,
+      155039823487,
+      155039823744
+    ]
+  },
+  "base_observations": {
+    "runtime_source_and_coverage_base": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+    "observed_pull_request_base": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "workflow_git_blob": "c8d9e513d034f5d0a3529805758ab8bfe1bb9e70",
+    "workflow_unchanged_from_reviewed_549a": true,
+    "assessment": "The stored runtime receipt uses older base2a, while the current API PR base is516. The unchanged workflow saves the checked-out merge tree, soft-resets to VERIFY_BASE, asserts the staged tree equals the saved tree, commits through the installed native hook, and asserts the replay tree again. The successful artifact therefore binds the full run to bc305; the older base does not mean old source was tested. The current API value is not substituted for the recorded runtime base.",
+    "patch_coverage": "Actual report compares against2a: 1 measured line, 0 missing, 100%, in research/releases/2026-11-22/hub-staging/verify-metadata.py. No claim of a separate main516 patch comparison."
+  },
+  "attempted_falsification": [
+    "Checked for an artifact from the earlier candidate: API run head, merge name, reviewed ZIP bytes, and native tree all bind the final f4/bc305 candidate.",
+    "Checked for source rollback implied by old source_revision: immutable ancestry and exact staged/replay tree assertions establish the received source tree.",
+    "Checked for partial or failed Strict execution: all44 checks passed with exit0; scope full, failed and not-applicable lists empty.",
+    "Checked whether spelling repair remained unexecuted: actual final hosted health job completed successfully; prior static-only limitation is resolved."
+  ],
+  "limitations": [
+    "This bounded review does not certify scientific or owner-device acceptance, dataset rights, or archive publication.",
+    "Codecov external check and protected merge status are outside this artifact review; root handles the remaining protected merge prerequisites.",
+    "Runtime patch comparison remains against2a and is recorded without relabeling."
+  ],
+  "spelling_review_sha256": "531cb1eeabe3d95eaf04f23aa53cac831c00315b1986a45fe98166fd3d881984",
+  "read_only": true
+}

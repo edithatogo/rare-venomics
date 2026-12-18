@@ -122,6 +122,8 @@ CPIC_WORKBOOK_SOURCES = (
     CPIC_TABLE_PREFIX + "NAT2_Diplotype_Phenotype_Table.xlsx",
 )
 REVIEWED_DATA_SOURCES = (
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC6563188.1/toxins-11-00246-s001.zip",
+    "https://pmc-oa-opendata.s3.amazonaws.com/PMC8618272.1/toxins-13-00800-s001.zip",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM1_ESM.pdf",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM2_ESM.pdf",
     "https://pmc-oa-opendata.s3.amazonaws.com/PMC11599746.1/41467_2024_54684_MOESM4_ESM.xlsx",

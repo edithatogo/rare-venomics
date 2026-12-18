@@ -17,7 +17,7 @@ import rare_disease_graph as graph
 from test_study_evidence_graph import edge, fixture, node
 
 CATALOGUE = (
-    graph.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json"
+    graph.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json"
 )
 
 
@@ -135,6 +135,15 @@ class EvidenceGraphAdapterTests(unittest.TestCase):
             changed.write_bytes(changed.read_bytes() + b" ")
             with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
                 graph.provenance_paths(root)
+            source = public_inventory()
+            with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
+                graph.build_graph(
+                    source,
+                    inventory_sha256=graph.ep.digest(graph.ep.canonical(source)),
+                    root=root,
+                )
+            with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
+                graph.validate_graph(self.public, root=root)
 
     def test_mutable_wrong_duplicate_and_invalid_catalogue_objects_reject(self):
         changes = (

@@ -18,7 +18,7 @@ import rare_disease_batch as batch
 import studies_orchestrator as orchestration
 
 ROOT = batch.ROOT
-CATALOGUE = ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json"
+CATALOGUE = ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json"
 # Historical whole-release evidence seeds an explicitly synthetic current-plan
 # fixture below. It remains unchanged and is never a fresh Hub observation.
 # Scoped current-checkout receipts have separate regressions.
@@ -112,6 +112,20 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         self.assertNotEqual(retained["plan_sha256"], fixture["plan_sha256"])
         with self.assertRaisesRegex(ValueError, "stale inventory plan"):
             self.freeze(inventory=HUB)
+
+    def test_current_plan_rejects_historical_catalogue_evidence(self):
+        for name in (
+            "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
+            "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+        ):
+            with self.subTest(catalogue=name):
+                catalogue = ROOT / name
+                with self.assertRaisesRegex(ValueError, "catalogue source binding changed"):
+                    orchestration.freeze(
+                        ROOT,
+                        catalogue=catalogue,
+                        catalogue_sha256=batch.ep.digest(catalogue.read_bytes()),
+                    )
 
     def replace_frozen_and_derived_status(self, frozen):
         body = {key: value for key, value in frozen.items() if key != "freeze_id"}

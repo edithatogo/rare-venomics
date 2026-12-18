@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "kind": "historical_source_fixture",
+  "source_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "binding_evidence": [
+    "research/qualification/venomics-rerun-2026-12-14/execution-bindings.json",
+    "research/qualification/venomics-rerun-2026-12-14/independent-review.json"
+  ],
+  "files": [
+    {
+      "logical_path": "tools/hf-release/publisher.py",
+      "stored_path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/venomics-reviewed-2026-12-14/tools/hf-release/publisher.py.txt",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "size_bytes": 52881
+    },
+    {
+      "logical_path": "scripts/tests/test_venomics_requalification.py",
+      "stored_path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/venomics-reviewed-2026-12-14/scripts/tests/test_venomics_requalification.py.txt",
+      "sha256": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+      "size_bytes": 30983
+    }
+  ],
+  "purpose": "Replay the historical reviewed source context under unchanged admission functions. Not current-main scientific execution acceptance."
+}

@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "source_revision": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+  "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+  "outcome": "failed",
+  "reason": "Initial native tool paths and pinned context cache were unavailable; the attempt then stopped with ENOSPC on the shared workspace.",
+  "baseline_log_sha256": "943349ee2131148a3df9c28eca26426f3510ef70f18bc5b436ca8bcb9603e6be",
+  "repair": "Installed the pinned external native hook, reused the pinned context engine and relocated only this task virtual environment to temporary storage. Hosted exact-current-base native-hook replay remains required before merge.",
+  "observed_checks": [
+    {
+      "name": "rust-version",
+      "exit_code": 127
+    },
+    {
+      "name": "python-version",
+      "exit_code": 0
+    },
+    {
+      "name": "uv-version",
+      "exit_code": 0
+    },
+    {
+      "name": "cargo-llvm-cov-version",
+      "exit_code": 127
+    },
+    {
+      "name": "cargo-audit-version",
+      "exit_code": 127
+    },
+    {
+      "name": "gitleaks-version",
+      "exit_code": 127
+    },
+    {
+      "name": "actionlint-version",
+      "exit_code": 127
+    },
+    {
+      "name": "diff",
+      "exit_code": 0
+    },
+    {
+      "name": "python-lock",
+      "exit_code": 0
+    },
+    {
+      "name": "contracts",
+      "exit_code": 1
+    },
+    {
+      "name": "workflow-lint",
+      "exit_code": 127
+    },
+    {
+      "name": "rust-format",
+      "exit_code": 127
+    },
+    {
+      "name": "rust-clippy",
+      "exit_code": 127
+    },
+    {
+      "name": "rust-test-debug",
+      "exit_code": 127
+    },
+    {
+      "name": "rust-test-release",
+      "exit_code": 127
+    },
+    {
+      "name": "rust-doctests",
+      "exit_code": 127
+    },
+    {
+      "name": "rust-docs",
+      "exit_code": 127
+    },
+    {
+      "name": "sesame-rust-format",
+      "exit_code": 127
+    },
+    {
+      "name": "sesame-rust-clippy",
+      "exit_code": 127
+    },
+    {
+      "name": "sesame-rust-test-debug",
+      "exit_code": 127
+    },
+    {
+      "name": "sesame-rust-test-release",
+      "exit_code": 127
+    },
+    {
+      "name": "sesame-rust-doctests",
+      "exit_code": 127
+    },
+    {
+      "name": "sesame-rust-docs",
+      "exit_code": 127
+    },
+    {
+      "name": "python-lint",
+      "exit_code": 0
+    },
+    {
+      "name": "python-format",
+      "exit_code": 0
+    },
+    {
+      "name": "python-types",
+      "exit_code": 0
+    },
+    {
+      "name": "harness-tests",
+      "exit_code": 120
+    },
+    {
+      "name": "publisher-tests",
+      "exit_code": 120
+    },
+    {
+      "name": "limma-consumer-contract",
+      "exit_code": 120
+    },
+    {
+      "name": "python-coverage",
+      "exit_code": 120
+    },
+    {
+      "name": "python-coverage-summary",
+      "exit_code": 120
+    }
+  ]
+}

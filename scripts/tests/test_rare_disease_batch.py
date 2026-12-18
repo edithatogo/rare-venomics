@@ -19,7 +19,7 @@ import publisher
 import rare_disease_batch as batch
 
 INVENTORY = (
-    batch.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json"
+    batch.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json"
 )
 
 
@@ -132,6 +132,24 @@ class RareDiseaseBatchTests(unittest.TestCase):
         )
         self.assertEqual(len(code["revision"]), 40)
         self.assertEqual(len(code["tree"]), 40)
+
+    def test_current_registry_does_not_reuse_historical_catalogue_acceptance(self):
+        for name in (
+            "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
+            "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+        ):
+            with self.subTest(catalogue=name):
+                inventory = batch.ROOT / name
+                output = self.folder / "stale-catalogue"
+                with self.assertRaisesRegex(ValueError, "inventory source binding changed"):
+                    batch.run(
+                        batch.ROOT,
+                        inventory,
+                        batch.ep.digest(inventory.read_bytes()),
+                        output,
+                        "stale-catalogue",
+                    )
+                self.assertFalse(output.exists())
 
     def test_existing_run_cannot_be_overwritten_or_sealed_twice(self):
         with self.assertRaises(FileExistsError):
