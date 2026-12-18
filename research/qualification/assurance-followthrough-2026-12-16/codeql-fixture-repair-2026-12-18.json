@@ -1,0 +1,75 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "observed_main_scan": {
+    "run_id": 50250219752,
+    "source_revision": "3cd90e9cab2d71e891497cfab0ed1bf886729daf",
+    "artifacts": {
+      "python": 17206391037,
+      "rust": 17206652052,
+      "actions": 17205424529
+    },
+    "counts": {
+      "python": 7,
+      "rust": 0,
+      "actions": 0
+    },
+    "rule": "py/incomplete-url-substring-sanitization",
+    "findings": [
+      {
+        "path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "lines": [
+          33,
+          51,
+          57,
+          144,
+          144
+        ]
+      },
+      {
+        "path": "scripts/tests/test_v02_molecular_reference.py",
+        "lines": [
+          75,
+          95
+        ]
+      }
+    ]
+  },
+  "receiving_base": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+  "previous_assurance_pr": {
+    "number": 374,
+    "merged": true,
+    "merge_commit": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2"
+  },
+  "historical_source_packages": {
+    "WP_VENOM_SOURCE_CONTRACTS_02": {
+      "pr": 246,
+      "status": "received"
+    },
+    "WP_V02_MOLECULAR_REFERENCE_01": {
+      "pr": 241,
+      "status": "received"
+    }
+  },
+  "source_blobs_before": {
+    "scripts/tests/test_t06_toxicology_reference_audit.py": "ff9d0fe4f28a2757f55e308fc568fb89ee7b9c63",
+    "scripts/tests/test_v02_molecular_reference.py": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553"
+  },
+  "repair": "Exact parsed HTTPS scheme/authority/path fixture classification and parsed query semantics; all fault injection dispatch uses logical endpoint labels; unknown routes fail closed.",
+  "local_verification": {
+    "scope": "isolated reproduction of extracted fixture dispatch conditions and replacement endpoint classifiers, not full repository tests",
+    "red_exit_code": 1,
+    "red_failures": 6,
+    "green_exit_code": 0,
+    "green_tests_passed": 4,
+    "network_requests": false
+  },
+  "explicit_alert_urls": [
+    "https://github.com/edithatogo/rare-venomics/security/code-scanning/6",
+    "https://github.com/edithatogo/rare-venomics/security/code-scanning/5",
+    "https://github.com/edithatogo/rare-venomics/security/code-scanning/1",
+    "https://github.com/edithatogo/rare-venomics/security/code-scanning/7"
+  ],
+  "provider_state": "not independently readable through connected GitHub interface; no alert dismissed",
+  "current_candidate_verification": "Pending full hosted tests, CodeQL SARIF and native-hook receiving checks."
+}
