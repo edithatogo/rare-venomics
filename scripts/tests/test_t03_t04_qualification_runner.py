@@ -672,6 +672,57 @@ class TestQualifyEndToEndAndGuards(unittest.TestCase):
 class TestAdmittedBundleCheck(unittest.TestCase):
     """Test admitted-bundle-check guardrails and rejection pathways."""
 
+    def test_protocol_hash_requires_sha256(self) -> None:
+        for protocol_hash in ("not_a_digest", "a" * 63, "a" * 65, "g" * 64):
+            with self.subTest(protocol_hash=protocol_hash), tempfile.TemporaryDirectory() as tmp:
+                tmp_path = Path(tmp)
+                payload = _valid_manifest()
+                payload["protocol_hash"] = protocol_hash
+                manifest = tmp_path / "manifest.json"
+                digest = _write_manifest(manifest, payload)
+
+                rc, receipt = runner.run_admitted_bundle_check(manifest, digest, tmp_path / "out")
+                self.assertEqual(rc, 1)
+                self.assertFalse(receipt["admitted_for_execution"])
+                self.assertIsNone(receipt["protocol_hash"])
+                self.assertEqual(receipt["violations"], ["missing_or_invalid_protocol_hash"])
+                self.assertFalse(receipt["promotes_scientific_milestone"])
+
+    def test_unknown_controls_rejected_even_with_shared_control_guard(self) -> None:
+        for missing in (True, False):
+            for guarded in (True, False):
+                with self.subTest(missing=missing, guarded=guarded):
+                    with tempfile.TemporaryDirectory() as tmp:
+                        tmp_path = Path(tmp)
+                        payload = _valid_manifest()
+                        cohorts = payload["cohorts"]
+                        assert isinstance(cohorts, list)
+                        cohort = cohorts[2]
+                        assert isinstance(cohort, dict)
+                        if missing:
+                            del cohort["control_sample_ids"]
+                            reason = "missing_control_sample_ids:GSE74432"
+                        else:
+                            cohort["control_sample_ids"] = []
+                            reason = "empty_control_sample_ids:GSE74432"
+                        payload["shared_control_guard"] = guarded
+                        payload["shared_control_guard_method"] = "t03_shared_control_contrasts"
+                        manifest = tmp_path / "manifest.json"
+                        digest = _write_manifest(manifest, payload)
+                        out_dir = tmp_path / "out"
+
+                        rc, receipt = runner.run_admitted_bundle_check(manifest, digest, out_dir)
+                        self.assertEqual(rc, 1)
+                        self.assertFalse(receipt["admitted_for_execution"])
+                        self.assertEqual(receipt["violations"], [reason])
+                        self.assertFalse(receipt["promotes_t03_results"])
+                        self.assertFalse(receipt["promotes_t04_results"])
+                        self.assertFalse(receipt["promotes_scientific_milestone"])
+                        self.assertEqual(
+                            json.loads((out_dir / runner.ADMITTED_BUNDLE_RECEIPT_NAME).read_text()),
+                            receipt,
+                        )
+
     def test_valid_public_bundle_passes(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             tmp_path = Path(tmp)

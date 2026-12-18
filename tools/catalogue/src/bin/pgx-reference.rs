@@ -2,7 +2,16 @@ use clap::Parser;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeMap, fs::File, io::Read, path::PathBuf, process::ExitCode};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    fs::File,
+    io::Read,
+    path::PathBuf,
+    process::ExitCode,
+};
+
+type ProcessResult = Result<(String, BTreeMap<String, Row>, usize), Box<dyn std::error::Error>>;
 
 #[derive(Parser)]
 #[command(
@@ -10,17 +19,21 @@ use std::{collections::BTreeMap, fs::File, io::Read, path::PathBuf, process::Exi
 )]
 struct Args {
     #[arg(long)]
-    reference: PathBuf,
+    reference: Option<PathBuf>,
     #[arg(long)]
-    sha256: String,
+    sha256: Option<String>,
     #[arg(long)]
-    source_version: String,
+    source_version: Option<String>,
     #[arg(long, default_value = "CYP3A5")]
     gene: String,
-    #[arg(long, required_unless_present = "replay", conflicts_with = "replay")]
+    #[arg(long, required_unless_present_any = ["replay", "corpus_replay"], conflicts_with = "replay", conflicts_with = "corpus_replay")]
     diplotype: Option<String>,
     #[arg(long)]
     replay: bool,
+    #[arg(long)]
+    corpus_replay: Option<PathBuf>,
+    #[arg(long)]
+    corpus_manifest: Option<PathBuf>,
 }
 
 #[derive(Deserialize)]
@@ -52,6 +65,20 @@ fn simple_pair(value: &str) -> Option<[&str; 2]> {
     Some(pair)
 }
 
+#[derive(Deserialize)]
+struct ManifestEntry {
+    gene: String,
+    version: String,
+    reference_path: PathBuf,
+    expected_sha256: String,
+}
+
+#[derive(Deserialize)]
+struct CorpusManifest {
+    schema_version: u32,
+    entries: Vec<ManifestEntry>,
+}
+
 fn resolve<'a>(rows: &'a BTreeMap<String, Row>, query: &str) -> (&'static str, Option<&'a Row>) {
     let pair = simple_pair(query);
     let row = pair.and_then(|alleles| rows.get(&alleles.join("/")));
@@ -63,10 +90,178 @@ fn resolve<'a>(rows: &'a BTreeMap<String, Row>, query: &str) -> (&'static str, O
     (status, row)
 }
 
-fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
+fn process_single_reference(
+    path: &PathBuf,
+    expected_sha256: &str,
+    gene: &str,
+    version: &str,
+) -> ProcessResult {
     const LIMIT: u64 = 16 * 1024 * 1024;
     let mut bytes = Vec::new();
-    File::open(&args.reference)?
+    File::open(path)?.take(LIMIT + 1).read_to_end(&mut bytes)?;
+    if bytes.len() as u64 > LIMIT {
+        return Err("reference exceeds 16 MiB".into());
+    }
+    let digest: String = Sha256::digest(&bytes)
+        .iter()
+        .map(|byte| format!("{byte:02x}"))
+        .collect();
+    if digest != expected_sha256 {
+        return Err("reference SHA-256 mismatch".into());
+    }
+    let table: Table = serde_json::from_slice(&bytes)?;
+    let gene_bytes = gene.as_bytes();
+    if gene_bytes.len() > 20
+        || !gene_bytes.first().is_some_and(u8::is_ascii_uppercase)
+        || !gene_bytes
+            .iter()
+            .all(|byte| byte.is_ascii_uppercase() || byte.is_ascii_digit())
+        || table.gene != gene
+        || version.is_empty()
+        || table.version != version
+    {
+        return Err("reference gene or version mismatch".into());
+    }
+    if table.diplotypes.is_empty() {
+        return Err("empty reference table".into());
+    }
+    let mut rows = BTreeMap::new();
+    let total_rows = table.diplotypes.len();
+    for row in table.diplotypes {
+        let pair = match simple_pair(&row.diplotype) {
+            Some(p) => p,
+            None => continue, // Skip non-simple rows; they are held, not errors
+        };
+        let mut counts = BTreeMap::new();
+        for allele in pair {
+            *counts.entry(allele.to_owned()).or_insert(0u8) += 1;
+        }
+        if counts != row.diplotypekey || row.phenotype.trim().is_empty() {
+            return Err("invalid reference row".into());
+        }
+        if rows.insert(pair.join("/"), row).is_some() {
+            return Err("duplicate reference diplotype".into());
+        }
+    }
+    Ok((digest, rows, total_rows))
+}
+
+fn corpus_replay(manifest_path: &PathBuf) -> Result<Value, Box<dyn std::error::Error>> {
+    let manifest_bytes = fs::read(manifest_path)?;
+    let manifest: CorpusManifest = serde_json::from_slice(&manifest_bytes)?;
+    if manifest.schema_version != 1 {
+        return Err("unsupported manifest schema version".into());
+    }
+    if manifest.entries.is_empty() {
+        return Err("manifest has no entries".into());
+    }
+
+    let mut total_simple_rows = 0usize;
+    let mut total_reference_rows = 0usize;
+    let mut total_expected_lookups = 0usize;
+    let mut total_matching_lookups = 0usize;
+    let mut tables_with_simple = 0usize;
+    let mut tables_without_simple = 0usize;
+    let mut per_gene_results = Vec::new();
+    let mut seen_genes = BTreeSet::new();
+
+    for entry in &manifest.entries {
+        if !seen_genes.insert(entry.gene.as_str()) {
+            return Err("duplicate manifest gene entry".into());
+        }
+        let (digest, rows, ref_rows) = process_single_reference(
+            &entry.reference_path,
+            &entry.expected_sha256,
+            &entry.gene,
+            &entry.version,
+        )?;
+
+        total_reference_rows += ref_rows;
+
+        let simple_rows: Vec<_> = rows
+            .values()
+            .filter(|row| simple_pair(&row.diplotype).is_some())
+            .collect();
+
+        if simple_rows.is_empty() {
+            tables_without_simple += 1;
+            per_gene_results.push(json!({
+                "gene": entry.gene,
+                "version": entry.version,
+                "input_sha256": digest,
+                "reference_rows": ref_rows,
+                "simple_rows": 0,
+                "expected_lookups": 0,
+                "matching_lookups": 0,
+                "mismatches": 0,
+                "status": "no_simple_rows_held"
+            }));
+            continue;
+        }
+
+        tables_with_simple += 1;
+        let gene_simple_rows = simple_rows.len();
+        total_simple_rows += gene_simple_rows;
+        let gene_expected_lookups = gene_simple_rows * 2;
+        total_expected_lookups += gene_expected_lookups;
+
+        let gene_matching_lookups: usize = simple_rows
+            .iter()
+            .map(|row| {
+                let reversed = row.diplotype.split('/').rev().collect::<Vec<_>>().join("/");
+                [row.diplotype.as_str(), reversed.as_str()]
+                    .into_iter()
+                    .filter(|query| {
+                        resolve(&rows, query)
+                            .1
+                            .is_some_and(|found| std::ptr::eq(found, *row))
+                    })
+                    .count()
+            })
+            .sum();
+        total_matching_lookups += gene_matching_lookups;
+
+        per_gene_results.push(json!({
+            "gene": entry.gene,
+            "version": entry.version,
+            "input_sha256": digest,
+            "reference_rows": ref_rows,
+            "simple_rows": gene_simple_rows,
+            "expected_lookups": gene_expected_lookups,
+            "matching_lookups": gene_matching_lookups,
+            "mismatches": gene_expected_lookups - gene_matching_lookups,
+            "status": "replay_observed"
+        }));
+    }
+
+    Ok(json!({
+        "schema_version": 1,
+        "status": "corpus_replay_observed",
+        "total_genes": manifest.entries.len(),
+        "tables_with_simple_rows": tables_with_simple,
+        "tables_without_simple_rows_held": tables_without_simple,
+        "total_reference_rows": total_reference_rows,
+        "total_simple_rows": total_simple_rows,
+        "total_expected_lookups": total_expected_lookups,
+        "total_matching_lookups": total_matching_lookups,
+        "total_mismatches": total_expected_lookups - total_matching_lookups,
+        "per_gene": per_gene_results,
+        "source_claims_verified": false,
+        "analysis_admitted": false
+    }))
+}
+
+fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
+    if let Some(manifest_path) = args.corpus_replay {
+        return corpus_replay(&manifest_path);
+    }
+
+    let reference = args.reference.ok_or("reference path required")?;
+    let sha256 = args.sha256.ok_or("sha256 required")?;
+    let source_version = args.source_version.ok_or("source_version required")?;
+    const LIMIT: u64 = 16 * 1024 * 1024;
+    let mut bytes = Vec::new();
+    File::open(&reference)?
         .take(LIMIT + 1)
         .read_to_end(&mut bytes)?;
     if bytes.len() as u64 > LIMIT {
@@ -76,7 +271,7 @@ fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
         .iter()
         .map(|byte| format!("{byte:02x}"))
         .collect();
-    if digest != args.sha256 {
+    if digest != sha256 {
         return Err("reference SHA-256 mismatch".into());
     }
     let table: Table = serde_json::from_slice(&bytes)?;
@@ -88,8 +283,8 @@ fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
             .all(|byte| byte.is_ascii_uppercase() || byte.is_ascii_digit())
         || table.gene != args.gene
         || (!args.replay && table.gene != "CYP3A5")
-        || args.source_version.is_empty()
-        || table.version != args.source_version
+        || source_version.is_empty()
+        || table.version != source_version
     {
         return Err("reference gene or version mismatch".into());
     }

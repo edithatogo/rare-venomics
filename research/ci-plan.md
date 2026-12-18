@@ -24,7 +24,8 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
 
 [Bootstrap](../scripts/bootstrap.py) installs pinned Rust/Cargo/native tools and
 the central engine from [its source lock](../conductor/context-engine.json).
-Revision, file, size and SHA-256 must match. [The adapter](../scripts/repo_context.py)
+Revision, file, size and SHA-256 must match.
+[The adapter](../scripts/repo_context.py)
 rechecks cached `.tools/work-package-engine/` or explicit offline bytes; no new
 writer, scheduler or readiness authority follows.
 

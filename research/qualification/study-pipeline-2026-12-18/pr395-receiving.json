@@ -1,0 +1,407 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_prior_increment_receiving",
+  "package": "WP-RD-ORCHESTRATION-01",
+  "repository": "edithatogo/rare-venomics",
+  "acceptance_scope": "PR395 implementation and public preparation increment only; unresolved parent scientific scope remains active.",
+  "receiving": {
+    "changed_blobs_independently_verified": 48,
+    "main_merge": "0d32b63d28f00fbc7b822aef02c27ee8aedd7464",
+    "merge_method": "existing_GitHub_auto_merge_squash_observed",
+    "merged_at_Australia_Brisbane": "2026-12-18T21:58:53+10:00",
+    "merged_at_utc": "2026-12-18T11:58:53Z",
+    "pull_request": 395,
+    "qualified_base": "69a70b446c580fc41180a924f93bac1dfbd125ec",
+    "receiver_issued_merge_call": false,
+    "reviewed_and_received_tree": "6614aa115d454ede765e720a62cfd9df87f6eb50",
+    "reviewed_head": "0887feb6ede3af8953cc9fdcbf5217328058d95d",
+    "url": "https://github.com/edithatogo/rare-venomics/pull/395",
+    "verifier_source_snapshot_sha256": "a70e3815690a670ac0f57831bbeb086305c069ac6bb0b25cd163f02a3a1c8649"
+  },
+  "verification": {
+    "PR_check_counts": {
+      "failed": 0,
+      "optional_skipped": 3,
+      "pending": 0,
+      "success": 19
+    },
+    "final_PR_actual_installed_native_hook": {
+      "blocking_matches": 0,
+      "checks_passed": 44,
+      "checks_total": 44,
+      "historical_matches": 9,
+      "job_id": 155114533948,
+      "replay_commit": "aa2776e721feb2de40b8ed2e0c70d2bd9109bc55",
+      "reviewed_matches": 9,
+      "run_id": 50289101073
+    },
+    "main_checks": {
+      "skipped": 9,
+      "success": 28
+    },
+    "main_push_workflows": {
+      "failed": 0,
+      "pending": 0,
+      "successful": 8
+    },
+    "official_owner_device_qualification_granted": false,
+    "prior_failed_and_cancelled_outcomes_preserved": true,
+    "receiving_main_deep_verifier": {
+      "checks_passed": 44,
+      "checks_total": 44,
+      "invocation": "scripts/verify.py --deep; not a second installed-hook replay",
+      "job_id": 155119482407,
+      "patch_coverage_percent": 99,
+      "python_coverage_percent": 99,
+      "run_id": 50290592555
+    },
+    "scientific_admission": false
+  },
+  "prior_delivery_receipt": {
+    "filename": "rare_venomics_programme_continuation_receipt_2026-12-18.json",
+    "bytes": 17975,
+    "sha256": "eb20fcd7bf461a7319bd341c05fe0e050b28a9536a98f2172e2a9e3fde66cf55"
+  },
+  "evidence_archive": {
+    "filename": "rare_venomics_programme_continuation_evidence_2026-12-18.zip",
+    "bytes": 563231,
+    "sha256": "df0941107f9882b3cc42f3fdb41bd4b2e31d4e83cd82bf0cfe6e66dc61da62ee",
+    "members": [
+      {
+        "member": "verification/final-merge-receiving.json",
+        "bytes": 13440,
+        "sha256": "fd57b964d9fede3b79b30cb64a4ba55fd75ca431c52a244e5371bf5b081460ac"
+      },
+      {
+        "member": "verification/pr395-hosted/final-0887feb6/native-hook.json",
+        "bytes": 235,
+        "sha256": "cdef1cd0de136ef9573d6cc1f6f4057d330c13115e84cd9dcea50408cc4df39b"
+      },
+      {
+        "member": "verification/pr395-hosted/receiving-main-0d32b63d/main-strict-review.json",
+        "bytes": 4082,
+        "sha256": "e4d31c1a99d98a82b3b468a757b687655010d01bf39ddec309f8d38e389b433f"
+      },
+      {
+        "member": "verification/pr395-hosted/receiving-main-0d32b63d/main-hosted-completion.json",
+        "bytes": 11079,
+        "sha256": "7cc616a959a6b1db44fe175d597065065cf7674684d0d5811bdd7e8c77598d23"
+      }
+    ]
+  },
+  "received_changed_paths": [
+    ".github/workflows/rare-disease-orchestration.yml",
+    "_typos.toml",
+    "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+    "conductor/work-packages/WP-ASSURANCE-01.json",
+    "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+    "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+    "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+    "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+    "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+    "research/ci-plan.md",
+    "research/experiments/pipeline.json",
+    "research/experiments/rare-disease-orchestration.md",
+    "research/qualification/advisory-reranker-2026-12-17/expectations.json",
+    "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+    "research/qualification/study-pipeline-2026-12-18/README.md",
+    "research/qualification/study-pipeline-2026-12-18/catalogue-history-review.json",
+    "research/qualification/study-pipeline-2026-12-18/catalogue-main-69a7-receiving.json",
+    "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+    "research/qualification/study-pipeline-2026-12-18/current-main-receiving.json",
+    "research/qualification/study-pipeline-2026-12-18/historical-graph-fixture-receiving.json",
+    "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json",
+    "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json",
+    "research/qualification/study-pipeline-2026-12-18/privacy-tooling-receiving.json",
+    "research/qualification/study-pipeline-2026-12-18/private-output-receiving.json",
+    "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json",
+    "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+    "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
+    "research/qualification/study-pipeline-2026-12-18/storage-followthrough-review.json",
+    "research/qualification/study-pipeline-2026-12-18/storage-followthrough.json",
+    "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+    "research/study-evidence/studies.json",
+    "scripts/a02_supply_chain_audit.py",
+    "scripts/cii_renovate_readiness.py",
+    "scripts/historical_release_source.py",
+    "scripts/kabuki_benchmark_replay.py",
+    "scripts/kabuki_replay_outputs.py",
+    "scripts/rare_disease_batch.py",
+    "scripts/studies_orchestrator.py",
+    "scripts/tests/test_cii_renovate_readiness.py",
+    "scripts/tests/test_historical_release_source.py",
+    "scripts/tests/test_history_secrets.py",
+    "scripts/tests/test_kabuki_replay_outputs.py",
+    "scripts/tests/test_rare_disease_batch.py",
+    "scripts/tests/test_rare_disease_graph.py",
+    "scripts/tests/test_rare_disease_integration.py",
+    "scripts/tests/test_studies_orchestrator.py",
+    "scripts/tests/test_study_graph_sources.py",
+    "tools/hf-release/tests/test_pipeline.py"
+  ],
+  "released_reservations": [
+    {
+      "owner": "root",
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/studies_orchestrator.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/tests/test_studies_orchestrator.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": ".github/workflows/rare-disease-orchestration.yml",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/rare_disease_batch.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/README.md",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/experiments/rare-disease-orchestration.md",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/kabuki_benchmark_replay.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/private-output-receiving.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/study-evidence/studies.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/cii_renovate_readiness.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/tests/test_cii_renovate_readiness.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/a02_supply_chain_audit.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": ".github/workflows/ci.yml",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/hooks.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "scripts/tests/test_history_secrets.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/ci-plan.md",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/privacy-tooling-receiving.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "tools/hf-release/tests/test_pipeline.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/storage-followthrough.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/storage-followthrough-review.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/advisory-reranker-2026-12-17/expectations.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-history-review.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/current-main-receiving.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-main-69a7-receiving.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-graph-fixture-receiving.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "root",
+      "path": "_typos.toml",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_design",
+      "path": "scripts/tests/test_kabuki_benchmark_replay.py",
+      "reason": "serial_transfer_for_current_repair"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "scripts/kabuki_replay_outputs.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "scripts/tests/test_kabuki_replay_outputs.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "scripts/tests/test_rare_disease_batch.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "scripts/tests/test_rare_disease_graph.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "scripts/tests/test_rare_disease_integration.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "study_consumer_audit",
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "publisher_audit",
+      "path": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "publisher_audit",
+      "path": "research/experiments/pipeline.json",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "publisher_audit",
+      "path": "scripts/historical_release_source.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "publisher_audit",
+      "path": "scripts/tests/test_historical_release_source.py",
+      "reason": "completed_received_PR395_increment"
+    },
+    {
+      "owner": "publisher_audit",
+      "path": "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json",
+      "reason": "completed_received_PR395_increment"
+    }
+  ],
+  "reused_integrator": "root",
+  "parent_package_status": "active",
+  "scientific_execution_status": "held",
+  "scientific_admission": false,
+  "promotes_t03_results": false,
+  "promotes_t04_results": false,
+  "new_publication_authority": false,
+  "new_owner_device_qualification": false
+}

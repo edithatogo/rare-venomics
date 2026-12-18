@@ -1,0 +1,251 @@
+{
+  "schema_version": 1,
+  "record_type": "PR404_receiving_main_verification",
+  "status": "passed_technical_receiving",
+  "observed_at_utc": "2026-12-18 14:19:10 UTC",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 404,
+  "reviewed_head": "3aec355bea6a6c6d45e849a72cadcf5fac7b910b",
+  "qualified_base": "3027de0d91c26913823dd5ceef294dea3c0a0bd1",
+  "merge_candidate": "ad3272ab23486c2e4b494d1887be40a60046c751",
+  "receiving_main": "6d7bb8a28f1d709ae8340d7309be2186bfbc65c3",
+  "reviewed_and_received_tree": "a45f232858b0323437c065b6c11c59e19f0e077f",
+  "source_tree_sha256": "e75802c835815b83c2b528665de20e994b83c139271e50cb84c701537031f119",
+  "changed_blobs": {
+    "count": 14,
+    "all_match": true,
+    "evidence": "source-identity.json"
+  },
+  "actual_native_hook": {
+    "run_id": 50310238872,
+    "job_id": 155186370673,
+    "artifact_id": 17232829640,
+    "base": "3027de0d91c26913823dd5ceef294dea3c0a0bd1",
+    "candidate": "ad3272ab23486c2e4b494d1887be40a60046c751",
+    "tree": "a45f232858b0323437c065b6c11c59e19f0e077f",
+    "replay_commit": "a224e0f59669bab393ff54bab705ce28c2424d44",
+    "hook_passed": true,
+    "scope": "full",
+    "checks_passed": 44,
+    "checks_total": 44,
+    "not_applicable": [],
+    "failed": [],
+    "receipt": "native-receipt.json"
+  },
+  "main_strict": {
+    "run_id": 50312282513,
+    "job_id": 155193340320,
+    "artifact_id": 17233742785,
+    "source_revision": "6d7bb8a28f1d709ae8340d7309be2186bfbc65c3",
+    "source_tree_sha256": "e75802c835815b83c2b528665de20e994b83c139271e50cb84c701537031f119",
+    "route": "direct full verification on push; PR native-hook replay step skipped by event",
+    "scope": "full",
+    "checks_passed": 44,
+    "checks_total": 44,
+    "not_applicable": [],
+    "failed": [],
+    "dirty_paths": [],
+    "completed_at": "2026-12-18T14:18:06.960714+00:00",
+    "receipt": "main-receipt.json"
+  },
+  "pr_checks": {
+    "success": 18,
+    "failed": 0,
+    "pending": 0,
+    "evidence": "pr-checks-final.json"
+  },
+  "relevant_main_workflows": [
+    {
+      "id": 50312282629,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50312282435,
+      "name": "Assurance deterministic gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50312282290,
+      "name": "Scorecard supply-chain security",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50312282279,
+      "name": "A07 advisory reranker pilot",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50312283316,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50312282513,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "main_privacy": "passed",
+  "main_dependency_review": "skipped_by_push_event",
+  "patch_coverage": {
+    "percent": null,
+    "reason": "No lines with coverage information in this diff.",
+    "check": "passed",
+    "evidence": "main-patch-coverage.log"
+  },
+  "coverage": {
+    "python-coverage.xml": {
+      "version": "7.18.0",
+      "timestamp": "1797603415382",
+      "lines-valid": "49075",
+      "lines-covered": "48755",
+      "line-rate": "0.9935",
+      "branches-valid": "16324",
+      "branches-covered": "15992",
+      "branch-rate": "0.9797",
+      "complexity": "0"
+    },
+    "rust-coverage.xml": {
+      "branch-rate": "0",
+      "branches-covered": "0",
+      "branches-valid": "0",
+      "complexity": "0",
+      "line-rate": "0.8108314263920672",
+      "lines-covered": "1063",
+      "lines-valid": "1311",
+      "timestamp": "1797603469",
+      "version": "2.0.3"
+    },
+    "sesame-rust-coverage.xml": {
+      "branch-rate": "0",
+      "branches-covered": "0",
+      "branches-valid": "0",
+      "complexity": "0",
+      "line-rate": "0.9932493249324933",
+      "lines-covered": "2207",
+      "lines-valid": "2222",
+      "timestamp": "1797603475",
+      "version": "2.0.3"
+    }
+  },
+  "history": {
+    "counts_by_rule": {},
+    "detected_finding_count": 8,
+    "finding_count": 0,
+    "findings": [],
+    "mode": "full_history",
+    "reviewed_nonsecret_count": 8,
+    "scanner": "gitleaks",
+    "status": "reviewed_nonsecret",
+    "summary_truncated": false
+  },
+  "ownership_observation": {
+    "RD_package_blob": "57d4eb58f769b3d084309d36b217a3278212d5be",
+    "storage_package_blob": "b7a515bad66297dcb0bda351b73f236058f7f598",
+    "guide_blob": "a1f102fa08feb88a07df55123293b3a5923efb6f",
+    "guide_owner": "WP-RD-ORCHESTRATION-01/root",
+    "RD_package_record_reservation": "WP-T09-STORAGE-QUALIFICATION-01/root as received in PR404",
+    "metadata_written_by_this_receiving": false
+  },
+  "separate_downstream": {
+    "publisher_run_id": 50312282310,
+    "observed_status": "queued",
+    "publication_outcome": "not_received_in_this_bounded_code_ownership_receiving",
+    "not_a_required_code_ownership_gate": true
+  },
+  "limitations": [
+    "This record receives exact source identities, native-hook and main code gates; it does not grant scientific admission or qualify production storage performance.",
+    "Official owner-device acceptance remains false.",
+    "No ownership metadata, repository source, workflow, scientific threshold or publication action was changed by this read-only receiving.",
+    "The separately retained earlier PR406 guide-only run is historical and does not qualify an expanded candidate."
+  ],
+  "files": [
+    {
+      "path": "main-coverage-summary.json",
+      "bytes": 865,
+      "sha256": "1c4df864972001a6c3b47ea9f173ad6d8c64ccd4297d13578e28bc7ad12dac7b"
+    },
+    {
+      "path": "main-history-secrets.log",
+      "bytes": 226,
+      "sha256": "1bfb39fd323d0d3dbef4231dce9e61f2d941ba8fa643183683ec456b7b4524f6"
+    },
+    {
+      "path": "main-job-155193340320-excerpt.log",
+      "bytes": 1924,
+      "sha256": "b99ef00026677ce086f96f0454f3dfa5d89f9848ce8194b498623b5b417e8273"
+    },
+    {
+      "path": "main-observation-141910.json",
+      "bytes": 19618,
+      "sha256": "c352cff3f39c8d90f963e78b97829c36c526112f53d32982ef2a652354e970d4"
+    },
+    {
+      "path": "main-patch-coverage.log",
+      "bytes": 200,
+      "sha256": "10e8dde3954f94731f651d83f114620aac71def80922cb92b2373abe50edcc81"
+    },
+    {
+      "path": "main-receipt.json",
+      "bytes": 17971,
+      "sha256": "a824c1112fc624276839b310a6530efcf2fc4cfbfc9a79f7f06b0d0ede6b0f2a"
+    },
+    {
+      "path": "main-source-secrets.log",
+      "bytes": 133,
+      "sha256": "d870c7430dec3cc23309f63ff9cfa8c53c52bdf5e2c3c5e79c2e740d6ef7e3fd"
+    },
+    {
+      "path": "native-hook.json",
+      "bytes": 235,
+      "sha256": "887447718c5e917bf6694ccde08c52108669ca83bcea318bfeaba256e68f22b3"
+    },
+    {
+      "path": "native-hook.log",
+      "bytes": 3865,
+      "sha256": "c14572a57de68d4baf3eab5c7c1d9cf4696f42466013bc66b86a9025232121ee"
+    },
+    {
+      "path": "native-job-155186370673-excerpt.log",
+      "bytes": 2293,
+      "sha256": "a0844272982fdd291b297063c67c09b9772ed63e8fb718006d86e9ece93bd6a7"
+    },
+    {
+      "path": "native-patch-coverage.log",
+      "bytes": 200,
+      "sha256": "10e8dde3954f94731f651d83f114620aac71def80922cb92b2373abe50edcc81"
+    },
+    {
+      "path": "native-receipt.json",
+      "bytes": 19166,
+      "sha256": "06de4785e90d3034b5fb02a490abc9c87b61921264c9dbebd2ba2e8d8f565b77"
+    },
+    {
+      "path": "pr-checks-final.json",
+      "bytes": 5774,
+      "sha256": "9ff70e51e2a7257a3301916343c5f4c8e504319a3d901375e8fe0235e3d8224e"
+    },
+    {
+      "path": "pr404-main-6d7bb8a-strict.zip",
+      "bytes": 520635,
+      "sha256": "ff503ab9a8a67bdc06339078add4e85885804ac754585194897616e0a9d3b83e"
+    },
+    {
+      "path": "pr404-native-ad3272a.zip",
+      "bytes": 523072,
+      "sha256": "9a627b66ad22f8c78980db70c0b36544c87b61bec1fe6749053cb8f76cd5cba8"
+    },
+    {
+      "path": "source-identity.json",
+      "bytes": 3326,
+      "sha256": "665177c21f418a3a1465703948f0ca45e2fc4c583889dbf9fd8fd754ed217001"
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "schema_version": 1,
+  "record_type": "bounded_admission_and_replay_receiving_repair",
+  "package": "WP-RD-ORCHESTRATION-01",
+  "integration_base": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+  "status": "independently_reviewed_pending_full_candidate_and_hosted_receiving",
+  "source_sha256": {
+    "scripts/kabuki_benchmark_replay.py": "fba82ce878a86bf0ca41e117672652bfaa686058617449cde0da1e13bcea204e",
+    "scripts/kabuki_replay_outputs.py": "384c2300ae30871eda764e9b75ad317f29324949f6a0ad02d6458ed1bd2f4c96",
+    "scripts/t03_t04_qualification_runner.py": "403d3d6aa40e29423a6859eb8897ebf0e89b3735e7c0e840f19e28422e90ceea",
+    "scripts/tests/test_kabuki_benchmark_replay.py": "0ae4aa85b2cfdf1f890bcf5ef8300c63d5d5ec96e8bed25622c65609c223009d",
+    "scripts/tests/test_kabuki_replay_outputs.py": "d116deeea0fd1a1ba51575dda32f1a3b5605f99f26fd964dca17448dc6af5bf3",
+    "scripts/tests/test_t03_t04_qualification_runner.py": "3b5363c8c5bd1275eba0b8aa64e9b659552a4e0f2d2e235c13b5847f7d24fbcf"
+  },
+  "observed_defects": [
+    {
+      "component": "public_bundle_metadata",
+      "observation": "Non-digest protocol text and absent or empty control identities were admitted by the original metadata checker.",
+      "repair": "Reuse SHA-256 validation and require explicit non-empty native-control identity lists.",
+      "new_regression_subcases": 8
+    },
+    {
+      "component": "retained_kabuki_replay",
+      "observation": "Primary producer summary and independently reviewed completion summary differ in the final binary arithmetic representation. The completion already pins a review that exactly binds the producer receipt.",
+      "repair": "Receive that original completion-review-producer chain when supplied, in both live replay and portable output readback.",
+      "original_review_chains_received": 3
+    }
+  ],
+  "compatibility": {
+    "inventory_schema_version": 1,
+    "optional_model_key": "transfer_review",
+    "legacy_without_review": "unchanged_exact_producer_to_completion_gate",
+    "output_manifest_schema_version": 1,
+    "fresh_producer_summaries": "exact_retained_producer_equality",
+    "full_native_transfer_selection_and_session_bytes": "unchanged_exact_comparison",
+    "new_numeric_tolerance": false,
+    "historical_t03_t04_readme": "unchanged_accepted_evidence"
+  },
+  "actual_verification": {
+    "root_targeted_tests": {
+      "command": "PYTHONPATH=scripts:scripts/tests tools/hf-release/.venv/bin/python -m unittest test_kabuki_benchmark_replay test_kabuki_replay_outputs test_t03_t04_qualification_runner -v",
+      "tests": 76,
+      "status": "passed",
+      "log_sha256": "825993dcebbc894f64f98d15036f396dc1f097c54a19db3c6f6331ecbb958b76"
+    },
+    "ruff_check": "passed",
+    "ruff_format_check": "passed",
+    "runtime_independent_review": {
+      "filename": "runtime-independent-review.json",
+      "sha256": "798c122aba278ac41a17f190ccd6348af0bf6d0e671a38f721483e78b00e7044",
+      "affected_tests": 14,
+      "critical_guard_functions_ast_unchanged": 10,
+      "blocking_findings": 0
+    },
+    "public_guard_independent_review": {
+      "filename": "cross-disease-independent-review.json",
+      "sha256": "e3b0a90d592efd63bbed781ade3975014fb68a3e2d7f74608e722ad65a40cbbf",
+      "existing_tests": 10,
+      "blocking_findings": 0
+    },
+    "original_metadata_proof": {
+      "filename": "runtime-original-transfer-chain-proof.json",
+      "sha256": "4f6561421d3101ca6691b754837f30048903f4c8cc5f9f42927936894ed0b43d",
+      "native_fits": false,
+      "large_tables_read": false
+    },
+    "local_baseline": {
+      "source_revision": "0d32b63d28f00fbc7b822aef02c27ee8aedd7464",
+      "status": "failed",
+      "receipt_sha256": "defc5cb4994fefeadd5ed2f9d98e7f7edb15c78594b289dc37edf7b0305af0b7",
+      "source_paths_above_unchanged_at_new_base": true,
+      "causes": [
+        "required_Rust_tooling_missing",
+        "insufficient_disk_for_publisher_test_reserve",
+        "dependent_numerical_and_coverage_artifacts_missing"
+      ],
+      "source_and_full_history_secret_checks": "passed",
+      "full_candidate_hosted_receiving_required": true
+    },
+    "root_targeted_types": {
+      "status": "passed",
+      "errors": 0,
+      "warnings": 0,
+      "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+    },
+    "root_context_validation": {
+      "errors": 0,
+      "conflicts": 0
+    },
+    "root_advisory_verification": {
+      "tests": 40,
+      "status": "passed",
+      "development_contract_checks": {
+        "failed": 0,
+        "passed": 47,
+        "total": 47
+      },
+      "model_executed": false
+    }
+  },
+  "private_recovery_boundary": {
+    "previously_missing_original_objects_restored": 3,
+    "assay_links_verified": 40,
+    "discovery_assays": 22,
+    "replication_assays": 18,
+    "sample_and_design_files_reproduced_byte_exactly": 12,
+    "raw_archive_hash_and_size_matches_to_immutable_hub_nodes": 2,
+    "participant_specimen_family_identity_fields_populated": 0,
+    "remaining_original_objects": [
+      "detailed_adjudication",
+      "post_QC_design_receipt",
+      "coordinate_reference"
+    ],
+    "private_evidence_addendum_sha256": "5ae4fccebf7421be3c034ed53ecd86071ce847b2516cd6d1f2bd4e5ae113d170",
+    "private_rows_in_repository": false
+  },
+  "remaining_runtime_boundary": [
+    "original_launcher_layout_or_explicitly_received_relocation",
+    "pinned_native_environment",
+    "unchanged_memory_and_disk_headroom_checks"
+  ],
+  "scientific_admission": false,
+  "native_benchmark_replay_executed": false,
+  "cross_disease_inference_executed": false,
+  "graph_admission_changed": false,
+  "scientific_choices_changed": false,
+  "new_dataset_acquisition": false,
+  "additional_venom_mirroring": false,
+  "new_publication_authority": false,
+  "acceptance_boundary": "This implementation repairs receiving checks. It neither replaces missing source evidence nor qualifies a runtime, advances N1 or promotes scientific milestones. Original admission and completion records remain intact."
+}

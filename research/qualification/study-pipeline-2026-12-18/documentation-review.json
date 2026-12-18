@@ -1,0 +1,124 @@
+{
+  "blocking_content_findings": [],
+  "boundaries": {
+    "README_and_manifest_path_ownership_receiving_still_pending": true,
+    "broad_verification_rerun": false,
+    "native_inference": false,
+    "new_external_link_targets_added": false,
+    "original_acceptance_or_catalogue_mutated": false,
+    "publication": false,
+    "remote_external_links_reprobed": false,
+    "repository_or_remote_mutated": false,
+    "scientific_admission": false,
+    "source_checkout_remained_clean": true
+  },
+  "catalogue_example": {
+    "all_current_source_bindings_match": true,
+    "catalogue_sha256": "e099571f89e0ada40a0dd6f8e13442b522cc49bc57d2dc88e85fde93b87e95f1",
+    "current_source_bindings_checked": 12,
+    "guide_sha256": "49f78500ec229d9049aef57c4fa0bf490bfeeea75eda7f1238a08dad277fe716"
+  },
+  "evidence_method": "Existing Markdown health and software release checker/refresh functions; generator refresh redirected to an in-memory sink with a read-only staged-file overlay. Only this review JSON is written.",
+  "exact_scope": {
+    "guide": "Previously reviewed exact two-line filename/digest correction.",
+    "readme": "Remove six duplicate top badges; replace blanket published/implemented architecture assertions with verified release evidence and planned milestone language; add one local publication-evidence reference.",
+    "software_release_manifest": "Only README bytes and sha256 changed."
+  },
+  "markdown_receiving": [
+    {
+      "existing_checker": "scripts/a03_universal_health_preflight.py:_check_markdown_file",
+      "findings": [],
+      "path": "README.md"
+    },
+    {
+      "existing_checker": "scripts/a03_universal_health_preflight.py:_check_markdown_file",
+      "findings": [],
+      "path": "research/experiments/rare-disease-orchestration.md"
+    }
+  ],
+  "observed_at_utc": "2026-12-18T14:11:45.504464+00:00",
+  "readme_receiving": {
+    "all_new_local_targets_exist": true,
+    "all_six_removed_badges_duplicate_retained_lower_badges": true,
+    "architecture_quantitative_file_boundary_matches_track_spec": true,
+    "bibtex_blocks_byte_identical": true,
+    "canonical_milestone_source": {
+      "bytes": 103639,
+      "path": "/workspace/scratch/1841f241030e/rare-venomics-doc-receiving/conductor/dependencies.json",
+      "sha256": "ceccd6eb97a3c92c2a69258c600c17e91049d30ac2e5abe054c5f9edae43f659"
+    },
+    "canonical_milestones": {
+      "T00.modular_workflows": "planned",
+      "T08.factorial_analysis_pipeline": "planned",
+      "T08.layered_hybrid_graphrag": "planned",
+      "T08.silver_feature_lake": "planned",
+      "T09.complete_dataset_backup": "planned"
+    },
+    "new_local_link_targets": [
+      "research/experiments/source-dispositions.json",
+      "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json",
+      "conductor/tracks/t08-graphrag-factorial/index.md",
+      "conductor/dependencies.json"
+    ],
+    "old_badge_count": 16,
+    "publication_receipt": {
+      "path": "research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json",
+      "scientific_admission": false,
+      "sha256": "a7f056b02a0f8afc61f8e3903d76a688d0242622f563b14d863632c3f959651b",
+      "status": "complete_independent_publication_receiving"
+    },
+    "retained_badge_count": 10,
+    "software_assurance_and_citation_section_byte_identical": true,
+    "ten_lower_badges_unchanged": true,
+    "universal_backup_or_complete_graph_execution_claims_added": false
+  },
+  "record_type": "independent_staged_documentation_review",
+  "reviewer": "/root/runtime_execution",
+  "schema_version": 1,
+  "software_release_receiving": {
+    "changed_entries": [
+      {
+        "changed_keys": [
+          "bytes",
+          "sha256"
+        ],
+        "path": "README.md"
+      }
+    ],
+    "curated_file_count": 28,
+    "existing_check_tree_passed_on_read_only_staged_overlay": true,
+    "existing_refresh_output_captured_in_memory_equals_staged_manifest_bytes": true,
+    "file_list_version_scope_modes_rights_unchanged": true,
+    "guide_not_added_to_curated_software_release": true,
+    "no_generator_or_release_authority_change": true,
+    "schema_received": true,
+    "self_entry_null_identity_preserved": true,
+    "verifier_source": {
+      "bytes": 10480,
+      "path": "/workspace/scratch/1841f241030e/rare-venomics-doc-receiving/scripts/software_release.py",
+      "sha256": "08f9155fb744a45c2abb30ad1e2a7ae1201f572a1679e7355cd5a047d66061cc"
+    }
+  },
+  "source_revision": "3027de0d91c26913823dd5ceef294dea3c0a0bd1",
+  "staged_files": [
+    {
+      "base_sha256": "8a88b8da1047892a74cdca6bfea54aa23db5e291a39619ce0195ff72ac168648",
+      "candidate_bytes": 23835,
+      "candidate_sha256": "2bf492e245a338d0a2f5404a6ad19f4b0b41f4b5ba84c8f3c019559ecfef4dd6",
+      "path": "README.md"
+    },
+    {
+      "base_sha256": "cb17bedfa2ca48819cb79dbfdc385c77f40deff57453bdd17fa7732577ff3bab",
+      "candidate_bytes": 8401,
+      "candidate_sha256": "bc30284f63090b14efa9ddad0f0b51a0d882ce79b8c75e125894ef872ac97213",
+      "path": "software-release-manifest.json"
+    },
+    {
+      "base_sha256": "103dc42f76ed90ae7a03329fbd9b778770921fb9e7d220cdcdcad0a027bbb26f",
+      "candidate_bytes": 17384,
+      "candidate_sha256": "49f78500ec229d9049aef57c4fa0bf490bfeeea75eda7f1238a08dad277fe716",
+      "path": "research/experiments/rare-disease-orchestration.md"
+    }
+  ],
+  "status": "content_review_passed_pending_ownership_receiving_and_complete_candidate_gates"
+}

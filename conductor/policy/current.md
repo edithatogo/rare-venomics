@@ -181,3 +181,23 @@ become a separate paper. Combine, reframe as justified
 replication, retain as infrastructure or stop when novelty overlaps. Check live
 journal scope, categories, APCs, indexing and policies at submission; fit does
 not predict acceptance.
+
+## 18 December — hosted-only medallion and graph-first policy
+
+All workflows run on GitHub Actions and all eligible datasets are archived to
+Hugging Face Hub (`edithatogo/rare-venomics`) via OIDC, with zero local
+repository or dataset retention. Follow a strict medallion-first order:
+complete Bronze dataset backup (`T09.complete_dataset_backup`), harmonized
+Silver Parquet tables (`T08.silver_feature_lake`), and Layers 0–2 of the
+Layered Hybrid GraphRAG (`T08.layered_hybrid_graphrag`) before scaling
+automated factorial analyses (`T08.factorial_analysis_pipeline`).
+
+Separate Tier 1 `exploratory_atlas` execution (modality-compatible single
+datasets and Layer-1/Layer-2 anchor-bridged combinations, with explicit
+`not_applicable`/`held` receipts for unlinked pairs) from Tier 2
+protocol-frozen confirmatory studies (`N0–N3`). Hybrid GraphRAG guides
+discovery, pairing, and routing only; quantitative inference always reads
+immutable Hugging Face files directly and never computes over RAG summaries.
+See [the GraphRAG and factorial track][t08-graphrag-policy].
+
+[t08-graphrag-policy]: ../tracks/t08-graphrag-factorial/index.md

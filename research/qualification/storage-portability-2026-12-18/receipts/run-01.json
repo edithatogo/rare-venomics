@@ -1,0 +1,1971 @@
+{
+  "scope": "single-writer synthetic typed export and relocated replay; not production recovery or performance qualification",
+  "status": "pass",
+  "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+  "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+  "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+  "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+  "results": {
+    "jsonl_manifest": {
+      "native_fixture": {
+        "status": "pass",
+        "initial": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "after_append": {
+          "eligible_count": 201,
+          "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+        },
+        "after_qc_correction": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+        },
+        "rows_after_replay": 1001,
+        "idempotence": "application same-key/same-content preflight; replay performs no write",
+        "partial_update": "application rejected unpaired staged rows; frozen manifest unchanged",
+        "nullable_annotation": "pass; existing identifiers/query preserved",
+        "fresh_process_old_freeze": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "freeze": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/jsonl_manifest/r0.json",
+        "schema_evolution": "new immutable file version; no in-place update"
+      },
+      "native_fixture_wall_seconds": 0.528018,
+      "states": {
+        "frozen": {
+          "native_read_wall_seconds": 0.00435,
+          "export_wall_seconds": 0.014499,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/jsonl_manifest/frozen/manifest.json",
+            "manifest_sha256": "06ed2403858a0495c322d63fb01046c9d4474dbc9442cccd5877a4955e25ca6d",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "5d7f76691988c00121dcc9e4c5f5e9a6c8c82a3623feceb37b52ed2b57215c00",
+            "candidate": "jsonl_manifest",
+            "state": "frozen"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1000,
+              "qc": 1000
+            },
+            "row_sha256": {
+              "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+              "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/jsonl_manifest/frozen/manifest.json",
+              "--manifest-sha256",
+              "06ed2403858a0495c322d63fb01046c9d4474dbc9442cccd5877a4955e25ca6d",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "5d7f76691988c00121dcc9e4c5f5e9a6c8c82a3623feceb37b52ed2b57215c00",
+              "--candidate",
+              "jsonl_manifest",
+              "--state",
+              "frozen",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.316915,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"jsonl_manifest\", \"state\": \"frozen\", \"source_sha256\": \"5d7f76691988c00121dcc9e4c5f5e9a6c8c82a3623feceb37b52ed2b57215c00\", \"summary\": {\"row_counts\": {\"assays\": 1000, \"qc\": 1000}, \"row_sha256\": {\"assays\": \"a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f\", \"qc\": \"3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        },
+        "current": {
+          "native_read_wall_seconds": 0.005128,
+          "export_wall_seconds": 0.012129,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/jsonl_manifest/current/manifest.json",
+            "manifest_sha256": "11cd06577e73694e71ccdb8f16fd5afb275620ea32497a241a847970ced982d9",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "2d04391a2142f75f984e9cf8c4dd134d33b41c63e91b778ba2bdf2d0903d8b5c",
+            "candidate": "jsonl_manifest",
+            "state": "current"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1001,
+              "qc": 1001
+            },
+            "row_sha256": {
+              "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+              "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "annotation",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/jsonl_manifest/current/manifest.json",
+              "--manifest-sha256",
+              "11cd06577e73694e71ccdb8f16fd5afb275620ea32497a241a847970ced982d9",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "2d04391a2142f75f984e9cf8c4dd134d33b41c63e91b778ba2bdf2d0903d8b5c",
+              "--candidate",
+              "jsonl_manifest",
+              "--state",
+              "current",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.255281,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"jsonl_manifest\", \"state\": \"current\", \"source_sha256\": \"2d04391a2142f75f984e9cf8c4dd134d33b41c63e91b778ba2bdf2d0903d8b5c\", \"summary\": {\"row_counts\": {\"assays\": 1001, \"qc\": 1001}, \"row_sha256\": {\"assays\": \"c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c\", \"qc\": \"67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"annotation\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        }
+      }
+    },
+    "duckdb_parquet_manifest": {
+      "native_fixture": {
+        "status": "pass",
+        "initial": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "after_append": {
+          "eligible_count": 201,
+          "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+        },
+        "after_qc_correction": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+        },
+        "rows_after_replay": 1001,
+        "idempotence": "application same-key/same-content preflight; replay performs no write",
+        "partial_update": "application rejected unpaired staged rows; frozen manifest unchanged",
+        "nullable_annotation": "pass; existing identifiers/query preserved",
+        "fresh_process_old_freeze": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "freeze": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/duckdb_parquet_manifest/r0.json",
+        "schema_evolution": "new immutable file version; no in-place update"
+      },
+      "native_fixture_wall_seconds": 2.693991,
+      "states": {
+        "frozen": {
+          "native_read_wall_seconds": 0.006652,
+          "export_wall_seconds": 0.014807,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/frozen/manifest.json",
+            "manifest_sha256": "11da89f32efd7f4057091646e0caec144cef1a539b5da3a1498a836e71accba6",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "a1f436c8499d51321bb31ff59a0f7bce2df233401b3cf257b4fa1d5543596e15",
+            "candidate": "duckdb_parquet_manifest",
+            "state": "frozen"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1000,
+              "qc": 1000
+            },
+            "row_sha256": {
+              "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+              "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/frozen/manifest.json",
+              "--manifest-sha256",
+              "11da89f32efd7f4057091646e0caec144cef1a539b5da3a1498a836e71accba6",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "a1f436c8499d51321bb31ff59a0f7bce2df233401b3cf257b4fa1d5543596e15",
+              "--candidate",
+              "duckdb_parquet_manifest",
+              "--state",
+              "frozen",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.248558,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"duckdb_parquet_manifest\", \"state\": \"frozen\", \"source_sha256\": \"a1f436c8499d51321bb31ff59a0f7bce2df233401b3cf257b4fa1d5543596e15\", \"summary\": {\"row_counts\": {\"assays\": 1000, \"qc\": 1000}, \"row_sha256\": {\"assays\": \"a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f\", \"qc\": \"3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        },
+        "current": {
+          "native_read_wall_seconds": 0.009551,
+          "export_wall_seconds": 0.013996,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+            "manifest_sha256": "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+            "candidate": "duckdb_parquet_manifest",
+            "state": "current"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1001,
+              "qc": 1001
+            },
+            "row_sha256": {
+              "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+              "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "annotation",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+              "--manifest-sha256",
+              "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+              "--candidate",
+              "duckdb_parquet_manifest",
+              "--state",
+              "current",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.226501,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"duckdb_parquet_manifest\", \"state\": \"current\", \"source_sha256\": \"4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7\", \"summary\": {\"row_counts\": {\"assays\": 1001, \"qc\": 1001}, \"row_sha256\": {\"assays\": \"c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c\", \"qc\": \"67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"annotation\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        }
+      }
+    },
+    "pyiceberg_sqlite": {
+      "native_fixture": {
+        "status": "pass",
+        "initial": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "after_append": {
+          "eligible_count": 201,
+          "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+        },
+        "after_qc_correction": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+        },
+        "rows_after_replay": 1001,
+        "idempotence": "application same-key/same-content preflight; not exactly-once or concurrent guarantee",
+        "partial_update": "mixed latest snapshots observed; application coherence check rejects; old freeze readable",
+        "nullable_annotation": "pass; native nullable string schema evolution",
+        "fresh_process_old_freeze": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "freeze": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/pyiceberg_sqlite/freeze.json",
+        "catalog_scope": "PyIceberg SQLite development catalogue, single writer",
+        "retention": "study-freeze tags created; expiry/physical cleanup not exercised"
+      },
+      "native_fixture_wall_seconds": 5.369933,
+      "states": {
+        "frozen": {
+          "native_read_wall_seconds": 0.05261,
+          "export_wall_seconds": 0.010321,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/pyiceberg_sqlite/frozen/manifest.json",
+            "manifest_sha256": "fa9a28d4ce951f48591d943ef994f56552d45f403fa96971ae2a1a9cfefa0d9d",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "eb6bdf26bc282b122c5e77bdbcd9956812753988f5c0db77bfa5dac73920cdb9",
+            "candidate": "pyiceberg_sqlite",
+            "state": "frozen"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1000,
+              "qc": 1000
+            },
+            "row_sha256": {
+              "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+              "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/pyiceberg_sqlite/frozen/manifest.json",
+              "--manifest-sha256",
+              "fa9a28d4ce951f48591d943ef994f56552d45f403fa96971ae2a1a9cfefa0d9d",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "eb6bdf26bc282b122c5e77bdbcd9956812753988f5c0db77bfa5dac73920cdb9",
+              "--candidate",
+              "pyiceberg_sqlite",
+              "--state",
+              "frozen",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.566955,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"pyiceberg_sqlite\", \"state\": \"frozen\", \"source_sha256\": \"eb6bdf26bc282b122c5e77bdbcd9956812753988f5c0db77bfa5dac73920cdb9\", \"summary\": {\"row_counts\": {\"assays\": 1000, \"qc\": 1000}, \"row_sha256\": {\"assays\": \"a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f\", \"qc\": \"3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        },
+        "current": {
+          "native_read_wall_seconds": 0.044389,
+          "export_wall_seconds": 0.011369,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/pyiceberg_sqlite/current/manifest.json",
+            "manifest_sha256": "26f9dea110e7c278ee464bef3d7265185ae81a9b03f5f709d4a6f64889f37007",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "7837e00890ad0e485ce2251ef73ad64e47376f8e35b89241e98b260f2d42a6b4",
+            "candidate": "pyiceberg_sqlite",
+            "state": "current"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1001,
+              "qc": 1001
+            },
+            "row_sha256": {
+              "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+              "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "annotation",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/pyiceberg_sqlite/current/manifest.json",
+              "--manifest-sha256",
+              "26f9dea110e7c278ee464bef3d7265185ae81a9b03f5f709d4a6f64889f37007",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "7837e00890ad0e485ce2251ef73ad64e47376f8e35b89241e98b260f2d42a6b4",
+              "--candidate",
+              "pyiceberg_sqlite",
+              "--state",
+              "current",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.326515,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"pyiceberg_sqlite\", \"state\": \"current\", \"source_sha256\": \"7837e00890ad0e485ce2251ef73ad64e47376f8e35b89241e98b260f2d42a6b4\", \"summary\": {\"row_counts\": {\"assays\": 1001, \"qc\": 1001}, \"row_sha256\": {\"assays\": \"c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c\", \"qc\": \"67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"annotation\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        }
+      }
+    },
+    "ducklake_local": {
+      "native_fixture": {
+        "status": "pass",
+        "initial": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "after_append": {
+          "eligible_count": 201,
+          "ordered_ids_sha256": "89dbb89834e7e9eb29c68fb57e091a72ea7f13188c057e93605619dc0f9f0413"
+        },
+        "after_qc_correction": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+        },
+        "rows_after_replay": 1001,
+        "idempotence": "application same-key/same-content preflight; not database-enforced uniqueness",
+        "partial_update": "uncommitted assay-only insert invisible to second connection; ROLLBACK restored pair",
+        "nullable_annotation": "pass; native ADD COLUMN VARCHAR",
+        "fresh_process_old_freeze": {
+          "eligible_count": 200,
+          "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+        },
+        "freeze": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/ducklake_local/freeze.json",
+        "extension": [
+          [
+            "ducklake",
+            "08089b16dc",
+            "core"
+          ]
+        ],
+        "catalog_scope": "local DuckDB catalogue; one process/writer",
+        "retention": "old snapshot queried; snapshot expiry/cleanup not exercised"
+      },
+      "native_fixture_wall_seconds": 5.651503,
+      "states": {
+        "frozen": {
+          "native_read_wall_seconds": 0.666655,
+          "export_wall_seconds": 0.011198,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/ducklake_local/frozen/manifest.json",
+            "manifest_sha256": "4e8b9aee2d8378af98ca7ba034c26d008ad72f7efb92c660bc6406d4fa09554b",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "d22dea5f30bd75966a41698b32c5557cf7bc64adfb35d3e37246a07b3bf431ed",
+            "candidate": "ducklake_local",
+            "state": "frozen"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1000,
+              "qc": 1000
+            },
+            "row_sha256": {
+              "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+              "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/ducklake_local/frozen/manifest.json",
+              "--manifest-sha256",
+              "4e8b9aee2d8378af98ca7ba034c26d008ad72f7efb92c660bc6406d4fa09554b",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "d22dea5f30bd75966a41698b32c5557cf7bc64adfb35d3e37246a07b3bf431ed",
+              "--candidate",
+              "ducklake_local",
+              "--state",
+              "frozen",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.240825,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"ducklake_local\", \"state\": \"frozen\", \"source_sha256\": \"d22dea5f30bd75966a41698b32c5557cf7bc64adfb35d3e37246a07b3bf431ed\", \"summary\": {\"row_counts\": {\"assays\": 1000, \"qc\": 1000}, \"row_sha256\": {\"assays\": \"a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f\", \"qc\": \"3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        },
+        "current": {
+          "native_read_wall_seconds": 1.020081,
+          "export_wall_seconds": 0.019646,
+          "pins": {
+            "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/ducklake_local/current/manifest.json",
+            "manifest_sha256": "7131977eca88cd2b864f7fda423699b8c1de374e1e1bb82c9a69a5e1484b23ad",
+            "verifier_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+            "source_sha256": "9d0efdff35e42854babc90865d9ee5c93700dd3800389e32efcca7ca0cd8cd3f",
+            "candidate": "ducklake_local",
+            "state": "current"
+          },
+          "summary": {
+            "row_counts": {
+              "assays": 1001,
+              "qc": 1001
+            },
+            "row_sha256": {
+              "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+              "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+            },
+            "schemas": {
+              "assays": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "participant_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "disease",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "tissue",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "annotation",
+                  "type": "string",
+                  "nullable": true
+                }
+              ],
+              "qc": [
+                {
+                  "name": "assay_id",
+                  "type": "string",
+                  "nullable": true
+                },
+                {
+                  "name": "qc_pass",
+                  "type": "bool",
+                  "nullable": true
+                }
+              ]
+            },
+            "eligibility": {
+              "eligible_count": 200,
+              "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+            }
+          },
+          "fresh_process": {
+            "command": [
+              "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+              "-B",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+              "--source-qualifier",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+              "--read",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/ducklake_local/current/manifest.json",
+              "--manifest-sha256",
+              "7131977eca88cd2b864f7fda423699b8c1de374e1e1bb82c9a69a5e1484b23ad",
+              "--verifier-sha256",
+              "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+              "--source-sha256",
+              "9d0efdff35e42854babc90865d9ee5c93700dd3800389e32efcca7ca0cd8cd3f",
+              "--candidate",
+              "ducklake_local",
+              "--state",
+              "current",
+              "--unavailable-native-root",
+              "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+            ],
+            "wall_seconds": 0.308352,
+            "returncode": 0,
+            "stdout": "{\"status\": \"pass\", \"candidate\": \"ducklake_local\", \"state\": \"current\", \"source_sha256\": \"9d0efdff35e42854babc90865d9ee5c93700dd3800389e32efcca7ca0cd8cd3f\", \"summary\": {\"row_counts\": {\"assays\": 1001, \"qc\": 1001}, \"row_sha256\": {\"assays\": \"c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c\", \"qc\": \"67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313\"}, \"schemas\": {\"assays\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"participant_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"disease\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"tissue\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"annotation\", \"type\": \"string\", \"nullable\": true}], \"qc\": [{\"name\": \"assay_id\", \"type\": \"string\", \"nullable\": true}, {\"name\": \"qc_pass\", \"type\": \"bool\", \"nullable\": true}]}, \"eligibility\": {\"eligible_count\": 200, \"ordered_ids_sha256\": \"b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4\"}}, \"native_source_unavailable\": true}\n",
+            "stderr": ""
+          }
+        }
+      }
+    }
+  },
+  "source_records": {
+    "jsonl_manifest": {
+      "frozen": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "jsonl_manifest",
+        "state": "frozen",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/jsonl_manifest/r0.json",
+          "manifest_sha256": "61b72c64233af25f9ced8788079fa451a8041cebfa61378351320fc16bd57f69",
+          "manifest_revision": "r0"
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1000,
+            "qc": 1000
+          },
+          "row_sha256": {
+            "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+            "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+          }
+        }
+      },
+      "current": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "jsonl_manifest",
+        "state": "current",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/jsonl_manifest/r3.json",
+          "manifest_sha256": "11dcdbdae04e88dafb4eadf4cdb64231fc0cb8f509abff974331c1829459e771",
+          "manifest_revision": "r3"
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1001,
+            "qc": 1001
+          },
+          "row_sha256": {
+            "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+            "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "annotation",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+          }
+        }
+      }
+    },
+    "duckdb_parquet_manifest": {
+      "frozen": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "duckdb_parquet_manifest",
+        "state": "frozen",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/duckdb_parquet_manifest/r0.json",
+          "manifest_sha256": "d5e43db7df1ea8ea648cd5d4dfaae09818fded27e541ff4674f29311db832439",
+          "manifest_revision": "r0"
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1000,
+            "qc": 1000
+          },
+          "row_sha256": {
+            "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+            "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+          }
+        }
+      },
+      "current": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "duckdb_parquet_manifest",
+        "state": "current",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "manifest": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/duckdb_parquet_manifest/r2.json",
+          "manifest_sha256": "eea3b64842b50c9509edd0559702f68d2f139348d406ab21b19a085c6e3f6816",
+          "schema_evolved_assays": {
+            "path": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/duckdb_parquet_manifest/nullable-annotation.parquet",
+            "sha256": "dd745c64cc95e4c7b96e4b07aa722e9f8872c4e9bbe9aa93760b6e57f837b422",
+            "base_manifest_assays_not_used": true
+          },
+          "manifest_revision": "r2"
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1001,
+            "qc": 1001
+          },
+          "row_sha256": {
+            "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+            "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "annotation",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+          }
+        }
+      }
+    },
+    "pyiceberg_sqlite": {
+      "frozen": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "pyiceberg_sqlite",
+        "state": "frozen",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "catalog_uri": "sqlite:////workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/pyiceberg_sqlite/catalog.sqlite",
+          "tables": {
+            "assays": {
+              "uuid": "ec4deed6-fbe7-46de-9507-402734b5edfe",
+              "snapshot_id": 1543531357607399572,
+              "schema_id": 0,
+              "selected_columns": [
+                "assay_id",
+                "participant_id",
+                "disease",
+                "tissue"
+              ],
+              "metadata_location": "file:///workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/pyiceberg_sqlite/warehouse/research/assays/metadata/00004-02d39c6f-c2c8-4bc0-86a0-9b21a3db66d0.metadata.json"
+            },
+            "qc": {
+              "uuid": "57ff6e94-da69-4f31-9079-6bb38d8e258c",
+              "snapshot_id": 1866986093268256956,
+              "schema_id": 0,
+              "selected_columns": [
+                "assay_id",
+                "qc_pass"
+              ],
+              "metadata_location": "file:///workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/pyiceberg_sqlite/warehouse/research/qc/metadata/00004-990f6237-3867-49c8-a713-6f84909014a8.metadata.json"
+            }
+          }
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1000,
+            "qc": 1000
+          },
+          "row_sha256": {
+            "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+            "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+          }
+        }
+      },
+      "current": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "pyiceberg_sqlite",
+        "state": "current",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "catalog_uri": "sqlite:////workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/pyiceberg_sqlite/catalog.sqlite",
+          "tables": {
+            "assays": {
+              "uuid": "ec4deed6-fbe7-46de-9507-402734b5edfe",
+              "snapshot_id": 81109315813861864,
+              "schema_id": 1,
+              "selected_columns": [
+                "assay_id",
+                "participant_id",
+                "disease",
+                "tissue",
+                "annotation"
+              ],
+              "metadata_location": "file:///workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/pyiceberg_sqlite/warehouse/research/assays/metadata/00004-02d39c6f-c2c8-4bc0-86a0-9b21a3db66d0.metadata.json"
+            },
+            "qc": {
+              "uuid": "57ff6e94-da69-4f31-9079-6bb38d8e258c",
+              "snapshot_id": 6892109373795800051,
+              "schema_id": 0,
+              "selected_columns": [
+                "assay_id",
+                "qc_pass"
+              ],
+              "metadata_location": "file:///workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/pyiceberg_sqlite/warehouse/research/qc/metadata/00004-990f6237-3867-49c8-a713-6f84909014a8.metadata.json"
+            }
+          }
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1001,
+            "qc": 1001
+          },
+          "row_sha256": {
+            "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+            "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "annotation",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+          }
+        }
+      }
+    },
+    "ducklake_local": {
+      "frozen": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "ducklake_local",
+        "state": "frozen",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "catalog_path": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/ducklake_local/catalog.ducklake",
+          "snapshot_id": 1
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1000,
+            "qc": 1000
+          },
+          "row_sha256": {
+            "assays": "a4f38daf31cf7f565255c77e8fdf7a6e46877b448cddca5f489ae03400bbf18f",
+            "qc": "3bfa53079b555da2eef426ca18c2cffbd60c923a19443d900f4724296ee4bfc2"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "44170900bb5192323b37823e32053683cad7f62ba4e505c7a64b91acf7eba942"
+          }
+        }
+      },
+      "current": {
+        "qualifier_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+        "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+        "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+        "fixture_sha256": "bb2b5d80a9c3dddd1b2d0d7a8b70d38bdee7e72e6232fbffa571188725b0cd94",
+        "candidate": "ducklake_local",
+        "state": "current",
+        "native_root": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native",
+        "native_state": {
+          "catalog_path": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native/ducklake_local/catalog.ducklake",
+          "snapshot_id": 4
+        },
+        "expected_rows": {
+          "row_counts": {
+            "assays": 1001,
+            "qc": 1001
+          },
+          "row_sha256": {
+            "assays": "c8b80c815c3a46d492a0d37cd02b669f7ac8ee761c138c31ab1a6fbb33d9824c",
+            "qc": "67e4923b3cfe8c193a578681e61f5d35911fb339b5e51dfc200ba39841710313"
+          },
+          "schemas": {
+            "assays": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "participant_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "disease",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "tissue",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "annotation",
+                "type": "string",
+                "nullable": true
+              }
+            ],
+            "qc": [
+              {
+                "name": "assay_id",
+                "type": "string",
+                "nullable": true
+              },
+              {
+                "name": "qc_pass",
+                "type": "bool",
+                "nullable": true
+              }
+            ]
+          },
+          "eligibility": {
+            "eligible_count": 200,
+            "ordered_ids_sha256": "b3e077f658daab3353bbbc9ec8bca523386d4096da968363db29367d705290a4"
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Only the existing synthetic assay/QC fixture; no molecular arrays, rights or scientific admission.",
+    "Native data is read before its generated paths are temporarily moved; only ordinary exported files are relocated.",
+    "No native catalogue relocation/rebuild, snapshot expiry, garbage collection, compaction or process-kill recovery.",
+    "Wall times include setup/validation where stated; no performance or storage ranking.",
+    "Source, manifest and verifier pins are supplied by the caller; this is not an arbitrary-input security service."
+  ],
+  "source_receipt_sha256": "69feda906eeeeee7ccf894a47dcd3f5ef84a9df1d282448b691ce4bdc8c384f8",
+  "fresh_process_environment_override": {
+    "RV_STORAGE_EXTENSION_DIRECTORY": "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/missing-extension"
+  },
+  "controls": [
+    {
+      "name": "corrupt_part",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/corrupt_part/manifest.json",
+        "--manifest-sha256",
+        "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "export part checksum differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 294, in read_export\n    require(\n    ~~~~~~~^\n        path.stat().st_size == item[\"size_bytes\"] and file_sha(path) == item[\"sha256\"],\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"export part checksum differs\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: export part checksum differs\n",
+      "wall_seconds": 0.292044,
+      "passed": true
+    },
+    {
+      "name": "missing_part",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/missing_part/manifest.json",
+        "--manifest-sha256",
+        "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "missing or linked export part",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 293, in read_export\n    require(path.is_file() and not path.is_symlink(), \"missing or linked export part\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: missing or linked export part\n",
+      "wall_seconds": 0.236935,
+      "passed": true
+    },
+    {
+      "name": "swapped_frozen_qc_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/swapped_frozen_qc_rehashed/manifest.json",
+        "--manifest-sha256",
+        "e241591b8657687ec22b2b405d07ce848415afe80292d3f3f9075544d116741f",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "incoherent assay/QC key sets",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 306, in read_export\n    _, summary = check_rows(source, rows, args.state)\n                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 114, in check_rows\n    ids = source.eligible(ordered[\"assays\"], ordered[\"qc\"])\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py\", line 97, in eligible\n    raise ValueError(\"incoherent assay/QC key sets\")\nValueError: incoherent assay/QC key sets\n",
+      "wall_seconds": 0.238233,
+      "passed": true
+    },
+    {
+      "name": "participant_change_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/participant_change_rehashed/manifest.json",
+        "--manifest-sha256",
+        "a5a647ea1327272415d178aa9fc0afb873093cbbe0bfc41cbd5add57a0881034",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "complete row semantics differ",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 306, in read_export\n    _, summary = check_rows(source, rows, args.state)\n                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 117, in check_rows\n    require(\n    ~~~~~~~^\n        ordered[name] == sorted(expected[name], key=lambda row: row[\"assay_id\"]),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"complete row semantics differ: \" + name,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: complete row semantics differ: assays\n",
+      "wall_seconds": 0.68289,
+      "passed": true
+    },
+    {
+      "name": "duplicate_id_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/duplicate_id_rehashed/manifest.json",
+        "--manifest-sha256",
+        "7d3772d6d21994cab1f5d37644a818562193e5bc13a8a8d724e0367aeb388dd5",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "duplicate assay key",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 306, in read_export\n    _, summary = check_rows(source, rows, args.state)\n                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 114, in check_rows\n    ids = source.eligible(ordered[\"assays\"], ordered[\"qc\"])\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py\", line 95, in eligible\n    raise ValueError(\"duplicate assay key\")\nValueError: duplicate assay key\n",
+      "wall_seconds": 0.378028,
+      "passed": true
+    },
+    {
+      "name": "null_boolean_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/null_boolean_rehashed/manifest.json",
+        "--manifest-sha256",
+        "78acfe32f00cc4d9dcbdbcaa0b0053f1fd40e2db359c2c3e5a31b64b14bcc41c",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "row value type differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 306, in read_export\n    _, summary = check_rows(source, rows, args.state)\n                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 112, in check_rows\n    require(valid, \"row value type differs: \" + name + \".\" + key)\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: row value type differs: qc.qc_pass\n",
+      "wall_seconds": 0.39365,
+      "passed": true
+    },
+    {
+      "name": "string_boolean_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/string_boolean_rehashed/manifest.json",
+        "--manifest-sha256",
+        "dab0f2babcd629b13c3eabedc1f1b4e19b7cf8376f799b92e8e87b06cf21cbb9",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "export Arrow schema differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 301, in read_export\n    require(\n    ~~~~~~~^\n        table.schema.equals(expected_schema, check_metadata=True), \"export Arrow schema differs\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: export Arrow schema differs\n",
+      "wall_seconds": 0.314309,
+      "passed": true
+    },
+    {
+      "name": "annotation_null_type_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/annotation_null_type_rehashed/manifest.json",
+        "--manifest-sha256",
+        "24208a374c75663107d92990b3f6e5bfed799b74be11a920d55f57a88d40fbde",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "export Arrow schema differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 301, in read_export\n    require(\n    ~~~~~~~^\n        table.schema.equals(expected_schema, check_metadata=True), \"export Arrow schema differs\"\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: export Arrow schema differs\n",
+      "wall_seconds": 0.221938,
+      "passed": true
+    },
+    {
+      "name": "annotation_value_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/annotation_value_rehashed/manifest.json",
+        "--manifest-sha256",
+        "e40a6ae9236ca9b2a1ebf68dfc9c1015feb365736f5b6de7b74041fbe758e03f",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "complete row semantics differ",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 306, in read_export\n    _, summary = check_rows(source, rows, args.state)\n                 ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 117, in check_rows\n    require(\n    ~~~~~~~^\n        ordered[name] == sorted(expected[name], key=lambda row: row[\"assay_id\"]),\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"complete row semantics differ: \" + name,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: complete row semantics differ: assays\n",
+      "wall_seconds": 0.629442,
+      "passed": true
+    },
+    {
+      "name": "changed_source_identity_rehashed",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/controls/changed_source_identity_rehashed/manifest.json",
+        "--manifest-sha256",
+        "661ff79bc1175b2c44269fcdfc734112e9daef5a6c9a6d0f068929c9a16e70c6",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "c7b245a618ffa14905b32194b0cd1f4ae3932be5eda3c0ed77beb27bbaa7fa58",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "source qualifier identity differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 272, in read_export\n    require(provenance[\"qualifier_sha256\"] == SOURCE_SHA256, \"source qualifier identity differs\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: source qualifier identity differs\n",
+      "wall_seconds": 0.115741,
+      "passed": true
+    },
+    {
+      "name": "wrong_manifest_pin",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+        "--manifest-sha256",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "export manifest pin differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 256, in read_export\n    require(file_sha(args.read) == args.manifest_sha256, \"export manifest pin differs\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: export manifest pin differs\n",
+      "wall_seconds": 0.109363,
+      "passed": true
+    },
+    {
+      "name": "wrong_verifier_pin",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+        "--manifest-sha256",
+        "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+        "--verifier-sha256",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "verifier pin differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 254, in read_export\n    require(file_sha(Path(__file__).resolve()) == args.verifier_sha256, \"verifier pin differs\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: verifier pin differs\n",
+      "wall_seconds": 0.102379,
+      "passed": true
+    },
+    {
+      "name": "wrong_source_pin",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+        "--manifest-sha256",
+        "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "source record pin differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 268, in read_export\n    require(\n    ~~~~~~~^\n        source.digest(provenance) == manifest[\"source_sha256\"] == args.source_sha256,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"source record pin differs\",\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: source record pin differs\n",
+      "wall_seconds": 0.086131,
+      "passed": true
+    },
+    {
+      "name": "wrong_state",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+        "--manifest-sha256",
+        "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "frozen",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "export state differs",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 694, in main\n    print(json.dumps(read_export(source, args)))\n                     ~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 261, in read_export\n    require(\n    ~~~~~~~^\n        manifest[\"candidate\"] == args.candidate and manifest[\"state\"] == args.state,\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        \"export state differs\",\n        ^^^^^^^^^^^^^^^^^^^^^^^\n    )\n    ^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: export state differs\n",
+      "wall_seconds": 0.130696,
+      "passed": true
+    },
+    {
+      "name": "missing_manifest_pin",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "read requires",
+      "returncode": 2,
+      "stdout": "",
+      "stderr": "usage: qualify_portability.py [-h] (--output OUTPUT | --read READ)\n                              [--source-qualifier SOURCE_QUALIFIER]\n                              [--manifest-sha256 MANIFEST_SHA256]\n                              [--verifier-sha256 VERIFIER_SHA256]\n                              [--source-sha256 SOURCE_SHA256]\n                              [--candidate {jsonl_manifest,duckdb_parquet_manifest,pyiceberg_sqlite,ducklake_local}]\n                              [--state {frozen,current}]\n                              [--unavailable-native-root UNAVAILABLE_NATIVE_ROOT]\nqualify_portability.py: error: read requires manifest/verifier/source pins, candidate and state\n",
+      "wall_seconds": 0.088294,
+      "passed": true
+    },
+    {
+      "name": "optimized_reader",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "-O",
+        "-B",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "--read",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/relocated-exports/duckdb_parquet_manifest/current/manifest.json",
+        "--manifest-sha256",
+        "222f55aa21004dbd132537c9baaca0fe207605f11826f33df9ab37e2b09a87ea",
+        "--verifier-sha256",
+        "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+        "--source-sha256",
+        "4441184b6d9ec0570489ba75346a0cd3b43672b465a76640c8b03fc7109a1db7",
+        "--candidate",
+        "duckdb_parquet_manifest",
+        "--state",
+        "current",
+        "--unavailable-native-root",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01/native"
+      ],
+      "expected_error": "requires enabled assertions",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 667, in main\n    raise RuntimeError(\"qualification requires enabled assertions; remove -O/PYTHONOPTIMIZE\")\nRuntimeError: qualification requires enabled assertions; remove -O/PYTHONOPTIMIZE\n",
+      "wall_seconds": 0.177052,
+      "passed": true
+    },
+    {
+      "name": "existing_output",
+      "command": [
+        "/workspace/scratch/4f67a8f15965/storage-portability-runtime/bin/python",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+        "--output",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/artifacts/storage-portability/run-01",
+        "--source-qualifier",
+        "/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-evolution-2026-12-18/qualify_storage.py"
+      ],
+      "expected_error": "output directory already exists",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "Traceback (most recent call last):\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 700, in <module>\n    sys.exit(main())\n             ~~~~^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 696, in main\n    return generate(source, source_path, args.output.resolve())\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 503, in generate\n    require(not output.exists(), \"output directory already exists\")\n    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/4f67a8f15965/rare-venomics-storage-continuation/research/qualification/storage-portability-2026-12-18/qualify_portability.py\", line 41, in require\n    raise ValueError(message)\nValueError: output directory already exists\n",
+      "wall_seconds": 0.14142,
+      "passed": true
+    }
+  ],
+  "generated_native_sources_restored": true
+}

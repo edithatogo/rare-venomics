@@ -264,3 +264,13 @@ genetic unrelatedness certification is not a blanket source-intake condition.
 Raw redistribution remains separately held on the received null-license
 evidence. The existing trusted publisher receives reviewed metadata/code only,
 with zero scientific consumers and no automatic analysis admission.
+
+## 18 December — animal/venom GraphRAG layer and factorial tranche
+
+- [ ] Complete Hugging Face backup (`T09.complete_dataset_backup`), represent
+  animal/venom (`V02`) modalities as a distinct GraphRAG layer
+  (`T08.layered_hybrid_graphrag`), and require verified linkage edges before
+  cross-layer `venom_proteomics` factorial combinations run: see [the
+  GraphRAG and factorial track][t08-graphrag-v02].
+
+[t08-graphrag-v02]: ../t08-graphrag-factorial/index.md

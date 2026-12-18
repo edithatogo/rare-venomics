@@ -258,11 +258,22 @@ standard boundaries, not universal production conformance.
 
 GitHub contains code, reviewed metadata, contracts and reproducibility evidence;
 [Hugging Face](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
-stores only separately cleared data releases. Native molecular matrices stay in
-suitable formats rather than being forced into a clinical CDM. The existing
+stores separately cleared releases with immutable manifests and checksum
+readback. The [source dispositions](research/experiments/source-dispositions.json)
+distinguish selected originals, source-linked material and holds; [publication
+receiving evidence][published-inputs] records the files verified on the Hub.
+
+The [medallion expansion](conductor/tracks/t08-graphrag-factorial/index.md)
+is planned. Its [canonical milestones](conductor/dependencies.json) cover
+complete eligible dataset backup, a harmonized Silver feature lake, layered
+hybrid GraphRAG and modular factorial analysis workflows. The planned graph
+will guide discovery and routing; quantitative analyses will read immutable
+files directly. Native molecular matrices stay in suitable formats rather
+than being forced into a clinical CDM. The existing
 [limma-rust](https://github.com/edithatogo/limma-rust) fork owns its numerical
 implementation; this repository owns exact input and receiving qualification.
-See the [integration contract](research/repository-integration.md).
+See the [integration contract](research/repository-integration.md) and the
+[medallion layout](research/medallion-layout.md).
 
 ## Explore the project
 
@@ -339,6 +350,24 @@ using [CITATION.cff](CITATION.cff); the [software release
 guide](research/software-release.md) describes versioned archival and DOI steps.
 Imported material and data retain their separate rights.
 
+### How to cite
+
+> Mordaunt, D. (2026). *Rare Venomics* (v0.1.0-alpha.1). Zenodo.
+> <https://doi.org/10.5281/zenodo.25273637>
+
+```bibtex
+@software{mordaunt_2026_rare_venomics,
+  author       = {Mordaunt, Dylan},
+  title        = {Rare Venomics},
+  version      = {0.1.0-alpha.1},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25273637},
+  url          = {https://github.com/edithatogo/rare-venomics}
+}
+```
+
 ## Development and reproducibility
 
 Use **Rust > Julia > Python > R** among scientifically appropriate
@@ -395,6 +424,7 @@ continuity.
 [n1-status]: conductor/tracks/t07-backend-qualification/n1.md
 [canonical-history]: research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 [t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
+[published-inputs]: research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json
 [cpg-results]: research/qualification/kabuki-cpg-completion-2026-12-10.md
 [pr203-receiving]: <https://github.com/edithatogo/rare-venomics/pull/203>
 

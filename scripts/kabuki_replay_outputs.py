@@ -124,6 +124,13 @@ def _proofs(output: Path, document: Record, entries: list[Record]) -> None:
                 entry["admission_sha256"],
                 entry["n1_sha256"],
             )
+        if "transfer_review" in item:
+            _copy(
+                output,
+                _proof(model, "transfer.review.json"),
+                Path(item["transfer_review"]["path"]),
+                item["transfer_review"]["sha256"],
+            )
         _copy(
             output,
             _proof(model, "transfer.wrapper.json"),
@@ -164,16 +171,7 @@ def _accepted(output: Path, inventory_pin: str) -> tuple[Record, Record]:
     completion: Record = ep.load(completion_path)[0]
     inventory_path = ep.regular(output, f"{CONTEXT}/inventory.json")
     ep.require(qc.digest(inventory_path) == ep.sha(inventory_pin), "reviewed inventory changed")
-    document: Record = ep.mapping(
-        ep.load(inventory_path)[0], {"schema_version", "scope", "global_discovery_gate", "models"}
-    )
-    ep.require(
-        type(document["schema_version"]) is int
-        and document["schema_version"] == 1
-        and document["scope"] == replay.SCOPE
-        and [row["model"] for row in document["models"]] == list(replay.MODELS),
-        "replay model inventory differs",
-    )
+    document = replay.validated_inventory(ep.load(inventory_path)[0])
     ep.require(
         qc.digest(ep.regular(output, f"{CONTEXT}/global-discovery-gate.json"))
         == document["global_discovery_gate"]["sha256"]
@@ -396,34 +394,28 @@ def _complete(output: Path, manifest: Record, receipt: Record) -> None:
         )
     completion, document = _accepted(output, manifest["input_inventory_sha256"])
     for item in document["models"]:
-        ep.mapping(item, replay.MODEL_KEYS)
         for role in ROLES:
             _native(output, completion, item, role)
         model = item["model"]
         original_path = ep.regular(output, _proof(model, "transfer.wrapper.json"))
-        ep.require(
-            qc.digest(original_path) == item["transfer_receipt_sha256"],
-            "retained transfer receipt differs",
+        original = replay.receive_transfer_proof(
+            completion,
+            model,
+            ep.regular(output, _proof(model, "transfer.review.json"))
+            if "transfer_review" in item
+            else None,
+            item["transfer_review"]["sha256"] if "transfer_review" in item else None,
+            original_path,
+            item["transfer_receipt_sha256"],
         )
-        original: Record = ep.load(original_path)[0]
         fresh = _json(output, f"{model}-transfer/receipt.local.json")
-        expected = {
-            row["observation_family"]: {
-                key: value
-                for key, value in row.items()
-                if key not in {"model", "observation_family"}
-            }
-            for row in completion["transfer_cells"]
-            if row["model"] == model
-        }
-        ep.require(set(expected) == set(FAMILIES), "complete accepted transfer family required")
-        for wrapper in (original, fresh):
-            ep.require(
-                wrapper["model"] == model
-                and wrapper["status"] == "completed_pending_independent_summary_review"
-                and wrapper["families"] == expected,
-                "accepted transfer summary differs",
-            )
+        expected = original["families"]
+        ep.require(
+            fresh["model"] == model
+            and fresh["status"] == "completed_pending_independent_summary_review"
+            and fresh["families"] == expected,
+            "accepted transfer summary differs",
+        )
         for family in FAMILIES:
             name = f"{family}-transfer.tsv"
             pin = qc.digest(ep.regular(output, f"{model}-transfer/{name}"))

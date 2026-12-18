@@ -4,6 +4,7 @@ import copy
 import csv
 import io
 import json
+import math
 import os
 import shutil
 import sys
@@ -40,6 +41,7 @@ class PrivateReplayOutputs(unittest.TestCase):
             "protocol_sha256": "1" * 64,
             "runtime_measurements": [],
             "transfer_cells": [],
+            "transfer_receipts": [],
             "cells": [],
         }
         for model in replay.MODELS:
@@ -48,7 +50,7 @@ class PrivateReplayOutputs(unittest.TestCase):
         self.write(gate, {"scope": "invented discovery acceptance fixture"})
         self.completion["all_six_discovery_gate_sha256"] = replay.qc.digest(gate)
         self.document = {
-            "schema_version": 1,
+            "schema_version": replay.INVENTORY_VERSION,
             "scope": replay.SCOPE,
             "global_discovery_gate": self.pin(gate),
             "models": self.models,
@@ -303,6 +305,35 @@ class PrivateReplayOutputs(unittest.TestCase):
                 "transfer_receipt_sha256": replay.qc.digest(transfer / "receipt.local.json"),
             }
         )
+        transfer_review = folder / "transfer.review.json"
+        self.write(
+            transfer_review,
+            {
+                "schema_version": 1,
+                "model": model,
+                "source_commit": self.completion["source_commit"],
+                "scope": "independent_summary_arithmetic_no_new_models_or_biological_tests",
+                "status": "independent_transfer_summary_accepted",
+                "absolute_arithmetic_bound": 1e-12,
+                "new_models_fitted": False,
+                "empirical_bayes_priors_reestimated": False,
+                "all_selected_rows_received": True,
+                "literal_copied_fields_and_selection_order_exact": True,
+                "transfer_receipt_sha256": item["transfer_receipt_sha256"],
+                "families": {
+                    family: {"status": "passed", "summary": summary}
+                    for family, summary in families.items()
+                },
+            },
+        )
+        item["transfer_review"] = self.pin(transfer_review)
+        self.completion["transfer_receipts"].append(
+            {
+                "model": model,
+                "evidence_name": transfer_review.name,
+                "sha256": item["transfer_review"]["sha256"],
+            }
+        )
         entry["transfer_root"] = transfer
         shutil.copytree(transfer, self.output / f"{model}-transfer")
         self.models.append(item)
@@ -343,12 +374,85 @@ class PrivateReplayOutputs(unittest.TestCase):
         self.assertIsNone(result["execution_graph_revision"])
         self.assertEqual([len(study["estimates"]) for study in result["studies"]], [6, 6])
         self.assertFalse(any(Path(row["path"]).name == "M.tsv" for row in result["objects"]))
+        self.assertTrue(
+            all(
+                f"replay-context/{model}/transfer.review.json"
+                in {row["path"] for row in result["objects"]}
+                for model in replay.MODELS
+            )
+        )
         self.assertEqual((self.output / "output-manifest.json").stat().st_mode & 0o777, 0o600)
         other = self.root / "other/data/silver/copied-replay"
         shutil.copytree(self.output, other)
         shutil.rmtree(self.root / "original")
         self.inventory.unlink()
         self.assertEqual(receiving.verify(other, result, root=self.root / "other"), result)
+
+    def bind_reviewed_representation_fixture(self):
+        item = self.models[0]
+        review_path = Path(item["transfer_review"]["path"])
+        review = json.loads(review_path.read_text())
+        summary = review["families"]["primary"]["summary"]
+        summary["direction_agreement"] = math.nextafter(summary["direction_agreement"], 0.0)
+        self.write(review_path, review)
+        item["transfer_review"] = self.pin(review_path)
+        self.completion["transfer_receipts"][0]["sha256"] = item["transfer_review"]["sha256"]
+        self.completion["transfer_cells"][0].update(summary)
+        completion_path = self.root / replay.COMPLETION
+        self.write(completion_path, self.completion)
+        completion_pin = replay.qc.digest(completion_path)
+        self.enterContext(patch.object(replay, "COMPLETION_SHA256", completion_pin))
+        self.write(self.inventory, self.document)
+        self.inventory_pin = replay.qc.digest(self.inventory)
+        self.pins.update(
+            {
+                review_path: replay.qc.digest(review_path),
+                completion_path: completion_pin,
+                self.inventory: self.inventory_pin,
+            }
+        )
+        self.receipt.update(
+            inventory_sha256=self.inventory_pin, accepted_completion_sha256=completion_pin
+        )
+        self.write(self.output / "replay.local.json", self.receipt)
+
+    def test_portable_readback_preserves_reviewed_and_producer_summary_representations(self):
+        self.bind_reviewed_representation_fixture()
+        result = self.seal()
+        self.assertEqual(result["status"], "passed")
+        shutil.rmtree(self.root / "original")
+        self.inventory.unlink()
+        self.assertEqual(receiving.verify(self.output, result, root=self.root), result)
+
+    def test_missing_review_cannot_receive_different_producer_summary(self):
+        self.bind_reviewed_representation_fixture()
+        del self.document["models"][0]["transfer_review"]
+        self.write(self.inventory, self.document)
+        self.inventory_pin = replay.qc.digest(self.inventory)
+        self.pins[self.inventory] = self.inventory_pin
+        self.receipt["inventory_sha256"] = self.inventory_pin
+        self.write(self.output / "replay.local.json", self.receipt)
+        result = self.seal()
+        self.assertEqual(result["status"], "failed")
+        self.assertIn("complete_replay_receiving_failed", result["replay"]["reason_codes"])
+
+    def test_legacy_v1_exact_summaries_still_receive_and_read_back(self):
+        for item in self.document["models"]:
+            del item["transfer_review"]
+        self.write(self.inventory, self.document)
+        self.inventory_pin = replay.qc.digest(self.inventory)
+        self.pins[self.inventory] = self.inventory_pin
+        self.receipt["inventory_sha256"] = self.inventory_pin
+        self.write(self.output / "replay.local.json", self.receipt)
+        result = self.seal()
+        self.assertEqual(self.document["schema_version"], 1)
+        self.assertEqual(result["status"], "passed")
+        self.assertFalse(
+            any(row["path"].endswith("transfer.review.json") for row in result["objects"])
+        )
+        shutil.rmtree(self.root / "original")
+        self.inventory.unlink()
+        self.assertEqual(receiving.verify(self.output, result, root=self.root), result)
 
     def test_failed_and_held_attempts_are_sealed_without_original_contracts(self):
         for status in ("failed", "held"):
@@ -526,6 +630,7 @@ class PrivateReplayOutputs(unittest.TestCase):
             ("replay-context/primary/discovery.review.tsv", "independent receiving"),
             ("primary-transfer/primary-transfer.tsv", "retained transfer"),
             ("replay-context/primary/discovery.wrapper.json", "accepted wrapper"),
+            ("replay-context/primary/transfer.review.json", "review is not the accepted benchmark"),
         ):
             with self.subTest(relative=relative):
                 target = self.output / relative
@@ -633,7 +738,7 @@ class PrivateReplayOutputs(unittest.TestCase):
         self.write(receipt_path, receipt)
         result["replay"]["receipt_sha256"] = replay.qc.digest(receipt_path)
         self.rehash(result)
-        with self.assertRaisesRegex(ValueError, "reconstructed full transfer"):
+        with self.assertRaisesRegex(ValueError, "accepted transfer producer receipt differs"):
             receiving.verify(self.output, result, root=self.root)
 
     def test_missing_optional_graph_is_preserved_as_unexecuted_context(self):

@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "base_revision": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+  "decision": "Continue the existing storage package; preserve its accepted first phase and keep 100 package records.",
+  "prior_storage": {
+    "pull_request": 392,
+    "received_main": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "receiving_record": "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+    "receiving_record_sha256": "cd2c50826443d3df28c739ac7645715a4186cecc80ffe4291d19a5d93372ff34"
+  },
+  "prior_followthrough": {
+    "pull_request": 395,
+    "received_main": "0d32b63d28f00fbc7b822aef02c27ee8aedd7464",
+    "strict_run": 50290592555,
+    "strict_checks_passed": 44,
+    "assurance_run": 50290593203,
+    "assurance_jobs_passed": 10,
+    "publisher_run": 50290592667,
+    "verified_input_releases": 47,
+    "evidence_archive": "rare-venomics-storage-delivery-evidence-2026-12-18.zip",
+    "library_version": 4,
+    "archive_sha256": "fb0a1f0871ddc6fd00af5b1b8d5de9b7f68890351b0296757b3ef7d47ab68591"
+  },
+  "current_integration": {
+    "pull_request": 400,
+    "received_main": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+    "head": "ea4b6d11f100f62b35ccd7f32b993a4e8a732150"
+  },
+  "open_pr_observation": {
+    "number": 401,
+    "head": "5453764d57885423d542c29f16866da8b6dc4196",
+    "paths": [
+      "scripts/t02_regional_pathway_inference.py"
+    ],
+    "overlaps_continuation": false,
+    "scope": "Observation during initial continuation audit; recheck before staging and receiving."
+  },
+  "package_count": 100,
+  "serial_transfers": [
+    {
+      "path": "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+      "from": "WP-RD-ORCHESTRATION-01/root",
+      "to": "WP-T09-STORAGE-QUALIFICATION-01/root",
+      "reason": "Prior storage closure is received; return this package metadata for the owner-directed continuation."
+    },
+    {
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "from": "WP-RD-ORCHESTRATION-01/root",
+      "to": "WP-T09-STORAGE-QUALIFICATION-01/root",
+      "reason": "Temporary metadata-only handoff reservation; preserve all other RD scope and active status."
+    }
+  ],
+  "original_package_sha256": {
+    "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json": "90b34238320aef7ff3616566c3a3f690a7c924fc857115de6f04cb75a5935b4b",
+    "conductor/work-packages/WP-RD-ORCHESTRATION-01.json": "7cc9f30752a8ca9f6be0bbd8bb0f1a7c185016b5dcb425f3211ab687e20c9d15"
+  },
+  "preservation": [
+    "Original storage qualifier, all first-phase evidence and receiving-main record remain byte-identical.",
+    "No Conductor milestone or scientific readiness change.",
+    "No package-count limit change or new package record.",
+    "Only the new portability folder and current storage decision pointer are implemented."
+  ],
+  "review": "Read-only current-main/path audit by /root/medallion_audit; current worktree source independently compared to base by root."
+}

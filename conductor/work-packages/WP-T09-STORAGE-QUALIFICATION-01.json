@@ -1,22 +1,26 @@
 {
   "id": "WP-T09-STORAGE-QUALIFICATION-01",
-  "objective": "Qualify the medallion storage decision against existing immutable file contracts and a bounded synthetic comparison of direct Parquet, DuckLake and Iceberg; retain the current production backend unless a named workload satisfies prospective adoption criteria.",
-  "status": "received",
+  "objective": "Qualify the medallion storage decision against existing immutable file contracts and a bounded synthetic comparison of direct Parquet, DuckLake and Iceberg; retain the current production backend unless a named workload satisfies prospective adoption criteria. Continue the received assessment by qualifying portable typed exports of original and corrected synthetic states, relocation and fresh-process replay with native source paths unavailable.",
+  "status": "review",
   "milestones": [
     "T08.api_catalogue",
     "T09.hf_publication",
     "T09.metadata_publication"
   ],
   "integrator": "root",
-  "branch": "feat/t09-storage-qualification-20261218",
-  "pull_request": 392,
+  "branch": "feat/t09-storage-portability-20261218",
+  "pull_request": 404,
   "acceptance": [
     "Audit existing immutable input, unchanged-analysis reuse, study-freeze, output and publisher responsibilities without creating a second catalogue, ingestion ledger or orchestrator.",
     "Correct current medallion/interoperability/data documentation while preserving dated receipts, scientific admission and canonical milestone authority.",
     "Retain reproducible synthetic metadata qualification for file manifests, DuckDB/Parquet, PyIceberg/SQLite and DuckLake with exact versions, application-versus-engine distinctions, failures and explicit untested production requirements.",
     "Replay the existing focused identity/freeze/output tests; independently review the architecture and optional replay artifact, fix supported findings and bind evidence.",
     "Keep optional qualification libraries out of the default runtime/lock and current publisher. Select no production service, bucket, migration or paid infrastructure.",
-    "Require actual installed-hook replay on the exact current-base candidate, Strict CI and all applicable protected checks, changed-blob verification and receiving-main evidence before delivery."
+    "Require actual installed-hook replay on the exact current-base candidate, Strict CI and all applicable protected checks, changed-blob verification and receiving-main evidence before delivery.",
+    "Preserve all accepted first-phase source/evidence; compare complete typed assay/QC rows, schemas, nulls and ordered eligible identifiers in original and corrected exports from all four existing candidates.",
+    "Export to ordinary Parquet and checksum manifests, relocate only new disposable outputs, and verify in a fresh process while original generated native source paths are unavailable.",
+    "Retain actual corrupt/missing/mixed-state/schema adverse controls, descriptive per-stage timings, exact runtime/source identities and independent review; grant no native catalogue disaster-recovery, snapshot-expiry, production-performance or scientific qualification.",
+    "Continue this same work package under the 100-record limit, with narrow serial metadata handoffs and no changes to historical milestone readiness."
   ],
   "context": [
     "AGENTS.md",
@@ -28,18 +32,16 @@
     "research/medallion-layout.md",
     "research/interoperability.md",
     "research/storage-evolution-2026-12-18.md",
-    "research/experiments/pipeline.json"
+    "research/experiments/pipeline.json",
+    "research/qualification/storage-portability-2026-12-18/README.md",
+    "research/qualification/storage-evolution-2026-12-18/README.md"
   ],
   "writers": [
     {
       "owner": "root",
       "paths": [
-        "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
-        "research/medallion-layout.md",
-        "research/interoperability.md",
-        "data/README.md",
         "research/storage-evolution-2026-12-18.md",
-        "research/qualification/storage-evolution-2026-12-18/"
+        "research/qualification/storage-portability-2026-12-18/"
       ]
     }
   ],
@@ -185,6 +187,63 @@
       "path": "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
       "sha256": "cd2c50826443d3df28c739ac7645715a4186cecc80ffe4291d19a5d93372ff34",
       "source_sha": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/ownership.json",
+      "sha256": "6b2e44f8f3f04240e25c4035598b2d759465050e3b4f6eacab3cac0a13473594"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-portability-2026-12-18/README.md",
+      "sha256": "d7c1b3b8758752763355c0a51709f099a3a852f39864e0a6f61369205a0bcf42"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+      "sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/baseline.json",
+      "sha256": "7a785121f6755c12a65bb6840e479e9823c90ee98d4e0a43348461757a0fadac"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/pyarrow-only-replay.json",
+      "sha256": "7a52e8480cfb220f11bb8b200ec6a1be34ce6c8c3c5a4fb6857ad505165972d7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/run-01-command.json",
+      "sha256": "20166a4a4526b13e61ff45dd4871112c1820355065e888d5abc9889d677f3734"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/run-01.json",
+      "sha256": "66a3b04480bd46ae016b8245eeeb92bd76c3596999092d464056a1ce56dfd8c7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/runtime.json",
+      "sha256": "55e2431d15d2bb689c094c7e6fefc7f1f72fafe1136b619d952218b2f8032006"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/storage-portability-2026-12-18/reviews/review.json",
+      "sha256": "2c385e987e7bbf042d0befcda75d41603f688fccacb649ec9021330a39223ca9",
+      "source_sha": "65522a0eff70d2c639aee93b93cb1ee1c3f1025d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/storage-portability-2026-12-18/reviews/review.md",
+      "sha256": "0203113f52d83acaca081581989b0e9bc6ae348de0ba73716d970f32551069c0",
+      "source_sha": "65522a0eff70d2c639aee93b93cb1ee1c3f1025d"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/current-main-18eef.json",
+      "sha256": "6cb449e2aec2b582c251341051092caea2c6f95c48419bdbee1ac3688bd340a5"
     }
   ],
   "exclusions": [
@@ -192,6 +251,8 @@
     "No new storage service, Spark runtime, scheduler, ingestion/publishing implementation, credentials, Hub bucket or public source release.",
     "A tiny local synthetic fixture is not a production performance, distributed concurrency, recovery, retention or numerical qualification.",
     "Related graph/orchestrator/Searchright changes remain with their existing packages and PRs.",
-    "Independent agents inspect source and evidence read-only; one root integrator owns this repository delta."
+    "Independent agents inspect source and evidence read-only; one root integrator owns this repository delta.",
+    "The original PR392 phase and PR395 source-integrity follow-through remain accepted. Active status now records only this owner-requested portability continuation. Do not re-reserve or edit the old qualifier/evidence folder; the existing receiving-main.json reservation remains with RD. Independent draft contributions are received serially by the sole root repository writer.",
+    "PR404 is received on main6d7bb8a with the identical a45f2328 tree, all fourteen changed blobs and full44/44 PR native-hook and main verification recorded in research/qualification/study-pipeline-2026-12-18/pr404-receiving.json. Only the RD package-record reservation and this metadata edit path transfer serially to WP-RD-ORCHESTRATION-01/root for PR406 documentation receiving. Preserve this storage package status, original evidence, all implementation reservations, qualification limits and wider scientific/storage scope; this handoff introduces no backend or publication change."
   ]
 }
