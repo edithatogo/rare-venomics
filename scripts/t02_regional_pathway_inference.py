@@ -685,7 +685,7 @@ def write_transfer_receipt(
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / "transfer-receipt.json"
 
-    transfer_regions = []
+    transfer_regions: list[dict[str, object]] = []
     for r in region_results:
         if r["status"] == "tested" and r["discovery"] and r["replication"]:
             disc_sel = 1 if r["discovery"]["p_brown"] <= 0.05 else 0
@@ -708,7 +708,7 @@ def write_transfer_receipt(
                 }
             )
 
-    transfer_pathways = []
+    transfer_pathways: list[dict[str, object]] = []
     for p in pathway_results:
         if p["status"] == "tested" and p["discovery"] and p["replication"]:
             disc_sel = 1 if p["discovery"]["p_camera"] <= 0.05 else 0
