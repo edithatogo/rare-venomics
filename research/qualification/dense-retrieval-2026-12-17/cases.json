@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "evaluation_scope": "development_queries_from_public_packages",
+  "independent_holdout": false,
+  "items": [
+    {
+      "id": "repeated-sampling",
+      "title": "Repeated blood draws must not inflate the participant count",
+      "current_text": "Find the previous work on longitudinal measurements during early immunotherapy, incomplete observations and confounding between collection time and processing batch.",
+      "relevant_ids": [
+        "package:WP-T06-PGX-REPLAY-QC-01"
+      ]
+    },
+    {
+      "id": "shared-comparators",
+      "title": "Disease comparisons reuse the same healthy volunteers",
+      "current_text": "Several patient groups share one comparison group. I need the implementation that accounts for dependence between effect estimates instead of treating these contrasts as independent.",
+      "relevant_ids": [
+        "package:WP-T03-SHARED-CONTROL-01"
+      ]
+    },
+    {
+      "id": "incremental-pooling",
+      "title": "An extra study has arrived after the first pooled analysis",
+      "current_text": "Which implementation checks that updating a regional hierarchical estimate with another study agrees with fitting all studies together, and contrasts this with simply averaging waves?",
+      "relevant_ids": [
+        "package:WP-T04-INCREMENTAL-REFIT-01"
+      ]
+    },
+    {
+      "id": "harmful-priors",
+      "title": "Borrowed biological information makes predictions worse",
+      "current_text": "Find the work that removes annotation sources one at a time and detects when knowledge-driven shrinkage hurts performance relative to simpler pooling or separate estimates.",
+      "relevant_ids": [
+        "package:WP-T04-NEG-TRANSFER-GUARD-01"
+      ]
+    },
+    {
+      "id": "cohort-overlap",
+      "title": "One person appears in more than one disease dataset",
+      "current_text": "We need to reconcile assay identifiers with participants, detect repeated donors across cohorts and preserve the version of the disease vocabulary used during intake.",
+      "relevant_ids": [
+        "package:WP-T01-MULTIDISEASE-INTAKE-01"
+      ]
+    },
+    {
+      "id": "more-modalities",
+      "title": "Do extra molecular measurements justify collecting them?",
+      "current_text": "Locate the benchmark that asks whether adding multi-omic predictors improves out-of-fold prediction beyond existing models on the same participant and family grouped test splits.",
+      "relevant_ids": [
+        "package:WP-T05-N2-INCREMENTAL-INFO-01"
+      ]
+    },
+    {
+      "id": "preprocessing-rollback",
+      "title": "A late preprocessing error leaves partial outputs behind",
+      "current_text": "Find the implementation that makes D, P and B preprocessing behave as one transaction, preserving the original evidence if any stage fails.",
+      "relevant_ids": [
+        "package:WP-T07-DPB-ATOMIC-01"
+      ]
+    },
+    {
+      "id": "backend-agreement",
+      "title": "Two numerical backends disagree on significance",
+      "current_text": "Which qualification compares blinded summaries between implementations, empirical-Bayes moderation and the final multiple-testing decisions?",
+      "relevant_ids": [
+        "package:WP-T07-BACKEND-PARITY-01"
+      ]
+    },
+    {
+      "id": "duplicate-publication",
+      "title": "A source record has conflicting identifiers and uncertain reuse terms",
+      "current_text": "Find the metadata audit for bibliographic completeness, duplicate records, retraction status and source rights across the clinical and venomics qualification evidence.",
+      "relevant_ids": [
+        "package:WP-V01-SOURCE-METADATA-AUDIT-01"
+      ]
+    },
+    {
+      "id": "animal-identities",
+      "title": "Several assay files may refer to the same snake",
+      "current_text": "Locate the bounded source qualification for nine Crotalus animals that distinguishes specimens from measurements and retains exact links without redistributing raw data.",
+      "relevant_ids": [
+        "package:WP-V02-CROTALUS-SOURCE-01"
+      ]
+    },
+    {
+      "id": "ci-precedent",
+      "title": "Need the workflow monitor that checks complete shell blocks",
+      "current_text": "Find the hosted operational telemetry implementation that audits action revisions, job permissions and expressions spanning multiple lines, then checks a captured workflow-run inventory against its digest.",
+      "relevant_ids": [
+        "package:WP-A07-HOSTED-TELEMETRY-01"
+      ]
+    },
+    {
+      "id": "exact-package-control",
+      "title": "Resume WP-T02-REGIONAL-PATHWAY-01",
+      "current_text": "Load the named work package and its existing regional analysis evidence.",
+      "relevant_ids": [
+        "package:WP-T02-REGIONAL-PATHWAY-01"
+      ]
+    },
+    {
+      "id": "second-exact-control",
+      "title": "Context for WP-V01-REFERENCE-01",
+      "current_text": "Retrieve this exact identifier even if other packages discuss similar clinical reference material.",
+      "relevant_ids": [
+        "package:WP-V01-REFERENCE-01"
+      ]
+    },
+    {
+      "id": "unjudged-short-input",
+      "title": "It failed again",
+      "current_text": "There is not enough detail here to identify a particular historical package.",
+      "relevant_ids": []
+    },
+    {
+      "id": "unjudged-unrelated-request",
+      "title": "Change the colour of the landing page",
+      "current_text": "I would like a different background colour and larger navigation icons.",
+      "relevant_ids": []
+    }
+  ]
+}

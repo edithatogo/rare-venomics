@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "kind": "independent_inline_javascript_arithmetic_cross_check",
+  "python_candidate_executed": false,
+  "repository": "edithatogo/rare-venomics",
+  "source_base_revision": "667667dccb4d8f0466f816364540aaa9dd173aba",
+  "input_git_blob": "375a97c662470348ec9e416da97e65888e8c4886",
+  "input_sha256_previously_verified": "d2c738b643a0c98df7eaba323b925f8a740c1331f4adb939db2823d6d09ee711",
+  "observed_at": "2026-12-10T20:38:55Z",
+  "captured_rows": 302,
+  "commit_groups": 183,
+  "eligible_rows": 291,
+  "excluded_rows": 11,
+  "cutoff_utc": "2026-12-07T21:00:50.000Z",
+  "purged_groups": 0,
+  "warmup_rows": 143,
+  "evaluation_rows": 148,
+  "evaluation_failures": 16,
+  "failure_workflows": [
+    ".github/workflows/repository-assurance.yml"
+  ],
+  "scores": {
+    "workflow_rate": {
+      "brier_score": 0.05542178027879748,
+      "log_loss": 0.2086820762680788
+    },
+    "markov": {
+      "brier_score": 0.03889857330848798,
+      "log_loss": 0.17238805311591834
+    }
+  },
+  "qualification_scope": "Exploratory reference arithmetic only; does not qualify Python implementation, performance, causal effects, neural models or scientific milestones."
+}
