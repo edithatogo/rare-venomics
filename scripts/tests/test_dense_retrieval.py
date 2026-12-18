@@ -216,6 +216,48 @@ class RetrievalTests(unittest.TestCase):
             dense.retrieve(corpus, queries, receipt)
 
 
+    def test_invalid_corpus_and_query_contracts(self) -> None:
+        for field, value, message in (
+            ("schema_version", 2, "Unsupported schema"),
+            ("documents", [], "Invalid documents count"),
+            ("documents", ["invalid"], "Invalid documents row"),
+        ):
+            corpus, _, _ = fixture()
+            corpus[field] = value
+            with self.subTest(field=field), self.assertRaisesRegex(ValueError, message):
+                dense.validate_corpus(dense.sealed(corpus, "corpus_sha256"))
+        corpus, queries, _ = fixture()
+        corpus["documents"][0]["kind"] = "unsupported"
+        with self.assertRaisesRegex(ValueError, "Invalid document kind"):
+            dense.validate_corpus(dense.sealed(corpus, "corpus_sha256"))
+        queries["evaluation_scope"] = "unsupported"
+        with self.assertRaisesRegex(ValueError, "public development"):
+            dense.validate_queries(dense.sealed(queries, "queries_sha256"))
+        corpus, queries, receipt = fixture()
+        receipt["embedding_spec"] = None
+        with self.assertRaisesRegex(ValueError, "Missing embedding specification"):
+            dense.retrieve(corpus, queries, dense.sealed(receipt, "receipt_sha256"))
+
+    def test_empty_lexical_tokens_and_invalid_rankings(self) -> None:
+        corpus, queries, receipt = fixture()
+        queries["items"][0]["title"] = "!"
+        queries, receipt = bind_queries(queries, receipt)
+        report = dense.retrieve(corpus, queries, receipt, top_k=1)
+        self.assertEqual(report["items"][0]["lexical"], [])
+        evaluation = dense.evaluate(report, queries)
+        self.assertEqual(evaluation["metrics"]["lexical"]["mrr"], 0.0)
+        report["items"][0]["lexical"] = ["unknown"]
+        with self.assertRaisesRegex(ValueError, "Invalid report ranking"):
+            dense.evaluate(dense.sealed(report, "report_sha256"), queries)
+        report["queries_sha256"] = "0" * 64
+        with self.assertRaisesRegex(ValueError, "Report and queries differ"):
+            dense.evaluate(dense.sealed(report, "report_sha256"), queries)
+        report["queries_sha256"] = queries["queries_sha256"]
+        report["document_ids"] = ["package:WP-A-01"]
+        with self.assertRaisesRegex(ValueError, "Unknown relevance identifier"):
+            dense.evaluate(dense.sealed(report, "report_sha256"), queries)
+
+
 class InputTests(unittest.TestCase):
     def test_canonical_hash_is_order_independent_finite_and_unicode(self) -> None:
         self.assertEqual(
@@ -423,6 +465,56 @@ class InputTests(unittest.TestCase):
                 )
             self.assertEqual(error.exception.code, 2)
             self.assertFalse((root / "same.json").exists())
+
+
+    def test_manifest_and_catalogue_fail_closed(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = make_repo(root)
+            manifest_path = root / dense.MANIFEST_PATH
+            manifest = dense.read_json(manifest_path)
+            manifest_path.write_text(
+                json.dumps({**manifest, "repository": "invalid"}), encoding="utf-8"
+            )
+            with self.assertRaisesRegex(ValueError, "Invalid repository"):
+                dense.build_corpus(root)
+            manifest_path.write_text(json.dumps(manifest), encoding="utf-8")
+            unexpected = source.parent / "notes.txt"
+            unexpected.write_text("extra", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "Unexpected package directory entry"):
+                dense.build_corpus(root)
+            unexpected.unlink()
+            with patch.object(dense, "load_manifest", return_value={"packages": []}):
+                with self.assertRaisesRegex(ValueError, "Manifest changed"):
+                    dense.build_corpus(root)
+            catalogue = root / "catalogue.json"
+            dense.write_json(
+                catalogue,
+                {"candidates": [{"id": "package:WP-Z-01", "kind": "package"}]},
+            )
+            with self.assertRaisesRegex(ValueError, "only labels and precedents"):
+                dense.build_corpus(root, catalogue)
+            source.unlink()
+            with self.assertRaisesRegex(ValueError, "Invalid package count"):
+                dense.build_corpus(root)
+
+    def test_git_unavailable_and_sealed_case_preparation(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            make_repo(root)
+            _, queries, _ = fixture()
+            queries["items"][0]["relevant_ids"] = ["package:WP-A-01"]
+            queries = dense.sealed(queries, "queries_sha256")
+            with patch.object(dense.subprocess, "run", side_effect=OSError("unavailable")):
+                corpus, prepared = dense.prepare(root, queries)
+            self.assertIsNone(corpus["documents"][0]["source_url"])
+            self.assertEqual(prepared, queries)
+            queries["items"][0]["relevant_ids"] = ["unknown"]
+            queries = dense.sealed(queries, "queries_sha256")
+            with self.assertRaisesRegex(ValueError, "unknown document"):
+                dense.prepare(root, queries)
+            with self.assertRaisesRegex(ValueError, "public development"):
+                dense.prepare(root, {"evaluation_scope": "unsupported"})
 
 
 if __name__ == "__main__":

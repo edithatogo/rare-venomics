@@ -460,7 +460,7 @@ class DenseEncoderTests(unittest.TestCase):
             path.write_bytes(b"abc")
             digest = hashlib.sha256(b"abc").hexdigest()
             encoder._checked_asset(path, 3, digest)
-            path.write_bytes(b"abd")
+            path.write_bytes(b"xyz")
             with self.assertRaisesRegex(ValueError, "SHA-256"):
                 encoder._checked_asset(path, 3, digest)
             with self.assertRaisesRegex(ValueError, "size"):
