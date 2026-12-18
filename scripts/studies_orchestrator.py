@@ -96,7 +96,7 @@ def source_selection(root: Path) -> tuple[pipeline.Config, list[Record], dict[st
     dispositions = {row["accession"]: row for row in read(root / DISPOSITIONS)["datasets"]}
     rights = {row["accession"]: row for row in read(root / RIGHTS)["datasets"]}
     for accession, role in roles.items():
-        pipeline.require(accession in dispositions and accession in rights, "uncatalogued cohort")
+        pipeline.require(accession in dispositions and accession in rights, "uncataloged cohort")
         role.update(disposition=dispositions[accession], rights=rights[accession])
     releases: dict[str, Record] = {}
     for key, registration in config.releases.items():

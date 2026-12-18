@@ -144,7 +144,7 @@ jobs:
     needs: [freeze, strict-gate]
     if: inputs.mode == 'execute-private' && github.repository_id == '1467227964' && github.repository == 'edithatogo/rare-venomics' && github.ref == 'refs/heads/main'
     runs-on: ${{ fromJSON(inputs.target == 'macos-arm64' && '["self-hosted","macOS","ARM64","rare-omics-local"]' || inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","rare-omics-local"]' || '["self-hosted","Linux","X64","rare-omics-local"]') }}
-    timeout-minutes: 180
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:

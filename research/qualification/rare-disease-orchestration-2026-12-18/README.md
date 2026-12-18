@@ -31,7 +31,7 @@ describes the manual entry point and its existing scientific holds.
 
 Actual separate agent contexts inspected the source and attempted concrete
 falsifications. They use the inherited model and are not human peer reviewers.
-The [structured review](review.json) preserves six findings and their repairs.
+The [structured review](review.json) preserves nine findings and their repairs.
 
 The preparation receipt now requires an independently passed digest. Completed
 QC caches reject changed cohort/admission metadata. Fresh benchmark output
@@ -42,7 +42,11 @@ projection binds the actual retained receipt bytes and rejects disagreement.
 
 The reviewer independently repeated the original three falsifications after
 repair and accepted the final two bounded workflow/projection repairs. No
-material source-review finding remained. Full receiving gates are separate.
+material source-review finding remained. Hosted checks subsequently found a
+job timeout above the existing limit and a diagnostic spelling mismatch.
+Full test discovery also found a fixture import assumption. All three were
+repaired against the existing gates and retested; full receiving gates remain
+separate.
 
 ## Remaining execution boundary
 

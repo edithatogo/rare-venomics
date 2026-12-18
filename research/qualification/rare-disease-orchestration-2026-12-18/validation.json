@@ -1,34 +1,42 @@
 {
   "schema_version": 1,
   "date": "2026-12-18",
-  "base_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "base_revision": "dfd07a1d692b4f25b7923d66df75d3c3427da54e",
   "source_sha256": {
-    "scripts/studies_orchestrator.py": "a3b9baeda1351aebd7e4c0419bf9a37471cdb4b88fdf1777946a91b17dd888a5",
+    "scripts/studies_orchestrator.py": "2c97886b14fe87378e25161bd61c8a339bc31f9871e60b0fd4291cedf831d9e6",
     "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
     "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
-    ".github/workflows/rare-disease-orchestration.yml": "2a1634c4a64eede2110b52748ad1d1b441c2db6680ff1f9c4bf421211b472797",
+    ".github/workflows/rare-disease-orchestration.yml": "0653e92c675bb27c9638a932da071c916a8d494ae0b0d57561fc42c59db7450b",
     "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
-    "scripts/tests/test_cohort_qc_orchestration.py": "0cacaa95343873ccdc88aea551024ceee42d1fe4fe9db5c0da4757e575625a13",
+    "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
     "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
   },
   "checks": {
-    "focused_tests": "51 passing component tests; final combined log retained",
+    "focused_tests": "51 passing component tests after all receiving repairs; final combined log retained",
     "ruff": "passed",
     "strict_pyright": "passed",
     "actionlint": "passed",
     "contracts": "passed: links, JSON, MD013, work packages and 71 milestones",
-    "ownership": "no overlapping changed paths with inspected open PRs 371,372,374,381",
+    "ownership": "main advanced through disjoint README and Biomed package changes; canonical sources unchanged; no overlap with inspected PRs 371,372,374,381",
     "hub_inspection": "existing read-only inspector verified 3 registered raw releases at immutable 4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
-    "dry_run": "completed; T02/T03/T04 held with complete scoped reasons"
+    "dry_run": "completed after receiving repairs; T02/T03/T04 held with complete scoped reasons",
+    "a07_workflow_health_monitor": "16 tests passed after enforcing the existing 120-minute timeout limit",
+    "test_discovery": "Actual SharedTestLoader discovered 2007 tests with no import errors and repository root absent from sys.path; 15 focused QC tests also passed",
+    "a07_ops_telemetry_audit": "15 tests passed after the timeout repair",
+    "limma_receiving_contract": "Existing standalone contract passed all three pinned numerical reference fixtures after trusted-CA checkout preparation; not the private Kabuki replay"
   },
   "retained_failures": [
     "Initial strict baseline failed on missing tools, shallow history, absent engine and dependent test/coverage checks; no baseline acceptance claimed.",
     "Initial Hub inspector invocation used an inconsistent source-root locator and was rejected; corrected source-root invocation succeeded.",
     "First local dry run rejected a hidden .github path through a source-input validator; fixed the explicitly bounded workflow pin path.",
     "One contributor test invocation overlapped a source edit and failed its self-hash check; stable-source runs pass.",
-    "All reviewer falsifications and repairs are preserved in review.json."
+    "All reviewer falsifications and repairs are preserved in review.json.",
+    "Initial hosted A07 telemetry run 50242743458 failed because private-replay exceeded the existing 120-minute job limit; repaired to 120 without changing policy.",
+    "Initial hosted universal health job 154958986941 rejected diagnostic spelling; corrected diagnostic only.",
+    "Initial installed-hook shared harness discovered a new fixture import failure and four A07 timeout assertions; portable sibling import and bounded timeout repair both verified.",
+    "Initial local limma consumer check failed during Git TLS setup; no numerical acceptance inferred from that infrastructure failure."
   ],
-  "native_hook": "installed with exact pinned external tooling; actual candidate commit/strict result is not yet claimed in this pre-commit record",
+  "native_hook": "Initial installed-hook run retained failures; exact current-base hosted hook replay remains required and is not claimed in this candidate record",
   "hosted_current_base": "not yet observed",
   "receiving_main": "not yet received",
   "actual_native_preprocessing": false,
@@ -110,5 +118,8 @@
     "artifacts/tools/bin/actionlint .github/workflows/rare-disease-orchestration.yml",
     "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/check_contracts.py",
     "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/studies_orchestrator.py run --out <fresh-output> --hub-inventory <retained-hub-inventory>"
-  ]
+  ],
+  "original_candidate_base_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "source_revision": "9adb8fabf94838e0f4a0734e909e61db46d9bc2d plus the identified repair blobs",
+  "pull_request": 383
 }

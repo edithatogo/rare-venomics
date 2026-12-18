@@ -10,9 +10,9 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cohort_qc_orchestration as orchestration
-
-from scripts.tests import test_cohort_native_qc as native_fixture
+import test_cohort_native_qc as native_fixture
 
 
 class CohortOrchestration(unittest.TestCase):
