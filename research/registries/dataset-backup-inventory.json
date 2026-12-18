@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "hub_repository": "edithatogo/rare-omics-atlas",
+  "pipeline_manifest": "research/experiments/pipeline.json",
+  "source_dispositions": "research/experiments/source-dispositions.json",
+  "envenomation_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage.json",
+  "external_snapshots": {
+    "cpic_corpus": {
+      "current_pin": "research/registries/t06-cpic-corpus-pins-2026-12-06.json",
+      "edition": "2026-10-26",
+      "refresh_policy": "scheduled_snapshot_pr",
+      "known_upstream_drift": "2026-12-11"
+    }
+  },
+  "stream_modalities": {
+    "rare_disease": [
+      "methylation",
+      "expression"
+    ],
+    "v01_clinical": [
+      "clinical_aggregate"
+    ],
+    "v02_venom": [
+      "proteomics"
+    ],
+    "t06_host_response": [
+      "expression",
+      "pgx_reference"
+    ]
+  }
+}
