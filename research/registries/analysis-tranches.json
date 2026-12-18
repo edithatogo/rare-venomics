@@ -1,0 +1,84 @@
+{
+  "schema_version": 1,
+  "max_matrix_jobs": 256,
+  "max_concurrent_jobs": 20,
+  "default_shard_size": 8,
+  "tranches": [
+    {
+      "id": "methylation_cpg",
+      "version": "1.0.0",
+      "mode": "single_dataset",
+      "required_modalities": ["methylation"],
+      "requires_graph_bridge": false,
+      "default_tier": "exploratory_atlas",
+      "supports_confirmatory_freeze": true,
+      "default_params": {"fdr_threshold": 0.05, "min_delta_beta": 0.05}
+    },
+    {
+      "id": "regional_pathway",
+      "version": "1.0.0",
+      "mode": "single_dataset",
+      "required_modalities": ["methylation"],
+      "requires_graph_bridge": false,
+      "default_tier": "exploratory_atlas",
+      "supports_confirmatory_freeze": true,
+      "default_params": {"window_bp": 1000, "min_cpgs": 3}
+    },
+    {
+      "id": "transcriptomics_response",
+      "version": "1.0.0",
+      "mode": "single_dataset",
+      "required_modalities": ["expression"],
+      "requires_graph_bridge": false,
+      "default_tier": "exploratory_atlas",
+      "supports_confirmatory_freeze": true,
+      "default_params": {"fdr_threshold": 0.05, "min_abs_log2fc": 1.0}
+    },
+    {
+      "id": "venom_proteomics",
+      "version": "1.0.0",
+      "mode": "single_dataset",
+      "required_modalities": ["proteomics"],
+      "requires_graph_bridge": false,
+      "default_tier": "exploratory_atlas",
+      "supports_confirmatory_freeze": true,
+      "default_params": {"min_peptides": 2}
+    },
+    {
+      "id": "clinical_toxinology",
+      "version": "1.0.0",
+      "mode": "single_dataset",
+      "required_modalities": ["clinical_aggregate"],
+      "requires_graph_bridge": false,
+      "default_tier": "exploratory_atlas",
+      "supports_confirmatory_freeze": false,
+      "default_params": {"min_denominator": 10}
+    },
+    {
+      "id": "pgx_corpus_replay",
+      "version": "1.0.0",
+      "mode": "single_dataset",
+      "required_modalities": ["pgx_reference"],
+      "requires_graph_bridge": false,
+      "default_tier": "exploratory_atlas",
+      "supports_confirmatory_freeze": true,
+      "default_params": {"cpic_levels": ["A", "B"]}
+    },
+    {
+      "id": "cross_layer_concordance",
+      "version": "1.0.0",
+      "mode": "pairwise",
+      "required_modalities": [
+        "methylation",
+        "expression",
+        "proteomics",
+        "clinical_aggregate",
+        "pgx_reference"
+      ],
+      "requires_graph_bridge": true,
+      "default_tier": "exploratory_atlas",
+      "supports_confirmatory_freeze": true,
+      "default_params": {"require_shared_anchor": true}
+    }
+  ]
+}

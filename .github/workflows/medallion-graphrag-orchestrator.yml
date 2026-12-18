@@ -41,11 +41,18 @@ jobs:
   analysis-tranche:
     name: Gated analysis tranche
     needs: graphrag
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        tranche_id:
+          - methylation_cpg
+          - cross_layer_concordance
     permissions:
       contents: read
     uses: $/.github/workflows/reusable-analysis-tranche.yml
     with:
-      tranche_id: methylation_cpg
+      tranche_id: ${{ matrix.tranche_id }}
       shard_index: '0'
       shard_count: '1'
       dry_run: true
