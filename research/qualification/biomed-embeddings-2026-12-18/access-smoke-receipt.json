@@ -48,5 +48,33 @@
     "independent retrieval evaluation"
   ],
   "paid_jobs_created": false,
-  "credentials_transferred": false
+  "credentials_transferred": false,
+  "followup": {
+    "reason": "Hosted python-lint, python-format and patch-coverage failed on prior head.",
+    "prior_head": "4644e2cdb9b1d2ef8fbe77200705c71106e77012",
+    "prior_coverage": {
+      "module_percent": 72,
+      "tests": 4
+    },
+    "local_scope": "synthetic fake runtime only",
+    "command": "python -m coverage run --branch -m unittest test_biomed_litert_smoke -q; python -m coverage report -m",
+    "tests_passed": 7,
+    "smoke_module_statement_and_branch_coverage_percent": 100,
+    "files": [
+      {
+        "path": "scripts/biomed_litert_smoke.py",
+        "git_blob_sha1": "e8bbe5daf6ea5a535a1e4d3f2f47ee7b5022782a",
+        "sha256": "d88e4c9767c83476867e3ddd58d5fecab22a4a97ca87c019b08eabbe85f0ef0b"
+      },
+      {
+        "path": "scripts/tests/test_biomed_litert_smoke.py",
+        "git_blob_sha1": "939603e1b572fa172fd14c637e69bb1eee432ca7",
+        "sha256": "fbf388e5764fdb48ea3b6ec59b09ff3728a487f7ad5515b07d8af31719047dc8"
+      }
+    ],
+    "ruff_executed_locally": false,
+    "formatting": "manual adjustment",
+    "actual_model_inference": false,
+    "hosted_acceptance_pending": true
+  }
 }

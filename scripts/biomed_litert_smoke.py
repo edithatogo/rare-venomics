@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline text-only LiteRT-LM smoke test; not a retrieval or clinical result."""
+
 from __future__ import annotations
 
 import argparse
@@ -66,8 +67,7 @@ def main(argv: list[str] | None = None) -> int:
     """Run only fixed synthetic prompts; never download or publish assets."""
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--model", required=True, type=Path)
-    parser.add_argument("--sha256", required=True,
-                        help="Independently reviewed model-byte SHA-256")
+    parser.add_argument("--sha256", required=True, help="Independently reviewed model-byte SHA-256")
     args = parser.parse_args(argv)
     digest = check_asset(args.model, MODEL_BYTES, args.sha256)
     version = importlib.metadata.version("litert-lm")
@@ -81,23 +81,35 @@ def main(argv: list[str] | None = None) -> int:
     )
     started = time.perf_counter()
     results: list[dict[str, int | float]] = []
-    with runtime.EmbeddingEngine(
-        str(args.model), backend=runtime.Backend.CPU(),
-    ) as engine:
+    with runtime.EmbeddingEngine(str(args.model), backend=runtime.Backend.CPU()) as engine:
         for dimensions in DIMENSIONS:
             options = runtime.EmbeddingOptions(normalize=True, output_size=dimensions)
             for prompt in prompts:
                 tick = time.perf_counter()
                 vector = engine.compute_embedding(prompt, options=options).embedding
-                results.append({"dimensions": dimensions,
-                                "norm": check_vector(vector, dimensions),
-                                "seconds": time.perf_counter() - tick})
-    print(json.dumps({"model_revision": MODEL_REVISION, "asset_sha256": digest,
-                      "runtime_version": version, "backend": "cpu",
-                      "results": results, "seconds": time.perf_counter() - started,
-                      "scope": "fixed_synthetic_smoke_only",
-                      "numerical_reference_qualified": False,
-                      "scientific_qualified": False}, allow_nan=False))
+                results.append(
+                    {
+                        "dimensions": dimensions,
+                        "norm": check_vector(vector, dimensions),
+                        "seconds": time.perf_counter() - tick,
+                    }
+                )
+    print(
+        json.dumps(
+            {
+                "model_revision": MODEL_REVISION,
+                "asset_sha256": digest,
+                "runtime_version": version,
+                "backend": "cpu",
+                "results": results,
+                "seconds": time.perf_counter() - started,
+                "scope": "fixed_synthetic_smoke_only",
+                "numerical_reference_qualified": False,
+                "scientific_qualified": False,
+            },
+            allow_nan=False,
+        )
+    )
     return 0
 
 
