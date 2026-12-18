@@ -92,6 +92,15 @@ not melt an entire methylation matrix to billions of rows just to use Parquet.
 Files avoid language embedding and do not promise zero-copy reads across
 separate processes.
 
+**Dual-store Hugging Face split (18 December):** Keep quantitative assay tables
+in `silver/<modality>/<dataset_id>/*.parquet` (streamed on GitHub Actions via
+DuckDB `hf://` range reads) and store the Layered Hybrid GraphRAG
+(`nodes.parquet`, `edges.parquet`, BM25, and dense Biomed embedding shards) in
+`graphrag/<snapshot>/` on Hugging Face Hub with zero always-on database
+servers. See [the GraphRAG and factorial track][t08-graphrag-ts].
+
+[t08-graphrag-ts]: tracks/t08-graphrag-factorial/index.md
+
 **Schema rules:** stable `study_id`, `assay_id`, `sample_id`, documented
 `participant_id`, `disease_id`, `mechanism_id`, `ontology_release`, `platform`,
 `tissue`, `coordinate_build`, `feature_id`, `model_version`,

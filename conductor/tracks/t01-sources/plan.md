@@ -854,3 +854,14 @@ all 17 screening flags and both leave-one-out diagnostic conventions.
 [canonical-history]: ../../../research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 
 [t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
+
+## 18 December — complete HF backup and graph-first medallion order
+
+- [ ] Complete cross-stream Bronze backup on Hugging Face Hub
+  (`T09.complete_dataset_backup`), per-modality Silver Parquet feature tables
+  (`T08.silver_feature_lake`), and Layers 0–2 of the Layered Hybrid GraphRAG
+  (`T08.layered_hybrid_graphrag`) with zero local retention before scaling
+  automated factorial analyses: see [the GraphRAG and factorial
+  track][t08-graphrag-t01].
+
+[t08-graphrag-t01]: ../t08-graphrag-factorial/index.md

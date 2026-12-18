@@ -337,3 +337,18 @@ scientific admission.
 
 [actual-receiving-receipt]: qualification/acquisition-admission-2026-12-08/source-publication-attempt-3.json
 [owning-assurance-record]: ../conductor/tracks/t00-assurance/plan.md#10-december--publication-trigger-remediation
+
+## 18 December — graph-first layered GraphRAG and factorial Gold
+
+Owner direction on 18 December 2026 establishes hosted-only GitHub Actions
+execution and Hugging Face Hub backup with zero local retention. Separate
+quantitative per-modality Silver Parquet tables
+(`silver/<modality>/<dataset_id>/*.parquet`, streamed via DuckDB `hf://`)
+from the Layered Hybrid GraphRAG (`graphrag/<snapshot>/`: Layer 0 provenance,
+Layer 1 biological/ontology anchors, Layer 2 study/clinical context + BM25
+and Biomed embeddings, Layer 3 derived Gold result edges). Complete Bronze
+backup, Silver feature tables, and GraphRAG Layers 0–2 before scaling
+incremental content-addressed factorial analyses (`gold/results_index.parquet`).
+See [the GraphRAG and factorial track][t08-graphrag-medallion].
+
+[t08-graphrag-medallion]: ../conductor/tracks/t08-graphrag-factorial/index.md

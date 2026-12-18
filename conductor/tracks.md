@@ -85,6 +85,12 @@ Recorded status: blocked_external.
 
 Prerequisites: `T00.context`.
 
+## `T00.modular_workflows`
+
+Recorded status: planned.
+
+Prerequisites: `T00.hosted_ci`, `T08.layered_hybrid_graphrag`.
+
 ## `T00.native_hooks`
 
 Recorded status: complete.
@@ -301,6 +307,30 @@ Prerequisites: `T00.hosted_ci`, `T01.reference_assets`, `T07.selected_contract`.
 Recorded status: complete.
 
 Prerequisites: `T00.context`.
+
+## `T08.factorial_analysis_pipeline`
+
+Recorded status: planned.
+
+Prerequisites: `T00.modular_workflows`, `T08.layered_hybrid_graphrag`.
+
+## `T08.layered_hybrid_graphrag`
+
+Recorded status: planned.
+
+Prerequisites: `T01.ontology_context`, `T08.silver_feature_lake`.
+
+## `T08.silver_feature_lake`
+
+Recorded status: planned.
+
+Prerequisites: `T09.complete_dataset_backup`.
+
+## `T09.complete_dataset_backup`
+
+Recorded status: planned.
+
+Prerequisites: `T08.api_catalogue`, `T09.hf_publication`.
 
 ## `T09.hf_publication`
 
