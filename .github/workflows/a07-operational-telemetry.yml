@@ -54,6 +54,10 @@ on:
           - triage-snapshot
           - routing-shadow
           - gliner-shadow
+      snapshot_path:
+        description: Path to workflow-run snapshot JSON (triage-snapshot mode)
+        required: false
+        default: ''
         type: string
       expected_sha256:
         description: Expected 64-character SHA-256 hex digest of snapshot
@@ -116,6 +120,15 @@ jobs:
           out_dir="$RUNNER_TEMP/a07-operational-telemetry-out"
           mkdir -p "$out_dir"
           if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "audit-workflows" ] || [ "$RUN_MODE" = "routing-shadow" ] || [ "$RUN_MODE" = "gliner-shadow" ]; then
+            python3 scripts/a07_workflow_health_monitor.py audit-workflows \
+              --repo-root . \
+              --output-dir "$out_dir" \
+              --check
+          elif [ "$RUN_MODE" = "triage-snapshot" ]; then
+            if [ -z "$SNAPSHOT_PATH" ] || [ -z "$EXPECTED_SHA256" ]; then
+              echo "triage-snapshot requires snapshot_path and expected_sha256" >&2
+              exit 1
+            fi
             python3 scripts/a07_workflow_health_monitor.py triage-snapshot \
               --snapshot "$SNAPSHOT_PATH" \
               --expected-sha256 "$EXPECTED_SHA256" \
