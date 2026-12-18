@@ -1,0 +1,286 @@
+{
+  "schema_version": 2,
+  "review_id": "gliner-triage-followup-r05-r06-2026-12-17",
+  "candidate_revision": null,
+  "candidate_binding": {
+    "checkout_head": "cb53769b1477c4d0049abab937ebaac1ce5a0885",
+    "subject": "hashed_working_tree_snapshot",
+    "integrated_tree_verified": false
+  },
+  "scope": {
+    "roles": [
+      "R05",
+      "R06"
+    ],
+    "engineering_only": true,
+    "included": [
+      "Hosted inference diagnostic capture",
+      "Observer public aliases",
+      "Frozen reference metadata advances",
+      "Report schema and documentation"
+    ],
+    "excluded": [
+      "Standalone runtime repair",
+      "Model inference",
+      "Native-hook, hosted and receiving acceptance"
+    ]
+  },
+  "execution_mode": "actual_separate_agent_read_only_static_review",
+  "reviewers": [
+    {
+      "agent": "repo_extraction",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "separate_context_from_root": true,
+      "human_review": false,
+      "reference_authorship_disclosure": "Reviewer authored the reference scaffold; this review assesses binding logic, not independent annotation quality."
+    }
+  ],
+  "previous_review": {
+    "path": "research/qualification/gliner-triage-2026-12-17/review-root.json",
+    "git_blob_sha1": "f94d7b23c5287a77bb8c09b6b9d85498b2c39977",
+    "preserved": true
+  },
+  "findings": [
+    {
+      "id": "GLINER-R05-01-ACTIONS",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Hosted scope of previous diagnostic-containment finding GLINER-R05-01",
+      "evidence": [
+        {
+          "path": ".github/workflows/a07-gliner-shadow.yml",
+          "sha256": "a302cef6e6f95a1ac35324fc0241fb719d33f0263947142ff76efd2fafc89267"
+        },
+        {
+          "path": "research/qualification/gliner-triage-2026-12-17/README.md",
+          "sha256": "3cec6f332804a45c5f83d50755d19c0f5fe667eee5099d22d78dc68a4d9e5cd3"
+        }
+      ],
+      "observation": "Outer shell redirection now spans the complete inference child process. Nonzero exit exposes a fixed message; diagnostic files remain outside report upload and step summaries.",
+      "interpretation": "The source repair resolves the hosted invocation's Python-only capture gap. Standalone runtime repair and real execution are outside this resolution.",
+      "recommended_action": "Retain the process-lifetime boundary and separately qualify the standalone runtime and final hosted source.",
+      "status": "resolved"
+    },
+    {
+      "id": "GLINER-R06-01-FOLLOWUP",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current-source execution and protected receiving",
+      "evidence": [
+        {
+          "path": "research/qualification/gliner-triage-2026-12-17/adapter-qualification.json",
+          "sha256": "0e519c42cb54a5ba1baff740bb5c6d4a7715335ed0234d7fb5f8bc2ab0364925"
+        }
+      ],
+      "observation": "The source-bound adapter receipt records unit tests, coverage and a reference join, with actual model and integrated/hosted acceptance flags false. This reviewer did not replay the commands or qualify a model/receiving run.",
+      "interpretation": "Source inspection and unit-test observations cannot qualify runtime inference, the final integrated tree or protected receiving.",
+      "recommended_action": "Preserve prior failures and obtain exact final-tree native-hook, required hosted checks, actual model results and receiving-main evidence.",
+      "status": "held"
+    }
+  ],
+  "observations": [
+    "The workflow redirects inference stdout/stderr before child startup to the temporary input directory, waits for completion, and emits a fixed error on nonzero exit before publishing summaries. Only the report directory is uploaded. This source repair covers ordinary process initialization and native finalization in the hosted invocation.",
+    "The complete observer diff adds only five direct public aliases. Existing validators, Git/source helpers, title rules and authority behavior are unchanged; the adapter uses those aliases.",
+    "The reference loader rejects older snapshot timestamps and independently requires matching ID, state, item type, URL and title SHA-256. Later timestamps are recorded with their frozen counterpart without rewriting reference bytes. Equivalent timestamp spellings compare as equal instants.",
+    "All eligible cases remain in both methods' denominators; needs_adjudication remains excluded from both. The policy has no special case for issue 18. The frozen reference hash is unchanged.",
+    "The new evaluation field contains integer identifiers and validated timestamps only. GLINER_SUMMARY includes evaluation, so metadata advances remain visible. Titles and literal entities remain excluded, and snapshot freshness/completeness remain unverified.",
+    "Inspected tests cover later metadata without reference mutation, equivalent timestamps, earlier snapshots, and later timestamps paired with changed titles, IDs or states. Tests were inspected, not executed in this follow-up.",
+    "Adapter qualification identities match the actual adapter, test and observer bytes. Recorded test/coverage/join results are attributed to that receipt; this reviewer did not independently replay them.",
+    "Final workflow refinement replaces both conductor/triage-*.json trigger entries with the exact triage-gliner.json and triage-policy.json paths. A byte comparison confirmed this is the only workflow change after initial inspection; observer source remains listed."
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Can a later timestamp admit different titles or identities?",
+      "outcome": "Title hash, ID, state, type and URL equality checks remain; older timestamps fail."
+    },
+    {
+      "challenge": "Can native finalization escape the hosted diagnostic boundary?",
+      "outcome": "Shell-level child-process redirection remains active until exit. Standalone behavior remains unapproved here."
+    },
+    {
+      "challenge": "Can aliases or receipt claims silently weaken earlier guarantees?",
+      "outcome": "Aliases are direct assignments; source-bound test observations and model/receiving holds remain distinct."
+    }
+  ],
+  "strongest_alternative_explanation": "Explicit track tokens or improved keyword rules could explain agreement on this purposive, baseline-exposed development reference. Accepting recorded metadata advances adds no holdout, calibration, independent annotation or model-superiority evidence.",
+  "attempted_falsification": [
+    {
+      "method": "Trace input, diagnostic, report, summary and artifact paths",
+      "performed": "static_source_review",
+      "outcome": "Private diagnostic path remains separate; publication follows successful process completion."
+    },
+    {
+      "method": "Read complete observer diff and adapter call sites",
+      "performed": "static_source_review",
+      "outcome": "Direct aliases preserve original implementations and rules."
+    },
+    {
+      "method": "Inspect timestamp/identity comparison, projection and regression cases",
+      "performed": "static_source_review",
+      "outcome": "No title/identity relaxation, frozen-reference write or denominator loss found."
+    },
+    {
+      "method": "Compare source hashes twice and check qualification identities",
+      "performed": "read_only_hash_comparison",
+      "outcome": "All inspected source hashes remained unchanged at the repeat check; all declared qualification source identities matched."
+    },
+    {
+      "method": "Run model, tests, native-output fixture, hook or new-workflow actionlint",
+      "performed": false,
+      "outcome": "Not executed in this follow-up."
+    }
+  ],
+  "decision": {
+    "static_review": "complete_no_new_source_defect_found",
+    "hosted_diagnostic_scope": "source_repair_verified",
+    "standalone_runtime": "not_closed_by_this_followup",
+    "execution_acceptance": "held",
+    "merge_acceptance": "not_granted",
+    "automatic_label_admission": false,
+    "scientific_acceptance": false
+  },
+  "decision_impact": "The hosted workflow, public aliases and metadata-binding changes are coherent at source level. Preserve the standalone runtime review and exact final-tree execution/receiving holds. Any later source edits require new binding.",
+  "limitations": [
+    "One separate agent covers both roles; this is not two independent role reviewers or human peer review.",
+    "The current raw title snapshot was not read; the live join is a source-bound receipt observation.",
+    "Concurrent standalone-runtime repairs are excluded.",
+    "No actual model, final integrated tree, native hook, hosted or receiving result is accepted.",
+    "The reviewer's earlier actionlint pass used workflow SHA-256 a0b3c6a6128d221cd1b8ee560a65e72473d83d53182c075a72b117eac233c6de; it does not qualify the workflow reviewed here.",
+    "No private records, clinical narratives, raw titles or credentials are included."
+  ],
+  "evidence": {
+    "reviewed_files": [
+      {
+        "path": ".github/workflows/a07-gliner-shadow.yml",
+        "sha256": "a302cef6e6f95a1ac35324fc0241fb719d33f0263947142ff76efd2fafc89267",
+        "git_blob_sha1": "4bd8daa6f7a07f3ad6936abf5e235703d464f4ab",
+        "bytes": 7633,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": ".github/workflows/a07-operational-telemetry.yml",
+        "sha256": "b804342dda6b456354d899666ee5bc6a47e34d08fcd29de917c016df3e1d231e",
+        "git_blob_sha1": "7924d48d3c07a404281fb8f0a34dfbff8d2a9a5f",
+        "bytes": 7830,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "scripts/triage_observer.py",
+        "sha256": "25a7387cdce2d838d3313539e7d6209b4ed638c3f14ca9ca606bdb3541215b32",
+        "git_blob_sha1": "2b81482c2689cb29ed24c5a089486047e83fc81c",
+        "bytes": 22778,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "scripts/triage_gliner.py",
+        "sha256": "e30414cc748734d92b22aabea4b465280315f4e6ec84253e57bb499c91a9cb60",
+        "git_blob_sha1": "5c57472ff1645dbedad23e4eb273c17070ff2dbc",
+        "bytes": 31863,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "scripts/tests/test_triage_gliner.py",
+        "sha256": "ef65662038bb6d83b1c4dce0c5437e51bb1783525c8a48b5da2835c718215a03",
+        "git_blob_sha1": "d4ecba55c5f5c7d568b0beec87de8fc7e4fb4b9f",
+        "bytes": 34331,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "research/qualification/gliner-triage-2026-12-17/README.md",
+        "sha256": "3cec6f332804a45c5f83d50755d19c0f5fe667eee5099d22d78dc68a4d9e5cd3",
+        "git_blob_sha1": "c196b8f6af295efa7efe3f967821320861e41e92",
+        "bytes": 5760,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "research/qualification/gliner-triage-2026-12-17/adapter-qualification.json",
+        "sha256": "0e519c42cb54a5ba1baff740bb5c6d4a7715335ed0234d7fb5f8bc2ab0364925",
+        "git_blob_sha1": "fcc14f158a60658cbe07494af02c489430e9e3fe",
+        "bytes": 3043,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "research/qualification/gliner-triage-2026-12-17/reference.json",
+        "sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+        "git_blob_sha1": "180d9c03686850eea637f2456382a7aca18cb218",
+        "bytes": 14457,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "conductor/triage-gliner.json",
+        "sha256": "8e3a4dc6fe58a6e70c1dc9d9fe2d0f3aa49bc1a0e46c2d7b6c261a756b8186b4",
+        "git_blob_sha1": "704c37984c5d0aa949e6ccc6942462a567839cc5",
+        "bytes": 4111,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      },
+      {
+        "path": "research/contracts/agentic-panel-review-v2.json",
+        "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+        "git_blob_sha1": "21962fd1bf29b8194bd88aa2a5a09d2df4962865",
+        "bytes": 5853,
+        "origin": "local_working_tree",
+        "git_blob_sha1_is_computed": true
+      }
+    ],
+    "qualification_identity_match": true,
+    "frozen_reference_sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+    "adapter_receipt_checks": {
+      "unit_python315": {
+        "exit_code": 0,
+        "tests": 20
+      },
+      "unit_python312": {
+        "exit_code": 0,
+        "tests": 20
+      },
+      "coverage": {
+        "covered_lines": 332,
+        "num_statements": 333,
+        "percent_covered": 99.48849104859335,
+        "percent_covered_display": "99",
+        "missing_lines": 1,
+        "excluded_lines": 0,
+        "percent_statements_covered": 99.69969969969969,
+        "percent_statements_covered_display": "99",
+        "num_branches": 58,
+        "num_partial_branches": 1,
+        "covered_branches": 57,
+        "missing_branches": 1,
+        "percent_branches_covered": 98.27586206896552,
+        "percent_branches_covered_display": "98"
+      },
+      "live_reference_join": {
+        "exit_code": 0,
+        "case_count": 20,
+        "input_sha256": "d43adb3c32d7e3e2e24a0dddb5affc00fe671656834f7fc4c83a407c4d493547",
+        "reference_sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+        "metadata_advances": [
+          {
+            "number": 18,
+            "reference_updated_at": "2026-12-16T21:11:26Z",
+            "snapshot_updated_at": "2026-12-16T21:59:08Z"
+          }
+        ]
+      }
+    },
+    "reviewer_test_execution": false,
+    "reviewer_model_execution": false,
+    "repository_source_edits": false,
+    "repository_refs_changed": false,
+    "final_workflow_refinement_verified_as_exact_replacement": true
+  },
+  "supersedes_unintegrated_review_blob": "2f4409e9dd1fcce3a28dc3d452f403fd170c7e12",
+  "observed_at_utc": "2026-12-16T22:30:26Z"
+}

@@ -1,0 +1,315 @@
+{
+  "schema_version": 2,
+  "review_id": "gliner-triage-root-static-r05-r06-2026-12-17",
+  "candidate_revision": null,
+  "candidate_binding": {
+    "type": "immutable_blob_set_not_a_qualified_commit",
+    "repository": "edithatogo/rare-venomics",
+    "receiving_base_commit": "667667dccb4d8f0466f816364540aaa9dd173aba",
+    "receiving_base_tree": "b222c79197bca5f940366bcbd4d918ac3adc373c",
+    "supporting_source_staging_commit": "611ac0e24ba2b42ef14c0f6d09feabce74740ec9",
+    "final_workflow_blob": "3242bd2b1ac369ea5e8691ac2172ba46152bf7e1",
+    "staging_commit_is_final_candidate": false,
+    "note": "The final workflow was reviewed by its immutable blob. Temporary formatting-job and feature-branch-trigger staging bytes are outside approval. The integrated final tree and any later source changes require fresh binding."
+  },
+  "observed_at_utc": "2026-12-16T22:08:18Z",
+  "scope": {
+    "roles": [
+      "R05",
+      "R06"
+    ],
+    "work_package": "WP-ASSURANCE-01",
+    "engineering_only": true,
+    "included": [
+      "Permanent caller/callee workflow modes and permissions",
+      "Title input and controlled artifact, log and step-summary projections",
+      "Model/runtime identities and source-bound reference comparison contracts",
+      "Documentation and manifest claims, limitations and receiving boundaries"
+    ],
+    "not_applicable_roles": [
+      {
+        "role_id": "R01",
+        "reason": "No clinical cohort, phenotype, variant or participant admission is evaluated."
+      },
+      {
+        "role_id": "R02",
+        "reason": "No longitudinal or causal population inference is evaluated."
+      },
+      {
+        "role_id": "R03",
+        "reason": "No assay data or experimental measurement is evaluated."
+      },
+      {
+        "role_id": "R04",
+        "reason": "No scientific estimand or held-out model-performance claim is admitted; development-reference limitations are retained."
+      }
+    ]
+  },
+  "execution_mode": "actual_separate_agent_static_source_review",
+  "reviewers": [
+    {
+      "agent": "repo_extraction",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "separate_context_from_root": true,
+      "number_of_review_agents": 1,
+      "human_review": false,
+      "independence_limit": "This reviewer authored the reference scaffold. Root separately adjudicated its title/proposal pairs before model results. This review checks reference structure, provenance disclosures and comparison boundaries; it is not independent approval of this reviewer's annotation quality."
+    }
+  ],
+  "findings": [
+    {
+      "id": "GLINER-R05-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Console non-disclosure and dependency diagnostic suppression",
+      "evidence": [
+        {
+          "path": "scripts/triage_gliner_runtime.py",
+          "git_blob_sha": "2f5ffcfb5fbd539a08f841c3a917911c175bad74",
+          "lines": [
+            271,
+            288
+          ]
+        },
+        {
+          "path": "tools/triage-gliner/README.md",
+          "git_blob_sha": "d9d132511a848b258599a0961dafbda6ce167981",
+          "section": "Inference and public output"
+        },
+        {
+          "path": "research/qualification/gliner-triage-2026-12-17/README.md",
+          "git_blob_sha": "44345420773c5bcb99b52bcd9564f828b3500251",
+          "section": "Input and output boundary"
+        }
+      ],
+      "observation": "The quiet context redirects Python sys.stdout/sys.stderr and disables Python logging. It does not redirect operating-system file descriptors 1 and 2. The runtime imports native Torch/tokenizer dependencies. Documentation describes dependency stdout/stderr suppression and absence of literals from console diagnostics without qualifying that capture boundary.",
+      "interpretation": "The JSON and Markdown projections reviewed here exclude source prose, but Python stream replacement alone does not establish containment of native diagnostic writes. No actual disclosure was executed or observed; this is a limited mismatch between the absolute console claim and the implemented capture boundary for public-title inputs.",
+      "recommended_action": "Either contain dependency execution diagnostics at the file-descriptor or bounded worker-process boundary and verify controlled native-output failure cases, or narrow the prose to the demonstrated Python-level suppression and explicitly retain native diagnostic containment as unqualified. Preserve fixed public diagnostic codes.",
+      "status": "open"
+    },
+    {
+      "id": "GLINER-R06-01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Current-source execution and protected receiving acceptance",
+      "evidence": [
+        {
+          "path": "AGENTS.md",
+          "git_blob_sha": "ea6df34fc25c518bebc57ad466c8f08ae498a464",
+          "lines": [
+            46,
+            67
+          ]
+        },
+        {
+          "path": "research/qualification/gliner-triage-2026-12-17/README.md",
+          "git_blob_sha": "44345420773c5bcb99b52bcd9564f828b3500251",
+          "section": "Integration and evidence"
+        },
+        {
+          "path": "tools/triage-gliner/resolution.json",
+          "git_blob_sha": "0ba7699deb676cd221d54926f8e4d6c3dd757bcd",
+          "fields": [
+            "status",
+            "runtime_qualified",
+            "model_inference_executed",
+            "remaining_acceptance"
+          ]
+        }
+      ],
+      "observation": "This review fetched and compared immutable source text only. It did not execute actionlint, tests, native hooks, model acquisition/import/inference, full hosted checks or receiving-main verification. The resolution receipt retains runtime-unqualified status and failed earlier import/install observations; the pilot README preserves current hook and hosted obligations.",
+      "interpretation": "No static finding establishes an executable or qualified runtime. Earlier local and resolver receipts cannot qualify the final reconstructed merge tree. This is an execution hold, not an assertion that a current hosted run has failed.",
+      "recommended_action": "Bind the final integrated tree after removal of temporary staging changes. Obtain actual installed-hook replay on the exact current-base merge tree, current full hosted checks, real pinned CPU inference and source-bound reference comparison, then changed-blob and receiving-main evidence. Keep scientific and automatic-label admission false.",
+      "status": "held"
+    }
+  ],
+  "static_observations": [
+    {
+      "check": "Workflow authority and modes",
+      "result": "No write permission or label/closure/merge writer was found in the reviewed permanent GLiNER workflow. Both reusable caller and callee grant contents, issues and pull-requests read. PR and main push default to evaluate; the existing A07 schedule and main-only manual gliner-shadow call observe. The permanent callee has no added schedule or temporary formatting job."
+    },
+    {
+      "check": "Input boundary",
+      "result": "The acquisition step projects title and identity metadata from fixed repository issue endpoints, limits observations to 100 items, validates evaluation identifiers, uses temporary input paths and does not interpolate titles into shell commands. The adapter validates repository identity, byte/count bounds and exact case bindings; bodies and comments do not enter the model input projection."
+    },
+    {
+      "check": "Public report schema",
+      "result": "Every selected GLINER_SUMMARY key exists in the adapter return schema: source, input_digests, model, model_assets, runtime, input_case_count, model_inference_performed, evaluation, writes_performed and automatic_label_admission. Their reviewed producers emit controlled identities, booleans, numbers, allowlisted labels and bounded provenance. Markdown emits item numbers, allowed labels and counts. Artifact upload targets gliner-output only, separate from temporary raw inputs and acquisition stderr. Native diagnostic capture remains the limited open finding."
+    },
+    {
+      "check": "Runtime and model identity",
+      "result": "The five-file model contract matches runtime constants and asset-path checks. The runtime verifies size and content, handles the safetensors LFS pointer identity separately, rejects symlinks in the asset path and ancestors, and loads a plain verified local directory with offline settings and explicit CPU options. Adapter receipts bind runtime source and dependency-lock hashes. The current resolution receipt lock digest matches the exact lock bytes read here. These are source observations, not successful installation or inference."
+    },
+    {
+      "check": "Development reference and metrics",
+      "result": "The reference contains 20 records, three issues, 17 PRs, 18 annotated label sets, one abstention, one unresolved case and 14 groups. T06, T08 and T09 have no positive examples. Provenance discloses baseline-code exposure, one independent annotation pass plus root adjudication, no human review and no held-out validation. The adapter requires completed root adjudication, preserves original states, excludes needs_adjudication from both scored denominators, preserves undefined metrics as null and marks entity accuracy unevaluated."
+    },
+    {
+      "check": "Earlier receipt defects",
+      "result": "The staged adapter now requires completed root adjudication and at least two agent passes, retains controlled exposure metadata, and marks injected predictor/verifier calls as injected_test_callables with model_inference_performed false. This verifies the repair in source only; its tests were not executed by this reviewer."
+    },
+    {
+      "check": "Receiving and scientific boundaries",
+      "result": "The base commit was re-fetched and its tree matched b222c79197bca5f940366bcbd4d918ac3adc373c. A parsed comparison of the manifest to that base found only continuation branch/PR metadata and appended acceptance, context, writer and exclusion entries. Active status, milestone list and existing obligations were retained. Documentation does not claim model superiority, automatic-label admission or scientific completion."
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "finding_id": "GLINER-R05-01",
+      "challenge": "Trace all diagnostic paths, including native dependencies, against the absolute public-console claim.",
+      "outcome": "Python-level containment found; native file-descriptor containment not established."
+    },
+    {
+      "finding_id": "GLINER-R06-01",
+      "challenge": "Try to promote source inspection, dependency resolution or an earlier run into current runtime/receiving acceptance.",
+      "outcome": "Not admitted. Current exact-tree execution evidence remains required."
+    }
+  ],
+  "strongest_alternative_explanation": "Any agreement on this small purposively selected development reference could be explained by explicit track tokens and improved deterministic keyword rules. The annotator saw baseline code, the root adjudicator participates in implementation, all groups are development material, three areas lack positive cases and no entity gold standard exists. This review supplies no evidence of model superiority, calibrated confidence or safe unattended labels.",
+  "attempted_falsification": [
+    {
+      "method": "Static trace of every permanent trigger, mode, permission, acquisition path and output sink",
+      "executed": "manual_source_inspection",
+      "outcome": "Read-only authority and separate input/output paths observed; limited native diagnostic finding retained."
+    },
+    {
+      "method": "Compare controlled workflow summary keys to actual adapter report construction and Markdown renderer",
+      "executed": "manual_source_inspection",
+      "outcome": "All requested keys exist; no title, body, comment or literal entity field is selected."
+    },
+    {
+      "method": "Compare reference counts, groups, statuses and positive labels to documentation and adapter denominator logic",
+      "executed": "JSON_parse_and_static_source_inspection",
+      "outcome": "Counts and exclusions agree; no holdout, human-review or entity-accuracy admission inferred."
+    },
+    {
+      "method": "Compare manifest structure to exact receiving base and verify base commit/tree identity",
+      "executed": "GitHub_GET_and_JSON_comparison",
+      "outcome": "Append-only scope additions and preserved active/milestone status observed."
+    },
+    {
+      "method": "Model inference, malformed-input/native-output experiments, actionlint, installed hook, full native/hosted gates and receiving run",
+      "executed": false,
+      "outcome": "Unexecuted by this reviewer; no pass or failure fabricated."
+    }
+  ],
+  "decision": {
+    "static_review": "complete_with_one_minor_open_diagnostic_boundary_finding",
+    "execution_acceptance": "held",
+    "merge_acceptance": "not_granted_by_this_receipt",
+    "automatic_label_admission": false,
+    "scientific_acceptance": false,
+    "human_peer_review": false
+  },
+  "decision_impact": "The reviewed controlled-report schema, read permissions, modes, model pins and development-reference limitations are coherent at source level. Retain the native diagnostic boundary finding and all exact-current-tree execution/receiving holds. Rebind changed blobs after any repair; do not treat this receipt as a runtime, accuracy, security-completeness, merge or scientific qualification.",
+  "limitations": [
+    "One actual separate agent reviewed R05 and R06 together; this is not two independent discipline reviewers.",
+    "The reference author reviewed structure and provenance, not independently re-approved its own annotations.",
+    "No repo code, unit test, model, native scanner, formatter, hook or workflow was executed in this review.",
+    "Supporting adapter/runtime sources were read at staging commit 611ac0e24ba2b42ef14c0f6d09feabce74740ec9. The final callee was a separate supplied immutable blob. No final integrated commit or tree was asserted.",
+    "Dependency-lock inspection covered exact identity and relevant pins, not a fresh dependency audit or complete upstream-library review.",
+    "No current provider title refresh was performed in this static review; reference original binding observations remain separately recorded.",
+    "No private clinical records or patient narratives were accessed.",
+    "The absence of other findings in this bounded review is not proof of absence of defects."
+  ],
+  "evidence": {
+    "retrieval": "Actual GitHub connector GETs of immutable blobs and exact-ref files",
+    "reviewed_files": [
+      {
+        "path": "conductor/triage-gliner.json",
+        "git_blob_sha": "704c37984c5d0aa949e6ccc6942462a567839cc5",
+        "sha256": "8e3a4dc6fe58a6e70c1dc9d9fe2d0f3aa49bc1a0e46c2d7b6c261a756b8186b4",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": ".github/workflows/a07-gliner-shadow.yml",
+        "git_blob_sha": "3242bd2b1ac369ea5e8691ac2172ba46152bf7e1",
+        "sha256": "8cf316829b2215f5eff0e5fc3470f893e35a71e6b3904810fef70229be9f3b96",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": ".github/workflows/a07-operational-telemetry.yml",
+        "git_blob_sha": "81f95a628bf0f52f6c5ea130c48c41da049ae9e4",
+        "sha256": "9ee4f49d1b905eafacec6ada5e4a47d3c5c4103c6226ad40bd528f326c89d0b8",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "research/qualification/gliner-triage-2026-12-17/README.md",
+        "git_blob_sha": "44345420773c5bcb99b52bcd9564f828b3500251",
+        "sha256": "cfcfabb56e46655af7fa7fcb46d4207ccc00bca1c3c1dfb35a728f9b03f04052",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "conductor/work-packages/WP-ASSURANCE-01.json",
+        "git_blob_sha": "cf208bb9ef1325fb403ffe2f2606defc1aafc214",
+        "sha256": "4f1d1e67a5d51b3950b8f055d6a7f5499be48d9cf800ba286fc2075b6fd9c6b0",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "tools/triage-gliner/README.md",
+        "git_blob_sha": "d9d132511a848b258599a0961dafbda6ce167981",
+        "sha256": "f0c91c8efc6d1ef98a354e9c0e5ffb21a393f50eb8c90a0d85dc2409934f92a5",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "research/qualification/gliner-triage-2026-12-17/reference.json",
+        "git_blob_sha": "180d9c03686850eea637f2456382a7aca18cb218",
+        "sha256": "86ce9542ad10dd3c441570c4123d1481296e3992c42bd12e0a0f702667d58be8",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "scripts/triage_gliner.py",
+        "git_blob_sha": "6cb59dca668840db393ad932b1e4b78b407abaa3",
+        "sha256": "ec723608e46f4a22de11534305746922aa7e30568369f50dc4b3263bda1cd598",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "scripts/triage_gliner_runtime.py",
+        "git_blob_sha": "2f5ffcfb5fbd539a08f841c3a917911c175bad74",
+        "sha256": "a32be7785d0454b088469f6cb930551ccc0e5a2793c27c66cd17dc4a7fcc3def",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "scripts/triage_observer.py",
+        "git_blob_sha": "077ce0a06a1b9459c0d8b133acf56faf55ae1b36",
+        "sha256": "21d201aa34b20031c9cf789e63adf5ad0f114f68b5dc72065c730ef8e9c2dab3",
+        "inspection": "selected_source_path_json_and_baseline_helpers"
+      },
+      {
+        "path": "tools/triage-gliner/requirements.txt",
+        "git_blob_sha": "3766666db36dafbd5bca2023e7cd4c5f91ba1080",
+        "sha256": "244afd121bb75f6e8d94b05faeac1401f9125c2568c5b0ddd0a4a94af28b7967",
+        "inspection": "identity_selected_pins_and_resolution_receipt_comparison"
+      },
+      {
+        "path": "tools/triage-gliner/resolution.json",
+        "git_blob_sha": "0ba7699deb676cd221d54926f8e4d6c3dd757bcd",
+        "sha256": "2f44caa88c6f3a32c292361e0765dbbc78428a78f3280ba3b328a72584d4eeb8",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "AGENTS.md",
+        "git_blob_sha": "ea6df34fc25c518bebc57ad466c8f08ae498a464",
+        "sha256": "4e947bf0fd225d7f86a4d7f7e1b084268c8a2220867990a53b3b367f4087a107",
+        "inspection": "full_static_read"
+      },
+      {
+        "path": "research/contracts/agentic-panel-review-v2.json",
+        "git_blob_sha": "21962fd1bf29b8194bd88aa2a5a09d2df4962865",
+        "sha256": "1802ed1efc41e45e1caf9cb95e3b4dd74aee905a3a7b3a610a8478c930abfe53",
+        "inspection": "full_static_read"
+      }
+    ],
+    "base_manifest_git_blob_sha": "73e48fcbcea4cd66c04e92217a538673c52099bf",
+    "base_commit_observed": "667667dccb4d8f0466f816364540aaa9dd173aba",
+    "base_tree_observed": "b222c79197bca5f940366bcbd4d918ac3adc373c",
+    "current_actionlint_execution": false,
+    "current_native_hook_execution": false,
+    "current_model_inference_execution": false,
+    "hosted_run_verification_performed": false,
+    "receiving_main_verification_performed": false
+  }
+}
