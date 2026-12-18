@@ -1,0 +1,43 @@
+name: Dataset or analysis request
+description: Propose a new public dataset layer, Hugging Face backup entry, or analysis tranche.
+title: "[Request]: "
+labels:
+  - enhancement
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Propose a public dataset source, Silver schema layer, GraphRAG layer,
+        or factorial analysis tranche. Do not attach restricted clinical data.
+  - type: dropdown
+    id: category
+    attributes:
+      label: Request category
+      options:
+        - Public dataset & Hugging Face backup
+        - Silver feature lake / GraphRAG layer
+        - Factorial analysis tranche
+        - Documentation / assurance / FAIR metadata
+    validations:
+      required: true
+  - type: input
+    id: track
+    attributes:
+      label: Target Conductor track
+      placeholder: e.g. t08-graphrag-factorial, t09-storage, t00-governance
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Scientific / engineering specification
+      description: Source accession or URL, licence/rights, expected schema, and acceptance check.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Governance and rights check
+      options:
+        - label: Confirmed the requested source is public and free of restricted PHI/PII.
+          required: true
+        - label: Confirmed no large raw datasets are meant to be committed to Git.
+          required: true

@@ -1,5 +1,12 @@
 # Rare Venomics
 
+[![Strict CI](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml)
+[![Repository assurance](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml)
+[![FAIR assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics/badge)](https://scorecard.dev/viewer/?uri=github.com/edithatogo/rare-venomics)
+[![Code licence: Apache-2.0](https://img.shields.io/badge/code_licence-Apache--2.0-blue)](LICENSE)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25273637.svg)](https://doi.org/10.5281/zenodo.25273637)
+
 **Kabuki blood-methylation benchmark:** 267 of 280 discovery-selected DNA
 methylation sites assessed in a separately recruited cohort (95.4%) had effects
 in the same direction in the primary analysis. Both prespecified models that
@@ -258,11 +265,19 @@ standard boundaries, not universal production conformance.
 
 GitHub contains code, reviewed metadata, contracts and reproducibility evidence;
 [Hugging Face](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
-stores only separately cleared data releases. Native molecular matrices stay in
-suitable formats rather than being forced into a clinical CDM. The existing
+stores only separately cleared data releases. All datasets are catalogued and
+backed up to Hugging Face via GitHub Actions rather than kept locally.
+
+Following a medallion-first architecture, public datasets flow from Bronze
+manifested sources into a Silver feature lake and a layered hybrid GraphRAG
+before modular reusable workflows execute the factorial analysis tranches
+(single-dataset, cross-cohort, and cross-modal) and write cleared Gold edges
+back to the graph. Native molecular matrices stay in suitable formats rather
+than being forced into a clinical CDM. The existing
 [limma-rust](https://github.com/edithatogo/limma-rust) fork owns its numerical
 implementation; this repository owns exact input and receiving qualification.
-See the [integration contract](research/repository-integration.md).
+See the [integration contract](research/repository-integration.md) and the
+[medallion layout](research/medallion-layout.md).
 
 ## Explore the project
 
@@ -338,6 +353,24 @@ They do not accept all cohorts or research results. Cite the exact Git revision
 using [CITATION.cff](CITATION.cff); the [software release
 guide](research/software-release.md) describes versioned archival and DOI steps.
 Imported material and data retain their separate rights.
+
+### How to cite
+
+> Mordaunt, D. (2026). *Rare Venomics* (v0.1.0-alpha.1). Zenodo.
+> <https://doi.org/10.5281/zenodo.25273637>
+
+```bibtex
+@software{mordaunt_2026_rare_venomics,
+  author       = {Mordaunt, Dylan},
+  title        = {Rare Venomics},
+  version      = {0.1.0-alpha.1},
+  year         = {2026},
+  month        = dec,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.25273637},
+  url          = {https://github.com/edithatogo/rare-venomics}
+}
+```
 
 ## Development and reproducibility
 
