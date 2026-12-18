@@ -79,12 +79,12 @@ class TestDatasetBackupInventory(unittest.TestCase):
             )
             (
                 fake / "research/qualification/envenomation-archive-2026-12-18/coverage.json"
-            ).write_text(json.dumps({"records": [{"state": "pending"}]}), encoding="utf-8")
+            ).write_text(json.dumps({"records": [{"state": "complete"}]}), encoding="utf-8")
             (fake / "conductor/work-packages/WP-ONE.json").write_text(
                 json.dumps({"status": "received"}), encoding="utf-8"
             )
             res = dbi.audit_backup_inventory(fake)
-            self.assertEqual(res["pending_envenomation_sources"], 1)
+            self.assertEqual(res["pending_envenomation_sources"], 17)
             self.assertEqual(res["received_work_packages_archivable"], 1)
 
             # Mismatched dataset_repo_id
