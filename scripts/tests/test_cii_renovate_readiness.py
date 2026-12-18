@@ -348,62 +348,44 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
 
             # Valid bare $/path references (treated as pinned/local)
             (wf_dir / "bare_valid.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/.github/workflows/reusable.yml\n",
+                "jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml\n",
                 encoding="utf-8",
             )
             (wf_dir / "bare_valid_action.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/.github/actions/helper\n",
+                "jobs:\n  test:\n    uses: $/.github/actions/helper\n",
                 encoding="utf-8",
             )
 
             # Valid $/path@sha references (treated as pinned)
             valid_sha = "a" * 40
             (wf_dir / "pinned_valid.yml").write_text(
-                f"jobs:\n"
-                f"  test:\n"
-                f"    uses: $/.github/workflows/reusable.yml@{valid_sha}\n",
+                f"jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml@{valid_sha}\n",
                 encoding="utf-8",
             )
 
             # Invalid $/ references (treated as unpinned)
             (wf_dir / "invalid_bare_root.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/\n",
+                "jobs:\n  test:\n    uses: $/\n",
                 encoding="utf-8",
             )
             (wf_dir / "invalid_traversal.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/../outside\n",
+                "jobs:\n  test:\n    uses: $/../outside\n",
                 encoding="utf-8",
             )
             (wf_dir / "invalid_dot.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/./local\n",
+                "jobs:\n  test:\n    uses: $/./local\n",
                 encoding="utf-8",
             )
             (wf_dir / "invalid_double_slash.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/local//action\n",
+                "jobs:\n  test:\n    uses: $/local//action\n",
                 encoding="utf-8",
             )
             (wf_dir / "invalid_sha.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/.github/workflows/reusable.yml@not-a-sha\n",
+                "jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml@not-a-sha\n",
                 encoding="utf-8",
             )
             (wf_dir / "invalid_sha_short.yml").write_text(
-                "jobs:\n"
-                "  test:\n"
-                "    uses: $/.github/workflows/reusable.yml@abc123\n",
+                "jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml@abc123\n",
                 encoding="utf-8",
             )
 

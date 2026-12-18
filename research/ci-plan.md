@@ -24,7 +24,8 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
 
 [Bootstrap](../scripts/bootstrap.py) installs pinned Rust/Cargo/native tools and
 the central engine from [its source lock](../conductor/context-engine.json).
-Revision, file, size and SHA-256 must match. [The adapter](../scripts/repo_context.py)
+Revision, file, size and SHA-256 must match.
+[The adapter](../scripts/repo_context.py)
 rechecks cached `.tools/work-package-engine/` or explicit offline bytes; no new
 writer, scheduler or readiness authority follows.
 
@@ -152,7 +153,7 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`33255dc1b4838c110271d2a2def59fd198e0b8e7`, preserving commit-range/full-history
+`f2a28b091a850750aca2be904dbf958fea4ffb8a`, preserving commit-range/full-history
 semantics, value-free findings and coverage-gap reporting. This pin preserves
 central PR #408's eight exact reviewed receipt-label identities and adds
 [central PR #442](https://github.com/edithatogo/repository-standards/pull/442)'s
@@ -181,7 +182,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/33255dc1b4838c110271d2a2def59fd198e0b8e7/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/f2a28b091a850750aca2be904dbf958fea4ffb8a/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh
@@ -250,11 +251,13 @@ attest today's changed bytes or instruct repetition of completed repairs.
 
 [Historical scope candidate and failures][hist-4dec-scope].
 
-### 4 December — accepted full-scope implementation and first planning-only canary
+### 4 December — accepted full-scope implementation and
+first planning-only canary
 
 [Historical receiving and canary criteria][hist-4dec-receiving].
 
-### 5 December — observed planning-only qualification and hosted bootstrap candidate
+### 5 December — observed planning-only qualification and
+hosted bootstrap candidate
 
 [Historical planning result and bootstrap candidate][hist-5dec-planning].
 
@@ -282,4 +285,5 @@ attest today's changed bytes or instruct repetition of completed repairs.
 [hist-7dec-diag]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
 [hist-7dec-repair]: ../conductor/policy/history/2026-12-10-ci-plan.md.txt
 [ruleset-evidence]:
-  qualification/strict-ci-2026-11-22.md#29-november--required-merge-check-enforcement
+  qualification/strict-ci-2026-11-22.md#29-november--
+  required-merge-check-enforcement
