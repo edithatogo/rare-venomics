@@ -132,6 +132,58 @@ Record model revision and weight digest, policy/prompt version, evaluation
 snapshot hashes, actual commands, results and independent review. Model output
 remains advisory in this phase; a shadow run performs no GitHub writes.
 
+### Bounded routing preparation — 17 December 2026
+
+The routing continuation implements the software needed for a manual shadow
+observation. It does not complete the real-case comparison described above.
+The received phase-1 observer and its 17 advisory-label contract remain the
+deterministic metadata baseline. A separate `conductor/triage-routes.json`
+defines seven primary routes: dependency maintenance, CI diagnostics, package
+resolution, source/provenance review, scientific-method review, documentation
+and `other`. A route describes the review queue; it is never an executable
+workflow name, an authority decision or proof of scientific acceptance.
+
+`scripts/triage_route_evaluation.py prepare` reads a bounded public GitHub
+issue/PR snapshot. Clear rule matches are observed first. Only unresolved,
+eligible inputs enter the ephemeral model request file. Ambiguous or truncated
+input retains its disposition; unsupported input is not silently counted as a
+successful classification. Cases and predictions bind the source revision,
+route policy and exact text hashes. `report` rejects stale or malformed
+predictions and produces controlled JSON and Markdown without source prose.
+
+`scripts/triage_route_model.py` loads the pinned BGE-small ONNX model on CPU
+from `conductor/triage-models.json`. Its dedicated locked runtime lives in
+`tools/triage-routing/`; it does not add inference dependencies to the trusted
+publisher. Weight and tokenizer bytes are verified before use, with explicit
+CPU execution, bounded threads, input tokens and case counts. CLS embeddings
+are normalised and compared with the route descriptions. The resulting cosine
+similarities are uncalibrated scores. A top candidate is an observation, not an
+accepted or calibrated route decision. `other` and failure remain visible.
+
+Arch-Router-1.5B Q4 is recorded as an inactive comparator with an immutable
+revision and upstream weight digest. Its runtime and licence-use qualification
+remain outstanding. This continuation does not execute Arch or install a
+routing gateway. An additional model should be admitted only if a paired,
+grouped real-case comparison shows a useful improvement over the rules and
+small CPU baseline within the same resource budget.
+
+The existing A07 workflow has a manual `routing-shadow` mode on trusted `main`
+in the public repository. It uses the free standard Ubuntu CPU runner and
+read-only permissions, with a 15-minute job limit, a 420-second model-process
+limit and a 4 GiB virtual-memory ceiling. Ordinary PRs run offline contract
+tests; issue events and the existing schedule do not start the model. Only
+controlled reports and model execution receipts are retained for 14 days.
+Raw title/body inputs and model-cache files stay in the runner's temporary
+directory and are never uploaded. A failed native process retains a failed
+step even when the report records its missing predictions.
+
+Before interpreting accuracy, freeze independent real-case annotations and
+work-package/issue-family split membership, keep expected labels out of model
+inputs, and predeclare route-specific acceptance criteria. The runtime smoke
+result, synthetic software tests and an unlabelled live observation cannot
+replace that evidence. The [routing qualification record][routing-qualification]
+separates those incomplete outcomes from software verification.
+
 ## Phase 3: additive advisory labels
 
 This phase remains planned until applicable real-case evaluation and writer
@@ -186,4 +238,5 @@ record; no second readiness ledger, publisher or scheduled controller is added.
 [telemetry]: ../scripts/a07_workflow_health_monitor.py
 [central-lifecycle]: https://github.com/edithatogo/repository-standards/blob/6464bcf72b2af6f1dd012899fea166ada92e4079/profiles/issue-lifecycle.json
 [central-triage]: https://github.com/edithatogo/repository-standards/blob/6464bcf72b2af6f1dd012899fea166ada92e4079/scripts/issue_triage.py
+[routing-qualification]: qualification/repository-routing-2026-12-17/README.md
 [central-model-probe]: https://github.com/edithatogo/repository-standards/blob/6464bcf72b2af6f1dd012899fea166ada92e4079/scripts/decision_cpu_probe.py
