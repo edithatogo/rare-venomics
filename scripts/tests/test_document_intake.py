@@ -798,10 +798,22 @@ class SubprocessTests(IntakeFixture):
 
     def test_nonzero_exit_is_not_returned_as_a_successful_extraction(self):
         with self.assertRaises(intake.ExecutionError) as raised:
-            intake.execute([sys.executable, "-c", "raise SystemExit(7)"], self.root)
-        self.assertEqual(raised.exception.detail["exit_code"], 7)
-        self.assertEqual(raised.exception.detail["reason"], "nonzero_exit")
-        self.assertNotIn("stdout", raised.exception.detail)
+            intake.execute(
+                [
+                    sys.executable,
+                    "-c",
+                    "import sys; print('started'); print('backend failed', file=sys.stderr); "
+                    "raise SystemExit(7)",
+                ],
+                self.root,
+            )
+        detail = raised.exception.detail
+        self.assertEqual(detail["exit_code"], 7)
+        self.assertEqual(detail["reason"], "nonzero_exit")
+        self.assertEqual(detail["stdout"], "started\n")
+        self.assertEqual(detail["stderr"], "backend failed\n")
+        self.assertFalse(detail["stdout_truncated"])
+        self.assertFalse(detail["stderr_truncated"])
 
     def test_timeout_terminates_and_records_the_process(self):
         with self.assertRaises(intake.ExecutionError) as raised:
@@ -810,6 +822,8 @@ class SubprocessTests(IntakeFixture):
             )
         self.assertEqual(raised.exception.detail["reason"], "timeout")
         self.assertNotEqual(raised.exception.detail["exit_code"], 0)
+        self.assertIn("stdout", raised.exception.detail)
+        self.assertIn("stderr", raised.exception.detail)
 
     def test_stdout_limit_is_enforced_while_a_child_is_still_running(self):
         code = "import sys,time; sys.stdout.write('x'*4096); sys.stdout.flush(); time.sleep(10)"
@@ -819,6 +833,43 @@ class SubprocessTests(IntakeFixture):
         ):
             intake.execute([sys.executable, "-c", code], self.root, timeout=5)
         self.assertEqual(raised.exception.detail["reason"], "output_limit")
+        self.assertEqual(raised.exception.detail["stdout"], "x" * 128)
+        self.assertTrue(raised.exception.detail["stdout_truncated"])
+        self.assertFalse(raised.exception.detail["stderr_truncated"])
+
+    def test_failed_native_and_ocr_diagnostics_survive_in_receipt(self):
+        execute = intake.execute
+
+        def failed_child(argv, directory, outputs=(), timeout=45):
+            return execute(
+                [
+                    sys.executable,
+                    "-c",
+                    "import os; os.write(1,b'begin'); os.write(2,b'failed\\xff'); "
+                    "raise SystemExit(7)",
+                ],
+                directory,
+                outputs,
+                timeout,
+            )
+
+        for filename, backend in (("native.pdf", "native"), ("scan.png", "docling")):
+            with self.subTest(backend=backend), mock.patch.object(
+                intake, "execute", side_effect=failed_child
+            ):
+                row = self.source(filename)
+                path, digest = self.manifest([row])
+                destination = self.destination()
+                intake.qualify(
+                    path, digest, destination, backend, Path(sys.executable), self.root
+                )
+                receipt = intake.read_json(destination / "receipt.json")
+                failure = receipt["sources"][0]["pages"][0]["failure"]
+                self.assertEqual(receipt["status"], "failed")
+                self.assertEqual(failure["stdout"], "begin")
+                self.assertEqual(failure["stderr"], "failed\ufffd")
+                self.assertEqual(failure["exit_code"], 7)
+                self.assertFalse(failure["stderr_truncated"])
 
     def test_generated_file_limit_is_enforced_even_on_a_fast_successful_exit(self):
         output = self.root / "generated.json"

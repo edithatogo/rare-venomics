@@ -84,6 +84,13 @@ def execute(
         "reason": reason or ("nonzero_exit" if code else "complete"),
     }
     if reason or code:
+        # Read only bounded excerpts: a child may overshoot the watched limit.
+        for name, path in (("stdout", stdout_path), ("stderr", stderr_path)):
+            with path.open("rb") as stream:
+                limit = min(MAX_OUTPUT, 4096)
+                excerpt = stream.read(limit + 1)
+            detail[name] = excerpt[:limit].decode("utf-8", errors="replace")
+            detail[f"{name}_truncated"] = len(excerpt) > limit
         raise ExecutionError(detail)
     detail["stdout"] = stdout_path.read_text(encoding="utf-8", errors="replace")
     detail["stderr"] = stderr_path.read_text(encoding="utf-8", errors="replace")
