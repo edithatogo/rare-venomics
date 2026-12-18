@@ -1,3 +1,11 @@
+# Preserve two exact literals in immutable evidence used by the graph and orchestration.
+# Neither pattern exempts the ordinary words or other generated identifiers.
+[default]
+extend-ignore-re = [
+  'evidence\.e181ba7e9bfecfabdc7fd42a',
+  'Differental DNA methylation in Nicolaides-Baraitser syndrome',
+]
+
 # Retain the exact Pyright diagnostic summary in both validation receipts.
 [type.venom_source_pyright]
 extend-glob = ['focused-validation-initial.json', 'focused-validation.json']
@@ -368,8 +376,3 @@ extend-glob = ['v01_v02_concordance_audit.py']
 'BA' = 'BA'
 'FO' = 'FO'
 'PN' = 'PN'
-
-# Exact generated evidence identifier; preserve hashed graph and source bytes.
-[type.study_graph_evidence_identity]
-extend-glob = ['research/study-evidence/studies.json', 'research/study-evidence/v1/graph.json']
-extend-ignore-re = ['evidence\.e181ba7e9bfecfabdc7fd42a']
