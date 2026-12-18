@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "record_type": "finite_source_title_compatibility_receiving",
+  "observed_on": "2026-12-18",
+  "source_parent": "7509ef96617530042ce453b0c6bbf7272ce02aad",
+  "scope": "Shared spelling configuration compatibility for the existing orchestration child; not scientific or full repository acceptance.",
+  "change": "Add only hub-observation.json to the existing retained_geo_title basename list. Preserve upstream finite graph identifier mappings and all other checks.",
+  "configuration_sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d",
+  "source_observation": {
+    "repository": "edithatogo/rare-venomics",
+    "revision": "4e0ceed33023b5fb0efce41250c87c7e1dba2c98",
+    "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "bytes_changed": false
+  },
+  "independent_review": {
+    "reviewer": "/root/landing",
+    "receipt_sha256": "89b1373f557d955f2696e42e042bd88efa6fb097ded918331c4325945e493571",
+    "title_controls_passed": 4,
+    "graph_direct_controls_passed": 15,
+    "variant_comparisons": 6,
+    "baseline_detected_variants_still_rejected": 5,
+    "already_accepted_variant_not_counted_as_negative": 1,
+    "actual_observation_graph_and_plan_passed": true,
+    "source_configuration_and_tool_unchanged_during_review": true
+  },
+  "tool": {
+    "version": "typos-cli1.36.2",
+    "sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3"
+  },
+  "new_identifiers": 0,
+  "new_regexes": 0,
+  "new_global_exceptions": 0,
+  "new_file_exclusions": 0,
+  "native_hook_acceptance": false,
+  "scientific_admission": false,
+  "publication": false,
+  "superseded_staging_attempt": {
+    "commit": "53e173877c50bab36c7a31786f8bf47fe7b5ce83",
+    "branch_update": false,
+    "reason": "Expected-head lease rejected after concurrent hosted-test repair advanced the branch."
+  }
+}
