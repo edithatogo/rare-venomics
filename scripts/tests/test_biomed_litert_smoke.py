@@ -41,7 +41,8 @@ class BiomedSmokeTests(unittest.TestCase):
             smoke.format_text("query", "  phenotype  "), "task: search result | query: phenotype"
         )
         self.assertEqual(
-            smoke.format_text("document", " evidence ", " Article "), "title: Article | text: evidence"
+            smoke.format_text("document", " evidence ", " Article "),
+            "title: Article | text: evidence",
         )
         self.assertEqual(smoke.format_text("document", "evidence"), "title: none | text: evidence")
         self.assertEqual(
@@ -49,7 +50,11 @@ class BiomedSmokeTests(unittest.TestCase):
         )
 
     def test_reject_bad_prompt_inputs(self) -> None:
-        for role, text, title in [("invalid", "a", ""), ("query", " ", ""), ("query", "a", "title")]:
+        for role, text, title in [
+            ("invalid", "a", ""),
+            ("query", " ", ""),
+            ("query", "a", "title"),
+        ]:
             with self.subTest(role=role, text=text, title=title), self.assertRaises(ValueError):
                 smoke.format_text(role, text, title)
 
@@ -96,7 +101,9 @@ class BiomedSmokeTests(unittest.TestCase):
             output = io.StringIO()
             with (
                 patch.object(smoke, "MODEL_BYTES", 7),
-                patch.object(smoke.importlib.metadata, "version", return_value=smoke.RUNTIME_VERSION),
+                patch.object(
+                    smoke.importlib.metadata, "version", return_value=smoke.RUNTIME_VERSION
+                ),
                 patch.object(smoke.importlib, "import_module", return_value=runtime),
                 contextlib.redirect_stdout(output),
             ):
