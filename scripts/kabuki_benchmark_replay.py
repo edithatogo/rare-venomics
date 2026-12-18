@@ -8,6 +8,9 @@ be identical.
 The accepted outer execution record binds its separate wrapper receipt, which
 binds the native outputs. Each model therefore supplies pinned discovery and
 replication execution-record locators as well as the retained output roots.
+The completion also pins independent transfer reviews, which bind the producer
+receipts. Reviewed arithmetic summaries need not be the producer's exact numeric
+representation; fresh producer summaries and full tables must still match.
 Runtime/path rebinding still requires independent receiving; this adapter does
 not rewrite records or substitute successor admission/N1 pins for old results.
 """
@@ -28,6 +31,7 @@ MODELS = ("primary", "array_row", "array_row_column")
 COMPLETION = "research/qualification/kabuki-cpg-completion-2026-12-10.json"
 COMPLETION_SHA256 = "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6fa89"
 SCOPE = "retained_kabuki_cpg_benchmark_replay"
+INVENTORY_VERSION = 1
 MODEL_KEYS = {
     "model",
     "admission",
@@ -68,19 +72,104 @@ def _completion(root: Path) -> Record:
     return strict.load(path)[0]
 
 
-def _inventory(root: Path, path: Path, expected: str) -> tuple[list[Record], dict[Path, str]]:
-    strict.require(qc.digest(path) == strict.sha(expected), "reviewed replay inventory differs")
-    data = strict.mapping(
-        strict.load(path)[0], {"schema_version", "scope", "global_discovery_gate", "models"}
-    )
+def validated_inventory(value: object) -> Record:
+    """Receive v1 inventories with an optional exact accepted transfer review."""
+    data = strict.mapping(value, {"schema_version", "scope", "global_discovery_gate", "models"})
     strict.require(
         type(data["schema_version"]) is int
-        and data["schema_version"] == 1
+        and data["schema_version"] == INVENTORY_VERSION
         and data["scope"] == SCOPE,
         "unsupported replay inventory",
     )
-    models = [strict.mapping(item, MODEL_KEYS) for item in strict.sequence(data["models"])]
+    models: list[Record] = []
+    for item in strict.sequence(data["models"]):
+        item = strict.mapping(item)
+        keys: set[str] = MODEL_KEYS | ({"transfer_review"} if "transfer_review" in item else set())
+        models.append(strict.mapping(item, keys))
     strict.require([item["model"] for item in models] == list(MODELS), "all three models required")
+    return data
+
+
+def receive_transfer_proof(
+    completion: Record,
+    model: str,
+    review_path: Path | None,
+    review_sha256: str | None,
+    receipt_path: Path,
+    receipt_sha256: str,
+) -> Record:
+    """Receive the accepted chain, or preserve the legacy exact-summary gate."""
+    strict.require(
+        qc.digest(receipt_path) == strict.sha(receipt_sha256), "retained transfer receipt differs"
+    )
+    producer: Record = strict.load(receipt_path)[0]
+    strict.require(
+        producer["model"] == model
+        and producer["status"] == "completed_pending_independent_summary_review"
+        and set(producer["families"]) == set(transfer.FAMILIES),
+        "retained transfer scope differs",
+    )
+    cells = [row for row in completion["transfer_cells"] if row["model"] == model]
+    strict.require(
+        len(cells) == len(transfer.FAMILIES)
+        and {row["observation_family"] for row in cells} == set(transfer.FAMILIES),
+        "complete accepted transfer family required",
+    )
+    summaries = {
+        cell["observation_family"]: {
+            key: value for key, value in cell.items() if key not in {"model", "observation_family"}
+        }
+        for cell in cells
+    }
+    if review_path is None:
+        strict.require(review_sha256 is None, "transfer review hash requires a review")
+        strict.require(
+            producer["families"] == summaries,
+            "retained transfer summary is not the accepted benchmark",
+        )
+        return producer
+    accepted = [row for row in completion["transfer_receipts"] if row["model"] == model]
+    strict.require(len(accepted) == 1, "accepted transfer review is ambiguous or missing")
+    strict.require(
+        qc.digest(review_path) == strict.sha(review_sha256) == accepted[0]["sha256"],
+        "independent transfer review is not the accepted benchmark",
+    )
+    review: Record = strict.load(review_path)[0]
+    strict.require(
+        type(review.get("schema_version")) is int
+        and review["schema_version"] == 1
+        and review["model"] == model
+        and review["source_commit"] == completion["source_commit"]
+        and review["scope"] == "independent_summary_arithmetic_no_new_models_or_biological_tests"
+        and review["status"] == "independent_transfer_summary_accepted"
+        and review["absolute_arithmetic_bound"] == 1e-12
+        and review["new_models_fitted"] is False
+        and review["empirical_bayes_priors_reestimated"] is False
+        and review["all_selected_rows_received"] is True
+        and review["literal_copied_fields_and_selection_order_exact"] is True,
+        "accepted transfer review contract differs",
+    )
+    strict.require(
+        qc.digest(receipt_path) == strict.sha(receipt_sha256) == review["transfer_receipt_sha256"],
+        "accepted transfer producer receipt differs",
+    )
+    strict.require(
+        set(review["families"]) == set(transfer.FAMILIES),
+        "retained transfer scope differs",
+    )
+    for family, summary in summaries.items():
+        family_review = review["families"][family]
+        strict.require(
+            family_review["status"] == "passed" and family_review["summary"] == summary,
+            "independent transfer summary is not the accepted benchmark",
+        )
+    return producer
+
+
+def _inventory(root: Path, path: Path, expected: str) -> tuple[list[Record], dict[Path, str]]:
+    strict.require(qc.digest(path) == strict.sha(expected), "reviewed replay inventory differs")
+    data = validated_inventory(strict.load(path)[0])
+    models = data["models"]
     completion = _completion(root)
     pins = {path: expected, root / COMPLETION: COMPLETION_SHA256}
     global_gate, global_gate_pin = _pin(data["global_discovery_gate"])
@@ -178,32 +267,20 @@ def _inventory(root: Path, path: Path, expected: str) -> tuple[list[Record], dic
         entry["selection"] = selection
         retained_transfer = _directory(item["transfer_root"])
         original_transfer = retained_transfer / "receipt.local.json"
+        transfer_review, transfer_review_pin = None, None
+        if "transfer_review" in item:
+            transfer_review, transfer_review_pin = _pin(item["transfer_review"])
+            pins[transfer_review] = transfer_review_pin
         pins[original_transfer] = strict.sha(item["transfer_receipt_sha256"])
-        strict.require(
-            qc.digest(original_transfer) == pins[original_transfer],
-            "retained transfer receipt differs",
-        )
-        expected_transfer: Record = strict.load(original_transfer)[0]
-        strict.require(
-            expected_transfer["model"] == model
-            and expected_transfer["status"] == "completed_pending_independent_summary_review",
-            "retained transfer scope differs",
+        expected_transfer = receive_transfer_proof(
+            completion,
+            model,
+            transfer_review,
+            transfer_review_pin,
+            original_transfer,
+            pins[original_transfer],
         )
         for family in transfer.FAMILIES:
-            accepted_family = next(
-                row
-                for row in completion["transfer_cells"]
-                if row["model"] == model and row["observation_family"] == family
-            )
-            strict.require(
-                expected_transfer["families"][family]
-                == {
-                    key: value
-                    for key, value in accepted_family.items()
-                    if key not in {"model", "observation_family"}
-                },
-                "retained transfer summary is not the accepted benchmark",
-            )
             name = f"{family}-transfer.tsv"
             pins[retained_transfer / name] = expected_transfer["output_sha256"][name]
         entry["transfer_root"] = retained_transfer

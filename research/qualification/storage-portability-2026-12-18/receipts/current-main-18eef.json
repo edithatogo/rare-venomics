@@ -1,0 +1,135 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "purpose": "Receive accepted PR403 into the existing PR404 portability continuation without changing either implementation.",
+  "prior_candidate": {
+    "commit": "ab092e563f451bfb10ecdd9481676a936cc9eb8e",
+    "tree": "f2cc125ffe73aa8aca4362b09170056d25104255",
+    "base": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62"
+  },
+  "incoming_main": {
+    "commit": "18eef2a87de36568ec97dbaf6132b143f0c41d1b",
+    "tree": "f901da77851a88835c061dc916851d3feab272db",
+    "pull_request": 403
+  },
+  "incoming_paths": [
+    {
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "mode": "100644",
+      "incoming_blob": "0452c555e808f7b6cc0c3f9784163decbba98186",
+      "incoming_sha256": "b909cf71ee6a4da49ed51a7a1b1fdbb1de469db98375753ce8d1acc38b7a0515",
+      "disposition": "metadata handoff only; preserve every other incoming field"
+    },
+    {
+      "path": "research/experiments/rare-disease-orchestration.md",
+      "mode": "100644",
+      "incoming_blob": "a1f102fa08feb88a07df55123293b3a5923efb6f",
+      "incoming_sha256": "103dc42f76ed90ae7a03329fbd9b778770921fb9e7d220cdcdcad0a027bbb26f",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "research/qualification/advisory-reranker-2026-12-17/expectations.json",
+      "mode": "100644",
+      "incoming_blob": "b99007fe84463c2eccf108fc904dafdebe022d30",
+      "incoming_sha256": "fa0a15fa4e2c240dbd2239240fd8efb913ed6c0e547668bbf2fe9b555af26f3f",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/admission-recovery-review.json",
+      "mode": "100644",
+      "incoming_blob": "d31d9b015754cff7ddd59fb8ac2b04467b72ab72",
+      "incoming_sha256": "244b6907e613bb03fa9895b90a789c599c1695b2baac69ac5d840fc5292a2376",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/pr395-receiving.json",
+      "mode": "100644",
+      "incoming_blob": "bc3e2e804d90085aad06ea12895ebb6d63b2c37e",
+      "incoming_sha256": "542993d856af25bde3f9caccd78bd8523a18d1ddd880ce63b36e00cca2fa19bf",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "scripts/kabuki_benchmark_replay.py",
+      "mode": "100644",
+      "incoming_blob": "8767ea63f57a86e11da8521b34fa560d8b14d0b4",
+      "incoming_sha256": "fba82ce878a86bf0ca41e117672652bfaa686058617449cde0da1e13bcea204e",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "scripts/kabuki_replay_outputs.py",
+      "mode": "100644",
+      "incoming_blob": "ed85d88f27234183a42559563bf4c43e180e5a3d",
+      "incoming_sha256": "384c2300ae30871eda764e9b75ad317f29324949f6a0ad02d6458ed1bd2f4c96",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "scripts/t03_t04_qualification_runner.py",
+      "mode": "100644",
+      "incoming_blob": "35b5e3d7298ee89cb242d0d68b08e1dd1f191b50",
+      "incoming_sha256": "403d3d6aa40e29423a6859eb8897ebf0e89b3735e7c0e840f19e28422e90ceea",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_benchmark_replay.py",
+      "mode": "100644",
+      "incoming_blob": "34be697b0dd76a4d8ab010f9f7ec51fc3d3e1881",
+      "incoming_sha256": "0ae4aa85b2cfdf1f890bcf5ef8300c63d5d5ec96e8bed25622c65609c223009d",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_replay_outputs.py",
+      "mode": "100644",
+      "incoming_blob": "2f7e937fde72bad07ec654557c0a814b5cfc1e2c",
+      "incoming_sha256": "d116deeea0fd1a1ba51575dda32f1a3b5605f99f26fd964dca17448dc6af5bf3",
+      "disposition": "exact incoming bytes and mode"
+    },
+    {
+      "path": "scripts/tests/test_t03_t04_qualification_runner.py",
+      "mode": "100644",
+      "incoming_blob": "e6ff21086b33bf8d327a2de3b4bbd2b92dfc3c4a",
+      "incoming_sha256": "3b5363c8c5bd1275eba0b8aa64e9b659552a4e0f2d2e235c13b5847f7d24fbcf",
+      "disposition": "exact incoming bytes and mode"
+    }
+  ],
+  "ownership": {
+    "historical_receipt": "research/qualification/storage-portability-2026-12-18/receipts/ownership.json",
+    "historical_receipt_sha256": "6b2e44f8f3f04240e25c4035598b2d759465050e3b4f6eacab3cac0a13473594",
+    "historical_cutoff": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+    "incoming_completed_handoff": "PR403 already released the completed storage-package metadata reservation.",
+    "current_transfer": {
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "from": "WP-RD-ORCHESTRATION-01/root",
+      "to": "WP-T09-STORAGE-QUALIFICATION-01/root",
+      "scope": "Serial metadata integration only; all incoming code owners, PR403 identity, active status, evidence, acceptance and exclusions are retained."
+    },
+    "package_records": 100,
+    "integrator": "root"
+  },
+  "preserved_qualification": {
+    "source_path": "research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+    "source_sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4",
+    "native_candidates": 4,
+    "relocated_exports": 8,
+    "adverse_controls": 17,
+    "pyarrow_only_reads": 8,
+    "receipt_paths": [
+      "research/qualification/storage-portability-2026-12-18/receipts/run-01.json",
+      "research/qualification/storage-portability-2026-12-18/receipts/run-01-command.json",
+      "research/qualification/storage-portability-2026-12-18/receipts/pyarrow-only-replay.json",
+      "research/qualification/storage-portability-2026-12-18/receipts/runtime.json"
+    ],
+    "basis": "Executed source, original qualifier, exact runtime pins, synthetic fixtures and every recorded run/review byte remain unchanged by this integration. No qualification rerun or new scientific result is claimed."
+  },
+  "delivery_boundary": {
+    "state": "pending current-base native and hosted verification",
+    "required": [
+      "actual installed-hook replay on exact integrated source and current base",
+      "Strict CI and all applicable protected/provider checks",
+      "independent integration review",
+      "ordinary protected merge with expected head",
+      "receiving-main verification"
+    ],
+    "scientific_admission": false,
+    "production_storage_change": false
+  }
+}
