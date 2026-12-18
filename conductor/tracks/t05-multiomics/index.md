@@ -2,6 +2,7 @@
 
 - [Specification](spec.md)
 - [Bounded implementation plan](plan.md)
+- [Optional joint-embedding evaluation](world-model-evaluation.md)
 - [Project tracks registry](../../tracks.md)
 
 **Empirical status: `T05.results`, `T05.regulatory_model_eval`, and
