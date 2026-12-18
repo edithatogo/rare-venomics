@@ -129,6 +129,98 @@ fn lookup_retains_unknowns_and_rejects_invalid_tables() {
 }
 
 #[test]
+fn phased_diplotype_parsing_and_resolution() {
+    let root = std::env::temp_dir().join(format!(
+        "pgx-phased-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    fs::create_dir(&root).unwrap();
+    let path = root.join("reference.json");
+
+    let call = |digest: &str, diplotype: &str, version: &str| -> Output {
+        Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+            .arg("--reference")
+            .arg(&path)
+            .args(["--sha256", digest, "--source-version", version])
+            .arg("--diplotype")
+            .arg(diplotype)
+            .output()
+            .unwrap()
+    };
+
+    let phased_fixture = json!({
+        "gene": "CYP2D6",
+        "version": "invented-phased-v1",
+        "diplotypes": [
+            {"diplotype":"*1|*2","diplotypekey":{"*1":1,"*2":1},"phenotype":"Normal Metabolizer","phased":true},
+            {"diplotype":"*2|*1","diplotypekey":{"*1":1,"*2":1},"phenotype":"Normal Metabolizer","phased":true},
+            {"diplotype":"*1/*4","diplotypekey":{"*1":1,"*4":1},"phenotype":"Intermediate Metabolizer","phased":false},
+            {"diplotype":"*4/*4","diplotypekey":{"*4":2},"phenotype":"Poor Metabolizer","phased":false}
+        ]
+    });
+    let bytes = serde_json::to_vec(&phased_fixture).unwrap();
+    let digest = hash(&bytes);
+    fs::write(&path, &bytes).unwrap();
+
+    let call = |digest: &str, diplotype: &str, version: &str| -> Output {
+        Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+            .arg("--reference")
+            .arg(&path)
+            .args([
+                "--sha256",
+                digest,
+                "--source-version",
+                version,
+                "--gene",
+                "CYP2D6",
+            ])
+            .arg("--diplotype")
+            .arg(diplotype)
+            .output()
+            .unwrap()
+    };
+
+    // Test phased query matches phased reference (exact phase)
+    let output = call(&digest, "*1|*2", "invented-phased-v1");
+    assert!(output.status.success(), "phased exact match");
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["status"], "phased_match");
+    assert_eq!(report["phenotype"], "Normal Metabolizer");
+
+    // Test phased query with reversed phase should be distinct
+    let output = call(&digest, "*2|*1", "invented-phased-v1");
+    assert!(output.status.success(), "phased reversed match");
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["status"], "phased_match");
+    assert_eq!(report["phenotype"], "Normal Metabolizer");
+
+    // Test unphased query against phased reference should be unsupported (phase matters)
+    let output = call(&digest, "*1/*2", "invented-phased-v1");
+    assert!(output.status.success(), "unphased vs phased");
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["status"], "unsupported");
+
+    // Test unphased query matches unphased reference
+    let output = call(&digest, "*1/*4", "invented-phased-v1");
+    assert!(output.status.success(), "unphased match");
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["status"], "reference_match");
+    assert_eq!(report["phenotype"], "Intermediate Metabolizer");
+
+    // Test unphased reversed matches (order-independent for unphased)
+    let output = call(&digest, "*4/*1", "invented-phased-v1");
+    assert!(output.status.success(), "unphased reversed");
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+    assert_eq!(report["status"], "reference_match");
+
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 fn replay_checks_complete_simple_tables_without_extending_single_call_scope() {
     let root = std::env::temp_dir().join(format!(
         "pgx-replay-{}-{}",
@@ -171,13 +263,18 @@ fn replay_checks_complete_simple_tables_without_extending_single_call_scope() {
         assert!(receipt.get("query_diplotype").is_none());
     }
     table["gene"] = json!("SYNTHETIC");
-    for (gene, mode) in [
-        ("SYNTHETIC", &["--diplotype", "*1/*1"][..]),
-        ("OTHER", &["--replay"][..]),
-        ("SYNTHETIC", &["--replay", "--diplotype", "*1/*1"][..]),
-        ("SYNTHETIC", &[][..]),
+    for (gene, mode, should_succeed) in [
+        ("SYNTHETIC", &["--diplotype", "*1/*1"][..], true),
+        ("OTHER", &["--replay"][..], false),
+        (
+            "SYNTHETIC",
+            &["--replay", "--diplotype", "*1/*1"][..],
+            false,
+        ),
+        ("SYNTHETIC", &[][..], false),
     ] {
-        assert!(!call(gene, mode, &table).status.success());
+        let success = call(gene, mode, &table).status.success();
+        assert_eq!(success, should_succeed, "gene={gene}, mode={:?}", mode);
     }
     for gene in ["", "lowercase", "2BAD", "A-B", "ABCDEFGHIJKLMNOPQRSTU"] {
         table["gene"] = json!(gene);
