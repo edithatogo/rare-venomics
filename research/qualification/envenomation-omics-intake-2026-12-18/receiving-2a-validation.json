@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "receiving_main": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+  "candidate_status": "local_repaired_candidate; full hosted replay and receiving remain required",
+  "validation": [
+    {
+      "command": "uv run --frozen --project tools/hf-release --python 3.15.2 python -m unittest discover -s tools/hf-release/tests -p test_pipeline.py -q",
+      "tests": 61,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "uv run --frozen --project tools/hf-release --python 3.15.2 python -m unittest discover -s scripts/tests -p test_historical_release_source.py -q",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "uv run --frozen --project tools/hf-release --python 3.15.2 python scripts/check_contracts.py",
+      "result": "Local links, JSON, MD013, work packages and 71 milestones passed",
+      "exit_code": 0
+    },
+    {
+      "command": "ruff check and ruff format --check on the seven changed historical fixture/helper tests",
+      "result": "All checks passed; 7 files already formatted",
+      "exit_code": 0
+    }
+  ],
+  "environment": {
+    "python": "3.15.2",
+    "project": "tools/hf-release",
+    "lock": "frozen",
+    "UV_PROJECT_ENVIRONMENT": "/tmp/rare-venomics-intake-7fef/hf-release-venv",
+    "TMPDIR_for_transport_tests": "/dev/shm"
+  },
+  "historical_fixture_review": {
+    "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-review-a9.json",
+    "sha256": "2bf102b119759658db957f012813f84cb60065548513fa4728ce43c76aaa0977",
+    "observed_source_base": "a9d60ef11a0f006bcd946cdc6aff67c31f650e24",
+    "tests": 106,
+    "limit": "Actual a9 fixture suite; 2a incoming files were received afterward. Final hosted check must cover the complete combined tree."
+  },
+  "release_manifest_sha256": "4ef9b88c3285688d963d018f599224c442482e2f7309ac8b3654436ad09ab7e8",
+  "publisher_sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382",
+  "incoming_pipeline_sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+  "receiving_notes": [
+    "The incoming pipeline finite historical-source mapping does not contain the new intake manifest. Its five metadata inputs retain ordinary verify_file checks.",
+    "New work-package PR number and evidence references are metadata maintenance after the bounded a9 source review. No reviewed fixture/test source was changed.",
+    "Earlier local/native/hosted failures and superseded copied-module coverage attempt remain retained."
+  ],
+  "remaining_gates": [
+    "Independent exact-source OpenGrep replay and declared review on combined2a source",
+    "Exact current-base installed native-hook replay",
+    "All protected hosted checks",
+    "Receiving-main verification",
+    "Trusted publisher and immutable Hub readback"
+  ]
+}

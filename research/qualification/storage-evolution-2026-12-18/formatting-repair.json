@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-18",
+  "prior_head": "02fda3b3640c823f29574ac856bee78cfba1763f",
+  "failed_run": 50260561128,
+  "failed_job": 155018064930,
+  "failed_job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50260561128/job/155018064930",
+  "failure": "26 MD013 table-row line-length errors in three newly added Markdown files. Local check_contracts exempted table rows; the pinned universal health gate did not.",
+  "repair": "Replace tables with properly headed, wrapped paragraphs, preserving every original cell value and header. No source, recorded result or gate configuration changed.",
+  "files": [
+    {
+      "path": "research/storage-evolution-2026-12-18.md",
+      "before_sha256": "9b1da776ca3a6d4bcb95674aa2767210dffd60a396c16030a4c8a66f04ee2786",
+      "after_sha256": "8b57d46b5f6f8623e7bf2764dbe9fa80642a12a1c2a84152f098e260127f9088",
+      "table_rows_preserved": 13,
+      "all_original_cell_values_preserved": true
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/README.md",
+      "before_sha256": "7c944ccf309839d5fb884b07a76db544631f4c7ae53341e9ebfaaa94698616ea",
+      "after_sha256": "7899d3455f1bd78317e22d7cf07bf8a6a548bd0a57a4bfdb905fdf61e640f812",
+      "table_rows_preserved": 4,
+      "all_original_cell_values_preserved": true
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/review.md",
+      "before_sha256": "4a229206431554cab92cb9c5b226805a30b7884b159a1f88708122ff00a7435a",
+      "after_sha256": "1a4142b771937ac8bb16613b83a40efc5320480376a1b6d6072f728b88f2cd62",
+      "table_rows_preserved": 8,
+      "all_original_cell_values_preserved": true
+    }
+  ],
+  "original_review_binding": "review.json is the original semantic/source review, bound to the pre-format source blobs retained at prior_head. This amendment preserves their claims and adds exact post-format document hashes.",
+  "validation": {
+    "command": [
+      "npx",
+      "--yes",
+      "markdownlint-cli2@0.23.2",
+      "--no-globs",
+      "research/storage-evolution-2026-12-18.md",
+      "research/qualification/storage-evolution-2026-12-18/README.md",
+      "research/qualification/storage-evolution-2026-12-18/review.md"
+    ],
+    "working_directory": "isolated temporary directory containing only the three Markdown files, matching the central health action default-rule boundary",
+    "exit_code": 0,
+    "output": "markdownlint-cli2 v0.23.2 (markdownlint v0.41.1); Linting: 3 files; Summary: 0 issues in 0 files"
+  },
+  "local_attempts": [
+    {
+      "tool": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1",
+      "result": "25 MD036 no-emphasis-as-heading findings after first table conversion; replaced standalone emphasis labels with level-three headings. No rule disabled."
+    }
+  ],
+  "independent_review": {
+    "agent": "/root/medallion_audit",
+    "mode": "Actual separate read-only context",
+    "disposition": "All original headers/cell values in 25 rows preserved; no semantic change or new blocker; experiment source and historical review unchanged."
+  }
+}

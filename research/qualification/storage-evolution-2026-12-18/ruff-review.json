@@ -1,0 +1,45 @@
+{
+  "scope": "Explicit files with the repository Ruff configuration; no change to repository configuration or ordinary CI scopes.",
+  "configuration": "/workspace/scratch/4f67a8f15965/rare-venomics/pyproject.toml",
+  "configuration_sha256": "6c39fd5fcc50bc48fe6804aa16025d321b68d0bd701832d15109fa8a1aa33d80",
+  "script_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+  "controls_script_sha256": "8a22d6012fc642c69bca5ae3236575da951d1caa31915745f8b7934cf9c651ca",
+  "checks": [
+    {
+      "command": [
+        "/workspace/scratch/4f67a8f15965/rare-venomics/tools/hf-release/.venv/bin/ruff",
+        "--version"
+      ],
+      "returncode": 0,
+      "stdout": "ruff 0.15.13\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/4f67a8f15965/rare-venomics/tools/hf-release/.venv/bin/ruff",
+        "check",
+        "--config",
+        "/workspace/scratch/4f67a8f15965/rare-venomics/pyproject.toml",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/verify_controls.py"
+      ],
+      "returncode": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/4f67a8f15965/rare-venomics/tools/hf-release/.venv/bin/ruff",
+        "format",
+        "--check",
+        "--config",
+        "/workspace/scratch/4f67a8f15965/rare-venomics/pyproject.toml",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/qualify_storage.py",
+        "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/verify_controls.py"
+      ],
+      "returncode": 0,
+      "stdout": "2 files already formatted\n",
+      "stderr": ""
+    }
+  ]
+}

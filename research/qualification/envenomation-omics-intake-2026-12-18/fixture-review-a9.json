@@ -1,0 +1,421 @@
+{
+  "schema_version": 2,
+  "review_id": "pr391-historical-fixture-a9-receiving-20261218",
+  "candidate_revision": "uncommitted combined worktree against a9d60ef11a0f006bcd946cdc6aff67c31f650e24",
+  "candidate_file_set_sha256": "f826a713fcee7f1878a0767220378ca1a12c7b57466ca3d3ddfdcbb45e02042e",
+  "observed_at_utc": "2026-12-18T09:15:07.882050+00:00",
+  "scope": "Independent read-only review of seven test/helper files, exact historical source snapshots, four test plus two metadata reservation transfers, current-main preservation and genuine adapter coverage. No scientific admission, new numerical execution or full hosted/native gate claim.",
+  "execution_mode": "actual_separate_agent_review_of_other_agents_implementation",
+  "reviewers": [
+    {
+      "agent": "/root/source_intake_review",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "authored_reviewed_implementation": false,
+      "work": "Primary-source receiving checks, static source review, actual 106-test coverage run with cleanup checks, preserved outputs and ownership audit."
+    },
+    {
+      "agent": "/root/source_intake_review/ownership_receiving_review",
+      "roles": [
+        "R06"
+      ],
+      "authored_reviewed_implementation": false,
+      "work": "Earlier bounded main174/PR390 ownership observation only; did not review the final coverage repair."
+    }
+  ],
+  "findings": [
+    {
+      "id": "HFIX-R01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Receive the actual upstream source without erasing PR390.",
+      "evidence": [
+        "primary-main-identities.json",
+        "incoming-preservation.json",
+        "final-ownership.json"
+      ],
+      "observation": "The reviewer independently observed main a9d60ef11a0f006bcd946cdc6aff67c31f650e24 and tree 8466fe611b6ab6c10e1767f2e931fe89a63dc222. All 11 retained incoming blobs match GitHub. Final scope has 7 exact incoming files and 4 explicitly repaired files: the WP plus three tests. PR390 provenance-path and JSON-size assertions, branch/PR390 metadata, consolidation evidence and remaining writers are preserved.",
+      "interpretation": "The initial 8-exact/3-combined receipt is preserved as an earlier stage; the additional adapter-test repair is explicit.",
+      "recommended_action": "Retain both initial receiving evidence and the final scoped source identities.",
+      "status": "resolved"
+    },
+    {
+      "id": "HFIX-R02",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Explicit historical roots retain all original source guards.",
+      "evidence": [
+        "final-candidate-identities.json",
+        "final-focused-tests.log"
+      ],
+      "observation": "The helper unions the catalogue bindings with all 18 graph evidence pins, rejects conflicting pins, and copies only exact source bytes. The fixed historical registry selector still requires exact path and digest, with no fallback on missing, changed or linked snapshots. Current repository production functions execute with the fixture root only when the caller omitted a root.",
+      "interpretation": "This is test dependency injection of an input root, not a replacement acceptance result. Explicit positional and keyword current roots retain precedence and reject stale historical evidence.",
+      "recommended_action": "Keep every production guard and explicit current-source rejection control unchanged.",
+      "status": "resolved"
+    },
+    {
+      "id": "HFIX-R03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Passing tests must preserve genuine repository coverage.",
+      "evidence": [
+        "coverage-before-summary.json",
+        "coverage-before-execution.json",
+        "final-focused-tests.json",
+        "coverage-final.json",
+        "guard-config-check.json"
+      ],
+      "observation": "The integrator identified a concrete coverage-location risk in the imported-copy fixture. Independent reproduction of a passing public-envelope test measured only 23/197 repository adapter statements and 1/54 branches; only module setup was attributed to the repository file. The repair wraps five original functions, binds the supplied arguments, injects an omitted root, and invokes the original function body. The final 106-test run measures 195/197 statements and 52/54 branches at the real repository path.",
+      "interpretation": "The copied-module approach could hide loss of measured adapter coverage despite passing tests. The actual repair restores measurement without changing source locations, compiler settings, coverage filters or thresholds.",
+      "recommended_action": "Retain the failed coverage approach and measured repair; full-repository coverage remains a separate required gate.",
+      "status": "resolved"
+    },
+    {
+      "id": "HFIX-R04",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Fixture patches are reversible and cannot leak into later tests.",
+      "evidence": [
+        "final-suite-result.json",
+        "final-ownership.json",
+        "final-focused-driver.py"
+      ],
+      "observation": "The actual final suite verifies that all five original function objects, module identity, graph and batch ROOT values, batch/test graph dependencies, test catalogue and bytecode setting are restored after all 106 cases. The original function code filenames all point to repository scripts/rare_disease_graph.py. All 23 pre-existing adapter test bodies remain AST-identical; one current-checkout rejection case is added.",
+      "interpretation": "The context changes only the test input context and restores it. No new production return-value oracle is introduced by this fixture helper.",
+      "recommended_action": "Preserve context cleanup and the explicit-root rejection case.",
+      "status": "resolved"
+    },
+    {
+      "id": "HFIX-R05",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Historical approval cannot qualify the current publisher or current checkout.",
+      "evidence": [
+        "final-focused-tests.json",
+        "final-focused-tests.log",
+        "final-suite-result.json"
+      ],
+      "observation": "All 106 tests passed with 0 failures, 0 errors and0 skips. These include current publisher rejection through independent_review_binding_changed for both real venomics readers, current checkout rejection through support_binding_changed, current inventory/plan rejection, and current-root graph build/validation/provenance rejection.",
+      "interpretation": "Historical positive fixtures are paired with current-source negative controls. They do not provide new scientific execution approval.",
+      "recommended_action": "Keep current scientific execution held until its independently applicable source and execution review exists.",
+      "status": "resolved"
+    },
+    {
+      "id": "HFIX-R06",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Preserve frozen result families and historical evidence attribution.",
+      "evidence": [
+        "current-main-source-preservation.json",
+        "final-ownership.json",
+        "../graph-replay.json",
+        "../preserved-inventories.json"
+      ],
+      "observation": "The unchanged original output inventories still bind all 8 venomics payloads and all 62 graph files. The earlier exact historical graph replay reproduced every byte, returned exit 2, and retained 12 held studies with no scientific admission or numerical execution. Current source preservation checks reconfirm all stored object hashes. Original graph-test evidence is retained as .py.txt with unchanged SHA-256 2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58.",
+      "interpretation": "The test repair neither rewrites the frozen family nor attributes current test code to an old review.",
+      "recommended_action": "Preserve frozen bytes and the relocated historical evidence pin.",
+      "status": "resolved"
+    },
+    {
+      "id": "HFIX-R07",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Record the complete reservation transfer without changing acceptance authority.",
+      "evidence": [
+        "final-ownership.json",
+        "final-candidate-identities.json"
+      ],
+      "observation": "The final bounded transfer contains 4 test paths plus 2 WP metadata self-reservations. The intake integrator owns all six. Old statuses remain active and review; the received branch, PR numbers, acceptance criteria, evidence and remaining code writers are preserved, except the explicit original graph-test evidence relocation.",
+      "interpretation": "The scope expanded from the earlier three-test repair because received PR390 adds the coupled adapter test. This does not close either scientific package or waive the shared ownership contract.",
+      "recommended_action": "Carry this exact scope and preserve any later receiving changes.",
+      "status": "resolved"
+    },
+    {
+      "id": "HFIX-R08",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Bound the result to the tested current-main revision.",
+      "evidence": [
+        "final-focused-tests.json",
+        "final-candidate-identities.json"
+      ],
+      "observation": "The parent reported that main advanced again to 2a6879816ae5b296fc48628e23fad289d2e439ae while this run was active. Those 14 incoming paths were deliberately not copied during the run; no scoped candidate path changed. The current receipt therefore qualifies the a9 combined fixture candidate only.",
+      "interpretation": "Later receiving, renewed publisher/pipeline SAST binding and full hosted/native gates remain separate. This receipt does not claim a pass at the newer revision.",
+      "recommended_action": "Receive the later upstream files and qualify the affected exact candidate; retain this result as source-bound a9 evidence.",
+      "status": "held"
+    }
+  ],
+  "decision": "accepted_for_bounded_fixture_repair_on_a9; later 2a_receiving_and_full_gates_remain_required",
+  "limitations": [
+    "Same model family in separate contexts; not human peer review.",
+    "The measured 98.406% combined adapter coverage is for this affected suite and module, not a full-repository coverage claim.",
+    "The prior 82-test result and initial 106-test imported-copy result are retained as historical stages, not substituted for the final source-bound coverage run.",
+    "No private inputs, data acquisition, numerical fits, GitHub writes, merges or shared-repository edits were performed by this reviewer.",
+    "The later 2a main update was queued during testing and remains outside this exact source binding."
+  ],
+  "evidence": {
+    "candidate_files": [
+      {
+        "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "size_bytes": 14618,
+        "sha256": "a3222b377ec5d66eb2f6420d0ab72dd73e2c73bf22ea62c44ae8bd09f9215826"
+      },
+      {
+        "path": "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+        "size_bytes": 11353,
+        "sha256": "01ed8261d2e9023fa8986db821305fa82c50dedea5d988ee03def3ac71427a5c"
+      },
+      {
+        "path": "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "size_bytes": 6374,
+        "sha256": "c5e2e967b818d33da7433a5adebddb2942b0ac948628405ceaad76f77fb27628"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/index.json",
+        "size_bytes": 1348,
+        "sha256": "4e645de6105dbcc3efbc1f87c50b6de9c6b8197da4af258e703409d8d94586f5"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/research/experiments/pipeline.json",
+        "size_bytes": 33850,
+        "sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/research/experiments/source-dispositions.json",
+        "size_bytes": 102741,
+        "sha256": "2d473542a63023044180181e25125b885c5a862bffb7c5a1f85e9980e8cccad7"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/scripts/tests/test_study_graph_sources.py.txt",
+        "size_bytes": 13518,
+        "sha256": "2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/venomics-reviewed-2026-12-14/index.json",
+        "size_bytes": 1202,
+        "sha256": "d905e9a954178ae89ac8c9034b6713e6ee59cd8fca1ad14ead468486b807092a"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/venomics-reviewed-2026-12-14/scripts/tests/test_venomics_requalification.py.txt",
+        "size_bytes": 30983,
+        "sha256": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a"
+      },
+      {
+        "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/venomics-reviewed-2026-12-14/tools/hf-release/publisher.py.txt",
+        "size_bytes": 52881,
+        "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+      },
+      {
+        "path": "scripts/tests/historical_source_fixture.py",
+        "size_bytes": 3319,
+        "sha256": "4009bebaf597230ee69dd4d47c7c7e69652266bc99bea7eaedf98f19fe3f4320"
+      },
+      {
+        "path": "scripts/tests/rare_disease_historical_fixture.py",
+        "size_bytes": 4215,
+        "sha256": "cfa649668f442b45a6343e5a41a0d57ec10a51f952fd494b331e54f1501c9a44"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_batch.py",
+        "size_bytes": 20896,
+        "sha256": "0d76de0e15cff7dab2b350eb0a8439e910f3a81b9745486207ef113dd8dc844c"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_graph.py",
+        "size_bytes": 28078,
+        "sha256": "90a5f91cf73048951d20c8d68e534126a6f28a858dab52a681a4e03cecbfde7c"
+      },
+      {
+        "path": "scripts/tests/test_rare_disease_integration.py",
+        "size_bytes": 22140,
+        "sha256": "9b84666bf21ceb34f7ca4d7cb9aa097d859dfedb831c52de978695c0fbefe891"
+      },
+      {
+        "path": "scripts/tests/test_study_graph_sources.py",
+        "size_bytes": 17689,
+        "sha256": "d1ffa1002016ece25440d4df0587fcfd0fdc85c629edb533191e4f8b7d84d4e0"
+      },
+      {
+        "path": "scripts/tests/test_venomics_requalification.py",
+        "size_bytes": 34260,
+        "sha256": "b7193b16dcb67dc3f335ec5c0a23779b3e989d366e1292de67aaebb1f5befafa"
+      }
+    ],
+    "artifacts": [
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/final-candidate-identities.json",
+        "sha256": "ea86e9a877c93a71704b6f25fd672d322074b434f96d686462729e4eb5881f21"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/final-focused-driver.py",
+        "sha256": "5d65a5fb2039da05fcc8f7b58f7e5a04fd65e38f9d637220c22a2c5557066938"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/final-focused-tests.json",
+        "sha256": "9d86f9838b6cfd2c9490757bac64d6f5dcf6c50c64c2d378e16057f54d90e023"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/final-focused-tests.log",
+        "sha256": "48713163d0f638d6f971661b1dc7d3571f6c8d19ece132f2d039b716f338b964"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/final-suite-result.json",
+        "sha256": "0b64cd4af33e41c855e15d09714d38354944c8255ae3db03040ef8b01754ffba"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/coverage-final.json",
+        "sha256": "6ea3653664c4fb4056cb3d7e3d307e62729b74be17dccb8d6301f01d70571c00"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/coverage-before-summary.json",
+        "sha256": "1d52faeb4acb2d0a28ef1b7941c3a3b2919bf218bfb6ca641b831f5329eb9c32"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/coverage-before-execution.json",
+        "sha256": "3ffaf8d05779961c19736e0926da70f6d869eb467980580e10c2c81698e03f49"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/coverage-before.json",
+        "sha256": "f2075710f4493875d2b129b87840dfe5648d3444aed371acffdb182070e4add3"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/primary-main-identities.json",
+        "sha256": "07edc2c99d63811d714dfd54fb00c11fc3db4c322b6b1a46dcae37a1cf808236"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/incoming-preservation.json",
+        "sha256": "65932b8325b7b8f03a0d2f9114e8adae29248d59d746e1884ca204cc216095b3"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/final-ownership.json",
+        "sha256": "b797257823dfb2751747c6966261c0b5dec16ef55dc00f024c668fc967d4ef82"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/current-main-source-preservation.json",
+        "sha256": "dd0610f90126ba6739c3a2a3d4b5dacdec2c437ae923aaa1631a36665cdf96b3"
+      },
+      {
+        "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/guard-config-check.json",
+        "sha256": "59a1c8acf78dea7416727f8ef8e05fb14063d564625b0da9e569de382eb0c4ff"
+      }
+    ],
+    "pre_receiving_review": {
+      "path": "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/pre-receiving-review.json",
+      "sha256": "59061b2f6d735a5bf0d103b573d98762897ff043edf191b65f9f32918861a9b2"
+    },
+    "initial 106_log_sha256": "af331e5f272dd2dfbc4d146aa211dfcd87b22cb347fe40e0da30f73f288c6ed7",
+    "final_command": [
+      "uv",
+      "run",
+      "--project",
+      "tools/hf-release",
+      "--frozen",
+      "--python",
+      "3.15.2",
+      "python",
+      "-m",
+      "coverage",
+      "run",
+      "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/final-focused-driver.py"
+    ],
+    "coverage_report_command": [
+      "uv",
+      "run",
+      "--project",
+      "tools/hf-release",
+      "--frozen",
+      "--python",
+      "3.15.2",
+      "python",
+      "-m",
+      "coverage",
+      "json",
+      "--pretty-print",
+      "-o",
+      "/workspace/scratch/7fefc87eb61d/pr391-fixture-review/receiving-a9/coverage-final.json"
+    ],
+    "actual_results": {
+      "tests": 106,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "suite_exit": 0,
+      "coverage_report_exit": 0,
+      "all_cleanup_checks": true,
+      "candidate_changed_during_run": false,
+      "adapter_coverage": {
+        "covered_lines": 195,
+        "num_statements": 197,
+        "percent_covered": 98.40637450199203,
+        "percent_covered_display": "98",
+        "missing_lines": 2,
+        "excluded_lines": 0,
+        "percent_statements_covered": 98.98477157360406,
+        "percent_statements_covered_display": "99",
+        "num_branches": 54,
+        "num_partial_branches": 2,
+        "covered_branches": 52,
+        "missing_branches": 2,
+        "percent_branches_covered": 96.29629629629629,
+        "percent_branches_covered_display": "96"
+      }
+    },
+    "complete_tested_family_and_all_dispositions": "All 106 affected tests pass; original 23 adapter test bodies retained plus one current-source case. All 12 graph studies remain held.",
+    "frozen_protocol_and_selection_rules": "Original venomics freezes/executions/addendum/review and graph manifest unchanged; no selection rule changed.",
+    "admitted_cohort_and_exclusions": "No new cohort admission or exclusion change.",
+    "original_input_bytes_or_governed_locator_with_hash": "Exact retained source snapshots and primary Git identities, all candidate hashes, and verified original output inventories are retained.",
+    "exact_commands_and_runtime_dependency_reference_identity": "Pinned uv project with frozen lock and Python 3.15.2; unchanged coverage configuration and verification scripts match actual main.",
+    "retained_run_and_outputs": "Actual logs, coverage data/JSON, cleanup receipt and historical 62-file exact replay are retained outside the repository."
+  },
+  "adversarial_findings": [
+    {
+      "id": "HFIX-RA01",
+      "status": "resolved",
+      "challenge": "A green suite may execute temporary copied code that is invisible to repository coverage.",
+      "evidence": [
+        "coverage-before-summary.json",
+        "final-focused-tests.json"
+      ],
+      "outcome": "Confirmed 23/197 statements and 1/54 branches before repair; measured 195/197 and 52/54 after original-function root injection."
+    },
+    {
+      "id": "HFIX-RA02",
+      "status": "resolved",
+      "challenge": "Default-root injection might override an explicit current root or leak to other tests.",
+      "evidence": [
+        "final-focused-tests.log",
+        "final-suite-result.json"
+      ],
+      "outcome": "Explicit current roots reject and all eight post-suite cleanup checks pass."
+    },
+    {
+      "id": "HFIX-RA03",
+      "status": "resolved",
+      "challenge": "Receiving may overwrite PR390 or silently narrow frozen evidence.",
+      "evidence": [
+        "incoming-preservation.json",
+        "final-ownership.json",
+        "current-main-source-preservation.json"
+      ],
+      "outcome": "All 11 incoming blobs are verified, relevant incoming assertions and WP metadata remain, and complete original output families retain their hashes."
+    }
+  ],
+  "strongest_alternative_explanation": "The first imported-copy repair produced passing tests while concealing the adapter implementation from ordinary coverage. That was a real measurement defect, not sufficient receiving evidence. The revised helper executes the unchanged repository functions with explicit test-root defaults, preserving original function locations, current-root rejection and cleanup. Acceptance remains limited to the exact a9 source set.",
+  "attempted_falsification": {
+    "actual": [
+      "Executed a captured pre-repair public-envelope case under unchanged coverage, reproducing the coverage loss.",
+      "Executed all 106 final affected cases under the same coverage configuration and checked original object identities after suite cleanup.",
+      "Verified all 11 incoming Git blobs and the unchanged coverage/verification/context-engine configuration against primary GitHub references.",
+      "Compared both old work packages structurally and preserved all 23 original adapter test bodies.",
+      "Reconfirmed all 8 venomics and62 graph object identities against the original inventories."
+    ],
+    "not_claimed": [
+      "Final 2a receiving acceptance",
+      "Full Rust/native/hosted or full-repository coverage pass",
+      "New scientific execution/admission"
+    ]
+  },
+  "decision_impact": "The coverage defect is resolved with actual final evidence. No unresolved implementation blocker remains in the tested a9 fixture scope. The newer receiving boundary and all required full gates remain unpassed by this review."
+}

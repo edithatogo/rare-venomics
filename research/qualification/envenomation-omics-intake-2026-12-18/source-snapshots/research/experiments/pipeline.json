@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "experiment_id": "reviewed-inputs-engineering-loop-20261208",
+  "repository": "edithatogo/rare-venomics",
+  "dataset_repo_id": "edithatogo/rare-omics-atlas",
+  "evidence_standard": {
+    "repository": "edithatogo/repository-standards",
+    "revision": "2806127b19b0f0d50a457586a553cf1b18c72351",
+    "script_sha256": "2a086f3c33eb236a1fdcc402aa6b51d3fc0eccabd106b3edcbb8ea34ccf409cb",
+    "schema_sha256": "f731085fe2c57238276938f5ff61f25b0d0ed732d589683deb21f56dc507085e"
+  },
+  "input_releases": [
+    {
+      "id": "2026-12-08-t07-synthetic",
+      "manifest": "research/releases/2026-12-08-t07-synthetic/manifest.json",
+      "manifest_sha256": "71c35365b0701a9cd837d648fd7fb73444b1b4eaeb477fd038bd7cfe458808aa",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [
+        "T07Receiving"
+      ],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-22-metadata-subset",
+      "manifest": "research/releases/2026-11-22/hub-staging/staging-publication-manifest.json",
+      "manifest_sha256": "3b5ab3a3dee81a48f42c10844d6b87f8ef75613e034f0d10b96e7026292f51c4",
+      "owner_milestone": "T09.metadata_publication",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "3f1cb8e64d8e31e7e40773441ba6266714569d05"
+    },
+    {
+      "id": "2026-12-08-geo-originals",
+      "manifest": "research/releases/2026-12-08-geo-originals/manifest.json",
+      "manifest_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "owner_milestone": "T09.raw_mirror",
+      "consumer_stages": [
+        "E0"
+      ],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cpic-change-history",
+      "manifest": "research/releases/2026-12-08-cpic-change-history/manifest.json",
+      "manifest_sha256": "0df8f9c829dbed21fd103e58706979aacad07178855eb645156a52d2e000bb8a",
+      "owner_milestone": "T06.pgx_reference",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-lysosomal-engineered",
+      "manifest": "research/releases/2026-12-08-lysosomal-engineered/manifest.json",
+      "manifest_sha256": "171b5ec0191e1bdd2447b48d5c615126454a00a5a9c5ee4de553104e0cb952b7",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-11-25-v01",
+      "manifest": "research/releases/2026-11-25-v01/manifest.json",
+      "manifest_sha256": "4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6",
+      "owner_milestone": "V01.hf_metadata",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "f1d26042e9b1c4d087b84ef709ba5bbab3811e94"
+    },
+    {
+      "id": "2026-12-08-pipeline-notices",
+      "manifest": "research/releases/2026-12-08-pipeline-notices/manifest.json",
+      "manifest_sha256": "a57f78e97965d232a6aa526a3e8e1c60c280928c78131d8e84b25363c0f14fc9",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "d942d13b421aa25b50903229aee1a19f8ecf4926"
+    },
+    {
+      "id": "2026-12-08-lysosomal-additional",
+      "manifest": "research/releases/2026-12-08-lysosomal-additional/manifest.json",
+      "manifest_sha256": "8f700d71f436ea1bad6d8421a1d60f06d63c08ab9a5f2df83e063216da06109f",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cellosaurus-reference",
+      "manifest": "research/releases/2026-12-08-cellosaurus-reference/manifest.json",
+      "manifest_sha256": "40546d1c69eaf868983b4b1d6da0c835fc4e5398dd0ccbab9dccae6af9f5dcdf",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-cpic-diplotypes",
+      "manifest": "research/releases/2026-12-08-cpic-diplotypes/manifest.json",
+      "manifest_sha256": "5d2c6394c514557f0c3e2a00dd9d48b4fbb73f3a5d99d86f63c022fe96eab956",
+      "owner_milestone": "T06.pgx_reference",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-venomseq-originals",
+      "manifest": "research/releases/2026-12-08-venomseq-originals/manifest.json",
+      "manifest_sha256": "fface523674a2acff02b09c3679725990cf674f91bc681f26657ccab07c50eda",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-skin-supplement",
+      "manifest": "research/releases/2026-12-08-skin-supplement/manifest.json",
+      "manifest_sha256": "a5860a6acd5ad64ee0572cd6c917cc6e787412eb07046af19f9a9c0a4df7a535",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-acquisition-notices",
+      "manifest": "research/releases/2026-12-08-acquisition-notices/manifest.json",
+      "manifest_sha256": "b8c258305297aabaa1554a1bfddd3d395f3f7c9b224259f5b7576f0a3d1de47b",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "13aff0eae005a01fecae14c74e51c922e16a2ed7"
+    },
+    {
+      "id": "2026-12-08-plos-supplements",
+      "manifest": "research/releases/2026-12-08-plos-supplements/manifest.json",
+      "manifest_sha256": "b80a8aad5fbadb055c50194838d4b0e94022236cc9ce7fb2b05a3feb7d4cbbcc",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-catalogue-refresh",
+      "manifest": "research/releases/2026-12-08-catalogue-refresh/manifest.json",
+      "manifest_sha256": "6c09eee1f8275469832b7340117cca6dbc0448d8841418ade0af7c801e723428",
+      "owner_milestone": "T09.metadata_publication",
+      "consumer_stages": [
+        "CatalogueAudit"
+      ],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-reconciliation-notices",
+      "manifest": "research/releases/2026-12-08-reconciliation-notices/manifest.json",
+      "manifest_sha256": "65394ba3aee0ee854b1d033b0da0c0e525fa704c97e7f760715abe2fcd3e6500",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "c6087dabbe1b82aa214d73f6dab1fb4985c90521"
+    },
+    {
+      "id": "2026-12-08-methylation-reference-leads",
+      "manifest": "research/releases/2026-12-08-methylation-reference-leads/manifest.json",
+      "manifest_sha256": "0100147b84b30c7e1568145529ce4037fcfbf54b38f6055213577ace1b54fc89",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-methylation-originals-wave1",
+      "manifest": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "manifest_sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-08-methylation-matrices-wave2",
+      "manifest": "research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "manifest_sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-methylation-originals-wave3",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "manifest_sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-methylation-originals-wave4",
+      "manifest": "research/releases/2026-12-09-methylation-originals-wave4/manifest.json",
+      "manifest_sha256": "107634c1797d06085b57c0394b6e03f85e8d01f9e50141c1ae96a665839e0c39",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-09-native-method-diagnostics",
+      "manifest": "research/releases/2026-12-09-native-method-diagnostics/manifest.json",
+      "manifest_sha256": "4d22fddd313fe21fb07f66dfd3d1a378cc0a0f5515197ae07cb2a34a5c87b7f7",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-10-methylation-originals-wave5",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave5/manifest.json",
+      "manifest_sha256": "7c43a2934248eacb255aaebb42432e26c257a5458996380f1d4a50661ed93fb2",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-methylation-originals-wave6",
+      "manifest": "research/releases/2026-12-10-methylation-originals-wave6/manifest.json",
+      "manifest_sha256": "266c1b9cee479f4010768e55cafdbe7a81225ed282afde3ad279b9d67c1398ec",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-v01-aihw-animals",
+      "manifest": "research/releases/2026-12-10-v01-aihw-animals/manifest.json",
+      "manifest_sha256": "8203600f3149cb6f98694e80304c13c2d8776f70e4c6c3f672a312a48a7d7c0d",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-methylation-matrices-wave7",
+      "manifest": "research/releases/2026-12-10-methylation-matrices-wave7/manifest.json",
+      "manifest_sha256": "835e64048be49efdfc369611a64c1895d8b4cd38f7a2bddbac9e619bafb78aa4",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-rare-disease-processed-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "manifest_sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-rare-disease-array-chromatin-originals",
+      "manifest": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "manifest_sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-kabuki-neural-chip-original",
+      "manifest": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "manifest_sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-10-methylation-processed-originals",
+      "manifest": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "manifest_sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "mode": "publish",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": []
+    },
+    {
+      "id": "2026-12-11-venomics-notices",
+      "manifest": "research/releases/2026-12-11-venomics-notices/manifest.json",
+      "manifest_sha256": "df436677166ab4106254de99edb7b84639b4a393dcd9d9fafd972a6d93744c01",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "6a06925be55689c2f6e4992dfc2975b851f617ad"
+    },
+    {
+      "id": "2026-12-11-v01-public-sources",
+      "manifest": "research/releases/2026-12-11-v01-public-sources/manifest.json",
+      "manifest_sha256": "0405a864a5fd282011dbbc5d1f9bd3625bb1fcc20cd180d50d06d75405f8b29e",
+      "owner_milestone": "V01.source_metadata",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-v02-animal-originals",
+      "manifest": "research/releases/2026-12-11-v02-animal-originals/manifest.json",
+      "manifest_sha256": "23fe41d1bcea192b4caa42b92a45262a4dd2e16420f06fd377ff4fef16bf1864",
+      "owner_milestone": "V02.animal_evidence",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-t06-response-originals",
+      "manifest": "research/releases/2026-12-11-t06-response-originals/manifest.json",
+      "manifest_sha256": "b89c15defc292aac3f080c052c1572cae3a70e0ffce393941195a4246ffaefeb",
+      "owner_milestone": "T06.toxicology_sources",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-venomics-first-results",
+      "manifest": "research/releases/2026-12-11-venomics-first-results/manifest.json",
+      "manifest_sha256": "6fd1a0825985e16a644ab398bc7fbd113925d84df48ea23b9157582fd390679d",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "reuse",
+      "revision": "818bc2bee80a0619b8d4659830e5cdb9d0ea7e00"
+    },
+    {
+      "id": "2026-12-11-venomics-curation",
+      "manifest": "research/releases/2026-12-11-venomics-curation/manifest.json",
+      "manifest_sha256": "14b337ebf4e2e3c37154d72543a2135805eccc051a8efe6c0d5c662e7d52fbb9",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-t06-early-vit-originals",
+      "manifest": "research/releases/2026-12-11-t06-early-vit-originals/manifest.json",
+      "manifest_sha256": "16646f0ae838308c74d6675135ee8ca2763ded3dc16f88ab2f7ed3311532974a",
+      "owner_milestone": "T06.toxicology_sources",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-11-venomics-vit-results",
+      "manifest": "research/releases/2026-12-11-venomics-vit-results/manifest.json",
+      "manifest_sha256": "44e101f19f9373deb1cefa1ed06739d47cbb236b0a7a1af52dfc9534cb13edf3",
+      "owner_milestone": "T06.allergy_response_results",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-12-venomics-source-followthrough",
+      "manifest": "research/releases/2026-12-12-venomics-source-followthrough/manifest.json",
+      "manifest_sha256": "7afcf4e51ff4f2591a49dcb07b459298752ddef82379b7586b33149c58818f16",
+      "owner_milestone": "T06.toxicology_sources",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-12-venomics-evidence-resolution",
+      "manifest": "research/releases/2026-12-12-venomics-evidence-resolution/manifest.json",
+      "manifest_sha256": "770043d6684543a98a317574279b6bc80af7a123354b68e68319c6bffe6f6796",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-13-venomics-clinical-completion",
+      "manifest": "research/releases/2026-12-13-venomics-clinical-completion/manifest.json",
+      "manifest_sha256": "926afea6a228d1f92c4cbdcee6acabdf9ddcb0557c4d979089c19fbeed9ebc46",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-13-pgx-source-adjudication",
+      "manifest": "research/releases/2026-12-13-pgx-source-adjudication/manifest.json",
+      "manifest_sha256": "c12dd30d3f72763af2979317cf7ec20824b912bbff671f32085733e4549d9020",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-13-v02-molecular-reference",
+      "manifest": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+      "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-13-venom-source-contracts",
+      "manifest": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+      "manifest_sha256": "a6b0bcbd64b451bdf86a5eaf0dc6d9a9e76f5f4b2e317c816f65fede8f70b1d9",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-13-v02-crotalus-source",
+      "manifest": "research/releases/2026-12-13-v02-crotalus-source/manifest.json",
+      "manifest_sha256": "6f0352344af1530659d65fc25c7f3fbf0c40a20dfddfcd644544c27e6e51f4b6",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    },
+    {
+      "id": "2026-12-13-irukandji-clinical-information",
+      "manifest": "research/releases/2026-12-13-irukandji-clinical-information/manifest.json",
+      "manifest_sha256": "b4261f7a4166c141a06ce8d5082690383c45b7baa7b0796bd1f40a235a16305f",
+      "owner_milestone": "T09.hf_publication",
+      "consumer_stages": [],
+      "mode": "publish"
+    }
+  ],
+  "stages": [
+    {
+      "id": "T07Receiving",
+      "label": "Synthetic named input receiving and Gold projection",
+      "requires": [],
+      "requires_milestones": [
+        "T00.strict_code",
+        "T07.synthetic_consumer"
+      ],
+      "input_release": "2026-12-08-t07-synthetic",
+      "adapter": "t07-synthetic-native-receiving",
+      "scope": "engineering",
+      "axes": {},
+      "parameters": {
+        "relative_root": "native-named",
+        "summary_sha256": "c31c0b0dd87c193b58af009206c7aa43125746cee00e425521944f6235bf3665"
+      },
+      "hold_reason": ""
+    },
+    {
+      "id": "CatalogueAudit",
+      "label": "Refreshed catalogue metadata integrity audit",
+      "requires": [],
+      "requires_milestones": [
+        "T08.api_catalogue",
+        "T09.metadata_publication"
+      ],
+      "input_release": "2026-12-08-catalogue-refresh",
+      "adapter": "catalogue-metadata-audit",
+      "scope": "reference",
+      "axes": {},
+      "parameters": {
+        "tables": [
+          "silver/catalogue/2026-12-08/datasets.jsonl",
+          "silver/catalogue/2026-12-08/assays.jsonl",
+          "silver/catalogue/2026-12-08/files.jsonl",
+          "silver/catalogue/2026-12-08/requests.jsonl"
+        ]
+      },
+      "hold_reason": ""
+    },
+    {
+      "id": "E0",
+      "label": "Source identity and cohort admission",
+      "requires": [],
+      "requires_milestones": [
+        "T01.initial_intake",
+        "T01.reference_assets",
+        "T01.institutional_classification",
+        "T07.technical_preprocessing"
+      ],
+      "input_release": "2026-12-08-geo-originals",
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "candidate_accessions": [
+          "GSE97362",
+          "GSE116300",
+          "GSE218186"
+        ],
+        "requirements": [
+          "molecular eligibility",
+          "specimen and participant independence",
+          "native control provenance",
+          "record age semantics and source versions; collection age is required for age-sensitive arms, not the shared sex/chip primary",
+          "prospective assay and probe QC",
+          "applicable institutional classification"
+        ],
+        "unit_rule": "An assay or accession is not an independent person; no missing identity is inferred."
+      },
+      "hold_reason": "The selected GSE97362 and GSE116300 Kabuki CpG source, biological-unit and prospective QC admission and the frozen N1 are received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. This generic planned-science adapter remains inactive: public source registration does not execute the private pipeline. Other cohorts and analysis arms retain their source, unit, QC and protocol conditions; exact archive mirroring remains separately authorised."
+    },
+    {
+      "id": "E2",
+      "label": "Within-study Kabuki discovery effects",
+      "requires": [
+        "E0"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.protocol_freeze"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "cohort": "GSE97362",
+        "scale": "M = log2(beta / (1 - beta))",
+        "estimand": "Within-study case-minus-native-control coefficient conditional on declared covariates",
+        "primary_design": [
+          "intercept",
+          "case",
+          "sex",
+          "chip"
+        ],
+        "primary_family": "Finite complete-case M values after admitted prospective QC",
+        "sensitivity_family": "At least 80 percent valid observations per arm; full rank and residual df >= 5",
+        "prospective_design_sensitivities": [
+          "no-chip",
+          "mixed-chip",
+          "categorical array row",
+          "categorical row plus column",
+          "conditional discovery-only age adjustment with explicit source timing assumption and common support"
+        ],
+        "design_rule": "Study-specific primary and sensitivity models are separate estimands, not a Cartesian factor search.",
+        "reference_method": "Native R limma lmFit and eBayes with trend=false and robust=false",
+        "definitions_before_E3": [
+          "discovery testing family",
+          "region membership",
+          "pathway family",
+          "effect and uncertainty rules"
+        ]
+      },
+      "hold_reason": "The frozen three GSE97362 discovery models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. This generic planned-science adapter remains inactive and does not rerun or publish private effects. Additional age-sensitive, regional, pathway or classifier arms require their separate source, support and prospective protocol decisions; this continuation admits none."
+    },
+    {
+      "id": "E3",
+      "label": "Independent study transfer of frozen effects",
+      "requires": [
+        "E2"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.selected_backend"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "candidate_cohort": [
+          "GSE116300",
+          "GSE218186"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "sequence": "Qualify same-platform GSE116300 first; GSE218186 is a conditional EPIC candidate, not an automatic replicate.",
+        "study_designs": {
+          "GSE116300": [
+            "intercept",
+            "case",
+            "sex",
+            "chip"
+          ],
+          "GSE218186": [
+            "intercept",
+            "case",
+            "chip"
+          ]
+        },
+        "age_rule": "No diagnosis-age substitution or age imputation; source timing remains distinct.",
+        "region_rule": "Fixed 1 kb autosomal hg38 bins; at least three distinct anchors; equal-weight means over exact shared, valid CpG IDs.",
+        "common_member_rule": "Recompute both study scores on the same frozen common members; retain original discovery effects separately; no replication-only probe substitution.",
+        "complete_family": "Keep all discovery-defined regions and every null/held reason; unresolved same-ID coordinate conflict holds the affected region.",
+        "outputs": [
+          "direction",
+          "effect magnitude",
+          "confidence interval",
+          "coverage",
+          "full testing-family BH adjustment"
+        ],
+        "discovery_selection": "Prospective BH <= 0.05 definition must be frozen before replication effects are accessed."
+      },
+      "hold_reason": "The frozen three GSE116300 replication models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. GSE218186 remains a conditional EPIC candidate; regional, pathway and other extensions retain their independent admission and frozen-family conditions. This generic planned-science adapter remains inactive and does not repeat completed transfer automatically."
+    },
+    {
+      "id": "E4",
+      "label": "Shared and distinct overgrowth methylation effects",
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T02.results"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t03-comparison/spec.md",
+        "primary_source": "GSE74432",
+        "comparison": "Direct within-study Sotos versus Weaver joint model, preserving the covariance from shared controls; compare frozen Kabuki-region effects.",
+        "corroboration_candidate": "GSE191276",
+        "restrictions": [
+          "blood context only for the proposed contrast",
+          "verify cross-study independence",
+          "freeze equivalence/difference margins",
+          "no significance-only overlap or classifier claim"
+        ]
+      },
+      "hold_reason": "Source and disease-specific admission, shared-control method acceptance, practical margins and N1 remain unresolved; small corroboration is not presumed independent replication."
+    },
+    {
+      "id": "E5",
+      "label": "Transfer and uncertainty across admitted disorders",
+      "requires": [
+        "E4"
+      ],
+      "requires_milestones": [
+        "T03.results"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "model": [
+          "independent",
+          "complete_pooling",
+          "simple_partial_pooling",
+          "conditional_network_prior"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/t04-hierarchical/spec.md",
+        "evaluation": [
+          "whole-study holdout",
+          "whole-disease holdout",
+          "train-only feature and prior construction",
+          "ontology ablation",
+          "negative transfer",
+          "abstention and uncertainty"
+        ],
+        "network_condition": "Only after simpler baselines and a concrete defensible network prior; not an obligatory model or independent paper.",
+        "unit_rule": "Hold related participants, families and repeated specimens together; no leakage through ontology-selected outcomes."
+      },
+      "hold_reason": "The conditional model comparison needs admitted independent studies, frozen train/test boundaries and current N0/N1; no network/model execution is selected yet."
+    },
+    {
+      "id": "E6",
+      "label": "Conditional methylation and expression integration",
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T01.analysis_admission",
+        "T07.selected_backend"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/t05-multiomics/spec.md",
+        "candidate_pairs": [
+          [
+            "GSE191276",
+            "GSE191274"
+          ],
+          [
+            "GSE152427",
+            "GSE152421"
+          ]
+        ],
+        "baseline_comparisons": [
+          "methylation_only",
+          "expression_only",
+          "combined"
+        ],
+        "pairing_rule": "Participant-level integration requires verified participant/specimen pairing and family-aware holdout; otherwise restrict to disease-level comparison.",
+        "small_source_rule": "Tiny Sotos source is not a network-training cohort.",
+        "design_rule": "Candidate studies and modalities are conditional comparisons, not a universally eligible Cartesian grid."
+      },
+      "hold_reason": "Paired identities, disease-specific admission and useful incremental question remain unresolved. Prospective N1 and leakage-safe evaluation are required before model selection."
+    },
+    {
+      "id": "T06Design",
+      "label": "Deposited VenomSeq plate and control robustness",
+      "requires": [],
+      "requires_milestones": [
+        "T00.hosted_ci"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "venom": [
+          "1",
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7",
+          "8",
+          "9",
+          "10",
+          "11",
+          "12",
+          "13",
+          "14",
+          "15",
+          "16",
+          "17",
+          "18",
+          "19",
+          "20",
+          "21",
+          "22",
+          "23",
+          "24",
+          "25"
+        ],
+        "time_h": [
+          6,
+          24,
+          36
+        ],
+        "control": [
+          "Water",
+          "Untreated"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/t06-toxin/n1.md",
+        "source": "GSE126575",
+        "plates": [
+          "V1",
+          "V2"
+        ],
+        "cell_context": "IMR-32",
+        "deposited_assays": 192,
+        "per_plate_time": {
+          "treated": 25,
+          "Water": 4,
+          "Untreated": 3
+        },
+        "primary": "75 venom/time comparisons using same-plate/time Water means",
+        "sensitivity": "The same 75 comparisons using same-plate/time Untreated means",
+        "transform": "log2(1 + CPM); endogenous library from all 25040 numeric rows; exclude 92 ERCC rows",
+        "feature_filter": "CPM >= 1 in at least two of 192 assays; same fixed eligible universe for every contrast",
+        "endpoints": [
+          "Spearman rank agreement with average ties",
+          "all nine negative/zero/positive direction cells",
+          "MAE",
+          "RMSE",
+          "zero-change reference"
+        ],
+        "zero_tolerance": "1e-12",
+        "undefined_rule": "Keep NA with its reason for constant or insufficient-feature rank vectors and empty direction denominators.",
+        "unit_rule": "150 output contrasts share controls; plates and wells do not establish independent biological replicates.",
+        "inference": "Finite-deposit descriptive robustness; no clinical endpoint, dose-response, toxin ranking, p-values, FDR or biological confidence intervals."
+      },
+      "hold_reason": "The existing protocol remains NOT FROZEN. Refresh exact-question N0/N1, record applicable institutional and source/output dispositions and actual eligible workload receipt before real counts execution; no blanket owner-device prerequisite is added."
+    },
+    {
+      "id": "V01Extraction",
+      "label": "Clinical source extraction incremental information",
+      "requires": [],
+      "requires_milestones": [
+        "V01.clinical_source_qc",
+        "V01.institutional",
+        "V01.n1_admission"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {
+        "method": [
+          "structured_source",
+          "deterministic_extraction",
+          "conditional_established_model"
+        ]
+      },
+      "parameters": {
+        "protocol": "conductor/tracks/v01-toxinology/spec.md",
+        "sequence": "Use available structured observations first, deterministic extraction next, and an established model only if admissible narrative adds information.",
+        "reference": "Independent double annotation with adjudication",
+        "split": "Locked source and event partitions; repeated reports of one event stay together",
+        "evaluation": [
+          "precision",
+          "recall",
+          "F1",
+          "uncertainty",
+          "negation",
+          "temporality",
+          "missing source fields",
+          "paired event/source bootstrap",
+          "review burden"
+        ],
+        "model_rule": "No model weights, patients or runtime are selected by these draft baseline labels."
+      },
+      "hold_reason": "Current-use institutional determination remains received. Original October 2017 CSV, historical WFS, expanded 2018 CSV and three CSIRO versions have exact source-record mappings at research/qualification/venomics-evidence-resolution-2026-12-12/v01/. Native XLSX bytes remain an artifact-specific gap; received subsets continue scoped QC. Source IDs and HumanObservation do not establish independent clinical events or people. Clinical-unit adjudication, independent labels where extraction is used, method qualification and analysis-specific N1 remain required. No narrative/model processing, public clinical-row release or automatic consumer is activated."
+    },
+    {
+      "id": "V02Linkage",
+      "label": "Animal evidence and clinical linkage",
+      "requires": [
+        "V01Extraction"
+      ],
+      "requires_milestones": [
+        "V02.animal_evidence",
+        "V01.results"
+      ],
+      "input_release": null,
+      "adapter": "planned-science",
+      "scope": "scientific",
+      "axes": {},
+      "parameters": {
+        "protocol": "conductor/tracks/v02-comparative-venomics/spec.md",
+        "proposed_graph": [
+          "animal genotype and life stage -> venom composition",
+          "venom composition -> exposure",
+          "exposure -> human outcome",
+          "circumstances and host biology and treatment -> human outcome"
+        ],
+        "starting_context": [
+          "documented species",
+          "location",
+          "clinical circumstances"
+        ],
+        "linkage_rule": "Add measured venom or animal genotype only through proven source linkage; no shared patient/animal identity namespace.",
+        "design_rule": "This is a causal hypothesis graph, not a factorial population grid or observed causal identification."
+      },
+      "hold_reason": "Animal/specimen/venom identity, patient/exposure linkage, admissible source data and an identifiable prospective question remain required; no toxin optimisation or experimental perturbation."
+    }
+  ]
+}

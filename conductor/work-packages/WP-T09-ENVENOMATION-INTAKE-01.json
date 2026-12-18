@@ -36,7 +36,17 @@
         "research/experiments/source-dispositions.json",
         "tools/hf-release/publisher.py",
         "tools/hf-release/tests/test_publisher.py",
-        "research/releases/2026-11-22/hub-staging/verify-metadata.py"
+        "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        ".github/opengrep-reviewed-findings.json",
+        "scripts/tests/historical_source_fixture.py",
+        "scripts/tests/rare_disease_historical_fixture.py",
+        "scripts/tests/test_study_graph_sources.py",
+        "scripts/tests/test_rare_disease_batch.py",
+        "scripts/tests/test_rare_disease_integration.py",
+        "scripts/tests/test_venomics_requalification.py",
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+        "scripts/tests/test_rare_disease_graph.py"
       ]
     }
   ],
@@ -90,13 +100,45 @@
       "kind": "execution",
       "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-git-final-network-dry-run.json",
       "sha256": "bde616fe1ff25e03437e96e16d0d99e96a076cd1b76ce4a9509de316a9b1fac8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-review-174.json",
+      "sha256": "59061b2f6d735a5bf0d103b573d98762897ff043edf191b65f9f32918861a9b2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-review-a9.json",
+      "sha256": "2bf102b119759658db957f012813f84cb60065548513fa4728ce43c76aaa0977"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-readme-repaired-dry-run.json",
+      "sha256": "4bf211f5dcb723298b7204980f4d9013e5a5bda6eee7f5a1212e2edeb24a3142"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/receiving-2a-validation.json",
+      "sha256": "f1d05a53c171de5107a1d485c14ceef9bf669da7005557d0115aff9558c51994"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/opengrep-receiving-2a/triage.json",
+      "sha256": "8dee474b6157c684a7fb5baba62eb4984a3517be64e47585afa32755426fdb00"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/pr387-receiving-amendment.json",
+      "sha256": "42c501c65c960822e0a0800fff4f2ca866bc9a585c565e25538949d75bba6c16"
     }
   ],
   "exclusions": [
     "No new scientific execution, cohort admission, participant/run linkage, toxin modelling or change to frozen results or Conductor readiness.",
     "No unreviewed raw-MS, sequence-read or paywalled article mirroring; all metadata-only records retain their source-specific rights.",
     "No separate HF Collection object, second publisher, workflow, scheduler, credentials, paid services or account-setting changes.",
-    "Preserve concurrent Searchright work; only disjoint literal allowlist additions are owned in publisher.py, and ordinary current-main integration retains both implementations."
+    "Preserve concurrent Searchright work; only disjoint literal allowlist additions are owned in publisher.py, and ordinary current-main integration retains both implementations.",
+    "Three historical replay test paths transfer serially from the received PR383/PR386 implementation records for this bounded source-registry compatibility repair. Existing package statuses, scientific evidence and all other writer scopes remain unchanged. Observe and combine any incoming PR390 changes at current-main integration; the original branch remains intact.",
+    "After ordinary PR390 receiving, extend the same historical fixture repair to scripts/tests/test_rare_disease_graph.py. Supply an explicit fixture root only when an original repository adapter call omits it; preserve explicit positional/keyword roots, real validation, source code locations and coverage configuration. Do not replace production results with a synthetic oracle."
   ],
-  "pull_request": null
+  "pull_request": 391
 }
