@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "scope": "Current-main reconciliation before exact combined-tree native and hosted receiving.",
+  "previous_base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "prior_candidate": "952f17b489b5dfd9b31755a197b00b73c2304ca7",
+  "incoming_main": "3ef7e465b7fd4c9f82a69424d32e87ea69c3da9a",
+  "incoming_files": [
+    {
+      "path": ".github/workflows/ci.yml",
+      "incoming_sha256": "aaac1fbdc3263bddb55c778335bd4a41e6989b8ddf1de9235cc5dd0c277bf8c2",
+      "received_sha256": "aaac1fbdc3263bddb55c778335bd4a41e6989b8ddf1de9235cc5dd0c277bf8c2",
+      "received_exact": true
+    },
+    {
+      "path": "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+      "incoming_sha256": "84b0f97c6ab38633e6abfc9f1a4220b666f5c0da3c0b3c4b3b7ce3659548b3e0",
+      "received_sha256": "a8fde288bd811ffc39bb1475d72a73a425d5525c4fdceea8a3f78cca755dff52",
+      "received_exact": false
+    },
+    {
+      "path": "research/qualification/searchright-catalogue-2026-12-18/cii-self-reference-repair.json",
+      "incoming_sha256": "9f3f30de18eb03c8612f887fa841417798c26afdbff1f9ce6c083d80cacc75b9",
+      "received_sha256": "9f3f30de18eb03c8612f887fa841417798c26afdbff1f9ce6c083d80cacc75b9",
+      "received_exact": true
+    },
+    {
+      "path": "research/qualification/searchright-catalogue-2026-12-18/main-audit-failure.json",
+      "incoming_sha256": "4e80cd3095f1452a1b5c996eb412753edd9ae252196d5d06d683d2c6b87bbd7c",
+      "received_sha256": "4e80cd3095f1452a1b5c996eb412753edd9ae252196d5d06d683d2c6b87bbd7c",
+      "received_exact": true
+    },
+    {
+      "path": "research/qualification/searchright-catalogue-2026-12-18/shared-checksum-review-receiving.json",
+      "incoming_sha256": "5c02d7b0887034db648da4631d57a28521a03cd3698f76d7c3e9b2b3062f9d00",
+      "received_sha256": "5c02d7b0887034db648da4631d57a28521a03cd3698f76d7c3e9b2b3062f9d00",
+      "received_exact": true
+    },
+    {
+      "path": "research/qualification/searchright-catalogue-2026-12-18/shared-history-review-receiving.json",
+      "incoming_sha256": "953ba763fc56b3787478f5a59c357283c3cb172164d0dd49728611430aadcf59",
+      "received_sha256": "953ba763fc56b3787478f5a59c357283c3cb172164d0dd49728611430aadcf59",
+      "received_exact": true
+    },
+    {
+      "path": "scripts/cii_renovate_readiness.py",
+      "incoming_sha256": "4b0435469f49388a69c8e20fd0514c1ff0130b0dc2c672ce72efdbdfeace31bd",
+      "received_sha256": "cf24444455d24afde39842f01ab7e0eada3199e9bde0cf0d69c78d63cecc8130",
+      "received_exact": false
+    },
+    {
+      "path": "scripts/hooks.py",
+      "incoming_sha256": "a22728afd7e695171d46b073d24af1f9815055ff2f3cc5f3fc4708ec37fc01f2",
+      "received_sha256": "a22728afd7e695171d46b073d24af1f9815055ff2f3cc5f3fc4708ec37fc01f2",
+      "received_exact": true
+    },
+    {
+      "path": "scripts/tests/test_cii_renovate_readiness.py",
+      "incoming_sha256": "f83cbf7ca89f6a30561586d84f13bce549c7ee40e03c9ed396e0d89edbb7de3f",
+      "received_sha256": "c3b01227c964f4bf820bae016c40251bd6cc9f9fe2c6adbc34d79ec3608b9944",
+      "received_exact": false
+    },
+    {
+      "path": "scripts/tests/test_history_secrets.py",
+      "incoming_sha256": "d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c",
+      "received_sha256": "3f11eb245d6784c3a153ff4787277c9758131bd33f09346287b22429f8194d6f",
+      "received_exact": false
+    }
+  ],
+  "conflict_resolution": {
+    "scripts/cii_renovate_readiness.py": "Reuse the existing A02 full-scalar classifier and retain the incoming exact self-workflow grammar and dollar-prefix rejection.",
+    "scripts/tests/test_cii_renovate_readiness.py": "Union all incoming working-tree and malformed/self-reference controls with the prior complete-scalar cases.",
+    "scripts/tests/test_history_secrets.py": "Retain full-SHA validation, global action uniqueness and placement within the required privacy job."
+  },
+  "current_implementation_pointers_updated": [
+    "scripts/cii_renovate_readiness.py",
+    "scripts/tests/test_cii_renovate_readiness.py",
+    "scripts/tests/test_history_secrets.py"
+  ],
+  "historical_qualification_files_unchanged": true,
+  "targeted_tests": {
+    "count": 52,
+    "status": "passed",
+    "log_sha256": "ef993c5e34e9fe9a7e333f7b30711fdb7813b821937df52e706e417a7893693f"
+  },
+  "scientific_source_changes": false,
+  "new_data_acquisition": false,
+  "publication": false,
+  "native_receiving": "required_on_combined_current_base_tree"
+}

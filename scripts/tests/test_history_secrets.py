@@ -204,3 +204,9 @@ class HistoryWorkflowContract(unittest.TestCase):
             if step.get("uses", "").startswith(action)
         ]
         self.assertEqual(privacy_actions, [action + hooks.PRIVACY_REVISION])
+        privacy_job_actions = [
+            step["uses"]
+            for step in workflow["jobs"]["privacy-and-secrets"]["steps"]
+            if step.get("uses", "").startswith(action)
+        ]
+        self.assertEqual(privacy_job_actions, [action + hooks.PRIVACY_REVISION])

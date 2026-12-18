@@ -32,6 +32,7 @@ README_ARTIFACT_NAME = "README.md"
 COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 ACTION_USES_RE = re.compile(r"^[ \t]*-?[ \t]*uses:[ \t]*([^\s#]+)")
+SELF_WORKFLOW_RE = re.compile(r"\$/\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml")
 RUNS_ON_RE = re.compile(r"^[ \t]*runs-on:[ \t]*([^\s#]+)")
 UV_VERSION_LINE_RE = re.compile(r"^[ \t]+version:[ \t]*['\"]?([0-9.]+)['\"]?[ \t]*(?:#.*)?$")
 DASHBOARD_ITEM_RE = re.compile(
@@ -508,6 +509,8 @@ def _inspect_workflows(reader: _TreeReader) -> dict[str, Any]:
                 action_ref, is_external, is_pinned = classify_uses_scalar(
                     line[uses_match.start(1) :]
                 )
+                if action_ref.startswith("$") and SELF_WORKFLOW_RE.fullmatch(action_ref) is None:
+                    is_external, is_pinned = True, False
                 if not is_external:
                     local_uses += 1
                 elif is_pinned:
