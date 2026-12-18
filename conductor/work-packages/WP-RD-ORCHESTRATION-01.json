@@ -13,8 +13,8 @@
     "T09.hf_publication"
   ],
   "integrator": "root",
-  "branch": "feat/studies-orchestration-20261218",
-  "pull_request": 383,
+  "branch": "feat/rd-graph-orchestration-20261218",
+  "pull_request": null,
   "acceptance": [
     "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
     "Independently verify each selected cohort and every shared control at the immutable release revision; preserve failed whole-release receipts and isolate optional-only or unrelated-payload failures within mixed releases.",
@@ -37,7 +37,10 @@
     "research/experiments/source-dispositions.json",
     "research/experiments/rare-disease-orchestration.md",
     "research/qualification/first-science-2026-12-10/protocol.md",
-    "research/qualification/kabuki-cpg-completion-2026-12-10.json"
+    "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+    "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+    "research/study-evidence/README.md",
+    "research/study-evidence/studies.json"
   ],
   "writers": [
     {
@@ -53,10 +56,8 @@
         "research/qualification/study-pipeline-2026-12-18/review.json",
         "research/qualification/study-pipeline-2026-12-18/validation.json",
         "research/experiments/rare-disease-orchestration.md",
-        "scripts/tests/test_rare_disease_batch.py",
-        "scripts/tests/test_rare_disease_integration.py",
-        "_typos.toml",
-        "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json"
+        "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
+        "research/qualification/study-pipeline-2026-12-18/consolidation.json"
       ]
     },
     {
@@ -74,7 +75,11 @@
       "owner": "study_design",
       "paths": [
         "scripts/kabuki_benchmark_replay.py",
-        "scripts/tests/test_kabuki_benchmark_replay.py"
+        "scripts/tests/test_kabuki_benchmark_replay.py",
+        "scripts/rare_disease_graph.py",
+        "scripts/tests/test_rare_disease_graph.py",
+        "scripts/tests/test_rare_disease_batch.py",
+        "scripts/tests/test_rare_disease_integration.py"
       ]
     },
     {
@@ -87,13 +92,6 @@
       "owner": "landing",
       "paths": [
         "research/qualification/study-pipeline-2026-12-18/landing-audit.md"
-      ]
-    },
-    {
-      "owner": "study_mapping",
-      "paths": [
-        "scripts/rare_disease_graph.py",
-        "scripts/tests/test_rare_disease_graph.py"
       ]
     }
   ],
@@ -152,6 +150,11 @@
       "kind": "execution",
       "path": "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.whole-release.json",
       "sha256": "286e5ad2d95d124e97871182031a87f7700b3f5fb1f43954c4f51da2cfe17552"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-18/consolidation.json",
+      "sha256": "96436e240ab8210cc1dc315af09524f22e8a7637dfda2e4babaddc0743a4995e"
     }
   ],
   "exclusions": [
@@ -168,6 +171,10 @@
     "The existing orchestration guide transfers serially from study_mapping to root only for the received catalogue/graph/finalizer and exact execution-receipt locator documentation.",
     "Final integration preserves incoming e15a311 catalogue/graph/batch work in PR383 and current main. Serial bounded repairs transfer catalogue source/tests to runtime_reuse, graph source/tests to study_mapping, and batch/integration-test source identities to root; separate agents review those repairs. Other source reservations and historical qualification evidence remain unchanged.",
     "Graph preparation must honor the accepted source-reported recruitment evidence tier without inventing private participant/specimen identities. Separately bound recruitment units and source-to-assay evidence do not issue scientific admission or permit uncertain identity joins.",
-    "Receiving spelling repair extends only the existing finite retained_geo_title identifier mapping to the single hub-observation.json basename after exact source-identity review, four native controls and independent receiving. Original evidence bytes and every other spelling check remain unchanged. Historical configuration owners are received; no active overlap was observed in PR374, PR385 or PR386."
+    "Receiving spelling repair extends only the existing finite retained_geo_title identifier mapping to the single hub-observation.json basename after exact source-identity review, four native controls and independent receiving. Original evidence bytes and every other spelling check remain unchanged. Historical configuration owners are received; no active overlap was observed in PR374, PR385 or PR386.",
+    "Parallel PR386 became available after the first source-graph audit. Adopt its exact typed graph/design core at d4ccd3d569d1fa631e1df383446471fbb2e61bdc as a stacked prerequisite (production graph core from 2a14414eb4891047d6444966f16bec5853f71f58, subsequent hosted-test and finite-spelling compatibility receiving); preserve its package ownership and source bytes. This package owns only the inventory/Conductor compatibility adapter and orchestration integration. Keep independent upstream and combined current-base receiving gates; do not retain a competing graph/design engine.",
+    "The adopted upstream graph package now owns _typos.toml. The combined candidate uses that upstream file byte-for-byte and this package has no configuration difference from its graph prerequisite. Earlier source-literal spelling controls remain historical, bound to their original exact configuration; the new shared policy requires its own current receiving checks.",
+    "Receive concurrent PR383 revision 5d4af50c1f4414c6819a7ff8529aa2002af9972f before graph consolidation. Preserve its scoped-cohort inventory, stricter catalogue checks and historical public receipts. Transfer only the retired flat graph parser/design paths and batch/integration compatibility tests serially to study_design for the shared typed-core adapter. Source-reported recruitment semantics use existing typed biological-unit/source-file evidence; no duplicate graph engine or inferred private identities remain.",
+    "PR383 merged at ff6a31d4895f9b4db234b375a20c4076c3a0dd44 during final integration; its main strict checks were still in progress at observation. Continue this same package in one successor child of the existing graph PR386. Preserve all received cohort/catalogue/workflow work and historical receipts; this successor only removes the duplicate graph/design implementation and receives the common typed core. No additional scheduler or scientific completion claim is introduced."
   ]
 }

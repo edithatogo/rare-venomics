@@ -1,6 +1,6 @@
 # Rare-disease inventory, graph and batch preparation
 
-18 December 2026. Work package `WP-RD-ORCHESTRATION-01`, PR383.
+18 December 2026. Work package `WP-RD-ORCHESTRATION-01`, continuing PR383.
 
 This increment freezes a reviewed public inventory, derives a versioned
 source graph and study-design reports, and retains checksummed dry-run outputs.
@@ -18,8 +18,9 @@ PR382 and the superseded local contribution. The [review](review.json) and
 
 The implementation extends the repository's current source and execution
 contracts. It reuses the catalogue/source register, release manifests,
-`experiment_pipeline.py` strict JSON/path/hash helpers, `post_qc_design.py`
-exact-rank helper, and the registered experiment definitions. Native private
+`experiment_pipeline.py` strict JSON/path/hash helpers, the shared typed
+evidence graph and exact-rank design consumer, and the registered experiment
+definitions. Native private
 work remains with `cohort_native_qc.py`, `cohort_inference.py` and
 `cohort_transfer.py`. Reviewed release selections produce the existing
 `tools/hf-release/publisher.py` manifest format.
@@ -29,6 +30,15 @@ increment extends its existing `studies_orchestrator.py`, private cohort QC
 and retained replay adapters. The unpublished second workflow and package
 were retired. The original PR383 evidence remains historical, and the
 combined candidate requires fresh qualification.
+
+The parallel graph contribution in PR386 is now the shared implementation.
+Its `study_evidence_graph.py`, `study_graph_sources.py`, `study_design.py`
+and versioned projection plan remain unchanged from the adopted upstream
+revision. `rare_disease_graph.py` is a catalogue/Conductor compatibility
+adapter, not a second graph or design engine. The continuation depends on that unmerged
+graph candidate; each package retains its own path ownership and receiving
+gates. Historical validation below predates this consolidation. The current
+adoption, checks and limits are recorded in [consolidation](consolidation.json).
 
 There is no second publisher, autonomous scheduler, inferred participant
 matcher or replacement scientific-readiness register.
@@ -64,14 +74,26 @@ match the retained manifest sizes and immutable LFS hashes. This audit used
 fresh small-metadata readback; it did not freshly download the molecular
 payloads. The intake proposes 20 exact skips and zero copies.
 
-The public graph contains 42 nodes and 31 edges, with zero sample rows.
-Catalogue descriptions do not create participants or sample-level admission.
-Large matrices remain external files with immutable references. A private
-sample manifest can supply explicitly permitted pseudonymous participants,
-families, specimens, assays, tissue, platform, batch, QC and rights. Its exact
-bytes and canonical content are both bound to the graph. The graph CLI keeps
-sample-bearing output under ignored `data/silver` and applies the existing
-execution-route guard.
+The typed public graph contains 612 nodes and 625 links: 588 assay records,
+eight cohorts and 16 immutable file references. Thirteen measurement-file
+references match the corresponding reconciled catalogue objects by repository,
+path, checksum and size. Three other references are catalogue metadata.
+Seven additional reconciled objects remain contextual catalogue records.
+The adapter retains all 20 catalogue objects and both immutable Hub revisions.
+
+Assay records do not establish independent participants. Public data supplies
+no admitted participant rows. Large matrices remain external files. The shared
+graph supports evidenced participant, family, specimen, assay, tissue, platform,
+batch, QC and rights relationships; private material stays under its existing
+guarded route and does not receive scientific admission through classification.
+The former flat sample-declaration API now fails explicitly. It cannot turn a
+declaration into an approved typed private graph.
+
+The compatibility envelope is version 2. Earlier version 1 run directories
+remain immutable historical evidence and require their recorded verifier.
+They are not silently converted or included in the new version 2 batch index.
+All 19 graph source/projection-plan inputs are frozen alongside code and the
+catalogue, so a later source or plan change cannot pass as the same run.
 
 Explicit evidence is required for a link. Unknown identities stay unknown;
 prohibited identifiers are not copied into the graph. Repeated participants,
@@ -87,11 +109,15 @@ For each registered stage the adapter writes:
 - exact-rank, residual-degree-of-freedom and contrast-estimability checks;
 - missing factor combinations and the reasons for any held design.
 
-The current adapter has executable structural design checks for the frozen
-Kabuki discovery and replication models. E4/E5/E6 retain their registered
-comparison or estimand and an explicit hold where this adapter has no frozen
-executable design. It never invents a matrix, covariate, contrast or estimator
-to make a planned stage appear ready.
+The shared plan provides 12 projections grouped under E2, E3, E4, E5 and E6.
+All public projections remain held for absent approved row-level identity,
+clinical group, QC, batch or fixed factor-level information. The adapter uses
+the shared projector and design consumer to check E3 independence across the
+actual discovery/replication scope. Cohort-by-cohort eligibility cannot hide
+shared biological units. Unused optional cohorts stay outside that scope.
+E0 remains a preparation prerequisite without a sample-design projection.
+The implementation never invents a matrix, covariate, contrast or estimator
+to make a planned comparison appear ready.
 
 ## Manual dry run
 
@@ -188,8 +214,8 @@ those claims. The public manifest does not certify unseen numerical results.
 
 Fresh parallel QC and benchmark replay are separate branches. Replay consumes
 retained admitted M matrices and frozen designs, not newly produced QC output.
-Neither branch is described as inference generated by the current empty
-sample graph. Full private results and their existing receivers remain under
+Neither branch is described as inference generated by the public assay graph.
+Full private results and their existing receivers remain under
 the private data route, outside public Actions artifacts.
 
 The manifest inventories every retained file's relative path, size and

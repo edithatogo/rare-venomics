@@ -135,6 +135,13 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
 
     def test_actual_public_run_seals_existing_artifacts_and_separate_index(self):
         frozen = self.read(self.run_dir / "frozen-inventory.json")
+        self.assertLess(
+            (self.run_dir / "frozen-inventory.json").stat().st_size,
+            batch.ep.MAX_JSON,
+        )
+        self.assertTrue(
+            all(path.stat().st_size < batch.ep.MAX_JSON for path in self.run_dir.rglob("*.json"))
+        )
         original_receipts = {
             track: (self.run_dir / f"{track}.receipt.json").read_bytes()
             for track in orchestration.STUDIES
