@@ -46,13 +46,24 @@ Existing observer labels and Conductor states retain their own contracts.
 
 ## Acceptance matrix
 
-| Claim | Evidence required | Boundary |
-| --- | --- | --- |
-| Software behavior | Tests, types/lint/coverage, native-hook and hosted gates | Exact candidate results required before receiving |
-| Native CPU execution | Source/model/runtime receipt from standard public GitHub runner | Not established by mocked tests |
-| Routing accuracy | Independently annotated real cases, frozen grouped split, predeclared thresholds, paired comparison | Incomplete |
-| Automatic advisory labels | Accepted accuracy plus fresh-input/allowlist/idempotency writer qualification | Incomplete; no writer supplied |
-| Scientific or A07 completion | Existing canonical admissions and wider assurance evidence | Not supplied |
+- **Software behavior**
+  Evidence required: Tests, types/lint/coverage, native-hook and hosted gates
+  Boundary: Exact candidate results required before receiving
+- **Native CPU execution**
+  Evidence required: Source/model/runtime receipt from standard public GitHub
+  runner
+  Boundary: Not established by mocked tests
+- **Routing accuracy**
+  Evidence required: Independently annotated real cases, frozen grouped split,
+  predeclared thresholds, paired comparison
+  Boundary: Incomplete
+- **Automatic advisory labels**
+  Evidence required: Accepted accuracy plus fresh-input/allowlist/idempotency
+  writer qualification
+  Boundary: Incomplete; no writer supplied
+- **Scientific or A07 completion**
+  Evidence required: Existing canonical admissions and wider assurance evidence
+  Boundary: Not supplied
 
 ## Evaluation follow-through
 
