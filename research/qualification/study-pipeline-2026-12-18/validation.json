@@ -1,0 +1,635 @@
+{
+  "schema_version": 1,
+  "record_type": "rare_disease_pipeline_validation",
+  "observed_on": "2026-12-18",
+  "status": "focused_passed_full_repository_failed_native_and_scientific_held",
+  "base_revision": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7",
+  "staging_parent_revision": "5c9d027750c4e8ea50f9fd051286c4c5302115e7",
+  "source_bindings": [
+    {
+      "path": "scripts/methylation_catalogue_reconcile.py",
+      "sha256": "57b824b54793956b6e43b6124733c2be330deed47b950595fac7e346d0d821ce"
+    },
+    {
+      "path": "scripts/rare_disease_graph.py",
+      "sha256": "054e33a3a85c5c37ed07b7778d943c33e975ff4e3cdafc64f3943d66e5fb97bf"
+    },
+    {
+      "path": "scripts/rare_disease_batch.py",
+      "sha256": "7690c5a48dfea0147defe5b4e589b1a0a3a682b33c2420a37b4878f0eb29db6f"
+    },
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "sha256": "b8a85ea227cf0fb79e57cdcda042c8fccc8a0d395adbe4def10c3f524c70c7cd"
+    },
+    {
+      "path": "scripts/cohort_qc_orchestration.py",
+      "sha256": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0"
+    },
+    {
+      "path": "scripts/kabuki_benchmark_replay.py",
+      "sha256": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3"
+    },
+    {
+      "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+      "sha256": "a1d1dd1a378ede75758262c423e8fea5f02122161605554bef3b44b949ae5d5a"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_graph.py",
+      "sha256": "4190e1b88692f374418054381a75bb319d1152df38a8fb19317e7a205b291e6d"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_batch.py",
+      "sha256": "9d446a3543e51ab79ee4f83e2576d1c87a255ce2edd18a8121733b1ae163466c"
+    },
+    {
+      "path": "scripts/tests/test_studies_orchestrator.py",
+      "sha256": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c"
+    },
+    {
+      "path": "scripts/tests/test_cohort_qc_orchestration.py",
+      "sha256": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_benchmark_replay.py",
+      "sha256": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_integration.py",
+      "sha256": "e50206e4383ddb8fad6cc707b19dfd68d724beccec945fac6f7f6e1d352e728c"
+    },
+    {
+      "path": ".github/workflows/rare-disease-orchestration.yml",
+      "sha256": "b92fd6f2af75513279e3ce5e1973d144fec24e2f11eb5019d2e8608445380573"
+    }
+  ],
+  "focused": {
+    "test_count": 125,
+    "all_checks_passed": true,
+    "checks": [
+      {
+        "name": "tests",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "run",
+          "--branch",
+          "--source=methylation_catalogue_reconcile,rare_disease_graph,rare_disease_batch,studies_orchestrator,cohort_qc_orchestration,kabuki_benchmark_replay",
+          "-m",
+          "unittest",
+          "test_methylation_catalogue_reconcile",
+          "test_rare_disease_graph",
+          "test_rare_disease_batch",
+          "test_studies_orchestrator",
+          "test_cohort_qc_orchestration",
+          "test_kabuki_benchmark_replay",
+          "test_rare_disease_integration"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 14.122,
+        "log_sha256": "10c1d59b85bcd5e6bab9fbc1789cfe8baa808e1833fdbf9cc100550de8473e44"
+      },
+      {
+        "name": "coverage",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "coverage",
+          "json",
+          "-o",
+          "/workspace/scratch/1841f241030e/rare-venomics/artifacts/verification/study-pipeline/coverage.json"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.415,
+        "log_sha256": "5173a3c71aa3fc7b88c4f378e0850372d124de97c89c7edf586063e866b65f9d"
+      },
+      {
+        "name": "ruff",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "check",
+          "--no-cache",
+          "scripts/methylation_catalogue_reconcile.py",
+          "scripts/rare_disease_graph.py",
+          "scripts/rare_disease_batch.py",
+          "scripts/studies_orchestrator.py",
+          "scripts/cohort_qc_orchestration.py",
+          "scripts/kabuki_benchmark_replay.py",
+          "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "scripts/tests/test_rare_disease_graph.py",
+          "scripts/tests/test_rare_disease_batch.py",
+          "scripts/tests/test_studies_orchestrator.py",
+          "scripts/tests/test_cohort_qc_orchestration.py",
+          "scripts/tests/test_kabuki_benchmark_replay.py",
+          "scripts/tests/test_rare_disease_integration.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.098,
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "name": "format",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "ruff",
+          "format",
+          "--check",
+          "--no-cache",
+          "scripts/methylation_catalogue_reconcile.py",
+          "scripts/rare_disease_graph.py",
+          "scripts/rare_disease_batch.py",
+          "scripts/studies_orchestrator.py",
+          "scripts/cohort_qc_orchestration.py",
+          "scripts/kabuki_benchmark_replay.py",
+          "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "scripts/tests/test_rare_disease_graph.py",
+          "scripts/tests/test_rare_disease_batch.py",
+          "scripts/tests/test_studies_orchestrator.py",
+          "scripts/tests/test_cohort_qc_orchestration.py",
+          "scripts/tests/test_kabuki_benchmark_replay.py",
+          "scripts/tests/test_rare_disease_integration.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.049,
+        "log_sha256": "04eb0d6e6734823dcd2b2b704729e976f683df7a8f334da7216520ef1cb319bf"
+      },
+      {
+        "name": "pyright",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "-m",
+          "pyright",
+          "scripts/methylation_catalogue_reconcile.py",
+          "scripts/rare_disease_graph.py",
+          "scripts/rare_disease_batch.py",
+          "scripts/studies_orchestrator.py",
+          "scripts/cohort_qc_orchestration.py",
+          "scripts/kabuki_benchmark_replay.py",
+          "scripts/tests/test_methylation_catalogue_reconcile.py",
+          "scripts/tests/test_rare_disease_graph.py",
+          "scripts/tests/test_rare_disease_batch.py",
+          "scripts/tests/test_studies_orchestrator.py",
+          "scripts/tests/test_cohort_qc_orchestration.py",
+          "scripts/tests/test_kabuki_benchmark_replay.py",
+          "scripts/tests/test_rare_disease_integration.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 4.168,
+        "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      },
+      {
+        "name": "workflow",
+        "command": [
+          "artifacts/tools/bin/actionlint",
+          ".github/workflows/rare-disease-orchestration.yml"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.011,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "contracts",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/check_contracts.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.563,
+        "log_sha256": "f0f695de2507eeecb43a2c52e56f556947cff2d71519610e8263629845f31f42"
+      },
+      {
+        "name": "ownership",
+        "command": [
+          "/workspace/scratch/1841f241030e/rare-venomics/tools/hf-release/.venv/bin/python",
+          "scripts/repo_context.py",
+          "conflicts",
+          "WP-RD-ORCHESTRATION-01",
+          "--changed-from",
+          "origin/main"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.42,
+        "log_sha256": "2f1e02267af5e58a85dcf9ca880129008b89f2e7448f337f103892cbefadc811"
+      },
+      {
+        "name": "diff",
+        "command": [
+          "git",
+          "diff",
+          "HEAD",
+          "--check"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.012,
+        "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ],
+    "coverage": {
+      "covered_lines": 1486,
+      "num_statements": 1510,
+      "percent_covered": 97.30807577268196,
+      "percent_covered_display": "97",
+      "missing_lines": 24,
+      "excluded_lines": 0,
+      "percent_statements_covered": 98.41059602649007,
+      "percent_statements_covered_display": "98",
+      "num_branches": 496,
+      "num_partial_branches": 30,
+      "covered_branches": 466,
+      "missing_branches": 30,
+      "percent_branches_covered": 93.95161290322581,
+      "percent_branches_covered_display": "94"
+    },
+    "receipt_sha256": "8de234ae61fc2b4db72cfa2d085123fceaa35b3400568325db5487b6ade8104b",
+    "coverage_sha256": "5372bdd4d39af2bc29ae1bfc455483e6c32ec3ea068d44df80ad87a2398e39f6"
+  },
+  "full_repository": {
+    "status": "failed",
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/study-pipeline-full",
+    "receipt_sha256": "b5cded6421e8aa5a5d8f3644af6cf88a84eb21cce15b21da2eaf599791fa81d8",
+    "tested_source_tree_sha256": "a5a7b4d781b87a0ddde82cbea367f87ab0d9fbe9dce2056f03ff015b69b7a643",
+    "elapsed_seconds": 245.958,
+    "failed_checks": [
+      "rust-version",
+      "cargo-llvm-cov-version",
+      "cargo-audit-version",
+      "rust-format",
+      "rust-clippy",
+      "rust-test-debug",
+      "rust-test-release",
+      "rust-doctests",
+      "rust-docs",
+      "sesame-rust-format",
+      "sesame-rust-clippy",
+      "sesame-rust-test-debug",
+      "sesame-rust-test-release",
+      "sesame-rust-doctests",
+      "sesame-rust-docs",
+      "python-types",
+      "harness-tests",
+      "publisher-tests",
+      "limma-consumer-contract",
+      "rust-coverage",
+      "rust-advisories",
+      "rust-coverage-xml",
+      "sesame-rust-coverage",
+      "sesame-rust-advisories",
+      "sesame-rust-coverage-xml",
+      "sesame-rust-dependency-inventory",
+      "patch-coverage",
+      "rust-dependency-inventory",
+      "history-secrets",
+      "artifact-rust-lcov.info",
+      "artifact-rust-coverage.xml",
+      "artifact-sesame-rust-lcov.info",
+      "artifact-sesame-rust-coverage.xml"
+    ],
+    "checks": [
+      {
+        "name": "rust-version",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "python-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "uv-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "cargo-llvm-cov-version",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "cargo-audit-version",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "gitleaks-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "actionlint-version",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "diff",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-lock",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "contracts",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "workflow-lint",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-format",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "rust-clippy",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "rust-test-debug",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "rust-test-release",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "rust-doctests",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "rust-docs",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-format",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-clippy",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-test-debug",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-test-release",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-doctests",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-docs",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "python-lint",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-format",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-types",
+        "status": "failed",
+        "exit_code": 247
+      },
+      {
+        "name": "harness-tests",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "publisher-tests",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "limma-consumer-contract",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "python-coverage",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "python-coverage-summary",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-coverage",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "rust-advisories",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "rust-coverage-xml",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-coverage",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-advisories",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-coverage-xml",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "sesame-rust-dependency-inventory",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "patch-coverage",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "python-advisories",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "rust-dependency-inventory",
+        "status": "failed",
+        "exit_code": 127
+      },
+      {
+        "name": "source-secrets",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "complete-history",
+        "status": "passed",
+        "exit_code": 0
+      },
+      {
+        "name": "history-secrets",
+        "status": "failed",
+        "exit_code": 2
+      },
+      {
+        "name": "artifact-rust-lcov.info",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "artifact-rust-coverage.xml",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "artifact-sesame-rust-lcov.info",
+        "status": "failed",
+        "exit_code": 1
+      },
+      {
+        "name": "artifact-sesame-rust-coverage.xml",
+        "status": "failed",
+        "exit_code": 1
+      }
+    ],
+    "source_changed_during_check": false,
+    "limitations": [
+      "This full check preceded review/validation metadata finalization; code hashes above are the same tested bytes.",
+      "Rust and cargo tooling were unavailable. The isolated native scanner paths/hook were not installed.",
+      "The full Python type check exited 247 without a diagnostic; no resource cause is asserted.",
+      "Original publisher failures came from missing historical Git objects in temporary clones; the bounded retry instead failed the existing disk-reserve check. The numerical-contract trusted-CA failure is also retained. Neither check is waived.",
+      "No full acceptance follows from the focused checks."
+    ]
+  },
+  "canonical_sequence": [
+    "T02/E2-E3",
+    "T03/E4",
+    "T04/E5"
+  ],
+  "numbered_aliases_added": false,
+  "inventory_sha256": "0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25",
+  "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+  "inventory_verification": {
+    "selected_objects": 20,
+    "accessions": 11,
+    "skip_exact": 20,
+    "copies": 0,
+    "fresh_molecular_binary_readback": false
+  },
+  "private_runtime_status": {
+    "retained_models_restored": 3,
+    "retained_candidate_files_verified": 48,
+    "bounded_native_fixture_cases_passed": 2,
+    "full_scale_failures": [
+      "600-second timeout",
+      "disk exhaustion",
+      "exit 137; cause unestablished"
+    ],
+    "observed_available_memory_allowance_MiB": 1234,
+    "existing_required_floor_MiB": 6144,
+    "full_scale_runtime_qualified": false,
+    "actual_benchmark_replayed": false,
+    "new_admission_accepted": false
+  },
+  "readme_received": {
+    "pull_request": 382,
+    "commit": "be71730480eb1a71be54de9a9d6841e52cf9268c",
+    "superseded_PR374_contribution_restored": true
+  },
+  "full_repository_acceptance": false,
+  "native_hook_commit_replay": false,
+  "hosted_acceptance": false,
+  "receiving_main_verified": false,
+  "scientific_admission": false,
+  "published": false,
+  "publisher_followup": {
+    "original_failure": "17 mocked metadata tests encountered missing historical Git objects in temporary clones; original log preserved.",
+    "single_metadata_success_test_after_history_hydration": "passed including both manifest subcases; no source/test/ref changes.",
+    "full_suite_retry": {
+      "tests": 124,
+      "exit_code": 1,
+      "failures": 6,
+      "errors": 39,
+      "wall_seconds": 10.408,
+      "reason": "Existing source-download disk-reserve check failed before mocked downstream calls.",
+      "receipt_sha256": "e36bb8e4e9e431382d5a1e7b016a37208c81961a92373f7941b6404954298d32",
+      "log_sha256": "d9e9c8a37bd80cb2ab1f6ad3e93f05fc034b7c80650b89c40e86b0badd2fcc60"
+    },
+    "suite_accepted": false,
+    "further_retries_performed": false
+  },
+  "receiving_repairs": [
+    {
+      "schema_version": 1,
+      "reason": "Hosted Universal Health MD013 on three new documentation tables",
+      "hosted_job": "https://github.com/edithatogo/rare-venomics/actions/runs/50247488119/job/154974514925",
+      "tool": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1",
+      "isolated_without_repository_configuration": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.349,
+      "log_sha256": "b9b1d37d75913dfa2e05f6a0f17a3f869ec5f8492fbd4e34e2da2d086fa1a149",
+      "files": [
+        {
+          "path": "research/qualification/methylation-catalogue-2026-12-18/README.md",
+          "sha256": "b917ef31eca727757c21762c64efba9b38de3c8fa814ae4f6a01f9accd751f1d"
+        },
+        {
+          "path": "research/qualification/study-pipeline-2026-12-18/README.md",
+          "sha256": "360ebc7f9e389a743a9d9313ef1beb0b9583e0bc2f0712d14ba6f0fb410e957b"
+        },
+        {
+          "path": "research/qualification/study-pipeline-2026-12-18/landing-audit.md",
+          "sha256": "bcc77d25e7fd23f2281b6abf38b2ac89a854753e30d8f84636d5daf2197ba490"
+        }
+      ],
+      "scientific_claim_changes": false,
+      "policy_changes": false,
+      "code_changes": false
+    },
+    {
+      "scope": "exact_source_literal_spelling_applicability",
+      "receipt": "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
+      "sha256": "4291ed646c2aa5f72b30016bb09b7ee15aa8ebb0e521529abebd935a2aa8dccc",
+      "code_changes": false,
+      "source_bytes_changed": false
+    }
+  ]
+}
