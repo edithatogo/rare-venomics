@@ -1,0 +1,344 @@
+{
+  "id": "WP-RD-ORCHESTRATION-01",
+  "objective": "Continue the received rare-disease orchestration with complete private Kabuki replay output manifests and checksum readback, and restore the existing immutable source-release registration without publication or additional data acquisition.",
+  "status": "active",
+  "milestones": [
+    "T01.analysis_admission",
+    "T07.technical_preprocessing",
+    "T02.results",
+    "T03.results",
+    "T04.results",
+    "T01.sample_contract",
+    "T01.source_curation",
+    "T09.hf_publication"
+  ],
+  "integrator": "root",
+  "branch": "feat/rd-study-receiving-20261218",
+  "acceptance": [
+    "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
+    "Independently verify each selected cohort and every shared control at the immutable release revision; preserve failed whole-release receipts and isolate optional-only or unrelated-payload failures within mixed releases.",
+    "Default manual execution is a read-only dry run without publication, credentials for publication, data acquisition or scientific promotion.",
+    "Whole selected40 integrity precedes bounded parallel cohort native QC, reusable content-bound private output validation and complete failed-attempt retention.",
+    "Actual replay of all accepted Kabuki cells and retained full results precedes any cross-disease eligibility; aggregate checks and synthetic qualification cannot pass this gate.",
+    "Required input, design, runtime, benchmark and canonical milestone failures hold the affected study with explicit reasons; optional cohorts do not block unrelated scopes.",
+    "The exact current-base candidate passes native-hook replay, strict/privacy/dependency/coverage and applicable hosted checks, followed by changed-blob and receiving-main verification before delivery is claimed.",
+    "Reconcile selected rare-disease methylation files against immutable Hub release manifests with exact assay, file, version, checksum, rights and access dispositions; propose only approved missing copies and skip exact duplicates.",
+    "Add the smallest source/sample evidence graph alongside the existing Conductor milestone graph. Generate canonical design reports, with synthetic rejection of confounding, repeat-unit inflation and uncertain links.",
+    "Retain source/graph/design/environment/QC/exclusion and result dispositions in immutable per-run output manifests, verify every file by clean checksum readback and maintain a separate derived batch index.",
+    "Create a release allowlist only from exact-file review for the existing trusted publisher and approved Hub destination; stage without publication by default.",
+    "Seal complete and partial private benchmark attempts in the same versioned rare-disease run-manifest format, preserving original accepted contracts, all numerical families, uncertainty, exclusions, session and runtime evidence, and a separate private summary index.",
+    "A passed replay receipt alone cannot certify output receiving. Reconstruct the original acceptance chain and reject missing or altered models, roles, families, selections, reviews or complete attempt files; preserve failed attempts and honest holds.",
+    "Retain the frozen graph as preparation context only. Historical accepted inference did not originate from that graph, and replay output receiving grants no current cross-disease admission or public release authority.",
+    "Restore only the existing source-contract release registration to its independently verified already-published manifest and exact historical Git sources. Keep current repaired source code, prior failure receipts, the publisher and immutable Hub objects unchanged.",
+    "Repair the observed current-main CII classification regression by reusing the qualified A02 uses-reference receiver, preserving valid commit-bound self-repository references, full scalar validation, external hash pinning and malformed-reference failures. Do not modify workflow syntax or scanner compatibility rules.",
+    "Receive the exact protected central privacy-tooling revision through full synchronized workflow/hook pins, unchanged scanner rules and runtime, explicit independent provenance review, current staged/full-history checks and all native/hosted gates. No target-local admission or source-intake file accompanies the dependency update.",
+    "The storage contribution preserves this candidate\u2019s existing plan, graph/catalogue bindings, historical resolver and source tests; adds real archived-provenance corruption/missing-object controls; receives PR392 from exact source-bound native/hosted/main evidence; and retains the actual parent history-scan failure and all new candidate gate outcomes."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/dependencies.json",
+    "research/experiments/pipeline.json",
+    "research/experiments/source-dispositions.json",
+    "research/experiments/rare-disease-orchestration.md",
+    "research/qualification/first-science-2026-12-10/protocol.md",
+    "research/qualification/kabuki-cpg-completion-2026-12-10.json",
+    "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+    "research/study-evidence/README.md",
+    "research/study-evidence/studies.json",
+    "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+    "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+        "scripts/studies_orchestrator.py",
+        "scripts/tests/test_studies_orchestrator.py",
+        ".github/workflows/rare-disease-orchestration.yml",
+        "research/qualification/rare-disease-orchestration-2026-12-18/",
+        "scripts/rare_disease_batch.py",
+        "research/qualification/study-pipeline-2026-12-18/README.md",
+        "research/qualification/study-pipeline-2026-12-18/review.json",
+        "research/qualification/study-pipeline-2026-12-18/validation.json",
+        "research/experiments/rare-disease-orchestration.md",
+        "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
+        "research/qualification/study-pipeline-2026-12-18/consolidation.json",
+        "scripts/kabuki_benchmark_replay.py",
+        "research/qualification/study-pipeline-2026-12-18/private-output-receiving.json",
+        "research/study-evidence/studies.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+        "scripts/cii_renovate_readiness.py",
+        "scripts/tests/test_cii_renovate_readiness.py",
+        "scripts/a02_supply_chain_audit.py",
+        ".github/workflows/ci.yml",
+        "scripts/hooks.py",
+        "scripts/tests/test_history_secrets.py",
+        "research/ci-plan.md",
+        "research/qualification/study-pipeline-2026-12-18/privacy-tooling-receiving.json",
+        "tools/hf-release/tests/test_pipeline.py",
+        "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json",
+        "research/qualification/study-pipeline-2026-12-18/storage-followthrough.json",
+        "research/qualification/study-pipeline-2026-12-18/storage-followthrough-review.json",
+        "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+        "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+        "research/qualification/advisory-reranker-2026-12-17/expectations.json",
+        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
+        "research/qualification/study-pipeline-2026-12-18/catalogue-history-review.json",
+        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+        "research/qualification/study-pipeline-2026-12-18/current-main-receiving.json",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
+        "research/qualification/study-pipeline-2026-12-18/catalogue-main-69a7-receiving.json",
+        "research/qualification/study-pipeline-2026-12-18/historical-graph-fixture-receiving.json",
+        "_typos.toml"
+      ]
+    },
+    {
+      "owner": "runtime_reuse",
+      "paths": [
+        "scripts/cohort_qc_orchestration.py",
+        "scripts/tests/test_cohort_qc_orchestration.py",
+        "scripts/cohort_input_inventory.py",
+        "scripts/tests/test_cohort_input_inventory.py",
+        "scripts/methylation_catalogue_reconcile.py",
+        "scripts/tests/test_methylation_catalogue_reconcile.py"
+      ]
+    },
+    {
+      "owner": "study_design",
+      "paths": [
+        "scripts/tests/test_kabuki_benchmark_replay.py",
+        "scripts/rare_disease_graph.py"
+      ]
+    },
+    {
+      "owner": "catalogue",
+      "paths": [
+        "research/qualification/methylation-catalogue-2026-12-18/"
+      ]
+    },
+    {
+      "owner": "landing",
+      "paths": [
+        "research/qualification/study-pipeline-2026-12-18/landing-audit.md"
+      ]
+    },
+    {
+      "owner": "study_consumer_audit",
+      "paths": [
+        "scripts/kabuki_replay_outputs.py",
+        "scripts/tests/test_kabuki_replay_outputs.py",
+        "scripts/tests/test_rare_disease_batch.py",
+        "scripts/tests/test_rare_disease_graph.py",
+        "scripts/tests/test_rare_disease_integration.py",
+        "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+        "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+        "scripts/tests/test_study_graph_sources.py",
+        "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json"
+      ]
+    },
+    {
+      "owner": "publisher_audit",
+      "paths": [
+        "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+        "research/experiments/pipeline.json",
+        "scripts/historical_release_source.py",
+        "scripts/tests/test_historical_release_source.py",
+        "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/review.json",
+      "sha256": "99dbcbb91ead4a3bd540cfa4a6e0bbafda7b13b780fda7e96daebd0e6d30b223"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/validation.json",
+      "sha256": "75bcb2e274ef64f2f3c51cc187c0d6ade39958dc59e5459305689b879459df2c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.json",
+      "sha256": "abec89a35056742cc2bfe21da5fe46074e57d6461ac6921e84dad5a5db7b18d6"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-18/review.json",
+      "sha256": "50924d52a4759d0c5aa955393c5b52351a1f37d2d9390f3016a96849c2d4e565"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/validation.json",
+      "sha256": "0942993a8de02894bc91d883ec09064bc235bc403597a3a77b8727996f1489e8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
+      "sha256": "0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/methylation-catalogue-2026-12-18/validation.json",
+      "sha256": "4f52bf0fc793d30d45d4f81a3014c839ba1bb8b95623e18fcadf5cd86cea85b8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/landing-audit.md",
+      "sha256": "bcc77d25e7fd23f2281b6abf38b2ac89a854753e30d8f84636d5daf2197ba490"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
+      "sha256": "4291ed646c2aa5f72b30016bb09b7ee15aa8ebb0e521529abebd935a2aa8dccc"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/methylation-catalogue-2026-12-18/source-literal-identity.json",
+      "sha256": "05b7a8a12a384937cbf4cdec0cc4f7e7e1b87255bf06ef3358b3b803098ea402"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.whole-release.json",
+      "sha256": "286e5ad2d95d124e97871182031a87f7700b3f5fb1f43954c4f51da2cfe17552"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-18/consolidation.json",
+      "sha256": "f924f1436806b89bc809e5659e596ea0b1b5ffb761c0a2932ae82d9d30bc851d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/private-output-receiving.json",
+      "sha256": "535d636a51c3702ed650c1de266c4df23918f8fd8f9b403cbc3a2605d535e46b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json",
+      "sha256": "e77015c3bafb5e07ffcb8febe46f82329db664cec730d57297413b07715c8cbf"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+      "sha256": "96c9a30ad94561918772c7fa175dcf3465732fc874c5e336a118cd8c03661307"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+      "sha256": "90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/privacy-tooling-receiving.json",
+      "sha256": "f48781a580b25d9a6455b99eac072510ac62ca13dd9723062a2d18d91595e99d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json",
+      "sha256": "e99fa506feff530d3fc18153cfca92cc8afc01ef791bbbe52942640f6c9f93b8",
+      "source_sha": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/storage-followthrough.json",
+      "sha256": "bb7a00547710ed8c84ed9bba005357178bf97b565b4c084284a45b0d49484805"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/storage-followthrough-review.json",
+      "sha256": "b0616e3a4ae37a9a7afbb18d58ea641b457207bb8a1c4d21784b2c5e363c4e06"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-history-review.json",
+      "sha256": "2315204a286f724373a25a48fd337a34df5400482336de027ecfd58c017ec2b4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/current-main-receiving.json",
+      "sha256": "4f078602b5cb098bbb327d6552a148e9d9017c6a25fd0b19103e570f7ed9c3be"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
+      "sha256": "e099571f89e0ada40a0dd6f8e13442b522cc49bc57d2dc88e85fde93b87e95f1"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-main-69a7-receiving.json",
+      "sha256": "e856b62840b2f1f58a936aefa67725875911e874a2fa305704a788ab3a343790"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-graph-fixture-receiving.json",
+      "sha256": "5e8d15185ae0b498138f685990c1e07375c31ec44fabc191e96e225670dc0915"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "sha256": "40eaf9a30f7c2a49b35774200eda6b3bce6079008cc6ea5592e54c060738e399"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json",
+      "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+    },
+    {
+      "kind": "implementation",
+      "path": "_typos.toml",
+      "sha256": "14b6eb8ce20b99ad1f5dd8c846d00b9224bdc11d25d2f2e9e30995571b981672"
+    }
+  ],
+  "exclusions": [
+    "Do not alter frozen scientific sources, N1, historical evidence, Conductor milestone statuses, the catalogue or existing publisher.",
+    "T03/T04 synthetic qualification is not an empirical study consumer; absent admitted fixed consumers remain held.",
+    "Private source, assay, covariate, QC and full result bytes never enter public hosted execution or public Actions artifacts.",
+    "No new cohorts, venom-specific acquisition, publication route, scheduler, paid compute or user-device configuration.",
+    "18 December integration: while the combined owner task was underway, PR383 supplied the compatible orchestration candidate. The unpublished WP-RD-STUDY-PIPELINE-01 and second workflow were retired locally; their catalogue, graph, manifest and review contributions extend this sole package and branch.",
+    "Only the bounded replay source/test increment transfers from the prior kabuki_replay writer to study_design to correct outer-driver versus native-wrapper receipt identity and retain session comparison; original scientific contracts and all other reservations remain unchanged.",
+    "The source/sample evidence graph is distinct from Conductor milestone readiness. Historical native inference did not originate from the current public graph; no inferred identities or graph-driven claims may be backfilled.",
+    "The README opening has independently received through PR382 on main. The superseded PR374 contribution was restored to its exact pre-edit blob; its audit remains historical evidence here.",
+    "Fresh parallel QC and replay from retained accepted M/design candidates are separate branches. QC completion alone does not adjudicate or admit a new candidate for inference.",
+    "All private restoration, runtime qualification, technical rebindings and fresh numerical receiving remain separate from public source preparation and hosted code acceptance.",
+    "The existing orchestration guide transfers serially from study_mapping to root only for the received catalogue/graph/finalizer and exact execution-receipt locator documentation.",
+    "Final integration preserves incoming e15a311 catalogue/graph/batch work in PR383 and current main. Serial bounded repairs transfer catalogue source/tests to runtime_reuse, graph source/tests to study_mapping, and batch/integration-test source identities to root; separate agents review those repairs. Other source reservations and historical qualification evidence remain unchanged.",
+    "Graph preparation must honor the accepted source-reported recruitment evidence tier without inventing private participant/specimen identities. Separately bound recruitment units and source-to-assay evidence do not issue scientific admission or permit uncertain identity joins.",
+    "Receiving spelling repair extends only the existing finite retained_geo_title identifier mapping to the single hub-observation.json basename after exact source-identity review, four native controls and independent receiving. Original evidence bytes and every other spelling check remain unchanged. Historical configuration owners are received; no active overlap was observed in PR374, PR385 or PR386.",
+    "Parallel PR386 became available after the first source-graph audit. Adopt its exact typed graph/design core at d4ccd3d569d1fa631e1df383446471fbb2e61bdc as a stacked prerequisite (production graph core from 2a14414eb4891047d6444966f16bec5853f71f58, subsequent hosted-test and finite-spelling compatibility receiving); preserve its package ownership and source bytes. This package owns only the inventory/Conductor compatibility adapter and orchestration integration. Keep independent upstream and combined current-base receiving gates; do not retain a competing graph/design engine.",
+    "At the earlier stacked revision the graph package owned _typos.toml. The received upstream98e990d serial handoff releases that reservation back to this existing root writer. Configuration bytes remain identical; no additional token, regex, file exclusion or scanner waiver is introduced.",
+    "Receive concurrent PR383 revision 5d4af50c1f4414c6819a7ff8529aa2002af9972f before graph consolidation. Preserve its scoped-cohort inventory, stricter catalogue checks and historical public receipts. Transfer only the retired flat graph parser/design paths and batch/integration compatibility tests serially to study_design for the shared typed-core adapter. Source-reported recruitment semantics use existing typed biological-unit/source-file evidence; no duplicate graph engine or inferred private identities remain.",
+    "PR383 merged at ff6a31d4895f9b4db234b375a20c4076c3a0dd44 during final integration; its main strict checks were still in progress at observation. Continue this same package in one successor child of the existing graph PR386. Preserve all received cohort/catalogue/workflow work and historical receipts; this successor only removes the duplicate graph/design implementation and receives the common typed core. No additional scheduler or scientific completion claim is introduced.",
+    "PR386 received on main at174b30aaa408dcf2921fdd586852ea1c31423a24 and PR390 retargeted automatically. Adopt its expanded hosted-fixture controls and historical receipts, preserve all production graph/core/source bytes, and update the current graph README relationship section under its existing root writer. The earlier two-engine audit remains historical. The saved9f6badd run is immutable; new current-base native and hosted receiving remains required.",
+    "Continuation receiving: PR390 merged at a9d60ef11a0f006bcd946cdc6aff67c31f650e24 with reviewed tree8466fe611b6ab6c10e1767f2e931fe89a63dc222. All eleven changed blobs remain identical on main516cdd3491df8c3b2f8af2266278f814fbe9c9ee. Receiving Strict CI50261177537 and separate assurance checks passed; publisher run50261177649 retained its separate immutable-release identity failure. The saved9f6badd run and its original pins are never rewritten.",
+    "The accepted original benchmark provenance remains immutable. The replay adapter transfers serially from the prior study_design writer to root solely to expose its existing inventory and unchanged-binding receivers for the new output finalizer. No inference contract, model, numerical tolerance, protocol or admission decision changes.",
+    "PR387 received at2a6879816ae5b296fc48628e23fad289d2e439ae; receiving Strict CI50262908927 passed. Only the existing historical-source resolver and its tests transfer serially from the active Assurance root writer to publisher_audit for the independently verified published-identity correction. Other Assurance reservations and its unresolved publication outcome remain active.",
+    "The source-contract manifest restoration corrects the later Git registration to exact originally published bytes. It does not rewrite an immutable Hub object, republish the historical release, acquire a new venom dataset, or reverse the current code and test repairs. Existing exact-source and incomplete-release holds remain enforced.",
+    "Live PR389 at ef0ef27dbbb140a35e7954a3db4f51d491bc44bd changes neither the release manifest and pipeline registration nor the historical resolver or its tests. Its catalogue workflow, publisher additions, source adapter, configuration and ownership remain separate. Recheck live overlap and the combined current-main tree before integration.",
+    "The restored pipeline registration is source commit7637eb6a44b102c1d8f4237610a2a9f027889f42. A new current reconciliation reuses the retained immutable Hub observation and preserves all twenty file identities, accession records, rights, access and intake dispositions. Only its pipeline source binding and current producer provenance change. The current graph plan updates that one source evidence pin and its source revision; all study definitions, factors, source cohorts and scientific holds remain unchanged. The historical catalogue and saved9f6badd run keep their original source/verifier. The three current test-fixture locators transfer serially from study_design to study_consumer_audit for this source-bound receiving.",
+    "The two predecessor package manifest edit reservations transfer serially to root in this continuation, solely to record the bounded source-plan and historical-resolver handoffs. Their remaining code reservations, historical evidence and unresolved milestones remain unchanged. Release these temporary metadata reservations at receiving before a subsequent substantive package edits them.",
+    "PR389 received at 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 before final staging. All thirty incoming source/configuration files remain exact incoming blobs. Its graph-package spelling evidence and Searchright exclusion are preserved in the one bounded serial metadata merge. The current source-bound catalogue inputs remain identical. An early dependent check overlapped the copy and failed; the completed assembly and all31 incoming paths were subsequently received without broadening ownership or checks.",
+    "Current-main Strict CI50267630438 failed only the CII dependency-pinning classification of the valid commit-bound catalogue reusable workflow. Its publisher50267630801 stopped at the strict gate. The received WP-A04-CII-READINESS-01 source/tests transfer to this root writer for the bounded shared-checker integration; retain its historical qualification evidence and received status. Only the A02 source transfers serially from WP-ASSURANCE-01 to expose a pure public adapter over its unchanged qualified scalar/reference helpers. Existing A02 tests, A07, workflow bytes, compatibility rules and all native/hosted gates remain unchanged.",
+    "The final db2ed5a7 native hook passed43 of44 checks and retained one unreviewed historical provenance match from another reachable branch. Central PR566 received at f2a28b091a850750aca2be904dbf958fea4ffb8a independently proves that exact immutable source identity. Only .github/workflows/ci.yml and research/ci-plan.md transfer serially from WP-ASSURANCE-01 to this root writer; the received V01 hook reservation and unreserved history contract test are continued solely for complete full-SHA dependency adoption. Scanner source, rules, locks, exact-match boundaries and scientific data remain unchanged. Existing PR396 at c37a963b67b8e508ea52c31d43c96dc99fdd3100 contains113 inherited intake files and an incomplete short-pin proposal. That branch is neither overwritten nor merged here; this candidate adopts only the already received central dependency and retains the failed consumer gate. No new venom source or acquisition/publication permission is added.",
+    "18 December storage contribution is prepared for integration within existing PR395 on parent db2ed5a7ed60fdcbd912c4542d2a0d596b1c2ed5. Its earlier separate local repair is superseded by this existing candidate, not published as a competing PR. Only the transport test reservation transfers from Assurance. Storage PR392 is received from its actual evidence and releases its active reservations. The original source-contract package remains received. No PR391 intake, separate 47-entry plan, explicit reuse-mode rewrite, new backend, publication or scientific admission is introduced.",
+    "Before contribution staging, the existing branch advanced to 8be9ccf028aa06dc19f4a5e35b67afb77422e9cb. Preserve its five incoming source/document/evidence files exactly and merge only the two package metadata lists with this contribution. The earlier failed parent scan and actual 65-test review retain their original source identities; the final combined tree requires fresh native and hosted verification.",
+    "The actual 8be9ccf0 advisory development evaluation retained46 of47 passing contract checks. Its app-provenance case still named WP-ASSURANCE-01 as the CI workflow path owner after the reviewed serial handoff moved that reservation here. Receive only the development expectation and its package metadata serially from WP-A07-ADVISORY-RERANKER-01; update the package candidate in both the ranking expectation and required path match. The same public synthetic case, every reason and no-action rule, evaluator, thresholds, model pins and future held-out boundary remain unchanged. Preserve the failed evaluation and independently rerun the current-owner contract.",
+    "The subsequent 8be9ccf0 hosted history scan admitted the original provenance occurrence and retained a new exact public source-checksum match from PR393 history:10 detected,9 reviewed,1 blocking. Central PR570 receives that independently recomputed immutable checksum at 33255dc1b4838c110271d2a2def59fd198e0b8e7. Synchronize the same full consumer pins to this protected revision; preserve both historical failures, all exact identity boundaries and current/staged rejection. The matched source, other branch and registry are not modified here. Current-main native privacy controls passed; current consumer full-history/native receiving remains required.",
+    "PR393 received on main3ef7e465b7fd4c9f82a69424d32e87ea69c3da9a while PR395 was undergoing verification. Its four CII, history-contract and hook reservations transfer serially to WP-RD-ORCHESTRATION-01 for current-base reconciliation. Preserve all incoming qualification receipts, all other catalogue reservations and historical implementation identities. The receiving adapter combines the existing shared full-scalar classifier with the incoming exact self-workflow grammar, all controls from both parents, and both global action uniqueness and required-job placement. No scientific source, scanner policy, publication authority or numerical implementation changes. New actual current-base native and receiving-main evidence remain required. The temporary T08 package-record reservation also transfers for this serial handoff; current implementation evidence follows the combined files, while the incoming historical execution and review records remain unchanged.",
+    "PR391 serial receiving repair transfers only scripts/tests/test_rare_disease_batch.py, scripts/tests/test_rare_disease_integration.py to WP-T09-ENVENOMATION-INTAKE-01. The tests use explicit historical input contexts after source-registry expansion; production guards, frozen scientific evidence, this package status and all other reservations remain unchanged. Incoming PR390 changes must be combined on the actual receiving main before final acceptance; neither branch is overwritten.",
+    "The work-package metadata file itself is reserved by the intake integrator only for this recorded serial handoff; existing code owners, status and acceptance authority are unchanged. Future package work must receive the current metadata before reserving it again.",
+    "PR391 receives PR390 merge a9d60ef11a0f006bcd946cdc6aff67c31f650e24, preserving its successor branch, PR number, source/design writer assignments, consolidation evidence and all production changes. Only the two replay tests and this handoff metadata write transfer serially for the intake repair.",
+    "Current-main PR390 introduces the shared adapter test suite. Its historical public-input fixture reservation also transfers serially to the intake package; current production adapter bytes and all synthetic design guards remain unchanged.",
+    "Transfer the completed _typos.toml reservation serially to WP-T09-ENVENOMATION-INTAKE-01 for one exact source-taxonomy identifier after the PR391 health finding. Preserve all received tokens, production code, package status and scientific acceptance.",
+    "Current-main PR391 at69a70b446c580fc41180a924f93bac1dfbd125ec arrived during PR395 verification. Preserve its independently received source metadata, historical snapshots, two fixture helpers and all prior qualification records. The pipeline, three rare-disease tests and these four package records transfer serially to WP-RD-ORCHESTRATION-01 only for current-source reconciliation; unchanged spelling and OpenGrep declarations remain with the intake package. Keep the restored published source-contract identity, regenerate a distinct rare-disease catalogue from the retained immutable observation, and retain all prior runs/catalogues unchanged. Historical and current source cases retain explicit separate assertions. The privacy setup documentation already belongs to the RD continuation and its full33255 runtime pins are unchanged. This reconciliation grants no new venom acquisition, mirroring, publication, numerical inference or scientific admission. The intake package retains its independent publication and receiving boundary; new current-base native and hosted receiving remain required.",
+    "The immutable source checkpoint761298a6e304c69b3c7c815de46200b692bef4e4 anchors all23 producer inputs for reconciliation-main-69a7.json. It is a source checkpoint, not a qualified candidate. Only two global registry bindings change; all20 rare-disease object tuples, all rights/access/intake decisions, existing venomics labels and study definitions remain identical. The receivedb47 output and previous90e catalogue retain their original source and verifier. The new current source and complete candidate require fresh receiving; no Hub transfer is executed by this catalogue replay.",
+    "After current-main integration, scripts/tests/test_study_graph_sources.py transfers serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/study_consumer_audit only to separate current-source validation from immutable v1 replay. Retain the exact original study-plan fixture, every historical registry rejection and all current private-execution holds. Generic historical selectors, production code, current studies, original graph and prior receipts remain unchanged; full combined-tree receiving remains required.",
+    "Transfer the completed _typos.toml reservation serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/root for the exact historical-studies-v1.json basename. Reuse the existing study-plan generated-identifier rule unchanged. Preserve the immutable snapshot bytes, all other spelling checks, package status, scientific definitions, privacy pins and current-base native/hosted receiving requirements."
+  ],
+  "pull_request": 395
+}

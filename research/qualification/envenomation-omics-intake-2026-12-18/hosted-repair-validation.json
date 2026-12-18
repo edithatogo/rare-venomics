@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "candidate_base_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+  "local_git_head": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "local_receiving_method": "Materialized 85 disjoint main files from their verified Git blob identities for focused testing; the actual hosted native hook must qualify the complete current-base tree.",
+  "release_manifest_sha256": "4ef9b88c3285688d963d018f599224c442482e2f7309ac8b3654436ad09ab7e8",
+  "source_pins": {
+    "tools/hf-release/publisher.py": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382",
+    "scripts/tests/historical_source_fixture.py": "4009bebaf597230ee69dd4d47c7c7e69652266bc99bea7eaedf98f19fe3f4320",
+    "scripts/tests/rare_disease_historical_fixture.py": "9156c4b763bcb847a277c51dae739ddc7d1a5b8e9a454412fdc4fbd9a1ed1255",
+    "scripts/tests/test_study_graph_sources.py": "d1ffa1002016ece25440d4df0587fcfd0fdc85c629edb533191e4f8b7d84d4e0",
+    "scripts/tests/test_rare_disease_batch.py": "5e1579a3b1bef30925ffc44c711edf8eda60c9b3b7a6f072b043d700c74d5d23",
+    "scripts/tests/test_rare_disease_integration.py": "646bfdda99c4595684ac7409f1949a391e30b23320fd12a3a229ac1c58a83fcb",
+    "scripts/tests/test_venomics_requalification.py": "b7193b16dcb67dc3f335ec5c0a23779b3e989d366e1292de67aaebb1f5befafa"
+  },
+  "checks": [
+    {
+      "name": "publisher-after-README-format-repair",
+      "status": "dry_run_verified",
+      "objects": 9,
+      "evidence": "publisher-readme-repaired-dry-run.json"
+    },
+    {
+      "name": "independent-pinned-OpenGrep-replay",
+      "status": "exact_reviewed_declaration_passed_unchanged_guard",
+      "evidence": "opengrep-triage.json",
+      "findings": 2,
+      "analysis_errors": 0,
+      "rules": 147
+    },
+    {
+      "name": "affected-historical-replay-regressions",
+      "reviewer": "/root/source_intake_review",
+      "tests": 82,
+      "exit_code": 0,
+      "suites": {
+        "graph_source": 16,
+        "batch": 20,
+        "integration": 20,
+        "venomics_requalification": 26
+      },
+      "log_sha256": "2e54832a2c3c34629e0d5e92b0495864d374b0bedf4799a1e5d8179257ef0a52"
+    },
+    {
+      "name": "changed-tests-and-helpers-lint-and-format",
+      "files": 6,
+      "exit_code": 0
+    },
+    {
+      "name": "repository-contracts",
+      "exit_code": 0,
+      "result": "Local links, JSON, MD013, work packages and 71 milestones passed."
+    }
+  ],
+  "retained_failed_attempts": [
+    {
+      "stage": "initial-hosted-candidate",
+      "evidence": "initial-hosted-failures.json"
+    },
+    {
+      "stage": "fixture-assembly-import",
+      "result": "Missing shared helper while its writer was still implementing; no production execution."
+    },
+    {
+      "stage": "fixture-assembly-registry-key",
+      "result": "Helper initially requested releases instead of input_releases; corrected test helper."
+    },
+    {
+      "stage": "fixture-assembly-dependencies",
+      "result": "Copied README for the existing source-tampering negative control and selected explicit historical ROOT for the CLI finalizer. The guard and assertions are unchanged."
+    },
+    {
+      "stage": "ownership-metadata-reservations",
+      "result": "The contract rejected duplicate reservations for the two handoff metadata files; their writes were serialized to the existing intake integrator and the unchanged contract passed."
+    }
+  ],
+  "historical_source_policy": "Original plan, graph, catalogue, addendum, reviews, freezes and outputs remain unchanged. Explicit historical fixture contexts test unchanged readers; actual current inputs retain mismatch rejection. No current scientific rerun is newly approved.",
+  "ownership_scope": "Three replay test paths and two handoff metadata file reservations transfer serially. Prior package statuses, acceptance and other source reservations remain unchanged. PR390 remains an observed open overlap to preserve during receiving; not claimed resolved.",
+  "scientific_admission": false,
+  "publication_performed": false,
+  "acceptance_limit": "Focused checks and actual independent review do not substitute for current-base hosted native-hook replay, protected merge, receiving-main verification and immutable Hub publication."
+}

@@ -4,26 +4,30 @@
   "source_path": "tools/hf-release",
   "files": [
     {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
       "path": "tools/hf-release/pipeline.py",
-      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
     },
     {
       "path": "tools/hf-release/publisher.py",
-      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+      "sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382"
     }
   ],
   "findings": [
     {
       "path": "tools/hf-release/publisher.py",
-      "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
-      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+      "finding_sha256": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+      "reason": "Retains the incoming PR389 and prior PR219 Git-format disposition. Independent actual OpenGrep 1.33.1 replay compares main 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the combined PR391 candidate across the exact three declared files. The base reproduces both incoming complete finding objects; candidate differences are only line +2 and byte offset +172 after the two reviewed PMC URL additions. The received catalogue and pipeline are byte-identical between scans and have zero findings. verify_file computes Git blob identity with usedforsecurity=False and independently enforces expected SHA-256 and size. Its function body is unchanged. Exact source/finding review and original PR389 declaration/review are retained at PR391. Engine, p/python selector, severities, scanner exit policy and central guard are unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155"
     },
     {
       "path": "tools/hf-release/publisher.py",
-      "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
-      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+      "finding_sha256": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+      "reason": "Retains the incoming PR389 and prior PR219 Git-format disposition. Independent actual OpenGrep 1.33.1 replay compares main 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the combined PR391 candidate across the exact three declared files. The base reproduces both incoming complete finding objects; candidate differences are only line +2 and byte offset +172 after the two reviewed PMC URL additions. The received catalogue and pipeline are byte-identical between scans and have zero findings. bytes_payload computes Git-compatible identity with usedforsecurity=False alongside SHA-256 and length; its function body is unchanged. Publisher read-back checks expected SHA-256, while pipeline remote_bytes also uses Git identity for ordinary-object consistency. This is not a claim of collision resistance or that SHA-1 never participates in integrity checking. Exact source/finding review and original PR389 declaration/review are retained at PR391. Engine, p/python selector, severities, scanner exit policy and central guard are unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155"
     }
   ]
 }

@@ -26,6 +26,9 @@ from huggingface_hub import HfApi
 from huggingface_hub.errors import HfHubHTTPError
 from huggingface_hub.hf_api import RepoFile
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "scripts"))
+from historical_release_source import frozen_release, frozen_source
+
 Record = dict[str, Any]
 MAX_RECORD = 2 * 1024 * 1024
 MAX_BUNDLE = 64 * 1024 * 1024
@@ -261,7 +264,16 @@ def expectations(plan: Plan, release: Release, data_root: Path) -> list[pub.Payl
     result: list[pub.Payload] = []
     for obj in release.manifest["objects"]:
         if obj["kind"] == "metadata" or obj["kind"] == "retained_artifact":
-            result.append(pub.verify_file(pub.local_path(plan.root, obj["source_path"]), obj))
+            try:
+                historical = frozen_source(
+                    plan.root, release.path, digest(release.content), obj["source_path"]
+                )
+            except ValueError as exc:
+                raise pub.ReleaseError(str(exc)) from exc
+            if historical is None:
+                result.append(pub.verify_file(pub.local_path(plan.root, obj["source_path"]), obj))
+            else:
+                result.append(pub.bytes_payload(obj["path_in_repo"], historical))
         else:
             result.append(
                 pub.Payload(
@@ -505,6 +517,10 @@ def publish_input(
         if cleanup is not None:
             cleanup["status"] = "complete"
         return result
+    if frozen_release(release.path):
+        raise pub.ReleaseError(
+            "historical release is incomplete; separate receiving review required"
+        )
     source_disk_budget: Record | None = None
     if fetch:
         pending_sources: dict[Path, int] = {}

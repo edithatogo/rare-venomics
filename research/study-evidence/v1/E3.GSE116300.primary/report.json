@@ -1,0 +1,151 @@
+{
+  "candidate_declared_unit_count": 0,
+  "code_sha256": {
+    "scripts/cohort_m_receive.py": "667ed66e09ec9f2abd40a51870fad8f8e76dca2ca397f207a8ecbbd4aeefd25b",
+    "scripts/cohort_native_qc.py": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+    "scripts/experiment_pipeline.py": "a3cf46b92f2eb941d94c31d01ea7fe56d4801df93561acf2b49a016a78ed9801",
+    "scripts/post_qc_design.py": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+    "scripts/study_design.py": "a6f2f5ee7be87dc111c6d02103f810d5b9953803480adaa3351370f62f79b791",
+    "scripts/study_evidence_graph.py": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865",
+    "scripts/study_graph_sources.py": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+  },
+  "columns": [
+    "intercept",
+    "disease=Kabuki"
+  ],
+  "contrasts": [
+    {
+      "estimable": false,
+      "id": "Kabuki_vs_native_control",
+      "reasons": [
+        "contrast_not_estimable"
+      ],
+      "vector": [
+        0,
+        1
+      ],
+      "weights": {
+        "disease=Kabuki": 1,
+        "intercept": 0
+      }
+    }
+  ],
+  "eligible_sample_count": 0,
+  "excluded_or_held_count": 44,
+  "factor_combinations": [],
+  "factor_levels": {
+    "batch": [],
+    "disease": [
+      "control",
+      "Kabuki"
+    ],
+    "platform": [
+      "GPL13534"
+    ],
+    "sex": [],
+    "tissue": [
+      "blood"
+    ]
+  },
+  "independent_unit_count": 0,
+  "input_sha256": {
+    "graph_canonical": "6462794616125138f6f9df59838eb8630444341d35bf9fd848a6cbc20bb30bdf",
+    "graph_input": "2326101f5c8bb030255dcaab1b6d8656b1be37b8fac2026127ed448379a216a4",
+    "study_plan": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
+  },
+  "linkage_evidence_basis": "reviewed_assertion_not_reidentification",
+  "minimum_residual_df": 5,
+  "missing_combinations": [],
+  "non_estimable_combinations": [],
+  "rank": 0,
+  "ready": false,
+  "reasons": [
+    "Exact frozen private factor levels and reference coding must be supplied; empty level lists do not authorize reconstruction or refreezing.",
+    "Private selected40 source, QC, adjudication and biological-unit rows are unavailable in the public graph.",
+    "factor_levels_unresolved:batch",
+    "factor_levels_unresolved:sex",
+    "insufficient_residual_df",
+    "no_eligible_samples",
+    "non_estimable_contrast:Kabuki_vs_native_control",
+    "rank_deficient"
+  ],
+  "repeated_groups": [],
+  "repeated_row_count": 0,
+  "requested_spec": {
+    "allowed_unit_bases": [
+      "verified_participant",
+      "source_reported_distinct_recruitment"
+    ],
+    "cohort_ids": [
+      "cohort.GSE116300"
+    ],
+    "contrasts": [
+      {
+        "id": "Kabuki_vs_native_control",
+        "weights": {
+          "disease=Kabuki": 1
+        }
+      }
+    ],
+    "design_status": "historical_shape_private_levels_unavailable",
+    "factors": {
+      "batch": [],
+      "disease": [
+        "control",
+        "Kabuki"
+      ],
+      "platform": [
+        "GPL13534"
+      ],
+      "sex": [],
+      "tissue": [
+        "blood"
+      ]
+    },
+    "historical_acceptance": "Selected40 canonical frozen CpG route completed through WP-KABUKI-CPG-01 / PR206. This public metadata replay neither reverses that acceptance nor identifies selected assay membership.",
+    "holds": [
+      "Private selected40 source, QC, adjudication and biological-unit rows are unavailable in the public graph.",
+      "Exact frozen private factor levels and reference coding must be supplied; empty level lists do not authorize reconstruction or refreezing."
+    ],
+    "id": "E3.GSE116300.primary",
+    "measurement": "DNA_methylation",
+    "minimum_residual_df": 5,
+    "required_factors": [
+      "disease",
+      "platform",
+      "tissue",
+      "sex",
+      "batch"
+    ],
+    "source_model_terms": [
+      "intercept",
+      "case",
+      "sex",
+      "chip"
+    ],
+    "terms": [
+      [
+        "disease"
+      ],
+      [
+        "sex"
+      ],
+      [
+        "batch"
+      ]
+    ],
+    "tissue": "blood"
+  },
+  "residual_df": 0,
+  "sample_tables": {
+    "contrasts": "contrasts.tsv",
+    "design": "design.tsv",
+    "eligible": "eligible.tsv",
+    "exclusions": "exclusions.tsv"
+  },
+  "schema_version": 1,
+  "scientific_admission": false,
+  "scope": "metadata_design_only",
+  "study_id": "E3.GSE116300.primary",
+  "study_spec_sha256": "882609cf26c51ca9480e0ac825c66a36f48bed3764b8f25df19b7ba445299721"
+}

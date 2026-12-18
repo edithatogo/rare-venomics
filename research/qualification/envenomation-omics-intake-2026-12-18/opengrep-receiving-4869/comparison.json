@@ -1,0 +1,164 @@
+{
+  "full_report_differences": [
+    {
+      "field": "/results/0/start/line",
+      "base": 518,
+      "candidate": 520
+    },
+    {
+      "field": "/results/0/start/offset",
+      "base": 34104,
+      "candidate": 34276
+    },
+    {
+      "field": "/results/0/end/line",
+      "base": 518,
+      "candidate": 520
+    },
+    {
+      "field": "/results/0/end/offset",
+      "base": 34166,
+      "candidate": 34338
+    },
+    {
+      "field": "/results/1/start/line",
+      "base": 604,
+      "candidate": 606
+    },
+    {
+      "field": "/results/1/start/offset",
+      "base": 37745,
+      "candidate": 37917
+    },
+    {
+      "field": "/results/1/end/line",
+      "base": 606,
+      "candidate": 608
+    },
+    {
+      "field": "/results/1/end/offset",
+      "base": 37847,
+      "candidate": 38019
+    }
+  ],
+  "base_scanned": [
+    "tools/hf-release/catalogue.py",
+    "tools/hf-release/pipeline.py",
+    "tools/hf-release/publisher.py"
+  ],
+  "candidate_scanned": [
+    "tools/hf-release/catalogue.py",
+    "tools/hf-release/pipeline.py",
+    "tools/hf-release/publisher.py"
+  ],
+  "findings": {
+    "base": [
+      {
+        "fingerprint": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 518,
+          "col": 9,
+          "offset": 34104
+        },
+        "end": {
+          "line": 518,
+          "col": 71,
+          "offset": 34166
+        },
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "metadata_rule": {
+          "rule": {
+            "origin": "community",
+            "path": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "r_id": 9624,
+            "rule_id": "x8UnBk",
+            "rv_id": 1263537,
+            "url": "https://semgrep.dev/playground/r/w8TRoE7/python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "version_id": "w8TRoE7"
+          }
+        }
+      },
+      {
+        "fingerprint": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 604,
+          "col": 9,
+          "offset": 37745
+        },
+        "end": {
+          "line": 606,
+          "col": 10,
+          "offset": 37847
+        },
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "metadata_rule": {
+          "rule": {
+            "origin": "community",
+            "path": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "r_id": 9624,
+            "rule_id": "x8UnBk",
+            "rv_id": 1263537,
+            "url": "https://semgrep.dev/playground/r/w8TRoE7/python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "version_id": "w8TRoE7"
+          }
+        }
+      }
+    ],
+    "candidate": [
+      {
+        "fingerprint": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 520,
+          "col": 9,
+          "offset": 34276
+        },
+        "end": {
+          "line": 520,
+          "col": 71,
+          "offset": 34338
+        },
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "metadata_rule": {
+          "rule": {
+            "origin": "community",
+            "path": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "r_id": 9624,
+            "rule_id": "x8UnBk",
+            "rv_id": 1263537,
+            "url": "https://semgrep.dev/playground/r/w8TRoE7/python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "version_id": "w8TRoE7"
+          }
+        }
+      },
+      {
+        "fingerprint": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+        "path": "tools/hf-release/publisher.py",
+        "start": {
+          "line": 606,
+          "col": 9,
+          "offset": 37917
+        },
+        "end": {
+          "line": 608,
+          "col": 10,
+          "offset": 38019
+        },
+        "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+        "metadata_rule": {
+          "rule": {
+            "origin": "community",
+            "path": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "r_id": 9624,
+            "rule_id": "x8UnBk",
+            "rv_id": 1263537,
+            "url": "https://semgrep.dev/playground/r/w8TRoE7/python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+            "version_id": "w8TRoE7"
+          }
+        }
+      }
+    ]
+  }
+}

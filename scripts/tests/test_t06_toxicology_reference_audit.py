@@ -28,10 +28,28 @@ def make_result(url: str, payload: dict[str, object], status: int = 200) -> t06.
     )
 
 
+T06_ENDPOINTS = {
+    ("rest.uniprot.org", "/uniprotkb/search"): "uniprot",
+    ("eutils.ncbi.nlm.nih.gov", "/entrez/eutils/esearch.fcgi"): "clinvar",
+    ("reactome.org", "/ContentService/search/query"): "reactome",
+    ("www.ebi.ac.uk", "/chembl/api/data/molecule/search.json"): "chembl",
+    ("api.fda.gov", "/drug/label.json"): "openfda",
+}
+
+
+def _fixture_endpoint(url: str) -> str:
+    parsed = urllib.parse.urlsplit(url)
+    endpoint = T06_ENDPOINTS.get((parsed.netloc, parsed.path))
+    if parsed.scheme != "https" or parsed.fragment or endpoint is None:
+        raise AssertionError(f"Unexpected URL: {url}")
+    return endpoint
+
+
 class T06ToxicologyAuditTests(unittest.TestCase):
     def _fake_fetcher(self, url: str) -> t06.FetchResult:
-        if "rest.uniprot.org" in url:
-            query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["query"][0]
+        endpoint = _fixture_endpoint(url)
+        if endpoint == "uniprot":
+            query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)["query"][0]
             gene = re.search(r"gene_exact:([^)]*)", query).group(1)
             return make_result(
                 url,
@@ -46,17 +64,30 @@ class T06ToxicologyAuditTests(unittest.TestCase):
                     ]
                 },
             )
-        if "esearch.fcgi" in url:
+        if endpoint == "clinvar":
             return make_result(url, {"esearchresult": {"count": "12"}})
-        if "reactome.org" in url:
+        if endpoint == "reactome":
             return make_result(
                 url, {"results": [{"entries": [{"stId": "R-HSA-140877", "name": "Coagulation"}]}]}
             )
-        if "chembl" in url:
+        if endpoint == "chembl":
             return make_result(url, {"molecules": [{"molecule_chembl_id": "CHEMBL679"}]})
-        if "api.fda.gov" in url:
+        if endpoint == "openfda":
             return make_result(url, {"meta": {"results": {"total": 42}}})
         raise AssertionError(f"Unexpected URL: {url}")
+
+    def test_fixture_rejects_unrecognized_routes(self):
+        for url in (
+            "http://api.fda.gov/drug/label.json",
+            "https://api.fda.gov/unknown",
+            "https://example.invalid/fixture?provider=reactome.org",
+        ):
+            with self.subTest(url=url), self.assertRaises(AssertionError):
+                self._fake_fetcher(url)
+
+    def test_fixture_routes_match_exact_provider_paths(self):
+        for (host, path), expected in T06_ENDPOINTS.items():
+            self.assertEqual(_fixture_endpoint(f"https://{host}{path}"), expected)
 
     def test_run_toxicology_audit_and_main(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -80,15 +111,15 @@ class T06ToxicologyAuditTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             bad_values = (12.9, True, False, -1, None, "01", "-1", "+1", "1.0", " 1", {}, [])
-            for needle in ("esearch.fcgi", "api.fda.gov"):
+            for needle in ("clinvar", "openfda"):
                 for value in bad_values:
 
                     def fetch(url, needle=needle, value=value):
-                        if needle not in url:
+                        if _fixture_endpoint(url) != needle:
                             return self._fake_fetcher(url)
                         payload = (
                             {"esearchresult": {"count": value}}
-                            if needle == "esearch.fcgi"
+                            if needle == "clinvar"
                             else {"meta": {"results": {"total": value}}}
                         )
                         return make_result(url, payload)
@@ -99,39 +130,43 @@ class T06ToxicologyAuditTests(unittest.TestCase):
 
     def test_missing_error_and_malformed_provider_shapes_fail_closed(self):
         fixtures = (
-            ("rest.uniprot.org", {}),
-            ("rest.uniprot.org", {"results": None}),
-            ("rest.uniprot.org", {"results": [{}]}),
-            ("esearch.fcgi", {}),
-            ("esearch.fcgi", {"esearchresult": {}}),
+            ("uniprot", {}),
+            ("uniprot", {"results": None}),
+            ("uniprot", {"results": [{}]}),
+            ("clinvar", {}),
+            ("clinvar", {"esearchresult": {}}),
             (
-                "esearch.fcgi",
+                "clinvar",
                 {"esearchresult": {"count": "12", "errorlist": {"FieldNotFound": "bad"}}},
             ),
             (
-                "esearch.fcgi",
+                "clinvar",
                 {"esearchresult": {"count": "12", "ERROR": "some error"}},
             ),
             (
-                "esearch.fcgi",
+                "clinvar",
                 {"esearchresult": {"count": "12", "error": "some error"}},
             ),
-            ("reactome.org", {}),
-            ("reactome.org", {"results": [{}]}),
-            ("reactome.org", {"results": [{"entries": [{"stId": "R-MMU-1", "name": "Mouse"}]}]}),
+            ("reactome", {}),
+            ("reactome", {"results": [{}]}),
+            ("reactome", {"results": [{"entries": [{"stId": "R-MMU-1", "name": "Mouse"}]}]}),
             ("chembl", {}),
             ("chembl", {"molecules": [{}]}),
             ("chembl", {"molecules": [{"molecule_chembl_id": "not-an-id"}]}),
-            ("api.fda.gov", {}),
-            ("api.fda.gov", {"meta": {"results": {}}}),
-            ("api.fda.gov", {"error": {"message": "No results"}}),
+            ("openfda", {}),
+            ("openfda", {"meta": {"results": {}}}),
+            ("openfda", {"error": {"message": "No results"}}),
         )
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             for needle, payload in fixtures:
 
                 def fetch(url, needle=needle, payload=payload):
-                    return make_result(url, payload) if needle in url else self._fake_fetcher(url)
+                    return (
+                        make_result(url, payload)
+                        if _fixture_endpoint(url) == needle
+                        else self._fake_fetcher(url)
+                    )
 
                 with self.subTest(provider=needle, payload=payload), self.assertRaises(ValueError):
                     t06.run_toxicology_audit(root, out_dir=root / "out", fetcher=fetch)
@@ -141,13 +176,16 @@ class T06ToxicologyAuditTests(unittest.TestCase):
             root = Path(folder)
 
             def fetch(url):
-                if "rest.uniprot.org" in url or "reactome.org" in url:
+                endpoint = _fixture_endpoint(url)
+                if endpoint in ("uniprot", "reactome"):
                     return make_result(url, {"results": []})
-                if "esearch.fcgi" in url:
+                if endpoint == "clinvar":
                     return make_result(url, {"esearchresult": {"count": "0"}})
-                if "chembl" in url:
+                if endpoint == "chembl":
                     return make_result(url, {"molecules": []})
-                return make_result(url, {"meta": {"results": {"total": 0}}})
+                if endpoint == "openfda":
+                    return make_result(url, {"meta": {"results": {"total": 0}}})
+                raise AssertionError(f"Unexpected endpoint: {endpoint}")
 
             t06.run_toxicology_audit(root, out_dir=root / "out", fetcher=fetch)
             data = json.loads((root / "out/toxicology-pgx-reference.json").read_text())
@@ -309,13 +347,13 @@ class T06ToxicologyAuditTests(unittest.TestCase):
 
             def fail_at(needle):
                 def _f(url):
-                    if needle in url:
+                    if _fixture_endpoint(url) == needle:
                         return make_result(url, {"err": 1}, status=502)
                     return self._fake_fetcher(url)
 
                 return _f
 
-            for needle in ("esearch.fcgi", "reactome.org", "chembl", "api.fda.gov"):
+            for needle in ("clinvar", "reactome", "chembl", "openfda"):
                 with self.subTest(needle=needle), self.assertRaises(RuntimeError):
                     t06.run_toxicology_audit(root, out_dir=root / "out", fetcher=fail_at(needle))
 

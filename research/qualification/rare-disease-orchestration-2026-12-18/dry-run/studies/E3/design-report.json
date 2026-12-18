@@ -1,0 +1,71 @@
+{
+  "definition_sha256": "13df63d3882562e10b8b0d5df49b39a48f9cf23b4ac39c0df4948127ba2bf2d4",
+  "designs": [
+    {
+      "cohort_id": "GSE116300",
+      "columns": [
+        "intercept",
+        "case",
+        "sex",
+        "chip"
+      ],
+      "matrix": [],
+      "reasons": [
+        "no_eligible_samples"
+      ],
+      "row_ids": [],
+      "status": "held"
+    },
+    {
+      "cohort_id": "GSE218186",
+      "columns": [
+        "intercept",
+        "case",
+        "chip"
+      ],
+      "matrix": [],
+      "reasons": [
+        "no_eligible_samples"
+      ],
+      "row_ids": [],
+      "status": "held"
+    }
+  ],
+  "eligible_samples": [],
+  "exclusions": [],
+  "existing_hold_reason": "The frozen three GSE116300 replication models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. GSE218186 remains a conditional EPIC candidate; regional, pathway and other extensions retain their independent admission and frozen-family conditions. This generic planned-science adapter remains inactive and does not repeat completed transfer automatically.",
+  "graph_revision": "6e5ce89d0e8599ad295c7ae8be42d3ef00231027b2ebb78f3028463cbe6be6d3",
+  "missing_combinations": [],
+  "reasons": [
+    "no_eligible_sample_inventory",
+    "design_review_does_not_execute_or_admit_science"
+  ],
+  "requested_contrasts": [
+    {
+      "cohort_id": "GSE116300",
+      "id": "case_minus_native_control",
+      "weights": {
+        "case": 1,
+        "control": -1
+      }
+    },
+    {
+      "cohort_id": "GSE218186",
+      "id": "case_minus_native_control",
+      "weights": {
+        "case": 1,
+        "control": -1
+      }
+    }
+  ],
+  "requires": [
+    "E2"
+  ],
+  "requires_milestones": [
+    "T02.ready",
+    "T07.selected_backend"
+  ],
+  "scientific_admission": false,
+  "status": "held",
+  "study_id": "E3"
+}

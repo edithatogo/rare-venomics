@@ -68,7 +68,7 @@ class TestRealRepositoryAudit(unittest.TestCase):
         )
 
         by_id = {item["criterion_id"]: item for item in report["criteria"]}
-        for local_id in (
+        local_ids = (
             "license_osi",
             "security_policy",
             "contributing_guide",
@@ -76,7 +76,8 @@ class TestRealRepositoryAudit(unittest.TestCase):
             "static_analysis_sast",
             "dependency_pinning",
             "public_version_control",
-        ):
+        )
+        for local_id in local_ids:
             self.assertEqual(by_id[local_id]["status"], "evidenced_locally", msg=local_id)
 
         for manual_id in (
@@ -105,6 +106,10 @@ class TestRealRepositoryAudit(unittest.TestCase):
         wt_report = cii.audit_cii_readiness(REPO_ROOT)
         self.assertIn(wt_report["audit_scope"], {"working_tree_clean", "working_tree_dirty"})
         self.assertEqual(wt_report["source_revision"], head_sha)
+        # During native-hook replay HEAD is the base while candidate files are staged.
+        wt_by_id = {item["criterion_id"]: item for item in wt_report["criteria"]}
+        for local_id in local_ids:
+            self.assertEqual(wt_by_id[local_id]["status"], "evidenced_locally", msg=local_id)
 
     def test_real_repo_renovate_issue18_triage_dispositions(self) -> None:
         head_sha = _git_head_sha(REPO_ROOT)
@@ -338,6 +343,88 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
             report = cii.audit_cii_readiness(root)
             by_id = {c["criterion_id"]: c for c in report["criteria"]}
             self.assertEqual(by_id["dependency_pinning"]["status"], "gap_detected")
+
+    def test_self_repository_refs_reuse_full_scalar_pinning_checks(self) -> None:
+        reference = "$/.github/workflows/catalogue-source-refresh.yml"
+        pinned = "actions/checkout@" + "a" * 40
+        cases = (
+            (reference, 1, 0, 0),
+            ('"' + reference + '" # same commit', 1, 0, 0),
+            ("'" + reference + "' # same commit", 1, 0, 0),
+            ("./local-action", 1, 0, 0),
+            (pinned, 0, 1, 0),
+            ('"' + pinned + '" # exact commit', 0, 1, 0),
+            ("actions/checkout@main", 0, 0, 1),
+            (reference + "@main", 0, 0, 1),
+            (reference + "@" + "a" * 40, 0, 0, 1),
+            ("$/.github/workflows/../catalogue-source-refresh.yml", 0, 0, 1),
+            ("$/.github/workflows/./catalogue-source-refresh.yml", 0, 0, 1),
+            ("$//.github/workflows/catalogue-source-refresh.yml", 0, 0, 1),
+            ('"' + reference + ' extra"', 0, 0, 1),
+            ('"' + reference + ' # literal inside quotes"', 0, 0, 1),
+            (reference + " extra", 0, 0, 1),
+            (pinned + " extra", 0, 0, 1),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            workflow = root / ".github/workflows/ci.yml"
+            workflow.parent.mkdir(parents=True)
+            for value, local, external_pinned, unpinned in cases:
+                with self.subTest(value=value):
+                    workflow.write_text("jobs:\n  candidate:\n    uses: " + value + "\n")
+                    result = cii._inspect_workflows(cii._TreeReader.open(root, None))
+                    self.assertEqual(result["local_uses"], local)
+                    self.assertEqual(result["external_uses_pinned"], external_pinned)
+                    self.assertEqual(len(result["external_uses_unpinned"]), unpinned)
+                    if " extra" in value:
+                        self.assertIn(" extra", result["external_uses_unpinned"][0]["ref"])
+
+    def test_self_repository_workflows_are_commit_bound(self) -> None:
+        for reference in (
+            "$/.github/workflows/catalogue-source-refresh.yml",
+            "'$/.github/workflows/another_job.yaml'",
+            '"$/.github/workflows/qualified.v1.yml"',
+        ):
+            with self.subTest(reference=reference), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                workflow = root / ".github" / "workflows" / "ci.yml"
+                workflow.parent.mkdir(parents=True)
+                workflow.write_text(
+                    f"jobs:\n  call:\n    uses: {reference}\n"
+                    "  test:\n    steps:\n      - uses: ./local-action\n"
+                    f"      - uses: actions/checkout@{NONEXISTENT_SHA}\n",
+                    encoding="utf-8",
+                )
+                result = cii._inspect_workflows(cii._TreeReader.open(root, None))
+                self.assertEqual(result["local_uses"], 2)
+                self.assertEqual(result["external_uses_pinned"], 1)
+                self.assertEqual(result["external_uses_unpinned"], [])
+
+    def test_malformed_self_repository_uses_remain_unpinned(self) -> None:
+        for reference in (
+            "$/.github/workflows/../outside.yml",
+            "$/.github/workflows/nested/call.yml",
+            "$/.github/actions/call.yml",
+            "$/.github/workflows/call.yml@main",
+            f"$/.github/workflows/call.yml@{NONEXISTENT_SHA}",
+            f"$/another-directory/call.yaml@{NONEXISTENT_SHA}",
+            "$/.github/workflows/call.yml.bak",
+            "$/.github/workflows/${{inputs.workflow}}.yml",
+            "${{inputs.workflow}}",
+            "${{inputs.workflow}}@" + NONEXISTENT_SHA,
+        ):
+            with self.subTest(reference=reference), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                workflow = root / ".github" / "workflows" / "ci.yml"
+                workflow.parent.mkdir(parents=True)
+                workflow.write_text(f"jobs:\n  call:\n    uses: {reference}\n", encoding="utf-8")
+                result = cii._inspect_workflows(cii._TreeReader.open(root, None))
+                self.assertEqual(result["local_uses"], 0)
+                self.assertEqual(result["external_uses_pinned"], 0)
+                self.assertEqual(
+                    result["external_uses_unpinned"],
+                    [{"file": ".github/workflows/ci.yml", "line": 3, "ref": reference}],
+                )
 
     def test_git_helper_error_branches(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

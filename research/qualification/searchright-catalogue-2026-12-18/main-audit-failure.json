@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T09:49:34.096596+00:00",
+  "status": "real_receiving_main_failure_preserved",
+  "source_revision": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "receiving_tree": "8ad0041b8d369d99d33523de5fe0475efff0a85e",
+  "pull_request": "https://github.com/edithatogo/rare-venomics/pull/389",
+  "strict_run": "https://github.com/edithatogo/rare-venomics/actions/runs/50267630438",
+  "strict_job_id": 155041570395,
+  "artifact_id": 17214071522,
+  "artifact_size_bytes": 415773,
+  "artifact_sha256": "f3224776c601420f48e2c71d0b5383f301c02bc0052b4806ec581e256bed71b8",
+  "artifact_download_digest_verified": true,
+  "failed_check": "harness-tests",
+  "failed_test": "test_cii_renovate_readiness.TestRealRepositoryAudit.test_real_repo_cii_audit_has_zero_fabricated_passes",
+  "failed_criterion": "dependency_pinning",
+  "observed_external_pinned_refs": 323,
+  "observed_external_unpinned_refs": 1,
+  "misclassified_reference": "$/.github/workflows/catalogue-source-refresh.yml",
+  "failed_harness_group": {
+    "tests": 2319,
+    "failures": 1,
+    "skipped": 5
+  },
+  "root_cause": "The CII inventory only recognized ./ as local and classified the valid no-ref self-repository workflow call as an unpinned external reference.",
+  "candidate_test_gap": "The real-repository invariant audited Git HEAD. During staged native-hook replay HEAD was the base commit, while the candidate was staged. Its working-tree report checked identity but not the same local-criterion invariants.",
+  "preserved_outcomes": "The actual candidate hook and hosted checks passed as recorded; this receiving-main failure identifies the specific test observation gap and does not rewrite earlier receipts.",
+  "publisher_run": "https://github.com/edithatogo/rare-venomics/actions/runs/50267630801",
+  "publisher_gate_status": "failed",
+  "catalogue_discovery_status": "skipped",
+  "catalogue_publication_status": "skipped",
+  "hub_calls_from_new_catalogue": 0,
+  "repair_boundary": "Correct only the CII reference classification and test candidate working-tree invariants. Keep dependency pins, immutable-history tests, the existing publisher gate and scientific controls.",
+  "concurrent_pr_observation": {
+    "number": 388,
+    "head": "cd79977c851e2d77401c4791b714e5e719152ab3",
+    "scope": "A02/A07 parser and test paths only; no CII files. This continuation leaves those paths and that PR untouched."
+  },
+  "scientific_admission": false
+}

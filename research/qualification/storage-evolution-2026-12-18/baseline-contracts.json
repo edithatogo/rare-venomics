@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-18",
+  "source_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "scope": "Existing local content identity, unchanged-analysis reuse, immutable freeze/output and derived-index contracts; no remote, multiengine or production-performance acceptance.",
+  "python": "3.15.2",
+  "environment": {
+    "PYTHONPATH": "scripts:scripts/tests:tools/hf-release"
+  },
+  "command": [
+    "tools/hf-release/.venv/bin/python",
+    "-W",
+    "error",
+    "-m",
+    "unittest",
+    "test_experiment_pipeline.ExperimentPipelineTests.test_identity_is_content_based_but_preserves_actual_revisions",
+    "test_experiment_pipeline.ExperimentPipelineTests.test_dedup_does_not_execute_or_republish",
+    "test_experiment_pipeline.ExperimentPipelineTests.test_runtime_and_lock_changes_cannot_reuse_a_result",
+    "test_experiment_pipeline.ExperimentPipelineTests.test_arrival_pin_and_inventory_mutations_rejected",
+    "test_studies_orchestrator.OrchestrationBoundary.test_freeze_is_deterministic_and_binds_sources_graph_rights_and_roles",
+    "test_studies_orchestrator.OrchestrationBoundary.test_source_drift_and_unhashed_modification_reject",
+    "test_studies_orchestrator.OrchestrationBoundary.test_rehashed_semantic_tamper_and_removed_source_pins_reject",
+    "test_rare_disease_batch.RareDiseaseBatchTests.test_existing_run_cannot_be_overwritten_or_sealed_twice",
+    "test_rare_disease_batch.RareDiseaseBatchTests.test_file_tampering_missing_extra_and_size_changes_reject",
+    "test_rare_disease_batch.RareDiseaseBatchTests.test_index_is_rebuildable_separate_and_deduplicates_same_run",
+    "test_rare_disease_batch.RareDiseaseBatchTests.test_index_conflicting_run_id_inside_run_and_symlink_reject",
+    "-v"
+  ],
+  "exit_code": 0,
+  "tests_run": 11,
+  "tests_failed": 0,
+  "elapsed_seconds_reported_by_unittest": 0.361,
+  "source_files": [
+    {
+      "path": "scripts/experiment_pipeline.py",
+      "sha256": "a3cf46b92f2eb941d94c31d01ea7fe56d4801df93561acf2b49a016a78ed9801"
+    },
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "sha256": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e"
+    },
+    {
+      "path": "scripts/rare_disease_batch.py",
+      "sha256": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636"
+    },
+    {
+      "path": "scripts/tests/test_experiment_pipeline.py",
+      "sha256": "4d61aa8c890db6621ba1a85a4e265b7f735a193b93b9970da5ccd2fd39ad8c2c"
+    },
+    {
+      "path": "scripts/tests/test_studies_orchestrator.py",
+      "sha256": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_batch.py",
+      "sha256": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98"
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918"
+    }
+  ],
+  "full_verification": {
+    "receipt": "baseline-full-receipt.json",
+    "sha256": "9d631a30fd622087e01cfb24fd3808c787e4290d78338a14843eb0c2f0cafbc8",
+    "status": "failed",
+    "limitations": [
+      "Native Rust, cargo, gitleaks and actionlint were unavailable.",
+      "The initial contracts run preceded successful context-engine bootstrap.",
+      "The shared harness ran 2224 tests: one error (isolated native-hook scanner paths not configured), five skips; separate groups of 10 and 14 passed.",
+      "Publisher suite ran 124 tests and reported 17 failing subcases; underlying environmental cause not yet established. These failures were present before this package.",
+      "Limma fetch failed TLS trust because its child Git process did not inherit the per-repository CA configuration.",
+      "Missing native coverage reports prevented complete patch coverage.",
+      "API staging requires actual installed-hook replay and protected checks on exact current-base candidate; no local full pass is claimed."
+    ]
+  }
+}

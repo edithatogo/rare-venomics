@@ -1,0 +1,518 @@
+{
+  "code": {
+    "content_revision": "b5a3b373dde3d7d4a4d734ae9ebe29eee2fea4692cee30ced20635d6d0ae3355",
+    "dirty": true,
+    "files": [
+      {
+        "path": "scripts/rare_disease_batch.py",
+        "sha256": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+        "size_bytes": 29517
+      },
+      {
+        "path": "scripts/rare_disease_graph.py",
+        "sha256": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+        "size_bytes": 32661
+      },
+      {
+        "path": "scripts/methylation_catalogue_reconcile.py",
+        "sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+        "size_bytes": 23882
+      },
+      {
+        "path": "scripts/studies_orchestrator.py",
+        "sha256": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+        "size_bytes": 33762
+      },
+      {
+        "path": "scripts/cohort_qc_orchestration.py",
+        "sha256": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+        "size_bytes": 19045
+      },
+      {
+        "path": "scripts/cohort_input_inventory.py",
+        "sha256": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+        "size_bytes": 14192
+      },
+      {
+        "path": "scripts/kabuki_benchmark_replay.py",
+        "sha256": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+        "size_bytes": 14982
+      },
+      {
+        "path": "scripts/experiment_pipeline.py",
+        "sha256": "a3cf46b92f2eb941d94c31d01ea7fe56d4801df93561acf2b49a016a78ed9801",
+        "size_bytes": 52709
+      },
+      {
+        "path": "scripts/post_qc_design.py",
+        "sha256": "b9bbad7e63a77db15f498d73ea1cc3ecadfe8b654e2c7c140ec0b40f478d78d9",
+        "size_bytes": 11081
+      },
+      {
+        "path": "scripts/cohort_native_qc.py",
+        "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815",
+        "size_bytes": 20274
+      },
+      {
+        "path": "scripts/cohort_inference.py",
+        "sha256": "36ac9273d595e6a4f24b996504892a2422aba4f3b7eb77f47e10adb8878530dd",
+        "size_bytes": 22377
+      },
+      {
+        "path": "scripts/cohort_transfer.py",
+        "sha256": "461db9442a634fb72bdfa93e5a74b94624128393bee36243c3fcff881e756892",
+        "size_bytes": 11327
+      },
+      {
+        "path": "scripts/native_cohort_qc.R",
+        "sha256": "5763599870037ef98146a552efc4132ae3e4fe2a961f4b4b9bbbc574aaeb07c4",
+        "size_bytes": 13496
+      },
+      {
+        "path": "scripts/native_cohort_inference.R",
+        "sha256": "06ed03783021ab1e528395214f2acdb195c8d8d79c223d00d70834b8a60cd800",
+        "size_bytes": 17460
+      },
+      {
+        "path": "tools/hf-release/pyproject.toml",
+        "sha256": "59c022ff4d93b85c4a157097cf0a64dc5ae47958ea190c2dbae0ef6192ace972",
+        "size_bytes": 499
+      },
+      {
+        "path": "tools/hf-release/uv.lock",
+        "sha256": "6e9c6f966a18efb881e3a7768bf5b64fd0f98e5e50fa3f583cc1a2eb8d8df233",
+        "size_bytes": 252266
+      },
+      {
+        "path": ".github/workflows/rare-disease-orchestration.yml",
+        "sha256": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+        "size_bytes": 12080
+      }
+    ],
+    "revision": "e15a311d09e5dd9523ed9863f309cadd0a0837bb",
+    "tree": "7d628200411db21e2b5c0d8ff8567fd436ffa4be"
+  },
+  "graph_revision": "6e5ce89d0e8599ad295c7ae8be42d3ef00231027b2ebb78f3028463cbe6be6d3",
+  "input_inventory_sha256": "0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25",
+  "mode": "dry-run",
+  "objects": [
+    {
+      "path": "T02.inputs.json",
+      "sha256": "4ccd678a302fd46da0a4c6c08fe6b99b33e5e28b0c09c1358b5a05938f0b9eea",
+      "size_bytes": 26593
+    },
+    {
+      "path": "T02.receipt.json",
+      "sha256": "465758797eb5e59e9e687c5b272789e1021e2cfbba8407e0dc34143777f8652f",
+      "size_bytes": 1486
+    },
+    {
+      "path": "T03.inputs.json",
+      "sha256": "15d2dc58c35ecd5bb9132eceba966575416ec85d4685fae8d5034cd59f05f35c",
+      "size_bytes": 16703
+    },
+    {
+      "path": "T03.receipt.json",
+      "sha256": "8edb2acf1ddc8b3d5b52d4ed796762505935ad72ed2d5e33c8e735f65fb49360",
+      "size_bytes": 704
+    },
+    {
+      "path": "T04.inputs.json",
+      "sha256": "b67e64a4f2cd5ce972695c6a4c1542d49b49f183836933525413dbac860e7145",
+      "size_bytes": 2735
+    },
+    {
+      "path": "T04.receipt.json",
+      "sha256": "6056cb47dc3a383d5b1e3c72b58fec53c23fcd5119f80c28617efa4b07736630",
+      "size_bytes": 717
+    },
+    {
+      "path": "benchmark.json",
+      "sha256": "70e739329e028dd67240ce0c8e03926b9a228fcd798ecc632b256db2208ba965",
+      "size_bytes": 88
+    },
+    {
+      "path": "environment.json",
+      "sha256": "e48bf29a017304df2954d4f6e8a9b3917d0ddc058ba8fc88f9cef7a5863f2411",
+      "size_bytes": 660
+    },
+    {
+      "path": "frozen-inventory.json",
+      "sha256": "378a028c7376e93b2c5fd0271d962528b399c58837aca171973a36863eb309eb",
+      "size_bytes": 183455
+    },
+    {
+      "path": "graph.json",
+      "sha256": "c9cab323b54f0d5b9edf60a15b8b2bb5bf89692a9f5f6c233965f22fafe14445",
+      "size_bytes": 39807
+    },
+    {
+      "path": "input-inventory.json",
+      "sha256": "0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25",
+      "size_bytes": 65653
+    },
+    {
+      "path": "preprocessing.json",
+      "sha256": "db4571bf25bcc5eaddf7460e39e87fc7f69efc914eeba3944caab6ffd54372dc",
+      "size_bytes": 589
+    },
+    {
+      "path": "result.json",
+      "sha256": "d2d139c2c42650794dfed516a3e8c8f43264feafb0df60fab2f659931f9eb7fb",
+      "size_bytes": 6151
+    },
+    {
+      "path": "run.json",
+      "sha256": "4af0c8cb49c054e1b24aaa10804fac6422491a5b27d7d73fafbb692213bb8702",
+      "size_bytes": 3527
+    },
+    {
+      "path": "studies/E0/contrasts.json",
+      "sha256": "df8be117726ad933740166efa38b74ef54c2fbc9a61cf74d7a374fc2f7c95e7b",
+      "size_bytes": 34
+    },
+    {
+      "path": "studies/E0/design-report.json",
+      "sha256": "39d2951e457b951b17516ede1e9ae7b2ee52e532e6823fdc0c2adcf9670d94a3",
+      "size_bytes": 1188
+    },
+    {
+      "path": "studies/E0/eligible-samples.tsv",
+      "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706",
+      "size_bytes": 63
+    },
+    {
+      "path": "studies/E0/exclusions.tsv",
+      "sha256": "f8c91f8834f9990e8439c595af84bcfdc3862e78d42828f2fbe1ac355b46bbb4",
+      "size_bytes": 24
+    },
+    {
+      "path": "studies/E0/missing-combinations.json",
+      "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150",
+      "size_bytes": 25
+    },
+    {
+      "path": "studies/E2/contrasts.json",
+      "sha256": "fc8f1eecd65963c5d2750ca230c81f568f4ebb7d7876be16061b3300cd0a418d",
+      "size_bytes": 177
+    },
+    {
+      "path": "studies/E2/design-00.tsv",
+      "sha256": "e4cd9bee9fcbc34cc775705fe964b14301e1466466fddd5b0dda31e303d781f7",
+      "size_bytes": 30
+    },
+    {
+      "path": "studies/E2/design-report.json",
+      "sha256": "c99096f34c6797dd8f37a622f5337a9f16b8045cc371155dc4f319ba5a38564f",
+      "size_bytes": 1507
+    },
+    {
+      "path": "studies/E2/eligible-samples.tsv",
+      "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706",
+      "size_bytes": 63
+    },
+    {
+      "path": "studies/E2/exclusions.tsv",
+      "sha256": "f8c91f8834f9990e8439c595af84bcfdc3862e78d42828f2fbe1ac355b46bbb4",
+      "size_bytes": 24
+    },
+    {
+      "path": "studies/E2/missing-combinations.json",
+      "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150",
+      "size_bytes": 25
+    },
+    {
+      "path": "studies/E3/contrasts.json",
+      "sha256": "6eb6607d2d62745502d5f3374d251bf5ebb2c039159a8689be0274460bac0713",
+      "size_bytes": 332
+    },
+    {
+      "path": "studies/E3/design-00.tsv",
+      "sha256": "e4cd9bee9fcbc34cc775705fe964b14301e1466466fddd5b0dda31e303d781f7",
+      "size_bytes": 30
+    },
+    {
+      "path": "studies/E3/design-01.tsv",
+      "sha256": "97937a9e5fbb0290edcf9c941d4bedb456940f05056fc80ab0719acc46a00d93",
+      "size_bytes": 26
+    },
+    {
+      "path": "studies/E3/design-report.json",
+      "sha256": "15e653afca856b1b0bfa0e68575f403f95d723283d8dbb819acb82bcc3fcfe78",
+      "size_bytes": 1904
+    },
+    {
+      "path": "studies/E3/eligible-samples.tsv",
+      "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706",
+      "size_bytes": 63
+    },
+    {
+      "path": "studies/E3/exclusions.tsv",
+      "sha256": "f8c91f8834f9990e8439c595af84bcfdc3862e78d42828f2fbe1ac355b46bbb4",
+      "size_bytes": 24
+    },
+    {
+      "path": "studies/E3/missing-combinations.json",
+      "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150",
+      "size_bytes": 25
+    },
+    {
+      "path": "studies/E4/contrasts.json",
+      "sha256": "cebf60384db90885561ef355097e7906fea5ee30ae1bc84baabab19cb9cd97a7",
+      "size_bytes": 170
+    },
+    {
+      "path": "studies/E4/design-report.json",
+      "sha256": "41f8d54b9b90cf74de45cbe309609b391f463add8a0ee5f0f2ac5febe0535a48",
+      "size_bytes": 931
+    },
+    {
+      "path": "studies/E4/eligible-samples.tsv",
+      "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706",
+      "size_bytes": 63
+    },
+    {
+      "path": "studies/E4/exclusions.tsv",
+      "sha256": "f8c91f8834f9990e8439c595af84bcfdc3862e78d42828f2fbe1ac355b46bbb4",
+      "size_bytes": 24
+    },
+    {
+      "path": "studies/E4/missing-combinations.json",
+      "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150",
+      "size_bytes": 25
+    },
+    {
+      "path": "studies/E5/contrasts.json",
+      "sha256": "df8be117726ad933740166efa38b74ef54c2fbc9a61cf74d7a374fc2f7c95e7b",
+      "size_bytes": 34
+    },
+    {
+      "path": "studies/E5/design-report.json",
+      "sha256": "38881b772660b84bdf2255bf1bd37148a9c6b3ccdb50999ab72cf7737e3df6b6",
+      "size_bytes": 778
+    },
+    {
+      "path": "studies/E5/eligible-samples.tsv",
+      "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706",
+      "size_bytes": 63
+    },
+    {
+      "path": "studies/E5/exclusions.tsv",
+      "sha256": "f8c91f8834f9990e8439c595af84bcfdc3862e78d42828f2fbe1ac355b46bbb4",
+      "size_bytes": 24
+    },
+    {
+      "path": "studies/E5/missing-combinations.json",
+      "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150",
+      "size_bytes": 25
+    },
+    {
+      "path": "studies/E6/contrasts.json",
+      "sha256": "df8be117726ad933740166efa38b74ef54c2fbc9a61cf74d7a374fc2f7c95e7b",
+      "size_bytes": 34
+    },
+    {
+      "path": "studies/E6/design-report.json",
+      "sha256": "f3c438736c55ee991085e36103c79fdd5ed63fa2c683e308a795218f95690f5d",
+      "size_bytes": 833
+    },
+    {
+      "path": "studies/E6/eligible-samples.tsv",
+      "sha256": "0e0f89212aee0d2978a9ed16f641f4e4127de4628b0a5c8ac087cbf1f807f706",
+      "size_bytes": 63
+    },
+    {
+      "path": "studies/E6/exclusions.tsv",
+      "sha256": "f8c91f8834f9990e8439c595af84bcfdc3862e78d42828f2fbe1ac355b46bbb4",
+      "size_bytes": 24
+    },
+    {
+      "path": "studies/E6/missing-combinations.json",
+      "sha256": "6bb134dc2a2a41447c7671372e0db7ac00e40286f135d98adc8b84296d96d150",
+      "size_bytes": 25
+    },
+    {
+      "path": "study-definitions.json",
+      "sha256": "e9886869b287f00f9d66b5dd97786495ef854a82d69fae1fc774fd8fbe52c9df",
+      "size_bytes": 13762
+    }
+  ],
+  "orchestration": {
+    "freeze_id": "2ffb7380e5244f8862fbea1a8ed99a57a48f176653ba45a074192b7d893fcfd7",
+    "mode": "dry-run",
+    "source_revision": "e15a311d09e5dd9523ed9863f309cadd0a0837bb"
+  },
+  "publication": {
+    "destination": "edithatogo/rare-omics-atlas",
+    "publisher": "tools/hf-release/publisher.py",
+    "status": "staged_for_review",
+    "uploaded": false
+  },
+  "record_type": "rare_disease_run",
+  "run_id": "rd-accepted-local-20261218",
+  "schema_version": 1,
+  "scientific_admission": false,
+  "status": "completed_with_holds",
+  "studies": [
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E0/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "no_eligible_sample_inventory",
+        "prerequisite_or_optional_stage_without_current_empirical_consumer"
+      ],
+      "requires": [],
+      "requires_milestones": [
+        "T01.initial_intake",
+        "T01.reference_assets",
+        "T01.institutional_classification",
+        "T07.technical_preprocessing"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E0",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E2/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E2:planned_science_not_executable",
+        "consumer:E3:planned_science_not_executable",
+        "design_review_does_not_execute_or_admit_science",
+        "evidence_design:E2:held",
+        "evidence_design:E3:held",
+        "no_eligible_sample_inventory",
+        "required_cohort:GSE116300:held",
+        "required_cohort:GSE97362:held",
+        "required_stage:E0:held"
+      ],
+      "requires": [
+        "E0"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.protocol_freeze"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E2",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E3/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E2:planned_science_not_executable",
+        "consumer:E3:planned_science_not_executable",
+        "design_review_does_not_execute_or_admit_science",
+        "evidence_design:E2:held",
+        "evidence_design:E3:held",
+        "no_eligible_sample_inventory",
+        "required_cohort:GSE116300:held",
+        "required_cohort:GSE97362:held",
+        "required_stage:E0:held"
+      ],
+      "requires": [
+        "E2"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.selected_backend"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E3",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E4/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E4:planned_science_not_executable",
+        "evidence_design:E4:held",
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "milestone:T02.results:in_progress",
+        "no_eligible_sample_inventory",
+        "required_cohort:GSE74432:held",
+        "required_stage:E0:held",
+        "required_stage:E2:held",
+        "required_stage:E3:held"
+      ],
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T02.results"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E4",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E5/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E5:planned_science_not_executable",
+        "evidence_design:E5:held",
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "milestone:T02.results:in_progress",
+        "milestone:T03.results:planned",
+        "no_eligible_sample_inventory",
+        "required_stage:E0:held",
+        "required_stage:E2:held",
+        "required_stage:E3:held",
+        "required_stage:E4:held"
+      ],
+      "requires": [
+        "E4"
+      ],
+      "requires_milestones": [
+        "T03.results"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E5",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E6/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "no_eligible_sample_inventory",
+        "prerequisite_or_optional_stage_without_current_empirical_consumer"
+      ],
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T01.analysis_admission",
+        "T07.selected_backend"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E6",
+      "uncertainty": []
+    }
+  ],
+  "study_definitions_sha256": "e9886869b287f00f9d66b5dd97786495ef854a82d69fae1fc774fd8fbe52c9df"
+}

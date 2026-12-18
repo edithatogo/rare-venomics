@@ -9,6 +9,7 @@ import sys
 import tempfile
 import unittest
 import urllib.error
+import urllib.parse
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -70,9 +71,35 @@ def seed_received_pins(root: Path) -> Path:
     return comparison_path
 
 
+V02_ENDPOINTS = {
+    ("rest.uniprot.org", "/uniprotkb/search"): "uniprot",
+    ("eutils.ncbi.nlm.nih.gov", "/entrez/eutils/esearch.fcgi"): "ncbi-search",
+    ("eutils.ncbi.nlm.nih.gov", "/entrez/eutils/esummary.fcgi"): "ncbi-summary",
+    ("www.ebi.ac.uk", "/europepmc/webservices/rest/search"): "europepmc",
+}
+
+
+def _fixture_endpoint(url: str) -> str:
+    parsed = urllib.parse.urlsplit(url)
+    endpoint = V02_ENDPOINTS.get((parsed.netloc, parsed.path))
+    if parsed.scheme != "https" or parsed.fragment or endpoint is None:
+        raise AssertionError(f"Unexpected URL: {url}")
+    if endpoint == "uniprot":
+        query = urllib.parse.parse_qs(parsed.query)
+        if query.get("query") == ["(taxonomy_id:6137) AND (reviewed:true)"]:
+            return "cubozoa"
+    return endpoint
+
+
+def _morbakka_nuccore_query(url: str) -> bool:
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(url).query)
+    return query.get("term") == ['"Morbakka"[Organism]'] and query.get("db") == ["nuccore"]
+
+
 class V02MolecularReferenceTests(unittest.TestCase):
     def _fake_fetcher(self, url: str) -> v02.FetchResult:
-        if "rest.uniprot.org" in url and "taxonomy_id%3A6137" in url:
+        endpoint = _fixture_endpoint(url)
+        if endpoint == "cubozoa":
             return make_result(
                 url,
                 {
@@ -92,7 +119,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
                     ]
                 },
             )
-        if "rest.uniprot.org" in url:
+        if endpoint == "uniprot":
             return make_result(
                 url,
                 {
@@ -112,10 +139,10 @@ class V02MolecularReferenceTests(unittest.TestCase):
                     ]
                 },
             )
-        if "esearch.fcgi" in url:
-            ids = ["1", "2"] if "Morbakka" in url and "nuccore" in url else []
+        if endpoint == "ncbi-search":
+            ids = ["1", "2"] if _morbakka_nuccore_query(url) else []
             return make_result(url, {"esearchresult": {"count": str(len(ids)), "idlist": ids}})
-        if "esummary.fcgi" in url:
+        if endpoint == "ncbi-summary":
             return make_result(
                 url,
                 {
@@ -133,7 +160,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
                     }
                 },
             )
-        if "europepmc" in url:
+        if endpoint == "europepmc":
             return make_result(
                 url,
                 {
@@ -151,6 +178,23 @@ class V02MolecularReferenceTests(unittest.TestCase):
                 },
             )
         raise AssertionError(f"Unexpected URL: {url}")
+
+    def test_fixture_rejects_unrecognized_routes(self):
+        for url in (
+            "http://rest.uniprot.org/uniprotkb/search",
+            "https://rest.uniprot.org/unknown",
+            "https://example.invalid/fixture?provider=rest.uniprot.org",
+        ):
+            with self.subTest(url=url), self.assertRaises(AssertionError):
+                self._fake_fetcher(url)
+
+    def test_fixture_routes_match_exact_provider_paths(self):
+        for (host, path), expected in V02_ENDPOINTS.items():
+            self.assertEqual(_fixture_endpoint(f"https://{host}{path}"), expected)
+        query = urllib.parse.urlencode({"query": "(taxonomy_id:6137) AND (reviewed:true)"})
+        self.assertEqual(
+            _fixture_endpoint(f"https://rest.uniprot.org/uniprotkb/search?{query}"), "cubozoa"
+        )
 
     def test_run_audit_writes_expected_artifacts(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -186,27 +230,27 @@ class V02MolecularReferenceTests(unittest.TestCase):
                 v02.query_bothrops_references(["UNKNOWN_TOXIN"], self._fake_fetcher, [])
 
             for needle in (
-                "rest.uniprot.org",
-                "esearch.fcgi",
-                "esummary.fcgi",
+                "uniprot",
+                "ncbi-search",
+                "ncbi-summary",
                 "europepmc",
-                "taxonomy_id%3A6137",
+                "cubozoa",
             ):
 
                 def fail_at(url: str, target: str = needle) -> v02.FetchResult:
-                    if target in url:
+                    if _fixture_endpoint(url) == target:
                         return make_result(url, {"error": "down"}, status=503)
                     return self._fake_fetcher(url)
 
                 with self.subTest(needle=needle), self.assertRaises(RuntimeError):
-                    if needle == "rest.uniprot.org":
+                    if needle == "uniprot":
                         v02.query_bothrops_references(["PLA2"], fail_at, [])
                     else:
                         v02.query_morbakka_cubozoa_audit(fail_at, [], {"PV987723.2": 1021})
 
         # Incomplete search & 702bp branches
         def incomplete(url: str) -> v02.FetchResult:
-            if "esearch.fcgi" in url and "Morbakka" in url and "nuccore" in url:
+            if _fixture_endpoint(url) == "ncbi-search" and _morbakka_nuccore_query(url):
                 return make_result(url, {"esearchresult": {"count": "10", "idlist": ["1"]}})
             return self._fake_fetcher(url)
 
@@ -221,7 +265,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
         )
 
         def found_702(url: str) -> v02.FetchResult:
-            if "esummary.fcgi" in url:
+            if _fixture_endpoint(url) == "ncbi-summary":
                 return make_result(
                     url,
                     {"result": {"1": {"accessionversion": "X1.1", "title": "t", "slen": 702}}},
@@ -357,7 +401,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
             v02.reconcile_morbakka_records([row], 1, {})
 
         def duplicated_search(url):
-            if "esearch.fcgi" in url:
+            if _fixture_endpoint(url) == "ncbi-search":
                 return make_result(url, {"esearchresult": {"count": "2", "idlist": ["1", "1"]}})
             return self._fake_fetcher(url)
 
@@ -368,7 +412,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
         for value in (True, False, 1.75, -1, "1.0", "01", None):
 
             def bad_count(url, value=value):
-                if "esearch.fcgi" in url:
+                if _fixture_endpoint(url) == "ncbi-search":
                     return make_result(url, {"esearchresult": {"count": value, "idlist": ["1"]}})
                 return self._fake_fetcher(url)
 
@@ -377,7 +421,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
         for value in (True, 1000.75, 0, "1000", None):
 
             def bad_length(url, value=value):
-                if "esummary.fcgi" in url:
+                if _fixture_endpoint(url) == "ncbi-summary":
                     return make_result(
                         url, {"result": {"1": {"accessionversion": "PV987723.2", "slen": value}}}
                     )
@@ -390,7 +434,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
 
     def test_adapter_requires_uid_identity_and_string_uid_list(self):
         def wrong_uid(url):
-            if "esummary.fcgi" in url:
+            if _fixture_endpoint(url) == "ncbi-summary":
                 return make_result(
                     url,
                     {
@@ -406,7 +450,7 @@ class V02MolecularReferenceTests(unittest.TestCase):
         for ids in ([True], [1], [""], ["0"], ["1.5"], "1"):
 
             def bad_ids(url, ids=ids):
-                if "esearch.fcgi" in url:
+                if _fixture_endpoint(url) == "ncbi-search":
                     return make_result(url, {"esearchresult": {"count": "1", "idlist": ids}})
                 return self._fake_fetcher(url)
 

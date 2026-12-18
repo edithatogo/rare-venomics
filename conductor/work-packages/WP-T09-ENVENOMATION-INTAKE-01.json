@@ -1,0 +1,193 @@
+{
+  "id": "WP-T09-ENVENOMATION-INTAKE-01",
+  "objective": "Receive the owner-supplied 18-record envenomation omics inventory, preserve two exact clinical supplements and reuse existing archive objects through the established trusted publisher.",
+  "status": "active",
+  "milestones": [
+    "T08.api_catalogue",
+    "T09.hf_publication",
+    "T06.toxicology_sources",
+    "V02.animal_evidence"
+  ],
+  "integrator": "root",
+  "branch": "work/envenomation-source-intake-20261218",
+  "acceptance": [
+    "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
+    "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
+    "The existing publisher accepts only the two exact additional source URLs and retains every prior source, current-main CI, scoped OIDC, guarded-parent and immutable-readback boundary.",
+    "Actual separate-agent review, exact-current-base native-hook replay, protected hosted gates, receiving-main verification and immutable Hub publication establish this bounded delivery."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/capability-crosswalk.md",
+    "tools/hf-release/README.md",
+    "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "research/releases/2026-12-18-envenomation-omics-intake/",
+        "research/qualification/envenomation-omics-intake-2026-12-18/",
+        "research/experiments/source-dispositions.json",
+        "tools/hf-release/publisher.py",
+        "tools/hf-release/tests/test_publisher.py",
+        "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+        ".github/opengrep-reviewed-findings.json",
+        "scripts/tests/historical_source_fixture.py",
+        "scripts/tests/rare_disease_historical_fixture.py",
+        "scripts/tests/test_venomics_requalification.py"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "execution",
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+      "sha256": "d3259ac18721677f35bb72f01893ef8d96afce3af929426d70f954715aaf165b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+      "sha256": "097e004781d590abfb34d69c0423ae23ce4e6e78aee63ff318c8024c71eef662"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+      "sha256": "696e2fd1f9cb34ea9d190ed3166a1ebf5601d89f5f470c6ebfb5a178bdedd02d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/delivery-review.json",
+      "sha256": "abfcc331a811b30c26b7bfe93e8d9aab634349c69f565f40ed1b9f84e3cec3ef"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/validation.json",
+      "sha256": "ef4cece894b85d7233911031aec39c6b7bc3801f1853f98df5f8e635710f5538"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-network-dry-run.json",
+      "sha256": "2aa149b9d53f4b29b22f804900ef8aa35254e9ac2557d975db8b852d46b3824d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/prior-publisher-state.json",
+      "sha256": "95bfe3cc19f932f82a62e29ff638d69aca3532d10e19da06439784b98c6f9e8d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/line-ending-review.json",
+      "sha256": "bb93516ff7a528543850f4987c2c0ecc86bb8fa8eea0b95dad41e59ac96670a4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/git-normalization.json",
+      "sha256": "5fec2c7ff0e31bee080bdc4ee4f7a1263301c61ec037f48e19b2ca117db63a2d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-git-final-network-dry-run.json",
+      "sha256": "bde616fe1ff25e03437e96e16d0d99e96a076cd1b76ce4a9509de316a9b1fac8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-review-174.json",
+      "sha256": "59061b2f6d735a5bf0d103b573d98762897ff043edf191b65f9f32918861a9b2"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-review-a9.json",
+      "sha256": "2bf102b119759658db957f012813f84cb60065548513fa4728ce43c76aaa0977"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-readme-repaired-dry-run.json",
+      "sha256": "4bf211f5dcb723298b7204980f4d9013e5a5bda6eee7f5a1212e2edeb24a3142"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/receiving-2a-validation.json",
+      "sha256": "f1d05a53c171de5107a1d485c14ceef9bf669da7005557d0115aff9558c51994"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/opengrep-receiving-2a/triage.json",
+      "sha256": "8dee474b6157c684a7fb5baba62eb4984a3517be64e47585afa32755426fdb00"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/pr387-receiving-amendment.json",
+      "sha256": "42c501c65c960822e0a0800fff4f2ca866bc9a585c565e25538949d75bba6c16"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/spelling-repair.json",
+      "sha256": "5a9ec2ac8e7cf1fd1143b05fa29876ecb17a3885e664873da3c1f7ae6533a06a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/external-formatting-review-f6.json",
+      "sha256": "70aef7f83a76339c581cae2fe20710c6446e47536c366482233c0cf8a0f9dd03"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-4869-dry-run.json",
+      "sha256": "10200343cefb32e15e5eaa0e380e6dfada0b3a3158f994872aa7882e278f3bd5"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+      "sha256": "e06eda8bea1226c7c3b30dd9b43aab55e619a4bb6c9c644aa70a0aad59422db3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-compatibility-review-4869.json",
+      "sha256": "aad1920f83ba66d9d6c7e79ef64b82b0283ae954f58f7ee37ee45fce526b9dcd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/opengrep-receiving-4869/triage.json",
+      "sha256": "44e8e6c69590ec6ce8b0cd99da2cdde2f9355f7c07a193ead8ca9e90f9ae1edb"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/receiving-4869.json",
+      "sha256": "db62720baa459f7796c4c5f9ce3aab1f4764c74cc02081c9e02d36357c4225d7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/provenance-representation.json",
+      "sha256": "75f817ae466afb6c5dd0cd63076c98826def9206b04c64b02311630168b7d17b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/nonsecret-review/public-review.json",
+      "sha256": "8c50a8190c7261960ba2c640278b2c9bef9a36154e5f71123d29bfe9377b2c91"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-graph-fixture-receiving.json",
+      "sha256": "5e8d15185ae0b498138f685990c1e07375c31ec44fabc191e96e225670dc0915"
+    }
+  ],
+  "exclusions": [
+    "No new scientific execution, cohort admission, participant/run linkage, toxin modelling or change to frozen results or Conductor readiness.",
+    "No unreviewed raw-MS, sequence-read or paywalled article mirroring; all metadata-only records retain their source-specific rights.",
+    "No separate HF Collection object, second publisher, workflow, scheduler, credentials, paid services or account-setting changes.",
+    "Preserve concurrent Searchright work; only disjoint literal allowlist additions are owned in publisher.py, and ordinary current-main integration retains both implementations.",
+    "Three historical replay test paths transfer serially from the received PR383/PR386 implementation records for this bounded source-registry compatibility repair. Existing package statuses, scientific evidence and all other writer scopes remain unchanged. Observe and combine any incoming PR390 changes at current-main integration; the original branch remains intact.",
+    "After ordinary PR390 receiving, extend the same historical fixture repair to scripts/tests/test_rare_disease_graph.py. Supply an explicit fixture root only when an original repository adapter call omits it; preserve explicit positional/keyword roots, real validation, source code locations and coverage configuration. Do not replace production results with a synthetic oracle.",
+    "The final health repair adds one case-sensitive taxon identifier only for sources.json. Receive the spelling reservation serially from the orchestration package, preserve the old graph evidence digest via its exact configuration snapshot, and keep every scanner rule and source payload unchanged.",
+    "Receive the merged PR389 Searchright implementation and its three-file Python SAST scope without production edits. Preserve concurrent PR391 Markdown wrapping and refresh only this new unpublished release manifest and NOTICE references; all historical reviews and frozen source pins remain historical. The one existing integrator owns the combined exact-source declaration and serial metadata handoff.",
+    "The exact historical provenance false positive requires the existing central reviewed-finding mechanism. Preserve upstream detector rules, staged and current-source rejection, original immutable review bytes and failed gates. Existing PR393 first receives the normally accepted privacy-tooling revision and completes its main-publication repair. This intake then receives that reviewed main implementation; it introduces no separate scanner or workflow policy.",
+    "Existing WP-ASSURANCE-01 retains the root reservation for research/ci-plan.md. Root updates its two setup references to the separately accepted shared privacy revision serially while receiving PR393; this intake creates no duplicate scanner ownership or setup path.",
+    "Current-main PR391 at69a70b446c580fc41180a924f93bac1dfbd125ec arrived during PR395 verification. Preserve its independently received source metadata, historical snapshots, two fixture helpers and all prior qualification records. The pipeline, three rare-disease tests and these four package records transfer serially to WP-RD-ORCHESTRATION-01 only for current-source reconciliation; unchanged spelling and OpenGrep declarations remain with the intake package. Keep the restored published source-contract identity, regenerate a distinct rare-disease catalogue from the retained immutable observation, and retain all prior runs/catalogues unchanged. Historical and current source cases retain explicit separate assertions. The privacy setup documentation already belongs to the RD continuation and its full33255 runtime pins are unchanged. This reconciliation grants no new venom acquisition, mirroring, publication, numerical inference or scientific admission. The intake package retains its independent publication and receiving boundary; new current-base native and hosted receiving remain required.",
+    "After current-main integration, scripts/tests/test_study_graph_sources.py transfers serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/study_consumer_audit only to separate current-source validation from immutable v1 replay. Retain the exact original study-plan fixture, every historical registry rejection and all current private-execution holds. Generic historical selectors, production code, current studies, original graph and prior receipts remain unchanged; full combined-tree receiving remains required.",
+    "Transfer the completed _typos.toml reservation serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/root for the exact historical-studies-v1.json basename. Reuse the existing study-plan generated-identifier rule unchanged. Preserve the immutable snapshot bytes, all other spelling checks, package status, scientific definitions, privacy pins and current-base native/hosted receiving requirements."
+  ],
+  "pull_request": 391
+}

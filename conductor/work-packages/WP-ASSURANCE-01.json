@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "feat/t00-gliner-shadow-20261217",
-  "pull_request": 374,
+  "branch": "fix/assurance-codeql-fixtures-20261218",
+  "pull_request": 387,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -44,7 +44,9 @@
     "17 December receiving correction: qualify live issue/PR visibility with explicit read scopes; retain the initial limited sample and observation-only authority.",
     "GLiNER title pilot: preserve the existing observer and 17-label vocabulary; validate the exact local model assets and isolated hash-locked CPU runtime; compare rules and model on source-bound agent-adjudicated development cases, retaining abstention, exclusions, failures and resource measurements. Provisional scores and a small exposed reference do not admit automatic labels.",
     "17 December routing continuation: preserve the existing deterministic observer and add a separate read-only, source-bound route evaluation with residual-only CPU inference, pinned model bytes, bounded inputs, controlled outputs and explicit uncalibrated suggestions. Synthetic controls qualify software behavior only; real labelled holdout accuracy and advisory label activation remain separate incomplete gates.",
-    "Preserve the existing A02 and A07 workflow pinning checks when adopting GitHub commit-bound self-repository references. Recognize valid $/ paths, reject malformed paths and ref suffixes, and retain unpinned external-reference findings."
+    "Preserve the existing A02 and A07 workflow pinning checks when adopting GitHub commit-bound self-repository references. Recognize valid $/ paths, reject malformed paths and ref suffixes, and retain unpinned external-reference findings.",
+    "Repair all seven Python URL-substring fixture findings in the latest observed main SARIF: use exact parsed HTTPS endpoint identities, retain response and failure controls, add regression tests, and obtain fresh current-base CodeQL and required hosted checks without suppression. Provider alert-number state requires independent readback.",
+    "Retain exact historical release manifest and source identities when current test fixtures are repaired; verify the two reviewed historical sources from the pinned pre-repair Git tree, preserving ordinary current-file integrity checks and read-only reuse of already complete historical Hub releases."
   ],
   "context": [
     "AGENTS.md",
@@ -91,8 +93,6 @@
         "research/qualification/assurance-2026-12-11/fair-hub-source-pins.json",
         "research/qualification/assurance-2026-12-11/fair-cli-capture-qualification.json",
         "research/qualification/assurance-2026-12-11/fair-hub-link-repair.json",
-        "research/qualification/assurance-2026-12-11/fair-hub-pr209-notice-receiving.json",
-        "research/qualification/assurance-2026-12-11/fair-cli-summary-spelling-repair.json",
         "research/qualification/assurance-2026-12-11/fair-hub-refresh34-card-inputs.json",
         "research/qualification/assurance-2026-12-11/fair-hub-refresh34-croissant-validation.json",
         "research/qualification/assurance-2026-12-11/fair-hub-refresh34-input-readback.json",
@@ -134,7 +134,6 @@
         "research/qualification/assurance-2026-12-11/review-supply-chain.json",
         "research/qualification/assurance-2026-12-11/review-fair-hub.json",
         "research/qualification/assurance-2026-12-11/review-fair-projection.json",
-        "research/qualification/assurance-2026-12-11/review-fair-validators.json",
         "research/qualification/assurance-2026-12-11/review-a05-a07-original.json",
         "research/qualification/assurance-2026-12-11/review-a07-repair.json",
         "research/qualification/assurance-2026-12-11/review-a07-final.json",
@@ -153,21 +152,12 @@
         ".github/dependabot.yml",
         "research/qualification/assurance-2026-12-11/a05-mutation-execution-current.json",
         "research/qualification/assurance-2026-12-11/a05-current-replay.json",
-        "research/qualification/assurance-2026-12-11/a05-current-function-comparison.json",
         "research/qualification/assurance-2026-12-11/review-renovate-gate.json",
         "research/qualification/assurance-2026-12-11/renovate-source-observations.json",
         "research/qualification/assurance-2026-12-11/review-fair-refresh34.json",
         "research/qualification/assurance-2026-12-11/review-fair-refresh34-checks.json",
         "research/qualification/assurance-2026-12-11/review-release-constants-final.json",
         "research/qualification/assurance-2026-12-11/review-staged-privacy-final.json",
-        "research/qualification/assurance-2026-12-11/health-final-local.json",
-        "research/qualification/assurance-2026-12-11/hosted-preflight-repair.json",
-        "research/qualification/assurance-2026-12-11/hosted-strict-initial.json",
-        "research/qualification/assurance-2026-12-11/review-integration-initial.json",
-        "research/qualification/assurance-2026-12-11/review-hosted-preflight-repair.json",
-        ".github/actions/publisher-runtime-sbom/",
-        "research/qualification/assurance-2026-12-11/runtime-inventory-qualification.json",
-        "research/qualification/assurance-2026-12-11/review-runtime-inventory.json",
         "research/qualification/assurance-continuity-2026-12-11/README.md",
         "research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json",
         "research/qualification/assurance-continuity-2026-12-11/renovate-observation.json",
@@ -178,7 +168,6 @@
         "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
         "scripts/verify.py",
         "scripts/tests/test_verify.py",
-        "research/ci-plan.md",
         "research/acquisition-batches/README.md",
         ".github/actions/acquisition-runtime/action.yml",
         ".github/workflows/colab-qualification-preflight.yml",
@@ -213,7 +202,6 @@
         "CHANGELOG.md",
         ".bestpractices.json",
         "research/software-assurance.md",
-        "conductor/work-packages/WP-ASSURANCE-01.json",
         "conductor/dependencies.json",
         "conductor/tracks.md",
         "conductor/tracks/t00-assurance/plan.md",
@@ -227,6 +215,7 @@
         "research/qualification/assurance-2026-12-11/a06-release-contract.md",
         "research/qualification/assurance-2026-12-11/fair-hub.md",
         "software-release-manifest.json",
+        "research/software-release.md",
         "research/qualification/assurance-markdown-repair-2026-12-16/candidate.json",
         "scripts/tests/test_t03_cross_disease_inference.py",
         "scripts/tests/test_t04_hierarchical_calibration.py",
@@ -244,7 +233,13 @@
         "scripts/a02_supply_chain_audit.py",
         "scripts/a07_workflow_health_monitor.py",
         "scripts/tests/test_a02_supply_chain_audit.py",
-        "scripts/tests/test_a07_workflow_health_monitor.py"
+        "scripts/tests/test_a07_workflow_health_monitor.py",
+        "scripts/tests/test_t06_toxicology_reference_audit.py",
+        "scripts/tests/test_v02_molecular_reference.py",
+        "research/qualification/assurance-followthrough-2026-12-16/codeql-fixture-repair-2026-12-18.json",
+        ".github/workflows/assurance-deterministic-gates.yml",
+        "tools/hf-release/pipeline.py",
+        "research/qualification/assurance-followthrough-2026-12-16/codeql-historical-source-repair.json"
       ]
     },
     {
@@ -273,7 +268,6 @@
     {
       "owner": "quality_provenance",
       "paths": [
-        ".github/workflows/ci.yml",
         ".github/CODEOWNERS",
         "CODE_OF_CONDUCT.md"
       ]
@@ -517,6 +511,12 @@
       "kind": "execution",
       "path": "research/qualification/repository-routing-2026-12-17/candidate.json",
       "sha256": "d01239b1c194419bdde92336edab74ae5c3f38070c296099b103e8ff2c197217"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/assurance-followthrough-2026-12-16/codeql-fixture-repair-2026-12-18.json",
+      "sha256": "a23bb014563df07f8cc307fda9eadba7d7c1aec766d2b2178c33e352c77ed8e4",
+      "source_sha": "b74d5e7c5363ec5d91a98b65f8b9b1368f7cb8b1"
     }
   ],
   "exclusions": [
@@ -541,7 +541,7 @@
     "15 December badge continuation: PR299 is received at 50f7642a46caf6fab8bfaf7283911b0e28517426; prior receiving results include a failed publisher run and do not close A01-A08. CONTRIBUTING.md transfers internally from the inactive supply_chain writer to root for an explicit automated-test contribution policy. The existing FAIR writer owns its workflow and new execution receipt. This continuation keeps the native CITATION.cff as the single archival metadata source; no redundant Zenodo metadata override is added. External registration and deposit still require actual account authentication and receipts.",
     "15 December external badge continuation: the owner signed in to Best Practices and Zenodo and approved Zenodo public_repo OAuth scope. OpenSSF project18196 is registered and in progress; its dynamic badge reports the actual provider state, not Passing. GitHub authorization remains disabled at the recorded observation, so Zenodo permission grant, repository activation and DOI are not claimed. These specific owner-authorized setup steps supersede the earlier no-third-party-submission exclusion only for this assessment and integration; all release, rights and scientific limits remain.",
     "PR316 is received at 2043a51896f6999103bee2c1982a0547680291d9 with an identical qualified tree and all 29 changed blobs. The current bounded continuation publishes the newly registered OpenSSF18196 badge and actual provider evidence; it is not a replacement implementation or an Assurance/scientific completion. The new candidate retains independent review, current-base native-hook and hosted receiving obligations. The owner-authorized Zenodo public-repository integration is now enabled and its saved ON state verified after reload; no tagged software release or DOI was created.",
-    "PR317 is merged at c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 with its thirteen reviewed blobs preserved, but its inherited T02 Markdown health failure remains failed. This continuation reserves the received T02 renderer, its existing tests and mutable qualification README only for the native MD013 presentation repair. All numerical JSON bytes, full labels and values, scientific logic and milestone boundaries are preserved. The failed health job and red/green regression evidence remain in the existing review record. Independent review and fresh full current-base verification apply; all wider A01-A08 obligations remain active.",
+    "PR317 is merged at c7cbd9c0992cb3f4e73679c894ef1c68f37a1af2 with its thirteen reviewed blobs preserved, but its inherited T02 MarkDown health failure remains failed. This continuation reserves the received T02 renderer, its existing tests and mutable qualification README only for the native MD013 presentation repair. All numerical JSON bytes, full labels and values, scientific logic and milestone boundaries are preserved. The failed health job and red/green regression evidence remain in the existing review record. Independent review and fresh full current-base verification apply; all wider A01-A08 obligations remain active.",
     "PR329 also reserves _typos.toml for three verified ISO alpha2 identifiers in the concordance script received in PR320. Extend only the existing finite, case-sensitive, exact-basename identifier mechanism; preserve the source country set and all prior spelling configuration. Historical owners are received and no active overlap was observed. The header-only T02 README repair received in PR321 is reconciled with the already reviewed generator-consistent split tables. All original numerical outputs, A08 additions, scientific and wider assurance limits remain unchanged.",
     "For PR329 only, the T03 manifest edit reservation and qualification review.json transfer serially to root in WP-ASSURANCE-01 for the native spelling repair and review-digest refresh. T03's remaining four reservations, branch, acceptance boundary, scientific conclusions and unresolved cohort-admission conditions remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved.",
     "For PR329 only, the A07 auditor, qualification review and manifest edit reservations transfer serially to root in WP-ASSURANCE-01 for the native local-name repair and source/review-digest refresh. A07's remaining three reservations, branch, acceptance boundary, historical inputs, telemetry conclusions and timestamp-proxy limitations remain unchanged. The received status and Wave 7 acceptance/receiving evidence introduced by PR333 are preserved.",
@@ -558,6 +558,13 @@
     "The 17 December triage baseline is read-only metadata recognition. Synthetic controls are not real-world model accuracy. No execution-control label, issue closure, merge, scientific admission or A07 maturity completion follows from a report.",
     "PR #367 is received at 667667dccb4d8f0466f816364540aaa9dd173aba. Its first live snapshot omitted open PRs #352 and #366; this follow-up requires a new live check. Parallel PR #368 remains separate.",
     "17 December GLiNER continuation: PR367 merged at 667667dccb4d8f0466f816364540aaa9dd173aba with the identical b222c79197bca5f940366bcbd4d918ac3adc373c tree used for this contribution. gliner_shadow_contributor owns the new runtime, adapter, contract and reference paths; root integrates its workflow, track and manifest edits serially in the existing active Assurance package. Wider reservations and obligations remain. This candidate requires its own current-base hook, hosted checks and receiving observations; prior observer acceptance cannot qualify the model.",
-    "The routing increment is stacked after PR369's distinct live-visibility repair. Preserve that correction and its evidence; receiving the routing software does not establish real-case accuracy or close the parent assurance package."
+    "The routing increment is stacked after PR369's distinct live-visibility repair. Preserve that correction and its evidence; receiving the routing software does not establish real-case accuracy or close the parent assurance package.",
+    "The 18 December CodeQL follow-up is a serial continuation after merged PR374. It changes only the two test modules and a source-bound intake receipt; preserves the received PR241/246 production source and all historical scientific, qualification and source evidence. No live acquisition, clinical data, scanner suppression, alert dismissal or production endpoint changes.",
+    "No old manifest, release hash, historical Git bytes, publication rights, scanner configuration or scientific evidence is rewritten. Historical migrated releases cannot be republished by this continuation when incomplete; require separate receiving review.",
+    "18 December continuation: PR387 received at2a6879816ae5b296fc48628e23fad289d2e439ae with passing receiving Strict CI50262908927. Release the historical_release_source.py and its test reservation serially to existing WP-RD-ORCHESTRATION-01 for the independently verified restoration of the original already-published source-contract manifest registration. This corrects the current Git registration without changing original Hub bytes, current repaired code, historic failed receipts or the shared publisher. All other Assurance reservations and unresolved outcomes remain active.",
+    "The edit reservation for this package manifest transfers serially to the sole root integrator in WP-RD-ORCHESTRATION-01 for this bounded receiving correction. All other reservations remain unchanged. Release this temporary reservation with the continuation receiving record before subsequent substantive package edits.",
+    "Serial current-base receiving handoff: only scripts/a02_supply_chain_audit.py transfers to WP-RD-ORCHESTRATION-01 root to expose its existing pure scalar/reference checker for the CII auditor. Current-main4869dee4 Strict CI50267630438 found the old CII classifier incompatible with the valid commit-bound self-repository call. No A02 classification semantics, A02 tests, A07 source, workflow reference, scanner rule or assurance milestone changes are authorized by this handoff.",
+    "Serial continuation handoff to WP-RD-ORCHESTRATION-01 releases only .github/workflows/ci.yml and research/ci-plan.md for the exact received central PR566 privacy-tooling pin. The consumer preserves full-history/current/staged scanning, native replay and independent hosted gates. No scanner implementation, rule, runtime lock, local admission, intake source or publisher scope is changed. Other Assurance paths and unresolved milestones retain their existing owners and conditions.",
+    "18 December storage follow-through: only tools/hf-release/tests/test_pipeline.py transfers serially to the existing root integrator in WP-RD-ORCHESTRATION-01 / PR395 for one real published-provenance transport regression. Preserve all other Assurance reservations, evidence and unresolved obligations; no production transport, scanner, scientific gate or historical receipt changes."
   ]
 }

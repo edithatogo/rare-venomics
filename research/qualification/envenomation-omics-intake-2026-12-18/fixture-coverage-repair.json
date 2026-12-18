@@ -1,0 +1,25 @@
+{
+  "schema_version": 1,
+  "receiving_main": "a9d60ef11a0f006bcd946cdc6aff67c31f650e24",
+  "source_context": "historical inputs with original current repository functions",
+  "prior_attempt": {
+    "helper": "attempts/source-context-import.py.txt",
+    "coverage_probe": "attempts/coverage-location-before.json",
+    "tests": 106,
+    "status": "test_pass_but_coverage_location_unsuitable",
+    "independent_test_log_sha256": "af331e5f272dd2dfbc4d146aa211dfcd87b22cb347fe40e0da30f73f288c6ed7"
+  },
+  "repair": "Test-only wrappers inspect each real function signature and supply the fixture root only when absent. Explicit positional and keyword roots take precedence. Original functions always execute at their original repository source locations; no synthetic result, changed validator, coverage filter or threshold.",
+  "probe": {
+    "tests": 2,
+    "exit_code": 0,
+    "coverage": "attempts/coverage-location-after.json",
+    "source_path": "scripts/rare_disease_graph.py",
+    "covered_lines": 125,
+    "covered_branches": 28,
+    "scope": "Only a positive public-envelope and explicit current-root rejection probe; not the full suite coverage result."
+  },
+  "final_helper_sha256": "cfa649668f442b45a6343e5a41a0d57ec10a51f952fd494b331e54f1501c9a44",
+  "production_source_changes_by_intake": false,
+  "scientific_admission": false
+}

@@ -1,0 +1,196 @@
+{
+  "id": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
+  "objective": "Connect the existing rare-disease catalogue, scoped acceptance, source rights, linkage assertions and immutable Hub read-back evidence in one versioned metadata graph, then generate structural eligible/excluded sample tables, requested contrasts, fixed design matrices and missing/non-estimable combination reports for the existing study plan.",
+  "status": "review",
+  "milestones": [
+    "T01.sample_contract",
+    "T01.analysis_admission",
+    "T03.results",
+    "T04.results",
+    "T05.results"
+  ],
+  "integrator": "root",
+  "branch": "feat/study-evidence-graph-20261218",
+  "pull_request": 386,
+  "acceptance": [
+    "Audit existing catalogue, sample contract, cohort provenance, post-QC design, execution graph and publisher before adding the smallest metadata adapter; reuse exact rational rank and existing protected writers without new dependencies or services.",
+    "Bind real public cohort and assay metadata to exact reviewed manifests and retained immutable Hub read-back tuples. Preserve null identities, source-literal tissue, assay measurement, rights, access and historical scoped Kabuki acceptance.",
+    "Generate a complete deterministic per-study bundle with structural eligible rows, all exclusions/holds, requested contrasts, fixed design columns, missing combinations, rank, residual degrees of freedom and contrast-specific estimability. Preserve unresolved specifications instead of inferring private factor levels.",
+    "Synthetic fixtures reject disease confounded with platform, prevent repeated participants/specimens/families from being counted independently, and prevent uncertain identity assertions from establishing matches. Include positive controls and provenance, QC, rights and stale-input failure cases.",
+    "Run focused warnings-as-errors tests, lint, format, strict typing, genuine branch coverage and current repository contracts. Preserve strict baseline failures and require the existing installed-hook/current-base hosted checks before receiving acceptance.",
+    "Independent cross-review checks the exact combined candidate and generated outputs. Scientific admission, private-row availability, method acceptance and historical accepted results remain distinct from graph engineering completion.",
+    "Require an effective main effect for every varying platform, batch or tissue, including singleton and nonempty interaction-only regressions. Preserve concurrent partial-repair history and require current-candidate native and hosted replay.",
+    "Preserve generated graph identities through finite exact native identifier mappings in named basename types, with actual pinned-checker positive and negative controls; no global regex, word allowance or file exclusion."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/tracks/t01-sources/spec.md",
+    "conductor/tracks/t03-comparison/spec.md",
+    "research/experiments/pipeline.json",
+    "research/agentic-panel-review.md",
+    "research/ci-plan.md",
+    "research/experiments/rare-disease-orchestration.md",
+    "scripts/rare_disease_graph.py",
+    "scripts/studies_orchestrator.py"
+  ],
+  "writers": [
+    {
+      "owner": "graph_audit",
+      "paths": [
+        "scripts/study_evidence_graph.py",
+        "scripts/tests/test_study_evidence_graph.py"
+      ]
+    },
+    {
+      "owner": "design_audit",
+      "paths": [
+        "scripts/study_design.py",
+        "scripts/tests/test_study_design.py"
+      ]
+    },
+    {
+      "owner": "study_sources",
+      "paths": [
+        "scripts/study_graph_sources.py"
+      ]
+    },
+    {
+      "owner": "root",
+      "paths": [
+        "research/experiments/README.md",
+        "research/study-evidence/README.md",
+        "research/study-evidence/v1/",
+        "research/qualification/study-evidence-graph-2026-12-18/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "scripts/study_evidence_graph.py",
+      "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/study_design.py",
+      "sha256": "a6f2f5ee7be87dc111c6d02103f810d5b9953803480adaa3351370f62f79b791"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/study_graph_sources.py",
+      "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_evidence_graph.py",
+      "sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_design.py",
+      "sha256": "cb37ee100d8c5202ca5eed7a8e43d5c6d2676c60a8f012a6667457d8ca005d90"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/scripts/tests/test_study_graph_sources.py.txt",
+      "sha256": "2c9ec6b97a729c9beafda90d4d4d4f85bf99c39786e2d4d430fb93c45d19ea58"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/study-evidence/studies.json",
+      "sha256": "de0d0f335f50e73ab4b8e6059fd557a3aa6a6a01baf5e32f77650512ba52c4bc"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/study-evidence/v1/manifest.json",
+      "sha256": "91333dd01fb9856dadff5e2d9e0b474ca3163ff3c26730d32fcceef3d8c48220"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/audit.md",
+      "sha256": "eea581968e244d773eb90820bd9f69bc047118e60aadb62603ccb6a75f83fbab"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/validation.json",
+      "sha256": "b4791f0193b3380f52feb6fa66a2f53cd62df13a77fe0cbfc8ec310ca2de700b"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/review.json",
+      "sha256": "8bf5fa227a61be9add3d473c246ea483c9d9f7da6bf66690ad8da835262640d4"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/native-cache-attempt.json",
+      "sha256": "358ab2b087f16e893dc8b428694c9527e96fb3f304b7c83b5d3b4ecf18afd7ee"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/interaction-review-repair.json",
+      "sha256": "5e63d09580339f0d1c9d26094e7d372d5d28802472fbfc3ce0daf3d642375d9f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/spelling-qualification.json",
+      "sha256": "c43f2d885565cd3dfaead2bc5cd32be374eff36e93f38e091828d0279d847fce"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/config-4869dee4/_typos.toml",
+      "sha256": "43bdb034877df562bb6aed700408d3b31cb29f683d5b123554a00030b0f650a6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-fixture-repair.json",
+      "sha256": "9c74b0a2df155ea1e31ad519cc96870b87ed5462ae3c3b1f2af66701a1ce3148"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-harness-attempt.json",
+      "sha256": "53ecad08d92ab0c8b438388ebaef4c5c2edfb2344c301af94fe29aadd9f1f190"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-route-test-repair.json",
+      "sha256": "7c4d1dff498519ed65e9d6ae2179a0467e039b4f41285ee1237428367c01d01c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/orchestration-title-receiving.json",
+      "sha256": "f4fef67d63feb395bc35a806bae2e8055c177a5e8825548e97f011008ab107d3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/receiving-integration.json",
+      "sha256": "61cffdd5c001ce66fc16d9755e205f19fa6e8e2d31ec5872233c7b285ab98afb"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/config-516cdd349/_typos.toml",
+      "sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d"
+    }
+  ],
+  "exclusions": [
+    "No new acquisition, mirroring, Hub publication, upload path, scheduler, ontology service, outcome-matrix storage or scientific model fitting.",
+    "Do not reconstruct private Kabuki rows, participant IDs, sample membership, QC decisions or frozen factor levels from public aggregate counts. Preserve the accepted PR206 CpG scope and distinct canonical and no-fit lineages.",
+    "No change to conductor/dependencies.json, frozen protocols, existing cohort admission, publisher, source-rights decisions, numerical methods or competing work packages. The finite spelling applicability repair retains the unchanged health invocation and all scanner gates.",
+    "Private graph classification and structural eligibility do not grant institutional permission, scientific admission or specimen linkage. Existing approved private consumers remain the admission authority.",
+    "The receiving boundary is the evidence-graph adapter and reproducible public/synthetic study bundle. Parent T03-T05 scientific work remains conditional; this package creates no scientific completion claim.",
+    "Serial compatibility receiving for the existing PR383 child adds only the already reviewed hub-observation.json basename to the existing retained GEO title type. Independent pinned native controls passed; source evidence bytes and the finite graph identifier rules remain unchanged. Full current-candidate native/hosted receiving remains required.",
+    "Current-main PR383 overlaps graph, structural eligibility and categorical design functionality. Its studies_orchestrator remains the sole manual execution owner. This package remains the pinned catalogue-evidence and fixed-design diagnostic projection; its schema does not automatically replace, admit inputs to or trigger the existing private consumers.",
+    "Release the completed _typos.toml writer reservation serially to existing WP-RD-ORCHESTRATION-01 after its exact source-title compatibility receiving. This package retains both historical finite-token qualification and successor configuration evidence but makes no further shared-config writes. The orchestration package status and all its other reservations remain unchanged.",
+    "After PR386 and its shared-core integration PR390 received on main, transfer only the current studies.json source-plan reservation serially to WP-RD-ORCHESTRATION-01. It updates the pipeline evidence digest and source revision after exact restoration of the original published source-contract registration. All study definitions, factor levels, graph/source/design code, scientific holds and historical receipts remain unchanged; saved older graphs retain their recorded source and verifier.",
+    "The prior study-plan implementation SHA-256 181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28 remains at received main174b30aaa408dcf2921fdd586852ea1c31423a24 and in its unchanged qualification receipts. The current implementation evidence digest points to the source-pin-only successor plan; it is not a replacement claim for the original execution evidence or new scientific acceptance.",
+    "The edit reservation for this package manifest transfers serially to the sole root integrator in WP-RD-ORCHESTRATION-01 for this bounded receiving correction. All other reservations remain unchanged. Release this temporary reservation with the continuation receiving record before subsequent substantive package edits.",
+    "The later Searchright catalogue receipt spelling qualification updates only the current shared _typos.toml implementation identity, under the existing orchestration root reservation. Its bounded literal-tool-output controls are recorded in research/qualification/searchright-catalogue-2026-12-18/pyright-spelling-repair.json. Original graph methods, source titles, finite-token qualification and historical execution records remain unchanged; this successor configuration binding does not replace them.",
+    "PR391 serial receiving repair transfers only scripts/tests/test_study_graph_sources.py to WP-T09-ENVENOMATION-INTAKE-01. The tests use explicit historical input contexts after source-registry expansion; production guards, frozen scientific evidence, this package status and all other reservations remain unchanged. Incoming PR390 changes must be combined on the actual receiving main before final acceptance; neither branch is overwritten.",
+    "Preserve the original PR386 graph-test implementation evidence at the exact retained source snapshot under the intake qualification; its original SHA-256 is unchanged. Current fixture-only test repairs are independently reviewed in WP-T09-ENVENOMATION-INTAKE-01 and are not attributed to the earlier review.",
+    "The work-package metadata file itself is reserved by the intake integrator only for this recorded serial handoff; existing code owners, status and acceptance authority are unchanged. Future package work must receive the current metadata before reserving it again.",
+    "Preserve the received spelling configuration as an exact historical snapshot under the intake qualification bundle when its successor adds one finite source-taxonomy identifier. The previous evidence digest and all graph/source rules remain unchanged.",
+    "Receive the merged PR389 successor configuration as an additional exact snapshot, preserving its digest alongside the preceding graph configuration snapshot. The intake adds its separately reviewed finite source-taxonomy entry to that current configuration; all prior graph/source evidence and acceptance remain unchanged.",
+    "Current-main PR391 at69a70b446c580fc41180a924f93bac1dfbd125ec arrived during PR395 verification. Preserve its independently received source metadata, historical snapshots, two fixture helpers and all prior qualification records. The pipeline, three rare-disease tests and these four package records transfer serially to WP-RD-ORCHESTRATION-01 only for current-source reconciliation; unchanged spelling and OpenGrep declarations remain with the intake package. Keep the restored published source-contract identity, regenerate a distinct rare-disease catalogue from the retained immutable observation, and retain all prior runs/catalogues unchanged. Historical and current source cases retain explicit separate assertions. The privacy setup documentation already belongs to the RD continuation and its full33255 runtime pins are unchanged. This reconciliation grants no new venom acquisition, mirroring, publication, numerical inference or scientific admission. The intake package retains its independent publication and receiving boundary; new current-base native and hosted receiving remain required."
+  ]
+}

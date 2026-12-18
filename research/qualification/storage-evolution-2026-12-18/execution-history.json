@@ -1,0 +1,79 @@
+[
+  {
+    "attempt": 1,
+    "command": ".venv/bin/python -u qualify_storage.py --output /workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-01",
+    "exit_code": 1,
+    "receipt": "run-01/receipt.json",
+    "receipt_sha256": "9e8bf0cb5b06b10024afbbd4223c35a6f6ec0021ff4950d196ae0ad5a013ae8a",
+    "script": "attempts/qualify_storage.attempt1.py",
+    "script_sha256": "1a71b79f3f8698955d853d86eab8afd03396cff0b271c402bc9eafefbaa5c145",
+    "result": {
+      "jsonl_manifest": "pass",
+      "duckdb_parquet_manifest": "pass",
+      "pyiceberg_sqlite": "pass",
+      "ducklake_local": "failed"
+    },
+    "repair": "Consume the scalar query result with fetchall before registering another Arrow table."
+  },
+  {
+    "attempt": 2,
+    "command": ".venv/bin/python -u qualify_storage.py --output /workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-02",
+    "exit_code": 1,
+    "receipt": "run-02/receipt.json",
+    "receipt_sha256": "00d288c9b43ee0cf9c14475e50d220004bb1d71b9971a372b5d3c94d16ead7c7",
+    "script": "attempts/qualify_storage.attempt2.py",
+    "script_sha256": "aef99b6de072551fa82caffbda25b7e855dab8f28ad3720720d62c32110a8834",
+    "result": {
+      "jsonl_manifest": "pass",
+      "duckdb_parquet_manifest": "pass",
+      "pyiceberg_sqlite": "pass",
+      "ducklake_local": "failed"
+    },
+    "repair": "Wrap time-travel table reads in subqueries before assigning SQL aliases."
+  },
+  {
+    "attempt": 3,
+    "command": ".venv/bin/python -u qualify_storage.py --output /workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-03",
+    "exit_code": 0,
+    "receipt": "run-03/receipt.json",
+    "receipt_sha256": "5ef89248a2cb20b80f6326e224a40248a4314eec991972ae008c6594f4cabe59",
+    "script": "attempts/qualify_storage.attempt3.py",
+    "script_sha256": "6f50272101f1b5e5b4d7674f0bbd84fd94462dbbc147f34fcbfe50de51a264d6",
+    "result": {
+      "jsonl_manifest": "pass",
+      "duckdb_parquet_manifest": "pass",
+      "pyiceberg_sqlite": "pass",
+      "ducklake_local": "pass"
+    },
+    "repair": "Independent review required explicit optimization refusal, environment and extension verification, argument validation and explicit Ruff checks; the original passing receipt remains unchanged."
+  },
+  {
+    "attempt": 4,
+    "command": ".venv/bin/python -u qualify_storage.py --output /workspace/scratch/4f67a8f15965/storage-candidate-experiment/run-04",
+    "exit_code": 0,
+    "receipt": "run-04/receipt.json",
+    "receipt_sha256": "f13677173584334495aeb650a22813bd663fe9c3987e1583438a37671191b8e4",
+    "script": "qualify_storage.py",
+    "script_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+    "environment": "environment.json",
+    "environment_sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d",
+    "requirements_sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db",
+    "result": {
+      "jsonl_manifest": "pass",
+      "duckdb_parquet_manifest": "pass",
+      "pyiceberg_sqlite": "pass",
+      "ducklake_local": "pass"
+    },
+    "controls_receipt": "controls-run04/receipt.json",
+    "controls_receipt_sha256": "0ca0bcc2be4f6468bf9616c808c4c1ebd0bb9cb4ce073e4a7b9135752fa81565",
+    "controls_result": {
+      "total": 13,
+      "all_passed": true,
+      "expected_rejections": 12,
+      "positive_portable_extension_override": 1
+    },
+    "ruff_receipt": "ruff-review.json",
+    "ruff_receipt_sha256": "30f170573dde0fd016ead804a9541508ba7beb2d4bc2601ec1b85432b9f65d37",
+    "repair": null
+  }
+]

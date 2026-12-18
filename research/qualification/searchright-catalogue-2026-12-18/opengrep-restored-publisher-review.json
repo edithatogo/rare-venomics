@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T08:38:12.432382+00:00",
+  "status": "independent_source_and_finding_review_accepted",
+  "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897",
+  "workflow_repository": "edithatogo/repository-standards",
+  "workflow_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+  "workflow_path": ".github/workflows/reusable-opengrep-sast.yml",
+  "engine_version": "1.33.1",
+  "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+  "command": [
+    "opengrep",
+    "scan",
+    "--json",
+    "--strict",
+    "--error",
+    "--config",
+    "p/python",
+    "--severity",
+    "WARNING",
+    "--severity",
+    "ERROR",
+    "tools/hf-release"
+  ],
+  "rule_selection_note": "The unchanged p/python registry selector is not an immutable whole-rulepack content pin. Both actual scans report the same SHA1 rule version w8TRoE7.",
+  "baseline_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "baseline_disposition_sha256": "bccece82c52b77b4f0e3df1c84170a154c781c351991db14338e8d41224d84ae",
+  "baseline_review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088",
+  "superseded_attempt": {
+    "path": "research/qualification/searchright-catalogue-2026-12-18/opengrep-review.json",
+    "sha256": "a2adb3c851de39bf3fb44615b8275a1663a32f807bbf1fad4f428ff509b45b47",
+    "reason": "Shared-publisher extension abandoned after hosted scientific requalification detected a frozen publisher hash dependency; this prior attempt is not current qualification."
+  },
+  "source_files": [
+    {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    }
+  ],
+  "baseline_scan": {
+    "report_sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90",
+    "scanner_exit_code": 1,
+    "scanned_paths": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py"
+    ],
+    "finding_count": 2,
+    "analysis_error_count": 0
+  },
+  "current_scan": {
+    "report_sha256": "9ad993832a1447496cfc851ae9fb1d1b5d2ed6e2e4a582be64c53e85b5cd2866",
+    "scanner_exit_code": 1,
+    "scanned_paths": [
+      "tools/hf-release/catalogue.py",
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py"
+    ],
+    "finding_count": 2,
+    "analysis_error_count": 0
+  },
+  "findings_identical_to_frozen_baseline": true,
+  "finding_sha256": [
+    "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+    "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2"
+  ],
+  "new_catalogue_findings": 0,
+  "positive_and_safe_controls": {
+    "positive": {
+      "exit_code": 1,
+      "stdout_bytes": 335,
+      "stderr_bytes": 0
+    },
+    "safe": {
+      "exit_code": 0,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0
+    }
+  },
+  "declaration_sha256": "00cbaef1ef09598137a5b4311c42b2b1d3c4aaad093361cf16b2819f63c9593b",
+  "qualification_limits": [
+    "The current scanner report covers only the exact three recorded production-source files.",
+    "Raw scanner findings remain local; this tracked summary retains exact identities and the review rationale.",
+    "Independent source/finding review is accepted for these exact bytes. The unchanged hosted exact-source/finding validator still must pass on the staged candidate."
+  ],
+  "independent_review": {
+    "reviewers": [
+      "root integration review",
+      "source_fact_check independent read-only review"
+    ],
+    "reviewed_declaration_sha256": "00cbaef1ef09598137a5b4311c42b2b1d3c4aaad093361cf16b2819f63c9593b",
+    "checks": [
+      "Recomputed engine, current production sources and actual raw report hashes.",
+      "Compared full finding objects against the frozen baseline; both unchanged original findings match exactly.",
+      "Inspected format-required Git blob SHA1 use alongside the unchanged SHA256 and byte-count validation.",
+      "Confirmed unchanged engine, registry rule selector, severity and raw failure policy; the added catalogue file has zero findings."
+    ],
+    "hosted_candidate_gate": "still required"
+  }
+}

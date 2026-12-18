@@ -140,6 +140,25 @@ class Contracts(unittest.TestCase):
                 "https://ftp.ncbi.nlm.nih.gov/geo/series/GSE132nnn/GSE132181/suppl/GSE132181_metadata.txt.gz"
             )
 
+    def test_blister_supplements_allow_only_reviewed_original_urls(self):
+        sources = (
+            ("PMC6563188.1", "toxins-11-00246-s001.zip"),
+            ("PMC8618272.1", "toxins-13-00800-s001.zip"),
+        )
+        for accession, filename in sources:
+            prefix = "https://pmc-oa-opendata.s3.amazonaws.com/"
+            url = f"{prefix}{accession}/{filename}"
+            publisher.validate_external_source(url)
+            for unreviewed in (
+                url + "?download=1",
+                url + "#other",
+                url.replace("https://", "http://", 1),
+                url.replace("s001.zip", "s002.zip"),
+                url.replace(accession, accession + "0"),
+            ):
+                with self.subTest(source=unreviewed), self.assertRaises(publisher.ReleaseError):
+                    publisher.validate_external_source(unreviewed)
+
     def test_exact_reviewed_remaining_small_original_urls(self):
         selections = (
             ("GSE191nnn", "GSE191274", "GSE191274_Raw_counts.txt.gz"),
