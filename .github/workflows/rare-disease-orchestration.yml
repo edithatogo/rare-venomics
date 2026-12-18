@@ -1,0 +1,249 @@
+name: Frozen rare-disease study orchestration
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Inventory dry run or exact retained private benchmark replay
+        type: choice
+        required: true
+        default: dry-run
+        options: [dry-run, execute-private]
+      target:
+        description: Existing approved device for private execution only
+        type: choice
+        required: true
+        default: macos-arm64
+        options: [macos-arm64, windows-x64, linux-x64]
+      hub_revision:
+        description: Optional immutable Hub commit; otherwise freeze the observed commit
+        type: string
+        required: false
+        default: ''
+      private_inventory:
+        description: Existing absolute private inventory path on the approved device
+        type: string
+        required: false
+        default: ''
+      private_inventory_sha256:
+        description: Independently reviewed private inventory SHA-256
+        type: string
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: rare-disease-orchestration-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  freeze:
+    if: github.repository_id == '1467227964' && github.repository == 'edithatogo/rare-venomics' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      inventory_sha256: ${{ steps.plan.outputs.inventory_sha256 }}
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Inspect registered immutable releases and freeze the plan
+        id: plan
+        shell: bash
+        env:
+          HUB_REVISION: ${{ inputs.hub_revision }}
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          inventory="$RUNNER_TEMP/rare-disease-hub-inventory.json"
+          output="$RUNNER_TEMP/rare-disease-plan"
+          args=()
+          if [ -n "$HUB_REVISION" ]; then
+            args+=(--hub-revision "$HUB_REVISION")
+          fi
+          if ! uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/studies_orchestrator.py inventory --out "$inventory" "${args[@]}"; then
+            # A failed optional release does not erase verified required arrivals.
+            # Malformed/global failures still fail the strict receipt parser below.
+            echo '::warning::Hub inspection retained failures; validating its partial inventory.'
+          fi
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/studies_orchestrator.py run --mode dry-run \
+            --hub-inventory "$inventory" --out "$output" \
+            --catalogue research/qualification/methylation-catalogue-2026-12-18/reconciliation.json \
+            --catalogue-sha256 0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25
+          uv run --no-project --python 3.15.2 python - <<'PY'
+          import hashlib
+          import os
+          from pathlib import Path
+          path = Path(os.environ["RUNNER_TEMP"]) / "rare-disease-plan/frozen-inventory.json"
+          with Path(os.environ["GITHUB_OUTPUT"]).open("a") as stream:
+              stream.write("inventory_sha256=" + hashlib.sha256(path.read_bytes()).hexdigest() + "\n")
+          PY
+      - name: Seal and receive the public graph and study output manifest
+        if: always()
+        shell: bash
+        env:
+          RUN_ID: rd-plan-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$RUNNER_TEMP/rare-disease-plan"
+          test -f "$output/run.json"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py finalize --run "$output" --run-id "$RUN_ID"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py verify --run "$output"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py index --run "$output" \
+            --output "$RUNNER_TEMP/rare-disease-summary-index.json"
+      - name: Retain public source inventory and explicit study holds
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: rare-disease-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/rare-disease-plan/
+            ${{ runner.temp }}/rare-disease-hub-inventory.json
+            ${{ runner.temp }}/rare-disease-summary-index.json
+            ${{ runner.temp }}/rare-disease-hub-inventory.json.whole-release.json
+          if-no-files-found: error
+          retention-days: 14
+
+  strict-gate:
+    needs: freeze
+    if: inputs.mode == 'execute-private'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Require successful Strict CI on exact current main
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_REVISION: ${{ github.sha }}
+        run: >-
+          uv run --no-project --python 3.15.2 python scripts/publisher_strict_gate.py
+          --source-revision "$SOURCE_REVISION"
+          --receipt "$RUNNER_TEMP/rare-disease-strict-gate.json"
+      - name: Retain exact-main gate outcome
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: rare-disease-strict-gate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rare-disease-strict-gate.json
+          if-no-files-found: error
+          retention-days: 14
+
+  private-replay:
+    needs: [freeze, strict-gate]
+    if: inputs.mode == 'execute-private' && github.repository_id == '1467227964' && github.repository == 'edithatogo/rare-venomics' && github.ref == 'refs/heads/main'
+    runs-on: ${{ fromJSON(inputs.target == 'macos-arm64' && '["self-hosted","macOS","ARM64","rare-omics-local"]' || inputs.target == 'windows-x64' && '["self-hosted","Windows","X64","rare-omics-local"]' || '["self-hosted","Linux","X64","rare-omics-local"]') }}
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+          # Preserve ignored private QC caches across identical reviewed runs.
+          clean: false
+          path: rare-disease-orchestration
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive the frozen public plan from this run
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: rare-disease-plan-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/rare-disease-frozen-plan
+      - name: Preprocess cohorts, replay benchmark and evaluate ordered study gates
+        working-directory: rare-disease-orchestration
+        shell: bash
+        env:
+          PRIVATE_INVENTORY: ${{ inputs.private_inventory }}
+          PRIVATE_INVENTORY_SHA256: ${{ inputs.private_inventory_sha256 }}
+          FROZEN_SHA256: ${{ needs.freeze.outputs.inventory_sha256 }}
+          OPENBLAS_NUM_THREADS: '1'
+          OMP_NUM_THREADS: '1'
+        run: |
+          set -euo pipefail
+          umask 077
+          args=()
+          if [ -n "$PRIVATE_INVENTORY" ] && [ -n "$PRIVATE_INVENTORY_SHA256" ]; then
+            args+=(--private-inventory "$PRIVATE_INVENTORY" \
+              --private-inventory-sha256 "$PRIVATE_INVENTORY_SHA256")
+          fi
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/studies_orchestrator.py run --mode execute-private \
+            --frozen-inventory "$RUNNER_TEMP/rare-disease-frozen-plan/rare-disease-plan/frozen-inventory.json" \
+            --frozen-inventory-sha256 "$FROZEN_SHA256" \
+            --out "$RUNNER_TEMP/rare-disease-public-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" \
+            "${args[@]}"
+      - name: Seal the public status projection after the private attempt
+        if: always()
+        working-directory: rare-disease-orchestration
+        shell: bash
+        env:
+          RUN_ID: rd-private-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$RUNNER_TEMP/rare-disease-public-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          test -f "$output/run.json"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py finalize --run "$output" --run-id "$RUN_ID"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py verify --run "$output"
+          uv run --project tools/hf-release --frozen --python 3.15.2 python \
+            scripts/rare_disease_batch.py index --run "$output" \
+            --output "$RUNNER_TEMP/rare-disease-private-status-index.json"
+      - name: Retain public status projection only
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: rare-disease-status-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/run.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/preprocessing.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/benchmark.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/T*.receipt.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/T*.inputs.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/frozen-inventory.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/input-inventory.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/graph.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/study-definitions.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/environment.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/result.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/output-manifest.json
+            ${{ runner.temp }}/rare-disease-public-${{ github.run_id }}-${{ github.run_attempt }}/studies/
+            ${{ runner.temp }}/rare-disease-private-status-index.json
+          if-no-files-found: error
+          retention-days: 14

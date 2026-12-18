@@ -1,0 +1,75 @@
+{
+  "benchmark": {
+    "reason_codes": [
+      "dry_run_does_not_replay_benchmark"
+    ],
+    "status": "held"
+  },
+  "freeze_id": "2ffb7380e5244f8862fbea1a8ed99a57a48f176653ba45a074192b7d893fcfd7",
+  "mode": "dry-run",
+  "publication_enabled": false,
+  "schema_version": 1,
+  "scientific_promotion": false,
+  "status": "dry_run_complete",
+  "studies": {
+    "T02": {
+      "canonical_hold_reasons": {
+        "E2": "The frozen three GSE97362 discovery models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. This generic planned-science adapter remains inactive and does not rerun or publish private effects. Additional age-sensitive, regional, pathway or classifier arms require their separate source, support and prospective protocol decisions; this continuation admits none.",
+        "E3": "The frozen three GSE116300 replication models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. GSE218186 remains a conditional EPIC candidate; regional, pathway and other extensions retain their independent admission and frozen-family conditions. This generic planned-science adapter remains inactive and does not repeat completed transfer automatically."
+      },
+      "input_sha256": "c0997411431320773e3c78c4f15e185da2ffd32a7737ea038b8643cb5cb79a23",
+      "reason_codes": [
+        "required_cohort:GSE116300:held",
+        "required_cohort:GSE97362:held",
+        "accepted_kabuki_benchmark_not_replayed",
+        "evidence_design:E2:held",
+        "required_stage:E0:held",
+        "consumer:E2:planned_science_not_executable",
+        "evidence_design:E3:held",
+        "consumer:E3:planned_science_not_executable"
+      ],
+      "scientific_promotion": false,
+      "status": "held",
+      "track": "T02"
+    },
+    "T03": {
+      "canonical_hold_reasons": {
+        "E4": "Source and disease-specific admission, shared-control method acceptance, practical margins and N1 remain unresolved; small corroboration is not presumed independent replication."
+      },
+      "input_sha256": "6b4b268f485a47ba70bac7dadad05a15baec10028f96f00f2e76f5581eb2fef0",
+      "reason_codes": [
+        "required_cohort:GSE74432:held",
+        "accepted_kabuki_benchmark_not_replayed",
+        "evidence_design:E4:held",
+        "milestone:T02.results:in_progress",
+        "required_stage:E0:held",
+        "required_stage:E2:held",
+        "required_stage:E3:held",
+        "consumer:E4:planned_science_not_executable"
+      ],
+      "scientific_promotion": false,
+      "status": "held",
+      "track": "T03"
+    },
+    "T04": {
+      "canonical_hold_reasons": {
+        "E5": "The conditional model comparison needs admitted independent studies, frozen train/test boundaries and current N0/N1; no network/model execution is selected yet."
+      },
+      "input_sha256": "0976b68a24320ce086cfd1a6541c63216a1038d4cee89efcfb6f9cef05a6c7f3",
+      "reason_codes": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "evidence_design:E5:held",
+        "milestone:T03.results:planned",
+        "milestone:T02.results:in_progress",
+        "required_stage:E0:held",
+        "required_stage:E2:held",
+        "required_stage:E3:held",
+        "required_stage:E4:held",
+        "consumer:E5:planned_science_not_executable"
+      ],
+      "scientific_promotion": false,
+      "status": "held",
+      "track": "T04"
+    }
+  }
+}

@@ -1,0 +1,418 @@
+{
+  "schema_version": 2,
+  "review_id": "rare-disease-study-pipeline-2026-12-18",
+  "candidate_revision": "working_tree_on_5c9d027750c4e8ea50f9fd051286c4c5302115e7_with_exact_source_hashes_in_validation",
+  "scope": "Engineering catalogue reconciliation, source/sample evidence graph, canonical study-design checks, integration into existing PR383 scheduler, repaired accepted benchmark receipt chain, immutable manifests and separate batch index. No new scientific admission, inference or publication.",
+  "execution_mode": "actual_separate_agent_reviews_with_parent_integration",
+  "reviewers": [
+    {
+      "agent": "/root",
+      "role_ids": [
+        "R03",
+        "R05",
+        "R06"
+      ],
+      "scope": "Independent review of catalogue contribution and integration; batch author, not independent batch reviewer."
+    },
+    {
+      "agent": "/root/catalogue",
+      "role_ids": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R06"
+      ],
+      "scope": "Independent graph/design and repaired benchmark-receipt-chain review; catalogue author, not independent catalogue reviewer."
+    },
+    {
+      "agent": "/root/study_design",
+      "role_ids": [
+        "R04",
+        "R05",
+        "R06"
+      ],
+      "scope": "Independent batch and integration receiving review with authored adversarial tests; graph and bounded benchmark repair author, not independent reviewer of those contributions."
+    },
+    {
+      "agent": "/root/landing",
+      "role_ids": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Separate source/claim/link audit of README received through PR382; private retained-file recovery and runtime attempts, no accepted fresh scientific execution."
+    }
+  ],
+  "model_context": "Separate agent contexts inheriting the active model; no claim of independent human or journal peer review.",
+  "findings": [
+    {
+      "id": "RD-C01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "A duplicate of an unexecuted planned copy was initially treated as already preserved.",
+      "evidence": [
+        "scripts/tests/test_methylation_catalogue_reconcile.py::test_missing_approved_file_and_duplicate_planned_content"
+      ],
+      "observation": "A duplicate of an unexecuted planned copy was initially treated as already preserved.",
+      "interpretation": "Separate verified duplicate skips from reuse_after_planned_copy and bind the prerequisite.",
+      "recommended_action": "Separate verified duplicate skips from reuse_after_planned_copy and bind the prerequisite.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-C02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Incomplete tree evidence could support a missing-file decision.",
+      "evidence": [
+        "scripts/tests/test_methylation_catalogue_reconcile.py::test_incomplete_tree_and_unpinned_metadata_rejected"
+      ],
+      "observation": "Incomplete tree evidence could support a missing-file decision.",
+      "interpretation": "Require hasMore=false and reject truncated=true.",
+      "recommended_action": "Require hasMore=false and reject truncated=true.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-C03",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "A negative venomics label review could survive a changed registry.",
+      "evidence": [
+        "scripts/tests/test_methylation_catalogue_reconcile.py::test_changed_venomics_labels_require_new_review"
+      ],
+      "observation": "A negative venomics label review could survive a changed registry.",
+      "interpretation": "Bind the bounded negative review to exact reviewed registry bytes.",
+      "recommended_action": "Bind the bounded negative review to exact reviewed registry bytes.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-G01",
+      "role_id": "R01",
+      "severity": "major",
+      "claim_or_check": "Present files alone did not exclude incorrect Kabuki case/control or assay contexts.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_graph.py::test_canonical_non_kabuki_unknown_covariates_and_non_methylation_are_held",
+        "scripts/tests/test_rare_disease_graph.py::test_canonical_design_holds_mixed_or_unqualified_source_context"
+      ],
+      "observation": "Present files alone did not exclude incorrect Kabuki case/control or assay contexts.",
+      "interpretation": "Require frozen disease/native-control, blood, platform and measurement-verification contexts; source metadata is not admission.",
+      "recommended_action": "Require frozen disease/native-control, blood, platform and measurement-verification contexts; source metadata is not admission.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-G02",
+      "role_id": "R04",
+      "severity": "major",
+      "claim_or_check": "Unknown required covariates could silently become one factor level.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_graph.py::test_canonical_missing_covariate_does_not_export_unmatched_matrix_rows",
+        "scripts/tests/test_rare_disease_graph.py::test_epic_no_sex_design_does_not_acquire_an_unplanned_sex_gate"
+      ],
+      "observation": "Unknown required covariates could silently become one factor level.",
+      "interpretation": "Hold unknown required sex, but do not impose sex on a registered EPIC design without that covariate.",
+      "recommended_action": "Hold unknown required sex, but do not impose sex on a registered EPIC design without that covariate.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-G03",
+      "role_id": "R02",
+      "severity": "major",
+      "claim_or_check": "Overlap in an unused optional cohort could block an unrelated comparison.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_graph.py::test_optional_cohort_overlap_cannot_block_discovery_or_other_replication"
+      ],
+      "observation": "Overlap in an unused optional cohort could block an unrelated comparison.",
+      "interpretation": "Scope independence to the actual comparison and preserve primary cohorts independently.",
+      "recommended_action": "Scope independence to the actual comparison and preserve primary cohorts independently.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-B01",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "A linked staging output could mutate the immutable run.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_batch.py::test_staging_cannot_change_immutable_run_via_direct_or_linked_output"
+      ],
+      "observation": "A linked staging output could mutate the immutable run.",
+      "interpretation": "Reject linked paths and require staging/index outputs outside the immutable run.",
+      "recommended_action": "Reject linked paths and require staging/index outputs outside the immutable run.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-B02",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Readback did not cross-bind graph input identity to retained inventory bytes.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_batch.py::test_resealed_graph_cannot_bind_a_different_input_inventory"
+      ],
+      "observation": "Readback did not cross-bind graph input identity to retained inventory bytes.",
+      "interpretation": "Check both exact-byte and canonical inventory hashes before accepting a run.",
+      "recommended_action": "Check both exact-byte and canonical inventory hashes before accepting a run.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-B03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Boolean schema_version could be accepted as integer version one.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_batch.py::test_cross_bindings_and_unsupported_run_schema_reject"
+      ],
+      "observation": "Boolean schema_version could be accepted as integer version one.",
+      "interpretation": "Require type(schema_version) is int.",
+      "recommended_action": "Require type(schema_version) is int.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-B04",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "The general path helper rejected the static workflow source path, preventing a real dry run.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_batch.py::test_actual_public_inventory_readback_preserves_holds_and_no_false_execution"
+      ],
+      "observation": "The general path helper rejected the static workflow source path, preventing a real dry run.",
+      "interpretation": "Validate only the exact registered .github workflow path with canonical no-link checks; retain general strict path behavior.",
+      "recommended_action": "Validate only the exact registered .github workflow path with canonical no-link checks; retain general strict path behavior.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-M01",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "The repository has no literal numbered Studies1-3.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_graph.py::test_all_canonical_stages_and_owner_confirmed_sequence_are_preserved"
+      ],
+      "observation": "The repository has no literal numbered Studies1-3.",
+      "interpretation": "Apply the owner-confirmed existing canonical sequence T02/E2-E3, T03/E4, T04/E5 without creating numbered aliases.",
+      "recommended_action": "Apply the owner-confirmed existing canonical sequence T02/E2-E3, T03/E4, T04/E5 without creating numbered aliases.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-H01",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Public preparation is not raw preprocessing, actual replay or scientific inference.",
+      "evidence": [
+        "scripts/rare_disease_batch.py",
+        "research/qualification/kabuki-cpg-completion-2026-12-10.json"
+      ],
+      "observation": "Public preparation is not raw preprocessing, actual replay or scientific inference.",
+      "interpretation": "Retain explicit held outcomes; use existing private admission/runtime/receiving paths.",
+      "recommended_action": "Retain explicit held outcomes; use existing private admission/runtime/receiving paths.",
+      "status": "held"
+    },
+    {
+      "id": "RD-H02",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Full native-hook and current hosted receiving gates are not established by focused tests.",
+      "evidence": [
+        "research/ci-plan.md",
+        "AGENTS.md"
+      ],
+      "observation": "Full native-hook and current hosted receiving gates are not established by focused tests.",
+      "interpretation": "Stage the bounded candidate as draft and retain full native/current-base receiving obligations.",
+      "recommended_action": "Stage the bounded candidate as draft and retain full native/current-base receiving obligations.",
+      "status": "held"
+    },
+    {
+      "id": "RD-R01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "The retained outer execution receipt was confused with the native wrapper receipt.",
+      "evidence": [
+        "scripts/tests/test_kabuki_benchmark_replay.py"
+      ],
+      "observation": "The retained outer execution receipt was confused with the native wrapper receipt.",
+      "interpretation": "Require completion to outer execution to native wrapper to complete numerical output hashes, including session information. Preserve original N1/admission pins and all three models/twelve cells.",
+      "recommended_action": "Require completion to outer execution to native wrapper to complete numerical output hashes, including session information. Preserve original N1/admission pins and all three models/twelve cells.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-I01",
+      "role_id": "R03",
+      "severity": "major",
+      "claim_or_check": "File presence alone could promote an unverified catalogue object.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_integration.py"
+      ],
+      "observation": "File presence alone could promote an unverified catalogue object.",
+      "interpretation": "Require exact repository/path/hash/size, immutable-LFS verification tier and skip_exact disposition before the frozen catalogue cohort is verified.",
+      "recommended_action": "Require exact repository/path/hash/size, immutable-LFS verification tier and skip_exact disposition before the frozen catalogue cohort is verified.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-I02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Required catalogue holds could be checked after dispatching private adapters.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_integration.py"
+      ],
+      "observation": "Required catalogue holds could be checked after dispatching private adapters.",
+      "interpretation": "Evaluate required T02 catalogue holds before private dispatch while keeping optional cohort failures scoped.",
+      "recommended_action": "Evaluate required T02 catalogue holds before private dispatch while keeping optional cohort failures scoped.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-I03",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Altered derived design exports could be sealed with an otherwise consistent manifest.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_integration.py"
+      ],
+      "observation": "Altered derived design exports could be sealed with an otherwise consistent manifest.",
+      "interpretation": "Regenerate the complete frozen graph/design exports in a separate temporary directory and compare exact paths and bytes before finalization.",
+      "recommended_action": "Regenerate the complete frozen graph/design exports in a separate temporary directory and compare exact paths and bytes before finalization.",
+      "status": "resolved"
+    },
+    {
+      "id": "RD-I04",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "A public run summary could be relabeled as passed.",
+      "evidence": [
+        "scripts/tests/test_rare_disease_integration.py"
+      ],
+      "observation": "A public run summary could be relabeled as passed.",
+      "interpretation": "Require mode-specific dry_run_complete or held status and recompute canonical stage dispositions; reject scientific promotion and sample-bearing public projections.",
+      "recommended_action": "Require mode-specific dry_run_complete or held status and recompute canonical stage dispositions; reject scientific promotion and sample-bearing public projections.",
+      "status": "resolved"
+    }
+  ],
+  "adversarial_findings": [
+    "RD-C01",
+    "RD-C02",
+    "RD-C03",
+    "RD-G01",
+    "RD-G02",
+    "RD-G03",
+    "RD-B01",
+    "RD-B02",
+    "RD-B03",
+    "RD-B04",
+    "RD-R01",
+    "RD-I01",
+    "RD-I02",
+    "RD-I03",
+    "RD-I04"
+  ],
+  "strongest_alternative_explanation": "A graph and consistent stored hashes can describe preserved files while the intended biological design remains inadmissible; metadata consistency and synthetic test success do not establish real-cohort identity, QC, independence or scientific effect.",
+  "attempted_falsification": {
+    "executed": [
+      "malformed and incomplete Hub metadata",
+      "planned-copy duplicate confusion",
+      "changed assay-label registry",
+      "disease/platform confounding",
+      "repeated people/specimens/families",
+      "uncertain identity links",
+      "incorrect Kabuki/control labels",
+      "unknown required covariates",
+      "optional cohort interference",
+      "linked/traversal outputs",
+      "altered/missing/additional run objects",
+      "cross-bound graph identity changes",
+      "false execution and estimate claims",
+      "wrong release destination and exact-file review hashes",
+      "wrong outer/native receipt layer",
+      "omitted retained session comparison",
+      "unverified catalogue presence",
+      "required catalogue hold before private dispatch",
+      "mutated derived design exports",
+      "forged public run status",
+      "sample-bearing public projection"
+    ],
+    "not_executed_in_public_adapter": [
+      "new raw molecular preprocessing",
+      "fresh native scientific fits",
+      "clinical validation",
+      "automatic Hub upload"
+    ]
+  },
+  "decision": "stage_existing_draft_after_focused_checks_with_full_repository_native_and_scientific_holds",
+  "decision_impact": "125 focused tests and scoped static/contract checks passed. Full local verification failed, so this remains an API-staged draft for exact current-base native-hook and hosted receiving; no merge, milestone promotion, fresh scientific result or publication is certified.",
+  "limitations": [
+    "Exact source hashes and all observed command outcomes are retained in validation.json.",
+    "Hub molecular verification used immutable LFS hash/size metadata, not fresh binary byte readback.",
+    "The current public evidence graph has zero sample rows and cannot supply historical private inference inputs.",
+    "Private QC and replay adapters exist, but their presence and synthetic tests do not establish actual private execution.",
+    "Fresh QC and retained M/design benchmark replay are separate branches; fresh QC does not automatically admit a new inference candidate.",
+    "E4/E5/E6 remain held where no executable frozen design is registered.",
+    "All three retained Kabuki model inputs were restored; full-scale runtime qualification, actual replay and new admission remain held after recorded failures and the existing memory floor.",
+    "Full repository/native-hook/hosted/receiving-main acceptance is outstanding. Separate agents are not independent human or journal reviewers."
+  ],
+  "evidence": [
+    {
+      "path": "scripts/methylation_catalogue_reconcile.py",
+      "sha256": "57b824b54793956b6e43b6124733c2be330deed47b950595fac7e346d0d821ce"
+    },
+    {
+      "path": "scripts/rare_disease_graph.py",
+      "sha256": "054e33a3a85c5c37ed07b7778d943c33e975ff4e3cdafc64f3943d66e5fb97bf"
+    },
+    {
+      "path": "scripts/rare_disease_batch.py",
+      "sha256": "7690c5a48dfea0147defe5b4e589b1a0a3a682b33c2420a37b4878f0eb29db6f"
+    },
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "sha256": "b8a85ea227cf0fb79e57cdcda042c8fccc8a0d395adbe4def10c3f524c70c7cd"
+    },
+    {
+      "path": "scripts/cohort_qc_orchestration.py",
+      "sha256": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0"
+    },
+    {
+      "path": "scripts/kabuki_benchmark_replay.py",
+      "sha256": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3"
+    },
+    {
+      "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+      "sha256": "a1d1dd1a378ede75758262c423e8fea5f02122161605554bef3b44b949ae5d5a"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_graph.py",
+      "sha256": "4190e1b88692f374418054381a75bb319d1152df38a8fb19317e7a205b291e6d"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_batch.py",
+      "sha256": "9d446a3543e51ab79ee4f83e2576d1c87a255ce2edd18a8121733b1ae163466c"
+    },
+    {
+      "path": "scripts/tests/test_studies_orchestrator.py",
+      "sha256": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c"
+    },
+    {
+      "path": "scripts/tests/test_cohort_qc_orchestration.py",
+      "sha256": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d"
+    },
+    {
+      "path": "scripts/tests/test_kabuki_benchmark_replay.py",
+      "sha256": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27"
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_integration.py",
+      "sha256": "e50206e4383ddb8fad6cc707b19dfd68d724beccec945fac6f7f6e1d352e728c"
+    },
+    {
+      "path": ".github/workflows/rare-disease-orchestration.yml",
+      "sha256": "b92fd6f2af75513279e3ce5e1973d144fec24e2f11eb5019d2e8608445380573"
+    }
+  ],
+  "final_read_only_receiving_review": {
+    "reviewer": "/root/study_design",
+    "base_revision": "d1bf48ac3deb6ae087a94af6d2be2cc2d6b25ef7",
+    "staging_parent": "5c9d027750c4e8ea50f9fd051286c4c5302115e7",
+    "original_PR383_paths_preserved": 24,
+    "new_paths_reviewed": 15,
+    "main_README_and_dense_retrieval_unchanged": true,
+    "sole_orchestration_workflow": ".github/workflows/rare-disease-orchestration.yml",
+    "new_implementation_blockers": [],
+    "acceptance_blocker": "Full verifier failed; exact native-hook, hosted and receiving-main gates remain required.",
+    "additional_tests_run": false
+  }
+}
