@@ -197,6 +197,17 @@ wrapper hashes then bind `receipt.local.json` and the native outputs; the
 outer execution hash must never be substituted for the wrapper hash. Exact
 session information is compared alongside the full result families.
 
+The retained-benchmark inventory keeps `schema_version: 1`. Each model may
+also supply `transfer_review: {path, sha256}`. Use that locator for recovered
+accepted evidence: the immutable completion pins the independent review,
+which pins the exact producer receipt. The review summaries must equal the
+completion summaries; fresh producer summaries must equal the retained
+producer summaries. Their last-bit arithmetic representations can differ.
+This adds no tolerance and preserves the review's original arithmetic bound.
+Without this locator, the existing exact producer-to-completion summary gate
+still applies. Portable receiving copies and rechecks the original review
+bytes, and every full transfer table must still reproduce exactly.
+
 The [catalogue and graph increment][graph-increment] supplies the reviewed
 inventory digest, separate evidence graph, canonical design exports and
 immutable output manifest. Its finalizer receives the existing scheduler's
@@ -279,3 +290,15 @@ from orchestration or a green engineering check.
 [graph-increment]: ../qualification/study-pipeline-2026-12-18/README.md
 [benchmark]: ../qualification/kabuki-cpg-completion-2026-12-10.json
 [protocol]: ../qualification/first-science-2026-12-10/protocol.md
+
+## Public bundle admission
+
+The existing `admitted-bundle-check` command validates public bundle metadata.
+It requires a 64-character hexadecimal SHA-256 protocol digest and non-empty
+native-control identity lists. Missing or empty identities fail even when a
+shared-control guard is declared. This check does not verify protocol contents,
+establish biological independence, qualify covariance or freeze N1. Empirical
+E4/E5 execution still requires reviewed cohort admission, the frozen analysis
+family, justified margins, actual covariance and uncertainty, and independent
+splits. Passing this metadata check does not promote either study or authorise
+publication.
