@@ -1,0 +1,78 @@
+{
+  "actual_shared_suite_failures": 1,
+  "actual_shared_suite_skips": 5,
+  "actual_shared_suite_tests": 2139,
+  "artifact_id": 17205859487,
+  "artifact_sha256": "9eb7e13dc5a0874dfd8923472df79f737f1f579fc7fb17915d953af4e18ee666",
+  "author_validation": {
+    "before_repair_hosted_failure_reproduced": true,
+    "environments": [
+      "local",
+      "hosted_main_push",
+      "hosted_pull_request"
+    ],
+    "format": "passed_no_cache",
+    "ruff": "passed_no_cache",
+    "skips": 0,
+    "strict_pyright": "passed",
+    "test_executions": 90,
+    "tests_per_environment": 30
+  },
+  "failed_check": "harness-tests",
+  "failed_harness_log_sha256": "d9f0906b2650cd01c6f786eb0f588a80d39141e043c5e7ec3de0e3170ba91f37",
+  "failed_receipt": "hosted-harness-attempt.json",
+  "failed_receipt_sha256": "53ecad08d92ab0c8b438388ebaef4c5c2edfb2344c301af94fe29aadd9f1f190",
+  "failed_test": "SourceAndBundleTests.test_private_route_and_output_path_guards",
+  "failure_run": "https://github.com/edithatogo/rare-venomics/actions/runs/50251889948/job/154989149101",
+  "finding": "EG-F08",
+  "independent_review": {
+    "all_five_passed": true,
+    "inherited_environment_restored": true,
+    "production_files_unchanged": true,
+    "remaining_findings": [],
+    "reviewed_own_change": false,
+    "reviewer": "study_sources",
+    "targeted_method_environments": [
+      "local_unset",
+      "hosted_push",
+      "hosted_pull_request",
+      "self_hosted_pull_request",
+      "self_hosted_dispatch"
+    ]
+  },
+  "integrated_validation": {
+    "bundle_files_byte_identical": 62,
+    "environment": "GitHub hosted pull-request variables",
+    "exit_code": 0,
+    "focused_tests": 72,
+    "log_sha256": "9728973ce2bba7c20df88c842c71a2dd97ca30032766d87bc08f22b1c0a6f1e0",
+    "public_bootstrap_exit": 2
+  },
+  "limitations": [
+    "Environment declarations exist only inside synthetic unit fixtures; production route enforcement, its order and workflow environment remain unchanged.",
+    "The failed hosted run remains failed; a new current-candidate installed-hook replay and full hosted checks are required before receiving."
+  ],
+  "observation": "A synthetic test inherited hosted execution variables and expected the later ignored-data/silver path error. The production route guard correctly rejected hosted execution first.",
+  "previous_test_sha256": "d3ee552743b2c92963e7018339372e519a87bd3eefbea7ce31af471643558e18",
+  "receiving_integration": {
+    "current_test_sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1",
+    "difference_from_independently_reviewed_test": "Only the concurrent explanatory comment was retained; executable AST is identical.",
+    "historical_remote_repair_receipt": "hosted-route-test-repair.json",
+    "parent": "521f5e4bc1e563ed16b6e040ae35e309df008d14"
+  },
+  "repair": "Only the fixture now declares a local context for the path check. Three fully specified negative cases independently cover a hosted runner, PR event and PR ref, and assert that no output directory is created. The local held-private result remains required.",
+  "repaired_test_sha256": "504aaaa942f13fa3393384a596f9bbec01ec2c122a475147cb00fd940f5f91e6",
+  "schema_version": 1,
+  "source_parent": "2a14414eb4891047d6444966f16bec5853f71f58",
+  "test_path": "scripts/tests/test_study_evidence_graph.py",
+  "unchanged_production": [
+    {
+      "path": "scripts/study_evidence_graph.py",
+      "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865"
+    },
+    {
+      "path": "scripts/cohort_native_qc.py",
+      "sha256": "7ef70bf2bba3c5bb367e2906a80c37fab080fb9843fd3d850d3cf55556920815"
+    }
+  ]
+}

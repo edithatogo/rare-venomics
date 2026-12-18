@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from huggingface_hub import HfApi
 
 PROFILE = "research/registries/searchright-catalogue-profile.json"
+SOURCE_REPOSITORY = "https://github.com/edithatogo/rare-venomics"
 CODE_PATHS = [
     PROFILE,
     receiver.COLLECTION_PATH,
@@ -33,6 +34,40 @@ CODE_PATHS = [
     ".github/workflows/catalogue-source-refresh.yml",
     ".github/workflows/publish-hf.yml",
 ]
+
+
+def assert_catalogue_checkout(root: Path, source_revision: str) -> None:
+    """Bind the adapter and its fixed inputs without altering the frozen publisher."""
+    root = root.resolve()
+    receiver.sha(source_revision, 40)
+    if root != ROOT.resolve():
+        raise pub.ReleaseError("publication code must belong to the reviewed checkout")
+    for name in CODE_PATHS:
+        if not pub.local_path(root, name).is_file():
+            raise pub.ReleaseError("reviewed catalogue input is not a regular file")
+    for module, name in (
+        (pub, "tools/hf-release/publisher.py"),
+        (receiver, "scripts/searchright_catalogue_receive.py"),
+    ):
+        location = module.__file__
+        if location is None or Path(location).resolve() != pub.local_path(root, name):
+            raise pub.ReleaseError("imported publication code is outside the reviewed checkout")
+    actual = subprocess.check_output(
+        ["git", "-C", str(root), "rev-parse", "HEAD"], text=True
+    ).strip()
+    if actual != source_revision:
+        raise pub.ReleaseError("reviewed source revision differs from checkout")
+    subprocess.run(
+        ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", *CODE_PATHS],
+        check=True,
+        stdout=subprocess.DEVNULL,
+    )
+    changed = subprocess.check_output(
+        ["git", "-C", str(root), "status", "--porcelain", "--", *CODE_PATHS], text=True
+    )
+    if changed:
+        raise pub.ReleaseError("reviewed catalogue inputs have uncommitted changes")
+    subprocess.run(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"], check=True)
 
 
 def validate_bundle(
@@ -92,7 +127,8 @@ def publish_catalogue(
             "status": "dry_run_verified",
             "role": "discovery_catalogue",
             "release_id": manifest["release_id"],
-            "source_repository": manifest.get("source_repository", pub.REPOSITORY),
+            "source_repository": SOURCE_REPOSITORY,
+            "publisher_source_repository": manifest.get("source_repository", pub.REPOSITORY),
             "source_revision": source_revision,
             "scientific_admission": False,
             "objects": [
@@ -102,11 +138,7 @@ def publish_catalogue(
         }
     )
     if upload:
-        if root.resolve() != ROOT.resolve():
-            raise pub.ReleaseError("publication code must belong to the reviewed checkout")
-        pub.assert_reviewed_checkout(root, source_revision, CODE_PATHS)
-        # Imported helpers are trusted repository code, including transitive imports.
-        subprocess.run(["git", "-C", str(root), "diff", "--quiet", "HEAD", "--"], check=True)
+        assert_catalogue_checkout(root, source_revision)
         export, _ = receiver.load(bundle / "source-export.json", max_bytes=receiver.MAX_EXPORT)
         sources = [receiver.mapping(item) for item in receiver.sequence(export["sources"])]
         if not any(source["status"] == "complete" for source in sources):

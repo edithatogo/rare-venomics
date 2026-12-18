@@ -111,6 +111,16 @@ class CataloguePublicationTests(unittest.TestCase):
         self.addCleanup(location.stop)
         self.receiver = self.catalogue.receiver
         self.publisher = self.catalogue.pub
+        self.module_locations = (
+            (self.catalogue, "tools/hf-release/catalogue.py"),
+            (self.publisher, "tools/hf-release/publisher.py"),
+            (self.receiver, "scripts/searchright_catalogue_receive.py"),
+            (sys.modules["experiment_pipeline"], "scripts/experiment_pipeline.py"),
+        )
+        for module, relative in self.module_locations:
+            location = mock.patch.object(module, "__file__", str(self.root / relative))
+            location.start()
+            self.addCleanup(location.stop)
         self.profile_path = self.root / self.catalogue.PROFILE
         self.collection_path = self.root / self.receiver.COLLECTION_PATH
         self.git("init", "-q")
@@ -380,14 +390,14 @@ class CataloguePublicationTests(unittest.TestCase):
     def test_upload_requires_running_code_and_clean_reviewed_checkout(self):
         self.live_inputs()
         self.make_bundle()
-        self.publisher.assert_reviewed_checkout(self.root, self.revision, self.catalogue.CODE_PATHS)
+        self.catalogue.assert_catalogue_checkout(self.root, self.revision)
         path = self.root / "scripts/experiment_pipeline.py"
         path.write_text(path.read_text() + "\n# changed after review\n")
-        with self.assertRaisesRegex(ValueError, "not clean"):
+        with self.assertRaisesRegex(ValueError, "uncommitted changes"):
             self.publish(upload=True)
         self.git("restore", "--", "scripts/experiment_pipeline.py")
-        with self.assertRaisesRegex(ValueError, "HEAD differs"):
-            self.publisher.assert_reviewed_checkout(self.root, "f" * 40, self.catalogue.CODE_PATHS)
+        with self.assertRaisesRegex(ValueError, "source revision differs"):
+            self.catalogue.assert_catalogue_checkout(self.root, "f" * 40)
         other = self.work / "different-checkout"
         shutil.copytree(self.root, other)
         with self.assertRaises(ValueError):
@@ -398,28 +408,70 @@ class CataloguePublicationTests(unittest.TestCase):
             self.assertRaisesRegex(ValueError, "code must belong to the reviewed checkout"),
         ):
             self.publish(upload=True)
+        for module, relative in self.module_locations[1:3]:
+            for location in (str(ROOT / relative), None):
+                with (
+                    self.subTest(imported_module=relative, location=location),
+                    mock.patch.object(module, "__file__", location),
+                    self.assertRaisesRegex(ValueError, "imported publication code is outside"),
+                ):
+                    self.catalogue.assert_catalogue_checkout(self.root, self.revision)
         self.assertEqual(self.hub.commits, [])
 
     def test_reviewed_checkout_rejects_invalid_untracked_linked_and_non_git_inputs(self):
         self.make_bundle()
-        for revision, paths in (("main", self.catalogue.CODE_PATHS), (self.revision, [])):
-            with self.subTest(revision=revision, paths=bool(paths)), self.assertRaises(ValueError):
-                self.publisher.assert_reviewed_checkout(self.root, revision, paths)
-        untracked = self.root / "untracked.txt"
-        untracked.write_text("unreviewed\n")
-        with self.assertRaisesRegex(ValueError, "validation failed"):
-            self.publisher.assert_reviewed_checkout(self.root, self.revision, [untracked.name])
-        linked = self.root / "linked.txt"
-        linked.symlink_to(untracked)
-        with self.assertRaises(ValueError):
-            self.publisher.assert_reviewed_checkout(self.root, self.revision, [linked.name])
-        with self.assertRaisesRegex(ValueError, "validation failed"):
-            self.publisher.assert_reviewed_checkout(self.work, self.revision, ["export.json"])
+        for revision in ("main", "", "F" * 40):
+            with self.subTest(revision=revision), self.assertRaises(ValueError):
+                self.catalogue.assert_catalogue_checkout(self.root, revision)
 
-    def test_canonical_source_alias_is_explicit_and_preserves_historical_default(self):
+        selected = "scripts/searchright_catalogue_receive.py"
+        self.git("rm", "--cached", "--", selected)
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.catalogue.assert_catalogue_checkout(self.root, self.revision)
+        self.git("add", "--", selected)
+        target = self.root / selected
+        original = target.read_bytes()
+        target.unlink()
+        target.symlink_to(self.root / "scripts/experiment_pipeline.py")
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.catalogue.assert_catalogue_checkout(self.root, self.revision)
+        target.unlink()
+        target.write_bytes(original)
+
+        # Tracked changes outside the fixed selected-path list also invalidate
+        # the checkout; an unrelated untracked output is not a reviewed input.
+        unrelated = self.root / "scripts/model_eval.py"
+        original = unrelated.read_bytes()
+        unrelated.write_bytes(original + b"\n# unreviewed tracked source\n")
+        with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+            self.catalogue.assert_catalogue_checkout(self.root, self.revision)
+        unrelated.write_bytes(original)
+
+        nongit = self.work / "not-a-git-checkout"
+        shutil.copytree(self.root, nongit, ignore=shutil.ignore_patterns(".git"))
+        with contextlib.ExitStack() as bindings:
+            bindings.enter_context(mock.patch.object(self.catalogue, "ROOT", nongit))
+            for module, relative in self.module_locations:
+                bindings.enter_context(
+                    mock.patch.object(module, "__file__", str(nongit / relative))
+                )
+            with self.assertRaises((ValueError, subprocess.CalledProcessError)):
+                self.catalogue.assert_catalogue_checkout(nongit, self.revision)
+
+    def test_existing_publisher_identity_retains_canonical_receiving_provenance(self):
         self.make_bundle()
         original = json.loads((self.bundle / "manifest.json").read_bytes())
-        for source in (None, "https://github.com/edithatogo/rare-venomics"):
+        existing_identity = "https://github.com/edithatogo/rare-omics-atlas"
+        self.assertEqual(original["source_repository"], existing_identity)
+        received = json.loads((self.bundle / "receipt.json").read_bytes())
+        self.assertEqual(received["pins"]["receiver_repository"], "edithatogo/rare-venomics")
+        self.assertEqual(received["pins"]["producer_repository"], "edithatogo/searchright")
+        published = self.publish()
+        self.assertEqual(
+            published["source_repository"], "https://github.com/edithatogo/rare-venomics"
+        )
+        self.assertEqual(published["publisher_source_repository"], existing_identity)
+        for source in (None, existing_identity):
             with self.subTest(source=source):
                 manifest = copy.deepcopy(original)
                 if source is None:
@@ -435,7 +487,7 @@ class CataloguePublicationTests(unittest.TestCase):
                     p for p in payloads if p.path_in_repo.endswith("/provenance.json")
                 )
                 value = json.loads(provenance.content)
-                expected = source or "https://github.com/edithatogo/rare-omics-atlas"
+                expected = existing_identity
                 self.assertEqual(value["source_repository"], expected)
                 self.assertEqual(value["source_commit_url"], f"{expected}/commit/{self.revision}")
                 manifest_path = self.work / "alias-manifest.json"
@@ -462,9 +514,14 @@ class CataloguePublicationTests(unittest.TestCase):
                 actual_receipt = json.loads(receipt_path.read_bytes())
                 self.assertEqual(actual_receipt["status"], "dry_run_verified")
                 self.assertEqual(actual_receipt["source_repository"], expected)
-        original["source_repository"] = "https://github.com/edithatogo/searchright"
-        with self.assertRaisesRegex(ValueError, "different GitHub"):
-            self.publisher.read_manifest(self.receiver.canonical(original))
+        for unsupported in (
+            "https://github.com/edithatogo/rare-venomics",
+            "https://github.com/edithatogo/searchright",
+        ):
+            with self.subTest(source=unsupported):
+                original["source_repository"] = unsupported
+                with self.assertRaisesRegex(ValueError, "different GitHub"):
+                    self.publisher.read_manifest(self.receiver.canonical(original))
 
 
 if __name__ == "__main__":

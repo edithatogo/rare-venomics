@@ -76,7 +76,6 @@ class Arguments(argparse.Namespace):
 
 
 REPOSITORY = "https://github.com/edithatogo/rare-omics-atlas"
-CANONICAL_REPOSITORY = "https://github.com/edithatogo/rare-venomics"
 HUB_REPOSITORY = "edithatogo/rare-omics-atlas"
 CHUNK = 8 * 1024 * 1024
 SMALL_FILE = 10 * 1024 * 1024
@@ -415,7 +414,7 @@ def validate_manifest(value: object) -> None:
         raise ReleaseError("unsupported manifest schema")
     if manifest.get("repo_id") != HUB_REPOSITORY:
         raise ReleaseError("manifest targets a different Hub repository")
-    if manifest.get("source_repository", REPOSITORY) not in (REPOSITORY, CANONICAL_REPOSITORY):
+    if manifest.get("source_repository", REPOSITORY) != REPOSITORY:
         raise ReleaseError("manifest names a different GitHub source repository")
     release_id = manifest.get("release_id")
     if not isinstance(release_id, str) or not re.fullmatch(
@@ -640,14 +639,11 @@ def release_payloads(
     payloads = list(payloads)
     manifest_path, provenance_path = generated_paths(manifest)
     payloads.append(bytes_payload(manifest_path, manifest_bytes))
-    source_repository = manifest.get("source_repository", REPOSITORY)
     provenance = {
         "schema_version": 1,
-        "source_repository": source_repository,
+        "source_repository": REPOSITORY,
         "source_revision": source_revision,
-        "source_commit_url": f"{source_repository}/commit/{source_revision}"
-        if source_revision
-        else None,
+        "source_commit_url": f"{REPOSITORY}/commit/{source_revision}" if source_revision else None,
         "release_id": manifest["release_id"],
         "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
         "publisher_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
@@ -684,16 +680,6 @@ def assert_source_checkout(
         (publisher_dir / name).relative_to(root).as_posix()
         for name in ("publisher.py", "pyproject.toml", "uv.lock")
     ]
-    assert_reviewed_checkout(root, source_revision, paths)
-
-
-def assert_reviewed_checkout(root: Path, source_revision: str, paths: list[str]) -> None:
-    """Bind reviewed code/configuration for registered runtime-output receivers."""
-    if not re.fullmatch(r"[0-9a-f]{40}", source_revision) or not paths:
-        raise ReleaseError("reviewed checkout requires a full revision and selected paths")
-    root = root.resolve()
-    for path in paths:
-        local_path(root, path)
 
     def git(*args: str) -> str:
         result = subprocess.run(
@@ -925,7 +911,6 @@ def main() -> int:
         receipt.update(
             {
                 "repo_id": manifest["repo_id"],
-                "source_repository": manifest.get("source_repository", REPOSITORY),
                 "release_id": manifest["release_id"],
                 "manifest_sha256": hashlib.sha256(manifest_bytes).hexdigest(),
             }

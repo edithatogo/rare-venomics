@@ -8,7 +8,7 @@
   ],
   "integrator": "root",
   "branch": "work/t08-searchright-catalogue-20261218",
-  "pull_request": null,
+  "pull_request": 389,
   "acceptance": [
     "Exact versioned Searchright export bytes and full producer revision bind to the tracked collection and filter profiles; every approved request has exactly one outcome and every returned observation matches its source receipt count before filtering.",
     "Metadata candidate filtering retains explicit exclusions, unknown taxonomy, incomplete queries, failures, source-reported relations and counts without asserting participant independence, molecular eligibility, rights clearance or scientific admission.",
@@ -43,18 +43,19 @@
       "owner": "root",
       "paths": [
         "tools/hf-release/catalogue.py",
-        "tools/hf-release/publisher.py",
         ".github/workflows/catalogue-source-refresh.yml",
         "research/registries/searchright-collection.json",
         "pyproject.toml",
         "scripts/tests/test_publisher_strict_gate.py",
-        "research/releases/2026-11-22/hub-staging/verify-metadata.py"
+        ".github/opengrep-reviewed-findings.json"
       ]
     },
     {
       "owner": "source_fact_check",
       "paths": [
-        "tools/hf-release/tests/test_catalogue_publication.py"
+        "tools/hf-release/tests/test_catalogue_publication.py",
+        ".github/actionlint.yaml",
+        "scripts/tests/test_actionlint_self_repository.py"
       ]
     }
   ],
@@ -62,7 +63,7 @@
     {
       "kind": "implementation",
       "path": "scripts/searchright_catalogue_receive.py",
-      "sha256": "c466d189c45d5ff4f4c5949bcededcd48bb31f0f5c2197dab9fa63560704da91"
+      "sha256": "17677374d4989037f02a66c55b92efa3c5f600f5345ba44d3623043add68b86b"
     },
     {
       "kind": "implementation",
@@ -77,7 +78,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/searchright-catalogue-2026-12-18/README.md",
-      "sha256": "6ef55cc77bc7c8a409985a341e0703f2215a47569f8a5c932c444eb42df62821"
+      "sha256": "f3f98c6ee98956137a7b58dc607b9c092d3329b191266fdfadcb09068c03c751"
     },
     {
       "kind": "implementation",
@@ -87,17 +88,57 @@
     {
       "kind": "implementation",
       "path": "tools/hf-release/catalogue.py",
-      "sha256": "975ca9654ef5b881caeb71659a961916b39a630a7c3cda1a5241d89c01f79ad5"
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
     },
     {
       "kind": "implementation",
       "path": "tools/hf-release/publisher.py",
-      "sha256": "c97fe6762ff9232a765afe460b74434fdf3ac66633d3330fb0a480dd912e7121"
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
     },
     {
       "kind": "execution",
       "path": "research/qualification/searchright-catalogue-2026-12-18/publisher-operational-pin-review.json",
       "sha256": "8e5961d482eaea3880f7688f096d0701a3e94679df2e8f5c0e6f4e7d852929e9"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/registries/searchright-catalogue-profile.json",
+      "sha256": "8b11867f88bdba2e32463eca436dfc7cfd75176e069864d4dbf0f6bf43729537"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/registries/searchright-collection.json",
+      "sha256": "0b445ecffc79976ac87a6463027dbdd6a1a7d4bc11b5c966768695a2b9d86a3b"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_catalogue_publication.py",
+      "sha256": "01375fd2771b4068206156b4114b31807b2669779e60c7d1fa25949f125592a8"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/actionlint.yaml",
+      "sha256": "579172bc57657cbe6ee9c186e3d71c6461cbbd477acad7bba37eb4d450556f35"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_actionlint_self_repository.py",
+      "sha256": "742e0a3aec14ccf46e25e7a27e3a1cc20a68aad98b272b92c7efaa367e6bb3c0"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/opengrep-reviewed-findings.json",
+      "sha256": "00cbaef1ef09598137a5b4311c42b2b1d3c4aaad093361cf16b2819f63c9593b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/publisher-restoration-checks.json",
+      "sha256": "4be84757bd6a0c7893d27c2a46517b7eb0bb981ee8f9fa9b48a266152de85f33"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/opengrep-restored-publisher-review.json",
+      "sha256": "548ac4752623d9f9419f16293eb658252748b17ad6f00a0382ac4a4a6446e1f5"
     }
   ],
   "exclusions": [
@@ -106,6 +147,6 @@
     "The existing WP-ASSURANCE-01 root reservation retains .github/workflows/publish-hf.yml. Root integrates this compatible catalogue publication change serially through that current owner; this package does not duplicate its path reservation or close broader Assurance work.",
     "The Searchright producer is a separate prerequisite receiving boundary. Its full reviewed revision replaces the draft pin before live execution or protected integration; an old revision cannot qualify new producer code.",
     "Parent T08/T09 historical acceptance remains scoped to its original evidence. This active package needs new exact-source acceptance and receiving evidence and does not reopen or promote unrelated scientific milestones.",
-    "The metadata verifier operational REVIEWED_PUBLISHER_SHA256 follows the reviewed current publisher; its separate historical BASELINE_PUBLISHER_SHA256 and all historical receipts remain unchanged. API staging requires actual installed-hook replay on the current-base merge tree and protected candidate checks before merging."
+    "The existing publisher and active metadata verifier remain byte-for-byte unchanged. Catalogue-specific checkout validation belongs to the new adapter. Earlier attempted operational-pin changes remain historical evidence only; scientific freeze and review bindings are not revised. API staging requires actual installed-hook replay on the current-base merge tree and protected candidate checks before merging."
   ]
 }

@@ -32,6 +32,8 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTION_PATH = "research/registries/searchright-collection.json"
 MAX_EXPORT = 32 * 1024 * 1024
 HUB_REPOSITORY = "edithatogo/rare-omics-atlas"
+# The frozen publisher uses this historical GitHub name for the same repository.
+PUBLISHER_SOURCE_REPOSITORY = "https://github.com/edithatogo/rare-omics-atlas"
 PREFIX = "silver/catalogue/searchright"
 OUTPUTS = (
     "source-export.json",
@@ -607,7 +609,7 @@ def receive(
         "schema_version": 1,
         "repo_id": HUB_REPOSITORY,
         "release_id": f"searchright-{snapshot[:48]}",
-        "source_repository": "https://github.com/edithatogo/rare-venomics",
+        "source_repository": PUBLISHER_SOURCE_REPOSITORY,
         "scientific_admission": False,
         "objects": [
             {

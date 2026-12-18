@@ -4,6 +4,10 @@
   "source_path": "tools/hf-release",
   "files": [
     {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
       "path": "tools/hf-release/pipeline.py",
       "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
     },
@@ -16,14 +20,14 @@
     {
       "path": "tools/hf-release/publisher.py",
       "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
-      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+      "reason": "Actual OpenGrep 1.33.1 scans confirm the restored frozen publisher has exactly the same two Git blob SHA1 findings as baseline ff6a31d4895f9b4db234b375a20c4076c3a0dd44, including full finding positions and content. The format-required identities use usedforsecurity=False alongside unchanged SHA256 and size checks. The added catalogue adapter has zero findings; pipeline bytes are unchanged. Exact source/finding review is bound to PR389 and opengrep-restored-publisher-review.json. Engine, p/python selection, severity and failure threshold remain unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
     },
     {
       "path": "tools/hf-release/publisher.py",
       "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
-      "reason": "Independent actual OpenGrep 1.33.1 candidate and baseline scans confirm the same two format-required Git blob SHA1 identities using usedforsecurity=False. Full finding content changes only in source positions after exactly three reviewed PMC URL additions. Pipeline bytes are unchanged; full payload SHA256 and size remain verified. Exact source/finding review and adversarial controls are bound to PR219; no scanner rule, engine, severity or threshold is waived.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+      "reason": "Actual OpenGrep 1.33.1 scans confirm the restored frozen publisher has exactly the same two Git blob SHA1 findings as baseline ff6a31d4895f9b4db234b375a20c4076c3a0dd44, including full finding positions and content. The format-required identities use usedforsecurity=False alongside unchanged SHA256 and size checks. The added catalogue adapter has zero findings; pipeline bytes are unchanged. Exact source/finding review is bound to PR389 and opengrep-restored-publisher-review.json. Engine, p/python selection, severity and failure threshold remain unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
     }
   ]
 }

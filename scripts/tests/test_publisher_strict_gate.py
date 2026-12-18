@@ -332,7 +332,10 @@ class WorkflowGateContractTests(unittest.TestCase):
         discovery = self.job("catalogue-discovery")
         self.assertIn("    needs: strict-gate\n", discovery)
         self.assertIn("    permissions:\n      contents: read\n", discovery)
-        self.assertIn("uses: ./.github/workflows/catalogue-source-refresh.yml", discovery)
+        self.assertEqual(
+            re.findall(r"^    uses: (.+)$", discovery, re.M),
+            ["$/.github/workflows/catalogue-source-refresh.yml"],
+        )
         for authority in ("id-token:", "secrets:", "HF_TOKEN", "HF_OIDC_RESOURCE"):
             self.assertNotIn(authority, discovery)
 

@@ -81,7 +81,7 @@ jobs:
       (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue')))
     permissions:
       contents: read
-    uses: ./.github/workflows/catalogue-source-refresh.yml
+    uses: $/.github/workflows/catalogue-source-refresh.yml
     with:
       discovery_only: true
 

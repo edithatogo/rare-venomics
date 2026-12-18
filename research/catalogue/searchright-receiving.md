@@ -37,6 +37,12 @@ publication code. A source receipt's existing BLAKE3 result digest remains a
 producer digest. The archive additionally binds the exact UTF-8 export bytes by
 SHA-256; it does not reinterpret the producer digest as SHA-256.
 
+The unchanged publisher retains its historical GitHub source name,
+`edithatogo/rare-omics-atlas`, which redirects to the same Rare Venomics
+repository. The receiving receipt retains the canonical
+`edithatogo/rare-venomics` identity. The catalogue publication receipt records
+both names explicitly; the frozen publisher and scientific reviews stay intact.
+
 ## Candidate decisions
 
 The current profile selects human methylation candidates using title, subject
@@ -52,12 +58,13 @@ molecular modality, platform or downstream analysis eligibility.
 
 | Observation | Receiving decision |
 | --- | --- |
-| Complete source, matching text and reported taxonomy | Candidate for source metadata enrichment |
+| Complete, matching text and organism | Candidate: native enrichment |
 | Matching text with no reported taxonomy | Held: taxonomy unreported |
 | Matching observation from a partial source | Held: source incomplete |
-| Explicit non-dataset kind, exclusion or mismatched reported taxonomy | Excluded by the recorded rule |
-| Failed source query | Retained source failure; no invented record or successful-zero count |
-| Missing record, unknown receipt, duplicate observation or altered query | Reject the complete export |
+| Non-dataset, exclusion or taxonomy mismatch | Excluded: recorded rule |
+| Failed query | Failure retained; no records or successful-zero count |
+| Missing record or unknown receipt | Reject the complete export |
+| Duplicate observation or altered query | Reject the complete export |
 
 Source failure does not discard unrelated successful sources. Query exhaustion
 means only that the provider exhausted that particular query in that run.
@@ -90,14 +97,14 @@ rejects changed files, extra files or linked paths.
 
 | File | Retained content |
 | --- | --- |
-| `source-export.json` | Exact sanitized Searchright export before local filtering |
+| `source-export.json` | Exact sanitized export before local filtering |
 | `filter-profile.json` | Exact reviewed Rare Venomics filter bytes |
-| `collection-profile.json` | Exact reviewed native queries and runtime budgets |
-| `catalogue.jsonl` | Every observation with candidate, held or excluded reasons |
+| `collection-profile.json` | Exact reviewed queries and budgets |
+| `catalogue.jsonl` | All observations and candidate/held/excluded reasons |
 | `sources.json` | Every source outcome, receipt, query and policy |
-| `accessions.json` | Unique candidate GEO/PRIDE accessions for native metadata enrichment |
+| `accessions.json` | Unique candidate GEO/PRIDE IDs for native enrichment |
 | `receipt.json` | Provenance pins, counts and explicit non-admission flags |
-| `manifest.json` | Fixed destination paths, bytes, SHA-256 values and metadata basis |
+| `manifest.json` | Fixed paths, bytes, SHA-256 values and metadata basis |
 
 The payload destination is
 `silver/catalogue/searchright/<profile_id>/<full_snapshot_sha256>/` within
