@@ -46,10 +46,10 @@ class TestModularWorkflows(unittest.TestCase):
             encoding="utf-8"
         )
         for reusable in (
-            "./.github/workflows/reusable-discovery-intake.yml",
-            "./.github/workflows/reusable-silver-normalize.yml",
-            "./.github/workflows/reusable-graphrag-build.yml",
-            "./.github/workflows/reusable-analysis-tranche.yml",
+            "$/" + ".github/workflows/reusable-discovery-intake.yml",
+            "$/" + ".github/workflows/reusable-silver-normalize.yml",
+            "$/" + ".github/workflows/reusable-graphrag-build.yml",
+            "$/" + ".github/workflows/reusable-analysis-tranche.yml",
         ):
             self.assertIn(f"uses: {reusable}", orch)
             self.assertNotIn(f"{reusable}@", orch)
