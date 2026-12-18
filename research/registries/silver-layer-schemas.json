@@ -1,0 +1,53 @@
+{
+  "schema_version": 1,
+  "hub_repository": "edithatogo/rare-omics-atlas",
+  "uri_template": "hf://datasets/{hub_repository}/silver/{modality}/{dataset_id}/{table}.parquet",
+  "duckdb_read_template": "SELECT * FROM read_parquet('{uri}') LIMIT 100",
+  "modalities": {
+    "methylation": {
+      "required_columns": ["dataset_id", "sample_id", "probe_id", "beta_value", "gene_symbol"],
+      "feature_id_column": "probe_id",
+      "anchor_entity_type": "gene",
+      "sample_metadata_columns": ["dataset_id", "sample_id", "tissue", "condition", "batch"],
+      "embed_raw_matrix_in_graph": false
+    },
+    "expression": {
+      "required_columns": ["dataset_id", "sample_id", "gene_id", "normalized_count", "gene_symbol"],
+      "feature_id_column": "gene_id",
+      "anchor_entity_type": "gene",
+      "sample_metadata_columns": ["dataset_id", "sample_id", "tissue", "condition", "platform"],
+      "embed_raw_matrix_in_graph": false
+    },
+    "proteomics": {
+      "required_columns": ["dataset_id", "sample_id", "peptide_id", "intensity", "uniprot_accession"],
+      "feature_id_column": "peptide_id",
+      "anchor_entity_type": "protein",
+      "sample_metadata_columns": ["dataset_id", "sample_id", "taxon_id", "venom_gland_flag"],
+      "embed_raw_matrix_in_graph": false
+    },
+    "clinical_aggregate": {
+      "required_columns": ["dataset_id", "cohort_id", "phenotype_id", "count", "denominator"],
+      "feature_id_column": "phenotype_id",
+      "anchor_entity_type": "phenotype",
+      "sample_metadata_columns": ["dataset_id", "cohort_id", "taxon_id", "outcome_scope"],
+      "embed_raw_matrix_in_graph": false
+    },
+    "pgx_reference": {
+      "required_columns": ["dataset_id", "star_allele", "gene_symbol", "drug_id", "cpic_level"],
+      "feature_id_column": "star_allele",
+      "anchor_entity_type": "drug_toxin",
+      "sample_metadata_columns": ["dataset_id", "edition", "guideline_url"],
+      "embed_raw_matrix_in_graph": false
+    }
+  },
+  "anchor_ontologies": {
+    "gene": ["HGNC", "Ensembl"],
+    "protein": ["UniProt"],
+    "pathway": ["Reactome", "GO"],
+    "disease": ["MONDO"],
+    "phenotype": ["HPO"],
+    "tissue": ["Uberon", "CL"],
+    "taxon": ["NCBITaxon"],
+    "drug_toxin": ["ChEMBL", "CPIC"]
+  }
+}

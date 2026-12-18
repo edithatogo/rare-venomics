@@ -1,0 +1,118 @@
+#!/usr/bin/env python3
+"""Tests for scripts/layered_hybrid_graphrag.py."""
+
+from __future__ import annotations
+
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from typing import Any
+
+ROOT = Path(__file__).resolve().parents[2]
+if str(ROOT / "scripts") not in sys.path:
+    sys.path.insert(0, str(ROOT / "scripts"))
+
+import layered_hybrid_graphrag as lhg  # noqa: E402
+
+
+class TestLayeredHybridGraphRAG(unittest.TestCase):
+    def test_build_verify_query_and_merge_gold(self) -> None:
+        snap = lhg.build_layered_graphrag(ROOT)
+        ok, errs = lhg.verify_graph_gate(snap)
+        self.assertTrue(ok, errs)
+        self.assertEqual(snap["hub_repository"], "edithatogo/rare-omics-atlas")
+        self.assertTrue(snap["zero_local_retention"])
+        self.assertFalse(snap["scientific_admission"])
+
+        hits = lhg.hybrid_query(snap, "Kabuki methylation", top_k=5)
+        self.assertTrue(hits)
+        self.assertLessEqual(len(hits), 5)
+        self.assertIn("neighbors", hits[0])
+
+        gold_edge = {
+            "cell_id": "cell_001",
+            "tranche_id": "methylation_cpg",
+            "source_dataset_id": "gse97362",
+            "target_dataset_id": "gse116300",
+            "tier": "exploratory_atlas",
+            "metric": "contract_readiness_concordance",
+            "direction": "unassessed_metadata_only",
+            "evidence_sha256": "a" * 64,
+        }
+        updated = lhg.merge_gold_edges(snap, [gold_edge], receipts=[{"cell_id": "cell_001"}])
+        self.assertNotEqual(updated["snapshot_id"], snap["snapshot_id"])
+        self.assertEqual(len(snap["layers"]["layer_3_gold_results"]["edges"]), 0)
+        self.assertEqual(len(updated["layers"]["layer_3_gold_results"]["edges"]), 1)
+        ok2, errs2 = lhg.verify_graph_gate(updated)
+        self.assertTrue(ok2, errs2)
+
+    def test_gate_query_and_merge_error_paths(self) -> None:
+        snap = lhg.build_layered_graphrag(ROOT)
+
+        tampered: dict[str, Any] = json.loads(json.dumps(snap))
+        tampered["schema_version"] = 2
+        tampered["graph_complete"] = False
+        tampered["layers"]["layer_3_gold_results"] = {}
+        ok, errs = lhg.verify_graph_gate(tampered)
+        self.assertFalse(ok)
+        self.assertGreaterEqual(len(errs), 3)
+
+        bad_layers: dict[str, Any] = json.loads(json.dumps(snap))
+        bad_layers["layers"] = "not_a_dict"
+        ok_l, _ = lhg.verify_graph_gate(bad_layers)
+        self.assertFalse(ok_l)
+
+        empty_l0: dict[str, Any] = json.loads(json.dumps(snap))
+        empty_l0["layers"]["layer_0_provenance"] = {"nodes": [], "edges": []}
+        empty_l0["layers"]["layer_1_biological_anchors"] = "missing"
+        ok_e, errs_e = lhg.verify_graph_gate(empty_l0)
+        self.assertFalse(ok_e)
+        self.assertIn("missing layer_1_biological_anchors", errs_e)
+
+        with self.assertRaisesRegex(ValueError, "Graph gate failed"):
+            lhg.hybrid_query(tampered, "kabuki")
+        with self.assertRaisesRegex(ValueError, "top_k"):
+            lhg.hybrid_query(snap, "kabuki", top_k=0)
+        with self.assertRaisesRegex(ValueError, "Unknown layer"):
+            lhg.hybrid_query(snap, "kabuki", layers=["layer_99"])
+        with self.assertRaisesRegex(ValueError, "Graph gate failed"):
+            lhg.merge_gold_edges(tampered, [])
+        with self.assertRaisesRegex(ValueError, "Invalid Gold edge"):
+            lhg.merge_gold_edges(snap, [{"cell_id": "x"}])
+
+    def test_cli_subcommands(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            snap_path = Path(tmp) / "graphrag.json"
+            query_out = Path(tmp) / "query.json"
+            self.assertEqual(lhg.main(["build", "--root", str(ROOT), "--out", str(snap_path)]), 0)
+            self.assertEqual(lhg.main(["verify-gate", "--snapshot", str(snap_path)]), 0)
+            self.assertEqual(
+                lhg.main(
+                    [
+                        "query",
+                        "--snapshot",
+                        str(snap_path),
+                        "--query",
+                        "venom",
+                        "--out",
+                        str(query_out),
+                    ]
+                ),
+                0,
+            )
+            q_data = json.loads(query_out.read_text(encoding="utf-8"))
+            self.assertIn("results", q_data)
+
+            self.assertEqual(
+                lhg.main(["verify-gate", "--snapshot", str(Path(tmp) / "nope.json")]), 1
+            )
+            snap = json.loads(snap_path.read_text(encoding="utf-8"))
+            snap["graph_complete"] = False
+            snap_path.write_text(json.dumps(snap), encoding="utf-8")
+            self.assertEqual(lhg.main(["verify-gate", "--snapshot", str(snap_path)]), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
