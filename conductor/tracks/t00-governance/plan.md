@@ -308,3 +308,14 @@ device acceptance and actual release. Use the existing central standards and T09
 publisher; do not create a second scheduler or write path.
 
 [t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
+
+## 18 December — modular workflows, snapshots and registry decoupling
+
+- [ ] Converge GitHub Actions automation onto the four reusable
+  `workflow_call` modules (`T00.modular_workflows`) with scheduled discovery
+  auto-PR intake, versioned external snapshot pins, declarative registries
+  decoupled from runner code, and archival of `received` work packages to
+  unblock `MAX_PACKAGES = 100`: see [the GraphRAG and factorial
+  track][t08-graphrag-gov].
+
+[t08-graphrag-gov]: ../t08-graphrag-factorial/index.md

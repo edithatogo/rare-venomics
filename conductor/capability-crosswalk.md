@@ -181,6 +181,43 @@ susceptibility bridge under the 11 December owner direction.
     rights, independent validation and N1. No implied causal linkage between
     unpaired studies; no redirection of existing rare-disease programme.
 
+11. Shared capability / existing owner: Quantitative Silver Lake and Layered
+    Hybrid GraphRAG — [T08][t08-graphrag-cw] (`T08.silver_feature_lake`,
+    `T08.layered_hybrid_graphrag`)
+
+    Rare Disease / Clinical Toxinology / Comparative Venomics / T06 consumers:
+    All streams share Layer 0 (provenance), Layer 1 (HGNC/Ensembl, UniProt,
+    MONDO, HPO, Uberon/CL, taxa, drugs/toxins), Layer 2 (studies, clinical
+    context, BM25 + dense Biomed embeddings), and Layer 3 (Gold result edges).
+
+    First use and smallest shared increment: Extend `study_evidence_graph.py`,
+    `rare_disease_graph.py`, `tools/catalogue`, `dense_retrieval.py`, and
+    `WP-BIOMED-EMBEDDINGS-01` into immutable Hugging Face Parquet/index
+    snapshots queried via DuckDB `hf://`, with zero always-on servers.
+
+    Evidence before reuse / boundary: Complete Layers 0–2 before scaling
+    factorial analyses. GraphRAG guides discovery and pairing only; numeric
+    inference reads immutable Hugging Face files directly.
+
+12. Shared capability / existing owner: Incremental Sharded Factorial Runner —
+    [T08][t08-graphrag-cw] (`T00.modular_workflows`,
+    `T08.factorial_analysis_pipeline`)
+
+    Rare Disease / Clinical Toxinology / Comparative Venomics / T06 consumers:
+    Standardized stream tranche CLIs (`methylation_cpg`, `regional_pathway`,
+    `transcriptomics_response`, `venom_proteomics`, `clinical_toxinology`,
+    `pgx_corpus_replay`, `cross_layer_concordance`).
+
+    First use and smallest shared increment: Content-addressed cell keys
+    diffed against `gold/results_index.parquet`, sharded across GitHub Actions
+    matrix workers, writing Tier 1 `exploratory_atlas` summary edges to
+    Layer 3 and explicit `not_applicable`/`held` receipts for unlinked pairs.
+
+    Evidence before reuse / boundary: Tier 2 confirmatory claims retain N0–N3
+    and frozen protocol gates.
+
+[t08-graphrag-cw]: tracks/t08-graphrag-factorial/index.md
+
 ## Execution rule (Ponytail full)
 
 At the start of each ready batch, name its actual scientific consumer and any

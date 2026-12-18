@@ -256,3 +256,14 @@ rank, df, complete families, held cases and covariance verified.
 [native]: ../../../scripts/native_named_consumer.R
 [gold]: ../../../scripts/named_artifact_receiving.py
 [benchmark]: ../../../scripts/tests/test_t03_shared_controls.py
+
+## 18 December — cross-disease factorial integration after graph gate
+
+- [ ] Wire cross-disease comparison tranches (`cross_layer_concordance`) into
+  the standardized tranche CLI and incremental factorial pipeline
+  (`T08.factorial_analysis_pipeline`) after `T08.layered_hybrid_graphrag`
+  Layers 0–2 are complete, preserving Tier 1 exploratory vs Tier 2 frozen
+  `N0–N3` separation: see [the GraphRAG and factorial
+  track][t08-graphrag-t03].
+
+[t08-graphrag-t03]: ../t08-graphrag-factorial/index.md

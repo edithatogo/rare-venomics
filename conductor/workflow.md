@@ -146,3 +146,17 @@ centrally and adopt qualified components through consumer-owned packages that
 preserve local controls. [The initial pilot](tracks/t00-work-packages/index.md)
 records actual evidence separately from its acceptance criteria. No percentage
 PR or runtime improvement is claimed before observation.
+
+## 18 December — modular workflows, registries and snapshots
+
+Converge new and refactored GitHub Actions automation onto four reusable
+`workflow_call` modules (`_discovery-intake`, `_hf-backup`, `_graphrag-build`,
+`_analysis-tranche`) invoked via `$/` self-repository references
+(`T00.modular_workflows`). Use scheduled discovery auto-PR intake for new
+public datasets, versioned external snapshot pins (so upstream drift like
+CPIC `2026-12-11` refreshes on a schedule instead of breaking code PRs),
+declarative dataset/tranche registries decoupled from runner code, and active
+archival of `received` work packages to resolve the `MAX_PACKAGES = 100` cap.
+See [the GraphRAG and factorial track][t08-graphrag-workflow].
+
+[t08-graphrag-workflow]: tracks/t08-graphrag-factorial/index.md
