@@ -1,8 +1,9 @@
-# Preserve two exact literals in immutable evidence used by the graph and orchestration.
-# Neither pattern exempts the ordinary words or other generated identifiers.
+# Preserve exact literals in immutable evidence used by the graph and orchestration.
+# No pattern exempts the ordinary words or other generated identifiers.
 [default]
 extend-ignore-re = [
   'evidence\.e181ba7e9bfecfabdc7fd42a',
+  'file\.30c471204f07daf38fa977ba',
   'Differental DNA methylation in Nicolaides-Baraitser syndrome',
 ]
 
