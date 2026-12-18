@@ -368,8 +368,7 @@ The duplicate legacy static-token workflow is retired to a manual
 information-only entry. It no longer triggers automatically, reads a Hub secret
 or executes publication code. Its historical file URL and prior failed receipts
 remain available. The existing `publish-hf.yml` `hosted-v01` route already
-completed the [six-object Trusted Publisher
-acceptance](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+completed the [six-object Trusted Publisher acceptance][hf-trusted-publisher]
 at source `3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3`, Hub revision
 `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`. It retains manifest SHA-256
 `4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6`, the same
@@ -660,4 +659,7 @@ observer's label contract and canonical readiness graph.
   reviewed real-case holdout. The latter and additive label activation remain
   incomplete; synthetic tests and unlabelled observations cannot close them.
 
-See the [routing qualification](../../../research/qualification/repository-routing-2026-12-17/README.md).
+See the [routing qualification][routing-qualification].
+
+[hf-trusted-publisher]: ../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md
+[routing-qualification]: ../../../research/qualification/repository-routing-2026-12-17/README.md

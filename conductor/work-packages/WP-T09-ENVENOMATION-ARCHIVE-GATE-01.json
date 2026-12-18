@@ -1,0 +1,62 @@
+{
+  "id": "WP-T09-ENVENOMATION-ARCHIVE-GATE-01",
+  "objective": "Deliver the independent reviewed-file selection and completeness gate for issue #398 without changing existing publisher workflow ownership or archived intake bytes.",
+  "status": "active",
+  "milestones": [
+    "T09.hf_publication"
+  ],
+  "integrator": "root",
+  "branch": "integration/open-prs-20261218",
+  "acceptance": [
+    "Derive the source scope from the immutable 18-record intake; preserve the five existing supplementary originals and explicitly report all unqualified sources as pending.",
+    "Select only registered preservation releases with all original file identities accounted for, a 4 GB initial per-release budget and no scientific consumers; never treat absence or a rights hold as complete.",
+    "Reconcile exact file identity and immutable remote revision through the existing publisher inventory receipt; pass the existing native-hook, protected CI and independent review gates before receiving.",
+    "Retain source inventories, rights review, workflow wiring and new live byte acquisition as incomplete until qualified; do not close issue #398 on the gate alone."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/workflow.md",
+    "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "tools/hf-release/README.md"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T09-ENVENOMATION-ARCHIVE-GATE-01.json",
+        "tools/hf-release/envenomation_archive.py",
+        "tools/hf-release/tests/test_envenomation_archive.py",
+        "research/qualification/envenomation-archive-2026-12-18/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/envenomation_archive.py",
+      "sha256": "4ec55eaacfd943c4b9da8eda1705e61d6f681fe518abc0b4973a8fa3f4125a0f"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/tests/test_envenomation_archive.py",
+      "sha256": "dfba027be96120db5a96d11b0362dbc0364354efe2b7d70ff128c64d2a22dfe0"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/coverage.json",
+      "sha256": "c0d5a5e98fd3ce6f94756bf06ace895773e5cdf26375516bbdee2ffe8de175f7"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/envenomation-archive-2026-12-18/README.md",
+      "sha256": "3c0d16d443630b4b537f445b4665b5aa6bd13348ee365a5bc423ac5cc316adc0"
+    }
+  ],
+  "exclusions": [
+    "Do not modify source-specific rights, scientific admission, frozen inputs, publisher permissions, authentication, CI controls or any existing manifests.",
+    "Existing active packages retain the workflow, pipeline registry and publisher reservations. The archive gate is an independent prerequisite, not a second publisher.",
+    "No new raw files, new credentials, paid runners, new storage system or transfer is authorized by this gate alone."
+  ]
+}

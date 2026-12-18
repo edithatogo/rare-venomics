@@ -24,6 +24,17 @@ fn fixture() -> Value {
     })
 }
 
+fn fixture_no_simple() -> Value {
+    json!({
+        "gene": "DPYD",
+        "version": "invented-test-v1",
+        "diplotypes": [
+            {"diplotype":"*1/*2/*3","diplotypekey":{"*1":1,"*2":1,"*3":1},"phenotype":"Complex A"},
+            {"diplotype":"*2/*4/*5","diplotypekey":{"*2":1,"*4":1,"*5":1},"phenotype":"Complex B"}
+        ]
+    })
+}
+
 #[test]
 fn lookup_retains_unknowns_and_rejects_invalid_tables() {
     let root = std::env::temp_dir().join(format!(
@@ -175,5 +186,199 @@ fn replay_checks_complete_simple_tables_without_extending_single_call_scope() {
     table["gene"] = json!("SYNTHETIC");
     table["diplotypes"][0]["diplotype"] = json!("other/literal");
     assert!(!call("SYNTHETIC", &["--replay"], &table).status.success());
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn corpus_replay_aggregates_across_genes_and_holds_non_simple_tables() {
+    let root = std::env::temp_dir().join(format!(
+        "pgx-corpus-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    fs::create_dir(&root).unwrap();
+
+    let cyp3a5 = fixture();
+    let cyp3a5_bytes = serde_json::to_vec(&cyp3a5).unwrap();
+    let cyp3a5_digest = hash(&cyp3a5_bytes);
+    fs::write(root.join("CYP3A5.json"), &cyp3a5_bytes).unwrap();
+
+    let nudt15 = json!({
+        "gene": "NUDT15",
+        "version": "invented-test-v1",
+        "diplotypes": [
+            {"diplotype":"*1/*1","diplotypekey":{"*1":2},"phenotype":"Normal"},
+            {"diplotype":"*1/*3","diplotypekey":{"*1":1,"*3":1},"phenotype":"Intermediate"},
+            {"diplotype":"*3/*3","diplotypekey":{"*3":2},"phenotype":"Poor"}
+        ]
+    });
+    let nudt15_bytes = serde_json::to_vec(&nudt15).unwrap();
+    let nudt15_digest = hash(&nudt15_bytes);
+    fs::write(root.join("NUDT15.json"), &nudt15_bytes).unwrap();
+
+    let tpmt = json!({
+        "gene": "TPMT",
+        "version": "invented-test-v1",
+        "diplotypes": [
+            {"diplotype":"*1/*1","diplotypekey":{"*1":2},"phenotype":"Normal"},
+            {"diplotype":"*1/*3","diplotypekey":{"*1":1,"*3":1},"phenotype":"Intermediate"},
+            {"diplotype":"*3/*3","diplotypekey":{"*3":2},"phenotype":"Poor"},
+            {"diplotype":"*1/*2","diplotypekey":{"*1":1,"*2":1},"phenotype":"Other"}
+        ]
+    });
+    let tpmt_bytes = serde_json::to_vec(&tpmt).unwrap();
+    let tpmt_digest = hash(&tpmt_bytes);
+    fs::write(root.join("TPMT.json"), &tpmt_bytes).unwrap();
+
+    let dpyd = fixture_no_simple();
+    let dpyd_bytes = serde_json::to_vec(&dpyd).unwrap();
+    let dpyd_digest = hash(&dpyd_bytes);
+    fs::write(root.join("DPYD.json"), &dpyd_bytes).unwrap();
+
+    let manifest = json!({
+        "schema_version": 1,
+        "entries": [
+            {"gene": "CYP3A5", "version": "invented-test-v1", "reference_path": root.join("CYP3A5.json").to_string_lossy().to_string(), "expected_sha256": cyp3a5_digest},
+            {"gene": "NUDT15", "version": "invented-test-v1", "reference_path": root.join("NUDT15.json").to_string_lossy().to_string(), "expected_sha256": nudt15_digest},
+            {"gene": "TPMT", "version": "invented-test-v1", "reference_path": root.join("TPMT.json").to_string_lossy().to_string(), "expected_sha256": tpmt_digest},
+            {"gene": "DPYD", "version": "invented-test-v1", "reference_path": root.join("DPYD.json").to_string_lossy().to_string(), "expected_sha256": dpyd_digest}
+        ]
+    });
+    let manifest_path = root.join("manifest.json");
+    fs::write(&manifest_path, serde_json::to_vec(&manifest).unwrap()).unwrap();
+
+    let output = Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+        .arg("--corpus-replay")
+        .arg(&manifest_path)
+        .output()
+        .unwrap();
+    assert!(
+        output.status.success(),
+        "stdout: {}",
+        String::from_utf8_lossy(&output.stdout)
+    );
+    let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+
+    assert_eq!(report["schema_version"], 1);
+    assert_eq!(report["status"], "corpus_replay_observed");
+    assert_eq!(report["total_genes"], 4);
+    assert_eq!(report["tables_with_simple_rows"], 3);
+    assert_eq!(report["tables_without_simple_rows_held"], 1);
+    assert_eq!(report["total_reference_rows"], 11);
+    assert_eq!(report["total_simple_rows"], 9);
+    assert_eq!(report["total_expected_lookups"], 18);
+    assert_eq!(report["total_matching_lookups"], 18);
+    assert_eq!(report["total_mismatches"], 0);
+    assert_eq!(report["analysis_admitted"], false);
+    assert_eq!(report["source_claims_verified"], false);
+
+    let per_gene = report["per_gene"].as_array().unwrap();
+    assert_eq!(per_gene.len(), 4);
+
+    let cyp3a5_result = per_gene.iter().find(|g| g["gene"] == "CYP3A5").unwrap();
+    assert_eq!(cyp3a5_result["simple_rows"], 2);
+    assert_eq!(cyp3a5_result["expected_lookups"], 4);
+    assert_eq!(cyp3a5_result["matching_lookups"], 4);
+    assert_eq!(cyp3a5_result["mismatches"], 0);
+    assert_eq!(cyp3a5_result["status"], "replay_observed");
+
+    let nudt15_result = per_gene.iter().find(|g| g["gene"] == "NUDT15").unwrap();
+    assert_eq!(nudt15_result["simple_rows"], 3);
+    assert_eq!(nudt15_result["expected_lookups"], 6);
+    assert_eq!(nudt15_result["matching_lookups"], 6);
+    assert_eq!(nudt15_result["mismatches"], 0);
+    assert_eq!(nudt15_result["status"], "replay_observed");
+
+    let tpmt_result = per_gene.iter().find(|g| g["gene"] == "TPMT").unwrap();
+    assert_eq!(tpmt_result["simple_rows"], 4);
+    assert_eq!(tpmt_result["expected_lookups"], 8);
+    assert_eq!(tpmt_result["matching_lookups"], 8);
+    assert_eq!(tpmt_result["mismatches"], 0);
+    assert_eq!(tpmt_result["status"], "replay_observed");
+
+    let dpyd_result = per_gene.iter().find(|g| g["gene"] == "DPYD").unwrap();
+    assert_eq!(dpyd_result["simple_rows"], 0);
+    assert_eq!(dpyd_result["expected_lookups"], 0);
+    assert_eq!(dpyd_result["matching_lookups"], 0);
+    assert_eq!(dpyd_result["mismatches"], 0);
+    assert_eq!(dpyd_result["status"], "no_simple_rows_held");
+
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
+fn corpus_replay_rejects_invalid_manifest_and_mismatched_hashes() {
+    let root = std::env::temp_dir().join(format!(
+        "pgx-corpus-bad-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    fs::create_dir(&root).unwrap();
+
+    let cyp3a5 = fixture();
+    let cyp3a5_bytes = serde_json::to_vec(&cyp3a5).unwrap();
+    let cyp3a5_digest = hash(&cyp3a5_bytes);
+    fs::write(root.join("CYP3A5.json"), &cyp3a5_bytes).unwrap();
+
+    let bad_manifest = json!({
+        "schema_version": 2,
+        "entries": [
+            {"gene": "CYP3A5", "version": "invented-test-v1", "reference_path": root.join("CYP3A5.json").to_string_lossy().to_string(), "expected_sha256": cyp3a5_digest}
+        ]
+    });
+    let manifest_path = root.join("bad_manifest.json");
+    fs::write(&manifest_path, serde_json::to_vec(&bad_manifest).unwrap()).unwrap();
+
+    let output = Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+        .arg("--corpus-replay")
+        .arg(&manifest_path)
+        .output()
+        .unwrap();
+    assert!(!output.status.success());
+
+    let wrong_hash_manifest = json!({
+        "schema_version": 1,
+        "entries": [
+            {"gene": "CYP3A5", "version": "invented-test-v1", "reference_path": root.join("CYP3A5.json").to_string_lossy().to_string(), "expected_sha256": "0".repeat(64)}
+        ]
+    });
+    let manifest_path2 = root.join("wrong_hash_manifest.json");
+    fs::write(
+        &manifest_path2,
+        serde_json::to_vec(&wrong_hash_manifest).unwrap(),
+    )
+    .unwrap();
+
+    let output2 = Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+        .arg("--corpus-replay")
+        .arg(&manifest_path2)
+        .output()
+        .unwrap();
+    assert!(!output2.status.success());
+
+    let empty_manifest = json!({
+        "schema_version": 1,
+        "entries": []
+    });
+    let manifest_path3 = root.join("empty_manifest.json");
+    fs::write(
+        &manifest_path3,
+        serde_json::to_vec(&empty_manifest).unwrap(),
+    )
+    .unwrap();
+
+    let output3 = Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+        .arg("--corpus-replay")
+        .arg(&manifest_path3)
+        .output()
+        .unwrap();
+    assert!(!output3.status.success());
+
     fs::remove_dir_all(root).unwrap();
 }

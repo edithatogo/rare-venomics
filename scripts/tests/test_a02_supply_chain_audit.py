@@ -148,6 +148,9 @@ class WorkflowNegativeControlTests(unittest.TestCase):
             ("$/local//action", (True, False)),
             ("$/local action", (True, False)),
             ("$/.github/workflows/local.yml@" + "a" * 40, (True, False)),
+            ("$/.github/workflows/local.yml@main", (True, False)),
+            ("$/../outside@" + "a" * 40, (True, False)),
+            ("$/./local@" + "a" * 40, (True, False)),
         )
         for reference, expected in cases:
             with self.subTest(reference=reference):

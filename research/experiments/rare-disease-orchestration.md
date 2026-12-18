@@ -24,7 +24,8 @@ the existing publication plan defines P1, P1 extended and conditional P2.
 The [dependency graph][graph] remains the sole mutable milestone-readiness
 record. The orchestration freeze is an immutable execution snapshot of that
 graph, not a second readiness ledger. A completed source or method milestone
-applies only to its documented cohort, method, source version and analysis scope.
+applies only to its documented cohort, method, source version
+and analysis scope.
 
 ## Freeze before work
 
@@ -46,10 +47,12 @@ their shared release. No failed release is relabelled as complete.
 
 The cohort inspector reuses the existing read-only transport and publisher
 verification functions at the same immutable revision. Selected source archives
-require verifiable LFS metadata, so the public planning lane does not fetch them.
+require verifiable LFS metadata, so the public planning lane
+does not fetch them.
 It retains the original whole-release receipt beside the scoped observations.
-Narrowed receipts must match the chosen source revision; legacy complete verified
-release receipts remain reusable under their original exact manifest bindings.
+Narrowed receipts must match the chosen source revision; legacy
+complete verified release receipts remain reusable under their
+original exact manifest bindings.
 
 Use [the existing arrival plan][pipeline], [source dispositions][sources] and
 their registered release manifests. Keep missing files, unknown receiving
@@ -72,7 +75,8 @@ successful preprocessing result.
 Version QC outputs using their exact input, source and method identities. Retain
 the output inventory, sizes, hashes, exclusions, flags, attempts and clear
 failure reasons. Reuse a version only after validating its complete expected
-inventory and contents. A truncated, changed or failed output is not a cache hit.
+inventory and contents. A truncated, changed or failed
+output is not a cache hit.
 Successful assay processing still requires the applicable adjudication and
 post-QC design checks before scientific use.
 
@@ -98,11 +102,13 @@ regional/pathway qualification fixture.
 - Original freeze: 10 December 2026 at 07:25:28 UTC.
 - Accepted execution source: `fc490de0f6a4613c6054d0c229c7210fb85914f9`.
 
-Replay must verify the retained private input and result bytes, qualified runtime
-and exact admission/N1 bindings. The historical primary replay matched both full
+Replay must verify the retained private input and result
+bytes, qualified runtime and exact admission/N1 bindings.
+The historical primary replay matched both full
 numerical tables, audit, session and both selected lists byte for byte. Retain
 the original receiving bounds: absolute `1e-10` for fits and `1e-12` for
-arithmetic. Do not invent a more permissive tolerance after observing a mismatch.
+arithmetic. Do not invent a more permissive tolerance
+after observing a mismatch.
 
 The public benchmark receipt contains aggregate summaries and hashes. It does
 not contain the original private M matrices, full per-CpG results or complete
@@ -143,7 +149,8 @@ qualification and admitted-bundle checks are not empirical study execution.
 ## Manual entry point and execution boundaries
 
 The `rare-disease-orchestration.yml` workflow has one manual entry point. Its
-default public hosted mode is a dry run: freeze, validate, plan and report holds.
+default public hosted mode is a dry run: freeze, validate,
+plan and report holds.
 It does not download private inputs, fit patient-derived effects or publish.
 
 Private execution is a separate explicit opt-in and remains restricted to the
