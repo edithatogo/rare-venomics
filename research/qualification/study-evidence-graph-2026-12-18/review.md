@@ -11,12 +11,14 @@ not human scientific peer review.
 
 ## Findings retained and repaired
 
-| Finding | Observed counterexample | Final disposition |
-| --- | --- | --- |
-| EG-F01 | Missing required release silently reduced 16 files to 13 | Required-release check; independently rejected |
-| EG-F02 | Eight unit labels could describe seven known people | Renamed declared-label count; repeats remain excluded |
-| EG-F05 | A missing private path appeared in CLI stderr | Safe error category; no path or identifier emitted |
-| EG-F06 | Synthetic scope accepted reviewed identity provenance | Scope and evidence basis must agree |
+- **EG-F01:** Missing required release silently reduced 16 files to 13.
+  Disposition: Required-release check; independently rejected.
+- **EG-F02:** Eight unit labels could describe seven known people.
+  Disposition: Renamed declared-label count; repeats remain excluded.
+- **EG-F05:** A missing private path appeared in CLI stderr.
+  Disposition: Safe error category; no path or identifier emitted.
+- **EG-F06:** Synthetic scope accepted reviewed identity provenance.
+  Disposition: Scope and evidence basis must agree.
 
 Every repair has a regression and an independent recheck. The privacy
 reproduction used an invented identifier in a temporary fixture; no real
