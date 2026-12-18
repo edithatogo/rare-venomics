@@ -85,6 +85,23 @@ class StudyDesign(unittest.TestCase):
         for factor in ("platform", "batch", "tissue"):
             self.assertIn(f"unmodelled_varying_factor:{factor}", result["reasons"])
 
+    def test_single_level_interaction_does_not_adjust_for_varying_platform(self):
+        rows, spec = fixture()
+        for row in rows:
+            row["platform"] = "EPIC" if row["disease"] == "Kabuki" else "HM450"
+        spec["factors"]["tissue"] = ["blood"]
+        spec["terms"] = [["disease"], ["platform", "tissue"]]
+        result = build_design(rows, spec)
+        self.assertEqual(result["columns"], ["intercept", "disease=Kabuki"])
+        self.assertFalse(result["ready"])
+        self.assertIn("unmodelled_varying_factor:platform", result["reasons"])
+        # A real platform main effect must expose the aliased disease contrast.
+        spec["terms"].append(["platform"])
+        adjusted = build_design(rows, spec)
+        self.assertFalse(adjusted["ready"])
+        self.assertFalse(adjusted["contrasts"][0]["estimable"])
+        self.assertNotIn("unmodelled_varying_factor:platform", adjusted["reasons"])
+
     def test_all_repeated_samples_are_held_without_arbitrary_selection(self):
         rows, spec = fixture()
         for field in ("independent_unit", "participant_id", "specimen_id"):

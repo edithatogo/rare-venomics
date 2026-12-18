@@ -11,14 +11,15 @@
   ],
   "integrator": "root",
   "branch": "feat/study-evidence-graph-20261218",
-  "pull_request": null,
+  "pull_request": 386,
   "acceptance": [
     "Audit existing catalogue, sample contract, cohort provenance, post-QC design, execution graph and publisher before adding the smallest metadata adapter; reuse exact rational rank and existing protected writers without new dependencies or services.",
     "Bind real public cohort and assay metadata to exact reviewed manifests and retained immutable Hub read-back tuples. Preserve null identities, source-literal tissue, assay measurement, rights, access and historical scoped Kabuki acceptance.",
     "Generate a complete deterministic per-study bundle with structural eligible rows, all exclusions/holds, requested contrasts, fixed design columns, missing combinations, rank, residual degrees of freedom and contrast-specific estimability. Preserve unresolved specifications instead of inferring private factor levels.",
     "Synthetic fixtures reject disease confounded with platform, prevent repeated participants/specimens/families from being counted independently, and prevent uncertain identity assertions from establishing matches. Include positive controls and provenance, QC, rights and stale-input failure cases.",
     "Run focused warnings-as-errors tests, lint, format, strict typing, genuine branch coverage and current repository contracts. Preserve strict baseline failures and require the existing installed-hook/current-base hosted checks before receiving acceptance.",
-    "Independent cross-review checks the exact combined candidate and generated outputs. Scientific admission, private-row availability, method acceptance and historical accepted results remain distinct from graph engineering completion."
+    "Independent cross-review checks the exact combined candidate and generated outputs. Scientific admission, private-row availability, method acceptance and historical accepted results remain distinct from graph engineering completion.",
+    "Reject varying technical factors omitted from effective coding by single-level interactions; retain original review and execution receipts as historical and require current-head replay."
   ],
   "context": [
     "AGENTS.md",
@@ -60,7 +61,8 @@
         "research/experiments/README.md",
         "research/study-evidence/README.md",
         "research/study-evidence/v1/",
-        "research/qualification/study-evidence-graph-2026-12-18/"
+        "research/qualification/study-evidence-graph-2026-12-18/",
+        "_typos.toml"
       ]
     }
   ],
@@ -73,7 +75,7 @@
     {
       "kind": "implementation",
       "path": "scripts/study_design.py",
-      "sha256": "452236e826022c674103287ecb7a1077aafb6793ca11e049e8c8639360230546"
+      "sha256": "9448b6326247b7c99ca011e4a2d7fe60a15da088239bc1c7604fbfa26fa5b9d5"
     },
     {
       "kind": "implementation",
@@ -88,7 +90,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_study_design.py",
-      "sha256": "d539ed73189ee370817913b670f2c1ceae96ff4a14c269d1c57176709304f9c4"
+      "sha256": "4385e6cba0d3c4c9c1f96b7bfa65807b89147273f63efb9c74a4a8ae379636fe"
     },
     {
       "kind": "implementation",
@@ -124,6 +126,11 @@
       "kind": "execution",
       "path": "research/qualification/study-evidence-graph-2026-12-18/native-cache-attempt.json",
       "sha256": "358ab2b087f16e893dc8b428694c9527e96fb3f304b7c83b5d3b4ecf18afd7ee"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/interaction-review-repair.json",
+      "sha256": "5e63d09580339f0d1c9d26094e7d372d5d28802472fbfc3ce0daf3d642375d9f"
     }
   ],
   "exclusions": [

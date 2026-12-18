@@ -368,3 +368,8 @@ extend-glob = ['v01_v02_concordance_audit.py']
 'BA' = 'BA'
 'FO' = 'FO'
 'PN' = 'PN'
+
+# Exact generated evidence identifier; preserve hashed graph and source bytes.
+[type.study_graph_evidence_identity]
+extend-glob = ['research/study-evidence/studies.json', 'research/study-evidence/v1/graph.json']
+extend-ignore-re = ['evidence\.e181ba7e9bfecfabdc7fd42a']
