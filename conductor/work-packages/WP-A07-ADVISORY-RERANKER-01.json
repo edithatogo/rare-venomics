@@ -54,11 +54,9 @@
         "tools/triage-reranker/README.md",
         "conductor/triage-candidates.json",
         "research/qualification/advisory-reranker-2026-12-17/cases.json",
-        "research/qualification/advisory-reranker-2026-12-17/expectations.json",
         "research/qualification/advisory-reranker-2026-12-17/review.json",
         "research/qualification/advisory-reranker-2026-12-17/qualification.json",
         "research/qualification/advisory-reranker-2026-12-17/receiving.json",
-        "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
         "conductor/tracks/t00-advisory-reranker/plan.md",
         "conductor/tracks/t00-advisory-reranker/index.md",
         "research/qualification/advisory-reranker-2026-12-17/README.md"
@@ -84,6 +82,7 @@
     "No clinical narratives, restricted source data, participant records, private repository payloads, paid or larger runners, GPUs, external model API or unapproved publication.",
     "No inferred human-versus-AI authorship, quantified workload saving, held-out accuracy, calibration or successful model/hosted run without actual corresponding evidence.",
     "issue_triage_review authored the initial package and Conductor documentation, then handed those paths back to root before independent read-only review of the workflow, catalogue and development cases.",
-    "After concurrent observer PR367 appeared, navigation moved to disjoint t00-advisory-reranker paths. WP-ASSURANCE-01, its T00 assurance files and live observer workflow retain their own ownership. This package supplies optional development evaluation, not another live collector."
+    "After concurrent observer PR367 appeared, navigation moved to disjoint t00-advisory-reranker paths. WP-ASSURANCE-01, its T00 assurance files and live observer workflow retain their own ownership. This package supplies optional development evaluation, not another live collector.",
+    "Serial receiving handoff to WP-RD-ORCHESTRATION-01 covers only expectations.json and this package metadata for the app-provenance development case after the CI workflow path changes its single current owner. Preserve the original failed hosted evaluation, unchanged cases and every deterministic requirement, model/runtime pin and future independent-evaluation boundary. Only the two expected package identifiers follow the documented active reservation; no held-out performance or calibration claim is made."
   ]
 }
