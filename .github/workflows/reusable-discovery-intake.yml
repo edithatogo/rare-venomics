@@ -1,0 +1,37 @@
+name: Reusable Discovery Intake
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  discovery-intake:
+    name: Discovery intake & backup plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Audit dataset backup inventory and plan batch
+        run: |
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/dataset_backup_inventory.py audit --out artifacts/medallion/discovery-audit.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/dataset_backup_inventory.py plan-backup --out artifacts/medallion/backup-plan.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: medallion-discovery-intake
+          path: artifacts/medallion/
+          retention-days: 14

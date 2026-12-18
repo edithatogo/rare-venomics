@@ -1,0 +1,51 @@
+name: Medallion GraphRAG Orchestrator
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'research/registries/**'
+      - 'scripts/dataset_backup_inventory.py'
+      - 'scripts/silver_feature_lake.py'
+      - 'scripts/layered_hybrid_graphrag.py'
+      - 'scripts/factorial_pipeline.py'
+      - '.github/workflows/reusable-*.yml'
+      - '.github/workflows/medallion-graphrag-orchestrator.yml'
+  schedule:
+    - cron: '47 5 * * 2'
+
+permissions:
+  contents: read
+
+jobs:
+  discovery:
+    name: Bronze discovery intake
+    permissions:
+      contents: read
+    uses: $/.github/workflows/reusable-discovery-intake.yml
+
+  silver:
+    name: Silver feature lake plan
+    needs: discovery
+    permissions:
+      contents: read
+    uses: $/.github/workflows/reusable-silver-normalize.yml
+
+  graphrag:
+    name: Layered Hybrid GraphRAG build
+    needs: silver
+    permissions:
+      contents: read
+    uses: $/.github/workflows/reusable-graphrag-build.yml
+
+  analysis-tranche:
+    name: Gated analysis tranche
+    needs: graphrag
+    permissions:
+      contents: read
+    uses: $/.github/workflows/reusable-analysis-tranche.yml
+    with:
+      tranche_id: methylation_cpg
+      shard_index: '0'
+      shard_count: '1'
+      dry_run: 'true'
