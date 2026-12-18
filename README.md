@@ -1,34 +1,68 @@
 # Rare Venomics
 
-[![Strict CI](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml)
-[![Codecov](https://codecov.io/gh/edithatogo/rare-venomics/graph/badge.svg)](https://app.codecov.io/gh/edithatogo/rare-venomics)
-[![Repository assurance](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml)
-[![FAIR assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics/badge)](https://scorecard.dev/viewer/?uri=github.com/edithatogo/rare-venomics)
-[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18196/badge)](https://www.bestpractices.dev/projects/18196)
-[![Code licence: Apache-2.0](https://img.shields.io/badge/code_licence-Apache--2.0-blue)](LICENSE)
-[![Cite this software](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
-[![Source preview](https://img.shields.io/github/v/release/edithatogo/rare-venomics?include_prereleases&label=source%20preview)](https://github.com/edithatogo/rare-venomics/releases)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25273637.svg)](https://doi.org/10.5281/zenodo.25273637)
+**Kabuki blood-methylation benchmark:** 267 of 280 discovery-selected DNA
+methylation sites assessed in a separately recruited cohort (95.4%) had effects
+in the same direction in the primary analysis. Both prespecified models that
+also adjusted for technical position on the array selected no sites in
+discovery at the same statistical cutoff. The initial comparison is complete;
+robustness across models and clinical diagnostic performance have not been
+established.
+[Full result and limitations][cpg-results].
 
-**A research programme connecting rare-disease molecular biology, clinical
-toxinology and comparative venomics.** The project develops reproducible methods
-to investigate clinically relevant variation in molecular effects and
-envenomation, with explicit source provenance, uncertainty and independent
-validation.
+Rare Venomics asks how reproducible rare-disease molecular effects are, what
+can be learned from existing envenomation records, and how measured venom
+varies among animals. Three research streams share methods and source records,
+with related studies of donor-derived cells and venom immunotherapy.
+Each scientific comparison has its own evidence and limits.
 
-[Research plan](research/experiment-publication-plan.md) ·
-[Current tracks](conductor/tracks.md) ·
-[Dataset catalogue](research/datasets.md) ·
-[Hugging Face
-dataset](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
-· [Issues](https://github.com/edithatogo/rare-venomics/issues)
+**[See the findings](#see-the-findings)** ·
+**[Explore the methods](#explore-the-methods)**
 
-> **Research in development.** Selected40 admission and all 12 frozen Kabuki
-> CpG inference cells, effect transfer and N2 review are received.
-> This is a conditional effect-transport benchmark, not a validated clinical
-> classifier. Broader regional, pathway and cross-disease work remains open.
-> See the [CpG results][cpg-results].
+## Programme status
+
+Verified results as of 18 December 2026. Completion refers to the stated
+comparison or audit; the wider programme remains in development.
+
+| Research area | Status | Evidence and remaining work |
+| --- | --- | --- |
+| Rare disease | **Initial benchmarks complete** | [Kabuki methylation effects][cpg-results] and [descriptive regional summaries][regional-results] are reported. Regional inference, pathway and cross-disease analyses remain open. |
+| Clinical toxinology | **Initial results available** | An [admission-timing reanalysis][venomics-results] and [Irukandji documentation audit][irukandji-results] are complete. For Irukandji, verified patient/event linkage and clinical extraction validation remain open. |
+| Comparative venomics | **Descriptive results and a clinical pilot** | [Fourteen snake venom profiles][venomics-results] support one 14-pair snake–patient pilot. No association passed correction for multiple testing in the pilot or its [endpoint extension][bothrops-extension]. Wider comparisons need qualified measurements and independent data. |
+| Related host-response work | **Benchmarks complete; susceptibility conditional** | [Four donor-derived cell contexts][venomics-results] and [11 venom-immunotherapy participants][vit-results] have been analysed descriptively. Inherited susceptibility, treatment efficacy and population effects remain unestablished. |
+
+## See the findings
+
+- **Rare disease:** the [completed Kabuki comparison][cpg-results] reports the
+  full prespecified analyses, including the null position-adjusted discovery
+  selections. The [regional extension][regional-results] summarises nearby
+  sites descriptively; it does not test regional significance.
+- **Clinical toxinology:** the [116-patient admission-timing
+  reanalysis][venomics-results] examines how observation windows change recorded
+  coagulation flags. The [Irukandji documentation audit][irukandji-results]
+  distinguishes source records from verified patients and clinical events.
+- **Comparative venomics:** the [14-animal description and linked
+  pilot][venomics-results] and [additional clinical
+  endpoints][bothrops-extension] reuse the same 14 snake–patient pairs.
+- **Related host-response studies:** the [four-donor cell
+  benchmark][venomics-results] and [11-person immunotherapy
+  benchmark][vit-results] report sensitivity to individual donors or
+  participants.
+
+## Explore the methods
+
+- Start with the [Kabuki study protocol][kabuki-protocol] for the source
+  cohorts, prespecified models, replication and sensitivity analyses.
+- The [venom and host-response report][venomics-results] and
+  [immunotherapy report][vit-results] explain their biological units,
+  measurements, complete analysis families and sensitivity checks.
+- Use the [dataset catalogue](research/datasets.md) and
+  [source rights](research/dataset-rights.md) to trace the evidence and access
+  conditions. The [reproducibility guide](#development-and-reproducibility)
+  covers the software and verification commands.
+
+For prospective collaborators, the [research and analysis
+plan](research/experiment-publication-plan.md) sets out follow-on questions;
+the [contribution guide](CONTRIBUTING.md) explains how to propose work.
 
 ## Source archive scope
 
@@ -80,11 +114,13 @@ source; later citation and badge updates do not rewrite that release.
 
    Ownership: [V02](conductor/tracks/v02-comparative-venomics/index.md)
 
-4. Stream: **Conditional cross-stream work**
+4. Related work: **Host response and conditional genetic susceptibility**
 
-   Clinical question and first priority: Assess human host susceptibility and
-   pharmacogenomic evidence only when the inputs and estimand support the
-   question.
+   Research question and first priority: Describe variation in existing
+   host-response and venom-immunotherapy studies. Investigate inherited
+   susceptibility only when linked host, exposure and outcome evidence
+   supports the question. The completed descriptive benchmarks do not establish
+   genetic susceptibility or treatment efficacy.
 
    Ownership: [T06](conductor/tracks/t06-toxin/index.md)
 
@@ -269,6 +305,17 @@ See the [integration contract](research/repository-integration.md).
 
 ## Software assurance and citation
 
+[![Strict CI](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml)
+[![Codecov](https://codecov.io/gh/edithatogo/rare-venomics/graph/badge.svg)](https://app.codecov.io/gh/edithatogo/rare-venomics)
+[![Repository assurance](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml)
+[![FAIR assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
+[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics/badge)](https://scorecard.dev/viewer/?uri=github.com/edithatogo/rare-venomics)
+[![OpenSSF Best Practices](https://www.bestpractices.dev/projects/18196/badge)](https://www.bestpractices.dev/projects/18196)
+[![Code licence: Apache-2.0](https://img.shields.io/badge/code_licence-Apache--2.0-blue)](LICENSE)
+[![Cite this software](https://img.shields.io/badge/cite-CITATION.cff-blue)](CITATION.cff)
+[![Source preview](https://img.shields.io/github/v/release/edithatogo/rare-venomics?include_prereleases&label=source%20preview)](https://github.com/edithatogo/rare-venomics/releases)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25273637.svg)](https://doi.org/10.5281/zenodo.25273637)
+
 [Assurance scope and evidence](research/software-assurance.md) explains the
 checks behind the badges, advisory findings and remaining external assessments.
 Repository assurance includes workflow and source analysis, the shared health
@@ -360,3 +407,10 @@ continuity.
 [current-use-rights]: research/qualification/v02-owner-rights-2026-12-14.json
 [current-use-record]: research/qualification/acquisition-admission-2026-12-08/institutional-current-use.json
 [museumvenomics]: research/qualification/v02-source-route-2026-12-15/README.md
+
+[kabuki-protocol]: research/qualification/first-science-2026-12-10/protocol.md
+[venomics-results]: research/releases/2026-12-11-venomics-first-results/N2.md
+[irukandji-results]: research/analyses/irukandji-clinical-information-2026-12-13/README.md
+[bothrops-extension]: research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md
+[vit-results]: research/releases/2026-12-11-venomics-vit-results/N2.md
+[regional-results]: research/qualification/scientific-use-2026-12-12/README.md#kabuki-all-six-descriptive-regional-panels
