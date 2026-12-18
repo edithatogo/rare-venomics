@@ -111,6 +111,22 @@ version never selects the first repeat or treats technical repeats as new
 people. Matched multiomics modelling remains a separate, unsupported
 consumer; a pair of disease-labelled accessions does not establish matches.
 
+## Relationship to study execution
+
+The [existing study orchestrator][orchestration] owns manual cohort QC,
+retained benchmark replay and registered scientific execution. Its
+`rare_disease_graph.py` constructs a separate run-specific projection from
+a reconciliation inventory and explicit local sample declarations.
+
+Graph, eligibility and categorical-design capabilities overlap. The inputs,
+identity/evidence fields, admission contracts and contrast APIs differ.
+This version supplies pinned catalogue candidates and fixed-design
+diagnostics; its tables do not replace or trigger the frozen private
+consumers. Both paths reuse the existing metadata helpers and exact rank
+implementation. Neither public graph supplies the missing private inputs.
+
+[orchestration]: ../experiments/rare-disease-orchestration.md
+
 ## Boundaries and current acceptance
 
 Graph integrity and structural eligibility do not grant scientific or
