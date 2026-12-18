@@ -1,0 +1,172 @@
+{
+  "schema_version": 1,
+  "record_type": "source_literal_identity_and_finite_scope_proposal",
+  "observed_at_utc": "2026-12-18T07:31:57.462875+00:00",
+  "author": "catalogue subagent, source-identity inspection only",
+  "status": "source_identity_verified_config_extension_proposed",
+  "proposal_is_configuration_approval": false,
+  "config_modified_by_author": false,
+  "source_bytes_modified_by_author": false,
+  "new_acquisition": false,
+  "scope": "Preserve the exact source catalogue title embedded in the verified Hub observation. Reuse one existing finite native identifier mapping for one additional exact basename. This is not a spelling correction or a whole-file exemption.",
+  "existing_policy_evidence": [
+    {
+      "path": "research/qualification/t00-markdown-remediation-2026-12-10/README.md",
+      "sha256": "5d7cca2c74e601947ebbf5b3ab7916dd691d20dec7d093c31309e0190cf3134e",
+      "bytes": 10980
+    },
+    {
+      "path": "research/qualification/t00-markdown-remediation-2026-12-10/typos-literals.json",
+      "sha256": "56cecfb55157542dcd184ba8f13c9cf548353af1653ddff6f42f980bfd1ae10a",
+      "bytes": 5176
+    },
+    {
+      "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/spelling-independent.md",
+      "sha256": "68487bf6220b074f9312d106722793c747dcf0e505115c46bcd13469529b4fba",
+      "bytes": 4214
+    },
+    {
+      "path": "research/qualification/venomics-source-followthrough-2026-12-12/reviews/spelling-independent.json",
+      "sha256": "cd2446e1052ffb8156abaffc668206d89722d3c16a2a1b95cc8b18c9273dd3fe",
+      "bytes": 13436
+    }
+  ],
+  "configuration_before": {
+    "path": "_typos.toml",
+    "sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+    "bytes": 10272
+  },
+  "existing_native_type": "retained_geo_title",
+  "existing_basenames": [
+    "datasets.jsonl",
+    "methylation-processed-originals-2026-12-10.json"
+  ],
+  "existing_identifier_count": 1,
+  "identifier_reference": {
+    "native_type": "retained_geo_title",
+    "ordinal_zero_based": 0,
+    "sha256": "37ea4188145ab8ce37075a1d35efc43819e6307d13392082be7ffbc6058e1268",
+    "full_token_and_case_preserved": true,
+    "literal_not_duplicated_in_this_receipt": true
+  },
+  "target_observation": {
+    "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "bytes": 177652,
+    "literal_occurrences": 1,
+    "line_one_based": 277,
+    "character_column_one_based": 5450,
+    "json_pointer": "/catalogue/content",
+    "embedded_record_accession": "GSE125367",
+    "embedded_record_field": "title"
+  },
+  "original_source_context": {
+    "catalogue": {
+      "path": "research/catalogue/2026-11-22/datasets.jsonl",
+      "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+      "bytes": 37716
+    },
+    "record_accession": "GSE125367",
+    "original_record_line_one_based": 3,
+    "title_sha256": "19b837407a9cacef16d1f6f08905939c01d71eeb67e938b49abd4114d3d589c5",
+    "entire_jsonl_row_without_line_ending_sha256": "ce51e7b43728d9998d9fb488588449e6ee8166c0cadad3f81d2b9660a3ed6ec9",
+    "entire_row_bytes_equal_original": true,
+    "title_bytes_equal_original": true,
+    "is_current_editorial_prose": false,
+    "reason_to_preserve": "The complete decoded source catalogue is bound to its immutable release hash. Altering or omitting the source title would change that verified catalogue identity."
+  },
+  "immutable_hub_source": {
+    "repository": "edithatogo/rare-omics-atlas",
+    "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "catalogue_path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+    "catalogue_bytes": 45302,
+    "catalogue_sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+    "catalogue_record_truncated": false,
+    "release_manifest_path": "releases/2026-12-08-catalogue-35/manifest.json",
+    "release_manifest_sha256": "5cd1b32671eaaa4b54a298bb353213996c5ae6f9141c560ca21e5bc8e6c98894",
+    "manifest_object_size_and_sha256_match": true
+  },
+  "current_tracked_basename_census": [
+    {
+      "path": "research/catalogue/2026-11-22/datasets.jsonl",
+      "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+      "bytes": 37716,
+      "basename": "datasets.jsonl",
+      "existing_type_applies": true,
+      "literal_occurrences": 1
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+      "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+      "bytes": 177652,
+      "basename": "hub-observation.json",
+      "existing_type_applies": false,
+      "literal_occurrences": 1
+    },
+    {
+      "path": "research/qualification/methylation-processed-originals-2026-12-10.json",
+      "sha256": "d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3",
+      "bytes": 42382,
+      "basename": "methylation-processed-originals-2026-12-10.json",
+      "existing_type_applies": true,
+      "literal_occurrences": 1
+    },
+    {
+      "path": "research/releases/2026-12-08-catalogue-refresh/tables/datasets.jsonl",
+      "sha256": "0c996f2774db79b68f757aa7c4bf94be393e65d9b292728f4d1b3ae92c1c4ef2",
+      "bytes": 37716,
+      "basename": "datasets.jsonl",
+      "existing_type_applies": true,
+      "literal_occurrences": 1
+    }
+  ],
+  "proposed_delta": {
+    "file": "_typos.toml",
+    "native_type": "retained_geo_title",
+    "add_exact_basename": "hub-observation.json",
+    "added_identifier_mappings": 0,
+    "added_global_words": 0,
+    "added_global_identifiers": 0,
+    "added_regular_expressions": 0,
+    "added_file_or_directory_exclusions": 0,
+    "disabled_checks": 0,
+    "existing_configuration_otherwise_unchanged": true
+  },
+  "coverage_assessment": {
+    "existing_review_covers_identifier_and_source_context": true,
+    "existing_native_configuration_matches_target_basename": false,
+    "existing_review_automatically_accepts_new_target_file": false,
+    "new_candidate_receipt_and_controls_required": true,
+    "native_mechanism_enforces_hash": false,
+    "native_mechanism_enforces_directory_boundary": false,
+    "review_scope_is_hash_bound": true,
+    "future_same_basename_requires_ordinary_review": true
+  },
+  "required_remaining_checks": [
+    {
+      "check": "Pinned typos 1.36.2 identity",
+      "status": "pending_integrator"
+    },
+    {
+      "check": "Base configuration reports exactly the existing target occurrence",
+      "status": "pending_integrator"
+    },
+    {
+      "check": "Candidate configuration accepts the unchanged target file",
+      "status": "pending_integrator"
+    },
+    {
+      "check": "Exact named-file literal accepted; other filename rejected; same named file with unrelated typo rejected",
+      "status": "pending_integrator"
+    },
+    {
+      "check": "Independent config diff, full tracked-basename census, exact source/config hashes and actual control results received",
+      "status": "pending_independent_review"
+    },
+    {
+      "check": "Current hosted Universal Health rerun",
+      "status": "pending_hosted_run"
+    }
+  ],
+  "decision_boundary": "Prior evidence establishes that this complete native token is source-literal spelling. The new target basename is not covered by the old native rule and needs a separately recorded exact-candidate extension. The native checker is basename/token scoped; it is not a runtime SHA-256 validator. This source-identity proposal grants no scientific, rights, publication or whole-file spelling exemption."
+}
