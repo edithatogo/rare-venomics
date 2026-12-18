@@ -92,7 +92,8 @@
         "research/qualification/study-pipeline-2026-12-18/current-main-receiving.json",
         "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
-        "research/qualification/study-pipeline-2026-12-18/catalogue-main-69a7-receiving.json"
+        "research/qualification/study-pipeline-2026-12-18/catalogue-main-69a7-receiving.json",
+        "research/qualification/study-pipeline-2026-12-18/historical-graph-fixture-receiving.json"
       ]
     },
     {
@@ -134,7 +135,9 @@
         "scripts/tests/test_rare_disease_graph.py",
         "scripts/tests/test_rare_disease_integration.py",
         "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
-        "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json"
+        "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+        "scripts/tests/test_study_graph_sources.py",
+        "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json"
       ]
     },
     {
@@ -269,6 +272,21 @@
       "kind": "execution",
       "path": "research/qualification/study-pipeline-2026-12-18/catalogue-main-69a7-receiving.json",
       "sha256": "e856b62840b2f1f58a936aefa67725875911e874a2fa305704a788ab3a343790"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-graph-fixture-receiving.json",
+      "sha256": "5e8d15185ae0b498138f685990c1e07375c31ec44fabc191e96e225670dc0915"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "sha256": "40eaf9a30f7c2a49b35774200eda6b3bce6079008cc6ea5592e54c060738e399"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json",
+      "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28"
     }
   ],
   "exclusions": [
@@ -312,7 +330,8 @@
     "Current-main PR390 introduces the shared adapter test suite. Its historical public-input fixture reservation also transfers serially to the intake package; current production adapter bytes and all synthetic design guards remain unchanged.",
     "Transfer the completed _typos.toml reservation serially to WP-T09-ENVENOMATION-INTAKE-01 for one exact source-taxonomy identifier after the PR391 health finding. Preserve all received tokens, production code, package status and scientific acceptance.",
     "Current-main PR391 at69a70b446c580fc41180a924f93bac1dfbd125ec arrived during PR395 verification. Preserve its independently received source metadata, historical snapshots, two fixture helpers and all prior qualification records. The pipeline, three rare-disease tests and these four package records transfer serially to WP-RD-ORCHESTRATION-01 only for current-source reconciliation; unchanged spelling and OpenGrep declarations remain with the intake package. Keep the restored published source-contract identity, regenerate a distinct rare-disease catalogue from the retained immutable observation, and retain all prior runs/catalogues unchanged. Historical and current source cases retain explicit separate assertions. The privacy setup documentation already belongs to the RD continuation and its full33255 runtime pins are unchanged. This reconciliation grants no new venom acquisition, mirroring, publication, numerical inference or scientific admission. The intake package retains its independent publication and receiving boundary; new current-base native and hosted receiving remain required.",
-    "The immutable source checkpoint761298a6e304c69b3c7c815de46200b692bef4e4 anchors all23 producer inputs for reconciliation-main-69a7.json. It is a source checkpoint, not a qualified candidate. Only two global registry bindings change; all20 rare-disease object tuples, all rights/access/intake decisions, existing venomics labels and study definitions remain identical. The receivedb47 output and previous90e catalogue retain their original source and verifier. The new current source and complete candidate require fresh receiving; no Hub transfer is executed by this catalogue replay."
+    "The immutable source checkpoint761298a6e304c69b3c7c815de46200b692bef4e4 anchors all23 producer inputs for reconciliation-main-69a7.json. It is a source checkpoint, not a qualified candidate. Only two global registry bindings change; all20 rare-disease object tuples, all rights/access/intake decisions, existing venomics labels and study definitions remain identical. The receivedb47 output and previous90e catalogue retain their original source and verifier. The new current source and complete candidate require fresh receiving; no Hub transfer is executed by this catalogue replay.",
+    "After current-main integration, scripts/tests/test_study_graph_sources.py transfers serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/study_consumer_audit only to separate current-source validation from immutable v1 replay. Retain the exact original study-plan fixture, every historical registry rejection and all current private-execution holds. Generic historical selectors, production code, current studies, original graph and prior receipts remain unchanged; full combined-tree receiving remains required."
   ],
   "pull_request": 395
 }
