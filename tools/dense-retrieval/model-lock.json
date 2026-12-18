@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "backend": "onnxruntime-cpu",
+  "runtime": {
+    "python": "3.12",
+    "platform": "linux",
+    "architecture": "x86_64",
+    "requirements_sha256": "9ee0ed3e5f0895eb4390ad0d55e7bbc6a3b66e4673286fd4ba91c57ff68c3f52",
+    "reused_from": "tools/triage-reranker/requirements-linux-x64-py312.lock"
+  },
+  "models": {
+    "minilm": {
+      "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+      "revision": "1110a243fdf4706b3f48f1d95db1a4f5529b4d41",
+      "license": "Apache-2.0",
+      "gated": false,
+      "dimensions": 384,
+      "max_tokens": 256,
+      "pooling": "attention_mask_mean",
+      "normalization": "l2",
+      "query_prefix": "",
+      "document_prefix": "",
+      "numerical_reference_qualified": false,
+      "assets": {
+        "onnx/model.onnx": {
+          "size_bytes": 90405214,
+          "sha256": "6fd5d72fe4589f189f8ebc006442dbb529bb7ce38f8082112682524616046452"
+        },
+        "tokenizer.json": {
+          "size_bytes": 466247,
+          "sha256": "be50c3628f2bf5bb5e3a7f17b1f74611b2561a3a27eeab05e5aa30f411572037"
+        }
+      },
+      "source_url": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/tree/1110a243fdf4706b3f48f1d95db1a4f5529b4d41"
+    },
+    "bge-small": {
+      "model_id": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "license": "MIT",
+      "gated": false,
+      "dimensions": 384,
+      "max_tokens": 512,
+      "pooling": "cls",
+      "normalization": "l2",
+      "query_prefix": "Represent this sentence for searching relevant passages: ",
+      "document_prefix": "",
+      "numerical_reference_qualified": false,
+      "assets": {
+        "onnx/model.onnx": {
+          "size_bytes": 133093490,
+          "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+        },
+        "tokenizer.json": {
+          "size_bytes": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        }
+      },
+      "source_url": "https://huggingface.co/BAAI/bge-small-en-v1.5/tree/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+    }
+  },
+  "deferred_challengers": [
+    {
+      "model_id": "google/embeddinggemma-2",
+      "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+      "license": "Apache-2.0",
+      "gated": false,
+      "checkpoint_bytes": 1488915288,
+      "status": "deferred_pending_runtime_and_numerical_qualification",
+      "reason": "No publisher ONNX export observed; the single full checkpoint requires a 1.49 GB cold download."
+    }
+  ]
+}
