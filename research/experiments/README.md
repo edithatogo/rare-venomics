@@ -18,6 +18,16 @@ result release. It introduces no statistical method, clinical analysis or
 journal novelty claim. Hugging Face remains storage; execution uses the
 reviewed GitHub workflow and existing modules.
 
+## Rare-disease evidence graph and study designs
+
+The [versioned study evidence graph](../study-evidence/README.md) reuses this
+plan, the catalogue and retained immutable Hub read-back. It emits eligible
+and excluded sample tables, requested contrasts, fixed design matrices and
+missing/non-estimable factor reports for E2-E6. The public projection keeps
+unavailable curated rows explicit and preserves the accepted selected40
+Kabuki CpG scope. It does not activate a planned-science consumer, fit an
+outcome, change a milestone or create a new publication route.
+
 ## Selected input releases
 
 1. Registered release: `2026-12-08-t07-synthetic`
