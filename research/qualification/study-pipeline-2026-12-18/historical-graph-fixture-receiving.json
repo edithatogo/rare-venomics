@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "record_type": "historical_graph_fixture_receiving",
+  "parent_revision": "39f39e972df4f290169e510aa53596ba2dd3e0d6",
+  "scope": "Separate current source validation from immutable v1 graph replay; test fixtures only. Current scientific source and old accepted evidence are unchanged.",
+  "observed_failure": {
+    "tests_executed": 106,
+    "failed_assertions": 3,
+    "affected_methods": [
+      "PublicGraphSourcesTests.test_current_registry_versions_do_not_satisfy_historical_source_pins",
+      "PublicGraphSourcesTests.test_real_public_projection_is_repeatable_and_has_no_patient_inference"
+    ],
+    "cause": "Current study plan and registry identities were used for assertions about an older immutable graph.",
+    "log_sha256": "513f3b0ce25d4cdbb43584677de0c5b6bd10af3d384033d39fc38866d6dae350"
+  },
+  "retained_plan": {
+    "source_revision": "69a70b446c580fc41180a924f93bac1dfbd125ec",
+    "source_path": "research/study-evidence/studies.json",
+    "source_blob": "c79ec93b5c4b8ec9e07f3250ec4a2311abd3254c",
+    "retained_path": "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json",
+    "size_bytes": 23761,
+    "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28",
+    "identity_bound_by": "research/study-evidence/v1/graph.json",
+    "source_revision_limit": "v1 graph source_revision9a413 predates the plan path. Original bytes are recovered from immutable main69 and verified against the v1 graph recorded evidence digest; no claim that9a413 contains this plan."
+  },
+  "repair": [
+    "Keep current source-plan setup and current metadata regression assertions; validate the current graph against its own root.",
+    "Move immutable v1 replay and historical registry substitution controls into an isolated historical class.",
+    "Read exact historical studies snapshot through existing regular-file validation and verify its digest against immutable v1 evidence.",
+    "Keep the generic historical registry selector at its existing two exact path/digest pairs."
+  ],
+  "changed_sources": [
+    {
+      "path": "scripts/tests/test_study_graph_sources.py",
+      "sha256": "40eaf9a30f7c2a49b35774200eda6b3bce6079008cc6ea5592e54c060738e399",
+      "size_bytes": 19135
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/historical-studies-v1.json",
+      "sha256": "181bc8e968c969d4db2e94211e50185e72e99ffb31094f52209ac094798e7a28",
+      "size_bytes": 23761
+    }
+  ],
+  "actual_worktree_validation": {
+    "command": [
+      "uv",
+      "run",
+      "--project",
+      "tools/hf-release",
+      "--frozen",
+      "--python",
+      "3.15.2",
+      "python",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "scripts/tests",
+      "-p",
+      "test_study_graph_sources.py",
+      "-v"
+    ],
+    "pythonpath": "scripts:scripts/tests",
+    "tests": 17,
+    "failures": 0,
+    "exit_code": 0,
+    "log_sha256": "ec8366732c03ef4b3851ea8bea9cd19235dd805827e1cd773ced806fe4fde4b1"
+  },
+  "independent_review": {
+    "agent": "/root/medallion_audit",
+    "kind": "actual read-only source review",
+    "material_findings": 0,
+    "checks": [
+      "Original plan independently matches immutable main69 and v1 evidence.",
+      "Historical registry-substitution control is moved unchanged.",
+      "Current projection retains metadata, rights, source identity and admission assertions.",
+      "Original v1 equality and current-root rejection execute in a separate historical root.",
+      "Production code, generic fixture selectors, current studies and accepted graph remain unchanged."
+    ]
+  },
+  "ownership": {
+    "from": "WP-T09-ENVENOMATION-INTAKE-01/root",
+    "to": "WP-RD-ORCHESTRATION-01/study_consumer_audit",
+    "path": "scripts/tests/test_study_graph_sources.py",
+    "scope": "Narrow serial receiving repair; preserve all other reservations, statuses and historical evidence."
+  },
+  "unchanged": [
+    {
+      "path": "scripts/tests/historical_source_fixture.py",
+      "sha256": "4009bebaf597230ee69dd4d47c7c7e69652266bc99bea7eaedf98f19fe3f4320",
+      "size_bytes": 3319
+    },
+    {
+      "path": "scripts/tests/rare_disease_historical_fixture.py",
+      "sha256": "cfa649668f442b45a6343e5a41a0d57ec10a51f952fd494b331e54f1501c9a44",
+      "size_bytes": 4215
+    },
+    {
+      "path": "scripts/study_graph_sources.py",
+      "sha256": "b3345ccf8f42b91c0011708916f9c513ca0f6ac2724b5b7c6ddff9d3c577ace3",
+      "size_bytes": 15118
+    },
+    {
+      "path": "scripts/study_evidence_graph.py",
+      "sha256": "e4dcca368e166eb6aa4b400b1b02a2baafcf0583cabc9192e281085fd68ea865",
+      "size_bytes": 32303
+    },
+    {
+      "path": "research/study-evidence/studies.json",
+      "sha256": "de0d0f335f50e73ab4b8e6059fd557a3aa6a6a01baf5e32f77650512ba52c4bc",
+      "size_bytes": 23761
+    },
+    {
+      "path": "research/study-evidence/v1/graph.json",
+      "sha256": "2326101f5c8bb030255dcaab1b6d8656b1be37b8fac2026127ed448379a216a4",
+      "size_bytes": 590447
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "7c49124189ca63e0db9a9ec6a7737533eaa09df63c346a92b0b4625b4c3cc7f5",
+      "size_bytes": 34198
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "sha256": "a56a495cdb6c69c1279d6ff2817289aef1ef7b4df0ed01cfa5a71c8ceaefced0",
+      "size_bytes": 104967
+    }
+  ],
+  "native_receiving": "Required on complete current-base tree; local fixture success does not accept the candidate.",
+  "scientific_admission": false,
+  "publication_performed": false
+}

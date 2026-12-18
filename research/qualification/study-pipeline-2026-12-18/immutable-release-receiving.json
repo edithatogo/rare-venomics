@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "recorded_at_utc": "2026-12-18T09:31:59.502708+00:00",
+  "purpose": "Restore the exact already-published release registration after a later live-code repair rebound its original release manifest. Preserve current live source fixes and original Hub objects.",
+  "base_revision": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+  "release_id": "2026-12-13-venom-source-contracts",
+  "diagnosis": {
+    "failed_release": "2026-12-13-venom-source-contracts",
+    "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "direct_error": "Hub read-back size mismatch",
+    "old_main_run": 50257132804,
+    "old_main_job": 155010764241,
+    "old_main_artifact": 17209167425,
+    "pr390_receiving_main_run": 50261177649,
+    "pr390_receiving_main_job": 155024550080,
+    "pr390_receiving_main_artifact": 17210229338,
+    "both_inventory_receipts": {
+      "remote_verified": 45,
+      "failed": 1
+    },
+    "both_publication_receipts": {
+      "already_published_verified": 38,
+      "remote_verified": 7,
+      "failed": 1
+    },
+    "cause_commit": "cf9bc24233323e66910c7b80266650f7f4634b20",
+    "cause_pull_request": 352,
+    "cause": "Existing release ID manifest was changed for current source-code/test fixes after publication. Immutable Hub objects and provenance remain original; three remote identities conflict with current registration.",
+    "original_source_revision": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+    "original_manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+    "current_registered_manifest_sha256": "a6b0bcbd64b451bdf86a5eaf0dc6d9a9e76f5f4b2e317c816f65fede8f70b1d9",
+    "remote_manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+    "original_manifest_equals_remote": true,
+    "current_packaging_still_equals_original": true,
+    "new_historical_source_helper_resolves_post_352_test_not_published_original": true
+  },
+  "published_identity_checks": {
+    "original_source_revision": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+    "all_22_source_object_metadata_match_original": true,
+    "provenance_objects_equal_original_manifest_plus_manifest_object": true,
+    "provenance_publisher_sha256_matches_original_source": true,
+    "provenance_source_repository": "https://github.com/edithatogo/rare-omics-atlas",
+    "provenance_source_commit_url": "https://github.com/edithatogo/rare-omics-atlas/commit/8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+    "provenance_source_revision_matches": true,
+    "expected_pipeline_manifest_pin": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b"
+  },
+  "source_pins": [
+    {
+      "manifest_path": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+      "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+      "source_revision": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+      "source_path": "scripts/t06_toxicology_reference_audit.py",
+      "size_bytes": 15218,
+      "sha256": "65fd28996aee50c96154a763fd47d91cb10c2bda0505dd8c6d36e2c88d87721a",
+      "git_blob": "489c3ebc960554b777800631499abe364806fdaa"
+    },
+    {
+      "manifest_path": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+      "manifest_sha256": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+      "source_revision": "8f0fbe9ae27120325a006c78bed83d1f714f1ec6",
+      "source_path": "scripts/tests/test_t06_toxicology_reference_audit.py",
+      "size_bytes": 15060,
+      "sha256": "70a2f7a8eed5570e8e11d1a2e495e616a4469b2ca9ae7d1b2c18507a971bfe62",
+      "git_blob": "11d6bad9b259b7d4a5682102d818ece5c029788c"
+    }
+  ],
+  "changes": {
+    "research/releases/2026-12-13-venom-source-contracts/manifest.json": "Restored byte-for-byte to original published Git source8f0fbe9a; no Hub object changed.",
+    "research/experiments/pipeline.json": "Only this one release manifest SHA256 restored to the published original.",
+    "scripts/historical_release_source.py": "Reuse exact historical resolver for original code and test objects; preserve current repaired files and other release pins.",
+    "scripts/tests/test_historical_release_source.py": "Check actual published Git manifest/source identity against current registration and packaging; reject the replaced manifest before Git access."
+  },
+  "before_sha256": {
+    "research/releases/2026-12-13-venom-source-contracts/manifest.json": "a6b0bcbd64b451bdf86a5eaf0dc6d9a9e76f5f4b2e317c816f65fede8f70b1d9",
+    "research/experiments/pipeline.json": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+    "scripts/historical_release_source.py": "a2e4017b02662af9e9adfb553e29520b9a718ffe51805f72906dee5f1c214915",
+    "scripts/tests/test_historical_release_source.py": "6164393b0ea382224183387e7288fe1cd69954d162fea7f5348ace3e5c797eac"
+  },
+  "candidate_sha256": {
+    "research/releases/2026-12-13-venom-source-contracts/manifest.json": "b328ddfcf32101aed7bc7746a1e487ef4d77cccb5d10af9e9380b45fba2cdc2b",
+    "research/experiments/pipeline.json": "523df3f03590da626c8e162993a410585f5867af9166640344de5b8075b299a8",
+    "scripts/historical_release_source.py": "4555eaae209aaae5d20dd4a5ade557084daabbbe730dd244a38359248aa2edb0",
+    "scripts/tests/test_historical_release_source.py": "9f072a1d6cf332aae24f55ee71dac1d80e41daf7f4c002c822a504d3288a8d2b"
+  },
+  "unchanged_guards": [
+    "Existing publisher.py and pipeline.py implementation and transport tests remain unchanged.",
+    "Incomplete historical releases remain held for separate receiving review; no overwrite or generic historical fallback.",
+    "All other release registrations, rights, accession/catalogue entries, scientific milestones and private sample data remain unchanged.",
+    "Existing per-run outputs remain immutable; new plan digests require new source-bound inventories."
+  ],
+  "authority": "Owner continuation implements the existing intake/publisher and output-receiving work. This correction reuses original public release identities and performs no new venom-specific dataset acquisition or mirroring.",
+  "publication": {
+    "hub_write_performed": false,
+    "new_source_fetch_performed": false,
+    "existing_public_metadata_inspected": true,
+    "historical_output_rebound": false
+  },
+  "evidence": {
+    "historical_run_50257132804_artifact": {
+      "id": 17209167425,
+      "sha256": "276408bead20a72c43d3e0af930cf374775357ce7120c8b4d66f3eb59c1f49fd"
+    },
+    "receiving_run_50261177649_artifact": {
+      "id": 17210229338,
+      "sha256": "ffb2962d072c8bbc147ce597bcfa5ca3fdd31199f1013394adbb421f2e5ccb67"
+    },
+    "independent_readonly_audit_sha256": "a09276011cf8c2ce20d461c67fb848778b55f06bdcf7e2cc66426f268fd7002a",
+    "unchanged_transport_code_sha256": {
+      "tools/hf-release/pipeline.py": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+      "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    }
+  },
+  "validation": {
+    "status": "focused_passed_and_selected_immutable_readback_verified",
+    "recorded_at_utc": "2026-12-18T09:33:30.020646+00:00",
+    "tests": 7,
+    "test_scope": [
+      "Original historical-source temporary-Git and tamper controls",
+      "Real published manifest, packaging, pipeline pin and both original code objects",
+      "Rejection of post-publication manifest rebinding before Git access",
+      "Existing read-only historical publication reuse and incomplete-release holds",
+      "Existing all-registered-manifest source expectation validation",
+      "Existing FAIR historical-source success/failure handling"
+    ],
+    "checks": [
+      {
+        "name": "focused-tests",
+        "exit_code": 0,
+        "duration_seconds": 2.906,
+        "log_sha256": "ca3064ee9e30f953fe242b6f19c632ca7e06e108c0510c30087d32050c8b851c"
+      },
+      {
+        "name": "ruff",
+        "exit_code": 0,
+        "duration_seconds": 0.2,
+        "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "name": "format",
+        "exit_code": 0,
+        "duration_seconds": 0.241,
+        "log_sha256": "3bc53bf3e981a98a34a852e175bf9b77af841edea74fca595d9aedcbaf9a4938"
+      },
+      {
+        "name": "types",
+        "exit_code": 0,
+        "duration_seconds": 3.264,
+        "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      }
+    ],
+    "first_test_attempt": {
+      "status": "failed",
+      "tests": 3,
+      "passed": 2,
+      "failed": 1,
+      "reason": "The initial regression assertion included the packaging object in its own selection. The packaging contract excludes its self-reference. The corrected regression verifies that object separately and compares remaining selected entries.",
+      "receipt_sha256": "91f38e2fc0d16798b28992773010564b19e49301f9d74cf92d2db46b8b15f08f"
+    },
+    "hub_readback": {
+      "status": "verified",
+      "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "release_id": "2026-12-13-venom-source-contracts",
+      "object_count": 23,
+      "provenance_verified_by_existing_inspect_input": true,
+      "source_bytes_unchanged_during_readback": true,
+      "receipt_sha256": "fe261f118cd6c9f1a1aa0e8b3c01479c00945b31bcec54f4141a78d1180d0ee8",
+      "source_identity_semantics": "Prepared candidate bound by exact file SHA256; base revision recorded separately. This is not a committed pipeline inventory or scientific admission receipt.",
+      "reusable_as_pipeline_inventory": false
+    },
+    "full_current_candidate_hosted_qualification": "required",
+    "receiving_main": "required"
+  },
+  "references": [
+    "https://github.com/edithatogo/rare-venomics/commit/cf9bc24233323e66910c7b80266650f7f4634b20",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/50257132804",
+    "https://github.com/edithatogo/rare-venomics/actions/runs/50261177649",
+    "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-13-venom-source-contracts/manifest.json"
+  ]
+}

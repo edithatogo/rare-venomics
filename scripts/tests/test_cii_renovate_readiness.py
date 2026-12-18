@@ -344,6 +344,41 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
             by_id = {c["criterion_id"]: c for c in report["criteria"]}
             self.assertEqual(by_id["dependency_pinning"]["status"], "gap_detected")
 
+    def test_self_repository_refs_reuse_full_scalar_pinning_checks(self) -> None:
+        reference = "$/.github/workflows/catalogue-source-refresh.yml"
+        pinned = "actions/checkout@" + "a" * 40
+        cases = (
+            (reference, 1, 0, 0),
+            ('"' + reference + '" # same commit', 1, 0, 0),
+            ("'" + reference + "' # same commit", 1, 0, 0),
+            ("./local-action", 1, 0, 0),
+            (pinned, 0, 1, 0),
+            ('"' + pinned + '" # exact commit', 0, 1, 0),
+            ("actions/checkout@main", 0, 0, 1),
+            (reference + "@main", 0, 0, 1),
+            (reference + "@" + "a" * 40, 0, 0, 1),
+            ("$/.github/workflows/../catalogue-source-refresh.yml", 0, 0, 1),
+            ("$/.github/workflows/./catalogue-source-refresh.yml", 0, 0, 1),
+            ("$//.github/workflows/catalogue-source-refresh.yml", 0, 0, 1),
+            ('"' + reference + ' extra"', 0, 0, 1),
+            ('"' + reference + ' # literal inside quotes"', 0, 0, 1),
+            (reference + " extra", 0, 0, 1),
+            (pinned + " extra", 0, 0, 1),
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            workflow = root / ".github/workflows/ci.yml"
+            workflow.parent.mkdir(parents=True)
+            for value, local, external_pinned, unpinned in cases:
+                with self.subTest(value=value):
+                    workflow.write_text("jobs:\n  candidate:\n    uses: " + value + "\n")
+                    result = cii._inspect_workflows(cii._TreeReader.open(root, None))
+                    self.assertEqual(result["local_uses"], local)
+                    self.assertEqual(result["external_uses_pinned"], external_pinned)
+                    self.assertEqual(len(result["external_uses_unpinned"]), unpinned)
+                    if " extra" in value:
+                        self.assertIn(" extra", result["external_uses_unpinned"][0]["ref"])
+
     def test_self_repository_workflows_are_commit_bound(self) -> None:
         for reference in (
             "$/.github/workflows/catalogue-source-refresh.yml",

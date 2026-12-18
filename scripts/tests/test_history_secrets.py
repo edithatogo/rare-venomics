@@ -195,10 +195,18 @@ class HistoryWorkflowContract(unittest.TestCase):
         self.assertIn("checkout --quiet --detach " + hooks.PRIVACY_REVISION, setup[1]["run"])
         self.assertIn("scripts/hooks.py install", setup[1]["run"])
         self.assertNotIn("git clone", steps[replay]["run"])
-        action_prefix = "edithatogo/repository-standards/.github/actions/privacy-secrets@"
+        self.assertRegex(hooks.PRIVACY_REVISION, r"^[0-9a-f]{40}$")
+        action = "edithatogo/repository-standards/.github/actions/privacy-secrets@"
         privacy_actions = [
-            row["uses"]
-            for row in workflow["jobs"]["privacy-and-secrets"]["steps"]
-            if row.get("uses", "").startswith(action_prefix)
+            step["uses"]
+            for job in workflow["jobs"].values()
+            for step in job.get("steps", [])
+            if step.get("uses", "").startswith(action)
         ]
-        self.assertEqual(privacy_actions, [action_prefix + hooks.PRIVACY_REVISION])
+        self.assertEqual(privacy_actions, [action + hooks.PRIVACY_REVISION])
+        privacy_job_actions = [
+            step["uses"]
+            for step in workflow["jobs"]["privacy-and-secrets"]["steps"]
+            if step.get("uses", "").startswith(action)
+        ]
+        self.assertEqual(privacy_job_actions, [action + hooks.PRIVACY_REVISION])

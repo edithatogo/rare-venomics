@@ -1,7 +1,7 @@
 {
   "id": "WP-T09-STORAGE-QUALIFICATION-01",
   "objective": "Qualify the medallion storage decision against existing immutable file contracts and a bounded synthetic comparison of direct Parquet, DuckLake and Iceberg; retain the current production backend unless a named workload satisfies prospective adoption criteria.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T08.api_catalogue",
     "T09.hf_publication",
@@ -173,6 +173,18 @@
       "kind": "implementation",
       "path": "research/qualification/storage-evolution-2026-12-18/verify_controls.py",
       "sha256": "8a22d6012fc642c69bca5ae3236575da951d1caa31915745f8b7934cf9c651ca"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+      "sha256": "cd2c50826443d3df28c739ac7645715a4186cecc80ffe4291d19a5d93372ff34",
+      "source_sha": "283509bc917fc1c2300954895b88c2400749b4ce"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
+      "sha256": "cd2c50826443d3df28c739ac7645715a4186cecc80ffe4291d19a5d93372ff34",
+      "source_sha": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee"
     }
   ],
   "exclusions": [

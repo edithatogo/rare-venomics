@@ -36,6 +36,7 @@ CODE = (
     "scripts/cohort_qc_orchestration.py",
     "scripts/cohort_input_inventory.py",
     "scripts/kabuki_benchmark_replay.py",
+    "scripts/kabuki_replay_outputs.py",
     "scripts/methylation_catalogue_reconcile.py",
     "scripts/rare_disease_graph.py",
     "scripts/study_evidence_graph.py",
@@ -550,6 +551,8 @@ def private_adapters(root: Path, document: Record, work: Path) -> tuple[Record, 
     """Fixed private consumers only; never log or return private exception text."""
     import cohort_qc_orchestration as preprocessing
     import kabuki_benchmark_replay as replay
+    import kabuki_replay_outputs as replay_outputs
+    import rare_disease_batch as bundle
 
     cohort_native_qc.execution_route()
     qc: Record = {key: held("private_qc_inventory_missing") for key in ("GSE97362", "GSE116300")}
@@ -601,10 +604,42 @@ def private_adapters(root: Path, document: Record, work: Path) -> tuple[Record, 
             )
             replay_receipt = work / "benchmark/replay.local.json"
             pipeline.require(read(replay_receipt) == result, "retained replay receipt differs")
+            frozen_path = work / "frozen-inventory.local.json"
+            run_id = (
+                "kabuki-"
+                + cohort_native_qc.digest(frozen_path)[:16]
+                + "-"
+                + (pipeline.digest(pipeline.canonical(work.name))[:12])
+            )
+            received = replay_outputs.seal(
+                root,
+                work / "benchmark",
+                private_input(root, config),
+                inventory_sha256=config["sha256"],
+                run_id=run_id,
+                frozen_inventory=frozen_path,
+                frozen_inventory_sha256=cohort_native_qc.digest(frozen_path),
+            )
+            index_path = root / "data/silver/orchestration-batch-indexes" / (run_id + ".json")
+            bundle.build_index([work / "benchmark"], index_path, private_root=root)
+            receiving_failed = (
+                result["status"] == "passed" and received["benchmark_result_eligible"] is not True
+            )
             benchmark = {
-                "status": result["status"],
-                "reason_codes": ["full_private_replay_receipt_retained"],
+                "status": "failed" if receiving_failed else result["status"],
+                "reason_codes": [
+                    "complete_private_replay_receiving_failed"
+                    if receiving_failed
+                    else "full_private_replay_receipt_retained"
+                ],
                 "receipt_sha256": cohort_native_qc.digest(replay_receipt),
+                "output_manifest_sha256": cohort_native_qc.digest(
+                    work / "benchmark/output-manifest.json"
+                ),
+                "private_index_sha256": cohort_native_qc.digest(index_path),
+                "output_readback": "verified",
+                "result_scope": "accepted_benchmark_replay_only",
+                "batch_inference_eligible": False,
             }
         except (OSError, ValueError, KeyError, subprocess.SubprocessError):
             benchmark = {
