@@ -152,20 +152,26 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`d1a6c81e3ceff099f4a0916576312db376ae9bc3`, preserving commit-range/full-history
-semantics, value-free findings and coverage-gap reporting. This pin preserves
-central PR #408's eight exact reviewed receipt-label identities and adds
-[central PR #442](https://github.com/edithatogo/repository-standards/pull/442)'s
-three independently verified public provenance identities introduced during
-clinical PR #257. Its fixed synthetic regression fixture was received through
-[central PR #445](https://github.com/edithatogo/repository-standards/pull/445).
-These exact admissions apply only to historical findings.
-Current-source and actual staged-candidate scans remain strict; the clinical
-receipt uses neutral provenance fields and passes the actual staged scan with
-no findings. Original proof bytes and failed gate receipts remain preserved.
-The consumer adopts the privacy scanner only; the central repository's separate
-offline-image and Conductor qualification failures remain recorded and
-unqualified for those distinct capabilities.
+`f2a28b091a850750aca2be904dbf958fea4ffb8a`, preserving commit-range/full-history
+semantics, value-free findings and coverage-gap reporting. Received
+[central PR #566](https://github.com/edithatogo/repository-standards/pull/566)
+adds an exact historical review of a public Git provenance identifier in an
+existing source-intake branch. Independent reconstruction of the signed Git
+object proves the identifier's role; public visibility alone is insufficient.
+The scanner implementations, action, installation script and runtime locks
+are unchanged from the preceding consumer pin. No source-intake file is
+included by adopting this tooling revision.
+
+Earlier exact reviews from central PR #408, [PR #442](
+  https://github.com/edithatogo/repository-standards/pull/442
+) and its [PR #445 fixture repair](
+  https://github.com/edithatogo/repository-standards/pull/445
+) remain preserved. Exact historical reviews do not admit current staged
+matches or another commit, path, line, rule or value. Current-source and actual
+staged-candidate scans remain strict; any additional unreviewed finding blocks.
+Original proof bytes and failed gate receipts remain preserved. The consumer
+adopts the privacy scanner only; unrelated central capabilities retain their
+own qualification and acceptance boundaries.
 
 Codecov OIDC upload failures propagate. Use the canonical
 [rare-venomics repository](https://app.codecov.io/gh/edithatogo/rare-venomics),
@@ -177,7 +183,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/d1a6c81e3ceff099f4a0916576312db376ae9bc3/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/f2a28b091a850750aca2be904dbf958fea4ffb8a/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh

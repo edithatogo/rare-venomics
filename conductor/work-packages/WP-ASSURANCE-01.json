@@ -180,7 +180,6 @@
         "research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json",
         "scripts/verify.py",
         "scripts/tests/test_verify.py",
-        "research/ci-plan.md",
         "research/acquisition-batches/README.md",
         ".github/actions/acquisition-runtime/action.yml",
         ".github/workflows/colab-qualification-preflight.yml",
@@ -280,7 +279,6 @@
     {
       "owner": "quality_provenance",
       "paths": [
-        ".github/workflows/ci.yml",
         ".github/CODEOWNERS",
         "CODE_OF_CONDUCT.md"
       ]
@@ -576,6 +574,7 @@
     "No old manifest, release hash, historical Git bytes, publication rights, scanner configuration or scientific evidence is rewritten. Historical migrated releases cannot be republished by this continuation when incomplete; require separate receiving review.",
     "18 December continuation: PR387 received at2a6879816ae5b296fc48628e23fad289d2e439ae with passing receiving Strict CI50262908927. Release the historical_release_source.py and its test reservation serially to existing WP-RD-ORCHESTRATION-01 for the independently verified restoration of the original already-published source-contract manifest registration. This corrects the current Git registration without changing original Hub bytes, current repaired code, historic failed receipts or the shared publisher. All other Assurance reservations and unresolved outcomes remain active.",
     "The edit reservation for this package manifest transfers serially to the sole root integrator in WP-RD-ORCHESTRATION-01 for this bounded receiving correction. All other reservations remain unchanged. Release this temporary reservation with the continuation receiving record before subsequent substantive package edits.",
-    "Serial current-base receiving handoff: only scripts/a02_supply_chain_audit.py transfers to WP-RD-ORCHESTRATION-01 root to expose its existing pure scalar/reference checker for the CII auditor. Current-main4869dee4 Strict CI50267630438 found the old CII classifier incompatible with the valid commit-bound self-repository call. No A02 classification semantics, A02 tests, A07 source, workflow reference, scanner rule or assurance milestone changes are authorized by this handoff."
+    "Serial current-base receiving handoff: only scripts/a02_supply_chain_audit.py transfers to WP-RD-ORCHESTRATION-01 root to expose its existing pure scalar/reference checker for the CII auditor. Current-main4869dee4 Strict CI50267630438 found the old CII classifier incompatible with the valid commit-bound self-repository call. No A02 classification semantics, A02 tests, A07 source, workflow reference, scanner rule or assurance milestone changes are authorized by this handoff.",
+    "Serial continuation handoff to WP-RD-ORCHESTRATION-01 releases only .github/workflows/ci.yml and research/ci-plan.md for the exact received central PR566 privacy-tooling pin. The consumer preserves full-history/current/staged scanning, native replay and independent hosted gates. No scanner implementation, rule, runtime lock, local admission, intake source or publisher scope is changed. Other Assurance paths and unresolved milestones retain their existing owners and conditions."
   ]
 }

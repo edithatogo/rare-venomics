@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-18T10:28:33.417745+00:00",
+  "status": "exact_historical_source_identity_matches_received_central_review",
+  "classification": "verifiable_nonsecret_source_provenance",
+  "hosted_failure": {
+    "run_id": 50273607481,
+    "job_id": 155062028354,
+    "artifact_id": 17216676485,
+    "artifact_sha256": "6ad8f679ef70da25cc9ec0013f20e00802813536780164638f3c286ea795f723",
+    "gate": "history-secrets",
+    "detected": 9,
+    "reviewed_nonsecret": 8,
+    "unreviewed": 1,
+    "original_failure_retained": true
+  },
+  "identity": {
+    "commit": "9f834da083e66b1c52d44324e8724234b6301b47",
+    "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+    "rule_id": "generic-api-key",
+    "line": 78,
+    "value_sha256": "29ec5c1c4a15658b0c57b7f2c80933bf221c813d6fed1aa19a06fab63f98dd04"
+  },
+  "path_sha256": "03448dbc73823485936fbf7004dcf8f9b092b2a82b23d85480837c4c9f66ed03",
+  "source_blob_sha": "ada02ef989069c38e977ff6f49dcd7df396bc090",
+  "source_bytes": 5158,
+  "source_sha256": "f398a5e5118de2b9949de4669c159a6a20c12df3d54097925522bec1dfe23c4c",
+  "field_path": "base_observations.current_run_api_pr_base",
+  "raw_matched_value_included": false,
+  "independent_identity_proof": {
+    "type": "signed_public_git_commit_object",
+    "reconstructed_bytes": 1329,
+    "recomputed_git_identifier_equals_matched_field": true,
+    "reconstructed_bytes_equal_existing_local_git_object": true,
+    "github_signature_verified": true,
+    "verification_reason": "valid",
+    "source_basis": "Immutable Git commit API payload and signature referenced by the received central row.",
+    "method": "Insert gpgsig with canonical continuation indentation and the header/body blank line into the unsigned payload, then hash commit-size-NUL plus the 1329 reconstructed bytes.",
+    "commit_object_sha256": "2e41e8dd0598a4e6403536e6fc8ea41ecc96b8c718cc2038f4e12c9d15a01e56",
+    "initial_reconstruction_correction": "First reconstruction omitted the header/body separator newline and failed its length check; corrected the serialization, then verified exact bytes against the existing local object. No source or registry changed."
+  },
+  "central_review": {
+    "revision": "f2a28b091a850750aca2be904dbf958fea4ffb8a",
+    "pull_request": 566,
+    "registry_entries": 298,
+    "registry_bytes": 228807,
+    "registry_sha256": "9e7d86834aa06612892d17c46054280c70cb36daac4ea6a1ff430e4044cae0ca",
+    "exact_identity_present_once": true,
+    "identity_absent_from_current_consumer_pin_registry": true,
+    "prior_consumer_registry_entries": 290,
+    "scanner_and_rules_comparison": [
+      {
+        "path": "scripts/secrets_scan.py",
+        "prior_sha256": "a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924",
+        "received_sha256": "a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924",
+        "byte_identical": true
+      },
+      {
+        "path": "scripts/privacy_guard.py",
+        "prior_sha256": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
+        "received_sha256": "e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150",
+        "byte_identical": true
+      },
+      {
+        "path": "privacy/gitleaks.toml",
+        "prior_sha256": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
+        "received_sha256": "5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330",
+        "byte_identical": true
+      },
+      {
+        "path": "privacy/install.sh",
+        "prior_sha256": "135faf50fa255569828e603cd2e4c0c90e53a857451685c601f7186df0d4eb62",
+        "received_sha256": "135faf50fa255569828e603cd2e4c0c90e53a857451685c601f7186df0d4eb62",
+        "byte_identical": true
+      }
+    ],
+    "record_reason": "Independently reconstructed the 1329-byte signed public Git commit object and reproduced its identifier. This exact receipt field records the observed base revision for native verification; it has no credential role."
+  },
+  "current_source_scope": {
+    "absent_from_PR395_source_tree": true,
+    "present_in_other_branch_history": true,
+    "introducing_commit_source": "Immutable GitHub file-history API returned exactly one introduction commit, matching the central row.",
+    "finding_scope": "all reachable branch history"
+  },
+  "acceptance_limits": [
+    "The hosted public projection omits commit and value; path/rule/line are bound to the immutable source blob and its sole introducing commit.",
+    "A fresh full-history run using the received central pin remains required for consumer acceptance.",
+    "The prior failed native hook remains failed and no native-hook.json success receipt exists for it."
+  ],
+  "actions": {
+    "source_modified": false,
+    "review_registry_modified": false,
+    "scanner_modified": false,
+    "consumer_pin_modified": false,
+    "raw_values_printed": false
+  }
+}

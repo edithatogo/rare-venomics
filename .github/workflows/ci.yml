@@ -72,7 +72,7 @@ jobs:
           guard="$RUNNER_TEMP/atlas-privacy-source"
           runtime="$RUNNER_TEMP/atlas-privacy-guard"
           git clone --quiet --no-checkout https://github.com/edithatogo/repository-standards.git "$guard"
-          git -C "$guard" checkout --quiet --detach d1a6c81e3ceff099f4a0916576312db376ae9bc3
+          git -C "$guard" checkout --quiet --detach f2a28b091a850750aca2be904dbf958fea4ffb8a
           uv venv --python 3.15.2 "$RUNNER_TEMP/atlas-privacy-bootstrap"
           bash "$guard/privacy/install.sh" "$RUNNER_TEMP/atlas-privacy-bootstrap/bin/python" "$runtime"
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/hooks.py install \
@@ -138,6 +138,6 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
           submodules: false
-      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@d1a6c81e3ceff099f4a0916576312db376ae9bc3
+      - uses: edithatogo/repository-standards/.github/actions/privacy-secrets@f2a28b091a850750aca2be904dbf958fea4ffb8a
         with:
           profile: repository
