@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "prior_head": "2a14414eb4891047d6444966f16bec5853f71f58",
+  "failed_run": 50251889948,
+  "failed_job": 154989149101,
+  "artifact": 17205859487,
+  "test": "test_private_route_and_output_path_guards",
+  "observed": "2139 shared tests, one failure, five skipped; hosted execution guard rejected before expected local output-path assertion.",
+  "repair": "Explicitly isolate the synthetic local-path rejection from inherited GITHUB_ACTIONS; retain explicit hosted rejection and local positive control. No production route or output guard changed.",
+  "old_test_sha256": "d3ee552743b2c92963e7018339372e519a87bd3eefbea7ce31af471643558e18",
+  "new_test_sha256": "89108838078536a2862b6d4a2f01800b31fe057722a1b936c5ed1b9889782edf",
+  "verification": "Hosted replay pending."
+}

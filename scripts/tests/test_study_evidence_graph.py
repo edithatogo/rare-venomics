@@ -648,8 +648,10 @@ class SourceAndBundleTests(unittest.TestCase):
 
     def test_private_route_and_output_path_guards(self):
         graph_path, plan_path = self.prepare_bundle(private=True)
-        with self.assertRaisesRegex(ValueError, "ignored data/silver"):
-            graph.run_bundle(self.root, graph_path, plan_path, self.root / "public")
+        # Isolate the synthetic local-route test from the hosted CI environment.
+        with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
+            with self.assertRaisesRegex(ValueError, "ignored data/silver"):
+                graph.run_bundle(self.root, graph_path, plan_path, self.root / "public")
         with patch.dict(
             os.environ, {"GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted"}
         ):
