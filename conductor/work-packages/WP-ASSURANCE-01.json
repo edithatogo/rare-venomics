@@ -13,8 +13,8 @@
     "A08.hub_assurance"
   ],
   "integrator": "root",
-  "branch": "fix/t00-triage-pr-visibility-20261217",
-  "pull_request": 369,
+  "branch": "feat/t00-routing-shadow-20261217",
+  "pull_request": 370,
   "acceptance": [
     "Reconcile the 13 December main rules and collaborator snapshot against the A01 plan and scope without changing provider settings, milestone status or dependency edges. Preserve account and recovery holds.",
     "PR207 exact protected candidate and receiving-main evidence are verified and retained.",
@@ -41,7 +41,8 @@
     "17 December triage observation: reuse the pinned context engine, retain canonical milestone status and scoped prerequisites, and produce bounded issue/PR and exact-revision CI metadata reports with no raw source text, model inference, GitHub writes or scientific promotion.",
     "Qualify deterministic recognition with malformed, stale, incomplete, ambiguous and non-disclosure cases; preserve actual baseline failures, independent review, installed-hook replay and current receiving checks.",
     "Retain semantic shadow evaluation and additive label activation as separate incomplete acceptance stages: independently reviewed real cases, rules comparison, grouped holdout, calibrated decision quality, USD 0 standard public CPU execution, freshness and allowlisted writer checks.",
-    "17 December receiving correction: qualify live issue/PR visibility with explicit read scopes; retain the initial limited sample and observation-only authority."
+    "17 December receiving correction: qualify live issue/PR visibility with explicit read scopes; retain the initial limited sample and observation-only authority.",
+    "17 December routing continuation: preserve the existing deterministic observer and add a separate read-only, source-bound route evaluation with residual-only CPU inference, pinned model bytes, bounded inputs, controlled outputs and explicit uncalibrated suggestions. Synthetic controls qualify software behavior only; real labelled holdout accuracy and advisory label activation remain separate incomplete gates."
   ],
   "context": [
     "AGENTS.md",
@@ -52,7 +53,10 @@
     "research/qualification/assurance-continuity-2026-12-11/README.md",
     "research/repository-decision-support.md",
     "conductor/triage-policy.json",
-    ".github/workflows/a07-operational-telemetry.yml"
+    ".github/workflows/a07-operational-telemetry.yml",
+    "conductor/triage-routes.json",
+    "conductor/triage-models.json",
+    "research/qualification/repository-routing-2026-12-17/README.md"
   ],
   "writers": [
     {
@@ -231,7 +235,8 @@
         "conductor/triage-policy.json",
         ".github/workflows/a07-operational-telemetry.yml",
         "research/repository-decision-support.md",
-        "research/qualification/repository-decision-support-2026-12-17/"
+        "research/qualification/repository-decision-support-2026-12-17/",
+        "research/qualification/repository-routing-2026-12-17/"
       ]
     },
     {
@@ -289,6 +294,23 @@
       "paths": [
         "scripts/a04_a06_fair_release_audit.py",
         "scripts/tests/test_a04_a06_fair_release_audit.py"
+      ]
+    },
+    {
+      "owner": "issue_routing_fit",
+      "paths": [
+        "scripts/triage_route_evaluation.py",
+        "scripts/tests/test_triage_route_evaluation.py",
+        "conductor/triage-routes.json"
+      ]
+    },
+    {
+      "owner": "routing_models",
+      "paths": [
+        "scripts/triage_route_model.py",
+        "scripts/tests/test_triage_route_model.py",
+        "tools/triage-routing/",
+        "conductor/triage-models.json"
       ]
     }
   ],
@@ -469,6 +491,11 @@
       "kind": "execution",
       "path": "research/qualification/repository-decision-support-2026-12-17/pr-visibility-repair.json",
       "sha256": "ca79538fb24736f8ffe3a6fb32387eefe8b4412b75db4e17c0ba004dcc7c0a09"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/repository-routing-2026-12-17/candidate.json",
+      "sha256": "d01239b1c194419bdde92336edab74ae5c3f38070c296099b103e8ff2c197217"
     }
   ],
   "exclusions": [
@@ -508,6 +535,7 @@
     "16 December PR349 health repair: the public response follow-up receipt retains the same observations and false closure verification value. Its field name was clarified after the native spelling check on candidate 50273a5d01e85b4a868ab8ae724e1322af6ada16; the original snapshot with SHA-256 f35b2c865d238b4b330fa6a165c4b469facd649ccd89991b2357e54080ae164a remains preserved in that commit and the local evidence. This edit changes no report timing, denominator or criterion status.",
     "16 December reconciliation: WP-VENOMICS-RERUN-01 (PR304 at a0f3156a75c1a152396c6d9c504043e5a50db42b) and WP-RD-NATIVE-PARITY-01 (PR269 at d1a895ac3bb4f9e03bf5326cc40e67dbe2e15a69) are closed to received with source-bound hosting receipts; their temporary manifest edit reservations in WP-ASSURANCE-01 are released. WP-ASSURANCE-01 remains active with all unresolved A01-A08 obligations, non-promotion boundaries, and remaining reservations unchanged.",
     "The 17 December triage baseline is read-only metadata recognition. Synthetic controls are not real-world model accuracy. No execution-control label, issue closure, merge, scientific admission or A07 maturity completion follows from a report.",
-    "PR #367 is received at 667667dccb4d8f0466f816364540aaa9dd173aba. Its first live snapshot omitted open PRs #352 and #366; this follow-up requires a new live check. Parallel PR #368 remains separate."
+    "PR #367 is received at 667667dccb4d8f0466f816364540aaa9dd173aba. Its first live snapshot omitted open PRs #352 and #366; this follow-up requires a new live check. Parallel PR #368 remains separate.",
+    "The routing increment is stacked after PR369's distinct live-visibility repair. Preserve that correction and its evidence; receiving the routing software does not establish real-case accuracy or close the parent assurance package."
   ]
 }
