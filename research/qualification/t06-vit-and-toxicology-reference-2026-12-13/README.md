@@ -21,3 +21,9 @@ actionability is claimed.
   not validated biological assignments.
 - Counts describe the exact provider query and do not
   establish clinical actionability.
+
+## 16 December successor
+
+The [refreshed reference audit and synthetic controls](../t06-vit-and-toxicology-reference-2026-12-16/README.md)
+are stored separately. This historical receipt and its three JSON files retain
+the original accepted identities; the successor does not amend their review.

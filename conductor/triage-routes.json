@@ -1,0 +1,68 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/rare-venomics",
+  "repository_id": 1467227964,
+  "mode": "observe_only",
+  "max_items": 100,
+  "max_text_chars": 4000,
+  "max_title_chars": 512,
+  "max_body_chars": 32000,
+  "routes": [
+    {
+      "id": "dependency_maintenance",
+      "description": "Review an existing software dependency update or dependency dashboard.",
+      "examples": [
+        "Review the Renovate dependency dashboard.",
+        "Update a pinned software dependency after checking its compatibility."
+      ]
+    },
+    {
+      "id": "ci_diagnostics",
+      "description": "Investigate CI, workflow configuration, runner setup or failing automated checks.",
+      "examples": [
+        "The GitHub Actions job fails while setting up its runtime.",
+        "Diagnose an actionlint, coverage or formatting check failure."
+      ]
+    },
+    {
+      "id": "package_resolution",
+      "description": "Find the Conductor work package or ownership boundary for a request.",
+      "examples": [
+        "Which existing work package should receive this task?",
+        "Resolve conflicting path reservations in Conductor."
+      ]
+    },
+    {
+      "id": "source_provenance_review",
+      "description": "Review a source's identity, provenance, acquisition record or use and release rights.",
+      "examples": [
+        "Check the provenance and licence of this source response.",
+        "Reconcile the original dataset accession and source receipt."
+      ]
+    },
+    {
+      "id": "scientific_method_review",
+      "description": "Review scientific methods, admission conditions, numerical results or statistical assumptions.",
+      "examples": [
+        "Review covariance calibration and the frozen regional inference method.",
+        "Assess cohort independence and replication before interpreting an analysis."
+      ]
+    },
+    {
+      "id": "documentation",
+      "description": "Correct explanatory documentation, a runbook or presentation of existing evidence.",
+      "examples": [
+        "Correct a typo in the README.",
+        "Clarify the documented installation instructions."
+      ]
+    },
+    {
+      "id": "other",
+      "description": "Abstain when the request is ambiguous, spans conflicting routes or lacks enough evidence.",
+      "examples": [
+        "The description does not establish which kind of review is needed.",
+        "Several different tasks need separate handling."
+      ]
+    }
+  ]
+}
