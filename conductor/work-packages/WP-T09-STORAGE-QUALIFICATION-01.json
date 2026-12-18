@@ -1,0 +1,185 @@
+{
+  "id": "WP-T09-STORAGE-QUALIFICATION-01",
+  "objective": "Qualify the medallion storage decision against existing immutable file contracts and a bounded synthetic comparison of direct Parquet, DuckLake and Iceberg; retain the current production backend unless a named workload satisfies prospective adoption criteria.",
+  "status": "active",
+  "milestones": [
+    "T08.api_catalogue",
+    "T09.hf_publication",
+    "T09.metadata_publication"
+  ],
+  "integrator": "root",
+  "branch": "feat/t09-storage-qualification-20261218",
+  "pull_request": 392,
+  "acceptance": [
+    "Audit existing immutable input, unchanged-analysis reuse, study-freeze, output and publisher responsibilities without creating a second catalogue, ingestion ledger or orchestrator.",
+    "Correct current medallion/interoperability/data documentation while preserving dated receipts, scientific admission and canonical milestone authority.",
+    "Retain reproducible synthetic metadata qualification for file manifests, DuckDB/Parquet, PyIceberg/SQLite and DuckLake with exact versions, application-versus-engine distinctions, failures and explicit untested production requirements.",
+    "Replay the existing focused identity/freeze/output tests; independently review the architecture and optional replay artifact, fix supported findings and bind evidence.",
+    "Keep optional qualification libraries out of the default runtime/lock and current publisher. Select no production service, bucket, migration or paid infrastructure.",
+    "Require actual installed-hook replay on the exact current-base candidate, Strict CI and all applicable protected checks, changed-blob verification and receiving-main evidence before delivery."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/index.md",
+    "conductor/workflow.md",
+    "conductor/policy/current.md",
+    "conductor/capability-crosswalk.md",
+    "conductor/dependencies.json",
+    "research/medallion-layout.md",
+    "research/interoperability.md",
+    "research/storage-evolution-2026-12-18.md",
+    "research/experiments/pipeline.json"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+        "research/medallion-layout.md",
+        "research/interoperability.md",
+        "data/README.md",
+        "research/storage-evolution-2026-12-18.md",
+        "research/qualification/storage-evolution-2026-12-18/"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/README.md",
+      "sha256": "7899d3455f1bd78317e22d7cf07bf8a6a548bd0a57a4bfdb905fdf61e640f812"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/archive-reviewed-receipt.json",
+      "sha256": "21313bfc44fb614577a008ea69146444eacc35e73dd76a59bd7258ba4c30fc9f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/environment.attempt3.json",
+      "sha256": "bef9adb985c4c41774d572520259a7663bceb1ea0200bf9ce6a1d2f0f4339f33"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt1.py",
+      "sha256": "1a71b79f3f8698955d853d86eab8afd03396cff0b271c402bc9eafefbaa5c145"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt2.py",
+      "sha256": "aef99b6de072551fa82caffbda25b7e855dab8f28ad3720720d62c32110a8834"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt3.py",
+      "sha256": "6f50272101f1b5e5b4d7674f0bbd84fd94462dbbc147f34fcbfe50de51a264d6"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/baseline-contracts.json",
+      "sha256": "b1d41980afcd498a9dde021d6e75bcfe2aafaace1ad5087514cd4fe2731a3ccf"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/baseline-full-receipt.json",
+      "sha256": "9d631a30fd622087e01cfb24fd3808c787e4290d78338a14843eb0c2f0cafbc8"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/candidate-full-receipt.json",
+      "sha256": "5bd36b9f154063213f925b52661cbe3a4941d72d877a7d5b47869349b6f14668"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/controls-run04/receipt.json",
+      "sha256": "0ca0bcc2be4f6468bf9616c808c4c1ebd0bb9cb4ce073e4a7b9135752fa81565"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/environment.json",
+      "sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/execution-history.json",
+      "sha256": "6e55ac5fad3ae6fcf3d1db3b57db1208a948b69380da5fe8855dc3a9ed597399"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/formatting-repair.json",
+      "sha256": "b45e955035c91c6b1c63c8210af3e3952867e019ad2f6efacee176341fa4c315"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/integration-validation.json",
+      "sha256": "b2325865512c1435b796c889be6aabb2fd8bd9206e830303caf96c35d8ba952f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/ownership-observation.json",
+      "sha256": "a3eb296c2a64b5580eca63b29b4f12899cd3aa57c0884798ad5c87cd3b739525"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+      "sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/repository-replay.json",
+      "sha256": "0c3381ddbbabaeeca69355d9b857adcda9c549d00c3399b64c9be9178af0139f"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
+      "sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/review.json",
+      "sha256": "37200b20d17d11802447f95f4f5665fc0ef132580f55965a089a350585d7f3a4"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/review.md",
+      "sha256": "1a4142b771937ac8bb16613b83a40efc5320480376a1b6d6072f728b88f2cd62"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/ruff-review.json",
+      "sha256": "30f170573dde0fd016ead804a9541508ba7beb2d4bc2601ec1b85432b9f65d37"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/run-01/receipt.json",
+      "sha256": "9e8bf0cb5b06b10024afbbd4223c35a6f6ec0021ff4950d196ae0ad5a013ae8a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/run-02/receipt.json",
+      "sha256": "00d288c9b43ee0cf9c14475e50d220004bb1d71b9971a372b5d3c94d16ead7c7"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/run-03/receipt.json",
+      "sha256": "5ef89248a2cb20b80f6326e224a40248a4314eec991972ae008c6594f4cabe59"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/storage-evolution-2026-12-18/run-04/receipt.json",
+      "sha256": "f13677173584334495aeb650a22813bd663fe9c3987e1583438a37671191b8e4"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-evolution-2026-12-18/verify_controls.py",
+      "sha256": "8a22d6012fc642c69bca5ae3236575da951d1caa31915745f8b7934cf9c651ca"
+    }
+  ],
+  "exclusions": [
+    "Do not change completed historical T09 milestones, frozen science, rights decisions, publication authority, existing graph/consumer ownership or default production dependencies.",
+    "No new storage service, Spark runtime, scheduler, ingestion/publishing implementation, credentials, Hub bucket or public source release.",
+    "A tiny local synthetic fixture is not a production performance, distributed concurrency, recovery, retention or numerical qualification.",
+    "Related graph/orchestrator/Searchright changes remain with their existing packages and PRs.",
+    "Independent agents inspect source and evidence read-only; one root integrator owns this repository delta."
+  ]
+}

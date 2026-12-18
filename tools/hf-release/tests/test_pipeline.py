@@ -952,6 +952,28 @@ class TransportTests(unittest.TestCase):
                     self.assertTrue(path.exists())
                 self.assertEqual((self.root / "input.tsv").read_bytes(), self.data)
 
+    def test_historical_release_verifies_existing_objects_without_republication(self):
+        self.assertEqual(self.publish()["status"], "published_verified")
+        (self.root / "input.tsv").write_bytes(b"repaired fixture")
+        with (
+            patch.object(transport, "frozen_source", return_value=self.data),
+            patch.object(transport, "frozen_release", return_value=True),
+        ):
+            self.assertEqual(self.publish()["status"], "already_published_verified")
+
+    def test_historical_release_missing_or_unavailable_is_held(self):
+        with (
+            patch.object(transport, "frozen_source", return_value=self.data),
+            patch.object(transport, "frozen_release", return_value=True),
+            self.assertRaisesRegex(pub.ReleaseError, "historical release is incomplete"),
+        ):
+            self.publish()
+        with (
+            patch.object(transport, "frozen_source", side_effect=ValueError("historical source")),
+            self.assertRaisesRegex(pub.ReleaseError, "historical source"),
+        ):
+            transport.expectations(self.plan, self.release, self.cache)
+
     def test_cleanup_keeps_no_fetch_and_already_published_cache(self):
         row = self.external()
         path = self.cache / row["cache_path"]

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T09:04:42.172269+00:00",
+  "status": "independent_scope_and_source_review_accepted",
+  "workflow_repository": "edithatogo/repository-standards",
+  "workflow_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+  "workflow_step": "universal-health spelling scan",
+  "failed_job": "https://github.com/edithatogo/rare-venomics/actions/runs/50261447661/job/155020846561",
+  "engine_version": "1.36.2",
+  "release_archive_sha256": "d255f509aca7d43a50854cdc5ea94480b13918459992e3b5f2d0d8c4eadddb49",
+  "engine_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+  "configuration_path": "_typos.toml",
+  "configuration_sha256": "43bdb034877df562bb6aed700408d3b31cb29f683d5b123554a00030b0f650a6",
+  "scope": "The new file type recognizes only two exact serialized Pyright summary phrases in the three named receipt files. All other spelling rules and the earlier receipt allowance remain unchanged.",
+  "path_matching_probe": {
+    "full_repository_paths_exit_code": 2,
+    "full_paths_diagnostic_count": 4,
+    "unique_basenames_exit_code": 0,
+    "interpretation": "The pinned native file-type matcher did not apply full repository-relative path patterns. The three selected basenames are unique in the tracked inventory, so the existing basename convention is used."
+  },
+  "retained_input_sha256": {
+    "research/qualification/searchright-catalogue-2026-12-18/receiver-initial-checks.json": "afd89e3096e6ac16d51e1f22cb1e7aa7c2db0d50653b40dce3c48ce0d8531e4b",
+    "research/qualification/searchright-catalogue-2026-12-18/receiver-checks.json": "5479e0a48af920c935bb440e98027b2ead529430170dcccbc022eb09e4ba1367",
+    "research/qualification/searchright-catalogue-2026-12-18/publisher-restoration-checks.json": "4be84757bd6a0c7893d27c2a46517b7eb0bb981ee8f9fa9b48a266152de85f33"
+  },
+  "controls": [
+    {
+      "case": "exact_success_summary",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "input_sha256": "8217fb6d336c2aa1aebf09c2f746f3f469add45310daac55e1459eaebe6477b9",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "exact_failure_summary",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "input_sha256": "4338086d395f89be3a6a89f2129c38496fc457eca2f341c6601454fd8fad13a6",
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "unrelated_word_in_approved_receipt",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "input_sha256": "6b472e25284cb24169ad53628ddc9fa7b2e18f4eb5540b99647b9574c32603a8",
+      "output_sha256": "08dba4c52731b1c75832355caf50404ae844e1b4244f0c14b8ad75b991a3f64a"
+    },
+    {
+      "case": "summary_in_unapproved_file",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "input_sha256": "8217fb6d336c2aa1aebf09c2f746f3f469add45310daac55e1459eaebe6477b9",
+      "output_sha256": "6c5b0a2ed7db7bf50044c90bf8950f245461ff6e8a928ce6bf5f0719c2415217"
+    },
+    {
+      "case": "changed_summary_count",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "input_sha256": "a793eba4a247db0ea2a47b380d8a62b8e9cefd2f0e1d258c5ce664d10c7a47ab",
+      "output_sha256": "2142852d405ea6006638df9fdf78161831b604589cb97886c4ae38d32f2c0e10"
+    },
+    {
+      "case": "bare_word_in_approved_receipt",
+      "expected_exit": 2,
+      "actual_exit": 2,
+      "input_sha256": "42db00a6122ec7ecae94f90316829dd5016cced15306fbdccd05ee9bc5ff796a",
+      "output_sha256": "5eba2235b1f4cae90741db7a8de301d6ae280ed878618b66bb4445ef1ec87c8a"
+    },
+    {
+      "case": "actual_three_retained_receipts",
+      "expected_exit": 0,
+      "actual_exit": 0,
+      "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "historical_receipt_bytes_changed": false,
+  "limitations": [
+    "This is a narrow spelling recognition for literal tool output, not a change to any validation outcome.",
+    "The final candidate still requires its protected hosted checks and current-base installed-hook replay."
+  ],
+  "central_style_full_scan": {
+    "command": [
+      "typos",
+      "--force-exclude",
+      "--no-ignore",
+      "--hidden",
+      "<tracked-regular-file-paths-and-this-record>"
+    ],
+    "regular_file_count": 3016,
+    "exit_code": 0,
+    "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "reviewed_gitlink_excluded": ".agents/plugins/conductor"
+  },
+  "independent_review": {
+    "reviewers": [
+      "root integration review",
+      "source_fact_check independent read-only review"
+    ],
+    "reviewed_record_sha256": "d91616c4b2939a799a9255e1e19efe9eaf4f8702c68243a56483c277ee3eed5b",
+    "result": "Accepted for the recorded exact sources and controls; final hosted qualification remains required."
+  }
+}

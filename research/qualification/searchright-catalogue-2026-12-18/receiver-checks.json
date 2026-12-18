@@ -1,0 +1,132 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T07:56:53.227120+00:00",
+  "base_revision": "8f65b72e6bff24020a30a4de59bdafba26bdcac7",
+  "candidate_state": "uncommitted_working_tree",
+  "kind": "actual_local_synthetic_software_checks",
+  "pythonwarnings": "error",
+  "rejection_case_count": 47,
+  "files": {
+    "scripts/searchright_catalogue_receive.py": "c466d189c45d5ff4f4c5949bcededcd48bb31f0f5c2197dab9fa63560704da91",
+    "scripts/tests/test_searchright_catalogue_receive.py": "eabc152cf1723c16d86a785b3ea0e83df56d2efaf093c11dbc1baed8b2569730",
+    "scripts/experiment_pipeline.py": "d9e30452d41d6d2cbaaa7f65c596a8c33066de0f87697e470bfd7be69ee22292",
+    "research/catalogue/searchright-receiving.md": "0e07d98028ff4d747cca9a0e72f6152b24ba7f8a9d8b1e87145490c351bde27e"
+  },
+  "checks": [
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/coverage",
+        "run",
+        "--data-file=<isolated-coverage-file>",
+        "--branch",
+        "--source=searchright_catalogue_receive",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_searchright_catalogue_receive.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_all_failed_exports_preserve_failure_metadata_and_empty_catalogue (test_searchright_catalogue_receive.ReceiverTests.test_all_failed_exports_preserve_failure_metadata_and_empty_catalogue) ... ok\ntest_changed_filter_source_or_export_changes_snapshot_identity (test_searchright_catalogue_receive.ReceiverTests.test_changed_filter_source_or_export_changes_snapshot_identity) ... ok\ntest_cli_success_and_rejection_report_actual_outcomes (test_searchright_catalogue_receive.ReceiverTests.test_cli_success_and_rejection_report_actual_outcomes) ... ok\ntest_conflicting_taxonomy_assertions_hold_candidate (test_searchright_catalogue_receive.ReceiverTests.test_conflicting_taxonomy_assertions_hold_candidate) ... ok\ntest_declared_geo_assay_type_is_searchable_without_label_array (test_searchright_catalogue_receive.ReceiverTests.test_declared_geo_assay_type_is_searchable_without_label_array) ... ok\ntest_explicit_exclusions_and_unknown_taxonomy_remain_separate (test_searchright_catalogue_receive.ReceiverTests.test_explicit_exclusions_and_unknown_taxonomy_remain_separate) ... ok\ntest_export_budget_increases_without_loosening_shared_default (test_searchright_catalogue_receive.ReceiverTests.test_export_budget_increases_without_loosening_shared_default) ... ok\ntest_literal_source_assay_labels_can_supply_filter_text (test_searchright_catalogue_receive.ReceiverTests.test_literal_source_assay_labels_can_supply_filter_text) ... ok\ntest_partial_and_failed_sources_do_not_erase_unrelated_success (test_searchright_catalogue_receive.ReceiverTests.test_partial_and_failed_sources_do_not_erase_unrelated_success) ... ok\ntest_receives_complete_sources_and_archives_exact_replay_inputs (test_searchright_catalogue_receive.ReceiverTests.test_receives_complete_sources_and_archives_exact_replay_inputs) ... ok\ntest_rejects_altered_or_extended_existing_snapshot (test_searchright_catalogue_receive.ReceiverTests.test_rejects_altered_or_extended_existing_snapshot) ... ok\ntest_rejects_changed_integrity_pins (test_searchright_catalogue_receive.ReceiverTests.test_rejects_changed_integrity_pins) ... ok\ntest_rejects_linked_inputs_and_outputs (test_searchright_catalogue_receive.ReceiverTests.test_rejects_linked_inputs_and_outputs) ... ok\ntest_rejects_malformed_or_unreviewed_export (test_searchright_catalogue_receive.ReceiverTests.test_rejects_malformed_or_unreviewed_export) ... ok\ntest_same_dataset_observations_survive_without_claiming_independence (test_searchright_catalogue_receive.ReceiverTests.test_same_dataset_observations_survive_without_claiming_independence) ... ok\ntest_unrestricted_profile_and_native_namespace_boundaries (test_searchright_catalogue_receive.ReceiverTests.test_unrestricted_profile_and_native_namespace_boundaries) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.186s\n\nOK\n"
+    },
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/coverage",
+        "report",
+        "--data-file=<isolated-coverage-file>",
+        "-m"
+      ],
+      "exit_code": 0,
+      "output": "Name                                       Stmts   Miss Branch BrPart  Cover   Missing\n--------------------------------------------------------------------------------------\nscripts/searchright_catalogue_receive.py     244      1     60      1    99%   670\n--------------------------------------------------------------------------------------\nTOTAL                                        244      1     60      1    99%\n"
+    },
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/ruff",
+        "check",
+        "scripts/searchright_catalogue_receive.py",
+        "scripts/tests/test_searchright_catalogue_receive.py",
+        "scripts/experiment_pipeline.py"
+      ],
+      "exit_code": 0,
+      "output": "All checks passed!\n"
+    },
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/ruff",
+        "format",
+        "--check",
+        "scripts/searchright_catalogue_receive.py",
+        "scripts/tests/test_searchright_catalogue_receive.py",
+        "scripts/experiment_pipeline.py"
+      ],
+      "exit_code": 0,
+      "output": "3 files already formatted\n"
+    },
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_experiment_pipeline.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "output": "test_actual_receiver_complete_denominator_and_interpretation (test_experiment_pipeline.ExperimentPipelineTests.test_actual_receiver_complete_denominator_and_interpretation) ... ok\ntest_arrival_pin_and_inventory_mutations_rejected (test_experiment_pipeline.ExperimentPipelineTests.test_arrival_pin_and_inventory_mutations_rejected) ... ok\ntest_catalogue_audit_and_multiple_receipts_share_snapshot (test_experiment_pipeline.ExperimentPipelineTests.test_catalogue_audit_and_multiple_receipts_share_snapshot) ... ok\ntest_central_pins_checked_before_fixed_command (test_experiment_pipeline.ExperimentPipelineTests.test_central_pins_checked_before_fixed_command) ... ok\ntest_cli_success_failure_and_validation (test_experiment_pipeline.ExperimentPipelineTests.test_cli_success_failure_and_validation) ... ok\ntest_configuration_rejects_invalid_graph_and_factor_definitions (test_experiment_pipeline.ExperimentPipelineTests.test_configuration_rejects_invalid_graph_and_factor_definitions) ... ok\ntest_dedup_does_not_execute_or_republish (test_experiment_pipeline.ExperimentPipelineTests.test_dedup_does_not_execute_or_republish) ... ok\ntest_environment_binding_and_historical_identity (test_experiment_pipeline.ExperimentPipelineTests.test_environment_binding_and_historical_identity) ... ok\ntest_failure_and_held_cells_are_retained (test_experiment_pipeline.ExperimentPipelineTests.test_failure_and_held_cells_are_retained) ... ok\ntest_fresh_publication_requires_its_actual_inputs (test_experiment_pipeline.ExperimentPipelineTests.test_fresh_publication_requires_its_actual_inputs) ... ok\ntest_identity_is_content_based_but_preserves_actual_revisions (test_experiment_pipeline.ExperimentPipelineTests.test_identity_is_content_based_but_preserves_actual_revisions) ... ok\ntest_manifest_mutation_reuse_pin_and_symlinks_rejected (test_experiment_pipeline.ExperimentPipelineTests.test_manifest_mutation_reuse_pin_and_symlinks_rejected) ... ok\ntest_milestone_cycle_duplicate_and_shared_prerequisite (test_experiment_pipeline.ExperimentPipelineTests.test_milestone_cycle_duplicate_and_shared_prerequisite) ... ok\ntest_no_arrival_holds_every_cell_without_adapter_execution (test_experiment_pipeline.ExperimentPipelineTests.test_no_arrival_holds_every_cell_without_adapter_execution) ... ok\ntest_no_overwrite_or_input_output_alias (test_experiment_pipeline.ExperimentPipelineTests.test_no_overwrite_or_input_output_alias) ... ok\ntest_pointer_requires_literal_types_and_unambiguous_indices (test_experiment_pipeline.ExperimentPipelineTests.test_pointer_requires_literal_types_and_unambiguous_indices) ... ok\ntest_runtime_and_lock_changes_cannot_reuse_a_result (test_experiment_pipeline.ExperimentPipelineTests.test_runtime_and_lock_changes_cannot_reuse_a_result) ... ok\ntest_strict_json_and_path_primitives (test_experiment_pipeline.ExperimentPipelineTests.test_strict_json_and_path_primitives) ... ok\ntest_transport_accepts_completed_engineering_run_without_held_cells (test_experiment_pipeline.ExperimentPipelineTests.test_transport_accepts_completed_engineering_run_without_held_cells) ... ok\ntest_transport_binds_receipt_and_decisions_after_coherent_rehash (test_experiment_pipeline.ExperimentPipelineTests.test_transport_binds_receipt_and_decisions_after_coherent_rehash) ... ok\ntest_transport_rejects_rehashed_false_claim_and_missing_cell (test_experiment_pipeline.ExperimentPipelineTests.test_transport_rejects_rehashed_false_claim_and_missing_cell) ... ok\ntest_unknown_adapters_factors_and_milestones_hold (test_experiment_pipeline.ExperimentPipelineTests.test_unknown_adapters_factors_and_milestones_hold) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 1.061s\n\nOK\n",
+      "reused_from": "receiver-typecheck-interruption.json",
+      "reuse_scope": "Exact shared loader bytes unchanged; only this individually passing regression result is reused."
+    },
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/pyright",
+        "scripts/searchright_catalogue_receive.py",
+        "scripts/experiment_pipeline.py"
+      ],
+      "environment": {
+        "NODE_OPTIONS": "--max-old-space-size=384"
+      },
+      "exit_code": 0,
+      "output": "0 errors, 0 warnings, 0 informations\n",
+      "evidence": "Observed actual tool execution session47517 on these exact reviewed bytes; recorded without rerunning the unchanged check."
+    },
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/python",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 0,
+      "output": "Local links, JSON, MD013, work packages and 71 milestones passed\n"
+    }
+  ],
+  "all_passed": true,
+  "actual_producer_fixture_handoff_validated": false,
+  "live_provider_coverage_validated": false,
+  "hub_publication_validated": false,
+  "scientific_admission": false,
+  "prior_checks": [
+    "research/qualification/searchright-catalogue-2026-12-18/receiver-initial-checks.json",
+    "research/qualification/searchright-catalogue-2026-12-18/receiver-typecheck-interruption.json"
+  ],
+  "limitations": [
+    "Synthetic normalized records exercise receiver contracts; actual Searchright CLI-produced fixture compatibility remains a hosted-build check.",
+    "No live provider request, original molecular payload, or Hugging Face upload is performed by these checks.",
+    "Full native verification, installed-hook replay, protected checks and receiving-main evidence belong to the integrated candidate."
+  ],
+  "repaired_attempts": [
+    {
+      "argv": [
+        "tools/hf-release/.venv/bin/python",
+        "scripts/check_contracts.py"
+      ],
+      "exit_code": 1,
+      "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/check_contracts.py\", line 121, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/check_contracts.py\", line 114, in main\n    validate_repository(ROOT)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/repo_context.py\", line 225, in validate_repository\n    run_engine(root, \"validate\", engine=engine)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/repo_context.py\", line 134, in run_engine\n    raise ValueError(f\"Work-package {command} failed: {result.stdout.strip()}\")\nValueError: Work-package validate failed: {\n  \"errors\": [\n    \"WP-T08-SEARCHRIGHT-CATALOGUE-01: invalid evidence entry\"\n  ]\n}\n",
+      "repair": "Conductor evidence kind changed from unsupported qualification/review labels to the existing implementation/execution enum; no validation rule changed."
+    }
+  ]
+}

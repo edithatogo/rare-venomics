@@ -1,0 +1,133 @@
+{
+  "date": "2026-12-18",
+  "current_base_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+  "historical_baseline_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "incoming_base_paths": 86,
+  "incoming_paths_disjoint_from_package": true,
+  "baseline_source_hashes_preserved": true,
+  "repository_replay": {
+    "command": [
+      "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/.venv/bin/python",
+      "-u",
+      "research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+      "--output",
+      "artifacts/storage-qualification/received-run"
+    ],
+    "environment": {
+      "RV_STORAGE_EXTENSION_DIRECTORY": "/workspace/scratch/4f67a8f15965/storage-candidate-experiment/extensions"
+    },
+    "initial_attempt": {
+      "exit_code": 1,
+      "reason": "Missing parent artifacts/storage-qualification; no output directory or successful receipt created.",
+      "repair": "Create the parent directory; retain the same reviewed script."
+    },
+    "replay_exit_code": 0,
+    "receipt": "repository-replay.json",
+    "receipt_sha256": "0c3381ddbbabaeeca69355d9b857adcda9c549d00c3399b64c9be9178af0139f",
+    "script_sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c",
+    "four_candidates": "passed"
+  },
+  "contracts": {
+    "command": [
+      "tools/hf-release/.venv/bin/python",
+      "scripts/check_contracts.py"
+    ],
+    "exit_code": 0,
+    "output": "Local links, JSON, MD013, work packages and 71 milestones passed"
+  },
+  "whitespace": {
+    "command": [
+      "git",
+      "diff",
+      "--check"
+    ],
+    "exit_code": 0
+  },
+  "delivery_status": "Pending actual current-base hosted verification and receiving main. No full local native-hook pass.",
+  "full_local_verification": {
+    "receipt": "candidate-full-receipt.json",
+    "sha256": "5bd36b9f154063213f925b52661cbe3a4941d72d877a7d5b47869349b6f14668",
+    "command": [
+      "uv",
+      "run",
+      "--project",
+      "tools/hf-release",
+      "--frozen",
+      "--python",
+      "3.15.2",
+      "python",
+      "scripts/verify.py",
+      "--deep",
+      "--output",
+      "artifacts/verification/storage-candidate"
+    ],
+    "exit_code": 1,
+    "status": "failed",
+    "summary": {
+      "status": "failed",
+      "source_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+      "source_tree_sha256": "4ee118137ed315bb09a6ff28657f9e1fbdeaae8cc3082e4f0af1090b1ea9b969",
+      "dirty_paths": [
+        "M data/README.md",
+        " M research/interoperability.md",
+        " M research/medallion-layout.md",
+        "?? conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+        "?? research/qualification/storage-evolution-2026-12-18/",
+        "?? research/storage-evolution-2026-12-18.md"
+      ],
+      "verification_scope": "full",
+      "checks_total": 48,
+      "checks_passed": 12,
+      "test_summaries": {
+        "harness-tests.log": [
+          "Ran 1 test in 0.000s",
+          "Ran 1 test in 0.001s",
+          "Ran 1 test in 0.001s",
+          "Ran 1 test in 0.001s",
+          "FAIL: test_marker (test_t06_toxicology_reference_audit.InventedCase.test_marker)",
+          "Ran 1 test in 0.003s",
+          "FAILED (failures=1)",
+          "Ran 1 test in 0.001s",
+          "ERROR: test_history_gate_detects_a_merge_only_secret_after_its_removal (test_verify.VerificationContracts.test_history_gate_detects_a_merge_only_secret_after_its_removal)",
+          "Ran 2296 tests in 147.239s",
+          "FAILED (errors=1, skipped=5)",
+          "Ran 10 tests in 0.073s",
+          "Ran 14 tests in 0.025s"
+        ],
+        "publisher-tests.log": [
+          "FAIL: test_missing_remote_object_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_missing_remote_object_is_not_a_verified_subset)",
+          "FAIL: test_modified_local_metadata_fails_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_modified_local_metadata_fails_before_remote_access)",
+          "FAIL: test_reclassifying_a_baseline_source_as_a_notice_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_reclassifying_a_baseline_source_as_a_notice_is_rejected)",
+          "FAIL: test_rehashed_local_metadata_cannot_replace_immutable_git_source (test_metadata_verification.MetadataReadbackContracts.test_rehashed_local_metadata_cannot_replace_immutable_git_source)",
+          "FAIL: test_remote_raw_archive_keeps_metadata_only_acceptance_closed (test_metadata_verification.MetadataReadbackContracts.test_remote_raw_archive_keeps_metadata_only_acceptance_closed)",
+          "FAIL: test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) (private=True, revision='cccccccccccccccccccccccccccccccccccccccc')",
+          "FAIL: test_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) (private=False, revision='dddddddddddddddddddddddddddddddddddddddd')",
+          "FAIL: test_source_origin_revision_must_match_the_frozen_baseline (test_metadata_verification.MetadataReadbackContracts.test_source_origin_revision_must_match_the_frozen_baseline)",
+          "FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='raw_kind')",
+          "FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='duplicate')",
+          "FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='boolean_size')",
+          "FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='negative_size')",
+          "FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='notice_origin_claim')",
+          "FAIL: test_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) (scenario='unknown_origin')",
+          "FAIL: test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) (include_manifest=False)",
+          "FAIL: test_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) (include_manifest=True)",
+          "FAIL: test_wrong_remote_hash_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_wrong_remote_hash_is_not_a_verified_subset)",
+          "Ran 124 tests in 7.109s",
+          "FAILED (failures=17)"
+        ]
+      }
+    }
+  },
+  "package_local_conflicts": {
+    "command": [
+      "tools/hf-release/.venv/bin/python",
+      "scripts/repo_context.py",
+      "conflicts",
+      "WP-T09-STORAGE-QUALIFICATION-01",
+      "--changed-from",
+      "174b30aaa408dcf2921fdd586852ea1c31423a24"
+    ],
+    "exit_code": 0,
+    "errors": []
+  }
+}

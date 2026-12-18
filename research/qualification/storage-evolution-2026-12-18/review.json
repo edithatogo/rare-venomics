@@ -1,0 +1,285 @@
+{
+  "schema_version": 2,
+  "review_id": "storage-evolution-2026-12-18",
+  "candidate_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24 plus source blobs in evidence; no receiving-main acceptance claimed by this prepublication record",
+  "scope": "Proportional engineering-only storage decision and optional synthetic metadata replay. No new science, source admission, publication, production service or default dependency.",
+  "execution_mode": "Actual separate read-only agent contexts with the same inherited session model; not human peer review or simulated independent experts.",
+  "reviewers": [
+    {
+      "id": "/root/medallion_audit",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "assignment": "Audited existing code, current records and ownership; independently reviewed decision, medallion docs and package. Did not author changed files.",
+      "model": "Inherited session model; no alternate provider selected."
+    },
+    {
+      "id": "/root/storage_replay_review",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "assignment": "Read-only independent review of the optional script, versions and receipts; checked all attempt hashes and four original fresh-process reads; independently executed both optimization rejections after repair. Did not author code.",
+      "model": "Inherited session model; no alternate provider selected."
+    }
+  ],
+  "findings": [
+    {
+      "id": "STORAGE-DOC-01",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Whole-analysis reuse",
+      "evidence": {
+        "path": "research/storage-evolution-2026-12-18.md",
+        "sha256": "9b1da776ca3a6d4bcb95674aa2767210dffd60a396c16030a4c8a66f04ee2786"
+      },
+      "observation": "The original draft called whole-analysis result reuse incremental execution.",
+      "interpretation": "This did not establish partition or stage recomputation.",
+      "recommended_action": "Use unchanged-analysis reuse and explicitly separate finer-grained recomputation.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    },
+    {
+      "id": "STORAGE-DOC-02",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Replay claim scope",
+      "evidence": {
+        "path": "research/storage-evolution-2026-12-18.md",
+        "sha256": "9b1da776ca3a6d4bcb95674aa2767210dffd60a396c16030a4c8a66f04ee2786"
+      },
+      "observation": "The draft implied exact scientific replay from storage contracts alone.",
+      "interpretation": "Nine configured stages remain planned-science; storage identities do not establish numerical reproducibility.",
+      "recommended_action": "Limit replay claim to retained materials for implemented consumers and retain scientific qualification.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    },
+    {
+      "id": "STORAGE-DOC-03",
+      "role_id": "R05",
+      "severity": "minor",
+      "claim_or_check": "Iceberg selection",
+      "evidence": {
+        "path": "research/storage-evolution-2026-12-18.md",
+        "sha256": "9b1da776ca3a6d4bcb95674aa2767210dffd60a396c16030a4c8a66f04ee2786"
+      },
+      "observation": "The draft offered shared writers as an Iceberg discriminator.",
+      "interpretation": "DuckLake also has appropriate catalogue modes for multiple clients.",
+      "recommended_action": "Prefer on actual cross-engine requirement or measured specific implementation advantage.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    },
+    {
+      "id": "STORAGE-DOC-04",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Prospective adoption budget",
+      "evidence": {
+        "path": "research/storage-evolution-2026-12-18.md",
+        "sha256": "9b1da776ca3a6d4bcb95674aa2767210dffd60a396c16030a4c8a66f04ee2786"
+      },
+      "observation": "The draft mentioned a declared budget without specifying timing.",
+      "interpretation": "A post-hoc budget could rationalize any outcome.",
+      "recommended_action": "Predeclare query/data shape, concurrency, wall time/memory, recovery/retention and cost before production qualification.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    },
+    {
+      "id": "STORAGE-DOC-05",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Completed versus future checks",
+      "evidence": {
+        "path": "research/storage-evolution-2026-12-18.md",
+        "sha256": "9b1da776ca3a6d4bcb95674aa2767210dffd60a396c16030a4c8a66f04ee2786"
+      },
+      "observation": "The qualification list combined executed checks with future export, retention and per-operation timing.",
+      "interpretation": "A blanket pass statement overclaimed the evidence.",
+      "recommended_action": "Name exactly the observed metadata checks and explicitly retain future measurements.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    },
+    {
+      "id": "STORAGE-REPLAY-01",
+      "role_id": "R05",
+      "severity": "major",
+      "claim_or_check": "Assertions remain active",
+      "evidence": {
+        "path": "research/qualification/storage-evolution-2026-12-18/controls-run04/receipt.json",
+        "sha256": "0ca0bcc2be4f6468bf9616c808c4c1ebd0bb9cb4ce073e4a7b9135752fa81565"
+      },
+      "observation": "Original replay source allowed Python optimization to remove semantic assertions.",
+      "interpretation": "A future optimized invocation could incorrectly emit pass.",
+      "recommended_action": "Reject optimized Python before qualification/read; preserve old source and run; record independent negative checks.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    },
+    {
+      "id": "STORAGE-REPLAY-02",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Exact runtime identity",
+      "evidence": {
+        "path": "research/qualification/storage-evolution-2026-12-18/controls-run04/receipt.json",
+        "sha256": "0ca0bcc2be4f6468bf9616c808c4c1ebd0bb9cb4ce073e4a7b9135752fa81565"
+      },
+      "observation": "The original script recorded environment pins but did not validate them at replay.",
+      "interpretation": "Future replay could load a different extension or dependencies despite the expected manifest.",
+      "recommended_action": "Check Python, all package pins, requirements hash, extension bytes and loaded version/path; preserve normal extension signature checks.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    },
+    {
+      "id": "STORAGE-REPLAY-03",
+      "role_id": "R06",
+      "severity": "minor",
+      "claim_or_check": "Scientific scope",
+      "evidence": {
+        "path": "research/qualification/storage-evolution-2026-12-18/README.md",
+        "sha256": "7c944ccf309839d5fb884b07a76db544631f4c7ae53341e9ebfaaa94698616ea"
+      },
+      "observation": "The fixture contains assay/QC metadata only; no molecular references, rights decisions or numerical matrices.",
+      "interpretation": "This experiment cannot qualify those contracts or comprehensive missingness semantics.",
+      "recommended_action": "Make the fixture scope and untested scientific contracts explicit in both decision and qualification README.",
+      "status": "resolved",
+      "repair_verification": "Actual source correction and independent review; replay findings additionally bind run-04 and the 13 executed guard controls."
+    }
+  ],
+  "decision": {
+    "bounded_source_review": "accepted after recorded repairs",
+    "production_backend": "retain existing immutable file/manifest implementation",
+    "scientific_readiness": "unchanged",
+    "delivery": "held pending exact-current-base native-hook and protected hosted checks plus receiving-main verification"
+  },
+  "limitations": [
+    "R01-R04 scientific/clinical evaluation not applicable: no patient source, assay measurement, effect estimate or clinical deployment is changed. These are not counted as passed science gates.",
+    "The experiment is a minimal file-manifest analogue, separate from the 11 actual repository baseline tests.",
+    "No production performance, multi-process contention, remote catalogue, retention/cleanup, export, numerical or molecular-array qualification.",
+    "Normal repository lint/type/coverage scopes do not include these research replay scripts; explicit Ruff and functional/guard checks are retained separately.",
+    "Full local verification failed before changes; native tools/hook configuration are unavailable and other pre-existing failures remain recorded. No gate is waived."
+  ],
+  "adversarial_findings": [
+    {
+      "finding": "STORAGE-REPLAY-01",
+      "attempted_falsification": "Execute -O and PYTHONOPTIMIZE entry paths; require failure before output creation.",
+      "outcome": "Both independently observed exit 1 and no output creation after repair."
+    },
+    {
+      "finding": "STORAGE-DOC-03",
+      "attempted_falsification": "Compare claimed Iceberg advantages against current DuckLake transactions and catalogue documentation.",
+      "outcome": "Shared-writer claim narrowed; no universal winner."
+    },
+    {
+      "finding": "STORAGE-DOC-05",
+      "attempted_falsification": "Compare each claimed completed operation against actual receipt fields and explicit limitations.",
+      "outcome": "Per-operation performance/export/retention removed from completed claim."
+    }
+  ],
+  "strongest_alternative_explanation": "The existing immutable files and study manifests already satisfy the observed workload. All four passing a tiny fixture demonstrates capability, not a reason to migrate.",
+  "attempted_falsification": [
+    "Incomplete assay/QC pairs were rejected or isolated under each candidate-specific mechanism.",
+    "An earlier frozen result was read from a fresh process after append, correction and nullable annotation.",
+    "Thirteen entry-point/environment controls include twelve expected rejections and one successful portable extension read.",
+    "The independent reviewer compared complete source/receipt hashes and fresh-process original result hashes."
+  ],
+  "decision_impact": "Retain the production baseline; preserve optional alternatives and prospective adoption tests. Repair misleading claims and reusable replay integrity before receiving the package.",
+  "evidence": [
+    {
+      "path": "data/README.md",
+      "sha256": "c13cfa6d26ada42a1621845052af64b493b2c45759fd5945f244445db2ddccf3"
+    },
+    {
+      "path": "research/interoperability.md",
+      "sha256": "34084f069806da87e884367ae70cb734665a479ca3aff87f494bde18e573458f"
+    },
+    {
+      "path": "research/medallion-layout.md",
+      "sha256": "1a90549a02f4a31376aacb889062a40dde0664cc1429a4ca4205d0e902ac3dc6"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/README.md",
+      "sha256": "7c944ccf309839d5fb884b07a76db544631f4c7ae53341e9ebfaaa94698616ea"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/archive-reviewed-receipt.json",
+      "sha256": "21313bfc44fb614577a008ea69146444eacc35e73dd76a59bd7258ba4c30fc9f"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/environment.attempt3.json",
+      "sha256": "bef9adb985c4c41774d572520259a7663bceb1ea0200bf9ce6a1d2f0f4339f33"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt1.py",
+      "sha256": "1a71b79f3f8698955d853d86eab8afd03396cff0b271c402bc9eafefbaa5c145"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt2.py",
+      "sha256": "aef99b6de072551fa82caffbda25b7e855dab8f28ad3720720d62c32110a8834"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt3.py",
+      "sha256": "6f50272101f1b5e5b4d7674f0bbd84fd94462dbbc147f34fcbfe50de51a264d6"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/baseline-contracts.json",
+      "sha256": "b1d41980afcd498a9dde021d6e75bcfe2aafaace1ad5087514cd4fe2731a3ccf"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/baseline-full-receipt.json",
+      "sha256": "9d631a30fd622087e01cfb24fd3808c787e4290d78338a14843eb0c2f0cafbc8"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/controls-run04/receipt.json",
+      "sha256": "0ca0bcc2be4f6468bf9616c808c4c1ebd0bb9cb4ce073e4a7b9135752fa81565"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/environment.json",
+      "sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/execution-history.json",
+      "sha256": "6e55ac5fad3ae6fcf3d1db3b57db1208a948b69380da5fe8855dc3a9ed597399"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+      "sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/repository-replay.json",
+      "sha256": "0c3381ddbbabaeeca69355d9b857adcda9c549d00c3399b64c9be9178af0139f"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
+      "sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/ruff-review.json",
+      "sha256": "30f170573dde0fd016ead804a9541508ba7beb2d4bc2601ec1b85432b9f65d37"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/run-01/receipt.json",
+      "sha256": "9e8bf0cb5b06b10024afbbd4223c35a6f6ec0021ff4950d196ae0ad5a013ae8a"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/run-02/receipt.json",
+      "sha256": "00d288c9b43ee0cf9c14475e50d220004bb1d71b9971a372b5d3c94d16ead7c7"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/run-03/receipt.json",
+      "sha256": "5ef89248a2cb20b80f6326e224a40248a4314eec991972ae008c6594f4cabe59"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/run-04/receipt.json",
+      "sha256": "f13677173584334495aeb650a22813bd663fe9c3987e1583438a37671191b8e4"
+    },
+    {
+      "path": "research/qualification/storage-evolution-2026-12-18/verify_controls.py",
+      "sha256": "8a22d6012fc642c69bca5ae3236575da951d1caa31915745f8b7934cf9c651ca"
+    },
+    {
+      "path": "research/storage-evolution-2026-12-18.md",
+      "sha256": "9b1da776ca3a6d4bcb95674aa2767210dffd60a396c16030a4c8a66f04ee2786"
+    }
+  ]
+}
