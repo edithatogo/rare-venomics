@@ -19,10 +19,10 @@ layered graph exist before scaling automated analyses.
 
 ## Phase 2 — Silver lake & GraphRAG (`T08.silver_feature_lake`, `T08.layered_hybrid_graphrag`)
 
-- [ ] Add per-modality Silver Parquet normalizers (`methylation`, `expression`,
+- [x] Add per-modality Silver Parquet normalizers (`methylation`, `expression`,
   `proteomics`, `clinical_aggregate`, `pgx_reference`) emitting standardized
   `sample_metadata.parquet` and feature-to-entity maps on HF Hub.
-- [ ] Extend `scripts/study_evidence_graph.py`, `scripts/rare_disease_graph.py`,
+- [x] Extend `scripts/study_evidence_graph.py`, `scripts/rare_disease_graph.py`,
   `tools/catalogue`, `scripts/dense_retrieval.py`, and
   `WP-BIOMED-EMBEDDINGS-01` to materialize Layers 0–2 (Provenance, Biological
   Anchors, Study/Clinical Context + BM25/Biomed embeddings) plus the Layer 3
