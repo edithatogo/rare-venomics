@@ -1,0 +1,179 @@
+# SPDX-License-Identifier: Apache-2.0
+name: Dense retrieval CPU pilot
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/dense-retrieval.yml
+      - scripts/dense_retrieval.py
+      - scripts/dense_encoder.py
+      - scripts/tests/test_dense_retrieval.py
+      - scripts/tests/test_dense_encoder.py
+      - tools/dense-retrieval/**
+      - tools/triage-reranker/requirements-linux-x64-py312.lock
+      - research/qualification/dense-retrieval-2026-12-17/**
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/dense-retrieval.yml
+      - scripts/dense_retrieval.py
+      - scripts/dense_encoder.py
+      - scripts/tests/test_dense_retrieval.py
+      - scripts/tests/test_dense_encoder.py
+      - tools/dense-retrieval/**
+      - tools/triage-reranker/requirements-linux-x64-py312.lock
+      - research/qualification/dense-retrieval-2026-12-17/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: dense-retrieval-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  evaluate:
+    name: Public CPU retrieval (${{ matrix.model }})
+    if: github.event.repository.private == false
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [minilm, bge]
+    env:
+      PYTHONPATH: scripts
+      PYTHONWARNINGS: error
+      TOKENIZERS_PARALLELISM: 'false'
+      OMP_NUM_THREADS: '2'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+      HF_HUB_DISABLE_IMPLICIT_TOKEN: '1'
+      DENSE_MODEL: ${{ matrix.model }}
+    steps:
+      - name: Harden runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+          submodules: false
+      - name: Set up isolated model Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: '3.12.16'
+      - name: Retain source and runtime manifest before execution
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/dense-retrieval-out"
+          git rev-parse HEAD > "$RUNNER_TEMP/dense-retrieval-out/source-commit.txt"
+          git rev-parse 'HEAD^{tree}' > "$RUNNER_TEMP/dense-retrieval-out/source-tree.txt"
+          cp tools/dense-retrieval/model-lock.json "$RUNNER_TEMP/dense-retrieval-out/model-lock.json"
+          cp tools/triage-reranker/requirements-linux-x64-py312.lock "$RUNNER_TEMP/dense-retrieval-out/requirements.lock"
+      - name: Run offline contract controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m unittest scripts/tests/test_dense_retrieval.py scripts/tests/test_dense_encoder.py -v
+      - name: Install hash-locked optional runtime
+        shell: bash
+        env:
+          PYTHONWARNINGS: default
+        run: |
+          set -euo pipefail
+          umask 077
+          python -m venv "$RUNNER_TEMP/dense-runtime"
+          "$RUNNER_TEMP/dense-runtime/bin/python" -m pip install \
+            --require-hashes --only-binary=:all: --disable-pip-version-check \
+            -r tools/triage-reranker/requirements-linux-x64-py312.lock \
+            2>&1 | tee "$RUNNER_TEMP/dense-retrieval-out/runtime-install.log"
+      - name: Prepare public package corpus and development queries
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/dense-retrieval-out"
+          python scripts/dense_retrieval.py prepare --repo-root . \
+            --catalogue conductor/triage-candidates.json \
+            --cases research/qualification/dense-retrieval-2026-12-17/cases.json \
+            --corpus-output "$RUNNER_TEMP/dense-retrieval-out/corpus.json" \
+            --queries-output "$RUNNER_TEMP/dense-retrieval-out/queries.json"
+      - name: Encode cold and offline warm runs
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          runtime="$RUNNER_TEMP/dense-runtime/bin/python"
+          output="$RUNNER_TEMP/dense-retrieval-out"
+          "$runtime" scripts/dense_encoder.py \
+            --corpus "$output/corpus.json" --queries "$output/queries.json" \
+            --cache-dir "$RUNNER_TEMP/dense-model-cache" --model "$DENSE_MODEL" \
+            --output "$output/embeddings-cold.json"
+          "$runtime" scripts/dense_encoder.py \
+            --corpus "$output/corpus.json" --queries "$output/queries.json" \
+            --cache-dir "$RUNNER_TEMP/dense-model-cache" --model "$DENSE_MODEL" --offline \
+            --output "$output/embeddings-warm.json"
+      - name: Compare complete retrieval with lexical baseline
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          output="$RUNNER_TEMP/dense-retrieval-out"
+          for phase in cold warm; do
+            python scripts/dense_retrieval.py retrieve \
+              --corpus "$output/corpus.json" --queries "$output/queries.json" \
+              --embeddings "$output/embeddings-$phase.json" --top-k 5 \
+              --output "$output/retrieval-$phase.json"
+            python scripts/dense_retrieval.py evaluate \
+              --report "$output/retrieval-$phase.json" --queries "$output/queries.json" \
+              --output "$output/evaluation-$phase.json"
+          done
+      - name: Check cache replay and write measured summary
+        shell: bash
+        run: |
+          set -euo pipefail
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          output = Path(os.environ["RUNNER_TEMP"]) / "dense-retrieval-out"
+          cold = json.loads((output / "embeddings-cold.json").read_text())
+          warm = json.loads((output / "embeddings-warm.json").read_text())
+          differences = []
+          for group in ("documents", "queries"):
+              if [row["id"] for row in cold[group]] != [row["id"] for row in warm[group]]:
+                  raise SystemExit("Cold/warm record identities differ")
+              for left, right in zip(cold[group], warm[group], strict=True):
+                  differences.extend(abs(a - b) for a, b in zip(left["vector"], right["vector"], strict=True))
+          maximum = max(differences, default=0.0)
+          cached = all(asset["hit"] for asset in warm["diagnostics"]["cache"]["assets"])
+          replay = {"maximum_absolute_vector_difference": maximum, "tolerance": 1e-6,
+                    "all_warm_assets_cached": cached, "within_tolerance": maximum <= 1e-6,
+                    "numerical_reference_qualified": False}
+          (output / "cache-replay.json").write_text(json.dumps(replay, indent=2) + "\n")
+          summary = {"model": os.environ["DENSE_MODEL"], "cold": cold["diagnostics"],
+                     "warm": warm["diagnostics"], "cache_replay": replay,
+                     "development_evaluation": json.loads((output / "evaluation-cold.json").read_text()),
+                     "independent_quality_qualified": False, "label_writes_enabled": False}
+          (output / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a") as stream:
+              stream.write("## Public CPU dense retrieval pilot\n\nDevelopment fixtures only; no label writes.\n\n```json\n")
+              stream.write(json.dumps(summary, indent=2) + "\n```\n")
+          if not cached or maximum > 1e-6:
+              raise SystemExit("Offline cache replay failed")
+          PY
+      - name: Retain public execution receipts
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: dense-retrieval-${{ matrix.model }}-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/dense-retrieval-out/
+          if-no-files-found: error
+          retention-days: 7
