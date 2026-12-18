@@ -1,0 +1,342 @@
+{
+  "schema_version": 2,
+  "scope": "T06 bounded public reference queries; not clinical actionability",
+  "query_limits": {
+    "uniprot": "At most three returned hits per gene query; no complete inventory. Primary gene, synonyms, taxon and review status are separately inspected.",
+    "clinvar": "Source-reported query count, not independently gene-mapped causal variants or clinical recommendations.",
+    "reactome": "First result group, first three entries; search candidates, not adjudicated biological pathways.",
+    "chembl": "First three molecule search candidates; compound identity and clinical use are not adjudicated.",
+    "openfda": "Source-reported label query count, not safety or efficacy evidence."
+  },
+  "panel_genes": [
+    {
+      "gene": "TPSAB1",
+      "uniprot_search_hits": [
+        {
+          "accession": "Q15661",
+          "primary_gene_names": [
+            "TPSAB1"
+          ],
+          "synonyms": [
+            "TPS1",
+            "TPS2",
+            "TPSB1"
+          ],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "Q15661"
+      ],
+      "clinvar_pathogenic_query_count": 50
+    },
+    {
+      "gene": "KIT",
+      "uniprot_search_hits": [
+        {
+          "accession": "P10721",
+          "primary_gene_names": [
+            "KIT"
+          ],
+          "synonyms": [
+            "SCFR"
+          ],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P10721"
+      ],
+      "clinvar_pathogenic_query_count": 392
+    },
+    {
+      "gene": "F2",
+      "uniprot_search_hits": [
+        {
+          "accession": "P00734",
+          "primary_gene_names": [
+            "F2"
+          ],
+          "synonyms": [],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P00734"
+      ],
+      "clinvar_pathogenic_query_count": 73
+    },
+    {
+      "gene": "F5",
+      "uniprot_search_hits": [
+        {
+          "accession": "P12259",
+          "primary_gene_names": [
+            "F5"
+          ],
+          "synonyms": [],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P12259"
+      ],
+      "clinvar_pathogenic_query_count": 194
+    },
+    {
+      "gene": "F10",
+      "uniprot_search_hits": [
+        {
+          "accession": "P00742",
+          "primary_gene_names": [
+            "F10"
+          ],
+          "synonyms": [],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        },
+        {
+          "accession": "Q9BQ89",
+          "primary_gene_names": [
+            "FAM110A"
+          ],
+          "synonyms": [
+            "C20orf55",
+            "F10"
+          ],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "synonym_only_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P00742"
+      ],
+      "clinvar_pathogenic_query_count": 188
+    },
+    {
+      "gene": "FGA",
+      "uniprot_search_hits": [
+        {
+          "accession": "P02671",
+          "primary_gene_names": [
+            "FGA"
+          ],
+          "synonyms": [],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P02671"
+      ],
+      "clinvar_pathogenic_query_count": 116
+    },
+    {
+      "gene": "FGB",
+      "uniprot_search_hits": [
+        {
+          "accession": "P02675",
+          "primary_gene_names": [
+            "FGB"
+          ],
+          "synonyms": [],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P02675"
+      ],
+      "clinvar_pathogenic_query_count": 74
+    },
+    {
+      "gene": "FGG",
+      "uniprot_search_hits": [
+        {
+          "accession": "P02679",
+          "primary_gene_names": [
+            "FGG"
+          ],
+          "synonyms": [],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P02679"
+      ],
+      "clinvar_pathogenic_query_count": 104
+    },
+    {
+      "gene": "CYP2D6",
+      "uniprot_search_hits": [
+        {
+          "accession": "P10635",
+          "primary_gene_names": [
+            "CYP2D6"
+          ],
+          "synonyms": [
+            "CYP2DL1"
+          ],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P10635"
+      ],
+      "clinvar_pathogenic_query_count": 32
+    },
+    {
+      "gene": "CYP2C19",
+      "uniprot_search_hits": [
+        {
+          "accession": "P33261",
+          "primary_gene_names": [
+            "CYP2C19"
+          ],
+          "synonyms": [],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P33261"
+      ],
+      "clinvar_pathogenic_query_count": 21
+    },
+    {
+      "gene": "SLCO1B1",
+      "uniprot_search_hits": [
+        {
+          "accession": "Q9Y6L6",
+          "primary_gene_names": [
+            "SLCO1B1"
+          ],
+          "synonyms": [
+            "LST1",
+            "OATP1B1",
+            "OATP2",
+            "OATPC",
+            "SLC21A6"
+          ],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "Q9Y6L6"
+      ],
+      "clinvar_pathogenic_query_count": 56
+    },
+    {
+      "gene": "HLA-B",
+      "uniprot_search_hits": [
+        {
+          "accession": "P01889",
+          "primary_gene_names": [
+            "HLA-B"
+          ],
+          "synonyms": [
+            "HLAB"
+          ],
+          "taxon_id": 9606,
+          "entry_type": "UniProtKB reviewed (Swiss-Prot)",
+          "gene_identity_status": "primary_exact_match",
+          "source_scope_status": "human_reviewed"
+        }
+      ],
+      "uniprot_human_reviewed_primary_gene_accessions": [
+        "P01889"
+      ],
+      "clinvar_pathogenic_query_count": 15
+    }
+  ],
+  "reactome_pathways": [
+    {
+      "query": "Coagulation cascade",
+      "search_candidates": [
+        {
+          "stId": "R-HSA-9769735",
+          "name": "Initiation of <span class=\"highlighting\" >coagulation</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-9769726",
+          "name": "Defects of <span class=\"highlighting\" >Coagulation</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-9769743",
+          "name": "Amplification and propagation of <span class=\"highlighting\" >coagulation</span> <span class=\"highlighting\" >cascade</span>"
+        }
+      ]
+    },
+    {
+      "query": "Complement cascade",
+      "search_candidates": [
+        {
+          "stId": "R-HSA-166658",
+          "name": "<span class=\"highlighting\" >Complement</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-977606",
+          "name": "Regulation of <span class=\"highlighting\" >Complement</span> <span class=\"highlighting\" >cascade</span>"
+        },
+        {
+          "stId": "R-HSA-2514856",
+          "name": "The phototransduction <span class=\"highlighting\" >cascade</span>"
+        }
+      ]
+    },
+    {
+      "query": "Fc epsilon receptor",
+      "search_candidates": [
+        {
+          "stId": "R-HSA-2454202",
+          "name": "<span class=\"highlighting\" >Fc</span> <span class=\"highlighting\" >epsilon</span> <span class=\"highlighting\" >receptor</span> (FCERI) signaling"
+        },
+        {
+          "stId": "R-HSA-74752",
+          "name": "Signaling by Insulin <span class=\"highlighting\" >receptor</span>"
+        },
+        {
+          "stId": "R-HSA-1170546",
+          "name": "Prolactin <span class=\"highlighting\" >receptor</span> signaling"
+        }
+      ]
+    }
+  ],
+  "chembl_epinephrine_search_candidate_ids": [
+    "CHEMBL1256958",
+    "CHEMBL679",
+    "CHEMBL227634"
+  ],
+  "openfda_epinephrine_label_total": 192
+}
