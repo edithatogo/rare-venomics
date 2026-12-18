@@ -158,13 +158,13 @@ No executable command is accepted from an input inventory. To inspect the
 registered immutable releases, then freeze and evaluate the existing graph:
 
 ```sh
-catalogue=research/qualification/methylation-catalogue-2026-12-18
-catalogue_sha=0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25
+catalogue=research/qualification/study-pipeline-2026-12-18
+catalogue_sha=90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py inventory --out /tmp/rd-inventory.json
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py run --hub-inventory /tmp/rd-inventory.json \
-  --catalogue "$catalogue/reconciliation.json" \
+  --catalogue "$catalogue/reconciliation-current.json" \
   --catalogue-sha256 "$catalogue_sha" \
   --out /tmp/rd-dry-run
 ```
@@ -196,6 +196,43 @@ immutable output manifest. Its finalizer receives the existing scheduler's
 output, then builds a derived index outside that run. A private public-status
 projection contains no private numerical tables and cannot certify unseen
 native results or graph-driven scientific admission.
+
+The private replay branch also seals its native files in the common
+`rare_disease_run` manifest, using the `private-replay` mode. It preserves
+complete and partial attempts, original accepted admission/N1 records, all
+models and observation families, session and resource evidence, and immutable
+file hashes. Its separate private index stays below ignored `data/silver`.
+A passed replay requires full output receiving; a returned status alone cannot
+pass the benchmark gate. The public projection includes only receipt and
+manifest hashes and fixed status fields.
+
+Private receiving reconstructs the accepted execution-to-file chain and every
+transfer table using the existing transfer implementation. It checks full
+families, feature counts and resource records again during portable readback.
+The preparation graph remains context; historical accepted inference retains
+`execution_graph_revision: null`. Reproducing that benchmark supplies no new
+cross-disease admission. Private manifests are rejected by the public release
+allowlist even when a caller supplies a release approval document.
+
+For a retained private run on an approved local checkout, use the same verifier
+and index commands with an explicit private root:
+
+```sh
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/rare_disease_batch.py verify \
+  --run /approved/checkout/data/silver/attempt/benchmark \
+  --private-root /approved/checkout
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/rare_disease_batch.py index \
+  --run /approved/checkout/data/silver/attempt/benchmark \
+  --output /approved/checkout/data/silver/indexes/benchmark.json \
+  --private-root /approved/checkout
+```
+
+These commands validate retained evidence; they do not execute native fits.
+Original source matrices remain in files outside the graph and are referenced
+by their recorded hashes. The native-output directory and manifest remain
+immutable; rebuilding the separate index cannot rewrite them.
 
 The shared typed graph and design consumer are supplied by
 [the study evidence component](../study-evidence/README.md). The orchestration

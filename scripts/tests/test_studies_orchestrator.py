@@ -19,6 +19,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import cohort_input_inventory as cohort_inputs
 import cohort_qc_orchestration as preprocessing
 import kabuki_benchmark_replay as replay
+import kabuki_replay_outputs as replay_outputs
+import rare_disease_batch as batch
 import studies_orchestrator as orchestration
 
 
@@ -928,6 +930,26 @@ class OrchestrationBoundary(unittest.TestCase):
             ]
         }
         replay_result = {"status": "held", "private_detail": "must remain private"}
+        frozen_path = work / "frozen-inventory.local.json"
+        self.write(frozen_path, {"invented_frozen_context": True})
+
+        def received_outputs(root, folder, inventory, **kwargs):
+            self.assertEqual(root, self.root)
+            self.assertEqual(inventory, document_path)
+            self.assertEqual(kwargs["frozen_inventory"], frozen_path)
+            self.assertEqual(
+                kwargs["frozen_inventory_sha256"],
+                orchestration.cohort_native_qc.digest(frozen_path),
+            )
+            self.write(folder / "output-manifest.json", {"private_detail": "must remain private"})
+            return {"benchmark_result_eligible": False}
+
+        def private_index(runs, target, *, private_root):
+            self.assertEqual(private_root, self.root)
+            self.assertEqual(runs, [work / "benchmark"])
+            self.assertTrue(target.is_relative_to(self.root / "data/silver"))
+            self.write(target, {"invented_private_index": True})
+            return {}
 
         def retained_replay(*args, **kwargs):
             self.write(args[2] / "replay.local.json", replay_result)
@@ -941,12 +963,23 @@ class OrchestrationBoundary(unittest.TestCase):
                 "run",
                 side_effect=retained_replay,
             ),
+            patch.object(replay_outputs, "seal", side_effect=received_outputs) as receiver,
+            patch.object(batch, "build_index", side_effect=private_index) as indexer,
         ):
             qc, benchmark = orchestration.private_adapters(self.root, document, work)
         self.assertEqual(qc["GSE97362"]["status"], "passed")
         self.assertEqual(qc["GSE116300"]["status"], "failed")
         self.assertEqual(qc_run.call_args.kwargs["expected_prepare_sha256"], "f" * 64)
         self.assertEqual(benchmark["status"], "held")
+        receiver.assert_called_once()
+        indexer.assert_called_once()
+        self.assertEqual(benchmark["output_readback"], "verified")
+        self.assertFalse(benchmark["batch_inference_eligible"])
+        self.assertEqual(
+            benchmark["output_manifest_sha256"],
+            orchestration.cohort_native_qc.digest(work / "benchmark/output-manifest.json"),
+        )
+        self.assertNotIn(str(work), json.dumps(benchmark))
         self.assertEqual(
             benchmark["receipt_sha256"],
             orchestration.cohort_native_qc.digest(work / "benchmark/replay.local.json"),
@@ -965,6 +998,65 @@ class OrchestrationBoundary(unittest.TestCase):
         self.assertTrue(all(row["status"] == "failed" for row in qc.values()))
         self.assertEqual(benchmark["status"], "failed")
         self.assertNotIn("private error", json.dumps([qc, benchmark]))
+
+    def test_passed_replay_without_complete_private_receiving_is_not_published_as_passed(self):
+        source = self.root / "private-replay.json"
+        self.write(source, {"invented": True})
+        document = {
+            "benchmark": {
+                "path": str(source),
+                "sha256": orchestration.cohort_native_qc.digest(source),
+            }
+        }
+        work = self.root / "data/silver/private-attempt"
+        self.write(work / "frozen-inventory.local.json", {"invented": True})
+        self.write(work / "benchmark/replay.local.json", {"status": "passed"})
+
+        def retained_failure(root, folder, inventory, **kwargs):
+            self.write(folder / "output-manifest.json", {"status": "failed"})
+            return {"benchmark_result_eligible": False}
+
+        def private_index(runs, target, *, private_root):
+            self.assertEqual(runs, [work / "benchmark"])
+            self.assertEqual(private_root, self.root)
+            self.assertTrue(target.is_relative_to(self.root / "data/silver"))
+            self.write(target, {"retained_failed_attempt": True})
+            return {}
+
+        for received in (False, ValueError("private result details")):
+            with self.subTest(received=type(received).__name__):
+                outcome = (
+                    {"side_effect": received}
+                    if isinstance(received, Exception)
+                    else {"side_effect": retained_failure}
+                )
+                with (
+                    patch.object(replay, "run", return_value={"status": "passed"}),
+                    patch.object(replay_outputs, "seal", **outcome),
+                    patch.object(batch, "build_index", side_effect=private_index) as indexer,
+                ):
+                    _, benchmark = orchestration.private_adapters(self.root, document, work)
+                self.assertEqual(benchmark["status"], "failed")
+                self.assertNotIn("private result details", json.dumps(benchmark))
+                if isinstance(received, Exception):
+                    indexer.assert_not_called()
+                    self.assertNotIn("output_manifest_sha256", benchmark)
+                else:
+                    indexer.assert_called_once()
+                    self.assertEqual(benchmark["output_readback"], "verified")
+                    self.assertIn(
+                        "complete_private_replay_receiving_failed", benchmark["reason_codes"]
+                    )
+                    self.assertEqual(
+                        benchmark["output_manifest_sha256"],
+                        orchestration.cohort_native_qc.digest(
+                            work / "benchmark/output-manifest.json"
+                        ),
+                    )
+                    self.assertNotIn(str(work), json.dumps(benchmark))
+        self.assertEqual(
+            orchestration.read(work / "benchmark/replay.local.json"), {"status": "passed"}
+        )
 
     def test_private_replay_return_must_match_retained_receipt_bytes(self):
         source = self.root / "private-replay.json"

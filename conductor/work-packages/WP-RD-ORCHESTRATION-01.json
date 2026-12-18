@@ -1,6 +1,6 @@
 {
   "id": "WP-RD-ORCHESTRATION-01",
-  "objective": "Orchestrate the existing E0, T02/E2-E3, T03/E4 and T04/E5 definitions through one manual entry point, extending the reviewed source catalogue with a versioned evidence graph, parallel private cohort QC, retained Kabuki replay and immutable batch output receiving.",
+  "objective": "Continue the received rare-disease orchestration with complete private Kabuki replay output manifests and checksum readback, and restore the existing immutable source-release registration without publication or additional data acquisition.",
   "status": "active",
   "milestones": [
     "T01.analysis_admission",
@@ -13,8 +13,7 @@
     "T09.hf_publication"
   ],
   "integrator": "root",
-  "branch": "feat/rd-graph-orchestration-20261218",
-  "pull_request": 390,
+  "branch": "feat/rd-study-receiving-20261218",
   "acceptance": [
     "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
     "Independently verify each selected cohort and every shared control at the immutable release revision; preserve failed whole-release receipts and isolate optional-only or unrelated-payload failures within mixed releases.",
@@ -26,7 +25,12 @@
     "Reconcile selected rare-disease methylation files against immutable Hub release manifests with exact assay, file, version, checksum, rights and access dispositions; propose only approved missing copies and skip exact duplicates.",
     "Add the smallest source/sample evidence graph alongside the existing Conductor milestone graph. Generate canonical design reports, with synthetic rejection of confounding, repeat-unit inflation and uncertain links.",
     "Retain source/graph/design/environment/QC/exclusion and result dispositions in immutable per-run output manifests, verify every file by clean checksum readback and maintain a separate derived batch index.",
-    "Create a release allowlist only from exact-file review for the existing trusted publisher and approved Hub destination; stage without publication by default."
+    "Create a release allowlist only from exact-file review for the existing trusted publisher and approved Hub destination; stage without publication by default.",
+    "Seal complete and partial private benchmark attempts in the same versioned rare-disease run-manifest format, preserving original accepted contracts, all numerical families, uncertainty, exclusions, session and runtime evidence, and a separate private summary index.",
+    "A passed replay receipt alone cannot certify output receiving. Reconstruct the original acceptance chain and reject missing or altered models, roles, families, selections, reviews or complete attempt files; preserve failed attempts and honest holds.",
+    "Retain the frozen graph as preparation context only. Historical accepted inference did not originate from that graph, and replay output receiving grants no current cross-disease admission or public release authority.",
+    "Restore only the existing source-contract release registration to its independently verified already-published manifest and exact historical Git sources. Keep current repaired source code, prior failure receipts, the publisher and immutable Hub objects unchanged.",
+    "Repair the observed current-main CII classification regression by reusing the qualified A02 uses-reference receiver, preserving valid commit-bound self-repository references, full scalar validation, external hash pinning and malformed-reference failures. Do not modify workflow syntax or scanner compatibility rules."
   ],
   "context": [
     "AGENTS.md",
@@ -40,7 +44,9 @@
     "research/qualification/kabuki-cpg-completion-2026-12-10.json",
     "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
     "research/study-evidence/README.md",
-    "research/study-evidence/studies.json"
+    "research/study-evidence/studies.json",
+    "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+    "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json"
   ],
   "writers": [
     {
@@ -58,7 +64,15 @@
         "research/experiments/rare-disease-orchestration.md",
         "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
         "research/qualification/study-pipeline-2026-12-18/consolidation.json",
-        "_typos.toml"
+        "_typos.toml",
+        "scripts/kabuki_benchmark_replay.py",
+        "research/qualification/study-pipeline-2026-12-18/private-output-receiving.json",
+        "research/study-evidence/studies.json",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
+        "scripts/cii_renovate_readiness.py",
+        "scripts/tests/test_cii_renovate_readiness.py",
+        "scripts/a02_supply_chain_audit.py"
       ]
     },
     {
@@ -75,12 +89,8 @@
     {
       "owner": "study_design",
       "paths": [
-        "scripts/kabuki_benchmark_replay.py",
         "scripts/tests/test_kabuki_benchmark_replay.py",
-        "scripts/rare_disease_graph.py",
-        "scripts/tests/test_rare_disease_graph.py",
-        "scripts/tests/test_rare_disease_batch.py",
-        "scripts/tests/test_rare_disease_integration.py"
+        "scripts/rare_disease_graph.py"
       ]
     },
     {
@@ -93,6 +103,28 @@
       "owner": "landing",
       "paths": [
         "research/qualification/study-pipeline-2026-12-18/landing-audit.md"
+      ]
+    },
+    {
+      "owner": "study_consumer_audit",
+      "paths": [
+        "scripts/kabuki_replay_outputs.py",
+        "scripts/tests/test_kabuki_replay_outputs.py",
+        "scripts/tests/test_rare_disease_batch.py",
+        "scripts/tests/test_rare_disease_graph.py",
+        "scripts/tests/test_rare_disease_integration.py",
+        "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+        "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json"
+      ]
+    },
+    {
+      "owner": "publisher_audit",
+      "paths": [
+        "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+        "research/experiments/pipeline.json",
+        "scripts/historical_release_source.py",
+        "scripts/tests/test_historical_release_source.py",
+        "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json"
       ]
     }
   ],
@@ -156,6 +188,26 @@
       "kind": "implementation",
       "path": "research/qualification/study-pipeline-2026-12-18/consolidation.json",
       "sha256": "f924f1436806b89bc809e5659e596ea0b1b5ffb761c0a2932ae82d9d30bc851d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/private-output-receiving.json",
+      "sha256": "535d636a51c3702ed650c1de266c4df23918f8fd8f9b403cbc3a2605d535e46b"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/immutable-release-receiving.json",
+      "sha256": "e77015c3bafb5e07ffcb8febe46f82329db664cec730d57297413b07715c8cbf"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/catalogue-source-receiving.json",
+      "sha256": "96c9a30ad94561918772c7fa175dcf3465732fc874c5e336a118cd8c03661307"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+      "sha256": "90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9"
     }
   ],
   "exclusions": [
@@ -177,6 +229,16 @@
     "At the earlier stacked revision the graph package owned _typos.toml. The received upstream98e990d serial handoff releases that reservation back to this existing root writer. Configuration bytes remain identical; no additional token, regex, file exclusion or scanner waiver is introduced.",
     "Receive concurrent PR383 revision 5d4af50c1f4414c6819a7ff8529aa2002af9972f before graph consolidation. Preserve its scoped-cohort inventory, stricter catalogue checks and historical public receipts. Transfer only the retired flat graph parser/design paths and batch/integration compatibility tests serially to study_design for the shared typed-core adapter. Source-reported recruitment semantics use existing typed biological-unit/source-file evidence; no duplicate graph engine or inferred private identities remain.",
     "PR383 merged at ff6a31d4895f9b4db234b375a20c4076c3a0dd44 during final integration; its main strict checks were still in progress at observation. Continue this same package in one successor child of the existing graph PR386. Preserve all received cohort/catalogue/workflow work and historical receipts; this successor only removes the duplicate graph/design implementation and receives the common typed core. No additional scheduler or scientific completion claim is introduced.",
-    "PR386 received on main at174b30aaa408dcf2921fdd586852ea1c31423a24 and PR390 retargeted automatically. Adopt its expanded hosted-fixture controls and historical receipts, preserve all production graph/core/source bytes, and update the current graph README relationship section under its existing root writer. The earlier two-engine audit remains historical. The saved9f6badd run is immutable; new current-base native and hosted receiving remains required."
-  ]
+    "PR386 received on main at174b30aaa408dcf2921fdd586852ea1c31423a24 and PR390 retargeted automatically. Adopt its expanded hosted-fixture controls and historical receipts, preserve all production graph/core/source bytes, and update the current graph README relationship section under its existing root writer. The earlier two-engine audit remains historical. The saved9f6badd run is immutable; new current-base native and hosted receiving remains required.",
+    "Continuation receiving: PR390 merged at a9d60ef11a0f006bcd946cdc6aff67c31f650e24 with reviewed tree8466fe611b6ab6c10e1767f2e931fe89a63dc222. All eleven changed blobs remain identical on main516cdd3491df8c3b2f8af2266278f814fbe9c9ee. Receiving Strict CI50261177537 and separate assurance checks passed; publisher run50261177649 retained its separate immutable-release identity failure. The saved9f6badd run and its original pins are never rewritten.",
+    "The accepted original benchmark provenance remains immutable. The replay adapter transfers serially from the prior study_design writer to root solely to expose its existing inventory and unchanged-binding receivers for the new output finalizer. No inference contract, model, numerical tolerance, protocol or admission decision changes.",
+    "PR387 received at2a6879816ae5b296fc48628e23fad289d2e439ae; receiving Strict CI50262908927 passed. Only the existing historical-source resolver and its tests transfer serially from the active Assurance root writer to publisher_audit for the independently verified published-identity correction. Other Assurance reservations and its unresolved publication outcome remain active.",
+    "The source-contract manifest restoration corrects the later Git registration to exact originally published bytes. It does not rewrite an immutable Hub object, republish the historical release, acquire a new venom dataset, or reverse the current code and test repairs. Existing exact-source and incomplete-release holds remain enforced.",
+    "Live PR389 at ef0ef27dbbb140a35e7954a3db4f51d491bc44bd changes neither the release manifest and pipeline registration nor the historical resolver or its tests. Its catalogue workflow, publisher additions, source adapter, configuration and ownership remain separate. Recheck live overlap and the combined current-main tree before integration.",
+    "The restored pipeline registration is source commit7637eb6a44b102c1d8f4237610a2a9f027889f42. A new current reconciliation reuses the retained immutable Hub observation and preserves all twenty file identities, accession records, rights, access and intake dispositions. Only its pipeline source binding and current producer provenance change. The current graph plan updates that one source evidence pin and its source revision; all study definitions, factors, source cohorts and scientific holds remain unchanged. The historical catalogue and saved9f6badd run keep their original source/verifier. The three current test-fixture locators transfer serially from study_design to study_consumer_audit for this source-bound receiving.",
+    "The two predecessor package manifest edit reservations transfer serially to root in this continuation, solely to record the bounded source-plan and historical-resolver handoffs. Their remaining code reservations, historical evidence and unresolved milestones remain unchanged. Release these temporary metadata reservations at receiving before a subsequent substantive package edits them.",
+    "PR389 received at4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 before final staging. All thirty incoming source/configuration files remain exact incoming blobs. Its graph-package spelling evidence and Searchright exclusion are preserved in the one bounded serial metadata merge. The current source-bound catalogue inputs remain identical. An early dependent check overlapped the copy and failed; the completed assembly and all31 incoming paths were subsequently received without broadening ownership or checks.",
+    "Current-main Strict CI50267630438 failed only the CII dependency-pinning classification of the valid commit-bound catalogue reusable workflow. Its publisher50267630801 stopped at the strict gate. The received WP-A04-CII-READINESS-01 source/tests transfer to this root writer for the bounded shared-checker integration; retain its historical qualification evidence and received status. Only the A02 source transfers serially from WP-ASSURANCE-01 to expose a pure public adapter over its unchanged qualified scalar/reference helpers. Existing A02 tests, A07, workflow bytes, compatibility rules and all native/hosted gates remain unchanged."
+  ],
+  "pull_request": null
 }

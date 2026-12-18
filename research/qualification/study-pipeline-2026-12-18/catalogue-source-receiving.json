@@ -1,0 +1,212 @@
+{
+  "schema_version": 1,
+  "record_type": "catalogue_source_receiving",
+  "recorded_at_utc": "2026-12-18T09:43:02.340869+00:00",
+  "source_revision": "7637eb6a44b102c1d8f4237610a2a9f027889f42",
+  "source_tree": "5f9f16c0596d89ea4cacdf26006bc300eaad40ab",
+  "scope": "Retained immutable Hub metadata replay after restoring an already published release identity; no fresh network observation.",
+  "original_catalogue": {
+    "path": "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
+    "sha256": "0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25",
+    "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+    "unchanged": true
+  },
+  "retained_observation": {
+    "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+    "observed_on": "2026-12-18",
+    "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "unchanged": true
+  },
+  "current_catalogue": {
+    "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+    "sha256": "90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9",
+    "source_revision": "7637eb6a44b102c1d8f4237610a2a9f027889f42",
+    "producer_sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda"
+  },
+  "changed_source_bindings": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "before": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+      "after": "523df3f03590da626c8e162993a410585f5867af9166640344de5b8075b299a8"
+    }
+  ],
+  "producer": {
+    "path": "scripts/methylation_catalogue_reconcile.py",
+    "previous_report_sha256": "57b824b54793956b6e43b6124733c2be330deed47b950595fac7e346d0d821ce",
+    "current_sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+    "change": "Current received validator also checks complete release provenance. Existing selected file records and intake decisions are unchanged."
+  },
+  "source_bytes_verified_against_commit": [
+    {
+      "path": "conductor/tracks/t03-comparison/spec.md",
+      "sha256": "e307e364d037d2ec780ff8561c1789dbb2889f916445c4591f736aee1194065d",
+      "size_bytes": 7653
+    },
+    {
+      "path": "research/analyses.md",
+      "sha256": "7498e0b14cef5b7b61b16898b804e0bf9996cd8c7fb3fff7871605ee65eb91dd",
+      "size_bytes": 11619
+    },
+    {
+      "path": "research/datasets.md",
+      "sha256": "a049d29451244431349f4c26ccaff982df7b17c869fa64675d1539be137ea828",
+      "size_bytes": 15306
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "523df3f03590da626c8e162993a410585f5867af9166640344de5b8075b299a8",
+      "size_bytes": 33850
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "sha256": "2d473542a63023044180181e25125b885c5a862bffb7c5a1f85e9980e8cccad7",
+      "size_bytes": 102741
+    },
+    {
+      "path": "research/qualification/bronze-methylation-receiving-2026-12-08.json",
+      "sha256": "a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e",
+      "size_bytes": 25302
+    },
+    {
+      "path": "research/qualification/bronze-platform-source-release-review-2026-12-09.json",
+      "sha256": "3cc0f331217597c2881bec2b7e0659b0320ff966d86ed0235e5e9cbe49e302d1",
+      "size_bytes": 27929
+    },
+    {
+      "path": "research/qualification/processed-source-qualification-2026-12-10.json",
+      "sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060",
+      "size_bytes": 35783
+    },
+    {
+      "path": "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+      "sha256": "93dd657d85f8fd41bd18a0574d36f46a587b4cd195a0be1d118e249e5ad1c7c6",
+      "size_bytes": 5751
+    },
+    {
+      "path": "research/registries/dataset-rights.json",
+      "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+      "size_bytes": 80450
+    },
+    {
+      "path": "research/registries/v02-source-feasibility.json",
+      "sha256": "bdfaf861d5aa8db357bed910ac3f5d4261733cd296b1c61d5a9eacf5e382ce0f",
+      "size_bytes": 25631
+    },
+    {
+      "path": "research/releases/2026-12-08-catalogue-35/manifest.json",
+      "sha256": "5cd1b32671eaaa4b54a298bb353213996c5ae6f9141c560ca21e5bc8e6c98894",
+      "size_bytes": 3986
+    },
+    {
+      "path": "research/releases/2026-12-08-geo-originals/manifest.json",
+      "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "size_bytes": 3428
+    },
+    {
+      "path": "research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+      "size_bytes": 9529
+    },
+    {
+      "path": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "size_bytes": 2858
+    },
+    {
+      "path": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "size_bytes": 3882
+    },
+    {
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+      "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41",
+      "size_bytes": 4126
+    },
+    {
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "size_bytes": 1473
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "size_bytes": 13488
+    },
+    {
+      "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "size_bytes": 3770
+    },
+    {
+      "path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "size_bytes": 6096
+    },
+    {
+      "path": "scripts/methylation_catalogue_reconcile.py",
+      "sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+      "size_bytes": 23882
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "size_bytes": 52881
+    }
+  ],
+  "unchanged_projections": [
+    {
+      "field": "hub",
+      "sha256": "0b66e4294a3a05762f41f442b7d195c8f4b789946db978233818b8c883fd9395",
+      "equal_to_original": true
+    },
+    {
+      "field": "accessions",
+      "sha256": "ecb0269888e1574fafee97092d8e3d73c10ec2a3b222d0f38820475f4b1f1acf",
+      "equal_to_original": true
+    },
+    {
+      "field": "intake_plan",
+      "sha256": "08f593214ebbf01366d0a4fc11a9e6145f873eff2e8954d1217cac6022820a7e",
+      "equal_to_original": true
+    },
+    {
+      "field": "intake_counts",
+      "sha256": "88385302faa0519a3b22383fac1ee10deb0030eded0d4456e633b1f7325041d4",
+      "equal_to_original": true
+    },
+    {
+      "field": "venomics_labels",
+      "sha256": "ffe6d1625af8cf0ee0fdfaf9cfdf2e9ffede54a1a79bac1805be68d4c98ca5f1",
+      "equal_to_original": true
+    },
+    {
+      "field": "discrepancies",
+      "sha256": "b63a42d6f293c8bfa165d789d97fe7d722bca4fb08b27faaa49ee07b3e859e42",
+      "equal_to_original": true
+    },
+    {
+      "field": "limitations",
+      "sha256": "b085aa4891134df718cec8a470daa26bbd0b1dd3b32c931da62dc82fece00cd0",
+      "equal_to_original": true
+    }
+  ],
+  "counts": {
+    "accessions": 11,
+    "exact_file_tuples": 20,
+    "skip_exact": 20,
+    "copy": 0,
+    "changed_rights_access_or_assay_labels": 0
+  },
+  "scope_preserved": {
+    "original_catalogue_unchanged": true,
+    "saved_run_20261218_9f6badd_unchanged": true,
+    "fresh_network_observation": false,
+    "large_binary_downloads": false,
+    "new_venomics_acquisition": false,
+    "new_mirroring": false,
+    "scientific_admission": false,
+    "publication_performed": false
+  }
+}

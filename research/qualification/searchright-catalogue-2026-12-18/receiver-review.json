@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "review_type": "actual_independent_agent_read_only_review",
+  "reviewer": "/root/source_fact_check",
+  "scope": "Offline receiver, its tests and cross-repository export boundary; source access, live provider coverage, protected integration and actual Hub transfer require separate evidence.",
+  "reviewed_files": {
+    "scripts/searchright_catalogue_receive.py": "c466d189c45d5ff4f4c5949bcededcd48bb31f0f5c2197dab9fa63560704da91",
+    "scripts/tests/test_searchright_catalogue_receive.py": "eabc152cf1723c16d86a785b3ea0e83df56d2efaf093c11dbc1baed8b2569730"
+  },
+  "blocking_findings_remaining": [],
+  "findings_and_repairs": [
+    {
+      "finding": "Initial receiver release identifier exceeded the existing publisher's 64-character bound; unit-level manifest assertions did not exercise that integration contract.",
+      "repair": "The short release identifier uses the first 48 snapshot hex digits, while the complete digest remains in all payload paths and the receipt. Publication tests call the actual existing manifest validator."
+    },
+    {
+      "finding": "Contradictory numeric taxonomy and organism labels must not select whichever source assertion matches the profile.",
+      "repair": "Conflicting source assertions hold the candidate; native identity and direct-source namespaces also require consistency."
+    },
+    {
+      "finding": "Generic titles can omit methylation despite an explicit source assay label; the export allowlist and lexical projection need compatible source fields.",
+      "repair": "The receiver retains literal assay_labels and the existing GEO assay_type. Both participate in candidate-only lexical matching; a regression covers a generic title with no label array. The reviewer confirmed the current GEO producer also emits both fields."
+    }
+  ],
+  "verified_boundaries": [
+    "Exact public schema fields, producer/profile/native-query binding and receipt counts.",
+    "Deterministic snapshot bytes, distinct source observations and independent partial/failed source holds.",
+    "Explicit scientific non-admission and no inference of participant independence or molecular file/rights clearance."
+  ],
+  "limitations": [
+    "The receiver format-checks and retains producer BLAKE3 query/result digests without recomputing them in Python. The trusted pinned workflow producer and exact export SHA-256 are the integrity basis.",
+    "Synthetic normalized records and fake Hub transport exercise software behavior, not live recall, real transfer or scientific accuracy.",
+    "This review does not replace full native verification, installed-hook replay, protected hosted checks or receiving-main evidence."
+  ],
+  "scientific_admission": false
+}

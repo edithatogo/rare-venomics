@@ -17,7 +17,7 @@ import rare_disease_graph as graph
 from test_study_evidence_graph import edge, fixture, node
 
 CATALOGUE = (
-    graph.ROOT / "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json"
+    graph.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json"
 )
 
 

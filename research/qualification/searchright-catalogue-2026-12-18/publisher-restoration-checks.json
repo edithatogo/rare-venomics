@@ -1,0 +1,336 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T08:39:14.126736+00:00",
+  "status": "selected_local_checks_passed",
+  "worktree_parent": "a3d96889c18897849ba7114e421048e090cef52a",
+  "candidate_state": "uncommitted_restoration_increment",
+  "reason": "Initial hosted Strict CI found two venomics requalification errors because a proposed shared-publisher extension changed bytes frozen in an independent scientific review. The extension and operational-pin change are abandoned. The adapter reuses the unchanged publisher commit/readback contract and keeps its own fixed source-checkout guard.",
+  "baseline_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "frozen_files": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "byte_identical_to_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44"
+    },
+    {
+      "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+      "sha256": "a46fc9f2965173e9bf983b70d5bb88bbc1363f4f45354a7e1c43ece3a5b1c5a0",
+      "byte_identical_to_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44"
+    }
+  ],
+  "current_source_sha256": {
+    "scripts/searchright_catalogue_receive.py": "17677374d4989037f02a66c55b92efa3c5f600f5345ba44d3623043add68b86b",
+    "scripts/tests/test_searchright_catalogue_receive.py": "eabc152cf1723c16d86a785b3ea0e83df56d2efaf093c11dbc1baed8b2569730",
+    "scripts/experiment_pipeline.py": "d9e30452d41d6d2cbaaa7f65c596a8c33066de0f87697e470bfd7be69ee22292",
+    "tools/hf-release/catalogue.py": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958",
+    "tools/hf-release/tests/test_catalogue_publication.py": "01375fd2771b4068206156b4114b31807b2669779e60c7d1fa25949f125592a8",
+    "scripts/tests/test_publisher_strict_gate.py": "2d191bcf7c78865bee3061a642e88a7d672cce66562cf7d6c15dd9209e35a474",
+    "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "research/releases/2026-11-22/hub-staging/verify-metadata.py": "a46fc9f2965173e9bf983b70d5bb88bbc1363f4f45354a7e1c43ece3a5b1c5a0",
+    "research/catalogue/searchright-receiving.md": "7b8aa7e97ee318d8f86e8ba9244bf235e6d56879ddac8382822f404deaa7b2f2",
+    "research/qualification/searchright-catalogue-2026-12-18/README.md": "f3f98c6ee98956137a7b58dc607b9c092d3329b191266fdfadcb09068c03c751"
+  },
+  "repository_alias_observation": {
+    "historical_api": "https://api.github.com/repos/edithatogo/rare-omics-atlas",
+    "historical_result": "Moved Permanently",
+    "redirect_url": "https://api.github.com/repositories/1467227964",
+    "canonical_api": "https://api.github.com/repos/edithatogo/rare-venomics",
+    "canonical_repository_id": 1467227964,
+    "canonical_full_name": "edithatogo/rare-venomics",
+    "interpretation": "The existing publisher manifest alias identifies the same repository. Receiving and catalogue-publication receipts retain canonical Rare Venomics identity; the catalogue publication receipt separately records publisher_source_repository."
+  },
+  "python_version": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+  "environment": {
+    "PYTHONWARNINGS": "error",
+    "TMPDIR": "/dev/shm",
+    "NODE_OPTIONS": "--max-old-space-size=384"
+  },
+  "selected_unique_test_count": 158,
+  "selected_suite_checks": [
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_venomics_requalification.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.867,
+      "output": "test_a_missing_expected_dependency_delta_cannot_use_the_addendum (test_venomics_requalification.ExecutionAddendumTests.test_a_missing_expected_dependency_delta_cannot_use_the_addendum) ... ok\ntest_both_runners_stop_before_acquisition_when_qualification_rejects (test_venomics_requalification.ExecutionAddendumTests.test_both_runners_stop_before_acquisition_when_qualification_rejects) ... ok\ntest_complete_exact_scientific_outputs_are_compared_without_metadata (test_venomics_requalification.ExecutionAddendumTests.test_complete_exact_scientific_outputs_are_compared_without_metadata) ... ok\ntest_empty_partial_or_excess_historical_maps_cannot_report_identical (test_venomics_requalification.ExecutionAddendumTests.test_empty_partial_or_excess_historical_maps_cannot_report_identical) ... ok\ntest_exact_reviewed_addendum_admits_both_unmodified_scientific_freezes (test_venomics_requalification.ExecutionAddendumTests.test_exact_reviewed_addendum_admits_both_unmodified_scientific_freezes) ... ok\ntest_historical_output_path_schema_size_and_hashes_are_exact (test_venomics_requalification.ExecutionAddendumTests.test_historical_output_path_schema_size_and_hashes_are_exact) ... ok\ntest_missing_addendum_and_invalid_top_level_contract_fail_closed (test_venomics_requalification.ExecutionAddendumTests.test_missing_addendum_and_invalid_top_level_contract_fail_closed) ... ok\ntest_missing_extra_and_same_size_changed_outputs_are_rejected (test_venomics_requalification.ExecutionAddendumTests.test_missing_extra_and_same_size_changed_outputs_are_rejected) ... ok\ntest_missing_held_incomplete_and_stale_independent_reviews_are_rejected (test_venomics_requalification.ExecutionAddendumTests.test_missing_held_incomplete_and_stale_independent_reviews_are_rejected) ... ok\ntest_omitted_excess_cross_lane_and_stale_delta_bindings_are_rejected (test_venomics_requalification.ExecutionAddendumTests.test_omitted_excess_cross_lane_and_stale_delta_bindings_are_rejected) ... ok\ntest_original_exact_code_remains_usable_without_an_addendum (test_venomics_requalification.ExecutionAddendumTests.test_original_exact_code_remains_usable_without_an_addendum) ... ok\ntest_original_execution_inventory_cannot_be_rewritten (test_venomics_requalification.ExecutionAddendumTests.test_original_execution_inventory_cannot_be_rewritten) ... ok\ntest_original_freeze_bytes_and_supplied_value_cannot_be_rewritten (test_venomics_requalification.ExecutionAddendumTests.test_original_freeze_bytes_and_supplied_value_cannot_be_rewritten) ... ok\ntest_output_file_directory_and_dangling_symlinks_are_rejected (test_venomics_requalification.ExecutionAddendumTests.test_output_file_directory_and_dangling_symlinks_are_rejected) ... ok\ntest_owned_paths_and_linked_ancestors_are_rejected (test_venomics_requalification.ExecutionAddendumTests.test_owned_paths_and_linked_ancestors_are_rejected) ... ok\ntest_preflight_failure_preserves_type_and_static_diagnostic_without_detail (test_venomics_requalification.ExecutionAddendumTests.test_preflight_failure_preserves_type_and_static_diagnostic_without_detail) ... ok\ntest_preflight_preserves_the_repository_owned_safe_rejection_code (test_venomics_requalification.ExecutionAddendumTests.test_preflight_preserves_the_repository_owned_safe_rejection_code) ... ok\ntest_preflight_success_and_external_new_receipt_requirement (test_venomics_requalification.ExecutionAddendumTests.test_preflight_success_and_external_new_receipt_requirement) ... ok\ntest_rewritten_historical_payload_with_compensating_hashes_is_rejected (test_venomics_requalification.ExecutionAddendumTests.test_rewritten_historical_payload_with_compensating_hashes_is_rejected) ... ok\ntest_scientific_code_protocol_and_input_manifest_drift_are_rejected (test_venomics_requalification.ExecutionAddendumTests.test_scientific_code_protocol_and_input_manifest_drift_are_rejected) ... ok\ntest_scientific_mutation_cannot_be_admitted_by_a_compensating_delta_entry (test_venomics_requalification.ExecutionAddendumTests.test_scientific_mutation_cannot_be_admitted_by_a_compensating_delta_entry) ... ok\ntest_support_helper_and_independently_reviewed_code_must_match (test_venomics_requalification.ExecutionAddendumTests.test_support_helper_and_independently_reviewed_code_must_match) ... ok\ntest_actual_two_lane_readers_and_complete_current_mismatch_sets (test_venomics_requalification.RepositoryQualificationTests.test_actual_two_lane_readers_and_complete_current_mismatch_sets) ... ok\ntest_all_eight_original_public_outputs_match_the_actual_execution_inventory (test_venomics_requalification.RepositoryQualificationTests.test_all_eight_original_public_outputs_match_the_actual_execution_inventory) ... ok\n\n----------------------------------------------------------------------\nRan 24 tests in 0.666s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_searchright_catalogue_receive.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.296,
+      "output": "test_all_failed_exports_preserve_failure_metadata_and_empty_catalogue (test_searchright_catalogue_receive.ReceiverTests.test_all_failed_exports_preserve_failure_metadata_and_empty_catalogue) ... ok\ntest_changed_filter_source_or_export_changes_snapshot_identity (test_searchright_catalogue_receive.ReceiverTests.test_changed_filter_source_or_export_changes_snapshot_identity) ... ok\ntest_cli_success_and_rejection_report_actual_outcomes (test_searchright_catalogue_receive.ReceiverTests.test_cli_success_and_rejection_report_actual_outcomes) ... ok\ntest_conflicting_taxonomy_assertions_hold_candidate (test_searchright_catalogue_receive.ReceiverTests.test_conflicting_taxonomy_assertions_hold_candidate) ... ok\ntest_declared_geo_assay_type_is_searchable_without_label_array (test_searchright_catalogue_receive.ReceiverTests.test_declared_geo_assay_type_is_searchable_without_label_array) ... ok\ntest_explicit_exclusions_and_unknown_taxonomy_remain_separate (test_searchright_catalogue_receive.ReceiverTests.test_explicit_exclusions_and_unknown_taxonomy_remain_separate) ... ok\ntest_export_budget_increases_without_loosening_shared_default (test_searchright_catalogue_receive.ReceiverTests.test_export_budget_increases_without_loosening_shared_default) ... ok\ntest_literal_source_assay_labels_can_supply_filter_text (test_searchright_catalogue_receive.ReceiverTests.test_literal_source_assay_labels_can_supply_filter_text) ... ok\ntest_partial_and_failed_sources_do_not_erase_unrelated_success (test_searchright_catalogue_receive.ReceiverTests.test_partial_and_failed_sources_do_not_erase_unrelated_success) ... ok\ntest_receives_complete_sources_and_archives_exact_replay_inputs (test_searchright_catalogue_receive.ReceiverTests.test_receives_complete_sources_and_archives_exact_replay_inputs) ... ok\ntest_rejects_altered_or_extended_existing_snapshot (test_searchright_catalogue_receive.ReceiverTests.test_rejects_altered_or_extended_existing_snapshot) ... ok\ntest_rejects_changed_integrity_pins (test_searchright_catalogue_receive.ReceiverTests.test_rejects_changed_integrity_pins) ... ok\ntest_rejects_linked_inputs_and_outputs (test_searchright_catalogue_receive.ReceiverTests.test_rejects_linked_inputs_and_outputs) ... ok\ntest_rejects_malformed_or_unreviewed_export (test_searchright_catalogue_receive.ReceiverTests.test_rejects_malformed_or_unreviewed_export) ... ok\ntest_same_dataset_observations_survive_without_claiming_independence (test_searchright_catalogue_receive.ReceiverTests.test_same_dataset_observations_survive_without_claiming_independence) ... ok\ntest_unrestricted_profile_and_native_namespace_boundaries (test_searchright_catalogue_receive.ReceiverTests.test_unrestricted_profile_and_native_namespace_boundaries) ... ok\n\n----------------------------------------------------------------------\nRan 16 tests in 0.130s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_experiment_pipeline.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.992,
+      "output": "test_actual_receiver_complete_denominator_and_interpretation (test_experiment_pipeline.ExperimentPipelineTests.test_actual_receiver_complete_denominator_and_interpretation) ... ok\ntest_arrival_pin_and_inventory_mutations_rejected (test_experiment_pipeline.ExperimentPipelineTests.test_arrival_pin_and_inventory_mutations_rejected) ... ok\ntest_catalogue_audit_and_multiple_receipts_share_snapshot (test_experiment_pipeline.ExperimentPipelineTests.test_catalogue_audit_and_multiple_receipts_share_snapshot) ... ok\ntest_central_pins_checked_before_fixed_command (test_experiment_pipeline.ExperimentPipelineTests.test_central_pins_checked_before_fixed_command) ... ok\ntest_cli_success_failure_and_validation (test_experiment_pipeline.ExperimentPipelineTests.test_cli_success_failure_and_validation) ... ok\ntest_configuration_rejects_invalid_graph_and_factor_definitions (test_experiment_pipeline.ExperimentPipelineTests.test_configuration_rejects_invalid_graph_and_factor_definitions) ... ok\ntest_dedup_does_not_execute_or_republish (test_experiment_pipeline.ExperimentPipelineTests.test_dedup_does_not_execute_or_republish) ... ok\ntest_environment_binding_and_historical_identity (test_experiment_pipeline.ExperimentPipelineTests.test_environment_binding_and_historical_identity) ... ok\ntest_failure_and_held_cells_are_retained (test_experiment_pipeline.ExperimentPipelineTests.test_failure_and_held_cells_are_retained) ... ok\ntest_fresh_publication_requires_its_actual_inputs (test_experiment_pipeline.ExperimentPipelineTests.test_fresh_publication_requires_its_actual_inputs) ... ok\ntest_identity_is_content_based_but_preserves_actual_revisions (test_experiment_pipeline.ExperimentPipelineTests.test_identity_is_content_based_but_preserves_actual_revisions) ... ok\ntest_manifest_mutation_reuse_pin_and_symlinks_rejected (test_experiment_pipeline.ExperimentPipelineTests.test_manifest_mutation_reuse_pin_and_symlinks_rejected) ... ok\ntest_milestone_cycle_duplicate_and_shared_prerequisite (test_experiment_pipeline.ExperimentPipelineTests.test_milestone_cycle_duplicate_and_shared_prerequisite) ... ok\ntest_no_arrival_holds_every_cell_without_adapter_execution (test_experiment_pipeline.ExperimentPipelineTests.test_no_arrival_holds_every_cell_without_adapter_execution) ... ok\ntest_no_overwrite_or_input_output_alias (test_experiment_pipeline.ExperimentPipelineTests.test_no_overwrite_or_input_output_alias) ... ok\ntest_pointer_requires_literal_types_and_unambiguous_indices (test_experiment_pipeline.ExperimentPipelineTests.test_pointer_requires_literal_types_and_unambiguous_indices) ... ok\ntest_runtime_and_lock_changes_cannot_reuse_a_result (test_experiment_pipeline.ExperimentPipelineTests.test_runtime_and_lock_changes_cannot_reuse_a_result) ... ok\ntest_strict_json_and_path_primitives (test_experiment_pipeline.ExperimentPipelineTests.test_strict_json_and_path_primitives) ... ok\ntest_transport_accepts_completed_engineering_run_without_held_cells (test_experiment_pipeline.ExperimentPipelineTests.test_transport_accepts_completed_engineering_run_without_held_cells) ... ok\ntest_transport_binds_receipt_and_decisions_after_coherent_rehash (test_experiment_pipeline.ExperimentPipelineTests.test_transport_binds_receipt_and_decisions_after_coherent_rehash) ... ok\ntest_transport_rejects_rehashed_false_claim_and_missing_cell (test_experiment_pipeline.ExperimentPipelineTests.test_transport_rejects_rehashed_false_claim_and_missing_cell) ... ok\ntest_unknown_adapters_factors_and_milestones_hold (test_experiment_pipeline.ExperimentPipelineTests.test_unknown_adapters_factors_and_milestones_hold) ... ok\n\n----------------------------------------------------------------------\nRan 22 tests in 0.807s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-p",
+        "test_catalogue_publication.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 1.33,
+      "output": "test_all_partial_sources_hold_publication (test_catalogue_publication.CataloguePublicationTests.test_all_partial_sources_hold_publication) ... ok\ntest_complete_source_with_independent_holds_uses_existing_no_overwrite_publisher (test_catalogue_publication.CataloguePublicationTests.test_complete_source_with_independent_holds_uses_existing_no_overwrite_publisher) ... ok\ntest_default_cli_dry_run_makes_no_hub_calls (test_catalogue_publication.CataloguePublicationTests.test_default_cli_dry_run_makes_no_hub_calls) ... ok\ntest_existing_publisher_identity_retains_canonical_receiving_provenance (test_catalogue_publication.CataloguePublicationTests.test_existing_publisher_identity_retains_canonical_receiving_provenance) ... ok\ntest_fixture_and_replay_receipts_cannot_publish (test_catalogue_publication.CataloguePublicationTests.test_fixture_and_replay_receipts_cannot_publish) ... ok\ntest_inventory_missing_extra_directory_symlink_and_oversize_are_rejected (test_catalogue_publication.CataloguePublicationTests.test_inventory_missing_extra_directory_symlink_and_oversize_are_rejected) ... ok\ntest_readback_failure_retains_observed_commit_in_cli_receipt (test_catalogue_publication.CataloguePublicationTests.test_readback_failure_retains_observed_commit_in_cli_receipt) ... ok\ntest_receipt_path_cannot_overwrite_bundle_or_source_inputs (test_catalogue_publication.CataloguePublicationTests.test_receipt_path_cannot_overwrite_bundle_or_source_inputs) ... ok\ntest_recomputes_all_bundle_bytes_and_prepares_original_publisher_payloads (test_catalogue_publication.CataloguePublicationTests.test_recomputes_all_bundle_bytes_and_prepares_original_publisher_payloads) ... ok\ntest_rehashing_a_tampered_projection_does_not_replace_receiver_evidence (test_catalogue_publication.CataloguePublicationTests.test_rehashing_a_tampered_projection_does_not_replace_receiver_evidence) ... ok\ntest_reviewed_checkout_rejects_invalid_untracked_linked_and_non_git_inputs (test_catalogue_publication.CataloguePublicationTests.test_reviewed_checkout_rejects_invalid_untracked_linked_and_non_git_inputs) ... error: pathspec 'scripts/searchright_catalogue_receive.py' did not match any file(s) known to git\nDid you forget to 'git add'?\nfatal: not a git repository (or any parent up to mount point /dev)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nok\ntest_source_export_and_reviewed_profile_cannot_be_substituted (test_catalogue_publication.CataloguePublicationTests.test_source_export_and_reviewed_profile_cannot_be_substituted) ... ok\ntest_upload_requires_running_code_and_clean_reviewed_checkout (test_catalogue_publication.CataloguePublicationTests.test_upload_requires_running_code_and_clean_reviewed_checkout) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 1.067s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-p",
+        "test_publisher*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.832,
+      "output": "test_accepts_only_expected_geo_archive (test_publisher.Contracts.test_accepts_only_expected_geo_archive) ... ok\ntest_dry_run_generates_exact_manifest_and_deterministic_provenance (test_publisher.Contracts.test_dry_run_generates_exact_manifest_and_deterministic_provenance) ... ok\ntest_early_vit_sources_remain_exact_url_and_checksum_bounded (test_publisher.Contracts.test_early_vit_sources_remain_exact_url_and_checksum_bounded) ... ok\ntest_early_vit_supplements_reject_unreviewed_neighbors (test_publisher.Contracts.test_early_vit_supplements_reject_unreviewed_neighbors) ... ok\ntest_exact_reviewed_geo_matrix_urls (test_publisher.Contracts.test_exact_reviewed_geo_matrix_urls) ... ok\ntest_exact_reviewed_processed_methylation_original_urls (test_publisher.Contracts.test_exact_reviewed_processed_methylation_original_urls) ... ok\ntest_exact_reviewed_remaining_small_original_urls (test_publisher.Contracts.test_exact_reviewed_remaining_small_original_urls) ... ok\ntest_exact_reviewed_wave7_matrix_urls (test_publisher.Contracts.test_exact_reviewed_wave7_matrix_urls) ... ok\ntest_rejects_auto_generated_path_collision (test_publisher.Contracts.test_rejects_auto_generated_path_collision) ... ok\ntest_rejects_duplicate_destinations (test_publisher.Contracts.test_rejects_duplicate_destinations) ... ok\ntest_rejects_duplicate_json_keys_at_every_object_depth (test_publisher.Contracts.test_rejects_duplicate_json_keys_at_every_object_depth) ... ok\ntest_rejects_path_escape_and_aliases (test_publisher.Contracts.test_rejects_path_escape_and_aliases) ... ok\ntest_rejects_symlink_source (test_publisher.Contracts.test_rejects_symlink_source) ... ok\ntest_rejects_unsupported_source_or_query (test_publisher.Contracts.test_rejects_unsupported_source_or_query) ... ok\ntest_rejects_untyped_manifest_and_invalid_object_contracts (test_publisher.Contracts.test_rejects_untyped_manifest_and_invalid_object_contracts) ... ok\ntest_rejects_wrong_hash_and_size (test_publisher.Contracts.test_rejects_wrong_hash_and_size) ... ok\ntest_venomics_curation_sources_reject_adjacent_unreviewed_urls (test_publisher.Contracts.test_venomics_curation_sources_reject_adjacent_unreviewed_urls) ... ok\ntest_upload_requires_matching_clean_tracked_source (test_publisher.GitSourceContracts.test_upload_requires_matching_clean_tracked_source) ... ok\ntest_bad_lfs_hash_cannot_fall_back_to_git_blob (test_publisher.HubContracts.test_bad_lfs_hash_cannot_fall_back_to_git_blob) ... ok\ntest_changed_input_between_validation_and_commit_is_rejected (test_publisher.HubContracts.test_changed_input_between_validation_and_commit_is_rejected) ... ok\ntest_cli_passes_no_overwrite_to_publisher (test_publisher.HubContracts.test_cli_passes_no_overwrite_to_publisher) ... ok\ntest_commit_is_parent_guarded_and_pinned_readback_is_verified (test_publisher.HubContracts.test_commit_is_parent_guarded_and_pinned_readback_is_verified) ... ok\ntest_destination_created_after_final_check_is_not_overwritten (test_publisher.HubContracts.test_destination_created_after_final_check_is_not_overwritten) ... ok\ntest_downloader_reports_only_exclusively_created_source_files (test_publisher.HubContracts.test_downloader_reports_only_exclusively_created_source_files) ... ok\ntest_existing_bad_file_is_not_overwritten (test_publisher.HubContracts.test_existing_bad_file_is_not_overwritten) ... ok\ntest_failed_download_removes_only_its_partial (test_publisher.HubContracts.test_failed_download_removes_only_its_partial) ... ok\ntest_failed_postcheck_retains_observed_commit (test_publisher.HubContracts.test_failed_postcheck_retains_observed_commit) ... ok\ntest_manual_publish_can_create_missing_public_repository (test_publisher.HubContracts.test_manual_publish_can_create_missing_public_repository) ... ok\ntest_new_release_uses_observed_parent_when_paths_absent (test_publisher.HubContracts.test_new_release_uses_observed_parent_when_paths_absent) ... ok\ntest_no_overwrite_exact_existing_release_is_read_only (test_publisher.HubContracts.test_no_overwrite_exact_existing_release_is_read_only) ... ok\ntest_no_overwrite_never_creates_missing_target (test_publisher.HubContracts.test_no_overwrite_never_creates_missing_target) ... ok\ntest_no_overwrite_rejects_partial_or_mismatching_release (test_publisher.HubContracts.test_no_overwrite_rejects_partial_or_mismatching_release) ... ok\ntest_private_target_is_never_changed (test_publisher.HubContracts.test_private_target_is_never_changed) ... ok\ntest_source_archive_preparation_preserves_bytes_and_uses_explicit_cache (test_publisher.HubContracts.test_source_archive_preparation_preserves_bytes_and_uses_explicit_cache) ... ok\ntest_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks (test_publisher.MetadataVerifierReceiptContract.test_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks) ... ok\ntest_download_or_local_io_failure_cannot_produce_a_verified_result (test_publisher.RemoteReadbackContracts.test_download_or_local_io_failure_cannot_produce_a_verified_result) ... ok\ntest_download_read_has_a_hard_bound_even_if_cached_size_changes (test_publisher.RemoteReadbackContracts.test_download_read_has_a_hard_bound_even_if_cached_size_changes) ... ok\ntest_large_non_lfs_object_is_rejected_even_with_a_known_git_oid (test_publisher.RemoteReadbackContracts.test_large_non_lfs_object_is_rejected_even_with_a_known_git_oid) ... ok\ntest_lfs_still_requires_sha256_without_an_ordinary_blob_download (test_publisher.RemoteReadbackContracts.test_lfs_still_requires_sha256_without_an_ordinary_blob_download) ... ok\ntest_matching_metadata_does_not_replace_download_hash_or_size_checks (test_publisher.RemoteReadbackContracts.test_matching_metadata_does_not_replace_download_hash_or_size_checks) ... ok\ntest_mutable_or_malformed_revision_is_rejected_before_remote_access (test_publisher.RemoteReadbackContracts.test_mutable_or_malformed_revision_is_rejected_before_remote_access) ... ok\ntest_regular_git_objects_require_pinned_download_and_sha256 (test_publisher.RemoteReadbackContracts.test_regular_git_objects_require_pinned_download_and_sha256) ... ok\ntest_wrong_metadata_is_rejected_before_download (test_publisher.RemoteReadbackContracts.test_wrong_metadata_is_rejected_before_download) ... ok\ntest_http_failure_retains_status_without_disclosing_exception_details (test_publisher_receipt.ReceiptInputProtection.test_http_failure_retains_status_without_disclosing_exception_details) ... ok\ntest_invalid_manifest_cannot_overwrite_source_with_failure_receipt (test_publisher_receipt.ReceiptInputProtection.test_invalid_manifest_cannot_overwrite_source_with_failure_receipt) ... ok\ntest_valid_dry_run_writes_safe_receipt_and_preserves_source (test_publisher_receipt.ReceiptInputProtection.test_valid_dry_run_writes_safe_receipt_and_preserves_source) ... ok\ntest_valid_manifest_cannot_overwrite_source_with_failure_receipt (test_publisher_receipt.ReceiptInputProtection.test_valid_manifest_cannot_overwrite_source_with_failure_receipt) ... ok\n\n----------------------------------------------------------------------\nRan 47 tests in 0.597s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-p",
+        "test_verifier_pins.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.357,
+      "output": "test_changed_current_publisher_is_rejected_before_execution (test_verifier_pins.PublisherPins.test_changed_current_publisher_is_rejected_before_execution) ... ok\ntest_current_reviewed_implementation_loads (test_verifier_pins.PublisherPins.test_current_reviewed_implementation_loads) ... ok\ntest_historical_pin_requires_original_bytes_and_exact_revision (test_verifier_pins.PublisherPins.test_historical_pin_requires_original_bytes_and_exact_revision) ... ok\ntest_unavailable_module_loader_never_executes_reviewed_source (test_verifier_pins.PublisherPins.test_unavailable_module_loader_never_executes_reviewed_source) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.005s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools/hf-release/tests",
+        "-p",
+        "test_metadata_verification.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 7.277,
+      "output": "test_different_historical_publisher_commit_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_different_historical_publisher_commit_is_rejected) ... ok\ntest_full_release_manifest_remains_content_bound (test_metadata_verification.MetadataReadbackContracts.test_full_release_manifest_remains_content_bound) ... ok\ntest_metadata_fields_require_declared_json_types (test_metadata_verification.MetadataReadbackContracts.test_metadata_fields_require_declared_json_types) ... ok\ntest_missing_remote_object_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_missing_remote_object_is_not_a_verified_subset) ... ok\ntest_modified_local_metadata_fails_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_modified_local_metadata_fails_before_remote_access) ... ok\ntest_mutable_hub_reference_and_unreviewed_client_are_rejected (test_metadata_verification.MetadataReadbackContracts.test_mutable_hub_reference_and_unreviewed_client_are_rejected) ... ok\ntest_reclassifying_a_baseline_source_as_a_notice_is_rejected (test_metadata_verification.MetadataReadbackContracts.test_reclassifying_a_baseline_source_as_a_notice_is_rejected) ... ok\ntest_rehashed_local_metadata_cannot_replace_immutable_git_source (test_metadata_verification.MetadataReadbackContracts.test_rehashed_local_metadata_cannot_replace_immutable_git_source) ... ok\ntest_remote_raw_archive_keeps_metadata_only_acceptance_closed (test_metadata_verification.MetadataReadbackContracts.test_remote_raw_archive_keeps_metadata_only_acceptance_closed) ... ok\ntest_remote_readback_requires_public_exact_revision (test_metadata_verification.MetadataReadbackContracts.test_remote_readback_requires_public_exact_revision) ... ok\ntest_source_origin_revision_must_match_the_frozen_baseline (test_metadata_verification.MetadataReadbackContracts.test_source_origin_revision_must_match_the_frozen_baseline) ... ok\ntest_subset_invariants_reject_invalid_claims_before_remote_access (test_metadata_verification.MetadataReadbackContracts.test_subset_invariants_reject_invalid_claims_before_remote_access) ... ok\ntest_thirteen_real_metadata_objects_and_optional_manifest_verify (test_metadata_verification.MetadataReadbackContracts.test_thirteen_real_metadata_objects_and_optional_manifest_verify) ... ok\ntest_wrong_remote_hash_is_not_a_verified_subset (test_metadata_verification.MetadataReadbackContracts.test_wrong_remote_hash_is_not_a_verified_subset) ... ok\n\n----------------------------------------------------------------------\nRan 14 tests in 6.816s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_publisher*.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.185,
+      "output": "test_failed_cancelled_skipped_unknown_or_inconsistent_status_cannot_pass (test_publisher_strict_gate.StrictIdentityTests.test_failed_cancelled_skipped_unknown_or_inconsistent_status_cannot_pass) ... ok\ntest_identity_mismatches_cannot_authorise_publication (test_publisher_strict_gate.StrictIdentityTests.test_identity_mismatches_cannot_authorise_publication) ... ok\ntest_invalid_duplicate_or_truncated_response_cannot_pass (test_publisher_strict_gate.StrictIdentityTests.test_invalid_duplicate_or_truncated_response_cannot_pass) ... ok\ntest_old_success_cannot_hide_newer_failed_or_pending_run (test_publisher_strict_gate.StrictIdentityTests.test_old_success_cannot_hide_newer_failed_or_pending_run) ... ok\ntest_only_completed_success_is_accepted (test_publisher_strict_gate.StrictIdentityTests.test_only_completed_success_is_accepted) ... ok\ntest_publisher_context_is_exact_and_event_allowlisted (test_publisher_strict_gate.StrictIdentityTests.test_publisher_context_is_exact_and_event_allowlisted) ... ok\ntest_local_or_remote_source_drift_is_rejected (test_publisher_strict_gate.WaitAndReceiptTests.test_local_or_remote_source_drift_is_rejected) ... ok\ntest_missing_ci_stops_at_deadline (test_publisher_strict_gate.WaitAndReceiptTests.test_missing_ci_stops_at_deadline) ... ok\ntest_pending_then_success_rechecks_source_and_records_exact_run (test_publisher_strict_gate.WaitAndReceiptTests.test_pending_then_success_rechecks_source_and_records_exact_run) ... ok\ntest_read_command_is_bounded_and_never_uses_a_shell (test_publisher_strict_gate.WaitAndReceiptTests.test_read_command_is_bounded_and_never_uses_a_shell) ... ok\ntest_receipt_retains_failure_without_request_details (test_publisher_strict_gate.WaitAndReceiptTests.test_receipt_retains_failure_without_request_details) ... ok\ntest_source_advance_after_success_response_is_rejected (test_publisher_strict_gate.WaitAndReceiptTests.test_source_advance_after_success_response_is_rejected) ... ok\ntest_catalogue_failure_isolation_retains_exact_publication_authority (test_publisher_strict_gate.WorkflowGateContractTests.test_catalogue_failure_isolation_retains_exact_publication_authority) ... ok\ntest_fixed_activations_and_last_moment_main_checks_remain (test_publisher_strict_gate.WorkflowGateContractTests.test_fixed_activations_and_last_moment_main_checks_remain) ... ok\ntest_publisher_identity_and_existing_manual_schedule_routes_remain (test_publisher_strict_gate.WorkflowGateContractTests.test_publisher_identity_and_existing_manual_schedule_routes_remain) ... ok\ntest_read_only_gate_precedes_every_automatic_credential_job (test_publisher_strict_gate.WorkflowGateContractTests.test_read_only_gate_precedes_every_automatic_credential_job) ... ok\ntest_retired_legacy_entry_has_no_automatic_trigger_or_publication_credentials (test_publisher_strict_gate.WorkflowGateContractTests.test_retired_legacy_entry_has_no_automatic_trigger_or_publication_credentials) ... ok\ntest_pipeline_steps_use_explicit_runner_local_workdir (test_publisher_workdir.PublisherWorkdirTests.test_pipeline_steps_use_explicit_runner_local_workdir) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.016s\n\nOK\nPublisher prerequisite failed; no publication is authorised.\nPublisher prerequisite failed; no publication is authorised.\nPublisher prerequisite failed; no publication is authorised.\nPublisher prerequisite failed; no publication is authorised.\nPublisher prerequisite failed; no publication is authorised.\nExact current-main Strict CI completed successfully.\n"
+    }
+  ],
+  "before_location_refinement": {
+    "source_sha256": {
+      "scripts/searchright_catalogue_receive.py": "17677374d4989037f02a66c55b92efa3c5f600f5345ba44d3623043add68b86b",
+      "tools/hf-release/catalogue.py": "bf0673f6ba47f9b83de143887443a346997008d6e2fae9255d046ab2e88f93c3",
+      "tools/hf-release/tests/test_catalogue_publication.py": "68fe53f99a1918bd65da690a3fe1d002b1e2c69f331b0eff44f532b9253a5fc7"
+    },
+    "static_results": [
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/ruff",
+          "check",
+          "scripts/searchright_catalogue_receive.py",
+          "scripts/experiment_pipeline.py",
+          "scripts/tests/test_publisher_strict_gate.py",
+          "tools/hf-release/catalogue.py",
+          "tools/hf-release/tests/test_catalogue_publication.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.021,
+        "output": "All checks passed!\n"
+      },
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/ruff",
+          "format",
+          "--check",
+          "scripts/searchright_catalogue_receive.py",
+          "scripts/experiment_pipeline.py",
+          "scripts/tests/test_publisher_strict_gate.py",
+          "tools/hf-release/catalogue.py",
+          "tools/hf-release/tests/test_catalogue_publication.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.016,
+        "output": "5 files already formatted\n"
+      },
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/pyright",
+          "scripts/searchright_catalogue_receive.py",
+          "scripts/experiment_pipeline.py",
+          "tools/hf-release/catalogue.py",
+          "tools/hf-release/publisher.py",
+          "research/releases/2026-11-22/hub-staging/verify-metadata.py"
+        ],
+        "exit_code": 1,
+        "elapsed_seconds": 6.384,
+        "output": "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/catalogue.py\n  /workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/catalogue.py:52:17 - error: Argument of type \"str | None\" cannot be assigned to parameter \"args\" of type \"StrPath\" in function \"__new__\"\n  \u00a0\u00a0Type \"str | None\" is not assignable to type \"StrPath\"\n  \u00a0\u00a0\u00a0\u00a0Type \"None\" is not assignable to type \"StrPath\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"None\" is not assignable to \"str\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"None\" is incompatible with protocol \"PathLike[str]\"\n  \u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\u00a0\"__fspath__\" is not present (reportArgumentType)\n1 error, 0 warnings, 0 informations\n"
+      },
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+          "scripts/check_contracts.py"
+        ],
+        "exit_code": 1,
+        "elapsed_seconds": 2.047,
+        "output": "Traceback (most recent call last):\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/check_contracts.py\", line 121, in <module>\n    main()\n    ~~~~^^\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/check_contracts.py\", line 114, in main\n    validate_repository(ROOT)\n    ~~~~~~~~~~~~~~~~~~~^^^^^^\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/repo_context.py\", line 225, in validate_repository\n    run_engine(root, \"validate\", engine=engine)\n    ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/08a88e65761d/rare-venomics-implementation/scripts/repo_context.py\", line 134, in run_engine\n    raise ValueError(f\"Work-package {command} failed: {result.stdout.strip()}\")\nValueError: Work-package validate failed: {\n  \"errors\": [\n    \"WP-T08-SEARCHRIGHT-CATALOGUE-01: evidence digest mismatch research/qualification/searchright-catalogue-2026-12-18/README.md\",\n    \"WP-T08-SEARCHRIGHT-CATALOGUE-01: evidence digest mismatch scripts/searchright_catalogue_receive.py\",\n    \"WP-T08-SEARCHRIGHT-CATALOGUE-01: evidence digest mismatch tools/hf-release/catalogue.py\",\n    \"WP-T08-SEARCHRIGHT-CATALOGUE-01: evidence digest mismatch tools/hf-release/publisher.py\"\n  ]\n}\n"
+      }
+    ],
+    "interpretation": "All 158 selected tests passed at these restored-source bytes. Strict Pyright then correctly required an explicit None module-location rejection. Repository contracts reached Conductor validation and found stale evidence digests pending integrator refresh; no graph or validator was relaxed."
+  },
+  "final_refinement": {
+    "python_version": "3.15.2 (main, Dec  1 2026, 15:54:49) [Clang 23.1.3 ]",
+    "node_heap_mib": 384,
+    "source_sha256": {
+      "scripts/searchright_catalogue_receive.py": "17677374d4989037f02a66c55b92efa3c5f600f5345ba44d3623043add68b86b",
+      "tools/hf-release/catalogue.py": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958",
+      "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+      "tools/hf-release/tests/test_catalogue_publication.py": "01375fd2771b4068206156b4114b31807b2669779e60c7d1fa25949f125592a8"
+    },
+    "results": [
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/python",
+          "-m",
+          "unittest",
+          "discover",
+          "-s",
+          "tools/hf-release/tests",
+          "-p",
+          "test_catalogue_publication.py",
+          "-v"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 1.805,
+        "output": "test_all_partial_sources_hold_publication (test_catalogue_publication.CataloguePublicationTests.test_all_partial_sources_hold_publication) ... ok\ntest_complete_source_with_independent_holds_uses_existing_no_overwrite_publisher (test_catalogue_publication.CataloguePublicationTests.test_complete_source_with_independent_holds_uses_existing_no_overwrite_publisher) ... ok\ntest_default_cli_dry_run_makes_no_hub_calls (test_catalogue_publication.CataloguePublicationTests.test_default_cli_dry_run_makes_no_hub_calls) ... ok\ntest_existing_publisher_identity_retains_canonical_receiving_provenance (test_catalogue_publication.CataloguePublicationTests.test_existing_publisher_identity_retains_canonical_receiving_provenance) ... ok\ntest_fixture_and_replay_receipts_cannot_publish (test_catalogue_publication.CataloguePublicationTests.test_fixture_and_replay_receipts_cannot_publish) ... ok\ntest_inventory_missing_extra_directory_symlink_and_oversize_are_rejected (test_catalogue_publication.CataloguePublicationTests.test_inventory_missing_extra_directory_symlink_and_oversize_are_rejected) ... ok\ntest_readback_failure_retains_observed_commit_in_cli_receipt (test_catalogue_publication.CataloguePublicationTests.test_readback_failure_retains_observed_commit_in_cli_receipt) ... ok\ntest_receipt_path_cannot_overwrite_bundle_or_source_inputs (test_catalogue_publication.CataloguePublicationTests.test_receipt_path_cannot_overwrite_bundle_or_source_inputs) ... ok\ntest_recomputes_all_bundle_bytes_and_prepares_original_publisher_payloads (test_catalogue_publication.CataloguePublicationTests.test_recomputes_all_bundle_bytes_and_prepares_original_publisher_payloads) ... ok\ntest_rehashing_a_tampered_projection_does_not_replace_receiver_evidence (test_catalogue_publication.CataloguePublicationTests.test_rehashing_a_tampered_projection_does_not_replace_receiver_evidence) ... ok\ntest_reviewed_checkout_rejects_invalid_untracked_linked_and_non_git_inputs (test_catalogue_publication.CataloguePublicationTests.test_reviewed_checkout_rejects_invalid_untracked_linked_and_non_git_inputs) ... error: pathspec 'scripts/searchright_catalogue_receive.py' did not match any file(s) known to git\nDid you forget to 'git add'?\nfatal: not a git repository (or any parent up to mount point /dev)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\nok\ntest_source_export_and_reviewed_profile_cannot_be_substituted (test_catalogue_publication.CataloguePublicationTests.test_source_export_and_reviewed_profile_cannot_be_substituted) ... ok\ntest_upload_requires_running_code_and_clean_reviewed_checkout (test_catalogue_publication.CataloguePublicationTests.test_upload_requires_running_code_and_clean_reviewed_checkout) ... ok\n\n----------------------------------------------------------------------\nRan 13 tests in 1.194s\n\nOK\n"
+      },
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/ruff",
+          "check",
+          "scripts/searchright_catalogue_receive.py",
+          "scripts/experiment_pipeline.py",
+          "scripts/tests/test_publisher_strict_gate.py",
+          "tools/hf-release/catalogue.py",
+          "tools/hf-release/tests/test_catalogue_publication.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.017,
+        "output": "All checks passed!\n"
+      },
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/ruff",
+          "format",
+          "--check",
+          "scripts/searchright_catalogue_receive.py",
+          "scripts/experiment_pipeline.py",
+          "scripts/tests/test_publisher_strict_gate.py",
+          "tools/hf-release/catalogue.py",
+          "tools/hf-release/tests/test_catalogue_publication.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 0.011,
+        "output": "5 files already formatted\n"
+      },
+      {
+        "command": [
+          "/workspace/scratch/08a88e65761d/rare-venomics-implementation/tools/hf-release/.venv/bin/pyright",
+          "scripts/searchright_catalogue_receive.py",
+          "scripts/experiment_pipeline.py",
+          "tools/hf-release/catalogue.py",
+          "tools/hf-release/publisher.py",
+          "research/releases/2026-11-22/hub-staging/verify-metadata.py"
+        ],
+        "exit_code": 0,
+        "elapsed_seconds": 3.932,
+        "output": "0 errors, 0 warnings, 0 informations\n"
+      }
+    ]
+  },
+  "refinement_scope": "The adapter explicitly rejects absent imported-module __file__ before Path construction. The actual 13-method publication suite was rerun with additional None cases for both imported modules; unchanged other selected suites were not rerun for this scoped refinement. Ruff and strict Pyright pass.",
+  "superseded_attempt_records": [
+    {
+      "path": "research/qualification/searchright-catalogue-2026-12-18/publisher-operational-pin-review.json",
+      "sha256": "8e5961d482eaea3880f7688f096d0701a3e94679df2e8f5c0e6f4e7d852929e9",
+      "status": "historical_attempt_not_current_qualification"
+    },
+    {
+      "path": "research/qualification/searchright-catalogue-2026-12-18/opengrep-review.json",
+      "sha256": "a2adb3c851de39bf3fb44615b8275a1663a32f807bbf1fad4f428ff509b45b47",
+      "status": "historical_attempt_not_current_qualification"
+    }
+  ],
+  "hosted_initial_attempt": {
+    "strict_run": "https://github.com/edithatogo/rare-venomics/actions/runs/50254842336",
+    "strict_outcome": "failed_harness_tests",
+    "fixture_job": "https://github.com/edithatogo/rare-venomics/actions/runs/50254842531/job/154998740999",
+    "fixture_outcome": "passed_three_source_cli_to_receiver_to_publication_dry_run",
+    "hub_calls": 0
+  },
+  "qualification_limits": [
+    "The source-bound checks here test software and frozen-review consistency, not live search recall or scientific admission.",
+    "Current work-package evidence identities and the final producer pin are integrated separately by the parent work package owner.",
+    "The final current-base installed-hook replay, protected hosted checks and actual receiving-main qualification remain required.",
+    "No real Hub publication or immutable public readback is claimed by these local tests."
+  ]
+}

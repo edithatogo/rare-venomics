@@ -1,7 +1,8 @@
 # Rare-disease inventory, graph and batch preparation
 
 18 December 2026. Work package `WP-RD-ORCHESTRATION-01`, continuing PR383
-through PR390 after the original orchestration and graph contributions merged.
+through received PR390 and its private-output continuation after the original
+orchestration and graph contributions merged.
 
 This increment freezes a reviewed public inventory, derives a versioned
 source graph and study-design reports, and retains checksummed dry-run outputs.
@@ -33,17 +34,43 @@ were retired. The original PR383 evidence remains historical, and the
 combined candidate requires fresh qualification.
 
 The parallel graph contribution in PR386 is now the shared implementation.
-Its `study_evidence_graph.py`, `study_graph_sources.py`, `study_design.py`
-and versioned projection plan remain unchanged from the adopted upstream
-revision. `rare_disease_graph.py` is a catalogue/Conductor compatibility
-adapter, not a second graph or design engine. PR386 has merged on main;
-PR390 now targets that receiving branch. The combined current-base native and
-hosted checks remain required. Historical validation below predates this
-consolidation. The current
+Its `study_evidence_graph.py`, `study_graph_sources.py` and `study_design.py`
+remain unchanged from the adopted upstream revision. The current projection
+plan changes only its source revision and corrected pipeline-manifest evidence
+pin; its study definitions, cohorts and factors remain unchanged.
+`rare_disease_graph.py` is a catalogue/Conductor compatibility
+adapter, not a second graph or design engine. PR386 and PR390 are received on
+main. PR390 merged at `a9d60ef11a0f006bcd946cdc6aff67c31f650e24` with the
+reviewed tree and passing receiving Strict CI. Historical validation below
+predates this consolidation; the private-output continuation requires its own
+current-base native and hosted checks. The current
 adoption, checks and limits are recorded in [consolidation](consolidation.json).
 
 There is no second publisher, autonomous scheduler, inferred participant
 matcher or replacement scientific-readiness register.
+
+## Private-output continuation
+
+The common manifest now receives private accepted-benchmark output files as
+well as public preparation bundles. Complete and failed attempts retain their
+original receipts, contracts and every ordinary output file. The private mode
+requires full model/role/family coverage, unchanged accepted numerical bytes,
+reconstructed transfer tables and native metadata checks. It preserves estimates
+and uncertainty as file references and supports clean readback after the original
+absolute source locations are unavailable. This receipt does not confer new
+scientific admission or permission to publish private results. Every valid sealed
+attempt, including failed receiving, enters the separate private index. The
+[current continuation receipt](private-output-receiving.json) records the actual
+independent controls, repaired findings and remaining acceptance gates.
+
+A separate [immutable release correction](immutable-release-receiving.json)
+restores the current Git registration to the original already-published source
+contract manifest. It preserves current repaired code and the unchanged Hub
+objects. The [catalogue source receiving](catalogue-source-receiving.json)
+records a new reconciliation against that source revision. Original catalogue
+observations, earlier output bundles and failure receipts remain unchanged.
+Old graph bundles require their recorded source checkout and verifier; a later
+pipeline source revision does not silently rebind them.
 
 ## Canonical study sequence
 
@@ -67,14 +94,20 @@ not new executable protocols. All milestone readiness remains governed by
 
 ## Inventory and graph
 
-The frozen public inventory has SHA-256
+The [current catalogue](reconciliation-current.json) has SHA-256
+`90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9`.
+Its source bindings resolve to commit
+`7637eb6a44b102c1d8f4237610a2a9f027889f42`. The original catalogue remains
+unchanged at SHA-256
 `0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25`.
-It binds Hub revision
+Both bind Hub revision
 `4cdaf92ff3c20d8e1145cb48c9a365aba1511623` of
 `edithatogo/rare-omics-atlas`. All 20 selected objects across 11 accessions
-match the retained manifest sizes and immutable LFS hashes. This audit used
-fresh small-metadata readback; it did not freshly download the molecular
-payloads. The intake proposes 20 exact skips and zero copies.
+match the retained manifest sizes and immutable LFS hashes. The original audit
+used fresh small-metadata readback. The current source-bound catalogue replays
+that retained observation offline after the published-manifest correction; it
+does not claim a new network observation or molecular-payload download. The
+intake still proposes 20 exact skips and zero copies.
 
 The typed public graph contains 612 nodes and 625 links: 588 assay records,
 eight cohorts and 16 immutable file references. Thirteen measurement-file
@@ -149,13 +182,16 @@ private attempt can retain its public status manifest after a nonzero exit.
 Run the same public preparation locally from the repository root:
 
 ```sh
-rd_dir=research/qualification/methylation-catalogue-2026-12-18
-rd_sha=0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25
-rd_plan=research/qualification/rare-disease-orchestration-2026-12-18
+rd_dir=research/qualification/study-pipeline-2026-12-18
+rd_sha=90e52d956069a4810d9e7ee70177cc57301d75eeb02b237574e37075859532e9
+rd_inventory=/tmp/rd-current-inventory.json
+uv run --project tools/hf-release --frozen --python 3.15.2 python \
+  scripts/studies_orchestrator.py inventory --out "$rd_inventory"
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py run --mode dry-run \
-  --hub-inventory "$rd_plan/hub-inventory.json" \
-  --catalogue "$rd_dir/reconciliation.json" --catalogue-sha256 "$rd_sha" \
+  --hub-inventory "$rd_inventory" \
+  --catalogue "$rd_dir/reconciliation-current.json" \
+  --catalogue-sha256 "$rd_sha" \
   --out artifacts/rare-disease-batch/runs/example-01
 
 uv run --project tools/hf-release --frozen --python 3.15.2 python \

@@ -18,9 +18,10 @@ import rare_disease_batch as batch
 import studies_orchestrator as orchestration
 
 ROOT = batch.ROOT
-CATALOGUE = ROOT / "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json"
-# Historical whole-release evidence is a fixture, not a fresh source-bound
-# cohort inspection. Scoped current-checkout receipts have separate regressions.
+CATALOGUE = ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json"
+# Historical whole-release evidence seeds an explicitly synthetic current-plan
+# fixture below. It remains unchanged and is never a fresh Hub observation.
+# Scoped current-checkout receipts have separate regressions.
 HUB = (
     ROOT
     / "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.whole-release.json"
@@ -37,13 +38,29 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         cls.addClassCleanup(cls.environment.stop)
         cls.base = Path(cls.workspace.name).resolve() / "unsealed-public-run"
         cls.catalogue_sha = batch.ep.digest(CATALOGUE.read_bytes())
+        cls.hub = Path(cls.workspace.name).resolve() / "invented-current-plan-inventory.json"
+        retained = cls.read(HUB)
+        plan = orchestration.pin(ROOT, orchestration.PLAN)["sha256"]
+        _, _, releases = orchestration.source_selection(ROOT)
+        for entry in retained["releases"]:
+            release = releases[entry["release_id"]]
+            if entry.get("status") == "remote_verified":
+                manifest = cls.read(ROOT / release["manifest"]["path"])
+                assert entry["manifest_sha256"] == release["manifest"]["sha256"]
+                assert [batch.ep.object_pin(row, receipt=True) for row in entry["objects"]] == [
+                    batch.ep.object_pin(row, receipt=False) for row in manifest["objects"]
+                ]
+            entry["plan_sha256"] = plan
+        retained["plan_sha256"] = plan
+        retained["fixture_scope"] = "invented current-plan binding; no fresh network observation"
+        cls.save(cls.hub, retained)
         with patch.object(
             orchestration, "private_adapters", side_effect=AssertionError("native work forbidden")
         ):
             orchestration.run(
                 ROOT,
                 cls.base,
-                inventory=HUB,
+                inventory=cls.hub,
                 catalogue=CATALOGUE,
                 catalogue_sha256=cls.catalogue_sha,
             )
@@ -80,13 +97,21 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         self.save(path, document)
         return path, batch.ep.digest(path.read_bytes())
 
-    def freeze(self, catalogue=CATALOGUE, expected=None, inventory=HUB):
+    def freeze(self, catalogue=CATALOGUE, expected=None, inventory=None):
         return orchestration.freeze(
             ROOT,
-            inventory,
+            self.hub if inventory is None else inventory,
             catalogue=catalogue,
             catalogue_sha256=self.catalogue_sha if expected is None else expected,
         )
+
+    def test_historical_plan_receipt_remains_stale_without_fixture_projection(self):
+        retained = self.read(HUB)
+        fixture = self.read(self.hub)
+        self.assertNotIn("fixture_scope", retained)
+        self.assertNotEqual(retained["plan_sha256"], fixture["plan_sha256"])
+        with self.assertRaisesRegex(ValueError, "stale inventory plan"):
+            self.freeze(inventory=HUB)
 
     def replace_frozen_and_derived_status(self, frozen):
         body = {key: value for key, value in frozen.items() if key != "freeze_id"}
@@ -188,7 +213,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         self.assertEqual(batch.file_pin(self.run_dir, "output-manifest.json"), before)
 
     def test_identical_objects_can_be_bound_at_different_immutable_hub_revisions(self):
-        arrival = self.read(HUB)
+        arrival = self.read(self.hub)
         arrival["hub_revision"] = "a" * 40
         _, _, releases = orchestration.source_selection(ROOT)
         for entry in arrival["releases"]:
@@ -269,7 +294,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
                 ROOT,
                 output,
                 mode="execute-private",
-                inventory=HUB,
+                inventory=self.hub,
                 catalogue=catalogue,
                 catalogue_sha256=expected,
                 private_inventory=private,
@@ -359,7 +384,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
 
     def test_unbound_catalogue_cannot_be_promoted_to_a_sealed_graph_run(self):
         directory = self.folder / "without-catalogue"
-        orchestration.run(ROOT, directory, inventory=HUB)
+        orchestration.run(ROOT, directory, inventory=self.hub)
         with self.assertRaisesRegex(ValueError, "reviewed catalogue not bound"):
             batch.finalize_orchestration(ROOT, directory, "missing-catalogue")
 
@@ -393,7 +418,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
                 ROOT,
                 out,
                 mode="execute-private",
-                inventory=HUB,
+                inventory=self.hub,
                 catalogue=CATALOGUE,
                 catalogue_sha256=self.catalogue_sha,
             )

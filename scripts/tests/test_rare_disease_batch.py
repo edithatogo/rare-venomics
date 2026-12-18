@@ -19,7 +19,7 @@ import publisher
 import rare_disease_batch as batch
 
 INVENTORY = (
-    batch.ROOT / "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json"
+    batch.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json"
 )
 
 

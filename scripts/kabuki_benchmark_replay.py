@@ -220,6 +220,18 @@ def _unchanged(pins: dict[Path, str]) -> None:
     )
 
 
+def receive_inventory(
+    root: Path, path: Path, expected: str
+) -> tuple[list[Record], dict[Path, str]]:
+    """Receive original accepted replay bindings without executing native fits."""
+    return _inventory(root, path, expected)
+
+
+def verify_bindings(pins: dict[Path, str]) -> None:
+    """Recheck the unchanged inputs shared by replay and private output receiving."""
+    _unchanged(pins)
+
+
 def _identical(actual: Path, retained: Path) -> None:
     strict.require(qc.digest(actual) == qc.digest(retained), "retained benchmark bytes differ")
 

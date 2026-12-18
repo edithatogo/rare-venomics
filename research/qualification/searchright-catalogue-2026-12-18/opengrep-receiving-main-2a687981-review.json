@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T09:11:10.114594+00:00",
+  "status": "independent_source_and_finding_review_accepted",
+  "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897",
+  "receiving_main_revision": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+  "receiving_main_pr": "https://github.com/edithatogo/rare-venomics/pull/387",
+  "scope": "Receive the accepted upstream historical-release pipeline change into the exact scanned-file inventory without changing catalogue or publisher production bytes.",
+  "engine_version": "1.33.1",
+  "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+  "workflow_repository": "edithatogo/repository-standards",
+  "workflow_revision": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+  "command": [
+    "opengrep",
+    "scan",
+    "--json",
+    "--strict",
+    "--error",
+    "--config",
+    "p/python",
+    "--severity",
+    "WARNING",
+    "--severity",
+    "ERROR",
+    "tools/hf-release"
+  ],
+  "opengrep_job_unchanged_from_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "rule_selector_note": "The p/python registry selector is unchanged; no immutable whole-rulepack content pin is claimed. Both reports identify the same SHA1 rule version w8TRoE7.",
+  "source_files": [
+    {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    }
+  ],
+  "received_pipeline_byte_identical_to_main": true,
+  "publisher_byte_identical_to_main": true,
+  "catalogue_byte_identical_to_previous_review": true,
+  "raw_report_sha256": "9ad993832a1447496cfc851ae9fb1d1b5d2ed6e2e4a582be64c53e85b5cd2866",
+  "raw_exit_inventory_sha256": "50bed75f59942b2a393576002342b84a6b4fff49c275db661a6807d0da219969",
+  "raw_scanner_exit": 1,
+  "scanned_file_count": 3,
+  "finding_count": 2,
+  "analysis_error_count": 0,
+  "complete_finding_objects_equal_frozen_baseline": true,
+  "finding_sha256": [
+    "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+    "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2"
+  ],
+  "findings_by_file": {
+    "tools/hf-release/catalogue.py": 0,
+    "tools/hf-release/pipeline.py": 0,
+    "tools/hf-release/publisher.py": 2
+  },
+  "prior_review": {
+    "path": "research/qualification/searchright-catalogue-2026-12-18/opengrep-restored-publisher-review.json",
+    "sha256": "548ac4752623d9f9419f16293eb658252748b17ad6f00a0382ac4a4a6446e1f5",
+    "preserved_unchanged": true
+  },
+  "declaration_sha256": "d4b09e9bc08892c501e9a37125c45e988a7d38183bc10fb44593551407f0b4dd",
+  "qualification_limits": [
+    "This new actual scan binds the separately recorded received source hashes even though its finding/path report is byte-identical to the previous three-file report.",
+    "Earlier source-bound review records are retained as history and were not rewritten.",
+    "Independent review and the unchanged hosted source/finding validator remain required for the integrated candidate."
+  ],
+  "independent_review": {
+    "reviewers": [
+      "root integration review",
+      "source_fact_check independent read-only review"
+    ],
+    "reviewed_record_sha256": "bb87d86787f26ce77e0de532638320796405cd918b66221c450198881296f41d",
+    "result": "Accepted for the recorded exact sources and controls; final hosted qualification remains required."
+  }
+}
