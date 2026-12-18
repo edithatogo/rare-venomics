@@ -54,7 +54,6 @@
     {
       "owner": "root",
       "paths": [
-        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
         "scripts/studies_orchestrator.py",
         "scripts/tests/test_studies_orchestrator.py",
         ".github/workflows/rare-disease-orchestration.yml",
@@ -83,7 +82,6 @@
         "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json",
         "research/qualification/study-pipeline-2026-12-18/storage-followthrough.json",
         "research/qualification/study-pipeline-2026-12-18/storage-followthrough-review.json",
-        "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
         "research/qualification/storage-evolution-2026-12-18/receiving-main.json",
         "research/qualification/advisory-reranker-2026-12-17/expectations.json",
         "conductor/work-packages/WP-A07-ADVISORY-RERANKER-01.json",
@@ -293,6 +291,11 @@
       "kind": "implementation",
       "path": "_typos.toml",
       "sha256": "14b6eb8ce20b99ad1f5dd8c846d00b9224bdc11d25d2f2e9e30995571b981672"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/ownership.json",
+      "sha256": "6b2e44f8f3f04240e25c4035598b2d759465050e3b4f6eacab3cac0a13473594"
     }
   ],
   "exclusions": [
@@ -338,7 +341,8 @@
     "Current-main PR391 at69a70b446c580fc41180a924f93bac1dfbd125ec arrived during PR395 verification. Preserve its independently received source metadata, historical snapshots, two fixture helpers and all prior qualification records. The pipeline, three rare-disease tests and these four package records transfer serially to WP-RD-ORCHESTRATION-01 only for current-source reconciliation; unchanged spelling and OpenGrep declarations remain with the intake package. Keep the restored published source-contract identity, regenerate a distinct rare-disease catalogue from the retained immutable observation, and retain all prior runs/catalogues unchanged. Historical and current source cases retain explicit separate assertions. The privacy setup documentation already belongs to the RD continuation and its full33255 runtime pins are unchanged. This reconciliation grants no new venom acquisition, mirroring, publication, numerical inference or scientific admission. The intake package retains its independent publication and receiving boundary; new current-base native and hosted receiving remain required.",
     "The immutable source checkpoint761298a6e304c69b3c7c815de46200b692bef4e4 anchors all23 producer inputs for reconciliation-main-69a7.json. It is a source checkpoint, not a qualified candidate. Only two global registry bindings change; all20 rare-disease object tuples, all rights/access/intake decisions, existing venomics labels and study definitions remain identical. The receivedb47 output and previous90e catalogue retain their original source and verifier. The new current source and complete candidate require fresh receiving; no Hub transfer is executed by this catalogue replay.",
     "After current-main integration, scripts/tests/test_study_graph_sources.py transfers serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/study_consumer_audit only to separate current-source validation from immutable v1 replay. Retain the exact original study-plan fixture, every historical registry rejection and all current private-execution holds. Generic historical selectors, production code, current studies, original graph and prior receipts remain unchanged; full combined-tree receiving remains required.",
-    "Transfer the completed _typos.toml reservation serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/root for the exact historical-studies-v1.json basename. Reuse the existing study-plan generated-identifier rule unchanged. Preserve the immutable snapshot bytes, all other spelling checks, package status, scientific definitions, privacy pins and current-base native/hosted receiving requirements."
+    "Transfer the completed _typos.toml reservation serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/root for the exact historical-studies-v1.json basename. Reuse the existing study-plan generated-identifier rule unchanged. Preserve the immutable snapshot bytes, all other spelling checks, package status, scientific definitions, privacy pins and current-base native/hosted receiving requirements.",
+    "18 December storage portability continuation: PR395 is received on main 0d32b63d28f00fbc7b822aef02c27ee8aedd7464 with full native and publisher verification. Release the completed temporary storage-package metadata reservation back to WP-T09-STORAGE-QUALIFICATION-01/root. Transfer only this RD package-record reservation serially to that same root integrator for the handoff. All other RD reservations, existing evidence, active status and unresolved scientific scope remain unchanged; receive this metadata before future edits and return its temporary reservation at the next substantive handoff."
   ],
   "pull_request": 395
 }
