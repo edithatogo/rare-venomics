@@ -1,0 +1,102 @@
+{
+  "base": "a9d60ef11a0f006bcd946cdc6aff67c31f650e24",
+  "tree": "8466fe611b6ab6c10e1767f2e931fe89a63dc222",
+  "incoming_files": [
+    {
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "main_git_blob": "2d167b2a7fc334a34614bdb07ce82568b6de55d6",
+      "main_sha256": "d943815a10535aee3516114c7f20613136758539e3dc617cca14e3d313affa91",
+      "candidate_sha256": "a3222b377ec5d66eb2f6420d0ab72dd73e2c73bf22ea62c44ae8bd09f9215826",
+      "byte_identical_to_main": false
+    },
+    {
+      "path": "research/experiments/rare-disease-orchestration.md",
+      "main_git_blob": "be6a9613dd7d5f758510ed6ec64a309187635ee7",
+      "main_sha256": "b05d2d3eb9ec144906b90c418ee0dc577cecceaee8ae5c63987cc8ae86693779",
+      "candidate_sha256": "b05d2d3eb9ec144906b90c418ee0dc577cecceaee8ae5c63987cc8ae86693779",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/README.md",
+      "main_git_blob": "884593d736808d07546710f5e6d4be0ebc63970f",
+      "main_sha256": "e2444e39bb1aa028c9799a3e5cd5309ff668cdc1c4c9c8cba00d26bc94273667",
+      "candidate_sha256": "e2444e39bb1aa028c9799a3e5cd5309ff668cdc1c4c9c8cba00d26bc94273667",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/consolidation.json",
+      "main_git_blob": "4eda6f8dce45251d2b35c2372f3d298f524c06b4",
+      "main_sha256": "f924f1436806b89bc809e5659e596ea0b1b5ffb761c0a2932ae82d9d30bc851d",
+      "candidate_sha256": "f924f1436806b89bc809e5659e596ea0b1b5ffb761c0a2932ae82d9d30bc851d",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "research/study-evidence/README.md",
+      "main_git_blob": "a1604d6284eaa38031739424780d882e37a91049",
+      "main_sha256": "1a62a37cf960a4add1d4416a65d31bf70239f964ad415982c56bf73ca96c32f3",
+      "candidate_sha256": "1a62a37cf960a4add1d4416a65d31bf70239f964ad415982c56bf73ca96c32f3",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "scripts/rare_disease_batch.py",
+      "main_git_blob": "e5b8774aacc7f742f5bd3b7ade01966d1eef829f",
+      "main_sha256": "38f2882c375768c3f77f2ce24f1ef448840a6807d2f07821118eaf862aae5cea",
+      "candidate_sha256": "38f2882c375768c3f77f2ce24f1ef448840a6807d2f07821118eaf862aae5cea",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "scripts/rare_disease_graph.py",
+      "main_git_blob": "39f234e7dd2af481ff97dfb447b25719f1f97e39",
+      "main_sha256": "a167adcb679756c095f384fd0f558eeedcad269457d03852ab94e4367ca3c8d5",
+      "candidate_sha256": "a167adcb679756c095f384fd0f558eeedcad269457d03852ab94e4367ca3c8d5",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "scripts/studies_orchestrator.py",
+      "main_git_blob": "0bb52ff9ac190873a7da6f5b5e80eed3dcb9b8ba",
+      "main_sha256": "c5b66d607879fcc732653ce9ee942bc36f49f3b07746c369eb72ef17c08c98c4",
+      "candidate_sha256": "c5b66d607879fcc732653ce9ee942bc36f49f3b07746c369eb72ef17c08c98c4",
+      "byte_identical_to_main": true
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_batch.py",
+      "main_git_blob": "4429f59cb4924ae1c88acb514035ccbc8de7cf6d",
+      "main_sha256": "1f9a4fde48f38ed5a8ba2d8519d9a583a2803924cdae8b55da6defd9571517a3",
+      "candidate_sha256": "0d76de0e15cff7dab2b350eb0a8439e910f3a81b9745486207ef113dd8dc844c",
+      "byte_identical_to_main": false
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_graph.py",
+      "main_git_blob": "59dbdca01c206b6242b85dc489300082bfca57df",
+      "main_sha256": "fe77f4f738f4c8745d4addab96eeab4c720b90b066666be06e81b619f418f43a",
+      "candidate_sha256": "194dbd5ddde0b2be3bcacae4f65f0c33add89283c99c3963935cdc05c9ed5a58",
+      "byte_identical_to_main": false
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_integration.py",
+      "main_git_blob": "57b0447196a1a3107437c3ef4aad613db9197358",
+      "main_sha256": "e0f621a63e6ce471ddb73bb70b1b2a5c7eb3b802cb41afac20c8fab742d9f872",
+      "candidate_sha256": "9b84666bf21ceb34f7ca4d7cb9aa097d859dfedb831c52de978695c0fbefe891",
+      "byte_identical_to_main": false
+    }
+  ],
+  "final_exact_incoming_count": 7,
+  "final_repaired_incoming_count": 4,
+  "wp_branch_preserved": "feat/rd-graph-orchestration-20261218",
+  "wp_pull_request_preserved": 390,
+  "wp_status_preserved": "active",
+  "wp_removed_reservations": [
+    "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+    "scripts/tests/test_rare_disease_batch.py",
+    "scripts/tests/test_rare_disease_graph.py",
+    "scripts/tests/test_rare_disease_integration.py"
+  ],
+  "wp_other_fields_and_prior_exclusions_preserved": true,
+  "all_original_adapter_test_bodies_ast_identical": true,
+  "original_adapter_test_count": 23,
+  "new_adapter_test_count": 24,
+  "additional_adapter_test": [
+    "test_current_checkout_cannot_satisfy_the_historical_graph_source_pins"
+  ],
+  "initial_receiving_receipt_scope": "The initial8exact/3combined receipt predates the additional adapter fixture repair; the final observed candidate has7exact/4repaired incoming paths."
+}

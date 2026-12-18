@@ -13,21 +13,21 @@
     },
     {
       "path": "tools/hf-release/publisher.py",
-      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+      "sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382"
     }
   ],
   "findings": [
     {
       "path": "tools/hf-release/publisher.py",
-      "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
-      "reason": "Actual OpenGrep 1.33.1 scanning after receiving main 2a6879816ae5b296fc48628e23fad289d2e439ae confirms the original two format-required Git blob SHA1 findings using usedforsecurity=False, with unchanged SHA256 and size verification. Complete finding objects match the frozen baseline. Pipeline bytes now equal that received upstream revision; both the received pipeline and unchanged catalogue adapter have zero findings. Exact source and finding review is bound to PR389 and opengrep-receiving-main-2a687981-review.json. The engine, p/python selector, severity and failure threshold remain unchanged.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
+      "finding_sha256": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+      "reason": "Retains the incoming PR389 and prior PR219 Git-format disposition. Independent actual OpenGrep 1.33.1 replay compares main 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the combined PR391 candidate across the exact three declared files. The base reproduces both incoming complete finding objects; candidate differences are only line +2 and byte offset +172 after the two reviewed PMC URL additions. The received catalogue and pipeline are byte-identical between scans and have zero findings. verify_file computes Git blob identity with usedforsecurity=False and independently enforces expected SHA-256 and size. Its function body is unchanged. Exact source/finding review and original PR389 declaration/review are retained at PR391. Engine, p/python selector, severities, scanner exit policy and central guard are unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155"
     },
     {
       "path": "tools/hf-release/publisher.py",
-      "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
-      "reason": "Actual OpenGrep 1.33.1 scanning after receiving main 2a6879816ae5b296fc48628e23fad289d2e439ae confirms the original two format-required Git blob SHA1 findings using usedforsecurity=False, with unchanged SHA256 and size verification. Complete finding objects match the frozen baseline. Pipeline bytes now equal that received upstream revision; both the received pipeline and unchanged catalogue adapter have zero findings. Exact source and finding review is bound to PR389 and opengrep-receiving-main-2a687981-review.json. The engine, p/python selector, severity and failure threshold remain unchanged.",
-      "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
+      "finding_sha256": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+      "reason": "Retains the incoming PR389 and prior PR219 Git-format disposition. Independent actual OpenGrep 1.33.1 replay compares main 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the combined PR391 candidate across the exact three declared files. The base reproduces both incoming complete finding objects; candidate differences are only line +2 and byte offset +172 after the two reviewed PMC URL additions. The received catalogue and pipeline are byte-identical between scans and have zero findings. bytes_payload computes Git-compatible identity with usedforsecurity=False alongside SHA-256 and length; its function body is unchanged. Publisher read-back checks expected SHA-256, while pipeline remote_bytes also uses Git identity for ordinary-object consistency. This is not a claim of collision resistance or that SHA-1 never participates in integrity checking. Exact source/finding review and original PR389 declaration/review are retained at PR391. Engine, p/python selector, severities, scanner exit policy and central guard are unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155"
     }
   ]
 }

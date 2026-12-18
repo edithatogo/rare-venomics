@@ -1,0 +1,30 @@
+{
+  "name": "base",
+  "command": [
+    "/workspace/scratch/7fefc87eb61d/pr391-opengrep-triage/opengrep",
+    "scan",
+    "--json",
+    "--strict",
+    "--error",
+    "--config",
+    "p/python",
+    "--severity",
+    "WARNING",
+    "--severity",
+    "ERROR",
+    "tools/hf-release"
+  ],
+  "cwd": "/workspace/scratch/7fefc87eb61d/pr391-opengrep-triage/receiving-2a/snapshots/base",
+  "exit_code": 1,
+  "elapsed_seconds": 16.897,
+  "files": {
+    "report.json": {
+      "bytes": 5268,
+      "sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90"
+    },
+    "diagnostics.txt": {
+      "bytes": 529,
+      "sha256": "66ae6b17e53725f0cb6bf673a285c759fb5e9a6787d9ccf0503fa7f590a54073"
+    }
+  }
+}

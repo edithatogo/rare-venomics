@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "review_kind": "independent_agent_static_finding_triage",
+  "reviewer": "/root/source_intake_review",
+  "independent_source_reviewer": "/root/source_intake_review/pxd_primary_check",
+  "reviewed_at_utc": "2026-12-18T08:41:32Z",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 391,
+  "base": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+  "candidate": "0226c57c04b0284b770f24f1e70937a3b4239178",
+  "hosted": {
+    "run_id": 50257538237,
+    "job_id": 155007780622,
+    "merge_sha": "3b81ed692fbaeb77a01d94dbb1ee0d6e766dcd02",
+    "failure": "OpenGrep reviewed disposition rejected: Reviewed source bytes changed",
+    "raw_report_retained": false,
+    "job_log_sha256": "2ca9fe7b62db1f9c306f94e38a283b95bc5988d13e9ffe834ad73792eb704d6b"
+  },
+  "engine": {
+    "version": "1.33.1",
+    "asset": "opengrep_manylinux_x86",
+    "sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "tls_verified": true
+  },
+  "central_guard": {
+    "repository": "edithatogo/repository-standards",
+    "ref": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "path": ".github/workflows/reusable-opengrep-sast.yml",
+    "workflow_sha256": "a1dc0dea616f0af403c17f7f8255ee4482cf0caf008806ee4d0db02279c3233c",
+    "extracted_guard_sha256": "0de7af17243ba114c7f892a470087b9e905128f8f32cb0cf0de41be92293205c",
+    "fingerprint": "SHA256(json.dumps(full_result,sort_keys=True,separators=(comma,colon),ensure_ascii=False,allow_nan=False).encode())"
+  },
+  "replay": {
+    "command": "opengrep scan --json --strict --error --config p/python --severity WARNING --severity ERROR tools/hf-release",
+    "scope": [
+      "tools/hf-release/pipeline.py",
+      "tools/hf-release/publisher.py"
+    ],
+    "both": {
+      "scanner_exit": 1,
+      "findings": 2,
+      "analysis_errors": 0,
+      "rules": 147
+    },
+    "base_report": {
+      "path": "replay/base/opengrep-sast/report.json",
+      "sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90"
+    },
+    "candidate_report": {
+      "path": "replay/candidate/opengrep-sast/report.json",
+      "sha256": "5bd2e798f6662f59f7bea503c7a15e0e14023e9d6cf9fcbb2b6e1a8f2a77a1ec"
+    },
+    "base_fingerprints_match_accepted": true,
+    "full_result_changes": "Only start/end line +2 and byte offset +172; all other result fields identical.",
+    "guard_original_base_exit": 0,
+    "guard_original_candidate_exit": 1,
+    "guard_proposed_candidate_exit": 0
+  },
+  "sources": {
+    "publisher_path": "tools/hf-release/publisher.py",
+    "base_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "candidate_sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382",
+    "pipeline_path": "tools/hf-release/pipeline.py",
+    "pipeline_both_sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e",
+    "only_source_delta": "Two PMC URLs added to REVIEWED_DATA_SOURCES; AST identical after removing only that tuple."
+  },
+  "findings": [
+    {
+      "function": "verify_file",
+      "candidate_lines": [
+        520,
+        520
+      ],
+      "sha256": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+      "disposition": "reviewed_not_applicable_git_blob_compatibility",
+      "usedforsecurity": false
+    },
+    {
+      "function": "bytes_payload",
+      "candidate_lines": [
+        606,
+        608
+      ],
+      "sha256": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+      "disposition": "reviewed_not_applicable_git_blob_compatibility",
+      "usedforsecurity": false
+    }
+  ],
+  "reason": "Both calls compute SHA-1 over the Git blob header and bytes for repository object identity. verify_file separately checks expected SHA-256 and size; bytes_payload includes SHA-256 and length, and publisher upload/read-back compares expected SHA-256. Base/candidate call sites and callers are unchanged.",
+  "attempted_falsification": "Reproduced accepted base hashes and guard pass; inspected full candidate findings and unchanged callers. Strongest caveat: pipeline remote_bytes uses Git SHA-1 for ordinary-object consistency without an independent expected SHA-256 inside that helper. usedforsecurity=False does not establish collision resistance. Disposition is restricted to existing Git compatibility behavior; not a general security clearance.",
+  "proposed_declaration": {
+    "path": "reviewed-findings-proposed.json",
+    "sha256": "1813727d837a010106a1f6f8151ac1c21c867dfba84c4efb040d7c029570e6c6",
+    "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155",
+    "binding_requirement": "Parent must retain this actual independent review and artifact identities at the PR body anchor before using the declaration."
+  },
+  "limits": "Local exact-source replay, not a retained hosted raw report or hosted pass. No shared-repository changes, rule/threshold edits, broad scan, publication, or hosted rerun."
+}

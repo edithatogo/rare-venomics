@@ -7,14 +7,15 @@
     "T09.metadata_publication"
   ],
   "integrator": "root",
-  "branch": "work/t08-searchright-catalogue-20261218",
-  "pull_request": 389,
+  "branch": "fix/t08-catalogue-self-reference-audit-20261218",
+  "pull_request": 393,
   "acceptance": [
     "Exact versioned Searchright export bytes and full producer revision bind to the tracked collection and filter profiles; every approved request has exactly one outcome and every returned observation matches its source receipt count before filtering.",
     "Metadata candidate filtering retains explicit exclusions, unknown taxonomy, incomplete queries, failures, source-reported relations and counts without asserting participant independence, molecular eligibility, rights clearance or scientific admission.",
     "The fixed immutable snapshot includes the original sanitized export and both reviewed profiles, plus catalogue, source receipts and native GEO/PRIDE metadata-enrichment accessions, allowing replay after transient job artifacts expire.",
     "The existing source refresh and trusted HF publisher reuse the pinned Searchright operation; publication regenerates and compares the complete snapshot under the reviewed checkout and retains existing immutable publication/readback gates.",
-    "Focused positive and adversarial controls, complete native verification and installed-hook replay, independent review, hosted protected checks and receiving-main evidence qualify this bounded increment. Fixture checks do not establish live source coverage or Hub transfer."
+    "Focused positive and adversarial controls, complete native verification and installed-hook replay, independent review, hosted protected checks and receiving-main evidence qualify this bounded increment. Fixture checks do not establish live source coverage or Hub transfer.",
+    "Recognize the valid no-ref self-repository workflow call in the CII pinning inventory while retaining malformed and external-reference findings; the native-hook real-repository invariant must inspect the actual candidate working-tree criteria as well as immutable history."
   ],
   "context": [
     "AGENTS.md",
@@ -35,8 +36,10 @@
         "scripts/tests/test_searchright_catalogue_receive.py",
         "research/registries/searchright-catalogue-profile.json",
         "research/catalogue/searchright-receiving.md",
-        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
-        "research/qualification/searchright-catalogue-2026-12-18/"
+        "research/qualification/searchright-catalogue-2026-12-18/",
+        "scripts/cii_renovate_readiness.py",
+        "scripts/tests/test_cii_renovate_readiness.py",
+        "scripts/tests/test_history_secrets.py"
       ]
     },
     {
@@ -47,7 +50,7 @@
         "research/registries/searchright-collection.json",
         "pyproject.toml",
         "scripts/tests/test_publisher_strict_gate.py",
-        ".github/opengrep-reviewed-findings.json"
+        "scripts/hooks.py"
       ]
     },
     {
@@ -92,7 +95,7 @@
     },
     {
       "kind": "implementation",
-      "path": "tools/hf-release/publisher.py",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/venomics-reviewed-2026-12-14/tools/hf-release/publisher.py.txt",
       "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
     },
     {
@@ -127,7 +130,7 @@
     },
     {
       "kind": "implementation",
-      "path": ".github/opengrep-reviewed-findings.json",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/review-4869dee4/opengrep-reviewed-findings.json",
       "sha256": "d4b09e9bc08892c501e9a37125c45e988a7d38183bc10fb44593551407f0b4dd"
     },
     {
@@ -147,7 +150,7 @@
     },
     {
       "kind": "implementation",
-      "path": "_typos.toml",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/config-4869dee4/_typos.toml",
       "sha256": "43bdb034877df562bb6aed700408d3b31cb29f683d5b123554a00030b0f650a6"
     },
     {
@@ -164,6 +167,51 @@
       "kind": "execution",
       "path": "research/qualification/searchright-catalogue-2026-12-18/producer-receiving.json",
       "sha256": "036a394aa013640a138dce0156de5b89699e47a3b265b3abc61dccaa91b8593d"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/main-audit-failure.json",
+      "sha256": "4e80cd3095f1452a1b5c996eb412753edd9ae252196d5d06d683d2c6b87bbd7c"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/cii_renovate_readiness.py",
+      "sha256": "4b0435469f49388a69c8e20fd0514c1ff0130b0dc2c672ce72efdbdfeace31bd"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_cii_renovate_readiness.py",
+      "sha256": "f83cbf7ca89f6a30561586d84f13bce549c7ee40e03c9ed396e0d89edbb7de3f"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/cii-self-reference-repair.json",
+      "sha256": "9f3f30de18eb03c8612f887fa841417798c26afdbff1f9ce6c083d80cacc75b9"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/hooks.py",
+      "sha256": "a22728afd7e695171d46b073d24af1f9815055ff2f3cc5f3fc4708ec37fc01f2"
+    },
+    {
+      "kind": "implementation",
+      "path": ".github/workflows/ci.yml",
+      "sha256": "aaac1fbdc3263bddb55c778335bd4a41e6989b8ddf1de9235cc5dd0c277bf8c2"
+    },
+    {
+      "kind": "implementation",
+      "path": "scripts/tests/test_history_secrets.py",
+      "sha256": "d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/shared-history-review-receiving.json",
+      "sha256": "953ba763fc56b3787478f5a59c357283c3cb172164d0dd49728611430aadcf59"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/shared-checksum-review-receiving.json",
+      "sha256": "5c02d7b0887034db648da4631d57a28521a03cd3698f76d7c3e9b2b3062f9d00"
     }
   ],
   "exclusions": [
@@ -173,6 +221,10 @@
     "The Searchright producer is a separate prerequisite receiving boundary. Its full reviewed revision replaces the draft pin before live execution or protected integration; an old revision cannot qualify new producer code.",
     "Parent T08/T09 historical acceptance remains scoped to its original evidence. This active package needs new exact-source acceptance and receiving evidence and does not reopen or promote unrelated scientific milestones.",
     "The existing publisher and active metadata verifier remain byte-for-byte unchanged. Catalogue-specific checkout validation belongs to the new adapter. Earlier attempted operational-pin changes remain historical evidence only; scientific freeze and review bindings are not revised. API staging requires actual installed-hook replay on the current-base merge tree and protected candidate checks before merging.",
-    "Existing WP-RD-ORCHESTRATION-01 retains the root writer reservation for _typos.toml. Root integrates the narrow retained-tool-output spelling compatibility serially under that current owner; this package does not duplicate the shared-config reservation or change orchestration status. The graph package current implementation identity follows the reviewed successor configuration while its historical qualification remains unchanged."
+    "Existing WP-RD-ORCHESTRATION-01 retains the root writer reservation for _typos.toml. Root integrates the narrow retained-tool-output spelling compatibility serially under that current owner; this package does not duplicate the shared-config reservation or change orchestration status. The graph package current implementation identity follows the reviewed successor configuration while its historical qualification remains unchanged.",
+    "PR389 is merged at 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the identical tested tree, but receiving-main Strict CI found a CII parser/test observation gap and blocked the first live catalogue publication. This substantive continuation owns only the two formerly received CII source/test paths and existing T08 records. WP-A04-CII-READINESS-01 retains its original received evidence and status; disjoint PR388 A02/A07 changes are untouched. The new candidate needs fresh native-hook, protected checks, receiving-main and actual Hub readback evidence.",
+    "The existing WP-ASSURANCE-01 reservation retains .github/workflows/ci.yml. Root integrates the exact accepted shared-scanner pin serially under that owner while T08 owns hooks.py and the workflow consistency test. All scanner defaults and full-history scope remain intact. Central PR566 is separately protected and source-reviewed; this consumer still needs actual installed-hook, receiving-main and immutable Hub evidence. No frozen review or historical package acceptance is rebound.",
+    "The successor central PR570 exact source-checksum review is received at its ordinary protected merge; PR566/f2 observations remain historical. The successor receipt separates tested candidate, synthetic tree and accepted pin. The three consumer runtime references advance together, while current-base native, receiving-main and immutable Hub qualification remain mandatory.",
+    "After merged PR389 receiving, transfer the shared exact-source OpenGrep declaration and this metadata reservation serially to WP-T09-ENVENOMATION-INTAKE-01. Preserve the received publisher, declaration and spelling implementation digests at exact historical snapshots. The three-file scan scope, catalogue implementation, workflows, readers, package status and acceptance remain unchanged; the intake must qualify the combined source declaration and its own two literal source URLs."
   ]
 }

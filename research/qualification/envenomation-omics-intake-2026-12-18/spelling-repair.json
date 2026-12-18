@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "preceding_candidate": "549a209cd382447de0b311fed8f9ee39c6d63620",
+  "health_run_id": 50265731040,
+  "health_job_id": 155035346516,
+  "health_failure": "Two occurrences of one valid source snake-genus identifier were interpreted as an English misspelling.",
+  "retained_job_log_sha256": "4e6ebe51d73182fc1292d8e962ab9bacb03a2317059c739d20e17faa59c63809",
+  "source_path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+  "source_lines": [
+    260,
+    547
+  ],
+  "source_sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+  "manifest_sha256": "4ef9b88c3285688d963d018f599224c442482e2f7309ac8b3654436ad09ab7e8",
+  "config_before_sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d",
+  "config_after_sha256": "c816e9c6c72a1c6be55f19876a760f959fcaf8a5186d32b5419a7f37948b6dde",
+  "config_delta": "One exact-basename source JSON type, containing one case-sensitive identifier mapping; all prior parsed configuration fields remain identical.",
+  "historical_config_snapshot": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/config-516cdd349/_typos.toml",
+  "ownership": "One existing root spelling reservation transfers serially from the orchestration package to the intake package. Both old package statuses and acceptance criteria remain unchanged.",
+  "independent_review": {
+    "artifact": "spelling-review.json",
+    "sha256": "531cb1eeabe3d95eaf04f23aa53cac831c00315b1986a45fe98166fd3d881984",
+    "reviewer": "/root/source_intake_review",
+    "decision": "accepted bounded static amendment; hosted spelling execution required",
+    "retention": "Task delivery evidence archive; exact review also described in PR391."
+  },
+  "local_contracts": "Local links, JSON, MD013, work packages and 71 milestones passed after the amendment.",
+  "native_typos_local": "No cached executable; no local spelling execution pass claimed.",
+  "preceding_native_hook": {
+    "run_id": 50265730155,
+    "artifact_id": 17212462936,
+    "artifact_sha256": "42b2293af6c9c59add50530f7a37a31321c99efa7285733a30e054ed6cae2a1d",
+    "tree": "a29336962509e0169b5707ce7f7dcce67776538f",
+    "status": "passed",
+    "full_checks": 44,
+    "new_amendment_covered": false
+  },
+  "remaining_gates": [
+    "New exact-tree installed-hook replay and current protected checks",
+    "Actual hosted spelling pass",
+    "Receiving-main verification",
+    "Trusted publication and immutable Hub readback"
+  ]
+}

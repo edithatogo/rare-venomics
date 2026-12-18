@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.33.1",
+  "source_path": "tools/hf-release",
+  "files": [
+    {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1"
+    }
+  ],
+  "findings": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
+      "reason": "Actual OpenGrep 1.33.1 scanning after receiving main 2a6879816ae5b296fc48628e23fad289d2e439ae confirms the original two format-required Git blob SHA1 findings using usedforsecurity=False, with unchanged SHA256 and size verification. Complete finding objects match the frozen baseline. Pipeline bytes now equal that received upstream revision; both the received pipeline and unchanged catalogue adapter have zero findings. Exact source and finding review is bound to PR389 and opengrep-receiving-main-2a687981-review.json. The engine, p/python selector, severity and failure threshold remain unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
+      "reason": "Actual OpenGrep 1.33.1 scanning after receiving main 2a6879816ae5b296fc48628e23fad289d2e439ae confirms the original two format-required Git blob SHA1 findings using usedforsecurity=False, with unchanged SHA256 and size verification. Complete finding objects match the frozen baseline. Pipeline bytes now equal that received upstream revision; both the received pipeline and unchanged catalogue adapter have zero findings. Exact source and finding review is bound to PR389 and opengrep-receiving-main-2a687981-review.json. The engine, p/python selector, severity and failure threshold remain unchanged.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
+    }
+  ]
+}

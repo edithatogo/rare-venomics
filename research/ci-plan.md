@@ -152,20 +152,24 @@ Independent dependency review blocks low-or-higher known vulnerabilities in
 runtime/development/unknown scopes without posting comments. Local Cargo and
 frozen Python audits remain; Python results cover their actual installed
 environment. The separate privacy job and native hook share central revision
-`d1a6c81e3ceff099f4a0916576312db376ae9bc3`, preserving commit-range/full-history
+`33255dc1b4838c110271d2a2def59fd198e0b8e7`, preserving commit-range/full-history
 semantics, value-free findings and coverage-gap reporting. This pin preserves
 central PR #408's eight exact reviewed receipt-label identities and adds
 [central PR #442](https://github.com/edithatogo/repository-standards/pull/442)'s
 three independently verified public provenance identities introduced during
 clinical PR #257. Its fixed synthetic regression fixture was received through
 [central PR #445](https://github.com/edithatogo/repository-standards/pull/445).
+The subsequent exact public-provenance findings were received through
+[central PR #566](https://github.com/edithatogo/repository-standards/pull/566)
+and [central PR #570](https://github.com/edithatogo/repository-standards/pull/570).
+They identify a public Git revision and a recomputed public test-file digest.
+All prior registry entries and the consumed scanner runtime are retained.
 These exact admissions apply only to historical findings.
 Current-source and actual staged-candidate scans remain strict; the clinical
 receipt uses neutral provenance fields and passes the actual staged scan with
 no findings. Original proof bytes and failed gate receipts remain preserved.
-The consumer adopts the privacy scanner only; the central repository's separate
-offline-image and Conductor qualification failures remain recorded and
-unqualified for those distinct capabilities.
+The consumer adopts the privacy scanner. Other central capabilities retain
+their separate qualification requirements and original historical outcomes.
 
 Codecov OIDC upload failures propagate. Use the canonical
 [rare-venomics repository](https://app.codecov.io/gh/edithatogo/rare-venomics),
@@ -177,7 +181,7 @@ durable evidence for longer-lived claims.
 
 Install in every working clone before implementation commits. Prepare the clean
 pinned central scanner and isolated runtime using
-[its guidance](https://github.com/edithatogo/repository-standards/blob/d1a6c81e3ceff099f4a0916576312db376ae9bc3/privacy/local-hooks.md).
+[its guidance](https://github.com/edithatogo/repository-standards/blob/33255dc1b4838c110271d2a2def59fd198e0b8e7/privacy/local-hooks.md).
 Set all three absolute paths outside this repository:
 
 ```sh

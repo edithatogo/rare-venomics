@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "reviewer": "/root/source_intake_review",
+  "review_type": "independent separate-agent review, not human peer review",
+  "observed_at_utc": "2026-12-18T09:43:59.013017+00:00",
+  "base_commit": "f4f240980e0e17ba780c2ef451508079be384055",
+  "head_commit": "f6e96726fa95c71219004ce6f46475dea0456011",
+  "scope": "Exact five-file external delta and its current manifest/payload/registry consistency. No source admission or broader Searchright review.",
+  "decision": "Accept and preserve the four Markdown formatting changes and their matching manifest updates; repair three stale active registry pins before receiving and qualifying the new candidate.",
+  "comparison": {
+    "status": "ahead",
+    "ahead_by": 4,
+    "behind_by": 0,
+    "changed_files": 5,
+    "merge_base_equals_f4": true
+  },
+  "changed_file_hashes": [
+    {
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+      "size_bytes": 8908,
+      "sha256": "0e6f1b354ee59cbddbb928a6e0be4dca129979c7595e16549669bd529bcec2fb",
+      "git_blob": "cb2a0bb6d22def5bb3436879bb89efec0ecee7a0"
+    },
+    {
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/review.md",
+      "size_bytes": 7797,
+      "sha256": "6266314374ec97356b78c466cdfb8091fc6441fc1cfac9ccb5487253d67290da",
+      "git_blob": "9cf130b25dbdd6e94df0a06798c8c6259b952cc1"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+      "size_bytes": 2837,
+      "sha256": "351c5ff7d36b367c4f7b7985220690ad126042690e0855c3ddbdd7afb80ef22a",
+      "git_blob": "94d446431fbf77c66ca2e70757bec952cbb89225"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/README.md",
+      "size_bytes": 4265,
+      "sha256": "4966b5015c87a2890c24c73f2015f1d0a20e85d44961a1f0914a48b905e4b4b5",
+      "git_blob": "8411e129abd05c53955367dc5b4af11eef462694"
+    },
+    {
+      "path": "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+      "size_bytes": 4738,
+      "sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6",
+      "git_blob": "97e67de33b6268f21a95940a6fd63dbf2aa0dc66"
+    }
+  ],
+  "findings": [
+    {
+      "id": "EXT-F6-01",
+      "severity": "information",
+      "status": "accepted",
+      "finding": "The qualification README/review and release NOTICE/README alter line wrapping only. All four have identical whitespace-normalized token sequences; inspected diffs retain paragraph/list structure, accessions, source classifications, citations, scientific holds and rights statements."
+    },
+    {
+      "id": "EXT-F6-02",
+      "severity": "information",
+      "status": "accepted",
+      "finding": "The manifest has exactly three changed scalar values: README size4263 to4265 and its SHA256, plus NOTICE SHA256. All five metadata payload sizes/hashes match the immutable f6 bytes. The two external original-file objects are identical to f4, including URLs, sizes, hashes, paths and rights statements. No newly selected object or scientific consumer is introduced."
+    },
+    {
+      "id": "EXT-F6-03",
+      "severity": "blocking_for_receiving",
+      "status": "repair_required",
+      "finding": "The five-file delta did not update the active registries. Both manifest pins still reference4ef9b88c3285688d963d018f599224c442482e2f7309ac8b3654436ad09ab7e8; the source evidence NOTICE pin still references3a7a1f7bada9fa3c3db6932dfb8af3c0f0f2cc7c66fc39c6a15c150925db7222. Immutable f6 registry bytes independently confirm all three mismatches.",
+      "required_updates": [
+        {
+          "path": "research/experiments/pipeline.json",
+          "json_pointer": "/input_releases/46/manifest_sha256",
+          "select_by_id": "2026-12-18-envenomation-omics-intake",
+          "sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6"
+        },
+        {
+          "path": "research/experiments/source-dispositions.json",
+          "json_pointer": "/registered_releases/34/manifest_sha256",
+          "select_by_id": "2026-12-18-envenomation-omics-intake",
+          "sha256": "93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6"
+        },
+        {
+          "path": "research/experiments/source-dispositions.json",
+          "json_pointer": "/additional_sources/48/source_evidence/2/sha256",
+          "select_by_source_id": "envenomation_omics_inventory_20261218",
+          "select_evidence_path": "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+          "sha256": "351c5ff7d36b367c4f7b7985220690ad126042690e0855c3ddbdd7afb80ef22a"
+        }
+      ]
+    }
+  ],
+  "attempted_falsification": [
+    "Tested whether the apparent formatting edits changed scientific or rights claims: exact token comparison plus full unified-diff inspection found no content change.",
+    "Tested whether updating the manifest alone made the release ready: immutable f6 registry entries expose three stale pins, so it did not.",
+    "Tested whether metadata-only changes justify carrying forward the f4 native pass: they change exact payload/tree identities, so prior full-run receipts remain historical and a fresh exact-current-base run is required."
+  ],
+  "preservation": "Keep historical source reviews, dry-runs, spelling and native-hook receipts unchanged. Current registry pins are the repairs; previous measured identities are evidence, not mutable current declarations.",
+  "evidence_files": {
+    "compare.json": "8da46290b6e9f5a3159d0782fec68c52ab965ccf6f19dc855583a09f4a432129",
+    "source-hashes.json": "ef7030c3bb9c2f5403cf082e2df084af19cc5a743e5d19cb89da9e6a5700e4af",
+    "registry-payload-source-hashes.json": "1e7ab6ce51a5c2ddb7c9f0df4313eb2275371b11b6ee8b61df1ea9b8c4989d52",
+    "consistency-check.json": "53d70dfbcb1ab376e5367b72ef88facefa29e8fc8cd81a3060a10ee62631697a"
+  },
+  "limitations": [
+    "No new source download, analysis, scientific admission, publishing or CI execution was performed in this review.",
+    "JSON pointers identify immutable f6 positions; receiving code should select entries by stable IDs if current-main ordering changes.",
+    "Searchright integration and the resulting current candidate need separate source-bound verification."
+  ],
+  "read_only": true
+}
