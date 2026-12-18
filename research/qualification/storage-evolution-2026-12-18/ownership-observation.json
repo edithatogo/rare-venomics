@@ -1,0 +1,133 @@
+{
+  "snapshot": {
+    "repository": "edithatogo/rare-venomics",
+    "base_sha": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+    "head_sha": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+    "observed_at": "2026-12-18T08:47:00Z",
+    "open_prs": [
+      {
+        "number": 391,
+        "head_sha": "0226c57c04b0284b770f24f1e70937a3b4239178",
+        "base_sha": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+        "files": [
+          "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+          "research/experiments/pipeline.json",
+          "research/experiments/source-dispositions.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
+          "research/qualification/envenomation-omics-intake-2026-12-18/baseline.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/delivery-review.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/git-normalization.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/line-ending-review.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/local-full-verification.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/prior-publisher-state.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/publisher-cached-dry-run.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/publisher-git-final-network-dry-run.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/publisher-network-dry-run.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/review.md",
+          "research/qualification/envenomation-omics-intake-2026-12-18/source-mirror-verification.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/source-review.json",
+          "research/qualification/envenomation-omics-intake-2026-12-18/validation.json",
+          "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+          "research/releases/2026-12-18-envenomation-omics-intake/NOTICE.md",
+          "research/releases/2026-12-18-envenomation-omics-intake/README.md",
+          "research/releases/2026-12-18-envenomation-omics-intake/acquisition.json",
+          "research/releases/2026-12-18-envenomation-omics-intake/manifest.json",
+          "research/releases/2026-12-18-envenomation-omics-intake/sources.csv",
+          "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+          "tools/hf-release/publisher.py",
+          "tools/hf-release/tests/test_publisher.py"
+        ]
+      },
+      {
+        "number": 390,
+        "head_sha": "29e92d6edf66c8e48089e0425453df3d8c1c4ab2",
+        "base_sha": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+        "files": [
+          "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+          "research/experiments/rare-disease-orchestration.md",
+          "research/qualification/study-pipeline-2026-12-18/README.md",
+          "research/qualification/study-pipeline-2026-12-18/consolidation.json",
+          "research/study-evidence/README.md",
+          "scripts/rare_disease_batch.py",
+          "scripts/rare_disease_graph.py",
+          "scripts/studies_orchestrator.py",
+          "scripts/tests/test_rare_disease_batch.py",
+          "scripts/tests/test_rare_disease_graph.py",
+          "scripts/tests/test_rare_disease_integration.py"
+        ]
+      },
+      {
+        "number": 389,
+        "head_sha": "e1e72f3c1c263aa09c1c609397cab118354eaf21",
+        "base_sha": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+        "files": [
+          ".github/actionlint.yaml",
+          ".github/opengrep-reviewed-findings.json",
+          ".github/workflows/catalogue-source-refresh.yml",
+          ".github/workflows/publish-hf.yml",
+          "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
+          "pyproject.toml",
+          "research/catalogue/searchright-receiving.md",
+          "research/qualification/searchright-catalogue-2026-12-18/README.md",
+          "research/qualification/searchright-catalogue-2026-12-18/opengrep-restored-publisher-review.json",
+          "research/qualification/searchright-catalogue-2026-12-18/opengrep-review.json",
+          "research/qualification/searchright-catalogue-2026-12-18/publisher-operational-pin-review.json",
+          "research/qualification/searchright-catalogue-2026-12-18/publisher-restoration-checks.json",
+          "research/qualification/searchright-catalogue-2026-12-18/receiver-checks.json",
+          "research/qualification/searchright-catalogue-2026-12-18/receiver-initial-checks.json",
+          "research/qualification/searchright-catalogue-2026-12-18/receiver-review.json",
+          "research/qualification/searchright-catalogue-2026-12-18/receiver-typecheck-interruption.json",
+          "research/registries/searchright-catalogue-profile.json",
+          "research/registries/searchright-collection.json",
+          "scripts/experiment_pipeline.py",
+          "scripts/searchright_catalogue_receive.py",
+          "scripts/tests/test_actionlint_self_repository.py",
+          "scripts/tests/test_publisher_strict_gate.py",
+          "scripts/tests/test_searchright_catalogue_receive.py",
+          "tools/hf-release/catalogue.py",
+          "tools/hf-release/tests/test_catalogue_publication.py"
+        ]
+      },
+      {
+        "number": 388,
+        "head_sha": "251907b5417a8030d209778dd90dc56c411b90c1",
+        "base_sha": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+        "files": [
+          "scripts/a02_supply_chain_audit.py",
+          "scripts/a07_workflow_health_monitor.py",
+          "scripts/tests/test_a02_supply_chain_audit.py",
+          "scripts/tests/test_a07_workflow_health_monitor.py"
+        ]
+      },
+      {
+        "number": 387,
+        "head_sha": "e7d40d86395d9ca9ffbaa4ab5d5209d0466ab1ad",
+        "base_sha": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+        "files": [
+          ".github/opengrep-reviewed-findings.json",
+          ".github/workflows/assurance-deterministic-gates.yml",
+          "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json",
+          "conductor/work-packages/WP-ASSURANCE-01.json",
+          "research/qualification/assurance-followthrough-2026-12-16/codeql-fixture-repair-2026-12-18.json",
+          "research/qualification/assurance-followthrough-2026-12-16/codeql-historical-source-repair.json",
+          "scripts/a04_a06_fair_release_audit.py",
+          "scripts/historical_release_source.py",
+          "scripts/tests/test_a04_a06_fair_release_audit.py",
+          "scripts/tests/test_historical_release_source.py",
+          "scripts/tests/test_t06_toxicology_reference_audit.py",
+          "scripts/tests/test_v02_molecular_reference.py",
+          "tools/hf-release/pipeline.py",
+          "tools/hf-release/tests/test_pipeline.py"
+        ]
+      }
+    ]
+  },
+  "candidate_package": "WP-T09-STORAGE-QUALIFICATION-01",
+  "candidate_path_overlaps": [],
+  "global_snapshot_conflict_command": {
+    "exit_code": 1,
+    "result": "19 overlapping declarations among existing WP-ASSURANCE-01, WP-RD-ORCHESTRATION-01, WP-RD-STUDY-EVIDENCE-GRAPH-01 and their concurrent PR continuations. This is not a global pass.",
+    "candidate_package_named_in_errors": false
+  },
+  "decision": "Proceed only within the separately owned, disjoint storage qualification paths; do not edit or receive competing packages."
+}
