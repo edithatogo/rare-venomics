@@ -46,6 +46,24 @@ class PathwayInferenceConfig(TypedDict):
     bh_alpha: float
 
 
+class RegionMembership(TypedDict):
+    """Frozen region membership structure."""
+
+    region_id: str
+    chrom: str
+    start_bp: int
+    end_bp: int
+    probe_ids: list[str]
+
+
+class PathwayMembership(TypedDict):
+    """Frozen pathway membership structure."""
+
+    pathway_id: str
+    pathway_name: str
+    gene_ids: list[str]
+
+
 DEFAULT_REGIONAL_CONFIG: RegionalInferenceConfig = {
     "bin_max_gap_bp": 1000,
     "min_probes_per_bin": 3,
@@ -335,7 +353,7 @@ def load_admitted_limma_results(bundle_path: Path, role: str) -> dict[str, dict[
     return results
 
 
-def load_region_membership(membership_path: Path) -> list[dict[str, object]]:
+def load_region_membership(membership_path: Path) -> list[RegionMembership]:
     """Load frozen region membership: region_id, probe_id, chrom, start_bp, end_bp."""
     lines = membership_path.read_text(encoding="utf-8").strip().splitlines()
     if not lines:
@@ -346,7 +364,7 @@ def load_region_membership(membership_path: Path) -> list[dict[str, object]]:
         if req not in header:
             raise ValueError(f"Missing required column '{req}' in region membership")
 
-    region_map: dict[str, dict[str, object]] = {}
+    region_map: dict[str, RegionMembership] = {}
     for line in lines[1:]:
         parts = line.split("\t")
         row = dict(zip(header, parts, strict=True))
@@ -364,7 +382,7 @@ def load_region_membership(membership_path: Path) -> list[dict[str, object]]:
     return list(region_map.values())
 
 
-def load_pathway_membership(membership_path: Path) -> list[dict[str, object]]:
+def load_pathway_membership(membership_path: Path) -> list[PathwayMembership]:
     """Load frozen pathway membership: pathway_id, pathway_name, gene_id."""
     lines = membership_path.read_text(encoding="utf-8").strip().splitlines()
     if not lines:
@@ -375,7 +393,7 @@ def load_pathway_membership(membership_path: Path) -> list[dict[str, object]]:
         if req not in header:
             raise ValueError(f"Missing required column '{req}' in pathway membership")
 
-    pathway_map: dict[str, dict[str, object]] = {}
+    pathway_map: dict[str, PathwayMembership] = {}
     for line in lines[1:]:
         parts = line.split("\t")
         row = dict(zip(header, parts, strict=True))
@@ -418,7 +436,7 @@ def load_probe_to_gene(mapping_path: Path) -> dict[str, str]:
 def run_regional_inference_real(
     discovery_results: dict[str, dict[str, float]],
     replication_results: dict[str, dict[str, float]],
-    region_memberships: list[dict[str, object]],
+    region_memberships: list[RegionMembership],
     ar1_rho: float,
 ) -> tuple[list[RegionalInferenceResult], BHResultSummary]:
     """Run Brown DMR test on defined regions for both cohorts using admitted results."""
@@ -442,8 +460,8 @@ def run_regional_inference_real(
             continue
 
         # Extract p-values for probes in this region
-        disc_pvals = []
-        repl_pvals = []
+        disc_pvals: list[float | None] = []
+        repl_pvals: list[float | None] = []
         missing_probes = []
 
         for pid in probe_ids:
@@ -478,9 +496,10 @@ def run_regional_inference_real(
         # Here we use sequential indices as proxy; real impl would use actual bp positions
         corr_matrix = compute_ar1_correlation_matrix(list(range(len(probe_ids))), ar1_rho)
 
-        # Run Brown test
-        disc_result = brown_region_test(disc_pvals, corr_matrix)
-        repl_result = brown_region_test(repl_pvals, corr_matrix)
+        # Run Brown test - at this point disc_pvals and repl_pvals contain only floats
+        # (missing_probes check above ensures we continue early if any None values)
+        disc_result = brown_region_test(cast(list[float], disc_pvals), corr_matrix)
+        repl_result = brown_region_test(cast(list[float], repl_pvals), corr_matrix)
 
         results.append(
             {
@@ -513,7 +532,7 @@ def run_regional_inference_real(
 def run_pathway_inference_real(
     discovery_results: dict[str, dict[str, float]],
     replication_results: dict[str, dict[str, float]],
-    pathway_memberships: list[dict[str, object]],
+    pathway_memberships: list[PathwayMembership],
     gene_universe: list[str],
     probe_to_gene: dict[str, str],
     mean_inter_gene_corr: float,
