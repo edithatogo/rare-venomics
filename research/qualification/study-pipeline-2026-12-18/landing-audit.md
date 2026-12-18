@@ -22,14 +22,44 @@ No milestone or scientific admission is changed by this edit.
 
 ## Claim reconciliation
 
-| Opening claim | Checked source and qualification |
-| --- | --- |
-| 267/280 eligible discovery-selected CpGs had the same effect direction; 95.4% | The retained completion JSON records 267 same and 13 opposite among 280 replication-eligible sites, from 283 primary-model selections. This percentage describes CpGs, not diagnostic accuracy or an independent-CpG probability. |
-| Neither array-position-adjusted discovery model selected sites | Both row and row/column models have zero discovery selections in each of the two observation families. Their conditional models and residual degrees of freedom differ; zero selections do not prove no disease effect or identify a confounder. |
-| Kabuki benchmark complete, wider rare-disease work open | Completion is limited to all 12 frozen CpG inference cells and received transfer summaries. Regional/pathway analyses, new cohorts, cross-platform extensions and a clinical classifier are outside that completion. |
-| Selected clinical analyses and Irukandji documentation complete | V01 index and the clinical-information resource retain the 116-patient analysis, separate published-table audit and completed source documentation. Source records are not automatically independent people/events. |
-| One 14-animal benchmark and linked 14-pair pilot | V02 index and result releases refer to the same 14 animals/cases; the animal description and clinical pilot are not independent replication or additional pairs. |
-| Finite response benchmarks complete, genetic susceptibility conditional | T06 and the retained releases distinguish four donor contexts, eleven paired immunotherapy participants, and the separate unmet matched genotype/exposure/outcome requirement. |
+- **267/280 eligible discovery-selected CpGs had the same effect direction;
+  95.4%**
+
+  The retained completion JSON records 267 same and 13 opposite among 280
+  replication-eligible sites, from 283 primary-model selections. This
+  percentage describes CpGs, not diagnostic accuracy or an independent-CpG
+  probability.
+
+- **Neither array-position-adjusted discovery model selected sites**
+
+  Both row and row/column models have zero discovery selections in each of the
+  two observation families. Their conditional models and residual degrees of
+  freedom differ; zero selections do not prove no disease effect or identify
+  a confounder.
+
+- **Kabuki benchmark complete, wider rare-disease work open**
+
+  Completion is limited to all 12 frozen CpG inference cells and received
+  transfer summaries. Regional/pathway analyses, new cohorts, cross-platform
+  extensions and a clinical classifier are outside that completion.
+
+- **Selected clinical analyses and Irukandji documentation complete**
+
+  V01 index and the clinical-information resource retain the 116-patient
+  analysis, separate published-table audit and completed source documentation.
+  Source records are not automatically independent people/events.
+
+- **One 14-animal benchmark and linked 14-pair pilot**
+
+  V02 index and result releases refer to the same 14 animals/cases; the animal
+  description and clinical pilot are not independent replication or
+  additional pairs.
+
+- **Finite response benchmarks complete, genetic susceptibility conditional**
+
+  T06 and the retained releases distinguish four donor contexts, eleven paired
+  immunotherapy participants, and the separate unmet matched
+  genotype/exposure/outcome requirement.
 
 The lead deliberately omits a first-discovery, diagnostic-performance,
 clinical-benefit or standalone-publication claim. The detailed linked result

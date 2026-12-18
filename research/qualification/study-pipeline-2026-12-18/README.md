@@ -42,11 +42,11 @@ protocol's exact bytes before deriving these definitions.
 
 | Position | Existing definition | Boundary |
 | --- | --- | --- |
-| Prerequisite | E0 / T01 | Source identity, sample eligibility and cohort admission |
-| First | E2 and E3 / T02 | Kabuki discovery and independent transfer of frozen effects |
+| Prerequisite | E0 / T01 | Source, sample eligibility and admission |
+| First | E2 and E3 / T02 | Kabuki discovery and independent transfer |
 | Second | E4 / T03 | Conditional Sotos-Weaver comparison |
 | Third | E5 / T04 | Conditional information sharing and uncertainty |
-| Optional | E6 / T05 | Methylation-expression integration, only under its own gates |
+| Optional | E6 / T05 | Conditional methylation-expression integration |
 
 The existing publication bundles remain P1 = E0/E2/E3, P1 extended with E4,
 and conditional P2 = E4/E5 with E6 optional. These are publication groupings,

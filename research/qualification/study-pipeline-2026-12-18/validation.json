@@ -595,5 +595,34 @@
     },
     "suite_accepted": false,
     "further_retries_performed": false
-  }
+  },
+  "receiving_repairs": [
+    {
+      "schema_version": 1,
+      "reason": "Hosted Universal Health MD013 on three new documentation tables",
+      "hosted_job": "https://github.com/edithatogo/rare-venomics/actions/runs/50247488119/job/154974514925",
+      "tool": "markdownlint-cli2 0.23.2 / markdownlint 0.41.1",
+      "isolated_without_repository_configuration": true,
+      "exit_code": 0,
+      "elapsed_seconds": 1.349,
+      "log_sha256": "b9b1d37d75913dfa2e05f6a0f17a3f869ec5f8492fbd4e34e2da2d086fa1a149",
+      "files": [
+        {
+          "path": "research/qualification/methylation-catalogue-2026-12-18/README.md",
+          "sha256": "b917ef31eca727757c21762c64efba9b38de3c8fa814ae4f6a01f9accd751f1d"
+        },
+        {
+          "path": "research/qualification/study-pipeline-2026-12-18/README.md",
+          "sha256": "360ebc7f9e389a743a9d9313ef1beb0b9583e0bc2f0712d14ba6f0fb410e957b"
+        },
+        {
+          "path": "research/qualification/study-pipeline-2026-12-18/landing-audit.md",
+          "sha256": "bcc77d25e7fd23f2281b6abf38b2ac89a854753e30d8f84636d5daf2197ba490"
+        }
+      ],
+      "scientific_claim_changes": false,
+      "policy_changes": false,
+      "code_changes": false
+    }
+  ]
 }

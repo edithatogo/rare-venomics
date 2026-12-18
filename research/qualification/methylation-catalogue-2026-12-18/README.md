@@ -39,14 +39,24 @@ full-source and publisher receipts retain their original scopes.
 
 ## Primary methylation sources
 
-| Cohort | Accession | Measured assay | Present file classes | Hold or limitation |
-| --- | --- | --- | --- | --- |
-| Kabuki/CHARGE | GSE97362 | HM450 DNA methylation | Raw IDAT archive | Selected Kabuki subset only |
-| Kabuki | GSE116300 | HM450 DNA methylation | Raw IDAT; M and beta matrices | Molecular/control provenance remains subset-specific |
-| Kabuki | GSE218186 | EPIC DNA methylation | Raw IDAT; beta/detection matrix | Public IC1; no IC2 raw release inferred |
-| Sotos/Weaver | GSE74432 | HM450 DNA methylation | Raw IDAT archive | Mixed tissue/diagnoses, shared controls |
-| Sotos | GSE191276 | EPIC DNA methylation | Raw IDAT; signal matrix | Three cases, three individual controls and one pooled-parent assay |
-| ADNP candidate | GSE152427 | EPIC DNA methylation | Signal-intensity matrix | RAW archive is reference-only; cross-modal links held |
+These six sources measured DNA methylation using arrays.
+
+| Cohort | Accession | Platform | Present files |
+| --- | --- | --- | --- |
+| Kabuki/CHARGE | GSE97362 | HM450 | Raw IDAT archive |
+| Kabuki | GSE116300 | HM450 | Raw IDAT; M and beta matrices |
+| Kabuki | GSE218186 | EPIC | Raw IDAT; beta/detection matrix |
+| Sotos/Weaver | GSE74432 | HM450 | Raw IDAT archive |
+| Sotos | GSE191276 | EPIC | Raw IDAT; signal matrix |
+| ADNP candidate | GSE152427 | EPIC | Signal-intensity matrix |
+
+- **GSE97362:** Selected Kabuki subset only.
+- **GSE116300:** Molecular/control provenance remains subset-specific.
+- **GSE218186:** Public IC1; no IC2 raw release inferred.
+- **GSE74432:** Mixed tissue/diagnoses, shared controls.
+- **GSE191276:** Three cases, three individual controls and one pooled-parent
+  assay.
+- **GSE152427:** RAW archive is reference-only; cross-modal links held.
 
 The source catalogue reports GPL13534 for the HM450 sources, GPL21145 for
 GSE218186 and GSE152427, and GPL23976 for GSE191276. A platform accession is
