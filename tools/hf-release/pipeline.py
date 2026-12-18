@@ -518,7 +518,9 @@ def publish_input(
             cleanup["status"] = "complete"
         return result
     if frozen_release(release.path):
-        raise pub.ReleaseError("historical release is incomplete; separate receiving review required")
+        raise pub.ReleaseError(
+            "historical release is incomplete; separate receiving review required"
+        )
     source_disk_budget: Record | None = None
     if fetch:
         pending_sources: dict[Path, int] = {}
