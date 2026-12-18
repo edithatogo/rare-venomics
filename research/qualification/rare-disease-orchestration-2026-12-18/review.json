@@ -1,7 +1,7 @@
 {
   "schema_version": 2,
   "review_id": "rare-disease-orchestration-2026-12-18",
-  "candidate_revision": "9adb8fabf94838e0f4a0734e909e61db46d9bc2d plus the identified repair blobs",
+  "candidate_revision": "e15a311d09e5dd9523ed9863f309cadd0a0837bb development checkout with current main, preserved incoming 4e0ceed33023b5fb0efce41250c87c7e1dba2c98 and the identified repair blobs",
   "scope": "Engineering orchestration of existing definitions; no empirical result or scientific admission",
   "execution_mode": "Actual separate agent contexts; same inherited model, not independent human peer review",
   "reviewers": [
@@ -21,6 +21,14 @@
         "R06"
       ],
       "assignment": "Independent review and tests of parent orchestrator; authored replay adapter, so its self-check is not independent review."
+    },
+    {
+      "id": "runtime_reuse",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "assignment": "Authored cohort inventory and catalogue repairs; independently reviewed graph/design, private-read ordering and batch/fixed dispatch. Authored files were separately reviewed by study_mapping or kabuki_replay."
     }
   ],
   "findings": [
@@ -234,9 +242,254 @@
       "recommended_action": "Use the existing sibling-test import convention without changing the runner.",
       "status": "resolved",
       "repair_verification": "Actual SharedTestLoader: 2007 tests, no import errors; 15 focused QC tests and the final 51 component tests passed."
+    },
+    {
+      "id": "RDO-10",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Optional isolation inside mixed releases",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+          "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+          "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+          "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+          "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+          "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
+          "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
+          "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+          "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+          "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+          "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+          "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+          ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+          "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
+        },
+        "tests": "focused-tests.log",
+        "reviewer": "study_mapping",
+        "repair_author": "runtime_reuse and root"
+      },
+      "observation": "A missing optional EPIC payload still held the required Kabuki payloads through a shared whole-release receipt.",
+      "interpretation": "The received engineering candidate must preserve its exact evidence, existing policy and scoped execution boundaries.",
+      "recommended_action": "Keep original release outcomes and independently verify complete cohort subsets with every shared control and full original provenance.",
+      "status": "resolved",
+      "repair_verification": "Sixteen helper tests, parent mixed-release regressions, and four independent multi-object/shared-control falsifications pass."
+    },
+    {
+      "id": "RDO-11",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Complete source and initial dirty-tree binding",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+          "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+          "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+          "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+          "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+          "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
+          "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
+          "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+          "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+          "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+          "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+          "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+          ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+          "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
+        },
+        "tests": "focused-tests.log",
+        "reviewer": "kabuki_replay",
+        "repair_author": "root"
+      },
+      "observation": "The incoming graph read publication/E6/catalogue sources outside the initial clean-source pin set; batch identity omitted the cohort helper.",
+      "interpretation": "The received engineering candidate must preserve its exact evidence, existing policy and scoped execution boundaries.",
+      "recommended_action": "Pin all consumed catalogue/definition sources before the initial dirty check and include the helper in batch code identity.",
+      "status": "resolved",
+      "repair_verification": "Independent source-only dirt cases reject hosted execution; complete pins and helper identity are asserted."
+    },
+    {
+      "id": "RDO-12",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Exact LFS metadata identity",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+          "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+          "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+          "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+          "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+          "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
+          "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
+          "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+          "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+          "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+          "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+          "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+          ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+          "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
+        },
+        "tests": "focused-tests.log",
+        "reviewer": "kabuki_replay",
+        "repair_author": "runtime_reuse"
+      },
+      "observation": "An inconsistent LFS leaf size could retain the claimed immutable hash-and-size tier.",
+      "interpretation": "The received engineering candidate must preserve its exact evidence, existing policy and scoped execution boundaries.",
+      "recommended_action": "Require a mapping, non-boolean integer size equal to the observed size, and valid full identity.",
+      "status": "resolved",
+      "repair_verification": "Malformed, missing, boolean and mismatched LFS identities reject; content mismatch retains a scoped hold."
+    },
+    {
+      "id": "RDO-13",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Full original catalogue provenance",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+          "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+          "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+          "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+          "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+          "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
+          "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
+          "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+          "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+          "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+          "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+          "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+          ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+          "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
+        },
+        "tests": "focused-tests.log",
+        "reviewer": "kabuki_replay",
+        "repair_author": "runtime_reuse"
+      },
+      "observation": "A coherently rewritten provenance record with an empty object inventory could pass the snapshot reconciler.",
+      "interpretation": "The received engineering candidate must preserve its exact evidence, existing policy and scoped execution boundaries.",
+      "recommended_action": "Validate all original objects including the generated manifest and exact source/release/schema/publisher identities.",
+      "status": "resolved",
+      "repair_verification": "Changed provenance with recomputed text size and Git object identity is rejected; historical snapshot and reconciliation remain unchanged."
+    },
+    {
+      "id": "RDO-14",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Accepted recruitment evidence tier",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+          "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+          "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+          "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+          "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+          "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
+          "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
+          "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+          "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+          "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+          "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+          "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+          ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+          "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
+        },
+        "tests": "focused-tests.log",
+        "reviewer": "runtime_reuse",
+        "repair_author": "study_mapping"
+      },
+      "observation": "Graph eligibility required private participant/specimen identities despite accepted source-reported recruitment policy.",
+      "interpretation": "The received engineering candidate must preserve its exact evidence, existing policy and scoped execution boundaries.",
+      "recommended_action": "Support explicit recruitment units and evidence with separate verified source-to-assay binding while retaining all existing admission/QC checks and no inferred identity joins.",
+      "status": "resolved",
+      "repair_verification": "Twenty-four invented bound units with unavailable private identities remain structural candidates with zero inferred identity nodes; duplicate units, overlap and incomplete evidence remain held."
+    },
+    {
+      "id": "RDO-15",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Private input route before file reads",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+          "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+          "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+          "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+          "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+          "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
+          "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
+          "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+          "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+          "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+          "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+          "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+          ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+          "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
+        },
+        "tests": "focused-tests.log",
+        "reviewer": "runtime_reuse",
+        "repair_author": "study_mapping"
+      },
+      "observation": "The graph CLI loaded a restricted sample manifest before rejecting an unsupported execution route.",
+      "interpretation": "The received engineering candidate must preserve its exact evidence, existing policy and scoped execution boundaries.",
+      "recommended_action": "Validate execution route and private output containment before loading inputs when samples are supplied.",
+      "status": "resolved",
+      "repair_verification": "Independent rejected-hosted route opens zero inputs; invalid private output regression also remains unread."
+    },
+    {
+      "id": "RDO-16",
+      "role_id": "R06",
+      "severity": "major",
+      "claim_or_check": "Explicit source-assay uncertainty",
+      "evidence": {
+        "source_files": {
+          "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
+          "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
+          "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+          "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+          "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+          "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+          "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+          "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
+          "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
+          "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+          "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+          "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+          "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+          "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+          "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+          ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+          "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
+        },
+        "tests": "focused-tests.log",
+        "reviewer": "runtime_reuse",
+        "repair_author": "study_mapping"
+      },
+      "observation": "Explicit uncertain source-assay binding was ignored when complete identity links existed.",
+      "interpretation": "The received engineering candidate must preserve its exact evidence, existing policy and scoped execution boundaries.",
+      "recommended_action": "Hold explicit source-assay uncertainty on either eligibility path while retaining compatible unknown legacy fields.",
+      "status": "resolved",
+      "repair_verification": "Independent fixture yields eleven eligible and one held row; missing legacy optional fields preserve the original behavior."
     }
   ],
-  "decision": "No remaining material source-review finding; full native/current-base/hosted and receiving acceptance remain separate required gates.",
+  "decision": "No remaining material finding in the bounded independent source reviews. Final hosted installed-hook/current-base/coverage and receiving acceptance remain separate required observations.",
   "limitations": [
     "All new process tests use explicitly invented fixtures or test doubles.",
     "No actual private R preprocessing or full Kabuki benchmark replay was available.",
@@ -244,13 +497,23 @@
     "Clinical genetics/assay/age scientific re-adjudication not performed: original frozen semantics and decisions are unchanged."
   ],
   "evidence": {
-    "scripts/studies_orchestrator.py": "2c97886b14fe87378e25161bd61c8a339bc31f9871e60b0fd4291cedf831d9e6",
+    "scripts/studies_orchestrator.py": "975880645a91d5a943ce0be8a8b11212d75d822fb70f3943d699af930090bb8e",
     "scripts/cohort_qc_orchestration.py": "14b214fdbc87eb8e878132c3c1d049d18dd509059b71caec69c5d3dbeb8685b0",
-    "scripts/kabuki_benchmark_replay.py": "dfcae9699e4676d5aedf45c88955244c07e449c2b575bb78c4c197fb59a6b12d",
-    ".github/workflows/rare-disease-orchestration.yml": "0653e92c675bb27c9638a932da071c916a8d494ae0b0d57561fc42c59db7450b",
-    "scripts/tests/test_studies_orchestrator.py": "058c5d5f5af9a21a6a5679fb9aca34048d0a38c809125c44681b1f5f6fbed50c",
+    "scripts/cohort_input_inventory.py": "eb93e2b88462abd18e0143ec1453b89b0b4881a60090a0dc0cb5df3564fa3d9e",
+    "scripts/kabuki_benchmark_replay.py": "66c88e4dbf2087a08d401d8f86789ff94bc00eff02777655b88b4ecd895e47f3",
+    "scripts/methylation_catalogue_reconcile.py": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+    "scripts/rare_disease_graph.py": "69bbae2eb552cb1757687ef34487d76933af9f0a8b015130a988482489b8a509",
+    "scripts/rare_disease_batch.py": "e9ad78d5fd4e0590f2a4e37609a8c3c1fec97bb16d827081714ea75202af2636",
+    "scripts/tests/test_studies_orchestrator.py": "73ac7e63861fdceaf9522fde8dabf7217a8f5c5b4ebba0be6a8eba0fbc806e82",
     "scripts/tests/test_cohort_qc_orchestration.py": "6711b95c8978ace4707da7293906df7c890d0139e337277acb27d2e19d45553d",
-    "scripts/tests/test_kabuki_benchmark_replay.py": "dd8cb51ce1ade4ea325c1f67d453243cee5d462e030387f75fcc8323dcdaabcd"
+    "scripts/tests/test_cohort_input_inventory.py": "7669faef9a8ee7ce72cc68561e367e0bf4f223a8418e687a09a0094471b993b7",
+    "scripts/tests/test_kabuki_benchmark_replay.py": "7fc67f8a1478bf36420f852ab2dd5b7ff9d2a6cdc767aa2612800d3a5982dc27",
+    "scripts/tests/test_methylation_catalogue_reconcile.py": "e259c706241f3e179f90da902b924ccc7a07121048ae657b272e9b1431283d8a",
+    "scripts/tests/test_rare_disease_graph.py": "86ab104ece05f78038715ac7c89757c97e8e584a7b7b69a1d5f024f31085f451",
+    "scripts/tests/test_rare_disease_batch.py": "6258ee97b0191c07b74ddc29a9256829fa4bc12da3ed04a3e214eb7575578f98",
+    "scripts/tests/test_rare_disease_integration.py": "e4d3ed06207c352decf4f6835f754c4410500aad578fc906fbd439314ac739e8",
+    ".github/workflows/rare-disease-orchestration.yml": "db4501cdde515eed63099a3ebb0c9315d2a3f554208e02ae79c8cb94477cbd58",
+    "research/experiments/rare-disease-orchestration.md": "bc33232d4256e3f5daf5d46fbdb342398a3aa6f77c7f536bb6bbca37a9fd8380"
   },
   "adversarial_findings": [
     "RDO-01",
@@ -258,7 +521,14 @@
     "RDO-03",
     "RDO-04",
     "RDO-05",
-    "RDO-06"
+    "RDO-06",
+    "RDO-10",
+    "RDO-11",
+    "RDO-12",
+    "RDO-13",
+    "RDO-14",
+    "RDO-15",
+    "RDO-16"
   ],
   "strongest_alternative_explanation": "Passing control tests or matching retained aggregate counts could be mistaken for reproducing real private scientific results; explicit holds and full-table replay prevent that claim.",
   "attempted_falsification": [
@@ -267,7 +537,26 @@
     "Tampered cache cohort and admission flags",
     "Rehashed stage/graph definitions with unchanged source pins",
     "Failed optional Hub inspection with verified required sources",
-    "Returned status differing from retained receipt"
+    "Returned status differing from retained receipt",
+    "A missing optional EPIC payload still held the required Kabuki payloads through a shared whole-release receipt.",
+    "The incoming graph read publication/E6/catalogue sources outside the initial clean-source pin set; batch identity omitted the cohort helper.",
+    "An inconsistent LFS leaf size could retain the claimed immutable hash-and-size tier.",
+    "A coherently rewritten provenance record with an empty object inventory could pass the snapshot reconciler.",
+    "Graph eligibility required private participant/specimen identities despite accepted source-reported recruitment policy.",
+    "The graph CLI loaded a restricted sample manifest before rejecting an unsupported execution route.",
+    "Explicit uncertain source-assay binding was ignored when complete identity links existed."
   ],
-  "decision_impact": "Repairs required before code integration; no scientific milestone or publication promoted."
+  "decision_impact": "Repairs required before code integration; no scientific milestone or publication promoted.",
+  "received_contributions": {
+    "implementation": "e15a311d09e5dd9523ed9863f309cadd0a0837bb",
+    "subsequent_receiving_repairs": "4e0ceed33023b5fb0efce41250c87c7e1dba2c98",
+    "preserved_scopes": [
+      "catalogue reconciliation",
+      "source/sample graph and designs",
+      "batch output sealing and index",
+      "outer-driver/native-wrapper benchmark identities",
+      "exact retained source literal and Markdown receiving repairs"
+    ],
+    "other_review": "../study-pipeline-2026-12-18/review.json"
+  }
 }

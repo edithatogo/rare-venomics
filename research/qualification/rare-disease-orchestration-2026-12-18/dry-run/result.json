@@ -1,0 +1,214 @@
+{
+  "benchmark": {
+    "reason_codes": [
+      "dry_run_does_not_replay_benchmark"
+    ],
+    "status": "held"
+  },
+  "branches": {
+    "benchmark": "replays_separately_retained_admitted_M_and_design_candidates",
+    "fresh_qc": "requires_separate_adjudication_and_candidate_receiving"
+  },
+  "native_result_scope": "not_executed",
+  "preprocessing": {
+    "GSE116300": {
+      "reason_codes": [
+        "dry_run_private_preprocessing_not_executed"
+      ],
+      "status": "held"
+    },
+    "GSE191276": {
+      "reason_codes": [
+        "cohort_preprocessing_not_admitted"
+      ],
+      "status": "held"
+    },
+    "GSE218186": {
+      "reason_codes": [
+        "cohort_preprocessing_not_admitted"
+      ],
+      "status": "held"
+    },
+    "GSE74432": {
+      "reason_codes": [
+        "cohort_preprocessing_not_admitted"
+      ],
+      "status": "held"
+    },
+    "GSE97362": {
+      "reason_codes": [
+        "dry_run_private_preprocessing_not_executed"
+      ],
+      "status": "held"
+    }
+  },
+  "ran": [
+    "received_existing_orchestration",
+    "evidence_graph",
+    "design_exports",
+    "checksum_sealing"
+  ],
+  "raw_preprocessing_ran": false,
+  "scientific_fits_ran": false,
+  "studies": [
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E0/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "no_eligible_sample_inventory",
+        "prerequisite_or_optional_stage_without_current_empirical_consumer"
+      ],
+      "requires": [],
+      "requires_milestones": [
+        "T01.initial_intake",
+        "T01.reference_assets",
+        "T01.institutional_classification",
+        "T07.technical_preprocessing"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E0",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E2/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E2:planned_science_not_executable",
+        "consumer:E3:planned_science_not_executable",
+        "design_review_does_not_execute_or_admit_science",
+        "evidence_design:E2:held",
+        "evidence_design:E3:held",
+        "no_eligible_sample_inventory",
+        "required_cohort:GSE116300:held",
+        "required_cohort:GSE97362:held",
+        "required_stage:E0:held"
+      ],
+      "requires": [
+        "E0"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.protocol_freeze"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E2",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E3/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E2:planned_science_not_executable",
+        "consumer:E3:planned_science_not_executable",
+        "design_review_does_not_execute_or_admit_science",
+        "evidence_design:E2:held",
+        "evidence_design:E3:held",
+        "no_eligible_sample_inventory",
+        "required_cohort:GSE116300:held",
+        "required_cohort:GSE97362:held",
+        "required_stage:E0:held"
+      ],
+      "requires": [
+        "E2"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.selected_backend"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E3",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E4/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E4:planned_science_not_executable",
+        "evidence_design:E4:held",
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "milestone:T02.results:in_progress",
+        "no_eligible_sample_inventory",
+        "required_cohort:GSE74432:held",
+        "required_stage:E0:held",
+        "required_stage:E2:held",
+        "required_stage:E3:held"
+      ],
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T02.results"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E4",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E5/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "accepted_kabuki_benchmark_not_replayed",
+        "consumer:E5:planned_science_not_executable",
+        "evidence_design:E5:held",
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "milestone:T02.results:in_progress",
+        "milestone:T03.results:planned",
+        "no_eligible_sample_inventory",
+        "required_stage:E0:held",
+        "required_stage:E2:held",
+        "required_stage:E3:held",
+        "required_stage:E4:held"
+      ],
+      "requires": [
+        "E4"
+      ],
+      "requires_milestones": [
+        "T03.results"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E5",
+      "uncertainty": []
+    },
+    {
+      "batch_inference_eligible": false,
+      "design": "studies/E6/design-report.json",
+      "estimates": [],
+      "execution_graph_revision": null,
+      "reasons": [
+        "frozen_executable_design_not_registered_for_this_adapter",
+        "no_eligible_sample_inventory",
+        "prerequisite_or_optional_stage_without_current_empirical_consumer"
+      ],
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T01.analysis_admission",
+        "T07.selected_backend"
+      ],
+      "result_scope": "public_preparation_and_status_only",
+      "status": "held",
+      "study_id": "E6",
+      "uncertainty": []
+    }
+  ]
+}

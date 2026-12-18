@@ -8,6 +8,90 @@
   "cohorts": [
     {
       "accession": "GSE116300",
+      "arrival": {
+        "accession": "GSE116300",
+        "dataset_repo_id": "edithatogo/rare-omics-atlas",
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+        "objects": [
+          {
+            "path_in_repo": "bronze/geo/GSE116300/GSE116300_RAW.tar",
+            "sha256": "82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326",
+            "size_bytes": 565248000
+          }
+        ],
+        "plan_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "provenance": {
+          "content": "{\n  \"manifest_sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE97362/GSE97362_RAW.tar\",\n      \"sha256\": \"521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7\",\n      \"size_bytes\": 2181539840\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_RAW.tar\",\n      \"sha256\": \"82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326\",\n      \"size_bytes\": 565248000\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE218186/GSE218186_RAW.tar\",\n      \"sha256\": \"9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0\",\n      \"size_bytes\": 1082193920\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/NOTICE.md\",\n      \"sha256\": \"b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d\",\n      \"size_bytes\": 1268\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/manifest.json\",\n      \"sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n      \"size_bytes\": 3428\n    }\n  ],\n  \"publisher_sha256\": \"f177990ab93f008e016bbca7efc411c6862aba91e9014f2d7c886886cee1df5c\",\n  \"release_id\": \"2026-12-08-geo-originals\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/652f78bdec2781545a9acdba6526ce3ab169d34e\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"652f78bdec2781545a9acdba6526ce3ab169d34e\"\n}\n",
+          "path_in_repo": "releases/2026-12-08-geo-originals/provenance.json",
+          "sha256": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+          "size_bytes": 1672
+        },
+        "publication_enabled": false,
+        "record_type": "verified_pipeline_cohort_input",
+        "release_id": "2026-12-08-geo-originals",
+        "remote_objects": [
+          {
+            "local_sha256": "82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326",
+            "observed_hash": "82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326",
+            "path_in_repo": "bronze/geo/GSE116300/GSE116300_RAW.tar",
+            "size_bytes": 565248000,
+            "status": "verified",
+            "verification_method": "lfs_sha256"
+          }
+        ],
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shared_objects": [
+          {
+            "path_in_repo": "releases/2026-12-08-geo-originals/NOTICE.md",
+            "sha256": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "size_bytes": 1268
+          },
+          {
+            "path_in_repo": "releases/2026-12-08-geo-originals/manifest.json",
+            "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "size_bytes": 3428
+          }
+        ],
+        "shared_remote_objects": [
+          {
+            "local_sha256": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "observed_hash": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "path_in_repo": "releases/2026-12-08-geo-originals/NOTICE.md",
+            "size_bytes": 1268,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          },
+          {
+            "local_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "observed_hash": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "path_in_repo": "releases/2026-12-08-geo-originals/manifest.json",
+            "size_bytes": 3428,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          },
+          {
+            "local_sha256": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+            "observed_hash": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+            "path_in_repo": "releases/2026-12-08-geo-originals/provenance.json",
+            "size_bytes": 1672,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          }
+        ],
+        "source_manifest": {
+          "path": "research/releases/2026-12-08-geo-originals/manifest.json",
+          "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731"
+        },
+        "source_revision": "e15a311d09e5dd9523ed9863f309cadd0a0837bb",
+        "status": "cohort_verified"
+      },
+      "catalogue_evidence": {
+        "catalogue_hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+        "reason": "immutable_object_identities_match",
+        "scientific_admission": false,
+        "status": "verified"
+      },
       "preprocessing": {
         "reason_codes": [
           "dry_run_private_preprocessing_not_executed"
@@ -22,6 +106,90 @@
     },
     {
       "accession": "GSE218186",
+      "arrival": {
+        "accession": "GSE218186",
+        "dataset_repo_id": "edithatogo/rare-omics-atlas",
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+        "objects": [
+          {
+            "path_in_repo": "bronze/geo/GSE218186/GSE218186_RAW.tar",
+            "sha256": "9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0",
+            "size_bytes": 1082193920
+          }
+        ],
+        "plan_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "provenance": {
+          "content": "{\n  \"manifest_sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE97362/GSE97362_RAW.tar\",\n      \"sha256\": \"521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7\",\n      \"size_bytes\": 2181539840\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_RAW.tar\",\n      \"sha256\": \"82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326\",\n      \"size_bytes\": 565248000\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE218186/GSE218186_RAW.tar\",\n      \"sha256\": \"9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0\",\n      \"size_bytes\": 1082193920\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/NOTICE.md\",\n      \"sha256\": \"b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d\",\n      \"size_bytes\": 1268\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/manifest.json\",\n      \"sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n      \"size_bytes\": 3428\n    }\n  ],\n  \"publisher_sha256\": \"f177990ab93f008e016bbca7efc411c6862aba91e9014f2d7c886886cee1df5c\",\n  \"release_id\": \"2026-12-08-geo-originals\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/652f78bdec2781545a9acdba6526ce3ab169d34e\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"652f78bdec2781545a9acdba6526ce3ab169d34e\"\n}\n",
+          "path_in_repo": "releases/2026-12-08-geo-originals/provenance.json",
+          "sha256": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+          "size_bytes": 1672
+        },
+        "publication_enabled": false,
+        "record_type": "verified_pipeline_cohort_input",
+        "release_id": "2026-12-08-geo-originals",
+        "remote_objects": [
+          {
+            "local_sha256": "9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0",
+            "observed_hash": "9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0",
+            "path_in_repo": "bronze/geo/GSE218186/GSE218186_RAW.tar",
+            "size_bytes": 1082193920,
+            "status": "verified",
+            "verification_method": "lfs_sha256"
+          }
+        ],
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shared_objects": [
+          {
+            "path_in_repo": "releases/2026-12-08-geo-originals/NOTICE.md",
+            "sha256": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "size_bytes": 1268
+          },
+          {
+            "path_in_repo": "releases/2026-12-08-geo-originals/manifest.json",
+            "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "size_bytes": 3428
+          }
+        ],
+        "shared_remote_objects": [
+          {
+            "local_sha256": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "observed_hash": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "path_in_repo": "releases/2026-12-08-geo-originals/NOTICE.md",
+            "size_bytes": 1268,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          },
+          {
+            "local_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "observed_hash": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "path_in_repo": "releases/2026-12-08-geo-originals/manifest.json",
+            "size_bytes": 3428,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          },
+          {
+            "local_sha256": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+            "observed_hash": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+            "path_in_repo": "releases/2026-12-08-geo-originals/provenance.json",
+            "size_bytes": 1672,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          }
+        ],
+        "source_manifest": {
+          "path": "research/releases/2026-12-08-geo-originals/manifest.json",
+          "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731"
+        },
+        "source_revision": "e15a311d09e5dd9523ed9863f309cadd0a0837bb",
+        "status": "cohort_verified"
+      },
+      "catalogue_evidence": {
+        "catalogue_hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+        "reason": "immutable_object_identities_match",
+        "scientific_admission": false,
+        "status": "verified"
+      },
       "preprocessing": {
         "reason_codes": [
           "cohort_preprocessing_not_admitted"
@@ -36,6 +204,90 @@
     },
     {
       "accession": "GSE97362",
+      "arrival": {
+        "accession": "GSE97362",
+        "dataset_repo_id": "edithatogo/rare-omics-atlas",
+        "hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+        "objects": [
+          {
+            "path_in_repo": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+            "sha256": "521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7",
+            "size_bytes": 2181539840
+          }
+        ],
+        "plan_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "provenance": {
+          "content": "{\n  \"manifest_sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE97362/GSE97362_RAW.tar\",\n      \"sha256\": \"521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7\",\n      \"size_bytes\": 2181539840\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_RAW.tar\",\n      \"sha256\": \"82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326\",\n      \"size_bytes\": 565248000\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE218186/GSE218186_RAW.tar\",\n      \"sha256\": \"9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0\",\n      \"size_bytes\": 1082193920\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/NOTICE.md\",\n      \"sha256\": \"b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d\",\n      \"size_bytes\": 1268\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/manifest.json\",\n      \"sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n      \"size_bytes\": 3428\n    }\n  ],\n  \"publisher_sha256\": \"f177990ab93f008e016bbca7efc411c6862aba91e9014f2d7c886886cee1df5c\",\n  \"release_id\": \"2026-12-08-geo-originals\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/652f78bdec2781545a9acdba6526ce3ab169d34e\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"652f78bdec2781545a9acdba6526ce3ab169d34e\"\n}\n",
+          "path_in_repo": "releases/2026-12-08-geo-originals/provenance.json",
+          "sha256": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+          "size_bytes": 1672
+        },
+        "publication_enabled": false,
+        "record_type": "verified_pipeline_cohort_input",
+        "release_id": "2026-12-08-geo-originals",
+        "remote_objects": [
+          {
+            "local_sha256": "521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7",
+            "observed_hash": "521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7",
+            "path_in_repo": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+            "size_bytes": 2181539840,
+            "status": "verified",
+            "verification_method": "lfs_sha256"
+          }
+        ],
+        "schema_version": 1,
+        "scientific_admission": false,
+        "shared_objects": [
+          {
+            "path_in_repo": "releases/2026-12-08-geo-originals/NOTICE.md",
+            "sha256": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "size_bytes": 1268
+          },
+          {
+            "path_in_repo": "releases/2026-12-08-geo-originals/manifest.json",
+            "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "size_bytes": 3428
+          }
+        ],
+        "shared_remote_objects": [
+          {
+            "local_sha256": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "observed_hash": "b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d",
+            "path_in_repo": "releases/2026-12-08-geo-originals/NOTICE.md",
+            "size_bytes": 1268,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          },
+          {
+            "local_sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "observed_hash": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+            "path_in_repo": "releases/2026-12-08-geo-originals/manifest.json",
+            "size_bytes": 3428,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          },
+          {
+            "local_sha256": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+            "observed_hash": "f352511089cbc3d32594fcb3f282038938694ad46df9442814d7882386777c5c",
+            "path_in_repo": "releases/2026-12-08-geo-originals/provenance.json",
+            "size_bytes": 1672,
+            "status": "verified",
+            "verification_method": "download_sha256"
+          }
+        ],
+        "source_manifest": {
+          "path": "research/releases/2026-12-08-geo-originals/manifest.json",
+          "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731"
+        },
+        "source_revision": "e15a311d09e5dd9523ed9863f309cadd0a0837bb",
+        "status": "cohort_verified"
+      },
+      "catalogue_evidence": {
+        "catalogue_hub_revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+        "reason": "immutable_object_identities_match",
+        "scientific_admission": false,
+        "status": "verified"
+      },
       "preprocessing": {
         "reason_codes": [
           "dry_run_private_preprocessing_not_executed"
@@ -49,7 +301,130 @@
       "required_original_release": "2026-12-08-geo-originals"
     }
   ],
-  "freeze_id": "81693b5d31be672e8d8d4aaa2439b05ffd1f8e39456bc4994f022897ed557bfc",
+  "evidence_designs": {
+    "E2": {
+      "definition_sha256": "7dfbb0f8f7803dcf3659a85249777d3983cf69aada1f5ddd6cb99e22af528cf3",
+      "designs": [
+        {
+          "cohort_id": "GSE97362",
+          "columns": [
+            "intercept",
+            "case",
+            "sex",
+            "chip"
+          ],
+          "matrix": [],
+          "reasons": [
+            "no_eligible_samples"
+          ],
+          "row_ids": [],
+          "status": "held"
+        }
+      ],
+      "eligible_samples": [],
+      "exclusions": [],
+      "existing_hold_reason": "The frozen three GSE97362 discovery models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. This generic planned-science adapter remains inactive and does not rerun or publish private effects. Additional age-sensitive, regional, pathway or classifier arms require their separate source, support and prospective protocol decisions; this continuation admits none.",
+      "graph_revision": "6e5ce89d0e8599ad295c7ae8be42d3ef00231027b2ebb78f3028463cbe6be6d3",
+      "missing_combinations": [],
+      "reasons": [
+        "no_eligible_sample_inventory",
+        "design_review_does_not_execute_or_admit_science"
+      ],
+      "requested_contrasts": [
+        {
+          "cohort_id": "GSE97362",
+          "id": "case_minus_native_control",
+          "weights": {
+            "case": 1,
+            "control": -1
+          }
+        }
+      ],
+      "requires": [
+        "E0"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.protocol_freeze"
+      ],
+      "scientific_admission": false,
+      "status": "held",
+      "study_id": "E2"
+    },
+    "E3": {
+      "definition_sha256": "13df63d3882562e10b8b0d5df49b39a48f9cf23b4ac39c0df4948127ba2bf2d4",
+      "designs": [
+        {
+          "cohort_id": "GSE116300",
+          "columns": [
+            "intercept",
+            "case",
+            "sex",
+            "chip"
+          ],
+          "matrix": [],
+          "reasons": [
+            "no_eligible_samples"
+          ],
+          "row_ids": [],
+          "status": "held"
+        },
+        {
+          "cohort_id": "GSE218186",
+          "columns": [
+            "intercept",
+            "case",
+            "chip"
+          ],
+          "matrix": [],
+          "reasons": [
+            "no_eligible_samples"
+          ],
+          "row_ids": [],
+          "status": "held"
+        }
+      ],
+      "eligible_samples": [],
+      "exclusions": [],
+      "existing_hold_reason": "The frozen three GSE116300 replication models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. GSE218186 remains a conditional EPIC candidate; regional, pathway and other extensions retain their independent admission and frozen-family conditions. This generic planned-science adapter remains inactive and does not repeat completed transfer automatically.",
+      "graph_revision": "6e5ce89d0e8599ad295c7ae8be42d3ef00231027b2ebb78f3028463cbe6be6d3",
+      "missing_combinations": [],
+      "reasons": [
+        "no_eligible_sample_inventory",
+        "design_review_does_not_execute_or_admit_science"
+      ],
+      "requested_contrasts": [
+        {
+          "cohort_id": "GSE116300",
+          "id": "case_minus_native_control",
+          "weights": {
+            "case": 1,
+            "control": -1
+          }
+        },
+        {
+          "cohort_id": "GSE218186",
+          "id": "case_minus_native_control",
+          "weights": {
+            "case": 1,
+            "control": -1
+          }
+        }
+      ],
+      "requires": [
+        "E2"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.selected_backend"
+      ],
+      "scientific_admission": false,
+      "status": "held",
+      "study_id": "E3"
+    }
+  },
+  "evidence_graph_revision": "6e5ce89d0e8599ad295c7ae8be42d3ef00231027b2ebb78f3028463cbe6be6d3",
+  "freeze_id": "2ffb7380e5244f8862fbea1a8ed99a57a48f176653ba45a074192b7d893fcfd7",
   "graph_sha256": "f2c34fb6735db4e0f80d7c520a7ab922ea975b315bb8bf24a39aecab5fce886e",
   "publication_enabled": false,
   "schema_version": 1,

@@ -19,6 +19,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, cast
 
+import cohort_input_inventory
 import cohort_native_qc
 import experiment_pipeline as pipeline
 
@@ -33,6 +34,7 @@ STAGES = {"E0", *(stage for stages in STUDIES.values() for stage in stages)}
 CODE = (
     "scripts/studies_orchestrator.py",
     "scripts/cohort_qc_orchestration.py",
+    "scripts/cohort_input_inventory.py",
     "scripts/kabuki_benchmark_replay.py",
     "scripts/methylation_catalogue_reconcile.py",
     "scripts/rare_disease_graph.py",
@@ -165,6 +167,42 @@ def arrival_states(root: Path, releases: dict[str, Record], inventory: Path | No
     return states
 
 
+def cohort_arrival_states(
+    root: Path,
+    cohorts: list[Record],
+    arrivals: Record,
+    cohort_inventory: Record | None,
+    *,
+    source_revision: str,
+) -> Record:
+    """Use scoped observed evidence, or an already complete verified release."""
+    sources = {row["accession"]: row["disposition"]["originals"]["release_id"] for row in cohorts}
+    if cohort_inventory is not None:
+        pipeline.require(
+            cohort_inventory["source_revision"] == source_revision,
+            "scoped inventory source differs from frozen source",
+        )
+        return cohort_input_inventory.verify_receipts(
+            root,
+            cohort_inventory["hub_revision"],
+            sources,
+            cohort_inventory["cohort_inputs"],
+            source_revision=source_revision,
+        )
+    return {
+        accession: {
+            "status": "cohort_verified"
+            if arrivals[release]["status"] == "remote_verified"
+            else "held",
+            "release_id": release,
+            "basis": "complete_verified_release"
+            if arrivals[release]["status"] == "remote_verified"
+            else "cohort_arrival_unverified",
+        }
+        for accession, release in sources.items()
+    }
+
+
 def catalogue_evidence(
     root: Path,
     catalogue: Path | None,
@@ -257,6 +295,21 @@ def freeze(
         ["git", "rev-parse", "HEAD"], cwd=root, text=True
     ).strip()
     pipeline.sha(source_revision, 40)
+    inventory_sha256 = cohort_native_qc.digest(inventory) if inventory else None
+    document = read(inventory) if inventory else None
+    cohort_inventory = (
+        {key: document[key] for key in ("source_revision", "hub_revision", "cohort_inputs")}
+        if document is not None and "cohort_inputs" in document
+        else None
+    )
+    arrivals = arrival_states(root, releases, inventory)
+    cohort_arrivals = cohort_arrival_states(
+        root, cohorts, arrivals, cohort_inventory, source_revision=source_revision
+    )
+    pipeline.require(
+        inventory is None or cohort_native_qc.digest(inventory) == inventory_sha256,
+        "inventory changed during freeze",
+    )
     protocols = {
         pipeline.relative(stage.parameters["protocol"])
         for stage in config.stages
@@ -276,6 +329,12 @@ def freeze(
     evidence = catalogue_evidence(root, catalogue, catalogue_sha256, cohorts, releases)
     if evidence["catalogue"] is not None:
         paths.add(evidence["catalogue"]["path"])
+        paths.update(
+            item["path"] for item in read(root / evidence["catalogue"]["path"])["source_bindings"]
+        )
+        definitions = evidence["evidence_definitions"]
+        paths.add(definitions["publication_plan_source"]["path"])
+        paths.update(stage["source"]["protocol_path"] for stage in definitions["stages"])
     source_dirty = bool(
         subprocess.check_output(
             ["git", "status", "--porcelain", "--", *sorted(paths)], cwd=root, text=True
@@ -295,8 +354,10 @@ def freeze(
         "stages": [asdict(stage) for stage in config.stages if stage.id in STAGES],
         "cohorts": cohorts,
         "releases": releases,
-        "arrivals": arrival_states(root, releases, inventory),
-        "inventory_receipt_sha256": cohort_native_qc.digest(inventory) if inventory else None,
+        "arrivals": arrivals,
+        "cohort_inventory": cohort_inventory,
+        "cohort_arrivals": cohort_arrivals,
+        "inventory_receipt_sha256": inventory_sha256,
         "runtime": {"python": platform.python_version(), "system": platform.system()},
         "publication_enabled": False,
         "scientific_promotion": False,
@@ -350,6 +411,17 @@ def verify_freeze(root: Path, frozen: Record) -> None:
         pipeline.require(
             frozen[key] == current[key], "frozen definition differs from canonical source"
         )
+    pipeline.require(
+        frozen["cohort_arrivals"]
+        == cohort_arrival_states(
+            root,
+            current["cohorts"],
+            frozen["arrivals"],
+            frozen["cohort_inventory"],
+            source_revision=actual_revision,
+        ),
+        "frozen cohort arrival differs from its evidence",
+    )
 
 
 def held(reason: str) -> Record:
@@ -376,6 +448,7 @@ def study_inputs(frozen: Record, track: str, qc: Record, benchmark: Record) -> R
                 "required_original_release": row["disposition"]["originals"]["release_id"],
                 "preprocessing": qc[row["accession"]],
                 "catalogue_evidence": frozen["catalogue_cohorts"].get(row["accession"]),
+                "arrival": frozen["cohort_arrivals"][row["accession"]],
             }
             for row in cohorts
         ],
@@ -407,8 +480,8 @@ def disposition(frozen: Record, inputs: Record, previous: dict[str, Record]) -> 
             )
         if cohort["required"]:
             release = cohort["required_original_release"]
-            if frozen["arrivals"][release]["status"] != "remote_verified":
-                reasons.append(f"required_arrival:{release}:unverified")
+            if cohort["arrival"]["status"] != "cohort_verified":
+                reasons.append(f"required_arrival:{release}:{cohort['accession']}:unverified")
     if inputs["benchmark"]["status"] != "passed":
         reasons.append("accepted_kabuki_benchmark_not_replayed")
     milestones = frozen["graph"]["milestones"]
@@ -585,8 +658,7 @@ def run(
         if private_inventory is None or private_inventory_sha256 is None:
             benchmark = held("retained_private_inventory_missing")
         elif any(
-            frozen["arrivals"][row["disposition"]["originals"]["release_id"]]["status"]
-            != "remote_verified"
+            frozen["cohort_arrivals"][row["accession"]]["status"] != "cohort_verified"
             for row in frozen["cohorts"]
             if "T02" in row["required_by"]
         ):
@@ -640,8 +712,13 @@ def run(
 
 
 def inspect_hub(root: Path, output: Path, revision: str | None) -> int:
-    """Call the received read-only inspector; never acquire/publish payloads."""
-    _, _, releases = source_selection(root)
+    """Retain whole-release results and fresh, independently scoped observations."""
+    config, cohorts, releases = source_selection(root)
+    raw_output = output.with_name(output.name + ".whole-release.json")
+    pipeline.require(
+        not any(path.exists() or path.is_symlink() for path in (output, raw_output)),
+        "inventory output already exists",
+    )
     source = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
     command = [
         sys.executable,
@@ -654,13 +731,29 @@ def inspect_hub(root: Path, output: Path, revision: str | None) -> int:
         "--source-revision",
         source,
         "--receipt",
-        str(output),
+        str(raw_output),
     ]
     if revision:
         command.extend(("--revision", pipeline.sha(revision, 40)))
     for release in sorted(releases):
         command.extend(("--release", release))
-    return subprocess.run(command, cwd=root, timeout=900, check=False).returncode
+    result = subprocess.run(command, cwd=root, timeout=900, check=False)
+    document = read(raw_output)
+    pipeline.require(
+        document.get("record_type") == "pipeline_inventory"
+        and document.get("source_revision") == source
+        and document.get("plan_sha256") == pipeline.digest(config.raw),
+        "whole-release inventory binding differs",
+    )
+    selected_revision = pipeline.sha(document["hub_revision"], 40)
+    sources = {row["accession"]: row["disposition"]["originals"]["release_id"] for row in cohorts}
+    document["cohort_inputs"] = cohort_input_inventory.inspect_cohorts(
+        root, selected_revision, sources, source_revision=source
+    )
+    document["whole_release_receipt_sha256"] = cohort_native_qc.digest(raw_output)
+    write(output, document)
+    held_cohorts = any(row["status"] != "cohort_verified" for row in document["cohort_inputs"])
+    return result.returncode or int(held_cohorts)
 
 
 def main() -> int:

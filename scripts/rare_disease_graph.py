@@ -48,6 +48,12 @@ SAMPLE_FIELDS = {
     "admission_receipt_sha256",
     "analysis_admitted",
 }
+SOURCE_RECRUITMENT_DEFAULTS: Record = {
+    "source_recruitment_unit_id": None,
+    "source_recruitment_evidence_sha256": None,
+    "source_assay_binding_status": "unknown",
+    "source_assay_binding_sha256": None,
+}
 
 
 def _hash(value: object) -> str:
@@ -83,6 +89,11 @@ def build_graph(
     caller verifies those bytes before this function; the graph separately binds
     the parsed content and any local sample manifest. Node/edge order is stable.
     Large measured matrices are represented only by immutable file references.
+
+    Optional source recruitment units are caller-declared identifiers within
+    ``identity_namespace``, not participant/specimen identities. Their evidence
+    and separately verified source-to-assay bindings support structural review
+    without creating private identity links. Omitted fields remain unknown.
     """
     ep.sha(inventory_sha256)
     ep.require(
@@ -156,8 +167,12 @@ def build_graph(
         ep.require(sample_manifest.get("schema_version") == 1, "unsupported sample schema")
         namespace = ep.identifier(sample_manifest["identity_namespace"])
         for declaration in sample_manifest["samples"]:
-            ep.require(set(declaration) == SAMPLE_FIELDS, "incomplete or unknown sample fields")
-            row = dict(declaration)
+            ep.require(
+                SAMPLE_FIELDS <= set(declaration)
+                and set(declaration) <= SAMPLE_FIELDS | set(SOURCE_RECRUITMENT_DEFAULTS),
+                "incomplete or unknown sample fields",
+            )
+            row = {**SOURCE_RECRUITMENT_DEFAULTS, **declaration}
             accession = ep.identifier(row["dataset_accession"])
             assay = ep.identifier(row["assay_accession"])
             ep.require(assay not in seen_assays, "duplicate assay across cohort declarations")
@@ -174,7 +189,20 @@ def build_graph(
                 row[key] = _identifier_or_null(row[key])
                 if row["identity_use_permitted"] is False:
                     row[key] = None
-            for key in ("link_evidence_sha256", "qc_receipt_sha256", "admission_receipt_sha256"):
+            row["source_recruitment_unit_id"] = _identifier_or_null(
+                row["source_recruitment_unit_id"]
+            )
+            ep.require(
+                row["source_assay_binding_status"] in {"verified", "uncertain", "unknown"},
+                "invalid source-to-assay binding",
+            )
+            for key in (
+                "link_evidence_sha256",
+                "qc_receipt_sha256",
+                "admission_receipt_sha256",
+                "source_recruitment_evidence_sha256",
+                "source_assay_binding_sha256",
+            ):
                 if row[key] is not None:
                     ep.sha(row[key])
             for key in ("disease", "tissue", "platform", "batch", "sex", "chip", "array_position"):
@@ -205,6 +233,9 @@ def build_graph(
                 row["identity_use_permitted"]
                 and row["link_status"] == "verified"
                 and row["link_evidence_sha256"] is not None
+                and any(
+                    row[f"{kind}_id"] is not None for kind in ("participant", "specimen", "family")
+                )
             )
             for kind in ("participant", "specimen", "family"):
                 value = row[f"{kind}_id"]
@@ -293,11 +324,40 @@ def eligible_samples(
     reasons: list[set[str]] = [set() for _ in samples]
     file_nodes = {node["id"]: node for node in graph["nodes"] if node["kind"] == "file"}
     for index, row in enumerate(samples):
+        identity_complete = (
+            row["verified_identity_link"]
+            and row["participant_id"] is not None
+            and row["specimen_id"] is not None
+        )
+        recruitment_bound = (
+            row.get("source_recruitment_unit_id") is not None
+            and row.get("source_recruitment_evidence_sha256") is not None
+        )
+        source_assay_bound = (
+            row.get("source_assay_binding_status") == "verified"
+            and row.get("source_assay_binding_sha256") is not None
+        )
+        needs_source_recruitment = (
+            row["independence"] == "source_reported" and not identity_complete
+        )
+        source_recruitment = (
+            row["independence"] == "source_reported"
+            and recruitment_bound
+            and source_assay_bound
+            and row["link_status"] != "uncertain"
+        )
         checks = {
-            "identity_use_not_permitted": row["identity_use_permitted"] is not True,
-            "uncertain_or_unknown_identity_link": not row["verified_identity_link"],
-            "participant_unknown": row["participant_id"] is None,
-            "specimen_unknown": row["specimen_id"] is None,
+            "identity_use_not_permitted": row["identity_use_permitted"] is not True
+            and not source_recruitment,
+            "uncertain_or_unknown_identity_link": not row["verified_identity_link"]
+            and not source_recruitment,
+            "participant_unknown": row["participant_id"] is None and not source_recruitment,
+            "specimen_unknown": row["specimen_id"] is None and not source_recruitment,
+            "source_reported_recruitment_not_bound": needs_source_recruitment
+            and not recruitment_bound,
+            "source_assay_binding_not_verified": needs_source_recruitment
+            and not source_assay_bound,
+            "source_assay_binding_uncertain": row.get("source_assay_binding_status") == "uncertain",
             "independence_unresolved": row["independence"] not in {"verified", "source_reported"},
             "role_not_case_or_native_control": row["role"] not in {"case", "control"},
             "required_sample_context_unknown": any(
@@ -331,6 +391,8 @@ def eligible_samples(
             for kind in ("participant", "specimen", "family"):
                 if row[f"{kind}_id"] is not None:
                     links[(kind, row[f"{kind}_id"])].append(index)
+        if row.get("source_recruitment_unit_id") is not None:
+            links[("source_recruitment_unit", row["source_recruitment_unit_id"])].append(index)
     for (kind, _), indices in links.items():
         if len(indices) > 1:
             for index in indices:
@@ -368,7 +430,7 @@ def audit_design(rows: list[Record], spec: Record) -> Record:
     ep.require(group not in factors, "group cannot also be a covariate")
     min_df = spec["min_residual_df"]
     ep.require(type(min_df) is int and min_df > 0, "positive residual df required")
-    for kind in ("participant", "specimen", "family"):
+    for kind in ("participant", "specimen", "family", "source_recruitment_unit"):
         values = [row.get(f"{kind}_id") for row in rows if row.get(f"{kind}_id") is not None]
         ep.require(len(values) == len(set(values)), f"repeated_{kind}_requires_selection_or_model")
     for row in rows:
@@ -665,10 +727,8 @@ def main() -> None:
     parser.add_argument("--samples", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
-    inventory, raw = ep.load(args.inventory)
-    manifest, manifest_bytes = (None, None) if args.samples is None else ep.load(args.samples)
     output = args.output.absolute()
-    if manifest is not None:
+    if args.samples is not None:
         from cohort_native_qc import execution_route
 
         execution_route()
@@ -676,6 +736,8 @@ def main() -> None:
             output.resolve() == output and output.is_relative_to(ROOT / "data/silver"),
             "sample graph output must remain under ignored data/silver",
         )
+    inventory, raw = ep.load(args.inventory)
+    manifest, manifest_bytes = (None, None) if args.samples is None else ep.load(args.samples)
     graph = build_graph(
         inventory,
         manifest,

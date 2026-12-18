@@ -120,6 +120,7 @@ jobs:
             ${{ runner.temp }}/rare-disease-plan/
             ${{ runner.temp }}/rare-disease-hub-inventory.json
             ${{ runner.temp }}/rare-disease-summary-index.json
+            ${{ runner.temp }}/rare-disease-hub-inventory.json.whole-release.json
           if-no-files-found: error
           retention-days: 14
 

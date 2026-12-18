@@ -7,11 +7,15 @@ import argparse
 import hashlib
 import json
 import re
+import sys
 from collections import Counter
 from pathlib import Path, PurePosixPath
 from typing import Any
 
 from advisory_triage import load_json
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools/hf-release"))
+import publisher as pub
 
 ROOT = Path(__file__).resolve().parents[1]
 REPO_ID = "edithatogo/rare-omics-atlas"
@@ -179,8 +183,14 @@ def _read_documents(root: Path, snapshot: dict[str, Any]) -> dict[str, dict[str,
         if blob != doc["oid"]:
             raise ValueError("Hub text Git object mismatch")
         payload: dict[str, Any] = json.loads(raw)
-        docs[path] = {"payload": payload, "sha256": _digest(raw), "uri": doc["uri"]}
+        docs[path] = {
+            "payload": payload,
+            "sha256": _digest(raw),
+            "size_bytes": len(raw),
+            "uri": doc["uri"],
+        }
         if path.endswith("/manifest.json"):
+            pub.validate_manifest(payload)
             if (
                 payload["repo_id"] != REPO_ID
                 or path != f"releases/{payload['release_id']}/manifest.json"
@@ -194,8 +204,32 @@ def _read_documents(root: Path, snapshot: dict[str, Any]) -> dict[str, dict[str,
             provenance = docs[path.replace("manifest.json", "provenance.json")]["payload"]
             if provenance["manifest_sha256"] != doc["sha256"]:
                 raise ValueError("Manifest/provenance hash mismatch")
-            if re.fullmatch(r"[0-9a-f]{40}", provenance["source_revision"]) is None:
+            source = provenance.get("source_revision")
+            if not isinstance(source, str) or re.fullmatch(r"[0-9a-f]{40}", source) is None:
                 raise ValueError("Unpinned release source revision")
+            expected = [
+                {key: obj[key] for key in ("path_in_repo", "size_bytes", "sha256")}
+                for obj in doc["payload"]["objects"]
+            ]
+            expected.append(
+                {"path_in_repo": path, "size_bytes": doc["size_bytes"], "sha256": doc["sha256"]}
+            )
+            publisher = provenance.get("publisher_sha256")
+            # Offline equivalent of pipeline.existing_provenance: validate the
+            # entire original release inventory, including its generated
+            # manifest. No selected-object subset can replace that binding.
+            if (
+                type(provenance.get("schema_version")) is not int
+                or provenance["schema_version"] != 1
+                or provenance.get("release_id") != doc["payload"]["release_id"]
+                or provenance.get("source_repository") != pub.REPOSITORY
+                or provenance.get("source_commit_url") != f"{pub.REPOSITORY}/commit/{source}"
+                or not isinstance(publisher, str)
+                or re.fullmatch(r"[0-9a-f]{64}", publisher) is None
+                or json.dumps(provenance.get("objects"), sort_keys=True, allow_nan=False)
+                != json.dumps(expected, sort_keys=True, allow_nan=False)
+            ):
+                raise ValueError("Full release provenance binding differs")
     return docs
 
 
@@ -238,11 +272,19 @@ def reconcile(root: Path, snapshot: dict[str, Any]) -> dict[str, Any]:
             prior = tree.get(item["path"])
             if not prior or prior["size"] != item["size"] or prior["oid"] != item["oid"]:
                 raise ValueError("Connector and LFS metadata disagree")
+            lfs: dict[str, Any] | None = item.get("lfs")
+            if (
+                not isinstance(lfs, dict)
+                or type(lfs.get("size")) is not int
+                or lfs["size"] != item["size"]
+            ):
+                raise ValueError("Incomplete or inconsistent LFS metadata")
+            size, checksum = _identity({"size_bytes": item["size"], "sha256": lfs.get("oid")})
             remote.append(
                 {
                     "path_in_repo": item["path"],
-                    "size_bytes": item["size"],
-                    "sha256": item.get("lfs", {}).get("oid"),
+                    "size_bytes": size,
+                    "sha256": checksum,
                     "git_oid": item["oid"],
                 }
             )

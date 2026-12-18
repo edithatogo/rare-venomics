@@ -33,6 +33,7 @@ CODE_PATHS = (
     "scripts/methylation_catalogue_reconcile.py",
     "scripts/studies_orchestrator.py",
     "scripts/cohort_qc_orchestration.py",
+    "scripts/cohort_input_inventory.py",
     "scripts/kabuki_benchmark_replay.py",
     "scripts/experiment_pipeline.py",
     "scripts/post_qc_design.py",

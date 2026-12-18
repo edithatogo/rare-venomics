@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import hashlib
 import json
 import subprocess
 import sys
@@ -179,6 +180,60 @@ class CatalogueReconciliationTests(unittest.TestCase):
         snapshot["lfs_metadata"][0]["items"][0]["lfs"]["oid"] = "b" * 64
         report = reconcile(ROOT, snapshot)
         self.assertEqual(report["intake_counts"], {"hold": 1, "skip_exact": 19})
+
+    def test_leaf_lfs_identity_requires_mapping_integer_size_and_sha(self):
+        original = self.snapshot["lfs_metadata"][0]["items"][0]["lfs"]
+        for name, value in (
+            ("absent", None),
+            ("null", None),
+            ("not_mapping", []),
+            ("missing_size", {"oid": original["oid"]}),
+            ("mismatched_size", {**original, "size": original["size"] + 1}),
+            ("boolean_size", {**original, "size": True}),
+            ("floating_size", {**original, "size": float(original["size"])}),
+            ("missing_hash", {"size": original["size"]}),
+            ("invalid_hash", {**original, "oid": "latest"}),
+        ):
+            with self.subTest(case=name), self.assertRaises(ValueError):
+                snapshot = copy.deepcopy(self.snapshot)
+                row = snapshot["lfs_metadata"][0]["items"][0]
+                if name == "absent":
+                    del row["lfs"]
+                else:
+                    row["lfs"] = value
+                reconcile(ROOT, snapshot)
+
+    def test_full_provenance_cannot_be_replaced_by_a_matching_manifest_hash(self):
+        for change in (
+            {"objects": []},
+            {"objects": None},
+            {"schema_version": True},
+            {"release_id": "different"},
+            {"source_repository": "https://example.invalid/other"},
+            {"source_commit_url": "https://example.invalid/other"},
+            {"source_revision": None},
+            {"publisher_sha256": "latest"},
+        ):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                snapshot = copy.deepcopy(self.snapshot)
+                doc = next(
+                    row
+                    for row in snapshot["documents"]
+                    if row["path"] == "releases/2026-12-08-geo-originals/provenance.json"
+                )
+                value = json.loads(doc["content"])
+                value.update(change)
+                raw = (json.dumps(value, indent=2) + "\n").encode()
+                # Preserve internally valid observed text identity. The full
+                # release/provenance binding must independently reject it.
+                doc.update(
+                    content=raw.decode(),
+                    size=len(raw),
+                    oid=hashlib.sha1(
+                        f"blob {len(raw)}\0".encode() + raw, usedforsecurity=False
+                    ).hexdigest(),
+                )
+                reconcile(ROOT, snapshot)
 
     def test_cli_writes_once_and_never_overwrites_a_run(self):
         with tempfile.TemporaryDirectory() as directory:

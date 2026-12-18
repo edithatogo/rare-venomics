@@ -81,6 +81,10 @@ class RareDiseaseBatchTests(unittest.TestCase):
         }
 
     def test_actual_public_inventory_readback_preserves_holds_and_no_false_execution(self):
+        identities = batch.source_identity(batch.ROOT)
+        self.assertIn(
+            "scripts/cohort_input_inventory.py", {row["path"] for row in identities["files"]}
+        )
         result = batch.verify_run(self.run_dir)
         self.assertEqual(result["mode"], "dry-run")
         self.assertEqual(result["input_inventory_sha256"], self.inventory_sha)

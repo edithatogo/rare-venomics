@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import json
 import os
 import sys
@@ -107,6 +108,24 @@ def build(source=None, manifest=None):
     )
 
 
+def source_reported_declarations(source):
+    manifest = declarations(source)
+    for row in manifest["samples"]:
+        row.update(
+            participant_id=None,
+            specimen_id=None,
+            family_id=None,
+            link_status="unknown",
+            link_evidence_sha256=None,
+            identity_use_permitted=False,
+            source_recruitment_unit_id="unit-" + row["assay_accession"],
+            source_recruitment_evidence_sha256="3" * 64,
+            source_assay_binding_status="verified",
+            source_assay_binding_sha256="4" * 64,
+        )
+    return manifest
+
+
 def spec(covariates=("platform",)):
     return {
         "group_factor": "role",
@@ -154,6 +173,146 @@ class EvidenceGraphTests(unittest.TestCase):
         self.assertEqual(len(held), 2)
         self.assertTrue(all("uncertain_or_unknown_identity_link" in row["reasons"] for row in held))
         self.assertFalse(any(node["id"].endswith(":same-literal-label") for node in value["nodes"]))
+
+    def test_source_recruitment_supports_design_review_without_private_identities(self):
+        source = inventory(("GSE97362", "GSE116300"))
+        value = build(source, source_reported_declarations(source))
+        allowed, held = graph.eligible_samples(value)
+        self.assertEqual((len(allowed), len(held)), (24, 0))
+        self.assertTrue(all(row["link_status"] == "unknown" for row in allowed))
+        self.assertTrue(all(row["verified_identity_link"] is False for row in allowed))
+        self.assertTrue(
+            all(row[key] is None for row in allowed for key in ("participant_id", "specimen_id"))
+        )
+        self.assertFalse(
+            {"participant", "specimen", "family"} & {node["kind"] for node in value["nodes"]}
+        )
+        self.assertFalse(
+            any(
+                edge["relation"] in {"has_participant", "has_specimen", "has_family"}
+                for edge in value["edges"]
+            )
+        )
+        definitions = {item["id"]: item for item in graph.study_definitions()["stages"]}
+        for stage_id, accession in (("E2", "GSE97362"), ("E3", "GSE116300")):
+            result = graph.prepare_study(value, definitions[stage_id])
+            self.assertEqual(len(result["eligible_samples"]), 12)
+            design = next(row for row in result["designs"] if row["cohort_id"] == accession)
+            self.assertEqual(design["status"], "ready_for_design_review")
+            self.assertEqual(result["status"], "held")
+            self.assertFalse(result["scientific_admission"])
+
+    def test_explicit_source_assay_uncertainty_holds_complete_identity_links(self):
+        source = inventory()
+        samples = declarations(source)
+        row = samples["samples"][0]
+        row.update(source_assay_binding_status="uncertain", source_assay_binding_sha256="4" * 64)
+        value = build(source, samples)
+        self.assertTrue(all(item["verified_identity_link"] for item in value["samples"]))
+        allowed, held = graph.eligible_samples(value)
+        self.assertEqual((len(allowed), len(held)), (11, 1))
+        self.assertEqual(held[0]["reasons"], ["source_assay_binding_uncertain"])
+        row.pop("source_assay_binding_status")
+        row.pop("source_assay_binding_sha256")
+        allowed, held = graph.eligible_samples(build(source, samples))
+        self.assertEqual((len(allowed), len(held)), (12, 0))
+
+    def test_source_reported_label_and_incomplete_bindings_remain_held(self):
+        source = inventory()
+        complete = source_reported_declarations(source)
+        changes = (
+            {"source_recruitment_unit_id": None},
+            {"source_recruitment_evidence_sha256": None},
+            {"source_assay_binding_status": "unknown"},
+            {"source_assay_binding_status": "uncertain"},
+            {"source_assay_binding_sha256": None},
+            {"link_status": "uncertain"},
+            {"independence": "unknown"},
+            {"independence": "overlap"},
+            {"qc_receipt_sha256": None},
+            {"qc_status": "held"},
+            {"analysis_admitted": False},
+            {"admission_receipt_sha256": None},
+            {"research_use_status": "held"},
+            {"file_ids": []},
+        )
+        for change in changes:
+            samples = copy.deepcopy(complete)
+            samples["samples"][0].update(change)
+            with self.subTest(change=change):
+                allowed, held = graph.eligible_samples(build(source, samples))
+                self.assertEqual((len(allowed), len(held)), (11, 1))
+        samples = copy.deepcopy(complete)
+        for row in samples["samples"]:
+            for field in tuple(row):
+                if field.startswith("source_"):
+                    row.pop(field)
+        allowed, held = graph.eligible_samples(build(source, samples))
+        self.assertEqual((len(allowed), len(held)), (0, 12))
+        self.assertTrue(
+            all("source_reported_recruitment_not_bound" in row["reasons"] for row in held)
+        )
+        self.assertTrue(all("source_assay_binding_not_verified" in row["reasons"] for row in held))
+
+    def test_declared_recruitment_units_cannot_be_repeated_or_couple_unused_cohorts(self):
+        source = inventory(("GSE97362", "GSE116300", "GSE218186"))
+        samples = source_reported_declarations(source)
+        discovery = [row for row in samples["samples"] if row["dataset_accession"] == "GSE97362"]
+        optional = [row for row in samples["samples"] if row["dataset_accession"] == "GSE218186"]
+        discovery[0]["source_recruitment_unit_id"] = "declared-shared-unit"
+        optional[0]["source_recruitment_unit_id"] = "declared-shared-unit"
+        value = build(source, samples)
+        allowed, held = graph.eligible_samples(value, cohort_scope={"GSE97362", "GSE116300"})
+        self.assertEqual((len(allowed), len(held)), (24, 0))
+        allowed, held = graph.eligible_samples(value, cohort_scope={"GSE97362", "GSE218186"})
+        self.assertEqual((len(allowed), len(held)), (22, 2))
+        self.assertTrue(
+            all(
+                "repeated_source_recruitment_unit_requires_selection_or_model" in row["reasons"]
+                for row in held
+            )
+        )
+        discovery[1]["source_recruitment_unit_id"] = "declared-shared-unit"
+        value = build(source, samples)
+        allowed, held = graph.eligible_samples(value, cohort_scope={"GSE97362"})
+        self.assertEqual((len(allowed), len(held)), (10, 2))
+        with self.assertRaisesRegex(ValueError, "repeated_source_recruitment_unit"):
+            graph.audit_design(discovery, spec())
+
+    def test_source_recruitment_evidence_does_not_clear_verified_identity_repeats(self):
+        source = inventory()
+        for kind in ("participant", "specimen", "family"):
+            samples = source_reported_declarations(source)
+            for row in samples["samples"][:2]:
+                row.update(
+                    identity_use_permitted=True,
+                    link_status="verified",
+                    link_evidence_sha256="f" * 64,
+                )
+                row[f"{kind}_id"] = "known-shared-identity"
+            with self.subTest(kind=kind):
+                allowed, held = graph.eligible_samples(build(source, samples))
+                self.assertEqual((len(allowed), len(held)), (10, 2))
+                self.assertTrue(
+                    all(
+                        f"repeated_{kind}_requires_selection_or_model" in row["reasons"]
+                        for row in held
+                    )
+                )
+
+    def test_optional_recruitment_and_source_binding_fields_are_validated(self):
+        source = inventory()
+        for change in (
+            {"source_recruitment_unit_id": "unknown"},
+            {"source_recruitment_evidence_sha256": "0" * 64},
+            {"source_assay_binding_status": "assumed"},
+            {"source_assay_binding_sha256": "missing"},
+            {"unexpected_field": True},
+        ):
+            samples = source_reported_declarations(source)
+            samples["samples"][0].update(change)
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                build(source, samples)
 
     def test_prohibited_identifiers_are_not_retained_and_unknown_is_not_an_identity(self):
         source = inventory()
@@ -427,18 +586,22 @@ class EvidenceGraphTests(unittest.TestCase):
             arguments += ["--samples", str(sample_path)]
             with (
                 patch.object(sys, "argv", arguments),
+                patch.object(graph.ep, "load", wraps=graph.ep.load) as read_input,
                 patch.dict(
                     os.environ, {"GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted"}
                 ),
                 self.assertRaisesRegex(ValueError, "public hosted"),
             ):
                 graph.main()
+            read_input.assert_not_called()
             with (
                 patch.object(sys, "argv", arguments),
+                patch.object(graph.ep, "load", wraps=graph.ep.load) as read_input,
                 patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}),
                 self.assertRaisesRegex(ValueError, "ignored data/silver"),
             ):
                 graph.main()
+            read_input.assert_not_called()
 
 
 if __name__ == "__main__":

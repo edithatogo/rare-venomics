@@ -17,6 +17,7 @@
   "pull_request": 383,
   "acceptance": [
     "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
+    "Independently verify each selected cohort and every shared control at the immutable release revision; preserve failed whole-release receipts and isolate optional-only or unrelated-payload failures within mixed releases.",
     "Default manual execution is a read-only dry run without publication, credentials for publication, data acquisition or scientific promotion.",
     "Whole selected40 integrity precedes bounded parallel cohort native QC, reusable content-bound private output validation and complete failed-attempt retention.",
     "Actual replay of all accepted Kabuki cells and retained full results precedes any cross-disease eligibility; aggregate checks and synthetic qualification cannot pass this gate.",
@@ -52,6 +53,8 @@
         "research/qualification/study-pipeline-2026-12-18/review.json",
         "research/qualification/study-pipeline-2026-12-18/validation.json",
         "research/experiments/rare-disease-orchestration.md",
+        "scripts/tests/test_rare_disease_batch.py",
+        "scripts/tests/test_rare_disease_integration.py",
         "_typos.toml",
         "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json"
       ]
@@ -60,25 +63,23 @@
       "owner": "runtime_reuse",
       "paths": [
         "scripts/cohort_qc_orchestration.py",
-        "scripts/tests/test_cohort_qc_orchestration.py"
+        "scripts/tests/test_cohort_qc_orchestration.py",
+        "scripts/cohort_input_inventory.py",
+        "scripts/tests/test_cohort_input_inventory.py",
+        "scripts/methylation_catalogue_reconcile.py",
+        "scripts/tests/test_methylation_catalogue_reconcile.py"
       ]
     },
     {
       "owner": "study_design",
       "paths": [
         "scripts/kabuki_benchmark_replay.py",
-        "scripts/tests/test_kabuki_benchmark_replay.py",
-        "scripts/rare_disease_graph.py",
-        "scripts/tests/test_rare_disease_graph.py",
-        "scripts/tests/test_rare_disease_batch.py",
-        "scripts/tests/test_rare_disease_integration.py"
+        "scripts/tests/test_kabuki_benchmark_replay.py"
       ]
     },
     {
       "owner": "catalogue",
       "paths": [
-        "scripts/methylation_catalogue_reconcile.py",
-        "scripts/tests/test_methylation_catalogue_reconcile.py",
         "research/qualification/methylation-catalogue-2026-12-18/"
       ]
     },
@@ -87,28 +88,40 @@
       "paths": [
         "research/qualification/study-pipeline-2026-12-18/landing-audit.md"
       ]
+    },
+    {
+      "owner": "study_mapping",
+      "paths": [
+        "scripts/rare_disease_graph.py",
+        "scripts/tests/test_rare_disease_graph.py"
+      ]
     }
   ],
   "evidence": [
     {
       "kind": "implementation",
       "path": "research/qualification/rare-disease-orchestration-2026-12-18/review.json",
-      "sha256": "8dd37ec94c65f6a6992903a1f70bda2cce61dd56df524d25da05049b6016debe"
+      "sha256": "99dbcbb91ead4a3bd540cfa4a6e0bbafda7b13b780fda7e96daebd0e6d30b223"
     },
     {
       "kind": "execution",
       "path": "research/qualification/rare-disease-orchestration-2026-12-18/validation.json",
-      "sha256": "fa602b3a15b3eba1d12021518ce5b134311899ce1071da075bb38dabd026b2c7"
+      "sha256": "75bcb2e274ef64f2f3c51cc187c0d6ade39958dc59e5459305689b879459df2c"
     },
     {
       "kind": "execution",
       "path": "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.json",
-      "sha256": "9ed03293c149f71ebe68cb2cb44ac867f9f72b30b81f5c0ed2006ca1dea1b596"
+      "sha256": "abec89a35056742cc2bfe21da5fe46074e57d6461ac6921e84dad5a5db7b18d6"
     },
     {
       "kind": "implementation",
       "path": "research/qualification/study-pipeline-2026-12-18/review.json",
       "sha256": "50924d52a4759d0c5aa955393c5b52351a1f37d2d9390f3016a96849c2d4e565"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-pipeline-2026-12-18/validation.json",
+      "sha256": "0942993a8de02894bc91d883ec09064bc235bc403597a3a77b8727996f1489e8"
     },
     {
       "kind": "execution",
@@ -127,11 +140,6 @@
     },
     {
       "kind": "execution",
-      "path": "research/qualification/study-pipeline-2026-12-18/validation.json",
-      "sha256": "0942993a8de02894bc91d883ec09064bc235bc403597a3a77b8727996f1489e8"
-    },
-    {
-      "kind": "execution",
       "path": "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
       "sha256": "4291ed646c2aa5f72b30016bb09b7ee15aa8ebb0e521529abebd935a2aa8dccc"
     },
@@ -139,6 +147,11 @@
       "kind": "execution",
       "path": "research/qualification/methylation-catalogue-2026-12-18/source-literal-identity.json",
       "sha256": "05b7a8a12a384937cbf4cdec0cc4f7e7e1b87255bf06ef3358b3b803098ea402"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.whole-release.json",
+      "sha256": "286e5ad2d95d124e97871182031a87f7700b3f5fb1f43954c4f51da2cfe17552"
     }
   ],
   "exclusions": [
@@ -153,6 +166,8 @@
     "Fresh parallel QC and replay from retained accepted M/design candidates are separate branches. QC completion alone does not adjudicate or admit a new candidate for inference.",
     "All private restoration, runtime qualification, technical rebindings and fresh numerical receiving remain separate from public source preparation and hosted code acceptance.",
     "The existing orchestration guide transfers serially from study_mapping to root only for the received catalogue/graph/finalizer and exact execution-receipt locator documentation.",
+    "Final integration preserves incoming e15a311 catalogue/graph/batch work in PR383 and current main. Serial bounded repairs transfer catalogue source/tests to runtime_reuse, graph source/tests to study_mapping, and batch/integration-test source identities to root; separate agents review those repairs. Other source reservations and historical qualification evidence remain unchanged.",
+    "Graph preparation must honor the accepted source-reported recruitment evidence tier without inventing private participant/specimen identities. Separately bound recruitment units and source-to-assay evidence do not issue scientific admission or permit uncertain identity joins.",
     "Receiving spelling repair extends only the existing finite retained_geo_title identifier mapping to the single hub-observation.json basename after exact source-identity review, four native controls and independent receiving. Original evidence bytes and every other spelling check remain unchanged. Historical configuration owners are received; no active overlap was observed in PR374, PR385 or PR386."
   ]
 }

@@ -19,7 +19,12 @@ import studies_orchestrator as orchestration
 
 ROOT = batch.ROOT
 CATALOGUE = ROOT / "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json"
-HUB = ROOT / "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.json"
+# Historical whole-release evidence is a fixture, not a fresh source-bound
+# cohort inspection. Scoped current-checkout receipts have separate regressions.
+HUB = (
+    ROOT
+    / "research/qualification/rare-disease-orchestration-2026-12-18/hub-inventory.whole-release.json"
+)
 
 
 class RareDiseaseIntegrationTests(unittest.TestCase):
@@ -98,6 +103,35 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         summary = self.read(self.run_dir / "run.json")
         summary.update(freeze_id=frozen["freeze_id"], studies=previous)
         self.save(self.run_dir / "run.json", summary)
+
+    def test_all_catalogue_and_definition_sources_are_pinned_and_checked_for_dirt(self):
+        frozen = self.freeze()
+        expected = {row["path"] for row in self.read(CATALOGUE)["source_bindings"]}
+        definitions = frozen["evidence_definitions"]
+        expected.add(definitions["publication_plan_source"]["path"])
+        expected.update(stage["source"]["protocol_path"] for stage in definitions["stages"])
+        self.assertLessEqual(expected, {row["path"] for row in frozen["source_files"]})
+        real_git = orchestration.subprocess.check_output
+        for dirty in (
+            "research/experiment-publication-plan.md",
+            "conductor/tracks/t05-multiomics/spec.md",
+            "research/datasets.md",
+        ):
+            with self.subTest(path=dirty):
+
+                def observed_git(command, *, dirty=dirty, **kwargs):
+                    if command[:3] == ["git", "status", "--porcelain"]:
+                        return f" M {dirty}\n" if dirty in command else ""
+                    return real_git(command, **kwargs)
+
+                with (
+                    patch.dict(os.environ, {"GITHUB_ACTIONS": "true"}),
+                    patch.object(
+                        orchestration.subprocess, "check_output", side_effect=observed_git
+                    ),
+                    self.assertRaisesRegex(ValueError, "hosted source tree differs"),
+                ):
+                    self.freeze()
 
     def test_actual_public_run_seals_existing_artifacts_and_separate_index(self):
         frozen = self.read(self.run_dir / "frozen-inventory.json")

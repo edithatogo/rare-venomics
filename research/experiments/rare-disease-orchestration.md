@@ -34,6 +34,23 @@ digest. Record immutable Hub revisions where their receiving evidence exists.
 An unverified release registration is not a file-receipt claim. Do not resolve
 mutable `main` references again midway through an attempt.
 
+The original whole-release receipt keeps its complete success or failure.
+Separately typed cohort receipts verify each accession's complete registered
+payload subset together with every shared release control. Shared controls
+include unscoped retained review/intake records, NOTICE, the generated manifest
+and the original provenance record with its full object list. A missing optional
+EPIC archive therefore does not block independently verified Kabuki archives in
+the same release. A failed shared control still holds every affected cohort.
+The same rule separates required Sotos/Weaver files from unrelated payloads in
+their shared release. No failed release is relabelled as complete.
+
+The cohort inspector reuses the existing read-only transport and publisher
+verification functions at the same immutable revision. Selected source archives
+require verifiable LFS metadata, so the public planning lane does not fetch them.
+It retains the original whole-release receipt beside the scoped observations.
+Narrowed receipts must match the chosen source revision; legacy complete verified
+release receipts remain reusable under their original exact manifest bindings.
+
 Use [the existing arrival plan][pipeline], [source dispositions][sources] and
 their registered release manifests. Keep missing files, unknown receiving
 identities, held rights and failed checks visible. No ad hoc source acquisition,
@@ -107,6 +124,9 @@ Each track receives a versioned input plan and a completed, held, failed or
 dry-run outcome. Required input, provenance, design, independence or numerical
 check failures stop that track with a specific reason; they do not admit a
 reduced analysis implicitly. Dependent tracks retain their upstream reason.
+Both the selected40 replay gate and each study's input gate use the separately
+verified cohort arrivals, so an optional-only payload fault cannot regain global
+blocking force later in the workflow.
 
 At the reviewed 18 December source snapshot, `T02.ready` is complete, but
 `T02.results` remains `in_progress` for broader regional/pathway and P1 work.
@@ -138,10 +158,14 @@ No executable command is accepted from an input inventory. To inspect the
 registered immutable releases, then freeze and evaluate the existing graph:
 
 ```sh
+catalogue=research/qualification/methylation-catalogue-2026-12-18
+catalogue_sha=0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py inventory --out /tmp/rd-inventory.json
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py run --hub-inventory /tmp/rd-inventory.json \
+  --catalogue "$catalogue/reconciliation.json" \
+  --catalogue-sha256 "$catalogue_sha" \
   --out /tmp/rd-dry-run
 ```
 
@@ -172,6 +196,17 @@ immutable output manifest. Its finalizer receives the existing scheduler's
 output, then builds a derived index outside that run. A private public-status
 projection contains no private numerical tables and cannot certify unseen
 native results or graph-driven scientific admission.
+
+Local sample declarations can retain the existing source-reported recruitment
+tier without inventing participant or specimen identities. When those identity
+links are unavailable, structural design review requires an explicit
+`source_recruitment_unit_id`, its `source_recruitment_evidence_sha256`, a
+verified `source_assay_binding_status` and its `source_assay_binding_sha256`.
+These fields accompany the existing admission, QC and immutable file evidence;
+the label `source_reported` alone is insufficient. No private identity edges
+are created from a recruitment unit. Duplicate units, known overlap and
+uncertain links remain held. Restricted sample manifests are opened only after
+the execution route and private output destination have been validated.
 
 Completed cohort caches persist below ignored `data/silver` on the selected
 device. They are content-versioned, revalidated and reused only for unchanged
