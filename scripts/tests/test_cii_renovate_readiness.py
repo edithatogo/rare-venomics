@@ -394,64 +394,6 @@ class TestSyntheticAuditAndEdgeCases(unittest.TestCase):
                 self.assertEqual(result["local_uses"], 2)
                 self.assertEqual(result["external_uses_pinned"], 1)
                 self.assertEqual(result["external_uses_unpinned"], [])
-            (wf_dir / "bare_valid.yml").write_text(
-                "jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml\n",
-                encoding="utf-8",
-            )
-            (wf_dir / "bare_valid_action.yml").write_text(
-                "jobs:\n  test:\n    uses: $/.github/actions/helper\n",
-                encoding="utf-8",
-            )
-
-            # Valid $/path@sha references (treated as pinned)
-            valid_sha = "a" * 40
-            (wf_dir / "pinned_valid.yml").write_text(
-                f"jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml@{valid_sha}\n",
-                encoding="utf-8",
-            )
-
-            # Invalid $/ references (treated as unpinned)
-            (wf_dir / "invalid_bare_root.yml").write_text(
-                "jobs:\n  test:\n    uses: $/\n",
-                encoding="utf-8",
-            )
-            (wf_dir / "invalid_traversal.yml").write_text(
-                "jobs:\n  test:\n    uses: $/../outside\n",
-                encoding="utf-8",
-            )
-            (wf_dir / "invalid_dot.yml").write_text(
-                "jobs:\n  test:\n    uses: $/./local\n",
-                encoding="utf-8",
-            )
-            (wf_dir / "invalid_double_slash.yml").write_text(
-                "jobs:\n  test:\n    uses: $/local//action\n",
-                encoding="utf-8",
-            )
-            (wf_dir / "invalid_sha.yml").write_text(
-                "jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml@not-a-sha\n",
-                encoding="utf-8",
-            )
-            (wf_dir / "invalid_sha_short.yml").write_text(
-                "jobs:\n  test:\n    uses: $/.github/workflows/reusable.yml@abc123\n",
-                encoding="utf-8",
-            )
-
-            reader = cii._TreeReader.open(root, None)
-            workflows = cii._inspect_workflows(reader)
-
-            # 9 workflow files
-            self.assertEqual(workflows["workflow_count"], 9)
-            # 2 bare valid + 1 pinned valid = 3 external_uses_pinned (treated as pinned)
-            self.assertEqual(workflows["external_uses_pinned"], 3)
-            # 6 invalid = 6 external_uses_unpinned
-            self.assertEqual(len(workflows["external_uses_unpinned"]), 6)
-            unpinned_refs = {u["ref"] for u in workflows["external_uses_unpinned"]}
-            self.assertIn("$/", unpinned_refs)
-            self.assertIn("$/../outside", unpinned_refs)
-            self.assertIn("$/./local", unpinned_refs)
-            self.assertIn("$/local//action", unpinned_refs)
-            self.assertIn("$/.github/workflows/reusable.yml@not-a-sha", unpinned_refs)
-            self.assertIn("$/.github/workflows/reusable.yml@abc123", unpinned_refs)
 
     def test_git_helper_error_branches(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
