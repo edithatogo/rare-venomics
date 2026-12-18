@@ -32,7 +32,7 @@ layered graph exist before scaling automated analyses.
 
 ## Phase 3 — Modular 4-workflow spine (`T00.modular_workflows`)
 
-- [ ] Stand up reusable `workflow_call` modules (`_discovery-intake`,
+- [x] Stand up reusable `workflow_call` modules (`_discovery-intake`,
   `_hf-backup`, `_graphrag-build`, `_analysis-tranche`) using `$/`
   self-repository references.
 - [ ] Consolidate redundant single-purpose workflows onto the four modules and
