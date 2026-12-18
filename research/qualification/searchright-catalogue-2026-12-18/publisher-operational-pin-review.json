@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-18",
+  "reviewer": "/root/rare_venomics_audit",
+  "kind": "actual_local_integration_checks_and_bounded_repair",
+  "receiving_base": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+  "candidate_state": "uncommitted_working_tree",
+  "initial_failure": {
+    "command": "TMPDIR=/dev/shm PYTHONWARNINGS=error tools/hf-release/.venv/bin/python -m unittest discover -s tools/hf-release/tests -p 'test_publisher*.py'",
+    "tests": 47,
+    "errors": 1,
+    "case": "MetadataVerifierReceiptContract.test_invalid_revision_cannot_overwrite_inputs_or_follow_symlinks, safe_output",
+    "observed_error": "FileNotFoundError for the expected safe failure receipt",
+    "diagnosis": "The active metadata verifier correctly rejected changed publisher bytes before marking its receipt destination safe, because its operational reviewed-publisher pin still selected the previous implementation."
+  },
+  "operational_pin_repair": {
+    "path": "research/releases/2026-11-22/hub-staging/verify-metadata.py",
+    "prior_operational_pin": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "reviewed_operational_pin": "c97fe6762ff9232a765afe460b74434fdf3ac66633d3330fb0a480dd912e7121",
+    "historical_baseline_pin_unchanged": "1641709238710f6496b3fed1d8983aa9fa3f867cc50cd68753df69a85a447aea",
+    "ast_comparison": "Compared the complete verifier AST against HEAD after replacing only the REVIEWED_PUBLISHER_SHA256 constant in the original AST. The resulting ASTs were identical.",
+    "prior_accepted_pattern": "research/qualification/venomics-curation-2026-12-11/reviews/publisher-extension-review.md",
+    "scope": "Only the mutable operational reviewed-publisher constant advanced. Historical baseline source, release manifest and historical receipt hashes were not changed; no verifier condition was bypassed or relaxed."
+  },
+  "additional_repairs_and_guards": [
+    "The publisher CLI receipt now takes the validated manifest's source_repository while preserving the historical default. The existing alias test calls the real publisher main function for both canonical and legacy-default manifests and checks the resulting receipts.",
+    "The new strict-gate regression checks the complete conjunction of successful strict/discovery prerequisites and exact repository/main identity, including the deliberate always() route for an unrelated input publisher failure or skip. It checks read-only discovery, same-run artifact selection and current-main requalification before OIDC publication."
+  ],
+  "files": {
+    "scripts/tests/test_publisher_strict_gate.py": "6537ce134624a0ad2eb814080a0f18dbb3f30d23634a5a18e9e3f4a5e65e4f93",
+    "tools/hf-release/publisher.py": "c97fe6762ff9232a765afe460b74434fdf3ac66633d3330fb0a480dd912e7121",
+    "tools/hf-release/tests/test_catalogue_publication.py": "05af4f0a96b7950b02892fce2c42a3c69e240c808570d2b7e2da03ce1938dbdc",
+    "research/releases/2026-11-22/hub-staging/verify-metadata.py": "d89ec49371df8a19e3d9dd1e7758c29dc4ae1d5c40508aac5ab8a4b894268f41",
+    ".github/workflows/publish-hf.yml": "a633435a0f626c9ab8cbc0674c56b6df50978e2e1ee8f600dd40443bebe4892d",
+    ".github/workflows/catalogue-source-refresh.yml": "6b23e9d22bcc4126a1aab9b9805784419811b9f34be7fb7f5b74836ddf54e948"
+  },
+  "test_environment": {
+    "TMPDIR": "/dev/shm",
+    "PYTHONWARNINGS": "error"
+  },
+  "passing_test_commands": [
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p test_searchright_catalogue_receive.py",
+      "tests": 16,
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p test_experiment_pipeline.py",
+      "tests": 22,
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s tools/hf-release/tests -p test_catalogue_publication.py",
+      "tests": 13,
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s tools/hf-release/tests -p 'test_publisher*.py'",
+      "tests": 47,
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s tools/hf-release/tests -p test_verifier_pins.py",
+      "tests": 4,
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s tools/hf-release/tests -p test_metadata_verification.py",
+      "tests": 14,
+      "exit_code": 0
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/python -m unittest discover -s scripts/tests -p 'test_publisher*.py'",
+      "tests": 18,
+      "exit_code": 0
+    }
+  ],
+  "passing_static_commands": [
+    "tools/hf-release/.venv/bin/ruff check scripts/searchright_catalogue_receive.py scripts/tests/test_searchright_catalogue_receive.py scripts/experiment_pipeline.py scripts/tests/test_publisher_strict_gate.py tools/hf-release/catalogue.py tools/hf-release/publisher.py tools/hf-release/tests/test_catalogue_publication.py",
+    "tools/hf-release/.venv/bin/ruff format --check scripts/searchright_catalogue_receive.py scripts/tests/test_searchright_catalogue_receive.py scripts/experiment_pipeline.py scripts/tests/test_publisher_strict_gate.py tools/hf-release/catalogue.py tools/hf-release/publisher.py tools/hf-release/tests/test_catalogue_publication.py",
+    "NODE_OPTIONS='--max-old-space-size=384' tools/hf-release/.venv/bin/pyright scripts/searchright_catalogue_receive.py scripts/experiment_pipeline.py scripts/publisher_strict_gate.py tools/hf-release/catalogue.py tools/hf-release/publisher.py",
+    "tools/hf-release/.venv/bin/ruff check scripts/tests/test_publisher_strict_gate.py tools/hf-release/publisher.py tools/hf-release/tests/test_catalogue_publication.py research/releases/2026-11-22/hub-staging/verify-metadata.py",
+    "NODE_OPTIONS='--max-old-space-size=384' tools/hf-release/.venv/bin/pyright tools/hf-release/publisher.py research/releases/2026-11-22/hub-staging/verify-metadata.py"
+  ],
+  "interpretation": "All 134 selected tests pass after the operational-pin repair. Earlier successful receiver/experiment checks were not rerun merely for the non-overlapping main fast-forward. Changed publisher/verifier/authority and receipt paths were rerun. Static checks were repeated on the repaired production paths; all reported zero errors.",
+  "limitations": [
+    "The tests use synthetic inputs and fake Hub transport; no public transfer or live source coverage is established.",
+    "The real Rust producer-export handoff, full native verification, installed-hook replay, hosted checks and receiving-main evidence remain separate integration gates."
+  ],
+  "scientific_admission": false,
+  "remote_mutations": false
+}

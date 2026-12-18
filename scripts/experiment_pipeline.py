@@ -133,11 +133,12 @@ def regular(root: Path, name: str) -> Path:
     return path
 
 
-def load(path: Path) -> tuple[Record, bytes]:
+def load(path: Path, max_bytes: int = MAX_JSON) -> tuple[Record, bytes]:
     require(path.resolve(strict=True) == path.absolute() and path.is_file(), "invalid JSON file")
+    require(type(max_bytes) is int and 0 < max_bytes <= 32 * 1024 * 1024, "invalid JSON budget")
     with path.open("rb") as stream:
-        raw = stream.read(MAX_JSON + 1)
-    require(len(raw) <= MAX_JSON, "JSON exceeds size limit")
+        raw = stream.read(max_bytes + 1)
+    require(len(raw) <= max_bytes, "JSON exceeds size limit")
     value: object = json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
     return mapping(value), raw
 

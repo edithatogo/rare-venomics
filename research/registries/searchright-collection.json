@@ -1,0 +1,147 @@
+{
+  "schema_version": "org.searchright.dataset-collection-manifest.v1",
+  "collection_id": "rare-disease-catalogue",
+  "profile_id": "biomedical-datasets-v1",
+  "requests": [
+    {
+      "request_id": "omicsdi-kabuki",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "Kabuki",
+      "page_size": 50
+    },
+    {
+      "request_id": "omicsdi-sotos",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "Sotos",
+      "page_size": 50
+    },
+    {
+      "request_id": "omicsdi-adnp",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "ADNP",
+      "page_size": 50
+    },
+    {
+      "request_id": "omicsdi-fabry",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "Fabry",
+      "page_size": 50
+    },
+    {
+      "request_id": "omicsdi-gaucher",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "Gaucher",
+      "page_size": 50
+    },
+    {
+      "request_id": "omicsdi-niemann-pick",
+      "provider_id": "omicsdi",
+      "source_label": "OmicsDI",
+      "native_query": "Niemann Pick",
+      "page_size": 50
+    },
+    {
+      "request_id": "geo-kabuki",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "Kabuki AND gse[Entry Type]",
+      "page_size": 50
+    },
+    {
+      "request_id": "geo-sotos",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "Sotos AND gse[Entry Type]",
+      "page_size": 50
+    },
+    {
+      "request_id": "geo-adnp",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "ADNP AND gse[Entry Type]",
+      "page_size": 50
+    },
+    {
+      "request_id": "geo-fabry",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "Fabry AND gse[Entry Type]",
+      "page_size": 50
+    },
+    {
+      "request_id": "geo-gaucher",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "Gaucher AND gse[Entry Type]",
+      "page_size": 50
+    },
+    {
+      "request_id": "geo-niemann-pick",
+      "provider_id": "geo",
+      "source_label": "NCBI GEO DataSets",
+      "native_query": "Niemann Pick AND gse[Entry Type]",
+      "page_size": 50
+    },
+    {
+      "request_id": "datacite-kabuki",
+      "provider_id": "datacite",
+      "source_label": "DataCite",
+      "native_query": "Kabuki",
+      "page_size": 50
+    },
+    {
+      "request_id": "datacite-sotos",
+      "provider_id": "datacite",
+      "source_label": "DataCite",
+      "native_query": "Sotos",
+      "page_size": 50
+    },
+    {
+      "request_id": "datacite-adnp",
+      "provider_id": "datacite",
+      "source_label": "DataCite",
+      "native_query": "ADNP",
+      "page_size": 50
+    },
+    {
+      "request_id": "datacite-fabry",
+      "provider_id": "datacite",
+      "source_label": "DataCite",
+      "native_query": "Fabry",
+      "page_size": 50
+    },
+    {
+      "request_id": "datacite-gaucher",
+      "provider_id": "datacite",
+      "source_label": "DataCite",
+      "native_query": "Gaucher",
+      "page_size": 50
+    },
+    {
+      "request_id": "datacite-niemann-pick",
+      "provider_id": "datacite",
+      "source_label": "DataCite",
+      "native_query": "Niemann Pick",
+      "page_size": 50
+    }
+  ],
+  "policy": {
+    "live_enabled": true,
+    "max_records": 500,
+    "max_pages": 10,
+    "timeout_seconds": 30,
+    "total_timeout_seconds": 120,
+    "max_retries": 2,
+    "min_interval_ms": 400,
+    "retry_base_delay_ms": 1000,
+    "retry_max_delay_ms": 10000,
+    "max_response_bytes": 2097152,
+    "replay_enabled": false,
+    "cache_write_enabled": false
+  }
+}

@@ -1,0 +1,670 @@
+"""Receive pinned Searchright metadata through the existing catalogue boundary.
+
+This offline projection never fetches source URLs, resolves biological identity,
+downloads molecular files, or admits a scientific analysis.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+
+from experiment_pipeline import (
+    Record,
+    canonical,
+    digest,
+    identifier,
+    load,
+    mapping,
+    regular,
+    require,
+    sequence,
+    sha,
+    text,
+)
+
+SCHEMA = "org.searchright.dataset-collection.v1"
+ROOT = Path(__file__).resolve().parents[1]
+COLLECTION_PATH = "research/registries/searchright-collection.json"
+MAX_EXPORT = 32 * 1024 * 1024
+HUB_REPOSITORY = "edithatogo/rare-omics-atlas"
+PREFIX = "silver/catalogue/searchright"
+OUTPUTS = (
+    "source-export.json",
+    "filter-profile.json",
+    "collection-profile.json",
+    "catalogue.jsonl",
+    "sources.json",
+    "accessions.json",
+    "receipt.json",
+)
+PROFILE_FIELDS = {
+    "schema_version",
+    "profile_id",
+    "collection_profile_id",
+    "collection_manifest",
+    "producer_revision",
+    "taxonomy_ids",
+    "organism_labels",
+    "terms_any",
+    "exclude_terms",
+    "exclude_accessions",
+}
+RECORD_FIELDS = {
+    "schema_version",
+    "record_id",
+    "source_receipt_id",
+    "native_id",
+    "kind",
+    "identifiers",
+    "title",
+    "abstract_text",
+    "authors",
+    "container_title",
+    "publication_year",
+    "publication_date",
+    "languages",
+    "subjects",
+    "urls",
+    "provider_metadata",
+}
+METADATA_FIELDS = {
+    "source",
+    "accession",
+    "taxonomy_ids",
+    "rights_status",
+    "file_availability",
+    "related_identifiers",
+    "version",
+    "metadata_updated_at",
+    "metadata_created_at",
+    "entry_type",
+    "assay_type",
+    "organism_label",
+    "reported_platform_ids",
+    "reported_sample_count",
+    "sample_count_unit",
+    "source_query_translation",
+    "assay_labels",
+}
+RECEIPT_FIELDS = (
+    "schema_version",
+    "receipt_id",
+    "review_id",
+    "run_id",
+    "provider_id",
+    "source_label",
+    "strategy_id",
+    "query_hash",
+    "executed_at",
+    "records_retrieved",
+    "pages_retrieved",
+    "execution_mode",
+    "endpoint",
+    "policy",
+    "provider_version",
+    "compiler_version",
+    "result_digest",
+    "cache_hits",
+    "cache_writes",
+    "warnings",
+)
+METADATA_BASIS = (
+    "Reviewed project-authored factual dataset catalogue projection; source attribution and "
+    "source-declared relationships retained. Underlying data rights remain unverified; "
+    "no article abstracts, raw API responses, participant attributes or molecular files selected."
+)
+
+
+def label(value: object, limit: int = 4096) -> str:
+    result = text(value)
+    require(bool(result.strip()) and len(result) <= limit and "\x00" not in result, "invalid text")
+    return result
+
+
+def labels(value: object) -> list[str]:
+    result = [label(item) for item in sequence(value)]
+    require(len(result) == len(set(result)), "duplicate text value")
+    return result
+
+
+def count(value: object) -> int:
+    require(type(value) is int and 0 <= value <= 100_000, "invalid count")
+    return int(str(value))
+
+
+def timestamp(value: object) -> str:
+    result = label(value, 64)
+    require(datetime.fromisoformat(result).utcoffset() is not None, "timestamp needs timezone")
+    return result
+
+
+def source_rows(value: object, collection: Record) -> tuple[list[Record], dict[str, Record]]:
+    items = sequence(value)
+    approved = [mapping(item) for item in sequence(collection["requests"])]
+    expected = {label(item["request_id"]): item for item in approved}
+    require(0 < len(items) == len(expected) == len(approved) <= 32, "invalid source inventory size")
+    rows: list[Record] = []
+    by_receipt: dict[str, Record] = {}
+    requests: set[str] = set()
+    for item in items:
+        source = mapping(
+            item,
+            {
+                "request_id",
+                "provider_id",
+                "source_label",
+                "native_query",
+                "request",
+                "status",
+                "receipt",
+                "error_code",
+            },
+        )
+        request_id = label(source["request_id"])
+        require(
+            request_id in expected and request_id not in requests,
+            "unknown or duplicate source request",
+        )
+        requests.add(request_id)
+        provider = label(source["provider_id"])
+        source_label = label(source["source_label"])
+        query = label(source["native_query"], 16_384)
+        request = mapping(
+            source["request"],
+            {
+                "review_id",
+                "run_id",
+                "strategy",
+                "cursor",
+                "page_size",
+                "policy",
+            },
+        )
+        strategy = mapping(
+            request["strategy"],
+            {
+                "schema_version",
+                "strategy_id",
+                "dialect",
+                "query",
+                "warnings",
+                "fidelity",
+                "review_required",
+                "loss_codes",
+                "compilation_hash",
+                "compiler_version",
+            },
+        )
+        selected = expected[request_id]
+        require(
+            provider == selected["provider_id"]
+            and source_label == selected["source_label"]
+            and query == strategy["query"] == selected["native_query"]
+            and request["policy"] == collection["policy"]
+            and request["review_id"] == collection["profile_id"]
+            and request["run_id"] == collection["collection_id"]
+            and request["page_size"] == selected["page_size"]
+            and request["cursor"] is None
+            and strategy["strategy_id"] == request_id,
+            "source request differs from reviewed collection",
+        )
+        require(
+            strategy["schema_version"] == "org.searchright.compiled-strategy.v1"
+            and strategy["dialect"] == {"custom": f"{provider}.native"}
+            and strategy["fidelity"] == "exact"
+            and strategy["review_required"] is False
+            and strategy["loss_codes"] == [],
+            "invalid native strategy declaration",
+        )
+        sha(strategy["compilation_hash"])
+        for warning in sequence(strategy["warnings"]):
+            warning = mapping(warning, {"code", "message", "review_required"})
+            label(warning["code"])
+            label(warning["message"])
+            require(warning["review_required"] is False, "strategy warning requires review")
+        status = source["status"]
+        require(status in ("complete", "partial", "failed"), "unknown source status")
+        error = source.get("error_code")
+        require(
+            error is None or re.fullmatch(r"[A-Za-z0-9_.:-]+", label(error, 128)) is not None,
+            "invalid error code",
+        )
+        receipt: Record | None = None
+        if status == "failed":
+            require(
+                source["receipt"] is None and error is not None, "failed source needs its error"
+            )
+        else:
+            original = mapping(source["receipt"], set(RECEIPT_FIELDS))
+            receipt = {key: original[key] for key in RECEIPT_FIELDS}
+            require(
+                receipt["schema_version"] == "org.searchright.source-receipt.v1"
+                and receipt["provider_id"] == provider
+                and receipt["source_label"] == source_label
+                and receipt["review_id"] == request["review_id"]
+                and receipt["run_id"] == request["run_id"]
+                and receipt["strategy_id"] == strategy["strategy_id"]
+                and receipt["compiler_version"] == strategy["compiler_version"]
+                and receipt["policy"] == request["policy"],
+                "source receipt binding mismatch",
+            )
+            receipt_id = label(receipt["receipt_id"])
+            require(receipt_id not in by_receipt, "duplicate source receipt")
+            for key in ("records_retrieved", "pages_retrieved", "cache_hits", "cache_writes"):
+                count(receipt[key])
+            sha(receipt["query_hash"])
+            sha(receipt["result_digest"])
+            timestamp(receipt["executed_at"])
+            labels(receipt["warnings"])
+            label(receipt["execution_mode"])
+            label(receipt["provider_version"])
+            if receipt["endpoint"] is not None:
+                label(receipt["endpoint"])
+            require(error is None, "successful source has an error")
+        row: Record = {
+            "request_id": request_id,
+            "provider_id": provider,
+            "source_label": source_label,
+            "native_query": query,
+            "status": status,
+            "error_code": error,
+            "request": {
+                "review_id": label(request["review_id"]),
+                "run_id": label(request["run_id"]),
+                "strategy_id": label(strategy["strategy_id"]),
+                "compilation_hash": label(strategy["compilation_hash"]),
+                "compiler_version": label(strategy["compiler_version"]),
+                "page_size": count(request["page_size"]),
+                "policy": mapping(request["policy"]),
+            },
+            "receipt": receipt,
+        }
+        rows.append(row)
+        if receipt is not None:
+            by_receipt[label(receipt["receipt_id"])] = row
+    return rows, by_receipt
+
+
+def project(record: Record, source: Record, profile: Record) -> Record:
+    mapping(record, RECORD_FIELDS)
+    require(
+        record["schema_version"] == "org.searchright.bibliographic-record.v1",
+        "unsupported bibliographic record schema",
+    )
+    metadata = mapping(record["provider_metadata"])
+    require(metadata.keys() <= METADATA_FIELDS, "unexpected provider metadata in public export")
+    require(
+        record["abstract_text"] is None
+        and record["authors"] == []
+        and record["container_title"] is None
+        and record["languages"] == []
+        and record["publication_year"] is None
+        and record["publication_date"] is None,
+        "unsupported descriptive or personal fields in public export",
+    )
+    identifiers = mapping(
+        record["identifiers"],
+        {
+            "doi",
+            "pmid",
+            "pmcid",
+            "trial_registration",
+            "openalex",
+            "isbn",
+            "other",
+        },
+    )
+    require(
+        all(
+            identifiers[key] is None
+            for key in ("pmid", "pmcid", "trial_registration", "openalex", "isbn")
+        ),
+        "publication identifiers must remain explicit dataset relationships",
+    )
+    if identifiers["doi"] is not None:
+        label(identifiers["doi"])
+    other_identifiers = mapping(identifiers["other"])
+    require(len(other_identifiers) <= 8, "too many native identifiers")
+    for key, value in other_identifiers.items():
+        label(key)
+        label(value)
+    if record["kind"] != "dataset":
+        label(mapping(record["kind"], {"other"})["other"])
+    namespace = label(metadata["source"])
+    accession = label(metadata["accession"])
+    require(
+        record["native_id"] == accession
+        and (source["provider_id"] == "omicsdi" or source["provider_id"] == namespace),
+        "dataset native identity or source namespace differs",
+    )
+    if source["provider_id"] == "datacite":
+        require(identifiers["doi"] == accession, "DataCite DOI differs from dataset identity")
+    title = label(record["title"], 16_384)
+    subjects = labels(record.get("subjects", []))
+    assay_labels = [label(item) for item in sequence(metadata.get("assay_labels", []))]
+    require(len(assay_labels) <= 32, "too many source assay labels")
+    taxids = labels(metadata["taxonomy_ids"])
+    require(all(re.fullmatch(r"[1-9][0-9]*", taxid) for taxid in taxids), "invalid taxonomy ID")
+    require(
+        metadata["rights_status"] == metadata["file_availability"] == "unverified",
+        "discovery metadata cannot supply file or rights clearance",
+    )
+    relations = [
+        {
+            key: label(mapping(item, {"relation_type", "identifier_type", "identifier"})[key])
+            for key in ("relation_type", "identifier_type", "identifier")
+        }
+        for item in sequence(metadata.get("related_identifiers", []))
+    ]
+    version = metadata.get("version")
+    require(version is None or bool(label(version)), "invalid source version")
+    source_metadata: Record = {}
+    for field in (
+        "metadata_updated_at",
+        "metadata_created_at",
+        "entry_type",
+        "assay_type",
+        "organism_label",
+        "reported_platform_ids",
+        "source_query_translation",
+    ):
+        if field in metadata:
+            value = text(metadata[field])
+            require(len(value) <= 16_384 and "\x00" not in value, "invalid source metadata")
+            source_metadata[field] = value
+    if "reported_sample_count" in metadata:
+        value = metadata["reported_sample_count"]
+        require(type(value) is int and int(str(value)) >= 0, "invalid source sample count")
+        require(metadata.get("sample_count_unit") == "source_samples", "invalid sample count unit")
+        source_metadata["reported_sample_count"] = value
+        source_metadata["sample_count_unit"] = "source_samples"
+    else:
+        require("sample_count_unit" not in metadata, "sample count unit without count")
+    search_text = " ".join(
+        [title, *subjects, *assay_labels, text(source_metadata.get("assay_type", ""))]
+    ).casefold()
+    terms = labels(profile["terms_any"])
+    matches = [term for term in terms if term.casefold() in search_text]
+    reasons: list[str] = []
+    if record["kind"] != "dataset":
+        reasons.append("not_a_dataset_record")
+    if accession in labels(profile["exclude_accessions"]):
+        reasons.append("excluded_accession")
+    if terms and not matches:
+        reasons.append("required_text_not_found")
+    if any(term.casefold() in search_text for term in labels(profile["exclude_terms"])):
+        reasons.append("excluded_text_found")
+    wanted_taxids = set(labels(profile["taxonomy_ids"]))
+    wanted_organisms = {value.casefold() for value in labels(profile["organism_labels"])}
+    organism = text(source_metadata.get("organism_label", "")).strip().casefold()
+    matched_taxid = bool(wanted_taxids.intersection(taxids))
+    matched_organism = organism in wanted_organisms
+    matched_taxonomy = matched_taxid or matched_organism
+    constrained_taxonomy = bool(wanted_taxids or wanted_organisms)
+    if constrained_taxonomy and (taxids or organism) and not matched_taxonomy:
+        reasons.append("taxonomy_outside_profile")
+    excluded = bool(reasons)
+    if (
+        wanted_taxids
+        and wanted_organisms
+        and taxids
+        and organism
+        and matched_taxid != matched_organism
+    ):
+        reasons.append("taxonomy_assertions_disagree")
+    if constrained_taxonomy and not taxids and not organism:
+        reasons.append("taxonomy_unreported")
+    if source["status"] != "complete":
+        reasons.append("source_incomplete")
+    status = "excluded" if excluded else "held" if reasons else "candidate"
+    return {
+        "record_id": label(record["record_id"]),
+        "source_receipt_id": label(record["source_receipt_id"]),
+        "request_id": source["request_id"],
+        "provider_id": source["provider_id"],
+        "native_id": label(record["native_id"]),
+        "kind": record["kind"],
+        "source": namespace,
+        "accession": accession,
+        "title": title,
+        "subjects": subjects,
+        "assay_labels": assay_labels,
+        "taxonomy_ids": taxids,
+        "urls": labels(record.get("urls", [])),
+        "related_identifiers": relations,
+        "source_metadata": source_metadata,
+        "version": version,
+        "relationship_status": "source_reported_unverified",
+        "rights_status": "unverified",
+        "file_availability": "unverified",
+        "selection": status,
+        "reasons": reasons,
+        "matched_terms": matches,
+        "scientific_admission": False,
+    }
+
+
+def receive(
+    export_path: Path,
+    export_sha256: str,
+    producer_revision: str,
+    profile_path: Path,
+    source_revision: str,
+    output_dir: Path,
+    *,
+    repository_root: Path | None = None,
+) -> Record:
+    """Validate one exact export and write or replay a fixed metadata snapshot."""
+    export, raw = load(export_path, max_bytes=MAX_EXPORT)
+    mapping(
+        export,
+        {
+            "schema_version",
+            "collection_id",
+            "profile_id",
+            "producer_revision",
+            "generated_at",
+            "scientific_admission",
+            "sources",
+            "records",
+        },
+    )
+    require(digest(raw) == sha(export_sha256), "export SHA-256 mismatch")
+    require(
+        export["schema_version"] == SCHEMA
+        and export["scientific_admission"] is False
+        and export["producer_revision"] == sha(producer_revision, 40),
+        "export schema, admission or producer revision differs",
+    )
+    profile, profile_raw = load(profile_path)
+    mapping(profile, PROFILE_FIELDS)
+    require(
+        type(profile["schema_version"]) is int and profile["schema_version"] == 1,
+        "invalid profile schema",
+    )
+    profile_id = identifier(profile["profile_id"])
+    require(
+        profile["producer_revision"] == producer_revision
+        and profile["collection_manifest"] == COLLECTION_PATH,
+        "producer revision or collection path differs from reviewed profile",
+    )
+    require(
+        export["profile_id"] == label(profile["collection_profile_id"]),
+        "collection profile differs",
+    )
+    for field in (
+        "taxonomy_ids",
+        "organism_labels",
+        "terms_any",
+        "exclude_terms",
+        "exclude_accessions",
+    ):
+        labels(profile[field])
+    require(
+        all(re.fullmatch(r"[1-9][0-9]*", item) for item in labels(profile["taxonomy_ids"])),
+        "invalid profile taxonomy ID",
+    )
+    collection, collection_raw = load(regular(repository_root or ROOT, COLLECTION_PATH))
+    require(
+        collection["schema_version"] == "org.searchright.dataset-collection-manifest.v1"
+        and collection["profile_id"] == export["profile_id"]
+        and collection["collection_id"] == export["collection_id"],
+        "collection identity differs from reviewed manifest",
+    )
+    sources, receipts = source_rows(export["sources"], collection)
+    records = sequence(export["records"])
+    require(len(records) <= 10_000, "record inventory exceeds limit")
+    rows: list[Record] = []
+    seen: set[tuple[str, str]] = set()
+    received: Counter[str] = Counter()
+    for value in records:
+        record = mapping(value)
+        receipt_id = label(record["source_receipt_id"])
+        identity = (receipt_id, label(record["record_id"]))
+        require(
+            receipt_id in receipts and identity not in seen,
+            "unknown receipt or duplicate observation",
+        )
+        seen.add(identity)
+        received[receipt_id] += 1
+        rows.append(project(record, receipts[receipt_id], profile))
+    for receipt_id, source in receipts.items():
+        require(
+            received[receipt_id] == mapping(source["receipt"])["records_retrieved"],
+            "incomplete exported source inventory",
+        )
+    rows.sort(key=lambda row: (text(row["source_receipt_id"]), text(row["record_id"])))
+    pins: Record = {
+        "export_sha256": export_sha256,
+        "producer_repository": "edithatogo/searchright",
+        "producer_revision": producer_revision,
+        "receiver_repository": "edithatogo/rare-venomics",
+        "source_revision": sha(source_revision, 40),
+        "receiver_sha256": digest(Path(__file__).read_bytes()),
+        "profile_sha256": digest(profile_raw),
+        "collection_manifest_sha256": digest(collection_raw),
+    }
+    snapshot = digest(canonical(pins))
+    candidates = [row for row in rows if row["selection"] == "candidate"]
+    accession_sets = {"geo": set[str](), "pride": set[str]()}
+    for row in candidates:
+        namespace = text(row["source"]).casefold()
+        accession = text(row["accession"])
+        pattern = {"geo": r"GSE[1-9][0-9]*", "pride": r"PXD[0-9]{6,}"}.get(namespace)
+        if pattern is not None and re.fullmatch(pattern, accession):
+            accession_sets[namespace].add(accession)
+    statuses = Counter(text(row["selection"]) for row in rows)
+    source_statuses = Counter(text(row["status"]) for row in sources)
+    receipt: Record = {
+        "schema_version": 1,
+        "status": "received"
+        if source_statuses["complete"] == len(sources)
+        else "received_with_source_holds",
+        "snapshot_id": snapshot,
+        "profile_id": profile_id,
+        "collection_id": label(export["collection_id"]),
+        "collection_profile_id": export["profile_id"],
+        "generated_at": timestamp(export["generated_at"]),
+        "pins": pins,
+        "source_counts": {
+            status: source_statuses[status] for status in ("complete", "partial", "failed")
+        },
+        "observation_count": len(rows),
+        "selection_counts": {
+            status: statuses[status] for status in ("candidate", "held", "excluded")
+        },
+        "distinct_source_accessions": len(
+            {(text(row["source"]), text(row["accession"])) for row in rows}
+        ),
+        "independent_participant_count": None,
+        "scientific_admission": False,
+        "payload_acquisition": False,
+        "publication": False,
+    }
+    accessions: Record = {
+        "schema_version": 1,
+        "purpose": "source_metadata_enrichment_only",
+        "geo": sorted(accession_sets["geo"]),
+        "pride": sorted(accession_sets["pride"]),
+        "scientific_admission": False,
+    }
+    payloads = {
+        "source-export.json": raw,
+        "filter-profile.json": profile_raw,
+        "collection-profile.json": collection_raw,
+        "catalogue.jsonl": b"".join(canonical(row) + b"\n" for row in rows),
+        "sources.json": canonical({"schema_version": 1, "sources": sources}) + b"\n",
+        "accessions.json": canonical(accessions) + b"\n",
+        "receipt.json": canonical(receipt) + b"\n",
+    }
+    prefix = f"{PREFIX}/{profile_id}/{snapshot}"
+    manifest: Record = {
+        "schema_version": 1,
+        "repo_id": HUB_REPOSITORY,
+        "release_id": f"searchright-{snapshot[:48]}",
+        "source_repository": "https://github.com/edithatogo/rare-venomics",
+        "scientific_admission": False,
+        "objects": [
+            {
+                "kind": "metadata",
+                "source_path": name,
+                "path_in_repo": f"{prefix}/{name}",
+                "size_bytes": len(payloads[name]),
+                "sha256": digest(payloads[name]),
+                "redistribution_basis": METADATA_BASIS,
+            }
+            for name in OUTPUTS
+        ],
+    }
+    payloads["manifest.json"] = canonical(manifest) + b"\n"
+    require(output_dir.resolve() == output_dir.absolute(), "linked or aliased output directory")
+    if output_dir.exists():
+        require(
+            output_dir.is_dir() and {path.name for path in output_dir.iterdir()} == payloads.keys(),
+            "output inventory differs",
+        )
+        for name, content in payloads.items():
+            path = output_dir / name
+            require(
+                not path.is_symlink() and path.is_file() and path.read_bytes() == content,
+                "existing snapshot differs",
+            )
+    else:
+        output_dir.mkdir(parents=True)
+        for name, content in payloads.items():
+            (output_dir / name).write_bytes(content)
+    return receipt
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--export", type=Path, required=True)
+    parser.add_argument("--export-sha256", required=True)
+    parser.add_argument("--producer-revision", required=True)
+    parser.add_argument("--profile", type=Path, required=True)
+    parser.add_argument("--source-revision", required=True)
+    parser.add_argument("--output-dir", type=Path, required=True)
+    args = parser.parse_args(argv)
+    try:
+        receipt = receive(
+            args.export,
+            args.export_sha256,
+            args.producer_revision,
+            args.profile,
+            args.source_revision,
+            args.output_dir,
+        )
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        print(json.dumps({"status": "rejected", "reason": str(exc)}))
+        return 2
+    print(json.dumps(receipt, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

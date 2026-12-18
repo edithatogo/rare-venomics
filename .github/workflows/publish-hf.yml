@@ -18,7 +18,7 @@ on:
         required: true
         type: choice
         default: hosted-pipeline
-        options: [hosted-pipeline, hosted-estate, hosted-v01, hosted-assurance, macos-arm64, windows-x64, linux-x64]
+        options: [hosted-pipeline, hosted-catalogue, hosted-estate, hosted-v01, hosted-assurance, macos-arm64, windows-x64, linux-x64]
 permissions:
   contents: read
 concurrency:
@@ -33,7 +33,7 @@ jobs:
       github.ref == 'refs/heads/main' &&
       (github.event_name == 'push' || github.event_name == 'schedule' ||
       (github.event_name == 'workflow_dispatch' &&
-      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance')))
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue' || inputs.target == 'hosted-v01' || inputs.target == 'hosted-estate' || inputs.target == 'hosted-assurance')))
     runs-on: ubuntu-24.04
     timeout-minutes: 50
     permissions:
@@ -68,6 +68,164 @@ jobs:
         with:
           name: publisher-strict-gate-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/publisher-strict-gate.json
+          if-no-files-found: warn
+          retention-days: 14
+
+  catalogue-discovery:
+    needs: strict-gate
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' &&
+      (inputs.target == 'hosted-pipeline' || inputs.target == 'hosted-catalogue')))
+    permissions:
+      contents: read
+    uses: ./.github/workflows/catalogue-source-refresh.yml
+    with:
+      discovery_only: true
+
+  catalogue-native-enrichment:
+    name: Optional native accession metadata
+    needs: [strict-gate, catalogue-discovery]
+    if: >-
+      needs.strict-gate.result == 'success' &&
+      needs.catalogue-discovery.result == 'success' &&
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
+    env:
+      CARGO_BUILD_JOBS: '2'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Read this run's verified candidate inventory
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          name: ${{ needs.catalogue-discovery.outputs.artifact }}
+          path: ${{ runner.temp }}/searchright-native/bundle
+      - name: Enrich a bounded batch through the existing native catalogue
+        env:
+          CARGO_TARGET_DIR: ${{ runner.temp }}/native-catalogue-target
+          CATALOGUE_WORK: ${{ runner.temp }}/searchright-native
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$CATALOGUE_WORK/enrichment"
+          # ponytail: bound this optional batch to 100 new accessions; retain
+          # the remainder explicitly as pending, with no publication dependency.
+          jq --slurpfile registry research/registries/dataset-rights.json \
+            '(.geo + .pride | unique) as $all |
+             ($registry[0].datasets | map(.accession)) as $known |
+             ($all - $known) as $new |
+             {selected: $new[:100], pending: $new[100:],
+              already_registered: ($all - $new), scientific_admission: false}' \
+            "$CATALOGUE_WORK/bundle/accessions.json" > "$CATALOGUE_WORK/enrichment/selection.json"
+          jq '{datasets: [.selected[] | {accession: ., condition: "unverified discovery candidate"}]}' \
+            "$CATALOGUE_WORK/enrichment/selection.json" > "$CATALOGUE_WORK/candidate-registry.json"
+          if test "$(jq '.selected | length' "$CATALOGUE_WORK/enrichment/selection.json")" -eq 0; then
+            jq -n '{status: "not_applicable", reason: "no_new_candidate_accessions", scientific_admission: false}' \
+              > "$CATALOGUE_WORK/enrichment/outcome.json"
+            exit 0
+          fi
+          rustup toolchain install 1.95.0 --profile minimal
+          status=0
+          cargo +1.95.0 run --locked --manifest-path tools/catalogue/Cargo.toml -- \
+            --registry "$CATALOGUE_WORK/candidate-registry.json" \
+            --out "$CATALOGUE_WORK/enrichment/tables" \
+            --cache "$CATALOGUE_WORK/native-cache" --refresh || status=$?
+          jq -n --argjson command_exit "$status" --arg source_revision "$GITHUB_SHA" \
+            '{source_revision: $source_revision, command_exit: $command_exit, scientific_admission: false,
+              status: (if $command_exit == 0 then "metadata_enriched" else "metadata_enrichment_failed" end)}' \
+            > "$CATALOGUE_WORK/enrichment/outcome.json"
+          exit "$status"
+      - name: Retain metadata and explicit pending or failed outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: searchright-native-enrichment-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/searchright-native/enrichment/
+          if-no-files-found: warn
+          retention-days: 14
+
+  hosted-catalogue:
+    # The existing input/output publisher finishes before this writer starts.
+    # Its unrelated source failures cannot block an independently valid catalogue.
+    needs: [strict-gate, catalogue-discovery, hosted-pipeline]
+    if: >-
+      always() && needs.strict-gate.result == 'success' &&
+      needs.catalogue-discovery.result == 'success' &&
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+    env:
+      SOURCE_REVISION: ${{ github.sha }}
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive this run's immutable catalogue artifact
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7
+        with:
+          name: ${{ needs.catalogue-discovery.outputs.artifact }}
+          path: ${{ runner.temp }}/searchright-catalogue-bundle
+      - name: Recheck exact current-main authority
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: >-
+          uv run --no-project --python 3.15.2 python scripts/publisher_strict_gate.py
+          --source-revision "$SOURCE_REVISION"
+          --receipt "$RUNNER_TEMP/catalogue-strict-gate.json"
+      - name: Recompute the reviewed snapshot and publish through the existing client
+        env:
+          HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas
+        shell: bash
+        run: >-
+          uv run --project tools/hf-release --frozen --python 3.15.2 python
+          tools/hf-release/catalogue.py --root .
+          --bundle "$RUNNER_TEMP/searchright-catalogue-bundle"
+          --source-revision "$SOURCE_REVISION"
+          --receipt "$RUNNER_TEMP/searchright-catalogue-publication.json" --upload
+      - name: Retain catalogue publication and authority outcomes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: searchright-catalogue-publication-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/catalogue-strict-gate.json
+            ${{ runner.temp }}/searchright-catalogue-publication.json
           if-no-files-found: warn
           retention-days: 14
 

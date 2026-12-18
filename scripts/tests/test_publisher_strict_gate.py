@@ -328,6 +328,43 @@ class WorkflowGateContractTests(unittest.TestCase):
         self.assertNotIn("legacy-v01:", self.publisher)
         self.assertNotIn("secrets: inherit", self.publisher)
 
+    def test_catalogue_failure_isolation_retains_exact_publication_authority(self):
+        discovery = self.job("catalogue-discovery")
+        self.assertIn("    needs: strict-gate\n", discovery)
+        self.assertIn("    permissions:\n      contents: read\n", discovery)
+        self.assertIn("uses: ./.github/workflows/catalogue-source-refresh.yml", discovery)
+        for authority in ("id-token:", "secrets:", "HF_TOKEN", "HF_OIDC_RESOURCE"):
+            self.assertNotIn(authority, discovery)
+
+        publication = self.job("hosted-catalogue")
+        header = publication.split("    steps:\n", 1)[0]
+        self.assertIn("needs: [strict-gate, catalogue-discovery, hosted-pipeline]", header)
+        # An unrelated input publisher may fail or be skipped; both actual
+        # catalogue prerequisites must still have succeeded before credentials.
+        required_conditions = (
+            "always()",
+            "needs.strict-gate.result == 'success'",
+            "needs.catalogue-discovery.result == 'success'",
+            "github.repository_id == '1467227964'",
+            "github.repository == 'edithatogo/rare-venomics'",
+            "github.ref == 'refs/heads/main'",
+        )
+        condition = re.search(r"^    if: >-\n(.*?)^    runs-on:", header, re.M | re.S)
+        self.assertIsNotNone(condition)
+        assert condition is not None
+        self.assertEqual(" ".join(condition.group(1).split()), " && ".join(required_conditions))
+        self.assertNotIn("needs.hosted-pipeline.result == 'success'", header)
+        self.assertIn("name: ${{ needs.catalogue-discovery.outputs.artifact }}", publication)
+        self.assertNotIn("run-id:", publication)
+        self.assertNotIn("secrets.", publication)
+        recheck = publication.index("scripts/publisher_strict_gate.py")
+        credential = publication.index("HF_OIDC_RESOURCE: datasets/edithatogo/rare-omics-atlas")
+        upload = publication.index("--upload")
+        self.assertLess(recheck, credential)
+        self.assertLess(credential, upload)
+        self.assertIn('--source-revision "$SOURCE_REVISION"', publication[recheck:credential])
+        self.assertIn("SOURCE_REVISION: ${{ github.sha }}", header)
+
     def test_fixed_activations_and_last_moment_main_checks_remain(self):
         v01 = self.job("hosted-v01")
         self.assertIn("4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6", v01)
