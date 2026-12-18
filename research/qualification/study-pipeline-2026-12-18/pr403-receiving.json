@@ -1,0 +1,329 @@
+{
+  "schema_version": 1,
+  "record_type": "PR403_and_receiving_main_hosted_verification",
+  "status": "completed_technical_receiving_with_automatic_metadata_publication_recorded",
+  "observed_at_utc": "2026-12-18 13:39:06 UTC",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 403,
+  "reviewed_head": "3c36413e81367f6627a5f2eb00cae1f3faf150ee",
+  "qualified_base": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+  "merge_candidate": "a2ba80556d7cd295a0a969dde453c9c9f693af14",
+  "receiving_main": "18eef2a87de36568ec97dbaf6132b143f0c41d1b",
+  "reviewed_and_received_tree": "f901da77851a88835c061dc916851d3feab272db",
+  "source_tree_sha256": "98123275536f742dcf846f727a138d67f1a7e99bd2a1beed506e39695499bcc5",
+  "changed_blobs": {
+    "count": 11,
+    "all_match": true
+  },
+  "pr_native_hook": {
+    "run_id": 50303104874,
+    "job_id": 155161912325,
+    "artifact_id": 17229688069,
+    "actual_installed_commit_hook": true,
+    "hook_replay_commit": "598e69c8ebb4d90c0e5103082a430df27a574908",
+    "full_scope": true,
+    "checks_passed": 44,
+    "checks_total": 44,
+    "coverage_base": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+    "source_revision_during_staged_hook": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+    "source_tree_sha256": "98123275536f742dcf846f727a138d67f1a7e99bd2a1beed506e39695499bcc5",
+    "patch_percent": 100,
+    "patch_lines": 51,
+    "patch_missing": 0,
+    "python_summary_percent": 99
+  },
+  "pr_other_qualification": {
+    "workflow_runs_successful": 6,
+    "checks_successful": 19,
+    "T03_T04_stages_passed": 8,
+    "T03_T04_stages_total": 8,
+    "A07_lexical_contracts_passed": 47,
+    "A07_reranked_contracts_passed": 47,
+    "promotion_flags": false
+  },
+  "main_verification": {
+    "run_id": 50304834647,
+    "job_id": 155167794714,
+    "artifact_id": 17231070990,
+    "route": "direct strict verifier on push; actual PR installed-hook evidence retained separately",
+    "checks_passed": 44,
+    "checks_total": 44,
+    "full_scope": true,
+    "omitted_checks": [],
+    "failed_checks": [],
+    "source_revision": "18eef2a87de36568ec97dbaf6132b143f0c41d1b",
+    "dirty_paths": [],
+    "source_tree_sha256": "98123275536f742dcf846f727a138d67f1a7e99bd2a1beed506e39695499bcc5",
+    "patch_percent": 100,
+    "patch_lines": 51,
+    "patch_missing": 0,
+    "python_summary_percent": 99
+  },
+  "main_workflow_outcomes": [
+    {
+      "id": 50304835250,
+      "name": "Repository assurance qualification",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50304834511,
+      "name": "FAIR software advisory assessment",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50304834559,
+      "name": "A07 advisory reranker pilot",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50304834746,
+      "name": "T03-T04 hosted qualification workflow",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50304834520,
+      "name": "Assurance deterministic gates",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50304834876,
+      "name": "Scorecard supply-chain security",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50304834647,
+      "name": "Strict CI",
+      "status": "completed",
+      "conclusion": "success"
+    },
+    {
+      "id": 50304835153,
+      "name": "Publish reviewed medallion release",
+      "status": "completed",
+      "conclusion": "success"
+    }
+  ],
+  "main_check_counts": {
+    "total": 34,
+    "success": 27,
+    "skipped": 7,
+    "failed": 0,
+    "pending": 0
+  },
+  "main_skipped_checks": [
+    {
+      "id": 155172129517,
+      "name": "verify-assurance-release",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 155171945066,
+      "name": "catalogue-discovery / catalogue-metadata",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 155171944095,
+      "name": "catalogue-discovery / fixture-handoff",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 155168779340,
+      "name": "Read-only CPU routing observation",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 155168778602,
+      "name": "Optional title extraction and label comparison",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 155167799997,
+      "name": "publish",
+      "status": "completed",
+      "conclusion": "skipped"
+    },
+    {
+      "id": 155167797343,
+      "name": "dependency-review",
+      "status": "completed",
+      "conclusion": "skipped"
+    }
+  ],
+  "automatic_downstream": {
+    "run_id": 50304835153,
+    "conclusion": "success",
+    "initiated_by_this_agent": false,
+    "registered_inputs": 47,
+    "already_published_verified": 40,
+    "remote_verified": 7,
+    "new_registered_input_publication_receipts": 0,
+    "new_empirical_execution": false,
+    "analysis_disposition": "already_published_verified; execution skip receipt retained",
+    "new_metadata_release": {
+      "release_id": "searchright-df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6",
+      "role": "discovery_catalogue",
+      "status": "published_verified",
+      "hub_parent_commit": "f1fa51cca203ca099798dd8ac5f201b023327475",
+      "hub_commit": "d6ce6599c8ebaecc59d05f26749c751f4235e1d7",
+      "hub_commit_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/d6ce6599c8ebaecc59d05f26749c751f4235e1d7",
+      "objects": 9,
+      "paths": [
+        "silver/catalogue/searchright/human-methylation-candidates/df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6932df1cfbfb12736/source-export.json",
+        "silver/catalogue/searchright/human-methylation-candidates/df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6932df1cfbfb12736/filter-profile.json",
+        "silver/catalogue/searchright/human-methylation-candidates/df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6932df1cfbfb12736/collection-profile.json",
+        "silver/catalogue/searchright/human-methylation-candidates/df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6932df1cfbfb12736/catalogue.jsonl",
+        "silver/catalogue/searchright/human-methylation-candidates/df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6932df1cfbfb12736/sources.json",
+        "silver/catalogue/searchright/human-methylation-candidates/df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6932df1cfbfb12736/accessions.json",
+        "silver/catalogue/searchright/human-methylation-candidates/df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6932df1cfbfb12736/receipt.json",
+        "releases/searchright-df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6/manifest.json",
+        "releases/searchright-df8e2fbeb0617a0af9bd5b2c7105c4439c6147493e8751b6/provenance.json"
+      ],
+      "readback": "The publisher receipt records download_sha256 verification of all nine objects. This receiving independently checks the artifact checksum and internal path/size/hash agreement, without performing a second Hub download.",
+      "scientific_admission": false,
+      "receipt": "automatic-searchright-publication.json"
+    },
+    "receipt": "receiving-main-18eef2a/automatic-publisher-receiving.json"
+  },
+  "external_metadata_transitions": {
+    "draft_to_ready": "Observed draft:false after root created draft:true; no ready action issued by receiving agent. Attribution of ready transition not established.",
+    "auto_merge": "GitHub reported squash auto-merge enabled by edithatogo; merged at 2026-12-18T13:26:42Z. Receiving agent and root issued no merge call.",
+    "no_superseding_PR403_commit": "The earlier proposed guide amendment failed before any write/API mutation. The provisional superseded designation is withdrawn. This final receipt supersedes only earlier pending status observations, not their historical contents."
+  },
+  "held_and_limited": {
+    "official_owner_device_accepted": false,
+    "scientific_admission": false,
+    "empirical_E4_E5_admission": "Unchanged; these code checks and metadata publication do not resolve common regions, covariance, family/split, equivalence margins, tissue/platform confounding or accepted empirical inputs.",
+    "clinical_interpretation": "No new empirical finding is established by this receiving.",
+    "local_verifier": "Earlier local attempts remain failed/held due environment problems; hosted evidence is recorded separately and does not relabel them successful.",
+    "receiving_attempts": "ENOSPC, process argument limit and executor reconnection outcomes are retained; final archive checksum readback passed.",
+    "Hub_readback": "Received publisher receipt records nine-object hash readback; this reviewer independently verified the artifact checksum and internal size/hash agreement, not a second Hub download."
+  },
+  "evidence": [
+    {
+      "path": "candidate-status-correction.json",
+      "bytes": 909,
+      "sha256": "6056481f4d82c810463b4196fdf4bd77bec7a8f9ba666f90b0a23bbd64f82a71"
+    },
+    {
+      "path": "merge-observation.json",
+      "bytes": 6893,
+      "sha256": "1c4a75f668b7b48856f9cf5742e4040cf0d33c129bfee5ec15bac3b87bf98c4c"
+    },
+    {
+      "path": "head-final-statuses.json",
+      "bytes": 17207,
+      "sha256": "98183a3056b1cdae83adcc46459c5dc8038bbd47eb1682e5615bd6110ed4d39c"
+    },
+    {
+      "path": "strict-native-hook-review.json",
+      "bytes": 3080,
+      "sha256": "d3c37915c0c3e3ebe1e1d55fb267ec2fe1a2f127c1ff339643683c5579981f86"
+    },
+    {
+      "path": "pr-hosted-receiving.json",
+      "bytes": 4542,
+      "sha256": "7e2af77af5e8a5d6f80b23584917100f54035dd6086e69fa9ae081889c5d8f9a"
+    },
+    {
+      "path": "receipt.json",
+      "bytes": 18702,
+      "sha256": "a1446f8d1a6ad65a6e342b7400fca1cf02871fbc2cf37d21898c0c0a69f8724b"
+    },
+    {
+      "path": "native-hook.json",
+      "bytes": 235,
+      "sha256": "04bec465200ded383d7f76f9a31cc265d39d95ee6a29eaa318bea44878d921cb"
+    },
+    {
+      "path": "native-hook.log",
+      "bytes": 2839,
+      "sha256": "e19c6ce67c075872227c550e56755a3b3c4af4c90f96bd0b2a9f060d9b2e8618"
+    },
+    {
+      "path": "strict-job-155161912325.log",
+      "bytes": 126304,
+      "sha256": "ced881d2e94ec283b162039ca5414bc175536a07c77ae1789680364492e743d5"
+    },
+    {
+      "path": "pr403-3c364-strict-verification.zip",
+      "bytes": 522922,
+      "sha256": "0b2966a926ab1f8fc12827314f9a780cb8cb944dd30a17bb9158bfeb3eec6b56"
+    },
+    {
+      "path": "t03-t04-artifact-receiving.json",
+      "bytes": 3894,
+      "sha256": "2fa31840118c23a2cc66c992863cee305524e0eaf431dce37f08c389c131cbb3"
+    },
+    {
+      "path": "t03-t04-qualification-receipt.json",
+      "bytes": 6676,
+      "sha256": "c3d0313af9356df245406d885eeb8210cd673bdde75490ab2279a48efb36059a"
+    },
+    {
+      "path": "lexical-evaluation.json",
+      "bytes": 17095,
+      "sha256": "1a600a6a42a3b67a7d9b3ef86c832c6b02c6617ad9bc2657118defa7ee3892a7"
+    },
+    {
+      "path": "reranked-evaluation.json",
+      "bytes": 26035,
+      "sha256": "a30e5526f6ffedf00c5282f22919d1f4ea865f54d45e8954bdb06f8857d9e570"
+    },
+    {
+      "path": "receiving-main-18eef2a/main-strict-receiving.json",
+      "bytes": 4855,
+      "sha256": "d0879d66fd8efc8bbe055a2c88e4f27042dbc54c0ba15fd62da62d4eab0cdce4"
+    },
+    {
+      "path": "receiving-main-18eef2a/receipt.json",
+      "bytes": 17970,
+      "sha256": "0e362c5c5608efa5b941767f5928aa0c7465286329352968adcd25964fe08831"
+    },
+    {
+      "path": "receiving-main-18eef2a/main-18eef2a-strict-verification.zip",
+      "bytes": 520830,
+      "sha256": "3c9bd25ab23e10267aac2d4981789fce60e99f548a83cc04c9e399acdb1d91be"
+    },
+    {
+      "path": "receiving-main-18eef2a/changed-blob-receiving.json",
+      "bytes": 6894,
+      "sha256": "b7ed522ef41309e290f9a7201b1aac09a81f629cf77f6abea55c6aeb3cc9a623"
+    },
+    {
+      "path": "receiving-main-18eef2a/automatic-publisher-receiving.json",
+      "bytes": 9038,
+      "sha256": "d8a8129deea2630dbbbd45b4b64f5a8610f97d83c423a130672a8c0ecf500bbc"
+    },
+    {
+      "path": "receiving-main-18eef2a/automatic-searchright-publication.json",
+      "bytes": 7242,
+      "sha256": "1c4762341b37c7aef922d7c9b9c473852c9c1d9d0b83377447b96f0754011aa0"
+    },
+    {
+      "path": "receiving-main-18eef2a/automatic-pipeline-skip.json",
+      "bytes": 1323,
+      "sha256": "e49db31d19b7f74a23a05b9e82f09b02883c08d4559351e84385653e6711da41"
+    },
+    {
+      "path": "receiving-main-18eef2a/observation-final-133906.json",
+      "bytes": 67426,
+      "sha256": "741d42f0ceac7f33e98abe0795b2e7408a5d02de613547e0d0fae8b036fd761f"
+    },
+    {
+      "path": "receiving-main-18eef2a/local-receiving-attempts.json",
+      "bytes": 1266,
+      "sha256": "39ddd24921ce5c19f70c1e0392c4ce456c994a64a478f6759b6bb0c9d16f5929"
+    }
+  ]
+}

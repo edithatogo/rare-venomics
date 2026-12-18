@@ -1,12 +1,5 @@
 # Rare Venomics
 
-[![Strict CI](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/edithatogo/rare-venomics/actions/workflows/ci.yml)
-[![Repository assurance](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/repository-assurance.yml)
-[![FAIR assessment](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml/badge.svg?branch=main&event=push)](https://github.com/edithatogo/rare-venomics/actions/workflows/fair-software.yml)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/edithatogo/rare-venomics/badge)](https://scorecard.dev/viewer/?uri=github.com/edithatogo/rare-venomics)
-[![Code licence: Apache-2.0](https://img.shields.io/badge/code_licence-Apache--2.0-blue)](LICENSE)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25273637.svg)](https://doi.org/10.5281/zenodo.25273637)
-
 **Kabuki blood-methylation benchmark:** 267 of 280 discovery-selected DNA
 methylation sites assessed in a separately recruited cohort (95.4%) had effects
 in the same direction in the primary analysis. Both prespecified models that
@@ -265,14 +258,17 @@ standard boundaries, not universal production conformance.
 
 GitHub contains code, reviewed metadata, contracts and reproducibility evidence;
 [Hugging Face](https://huggingface.co/datasets/edithatogo/rare-omics-atlas)
-stores only separately cleared data releases. All datasets are catalogued and
-backed up to Hugging Face via GitHub Actions rather than kept locally.
+stores separately cleared releases with immutable manifests and checksum
+readback. The [source dispositions](research/experiments/source-dispositions.json)
+distinguish selected originals, source-linked material and holds; [publication
+receiving evidence][published-inputs] records the files verified on the Hub.
 
-Following a medallion-first architecture, public datasets flow from Bronze
-manifested sources into a Silver feature lake and a layered hybrid GraphRAG
-before modular reusable workflows execute the factorial analysis tranches
-(single-dataset, cross-cohort, and cross-modal) and write cleared Gold edges
-back to the graph. Native molecular matrices stay in suitable formats rather
+The [medallion expansion](conductor/tracks/t08-graphrag-factorial/index.md)
+is planned. Its [canonical milestones](conductor/dependencies.json) cover
+complete eligible dataset backup, a harmonized Silver feature lake, layered
+hybrid GraphRAG and modular factorial analysis workflows. The planned graph
+will guide discovery and routing; quantitative analyses will read immutable
+files directly. Native molecular matrices stay in suitable formats rather
 than being forced into a clinical CDM. The existing
 [limma-rust](https://github.com/edithatogo/limma-rust) fork owns its numerical
 implementation; this repository owns exact input and receiving qualification.
@@ -428,6 +424,7 @@ continuity.
 [n1-status]: conductor/tracks/t07-backend-qualification/n1.md
 [canonical-history]: research/qualification/canonical-kabuki-admission-discovery-history-receiving-2026-12-10.json
 [t09-receiving]: research/qualification/t09-estate-schedule-2026-12-08.md
+[published-inputs]: research/qualification/pr200-main-publication-independent-receiving-2026-12-10.json
 [cpg-results]: research/qualification/kabuki-cpg-completion-2026-12-10.md
 [pr203-receiving]: <https://github.com/edithatogo/rare-venomics/pull/203>
 
