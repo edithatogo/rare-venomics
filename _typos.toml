@@ -381,3 +381,9 @@ extend-glob = ['graph.json']
 extend-glob = ['studies.json']
 [type.study_evidence_plan_identifiers.extend-identifiers]
 'e181ba7e9bfecfabdc7fd42a' = 'e181ba7e9bfecfabdc7fd42a'
+
+# Exact snake-genus identifier in the reviewed envenomation source catalogue.
+[type.envenomation_intake_taxonomy]
+extend-glob = ['sources.json']
+[type.envenomation_intake_taxonomy.extend-identifiers]
+'Bitis' = 'Bitis'
