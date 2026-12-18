@@ -15,9 +15,9 @@ on:
         required: false
         default: '1'
       dry_run:
-        type: string
+        type: boolean
         required: false
-        default: 'true'
+        default: true
 
 permissions:
   contents: read

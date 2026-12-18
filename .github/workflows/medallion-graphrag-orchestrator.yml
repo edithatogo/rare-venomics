@@ -22,30 +22,30 @@ jobs:
     name: Bronze discovery intake
     permissions:
       contents: read
-    uses: $/.github/workflows/reusable-discovery-intake.yml
+    uses: ./.github/workflows/reusable-discovery-intake.yml
 
   silver:
     name: Silver feature lake plan
     needs: discovery
     permissions:
       contents: read
-    uses: $/.github/workflows/reusable-silver-normalize.yml
+    uses: ./.github/workflows/reusable-silver-normalize.yml
 
   graphrag:
     name: Layered Hybrid GraphRAG build
     needs: silver
     permissions:
       contents: read
-    uses: $/.github/workflows/reusable-graphrag-build.yml
+    uses: ./.github/workflows/reusable-graphrag-build.yml
 
   analysis-tranche:
     name: Gated analysis tranche
     needs: graphrag
     permissions:
       contents: read
-    uses: $/.github/workflows/reusable-analysis-tranche.yml
+    uses: ./.github/workflows/reusable-analysis-tranche.yml
     with:
       tranche_id: methylation_cpg
       shard_index: '0'
       shard_count: '1'
-      dry_run: 'true'
+      dry_run: true

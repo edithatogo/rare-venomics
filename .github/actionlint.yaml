@@ -10,9 +10,3 @@ paths:
   ./.github/workflows/publish-hf.yml:
     ignore:
       - '^reusable workflow call "\$/\.github/workflows/catalogue-source-refresh\.yml" at "uses" is not following the format "owner/repo/path/to/workflow\.yml@ref" nor "\./path/to/workflow\.yml"\. see https://docs\.github\.com/en/actions/learn-github-actions/reusing-workflows for more details$'
-  .github/workflows/medallion-graphrag-orchestrator.yml:
-    ignore:
-      - '^reusable workflow call "\$/\.github/workflows/reusable-(discovery-intake|silver-normalize|graphrag-build|analysis-tranche)\.yml" at "uses" is not following the format "owner/repo/path/to/workflow\.yml@ref" nor "\./path/to/workflow\.yml"\. see https://docs\.github\.com/en/actions/learn-github-actions/reusing-workflows for more details$'
-  ./.github/workflows/medallion-graphrag-orchestrator.yml:
-    ignore:
-      - '^reusable workflow call "\$/\.github/workflows/reusable-(discovery-intake|silver-normalize|graphrag-build|analysis-tranche)\.yml" at "uses" is not following the format "owner/repo/path/to/workflow\.yml@ref" nor "\./path/to/workflow\.yml"\. see https://docs\.github\.com/en/actions/learn-github-actions/reusing-workflows for more details$'
