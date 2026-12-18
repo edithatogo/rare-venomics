@@ -25,8 +25,8 @@
     "files": [
       {
         "path": "scripts/biomed_litert_smoke.py",
-        "git_blob_sha1": "36cbf602f7e3c36d48240c1f5db44e695e8c35d5",
-        "sha256": "416efc5a4124bce637d5c95aee68900e2ee783996de73a4adbed1dc74d946fe8"
+        "git_blob_sha1": "510b1cb0b6fc6d2f0107a486ff562216d9af5bc1",
+        "sha256": "11273283810085ecf4cc02f5a0674d99fb1251b3df2aac76ae6f84de4ab63d75"
       },
       {
         "path": "scripts/tests/test_biomed_litert_smoke.py",
@@ -37,7 +37,8 @@
     "full_suite": false,
     "native_hook_replay": false,
     "actual_runtime": false,
-    "independent_review": false
+    "independent_review": false,
+    "readback": "Both staged source and test blob identities matched the corrected locally retested source; four helper tests passed. Initial local source had a mistyped revision and was corrected before re-testing."
   },
   "holds": [
     "PR 371 shared retrieval receiving-main acceptance",
