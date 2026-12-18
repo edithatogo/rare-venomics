@@ -117,6 +117,28 @@ existing authority; broader A01–A08 work remains open.
 [decision-support]: ../../../research/repository-decision-support.md
 [decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
 
+## Advisory decision support — 17 December 2026
+
+The owner-directed [repository decision-support continuation][decision-support]
+extends WP-ASSURANCE-01 under existing A07 and A05 responsibilities. It covers
+issue scope, PR classification, receiving and overlap, CI routing, and observed
+automation identity. The initial receiving boundary is a deterministic public
+metadata observer through the existing A07 workflow, with no model calls or
+GitHub writes.
+
+The [qualification record][decision-qualification] retains the implementation,
+baseline failures, review repairs and receiving requirements.
+
+The [plan](plan.md#17-december--decision-support-receiving-sequence) retains
+separate acceptance for adjudicated real-case model evaluation and additive
+advisory labels. Free standard hosted CPU execution and a USD 0 service budget
+apply. Public reports omit raw issue text and logs. Current dependency statuses,
+scientific acceptance and the native consumer closure contract retain their
+existing authority; broader A01–A08 work remains open.
+
+[decision-support]: ../../../research/repository-decision-support.md
+[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
+
 ## 17 December — GLiNER shadow contribution
 
 Continue the existing decision-support evaluation stage with the
@@ -128,3 +150,22 @@ scientific admission follows. Automatic labels remain unimplemented pending
 independent grouped validation and accepted writer controls.
 
 [gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md
+
+The observer was received through PR #367 at
+`667667dccb4d8f0466f816364540aaa9dd173aba`. Its
+[routing continuation](../../../research/qualification/repository-routing-2026-12-17/README.md)
+adds a seven-route catalogue, rules-first ephemeral inputs, a pinned CPU
+adapter and a manual trusted-main A07 shadow mode within the same active
+package. Software verification, actual native model execution and adjudicated
+real-case accuracy have separate evidence requirements. Arch is an inactive
+comparator. Automatic advisory labels, scientific promotion and wider A07
+completion remain held pending their own accepted evidence.
+The observer was received through PR #367 at
+`667667dccb4d8f0466f816364540aaa9dd173aba`. Its
+[routing continuation](../../../research/qualification/repository-routing-2026-12-17/README.md)
+adds a seven-route catalogue, rules-first ephemeral inputs, a pinned CPU
+adapter and a manual trusted-main A07 shadow mode within the same active
+package. Software verification, actual native model execution and adjudicated
+real-case accuracy have separate evidence requirements. Arch is an inactive
+comparator. Automatic advisory labels, scientific promotion and wider A07
+completion remain held pending their own accepted evidence.

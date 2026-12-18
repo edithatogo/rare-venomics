@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "observed_on": "2026-12-18",
+  "work_package": "WP-BIOMED-EMBEDDINGS-01",
+  "priority": "high",
+  "model_id": "google/embeddinggemma-biomed",
+  "status": "deferred_pending_access_runtime_and_numerical_qualification",
+  "registration_kind": "intake_only_not_executable_model_lock",
+  "release": "December 2026",
+  "license": "health-ai-developer-foundations",
+  "gated": true,
+  "source_urls": {
+    "publisher_announcement": "https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/",
+    "publisher_model_card": "https://developers.google.com/health-ai-developer-foundations/embeddinggemma-biomed/model-card",
+    "model_card": "https://huggingface.co/google/embeddinggemma-biomed",
+    "terms": "https://developers.google.com/health-ai-developer-foundations/terms",
+    "files_listing": "https://huggingface.co/google/embeddinggemma-biomed/tree/main",
+    "text_litert_candidate": "https://huggingface.co/litert-community/embeddinggemma-biomed-text-270m-litert-lm"
+  },
+  "publisher_reported": {
+    "active_text_parameters": 270000000,
+    "active_text_vision_parameters": 440000000,
+    "unified_parameters": 740000000,
+    "max_tokens": 8192,
+    "dimensions": [
+      768,
+      512,
+      256
+    ],
+    "text_weight_memory_mb_approx": 550,
+    "unified_checkpoint_size_gb_approx": 1.49,
+    "modalities": [
+      "text",
+      "medical_image",
+      "serialized_single_cell_rna_seq"
+    ],
+    "audio_biomedically_adapted": false
+  },
+  "candidate_runtime_order": [
+    "publisher_text_only_litert_lm_cpu_if_access_and_license_allow",
+    "publisher_sentence_transformers_text_only_cpu_reference",
+    "publisher_onnx_cpu_if_available_and_numerically_qualified"
+  ],
+  "integration": {
+    "requires_receiving_main_of_pr": 371,
+    "existing_work_package": "WP-DENSE-RETRIEVAL-01",
+    "existing_runtime_lock": "tools/dense-retrieval/model-lock.json",
+    "stage": "priority_challenger_after_base_acceptance",
+    "new_runtime_lock_created": false
+  },
+  "observed": {
+    "publisher_metadata": true,
+    "exact_revision": null,
+    "asset_sha256": [],
+    "gated_access_authorized": false,
+    "weights_downloaded": false,
+    "model_execution": false,
+    "numerical_reference_qualified": false,
+    "independent_retrieval_qualified": false,
+    "scientific_qualified": false,
+    "actual_device_qualified": false
+  },
+  "execution": {
+    "enabled": false,
+    "public_pr_credentials": false,
+    "paid_compute": false,
+    "restricted_human_inputs": false,
+    "weight_redistribution": false,
+    "label_writes": false,
+    "agent_dispatch": false,
+    "scientific_admission": false
+  },
+  "comparators": [
+    "lexical",
+    "sentence-transformers/all-MiniLM-L6-v2",
+    "BAAI/bge-small-en-v1.5",
+    "google/embeddinggemma-2",
+    "google/embeddinggemma-biomed"
+  ],
+  "required_before_execution": [
+    "owner-approved access and permitted use",
+    "immutable revision and asset SHA-256/size inventory",
+    "locked runtime with no unreviewed executable remote code",
+    "approved credential-free or isolated authorized execution route",
+    "public or synthetic inputs with documented rights",
+    "bounded CPU reference and candidate protocol"
+  ]
+}

@@ -12,6 +12,13 @@ on:
       - scripts/triage_observer.py
       - scripts/tests/test_triage_observer.py
       - conductor/triage-policy.json
+      - scripts/triage_route_evaluation.py
+      - scripts/triage_route_model.py
+      - scripts/tests/test_triage_route_evaluation.py
+      - scripts/tests/test_triage_route_model.py
+      - conductor/triage-routes.json
+      - conductor/triage-models.json
+      - tools/triage-routing/**
       - research/qualification/a07-hosted-telemetry-2026-12-16/README.md
   pull_request:
     branches: [main]
@@ -23,6 +30,13 @@ on:
       - scripts/triage_observer.py
       - scripts/tests/test_triage_observer.py
       - conductor/triage-policy.json
+      - scripts/triage_route_evaluation.py
+      - scripts/triage_route_model.py
+      - scripts/tests/test_triage_route_evaluation.py
+      - scripts/tests/test_triage_route_model.py
+      - conductor/triage-routes.json
+      - conductor/triage-models.json
+      - tools/triage-routing/**
       - research/qualification/a07-hosted-telemetry-2026-12-16/README.md
   issues:
     types: [opened, edited, reopened]
@@ -31,18 +45,15 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Audit workflows, inspect a snapshot, or observe GLiNER suggestions
+        description: Audit, bounded snapshot triage, read-only CPU routing, or observe GLiNER suggestions
         required: true
         default: audit-workflows
         type: choice
         options:
           - audit-workflows
           - triage-snapshot
+          - routing-shadow
           - gliner-shadow
-      snapshot_path:
-        description: Path to workflow-run snapshot JSON (triage-snapshot mode)
-        required: false
-        default: ''
         type: string
       expected_sha256:
         description: Expected 64-character SHA-256 hex digest of snapshot
@@ -88,6 +99,8 @@ jobs:
           umask 077
           python3 -m unittest scripts/tests/test_a07_workflow_health_monitor.py -v
           python3 -m unittest scripts/tests/test_triage_observer.py -v
+          python3 -m unittest scripts/tests/test_triage_route_evaluation.py -v
+          python3 -m unittest scripts/tests/test_triage_route_model.py -v
       - name: Execute A07 workflow health monitor
         shell: bash
         env:
@@ -102,16 +115,7 @@ jobs:
           umask 077
           out_dir="$RUNNER_TEMP/a07-operational-telemetry-out"
           mkdir -p "$out_dir"
-          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "audit-workflows" ] || [ "$RUN_MODE" = "gliner-shadow" ]; then
-            python3 scripts/a07_workflow_health_monitor.py audit-workflows \
-              --repo-root . \
-              --output-dir "$out_dir" \
-              --check
-          elif [ "$RUN_MODE" = "triage-snapshot" ]; then
-            if [ -z "$SNAPSHOT_PATH" ] || [ -z "$EXPECTED_SHA256" ]; then
-              echo "triage-snapshot requires snapshot_path and expected_sha256" >&2
-              exit 1
-            fi
+          if [ "$EVENT_NAME" != "workflow_dispatch" ] || [ "$RUN_MODE" = "audit-workflows" ] || [ "$RUN_MODE" = "routing-shadow" ] || [ "$RUN_MODE" = "gliner-shadow" ]; then
             python3 scripts/a07_workflow_health_monitor.py triage-snapshot \
               --snapshot "$SNAPSHOT_PATH" \
               --expected-sha256 "$EXPECTED_SHA256" \
@@ -127,6 +131,107 @@ jobs:
           name: a07-operational-telemetry-${{ github.sha }}-${{ github.run_id }}
           path: ${{ runner.temp }}/a07-operational-telemetry-out/
           if-no-files-found: error
+          retention-days: 14
+
+  routing-shadow:
+    name: Read-only CPU routing observation
+    if: >-
+      github.repository_id == '1467227964' &&
+      github.repository == 'edithatogo/rare-venomics' &&
+      github.event.repository.private == false &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch' &&
+      inputs.mode == 'routing-shadow'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    env:
+      OMP_NUM_THREADS: '4'
+      OPENBLAS_NUM_THREADS: '4'
+      MKL_NUM_THREADS: '4'
+      TOKENIZERS_PARALLELISM: 'false'
+      HF_HUB_DISABLE_TELEMETRY: '1'
+    steps:
+      - name: Harden the runner
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - name: Checkout trusted routing source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Set up the pinned dependency manager
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Install the isolated locked CPU runtime
+        run: uv sync --project tools/triage-routing --frozen --python 3.12.16 --no-build
+      - name: Audit the installed isolated routing runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 python -m pip_audit \
+            --path tools/triage-routing/.venv/lib/python3.12/site-packages \
+            --strict --progress-spinner off --format json \
+            --output "$RUNNER_TEMP/routing-runtime-audit.json"
+      - name: Prepare bounded ephemeral routing inputs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          mkdir -p "$RUNNER_TEMP/routing-inputs"
+          gh api --method GET 'repos/edithatogo/rare-venomics/issues?state=open&sort=updated&direction=desc&per_page=100' \
+            > "$RUNNER_TEMP/routing-inputs/issues.json"
+          tools/triage-routing/.venv/bin/python scripts/triage_route_evaluation.py prepare \
+            --root . --source-revision "$(git rev-parse HEAD)" \
+            --issues "$RUNNER_TEMP/routing-inputs/issues.json" \
+            --output-dir "$RUNNER_TEMP/routing-inputs/prepared"
+      - name: Run bounded CPU inference on unresolved cases
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          ulimit -v 4194304
+          timeout --signal=TERM --kill-after=10s 420s \
+            tools/triage-routing/.venv/bin/python scripts/triage_route_model.py \
+            --requests "$RUNNER_TEMP/routing-inputs/prepared/requests.json" \
+            --routes conductor/triage-routes.json --models conductor/triage-models.json \
+            --output "$RUNNER_TEMP/routing-inputs/predictions.json" \
+            --cache-dir "$RUNNER_TEMP/routing-model-cache"
+      - name: Record controlled routing outcomes
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cases="$RUNNER_TEMP/routing-inputs/prepared/cases.json"
+          if [ -f "$cases" ]; then
+            report_status=0
+            tools/triage-routing/.venv/bin/python scripts/triage_route_evaluation.py report \
+              --cases "$cases" --predictions "$RUNNER_TEMP/routing-inputs/predictions.json" \
+              --output-dir "$RUNNER_TEMP/routing-observation" || report_status=$?
+            cat "$RUNNER_TEMP/routing-observation/routing-observation.md" >> "$GITHUB_STEP_SUMMARY"
+            if [ -f "$RUNNER_TEMP/routing-inputs/predictions.receipt.json" ]; then
+              cp "$RUNNER_TEMP/routing-inputs/predictions.receipt.json" \
+                "$RUNNER_TEMP/routing-observation/model-execution.json"
+            fi
+            exit "$report_status"
+          fi
+      - name: Preserve controlled routing outputs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: routing-observation-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/routing-observation/
+          if-no-files-found: warn
           retention-days: 14
 
   triage-observation:

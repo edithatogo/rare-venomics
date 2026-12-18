@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "package": "WP-DOCUMENT-INTAKE-QUAL-01",
+  "phase": "preflight-before-hosted-model-execution",
+  "source_blobs": {
+    ".github/workflows/document-intake-qualification.yml": "4bf81215e86155d4e4b0a7b8f51e450e7192465c",
+    "conductor/work-packages/WP-DOCUMENT-INTAKE-QUAL-01.json": "b1cc9769b4b5677950567e5ec109a5122f183096",
+    "research/qualification/document-intake-2026-12-17/README.md": "fa346b5800d7cfcdc74b8f35e28ac11d43208fe8",
+    "scripts/document_intake.py": "a340ad2a43cc454c932bc339691bbfddbf5f305c",
+    "scripts/tests/test_document_intake.py": "ff59aa351a094317a4f2e032e4e33397a4fa77ec",
+    "tools/document-intake/README.md": "0abdd9f20b621623944e777369584db6d8ca6d6b",
+    "tools/document-intake/model-lock.json": "5749368fcc87e8fca3db00dd92ba938cbc25f568",
+    "tools/document-intake/pyproject.toml": "81ee08ece4f2d5748dd81cde162b6b7e4c76db87",
+    "tools/document-intake/run_model.py": "41da18a239017ff343ceb4128f3231dbc4d93233",
+    "tools/document-intake/test_run_model.py": "d224808c6d19f427321f34d5a2cf03437539feca",
+    "tools/document-intake/uv.lock": "174a25c682171f857bba8d4457fb57e2d2ef25c7",
+    "conductor/tracks/t01-sources/index.md": "3b888145b075651abc261e63b5fb09252d6461f5"
+  },
+  "actual_local_checks": {
+    "core_unit_tests": {
+      "passed": 56,
+      "execution": "frozen Python 3.15.2",
+      "ocr_models": "mocked",
+      "native_pdf_commands": "mocked"
+    },
+    "optional_runtime_boundary_tests": {
+      "passed": 4,
+      "model_weights_downloaded": false
+    },
+    "core_coverage": {
+      "covered_statements": 371,
+      "statements": 374,
+      "covered_branches": 159,
+      "branches": 160,
+      "combined_percent": 99.25
+    },
+    "ruff": "passed",
+    "pyright": "passed",
+    "actionlint": "passed",
+    "conductor_validation": "passed",
+    "lock": {
+      "packages": 77,
+      "frozen_check": "passed",
+      "cpu_only": true
+    },
+    "native_smoke": {
+      "actual_poppler": true,
+      "expected_literals": 6,
+      "matched_literals": 6,
+      "raster_page": "abstained_without_ocr",
+      "structured_csv": "native_reader_route"
+    }
+  },
+  "review": {
+    "type": "actual independent agent review",
+    "reviewer": "ocr_model_research",
+    "accepted_scope": "bounded core receipt and synthetic workflow code",
+    "core_sha256": "f245dd4f8d8abf1b6509fbbcae3f2b5d9ca2c82301aba5cf8dda71ff138cceba",
+    "workflow_sha256": "0e1d443eee128fe6c8b9f2aaacff462560eb031eca2dca9088ad749118e44be2",
+    "tests_sha256": "0caec263927c2ede57079e7b8bba55ea9f2854379640b6ed4031a90c779cfd8d",
+    "repaired_findings": [
+      "strict schema and page types",
+      "manifest symlink detection",
+      "source snapshot revalidation",
+      "failed backend evidence retention",
+      "original table page mapping",
+      "explicit truncation evidence",
+      "matching model input hash",
+      "table cell and geometry validation"
+    ]
+  },
+  "limitations": [
+    "Local full strict baseline did not pass because native tools were missing; later Rust installation exited 137 and recovery was interrupted. These are failures, not waivers.",
+    "The cloud workspace repeatedly disconnected. API staging requires actual installed-hook replay and all required hosted checks before merge.",
+    "Actual model installation, inference and hosted performance remain pending at this preflight.",
+    "Native nonblank text is a routing heuristic, not proof that image text was recovered.",
+    "Synthetic literal presence does not score table relationships or establish scientific or issue-label qualification."
+  ],
+  "scientific_acceptance": false,
+  "issue_actions": [],
+  "paid_services": false
+}

@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "verified_date": "2026-12-17",
+  "python": "3.12",
+  "execution": "cpu",
+  "backends": {
+    "docling": {
+      "task": "single_page_layout_and_ocr",
+      "models": [
+        {
+          "name": "heron",
+          "repository": "docling-project/docling-layout-heron",
+          "revision": "8f39ad3c0b4c58e9c2d2c84a38465abf757272d8",
+          "license": "Apache-2.0",
+          "directory": "docling-project--docling-layout-heron",
+          "files": [
+            "config.json",
+            "preprocessor_config.json",
+            "model.safetensors"
+          ]
+        },
+        {
+          "name": "tableformer_accurate",
+          "repository": "docling-project/docling-models",
+          "revision": "fc0f2d45e2218ea24bce5045f58a389aed16dc23",
+          "license": "CDLA-Permissive-2.0",
+          "directory": "docling-project--docling-models",
+          "files": [
+            "model_artifacts/tableformer/accurate/tm_config.json",
+            "model_artifacts/tableformer/accurate/tableformer_accurate.safetensors"
+          ]
+        }
+      ],
+      "system_dependencies": [
+        "tesseract-ocr",
+        "tesseract-ocr-eng"
+      ],
+      "system_model": "Tesseract eng traineddata; executable version and traineddata SHA-256 recorded at inference",
+      "model_card_urls": [
+        "https://huggingface.co/docling-project/docling-layout-heron/blob/8f39ad3c0b4c58e9c2d2c84a38465abf757272d8/README.md",
+        "https://huggingface.co/docling-project/docling-models/blob/fc0f2d45e2218ea24bce5045f58a389aed16dc23/README.md"
+      ]
+    },
+    "paddle": {
+      "task": "single_image_element_ocr",
+      "models": [
+        {
+          "name": "paddleocr_vl_1_8",
+          "repository": "PaddlePaddle/PaddleOCR-VL-1.8",
+          "revision": "104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5",
+          "license": "Apache-2.0",
+          "directory": "PaddlePaddle--PaddleOCR-VL-1.8",
+          "files": [
+            "config.json",
+            "generation_config.json",
+            "processor_config.json",
+            "preprocessor_config.json",
+            "chat_template.jinja",
+            "tokenizer.json",
+            "tokenizer.model",
+            "tokenizer_config.json",
+            "added_tokens.json",
+            "special_tokens_map.json",
+            "model.safetensors"
+          ]
+        }
+      ],
+      "prompt": "OCR:",
+      "max_new_tokens": 512,
+      "max_pixels": 1003520,
+      "model_card_urls": [
+        "https://huggingface.co/PaddlePaddle/PaddleOCR-VL-1.8/blob/104b2c073daf3dd0fa96d2f1eca46c5002f0e6f5/README.md"
+      ]
+    }
+  }
+}

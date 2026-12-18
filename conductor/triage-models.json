@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "mode": "observe_only",
+  "active_model": "bge_small_en_v1_5_onnx",
+  "models": [
+    {
+      "id": "bge_small_en_v1_5_onnx",
+      "enabled": true,
+      "repository": "BAAI/bge-small-en-v1.5",
+      "revision": "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a",
+      "kind": "embedding",
+      "license": {
+        "id": "MIT",
+        "source": "https://huggingface.co/BAAI/bge-small-en-v1.5/blob/5c38ec7c405ec4b44b94cc5a9bb96e735b38267a/README.md#license"
+      },
+      "runtime": {
+        "python": "3.12.16",
+        "provider": "CPUExecutionProvider",
+        "numpy": "2.5.5",
+        "onnxruntime": "1.32.0",
+        "tokenizers": "1.0.0",
+        "pooling": "cls_l2_normalized",
+        "embedding_dimensions": 384,
+        "max_tokens": 512,
+        "intra_op_threads": 2,
+        "inter_op_threads": 1,
+        "batch_size": 1
+      },
+      "files": [
+        {
+          "path": "onnx/model.onnx",
+          "size": 133093490,
+          "sha256": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35"
+        },
+        {
+          "path": "tokenizer.json",
+          "size": 711396,
+          "sha256": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+        },
+        {
+          "path": "config.json",
+          "size": 743,
+          "sha256": "094f8e891b932f2000c92cfc663bac4c62069f5d8af5b5278c4306aef3084750"
+        },
+        {
+          "path": "tokenizer_config.json",
+          "size": 366,
+          "sha256": "9261e7d79b44c8195c1cada2b453e55b00aeb81e907a6664974b4d7776172ab3"
+        },
+        {
+          "path": "special_tokens_map.json",
+          "size": 125,
+          "sha256": "b6d346be366a7d1d48332dbc9fdf3bf8960b5d879522b7799ddba59e76237ee3"
+        }
+      ],
+      "qualification": {
+        "state": "unqualified_shadow",
+        "score_kind": "cosine_similarity",
+        "calibrated": false,
+        "automatic_labels": false,
+        "reference_text": "Route description followed by its examples; one normalized CLS vector per route.",
+        "pending": [
+          "held_out_adjudicated_repository_evaluation",
+          "public_cpu_runtime_measurement",
+          "threshold_calibration"
+        ]
+      }
+    },
+    {
+      "id": "arch_router_1_5b_q4_k_m",
+      "enabled": false,
+      "repository": "katanemo/Arch-Router-1.5B.gguf",
+      "revision": "bd9b1caf68e4b53aa9eee3ee949208f18a053c86",
+      "kind": "generative_router",
+      "license": {
+        "id": "LicenseRef-Katanemo-Community-2026-04-02",
+        "source": "https://huggingface.co/katanemo/Arch-Router-1.5B.gguf/blob/bd9b1caf68e4b53aa9eee3ee949208f18a053c86/LICENSE"
+      },
+      "files": [
+        {
+          "path": "Arch-Router-1.5B-Q4_K_M.gguf",
+          "size": 986047936,
+          "sha256": "b55666691f14089cf4422b443431e2b783033d99dce6c7df147565192b4deb76"
+        }
+      ],
+      "qualification": {
+        "state": "inactive_comparator",
+        "automatic_labels": false,
+        "pending": [
+          "license_qualification",
+          "runtime_adapter",
+          "public_cpu_runtime_measurement",
+          "held_out_adjudicated_repository_evaluation"
+        ]
+      }
+    }
+  ]
+}
