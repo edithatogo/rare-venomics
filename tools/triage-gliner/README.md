@@ -56,7 +56,8 @@ uv pip sync --python "$RUNNER_TEMP/gliner-runtime/bin/python" \
   --torch-backend cpu --require-hashes --no-build \
   tools/triage-gliner/requirements.txt
 uv pip check --python "$RUNNER_TEMP/gliner-runtime/bin/python"
-"$RUNNER_TEMP/gliner-runtime/bin/python" scripts/triage_gliner_runtime.py fetch \
+"$RUNNER_TEMP/gliner-runtime/bin/python" \
+  scripts/triage_gliner_runtime.py fetch \
   --contract conductor/triage-gliner.json \
   --model-dir "$RUNNER_TEMP/gliner-model"
 ~~~
