@@ -1,0 +1,343 @@
+{
+  "optional_stage_ids": [
+    "E6"
+  ],
+  "prerequisite_stage_ids": [
+    "E0"
+  ],
+  "publication_bundles": {
+    "P1": {
+      "optional": [
+        "E1"
+      ],
+      "required": [
+        "E0",
+        "E2",
+        "E3"
+      ]
+    },
+    "P1_extended": {
+      "optional": [
+        "E1"
+      ],
+      "required": [
+        "E0",
+        "E2",
+        "E3",
+        "E4"
+      ]
+    },
+    "P2_conditional": {
+      "optional": [
+        "E6"
+      ],
+      "required": [
+        "E4",
+        "E5"
+      ]
+    }
+  },
+  "publication_plan_source": {
+    "path": "research/experiment-publication-plan.md",
+    "sha256": "76bfbb46faa9f28247cd6c3640d9e27fd1a6b7ce3285e27e3d8833de5882d91b"
+  },
+  "requested_sequence": [
+    {
+      "stage_ids": [
+        "E2",
+        "E3"
+      ],
+      "track_id": "T02"
+    },
+    {
+      "stage_ids": [
+        "E4"
+      ],
+      "track_id": "T03"
+    },
+    {
+      "stage_ids": [
+        "E5"
+      ],
+      "track_id": "T04"
+    }
+  ],
+  "schema_version": 1,
+  "sequence_provenance": {
+    "confirmed_at": "2026-12-18T06:26:26Z",
+    "numbered_aliases_created": false,
+    "source": "owner_clarification",
+    "status": "owner_confirmed_canonical_sequence"
+  },
+  "stages": [
+    {
+      "adapter": "planned-science",
+      "axes": {},
+      "definition_sha256": "5b97a095e9c98d0a37ae486221c5752b0ba8f110aa894a86b554a4007cbab510",
+      "hold_reason": "The selected GSE97362 and GSE116300 Kabuki CpG source, biological-unit and prospective QC admission and the frozen N1 are received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. This generic planned-science adapter remains inactive: public source registration does not execute the private pipeline. Other cohorts and analysis arms retain their source, unit, QC and protocol conditions; exact archive mirroring remains separately authorised.",
+      "id": "E0",
+      "input_release": "2026-12-08-geo-originals",
+      "label": "Source identity and cohort admission",
+      "parameters": {
+        "candidate_accessions": [
+          "GSE97362",
+          "GSE116300",
+          "GSE218186"
+        ],
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "requirements": [
+          "molecular eligibility",
+          "specimen and participant independence",
+          "native control provenance",
+          "record age semantics and source versions; collection age is required for age-sensitive arms, not the shared sex/chip primary",
+          "prospective assay and probe QC",
+          "applicable institutional classification"
+        ],
+        "unit_rule": "An assay or accession is not an independent person; no missing identity is inferred."
+      },
+      "requires": [],
+      "requires_milestones": [
+        "T01.initial_intake",
+        "T01.reference_assets",
+        "T01.institutional_classification",
+        "T07.technical_preprocessing"
+      ],
+      "scope": "scientific",
+      "source": {
+        "pipeline_path": "research/experiments/pipeline.json",
+        "pipeline_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "protocol_path": "conductor/tracks/t07-backend-qualification/n1.md",
+        "protocol_sha256": "685f667de5df98db9a951b8e42a23188551ebe1d6824c6e0b19e0b3f2300ca82"
+      }
+    },
+    {
+      "adapter": "planned-science",
+      "axes": {},
+      "definition_sha256": "7dfbb0f8f7803dcf3659a85249777d3983cf69aada1f5ddd6cb99e22af528cf3",
+      "hold_reason": "The frozen three GSE97362 discovery models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. This generic planned-science adapter remains inactive and does not rerun or publish private effects. Additional age-sensitive, regional, pathway or classifier arms require their separate source, support and prospective protocol decisions; this continuation admits none.",
+      "id": "E2",
+      "input_release": null,
+      "label": "Within-study Kabuki discovery effects",
+      "parameters": {
+        "cohort": "GSE97362",
+        "definitions_before_E3": [
+          "discovery testing family",
+          "region membership",
+          "pathway family",
+          "effect and uncertainty rules"
+        ],
+        "design_rule": "Study-specific primary and sensitivity models are separate estimands, not a Cartesian factor search.",
+        "estimand": "Within-study case-minus-native-control coefficient conditional on declared covariates",
+        "primary_design": [
+          "intercept",
+          "case",
+          "sex",
+          "chip"
+        ],
+        "primary_family": "Finite complete-case M values after admitted prospective QC",
+        "prospective_design_sensitivities": [
+          "no-chip",
+          "mixed-chip",
+          "categorical array row",
+          "categorical row plus column",
+          "conditional discovery-only age adjustment with explicit source timing assumption and common support"
+        ],
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "reference_method": "Native R limma lmFit and eBayes with trend=false and robust=false",
+        "scale": "M = log2(beta / (1 - beta))",
+        "sensitivity_family": "At least 80 percent valid observations per arm; full rank and residual df >= 5"
+      },
+      "requires": [
+        "E0"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.protocol_freeze"
+      ],
+      "scope": "scientific",
+      "source": {
+        "pipeline_path": "research/experiments/pipeline.json",
+        "pipeline_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "protocol_path": "conductor/tracks/t07-backend-qualification/n1.md",
+        "protocol_sha256": "685f667de5df98db9a951b8e42a23188551ebe1d6824c6e0b19e0b3f2300ca82"
+      }
+    },
+    {
+      "adapter": "planned-science",
+      "axes": {
+        "candidate_cohort": [
+          "GSE116300",
+          "GSE218186"
+        ]
+      },
+      "definition_sha256": "13df63d3882562e10b8b0d5df49b39a48f9cf23b4ac39c0df4948127ba2bf2d4",
+      "hold_reason": "The frozen three GSE116300 replication models and six discovery-selected CpG transfer families are completed and received through WP-KABUKI-CPG-01, PR #206 at 98cbcbd768c1ce62edde1b8490f603f2cdfac888. GSE218186 remains a conditional EPIC candidate; regional, pathway and other extensions retain their independent admission and frozen-family conditions. This generic planned-science adapter remains inactive and does not repeat completed transfer automatically.",
+      "id": "E3",
+      "input_release": null,
+      "label": "Independent study transfer of frozen effects",
+      "parameters": {
+        "age_rule": "No diagnosis-age substitution or age imputation; source timing remains distinct.",
+        "common_member_rule": "Recompute both study scores on the same frozen common members; retain original discovery effects separately; no replication-only probe substitution.",
+        "complete_family": "Keep all discovery-defined regions and every null/held reason; unresolved same-ID coordinate conflict holds the affected region.",
+        "discovery_selection": "Prospective BH <= 0.05 definition must be frozen before replication effects are accessed.",
+        "outputs": [
+          "direction",
+          "effect magnitude",
+          "confidence interval",
+          "coverage",
+          "full testing-family BH adjustment"
+        ],
+        "protocol": "conductor/tracks/t07-backend-qualification/n1.md",
+        "region_rule": "Fixed 1 kb autosomal hg38 bins; at least three distinct anchors; equal-weight means over exact shared, valid CpG IDs.",
+        "sequence": "Qualify same-platform GSE116300 first; GSE218186 is a conditional EPIC candidate, not an automatic replicate.",
+        "study_designs": {
+          "GSE116300": [
+            "intercept",
+            "case",
+            "sex",
+            "chip"
+          ],
+          "GSE218186": [
+            "intercept",
+            "case",
+            "chip"
+          ]
+        }
+      },
+      "requires": [
+        "E2"
+      ],
+      "requires_milestones": [
+        "T02.ready",
+        "T07.selected_backend"
+      ],
+      "scope": "scientific",
+      "source": {
+        "pipeline_path": "research/experiments/pipeline.json",
+        "pipeline_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "protocol_path": "conductor/tracks/t07-backend-qualification/n1.md",
+        "protocol_sha256": "685f667de5df98db9a951b8e42a23188551ebe1d6824c6e0b19e0b3f2300ca82"
+      }
+    },
+    {
+      "adapter": "planned-science",
+      "axes": {},
+      "definition_sha256": "7d3218e0e148a50f153998f92cabfb1915a7cd7bb872992cc6953b1e2d6b662e",
+      "hold_reason": "Source and disease-specific admission, shared-control method acceptance, practical margins and N1 remain unresolved; small corroboration is not presumed independent replication.",
+      "id": "E4",
+      "input_release": null,
+      "label": "Shared and distinct overgrowth methylation effects",
+      "parameters": {
+        "comparison": "Direct within-study Sotos versus Weaver joint model, preserving the covariance from shared controls; compare frozen Kabuki-region effects.",
+        "corroboration_candidate": "GSE191276",
+        "primary_source": "GSE74432",
+        "protocol": "conductor/tracks/t03-comparison/spec.md",
+        "restrictions": [
+          "blood context only for the proposed contrast",
+          "verify cross-study independence",
+          "freeze equivalence/difference margins",
+          "no significance-only overlap or classifier claim"
+        ]
+      },
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T02.results"
+      ],
+      "scope": "scientific",
+      "source": {
+        "pipeline_path": "research/experiments/pipeline.json",
+        "pipeline_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "protocol_path": "conductor/tracks/t03-comparison/spec.md",
+        "protocol_sha256": "e307e364d037d2ec780ff8561c1789dbb2889f916445c4591f736aee1194065d"
+      }
+    },
+    {
+      "adapter": "planned-science",
+      "axes": {
+        "model": [
+          "independent",
+          "complete_pooling",
+          "simple_partial_pooling",
+          "conditional_network_prior"
+        ]
+      },
+      "definition_sha256": "39329260c3916711b45334a11abf6aa9132a1894403cae1a3c2bda2332214cd2",
+      "hold_reason": "The conditional model comparison needs admitted independent studies, frozen train/test boundaries and current N0/N1; no network/model execution is selected yet.",
+      "id": "E5",
+      "input_release": null,
+      "label": "Transfer and uncertainty across admitted disorders",
+      "parameters": {
+        "evaluation": [
+          "whole-study holdout",
+          "whole-disease holdout",
+          "train-only feature and prior construction",
+          "ontology ablation",
+          "negative transfer",
+          "abstention and uncertainty"
+        ],
+        "network_condition": "Only after simpler baselines and a concrete defensible network prior; not an obligatory model or independent paper.",
+        "protocol": "conductor/tracks/t04-hierarchical/spec.md",
+        "unit_rule": "Hold related participants, families and repeated specimens together; no leakage through ontology-selected outcomes."
+      },
+      "requires": [
+        "E4"
+      ],
+      "requires_milestones": [
+        "T03.results"
+      ],
+      "scope": "scientific",
+      "source": {
+        "pipeline_path": "research/experiments/pipeline.json",
+        "pipeline_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "protocol_path": "conductor/tracks/t04-hierarchical/spec.md",
+        "protocol_sha256": "ab8e0b31f1b3a1b0e979b704a24537ac4a5bce0e47d7cdf573a5a00fe3186557"
+      }
+    },
+    {
+      "adapter": "planned-science",
+      "axes": {},
+      "definition_sha256": "2739e136dbeee86cf8fe040b4c7ed221738eefe09d514b0caa3e5eb33e643949",
+      "hold_reason": "Paired identities, disease-specific admission and useful incremental question remain unresolved. Prospective N1 and leakage-safe evaluation are required before model selection.",
+      "id": "E6",
+      "input_release": null,
+      "label": "Conditional methylation and expression integration",
+      "parameters": {
+        "baseline_comparisons": [
+          "methylation_only",
+          "expression_only",
+          "combined"
+        ],
+        "candidate_pairs": [
+          [
+            "GSE191276",
+            "GSE191274"
+          ],
+          [
+            "GSE152427",
+            "GSE152421"
+          ]
+        ],
+        "design_rule": "Candidate studies and modalities are conditional comparisons, not a universally eligible Cartesian grid.",
+        "pairing_rule": "Participant-level integration requires verified participant/specimen pairing and family-aware holdout; otherwise restrict to disease-level comparison.",
+        "protocol": "conductor/tracks/t05-multiomics/spec.md",
+        "small_source_rule": "Tiny Sotos source is not a network-training cohort."
+      },
+      "requires": [
+        "E3"
+      ],
+      "requires_milestones": [
+        "T01.analysis_admission",
+        "T07.selected_backend"
+      ],
+      "scope": "scientific",
+      "source": {
+        "pipeline_path": "research/experiments/pipeline.json",
+        "pipeline_sha256": "acb38f5723777b3bbfc5990c25b70190a97b9a07847fa5d3a8a866e6153f0918",
+        "protocol_path": "conductor/tracks/t05-multiomics/spec.md",
+        "protocol_sha256": "2da3f734471ac51108eda83703bcefcf013618c290a98b1859ee1df207242a75"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1203 @@
+{
+  "schema_version": 1,
+  "record_type": "frozen_hub_catalogue_observation",
+  "observed_on": "2026-12-18",
+  "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "hub": {
+    "kind": "dataset",
+    "id": "edithatogo/rare-omics-atlas",
+    "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+    "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas",
+    "sha": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "visibility": "public",
+    "gated": false,
+    "lastModified": "2026-12-13T16:04:22.000Z",
+    "license": "other"
+  },
+  "documents": [
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-catalogue-35/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-catalogue-35/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-catalogue-35/manifest.json",
+      "path": "releases/2026-12-08-catalogue-35/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-08-catalogue-35\",\n  \"source_artifact\": {\n    \"repo\": \"edithatogo/rare-venomics\",\n    \"run_id\": 48029519191,\n    \"artifact_id\": 16154491100,\n    \"source_revision\": \"755de5937de762aa70c1000befc4d5f9d268e7ab\",\n    \"size_bytes\": 92758,\n    \"sha256\": \"9f8db36a7d2277ce27769e10ef9ffa5fe3a0a31486d9d53ddb55fc9cb3ebbeab\"\n  },\n  \"scientific_admission\": false,\n  \"objects\": [\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"catalogue-refresh-tables/datasets.jsonl\",\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/datasets.jsonl\",\n      \"size_bytes\": 45302,\n      \"sha256\": \"335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465\",\n      \"git_blob\": \"ca4ba977c08c317d2fa8e54accfcb09c896a6a39\",\n      \"redistribution_basis\": \"Owner-directed exact original allowlisted factual catalogue projection and acquisition receipt; no raw API cache or new participant-level clinical linkage; source attribution retained\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"catalogue-refresh-tables/assays.jsonl\",\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/assays.jsonl\",\n      \"size_bytes\": 1412963,\n      \"sha256\": \"162433e24a60e749fc15a1e768193758575fb15b00a81f1d1c1aa713c468607c\",\n      \"git_blob\": \"f4da65eacf0f8902d52c8ebe7e0887835fd3bae2\",\n      \"redistribution_basis\": \"Owner-directed exact original allowlisted factual catalogue projection and acquisition receipt; no raw API cache or new participant-level clinical linkage; source attribution retained\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"catalogue-refresh-tables/files.jsonl\",\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/files.jsonl\",\n      \"size_bytes\": 1335599,\n      \"sha256\": \"1685239828fff078ef04e4a609fc8385b802491db1efa219c23a4f8f4ca0c6b8\",\n      \"git_blob\": \"d143198b820f9ea69f592447ebc0516323e8d15e\",\n      \"redistribution_basis\": \"Owner-directed exact original allowlisted factual catalogue projection and acquisition receipt; no raw API cache or new participant-level clinical linkage; source attribution retained\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"catalogue-refresh-tables/requests.jsonl\",\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/requests.jsonl\",\n      \"size_bytes\": 84963,\n      \"sha256\": \"cb172279a5c8eff525ad8419cd20c13a7464bbab4515fae6e9e03d3371f1ce34\",\n      \"git_blob\": \"cf66316ea391f3bc5ff18f77004b3f64166c5aca\",\n      \"redistribution_basis\": \"Owner-directed exact original allowlisted factual catalogue projection and acquisition receipt; no raw API cache or new participant-level clinical linkage; source attribution retained\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"catalogue-refresh-tables/summary.json\",\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/summary.json\",\n      \"size_bytes\": 1142,\n      \"sha256\": \"bc73786e1fc98c36df7fcd637bf0d628dff51bbc1c8d1b373ff055df61098bee\",\n      \"git_blob\": \"277e8d4683d5f3a61426bc21e6e0d0b3dc7aff30\",\n      \"redistribution_basis\": \"Owner-directed exact original allowlisted factual catalogue projection and acquisition receipt; no raw API cache or new participant-level clinical linkage; source attribution retained\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"catalogue-refresh-receipt.json\",\n      \"path_in_repo\": \"releases/2026-12-08-catalogue-35/source-receipt.json\",\n      \"size_bytes\": 3070,\n      \"sha256\": \"e81dc3c1a6e039fe01aec8aac133f3f4f738bb97f864b6e9b35a2f91ae3ad12d\",\n      \"git_blob\": \"b10f7c80012388c67b94f7b87358e107af16a116\",\n      \"redistribution_basis\": \"Owner-directed exact original allowlisted factual catalogue projection and acquisition receipt; no raw API cache or new participant-level clinical linkage; source attribution retained\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 3986,
+      "size": 3986,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "e17e9e8bf80e4bca39ac1d7a4b465a089ce27c13"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-catalogue-35/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-catalogue-35/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-catalogue-35/provenance.json",
+      "path": "releases/2026-12-08-catalogue-35/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"5cd1b32671eaaa4b54a298bb353213996c5ae6f9141c560ca21e5bc8e6c98894\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/datasets.jsonl\",\n      \"sha256\": \"335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465\",\n      \"size_bytes\": 45302\n    },\n    {\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/assays.jsonl\",\n      \"sha256\": \"162433e24a60e749fc15a1e768193758575fb15b00a81f1d1c1aa713c468607c\",\n      \"size_bytes\": 1412963\n    },\n    {\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/files.jsonl\",\n      \"sha256\": \"1685239828fff078ef04e4a609fc8385b802491db1efa219c23a4f8f4ca0c6b8\",\n      \"size_bytes\": 1335599\n    },\n    {\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/requests.jsonl\",\n      \"sha256\": \"cb172279a5c8eff525ad8419cd20c13a7464bbab4515fae6e9e03d3371f1ce34\",\n      \"size_bytes\": 84963\n    },\n    {\n      \"path_in_repo\": \"silver/catalogue/2026-12-08-expanded/summary.json\",\n      \"sha256\": \"bc73786e1fc98c36df7fcd637bf0d628dff51bbc1c8d1b373ff055df61098bee\",\n      \"size_bytes\": 1142\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-catalogue-35/source-receipt.json\",\n      \"sha256\": \"e81dc3c1a6e039fe01aec8aac133f3f4f738bb97f864b6e9b35a2f91ae3ad12d\",\n      \"size_bytes\": 3070\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-catalogue-35/manifest.json\",\n      \"sha256\": \"5cd1b32671eaaa4b54a298bb353213996c5ae6f9141c560ca21e5bc8e6c98894\",\n      \"size_bytes\": 3986\n    }\n  ],\n  \"publisher_sha256\": \"42fc72662fedea2f4d6ff95f392aed4e1d2a0cd85cbc7536fa7456e6dc546ad3\",\n  \"release_id\": \"2026-12-08-catalogue-35\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/5f537e240ca820da1c3ee0167c4ec31019277931\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"5f537e240ca820da1c3ee0167c4ec31019277931\"\n}\n",
+      "offset": 0,
+      "bytes": 2102,
+      "size": 2102,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "ea4ce01b3e295a6695553fc1f6ee45fc20d96fe9"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-geo-originals/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-geo-originals/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-geo-originals/manifest.json",
+      "path": "releases/2026-12-08-geo-originals/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-08-geo-originals\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"purpose\": \"Byte-identical original three GEO archives in a versioned supplement; preserve the existing published metadata snapshot\",\n  \"original_manifest\": \"research/releases/2026-11-22/manifest.json\",\n  \"objects\": [\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE97362\",\n      \"cache_path\": \"GSE97362_RAW.tar\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE97362/GSE97362_RAW.tar\",\n      \"size_bytes\": 2181539840,\n      \"sha256\": \"521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7\",\n      \"redistribution_basis\": \"Public GEO release and affirmative GEO use/distribution policy; no contrary source-specific notice found in inspected metadata/archive scope; preserve source and Illumina annotation attribution; original bytes unchanged\",\n      \"source_policy_url\": \"https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html\",\n      \"hash_origin\": \"Computed on actual full download; not an independently supplied publisher checksum\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE116300\",\n      \"cache_path\": \"GSE116300_RAW.tar\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_RAW.tar\",\n      \"size_bytes\": 565248000,\n      \"sha256\": \"82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326\",\n      \"redistribution_basis\": \"Public GEO release and affirmative GEO use/distribution policy; no contrary source-specific notice found in inspected metadata/archive scope; preserve source and Illumina annotation attribution; original bytes unchanged\",\n      \"source_policy_url\": \"https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html\",\n      \"hash_origin\": \"Computed on actual full download; not an independently supplied publisher checksum\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE218186\",\n      \"cache_path\": \"GSE218186_RAW.tar\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE218186/GSE218186_RAW.tar\",\n      \"size_bytes\": 1082193920,\n      \"sha256\": \"9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0\",\n      \"redistribution_basis\": \"Public GEO release and affirmative GEO use/distribution policy; no contrary source-specific notice found in inspected metadata/archive scope; preserve source and Illumina annotation attribution; original bytes unchanged\",\n      \"source_policy_url\": \"https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html\",\n      \"hash_origin\": \"Computed on actual full download; not an independently supplied publisher checksum\"\n    },\n    {\n      \"kind\": \"metadata\",\n      \"source_path\": \"research/releases/2026-12-08-geo-originals/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/NOTICE.md\",\n      \"local_path\": \"NOTICE.md\",\n      \"size_bytes\": 1268,\n      \"sha256\": \"b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d\",\n      \"redistribution_basis\": \"Original project release notice and source-bound engineering contract; upstream attribution and separate rights retained\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 3428,
+      "size": 3428,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "8e916310fdbfd7c1f6b8d7a6a8d4649d394ccac0"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-geo-originals/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-geo-originals/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-geo-originals/provenance.json",
+      "path": "releases/2026-12-08-geo-originals/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE97362/GSE97362_RAW.tar\",\n      \"sha256\": \"521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7\",\n      \"size_bytes\": 2181539840\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_RAW.tar\",\n      \"sha256\": \"82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326\",\n      \"size_bytes\": 565248000\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE218186/GSE218186_RAW.tar\",\n      \"sha256\": \"9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0\",\n      \"size_bytes\": 1082193920\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/NOTICE.md\",\n      \"sha256\": \"b7e6f1833082862d290fc5a618a82f720418301ab1e7802ed63ad8591f14ce4d\",\n      \"size_bytes\": 1268\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-geo-originals/manifest.json\",\n      \"sha256\": \"d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731\",\n      \"size_bytes\": 3428\n    }\n  ],\n  \"publisher_sha256\": \"f177990ab93f008e016bbca7efc411c6862aba91e9014f2d7c886886cee1df5c\",\n  \"release_id\": \"2026-12-08-geo-originals\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/652f78bdec2781545a9acdba6526ce3ab169d34e\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"652f78bdec2781545a9acdba6526ce3ab169d34e\"\n}\n",
+      "offset": 0,
+      "bytes": 1672,
+      "size": 1672,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "2e04635fa89219c9d9b35fa4ac8871ea5c2f9000"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "path": "releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-08-methylation-matrices-wave2\",\n  \"objects\": [\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz\",\n      \"source_filename\": \"GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz\",\n      \"cache_path\": \"GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz\",\n      \"size_bytes\": 207642,\n      \"sha256\": \"c080a3debb64ccef8946a649e2315453917b7073266684c94ab5d2b2ac913d41\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz\",\n      \"source_filename\": \"GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz\",\n      \"cache_path\": \"GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz\",\n      \"size_bytes\": 92162,\n      \"sha256\": \"296720172d7eeb47f304761bee2a87e735a9eaacc873101c0f5b09e424cf91ef\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz\",\n      \"source_filename\": \"GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz\",\n      \"cache_path\": \"GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz\",\n      \"size_bytes\": 11260,\n      \"sha256\": \"4e72df1e167a7102db1e521edad4a0afefd45a4d0e36bf8fdb764388ae81d8bf\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz\",\n      \"source_filename\": \"GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz\",\n      \"cache_path\": \"GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz\",\n      \"size_bytes\": 16151,\n      \"sha256\": \"bd02d99f97c71abb62da20ac88bcf7c6d1060b0a7d56a57a75697d1e497701fd\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleDetection.txt.gz\",\n      \"source_filename\": \"GSE27097_Matrix_AllSampleDetection.txt.gz\",\n      \"cache_path\": \"GSE27097_Matrix_AllSampleDetection.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_AllSampleDetection.txt.gz\",\n      \"size_bytes\": 3390927,\n      \"sha256\": \"f7e12c1898240d28e74538e47bd0e485cb2e6ad08333e42a242c70d10c8677d5\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_AllSampleSignal.txt.gz\",\n      \"source_filename\": \"GSE27097_Matrix_AllSampleSignal.txt.gz\",\n      \"cache_path\": \"GSE27097_Matrix_AllSampleSignal.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_AllSampleSignal.txt.gz\",\n      \"size_bytes\": 73138162,\n      \"sha256\": \"be443a2eef911899b802abeb1080d264309ef0d14b0797516697f3e8eb9199ed\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz\",\n      \"source_filename\": \"GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz\",\n      \"cache_path\": \"GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz\",\n      \"size_bytes\": 56597483,\n      \"sha256\": \"f315b8f1def1af1c2ba5a3ec8c5bca2aad9d3d3a077d88f68062259e21fb0513\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE27nnn/GSE27097/suppl/GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz\",\n      \"source_filename\": \"GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz\",\n      \"cache_path\": \"GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz\",\n      \"size_bytes\": 36446195,\n      \"sha256\": \"654a85e6bb1c00330d62696529cf6dbaa992ff1c590a2c27e5936fbe16cb70e2\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_processed_DIPP.txt.gz\",\n      \"source_filename\": \"GSE62219_processed_DIPP.txt.gz\",\n      \"cache_path\": \"GSE62219_processed_DIPP.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE62219/GSE62219_processed_DIPP.txt.gz\",\n      \"size_bytes\": 134930396,\n      \"sha256\": \"a36d239dd18ddf655ecfb48412409f719dcf964841659cf318f9479b724c1c47\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_signal_intenstities_DIPP.txt.gz\",\n      \"source_filename\": \"GSE62219_signal_intenstities_DIPP.txt.gz\",\n      \"cache_path\": \"GSE62219_signal_intenstities_DIPP.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE62219/GSE62219_signal_intenstities_DIPP.txt.gz\",\n      \"size_bytes\": 142490097,\n      \"sha256\": \"5cfecbfc395c7cac1a3c8583177e09e85fa322852d26c7f1b7103589f7fd699a\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE83nnn/GSE83334/suppl/GSE83334_non_normalized.txt.gz\",\n      \"source_filename\": \"GSE83334_non_normalized.txt.gz\",\n      \"cache_path\": \"GSE83334_non_normalized.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE83334/GSE83334_non_normalized.txt.gz\",\n      \"size_bytes\": 97572427,\n      \"sha256\": \"32ed249a670601b982f8ab562e30a987c66e5ca827684f9f85bf3656267358c0\",\n      \"redistribution_basis\": \"Exact original separately listed public GEO numerical source file; source-specific review and full gzip CRC/byte pin retained; unchanged public source scope, no added linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/releases/2026-12-08-methylation-matrices-wave2/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-08-methylation-matrices-wave2/NOTICE.md\",\n      \"size_bytes\": 2929,\n      \"sha256\": \"f49697176d6aad6982ca938bee65c37229e1771c089876eeedc79f239e803a7c\",\n      \"redistribution_basis\": \"Original aggregate source review/notice; no individual observations\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/qualification/remaining-methylation-originals-review-2026-12-08.json\",\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-08/remaining-original-review.json\",\n      \"size_bytes\": 68171,\n      \"sha256\": \"00637d43634c6e29d3f8ae46336285eb095dd564ec36fec4b55fd923c2de17d5\",\n      \"redistribution_basis\": \"Original aggregate source review/notice; no individual observations\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 9529,
+      "size": 9529,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "5f598d2ee7d0814b91f972aee6384e89df635f0e"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-methylation-matrices-wave2/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-matrices-wave2/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-matrices-wave2/provenance.json",
+      "path": "releases/2026-12-08-methylation-matrices-wave2/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz\",\n      \"sha256\": \"c080a3debb64ccef8946a649e2315453917b7073266684c94ab5d2b2ac913d41\",\n      \"size_bytes\": 207642\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz\",\n      \"sha256\": \"296720172d7eeb47f304761bee2a87e735a9eaacc873101c0f5b09e424cf91ef\",\n      \"size_bytes\": 92162\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz\",\n      \"sha256\": \"4e72df1e167a7102db1e521edad4a0afefd45a4d0e36bf8fdb764388ae81d8bf\",\n      \"size_bytes\": 11260\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz\",\n      \"sha256\": \"bd02d99f97c71abb62da20ac88bcf7c6d1060b0a7d56a57a75697d1e497701fd\",\n      \"size_bytes\": 16151\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_AllSampleDetection.txt.gz\",\n      \"sha256\": \"f7e12c1898240d28e74538e47bd0e485cb2e6ad08333e42a242c70d10c8677d5\",\n      \"size_bytes\": 3390927\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_AllSampleSignal.txt.gz\",\n      \"sha256\": \"be443a2eef911899b802abeb1080d264309ef0d14b0797516697f3e8eb9199ed\",\n      \"size_bytes\": 73138162\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_Non-Normalized_AllSampleBeta.txt.gz\",\n      \"sha256\": \"f315b8f1def1af1c2ba5a3ec8c5bca2aad9d3d3a077d88f68062259e21fb0513\",\n      \"size_bytes\": 56597483\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE27097/GSE27097_Matrix_Normalized_AllSampleBetaPrime.txt.gz\",\n      \"sha256\": \"654a85e6bb1c00330d62696529cf6dbaa992ff1c590a2c27e5936fbe16cb70e2\",\n      \"size_bytes\": 36446195\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE62219/GSE62219_processed_DIPP.txt.gz\",\n      \"sha256\": \"a36d239dd18ddf655ecfb48412409f719dcf964841659cf318f9479b724c1c47\",\n      \"size_bytes\": 134930396\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE62219/GSE62219_signal_intenstities_DIPP.txt.gz\",\n      \"sha256\": \"5cfecbfc395c7cac1a3c8583177e09e85fa322852d26c7f1b7103589f7fd699a\",\n      \"size_bytes\": 142490097\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE83334/GSE83334_non_normalized.txt.gz\",\n      \"sha256\": \"32ed249a670601b982f8ab562e30a987c66e5ca827684f9f85bf3656267358c0\",\n      \"size_bytes\": 97572427\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-methylation-matrices-wave2/NOTICE.md\",\n      \"sha256\": \"f49697176d6aad6982ca938bee65c37229e1771c089876eeedc79f239e803a7c\",\n      \"size_bytes\": 2929\n    },\n    {\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-08/remaining-original-review.json\",\n      \"sha256\": \"00637d43634c6e29d3f8ae46336285eb095dd564ec36fec4b55fd923c2de17d5\",\n      \"size_bytes\": 68171\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-methylation-matrices-wave2/manifest.json\",\n      \"sha256\": \"c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e\",\n      \"size_bytes\": 9529\n    }\n  ],\n  \"publisher_sha256\": \"7f6299b740b83c0cd9254bf723d4f9abed9bab42524ad505d6bb1feafc29a101\",\n  \"release_id\": \"2026-12-08-methylation-matrices-wave2\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/3f48d54e5bd04f59516dc9a0be48b81dbeb0d89b\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"3f48d54e5bd04f59516dc9a0be48b81dbeb0d89b\"\n}\n",
+      "offset": 0,
+      "bytes": 3791,
+      "size": 3791,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "739ab7609c7fadec90e1ab8cb6fb75f0747fbf4d"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "path": "releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-08-methylation-originals-wave1\",\n  \"objects\": [\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE191276\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_RAW.tar\",\n      \"cache_path\": \"GSE191276_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE191276/GSE191276_RAW.tar\",\n      \"size_bytes\": 103802880,\n      \"sha256\": \"1ce0e9293bc87be606766ac3ae3b2c29d80e8f7864637cfb7ae6f08162853e40\",\n      \"redistribution_basis\": \"Source-specific affirmative public GEO original-byte release and source article ethics/reuse review; exact pure coverage or IDAT archive inventory; owner authorises bounded Bronze preservation, no added linkage or derivatives; see NOTICE\",\n      \"source_policy_url\": \"https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html\",\n      \"hash_origin\": \"Actual complete hosted download, source-provided expected checksum not available\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE199836\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_RAW.tar\",\n      \"cache_path\": \"GSE199836_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_RAW.tar\",\n      \"size_bytes\": 3776665600,\n      \"sha256\": \"62883568342f3e176c04ef98e08b39b5b35bd415ecf6d765c3c1aa537ca3008c\",\n      \"redistribution_basis\": \"Source-specific affirmative public GEO original-byte release and source article ethics/reuse review; exact pure coverage or IDAT archive inventory; owner authorises bounded Bronze preservation, no added linkage or derivatives; see NOTICE\",\n      \"source_policy_url\": \"https://www.ncbi.nlm.nih.gov/geo/info/disclaimer.html\",\n      \"hash_origin\": \"Actual complete hosted download, source-provided expected checksum not available\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/releases/2026-12-08-methylation-originals-wave1/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-08-methylation-originals-wave1/NOTICE.md\",\n      \"size_bytes\": 2976,\n      \"sha256\": \"ecb7db1f693e1a08c098c6a0dc61c3a79f336804d24d4438acc02af3ae270647\",\n      \"redistribution_basis\": \"Project-authored aggregate source/attribution receipt; no participant rows or signals\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/qualification/bronze-methylation-receiving-2026-12-08.json\",\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-08/source-intake-receipt.json\",\n      \"size_bytes\": 25302,\n      \"sha256\": \"a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e\",\n      \"redistribution_basis\": \"Project-authored aggregate source/attribution receipt; no participant rows or signals\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 2858,
+      "size": 2858,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "09fe612b637e2cd14533eaad3d7a438c42dbac0c"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-08-methylation-originals-wave1/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-originals-wave1/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-08-methylation-originals-wave1/provenance.json",
+      "path": "releases/2026-12-08-methylation-originals-wave1/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE191276/GSE191276_RAW.tar\",\n      \"sha256\": \"1ce0e9293bc87be606766ac3ae3b2c29d80e8f7864637cfb7ae6f08162853e40\",\n      \"size_bytes\": 103802880\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE199836/GSE199836_RAW.tar\",\n      \"sha256\": \"62883568342f3e176c04ef98e08b39b5b35bd415ecf6d765c3c1aa537ca3008c\",\n      \"size_bytes\": 3776665600\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-methylation-originals-wave1/NOTICE.md\",\n      \"sha256\": \"ecb7db1f693e1a08c098c6a0dc61c3a79f336804d24d4438acc02af3ae270647\",\n      \"size_bytes\": 2976\n    },\n    {\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-08/source-intake-receipt.json\",\n      \"sha256\": \"a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e\",\n      \"size_bytes\": 25302\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-08-methylation-originals-wave1/manifest.json\",\n      \"sha256\": \"ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab\",\n      \"size_bytes\": 2858\n    }\n  ],\n  \"publisher_sha256\": \"42fc72662fedea2f4d6ff95f392aed4e1d2a0cd85cbc7536fa7456e6dc546ad3\",\n  \"release_id\": \"2026-12-08-methylation-originals-wave1\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/604f64f293b4f2e429ad00bded280d5fb4c1a10b\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"604f64f293b4f2e429ad00bded280d5fb4c1a10b\"\n}\n",
+      "offset": 0,
+      "bytes": 1739,
+      "size": 1739,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "8d36e22cd7d4aa7f869382db48a1c6911a13bf1e"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "path": "releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-09-methylation-originals-wave3\",\n  \"objects\": [\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE104812\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE104nnn/GSE104812/suppl/GSE104812_RAW.tar\",\n      \"cache_path\": \"GSE104812_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE104812/GSE104812_RAW.tar\",\n      \"size_bytes\": 600391680,\n      \"sha256\": \"fce978724c338d75c69c6c220225e4515d0a0c9abe59dfd50130df4acf0a6688\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO source archive, documented accession-specific source and rights basis; every ancillary member independently matched to source platform file; preserve original embedded notices, no new linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE125367\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125367/suppl/GSE125367_RAW.tar\",\n      \"cache_path\": \"GSE125367_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE125367/GSE125367_RAW.tar\",\n      \"size_bytes\": 815953920,\n      \"sha256\": \"ea2a9b9c9ab7d95253f3a5ddcfc02af0492a2490e3a829eccd8967820efd1a76\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO source archive, documented accession-specific source and rights basis; every ancillary member independently matched to source platform file; preserve original embedded notices, no new linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE62219\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE62nnn/GSE62219/suppl/GSE62219_RAW.tar\",\n      \"cache_path\": \"GSE62219_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE62219/GSE62219_RAW.tar\",\n      \"size_bytes\": 699934720,\n      \"sha256\": \"268fac4faa9cb0d538dfd9a6f9384300a958951380be5bad0125871e5ddc947a\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO source archive, documented accession-specific source and rights basis; every ancillary member independently matched to source platform file; preserve original embedded notices, no new linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE74432\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE74nnn/GSE74432/suppl/GSE74432_RAW.tar\",\n      \"cache_path\": \"GSE74432_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE74432/GSE74432_RAW.tar\",\n      \"size_bytes\": 1230653440,\n      \"sha256\": \"5d6722ffd3b71178d44e93866389c2912e9e0d51599260a64a65719c1a3010c8\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO source archive, documented accession-specific source and rights basis; every ancillary member independently matched to source platform file; preserve original embedded notices, no new linkage; see NOTICE.\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/releases/2026-12-09-methylation-originals-wave3/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-09-methylation-originals-wave3/NOTICE.md\",\n      \"size_bytes\": 4404,\n      \"sha256\": \"9b883f0557127c3dedcefb813519968f7633feb5473988fdf35ea69205815d12\",\n      \"redistribution_basis\": \"Project-authored aggregate source/attribution/verification receipt; no participant rows or signal values\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/qualification/bronze-platform-source-release-review-2026-12-09.json\",\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-09/platform-source-release-review.json\",\n      \"size_bytes\": 27929,\n      \"sha256\": \"3cc0f331217597c2881bec2b7e0659b0320ff966d86ed0235e5e9cbe49e302d1\",\n      \"redistribution_basis\": \"Project-authored aggregate source/attribution/verification receipt; no participant rows or signal values\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 3882,
+      "size": 3882,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "ec2386f1517f7e356f6d75843e417f25aeb1af7f"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-09-methylation-originals-wave3/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-09-methylation-originals-wave3/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-09-methylation-originals-wave3/provenance.json",
+      "path": "releases/2026-12-09-methylation-originals-wave3/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE104812/GSE104812_RAW.tar\",\n      \"sha256\": \"fce978724c338d75c69c6c220225e4515d0a0c9abe59dfd50130df4acf0a6688\",\n      \"size_bytes\": 600391680\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE125367/GSE125367_RAW.tar\",\n      \"sha256\": \"ea2a9b9c9ab7d95253f3a5ddcfc02af0492a2490e3a829eccd8967820efd1a76\",\n      \"size_bytes\": 815953920\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE62219/GSE62219_RAW.tar\",\n      \"sha256\": \"268fac4faa9cb0d538dfd9a6f9384300a958951380be5bad0125871e5ddc947a\",\n      \"size_bytes\": 699934720\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE74432/GSE74432_RAW.tar\",\n      \"sha256\": \"5d6722ffd3b71178d44e93866389c2912e9e0d51599260a64a65719c1a3010c8\",\n      \"size_bytes\": 1230653440\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-09-methylation-originals-wave3/NOTICE.md\",\n      \"sha256\": \"9b883f0557127c3dedcefb813519968f7633feb5473988fdf35ea69205815d12\",\n      \"size_bytes\": 4404\n    },\n    {\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-09/platform-source-release-review.json\",\n      \"sha256\": \"3cc0f331217597c2881bec2b7e0659b0320ff966d86ed0235e5e9cbe49e302d1\",\n      \"size_bytes\": 27929\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-09-methylation-originals-wave3/manifest.json\",\n      \"sha256\": \"1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea\",\n      \"size_bytes\": 3882\n    }\n  ],\n  \"publisher_sha256\": \"7f6299b740b83c0cd9254bf723d4f9abed9bab42524ad505d6bb1feafc29a101\",\n  \"release_id\": \"2026-12-09-methylation-originals-wave3\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/a64f7a6d56a6c60d25b0a1a743386c36f308da02\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"a64f7a6d56a6c60d25b0a1a743386c36f308da02\"\n}\n",
+      "offset": 0,
+      "bytes": 2126,
+      "size": 2126,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "95fa4e4464b8e6d54d90b573f6a3b7d4f94afde9"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "path": "releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-10-kabuki-neural-chip-original\",\n  \"objects\": [\n    {\n      \"kind\": \"source_archive\",\n      \"accession\": \"GSE289158\",\n      \"cache_path\": \"GSE289158_RAW.tar\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/GSE289158_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE289158/GSE289158_RAW.tar\",\n      \"size_bytes\": 13139374080,\n      \"sha256\": \"4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd\",\n      \"redistribution_basis\": \"Exact unchanged public GEO source; current direct source and member inventory review, source attribution and contributor rights retained; no new sample or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on the complete received source stream on 10 December 2026; this successful fresh attempt is separate from the preserved earlier partial attempt; payload not retained locally; not a provider checksum\"\n    },\n    {\n      \"kind\": \"metadata\",\n      \"source_path\": \"research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md\",\n      \"size_bytes\": 4126,\n      \"sha256\": \"7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41\",\n      \"redistribution_basis\": \"Original source-bound notice and attribution\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 1473,
+      "size": 1473,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "7ed4f18fe41be21bf006deae379e715b5d1a5628"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-kabuki-neural-chip-original/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-kabuki-neural-chip-original/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-kabuki-neural-chip-original/provenance.json",
+      "path": "releases/2026-12-10-kabuki-neural-chip-original/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE289158/GSE289158_RAW.tar\",\n      \"sha256\": \"4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd\",\n      \"size_bytes\": 13139374080\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md\",\n      \"sha256\": \"7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41\",\n      \"size_bytes\": 4126\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-kabuki-neural-chip-original/manifest.json\",\n      \"sha256\": \"1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7\",\n      \"size_bytes\": 1473\n    }\n  ],\n  \"publisher_sha256\": \"1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1\",\n  \"release_id\": \"2026-12-10-kabuki-neural-chip-original\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/2774763f569f4fcfb0026cac12739c381834b149\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"2774763f569f4fcfb0026cac12739c381834b149\"\n}\n",
+      "offset": 0,
+      "bytes": 1334,
+      "size": 1334,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "888d8847f6aa9b05bbbf19c5896a29da63ef52c2"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "path": "releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-10-methylation-processed-originals\",\n  \"objects\": [\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz\",\n      \"size_bytes\": 104368897,\n      \"sha256\": \"5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE116300\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz\",\n      \"size_bytes\": 94401162,\n      \"sha256\": \"daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE116300\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE125367_Matrix_signal_intensities.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE125nnn/GSE125367/suppl/GSE125367_Matrix_signal_intensities.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE125367/GSE125367_Matrix_signal_intensities.txt.gz\",\n      \"size_bytes\": 185858732,\n      \"sha256\": \"108cc1f1630fd3762697de5ed0a178cffad2c24dd864945c6da96af28d450a5e\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE125367\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE167230_Matrix_Beta_normalized.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE167nnn/GSE167230/suppl/GSE167230_Matrix_Beta_normalized.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE167230/GSE167230_Matrix_Beta_normalized.txt.gz\",\n      \"size_bytes\": 14317567,\n      \"sha256\": \"548db98575315783861a6faba829e1e994df847a17608d93ebbd8a29ab25d024\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE167230\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE128801_average_beta_matrix.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/GSE128801_average_beta_matrix.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE128801/GSE128801_average_beta_matrix.txt.gz\",\n      \"size_bytes\": 28626658,\n      \"sha256\": \"34c233f8b2c9dc381530a93791bd9b5c33844763cf3e36ff1e366073ca147b75\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE128801\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE128801_signal_intensities_matrix.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE128nnn/GSE128801/suppl/GSE128801_signal_intensities_matrix.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE128801/GSE128801_signal_intensities_matrix.txt.gz\",\n      \"size_bytes\": 31166025,\n      \"sha256\": \"c30014ea91e3045c7605aa9cc72e317c2943c536fd5a1098399b0529147c6a20\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE128801\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE221644_matrix_processed.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221644/suppl/GSE221644_matrix_processed.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE221644/GSE221644_matrix_processed.txt.gz\",\n      \"size_bytes\": 121967918,\n      \"sha256\": \"2908ac141336c81ff6c82af00007d0b5958b3a377087ad987abc9e3f7c0c7359\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE221644\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE191276_Matrix_signal_intensities.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_Matrix_signal_intensities.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz\",\n      \"size_bytes\": 41838553,\n      \"sha256\": \"c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE191276\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE218186_Kabuki_GEO_beta_detPv2.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz\",\n      \"size_bytes\": 468137150,\n      \"sha256\": \"9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE218186\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE86829_hm450_processed.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86829/suppl/GSE86829_hm450_processed.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE86829/GSE86829_hm450_processed.txt.gz\",\n      \"size_bytes\": 33684573,\n      \"sha256\": \"4c199acc1558c2ee0e8f2df2eb7bd542f433c8c135497455ab4995b08199b717\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE86829\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE221644_matrix_signal_intensities.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE221nnn/GSE221644/suppl/GSE221644_matrix_signal_intensities.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE221644/GSE221644_matrix_signal_intensities.txt.gz\",\n      \"size_bytes\": 78898298,\n      \"sha256\": \"2882c9151b8ff8b910abf47c538ef584450247ef9a6830c4f0b0e47cfad8b22a\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE221644\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE269nnn/GSE269416/suppl/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE269416/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz\",\n      \"size_bytes\": 1950493825,\n      \"sha256\": \"a1d9a5c044aaad765dbc787649b9ab0efa36b20dd00c49e7d6dc393907294333\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE269416\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE86831_epic_processed.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86831/suppl/GSE86831_epic_processed.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE86831/GSE86831_epic_processed.txt.gz\",\n      \"size_bytes\": 59905647,\n      \"sha256\": \"637f1a0bbe66493b2ac77bbf2682579b06147c497594cc8af0af11dcd014da63\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE86831\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE86832_bigTable.tsv.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE86nnn/GSE86832/suppl/GSE86832_bigTable.tsv.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE86832/GSE86832_bigTable.tsv.gz\",\n      \"size_bytes\": 191294215,\n      \"sha256\": \"e8fb089205c32e96035ccad5cc7d2706d9ca0c3b6d8c2ed840e6c741a253142c\",\n      \"redistribution_basis\": \"Exact unchanged numerical supplementary original from the named public GEO source; NCBI molecular use/distribution policy and source-specific existing review, original attribution and notices retained; no new donor/phenotype linkage or generic CC0 assertion; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source stream 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE86832\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/releases/2026-12-10-methylation-processed-originals/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-10-methylation-processed-originals/NOTICE.md\",\n      \"size_bytes\": 5810,\n      \"sha256\": \"5e888a0b753b7024ca0d9ebe197e4adbaefd0282f45cf36b46ec0622e34b89a3\",\n      \"redistribution_basis\": \"Project-authored source qualification and attribution; aggregate metadata only, no source measurement rows or participant values.\"\n    },\n    {\n      \"kind\": \"retained_artifact\",\n      \"source_path\": \"research/qualification/methylation-processed-originals-2026-12-10.json\",\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-10-methylation-processed-originals/source-qualification.json\",\n      \"size_bytes\": 42382,\n      \"sha256\": \"d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3\",\n      \"redistribution_basis\": \"Project-authored source qualification and attribution; aggregate metadata only, no source measurement rows or participant values.\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 13488,
+      "size": 13488,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "4cc25323f8d5a15fb659e1b3c74f27ece4e0cca9"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-methylation-processed-originals/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-methylation-processed-originals/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-methylation-processed-originals/provenance.json",
+      "path": "releases/2026-12-10-methylation-processed-originals/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz\",\n      \"sha256\": \"5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201\",\n      \"size_bytes\": 104368897\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz\",\n      \"sha256\": \"daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1\",\n      \"size_bytes\": 94401162\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE125367/GSE125367_Matrix_signal_intensities.txt.gz\",\n      \"sha256\": \"108cc1f1630fd3762697de5ed0a178cffad2c24dd864945c6da96af28d450a5e\",\n      \"size_bytes\": 185858732\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE167230/GSE167230_Matrix_Beta_normalized.txt.gz\",\n      \"sha256\": \"548db98575315783861a6faba829e1e994df847a17608d93ebbd8a29ab25d024\",\n      \"size_bytes\": 14317567\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE128801/GSE128801_average_beta_matrix.txt.gz\",\n      \"sha256\": \"34c233f8b2c9dc381530a93791bd9b5c33844763cf3e36ff1e366073ca147b75\",\n      \"size_bytes\": 28626658\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE128801/GSE128801_signal_intensities_matrix.txt.gz\",\n      \"sha256\": \"c30014ea91e3045c7605aa9cc72e317c2943c536fd5a1098399b0529147c6a20\",\n      \"size_bytes\": 31166025\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE221644/GSE221644_matrix_processed.txt.gz\",\n      \"sha256\": \"2908ac141336c81ff6c82af00007d0b5958b3a377087ad987abc9e3f7c0c7359\",\n      \"size_bytes\": 121967918\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz\",\n      \"sha256\": \"c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce\",\n      \"size_bytes\": 41838553\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz\",\n      \"sha256\": \"9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950\",\n      \"size_bytes\": 468137150\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE86829/GSE86829_hm450_processed.txt.gz\",\n      \"sha256\": \"4c199acc1558c2ee0e8f2df2eb7bd542f433c8c135497455ab4995b08199b717\",\n      \"size_bytes\": 33684573\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE221644/GSE221644_matrix_signal_intensities.txt.gz\",\n      \"sha256\": \"2882c9151b8ff8b910abf47c538ef584450247ef9a6830c4f0b0e47cfad8b22a\",\n      \"size_bytes\": 78898298\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE269416/GSE269416_290n.DEE.metharray.normalized.beta.geo.txt.gz\",\n      \"sha256\": \"a1d9a5c044aaad765dbc787649b9ab0efa36b20dd00c49e7d6dc393907294333\",\n      \"size_bytes\": 1950493825\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE86831/GSE86831_epic_processed.txt.gz\",\n      \"sha256\": \"637f1a0bbe66493b2ac77bbf2682579b06147c497594cc8af0af11dcd014da63\",\n      \"size_bytes\": 59905647\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE86832/GSE86832_bigTable.tsv.gz\",\n      \"sha256\": \"e8fb089205c32e96035ccad5cc7d2706d9ca0c3b6d8c2ed840e6c741a253142c\",\n      \"size_bytes\": 191294215\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-methylation-processed-originals/NOTICE.md\",\n      \"sha256\": \"5e888a0b753b7024ca0d9ebe197e4adbaefd0282f45cf36b46ec0622e34b89a3\",\n      \"size_bytes\": 5810\n    },\n    {\n      \"path_in_repo\": \"bronze/reference/methylation/2026-12-10-methylation-processed-originals/source-qualification.json\",\n      \"sha256\": \"d9ca91637c2317faf5dc45366ed73cef1291f11cc5eaee69eb71fbc337c02fe3\",\n      \"size_bytes\": 42382\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-methylation-processed-originals/manifest.json\",\n      \"sha256\": \"104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf\",\n      \"size_bytes\": 13488\n    }\n  ],\n  \"publisher_sha256\": \"a726137e0b07f0a9f0885987457323977cd16e912111f5e5197860a03207b4a1\",\n  \"release_id\": \"2026-12-10-methylation-processed-originals\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/53865d90d6943d323cc68c7b06a48caf86a44eca\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"53865d90d6943d323cc68c7b06a48caf86a44eca\"\n}\n",
+      "offset": 0,
+      "bytes": 4388,
+      "size": 4388,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "a60ed98a154c0f7725ec597a3bbe596516bf4b51"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "path": "releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-10-rare-disease-array-chromatin-originals\",\n  \"objects\": [\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE152427_Matrix_Signal_Intensities.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz\",\n      \"size_bytes\": 244254905,\n      \"sha256\": \"57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22\",\n      \"redistribution_basis\": \"Exact unchanged public GEO source; current direct source/format/notice review, source attribution and qualified embedded platform identity retained; no new sample/donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete received source stream10December2026; payload not retained locally, not a provider checksum\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"cache_path\": \"GSE301386_RAW.tar\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE301nnn/GSE301386/suppl/GSE301386_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE301386/GSE301386_RAW.tar\",\n      \"size_bytes\": 1081815040,\n      \"sha256\": \"03284176d845313b88c6ded66fb051d49a0744bc0b8295f527a048c1b4f77861\",\n      \"redistribution_basis\": \"Exact unchanged public GEO source; current direct source/format/notice review, source attribution and qualified embedded platform identity retained; no new sample/donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete received source stream10December2026; payload not retained locally, not a provider checksum\",\n      \"accession\": \"GSE301386\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE299394_Sample_bVals_detP.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_Sample_bVals_detP.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE299394/GSE299394_Sample_bVals_detP.txt.gz\",\n      \"size_bytes\": 124175852,\n      \"sha256\": \"f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db\",\n      \"redistribution_basis\": \"Exact unchanged public GEO source; current direct source/format/notice review, source attribution and qualified embedded platform identity retained; no new sample/donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete received source stream10December2026; payload not retained locally, not a provider checksum\"\n    },\n    {\n      \"kind\": \"source_archive\",\n      \"cache_path\": \"GSE299394_RAW.tar\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE299nnn/GSE299394/suppl/GSE299394_RAW.tar\",\n      \"path_in_repo\": \"bronze/geo/GSE299394/GSE299394_RAW.tar\",\n      \"size_bytes\": 420945920,\n      \"sha256\": \"94282ad1bae7b9ac3c83e975a88e2975c8debd402ff86bb145644b5c8043fc5a\",\n      \"redistribution_basis\": \"Exact unchanged public GEO source; current direct source/format/notice review, source attribution and qualified embedded platform identity retained; no new sample/donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete received source stream10December2026; payload not retained locally, not a provider checksum\",\n      \"accession\": \"GSE299394\"\n    },\n    {\n      \"kind\": \"metadata\",\n      \"source_path\": \"research/releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md\",\n      \"size_bytes\": 3749,\n      \"sha256\": \"488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8\",\n      \"redistribution_basis\": \"Original source-bound notice and attribution\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 3770,
+      "size": 3770,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "278e026416d2fa01f7d926b7aee4421b67618d0a"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-rare-disease-array-chromatin-originals/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-array-chromatin-originals/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-array-chromatin-originals/provenance.json",
+      "path": "releases/2026-12-10-rare-disease-array-chromatin-originals/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz\",\n      \"sha256\": \"57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22\",\n      \"size_bytes\": 244254905\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE301386/GSE301386_RAW.tar\",\n      \"sha256\": \"03284176d845313b88c6ded66fb051d49a0744bc0b8295f527a048c1b4f77861\",\n      \"size_bytes\": 1081815040\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE299394/GSE299394_Sample_bVals_detP.txt.gz\",\n      \"sha256\": \"f49d39854f7560a194aef5c1e46f28ef06f804b1e79e70a2694cb21f0e2d37db\",\n      \"size_bytes\": 124175852\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE299394/GSE299394_RAW.tar\",\n      \"sha256\": \"94282ad1bae7b9ac3c83e975a88e2975c8debd402ff86bb145644b5c8043fc5a\",\n      \"size_bytes\": 420945920\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-rare-disease-array-chromatin-originals/NOTICE.md\",\n      \"sha256\": \"488436687e72e9fc8a73e2f65783dcde06ad9bf691de4dbfcd8c7e894a6e63e8\",\n      \"size_bytes\": 3749\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json\",\n      \"sha256\": \"5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f\",\n      \"size_bytes\": 3770\n    }\n  ],\n  \"publisher_sha256\": \"1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1\",\n  \"release_id\": \"2026-12-10-rare-disease-array-chromatin-originals\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/2774763f569f4fcfb0026cac12739c381834b149\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"2774763f569f4fcfb0026cac12739c381834b149\"\n}\n",
+      "offset": 0,
+      "bytes": 1981,
+      "size": 1981,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "b54243ed4bc4bb7f709d29f693a8e6a459be29e4"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "path": "releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "content": "{\n  \"schema_version\": 1,\n  \"repo_id\": \"edithatogo/rare-omics-atlas\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"release_id\": \"2026-12-10-rare-disease-processed-originals\",\n  \"objects\": [\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE191274_Raw_counts.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/GSE191274_Raw_counts.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz\",\n      \"size_bytes\": 4175499,\n      \"sha256\": \"932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source download 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE191274\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE152421_raw_counts.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_raw_counts.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz\",\n      \"size_bytes\": 1893546,\n      \"sha256\": \"0098a912debcbed60d5ffe9dc4dd108111ccba1d6352ea7d6be12efbdbc471ca\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source download 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE152421\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE152421_processed_data.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_processed_data.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE152421/GSE152421_processed_data.txt.gz\",\n      \"size_bytes\": 3687180,\n      \"sha256\": \"7e43a768c33dcc1b7573ad0148fdec4ce7af5c86f7fd4aaefae53e86fe98c2d4\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source download 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE152421\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE261305_RCC_files_Final.xlsx\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_RCC_files_Final.xlsx\",\n      \"path_in_repo\": \"bronze/geo/GSE261305/GSE261305_RCC_files_Final.xlsx\",\n      \"size_bytes\": 576086,\n      \"sha256\": \"d016dd6f821115d3b18419c776810274a69bf6d4098bb6f049923b0824cca870\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source download 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE261305\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE261305_normalized.xls.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE261nnn/GSE261305/suppl/GSE261305_normalized.xls.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE261305/GSE261305_normalized.xls.gz\",\n      \"size_bytes\": 650942,\n      \"sha256\": \"430c853854f71007f8faae484bd99f0bfc7048bdd48fe27940c280e23f5a6552\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source download 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE261305\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE289159_GeneCounts_allSamples.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/GSE289159_GeneCounts_allSamples.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz\",\n      \"size_bytes\": 5769025,\n      \"sha256\": \"78d57dbb3d3d5d9f18ae3ccd23ad49c3188e2c0484daaf2555944078a8b3c9d3\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source download 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE289159\"\n    },\n    {\n      \"kind\": \"external_source\",\n      \"cache_path\": \"GSE309381_normalized_count.txt.gz\",\n      \"source_url\": \"https://ftp.ncbi.nlm.nih.gov/geo/series/GSE309nnn/GSE309381/suppl/GSE309381_normalized_count.txt.gz\",\n      \"path_in_repo\": \"bronze/geo/GSE309381/GSE309381_normalized_count.txt.gz\",\n      \"size_bytes\": 2742546,\n      \"sha256\": \"86ae50afbafaf4e340cf25eab0c1e04a392dcc65d11858d0357e13e286fb83aa\",\n      \"redistribution_basis\": \"Exact unchanged original public GEO numerical source, source-specific listing and notices inspected; original attribution/labels/document properties retained; no new clinical or donor linkage; see NOTICE.\",\n      \"hash_origin\": \"Computed on complete source download 2026-12-10, not provider supplied\",\n      \"source_record\": \"GSE309381\"\n    },\n    {\n      \"kind\": \"metadata\",\n      \"source_path\": \"research/releases/2026-12-10-rare-disease-processed-originals/NOTICE.md\",\n      \"path_in_repo\": \"releases/2026-12-10-rare-disease-processed-originals/NOTICE.md\",\n      \"size_bytes\": 3705,\n      \"sha256\": \"d6daf71af420aef7be66b72cd078123c617e552f577aadb98f46fca4b9afe04e\",\n      \"redistribution_basis\": \"Original source-bound release notice and attribution\"\n    }\n  ]\n}\n",
+      "offset": 0,
+      "bytes": 6096,
+      "size": 6096,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "4200e7663ef6fd04cecb48b0350f8169ff9d4724"
+    },
+    {
+      "kind": "file",
+      "id": "releases/2026-12-10-rare-disease-processed-originals/provenance.json",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-processed-originals/provenance.json",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/releases/2026-12-10-rare-disease-processed-originals/provenance.json",
+      "path": "releases/2026-12-10-rare-disease-processed-originals/provenance.json",
+      "content": "{\n  \"manifest_sha256\": \"e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540\",\n  \"note\": \"Original source archives remain byte-identical; this provenance records publication, not scientific admission. Its own hash is recorded by the external publication receipt.\",\n  \"objects\": [\n    {\n      \"path_in_repo\": \"bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz\",\n      \"sha256\": \"932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf\",\n      \"size_bytes\": 4175499\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz\",\n      \"sha256\": \"0098a912debcbed60d5ffe9dc4dd108111ccba1d6352ea7d6be12efbdbc471ca\",\n      \"size_bytes\": 1893546\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE152421/GSE152421_processed_data.txt.gz\",\n      \"sha256\": \"7e43a768c33dcc1b7573ad0148fdec4ce7af5c86f7fd4aaefae53e86fe98c2d4\",\n      \"size_bytes\": 3687180\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE261305/GSE261305_RCC_files_Final.xlsx\",\n      \"sha256\": \"d016dd6f821115d3b18419c776810274a69bf6d4098bb6f049923b0824cca870\",\n      \"size_bytes\": 576086\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE261305/GSE261305_normalized.xls.gz\",\n      \"sha256\": \"430c853854f71007f8faae484bd99f0bfc7048bdd48fe27940c280e23f5a6552\",\n      \"size_bytes\": 650942\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz\",\n      \"sha256\": \"78d57dbb3d3d5d9f18ae3ccd23ad49c3188e2c0484daaf2555944078a8b3c9d3\",\n      \"size_bytes\": 5769025\n    },\n    {\n      \"path_in_repo\": \"bronze/geo/GSE309381/GSE309381_normalized_count.txt.gz\",\n      \"sha256\": \"86ae50afbafaf4e340cf25eab0c1e04a392dcc65d11858d0357e13e286fb83aa\",\n      \"size_bytes\": 2742546\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-rare-disease-processed-originals/NOTICE.md\",\n      \"sha256\": \"d6daf71af420aef7be66b72cd078123c617e552f577aadb98f46fca4b9afe04e\",\n      \"size_bytes\": 3705\n    },\n    {\n      \"path_in_repo\": \"releases/2026-12-10-rare-disease-processed-originals/manifest.json\",\n      \"sha256\": \"e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540\",\n      \"size_bytes\": 6096\n    }\n  ],\n  \"publisher_sha256\": \"1d93d8a647e15114994d63d8b5224ee43072bdac368eee85f448973a99dff0e1\",\n  \"release_id\": \"2026-12-10-rare-disease-processed-originals\",\n  \"schema_version\": 1,\n  \"source_commit_url\": \"https://github.com/edithatogo/rare-omics-atlas/commit/2774763f569f4fcfb0026cac12739c381834b149\",\n  \"source_repository\": \"https://github.com/edithatogo/rare-omics-atlas\",\n  \"source_revision\": \"2774763f569f4fcfb0026cac12739c381834b149\"\n}\n",
+      "offset": 0,
+      "bytes": 2571,
+      "size": 2571,
+      "truncated": false,
+      "nextOffset": null,
+      "oid": "7bb825a689aae8a59e5126f0552089b5427b0dc5"
+    }
+  ],
+  "catalogue": {
+    "kind": "file",
+    "id": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+    "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+    "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+    "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+    "content": "{\"accession\":\"GSE104812\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA413919\",\"catalogued_assay_count\":48,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jul 25 2021\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2017/10/12\",\"pubmed_ids\":[\"29172065\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"additional paired-array technical reference\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA413919\"],\"source_assay_count\":48,\"source_request_ids\":[\"3b636b5310b6f2796f22e089238c74ccea92504ee74462ab1dee36e90b2f3542\",\"4c6ca06dd1360fb2932a949c8d1550b9b61cbcf265d541ad9e4ae17001cfdde5\",\"f0b8fe7be5bf935b2649051dce3af1a54a2b1ee0aa48fbd08118c2c51d800e33\",\"f1b5cacb10f0f06ea1c1d40236a6bd6493817fa4c7380da002aba6be12d10af2\"],\"source_status\":[\"Public on Oct 12 2017\"],\"status\":\"catalogued\",\"submission_date\":[\"Oct 11 2017\"],\"title\":\"Epigenome analysis of whole blood samples in Chinese children\"}\n{\"accession\":\"GSE116300\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA478052\",\"catalogued_assay_count\":44,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jun 28 2023\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2018/06/27\",\"pubmed_ids\":[\"29255178\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Kabuki phenotypic cohort 450K\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA478052\"],\"source_assay_count\":44,\"source_request_ids\":[\"544a7ddce09f8fa46cf64c1d4786fa02765b56eeee9eb9237bb1a9b14eacec92\",\"a000613c0fb6604c6fb6211c2a70e19f6af0282752eab9a7bc7bdb1975f77a97\",\"b8becf836f6f77c58d7c7ac057c5f34257359ee7f4d2b224d0f6931623be5c12\",\"cfd01d169b93b0f3a8de71077583a6667005cc7585769f4eff053bd17ce021a9\"],\"source_status\":[\"Public on Jun 27 2018\"],\"status\":\"catalogued\",\"submission_date\":[\"Jun 26 2018\"],\"title\":\"Patients with a Kabuki syndrome phenotype demonstrate DNA methylation abnormalities.\"}\n{\"accession\":\"GSE120428\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA493067\",\"catalogued_assay_count\":13,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Feb 28 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2018/11/26\",\"pubmed_ids\":[\"30478443\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"HESJAS/DNMT3A gain-of-function human blood/fibroblast EPIC\",\"series_relations\":[\"SubSeries of: GSE120558\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA493067\"],\"source_assay_count\":13,\"source_request_ids\":[\"40942a2415c4b125bdef05e5e7f533f7616aac6a7840f50964368a432ef3d3aa\",\"6920d6e5315004ffd2c48a7e2629ed69fad2b3735561fd83b4586910a7de2b83\",\"9b1dc450ad3b95cdefb69b53f4ef0b836e9fab28d4e5a0fac5e0a61a104a7b40\",\"b6bb01c2fe64d81bbd8a94bb0b855b7251485cd8a9418e3a3c228811f5f51871\"],\"source_status\":[\"Public on Nov 26 2018\"],\"status\":\"catalogued\",\"submission_date\":[\"Sep 25 2018\"],\"title\":\"Gain of function DNMT3A mutations cause microcephalic dwarfism and hypermethylation of Polycomb-regulated regions (human Illumina methylation)\"}\n{\"accession\":\"GSE125367\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA515939\",\"catalogued_assay_count\":44,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jul 26 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2019/06/27\",\"pubmed_ids\":[\"31288860\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"SMARCA2/Nicolaides-Baraitser EPIC\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA515939\"],\"source_assay_count\":44,\"source_request_ids\":[\"16d210d766a6d21999f38f8a4ed19bf2a1de4f4aa0e767d3271cf6196e3fa834\",\"274500fd5f3c31ff0e5a066a671d1323ec0105ebe9797f7f0efe6afacff4e9f8\",\"5247e904e0d386659d4c5392a1e9fcd8e3449d2f9e9f559262352bdbc6e53df3\",\"ab3e07956457616de6e35d55ccfa66f2cb8820cf45a2b6d30e3dec2aa80f9843\"],\"source_status\":[\"Public on Jun 27 2019\"],\"status\":\"catalogued\",\"submission_date\":[\"Jan 18 2019\"],\"title\":\"Differental DNA methylation in Nicolaides-Baraitser syndrome\"}\n{\"accession\":\"GSE128801\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA528922\",\"catalogued_assay_count\":12,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Aug 06 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2019/05/19\",\"pubmed_ids\":[\"31160375\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"TBRS related-family blood 450K\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA528922\"],\"source_assay_count\":12,\"source_request_ids\":[\"3407a09c64e3a18ae315685af057047d9080faa66f49385086a2352998473e0c\",\"6367b7503c699e6fc110f0598f058dc9a5498c5d65a5e99b8538e1c30b7d7a1d\",\"975b710d81c933b1b2dd200fe04c361bd69c4935a6f51bc16c04d8c067608e13\",\"c70bd3626fcbf3f78b9eff6da5301016fdb112bb1fb0cabbe904b77bd35d9231\"],\"source_status\":[\"Public on May 19 2019\"],\"status\":\"catalogued\",\"submission_date\":[\"Mar 25 2019\"],\"title\":\"Growth disrupting mutations in epigenetic regulatory molecules are associated with abnormalities of epigenetic aging\"}\n{\"accession\":\"GSE132181\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA546267\",\"catalogued_assay_count\":392,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Nov 14 2024\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2020/06/04\",\"pubmed_ids\":[],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"additional paired-array technical reference\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA546267\"],\"source_assay_count\":392,\"source_request_ids\":[\"2abea76f6df8068cf1a37bf58b2d529148a8bdbb85afa3aab358226701119480\",\"4a93fe4e5b4e15c754980fc283ea4389afe1d36f9e2e18bc7ae773fa25c8933f\",\"5aafc3722982c30df986ee58f3aa8f22482f2059d7767745cd03e2d68f8147c7\",\"809581c88911621648313416e7395e4c76da061fe5b8ebffba9709d18d4dd002\"],\"source_status\":[\"Public on Jun 04 2020\"],\"status\":\"catalogued\",\"submission_date\":[\"Jun 04 2019\"],\"title\":\"Genome wide blood DNA methylation measured at birth and age 7 on the EPIC array\"}\n{\"accession\":\"GSE152421\",\"analysis_admitted\":false,\"assay_types\":[\"Expression profiling by high throughput sequencing\"],\"bioproject\":\"PRJNA639278\",\"catalogued_assay_count\":36,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Sep 14 2020\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL16791\"],\"public_date\":\"2020/06/14\",\"pubmed_ids\":[\"32758449\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"ADNP RNA-seq\",\"series_relations\":[\"SubSeries of: GSE152428\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA639278\",\"SRA: https://www.ncbi.nlm.nih.gov/sra?term=SRP267181\"],\"source_assay_count\":36,\"source_request_ids\":[\"36514075d8f0096932d3c8a0e9dc6cae9ac2c64d18fe739f68eff1bb81d7aa71\",\"743fa7a27daaef6ef07173e1edd59b66a2dbba86698c7cbc13414c2012258e17\",\"88203024aa5083296154a57cff6386c0a1ea8048aab44110a2e52ed50d1c04b9\",\"d6644495ba407c7dbdb6455ed6afe16c81064a9c796df3f809fd7d9138305293\"],\"source_status\":[\"Public on Jun 14 2020\"],\"status\":\"catalogued\",\"submission_date\":[\"Jun 13 2020\"],\"title\":\"Episignatures stratifying ADNP syndrome show modest correlation with phenotype [RNA-seq]\"}\n{\"accession\":\"GSE152427\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA639288\",\"catalogued_assay_count\":57,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jun 15 2020\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2020/06/14\",\"pubmed_ids\":[],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"ADNP methylation\",\"series_relations\":[\"SubSeries of: GSE152428\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA639288\"],\"source_assay_count\":57,\"source_request_ids\":[\"0441c651e023c06859c1c5eb4dc9c42fbf0570222c7c82309bda53a14eed3c44\",\"2300bc8cc61f1e782a5fb87e413c00f9b3ee49da7d76d90d7bb384e1c696d879\",\"867e8ee2bed31e75976f0aed5d5912177752afc0770e5195888fd981cbf3e0f7\",\"c3d7b138907e708447a19c43c2c382ec8f8e16660f16b1a6bd39c5db413de301\"],\"source_status\":[\"Public on Jun 14 2020\"],\"status\":\"catalogued\",\"submission_date\":[\"Jun 13 2020\"],\"title\":\"Episignatures stratifying ADNP syndrome show modest correlation with phenotype [Methylation]\"}\n{\"accession\":\"GSE154566\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA646725\",\"catalogued_assay_count\":1177,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jul 06 2022\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\",\"GPL23976\"],\"public_date\":\"2020/12/15\",\"pubmed_ids\":[\"33371772\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"E-Risk adolescent blood paired 450K/EPIC technical calibration\",\"series_relations\":[\"Reanalyzed by: GSE207605\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA646725\"],\"source_assay_count\":1177,\"source_request_ids\":[\"4de261caeb9d8710d03724299aa2e45c94a2c61ced5b362b923e5309bdca553a\",\"75ece51f41c9a7d187529a39224c1e5dda8efe9d142d4592827f2ae0852ddf54\",\"86be05c7df95ef83a6eda77e0ae7c4e2f3b614f8c7845389ed9ccbb08776ca4b\",\"a9321bdf3c569beae2cc5665cdb2c6b159311908f39c0821546f982060e9032a\"],\"source_status\":[\"Public on Dec 15 2020\"],\"status\":\"catalogued\",\"submission_date\":[\"Jul 16 2020\"],\"title\":\"DNA methylation signatures of adolescent victimization: Analysis of a longitudinal monozygotic twin sample.\"}\n{\"accession\":\"GSE167230\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA703961\",\"catalogued_assay_count\":7,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"May 25 2021\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\",\"GPL23976\"],\"public_date\":\"2021/05/25\",\"pubmed_ids\":[\"33916664\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"ICF/TBRS/SETD2 mixed 450K/EPIC\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA703961\"],\"source_assay_count\":7,\"source_request_ids\":[\"23e8faff7a476d7d7b7be458a4ecbeb5e129a8d5e387b082e55b14503b69dca3\",\"4878420a188153cac0fb84fe13108597f3103cd3d469c5874c2ca688825f794b\",\"8c3da935552eae65ec2dc7b57ab0e0b97582eaa92d2bc21d259a33e589243ce8\",\"cd272683848f5d38e7d8ffcb2c4e3d026cb94cebab257da89350fe787170b6e9\"],\"source_status\":[\"Public on May 25 2021\"],\"status\":\"catalogued\",\"submission_date\":[\"Feb 22 2021\"],\"title\":\"Interplay between Histone and DNA Methylation Seen through Comparative Methylomes in Rare Mendelian Disorders\"}\n{\"accession\":\"GSE191274\",\"analysis_admitted\":false,\"assay_types\":[\"Expression profiling by high throughput sequencing\"],\"bioproject\":\"PRJNA790828\",\"catalogued_assay_count\":25,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jun 28 2022\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL23227\"],\"public_date\":\"2022/03/01\",\"pubmed_ids\":[\"35094088\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Sotos RNA-seq\",\"series_relations\":[\"SubSeries of: GSE191277\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA790828\"],\"source_assay_count\":25,\"source_request_ids\":[\"24e7b9f01dff9471059448e3b3ab3ba0c0f6e2adfa0cc733e6ea37e9b4bb8a2f\",\"27b00df78811814328fb9545e15ed16fdaa0f2d4a4f1f290cefbcd5113d9c716\",\"3e2c5daddbd9678d02c9da55ae13f43307b865ef2c037af8c8d603a783aa0861\",\"765babc3f25991b8fec75851d4e9ad6467abd668bb35498c931b5ee568c52bc0\"],\"source_status\":[\"Public on Mar 01 2022\"],\"status\":\"catalogued\",\"submission_date\":[\"Dec 20 2021\"],\"title\":\"Whole blood RNA-Seq of individuals with Sotos syndrome and healthy control subjects\"}\n{\"accession\":\"GSE191276\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA790839\",\"catalogued_assay_count\":7,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"May 31 2022\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL23976\"],\"public_date\":\"2022/03/01\",\"pubmed_ids\":[\"35094088\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Sotos EPIC\",\"series_relations\":[\"SubSeries of: GSE191277\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA790839\"],\"source_assay_count\":7,\"source_request_ids\":[\"1ceb1ac1ae76df00b0bad4c51bfcf24fd45ac140ee756997cf4cdcf4f7b17199\",\"2074fe10e08dcf2317a6ce68532fc39dea80cb17d3fac8729a68069b9995eb21\",\"887fa50ebac583ab61ec1c7b7d1d5f81367f0d267df6b0d6ea468b57b3e6cefc\",\"9dce5579dbfec723ddc4026bc673be63786de092a448b15fa51c1ebaa426036b\"],\"source_status\":[\"Public on Mar 01 2022\"],\"status\":\"catalogued\",\"submission_date\":[\"Dec 20 2021\"],\"title\":\"Whole blood DNA methylation arrays of individuals with Sotos syndrome and healthy control subjects\"}\n{\"accession\":\"GSE199836\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by high throughput sequencing\"],\"bioproject\":\"PRJNA821672\",\"catalogued_assay_count\":49,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jul 18 2022\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL20301\"],\"public_date\":\"2022/04/17\",\"pubmed_ids\":[\"35506254\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"additional paired-array technical reference\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA821672\"],\"source_assay_count\":49,\"source_request_ids\":[\"2690de65c5f67ec08ad721d83299d58ccb546108bde6c2cd2e4e2ebb0b2c711c\",\"ce018444149e67880367e7f6f2a8fd9b4c56be8565b43b2de2b3492fcc06f872\",\"eb04a926ff36c8ba2c35abfeca998385cfada7e0eaf0d98851b1df6644d6dd77\",\"f4e96a13b31142694c3c117818df755178e8d57191272382cd904d618c95296e\"],\"source_status\":[\"Public on Apr 17 2022\"],\"status\":\"catalogued\",\"submission_date\":[\"Mar 31 2022\"],\"title\":\"Comparison of Methylation Episignatures in KMT2B and KMT2D-related human disorders\"}\n{\"accession\":\"GSE218186\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA902711\",\"catalogued_assay_count\":62,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Apr 25 2023\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2023/01/24\",\"pubmed_ids\":[\"36705342\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Kabuki IC1 EPIC\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA902711\"],\"source_assay_count\":62,\"source_request_ids\":[\"065a9fcccbc2185725f55de7b087b30f1c19a4f7c90adef9154c7f7aa2374cc3\",\"9a4d5a8c15dc66ae1cd88812bcadb84bdc43392177a4c21977bfa80eaae7b289\",\"a46236d0a984ade1b89c221cf8437ddab935c7ac8522b9e58decb4e4d53b54f7\",\"c693edb1910101ddfd2f9ef1838cc9e1b4e125a09a29637feeb8b36867dbd94b\"],\"source_status\":[\"Public on Jan 24 2023\"],\"status\":\"catalogued\",\"submission_date\":[\"Nov 17 2022\"],\"title\":\"Kabuki syndrome DNA methylation data\"}\n{\"accession\":\"GSE221644\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA915115\",\"catalogued_assay_count\":17,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jul 18 2023\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2023/04/18\",\"pubmed_ids\":[\"36963449\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Aicardi-Goutières PBMC EPIC\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA915115\"],\"source_assay_count\":17,\"source_request_ids\":[\"084c2e66c2ce13a475f6372234b37a0473e272148cf82debffaaf594530e7c1e\",\"0ae6216619e8e51fc95a54f2ccc9cab6e047fb71b892dbcf03d2a23a6af4674c\",\"2c0ef97fe1d0e385e21484ddee97539c9df8dd18fb69737eaa877344abdbdded\",\"dc5fe8d94abb1b44837433c37d6b0d2483d166d3492dcca36a1f0950d53d7298\"],\"source_status\":[\"Public on Apr 18 2023\"],\"status\":\"catalogued\",\"submission_date\":[\"Dec 22 2022\"],\"title\":\"Altered DNA Methylation and Gene expression predict Disease Severity in Patients with Aicardi-Goutières Syndrome\"}\n{\"accession\":\"GSE261305\",\"analysis_admitted\":false,\"assay_types\":[\"Expression profiling by array\"],\"bioproject\":\"PRJNA1086458\",\"catalogued_assay_count\":108,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Sep 06 2024\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL25507\"],\"public_date\":\"2024/03/18\",\"pubmed_ids\":[\"39116277\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"C3 glomerulopathy kidney NanoString panel\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1086458\"],\"source_assay_count\":108,\"source_request_ids\":[\"20d1f8e920ca4a3b4eea904f2071ee74c95df538b3841de4021e4eec399a8620\",\"253af40f68458a628d69feba3494ab8260acca339c2756390d2fa8e8c113baaa\",\"4e3b2b745a4b8072327ed6f38c7eabc6ce381240bec5eb0d752c96741f689cd6\",\"5ad76ee3b7edabd5a058e833cf675273429499b102e97148ee35b3c221b8119c\"],\"source_status\":[\"Public on Mar 18 2024\"],\"status\":\"catalogued\",\"submission_date\":[\"Mar 11 2024\"],\"title\":\"C3G signal in native and allograft\"}\n{\"accession\":\"GSE269416\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA1121606\",\"catalogued_assay_count\":290,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Aug 07 2024\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2024/06/13\",\"pubmed_ids\":[\"39107278\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Mixed DEE/CHD2 EPIC\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1121606\"],\"source_assay_count\":290,\"source_request_ids\":[\"0857234f9e0e609bfa319051f8b304250c35ee299534b92c305e1207f0cbb194\",\"1a791da37f5d289bbef28a5a09434cf08f56c5d3d09fdf68bf37e5496315e793\",\"4eeb9ba564b0c632646e89494593f6fd2031c995a8e5cbb66fa0b3ce207f80f2\",\"b291356d867836085d2ed952f7498a4beb3eaaa8c2d079b4247e88b2269744b6\"],\"source_status\":[\"Public on Jun 13 2024\"],\"status\":\"catalogued\",\"submission_date\":[\"Jun 08 2024\"],\"title\":\"Diagnostic Utility of DNA Methylation Analysis in Genetically Unsolved Pediatric Epilepsies and CHD2 Episignature Refinement\"}\n{\"accession\":\"GSE27097\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA137453\",\"catalogued_assay_count\":494,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jan 02 2015\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL8490\"],\"public_date\":\"2012/02/01\",\"pubmed_ids\":[\"22300631\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"additional paired-array technical reference\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA137453\"],\"source_assay_count\":494,\"source_request_ids\":[\"12f8dd11ba662f4ac57e287bfb24b182c316f3573b2d3808dc820eac42b123c1\",\"a21e651452e184676f806b3c6d542cbf5416f62e7d82a13e7a8138f297ff0232\",\"c22f11bd94f31e395e700d9735821d64408f925efd878d991e012e8640ba4c20\",\"cdb9a93def972e29d080d6897398d6b382c7e484bdb272137ff39fd37de52e4f\"],\"source_status\":[\"Public on Feb 01 2012\"],\"status\":\"catalogued\",\"submission_date\":[\"Feb 05 2011\"],\"title\":\"Pediatric age-associated DNA methylation\"}\n{\"accession\":\"GSE289158\",\"analysis_admitted\":false,\"assay_types\":[\"Genome binding/occupancy profiling by high throughput sequencing\"],\"bioproject\":\"PRJNA1221830\",\"catalogued_assay_count\":20,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Dec 11 2025\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL20301\"],\"public_date\":\"2025/09/11\",\"pubmed_ids\":[\"40971994\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Kabuki neural H3K4me1 ChIP companion lead\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1221830\"],\"source_assay_count\":20,\"source_request_ids\":[\"282964e07d6d78d33d4b64df7e4ea57e4188f8d28b724c8c99ccc8be9ee2d2aa\",\"8524e4face5ad1090cef45932b7d912d90b6321372ed39460a64c15c98c7cfde\",\"a393a252719b6c2dce883989ddfc4fbe872a8bd9ae390a862cd75b51ecb6fd8d\",\"ad0f69a307c15bdac64ac37ddc5859158e32e7e34a6860a7acfc377c6d8bff6e\"],\"source_status\":[\"Public on Sep 11 2025\"],\"status\":\"catalogued\",\"submission_date\":[\"Feb 10 2025\"],\"title\":\"Transcriptomic analysis of neuronal differentiation models of Kabuki Syndrome Type 1 [ChIP-Seq]\"}\n{\"accession\":\"GSE289159\",\"analysis_admitted\":false,\"assay_types\":[\"Expression profiling by high throughput sequencing\"],\"bioproject\":\"PRJNA1221827\",\"catalogued_assay_count\":23,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Dec 11 2025\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL18573\"],\"public_date\":\"2025/09/11\",\"pubmed_ids\":[\"40971994\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Kabuki neural iPSC/NP/CN RNA\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1221827\"],\"source_assay_count\":23,\"source_request_ids\":[\"336c0f8970a8a0be3711c52abd1280d94e3d24950cb2676cae2d7d7c2bf8c4cf\",\"35f6e43a3bd9fd3a035fa6570f83395f645e53aada92ae5f11552220162ff17e\",\"8451354d68cacf5e58b1a0909a1e2b9b7c556a256cc8cfb7acca797452be449d\",\"ff008f707ea3bc88aa85dffd00df85acc14bfa9046388c0590be83c75e452b6f\"],\"source_status\":[\"Public on Sep 11 2025\"],\"status\":\"catalogued\",\"submission_date\":[\"Feb 10 2025\"],\"title\":\"Transcriptomic and epigenomic analysis of neuronal differentiation models of Kabuki Syndrome Type 1 [RNA-Seq]\"}\n{\"accession\":\"GSE299394\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA1274349\",\"catalogued_assay_count\":17,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Dec 29 2025\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2025/07/14\",\"pubmed_ids\":[\"41456056\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"NSD1/DNMT3A engineered-cell discovery lead\",\"series_relations\":[\"SubSeries of: GSE301387\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1274349\"],\"source_assay_count\":17,\"source_request_ids\":[\"401db291367227c5a4a8e194b065fee9aaf20210b467f8bac55f11906dc3fb62\",\"66a27cf25f418cf4ce71056bfced91848b7b2c302b648d1415b619f6697e6bf2\",\"90fbe7469de2e1df70ab4b43b9801d52bce852139aa7a73e9a3e2bd41f23c27d\",\"f9fada561dd59ff57330e6ddd9c887d34dfbb8b78977c02aaeb12b76b17a65d2\"],\"source_status\":[\"Public on Jul 14 2025\"],\"status\":\"catalogued\",\"submission_date\":[\"Jun 10 2025\"],\"title\":\"Convergent DNA Methylation Abnormalities at Enhancers and Bivalent Chromatin in Human Growth Disorders [methylation]\"}\n{\"accession\":\"GSE301386\",\"analysis_admitted\":false,\"assay_types\":[\"Genome binding/occupancy profiling by high throughput sequencing\"],\"bioproject\":\"PRJNA1284906\",\"catalogued_assay_count\":15,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Dec 29 2025\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL24676\"],\"public_date\":\"2025/07/14\",\"pubmed_ids\":[\"41456056\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Wild-type H1 hESC CUT&RUN chromatin reference\",\"series_relations\":[\"SubSeries of: GSE301387\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1284906\"],\"source_assay_count\":15,\"source_request_ids\":[\"02e316387a4fa91210fb857858065a3bd7e146da3981ab24ad4392e053e779a3\",\"51ee72577eed60eff93b158ddef82740f41ea9cee3c13eb480f820e9541eb151\",\"60e93351915bd98366f972f70ce48127d50ad8f64f629e91b8f1e8812bbe2fa1\",\"7f8c99cff9a3184cd49b4261c262ddb62471f5242e5688e629f64ef8048cd1e4\"],\"source_status\":[\"Public on Jul 14 2025\"],\"status\":\"catalogued\",\"submission_date\":[\"Jul 01 2025\"],\"title\":\"Convergent DNA Methylation Abnormalities at Enhancers and Bivalent Chromatin in Human Growth Disorders [CUT&RUN]\"}\n{\"accession\":\"GSE309381\",\"analysis_admitted\":false,\"assay_types\":[\"Expression profiling by high throughput sequencing\"],\"bioproject\":\"PRJNA1335282\",\"catalogued_assay_count\":13,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Dec 29 2025\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL34284\"],\"public_date\":\"2025/09/27\",\"pubmed_ids\":[\"41456056\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"NSD1/DNMT3A engineered-cell RNA-seq discovery lead\",\"series_relations\":[\"SubSeries of: GSE301387\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1335282\"],\"source_assay_count\":13,\"source_request_ids\":[\"330719d1ef9f4004da9bad6940ed9bf916c3feeead12edf50d262b5d6537e81a\",\"79be04c72217e2d415ab8e28af48269463818fbcd7856056f38ff83e679d4115\",\"a05906b7c78f33664b98984af6f503d7cddee8dbdfd2627cd0b8a1f537bae11a\",\"f7968732153d63220d542259cb7f46a84aca72ea2ae372a55598cc8fc915d6f3\"],\"source_status\":[\"Public on Sep 27 2025\"],\"status\":\"catalogued\",\"submission_date\":[\"Sep 26 2025\"],\"title\":\"Convergent DNA Methylation Abnormalities at Enhancers and Bivalent Chromatin in Human Growth Disorders [RNA-seq]\"}\n{\"accession\":\"GSE62219\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA263492\",\"catalogued_assay_count\":60,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 22 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2015/04/01\",\"pubmed_ids\":[\"25874017\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"additional paired-array technical reference\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA263492\"],\"source_assay_count\":60,\"source_request_ids\":[\"56e5f4f31dd51db72c723cb56dfc063b2a8115dd962bbc936efd017248b2fb5d\",\"75cf0f81670bb82d8401001c2025966d3fd54098e9a30b0b6511c8ebcd2af56c\",\"9984c5f7698e6350b4dd1b67fe788dc1fd75458b607959a3c7c79ace179e2e75\",\"b457c116c5c26f850a331a053c31a27e929d656e77988125b461630cce01f6cb\"],\"source_status\":[\"Public on Apr 01 2015\"],\"status\":\"catalogued\",\"submission_date\":[\"Oct 09 2014\"],\"title\":\"Age-associated DNA methylation changes within 5 years after birth in human blood leukocytes\"}\n{\"accession\":\"GSE66552\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA277311\",\"catalogued_assay_count\":45,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 22 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2015/07/09\",\"pubmed_ids\":[\"26166478\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"7q11.23 deletion/duplication 450K\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA277311\"],\"source_assay_count\":45,\"source_request_ids\":[\"14e14c4282ea3c9651a92862934a59330942821b36cabcba8977a74710e0220b\",\"21e5c889b4c81704e6fb506539a41a1f52a9e5c6f7ad7160bd61c8b739e6cabc\",\"a6e3bddebefd96a09a8ca77f8bf466d680bcecb951207e17b29c0c30542712d7\",\"d6cadfa107d3373a82dd4c4ac87a8d22b366aa15e5a7aaab5a2b26464e4afb22\"],\"source_status\":[\"Public on Jul 09 2015\"],\"status\":\"catalogued\",\"submission_date\":[\"Mar 05 2015\"],\"title\":\"Symmetrical dose-dependent DNA methylation profiles in children with deletion or duplication of chromosome 7q11.23\"}\n{\"accession\":\"GSE74432\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA300410\",\"catalogued_assay_count\":122,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 22 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2015/12/16\",\"pubmed_ids\":[\"26690673\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Sotos/Weaver 450K\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA300410\"],\"source_assay_count\":122,\"source_request_ids\":[\"4064cbe6ae9f3a6dbb38e0477d91ed5e90a5e2b658e465a9d62229c29608370f\",\"a6fcf00181a519d66787341475e3d9a20ad92de43c28ca33e2e6457d051a7049\",\"ec909562bf37a2f58cff195f63870239f2cfcdba68d1707c40555c6d276f7d12\",\"eda0e7b0cd0e97f4fffe9fbb4113783f49b91c1bbc838591d4869ca7e0809969\"],\"source_status\":[\"Public on Dec 16 2015\"],\"status\":\"catalogued\",\"submission_date\":[\"Oct 28 2015\"],\"title\":\"NSD1 Mutations Generate a Genome-Wide DNA Methylation Signature\"}\n{\"accession\":\"GSE83334\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA325642\",\"catalogued_assay_count\":30,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 22 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2016/06/15\",\"pubmed_ids\":[\"27259700\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"additional paired-array technical reference\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA325642\"],\"source_assay_count\":30,\"source_request_ids\":[\"2929485c4de1c29dfc3b124dfe3b2bbf312daf619236573f162db0f4e5e20cb9\",\"813210142605102baef3cdd41d5fc263b18a18d6eaca6f32eb4319c896c3a34d\",\"850f460a4a55e085a84d62d302f2a7a3c02580029bbc13506984b49e828b4f16\",\"af49ae1bf0f59e5016f3fbe42cf67dbd3d71218b1f38f1534bcbb6e7a9cb4099\"],\"source_status\":[\"Public on Jun 15 2016\"],\"status\":\"catalogued\",\"submission_date\":[\"Jun 14 2016\"],\"title\":\"Longitudinal study of DNA methylation during the first 5 years of life\"}\n{\"accession\":\"GSE86829\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA342659\",\"catalogued_assay_count\":15,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 22 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2016/09/12\",\"pubmed_ids\":[\"27717381\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Paired technical 450K\",\"series_relations\":[\"SubSeries of: GSE86833\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA342659\"],\"source_assay_count\":15,\"source_request_ids\":[\"0661cd79c781850613f7781e88b8ff3b08303a21c0c160f6e8b1429b2d5ee4c3\",\"1af772797725e21e67267b68e1b0da0cf160100793439cdd57e0b4f909037d09\",\"5756557f21a643d6b93e6673232707f278d3dd604b3f6cc9bc7fdd465fe67e3b\",\"8074dca6e817af35fa3b1a22654db0e062ce70d847bfe4d4bec5a121a9f68612\"],\"source_status\":[\"Public on Sep 12 2016\"],\"status\":\"catalogued\",\"submission_date\":[\"Sep 12 2016\"],\"title\":\"Critical evaluation of the Illumina MethylationEPIC BeadChip microarray for whole-genome DNA methylation profiling [HumanMethylation450]\"}\n{\"accession\":\"GSE86831\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA342658\",\"catalogued_assay_count\":15,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 13 2024\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2016/09/12\",\"pubmed_ids\":[\"27717381\",\"38448820\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Paired technical EPIC\",\"series_relations\":[\"SubSeries of: GSE86833\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA342658\"],\"source_assay_count\":15,\"source_request_ids\":[\"0be57ce54c5b4defc76c313443e68063469fc3829036955180b2ac60ac774747\",\"72d8efafca3c78c1dc5eb532ccd4d6e09168d07f2c6aa156e505731d5a1c965a\",\"787cea44c48412457387e6c1576dd9d04f45c760012e23be0b06b2ad6ca7a39f\",\"d270eabddd2abd1a4e0950213fded35336e2b20708bc2f880ba87db9d6accd68\"],\"source_status\":[\"Public on Sep 12 2016\"],\"status\":\"catalogued\",\"submission_date\":[\"Sep 12 2016\"],\"title\":\"Critical evaluation of the Illumina MethylationEPIC BeadChip microarray for whole-genome DNA methylation profiling [MethylationEPIC]\"}\n{\"accession\":\"GSE86833\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by high throughput sequencing\",\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA342654\",\"catalogued_assay_count\":39,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 13 2024\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\",\"GPL16791\",\"GPL21145\"],\"public_date\":\"2016/09/12\",\"pubmed_ids\":[\"27717381\",\"32571390\",\"38448820\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Paired technical SuperSeries; not additional independent cohort\",\"series_relations\":[\"SuperSeries of: GSE86829\",\"SuperSeries of: GSE86831\",\"SuperSeries of: GSE86832\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA342654\"],\"source_assay_count\":39,\"source_request_ids\":[\"081385a9ec22df4e11ade0ea47902e2069eb1e01a5a6ac1c83ccf4296a273b5a\",\"08f88797172211a1d6d531281b994fdf46eeb4039876659992d2705b0ef21a13\",\"9bebe7c16781c7fe603d70298fd3fa0479cdbf351fe4de431d7675c800aa3d78\",\"aa480dca0e2b04c37deb4b91c630fcfa74621d7210c00151fd27196f7ea83803\"],\"source_status\":[\"Public on Sep 12 2016\"],\"status\":\"catalogued\",\"submission_date\":[\"Sep 12 2016\"],\"title\":\"Critical evaluation of the Illumina MethylationEPIC BeadChip microarray for whole-genome DNA methylation profiling\"}\n{\"accession\":\"GSE92577\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA358128\",\"catalogued_assay_count\":12,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 22 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2017/04/01\",\"pubmed_ids\":[\"28392843\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Paediatric tumour technical 450K\",\"series_relations\":[\"SubSeries of: GSE92580\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA358128\"],\"source_assay_count\":12,\"source_request_ids\":[\"2e2e19197aedfc62c0e7d0ff174843f75c5c0c73e8eea9e2e8ce69856801ee07\",\"a3e2596fddda2f660bd7b7990a6c95e33e6f1126031e89ef8be3ad8b203802d8\",\"d639eecd09255ab54a9b805bbe87e0a0162b791fad48b16b737e37c2d80da4fc\",\"fc74adcab8545b753d6838ed1bb20f0b4ab2ebce90e2d038f35ea5324eebe898\"],\"source_status\":[\"Public on Apr 01 2017\"],\"status\":\"catalogued\",\"submission_date\":[\"Dec 19 2016\"],\"title\":\"Validation of the MethylationEPIC BeadChip for fresh-frozen and formalin-fixed paraffin-embedded tumours (450K)\"}\n{\"accession\":\"GSE92579\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA358127\",\"catalogued_assay_count\":25,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Jan 20 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL21145\"],\"public_date\":\"2017/04/01\",\"pubmed_ids\":[\"28392843\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Paediatric tumour technical EPIC\",\"series_relations\":[\"SubSeries of: GSE92580\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA358127\"],\"source_assay_count\":25,\"source_request_ids\":[\"311f5826891972517b17d382c2203b7ecdce10df97ff041f8bcdab8cfe3b9782\",\"8ec327e417b16ba7ba4bcf5b9ae7c3e2469543bd61b1fd62bfe9020bbfa367cc\",\"dd9a5b042a3fdc258bbb06fd802197f88cee692694088bcbe5e204e6f76828c8\",\"fbfff2bfd9e957a698fb267b2634bbc14ebc08d2e70041f1a1ee9ddf83f0ca9c\"],\"source_status\":[\"Public on Apr 01 2017\"],\"status\":\"catalogued\",\"submission_date\":[\"Dec 19 2016\"],\"title\":\"Validation of the MethylationEPIC BeadChip for fresh-frozen and formalin-fixed paraffin-embedded tumours (EPIC)\"}\n{\"accession\":\"GSE92580\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by array\"],\"bioproject\":\"PRJNA358070\",\"catalogued_assay_count\":37,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Mar 22 2019\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\",\"GPL21145\"],\"public_date\":\"2017/04/01\",\"pubmed_ids\":[\"28392843\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Paediatric tumour technical SuperSeries\",\"series_relations\":[\"SuperSeries of: GSE92577\",\"SuperSeries of: GSE92579\",\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA358070\"],\"source_assay_count\":37,\"source_request_ids\":[\"58ae203245284c8ef6670bdfffa0b3937b3cf71a80a7d79d10ee8994bf3633e7\",\"8d90260b45a07b1a15292149d264aeea8df0ea4c19c490fe3e3a22914ef1a3a4\",\"abf27f7e65fd49981157b8f06121838a910bc7356cc00b7e98fcce67b8ee918a\",\"fe8a0b0b9a5e440cfaa56cdac9dcf0c32a5a53cfbed1f90292bb2ce9dbfcec90\"],\"source_status\":[\"Public on Apr 01 2017\"],\"status\":\"catalogued\",\"submission_date\":[\"Dec 19 2016\"],\"title\":\"Validation of the MethylationEPIC BeadChip for fresh-frozen and formalin-fixed paraffin-embedded tumours\"}\n{\"accession\":\"GSE97362\",\"analysis_admitted\":false,\"assay_types\":[\"Methylation profiling by genome tiling array\"],\"bioproject\":\"PRJNA381502\",\"catalogued_assay_count\":235,\"esummary_assay_inventory_complete\":true,\"file_inventory_scope\":\"source-declared series and sample supplementary URLs; no directory scraping, HEAD or raw download\",\"independent_participant_count\":null,\"last_update_date\":[\"Oct 22 2020\"],\"organisms\":[\"Homo sapiens\"],\"platform_accessions\":[\"GPL13534\"],\"public_date\":\"2017/05/03\",\"pubmed_ids\":[\"28475860\"],\"repository\":\"GEO\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"Kabuki/CHARGE 450K\",\"series_relations\":[\"BioProject: https://www.ncbi.nlm.nih.gov/bioproject/PRJNA381502\"],\"source_assay_count\":235,\"source_request_ids\":[\"bd8e8cf414f3ea6c6b37456a01efd99d50809007a4b46d258560379a5bf9db8d\",\"c339a9747145297df1dc00868cd57f0fff9624841cb666ce9e3a795eb78f304e\",\"ca85a6873fcdb3e4008af7d664f10cd798b60525a6584920bc7ed5d21f8e832c\",\"e49fb6c034f1c07b48f1739be07d9698fc1502d86e1fbe5de1c29dc9e039edef\"],\"source_status\":[\"Public on May 03 2017\"],\"status\":\"catalogued\",\"submission_date\":[\"Apr 03 2017\"],\"title\":\"CHARGE and Kabuki syndromes: Gene-specific DNA methylation signatures\"}\n{\"accession\":\"PXD003403\",\"analysis_admitted\":false,\"assay_types\":[\"Shotgun proteomics\",\"Top-down proteomics\"],\"independent_participant_count\":null,\"instruments\":[{\"@type\":\"CvParam\",\"accession\":\"MS:1001910\",\"cvLabel\":\"MS\",\"name\":\"LTQ Orbitrap Elite\"},{\"@type\":\"CvParam\",\"accession\":\"MS:1002523\",\"cvLabel\":\"MS\",\"name\":\"Q Exactive HF\"}],\"organism_parts\":[\"Venom\"],\"organisms\":[\"Ophiophagus hannah (king cobra) (naja hannah)\"],\"public_date\":\"2016-05-18\",\"pubmed_ids\":[\"27178327\"],\"repository\":\"PRIDE\",\"rights_record\":\"research/registries/dataset-rights.json\",\"schema_version\":1,\"seed_condition_label\":\"King cobra venom proteomics\",\"source_assay_count\":null,\"source_file_count\":8,\"source_license_label\":\"EBI terms of use\",\"source_request_ids\":[\"7daef7647f573a366e8bae171bcfa05121ce8682141ed82e07a0e11f774b9641\",\"9ddd4f98e3ec8be6f1a1a3bbdf5c8feaf59b1a238527b646e9eb25489e260684\"],\"source_submission_type\":\"PARTIAL\",\"status\":\"catalogued\",\"submission_date\":\"2016-05-06\",\"title\":\"Denaturing and native top-down venomics:  Mapping proteoforms and protein complexes from king cobra venom\"}\n",
+    "offset": 0,
+    "bytes": 45302,
+    "size": 45302,
+    "truncated": false,
+    "nextOffset": null
+  },
+  "catalogue_tree": {
+    "repo": {
+      "kind": "dataset",
+      "id": "edithatogo/rare-omics-atlas",
+      "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+      "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+    },
+    "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+    "items": [
+      {
+        "kind": "file",
+        "id": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "path": "silver/catalogue/2026-12-08-expanded/datasets.jsonl",
+        "size": 45302,
+        "lfs": false,
+        "oid": "ca4ba977c08c317d2fa8e54accfcb09c896a6a39"
+      },
+      {
+        "kind": "file",
+        "id": "silver/catalogue/2026-12-08-expanded/files.jsonl",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/files.jsonl",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/files.jsonl",
+        "path": "silver/catalogue/2026-12-08-expanded/files.jsonl",
+        "size": 1335599,
+        "lfs": false,
+        "oid": "d143198b820f9ea69f592447ebc0516323e8d15e"
+      },
+      {
+        "kind": "file",
+        "id": "silver/catalogue/2026-12-08-expanded/requests.jsonl",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/requests.jsonl",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/requests.jsonl",
+        "path": "silver/catalogue/2026-12-08-expanded/requests.jsonl",
+        "size": 84963,
+        "lfs": false,
+        "oid": "cf66316ea391f3bc5ff18f77004b3f64166c5aca"
+      }
+    ],
+    "missing": [],
+    "returnedCount": 3
+  },
+  "tree_listings": [
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE97362",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE97362/GSE97362_RAW.tar",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE97362/GSE97362_RAW.tar",
+          "path": "bronze/geo/GSE97362/GSE97362_RAW.tar",
+          "size": 2181539840,
+          "lfs": true,
+          "xet": true,
+          "oid": "be2111c60aecfcddce875c0c98b7f634498927c2"
+        }
+      ],
+      "returnedCount": 1,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE116300",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+          "path": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz",
+          "size": 104368897,
+          "lfs": true,
+          "xet": true,
+          "oid": "5db203bd980853eb4b68976a91d1b21bea455555"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+          "path": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz",
+          "size": 94401162,
+          "lfs": true,
+          "xet": true,
+          "oid": "db2d64c4d27eba45f23bb0a8b71038adcbcde94a"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE116300/GSE116300_RAW.tar",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE116300/GSE116300_RAW.tar",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE116300/GSE116300_RAW.tar",
+          "path": "bronze/geo/GSE116300/GSE116300_RAW.tar",
+          "size": 565248000,
+          "lfs": true,
+          "xet": true,
+          "oid": "31df293e85699d2deb365444d42015aa5592b393"
+        }
+      ],
+      "returnedCount": 3,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE218186",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+          "path": "bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz",
+          "size": 468137150,
+          "lfs": true,
+          "xet": true,
+          "oid": "7eb70b6421fe4092c80a2fb249014add729834f6"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE218186/GSE218186_RAW.tar",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE218186/GSE218186_RAW.tar",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE218186/GSE218186_RAW.tar",
+          "path": "bronze/geo/GSE218186/GSE218186_RAW.tar",
+          "size": 1082193920,
+          "lfs": true,
+          "xet": true,
+          "oid": "fd0ee95fc2c8a7f81eb3aefbb1f11b2f73d0b8d9"
+        }
+      ],
+      "returnedCount": 2,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE74432",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE74432/GSE74432_RAW.tar",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE74432/GSE74432_RAW.tar",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE74432/GSE74432_RAW.tar",
+          "path": "bronze/geo/GSE74432/GSE74432_RAW.tar",
+          "size": 1230653440,
+          "lfs": true,
+          "xet": true,
+          "oid": "f1cb9d59f972a9cd1cc45867713f3f742ee9deaf"
+        }
+      ],
+      "returnedCount": 1,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE191276",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz",
+          "path": "bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz",
+          "size": 41838553,
+          "lfs": true,
+          "xet": true,
+          "oid": "1a4fe3443bb89ba6ebb7a0a551e281eeaeec7e25"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE191276/GSE191276_RAW.tar",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191276/GSE191276_RAW.tar",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191276/GSE191276_RAW.tar",
+          "path": "bronze/geo/GSE191276/GSE191276_RAW.tar",
+          "size": 103802880,
+          "lfs": true,
+          "xet": true,
+          "oid": "84966b7d17f0eafb9687a964c235a60bb66f01c6"
+        }
+      ],
+      "returnedCount": 2,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE152427",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "path": "bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz",
+          "size": 244254905,
+          "lfs": true,
+          "xet": true,
+          "oid": "5e4c7805c4aa73e679b2f5d0b28ee5062a8a5cde"
+        }
+      ],
+      "returnedCount": 1,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE152421",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+          "path": "bronze/geo/GSE152421/GSE152421_processed_data.txt.gz",
+          "size": 3687180,
+          "lfs": true,
+          "xet": true,
+          "oid": "39da60305ae95f259b14ecbab0e63fee5da6f0b0"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+          "path": "bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz",
+          "size": 1893546,
+          "lfs": true,
+          "xet": true,
+          "oid": "01d8ef2530dd8b1d3cb8e15bbc543fc1854222d0"
+        }
+      ],
+      "returnedCount": 2,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE191274",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+          "path": "bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz",
+          "size": 4175499,
+          "lfs": true,
+          "xet": true,
+          "oid": "4d95b67179084220c81537ac51ec25459f1a79c2"
+        }
+      ],
+      "returnedCount": 1,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE199836",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_RAW.tar",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_RAW.tar",
+          "path": "bronze/geo/GSE199836/GSE199836_RAW.tar",
+          "size": 3776665600,
+          "lfs": true,
+          "xet": true,
+          "oid": "031ad2b389db81baefdc7353183df0c98128f023"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz",
+          "size": 207642,
+          "lfs": true,
+          "xet": true,
+          "oid": "829825d112f6c0faba1182393aa60c876a6acaff"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz",
+          "size": 92162,
+          "lfs": true,
+          "xet": true,
+          "oid": "e6305b98116d40d39313fc33bbb30d1595f65d7a"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz",
+          "size": 11260,
+          "lfs": true,
+          "xet": true,
+          "oid": "a907746b99c445dd7936e262ec58482e8ac13be9"
+        },
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz",
+          "size": 16151,
+          "lfs": true,
+          "xet": true,
+          "oid": "067c9a4e550e04bca07d42baa739629c7a4a508b"
+        }
+      ],
+      "returnedCount": 5,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE289158",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE289158/GSE289158_RAW.tar",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE289158/GSE289158_RAW.tar",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE289158/GSE289158_RAW.tar",
+          "path": "bronze/geo/GSE289158/GSE289158_RAW.tar",
+          "size": 13139374080,
+          "lfs": true,
+          "xet": true,
+          "oid": "707a5339710bd8585cb1be8ff7bd43206fa5c199"
+        }
+      ],
+      "returnedCount": 1,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    },
+    {
+      "repo": {
+        "kind": "dataset",
+        "id": "edithatogo/rare-omics-atlas",
+        "uri": "hf://datasets/edithatogo/rare-omics-atlas",
+        "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas"
+      },
+      "revision": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+      "path": "bronze/geo/GSE289159",
+      "items": [
+        {
+          "kind": "file",
+          "id": "bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+          "uri": "hf://datasets/edithatogo/rare-omics-atlas@4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+          "url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/blob/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+          "path": "bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz",
+          "size": 5769025,
+          "lfs": true,
+          "xet": true,
+          "oid": "b8e2dcfcaa6b0b8ce4753297a7fccc124ffa357c"
+        }
+      ],
+      "returnedCount": 1,
+      "nextCursor": null,
+      "completeness": {
+        "hasMore": false
+      }
+    }
+  ],
+  "limits": [
+    "Connector tree metadata and public API LFS SHA-256 checks are distinct from a new full binary download.",
+    "Only existing release manifests and public factual catalogue projections were read; no additional venom-specific dataset acquisition or mirroring."
+  ],
+  "lfs_metadata": [
+    {
+      "accession": "GSE97362",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE97362?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "be2111c60aecfcddce875c0c98b7f634498927c2",
+          "size": 2181539840,
+          "lfs": {
+            "oid": "521fb68f049c69d3911bc8b91f010e81cb76caa7092436a823632c11249da7c7",
+            "size": 2181539840,
+            "pointerSize": 135
+          },
+          "xetHash": "921a781dabe97451dd2d94c46ccd71ff6251df9247432841726ad93a739c8d7a",
+          "path": "bronze/geo/GSE97362/GSE97362_RAW.tar"
+        }
+      ]
+    },
+    {
+      "accession": "GSE116300",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE116300?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "5db203bd980853eb4b68976a91d1b21bea455555",
+          "size": 104368897,
+          "lfs": {
+            "oid": "5c8976481da7a70e226228bf21429abed090bb2421b1dcd56ffd30b635f36201",
+            "size": 104368897,
+            "pointerSize": 134
+          },
+          "xetHash": "c48f0c4f334f8bb486acfaa6eb2dafff07f8a69f083ff7b7221cd1ea4acd7588",
+          "path": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz"
+        },
+        {
+          "type": "file",
+          "oid": "db2d64c4d27eba45f23bb0a8b71038adcbcde94a",
+          "size": 94401162,
+          "lfs": {
+            "oid": "daf787ecd158c99e39c6b245efcc3a0a94b4b542303c3df023d961892759d7f1",
+            "size": 94401162,
+            "pointerSize": 133
+          },
+          "xetHash": "4c7567fbc86806dd44faffe86ed97a135a3e20a5d4f322f77c0cba1a0b54ae90",
+          "path": "bronze/geo/GSE116300/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz"
+        },
+        {
+          "type": "file",
+          "oid": "31df293e85699d2deb365444d42015aa5592b393",
+          "size": 565248000,
+          "lfs": {
+            "oid": "82742b84a4e9b7f352afad1e54524673517e14031e972df7d0facfe59757f326",
+            "size": 565248000,
+            "pointerSize": 134
+          },
+          "xetHash": "7fa4606669e5ca9c65be8757b939877f5d96766ad040dec9bbee2baf6296cc37",
+          "path": "bronze/geo/GSE116300/GSE116300_RAW.tar"
+        }
+      ]
+    },
+    {
+      "accession": "GSE218186",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE218186?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "7eb70b6421fe4092c80a2fb249014add729834f6",
+          "size": 468137150,
+          "lfs": {
+            "oid": "9eff70a5677bfde70f6ef442497e2eecc47e69e1256675904d3d92648cde5950",
+            "size": 468137150,
+            "pointerSize": 134
+          },
+          "xetHash": "2c87fba22e6d1a269d08b28d66620db87c15e94c5b2fa434ed5ec8c682f0a1d5",
+          "path": "bronze/geo/GSE218186/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz"
+        },
+        {
+          "type": "file",
+          "oid": "fd0ee95fc2c8a7f81eb3aefbb1f11b2f73d0b8d9",
+          "size": 1082193920,
+          "lfs": {
+            "oid": "9c6014691c6bc0838efaca1ea697533ac68c85a86f600c1d69cbe69fa5143ab0",
+            "size": 1082193920,
+            "pointerSize": 135
+          },
+          "xetHash": "c2046851b7252b6caba41b167483d2f6a96caa046cf6c3103537f3b0feafc1bc",
+          "path": "bronze/geo/GSE218186/GSE218186_RAW.tar"
+        }
+      ]
+    },
+    {
+      "accession": "GSE74432",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE74432?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "f1cb9d59f972a9cd1cc45867713f3f742ee9deaf",
+          "size": 1230653440,
+          "lfs": {
+            "oid": "5d6722ffd3b71178d44e93866389c2912e9e0d51599260a64a65719c1a3010c8",
+            "size": 1230653440,
+            "pointerSize": 135
+          },
+          "xetHash": "7a417411ecfb59e63dd8bd1d6f1f27702f565b4a835bb7dbe04811d0a119e8f2",
+          "path": "bronze/geo/GSE74432/GSE74432_RAW.tar"
+        }
+      ]
+    },
+    {
+      "accession": "GSE191276",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191276?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "1a4fe3443bb89ba6ebb7a0a551e281eeaeec7e25",
+          "size": 41838553,
+          "lfs": {
+            "oid": "c68752ec5568050f8fbe3d72aeb28311d0b3a991dfa7ffd7f8815364e2a9bcce",
+            "size": 41838553,
+            "pointerSize": 133
+          },
+          "xetHash": "e792f688a8ef2dd3635a9d6dd4c781e4f4ae31a729b639d2921ff125c79cb7f1",
+          "path": "bronze/geo/GSE191276/GSE191276_Matrix_signal_intensities.txt.gz"
+        },
+        {
+          "type": "file",
+          "oid": "84966b7d17f0eafb9687a964c235a60bb66f01c6",
+          "size": 103802880,
+          "lfs": {
+            "oid": "1ce0e9293bc87be606766ac3ae3b2c29d80e8f7864637cfb7ae6f08162853e40",
+            "size": 103802880,
+            "pointerSize": 134
+          },
+          "xetHash": "6de7ed3ad17cd220877fd49a869015b8c56f36dff0b4927a767ac0edcbcf8ed1",
+          "path": "bronze/geo/GSE191276/GSE191276_RAW.tar"
+        }
+      ]
+    },
+    {
+      "accession": "GSE152427",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152427?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "5e4c7805c4aa73e679b2f5d0b28ee5062a8a5cde",
+          "size": 244254905,
+          "lfs": {
+            "oid": "57ace49620c68a959d8000998f2179ca40a3a092a60a21e8d3a074c65cc66f22",
+            "size": 244254905,
+            "pointerSize": 134
+          },
+          "xetHash": "83fb8473922b3ce8b9ac18c11b8e748b21b3e667643b3c360055c70db56d3770",
+          "path": "bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz"
+        }
+      ]
+    },
+    {
+      "accession": "GSE152421",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE152421?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "39da60305ae95f259b14ecbab0e63fee5da6f0b0",
+          "size": 3687180,
+          "lfs": {
+            "oid": "7e43a768c33dcc1b7573ad0148fdec4ce7af5c86f7fd4aaefae53e86fe98c2d4",
+            "size": 3687180,
+            "pointerSize": 132
+          },
+          "xetHash": "12a426e621d2428b5b26ba0d86f6acb874a73d4ae6a936ab78b2f0778d6eeb66",
+          "path": "bronze/geo/GSE152421/GSE152421_processed_data.txt.gz"
+        },
+        {
+          "type": "file",
+          "oid": "01d8ef2530dd8b1d3cb8e15bbc543fc1854222d0",
+          "size": 1893546,
+          "lfs": {
+            "oid": "0098a912debcbed60d5ffe9dc4dd108111ccba1d6352ea7d6be12efbdbc471ca",
+            "size": 1893546,
+            "pointerSize": 132
+          },
+          "xetHash": "67a026a772907e477866d80a86a61652e71ab3c8956b0cff2d70755a2d1344fb",
+          "path": "bronze/geo/GSE152421/GSE152421_raw_counts.txt.gz"
+        }
+      ]
+    },
+    {
+      "accession": "GSE191274",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE191274?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "4d95b67179084220c81537ac51ec25459f1a79c2",
+          "size": 4175499,
+          "lfs": {
+            "oid": "932a632462eb9eb1b68c3e072f3f51165a760396f7c03996751e0cae1c042caf",
+            "size": 4175499,
+            "pointerSize": 132
+          },
+          "xetHash": "58c61eccfb323bd4819badc00e56906bf276798d4a50cef613d0b127556e4ccf",
+          "path": "bronze/geo/GSE191274/GSE191274_Raw_counts.txt.gz"
+        }
+      ]
+    },
+    {
+      "accession": "GSE199836",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE199836?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "031ad2b389db81baefdc7353183df0c98128f023",
+          "size": 3776665600,
+          "lfs": {
+            "oid": "62883568342f3e176c04ef98e08b39b5b35bd415ecf6d765c3c1aa537ca3008c",
+            "size": 3776665600,
+            "pointerSize": 135
+          },
+          "xetHash": "883077a9254b4a1bc9df5fb5436543ddb3b41978eb8e2e12e2c50c537f3006dd",
+          "path": "bronze/geo/GSE199836/GSE199836_RAW.tar"
+        },
+        {
+          "type": "file",
+          "oid": "829825d112f6c0faba1182393aa60c876a6acaff",
+          "size": 207642,
+          "lfs": {
+            "oid": "c080a3debb64ccef8946a649e2315453917b7073266684c94ab5d2b2ac913d41",
+            "size": 207642,
+            "pointerSize": 131
+          },
+          "xetHash": "7af27dbbe59d2dc51856221cfef6eac765bdd2d2b10110cd65de54d55337e635",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz"
+        },
+        {
+          "type": "file",
+          "oid": "e6305b98116d40d39313fc33bbb30d1595f65d7a",
+          "size": 92162,
+          "lfs": {
+            "oid": "296720172d7eeb47f304761bee2a87e735a9eaacc873101c0f5b09e424cf91ef",
+            "size": 92162,
+            "pointerSize": 130
+          },
+          "xetHash": "980f9128a8e7457b8fb4285448912093ff5acbbefa882798c22139c0a13d7484",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D-and-KMT2B_withoutKMT2D5.tsv.gz"
+        },
+        {
+          "type": "file",
+          "oid": "a907746b99c445dd7936e262ec58482e8ac13be9",
+          "size": 11260,
+          "lfs": {
+            "oid": "4e72df1e167a7102db1e521edad4a0afefd45a4d0e36bf8fdb764388ae81d8bf",
+            "size": 11260,
+            "pointerSize": 130
+          },
+          "xetHash": "4c8809f6f8ad579a0be36b532fd0399f42a048d3a4ea0dc06c71bc167bbcd216",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz"
+        },
+        {
+          "type": "file",
+          "oid": "067c9a4e550e04bca07d42baa739629c7a4a508b",
+          "size": 16151,
+          "lfs": {
+            "oid": "bd02d99f97c71abb62da20ac88bcf7c6d1060b0a7d56a57a75697d1e497701fd",
+            "size": 16151,
+            "pointerSize": 130
+          },
+          "xetHash": "94ceace8b96a2ca8073d955841027249ec69dca2908aa1f00a7c8c8d92890c72",
+          "path": "bronze/geo/GSE199836/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz"
+        }
+      ]
+    },
+    {
+      "accession": "GSE289158",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE289158?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "707a5339710bd8585cb1be8ff7bd43206fa5c199",
+          "size": 13139374080,
+          "lfs": {
+            "oid": "4e043e3a1cdd43fadb03d249fc18d82c4a163addfb9e3d7cf2e322402e4773bd",
+            "size": 13139374080,
+            "pointerSize": 136
+          },
+          "xetHash": "1c0a6be07000b7163d7e01227a395627f2c3e11efd6861d70757022ae196fd6c",
+          "path": "bronze/geo/GSE289158/GSE289158_RAW.tar"
+        }
+      ]
+    },
+    {
+      "accession": "GSE289159",
+      "request_url": "https://huggingface.co/api/datasets/edithatogo/rare-omics-atlas/tree/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/bronze/geo/GSE289159?expand=false",
+      "items": [
+        {
+          "type": "file",
+          "oid": "b8e2dcfcaa6b0b8ce4753297a7fccc124ffa357c",
+          "size": 5769025,
+          "lfs": {
+            "oid": "78d57dbb3d3d5d9f18ae3ccd23ad49c3188e2c0484daaf2555944078a8b3c9d3",
+            "size": 5769025,
+            "pointerSize": 132
+          },
+          "xetHash": "5a2bb9d9b10a3de67844eeda34f42dc32fe67848fa20b32a00654ec29a29a000",
+          "path": "bronze/geo/GSE289159/GSE289159_GeneCounts_allSamples.txt.gz"
+        }
+      ]
+    }
+  ],
+  "source_files": {
+    "source_url": "https://huggingface.co/datasets/edithatogo/rare-omics-atlas/resolve/4cdaf92ff3c20d8e1145cb48c9a365aba1511623/silver/catalogue/2026-12-08-expanded/files.jsonl",
+    "source_size": 1335599,
+    "source_sha256": "1685239828fff078ef04e4a609fc8385b802491db1efa219c23a4f8f4ca0c6b8",
+    "selection": "exact target accession, metadata_scope=series; individual IDATs contained by source archives",
+    "rows": [
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE116300",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.M.values.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE116300",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_18.05.30.for.GEO.processed.beta.values.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE116300",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE116nnn/GSE116300/suppl/GSE116300_RAW.tar"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE152421",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_processed_data.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE152421",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152421/suppl/GSE152421_raw_counts.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE152427",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_Matrix_Signal_Intensities.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE152427",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE152nnn/GSE152427/suppl/GSE152427_RAW.tar"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE191274",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191274/suppl/GSE191274_Raw_counts.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE191276",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_Matrix_signal_intensities.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE191276",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE191nnn/GSE191276/suppl/GSE191276_RAW.tar"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE199836",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_RAW.tar"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE199836",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2B.tsv.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE199836",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D+KMT2B_withoutKMT2D5.tsv.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE199836",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D.tsv.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE199836",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE199nnn/GSE199836/suppl/GSE199836_significant_diffmethsite_betavalue_KMT2D_withoutKMT2D5.tsv.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE218186",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_Kabuki_GEO_beta_detPv2.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE218186",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE218nnn/GSE218186/suppl/GSE218186_RAW.tar"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE289158",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289158/suppl/GSE289158_RAW.tar"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE289159",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE289nnn/GSE289159/suppl/GSE289159_GeneCounts_allSamples.txt.gz"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE74432",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE74nnn/GSE74432/suppl/GSE74432_RAW.tar"
+      },
+      {
+        "assay_accession": null,
+        "dataset_accession": "GSE97362",
+        "download_verified": false,
+        "metadata_scope": "series",
+        "source_url": "ftp://ftp.ncbi.nlm.nih.gov/geo/series/GSE97nnn/GSE97362/suppl/GSE97362_RAW.tar"
+      }
+    ]
+  }
+}
