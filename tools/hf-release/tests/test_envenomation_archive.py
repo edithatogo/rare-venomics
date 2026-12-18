@@ -123,9 +123,16 @@ class ArchiveTests(unittest.TestCase):
         for state in ("rights_hold", "source_unavailable"):
             plan = gate.plan_archive(CATALOGUE, [{**COVERAGE[0], "state": state, "files": []}], {})
             self.assertEqual(gate.reconcile(plan, [], REVISION)["sources"][0]["status"], state)
-        for bad in ({"state": "unknown"}, {"evidence": ""}):
+        for bad in ({"state": "unknown"}, {"evidence": ""}, {"evidence": None}):
             with self.assertRaises(ValueError):
                 gate.plan_archive(CATALOGUE, [{**COVERAGE[0], **bad}], {"raw-1": RELEASE})
+
+    def test_duplicate_hub_destination_in_different_releases_rejected(self):
+        catalogue = {"records": [*CATALOGUE["records"], {"source_id": "B", "archive_objects": []}]}
+        other = {**FILE, "release_id": "raw-2"}
+        rows = [*COVERAGE, {**COVERAGE[0], "source_id": "B", "files": [other]}]
+        with self.assertRaises(ValueError):
+            gate.plan_archive(catalogue, rows, {"raw-1": RELEASE, "raw-2": RELEASE})
 
     def test_legacy_reference_and_bad_file_identity(self):
         obj = {**FILE, "hash_evidence": "research/releases/raw-1/manifest.json"}
@@ -153,7 +160,9 @@ class ArchiveTests(unittest.TestCase):
             for path in (catalogue, coverage):
                 path.parent.mkdir(parents=True, exist_ok=True)
             catalogue.write_text(
-                json.dumps({"records": [{"source_id": str(i), "archive_objects": []} for i in range(18)]}),
+                json.dumps(
+                    {"records": [{"source_id": str(i), "archive_objects": []} for i in range(18)]}
+                ),
                 encoding="utf-8",
             )
             digest = hashlib.sha256(catalogue.read_bytes()).hexdigest()
@@ -181,21 +190,28 @@ class ArchiveTests(unittest.TestCase):
             inventory.write_text(json.dumps(row), encoding="utf-8")
             with (
                 patch.dict(sys.modules, {"pipeline": pipeline}),
-                patch.object(gate, "__file__", str(root / "tools/hf-release/envenomation_archive.py")),
+                patch.object(
+                    gate, "__file__", str(root / "tools/hf-release/envenomation_archive.py")
+                ),
                 patch.object(gate.subprocess, "run"),
                 patch.object(gate.subprocess, "check_output", return_value=b"") as status,
                 contextlib.redirect_stdout(io.StringIO()),
             ):
                 self.assertEqual(gate.main(args), 0)
                 self.assertEqual(gate.main([*args, "--inventory", str(inventory)]), 1)
-                inventory.write_text(json.dumps({**row, "source_revision": "wrong"}), encoding="utf-8")
+                inventory.write_text(
+                    json.dumps({**row, "source_revision": "wrong"}), encoding="utf-8"
+                )
                 with self.assertRaises(ValueError):
                     gate.main([*args, "--inventory", str(inventory)])
                 status.return_value = b"dirty"
                 with self.assertRaises(ValueError):
                     gate.main(args)
                 status.return_value = b""
-                coverage.write_text(json.dumps({"schema_version": 1, "catalogue_sha256": "wrong"}), encoding="utf-8")
+                coverage.write_text(
+                    json.dumps({"schema_version": 1, "catalogue_sha256": "wrong"}),
+                    encoding="utf-8",
+                )
                 with self.assertRaises(ValueError):
                     gate.main(args)
                 catalogue.write_text('{"records": []}', encoding="utf-8")

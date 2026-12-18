@@ -61,13 +61,15 @@ def plan_archive(catalogue: Record, coverage: list[Record], releases: dict[str, 
         raise ValueError("qualification does not match the source catalogue")
     planned: list[Record] = []
     selected: dict[str, dict[str, Record]] = {}
+    destinations: dict[str, Record] = {}
     for source_id, source in sources.items():
         known = unique([file_reference(o) for o in source["archive_objects"]], "path_in_repo")
         review = reviewed.get(source_id, {"state": "pending", "files": []})
         state = review["state"]
         if state not in {"pending", "complete", "source_unavailable", "rights_hold"}:
             raise ValueError("unknown file-inventory qualification state")
-        if state != "pending" and not str(review.get("evidence", "")).strip():
+        evidence = review.get("evidence")
+        if state != "pending" and (not isinstance(evidence, str) or not evidence.strip()):
             raise ValueError("reviewed qualification lacks evidence")
         files = unique([file_reference(o) for o in review["files"]], "path_in_repo")
         if state == "complete" and (not files or any(files.get(p) != o for p, o in known.items())):
@@ -89,12 +91,15 @@ def plan_archive(catalogue: Record, coverage: list[Record], releases: dict[str, 
             matches = [o for o in originals if o["path_in_repo"] == path]
             if len(matches) != 1 or any(matches[0][k] != obj[k] for k in ("size_bytes", "sha256")):
                 raise ValueError("original differs from registered manifest")
-            prior = selected.setdefault(rid, {}).setdefault(path, obj)
+            prior = destinations.setdefault(path, obj)
             if prior != obj:
                 raise ValueError("conflicting original-file references")
+            selected.setdefault(rid, {})[path] = obj
         planned.append({"source_id": source_id, "state": state, "files": list(files.values())})
     for rid, files in selected.items():
-        originals = {o["path_in_repo"] for o in releases[rid]["objects"] if o["kind"] in SOURCE_KINDS}
+        originals = {
+            o["path_in_repo"] for o in releases[rid]["objects"] if o["kind"] in SOURCE_KINDS
+        }
         if originals != files.keys():
             raise ValueError("archive release includes unaccounted original files")
     return {"release_ids": sorted(selected), "sources": planned, "scientific_admission": False}
@@ -112,7 +117,10 @@ def reconcile(plan: Record, receipts: list[Record], revision: str) -> Record:
         verified = 0
         for obj in source["files"]:
             receipt = by_release.get(obj["release_id"], {})
-            if receipt.get("status") != "remote_verified" or receipt.get("hub_revision") != revision:
+            if (
+                receipt.get("status") != "remote_verified"
+                or receipt.get("hub_revision") != revision
+            ):
                 continue
             remote = unique(receipt.get("remote_objects", []), "path_in_repo").get(
                 obj["path_in_repo"], {}
@@ -158,9 +166,6 @@ def main(argv: list[str] | None = None) -> int:
     root = args.root.resolve()
     plan = pipeline.read_plan(root, "research/experiments/pipeline.json")
     pipeline.assert_checkout(plan, args.source_revision)
-    catalogue = pipeline.load_json((root / CATALOGUE_PATH).read_bytes())
-    if len(catalogue["records"]) != 18:
-        raise ValueError("the intake must contain exactly 18 sources")
     paths = [CATALOGUE_PATH, COVERAGE_PATH, "tools/hf-release/envenomation_archive.py"]
     subprocess.run(
         ["git", "-C", str(root), "ls-files", "--error-unmatch", "--", *paths],
@@ -171,10 +176,14 @@ def main(argv: list[str] | None = None) -> int:
         raise ValueError("archive qualification source inputs are not clean")
     if Path(__file__).resolve() != root / "tools/hf-release/envenomation_archive.py":
         raise ValueError("archive gate must execute from the source checkout")
+    catalogue_bytes = (root / CATALOGUE_PATH).read_bytes()
+    catalogue = pipeline.load_json(catalogue_bytes)
+    if len(catalogue["records"]) != 18:
+        raise ValueError("the intake must contain exactly 18 sources")
     coverage = pipeline.load_json((root / COVERAGE_PATH).read_bytes())
     if (
         coverage.get("schema_version") != 1
-        or coverage.get("catalogue_sha256") != pipeline.digest((root / CATALOGUE_PATH).read_bytes())
+        or coverage.get("catalogue_sha256") != pipeline.digest(catalogue_bytes)
     ):
         raise ValueError("qualification does not bind the exact catalogue")
     selected = plan_archive(
@@ -196,8 +205,9 @@ def main(argv: list[str] | None = None) -> int:
     ):
         raise ValueError("inventory does not bind the current registered plan")
     result = reconcile(selected, inventory["releases"], inventory["hub_revision"])
+    result["complete"] = result["complete"] and inventory.get("status") == "complete"
     print(json.dumps(result, indent=2))
-    return 0 if result["complete"] and inventory.get("status") == "complete" else 1
+    return 0 if result["complete"] else 1
 
 
 if __name__ == "__main__":
