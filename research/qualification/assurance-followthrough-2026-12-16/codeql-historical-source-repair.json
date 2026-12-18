@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "failed_run": 50252419389,
+  "failed_job": 154990766531,
+  "failure_artifact": 17207335091,
+  "observed_mismatches": 2,
+  "pre_repair_revision": "d2ebb02f5ca976fc031a822063255a2d9ccc7ff2",
+  "verified_original_entries": [
+    {
+      "manifest": "research/releases/2026-12-13-v02-molecular-reference/manifest.json",
+      "manifest_sha256": "c61e873bfc7184f308e62f918c7acc8a47c26e8914d52ea3ffd5d5e312444131",
+      "source": "scripts/tests/test_v02_molecular_reference.py",
+      "bytes": 21590,
+      "sha256": "1f2289457302b7165e97d0d5cc34393c4f82ef89fe7bb6cbb12f328de594c3e9",
+      "git_blob": "cb2b02b7c280737b6e8af7ee9e8e081bdbae4553"
+    },
+    {
+      "manifest": "research/releases/2026-12-13-venom-source-contracts/manifest.json",
+      "manifest_sha256": "a6b0bcbd64b451bdf86a5eaf0dc6d9a9e76f5f4b2e317c816f65fede8f70b1d9",
+      "source": "scripts/tests/test_t06_toxicology_reference_audit.py",
+      "bytes": 15332,
+      "sha256": "6d5d1e3feee3c8dd179ed62003124176698f3c426704922471bdbea2315d18e0",
+      "git_blob": "ff9d0fe4f28a2757f55e308fc568fb89ee7b9c63"
+    }
+  ],
+  "repair": "Verify exact historical Git objects for the two frozen releases, retain normal current-source integrity checks for every other entry, and prevent incomplete historical releases from being republished.",
+  "verification": "Local synthetic temporary-Git test of the helper behavior passed; formatted helper, audit integration, pipeline integration and full hosted checks pending.",
+  "published": false
+}
