@@ -21,7 +21,7 @@
     "work_package_ownership": "passed"
   },
   "coverage": {
-    "coverage_report_sha256": "d7b05f698d6e5ceaf973293ba01d1c3664451282cf2c60abb1b625f3fc2206ba",
+    "coverage_report_sha256": "daafba65640f5ece9ccbe048f8899ac943dbefdf50a9b4434b092d76e777e0bc",
     "modules": {
       "scripts/study_design.py": {
         "covered_branches": 118,
@@ -91,10 +91,20 @@
   },
   "focused_tests": {
     "command": "PYTHONWARNINGS=error PYTHONPATH=scripts coverage run --branch --source=study_evidence_graph,study_design,study_graph_sources -m unittest discover -s scripts/tests -p test_study*.py -v",
+    "environment": {
+      "GITHUB_ACTIONS": "true",
+      "GITHUB_EVENT_NAME": "pull_request",
+      "GITHUB_REF": "refs/pull/386/merge",
+      "RUNNER_ENVIRONMENT": "github-hosted"
+    },
     "exit_code": 0,
-    "log_sha256": "f594833fee9ce5b3d8a0cd88343332acc7501dfe1f899f2584d83a5ff6700cfb",
+    "log_sha256": "9728973ce2bba7c20df88c842c71a2dd97ca30032766d87bc08f22b1c0a6f1e0",
     "result": "passed",
     "tests": 72
+  },
+  "hosted_fixture_repair": {
+    "path": "hosted-fixture-repair.json",
+    "sha256": "9c74b0a2df155ea1e31ad519cc96870b87ed5462ae3c3b1f2af66701a1ce3148"
   },
   "limits": [
     "No private curated assay rows were supplied.",
@@ -198,11 +208,11 @@
   },
   "python": "3.15.2",
   "receiving": {
-    "candidate_parent": "6234abd7423a9e720727e3540d9be7ebd78ec88e",
-    "current_candidate_native_commit": "pending_for_final_repair_at_receipt_creation",
-    "hosted_checks": "current_final_repair_pending_at_receipt_creation",
-    "integration_base_changes": "Existing README/release manifest, biomedical embedding intake, dense retrieval and temporal-model work are disjoint from the graph inputs and implementations. Concurrent PR386 formatting and singleton-interaction regression are preserved; the final repair strengthens effective technical adjustment and narrows exact spelling applicability. The subsequent biomedical model-pin and offline smoke harness increment changes seven disjoint plan, evidence, implementation and test paths; graph sources, gates and pinned runtime remain unchanged.",
-    "integration_base_revision": "3cd90e9cab2d71e891497cfab0ed1bf886729daf",
+    "candidate_parent": "521f5e4bc1e563ed16b6e040ae35e309df008d14",
+    "current_candidate_native_commit": "current_combined_receiving_candidate_pending_at_receipt_creation",
+    "hosted_checks": "current_combined_receiving_candidate_pending_at_receipt_creation",
+    "integration_base_changes": "Earlier README, embedding, dense-retrieval, temporal and GLiNER increments are preserved. PR383 adds overlapping graph/design functionality under the sole existing study orchestrator; the independent audit records distinct schemas, admission and factor-coding contracts and no automatic substitution. All nineteen source inputs and public eligibility holds remain unchanged. Incoming fixture/comment, finite source-title applicability and their historical records are preserved.",
+    "integration_base_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
     "local_installed_hook": "installed_exact_pinned_tools",
     "merged_to_main": false,
     "node_max_old_space_size_mb": 2048,
@@ -213,7 +223,28 @@
       "receipt_sha256": "1a0fdbabc76e15c9f83f0b018e60d7ee82b5038034ac52ef2f00d418e8a67130",
       "scope": "Actual installed hook before the substantive interaction repair; not current-candidate qualification.",
       "tree": "026cba8a79401e88af6de3e6de647e5700405369"
+    },
+    "prior_hosted_fixture_native_pass": {
+      "checks_passed": 44,
+      "checks_total": 44,
+      "commit": "e519f3822997be079f2c456dc7e8bd8203e4bf8a",
+      "receipt_sha256": "10329a6c3ffb21094dba4cf509188f3bc579a2b9e55b4f050ed08e2a1f174ac2",
+      "scope": "Actual local installed hook on the test-only fixture repair before PR383 receiving integration. Current-base hosted replay remains required.",
+      "source_tree_sha256": "265b877893609d4a373c121794e034aa18d560672a5443764ba2fe46f60f55e1",
+      "tree": "c6e731e8126cb5478274005b49439fab44318df6"
+    },
+    "prior_interaction_repair_native_pass": {
+      "checks_passed": 44,
+      "checks_total": 44,
+      "commit": "58e041258d86c32d12ba745353c710dbadfc9e68",
+      "receipt_sha256": "70b932c70e037ca905fd396a472c6f16d648f98785a2b727fccc31b04b3966ea",
+      "scope": "Actual local native hook before the hosted fixture assumption was discovered; not a substitute for the new current-candidate hosted replay.",
+      "tree": "35a5e0db4cae0e696c74a841ab7866873d4918b2"
     }
+  },
+  "receiving_integration": {
+    "path": "receiving-integration.json",
+    "sha256": "61cffdd5c001ce66fc16d9755e205f19fa6e8e2d31ec5872233c7b285ab98afb"
   },
   "retained_failed_attempts": [
     {
@@ -246,6 +277,12 @@
       "attempt": "Full tracked spelling invocation with automatic thread count before final receiving",
       "outcome": "Native process terminated with signal 9 and an empty log; this is not a spelling pass.",
       "recovery": "Cleared only generated Cargo LLVM coverage cache from the memory-backed filesystem and retried the complete tracked scope using two checker threads; source scope and spelling configuration unchanged."
+    },
+    {
+      "attempt": "Hosted installed native-hook replay on PR386 head 2a14414eb4891047d6444966f16bec5853f71f58",
+      "outcome": "43 of 44 checks passed. The single shared-harness failure was the synthetic path test inheriting hosted execution variables; the earlier route guard correctly rejected the context.",
+      "path": "hosted-harness-attempt.json",
+      "recovery": "Declare fixture execution environments; retain explicit hosted/PR rejection and no-output assertions. Production guards and CI are unchanged; rerun the current candidate."
     }
   ],
   "schema_version": 1,

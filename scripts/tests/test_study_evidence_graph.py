@@ -652,13 +652,27 @@ class SourceAndBundleTests(unittest.TestCase):
         with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
             with self.assertRaisesRegex(ValueError, "ignored data/silver"):
                 graph.run_bundle(self.root, graph_path, plan_path, self.root / "public")
-        with patch.dict(
-            os.environ, {"GITHUB_ACTIONS": "true", "RUNNER_ENVIRONMENT": "github-hosted"}
+        for runner, ref, event in (
+            ("github-hosted", "refs/heads/main", "push"),
+            ("self-hosted", "refs/heads/main", "pull_request"),
+            ("self-hosted", "refs/pull/1/merge", "push"),
         ):
-            with self.assertRaisesRegex(ValueError, "public hosted"):
-                graph.run_bundle(
-                    self.root, graph_path, plan_path, self.root / "data/silver/blocked"
-                )
+            with (
+                self.subTest(runner=runner, ref=ref, event=event),
+                patch.dict(
+                    os.environ,
+                    {
+                        "GITHUB_ACTIONS": "true",
+                        "RUNNER_ENVIRONMENT": runner,
+                        "GITHUB_REF": ref,
+                        "GITHUB_EVENT_NAME": event,
+                    },
+                ),
+            ):
+                output = self.root / "data/silver/blocked"
+                with self.assertRaisesRegex(ValueError, "public hosted"):
+                    graph.run_bundle(self.root, graph_path, plan_path, output)
+                self.assertFalse(output.exists())
         with patch.dict(os.environ, {"GITHUB_ACTIONS": "false"}):
             result = graph.run_bundle(
                 self.root, graph_path, plan_path, self.root / "data/silver/held"

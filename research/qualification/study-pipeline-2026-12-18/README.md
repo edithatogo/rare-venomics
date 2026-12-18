@@ -1,6 +1,7 @@
 # Rare-disease inventory, graph and batch preparation
 
-18 December 2026. Work package `WP-RD-ORCHESTRATION-01`, continuing PR383.
+18 December 2026. Work package `WP-RD-ORCHESTRATION-01`, continuing PR383
+through PR390 after the original orchestration and graph contributions merged.
 
 This increment freezes a reviewed public inventory, derives a versioned
 source graph and study-design reports, and retains checksummed dry-run outputs.
@@ -35,9 +36,10 @@ The parallel graph contribution in PR386 is now the shared implementation.
 Its `study_evidence_graph.py`, `study_graph_sources.py`, `study_design.py`
 and versioned projection plan remain unchanged from the adopted upstream
 revision. `rare_disease_graph.py` is a catalogue/Conductor compatibility
-adapter, not a second graph or design engine. The continuation depends on that unmerged
-graph candidate; each package retains its own path ownership and receiving
-gates. Historical validation below predates this consolidation. The current
+adapter, not a second graph or design engine. PR386 has merged on main;
+PR390 now targets that receiving branch. The combined current-base native and
+hosted checks remain required. Historical validation below predates this
+consolidation. The current
 adoption, checks and limits are recorded in [consolidation](consolidation.json).
 
 There is no second publisher, autonomous scheduler, inferred participant

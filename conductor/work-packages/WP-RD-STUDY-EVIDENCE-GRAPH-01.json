@@ -30,7 +30,10 @@
     "conductor/tracks/t03-comparison/spec.md",
     "research/experiments/pipeline.json",
     "research/agentic-panel-review.md",
-    "research/ci-plan.md"
+    "research/ci-plan.md",
+    "research/experiments/rare-disease-orchestration.md",
+    "scripts/rare_disease_graph.py",
+    "scripts/studies_orchestrator.py"
   ],
   "writers": [
     {
@@ -62,8 +65,7 @@
         "research/experiments/README.md",
         "research/study-evidence/README.md",
         "research/study-evidence/v1/",
-        "research/qualification/study-evidence-graph-2026-12-18/",
-        "_typos.toml"
+        "research/qualification/study-evidence-graph-2026-12-18/"
       ]
     }
   ],
@@ -86,7 +88,7 @@
     {
       "kind": "implementation",
       "path": "scripts/tests/test_study_evidence_graph.py",
-      "sha256": "89108838078536a2862b6d4a2f01800b31fe057722a1b936c5ed1b9889782edf"
+      "sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1"
     },
     {
       "kind": "implementation",
@@ -111,17 +113,17 @@
     {
       "kind": "implementation",
       "path": "research/qualification/study-evidence-graph-2026-12-18/audit.md",
-      "sha256": "8422ef5d6983752157a333a20b25c4b105ce07e4181397774782e917756a5ba2"
+      "sha256": "eea581968e244d773eb90820bd9f69bc047118e60aadb62603ccb6a75f83fbab"
     },
     {
       "kind": "execution",
       "path": "research/qualification/study-evidence-graph-2026-12-18/validation.json",
-      "sha256": "0b7fdcfae055ef5ea297bde5876169beef8b88833ed9eb015e556497add84d17"
+      "sha256": "b4791f0193b3380f52feb6fa66a2f53cd62df13a77fe0cbfc8ec310ca2de700b"
     },
     {
       "kind": "acceptance",
       "path": "research/qualification/study-evidence-graph-2026-12-18/review.json",
-      "sha256": "49b63039b6f48eefe774e563ea4c17c1790400ad19c8966f4abc3f41b7953c6d"
+      "sha256": "8bf5fa227a61be9add3d473c246ea483c9d9f7da6bf66690ad8da835262640d4"
     },
     {
       "kind": "execution",
@@ -140,18 +142,33 @@
     },
     {
       "kind": "implementation",
-      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-route-test-repair.json",
-      "sha256": "7c4d1dff498519ed65e9d6ae2179a0467e039b4f41285ee1237428367c01d01c"
-    },
-    {
-      "kind": "implementation",
       "path": "_typos.toml",
       "sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d"
     },
     {
       "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-fixture-repair.json",
+      "sha256": "9c74b0a2df155ea1e31ad519cc96870b87ed5462ae3c3b1f2af66701a1ce3148"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-harness-attempt.json",
+      "sha256": "53ecad08d92ab0c8b438388ebaef4c5c2edfb2344c301af94fe29aadd9f1f190"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/hosted-route-test-repair.json",
+      "sha256": "7c4d1dff498519ed65e9d6ae2179a0467e039b4f41285ee1237428367c01d01c"
+    },
+    {
+      "kind": "execution",
       "path": "research/qualification/study-evidence-graph-2026-12-18/orchestration-title-receiving.json",
       "sha256": "f4fef67d63feb395bc35a806bae2e8055c177a5e8825548e97f011008ab107d3"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/study-evidence-graph-2026-12-18/receiving-integration.json",
+      "sha256": "61cffdd5c001ce66fc16d9755e205f19fa6e8e2d31ec5872233c7b285ab98afb"
     }
   ],
   "exclusions": [
@@ -160,6 +177,8 @@
     "No change to conductor/dependencies.json, frozen protocols, existing cohort admission, publisher, source-rights decisions, numerical methods or competing work packages. The finite spelling applicability repair retains the unchanged health invocation and all scanner gates.",
     "Private graph classification and structural eligibility do not grant institutional permission, scientific admission or specimen linkage. Existing approved private consumers remain the admission authority.",
     "The receiving boundary is the evidence-graph adapter and reproducible public/synthetic study bundle. Parent T03-T05 scientific work remains conditional; this package creates no scientific completion claim.",
-    "Serial compatibility receiving for the existing PR383 child adds only the already reviewed hub-observation.json basename to the existing retained GEO title type. Independent pinned native controls passed; source evidence bytes and the finite graph identifier rules remain unchanged. Full current-candidate native/hosted receiving remains required."
+    "Serial compatibility receiving for the existing PR383 child adds only the already reviewed hub-observation.json basename to the existing retained GEO title type. Independent pinned native controls passed; source evidence bytes and the finite graph identifier rules remain unchanged. Full current-candidate native/hosted receiving remains required.",
+    "Current-main PR383 overlaps graph, structural eligibility and categorical design functionality. Its studies_orchestrator remains the sole manual execution owner. This package remains the pinned catalogue-evidence and fixed-design diagnostic projection; its schema does not automatically replace, admit inputs to or trigger the existing private consumers.",
+    "Release the completed _typos.toml writer reservation serially to existing WP-RD-ORCHESTRATION-01 after its exact source-title compatibility receiving. This package retains both historical finite-token qualification and successor configuration evidence but makes no further shared-config writes. The orchestration package status and all its other reservations remain unchanged."
   ]
 }

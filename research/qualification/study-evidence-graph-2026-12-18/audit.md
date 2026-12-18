@@ -109,3 +109,34 @@ they did not author. Their findings, repairs and actual rechecks are
 retained in this qualification directory. Complete current-candidate
 verification and receiving remain subject to the existing repository gates;
 synthetic tests do not establish scientific admission.
+
+## Concurrent receiving audit
+
+After the original audit, PR383 received a graph and design adapter with
+its manual study orchestrator on main. The independent receiving audit at
+`521f5e4bc1e563ed16b6e040ae35e309df008d14` found real functional overlap in
+graph construction, eligibility and categorical diagnostics. The original
+audit above remains an observation of its stated source revision.
+
+`scripts/studies_orchestrator.py` remains the sole manual execution owner.
+Its `rare_disease_graph.py` consumes a reconciliation inventory and optional
+explicit local sample declarations. It uses a different graph schema,
+admission fields and contrast API. Its registered frozen consumers remain
+authoritative for their existing scientific scope.
+
+This increment supplies the bounded catalogue-evidence projection: 588
+assay candidates, certainty-bearing relationships and twelve fixed-design
+diagnostic specifications. It does not wire these rows into private QC,
+benchmark replay or inference. Both paths reuse `experiment_pipeline`
+helpers and `post_qc_design.rank`; neither replaces Conductor readiness.
+A direct substitution would require reviewed identity, evidence-tier,
+admission, factor-level and contrast translation. No automatic bridge is
+introduced by this receiving increment.
+
+The newly received dry-run graph has eleven cohorts, twenty file nodes,
+eleven rights nodes and thirty-one edges, but no sample rows or sample
+manifest hashes. It supplies no approved private sample metadata. All
+nineteen inputs bound by this catalogue graph remain byte-identical, so
+its existing 588 candidates and twelve held designs remain accurate.
+The [receiving record](receiving-integration.json) preserves the overlap,
+schema boundary, exact incoming repairs and shared-configuration handoff.

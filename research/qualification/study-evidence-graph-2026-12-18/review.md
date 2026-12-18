@@ -22,6 +22,9 @@ not human scientific peer review.
 - **EG-F07:** Interaction-only terms could falsely satisfy adjustment.
   Disposition: Each varying technical factor needs its own effective
   main-effect coding; independent singleton and nonempty cases held.
+- **EG-F08:** A synthetic path test inherited the hosted runner context.
+  Disposition: Declare each fixture environment and retain independent
+  hosted-runner, PR-event and PR-ref rejection cases.
 
 Every repair has a regression and an independent recheck. The privacy
 reproduction used an invented identifier in a temporary fixture; no real
@@ -78,6 +81,23 @@ The final export was independently checked again: report counts and four
 relative table references agree with the complete TSVs and manifest. Only
 duplicate JSON exclusion rows were removed; the API and row-level TSV
 evidence remain complete.
+
+The hosted full harness exposed one ambient-environment assumption in a
+synthetic path-guard test. The production private-data route restriction
+correctly rejected the hosted context before the test reached its intended
+path assertion. The [fixture repair](hosted-fixture-repair.json) changes only
+the test environment. The author passed 30 tests in each of three contexts;
+an independent reviewer checked the repaired method under five inherited
+environments. All 72 focused tests also pass with hosted PR variables, and
+the public bundle remains byte-identical. The failed hosted receipt is
+retained; current-candidate native and hosted gates require a new pass.
+
+The [concurrent receiving audit](receiving-integration.json) examined the
+graph/design functionality received with PR383. It acknowledges functional
+overlap and distinct operating contracts. The existing orchestrator remains
+the sole execution owner; this catalogue projection does not replace its
+private consumers. Its new public inventory contains no approved sample
+rows, and all nineteen inputs to this projection remain unchanged.
 
 ## Acceptance boundary
 

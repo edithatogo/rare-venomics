@@ -3,23 +3,24 @@
   "record_type": "rare_disease_graph_orchestration_consolidation",
   "observed_on": "2026-12-18",
   "status": "focused_and_bounded_independent_review_passed; native_hosted_and_receiving_main_held",
-  "staging_parent": "521f5e4bc1e563ed16b6e040ae35e309df008d14",
-  "main_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
+  "staging_parent": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+  "main_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
   "upstream": {
     "pull_request": 386,
     "work_package": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
-    "revision": "521f5e4bc1e563ed16b6e040ae35e309df008d14",
+    "revision": "98e990dce7cd4b80b6e047895c4fca32ceac0802",
     "source_identity_receipt_sha256": "c35bae2f96e03af189fbf40e2d51ef9a036b1a19291a3b3c38e40ac29484c0d4",
     "receipt_scope": "exact source receiving; not full code or scientific acceptance",
     "graph_core_content_revision": "2a14414eb4891047d6444966f16bec5853f71f58",
     "scope_note": "Exact shared graph prerequisite, including finite source-title compatibility receiving and isolated hosted-route test repair; no duplicate design implementation.",
     "all_upstream_changed_paths_byte_identical": 83,
-    "compatibility_revision": "d4ccd3d569d1fa631e1df383446471fbb2e61bdc"
+    "compatibility_revision": "d4ccd3d569d1fa631e1df383446471fbb2e61bdc",
+    "merged_to_main": "174b30aaa408dcf2921fdd586852ea1c31423a24"
   },
   "integration": {
     "pull_request": 390,
     "work_package": "WP-RD-ORCHESTRATION-01",
-    "base_dependency": "feat/study-evidence-graph-20261218",
+    "base_dependency": "main",
     "numbered_study_aliases_added": false,
     "canonical_sequence": [
       "T02/E2-E3",
@@ -33,7 +34,8 @@
     "previous_pull_request": 383,
     "previous_merge_revision": "ff6a31d4895f9b4db234b375a20c4076c3a0dd44",
     "branch": "feat/rd-graph-orchestration-20261218",
-    "continuation_reason": "Original PR383 merged while final integration was in progress. Continue the same package in one true child of the existing graph PR386, preserving all received workflow and catalogue paths."
+    "continuation_reason": "Original PR383 merged while final integration was in progress. Continue the same package in one true child of the existing graph PR386, preserving all received workflow and catalogue paths.",
+    "graph_pr_merged": true
   },
   "public_graph": {
     "nodes": 612,
@@ -71,7 +73,7 @@
   "scientific_admission": false,
   "published": false,
   "source_literal_policy": {
-    "ownership": "upstream WP-RD-STUDY-EVIDENCE-GRAPH-01 only; no child configuration diff",
+    "ownership": "existing WP-RD-ORCHESTRATION-01 root writer, after the upstream serial handoff at98e990d; combined configuration bytes unchanged",
     "revision": "d4ccd3d569d1fa631e1df383446471fbb2e61bdc",
     "configuration_sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d",
     "independent_review_sha256": "864599515f822d66e0a6f4c5369c49406b3967838b9c5f60cf1489a006e59b4e",
@@ -466,5 +468,27 @@
     "failed_attempt_archives_preserved": true,
     "private_runtime_qualification": "held; requires adequate approved environment and immutable runtime reprovisioning",
     "scientific_replay_executed": false
+  },
+  "current_base_receiving": {
+    "main_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+    "previous_head": "9f6badd2488cfdb7a8d19b974d43f3dea991dc5d",
+    "prior_hosted_checks": {
+      "count": 17,
+      "all_completed_successfully": true,
+      "native_hook_check": "strict-verification",
+      "scope": "Previous PR390 base521f5e4; not acceptance of the new main merge tree."
+    },
+    "incoming_test_sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1",
+    "production_graph_code_changed": false,
+    "prior_saved_run": "20261218-9f6badd-reviewed-dry-run",
+    "prior_saved_run_manifest_sha256": "c6df10b06fad6226b4e3b4825d6be0654925caf29d14784015aad3fc632017f9",
+    "prior_run_immutable": true,
+    "local_full_verifier": "Interrupted at9f6badd; raw incomplete receipt and explicit failure record retained. No full local acceptance.",
+    "new_current_base_native_and_hosted_receiving": "required",
+    "documentation_receiving": "Current graph README relationship section now describes the reviewed shared-core adapter; historical audits retain their recorded source scope.",
+    "bounded_controls_sha256": "7b429c6cbe3b2d456ec1637d9c1d8f58cecbcf901fbbf25c193aad34c46e3644",
+    "bounded_controls_passed": true,
+    "saved_run_source_pins_unchanged": 61,
+    "saved_run_code_pins_unchanged": 40
   }
 }

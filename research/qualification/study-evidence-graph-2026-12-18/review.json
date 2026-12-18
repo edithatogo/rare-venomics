@@ -4,7 +4,8 @@
     "EG-F02",
     "EG-F05",
     "EG-F06",
-    "EG-F07"
+    "EG-F07",
+    "EG-F08"
   ],
   "attempted_falsification": [
     {
@@ -35,6 +36,11 @@
     {
       "attempt": "48-case independent challenge of singleton/non-singleton technical interactions with and without main effects; compare all fields and all twelve public projected designs.",
       "outcome": "All unsupported technical adjustments held; genuine main-effect adjustment and numerical aliasing preserved. Only readiness/reasons changed in affected synthetic cases. All twelve public design results were unchanged; regenerated reports rebind the changed code hash.",
+      "reviewer": "study_sources"
+    },
+    {
+      "attempt": "Run the synthetic private-route/path guard test with inherited local, hosted, PR and self-hosted environments; check that route rejections produce no output and environment changes are restored.",
+      "outcome": "The original hosted failure was reproduced and the fixture repaired. Production guards are unchanged; all independent environment controls pass.",
       "reviewer": "study_sources"
     }
   ],
@@ -69,7 +75,7 @@
     },
     {
       "path": "scripts/tests/test_study_evidence_graph.py",
-      "sha256": "d3ee552743b2c92963e7018339372e519a87bd3eefbea7ce31af471643558e18"
+      "sha256": "415ff1e978338e966c52a3755546907fe0c209df0c0053b99dc2a4c4da1af2e1"
     }
   ],
   "execution_mode": "separate_read_only_cross_reviews_of_other_agents_work_plus_integrator_review",
@@ -178,6 +184,22 @@
       "role_id": "R04",
       "severity": "P2",
       "status": "resolved"
+    },
+    {
+      "claim_or_check": "Synthetic route/path tests must declare their intended execution environment while preserving real hosted and PR restrictions.",
+      "evidence": [
+        "scripts/tests/test_study_evidence_graph.py",
+        "research/qualification/study-evidence-graph-2026-12-18/hosted-fixture-repair.json",
+        "research/qualification/study-evidence-graph-2026-12-18/hosted-harness-attempt.json"
+      ],
+      "id": "EG-F08",
+      "interpretation": "The production route guard behaved correctly; the earlier local pass did not expose this ambient hosted-fixture assumption.",
+      "observation": "A synthetic test inherited hosted execution variables and expected the later ignored-data/silver path error. The production route guard correctly rejected hosted execution first.",
+      "recheck": "Author reproduced the failure, then passed all 30 core tests under three environments. An independent reviewer passed the repaired method under five inherited environments and verified restoration. The integrator passed all 72 focused tests under hosted PR variables; all 62 public bundle files remained identical.",
+      "recommended_action": "Only the fixture now declares a local context for the path check. Three fully specified negative cases independently cover a hosted runner, PR event and PR ref, and assert that no output directory is created. The local held-private result remains required.",
+      "role_id": "R06",
+      "severity": "minor",
+      "status": "resolved"
     }
   ],
   "limitations": [
@@ -185,6 +207,12 @@
     "No private participant inputs were available or consumed.",
     "Engineering checks do not supply N1, rights, assay QC or scientific admission."
   ],
+  "receiving_overlap_audit": {
+    "decision": "Functional overlap is acknowledged; preserve the sole canonical orchestration owner and the bounded catalogue diagnostic contract without automatic schema/admission translation.",
+    "path": "receiving-integration.json",
+    "reviewer": "study_sources",
+    "sha256": "61cffdd5c001ce66fc16d9755e205f19fa6e8e2d31ec5872233c7b285ab98afb"
+  },
   "retained_partial_repair": {
     "interpretation": "Historical concurrent singleton-interaction repair; its source/test hashes and pending verification statement remain unchanged. It does not qualify the stronger final main-effect rule.",
     "path": "interaction-review-repair.json",
