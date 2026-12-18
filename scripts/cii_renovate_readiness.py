@@ -507,6 +507,32 @@ def _inspect_workflows(reader: _TreeReader) -> dict[str, Any]:
                 action_ref = uses_match.group(1).strip("'\"")
                 if action_ref.startswith("./"):
                     local_uses += 1
+                elif action_ref.startswith("$/"):
+                    # Self-repository reusable workflow: $/path or $/path@<40-hex-sha>
+                    # Both are treated as pinned (local)
+                    action_path, sep, ref = action_ref.partition("@")
+                    if not sep:
+                        # Bare $/path - local reusable workflow, pinned
+                        if re.fullmatch(
+                            r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", action_path
+                        ) and not any(part in (".", "..") for part in action_path[2:].split("/")):
+                            pinned_uses += 1
+                        else:
+                            unpinned_uses.append(
+                                {"file": rel_path, "line": lineno, "ref": action_ref}
+                            )
+                    else:
+                        # $/path@ref - validate path and 40-hex SHA
+                        if (
+                            re.fullmatch(r"\$/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*", action_path)
+                            and not any(part in (".", "..") for part in action_path[2:].split("/"))
+                            and ACTION_SHA_RE.search(ref) is not None
+                        ):
+                            pinned_uses += 1
+                        else:
+                            unpinned_uses.append(
+                                {"file": rel_path, "line": lineno, "ref": action_ref}
+                            )
                 elif ACTION_SHA_RE.search(action_ref) is not None:
                     pinned_uses += 1
                 else:
