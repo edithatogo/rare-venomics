@@ -27,12 +27,18 @@ The dependency graph remains the sole mutable readiness authority.
   reported modality/size limits and initial runtime choices.
 - [ ] Confirm the access agreement and permitted execution, storage and
   publication conditions for the precise full or text-only artifact.
-- [ ] Resolve the immutable repository revision, each required asset's
-  SHA-256 and bytes, tokenizer/config, runtime version and provenance.
+- [x] Observe both immutable Hub revisions and listed asset sizes.
+- [ ] Verify the model-byte SHA-256, tokenizer/config access and
+  hash-locked runtime. The Hub Git object IDs are not byte digests.
 - [ ] Receive the shared dense retrieval pilot on main; confirm its
   actual model execution and existing validation boundaries.
 
 ## Phase 2: optional CPU execution
+
+- [x] Add a separate fixed-synthetic offline smoke harness and unit tests.
+  The shared encoder remains unmodified; the actual LiteRT-LM model run
+  is held until access and the independently reviewed digest are available.
+  See the qualification protocol and access receipt.
 
 - [ ] Qualify the smallest appropriate text-only runtime, with the
   publisher implementation as numerical reference. Reuse the existing

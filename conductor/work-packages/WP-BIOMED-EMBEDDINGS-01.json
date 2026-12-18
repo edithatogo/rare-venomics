@@ -10,8 +10,8 @@
     "V02.source_feasibility"
   ],
   "integrator": "root",
-  "branch": "research/biomed-embeddings-20261218",
-  "pull_request": 381,
+  "branch": "research/biomed-embeddings-smoke-20261218",
+  "pull_request": 385,
   "acceptance": [
     "Record the publisher model identity, terms, access gate, source URLs, supported modality and dimensionality claims separately from observed runtime evidence; resolve exact immutable revisions and SHA-256 asset hashes before any executable lock entry.",
     "Receive WP-DENSE-RETRIEVAL-01 (PR 371) on main before extending its shared encoder and retrieval lock; use the existing advisory reranker and lexical baselines, not a second collector, publisher, scheduler or runtime duplicated without demonstrated need.",
@@ -19,7 +19,8 @@
     "Compare reference and candidate vectors with prespecified numeric tolerances, verified 768/512/256 dimensional L2 normalization, task-specific query/document prompts, deterministic truncation, offline cache checks and exact source/runtime receipts.",
     "Freeze independent grouped biomedical relevance judgments and a separate historical repository evaluation; compare lexical, MiniLM, BGE, generic EmbeddingGemma 2 when qualified, and biomedical EmbeddingGemma on matched corpora, reporting recall, MRR, nDCG, paired uncertainty and resource cost without conflating development and holdout results.",
     "Keep literature and phenotype retrieval distinct from source attribution and scientific inference; qualify modalities independently, use original-source confirmation, retain hard negatives and abstention, and make no diagnostic, patient linkage, omics transportability or action-authority claim.",
-    "Record actual current-base native-hook and required hosted checks, proportionate independent review, changed-blob and receiving-main evidence; do not archive incomplete runtime or scientific phases or mutate milestone readiness."
+    "Record actual current-base native-hook and required hosted checks, proportionate independent review, changed-blob and receiving-main evidence; do not archive incomplete runtime or scientific phases or mutate milestone readiness.",
+    "Retain a disjoint, offline, fixed-synthetic LiteRT-LM smoke harness before extending the shared encoder. Validate independently reviewed bytes, CPU backend, publisher task prefixes, supported dimensions and finite unit vectors. This is not an alternative retrieval pipeline or model-reference qualification."
   ],
   "context": [
     "AGENTS.md",
@@ -31,7 +32,10 @@
     "research/dataset-rights.md",
     "conductor/tracks/t00-biomed-embeddings/plan.md",
     "research/qualification/biomed-embeddings-2026-12-18/candidate.json",
-    "research/qualification/biomed-embeddings-2026-12-18/README.md"
+    "research/qualification/biomed-embeddings-2026-12-18/README.md",
+    "research/qualification/biomed-embeddings-2026-12-18/access-smoke-receipt.json",
+    "scripts/biomed_litert_smoke.py",
+    "scripts/tests/test_biomed_litert_smoke.py"
   ],
   "writers": [
     {
@@ -40,14 +44,17 @@
         "conductor/work-packages/WP-BIOMED-EMBEDDINGS-01.json",
         "conductor/tracks/t00-biomed-embeddings/plan.md",
         "research/qualification/biomed-embeddings-2026-12-18/candidate.json",
-        "research/qualification/biomed-embeddings-2026-12-18/README.md"
+        "research/qualification/biomed-embeddings-2026-12-18/README.md",
+        "scripts/biomed_litert_smoke.py",
+        "scripts/tests/test_biomed_litert_smoke.py",
+        "research/qualification/biomed-embeddings-2026-12-18/access-smoke-receipt.json"
       ]
     }
   ],
   "evidence": [],
   "exclusions": [
-    "Separate access, model-runtime and scientific qualification boundary. No edits to live PR 371 paths or overlapping integrator-owned files; follow-on runtime files are reserved only after receiving-main verification and an ownership recheck.",
-    "No model download, access agreement, secret, external API, paid service, gated weight redistribution or public artifact containing restricted embeddings in this intake increment.",
+    "No edits to live PR 371 paths or overlapping integrator-owned files. The disjoint fixed-synthetic smoke harness does not extend the shared runtime; reserve shared integration paths only after PR 371 receiving-main verification and a new ownership check.",
+    "No model download, acceptance of terms on behalf of the owner, credentials, external inference API, paid service, gated weight redistribution or public artifact containing restricted embeddings in this increment.",
     "No restricted human text, images, participant records or proprietary raw source content on public runners. No inference on patient or specimen identity, treatment, diagnostic status or biological independence.",
     "No bulk transcriptomic, methylation, venom proteomic or other assay equivalence inferred from single-cell benchmarks; no toxin optimisation or new perturbation.",
     "No label writes, agent dispatch, issue closure, clinical deployment, scientific admission, generated track edits or milestone promotion. The model is a non-executable candidate until its own gates pass."
