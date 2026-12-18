@@ -34,8 +34,9 @@ venom, venom apparatus, antivenom product and non-envenomation pharmacology.
 Both original ZIPs are CC BY 4.0 and contain one workbook. The 2021 comparator
 is serum, not matched healthy blister fluid. Source URLs, full article
 citations, exact hashes and limitations remain in the inventory and notice.
-Only these two exact versioned PMC HTTPS URLs are added to the existing publisher
-allowlist; redirects, adjacent files and changed URLs remain rejected.
+Only these two exact versioned PMC HTTPS URLs are added to the existing
+publisher allowlist; redirects, adjacent files and changed URLs remain
+rejected.
 
 ## Corrections to the submitted inventory
 
@@ -51,8 +52,9 @@ allowlist; redirects, adjacent files and changed URLs remain rejected.
   not human clinical envenomation.
 - **PXD040300** measures envenomed mouse muscle; the snake-derived inhibitor
   is an intervention, not the assayed host specimen.
-- **PXD066016** is bumblebee venom-sac proteomics; **PXD057613** is horse-derived
-  antivenom-product proteomics; **PXD073641** is cobra-venom proteomics.
+- **PXD066016** is bumblebee venom-sac proteomics; **PXD057613** is
+  horse-derived antivenom-product proteomics; **PXD073641** is
+  cobra-venom proteomics.
 - The mouse-plasma study **PMC9503785** reports **MSV000089455**.
 - The truncated iProX record resolves to **IPX0018067000**. The publisher's
   `PXD:` label does not turn that IPX identifier into a PXD accession.

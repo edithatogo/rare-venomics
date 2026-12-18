@@ -43,8 +43,9 @@ locators, byte-identical versioned PMC mirrors, file sizes and SHA-256 values.
 Public
 availability alone is not recorded as permission for additional raw mirroring.
 
-Existing PXD041548 article workbooks and the HypoSkin supplement are referenced
-at immutable Hub revision 4cdaf92ff3c20d8e1145cb48c9a365aba1511623. Their existing
+Existing PXD041548 article workbooks and the HypoSkin supplement are
+referenced at immutable Hub revision 4cdaf92ff3c20d8e1145cb48c9a365aba1511623.
+Their existing
 notices and byte identities remain authoritative; this release does not upload
 those three files again. The retained PRIDE SEARCH-file disclosure/transport
 hold is unchanged.

@@ -11,7 +11,8 @@ Current-main source at preparation:
 `d2ebb02f5ca976fc031a822063255a2d9ccc7ff2`. The isolated candidate was
 subsequently fast-forwarded to current main
 `ff6a31d4895f9b4db234b375a20c4076c3a0dd44`.
-The target is `edithatogo/rare-omics-atlas`, the retained Hub dataset identifier.
+The target is `edithatogo/rare-omics-atlas`,
+the retained Hub dataset identifier.
 Account collection discovery found no separately named rare-venomics Collection
 object; this task follows the repository's established source-archive route.
 
@@ -67,9 +68,10 @@ by SIGKILL. The full local run was interrupted and remains unqualified.
 The authorised API-staging route therefore requires the actual installed-hook
 replay and all protected hosted checks before merge; no gate is relaxed.
 
-N0-N3 scientific novelty, design, result and submission checks are not applicable
-to source preservation alone. No scientific hypothesis, cohort, contrast, result
-or manuscript acceptance is asserted by this release.
+N0-N3 scientific novelty, design, result and submission
+checks are not applicable to source preservation alone. No scientific
+hypothesis, cohort, contrast, result or manuscript acceptance is
+asserted by this release.
 
 ## Hosted regression repairs
 
@@ -127,12 +129,12 @@ and probe remain in `attempts/`; no coverage filter or threshold was changed.
 The final approach calls original repository functions with fixture arguments.
 
 The separate reviewer accepted the final a9 fixture source set in
-`fixture-review-a9.json`. All 106 affected tests passed, with no failures, errors
-or skips. The original repository adapter covered 195 of 197 statements and
-52 of 54 branches under the unchanged coverage configuration. All eight cleanup
-checks passed. Exact source identities, execution results, incoming preservation
-and guard comparisons accompany that review. This is a bounded fixture review;
-it does not substitute for the full current-base hosted checks.
+`fixture-review-a9.json`. All 106 affected tests passed, with no failures,
+errors or skips. The original repository adapter covered 195 of 197 statements
+and 52 of 54 branches under the unchanged coverage configuration. All eight
+cleanup checks passed. Exact source identities, execution results, incoming
+preservation and guard comparisons accompany that review. This is a bounded
+fixture review; it does not substitute for the full current-base hosted checks.
 
 ## Receiving the historical publication repair
 

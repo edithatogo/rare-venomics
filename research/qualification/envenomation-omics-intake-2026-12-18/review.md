@@ -22,7 +22,8 @@ selection or publisher. Their final Git tree remains subject to hosted checks.
   Published CC BY attribution and unchanged original bytes are retained.
 - SRC-05: repeated assays and unmatched comparator matrices do not establish
   independent participants or comparable clinical observations. This remains a
-  scientific admission hold; no analysis is enabled by this preservation release.
+  scientific admission hold; no analysis is enabled by this
+  preservation release.
 - SRC-06: the source population follows the deposited specimen and primary
   Methods. Mouse muscle, bumblebee venom sacs, antivenom product and nonclinical
   venom profiles retain distinct classifications from clinical host response.
@@ -36,11 +37,13 @@ selection or publisher. Their final Git tree remains subject to hosted checks.
 
 ## Attempted falsification and alternative interpretation
 
-Reviewers challenged duplicate counting, accession aliases, companion modalities,
-run-versus-person denominators, specimen matrices, source rights, exact byte
-identity, previous archive references, URL expansion and unintended consumers.
-The strongest competing interpretation is that the inventory could be mistaken
-for 18 independently usable clinical datasets. Its explicit record classifications,
+Reviewers challenged duplicate counting, accession aliases,
+companion modalities, run-versus-person denominators, specimen matrices,
+source rights, exact byte identity, previous archive references, URL
+expansion and unintended consumers.
+The strongest competing interpretation is that the inventory could be
+mistaken for 18 independently usable clinical datasets. Its explicit record
+classifications,
 14 metadata-only dispositions, three reused files, two selected original files,
 empty consumer list and `analysis_admitted=false` fields prevent that claim.
 
