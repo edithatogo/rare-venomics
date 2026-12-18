@@ -158,7 +158,8 @@ hosted and receiving evidence must name the final candidate.
 ## Concurrent formatting and Searchright receiving
 
 The f4 candidate passed its full native-hook and all assurance checks. Its
-actual independent receiving review remains in `native-hook-review-f4.json`.
+actual independent receiving review is represented in
+`native-hook-review-f4.json`, with the later key clarification documented below.
 Before merge, another writer advanced this branch to
 `f6e96726fa95c71219004ce6f46475dea0456011`, and main received PR389 as
 `4869dee4fa87794dd1b7bc09caf6d9eb13c88b05`.
@@ -184,3 +185,18 @@ The actual three-file OpenGrep replay and unchanged-guard result are retained
 under `opengrep-receiving-4869/`. `receiving-4869.json` records the combined
 scope. The previous green checks remain historical; the final combined tree
 requires its own complete hosted and publication evidence.
+
+## Provenance field clarification
+
+The historical native-hook review triggered a generic credential-pattern
+match on one public Git commit identifier. `provenance-representation.json`
+records the original immutable receipt and its digest, the one clarified
+JSON key, and the actual before/after default-rule scans. Every value and
+other original byte remains unchanged. The original review remains in its
+introducing commit and the retained evidence bundle.
+
+The current representation is clean under the unchanged detector. Historical
+findings still require exact central review and receiving; changing the current
+field does not admit, delete or exclude the original history. The package stays
+active until the central producer, final native hook, protected integration
+and trusted Hub publication have supplied their own receiving evidence.

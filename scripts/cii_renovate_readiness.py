@@ -31,6 +31,7 @@ COMMIT_SHA_RE = re.compile(r"^[0-9a-f]{40}$")
 DATE_RE = re.compile(r"^[0-9]{4}-[0-9]{2}-[0-9]{2}$")
 ACTION_USES_RE = re.compile(r"^[ \t]*-?[ \t]*uses:[ \t]*([^\s#]+)")
 ACTION_SHA_RE = re.compile(r"@[0-9a-f]{40}$")
+SELF_WORKFLOW_RE = re.compile(r"\$/\.github/workflows/[A-Za-z0-9_.-]+\.ya?ml")
 RUNS_ON_RE = re.compile(r"^[ \t]*runs-on:[ \t]*([^\s#]+)")
 UV_VERSION_LINE_RE = re.compile(r"^[ \t]+version:[ \t]*['\"]?([0-9.]+)['\"]?[ \t]*(?:#.*)?$")
 DASHBOARD_ITEM_RE = re.compile(
@@ -505,9 +506,15 @@ def _inspect_workflows(reader: _TreeReader) -> dict[str, Any]:
             uses_match = ACTION_USES_RE.match(line)
             if uses_match is not None:
                 action_ref = uses_match.group(1).strip("'\"")
-                if action_ref.startswith("./"):
+                if (
+                    action_ref.startswith("./")
+                    or SELF_WORKFLOW_RE.fullmatch(action_ref) is not None
+                ):
                     local_uses += 1
-                elif ACTION_SHA_RE.search(action_ref) is not None:
+                # A self-reference or expression cannot become external by appending a SHA.
+                elif (
+                    not action_ref.startswith("$") and ACTION_SHA_RE.search(action_ref) is not None
+                ):
                     pinned_uses += 1
                 else:
                     unpinned_uses.append({"file": rel_path, "line": lineno, "ref": action_ref})

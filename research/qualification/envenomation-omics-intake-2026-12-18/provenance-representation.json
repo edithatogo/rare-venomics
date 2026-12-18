@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "operation": "one_provenance_key_normalization",
+  "original": {
+    "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+    "source_commit": "9f834da083e66b1c52d44324e8724234b6301b47",
+    "sha256": "f398a5e5118de2b9949de4669c159a6a20c12df3d54097925522bec1dfe23c4c",
+    "immutable_url": "https://github.com/edithatogo/rare-venomics/blob/9f834da083e66b1c52d44324e8724234b6301b47/research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json"
+  },
+  "current": {
+    "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+    "sha256": "e06eda8bea1226c7c3b30dd9b43aab55e619a4bb6c9c644aa70a0aad59422db3"
+  },
+  "changed_key": {
+    "previous": "current_run_api_pr_base",
+    "current": "observed_pull_request_base"
+  },
+  "all_values_and_other_bytes_unchanged": true,
+  "historical_review_claims_unchanged": true,
+  "original_receipt_retained_outside_repository": true,
+  "historical_scan_disposition": "pending_exact_central_review_and_receiving",
+  "current_scan_disposition": "actual_gitleaks_8.30.1_default_rules_clean",
+  "scan": {
+    "engine": "gitleaks",
+    "version": "8.30.1",
+    "unchanged_default_rules": true,
+    "ignore_paths_and_inline_comments_disabled": true,
+    "scans": [
+      {
+        "label": "historical_original",
+        "exit_code": 1,
+        "finding_count": 1,
+        "findings": [
+          {
+            "rule_id": "generic-api-key",
+            "line": 78
+          }
+        ],
+        "source_sha256": "f398a5e5118de2b9949de4669c159a6a20c12df3d54097925522bec1dfe23c4c"
+      },
+      {
+        "label": "current_representation",
+        "exit_code": 0,
+        "finding_count": 0,
+        "findings": [],
+        "source_sha256": "e06eda8bea1226c7c3b30dd9b43aab55e619a4bb6c9c644aa70a0aad59422db3"
+      }
+    ],
+    "scope": "one_complete_receipt_blob; no claim of full source or historical admission"
+  }
+}

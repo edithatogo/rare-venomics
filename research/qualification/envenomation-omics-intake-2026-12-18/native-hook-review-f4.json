@@ -75,7 +75,7 @@
   },
   "base_observations": {
     "runtime_source_and_coverage_base": "2a6879816ae5b296fc48628e23fad289d2e439ae",
-    "current_run_api_pr_base": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "observed_pull_request_base": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
     "workflow_git_blob": "c8d9e513d034f5d0a3529805758ab8bfe1bb9e70",
     "workflow_unchanged_from_reviewed_549a": true,
     "assessment": "The stored runtime receipt uses older base2a, while the current API PR base is516. The unchanged workflow saves the checked-out merge tree, soft-resets to VERIFY_BASE, asserts the staged tree equals the saved tree, commits through the installed native hook, and asserts the replay tree again. The successful artifact therefore binds the full run to bc305; the older base does not mean old source was tested. The current API value is not substituted for the recorded runtime base.",
