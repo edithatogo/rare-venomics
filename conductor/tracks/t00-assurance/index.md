@@ -26,7 +26,7 @@ and badges, preserving the original tag and archive. It extends the existing
 WP-ASSURANCE-01. Broader A01–A08 controls, registry membership and scientific
 or actual-device acceptance remain separate; no milestone status changes.
 
-[software-publication]: ../../../research/qualification/software-release-2026-12-16/publication.json
+[software-publication]: ../../../research/qualification/software-release-2026-12-16/publication.json <!-- markdownlint-disable-line MD013 -->
 
 Initial candidate contains three security/health lanes (Scorecard; Zizmor and
 OpenGrep qualification; central universal health) using existing upstream or
@@ -46,7 +46,7 @@ FAIR opt-in. The remaining A01–A08 requirements are assessed separately in
 the [current reconciliation][t00-t01-receiving]; no advisory score,
 provider setting or broader security coverage is inferred.
 
-[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md
+[t00-t01-receiving]: ../../../research/qualification/t00-t01-reconciliation-2026-12-11.md <!-- markdownlint-disable-line MD013 -->
 
 ## Consolidated continuation
 
@@ -56,10 +56,10 @@ candidate. The current [plan](plan.md) separates actual component checks,
 reviewed implementation, hosted/main receiving, external settings and original
 object scan coverage. Historical failed attempts remain preserved.
 
-[obs-baseline-crosswalk]: ../../../research/qualification/repository-hub-assurance-2026-12-09.md
-[machine-readable-baseline]: ../../../research/qualification/repository-hub-assurance-2026-12-09.json
-[markdown-remediation]: ../../../research/qualification/t00-markdown-remediation-2026-12-10/README.md
-[wp-assurance-evidence]: ../../../research/qualification/assurance-2026-12-11/README.md
+[obs-baseline-crosswalk]: ../../../research/qualification/repository-hub-assurance-2026-12-09.md <!-- markdownlint-disable-line MD013 -->
+[machine-readable-baseline]: ../../../research/qualification/repository-hub-assurance-2026-12-09.json <!-- markdownlint-disable-line MD013 -->
+[markdown-remediation]: ../../../research/qualification/t00-markdown-remediation-2026-12-10/README.md <!-- markdownlint-disable-line MD013 -->
+[wp-assurance-evidence]: ../../../research/qualification/assurance-2026-12-11/README.md <!-- markdownlint-disable-line MD013 -->
 
 ## Current continuation — 15 December 2026
 
@@ -91,7 +91,7 @@ restored native-hook enforcement and recorded provider settings. Its subsequent
 adds the issued DOI to citation metadata and badges through protected review.
 A01–A08 remain open where their specific acceptance evidence is incomplete.
 
-[Current evidence and acceptance]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
+[Current evidence and acceptance]: ../../../research/qualification/assurance-badges-2026-12-15/README.md <!-- markdownlint-disable-line MD013 -->
 [followthrough]:
   ../../../research/qualification/assurance-followthrough-2026-12-16/README.md
 
@@ -115,7 +115,7 @@ scientific acceptance and the native consumer closure contract retain their
 existing authority; broader A01–A08 work remains open.
 
 [decision-support]: ../../../research/repository-decision-support.md
-[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
+[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->
 
 ## Advisory decision support — 17 December 2026
 
@@ -137,7 +137,7 @@ scientific acceptance and the native consumer closure contract retain their
 existing authority; broader A01–A08 work remains open.
 
 [decision-support]: ../../../research/repository-decision-support.md
-[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
+[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->
 
 ## 17 December — GLiNER shadow contribution
 
@@ -149,23 +149,16 @@ PR and receiving runs exercise the development reference. No new milestone or
 scientific admission follows. Automatic labels remain unimplemented pending
 independent grouped validation and accepted writer controls.
 
-[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md
+[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->
 
 The observer was received through PR #367 at
 `667667dccb4d8f0466f816364540aaa9dd173aba`. Its
-[routing continuation](../../../research/qualification/repository-routing-2026-12-17/README.md)
+[routing continuation][routing-continuation]
 adds a seven-route catalogue, rules-first ephemeral inputs, a pinned CPU
 adapter and a manual trusted-main A07 shadow mode within the same active
 package. Software verification, actual native model execution and adjudicated
 real-case accuracy have separate evidence requirements. Arch is an inactive
 comparator. Automatic advisory labels, scientific promotion and wider A07
 completion remain held pending their own accepted evidence.
-The observer was received through PR #367 at
-`667667dccb4d8f0466f816364540aaa9dd173aba`. Its
-[routing continuation](../../../research/qualification/repository-routing-2026-12-17/README.md)
-adds a seven-route catalogue, rules-first ephemeral inputs, a pinned CPU
-adapter and a manual trusted-main A07 shadow mode within the same active
-package. Software verification, actual native model execution and adjudicated
-real-case accuracy have separate evidence requirements. Arch is an inactive
-comparator. Automatic advisory labels, scientific promotion and wider A07
-completion remain held pending their own accepted evidence.
+
+[routing-continuation]: ../../../research/qualification/repository-routing-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->

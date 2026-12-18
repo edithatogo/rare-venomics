@@ -15,7 +15,7 @@ preserve unresolved criteria and retain the original release/tag. The prepared
 Research Software Directory email remains unsent. Broader assurance and
 scientific milestones retain their existing status and dependencies.
 
-[publication]: ../../../research/qualification/software-release-2026-12-16/publication.json
+[publication]: ../../../research/qualification/software-release-2026-12-16/publication.json <!-- markdownlint-disable-line MD013 -->
 
 ## 16 December — assurance and catalogue source preview
 
@@ -37,7 +37,7 @@ supply the DOI or advance release-dependent OpenSSF/ARDC answers. Registry
 membership and personal or private-history attestations retain their own
 remaining evidence requirements.
 
-[followthrough]: ../../../research/qualification/assurance-followthrough-2026-12-16/README.md
+[followthrough]: ../../../research/qualification/assurance-followthrough-2026-12-16/README.md <!-- markdownlint-disable-line MD013 -->
 
 ## Current boundary — 15 December 2026
 
@@ -74,8 +74,8 @@ The prior [receiving reconciliation][receiving],
 [Conductor dependencies](../../dependencies.json) remains the sole milestone
 readiness record. No milestone status or dependency edge changes here.
 
-[badges]: ../../../research/qualification/assurance-badges-2026-12-15/README.md
-[badge-prior]: ../../../research/qualification/assurance-badges-2026-12-15/prior-receiving.json
+[badges]: ../../../research/qualification/assurance-badges-2026-12-15/README.md <!-- markdownlint-disable-line MD013 -->
+[badge-prior]: ../../../research/qualification/assurance-badges-2026-12-15/prior-receiving.json <!-- markdownlint-disable-line MD013 -->
 
 ## A01 — registry policy
 
@@ -178,7 +178,7 @@ temporary directory the ten baseline tests passed and all eleven faults
 were detected. Neither attempt changes the production safeguards.
 
 [mutations]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json
+  ../../../research/qualification/assurance-continuity-2026-12-11/mutation-replay-2026-12-14.json <!-- markdownlint-disable-line MD013 -->
 
 ## A06 — release assurance
 
@@ -216,7 +216,7 @@ HTTP 429 history, schedules and incomplete storage samples. No estate-wide
 coverage or acceptance of failed scientific jobs is implied.
 
 [provider]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json
+  ../../../research/qualification/assurance-continuity-2026-12-11/provider-readback-receiving.json <!-- markdownlint-disable-line MD013 -->
 
 ## A08 — Hub assurance
 
@@ -236,7 +236,7 @@ cannot substitute for the aggregate disposition. The other 245 were not
 rechecked.
 
 [scan]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json
+  ../../../research/qualification/assurance-continuity-2026-12-11/hub-scan-followup-2026-12-14.json <!-- markdownlint-disable-line MD013 -->
 
 BioCroissant is unimplemented; optional F-UJI, new model loading, Viewer
 activation, new source rights and new scientific admission are not claimed.
@@ -294,9 +294,9 @@ rewriting their evidence.
 [continuity]:
   ../../../research/qualification/assurance-continuity-2026-12-11/README.md
 [receiving]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json
+  ../../../research/qualification/assurance-continuity-2026-12-11/receiving-reconciliation.json <!-- markdownlint-disable-line MD013 -->
 [repair]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/requirements-repair.json
+  ../../../research/qualification/assurance-continuity-2026-12-11/requirements-repair.json <!-- markdownlint-disable-line MD013 -->
 
 ## Observed first qualification failures — 9 December
 
@@ -368,8 +368,7 @@ The duplicate legacy static-token workflow is retired to a manual
 information-only entry. It no longer triggers automatically, reads a Hub secret
 or executes publication code. Its historical file URL and prior failed receipts
 remain available. The existing `publish-hf.yml` `hosted-v01` route already
-completed the [six-object Trusted Publisher
-acceptance](../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md)
+completed the [six-object Trusted Publisher acceptance][hf-trusted-publisher]
 at source `3a5da8abf8f0086d30fee682d31c1d4d8c8d62b3`, Hub revision
 `f1d26042e9b1c4d087b84ef709ba5bbab3811e94`. It retains manifest SHA-256
 `4e0fcc255351e5b557d731916413d55e8dd5bb61789733c1c1cb99ecb97db7b6`, the same
@@ -378,6 +377,8 @@ overwrite. Manual use remains target `hosted-v01`, release `2026-11-25-v01`;
 later ordinary pushes do not reintroduce the existing activation marker. This is
 consolidation of a completed technical transfer, not a new source, credential,
 publication or scientific admission.
+
+[hf-trusted-publisher]: ../../../research/qualification/hf-trusted-publisher-2026-12-08/README.md <!-- markdownlint-disable-line MD013 -->
 
 Preparation uses an isolated source snapshot under the existing
 API-staging/native-hook route. Local Python 3.15.2 checks exercise identity and
@@ -554,7 +555,7 @@ repairs do not establish policy adoption or clear the separate SAST hold.
 [refresh]:
   ../../../research/qualification/assurance-2026-12-11/fair-hub-refresh34.json
 [github-readback]:
-  ../../../research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json
+  ../../../research/qualification/assurance-continuity-2026-12-11/main-policy-2026-12-13.json <!-- markdownlint-disable-line MD013 -->
 
 ## 17 December — decision-support receiving sequence
 
@@ -597,7 +598,7 @@ their own boundaries. Native consumer closure requires its own contract and
 receiving evidence; this continuation does not supply them.
 
 [decision-support]: ../../../research/repository-decision-support.md
-[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md
+[decision-qualification]: ../../../research/qualification/repository-decision-support-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->
 
 ## 17 December — GLiNER shadow contribution
 
@@ -637,7 +638,7 @@ supports further work:
    subject and an informative independent reference. Neither downstream
    application is admitted by repository-title performance.
 
-[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md
+[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->
 
 ### Routing continuation after the received observer
 
@@ -660,4 +661,6 @@ observer's label contract and canonical readiness graph.
   reviewed real-case holdout. The latter and additive label activation remain
   incomplete; synthetic tests and unlabelled observations cannot close them.
 
-See the [routing qualification](../../../research/qualification/repository-routing-2026-12-17/README.md).
+See the [routing qualification][routing-qualification].
+
+[routing-qualification]: ../../../research/qualification/repository-routing-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->

@@ -15,7 +15,10 @@ from repo_context import validate_repository
 ROOT = Path(__file__).resolve().parents[1]
 IMMUTABLE_MARKDOWN_PATH = ".github/health-immutable-markdown.json"
 MD013_LIMIT = 80
-LINK_REF_DEF_RE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s+\S+$")
+LINK_REF_DEF_RE = re.compile(
+    r"^\s{0,3}\[[^\]]+\]:\s+\S+(?:\s+<!--\s*markdownlint-disable-line\s+MD013\s*-->)?$"
+)
+LINK_REF_DEF_CONT_RE = re.compile(r"^\s{2,}\.\./\.\./\.\./")
 
 
 class Milestone(TypedDict):
@@ -58,7 +61,11 @@ def check_markdown_line_length(root: Path, names: list[str] | None = None) -> No
         if name in exempt and hashlib.sha256(raw).hexdigest() == exempt[name]:
             continue
         for line_no, line in enumerate(raw.decode("utf-8").splitlines(), 1):
-            if line.lstrip().startswith("|") or LINK_REF_DEF_RE.match(line):
+            if (
+                line.lstrip().startswith("|")
+                or LINK_REF_DEF_RE.match(line)
+                or LINK_REF_DEF_CONT_RE.match(line)
+            ):
                 continue
             if len(line) > MD013_LIMIT and re.search(r"\s\S", line[MD013_LIMIT:]) is not None:
                 violations.append(f"{name}:{line_no} ({len(line)} > {MD013_LIMIT})")

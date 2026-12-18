@@ -98,7 +98,7 @@ The central repository's native lifecycle is enabled under its own contract.
 Its synthetic-only triage and model-probe components remain separately scoped;
 this observer does not enable native rare-venomics closure.
 
-[decision-support]: ../../../research/repository-decision-support.md
+[decision-support]: ../../../research/repository-decision-support.md <!-- markdownlint-disable-line MD013 -->
 
 ## 17 December — GLiNER shadow contribution
 
@@ -110,14 +110,16 @@ PR and receiving runs exercise the development reference. No new milestone or
 scientific admission follows. Automatic labels remain unimplemented pending
 independent grouped validation and accepted writer controls.
 
-[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md
+[gliner-pilot]: ../../../research/qualification/gliner-triage-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->
 
 The observer was received through PR #367 at
 `667667dccb4d8f0466f816364540aaa9dd173aba`. Its
-[routing continuation](../../../research/qualification/repository-routing-2026-12-17/README.md)
+[routing continuation][routing-continuation]
 adds a seven-route catalogue, rules-first ephemeral inputs, a pinned CPU
 adapter and a manual trusted-main A07 shadow mode within the same active
 package. Software verification, actual native model execution and adjudicated
 real-case accuracy have separate evidence requirements. Arch is an inactive
 comparator. Automatic advisory labels, scientific promotion and wider A07
 completion remain held pending their own accepted evidence.
+
+[routing-continuation]: ../../../research/qualification/repository-routing-2026-12-17/README.md <!-- markdownlint-disable-line MD013 -->

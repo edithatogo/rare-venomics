@@ -319,6 +319,6 @@ jobs:
       contents: read
       issues: read
       pull-requests: read
-    uses: $/.github/workflows/a07-gliner-shadow.yml
+    uses: ./.github/workflows/a07-gliner-shadow.yml
     with:
       mode: observe
