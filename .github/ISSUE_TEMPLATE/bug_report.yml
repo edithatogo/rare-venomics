@@ -1,0 +1,38 @@
+name: Bug report
+description: Report a failing workflow, broken contract, or reproducibility defect.
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue in **rare-venomics**. Please include the
+        workflow run URL or contract command so we can reproduce it cleanly.
+  - type: input
+    id: component
+    attributes:
+      label: Affected component or workflow
+      description: Script, registry, Conductor track, or GitHub Actions workflow.
+      placeholder: e.g. .github/workflows/ci.yml or scripts/check_contracts.py
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Exact command, workflow dispatch inputs, or PR context.
+    validations:
+      required: true
+  - type: textarea
+    id: expected_vs_actual
+    attributes:
+      label: Expected vs actual behaviour
+      description: What you expected to happen and what actually failed.
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Git revision / workflow run URL
+      placeholder: e.g. main@b467887 or https://github.com/edithatogo/rare-venomics/actions/runs/...
