@@ -29,7 +29,7 @@ venom, venom apparatus, antivenom product and non-envenomation pharmacology.
 | Source | Published material | Patients | ZIP bytes |
 | --- | --- | ---: | ---: |
 | PMC6563188 / Toxins 2019 | Indian blister-fluid protein table | 6 | 92,224 |
-| PMC8618272 / Toxins 2021 | Brazilian blister-fluid protein table | 5 | 62,439 |
+| PMC8618272 / Toxins 2021 | Blister-fluid protein table (Brazil) | 5 | 62,439 |
 
 Both original ZIPs are CC BY 4.0 and contain one workbook. The 2021 comparator
 is serum, not matched healthy blister fluid. Source URLs, full article

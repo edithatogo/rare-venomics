@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "engine_version": "1.33.1",
+  "source_path": "tools/hf-release",
+  "files": [
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382"
+    }
+  ],
+  "findings": [
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+      "reason": "Retains the prior PR219 Git-format disposition. Independent actual OpenGrep 1.33.1 replay at main 2a6879816ae5b296fc48628e23fad289d2e439ae reproduces both incoming accepted findings. Candidate full finding changes are only line +2 and byte offset +172 after two PMC URL additions. The received pipeline is byte-identical between these scans and has no finding. verify_file computes Git blob identity with usedforsecurity=False and separately enforces expected SHA-256 and size. No scanner rule, engine, severity, coverage or threshold is changed. Exact new source/finding review is retained at PR391.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "finding_sha256": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+      "reason": "Retains the prior PR219 Git-format disposition. Independent actual OpenGrep 1.33.1 replay at main 2a6879816ae5b296fc48628e23fad289d2e439ae reproduces both incoming accepted findings. Candidate full finding changes are only line +2 and byte offset +172 after two PMC URL additions. The received pipeline is byte-identical between these scans and has no finding. bytes_payload computes Git-compatible identity with usedforsecurity=False alongside SHA-256 and length. Publisher upload/read-back checks expected SHA-256; pipeline remote_bytes also uses the Git identity for repository-object consistency. The received finite historical-source resolver checks exact source size, SHA-256 and Git identity before this helper is called; the intake manifest uses the unchanged verify_file path. This is not a claim of collision resistance or that SHA-1 never participates in integrity checks. No scanner rule, engine, severity, coverage or threshold is changed. Exact new source/finding review is retained at PR391.",
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155"
+    }
+  ]
+}

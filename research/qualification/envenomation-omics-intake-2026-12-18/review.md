@@ -81,3 +81,50 @@ The final selected manifest SHA-256 is
 `9d9c8028cc4451a6205aba96bb78d4cd08f27fd01a733cb0ebe2667d5bebbead`.
 A fresh production publisher fetch again verified all nine objects using these
 final bytes, as recorded in `publisher-git-final-network-dry-run.json`.
+
+## Hosted repairs before receiving
+
+The first hosted assurance run found one README table row at 81 columns.
+The source description was shortened while preserving its meaning; every table
+row now meets the unchanged 80-column limit. Only this README payload and its
+manifest/registry hashes changed. The repaired manifest SHA-256 is
+`4ef9b88c3285688d963d018f599224c442482e2f7309ac8b3654436ad09ab7e8`.
+The production publisher verified all nine objects again after the repair.
+
+The existing OpenGrep review record still named the preceding publisher bytes.
+Its exact source and finding bindings require renewed evidence after the two
+allowlist lines change source positions. The engine, rules and gate remain
+unchanged; the renewed scan and review are retained in this bundle.
+
+The source-only registry append exposed historical test contexts that used
+current working files against unchanged earlier pins. Explicit retained source
+fixtures now exercise the original readers; production source checks are
+unchanged. The paired controls require stale current evidence to reject.
+The original graph plan, catalogue, all graph objects, scientific freezes,
+execution addendum and eight stored venomics outputs remain unchanged.
+
+The actual separate reviewer ran all 82 affected tests successfully. The root
+also observed the unchanged repository contracts pass after serializing the
+three replay-test and two handoff-metadata reservations. The detailed bounded
+repair outcomes and initial assembly failures are recorded in
+`hosted-repair-validation.json`. PR390's open overlap is retained as a receiving
+constraint, not represented as an absent conflict. Its branch remains intact.
+
+## Current-main adapter receiving
+
+PR390 merged while this candidate was being repaired. The initial 174b30 review
+is preserved as a dated observation, and a separate receiving review must bind
+the combined a9d60ef source state. The incoming production adapter and all its
+synthetic tests are preserved. Its historical-input fixture supplies explicit
+roots to original repository functions, preserving every checksum check and real
+branch coverage. A prior copied-module approach and its coverage limitation
+are retained as an attempted implementation, not the final receiving state.
+The additional adapter test path transfers serially;
+package statuses and scientific acceptance remain unchanged.
+
+The actual receiving review is retained in `fixture-review-a9.json`. The final
+106-test run passed without skips, verified every cleanup check and measured
+195 of 197 statements plus 52 of 54 branches in the original adapter. The
+review explicitly limits acceptance to this fixture repair. The subsequent
+2a687981 incoming pipeline and its exact-source scan review require their own
+receiving evidence; neither is silently covered by the earlier result.

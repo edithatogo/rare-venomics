@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "review_id": "pr391-opengrep-receiving-2a",
+  "reviewer": "/root/source_intake_review",
+  "execution_mode": "actual_independent_agent_read_only_review_and_exact_replay",
+  "reviewed_at_utc": "2026-12-18T09:20:05.858979+00:00",
+  "base": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+  "candidate_revision": "uncommitted combined worktree; exact publisher/pipeline bytes bound below",
+  "scope": "Unchanged two-file Python SAST scope; preserve both existing Git blob dispositions and verify new current-main source binding.",
+  "engine": {
+    "version": "1.33.1",
+    "sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "config": "p/python",
+    "flags": "--json --strict --error --severity WARNING --severity ERROR"
+  },
+  "central_guard": {
+    "repository": "edithatogo/repository-standards",
+    "ref": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "sha256": "0de7af17243ba114c7f892a470087b9e905128f8f32cb0cf0de41be92293205c",
+    "canonicalization": "SHA256(json.dumps(full_result, sort_keys=True, separators=(comma,colon), ensure_ascii=False, allow_nan=False).encode())"
+  },
+  "sources": {
+    "pipeline_path": "tools/hf-release/pipeline.py",
+    "pipeline_both_sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4",
+    "publisher_path": "tools/hf-release/publisher.py",
+    "publisher_base_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+    "publisher_candidate_sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382"
+  },
+  "preserved_incoming_declaration": {
+    "path": "incoming-main/.github/opengrep-reviewed-findings.json",
+    "sha256": "07a14dc769695f267308268ba003a345345b9cefe078d709ef4979c82ceec9ee",
+    "finding_count": 2,
+    "prior_review_url": "https://github.com/edithatogo/rare-venomics/pull/219#issue-6957907088"
+  },
+  "replay": {
+    "base_report": {
+      "path": "replay/base/opengrep-sast/report.json",
+      "sha256": "37cf7c4c95f4db368e453f0dd3c6a380e015265a05cb3ae45df7c536f3d97a90"
+    },
+    "candidate_report": {
+      "path": "replay/candidate/opengrep-sast/report.json",
+      "sha256": "5bd2e798f6662f59f7bea503c7a15e0e14023e9d6cf9fcbb2b6e1a8f2a77a1ec"
+    },
+    "both_scanned_files": 2,
+    "both_findings": 2,
+    "both_analysis_errors": 0,
+    "both_scanner_exit": 1,
+    "pipeline_findings_base": 0,
+    "pipeline_findings_candidate": 0,
+    "base_matches_incoming_fingerprints": true,
+    "full_result_changes": "Only start/end line +2 and byte offsets +172.",
+    "guard_base_exit": 0,
+    "guard_candidate_incoming_declaration_exit": 1,
+    "guard_candidate_proposed_exit": 0
+  },
+  "findings": [
+    {
+      "function": "verify_file",
+      "candidate_lines": [
+        520,
+        520
+      ],
+      "finding_sha256": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+      "usedforsecurity": false,
+      "disposition": "retained_reviewed_git_object_compatibility"
+    },
+    {
+      "function": "bytes_payload",
+      "candidate_lines": [
+        606,
+        608
+      ],
+      "finding_sha256": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+      "usedforsecurity": false,
+      "disposition": "retained_reviewed_git_object_compatibility"
+    }
+  ],
+  "source_review": "Publisher code/callers retain the reviewed Git-header calculation. verify_file checks expected SHA-256/size; bytes_payload returns those alongside Git identity. Incoming pipeline adds a finite historical-source resolver that checks exact manifest identity and source size/SHA-256/Git blob. The new intake manifest is outside its two historical registrations and retains verify_file.",
+  "attempted_falsification": "Actual new-base scan reproduced the incoming declaration, including all finding fields. Candidate scan found no extra pipeline result. Inspected new historical caller and retained caveat: remote_bytes uses Git identity for ordinary-object consistency, and usedforsecurity=False is not collision resistance. No rule or scope relaxation.",
+  "proposed_declaration": {
+    "path": "reviewed-findings-proposed.json",
+    "sha256": "fbd0dc0a980cbbf33c2e5f38067446ca9a26272103aed2d4fc770fe835dff7c4",
+    "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155",
+    "binding_requirement": "Retain this renewed actual review and source/report identities at the PR body anchor before using the declaration."
+  },
+  "decision": "accepted_exact_source_and_finding_dispositions; hosted_receiving_required",
+  "limitations": "Local replay, not a hosted pass. The received historical-source helper was read for caller context but is outside the unchanged two-file SAST scope. Incoming declaration and both old records are preserved as historical evidence. No shared-repository writes, broad scans, gate edits or hosted reruns."
+}

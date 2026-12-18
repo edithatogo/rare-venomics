@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import copy
 import json
-import shutil
 import sys
 import tempfile
 import unittest
@@ -16,8 +15,14 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "scripts") not in sys.path:
     sys.path.insert(0, str(ROOT / "scripts"))
 
+import study_evidence_graph as core  # noqa: E402
 import study_graph_sources as sources  # noqa: E402
 from experiment_pipeline import canonical, digest  # noqa: E402
+from historical_source_fixture import (  # noqa: E402
+    HISTORICAL_REGISTRY_SHA256,
+    SNAPSHOT_DIRECTORY,
+    copy_historical_sources,
+)
 
 
 class PublicGraphSourcesTests(unittest.TestCase):
@@ -26,10 +31,8 @@ class PublicGraphSourcesTests(unittest.TestCase):
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
         self.plan = json.loads((ROOT / sources.PLAN).read_text())
-        for name in [sources.PLAN, *[row["path"] for row in self.plan["evidence"]]]:
-            target = self.root / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / name, target)
+        pins = {row["path"]: row["sha256"] for row in self.plan["evidence"]}
+        copy_historical_sources(ROOT, self.root, [sources.PLAN, *pins], expected_sha256=pins)
 
     def write(self, name: str, value: object, *, repin: bool = True) -> None:
         raw = (json.dumps(value, indent=2) + "\n").encode()
@@ -51,6 +54,11 @@ class PublicGraphSourcesTests(unittest.TestCase):
     def test_real_public_projection_is_repeatable_and_has_no_patient_inference(self) -> None:
         graph = sources.build_public_graph(self.root)
         self.assertEqual(canonical(graph), canonical(sources.build_public_graph(self.root)))
+        committed = json.loads((ROOT / "research/study-evidence/v1/graph.json").read_bytes())
+        self.assertEqual(canonical(graph), canonical(committed))
+        self.assertEqual(
+            canonical(core.validate_graph(committed, self.root).document), canonical(graph)
+        )
         self.assertEqual(
             Counter(n["kind"] for n in graph["nodes"]), {"cohort": 8, "assay": 588, "file": 16}
         )
@@ -83,6 +91,24 @@ class PublicGraphSourcesTests(unittest.TestCase):
             if n["kind"] == "file" and "/GSE152427/" in n["attrs"]["path"]
         ]
         self.assertEqual(adnp, ["bronze/geo/GSE152427/GSE152427_Matrix_Signal_Intensities.txt.gz"])
+
+    def test_current_registry_versions_do_not_satisfy_historical_source_pins(self) -> None:
+        committed = json.loads((ROOT / "research/study-evidence/v1/graph.json").read_bytes())
+        for name, expected in HISTORICAL_REGISTRY_SHA256.items():
+            with self.subTest(path=name):
+                target = self.root / name
+                historical = target.read_bytes()
+                current = (ROOT / name).read_bytes()
+                self.assertEqual(digest(historical), expected)
+                self.assertNotEqual(digest(current), expected)
+                target.write_bytes(current)
+                try:
+                    with self.assertRaisesRegex(ValueError, "pinned evidence changed"):
+                        sources.build_public_graph(self.root)
+                    with self.assertRaisesRegex(ValueError, "source evidence checksum differs"):
+                        core.validate_graph(committed, self.root)
+                finally:
+                    target.write_bytes(historical)
 
     def test_changed_pinned_bytes_are_rejected(self) -> None:
         with (self.root / sources.RIGHTS).open("ab") as handle:
@@ -277,6 +303,62 @@ class PublicGraphSourcesTests(unittest.TestCase):
         self.assertTrue(
             all(s["paired_measurements"] == ["DNA_methylation", "RNA_expression"] for s in paired)
         )
+
+
+class HistoricalSourceFixtureTests(unittest.TestCase):
+    def setUp(self) -> None:
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+
+    def test_missing_changed_or_linked_snapshot_cannot_fall_back_to_current_bytes(self) -> None:
+        name = "research/experiments/pipeline.json"
+        expected = HISTORICAL_REGISTRY_SHA256[name]
+        historical = (ROOT / SNAPSHOT_DIRECTORY / name).read_bytes()
+        for mutation in ("missing", "changed", "linked"):
+            with self.subTest(mutation=mutation):
+                repository = self.root / mutation / "repository"
+                current = repository / name
+                current.parent.mkdir(parents=True)
+                current.write_bytes(historical)
+                snapshot = repository / SNAPSHOT_DIRECTORY / name
+                snapshot.parent.mkdir(parents=True)
+                if mutation == "changed":
+                    snapshot.write_bytes(historical + b" ")
+                elif mutation == "linked":
+                    snapshot.symlink_to(current)
+                destination = self.root / mutation / "destination"
+                with self.assertRaises((FileNotFoundError, ValueError)):
+                    copy_historical_sources(
+                        repository, destination, [name], expected_sha256={name: expected}
+                    )
+                self.assertFalse(destination.exists())
+
+    def test_only_exact_historical_pins_select_snapshots_and_workflows_remain_supported(
+        self,
+    ) -> None:
+        repository = self.root / "repository"
+        current = {
+            "research/experiments/pipeline.json": b'{"scope":"current fixture"}\n',
+            ".github/workflows/fixture.yml": b"name: Fixture\n",
+        }
+        for name, raw in current.items():
+            source = repository / name
+            source.parent.mkdir(parents=True, exist_ok=True)
+            source.write_bytes(raw)
+        pins = {name: digest(raw) for name, raw in current.items()}
+        destination = copy_historical_sources(
+            repository, self.root / "destination", current, expected_sha256=pins
+        )
+        for name, raw in current.items():
+            self.assertEqual((destination / name).read_bytes(), raw)
+        name = "research/experiments/pipeline.json"
+        with self.assertRaisesRegex(ValueError, "fixture source checksum differs"):
+            copy_historical_sources(
+                repository, self.root / "wrong-pin", [name], expected_sha256={name: "a" * 64}
+            )
+        with self.assertRaisesRegex(ValueError, "fresh or empty"):
+            copy_historical_sources(repository, destination, current, expected_sha256=pins)
 
 
 if __name__ == "__main__":

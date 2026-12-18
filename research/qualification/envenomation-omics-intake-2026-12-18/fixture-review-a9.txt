@@ -1,0 +1,11 @@
+# PR391 explicit historical fixtures — a9 receiving review
+
+Accepted for the bounded fixture repair on main revision `a9d60ef11a0f006bcd946cdc6aff67c31f650e24`. The final unchanged-configuration coverage run passed all 106 tests with no failures, errors or skips. It measured 195/197 adapter statements and 52/54 branches in the actual repository file. All eight post-suite cleanup checks passed and no scoped source changed during the run.
+
+The earlier copied-module approach was a real coverage defect: a passing public-envelope case measured only 23/197 repository statements and 1/54 branches. That attempt is retained. The replacement supplies a fixture root only when omitted and invokes the original repository functions; explicit roots still win. No coverage filter, source location, compiler setting or production admission check changed.
+
+The review verifies the actual eleven incoming PR390 blobs, preserves its production changes and incoming test assertions, and retains all 23 original adapter test bodies. The final ownership handoff covers four test reservations plus two work-package metadata self-reservations. Original statuses, acceptance and remaining owners are preserved. Eight venomics outputs and all 62 graph files remain tied to their original inventories; no scientific admission or execution follows from this test repair.
+
+Main subsequently advanced to `2a6879816ae5b296fc48628e23fad289d2e439ae` while the run was active. Those incoming files were not copied during testing. This receipt remains an exact a9 result; renewed receiving, SAST source binding and full required gates remain separate.
+
+See `fixture-review.json` for the exact source hashes, commands, retained failures, measured coverage, ownership comparisons and limitations. This is actual independent agent review, not human peer review.

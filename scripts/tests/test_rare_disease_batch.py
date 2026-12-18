@@ -17,6 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools/hf-release"))
 import publisher
 import rare_disease_batch as batch
+from rare_disease_historical_fixture import catalogue_source_root, graph_source_context
 
 INVENTORY = (
     batch.ROOT / "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json"
@@ -28,10 +29,14 @@ class RareDiseaseBatchTests(unittest.TestCase):
     def setUpClass(cls):
         cls.workspace = tempfile.TemporaryDirectory()
         cls.addClassCleanup(cls.workspace.cleanup)
+        cls.source_root = catalogue_source_root(
+            batch.ROOT, Path(cls.workspace.name).resolve() / "historical-source"
+        )
+        cls.enterClassContext(graph_source_context(cls.source_root))
         cls.base = Path(cls.workspace.name).resolve() / "baseline"
         cls.inventory_sha = batch.ep.digest(INVENTORY.read_bytes())
         cls.baseline = batch.run(
-            batch.ROOT, INVENTORY, cls.inventory_sha, cls.base, "public-metadata-test"
+            cls.source_root, INVENTORY, cls.inventory_sha, cls.base, "public-metadata-test"
         )
 
     def setUp(self):
@@ -81,7 +86,7 @@ class RareDiseaseBatchTests(unittest.TestCase):
         }
 
     def test_actual_public_inventory_readback_preserves_holds_and_no_false_execution(self):
-        identities = batch.source_identity(batch.ROOT)
+        identities = batch.source_identity(self.source_root)
         self.assertIn(
             "scripts/cohort_input_inventory.py", {row["path"] for row in identities["files"]}
         )
@@ -127,14 +132,21 @@ class RareDiseaseBatchTests(unittest.TestCase):
             code["content_revision"], batch.ep.digest(batch.ep.canonical(code["files"]))
         )
         self.assertEqual(
-            {row["path"] for row in code["files"]}, set(batch.CODE_PATHS + batch.ENVIRONMENT_PATHS)
+            {row["path"] for row in code["files"]},
+            set((*batch.CODE_PATHS, *batch.ENVIRONMENT_PATHS, *batch.graph_api.provenance_paths())),
         )
         self.assertEqual(len(code["revision"]), 40)
         self.assertEqual(len(code["tree"]), 40)
 
+    def test_current_registry_does_not_reuse_historical_catalogue_acceptance(self):
+        output = self.folder / "current-source-attempt"
+        with self.assertRaisesRegex(ValueError, "inventory source binding changed"):
+            batch.run(batch.ROOT, INVENTORY, self.inventory_sha, output, "current-source")
+        self.assertFalse(output.exists())
+
     def test_existing_run_cannot_be_overwritten_or_sealed_twice(self):
         with self.assertRaises(FileExistsError):
-            batch.run(batch.ROOT, INVENTORY, self.inventory_sha, self.run_dir, "same")
+            batch.run(self.source_root, INVENTORY, self.inventory_sha, self.run_dir, "same")
         with self.assertRaisesRegex(ValueError, "already sealed"):
             batch.finish_manifest(self.run_dir, {})
         batch.verify_run(self.run_dir)
@@ -142,7 +154,7 @@ class RareDiseaseBatchTests(unittest.TestCase):
     def test_inventory_hash_type_and_source_binding_are_checked_before_output(self):
         out = self.folder / "attempt"
         with self.assertRaisesRegex(ValueError, "inventory digest differs"):
-            batch.run(batch.ROOT, INVENTORY, "f" * 64, out, "test")
+            batch.run(self.source_root, INVENTORY, "f" * 64, out, "test")
         self.assertFalse(out.exists())
         for key, value in (
             ("record_type", "unknown"),
@@ -153,7 +165,7 @@ class RareDiseaseBatchTests(unittest.TestCase):
             path = self.folder / "modified-inventory.json"
             self.save(path, source)
             with self.assertRaises(ValueError):
-                batch.run(batch.ROOT, path, batch.ep.digest(path.read_bytes()), out, "test")
+                batch.run(self.source_root, path, batch.ep.digest(path.read_bytes()), out, "test")
             self.assertFalse(out.exists())
 
     def test_file_tampering_missing_extra_and_size_changes_reject(self):
@@ -205,7 +217,7 @@ class RareDiseaseBatchTests(unittest.TestCase):
         alias = self.folder / "run-alias"
         alias.symlink_to(self.run_dir, target_is_directory=True)
         with self.assertRaisesRegex(ValueError, "linked run output"):
-            batch.run(batch.ROOT, INVENTORY, self.inventory_sha, alias / "new", "test")
+            batch.run(self.source_root, INVENTORY, self.inventory_sha, alias / "new", "test")
 
     def test_resealed_graph_cannot_bind_a_different_input_inventory(self):
         value = self.read(self.run_dir / "graph.json")
@@ -267,7 +279,7 @@ class RareDiseaseBatchTests(unittest.TestCase):
                     batch.verify_run(directory)
 
     def test_accepted_benchmark_identity_is_checked_without_claiming_replay(self):
-        gate = batch.benchmark_gate(batch.ROOT)
+        gate = batch.benchmark_gate(self.source_root)
         self.assertTrue(gate["reference_verified"])
         self.assertFalse(gate["replay_executed"])
         self.assertFalse(gate["numerical_comparison_passed"])
@@ -437,6 +449,7 @@ class RareDiseaseBatchTests(unittest.TestCase):
         for arguments in calls:
             buffer = io.StringIO()
             with (
+                patch.object(batch, "ROOT", self.source_root),
                 patch.object(sys, "argv", ["rare-disease-batch", *arguments]),
                 redirect_stdout(buffer),
             ):

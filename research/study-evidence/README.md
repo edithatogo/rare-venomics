@@ -113,17 +113,25 @@ consumer; a pair of disease-labelled accessions does not establish matches.
 
 ## Relationship to study execution
 
-The [existing study orchestrator][orchestration] owns manual cohort QC,
-retained benchmark replay and registered scientific execution. Its
-`rare_disease_graph.py` constructs a separate run-specific projection from
-a reconciliation inventory and explicit local sample declarations.
+The [existing study orchestrator][orchestration] owns the single manual
+entry point, cohort QC, retained benchmark replay and registered scientific
+execution. Its version 2 `rare_disease_graph.py` adapter now consumes this
+shared typed graph and fixed-design projection engine. It binds the reviewed
+catalogue and immutable input files without maintaining another graph or
+categorical-design implementation.
 
-Graph, eligibility and categorical-design capabilities overlap. The inputs,
-identity/evidence fields, admission contracts and contrast APIs differ.
-This version supplies pinned catalogue candidates and fixed-design
-diagnostics; its tables do not replace or trigger the frozen private
-consumers. Both paths reuse the existing metadata helpers and exact rank
-implementation. Neither public graph supplies the missing private inputs.
+The adapter preserves certainty-bearing identity links, declared factor
+levels, contrast definitions and source evidence. Its twelve public
+projections remain held until approved sample linkage, factors and QC support
+the requested designs. Public source recruitment evidence cannot invent
+private identities or confer scientific admission. Large matrices remain in
+versioned files, and the existing private consumers retain their independent
+execution and acceptance requirements.
+
+The earlier receiving audit describes the two schemas at its recorded
+revision. This integration receives the shared core through an explicit
+translation, with frozen provenance and synthetic rejection tests. Conductor
+remains the sole milestone-readiness record.
 
 [orchestration]: ../experiments/rare-disease-orchestration.md
 
