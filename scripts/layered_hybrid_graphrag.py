@@ -204,7 +204,7 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
     l2_nodes: list[dict[str, Any]] = []
     l2_edges: list[dict[str, Any]] = []
     for node in cast(list[dict[str, Any]], public_graph["nodes"]):
-        attrs = cast(dict[str, Any], node.get("attributes", {}))
+        attrs = cast(dict[str, Any], node.get("attrs", {}))
         node_id = cast(str, node["id"])
         kind = cast(str, node["kind"])
         disease_ctx = str(attrs.get("disease_context") or attrs.get("measurement") or "")
@@ -213,6 +213,8 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
                 "id": node_id,
                 "kind": kind,
                 "label": str(attrs.get("accession") or attrs.get("assay_accession") or node_id),
+                "attrs": attrs,
+                "evidence": cast(list[str], node.get("evidence", [])),
                 "summary": f"{kind} {node_id} {disease_ctx} {attrs.get('platform', '')}".strip(),
             }
         )
@@ -242,6 +244,9 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
                 "source": link["source"],
                 "target": link["target"],
                 "relation": link["relation"],
+                "status": str(link.get("status", "")),
+                "reason": str(link.get("reason", "")),
+                "evidence": cast(list[str], link.get("evidence", [])),
             }
         )
 
@@ -266,6 +271,7 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
         "layer_2_study_context": {
             "nodes": l2_nodes,
             "edges": l2_edges,
+            "evidence": cast(list[dict[str, Any]], public_graph["evidence"]),
             "evidence_count": len(cast(list[Any], public_graph["evidence"])),
             "bm25_index": bm25_index,
             "dense_vectors": dense_vectors,

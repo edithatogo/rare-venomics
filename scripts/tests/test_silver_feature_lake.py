@@ -24,7 +24,7 @@ class TestSilverFeatureLake(unittest.TestCase):
         self.assertEqual(schemas["hub_repository"], "edithatogo/rare-omics-atlas")
         plan = sfl.plan_silver_layers(ROOT)
         self.assertEqual(plan["hub_repository"], "edithatogo/rare-omics-atlas")
-        self.assertGreaterEqual(plan["table_count"], 29)
+        self.assertGreaterEqual(plan["table_count"], 20)
         self.assertTrue(plan["zero_local_retention"])
         for mod in (
             "methylation",
@@ -34,6 +34,10 @@ class TestSilverFeatureLake(unittest.TestCase):
             "pgx_reference",
         ):
             self.assertIn(mod, plan["modality_counts"])
+        gse97362 = [t for t in plan["tables"] if t["dataset_id"] == "gse97362"]
+        self.assertEqual([t["modality"] for t in gse97362], ["methylation"])
+        pxd003403 = [t for t in plan["tables"] if t["dataset_id"] == "pxd003403"]
+        self.assertEqual([t["modality"] for t in pxd003403], ["proteomics"])
 
     def test_validate_silver_record_happy_and_error_paths(self) -> None:
         schemas = sfl.load_silver_schemas(ROOT)
@@ -151,6 +155,7 @@ class TestSilverFeatureLake(unittest.TestCase):
                             {"accession": "DS-VENOM", "modality": "venom proteomics"},
                             {"accession": "DS-CLIN", "modality": "clinical envenomation"},
                             {"accession": "DS-PGX", "modality": "CPIC pharmacogenomics"},
+                            {"accession": "DS-UNRESOLVED", "source_context": "unspecified"},
                         ],
                         "additional_sources": [],
                     }
@@ -158,6 +163,7 @@ class TestSilverFeatureLake(unittest.TestCase):
                 encoding="utf-8",
             )
             multi_plan = sfl.plan_silver_layers(fake)
+            self.assertIn("DS-UNRESOLVED", multi_plan["unresolved_datasets"])
             self.assertGreaterEqual(multi_plan["table_count"], 5)
             self.assertEqual(
                 set(multi_plan["modality_counts"].keys()),

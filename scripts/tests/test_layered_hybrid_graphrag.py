@@ -25,6 +25,21 @@ class TestLayeredHybridGraphRAG(unittest.TestCase):
         self.assertEqual(snap["hub_repository"], "edithatogo/rare-omics-atlas")
         self.assertTrue(snap["zero_local_retention"])
         self.assertFalse(snap["scientific_admission"])
+        l2 = snap["layers"]["layer_2_study_context"]
+        self.assertEqual(len(l2["evidence"]), l2["evidence_count"])
+        cohort_nodes = [n for n in l2["nodes"] if n["kind"] == "cohort"]
+        self.assertTrue(any(n["attrs"].get("disease_context") for n in cohort_nodes))
+        self.assertTrue(any(n["evidence"] for n in cohort_nodes))
+        file_nodes = [n for n in l2["nodes"] if n["kind"] == "file"]
+        self.assertTrue(
+            any(
+                n["attrs"].get("sha256")
+                and n["attrs"].get("repo_id")
+                and n["attrs"].get("revision")
+                and n["attrs"].get("redistribution_basis")
+                for n in file_nodes
+            )
+        )
 
         hits = lhg.hybrid_query(snap, "Kabuki methylation", top_k=5)
         self.assertTrue(hits)

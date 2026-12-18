@@ -109,20 +109,29 @@ def validate_silver_record(
 def _infer_dataset_modalities(dataset: dict[str, Any]) -> list[str]:
     text_blob = " ".join(
         str(dataset.get(k, "")).lower()
-        for k in ("accession", "modality", "assay_type", "condition", "stream", "title", "notes")
+        for k in (
+            "accession",
+            "source_context",
+            "modality",
+            "assay_type",
+            "condition",
+            "stream",
+            "title",
+            "notes",
+        )
     )
     inferred: list[str] = []
     if "methyl" in text_blob or "cpg" in text_blob or "450k" in text_blob or "epic" in text_blob:
         inferred.append("methylation")
     if "rna" in text_blob or "expr" in text_blob or "transcript" in text_blob:
         inferred.append("expression")
-    if "venom" in text_blob or "proteom" in text_blob or "mass" in text_blob or "ms" in text_blob:
+    if "venom" in text_blob or "proteom" in text_blob or "mass" in text_blob or "pxd" in text_blob:
         inferred.append("proteomics")
     if "clinical" in text_blob or "envenom" in text_blob or "v01" in text_blob:
         inferred.append("clinical_aggregate")
     if "cpic" in text_blob or "pgx" in text_blob or "pharmacogen" in text_blob:
         inferred.append("pgx_reference")
-    return inferred or ["expression"]
+    return inferred
 
 
 def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
@@ -144,11 +153,16 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
     modalities_spec = cast(dict[str, Any], schemas["modalities"])
 
     tables: list[dict[str, Any]] = []
+    unresolved_datasets: list[str] = []
     seen_ids: set[str] = set()
     for idx, ds in enumerate(datasets):
         raw_id = ds.get("accession") or ds.get("id") or f"dataset_{idx:03d}"
         dataset_id = _slug(str(raw_id))
-        for mod in _infer_dataset_modalities(ds):
+        modalities = _infer_dataset_modalities(ds)
+        if not modalities:
+            unresolved_datasets.append(str(raw_id))
+            continue
+        for mod in modalities:
             if mod not in modalities_spec:
                 continue
             spec = cast(dict[str, Any], modalities_spec[mod])
@@ -177,6 +191,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
             tables.append(
                 {
                     "dataset_id": dataset_id,
+                    "descriptor_kind": "dataset",
                     "source_accession": str(raw_id),
                     "modality": mod,
                     "anchor_entity_type": spec["anchor_entity_type"],
@@ -208,6 +223,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
             tables.append(
                 {
                     "dataset_id": dataset_id,
+                    "descriptor_kind": "stream_reference",
                     "source_accession": dataset_id,
                     "modality": mod,
                     "anchor_entity_type": spec["anchor_entity_type"],
@@ -241,6 +257,7 @@ def plan_silver_layers(root: Path = ROOT) -> dict[str, Any]:
         "table_count": len(tables),
         "modality_counts": modality_counts,
         "tables": tables,
+        "unresolved_datasets": sorted(unresolved_datasets),
         "zero_local_retention": True,
     }
 
