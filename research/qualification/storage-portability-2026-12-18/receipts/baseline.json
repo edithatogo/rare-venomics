@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-18",
+  "source_revision": "7fbb9f4e03682fb5f1bec031d7b707d447f65e62",
+  "source_dirty_paths": [],
+  "command": "UV_PROJECT_ENVIRONMENT=/workspace/scratch/4f67a8f15965/rare-venomics-storage-pr395/tools/hf-release/.venv uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep",
+  "status": "failed",
+  "exit_code": 1,
+  "check_count": 48,
+  "passed": 11,
+  "failed": 37,
+  "retained_receipt": "artifacts/storage-portability/baseline-unmodified-7fbb/receipt.json",
+  "receipt_sha256": "a19c65d29e937fbed59408341f6702b682afae265194a1668259ba273c7d2c82",
+  "known_environment_failures": [
+    "Native Rust/Cargo, Gitleaks and actionlint executables are unavailable; isolated scanner paths and local native hook are not configured.",
+    "Pinned context engine was initially absent from this fresh worktree. Reused its exact size/digest-verified existing cache, then check_contracts.py passed before implementation.",
+    "The shared harness ran 2351 tests with 2 setup errors and 5 skips; separate T06/V02 groups passed 12/16 tests. Nested deliberate failures are not additional outer failures.",
+    "The 153 publisher tests could not satisfy the unchanged 2000000000-byte disk reserve on the workspace. Failed preflight prevented expected mocked fetches. Candidate replay will use an actual larger temporary filesystem without changing production guards.",
+    "Pinned limma clone failed TLS trust verification before numerical qualification; no trust bypass or numerical pass claimed.",
+    "Patch-coverage could not read missing native Rust coverage; it did not measure a coverage shortfall."
+  ],
+  "contract_setup_recheck": {
+    "command": "uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/check_contracts.py",
+    "exit_code": 0,
+    "result": "Local links, JSON, MD013, 100 work packages and 71 milestones passed"
+  },
+  "independent_log_review": "/root/medallion_audit, local read-only outer failure classification",
+  "acceptance_boundary": "Local failure retained. Actual installed-hook replay of the exact current-base tree, all required hosted checks, independent source review and receiving-main verification remain required."
+}

@@ -64,7 +64,6 @@
         "research/qualification/study-pipeline-2026-12-18/validation.json",
         "research/qualification/study-pipeline-2026-12-18/source-literal-receiving.json",
         "research/qualification/study-pipeline-2026-12-18/consolidation.json",
-        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
         "scripts/kabuki_benchmark_replay.py",
         "scripts/tests/test_kabuki_benchmark_replay.py",
         "scripts/kabuki_replay_outputs.py",
@@ -265,6 +264,16 @@
       "kind": "implementation",
       "path": "research/qualification/study-pipeline-2026-12-18/admission-recovery-review.json",
       "sha256": "244b6907e613bb03fa9895b90a789c599c1695b2baac69ac5d840fc5292a2376"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/ownership.json",
+      "sha256": "6b2e44f8f3f04240e25c4035598b2d759465050e3b4f6eacab3cac0a13473594"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/current-main-18eef.json",
+      "sha256": "6cb449e2aec2b582c251341051092caea2c6f95c48419bdbee1ac3688bd340a5"
     }
   ],
   "exclusions": [
@@ -314,7 +323,8 @@
     "Section 5 continuation receiving releases the exact completed PR395 path reservations recorded in pr395-receiving.json, plus the completed CI workflow and native-hook dependency handoffs. This same package remains active with unchanged milestones and integrator; previously unresolved non-released scope keeps its existing owners.",
     "Serial continuation hands the six replay/admission source and test paths and the current orchestration guide to root. Contributors return staged copies outside the repository; root is the sole integration writer. Keep the received WP-T03-T04-HOSTED-QUAL-01 README and its original source-bound evidence byte-identical.",
     "The completed CI workflow reservation is released without assigning an unrecorded successor. Its current active owner becomes none. Re-reserve only the existing A07 development expectation for a factual current-ownership update, preserving the same App provenance input, no-action and abstention rules, model/runtime pins and historical evaluations.",
-    "This bounded continuation receives only original evidence and the two metadata/replay receiving repairs. The historical T03/T04 README, frozen admission/N1 bytes, full-result comparisons, private graph guard, scientific definitions, workflow entry point and publisher remain unchanged. Recovered assay identities are not participant/family matches. Runtime and upstream-evidence holds remain explicit."
+    "This bounded continuation receives only original evidence and the two metadata/replay receiving repairs. The historical T03/T04 README, frozen admission/N1 bytes, full-result comparisons, private graph guard, scientific definitions, workflow entry point and publisher remain unchanged. Recovered assay identities are not participant/family matches. Runtime and upstream-evidence holds remain explicit.",
+    "PR404 receives current main18eef2a from PR403. Preserve its narrower active replay/admission continuation, original evidence, PR403 identity and all current code reservations. The portability ownership.json remains an immutable historical observation at7fbb9f4; PR403 already released the completed storage-package metadata reservation. Only this RD package-record reservation now transfers serially to WP-T09-STORAGE-QUALIFICATION-01/root for the metadata integration. The new current-main-18eef receipt binds the incoming source and this one-path handoff; fresh current-base native, hosted and receiving-main verification remain required. Receive the integrated metadata before a future substantive handoff."
   ],
   "pull_request": 403
 }

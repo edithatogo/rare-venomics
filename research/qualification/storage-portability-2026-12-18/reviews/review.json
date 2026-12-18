@@ -1,0 +1,185 @@
+{
+  "schema_version": 2,
+  "review_id": "storage-portability-2026-12-18",
+  "candidate_revision": "65522a0eff70d2c639aee93b93cb1ee1c3f1025d",
+  "candidate_tree": "340596fe7f0448b5d3878ce4e1502a1a0f0cdce6",
+  "scope": "Local synthetic typed export, relocated ordinary-file readback and the narrow Conductor continuation; repository receiving remains a separate gate.",
+  "execution_mode": "Actual independent read-only source/evidence reviews. Root executed the qualifier and reader replays; reviewers inspected actual records and recomputed bindings without rerunning the experiment.",
+  "reviewers": [
+    {
+      "agent": "/root/storage_replay_review",
+      "roles": [
+        "R05",
+        "R06"
+      ],
+      "scope": "Exact implementation, pinned Iceberg projection semantics, complete execution/control family and exported file integrity.",
+      "independent_from_implementation": true,
+      "model_version": "Exact served model version not exposed; inherited session model."
+    },
+    {
+      "agent": "/root/medallion_audit",
+      "roles": [
+        "R06"
+      ],
+      "scope": "Current-main ownership, unchanged baseline failure classification, documentation/evidence bindings, original evidence preservation and package metadata handoff.",
+      "independent_from_implementation": true,
+      "model_version": "Exact served model version not exposed; inherited session model."
+    }
+  ],
+  "implementation_contribution": {
+    "agent": "/root/storage_alternatives",
+    "scope": "Drafted the single optional harness outside the repository; root received its exact bytes. Not counted as independent review."
+  },
+  "findings": [
+    {
+      "id": "PORT-01",
+      "role_id": "R05",
+      "severity": "observation",
+      "claim_or_check": "Complete historical and corrected logical-state identity.",
+      "evidence": [
+        "receipts/run-01.json",
+        "qualify_portability.py"
+      ],
+      "observation": "Both states select 200 eligible assays but have different complete rows and ordered-ID hashes. All 8 native-derived exports match the fixture-derived complete state; the rehashed participant edit is rejected by the semantic check.",
+      "interpretation": "Counts alone are insufficient. The implemented checks verify complete typed rows and logical export schemas.",
+      "recommended_action": "Retain full-row/state validation and the semantic corruption control.",
+      "status": "resolved"
+    },
+    {
+      "id": "PORT-02",
+      "role_id": "R06",
+      "severity": "observation",
+      "claim_or_check": "Readback without native catalogue libraries or original generated paths.",
+      "evidence": [
+        "receipts/pyarrow-only-replay.json",
+        "receipts/run-01.json"
+      ],
+      "observation": "All 8 separate reader checks pass with only PyArrow 26.0.1 installed and native source paths unavailable; native paths are restored after the checks.",
+      "interpretation": "The ordinary exports are independently readable in the observed runtime. This does not prove native catalogue backup, expiry retention or power-loss recovery.",
+      "recommended_action": "Keep the synthetic ordinary-export scope and preserve the stated exclusions.",
+      "status": "resolved"
+    },
+    {
+      "id": "PORT-03",
+      "role_id": "R06",
+      "severity": "blocking",
+      "claim_or_check": "Repository receiving acceptance.",
+      "evidence": [
+        "receipts/baseline.json"
+      ],
+      "observation": "The unchanged local full baseline failed on unavailable tooling/resources/transport. Current candidate hosted native-hook, protected checks and receiving-main records are not yet available at this source checkpoint.",
+      "interpretation": "Passing the optional experiment does not replace repository delivery gates.",
+      "recommended_action": "Require actual current-base installed-hook replay, all applicable hosted checks and exact receiving-main verification.",
+      "status": "held"
+    }
+  ],
+  "decision": "Accept the bounded local portability capability and its governance integration; repository delivery remains pending required hosted and receiving-main evidence.",
+  "limitations": [
+    "Declared logical export schemas are checked exactly; arbitrary native types, Iceberg field IDs and full catalogue metadata are not preserved by this experiment.",
+    "Only invented assay/QC records; no molecular arrays, numerical methods, cohort admission, real patient data or scientific inference.",
+    "Native paths are temporarily renamed, not destroyed; no crash, snapshot-expiry, garbage-collection, compaction, distributed-writer or remote-storage qualification.",
+    "Wall times describe one local functional run and do not establish a performance ranking.",
+    "R01-R04 scientific evaluations are not applicable to this engineering-only increment and are not counted as passed.",
+    "The reviewed content hashes match the immutable source checkpoint; later PR-number and review-record bindings are administrative follow-through and require final-tree hosted receiving."
+  ],
+  "evidence": [
+    {
+      "path": "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
+      "mode": "100644",
+      "size_bytes": 35365,
+      "sha256": "2a3ec3858c7647d13ba751579e092aa02f94ba400efe2d9a141e369b0c8dd0c3"
+    },
+    {
+      "path": "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+      "mode": "100644",
+      "size_bytes": 12637,
+      "sha256": "47d183719eb0ebaca6162929b167d74be12e5605b913add2fedd78db6801f0ea"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/README.md",
+      "mode": "100644",
+      "size_bytes": 6801,
+      "sha256": "24b85365b17372d7fbd3ac3bf954ed722c944b134410e3fd5f6d3a937417e998"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/qualify_portability.py",
+      "mode": "100644",
+      "size_bytes": 29898,
+      "sha256": "6327e6f7eedcb64244c692f1bad7b3fbcb72bf1bb9a0c165b02bb403eeef87c4"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/baseline.json",
+      "mode": "100644",
+      "size_bytes": 2243,
+      "sha256": "7a785121f6755c12a65bb6840e479e9823c90ee98d4e0a43348461757a0fadac"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/ownership.json",
+      "mode": "100644",
+      "size_bytes": 2989,
+      "sha256": "6b2e44f8f3f04240e25c4035598b2d759465050e3b4f6eacab3cac0a13473594"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/pyarrow-only-replay.json",
+      "mode": "100644",
+      "size_bytes": 20821,
+      "sha256": "7a52e8480cfb220f11bb8b200ec6a1be34ce6c8c3c5a4fb6857ad505165972d7"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/run-01-command.json",
+      "mode": "100644",
+      "size_bytes": 849,
+      "sha256": "20166a4a4526b13e61ff45dd4871112c1820355065e888d5abc9889d677f3734"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/run-01.json",
+      "mode": "100644",
+      "size_bytes": 112737,
+      "sha256": "66a3b04480bd46ae016b8245eeeb92bd76c3596999092d464056a1ce56dfd8c7"
+    },
+    {
+      "path": "research/qualification/storage-portability-2026-12-18/receipts/runtime.json",
+      "mode": "100644",
+      "size_bytes": 1554,
+      "sha256": "55e2431d15d2bb689c094c7e6fefc7f1f72fafe1136b619d952218b2f8032006"
+    },
+    {
+      "path": "research/storage-evolution-2026-12-18.md",
+      "mode": "100644",
+      "size_bytes": 14746,
+      "sha256": "5646b876fe6b5b32e6b51041a3f134ef145fc049101509a4adb6d442a3071697"
+    }
+  ],
+  "adversarial_findings": [
+    {
+      "challenge": "Could hashes and equal eligible counts conceal a participant or state change?",
+      "actual_test": "participant_change_rehashed and swapped_frozen_qc_rehashed",
+      "outcome": "Both rejected with their intended terminal error."
+    },
+    {
+      "challenge": "Could casting conceal null/string QC or null-typed annotation?",
+      "actual_test": "null_boolean_rehashed, string_boolean_rehashed, annotation_null_type_rehashed and annotation_value_rehashed",
+      "outcome": "All rejected at the intended schema/type/semantic check."
+    },
+    {
+      "challenge": "Could fresh readback still depend on native catalogue libraries?",
+      "actual_test": "Eight fresh readers in the one-package PyArrow runtime, with original native paths unavailable.",
+      "outcome": "All matched the original exported-state summaries."
+    }
+  ],
+  "strongest_alternative_explanation": "A reader might return expected counts or reconstruct the fixture without reading exported files, or use a still-available native catalogue. Missing/corrupt-part controls, complete semantic comparisons, source-root absence checks and the separate PyArrow-only runtime constrain those alternatives for this fixture.",
+  "attempted_falsification": {
+    "executor": "root",
+    "independent_receipt_review": "/root/storage_replay_review",
+    "native_candidates": 4,
+    "relocated_states": 8,
+    "adverse_controls": 17,
+    "intended_terminal_errors": 17,
+    "empty_success_outputs_for_adverse_controls": 17,
+    "reader_only_states": 8,
+    "manifest_bindings_recomputed": 8,
+    "payload_size_and_sha256_pairs_recomputed": 16,
+    "material_findings": []
+  },
+  "decision_impact": "Accept only the observed synthetic portability result; retain production file/manifests, scientific holds and all repository gates."
+}
