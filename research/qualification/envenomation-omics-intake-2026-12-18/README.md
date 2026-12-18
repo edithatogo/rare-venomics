@@ -154,3 +154,33 @@ identities were published in the PR391 body before applying the declaration.
 `pr387-receiving-amendment.json` records the completed local handoff.
 The earlier scan and fixture receipts remain historical observations; final
 hosted and receiving evidence must name the final candidate.
+
+## Concurrent formatting and Searchright receiving
+
+The f4 candidate passed its full native-hook and all assurance checks. Its
+actual independent receiving review remains in `native-hook-review-f4.json`.
+Before merge, another writer advanced this branch to
+`f6e96726fa95c71219004ce6f46475dea0456011`, and main received PR389 as
+`4869dee4fa87794dd1b7bc09caf6d9eb13c88b05`.
+
+`external-formatting-review-f6.json` verifies that the four Markdown changes
+only rewrap lines and that all five metadata payloads match the updated
+manifest. Three active registry references needed repair: both manifest pins
+and the NOTICE source-evidence pin. The resulting selected manifest is
+`93ec9ba4dea83d3d4f17b099ed94c4dc1158be38127145f5d9e28d458fc308c6`.
+The production publisher again verified all nine prepared objects. All source
+records, original ZIPs, selection decisions and historical receipts remain.
+
+The incoming Searchright code and workflows are received unchanged. The
+combined spelling configuration preserves both finite amendments. Received
+implementation evidence retains its original hashes through exact snapshots;
+the shared declaration and metadata reservations transfer serially.
+
+All 106 affected fixture tests pass on the received code, with all cleanup
+checks and original function source filenames preserved. The new parser
+retains the existing default byte limit. Fresh provenance may identify the
+received code; this does not rewrite prior graph or scientific results.
+The actual three-file OpenGrep replay and unchanged-guard result are retained
+under `opengrep-receiving-4869/`. `receiving-4869.json` records the combined
+scope. The previous green checks remain historical; the final combined tree
+requires its own complete hosted and publication evidence.

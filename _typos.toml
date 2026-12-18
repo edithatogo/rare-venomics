@@ -382,6 +382,19 @@ extend-glob = ['studies.json']
 [type.study_evidence_plan_identifiers.extend-identifiers]
 'e181ba7e9bfecfabdc7fd42a' = 'e181ba7e9bfecfabdc7fd42a'
 
+# Exact Pyright summary strings in three retained qualification receipts.
+# The pinned matcher uses basenames; these three names are unique in the index.
+[type.searchright_pyright_receipts]
+extend-glob = [
+  'receiver-initial-checks.json',
+  'receiver-checks.json',
+  'publisher-restoration-checks.json',
+]
+extend-ignore-re = [
+  '(?:\\n|")0 errors, 0 warnings, 0 informations(?:\\n|")',
+  '(?:\\n|")1 error, 0 warnings, 0 informations(?:\\n|")',
+]
+
 # Exact snake-genus identifier in the reviewed envenomation source catalogue.
 [type.envenomation_intake_taxonomy]
 extend-glob = ['sources.json']

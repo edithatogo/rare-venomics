@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T08:47:30.996970+00:00",
+  "status": "local_repair_verified_pending_hosted_candidate",
+  "repository": "edithatogo/rare-venomics",
+  "base_revision": "e1e72f3c1c263aa09c1c609397cab118354eaf21",
+  "hosted_failure": {
+    "run_id": 50259259283,
+    "job_id": 155013538619,
+    "url": "https://github.com/edithatogo/rare-venomics/actions/runs/50259259283/job/155013538619",
+    "observed_path": "./.github/workflows/publish-hf.yml",
+    "diagnostic_kind": "workflow-call",
+    "diagnostic_reference": "$/.github/workflows/catalogue-source-refresh.yml",
+    "exit_code": 1,
+    "log_independently_read": true
+  },
+  "cause": "The central universal-health runner passes workflow filenames prefixed with './'; actionlint 1.7.12 did not match that spelling against the existing unprefixed exact path key.",
+  "scope": {
+    "caller_spellings": [
+      ".github/workflows/publish-hf.yml",
+      "./.github/workflows/publish-hf.yml"
+    ],
+    "diagnostic_regex": "Existing fully anchored exact unsupported self-repository-reference diagnostic, unchanged.",
+    "changed_code_paths": [
+      ".github/actionlint.yaml",
+      "scripts/tests/test_actionlint_self_repository.py"
+    ],
+    "workflow_reference_unchanged": true,
+    "scanner_or_zizmor_policy_changed": false
+  },
+  "engine": {
+    "name": "actionlint",
+    "version": "1.7.12",
+    "sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4"
+  },
+  "source_files": [
+    {
+      "path": ".github/actionlint.yaml",
+      "sha256": "b8d5caf13402c5d10153df1d8982e7b36f5e960ff844db5f23c8f6020de01f8b"
+    },
+    {
+      "path": "scripts/tests/test_actionlint_self_repository.py",
+      "sha256": "741c41cedcc9e82afd3337988ac4e78ce749ea866f631295abed613cea2278cf"
+    }
+  ],
+  "previous_config_sha256": "579172bc57657cbe6ee9c186e3d71c6461cbbd477acad7bba37eb4d450556f35",
+  "actual_checks": [
+    {
+      "phase": "before_repair",
+      "argv": [
+        "artifacts/tools/bin/actionlint",
+        "-shellcheck=",
+        "./.github/workflows/publish-hf.yml"
+      ],
+      "exit_code": 1,
+      "result": "Reproduced the same workflow-call diagnostic."
+    },
+    {
+      "phase": "after_repair",
+      "argv": [
+        "tools/hf-release/.venv/bin/python",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "scripts/tests",
+        "-p",
+        "test_actionlint_self_repository.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "test_methods": 6,
+      "result": "Both caller spellings use automatic config discovery. Exact parser-error positive and negative controls pass."
+    },
+    {
+      "phase": "after_repair",
+      "argv_prefix": [
+        "artifacts/tools/bin/actionlint"
+      ],
+      "workflow_selection": "git ls-files -z; retain .github/workflows/ paths ending .yml or .yaml; prefix each with './'; pass every resulting path as a separate argument.",
+      "workflow_count": 51,
+      "config_override": false,
+      "disabled_analyzers": [],
+      "exit_code": 0
+    },
+    {
+      "phase": "after_repair",
+      "argv": [
+        "tools/hf-release/.venv/bin/ruff",
+        "check",
+        "scripts/tests/test_actionlint_self_repository.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "after_repair",
+      "argv": [
+        "tools/hf-release/.venv/bin/ruff",
+        "format",
+        "--check",
+        "scripts/tests/test_actionlint_self_repository.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "phase": "after_repair",
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0
+    }
+  ],
+  "controls": {
+    "real_parser_rejects_for_both_spellings": [
+      "Different called workflow",
+      "Changed extension",
+      "Traversal-shaped target",
+      "Identical diagnostic in another caller file",
+      "Unrelated expression error in the approved caller"
+    ],
+    "exact_workflow_reference_guard_rejects": [
+      "Relative workspace syntax",
+      "Appended branch ref",
+      "Appended full SHA ref",
+      "Remote reference",
+      "Duplicate uses field"
+    ]
+  },
+  "independent_review": {
+    "reviewer": "rare_venomics_audit",
+    "mode": "Read-only inspection of exact source hashes and diff; execution was not repeated.",
+    "result": "No blocker found."
+  },
+  "qualification_limits": [
+    "The compatibility rule covers only two lexical spellings of the same reviewed caller and the unchanged exact diagnostic; no other file or error is allowed.",
+    "This local evidence does not replace the required hosted assurance result on the updated candidate."
+  ]
+}

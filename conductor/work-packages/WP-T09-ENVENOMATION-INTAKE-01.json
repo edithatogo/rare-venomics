@@ -47,7 +47,8 @@
         "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
         "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
         "scripts/tests/test_rare_disease_graph.py",
-        "_typos.toml"
+        "_typos.toml",
+        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json"
       ]
     }
   ],
@@ -136,6 +137,36 @@
       "kind": "execution",
       "path": "research/qualification/envenomation-omics-intake-2026-12-18/spelling-repair.json",
       "sha256": "5a9ec2ac8e7cf1fd1143b05fa29876ecb17a3885e664873da3c1f7ae6533a06a"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/external-formatting-review-f6.json",
+      "sha256": "70aef7f83a76339c581cae2fe20710c6446e47536c366482233c0cf8a0f9dd03"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/publisher-4869-dry-run.json",
+      "sha256": "10200343cefb32e15e5eaa0e380e6dfada0b3a3158f994872aa7882e278f3bd5"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/native-hook-review-f4.json",
+      "sha256": "f398a5e5118de2b9949de4669c159a6a20c12df3d54097925522bec1dfe23c4c"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/fixture-compatibility-review-4869.json",
+      "sha256": "aad1920f83ba66d9d6c7e79ef64b82b0283ae954f58f7ee37ee45fce526b9dcd"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/opengrep-receiving-4869/triage.json",
+      "sha256": "44e8e6c69590ec6ce8b0cd99da2cdde2f9355f7c07a193ead8ca9e90f9ae1edb"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/envenomation-omics-intake-2026-12-18/receiving-4869.json",
+      "sha256": "db62720baa459f7796c4c5f9ce3aab1f4764c74cc02081c9e02d36357c4225d7"
     }
   ],
   "exclusions": [
@@ -145,7 +176,8 @@
     "Preserve concurrent Searchright work; only disjoint literal allowlist additions are owned in publisher.py, and ordinary current-main integration retains both implementations.",
     "Three historical replay test paths transfer serially from the received PR383/PR386 implementation records for this bounded source-registry compatibility repair. Existing package statuses, scientific evidence and all other writer scopes remain unchanged. Observe and combine any incoming PR390 changes at current-main integration; the original branch remains intact.",
     "After ordinary PR390 receiving, extend the same historical fixture repair to scripts/tests/test_rare_disease_graph.py. Supply an explicit fixture root only when an original repository adapter call omits it; preserve explicit positional/keyword roots, real validation, source code locations and coverage configuration. Do not replace production results with a synthetic oracle.",
-    "The final health repair adds one case-sensitive taxon identifier only for sources.json. Receive the spelling reservation serially from the orchestration package, preserve the old graph evidence digest via its exact configuration snapshot, and keep every scanner rule and source payload unchanged."
+    "The final health repair adds one case-sensitive taxon identifier only for sources.json. Receive the spelling reservation serially from the orchestration package, preserve the old graph evidence digest via its exact configuration snapshot, and keep every scanner rule and source payload unchanged.",
+    "Receive the merged PR389 Searchright implementation and its three-file Python SAST scope without production edits. Preserve concurrent PR391 Markdown wrapping and refresh only this new unpublished release manifest and NOTICE references; all historical reviews and frozen source pins remain historical. The one existing integrator owns the combined exact-source declaration and serial metadata handoff."
   ],
   "pull_request": 391
 }
