@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "review_id": "pr391-opengrep-receiving-4869",
+  "reviewer": "/root/source_intake_review",
+  "execution_mode": "actual independent-agent source review and exact three-file scan/guard replay",
+  "reviewed_at_utc": "2026-12-18T09:47:46.084700+00:00",
+  "base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "candidate_revision": "combined worktree, bound by three source SHA256 values below",
+  "engine": {
+    "version": "1.33.1",
+    "sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "config": "p/python",
+    "flags": "--json --strict --error --severity WARNING --severity ERROR",
+    "observed_rule_count": 147
+  },
+  "central_guard": {
+    "ref": "fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "sha256": "0de7af17243ba114c7f892a470087b9e905128f8f32cb0cf0de41be92293205c",
+    "canonicalization": "SHA256 of complete result JSON with sorted keys, compact separators, ensure_ascii=False, allow_nan=False"
+  },
+  "sources": [
+    {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382"
+    }
+  ],
+  "base_publisher_sha256": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+  "replay": {
+    "scanned_files_each": 3,
+    "findings_each": 2,
+    "errors_each": 0,
+    "scanner_exit_each": 1,
+    "catalogue_findings_each": 0,
+    "pipeline_findings_each": 0,
+    "base_matches_incoming_complete_findings": true,
+    "full_report_changes": "Only eight start/end location fields: lines +2 and byte offsets +172.",
+    "base_report_sha256": "9ad993832a1447496cfc851ae9fb1d1b5d2ed6e2e4a582be64c53e85b5cd2866",
+    "candidate_report_sha256": "1372760d15f707e8aaa87f93cf3b2edee99212f53fac5026a0b0d70d625b5a3b",
+    "base_original_guard_exit": 0,
+    "candidate_original_guard_exit": 1,
+    "candidate_proposed_guard_exit": 0
+  },
+  "findings": [
+    {
+      "function": "verify_file",
+      "path": "tools/hf-release/publisher.py",
+      "candidate_lines": [
+        520,
+        520
+      ],
+      "finding_sha256": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+      "usedforsecurity": false,
+      "function_body_unchanged": true
+    },
+    {
+      "function": "bytes_payload",
+      "path": "tools/hf-release/publisher.py",
+      "candidate_lines": [
+        606,
+        608
+      ],
+      "finding_sha256": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+      "usedforsecurity": false,
+      "function_body_unchanged": true
+    }
+  ],
+  "preserved_history": {
+    "incoming_declaration_sha256": "d4b09e9bc08892c501e9a37125c45e988a7d38183bc10fb44593551407f0b4dd",
+    "incoming_declaration_path": "incoming-main/.github/opengrep-reviewed-findings.json",
+    "incoming_review_path": "incoming-main/research/qualification/searchright-catalogue-2026-12-18/opengrep-receiving-main-2a687981-review.json",
+    "incoming_review_sha256": "a0968f33b90bcbb7b36154cd1e978777d0c8c1a7c3aab9eee7663004cfda18da",
+    "prior_two_file_review_path": "../receiving-2a/triage.json",
+    "prior_two_file_review_sha256": "8dee474b6157c684a7fb5baba62eb4984a3517be64e47585afa32755426fdb00",
+    "prior_two_file_declaration_sha256": "fbd0dc0a980cbbf33c2e5f38067446ca9a26272103aed2d4fc770fe835dff7c4"
+  },
+  "proposed_declaration": {
+    "path": "reviewed-findings-proposed.json",
+    "sha256": "bca30bdebe90ddc65f00b3762c3f8452a4e2b1eeed5f0b8207d026fad191208e",
+    "review_url": "https://github.com/edithatogo/rare-venomics/pull/391#issue-7097849155",
+    "requirement": "Retain this actual review and source/report identities at the PR review reference before using the declaration."
+  },
+  "attempted_falsification": "Tested the received three-file declaration against actual base and candidate reports: base passes; candidate correctly rejects changed publisher bytes until exact reviewed findings are bound. Actual catalogue/pipeline scans have no findings. Both publisher function ASTs are unchanged, and catalogue caller validates deterministic bundle bytes before existing publisher preparation. Retain the remote_bytes Git-identity integrity caveat; usedforsecurity=False does not establish collision resistance.",
+  "decision": "accepted exact source/finding dispositions; current hosted replay required",
+  "limitations": [
+    "Local replay is not a hosted pass or a broad security audit. No source/rule/guard/threshold changes were made.",
+    "The unchanged p/python registry selector is not an immutable whole-rulepack pin; both actual reports identify SHA1 rule version w8TRoE7.",
+    "Existing historical two-file reviews remain unchanged. No publication, full Strict or new-main receiving pass is claimed."
+  ]
+}

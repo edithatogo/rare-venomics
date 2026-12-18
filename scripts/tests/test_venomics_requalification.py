@@ -6,6 +6,7 @@ import copy
 import gzip
 import importlib
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -606,17 +607,63 @@ class ExecutionAddendumTests(unittest.TestCase):
 
 
 class RepositoryQualificationTests(unittest.TestCase):
-    def test_actual_two_lane_readers_and_complete_current_mismatch_sets(self):
-        addendum = subject.read_addendum(ROOT)
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve() / "historical-source"
+        self.root.mkdir()
+        snapshot = (
+            ROOT
+            / "research/qualification/envenomation-omics-intake-2026-12-18"
+            / "source-snapshots/venomics-reviewed-2026-12-14"
+        )
+        overrides = {
+            "tools/hf-release/publisher.py": "de9deceeaa26ad93d324f4f799741f376ddf6f34ba997d8c9483bdd416bc68d1",
+            "scripts/tests/test_venomics_requalification.py": "fbed3f3915a877b41730d8e75eecf7442a7ebedcbf03abb7eb21cc9178c36e5a",
+        }
+        paths = {subject.ADDENDUM, *subject.SUPPORT, *subject.REVIEWED_CODE}
+        addendum = json.loads(subject.read_owned(ROOT, subject.ADDENDUM))
+        for lane, spec in subject.LANES.items():
+            freeze_path = spec["analysis"] + "/freeze.json"
+            freeze = json.loads(subject.read_owned(ROOT, freeze_path))
+            paths.update({freeze_path, *freeze["code_and_evidence"]})
+            paths.add(spec["release"] + "/execution.json")
+            streams = first.SOURCES if lane == "first-results" else {"t06": vit.SOURCE_MANIFEST}
+            paths.update(streams.values())
+            paths.update(spec["analysis"] + f"/{stream}/n1.json" for stream in streams)
+            paths.update(
+                item["reference_path"]
+                for item in addendum["lanes"][lane]["historical_outputs"].values()
+            )
+        for name in sorted(paths):
+            raw = (
+                subject.read_owned(snapshot, name + ".txt")
+                if name in overrides
+                else subject.read_owned(ROOT, name)
+            )
+            if name in overrides:
+                self.assertEqual(subject.sha256(raw), overrides[name])
+            destination = self.root / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(raw)
+        # Readers only use git show here. Preserve the real immutable protocol
+        # history check; this marker introduces no fabricated Git object bytes.
+        git_dir = subprocess.check_output(
+            ["git", "rev-parse", "--absolute-git-dir"], cwd=ROOT, text=True
+        ).strip()
+        (self.root / ".git").write_text("gitdir: " + git_dir + "\n")
+
+    def test_actual_two_lane_readers_and_complete_reviewed_mismatch_sets(self):
+        addendum = subject.read_addendum(self.root)
         for lane, runner in READERS.items():
             with self.subTest(lane=lane):
-                freeze = runner.read_freeze(ROOT)
-                path = ROOT / subject.LANES[lane]["analysis"] / "freeze.json"
+                freeze = runner.read_freeze(self.root)
+                path = self.root / subject.LANES[lane]["analysis"] / "freeze.json"
                 self.assertEqual(subject.sha256(path.read_bytes()), subject.ORIGINAL_FREEZES[lane])
                 changed = {
                     name
                     for name, pin in freeze["code_and_evidence"].items()
-                    if subject.sha256((ROOT / name).read_bytes()) != pin
+                    if subject.sha256((self.root / name).read_bytes()) != pin
                 }
                 self.assertEqual(changed, subject.LANES[lane]["changes"])
                 self.assertEqual(changed, set(addendum["lanes"][lane]["execution_changes"]))
@@ -625,21 +672,40 @@ class RepositoryQualificationTests(unittest.TestCase):
         total = 0
         with tempfile.TemporaryDirectory() as temp:
             for lane, runner in READERS.items():
-                runner.read_freeze(ROOT)
+                runner.read_freeze(self.root)
                 output = Path(temp) / lane
                 output.mkdir()
                 spec = subject.LANES[lane]
                 for name in spec["outputs"]:
                     suffix = ".gz" if name.endswith(".csv") else ""
-                    stored = (ROOT / spec["release"] / "payloads" / (name + suffix)).read_bytes()
+                    stored = (
+                        self.root / spec["release"] / "payloads" / (name + suffix)
+                    ).read_bytes()
                     raw = gzip.decompress(stored) if suffix else stored
                     target = output / name
                     target.parent.mkdir(parents=True, exist_ok=True)
                     target.write_bytes(raw)
-                result = subject.compare_outputs(ROOT, lane, output)
+                result = subject.compare_outputs(self.root, lane, output)
                 self.assertEqual(result["status"], "identical")
                 total += len(result["outputs"])
         self.assertEqual(total, 8)
+
+    def test_current_publisher_does_not_inherit_historical_execution_approval(self):
+        name = "tools/hf-release/publisher.py"
+        (self.root / name).write_bytes(subject.read_owned(ROOT, name))
+        with self.assertRaisesRegex(
+            subject.QualificationError, "independent_review_binding_changed"
+        ):
+            subject.read_addendum(self.root)
+        for runner in READERS.values():
+            with self.assertRaisesRegex(
+                subject.QualificationError, "independent_review_binding_changed"
+            ):
+                runner.read_freeze(self.root)
+
+    def test_actual_current_checkout_still_requires_its_own_execution_review(self):
+        with self.assertRaisesRegex(subject.QualificationError, "support_binding_changed"):
+            subject.read_addendum(ROOT)
 
 
 if __name__ == "__main__":

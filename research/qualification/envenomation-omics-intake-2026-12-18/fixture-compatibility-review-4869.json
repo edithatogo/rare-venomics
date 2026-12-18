@@ -1,0 +1,134 @@
+{
+  "artifacts": {
+    "coverage.data": "9b1da1f0d1eca3ee45a9afd71882e2f17ad1f90743bd3bbd030908d24493848f",
+    "coverage.json": "ffb8679dad041accbab48d68600b5e7aba4d52f240d4870e91373fcf91d97f61",
+    "focused-tests.json": "a510375944ca977ae07b63f213dad074960513e14f220b2923caa0d61a7bf807",
+    "focused-tests.log": "9c60854b1d8fc86673f7ed2a712a529d9503fe3c325a43ce4ba3f772849f9f90"
+  },
+  "comparison": {
+    "base": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "files_changed": 31,
+    "head": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+    "pipeline_git_blob": "2b56ff215ffe9a172c1da958a7c0cecda75148ae",
+    "pipeline_sha256": "d9e30452d41d6d2cbaaa7f65c596a8c33066de0f87697e470bfd7be69ee22292",
+    "publisher_changed_in_incoming_comparison": false,
+    "url": "https://github.com/edithatogo/rare-venomics/compare/516cdd3491df8c3b2f8af2266278f814fbe9c9ee...4869dee4fa87794dd1b7bc09caf6d9eb13c88b05"
+  },
+  "conclusion": "The received production delta is compatible with the existing 106-test historical fixture family; no fixture or production repair is indicated by this review.",
+  "findings": [
+    {
+      "compatibility": "No parser-output or existing default-size behavior change is required by these callers.",
+      "finding": "The sole experiment_pipeline production delta adds an optional max_bytes argument to load, with the previous 4 MiB default and an exact-integer positive upper bound of 32 MiB. Existing graph, batch and integration callers omit the argument."
+    },
+    {
+      "compatibility": "The fixture path/hash selectors and unchanged production source guards retain their original behavior.",
+      "finding": "digest, regular, relative, JSON duplicate-key rejection and nonfinite-value rejection are unchanged. None of the five affected test modules changes MAX_JSON."
+    },
+    {
+      "compatibility": "The two archived registry substitutions remain sufficient; current implementation and environment identities are observed rather than relabelled as historical.",
+      "finding": "None of the 12 retained catalogue source-binding paths or 18 graph evidence paths is changed by this incoming comparison. The current publication workflow changes and is copied as current environment evidence into the temporary source root."
+    },
+    {
+      "compatibility": "Fresh reports and their manifest carry the received pipeline code hash. Earlier byte-identical replay evidence remains attributed to its original revision; no historical bundle should be rewritten.",
+      "finding": "The graph bundle binds experiment_pipeline.py in code_sha256."
+    }
+  ],
+  "limits": [
+    "No broader tests were run. New Searchright receiving/publication behavior is outside this bounded historical-fixture replay.",
+    "This run is not full repository acceptance, hosted strict-gate acceptance, publication authority or scientific admission.",
+    "No external write, repository edit, staging or commit was performed by this reviewer."
+  ],
+  "review_date": "2026-12-18",
+  "reviewer_boundary": "This reviewer authored earlier fixture changes. This record reviews the separate incoming production delta and observes its compatibility; it is not an independent re-review of that earlier fixture design.",
+  "reviewer_context": "/root/frozen_graph_compatibility",
+  "schema_version": 1,
+  "scope": "Read-only compatibility review of incoming PR389 and execution of the existing 106 affected historical-fixture tests; no source, test, or policy changes.",
+  "validation": {
+    "cleanup": {
+      "original_batch_graph_dependency_restored": true,
+      "original_batch_root_restored": true,
+      "original_bytecode_setting_restored": true,
+      "original_function_objects_restored": true,
+      "original_graph_root_restored": true,
+      "original_module_restored": true,
+      "original_test_catalogue_restored": true,
+      "original_test_graph_dependency_restored": true
+    },
+    "coverage_configuration_sha256": "0bdbe2fc007f05d346dc34ffd1df41011a0f41be4a72f3c5419ab11cbd1d08bb",
+    "coverage_modules": {
+      "scripts/rare_disease_batch.py": {
+        "covered_branches": 41,
+        "covered_lines": 287,
+        "excluded_lines": 0,
+        "missing_branches": 1,
+        "missing_lines": 1,
+        "num_branches": 42,
+        "num_partial_branches": 1,
+        "num_statements": 288,
+        "percent_branches_covered": 97.61904761904762,
+        "percent_branches_covered_display": "98",
+        "percent_covered": 99.39393939393939,
+        "percent_covered_display": "99",
+        "percent_statements_covered": 99.65277777777777,
+        "percent_statements_covered_display": "99"
+      },
+      "scripts/rare_disease_graph.py": {
+        "covered_branches": 52,
+        "covered_lines": 195,
+        "excluded_lines": 0,
+        "missing_branches": 2,
+        "missing_lines": 2,
+        "num_branches": 54,
+        "num_partial_branches": 2,
+        "num_statements": 197,
+        "percent_branches_covered": 96.29629629629629,
+        "percent_branches_covered_display": "96",
+        "percent_covered": 98.40637450199203,
+        "percent_covered_display": "98",
+        "percent_statements_covered": 98.98477157360406,
+        "percent_statements_covered_display": "99"
+      },
+      "scripts/studies_orchestrator.py": {
+        "covered_branches": 81,
+        "covered_lines": 259,
+        "excluded_lines": 0,
+        "missing_branches": 21,
+        "missing_lines": 89,
+        "num_branches": 102,
+        "num_partial_branches": 7,
+        "num_statements": 348,
+        "percent_branches_covered": 79.41176470588235,
+        "percent_branches_covered_display": "79",
+        "percent_covered": 75.55555555555556,
+        "percent_covered_display": "76",
+        "percent_statements_covered": 74.42528735632185,
+        "percent_statements_covered_display": "74"
+      },
+      "scripts/study_graph_sources.py": {
+        "covered_branches": 36,
+        "covered_lines": 146,
+        "excluded_lines": 0,
+        "missing_branches": 0,
+        "missing_lines": 0,
+        "num_branches": 36,
+        "num_partial_branches": 0,
+        "num_statements": 146,
+        "percent_branches_covered": 100.0,
+        "percent_branches_covered_display": "100",
+        "percent_covered": 100.0,
+        "percent_covered_display": "100",
+        "percent_statements_covered": 100.0,
+        "percent_statements_covered_display": "100"
+      }
+    },
+    "coverage_uses_existing_repository_configuration": true,
+    "elapsed_seconds": 90.11249511100141,
+    "errors": 0,
+    "failures": 0,
+    "ordinary_repository_code_filenames": true,
+    "prior_a9_receipts_unchanged": true,
+    "skipped": 0,
+    "source_bytes_unchanged_during_tests": true,
+    "tests": 106
+  }
+}
