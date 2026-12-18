@@ -26,16 +26,45 @@ This dissent determines the adopted decision.
 
 ## Resolved findings
 
-| Finding | Repair and evidence |
-| --- | --- |
-| STORAGE-DOC-01 | Describe whole-analysis reuse without implying partition/stage incremental recomputation. |
-| STORAGE-DOC-02 | Separate storage replay materials from scientific numerical qualification. |
-| STORAGE-DOC-03 | Shared writers alone do not favour Iceberg; retain DuckLake and simpler alternatives. |
-| STORAGE-DOC-04 | Declare actual workload, concurrency, time/memory, retention/recovery and cost budgets before a production comparison. |
-| STORAGE-DOC-05 | Separate executed metadata checks from future export, retention and per-operation measurement. |
-| STORAGE-REPLAY-01 | Reject optimized Python before any action; both independent negative checks pass. |
-| STORAGE-REPLAY-02 | Verify Python, all package versions, requirements hash and extension bytes/version/path; retain thirteen entry controls. |
-| STORAGE-REPLAY-03 | State that the fixture does not qualify molecular references, rights, numerical arrays or general missingness. |
+### Finding: STORAGE-DOC-01
+
+Repair and evidence: Describe whole-analysis reuse without implying
+partition/stage incremental recomputation.
+
+### Finding: STORAGE-DOC-02
+
+Repair and evidence: Separate storage replay materials from scientific numerical
+qualification.
+
+### Finding: STORAGE-DOC-03
+
+Repair and evidence: Shared writers alone do not favour Iceberg; retain DuckLake
+and simpler alternatives.
+
+### Finding: STORAGE-DOC-04
+
+Repair and evidence: Declare actual workload, concurrency, time/memory,
+retention/recovery and cost budgets before a production comparison.
+
+### Finding: STORAGE-DOC-05
+
+Repair and evidence: Separate executed metadata checks from future export,
+retention and per-operation measurement.
+
+### Finding: STORAGE-REPLAY-01
+
+Repair and evidence: Reject optimized Python before any action; both independent
+negative checks pass.
+
+### Finding: STORAGE-REPLAY-02
+
+Repair and evidence: Verify Python, all package versions, requirements hash and
+extension bytes/version/path; retain thirteen entry controls.
+
+### Finding: STORAGE-REPLAY-03
+
+Repair and evidence: State that the fixture does not qualify molecular
+references, rights, numerical arrays or general missingness.
 
 Exact candidate source hashes, granular role findings and limitations are in
 [review.json](review.json). Historical failures and successful later attempts

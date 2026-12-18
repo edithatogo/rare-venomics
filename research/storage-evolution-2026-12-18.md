@@ -22,14 +22,39 @@ concurrent table writers or distributed computation.
 The source audit is bound to main
 `ff6a31d4895f9b4db234b375a20c4076c3a0dd44`. Existing responsibilities are:
 
-| Requirement | Existing owner and implementation |
-| --- | --- |
-| Immutable inputs | `experiment_pipeline.read_arrivals` binds reviewed manifests, full Hub revisions, object inventory, sizes and digests. |
-| Unchanged-analysis reuse | `compute_analysis_id` and `known_output` reuse a matching completed analysis while binding code, plan, runtime, lock and relevant gates. |
-| Coherent study freeze | `studies_orchestrator.freeze` and `verify_freeze` bind source, rights, protocols, graph, catalogue, design and arrivals. |
-| Complete output receiving | `rare_disease_batch.finish_manifest` and `verify_run` seal and verify retained outputs and their semantic cross-links. |
-| Rebuildable index | `rare_disease_batch.build_index` deduplicates verified runs, rejects identity conflicts and replaces a derived index outside immutable runs. |
-| Publication | The existing Hub publisher serializes reviewed releases, guards the parent commit and reads back exact immutable objects. |
+### Requirement: Immutable inputs
+
+Existing owner and implementation: `experiment_pipeline.read_arrivals` binds
+reviewed manifests, full Hub revisions, object inventory, sizes and digests.
+
+### Requirement: Unchanged-analysis reuse
+
+Existing owner and implementation: `compute_analysis_id` and `known_output`
+reuse a matching completed analysis while binding code, plan, runtime, lock and
+relevant gates.
+
+### Requirement: Coherent study freeze
+
+Existing owner and implementation: `studies_orchestrator.freeze` and
+`verify_freeze` bind source, rights, protocols, graph, catalogue, design and
+arrivals.
+
+### Requirement: Complete output receiving
+
+Existing owner and implementation: `rare_disease_batch.finish_manifest` and
+`verify_run` seal and verify retained outputs and their semantic cross-links.
+
+### Requirement: Rebuildable index
+
+Existing owner and implementation: `rare_disease_batch.build_index` deduplicates
+verified runs, rejects identity conflicts and replaces a derived index outside
+immutable runs.
+
+### Requirement: Publication
+
+Existing owner and implementation: The existing Hub publisher serializes
+reviewed releases, guards the parent commit and reads back exact immutable
+objects.
 
 These are explicit file and study contracts, not general database transactions.
 They already cover the current finite workflow; a second snapshot framework or
@@ -52,15 +77,56 @@ remain with those packages. This qualification adds no competing consumer.
 
 ## Separate the architectural decisions
 
-| Concern | Present decision | Trigger for a further change |
-| --- | --- | --- |
-| Bronze originals | Preserve byte-identical native files and immutable references. | A source-specific acquisition or retention requirement. |
-| Tabular queries | Reuse JSONL/CSV and existing consumers; use typed Parquet at a real analytical boundary. | A named filter/join/projection is measurably inadequate. |
-| Query engine | Keep one suitable engine per consumer; DuckDB is an option for SQL over Parquet. | The actual query needs it and exact identifiers/types/nulls round-trip. |
-| Transactional tables | Compare DuckLake and Iceberg against the file baseline. | Repeated mutations, independent writers or actual multi-engine interchange need transactional table state. |
-| Dense molecular arrays | Preserve labelled native matrices and exact axes/masks. | Measured chunked/random access justifies Zarr, HDF5 or another existing array format. |
-| Evidence graph | Reuse the versioned graph and scientific checks. | A demonstrated graph consumer needs another representation. |
-| Study releases | Keep the coherent study manifest and retained output bundle. | Extend their existing contract for a qualified new backend. |
+### Concern: Bronze originals
+
+Present decision: Preserve byte-identical native files and immutable references.
+
+Trigger for a further change: A source-specific acquisition or retention
+requirement.
+
+### Concern: Tabular queries
+
+Present decision: Reuse JSONL/CSV and existing consumers; use typed Parquet at a
+real analytical boundary.
+
+Trigger for a further change: A named filter/join/projection is measurably
+inadequate.
+
+### Concern: Query engine
+
+Present decision: Keep one suitable engine per consumer; DuckDB is an option for
+SQL over Parquet.
+
+Trigger for a further change: The actual query needs it and exact
+identifiers/types/nulls round-trip.
+
+### Concern: Transactional tables
+
+Present decision: Compare DuckLake and Iceberg against the file baseline.
+
+Trigger for a further change: Repeated mutations, independent writers or actual
+multi-engine interchange need transactional table state.
+
+### Concern: Dense molecular arrays
+
+Present decision: Preserve labelled native matrices and exact axes/masks.
+
+Trigger for a further change: Measured chunked/random access justifies Zarr,
+HDF5 or another existing array format.
+
+### Concern: Evidence graph
+
+Present decision: Reuse the versioned graph and scientific checks.
+
+Trigger for a further change: A demonstrated graph consumer needs another
+representation.
+
+### Concern: Study releases
+
+Present decision: Keep the coherent study manifest and retained output bundle.
+
+Trigger for a further change: Extend their existing contract for a qualified new
+backend.
 
 Arrow interchange, Parquet files, a SQL engine, a transactional table format,
 array storage and a scientific graph serve different purposes. Selecting one

@@ -40,12 +40,53 @@ The same ordered eligible assay identifiers were compared against a Python
 reference after every relevant state change. Each candidate used native
 library operations and one controlled writer:
 
-| Candidate | Initial eligible assays | After one append | After one QC correction | Rows after append replay | Fresh-process original freeze |
-| --- | ---: | ---: | ---: | ---: | --- |
-| Immutable JSONL + SHA-256 manifests | 200 | 201 | 200 | 1,001 | Same original 200 identifiers |
-| DuckDB over immutable Parquet + manifests | 200 | 201 | 200 | 1,001 | Same original 200 identifiers |
-| PyIceberg with local SQLite SQL catalogue | 200 | 201 | 200 | 1,001 | Same original 200 identifiers |
-| DuckLake with local DuckDB catalogue | 200 | 201 | 200 | 1,001 | Same original 200 identifiers |
+### Candidate: Immutable JSONL + SHA-256 manifests
+
+Initial eligible assays: 200
+
+After one append: 201
+
+After one QC correction: 200
+
+Rows after append replay: 1,001
+
+Fresh-process original freeze: Same original 200 identifiers
+
+### Candidate: DuckDB over immutable Parquet + manifests
+
+Initial eligible assays: 200
+
+After one append: 201
+
+After one QC correction: 200
+
+Rows after append replay: 1,001
+
+Fresh-process original freeze: Same original 200 identifiers
+
+### Candidate: PyIceberg with local SQLite SQL catalogue
+
+Initial eligible assays: 200
+
+After one append: 201
+
+After one QC correction: 200
+
+Rows after append replay: 1,001
+
+Fresh-process original freeze: Same original 200 identifiers
+
+### Candidate: DuckLake with local DuckDB catalogue
+
+Initial eligible assays: 200
+
+After one append: 201
+
+After one QC correction: 200
+
+Rows after append replay: 1,001
+
+Fresh-process original freeze: Same original 200 identifiers
 
 Equal counts alone were insufficient: ordered-identifier hashes and complete
 identifier lists were checked. The original ordered hash is
