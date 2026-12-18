@@ -1,0 +1,79 @@
+{
+  "schema_version": 1,
+  "observed_at": "2026-12-18T09:51:58.380321+00:00",
+  "status": "local_qualified_and_independently_reviewed_hosted_pending",
+  "base_revision": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "source_sha256": {
+    "scripts/cii_renovate_readiness.py": "4b0435469f49388a69c8e20fd0514c1ff0130b0dc2c672ce72efdbdfeace31bd",
+    "scripts/tests/test_cii_renovate_readiness.py": "f83cbf7ca89f6a30561586d84f13bce549c7ee40e03c9ed396e0d89edbb7de3f"
+  },
+  "original_source_sha256": {
+    "scripts/cii_renovate_readiness.py": "98af9e637345e7d542132b4340c2c6fd46cd13f98c417878c4c6b3f6351ad793",
+    "scripts/tests/test_cii_renovate_readiness.py": "ee387d8ea51584873c7a2cd416d8d46ffd74c0ccbed3b98bc5414bfe55c1feca"
+  },
+  "scope": "CII pinning inventory compatibility and real candidate observation; discovery, publisher and runtime dependencies unchanged.",
+  "controls": {
+    "valid_self_workflow_forms": 3,
+    "rejected_malformed_or_expression_forms": 10,
+    "ordinary_local_and_external_full_sha_controls": true,
+    "working_candidate_local_criteria_asserted": 7,
+    "immutable_historical_tree_tests_preserved": true
+  },
+  "checks": [
+    {
+      "name": "red_regressions_before_parser_correction",
+      "command": "PYTHONWARNINGS=error TMPDIR=/dev/shm tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_cii_renovate_readiness.TestRealRepositoryAudit.test_real_repo_cii_audit_has_zero_fabricated_passes scripts.tests.test_cii_renovate_readiness.TestSyntheticAuditAndEdgeCases.test_self_repository_workflows_are_commit_bound scripts.tests.test_cii_renovate_readiness.TestSyntheticAuditAndEdgeCases.test_malformed_self_repository_uses_remain_unpinned -v",
+      "exit_code": 1,
+      "methods": 3,
+      "failed_assertions": 7,
+      "elapsed_seconds": 0.646
+    },
+    {
+      "name": "final_cii_suite",
+      "command": "PYTHONWARNINGS=error TMPDIR=/dev/shm tools/hf-release/.venv/bin/python -m unittest scripts.tests.test_cii_renovate_readiness -v",
+      "exit_code": 0,
+      "methods": 13,
+      "elapsed_seconds": 12.765
+    },
+    {
+      "name": "ruff_lint",
+      "command": "tools/hf-release/.venv/bin/ruff check scripts/cii_renovate_readiness.py scripts/tests/test_cii_renovate_readiness.py",
+      "exit_code": 0
+    },
+    {
+      "name": "ruff_format",
+      "command": "tools/hf-release/.venv/bin/ruff format --check scripts/cii_renovate_readiness.py scripts/tests/test_cii_renovate_readiness.py",
+      "exit_code": 0,
+      "files_unchanged": 2
+    },
+    {
+      "name": "pyright",
+      "command": "NODE_OPTIONS=--max-old-space-size=384 tools/hf-release/.venv/bin/pyright scripts/cii_renovate_readiness.py",
+      "exit_code": 0,
+      "errors": 0,
+      "warnings": 0,
+      "informational_diagnostics": 0
+    },
+    {
+      "name": "diff_check",
+      "command": "git diff --check",
+      "exit_code": 0
+    }
+  ],
+  "formatting_history": "The first format check requested formatting; Ruff formatted only the two assigned files before all final checks.",
+  "execution_evidence": "Commands and complete outputs were observed by the receiver implementation agent. No separate raw log files were written for this two-file assignment.",
+  "independent_review": {
+    "result": "accepted",
+    "reviewer": "source_fact_check",
+    "scope": "Exact source hashes, grammar, malformed references, unchanged external pins, candidate working-tree assertions and preserved immutable-history tests.",
+    "duplicate_test_execution": false
+  },
+  "integration_review": "Root inspected the exact diff and reproduced the original main failure; contracts, links, package evidence and all71 milestone identities passed.",
+  "limits": [
+    "Full actual current-base installed-hook replay and hosted checks remain required.",
+    "Protected receiving-main verification and the first actual immutable Hub snapshot remain pending.",
+    "No historical source evidence, badge status, dependency pin, scientific acceptance or publication gate was rewritten."
+  ],
+  "scientific_admission": false,
+  "publication": false
+}
