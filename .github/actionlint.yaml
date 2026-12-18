@@ -6,3 +6,7 @@ paths:
   .github/workflows/publish-hf.yml:
     ignore:
       - '^reusable workflow call "\$/\.github/workflows/catalogue-source-refresh\.yml" at "uses" is not following the format "owner/repo/path/to/workflow\.yml@ref" nor "\./path/to/workflow\.yml"\. see https://docs\.github\.com/en/actions/learn-github-actions/reusing-workflows for more details$'
+  # The central universal-health runner passes this equivalent explicit spelling.
+  ./.github/workflows/publish-hf.yml:
+    ignore:
+      - '^reusable workflow call "\$/\.github/workflows/catalogue-source-refresh\.yml" at "uses" is not following the format "owner/repo/path/to/workflow\.yml@ref" nor "\./path/to/workflow\.yml"\. see https://docs\.github\.com/en/actions/learn-github-actions/reusing-workflows for more details$'

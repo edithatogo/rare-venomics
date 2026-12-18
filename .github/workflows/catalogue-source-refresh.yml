@@ -194,7 +194,7 @@ jobs:
           test "$(git -C .tools/searchright rev-parse HEAD)" = "$PRODUCER_REVISION"
           rustup toolchain install 1.97.1 --profile minimal
           cargo +1.97.1 run --locked --manifest-path .tools/searchright/Cargo.toml \
-            -p searchright-cli --features live -- source collect \
+            -p searchright-cli --features searchright/live -- source collect \
             research/registries/searchright-collection.json \
             --producer-revision "$PRODUCER_REVISION" --live \
             > "$CATALOGUE_WORK/source-export.json"

@@ -12,6 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / ".github/actionlint.yaml"
 CALLER = ".github/workflows/publish-hf.yml"
+CALLER_SPELLINGS = (CALLER, "./" + CALLER)
 REFERENCE = "$/.github/workflows/catalogue-source-refresh.yml"
 
 
@@ -29,6 +30,7 @@ class SelfRepositoryCompatibilityTests(unittest.TestCase):
         self.root = Path(self.temp.name)
         (self.root / ".git").mkdir()
         (self.root / ".github/workflows").mkdir(parents=True)
+        shutil.copyfile(CONFIG, self.root / ".github/actionlint.yaml")
         self.empty_config = self.root / "empty.yaml"
         self.empty_config.write_text("{}\n")
 
@@ -41,15 +43,12 @@ class SelfRepositoryCompatibilityTests(unittest.TestCase):
             f"    uses: {reference}\n{extra}"
         )
         (self.root / path).write_text(workflow)
+        arguments = [str(self.tool), "-shellcheck=", "-pyflakes="]
+        if not configured:
+            arguments += ["-config-file", str(self.empty_config)]
+        arguments.append(path)
         return subprocess.run(
-            [
-                str(self.tool),
-                "-shellcheck=",
-                "-pyflakes=",
-                "-config-file",
-                str(CONFIG if configured else self.empty_config),
-                path,
-            ],
+            arguments,
             cwd=self.root,
             text=True,
             stdout=subprocess.PIPE,
@@ -85,12 +84,14 @@ class SelfRepositoryCompatibilityTests(unittest.TestCase):
     def test_pinned_parser_error_is_reproduced_and_only_then_accepted(self):
         version = subprocess.check_output([str(self.tool), "-version"], text=True)
         self.assertEqual(version.splitlines()[0], "1.7.12")
-        rejected = self.lint(configured=False)
-        self.assertNotEqual(rejected.returncode, 0)
-        self.assertIn(f'reusable workflow call "{REFERENCE}"', rejected.stdout)
-        self.assertIn("[workflow-call]", rejected.stdout)
-        accepted = self.lint()
-        self.assertEqual(accepted.returncode, 0, accepted.stdout)
+        for path in CALLER_SPELLINGS:
+            with self.subTest(path=path):
+                rejected = self.lint(path=path, configured=False)
+                self.assertNotEqual(rejected.returncode, 0)
+                self.assertIn(f'reusable workflow call "{REFERENCE}"', rejected.stdout)
+                self.assertIn("[workflow-call]", rejected.stdout)
+                accepted = self.lint(path=path)
+                self.assertEqual(accepted.returncode, 0, accepted.stdout)
 
     def test_changed_references_do_not_match_the_compatibility_rule(self):
         for reference in (
@@ -98,28 +99,34 @@ class SelfRepositoryCompatibilityTests(unittest.TestCase):
             "$/.github/workflows/catalogue-source-refresh.yaml",
             "$/.github/workflows/../workflows/catalogue-source-refresh.yml",
         ):
-            with self.subTest(reference=reference):
-                result = self.lint(reference)
-                self.assertNotEqual(result.returncode, 0, result.stdout)
-                self.assertIn("[workflow-call]", result.stdout)
+            for path in CALLER_SPELLINGS:
+                with self.subTest(reference=reference, path=path):
+                    result = self.lint(reference, path=path)
+                    self.assertNotEqual(result.returncode, 0, result.stdout)
+                    self.assertIn("[workflow-call]", result.stdout)
 
     def test_the_same_message_in_another_workflow_is_not_ignored(self):
-        result = self.lint(path=".github/workflows/other.yml")
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("[workflow-call]", result.stdout)
+        for path in (".github/workflows/other.yml", "./.github/workflows/other.yml"):
+            with self.subTest(path=path):
+                result = self.lint(path=path)
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("[workflow-call]", result.stdout)
 
     def test_other_errors_in_the_approved_workflow_remain_failures(self):
-        result = self.lint(
-            extra=(
-                "  invalid-context:\n"
-                "    runs-on: ubuntu-latest\n"
-                "    steps:\n"
-                "      - run: echo fixture\n"
-                "        if: ${{ unavailable.authority }}\n"
-            )
-        )
-        self.assertNotEqual(result.returncode, 0)
-        self.assertIn("[expression]", result.stdout)
+        for path in CALLER_SPELLINGS:
+            with self.subTest(path=path):
+                result = self.lint(
+                    path=path,
+                    extra=(
+                        "  invalid-context:\n"
+                        "    runs-on: ubuntu-latest\n"
+                        "    steps:\n"
+                        "      - run: echo fixture\n"
+                        "        if: ${{ unavailable.authority }}\n"
+                    ),
+                )
+                self.assertNotEqual(result.returncode, 0)
+                self.assertIn("[expression]", result.stdout)
 
 
 if __name__ == "__main__":
