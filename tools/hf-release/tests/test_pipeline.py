@@ -1605,6 +1605,55 @@ class OutputTransportTests(unittest.TestCase):
 class RealValidatorTransportTests(unittest.TestCase):
     """Use the real all-held planner; only the isolated central rendering boundary is faked."""
 
+    def test_published_venom_identity_rejects_changed_and_missing_remote_objects(self):
+        root = TOOL_ROOT.parents[1]
+        plan = transport.read_plan(root, "research/experiments/pipeline.json")
+        release = next(r for r in plan.releases if r.id == "2026-12-13-venom-source-contracts")
+        revision = "4cdaf92ff3c20d8e1145cb48c9a365aba1511623"
+        self.assertEqual(release.consumers, [])
+        original_provenance = (
+            root
+            / "research/qualification/study-pipeline-2026-12-18/published-venom-provenance.json"
+        ).read_bytes()
+        self.assertEqual(
+            transport.digest(original_provenance),
+            "e99fa506feff530d3fc18153cfca92cc8afc01ef791bbbe52942640f6c9f93b8",
+        )
+        with tempfile.TemporaryDirectory() as directory:
+            work = Path(directory)
+            hub = Hub(work / "hub-cache")
+            hub.head = revision
+            hub.snapshots = {hub.head: {}}
+            hub.seed_payloads(transport.expectations(plan, release, work / "unused"))
+            manifest_path, provenance_path = pub.generated_paths(release.manifest)
+            hub.seed({provenance_path: original_provenance})
+            with patch.object(pub, "public_download", side_effect=hub.download):
+                receipt = transport.inspect_input(hub, plan, release, revision, SOURCE)
+                self.assertEqual(receipt["status"], "remote_verified")
+                self.assertEqual(receipt["hub_revision"], revision)
+                for name in (
+                    manifest_path,
+                    "releases/2026-12-13-venom-source-contracts/code/t06_toxicology_reference_audit.py",
+                    "releases/2026-12-13-venom-source-contracts/code/test_t06_toxicology_reference_audit.py",
+                    provenance_path,
+                ):
+                    with self.subTest(changed=name):
+                        original = hub.snapshots[hub.head][name]
+                        if name == provenance_path:
+                            changed = json.loads(original)
+                            changed["manifest_sha256"] = "0" * 64
+                            hub.snapshots[hub.head][name] = encoded(changed)
+                        else:
+                            hub.snapshots[hub.head][name] = original + b"changed"
+                        with self.assertRaises(pub.ReleaseError):
+                            transport.inspect_input(hub, plan, release, hub.head, SOURCE)
+                        hub.snapshots[hub.head][name] = original
+                del hub.snapshots[hub.head][manifest_path]
+                with self.assertRaises(transport.InputUnavailable):
+                    transport.inspect_input(hub, plan, release, hub.head, SOURCE)
+            self.assertEqual(hub.calls, [])
+            self.assertFalse((work / "unused").exists())
+
     def test_committed_plan_pins_all_source_manifests_and_tracked_payloads(self):
         source_root = TOOL_ROOT.parents[1]
         sys.path.insert(0, str(source_root / "scripts"))

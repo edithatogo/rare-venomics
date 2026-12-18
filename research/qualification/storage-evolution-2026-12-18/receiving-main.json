@@ -1,0 +1,408 @@
+{
+  "schema_version": 1,
+  "record_type": "work_package_receiving",
+  "work_package": "WP-T09-STORAGE-QUALIFICATION-01",
+  "status": "accepted",
+  "scope": "Receive the bounded storage assessment and optional synthetic qualification merged in PR 392. This record does not accept a production storage migration, scientific execution, result publication or the current follow-through repair candidate.",
+  "reconciliation_base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "pull_request": {
+    "number": 392,
+    "url": "https://github.com/edithatogo/rare-venomics/pull/392",
+    "state": "closed",
+    "merged": true,
+    "merged_at": "2026-12-18T09:22:03Z",
+    "merged_by": "edithatogo",
+    "head_sha": "283509bc917fc1c2300954895b88c2400749b4ce",
+    "base_sha": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+    "merge_commit_sha": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "changed_files": 31
+  },
+  "tree_identity": {
+    "accepted_head_tree": "aaf72fcb33ace1eb389ff84476a4ec499d0b54ba",
+    "receiving_main_tree": "aaf72fcb33ace1eb389ff84476a4ec499d0b54ba",
+    "receiving_main_parent": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+    "equal": true,
+    "merge_action": "Observed owner merge; no merge action performed by this contributor."
+  },
+  "evidence_archive": {
+    "filename": "rare-venomics-storage-delivery-evidence-2026-12-18.zip",
+    "library_file_id": "libfile_fde3_f-7871a6675bb881918ab52eb7b62e9510_605af75a60648191a02355f2b028b722",
+    "bytes": 1724669,
+    "sha256": "42dc1dce45a03a513dcd85b8f85ec6a7db4fe646f4141f384a3723c590c62168",
+    "manifest_member": "MANIFEST.json",
+    "manifest_sha256": "7e1471b9fbd304d05cb82a11fe0356195bff517f035b3e8bb2ff31d35bf3ea14",
+    "manifest_entries_verified": 18,
+    "outer_and_selected_nested_zip_crc": "passed",
+    "verification": "Read local archive bytes; recomputed all 18 manifest entry sizes and SHA-256 values; checked native, main and publisher nested ZIPs. Extracted native and main receipts exactly match their nested receipt.json members.",
+    "library_version": 2
+  },
+  "acceptance": {
+    "source_sha": "283509bc917fc1c2300954895b88c2400749b4ce",
+    "native_hook": {
+      "base": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+      "candidate": "b6dfb1de7b50d5049f722e849df0bc421393ec15",
+      "tree": "aaf72fcb33ace1eb389ff84476a4ec499d0b54ba",
+      "replay_commit": "bde9591f2f3b87e915a5dbbbb180c75fcd2cbeb7",
+      "hook_passed": true,
+      "strict_run_id": 50263769276,
+      "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50263769276",
+      "artifact_id": 17211997377,
+      "artifact": {
+        "archive_member": "native-pr/pr392-native-hook-283509b.zip",
+        "bytes": 517165,
+        "sha256": "90c36d2f52a5a048ee5b9a63e186933d48ba8ec6901dfb82fc146ef7c27ac69a"
+      },
+      "hook_record": {
+        "archive_member": "native-pr/native-hook.json",
+        "bytes": 235,
+        "sha256": "37bffc33d4195fca7275a3156e154f7d6118c0dda87599a9682d819ef4ae8633"
+      },
+      "receipt": {
+        "archive_member": "native-pr/receipt.json",
+        "bytes": 20474,
+        "sha256": "3d9def536e04f7261bb987d726e8d8c7e33ec1b5d8d18ef305acda08e4f5664b"
+      },
+      "receipt_source_revision": "2a6879816ae5b296fc48628e23fad289d2e439ae",
+      "source_tree_sha256": "423e5742ecf5c1c683a5afbed0e22df9229e671f711fc8c7b9276603cb2f3f7a",
+      "source_binding": "The installed hook verified 31 staged paths on the accepted base. Its receipt names that base, while native-hook.json binds the staged candidate and replay commit to the exact accepted Git tree. The receiving-main receipt independently has the same source fingerprint.",
+      "quality_level": "strict",
+      "verification_scope": "full",
+      "checks_passed": 44,
+      "failed_checks": [],
+      "not_applicable_checks": [],
+      "completed_at": "2026-12-18T09:20:50.200217+00:00"
+    },
+    "hosted_pr_checks": {
+      "count": 18,
+      "all_successful": true,
+      "observation": {
+        "archive_member": "head-checks-observation.json",
+        "bytes": 7826,
+        "sha256": "75ca9b520b30e9dd050ea1abf41be35946947523cf41ae74d76c972ba2322d1a"
+      },
+      "assurance_run_id": 50263770589,
+      "codecov": {
+        "check_id": 155034244784,
+        "head_sha": "283509bc917fc1c2300954895b88c2400749b4ce",
+        "conclusion": "success",
+        "completed_at": "2026-12-18T09:21:59Z",
+        "observation": {
+          "archive_member": "codecov-acceptance.json",
+          "bytes": 630,
+          "sha256": "09102d4e9cb992e8611fa53a404bb67801e56021303635f730eb3cad554b2a77"
+        }
+      }
+    }
+  },
+  "receiving_main": {
+    "source_sha": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "strict_run_id": 50265477157,
+    "strict_run_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50265477157",
+    "assurance_run_id": 50265477617,
+    "assurance_conclusion": "success",
+    "artifact_id": 17212896714,
+    "artifact": {
+      "archive_member": "main/pr392-main-516cdd3.zip",
+      "bytes": 514441,
+      "sha256": "7500edb8aa7bccaa50bdde2f1fa11cd49e262d48d49d83f16d23c70816cbdc18"
+    },
+    "receipt": {
+      "archive_member": "main/receipt.json",
+      "bytes": 17969,
+      "sha256": "4a2e72a1d6c78ba827b4ddc337f30b02a8ad8578d9424b1d04bfeb713282b29e"
+    },
+    "quality_level": "strict",
+    "verification_scope": "full",
+    "checks_passed": 44,
+    "failed_checks": [],
+    "not_applicable_checks": [],
+    "dirty_paths": [],
+    "source_tree_sha256": "423e5742ecf5c1c683a5afbed0e22df9229e671f711fc8c7b9276603cb2f3f7a",
+    "completed_at": "2026-12-18T09:28:43.995218+00:00",
+    "check_snapshot": {
+      "archive_member": "main-checks-observation.json",
+      "bytes": 10468,
+      "sha256": "4c8657c8d53456fccbe4c1824bc321982e31a7c2990edcba9c6fd694938c1fe5"
+    },
+    "snapshot_limit": "The archived main check snapshot includes incomplete publisher work. The completed Strict receipt proves the stated 44-check acceptance; this record does not claim that every main workflow succeeded."
+  },
+  "changed_blob_verification": {
+    "method": "Read Git blobs for all paths changed from accepted base to receiving main; compare bytes at accepted head, receiving main and reconciliation base.",
+    "accepted_head": "283509bc917fc1c2300954895b88c2400749b4ce",
+    "receiving_main": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "reconciliation_base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+    "path_count": 31,
+    "all_bytes_equal_across_three_commits": true,
+    "scope_note": "This inventory records the original accepted blobs. The closure intentionally changes the work-package declaration and adds this receiving record afterward.",
+    "files": [
+      {
+        "path": "conductor/work-packages/WP-T09-STORAGE-QUALIFICATION-01.json",
+        "git_blob": "a691662f316d29457a89e9ce9cb2a768e7b29a19",
+        "bytes": 8833,
+        "sha256": "d8e262bc7c41aa48062b8ee415b7f3b3c5b716c2ae6c10315e7fd218d38a6db5"
+      },
+      {
+        "path": "data/README.md",
+        "git_blob": "80427c5782c8f484792b7a420fe2a1f285355d74",
+        "bytes": 1123,
+        "sha256": "c13cfa6d26ada42a1621845052af64b493b2c45759fd5945f244445db2ddccf3"
+      },
+      {
+        "path": "research/interoperability.md",
+        "git_blob": "db2b52a9d9d0cc3569ff12ba68064b97cf448288",
+        "bytes": 19922,
+        "sha256": "34084f069806da87e884367ae70cb734665a479ca3aff87f494bde18e573458f"
+      },
+      {
+        "path": "research/medallion-layout.md",
+        "git_blob": "8ff0d70f2f739671bdb3cba47d1141242c5c1776",
+        "bytes": 17342,
+        "sha256": "1a90549a02f4a31376aacb889062a40dde0664cc1429a4ca4205d0e902ac3dc6"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/README.md",
+        "git_blob": "afb57ecd8275ecdc3a43b53fb8b0e3acc7b458eb",
+        "bytes": 13663,
+        "sha256": "7899d3455f1bd78317e22d7cf07bf8a6a548bd0a57a4bfdb905fdf61e640f812"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/archive-reviewed-receipt.json",
+        "git_blob": "6aaaf3bb52eacaacbf3a884d89214f126db0794a",
+        "bytes": 779,
+        "sha256": "21313bfc44fb614577a008ea69146444eacc35e73dd76a59bd7258ba4c30fc9f"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/attempts/environment.attempt3.json",
+        "git_blob": "aa5796e9d7bd1fefb0bb133c3a9920d590602816",
+        "bytes": 1353,
+        "sha256": "bef9adb985c4c41774d572520259a7663bceb1ea0200bf9ce6a1d2f0f4339f33"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt1.py",
+        "git_blob": "33d0aeb7f5cc9a6fb0970537a8129c79e6bc8ff8",
+        "bytes": 18915,
+        "sha256": "1a71b79f3f8698955d853d86eab8afd03396cff0b271c402bc9eafefbaa5c145"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt2.py",
+        "git_blob": "0ab553ca1b98e45b0729296bfebd73ca159c4b11",
+        "bytes": 18918,
+        "sha256": "aef99b6de072551fa82caffbda25b7e855dab8f28ad3720720d62c32110a8834"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/attempts/qualify_storage.attempt3.py",
+        "git_blob": "ca857ab6a95e91422110307221c9c81468b9bcd2",
+        "bytes": 18961,
+        "sha256": "6f50272101f1b5e5b4d7674f0bbd84fd94462dbbc147f34fcbfe50de51a264d6"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/baseline-contracts.json",
+        "git_blob": "04578c463331ef5e877d6e88451cac38fd6fd858",
+        "bytes": 3932,
+        "sha256": "b1d41980afcd498a9dde021d6e75bcfe2aafaace1ad5087514cd4fe2731a3ccf"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/baseline-full-receipt.json",
+        "git_blob": "d4caa9289d21c6f896a5351f6cefdd60da5127fc",
+        "bytes": 19330,
+        "sha256": "9d631a30fd622087e01cfb24fd3808c787e4290d78338a14843eb0c2f0cafbc8"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/candidate-full-receipt.json",
+        "git_blob": "c7f097de4fe6e1253cf310725b4bd498b29ade95",
+        "bytes": 19739,
+        "sha256": "5bd36b9f154063213f925b52661cbe3a4941d72d877a7d5b47869349b6f14668"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/controls-run04/receipt.json",
+        "git_blob": "f0f7e46a5faf208dab93889fff8503aa46c78c3c",
+        "bytes": 14347,
+        "sha256": "0ca0bcc2be4f6468bf9616c808c4c1ebd0bb9cb4ce073e4a7b9135752fa81565"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/environment.json",
+        "git_blob": "82bda994eca8175c89aa52d24cc3b36b7d478ee1",
+        "bytes": 1383,
+        "sha256": "95e1ffa840e6ff4bd4219a1926ef22735e13b1af29a8a3774e2f9db524b50a3d"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/execution-history.json",
+        "git_blob": "16cfb85712d705e36fd2592b0e6940eaf8956f8f",
+        "bytes": 3535,
+        "sha256": "6e55ac5fad3ae6fcf3d1db3b57db1208a948b69380da5fe8855dc3a9ed597399"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/formatting-repair.json",
+        "git_blob": "d11912c3ded86e12bc43cea1953fd950ec84a0dd",
+        "bytes": 3061,
+        "sha256": "b45e955035c91c6b1c63c8210af3e3952867e019ad2f6efacee176341fa4c315"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/integration-validation.json",
+        "git_blob": "5e8d8f7c67a1cf0eccca4d2e02966a894b9b0b44",
+        "bytes": 7689,
+        "sha256": "b2325865512c1435b796c889be6aabb2fd8bd9206e830303caf96c35d8ba952f"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/ownership-observation.json",
+        "git_blob": "ea1fb5ff46eedf0f33d51d12fefe985704d401aa",
+        "bytes": 7459,
+        "sha256": "a3eb296c2a64b5580eca63b29b4f12899cd3aa57c0884798ad5c87cd3b739525"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/qualify_storage.py",
+        "git_blob": "c3606f5fc90d6751d5fb5ecf9fe9aa9d1277a0c6",
+        "bytes": 22762,
+        "sha256": "8af1fc9aa1a11433455d164fe7b9ed2ebf90a6f116d2518bcee2963c34a5400c"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/repository-replay.json",
+        "git_blob": "03a0d662ce4a7314a2337f3c2a7be4bec2f272a3",
+        "bytes": 7495,
+        "sha256": "0c3381ddbbabaeeca69355d9b857adcda9c549d00c3399b64c9be9178af0139f"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/requirements-observed.txt",
+        "git_blob": "47e7807e288333d1c7168608fe985d60a18aa2f8",
+        "bytes": 518,
+        "sha256": "dc5074ec31b35c5f9e8c4912709be8132b1fe7ecfb27ae8fe5a46e317f8276db"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/review.json",
+        "git_blob": "3458bc604207b657215581476c0b8550d3ca9b98",
+        "bytes": 15524,
+        "sha256": "37200b20d17d11802447f95f4f5665fc0ef132580f55965a089a350585d7f3a4"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/review.md",
+        "git_blob": "34a3f3eff28bed33d750d945c303c54bb212a056",
+        "bytes": 2745,
+        "sha256": "1a4142b771937ac8bb16613b83a40efc5320480376a1b6d6072f728b88f2cd62"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/ruff-review.json",
+        "git_blob": "4d9a9b831c79af5aa88ed8ee2f896a5a2daacfa5",
+        "bytes": 1768,
+        "sha256": "30f170573dde0fd016ead804a9541508ba7beb2d4bc2601ec1b85432b9f65d37"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/run-01/receipt.json",
+        "git_blob": "81281840aeabf3781900299f0c75d3548098f620",
+        "bytes": 6588,
+        "sha256": "9e8bf0cb5b06b10024afbbd4223c35a6f6ec0021ff4950d196ae0ad5a013ae8a"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/run-02/receipt.json",
+        "git_blob": "3fa3b28522a8cf542f646ee2259cda6702970fca",
+        "bytes": 7203,
+        "sha256": "00d288c9b43ee0cf9c14475e50d220004bb1d71b9971a372b5d3c94d16ead7c7"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/run-03/receipt.json",
+        "git_blob": "d580a8feafe44789cd8b8cf171eb3c018bc4c013",
+        "bytes": 6948,
+        "sha256": "5ef89248a2cb20b80f6326e224a40248a4314eec991972ae008c6594f4cabe59"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/run-04/receipt.json",
+        "git_blob": "fde0eb40b85c69f534f0b9b5d16825400c6bdced",
+        "bytes": 7402,
+        "sha256": "f13677173584334495aeb650a22813bd663fe9c3987e1583438a37671191b8e4"
+      },
+      {
+        "path": "research/qualification/storage-evolution-2026-12-18/verify_controls.py",
+        "git_blob": "f28709973c4468005ff67fd9c748ca2b6310d419",
+        "bytes": 7560,
+        "sha256": "8a22d6012fc642c69bca5ae3236575da951d1caa31915745f8b7934cf9c651ca"
+      },
+      {
+        "path": "research/storage-evolution-2026-12-18.md",
+        "git_blob": "208efd59b17143d112a68c2b37ed462ec60ff79e",
+        "bytes": 14374,
+        "sha256": "8b57d46b5f6f8623e7bf2764dbe9fa80642a12a1c2a84152f098e260127f9088"
+      }
+    ]
+  },
+  "separate_publication_failure": {
+    "source_sha": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+    "run_id": 50265477151,
+    "job_id": 155038190246,
+    "job_url": "https://github.com/edithatogo/rare-venomics/actions/runs/50265477151/job/155038190246",
+    "artifact_id": 17212362983,
+    "artifact": {
+      "archive_member": "publisher/publisher-failure.zip",
+      "bytes": 88566,
+      "sha256": "06ace8439e735dae06629efc11c78aad7d59ec1cdd074e2ef7766c8ce1f98c54"
+    },
+    "observation": {
+      "archive_member": "publisher/final-observation.json",
+      "bytes": 1654,
+      "sha256": "addbb954b6a3659c34533a3dd009e923042af6a4270ee930ce1cc78f711a8c26"
+    },
+    "receipts": {
+      "receipts/input-publication.json": {
+        "bytes": 66829,
+        "sha256": "0b498c1d3158d343bd6c368ceb09944f07d881daef9d1fe485aee6988a184e76",
+        "source_revision": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+        "status": "failed",
+        "release_status_counts": {
+          "already_published_verified": 38,
+          "remote_verified": 7,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "failure_type": "ReleaseError",
+            "hub_parent_commit": "4cdaf92ff3c20d8e1145cb48c9a365aba1511623",
+            "release_id": "2026-12-13-venom-source-contracts",
+            "role": "input",
+            "source_cache_cleanup": {
+              "newly_fetched_bytes": 0,
+              "newly_fetched_files": 0,
+              "removed_bytes": 0,
+              "removed_files": 0,
+              "retained": [],
+              "status": "retained_until_verified"
+            },
+            "status": "failed"
+          }
+        ]
+      },
+      "receipts/inventory.json": {
+        "bytes": 673876,
+        "sha256": "edfb59fcac2a93c4d35135bd8c9c222cbb2d847b36e5b22411380b4386904b1b",
+        "source_revision": "516cdd3491df8c3b2f8af2266278f814fbe9c9ee",
+        "status": "failed",
+        "release_status_counts": {
+          "remote_verified": 45,
+          "failed": 1
+        },
+        "failures": [
+          {
+            "failure_type": "ReleaseError",
+            "release_id": "2026-12-13-venom-source-contracts",
+            "status": "failed"
+          }
+        ]
+      }
+    },
+    "underlying_cause": "Not established by these historical receipts: they report ReleaseError without the detailed exception message.",
+    "scientific_execution": "skipped",
+    "result_publication": "skipped",
+    "acceptance_boundary": "This failed publication is a separate outcome from acceptance of the storage assessment. PR 392 changed only its 31 documented storage/package paths and no publisher implementation or configuration. No causal attribution or pre-existing-failure claim is made, and this record does not mark the later publisher repair accepted."
+  },
+  "reconciliation": {
+    "prior_status": "active",
+    "new_status": "received",
+    "original_evidence_entries_preserved": 26,
+    "writer_declarations": "Preserved as historical ownership. Received status is excluded from ACTIVE_STATUSES by scripts/work_package_receiving_audit.py, so these paths no longer reserve active work.",
+    "historical_receipts": "Earlier failed local baseline/candidate receipts, pending integration observations, original reviews and formatting repair remain byte-for-byte unchanged. Later exact-source acceptance is added here rather than rewriting their outcomes.",
+    "milestone_readiness": "No changes to conductor/dependencies.json or scientific acceptance.",
+    "delivery_unit": "Carried with the substantive orchestration receiving candidate PR395 under WP-RD-ORCHESTRATION-01; this closure does not accept that candidate or qualify new publication."
+  },
+  "limitations": [
+    "The four tiny synthetic candidates qualified limited local functional semantics, not production performance, distributed concurrency, recovery, retention, molecular numerics or a preferred migration.",
+    "Current immutable files/manifests and existing study freeze remain the production default. Parquet, DuckLake and Iceberg adoption retains the named-consumer and prospective qualification criteria already accepted in PR 392.",
+    "Native and receiving-main engineering receipts do not establish scientific, data-rights, publication or actual owner-device acceptance."
+  ]
+}
