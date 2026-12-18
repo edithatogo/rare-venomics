@@ -181,9 +181,8 @@ def main(argv: list[str] | None = None) -> int:
     if len(catalogue["records"]) != 18:
         raise ValueError("the intake must contain exactly 18 sources")
     coverage = pipeline.load_json((root / COVERAGE_PATH).read_bytes())
-    if (
-        coverage.get("schema_version") != 1
-        or coverage.get("catalogue_sha256") != pipeline.digest(catalogue_bytes)
+    if coverage.get("schema_version") != 1 or coverage.get("catalogue_sha256") != pipeline.digest(
+        catalogue_bytes
     ):
         raise ValueError("qualification does not bind the exact catalogue")
     selected = plan_archive(

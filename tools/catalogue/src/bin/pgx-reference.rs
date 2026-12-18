@@ -2,7 +2,14 @@ use clap::Parser;
 use serde::Deserialize;
 use serde_json::{Value, json};
 use sha2::{Digest, Sha256};
-use std::{collections::BTreeMap, fs, fs::File, io::Read, path::PathBuf, process::ExitCode};
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    fs,
+    fs::File,
+    io::Read,
+    path::PathBuf,
+    process::ExitCode,
+};
 
 type ProcessResult = Result<(String, BTreeMap<String, Row>, usize), Box<dyn std::error::Error>>;
 
@@ -156,8 +163,12 @@ fn corpus_replay(manifest_path: &PathBuf) -> Result<Value, Box<dyn std::error::E
     let mut tables_with_simple = 0usize;
     let mut tables_without_simple = 0usize;
     let mut per_gene_results = Vec::new();
+    let mut seen_genes = BTreeSet::new();
 
     for entry in &manifest.entries {
+        if !seen_genes.insert(entry.gene.as_str()) {
+            return Err("duplicate manifest gene entry".into());
+        }
         let (digest, rows, ref_rows) = process_single_reference(
             &entry.reference_path,
             &entry.expected_sha256,

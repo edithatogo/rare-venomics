@@ -380,5 +380,31 @@ fn corpus_replay_rejects_invalid_manifest_and_mismatched_hashes() {
         .unwrap();
     assert!(!output3.status.success());
 
+    let duplicate_manifest = json!({
+        "schema_version": 1,
+        "entries": [
+            {"gene": "CYP3A5", "version": "invented-test-v1", "reference_path": root.join("CYP3A5.json").to_string_lossy().to_string(), "expected_sha256": cyp3a5_digest},
+            {"gene": "CYP3A5", "version": "invented-test-v1", "reference_path": root.join("CYP3A5.json").to_string_lossy().to_string(), "expected_sha256": cyp3a5_digest}
+        ]
+    });
+    let manifest_path4 = root.join("duplicate_manifest.json");
+    fs::write(
+        &manifest_path4,
+        serde_json::to_vec(&duplicate_manifest).unwrap(),
+    )
+    .unwrap();
+
+    let output4 = Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+        .arg("--corpus-replay")
+        .arg(&manifest_path4)
+        .output()
+        .unwrap();
+    assert!(!output4.status.success());
+    assert!(
+        String::from_utf8_lossy(&output4.stderr).contains("duplicate manifest gene entry"),
+        "stderr: {}",
+        String::from_utf8_lossy(&output4.stderr)
+    );
+
     fs::remove_dir_all(root).unwrap();
 }
