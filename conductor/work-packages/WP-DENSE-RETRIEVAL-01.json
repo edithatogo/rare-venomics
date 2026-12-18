@@ -1,0 +1,61 @@
+{
+  "id": "WP-DENSE-RETRIEVAL-01",
+  "objective": "Qualify optional, source-bound dense retrieval of existing public Conductor packages and advisory candidates on free standard public CPU runners, compare it with lexical retrieval, and provide bounded scores for the existing advisory reranker without granting labels, readiness or execution authority.",
+  "status": "active",
+  "milestones": [
+    "A05.advanced_verification",
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "branch": "feat/t00-dense-retrieval-20261217",
+  "pull_request": 371,
+  "acceptance": [
+    "Reuse repo_context.load_manifest and canonical candidate identities; bind the full eligible corpus and queries to actual source bytes and deterministic digests.",
+    "Validate complete finite unit-vector coverage, preserve exact package matches, and report lexical, dense and reciprocal-rank-fusion results with independently testable failure controls.",
+    "Execute pinned MiniLM and BGE on free standard public GitHub CPU runners with bounded time and hash-locked optional dependencies, retaining cold and offline-warm receipts without credentials or label writes.",
+    "Report development-fixture recall and reciprocal rank honestly; retain unjudged queries and keep independent quality, model-reference, label and scientific qualification false until their separate evidence exists.",
+    "Preserve the existing observer and advisory/reranker integration boundary and receive the complete candidate through actual current-base native-hook, Strict, privacy, dependency, coverage and receiving-main gates."
+  ],
+  "context": [
+    "AGENTS.md",
+    "conductor/policy/current.md",
+    "conductor/context-engine.json",
+    "conductor/tracks/t00-assurance/dense-retrieval.md",
+    "research/qualification/dense-retrieval-2026-12-17/README.md",
+    "tools/triage-reranker/requirements-linux-x64-py312.lock"
+  ],
+  "writers": [
+    {
+      "owner": "root",
+      "paths": [
+        ".github/workflows/dense-retrieval.yml",
+        "conductor/work-packages/WP-DENSE-RETRIEVAL-01.json",
+        "conductor/tracks/t00-assurance/dense-retrieval.md",
+        "research/qualification/dense-retrieval-2026-12-17/cases.json",
+        "research/qualification/dense-retrieval-2026-12-17/README.md"
+      ]
+    },
+    {
+      "owner": "dense-encoder",
+      "paths": [
+        "scripts/dense_encoder.py",
+        "scripts/tests/test_dense_encoder.py",
+        "tools/dense-retrieval/model-lock.json"
+      ]
+    },
+    {
+      "owner": "dense-retrieval",
+      "paths": [
+        "scripts/dense_retrieval.py",
+        "scripts/tests/test_dense_retrieval.py"
+      ]
+    }
+  ],
+  "evidence": [],
+  "exclusions": [
+    "No private clinical text, raw source API cache, unapproved literature redistribution or patient/specimen inference enters the public corpus.",
+    "No label writes, issue closure, model-triggered execution, paid service or scientific milestone promotion.",
+    "Development queries derived from package objectives are not an independent holdout; model execution and fake-backend tests do not establish production quality.",
+    "Optional runtime qualification is separately receivable from the observer received in PR #367 and does not duplicate its policy or routing authority."
+  ]
+}
