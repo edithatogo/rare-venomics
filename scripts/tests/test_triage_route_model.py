@@ -21,7 +21,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import triage_route_model as router
 
 ROOT = Path(__file__).resolve().parents[2]
-SECRET = "Private request text must never appear in a receipt or diagnostic."
+# Fixed invented public test input, never a credential or real request.
+SYNTHETIC_TEXT = "Invented routing fixture: this text must not appear in outputs."
 ROUTE_NAMES = sorted(router.ROUTE_IDS)
 
 
@@ -86,7 +87,7 @@ class RoutingTests(unittest.TestCase):
             "source_revision": "a" * 40,
             "policy_sha256": hashlib.sha256(self.routes.read_bytes()).hexdigest(),
             "cases_sha256": "b" * 64,
-            "cases": [self.case("issue-1", SECRET)],
+            "cases": [self.case("issue-1", SYNTHETIC_TEXT)],
         }
         self.write(self.requests, self.request_data)
         self.backend = FakeBackend()
@@ -126,7 +127,7 @@ class RoutingTests(unittest.TestCase):
                 "predictions": [
                     {
                         "case_id": "issue-1",
-                        "input_sha256": digest(SECRET),
+                        "input_sha256": digest(SYNTHETIC_TEXT),
                         "status": "ok",
                         "route": "documentation",
                     }
@@ -149,13 +150,13 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(receipt["model_calls"], 8)
         self.assertEqual(receipt["runtime_status"], "ready")
         for path in (self.output, self.root / "predictions.receipt.json"):
-            self.assertNotIn(SECRET, path.read_text())
+            self.assertNotIn(SYNTHETIC_TEXT, path.read_text())
             self.assertNotIn("Reference ", path.read_text())
         self.assertFalse(self.cache.exists())
 
     def test_empty_or_invalid_requests_never_load_model(self) -> None:
         invalid = [
-            {**self.case("issue-1", SECRET), "input_sha256": "0" * 64},
+            {**self.case("issue-1", SYNTHETIC_TEXT), "input_sha256": "0" * 64},
             self.case("pr-2", "x" * 4001),
             self.case("issue-3", " \n "),
         ]
@@ -172,7 +173,7 @@ class RoutingTests(unittest.TestCase):
         self.set_cases(
             [
                 {**self.case("pr-2", "do not embed this"), "input_sha256": "0" * 64},
-                self.case("issue-1", SECRET),
+                self.case("issue-1", SYNTHETIC_TEXT),
             ]
         )
         result, _ = self.execute()
@@ -211,16 +212,16 @@ class RoutingTests(unittest.TestCase):
         self.assertEqual(receipt["runtime_status"], "unavailable")
 
     def test_backend_failure_does_not_echo_exception_or_input(self) -> None:
-        self.factory.side_effect = RuntimeError(SECRET)
+        self.factory.side_effect = RuntimeError(SYNTHETIC_TEXT)
         result, receipt = self.execute()
         self.assertEqual(result["predictions"][0]["status"], "unavailable")
-        self.assertNotIn(SECRET, json.dumps(receipt))
+        self.assertNotIn(SYNTHETIC_TEXT, json.dumps(receipt))
         self.assertEqual(receipt["model_calls"], 0)
         self.factory.side_effect = None
-        self.backend.case_error = RuntimeError(SECRET)
+        self.backend.case_error = RuntimeError(SYNTHETIC_TEXT)
         result, receipt = self.execute()
         self.assertEqual(result["predictions"][0]["status"], "unavailable")
-        self.assertNotIn(SECRET, json.dumps(receipt))
+        self.assertNotIn(SYNTHETIC_TEXT, json.dumps(receipt))
 
     def test_timeout_during_reference_and_case_embedding(self) -> None:
         counter = [0]
@@ -239,7 +240,7 @@ class RoutingTests(unittest.TestCase):
 
         def expire_after_case(text: str):
             embedded = original(text)
-            if text == SECRET:
+            if text == SYNTHETIC_TEXT:
                 clock_value[0] = 400.0
             return embedded
 
@@ -265,13 +266,13 @@ class RoutingTests(unittest.TestCase):
             {"source_revision": "main"},
             {"cases_sha256": "wrong"},
             {"schema_version": True},
-            {"extra": SECRET},
-            {"cases": [self.case("issue-1", SECRET)] * 2},
-            {"cases": [self.case("issue-1", SECRET)] * 101},
-            {"cases": [self.case("../escape", SECRET)]},
-            {"cases": [{**self.case("issue-1", SECRET), "text": None}]},
-            {"cases": [{**self.case("issue-1", SECRET), "input_sha256": "bad"}]},
-            {"cases": [{**self.case("issue-1", SECRET), "extra": SECRET}]},
+            {"extra": SYNTHETIC_TEXT},
+            {"cases": [self.case("issue-1", SYNTHETIC_TEXT)] * 2},
+            {"cases": [self.case("issue-1", SYNTHETIC_TEXT)] * 101},
+            {"cases": [self.case("../escape", SYNTHETIC_TEXT)]},
+            {"cases": [{**self.case("issue-1", SYNTHETIC_TEXT), "text": None}]},
+            {"cases": [{**self.case("issue-1", SYNTHETIC_TEXT), "input_sha256": "bad"}]},
+            {"cases": [{**self.case("issue-1", SYNTHETIC_TEXT), "extra": SYNTHETIC_TEXT}]},
             {"cases": [None]},
             {"cases": None},
         ]
@@ -306,7 +307,7 @@ class RoutingTests(unittest.TestCase):
         for change in (
             {"mode": "act"},
             {"max_items": True},
-            {"unknown": SECRET},
+            {"unknown": SYNTHETIC_TEXT},
             {"routes": self.policy["routes"][:-1]},
             {"routes": [self.policy["routes"][0]] * 7},
         ):
@@ -419,10 +420,10 @@ class RoutingTests(unittest.TestCase):
                 with patch("sys.stderr", new_callable=io.StringIO) as stderr:
                     self.assertEqual(router.main(arguments), 1)
                     self.assertEqual(stderr.getvalue(), "triage_route_model: model_unavailable\n")
-        self.requests.write_text('{"secret":' + SECRET)
+        self.requests.write_text('{"fixture":' + SYNTHETIC_TEXT, encoding="utf-8")
         with patch("sys.stderr", new_callable=io.StringIO) as stderr:
             self.assertEqual(router.main(arguments), 2)
-            self.assertNotIn(SECRET, stderr.getvalue())
+            self.assertNotIn(SYNTHETIC_TEXT, stderr.getvalue())
 
     def test_module_cli_dry_run_uses_no_optional_imports_or_model_assets(self) -> None:
         self.set_cases([])
@@ -491,7 +492,7 @@ class AssetTests(unittest.TestCase):
                     with self.assertRaisesRegex(router.ModelUnavailable, "^asset_integrity$"):
                         router._download(self.model, self.asset, target)
                 self.assertEqual(list(self.root.iterdir()), [])
-        with patch.object(router, "urlopen", side_effect=URLError(SECRET)):
+        with patch.object(router, "urlopen", side_effect=URLError(SYNTHETIC_TEXT)):
             with self.assertRaisesRegex(router.ModelUnavailable, "^asset_unavailable$"):
                 router._download(self.model, self.asset, target)
         self.assertEqual(list(self.root.iterdir()), [])
@@ -571,7 +572,7 @@ class BackendTests(unittest.TestCase):
 
     def test_cpu_threads_tokens_and_cls_normalization(self) -> None:
         backend = router.BgeBackend(self.files)
-        result = backend.embed(SECRET)
+        result = backend.embed(SYNTHETIC_TEXT)
         self.assertEqual(result.vector[:2], (0.6, 0.8))
         self.assertEqual(result.token_count, 3)
         self.assertFalse(result.truncated)
@@ -598,7 +599,7 @@ class BackendTests(unittest.TestCase):
             all(call.kwargs["dtype"] == "int64" for call in self.numpy.asarray.call_args_list)
         )
         self.encoded.overflowing = [object()]
-        self.assertTrue(backend.embed(SECRET).truncated)
+        self.assertTrue(backend.embed(SYNTHETIC_TEXT).truncated)
 
     def test_unpinned_runtime_and_python_are_rejected(self) -> None:
         with patch.object(router.importlib.metadata, "version", return_value="unapproved"):
@@ -622,11 +623,11 @@ class BackendTests(unittest.TestCase):
         for tokens in ([], [1] * 513):
             self.encoded.ids = tokens
             with self.assertRaises(router.ModelUnavailable):
-                backend.embed(SECRET)
+                backend.embed(SYNTHETIC_TEXT)
         self.encoded.ids = [1, 2, 3]
         self.tensor.shape = (1, 3, 2)
         with self.assertRaises(router.ModelUnavailable):
-            backend.embed(SECRET)
+            backend.embed(SYNTHETIC_TEXT)
 
 
 if __name__ == "__main__":
