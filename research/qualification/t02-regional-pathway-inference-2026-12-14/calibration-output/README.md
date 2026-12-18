@@ -11,11 +11,11 @@ The CpG reference hashes do not supply regional/pathway admission.
 
 ## Regional (Brown DMR) summary
 
-- Total regions: 229
-- Tested (>=3 probes): 6
-- Held (insufficient probes): 223
-- BH tested family size: 229
-- BH significant (q <= 0.05): 5
+- Total regions: 222
+- Tested (>=3 probes): 9
+- Held (insufficient probes): 213
+- BH tested family size: 222
+- BH significant (q <= 0.05): 8
 
 ## Pathway (CAMERA) summary
 
@@ -27,11 +27,11 @@ The CpG reference hashes do not supply regional/pathway admission.
 
 ## Replication transfer
 
-- Regions with replication: 6
+- Regions with replication: 9
 - Pathways with replication: 50
 - Region direction agreement: 0/0
 - Regional direction is unavailable: Brown statistics are unsigned.
-- Pathway direction agreement: 28/50
+- Pathway direction agreement: 27/50
 
 ## Falsification summary
 
