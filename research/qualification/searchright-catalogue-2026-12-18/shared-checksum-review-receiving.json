@@ -1,0 +1,206 @@
+{
+  "schema_version": 1,
+  "observed_at_utc": "2026-12-18T10:52:04.475037+00:00",
+  "status": "accepted_central_receiving_passed_local_consumer_checks_passed_hosted_consumer_pending",
+  "consumer_base": "4869dee4fa87794dd1b7bc09caf6d9eb13c88b05",
+  "consumer_previous_candidate": "cb37131b1daad796d1e028c5967430b6e26d327e",
+  "prior_adoption_record": {
+    "path": "research/qualification/searchright-catalogue-2026-12-18/shared-history-review-receiving.json",
+    "content_id": "sha256:953ba763fc56b3787478f5a59c357283c3cb172164d0dd49728611430aadcf59",
+    "scope": "Preserved central PR566/f2 adoption attempt. Only source-hash representation changes to typed rows; prior counts, pins, checks and limits retain their original observation time."
+  },
+  "failed_consumer_attempt": {
+    "run": 50276059936,
+    "strict_job": 155070164020,
+    "privacy_job": 155070163782,
+    "staged_findings": 1,
+    "commit_range_findings": 2,
+    "admitted_findings": 0,
+    "finding_kind": "public source checksum in a map key containing a scanner keyword",
+    "current_representation": "array of path and algorithm-qualified content_id fields"
+  },
+  "central": {
+    "repository": "edithatogo/repository-standards",
+    "pr": 570,
+    "previous_pin": "f2a28b091a850750aca2be904dbf958fea4ffb8a",
+    "reviewed_candidate": "4ed32290c684ca78e8c39394cc1fa64e97fb2cd3",
+    "tested_synthetic_merge": "9afaaf0e056472ecec7130ab28974e7304a0a229",
+    "accepted_revision": "33255dc1b4838c110271d2a2def59fd198e0b8e7",
+    "identical_tree": "faff1303920a1e401828cb746b708013fec545c7",
+    "ordinary_protected_merge_at_utc": "2026-12-18T10:48:43Z",
+    "required_checks_passed": true,
+    "unresolved_review_threads": 0,
+    "protection_override": false,
+    "registry": {
+      "previous_entries": 298,
+      "entries": 299,
+      "all_previous_entries_and_order_preserved": true,
+      "bytes": 229267,
+      "unchanged_limit_bytes": 229376,
+      "content_id": "sha256:b77048e6a9d1def21395687ccad982a14d9afc10635b29d980c497b066aeef09"
+    },
+    "exact_review": {
+      "commit": "cb37131b1daad796d1e028c5967430b6e26d327e",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/shared-history-review-receiving.json",
+      "line": 61,
+      "rule_id": "generic-api-key",
+      "value_content_id": "sha256:0d360461c51c57c62946e1b941c358ba1656303243b20084b3210bbd9e53855d",
+      "source_object": "git-blob:a72fa1cfdfbf44b662e500b1fc4bc4a011814078",
+      "source_length": 9074,
+      "source_content_id": "sha256:d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c",
+      "independent_immutable_byte_reconstruction": true
+    },
+    "hosted_candidate_policy": {
+      "run": 50278767347,
+      "job": 155079376130,
+      "status": "passed",
+      "python": "3.15.3",
+      "modules": 266,
+      "tests": 3351,
+      "failures": 0,
+      "errors": 0,
+      "skips": 79,
+      "crashes": 0,
+      "timeouts": 0,
+      "elapsed_seconds": 150.29,
+      "coverage_source_binding": "validated"
+    },
+    "hosted_candidate_native": {
+      "run": 50278767352,
+      "job": 155079376800,
+      "status": "passed",
+      "python": "3.15.2",
+      "gitleaks": "8.30.1",
+      "checksum_verified": true,
+      "privacy_tests": 86,
+      "secrets_tests": 49,
+      "skips": 0,
+      "prior_native_review_methods_executed": 4,
+      "new_catalogue_review_methods_executed": 2
+    },
+    "receiving_main": {
+      "revision": "33255dc1b4838c110271d2a2def59fd198e0b8e7",
+      "privacy_run": 50279519615,
+      "privacy_status": "passed",
+      "policy_run": 50279519721,
+      "policy_status": "passed",
+      "native_run": 50279519578,
+      "native_status": "passed",
+      "policy_job": 155081941897,
+      "coverage_job": 155083053089,
+      "policy_tests": 3351,
+      "policy_modules": 266,
+      "policy_failures": 0,
+      "policy_errors": 0,
+      "policy_skips": 79,
+      "policy_crashes": 0,
+      "policy_timeouts": 0,
+      "policy_elapsed_seconds": 95.15,
+      "coverage_source_binding": "validated_on_accepted_revision",
+      "native_privacy_methods": 86,
+      "native_secrets_methods": 49,
+      "native_skips": 0,
+      "all_six_dedicated_native_methods_executed": true,
+      "all_11_observed_push_workflows": "success",
+      "codeql_run": 50279519601
+    },
+    "local_full_policy_limitation": "The complete local run had3351 tests, two failures, one error and56 skips; the same three AF_UNIX permission failures were reproduced on the unchanged baseline. The passing hosted policy is the complete execution qualification.",
+    "consumed_runtime": {
+      "old_revision": "d1a6c81e3ceff099f4a0916576312db376ae9bc3",
+      "accepted_revision": "33255dc1b4838c110271d2a2def59fd198e0b8e7",
+      "all_source_bytes_unchanged": true,
+      "source_objects": [
+        {
+          "path": "scripts/privacy_guard.py",
+          "unchanged": true,
+          "content_id": "sha256:e2ab2ecb706afc6052e79d1304262810840b11b64739cffae82d6ca7f80b8150"
+        },
+        {
+          "path": "scripts/privacy_scan.py",
+          "unchanged": true,
+          "content_id": "sha256:de38d36f1af8cccc31d2c105f2d6fef30c36c16dda24a246115db66ac8f17fd9"
+        },
+        {
+          "path": "scripts/secrets_scan.py",
+          "unchanged": true,
+          "content_id": "sha256:a64465d41bb1337da4f1948b7a7e0d8c5a7a672d75bcfcbe0f6a19fc65c54924"
+        },
+        {
+          "path": "scripts/install_gitleaks.py",
+          "unchanged": true,
+          "content_id": "sha256:5995885e3d1e39da26680ebe5e18cf32f03a2a28ffdaeb37ccad6c1a9f29c711"
+        },
+        {
+          "path": "scripts/build_privacy_wheels.py",
+          "unchanged": true,
+          "content_id": "sha256:150e7a72bbcd00215a0b26e5a5fa5020f467e72e98b0819fa836b4401426987c"
+        },
+        {
+          "path": "privacy/install.sh",
+          "unchanged": true,
+          "content_id": "sha256:135faf50fa255569828e603cd2e4c0c90e53a857451685c601f7186df0d4eb62"
+        },
+        {
+          "path": ".github/actions/privacy-secrets/action.yml",
+          "unchanged": true,
+          "content_id": "sha256:9eee83545e2aaa059770b1a7d7a8ba19d863ae753d1fdc7320972c5a7b07a173"
+        },
+        {
+          "path": "privacy/requirements.lock",
+          "unchanged": true,
+          "content_id": "sha256:ef97c7145cabfe4fc1c9b170e885fd4aab58adc6648e0ca5b40ca5e6523f8cd1"
+        },
+        {
+          "path": "privacy/gitleaks.toml",
+          "unchanged": true,
+          "content_id": "sha256:5af3992cf320cebbc933af0680ca9fee2053967c909d11c41b3e77f3c358e330"
+        }
+      ]
+    },
+    "separate_offline_image_status": "Unrelated image-producer checks were running at merge; this adoption neither qualifies nor activates those producers."
+  },
+  "consumer_checks": {
+    "command": "PYTHONPATH=scripts:scripts/tests PYTHONWARNINGS=error TMPDIR=/dev/shm tools/hf-release/.venv/bin/python -m unittest test_hooks test_history_secrets test_cii_renovate_readiness -v",
+    "exit_code": 0,
+    "elapsed_seconds": 21.9,
+    "log_content_id": "sha256:4f16b6d9c55e4c68d17997c5103c45d7649f0021d942986a82d8ca03a3a6c55c",
+    "log_bytes": 6268,
+    "central_pin": "33255dc1b4838c110271d2a2def59fd198e0b8e7",
+    "methods": 32,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "python": "3.15.2",
+    "contracts": "Local links, JSON, MD013, work packages and all71 milestone identities passed.",
+    "ruff_lint_format_and_whitespace": "passed",
+    "actual_staged_gitleaks": {
+      "version": "8.30.1",
+      "status": "clean",
+      "detected_findings": 0,
+      "reviewed_findings": 0,
+      "exit_code": 0
+    }
+  },
+  "consumer_source_objects": [
+    {
+      "path": "scripts/hooks.py",
+      "content_id": "sha256:a22728afd7e695171d46b073d24af1f9815055ff2f3cc5f3fc4708ec37fc01f2"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "content_id": "sha256:aaac1fbdc3263bddb55c778335bd4a41e6989b8ddf1de9235cc5dd0c277bf8c2"
+    },
+    {
+      "path": "scripts/tests/test_history_secrets.py",
+      "content_id": "sha256:d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c"
+    }
+  ],
+  "limits": [
+    "Exact history admission does not admit staged copies, separate synthetic-merge occurrences, changed coordinates or unrelated findings.",
+    "The original source export, receiver, filter profiles, publisher, scientific freezes, scanner defaults and all-history scope are unchanged.",
+    "The old receiving record remains historical evidence for its original pins; current implementation bindings are updated separately.",
+    "Actual installed-hook replay, full hosted consumer checks, ordinary protected merge, receiving-main Strict and immutable Hub readback remain required."
+  ],
+  "scientific_admission": false,
+  "publication": false
+}

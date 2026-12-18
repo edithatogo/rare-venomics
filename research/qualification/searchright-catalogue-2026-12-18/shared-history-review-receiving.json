@@ -55,11 +55,6 @@
     "other_receiving_checks_at_record": "Main policy run50275396350 and Python/Actions CodeQL run50275396279 passed; separate offline image qualification is outside this receiving change.",
     "receiving_policy_run": 50275396350
   },
-  "consumer_source_sha256": {
-    "scripts/hooks.py": "0330873ab74396719aa9c3055cd46e445290e39324642caba1f76eb83892223d",
-    ".github/workflows/ci.yml": "28a9e2ae0f6d334b93197f4940ada5cc0eee441aaa85457df0bf2a3b72d4b81c",
-    "scripts/tests/test_history_secrets.py": "d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c"
-  },
   "consumer_checks": {
     "command": "PYTHONPATH=scripts:scripts/tests PYTHONWARNINGS=error TMPDIR=/dev/shm tools/hf-release/.venv/bin/python -m unittest test_hooks test_history_secrets test_cii_renovate_readiness -v",
     "methods": 32,
@@ -85,5 +80,19 @@
     "reviewer": "source_fact_check",
     "result": "accepted",
     "scope": "Exact three pins, consistency test, runtime closure, retained registries and central tree equality; no repeat full-suite execution claimed."
-  }
+  },
+  "consumer_source_objects": [
+    {
+      "path": "scripts/hooks.py",
+      "content_id": "sha256:0330873ab74396719aa9c3055cd46e445290e39324642caba1f76eb83892223d"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "content_id": "sha256:28a9e2ae0f6d334b93197f4940ada5cc0eee441aaa85457df0bf2a3b72d4b81c"
+    },
+    {
+      "path": "scripts/tests/test_history_secrets.py",
+      "content_id": "sha256:d737435a60b3dc50535fa77588d841866bc0d8dee818cf2f6e220a7a6a75c26c"
+    }
+  ]
 }

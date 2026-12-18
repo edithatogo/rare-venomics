@@ -193,12 +193,12 @@
     {
       "kind": "implementation",
       "path": "scripts/hooks.py",
-      "sha256": "0330873ab74396719aa9c3055cd46e445290e39324642caba1f76eb83892223d"
+      "sha256": "a22728afd7e695171d46b073d24af1f9815055ff2f3cc5f3fc4708ec37fc01f2"
     },
     {
       "kind": "implementation",
       "path": ".github/workflows/ci.yml",
-      "sha256": "28a9e2ae0f6d334b93197f4940ada5cc0eee441aaa85457df0bf2a3b72d4b81c"
+      "sha256": "aaac1fbdc3263bddb55c778335bd4a41e6989b8ddf1de9235cc5dd0c277bf8c2"
     },
     {
       "kind": "implementation",
@@ -208,7 +208,12 @@
     {
       "kind": "execution",
       "path": "research/qualification/searchright-catalogue-2026-12-18/shared-history-review-receiving.json",
-      "sha256": "39ffbad2d5e27ada8cf7d8e9ad4ce94bc701bfa943217adc3684ad0d844d1c2b"
+      "sha256": "953ba763fc56b3787478f5a59c357283c3cb172164d0dd49728611430aadcf59"
+    },
+    {
+      "kind": "execution",
+      "path": "research/qualification/searchright-catalogue-2026-12-18/shared-checksum-review-receiving.json",
+      "sha256": "5c02d7b0887034db648da4631d57a28521a03cd3698f76d7c3e9b2b3062f9d00"
     }
   ],
   "exclusions": [
@@ -220,6 +225,7 @@
     "The existing publisher and active metadata verifier remain byte-for-byte unchanged. Catalogue-specific checkout validation belongs to the new adapter. Earlier attempted operational-pin changes remain historical evidence only; scientific freeze and review bindings are not revised. API staging requires actual installed-hook replay on the current-base merge tree and protected candidate checks before merging.",
     "Existing WP-RD-ORCHESTRATION-01 retains the root writer reservation for _typos.toml. Root integrates the narrow retained-tool-output spelling compatibility serially under that current owner; this package does not duplicate the shared-config reservation or change orchestration status. The graph package current implementation identity follows the reviewed successor configuration while its historical qualification remains unchanged.",
     "PR389 is merged at 4869dee4fa87794dd1b7bc09caf6d9eb13c88b05 with the identical tested tree, but receiving-main Strict CI found a CII parser/test observation gap and blocked the first live catalogue publication. This substantive continuation owns only the two formerly received CII source/test paths and existing T08 records. WP-A04-CII-READINESS-01 retains its original received evidence and status; disjoint PR388 A02/A07 changes are untouched. The new candidate needs fresh native-hook, protected checks, receiving-main and actual Hub readback evidence.",
-    "The existing WP-ASSURANCE-01 reservation retains .github/workflows/ci.yml. Root integrates the exact accepted shared-scanner pin serially under that owner while T08 owns hooks.py and the workflow consistency test. All scanner defaults and full-history scope remain intact. Central PR566 is separately protected and source-reviewed; this consumer still needs actual installed-hook, receiving-main and immutable Hub evidence. No frozen review or historical package acceptance is rebound."
+    "The existing WP-ASSURANCE-01 reservation retains .github/workflows/ci.yml. Root integrates the exact accepted shared-scanner pin serially under that owner while T08 owns hooks.py and the workflow consistency test. All scanner defaults and full-history scope remain intact. Central PR566 is separately protected and source-reviewed; this consumer still needs actual installed-hook, receiving-main and immutable Hub evidence. No frozen review or historical package acceptance is rebound.",
+    "The successor central PR570 exact source-checksum review is received at its ordinary protected merge; PR566/f2 observations remain historical. The successor receipt separates tested candidate, synthetic tree and accepted pin. The three consumer runtime references advance together, while current-base native, receiving-main and immutable Hub qualification remain mandatory."
   ]
 }
