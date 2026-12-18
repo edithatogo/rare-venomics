@@ -470,13 +470,3 @@ T02 results, real covariance/calibration, freeze and admission requirements
 retain their existing status.
 
 [rd-t02-foundations-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/README.md
-
-## 18 December — factorial tranche integration after graph gate
-
-- [ ] Wire `methylation_cpg` and `regional_pathway` tranches into the
-  incremental sharded factorial pipeline (`T08.factorial_analysis_pipeline`)
-  once `T08.layered_hybrid_graphrag` Layers 0–2 are complete; retain Tier 1
-  `exploratory_atlas` vs Tier 2 frozen `N0–N3` separation and write summary
-  edges to Layer 3: see [the GraphRAG and factorial track][t08-graphrag-t02].
-
-[t08-graphrag-t02]: ../t08-graphrag-factorial/index.md
