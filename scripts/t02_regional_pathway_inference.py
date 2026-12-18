@@ -282,12 +282,6 @@ class InferenceReceipt(TypedDict):
     pathway_bh_summary: BHResultSummary
 
 
-def _validate_real_number(value: object, name: str) -> float:
-    if isinstance(value, bool) or not isinstance(value, (int, float)):
-        raise ValueError(f"{name} must be a real number, got {type(value).__name__}")
-    return float(value)
-
-
 def compute_ar1_correlation_matrix(probe_positions: Sequence[int], rho: float) -> list[list[float]]:
     """Compute AR(1) correlation matrix for ordered probes."""
     k = len(probe_positions)
@@ -425,7 +419,7 @@ def load_probe_to_gene(mapping_path: Path) -> dict[str, str]:
     if not lines:
         raise ValueError(f"Empty probe-to-gene mapping file: {mapping_path}")
     start = 1 if lines[0].lower().startswith("probe") else 0
-    mapping = {}
+    mapping: dict[str, str] = {}
     for line in lines[start:]:
         parts = line.split("\t")
         if len(parts) >= 2:
@@ -460,21 +454,20 @@ def run_regional_inference_real(
             continue
 
         # Extract p-values for probes in this region
-        disc_pvals: list[float | None] = []
-        repl_pvals: list[float | None] = []
-        missing_probes = []
+        disc_pvals: list[float] = []
+        repl_pvals: list[float] = []
+        missing_probes: list[str] = []
 
         for pid in probe_ids:
             if pid in discovery_results:
                 disc_pvals.append(discovery_results[pid]["p"])
             else:
-                disc_pvals.append(None)
                 missing_probes.append(pid)
 
             if pid in replication_results:
                 repl_pvals.append(replication_results[pid]["p"])
             else:
-                repl_pvals.append(None)
+                missing_probes.append(pid)
 
         if missing_probes:
             # Some probes missing from admitted results - hold the region
@@ -496,10 +489,9 @@ def run_regional_inference_real(
         # Here we use sequential indices as proxy; real impl would use actual bp positions
         corr_matrix = compute_ar1_correlation_matrix(list(range(len(probe_ids))), ar1_rho)
 
-        # Run Brown test - at this point disc_pvals and repl_pvals contain only floats
-        # (missing_probes check above ensures we continue early if any None values)
-        disc_result = brown_region_test(cast(list[float], disc_pvals), corr_matrix)
-        repl_result = brown_region_test(cast(list[float], repl_pvals), corr_matrix)
+        # Run Brown test - disc_pvals and repl_pvals contain only floats
+        disc_result = brown_region_test(disc_pvals, corr_matrix)
+        repl_result = brown_region_test(repl_pvals, corr_matrix)
 
         results.append(
             {
@@ -697,7 +689,7 @@ def write_transfer_receipt(
     for r in region_results:
         if r["status"] == "tested" and r["discovery"] and r["replication"]:
             disc_sel = 1 if r["discovery"]["p_brown"] <= 0.05 else 0
-            repl_eligible = 1 if r["replication"]["p_brown"] is not None else 0
+            repl_eligible = 1  # replication exists (guarded by if condition)
             same_dir = 0
             if disc_sel and repl_eligible:
                 # Use effect direction from discovery and replication
@@ -720,7 +712,7 @@ def write_transfer_receipt(
     for p in pathway_results:
         if p["status"] == "tested" and p["discovery"] and p["replication"]:
             disc_sel = 1 if p["discovery"]["p_camera"] <= 0.05 else 0
-            repl_eligible = 1 if p["replication"]["p_camera"] is not None else 0
+            repl_eligible = 1  # replication exists (guarded by if condition)
             same_dir = 0
             if disc_sel and repl_eligible:
                 disc_effect = p["discovery"]["t_camera"]
@@ -786,11 +778,7 @@ def write_receiving_main_reconciliation(
                         and r["discovery"]["p_brown"] <= 0.05
                     ),
                     "replication_eligible_regions": sum(
-                        1
-                        for r in region_results
-                        if r["status"] == "tested"
-                        and r["replication"]
-                        and r["replication"]["p_brown"] is not None
+                        1 for r in region_results if r["status"] == "tested" and r["replication"]
                     ),
                     "discovery_bh_significant_pathways": sum(
                         1
@@ -800,11 +788,7 @@ def write_receiving_main_reconciliation(
                         and p["discovery"]["p_camera"] <= 0.05
                     ),
                     "replication_eligible_pathways": sum(
-                        1
-                        for p in pathway_results
-                        if p["status"] == "tested"
-                        and p["replication"]
-                        and p["replication"]["p_camera"] is not None
+                        1 for p in pathway_results if p["status"] == "tested" and p["replication"]
                     ),
                 },
                 "status": "received",

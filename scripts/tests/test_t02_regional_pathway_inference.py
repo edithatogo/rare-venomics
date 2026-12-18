@@ -1862,24 +1862,6 @@ class T02RealExecutionTests(unittest.TestCase):
                 t02.run_execute_real_mode(args)
             self.assertIn("Admission contract mismatch", str(cm.exception))
 
-    def test_validate_real_number(self) -> None:
-        # Valid numbers
-        self.assertEqual(t02._validate_real_number(1.0, "test"), 1.0)
-        self.assertEqual(t02._validate_real_number(1, "test"), 1.0)
-        self.assertEqual(t02._validate_real_number(-5.5, "test"), -5.5)
-        # Invalid: bool
-        with self.assertRaises(ValueError) as cm:
-            t02._validate_real_number(True, "test")
-        self.assertIn("must be a real number, got bool", str(cm.exception))
-        # Invalid: string
-        with self.assertRaises(ValueError) as cm:
-            t02._validate_real_number("1.0", "test")
-        self.assertIn("must be a real number, got str", str(cm.exception))
-        # Invalid: None
-        with self.assertRaises(ValueError) as cm:
-            t02._validate_real_number(None, "test")
-        self.assertIn("must be a real number, got NoneType", str(cm.exception))
-
     def test_load_admitted_limma_results_both_paths_fail(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             bundle_path = Path(tmp) / "bundle"
