@@ -215,7 +215,6 @@ class RetrievalTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             dense.retrieve(corpus, queries, receipt)
 
-
     def test_invalid_corpus_and_query_contracts(self) -> None:
         for field, value, message in (
             ("schema_version", 2, "Unsupported schema"),
@@ -465,7 +464,6 @@ class InputTests(unittest.TestCase):
                 )
             self.assertEqual(error.exception.code, 2)
             self.assertFalse((root / "same.json").exists())
-
 
     def test_manifest_and_catalogue_fail_closed(self) -> None:
         with tempfile.TemporaryDirectory() as directory:

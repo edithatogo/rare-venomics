@@ -1,7 +1,8 @@
 # Dense retrieval qualification
 
 This directory contains public development queries for
-[WP-DENSE-RETRIEVAL-01](../../../conductor/work-packages/WP-DENSE-RETRIEVAL-01.json).
+[WP-DENSE-RETRIEVAL-01](../../../conductor/work-packages/
+WP-DENSE-RETRIEVAL-01.json).
 The corpus comes from the existing Conductor manifest loader and the received
 advisory candidate catalogue. The existing dependency graph owns readiness.
 The initial implementation base is

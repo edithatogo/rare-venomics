@@ -19,8 +19,9 @@ retain priority; lexical and dense ranks are combined with reciprocal rank
 fusion. Complete candidate scores support the existing advisory pipeline's
 separate per-kind selection and request-bound reranking.
 
-This component is read-only. It does not interpret retrieval similarity as
-readiness, permissions, biological identity, urgency or a calibrated probability.
+This component is read-only. It does not interpret retrieval similarity
+as readiness, permissions, biological identity, urgency or a calibrated
+probability.
 It neither changes labels nor closes issues. The dependency graph continues to
 own milestone readiness. Label automation requires a later evaluated adapter
 to the shared observer, an allowlist and calibrated abstention.
@@ -48,10 +49,12 @@ The optional encoder dependencies stay outside the core publisher environment.
 
 ## Acceptance limits and evidence
 
-The [qualification directory](../../../research/qualification/dense-retrieval-2026-12-17/README.md)
+The [qualification directory](../../../research/qualification/
+dense-retrieval-2026-12-17/README.md)
 records actual execution and remaining work. Synthetic/fake-backend unit tests
-qualify contracts; actual CPU inference qualifies execution; a separate reference
-comparison is required for numerical implementation equivalence. None alone
-establishes retrieval usefulness. Source changes invalidate their corresponding
-receipts. Archive only the accepted bounded package after current-base checks,
-native installed-hook replay, independent review and receiving-main verification.
+qualify contracts; actual CPU inference qualifies execution; a separate
+reference comparison is required for numerical implementation equivalence.
+None alone establishes retrieval usefulness. Source changes invalidate their
+corresponding receipts. Archive only the accepted bounded package after
+current-base checks, native installed-hook replay, independent review and
+receiving-main verification.
