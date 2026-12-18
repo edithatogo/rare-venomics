@@ -30,6 +30,9 @@ REFERENCE_SHA256 = "ac79f9c9486bad98ccb956e7e3f1f68529e8ae8dfb6118cfccede987ade6
 CODE_PATHS = (
     "scripts/rare_disease_batch.py",
     "scripts/rare_disease_graph.py",
+    "scripts/study_evidence_graph.py",
+    "scripts/study_graph_sources.py",
+    "scripts/study_design.py",
     "scripts/methylation_catalogue_reconcile.py",
     "scripts/studies_orchestrator.py",
     "scripts/cohort_qc_orchestration.py",
@@ -38,6 +41,7 @@ CODE_PATHS = (
     "scripts/experiment_pipeline.py",
     "scripts/post_qc_design.py",
     "scripts/cohort_native_qc.py",
+    "scripts/cohort_m_receive.py",
     "scripts/cohort_inference.py",
     "scripts/cohort_transfer.py",
     "scripts/native_cohort_qc.R",
@@ -89,11 +93,14 @@ def source_identity(root: Path) -> Record:
             ["git", "-C", str(root), *args], text=True, stderr=subprocess.PIPE, timeout=30
         ).strip()
 
-    files = [file_pin(root, path) for path in (*CODE_PATHS, *ENVIRONMENT_PATHS)]
+    paths = tuple(
+        dict.fromkeys((*CODE_PATHS, *ENVIRONMENT_PATHS, *graph_api.provenance_paths(root)))
+    )
+    files = [file_pin(root, path) for path in paths]
     return {
         "revision": ep.sha(git("rev-parse", "HEAD"), 40),
         "tree": ep.sha(git("rev-parse", "HEAD^{tree}"), 40),
-        "dirty": bool(git("status", "--porcelain", "--", *CODE_PATHS, *ENVIRONMENT_PATHS)),
+        "dirty": bool(git("status", "--porcelain", "--", *paths)),
         "files": files,
         "content_revision": ep.digest(ep.canonical(files)),
     }
@@ -328,7 +335,7 @@ def run(
             file_pin(root, binding["path"])["sha256"] == binding["sha256"],
             "inventory source binding changed",
         )
-    graph = graph_api.build_graph(inventory, inventory_sha256=expected_sha256)
+    graph = graph_api.build_graph(inventory, inventory_sha256=expected_sha256, root=root)
     definitions = graph_api.study_definitions(root)
     source = source_identity(root)
     benchmark = benchmark_gate(root)
