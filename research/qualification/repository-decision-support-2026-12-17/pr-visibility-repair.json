@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-17",
+  "package": "WP-ASSURANCE-01",
+  "source": "667667dccb4d8f0466f816364540aaa9dd173aba",
+  "run": 49909854239,
+  "job": 153819773668,
+  "artifact": 17050197911,
+  "artifact_sha256": "8f552d5bb6c15b1e3437ba4356cab98651f8cf257ff2c6ca512b0954a80a9fe2",
+  "observed_at_utc": "2026-12-16T21:33:28Z",
+  "observed_issue_numbers": [
+    15,
+    18,
+    117
+  ],
+  "observed_pr_count": 0,
+  "independently_observed_open_prs": [
+    352,
+    366
+  ],
+  "change": "Add pull-requests:read to trusted-main observation; retain read-only scope.",
+  "diagnosis": "Missing PR read scope is the leading explanation for upstream omission; confirm with a live main report.",
+  "implementation_unchanged": true,
+  "live_repair_verified": false,
+  "model_calls": 0,
+  "github_mutation_authority": false,
+  "acceptance": "Current-base native-hook and hosted gates, followed by live PR visibility verification. Preserve the original limited sample.",
+  "parallel_work": "PR368 and its model evaluation files remain separate."
+}

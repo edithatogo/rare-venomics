@@ -40,3 +40,9 @@ actionability is claimed.
 - Reactome pathway groups queried: 3.
 - openFDA epinephrine label records indexed: 191.
 - SHA-256-pinned HTTP requests logged: 29.
+
+## 16 December successor
+
+The [refreshed reference audit and synthetic controls](../t06-vit-and-toxicology-reference-2026-12-16/README.md)
+are stored separately. This historical receipt and its three JSON files retain
+the original accepted identities; the successor does not amend their review.

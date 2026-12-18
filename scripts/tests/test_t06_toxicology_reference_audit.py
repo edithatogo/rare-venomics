@@ -108,6 +108,14 @@ class T06ToxicologyAuditTests(unittest.TestCase):
                 "esearch.fcgi",
                 {"esearchresult": {"count": "12", "errorlist": {"FieldNotFound": "bad"}}},
             ),
+            (
+                "esearch.fcgi",
+                {"esearchresult": {"count": "12", "ERROR": "some error"}},
+            ),
+            (
+                "esearch.fcgi",
+                {"esearchresult": {"count": "12", "error": "some error"}},
+            ),
             ("reactome.org", {}),
             ("reactome.org", {"results": [{}]}),
             ("reactome.org", {"results": [{"entries": [{"stId": "R-MMU-1", "name": "Mouse"}]}]}),
