@@ -9,7 +9,7 @@
     },
     {
       "path": "tools/hf-release/pipeline.py",
-      "sha256": "85c14e70247c0433bf1c7d740c28e297609df11e944e2ece292961096602de4e"
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
     },
     {
       "path": "tools/hf-release/publisher.py",
@@ -20,13 +20,13 @@
     {
       "path": "tools/hf-release/publisher.py",
       "finding_sha256": "df06b0c83f905d05b5c6e3dd406530b8a4cd51a094c49f563d49af902b11c613",
-      "reason": "Actual OpenGrep 1.33.1 scans confirm the restored frozen publisher has exactly the same two Git blob SHA1 findings as baseline ff6a31d4895f9b4db234b375a20c4076c3a0dd44, including full finding positions and content. The format-required identities use usedforsecurity=False alongside unchanged SHA256 and size checks. The added catalogue adapter has zero findings; pipeline bytes are unchanged. Exact source/finding review is bound to PR389 and opengrep-restored-publisher-review.json. Engine, p/python selection, severity and failure threshold remain unchanged.",
+      "reason": "Actual OpenGrep 1.33.1 scanning after receiving main 2a6879816ae5b296fc48628e23fad289d2e439ae confirms the original two format-required Git blob SHA1 findings using usedforsecurity=False, with unchanged SHA256 and size verification. Complete finding objects match the frozen baseline. Pipeline bytes now equal that received upstream revision; both the received pipeline and unchanged catalogue adapter have zero findings. Exact source and finding review is bound to PR389 and opengrep-receiving-main-2a687981-review.json. The engine, p/python selector, severity and failure threshold remain unchanged.",
       "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
     },
     {
       "path": "tools/hf-release/publisher.py",
       "finding_sha256": "431d26f14cbf03b26e08e897c8956e1261aa35de6c8cbcc4fa7796fad9e2cff2",
-      "reason": "Actual OpenGrep 1.33.1 scans confirm the restored frozen publisher has exactly the same two Git blob SHA1 findings as baseline ff6a31d4895f9b4db234b375a20c4076c3a0dd44, including full finding positions and content. The format-required identities use usedforsecurity=False alongside unchanged SHA256 and size checks. The added catalogue adapter has zero findings; pipeline bytes are unchanged. Exact source/finding review is bound to PR389 and opengrep-restored-publisher-review.json. Engine, p/python selection, severity and failure threshold remain unchanged.",
+      "reason": "Actual OpenGrep 1.33.1 scanning after receiving main 2a6879816ae5b296fc48628e23fad289d2e439ae confirms the original two format-required Git blob SHA1 findings using usedforsecurity=False, with unchanged SHA256 and size verification. Complete finding objects match the frozen baseline. Pipeline bytes now equal that received upstream revision; both the received pipeline and unchanged catalogue adapter have zero findings. Exact source and finding review is bound to PR389 and opengrep-receiving-main-2a687981-review.json. The engine, p/python selector, severity and failure threshold remain unchanged.",
       "review_url": "https://github.com/edithatogo/rare-venomics/pull/389#issue-7097559897"
     }
   ]

@@ -12,6 +12,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import a04_a06_fair_release_audit as audit
@@ -555,6 +556,38 @@ class FairReleaseAuditTests(unittest.TestCase):
             codes = {item["code"] for item in receipt["findings"]}
             self.assertIn("invalid_metadata_file", codes)
             self.assertIn("title_name_mismatch", codes)
+
+    def test_historical_release_receipt_records_verified_and_failed_sources(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_valid_repo(Path(tmp))
+            manifest = "research/releases/r1/manifest.json"
+            source = "research/releases/r1/payload.txt"
+            original = (root / source).read_bytes()
+
+            def resolve(root_path, manifest_path, manifest_sha, source_path):
+                if (manifest_path, source_path) == (manifest, source):
+                    return original
+                return None
+
+            with patch.object(audit, "frozen_source", side_effect=resolve):
+                findings = []
+                result = audit.audit_release_manifests(root, findings)
+                self.assertEqual(findings, [])
+                self.assertEqual(result["verified_local_entries"], 2)
+                self.assertEqual(result["verified_historical_entries"], 1)
+                self.assertEqual(result["manifests"][0]["verified_historical"], 1)
+
+            def invalid(root_path, manifest_path, manifest_sha, source_path):
+                if (manifest_path, source_path) == (manifest, source):
+                    raise ValueError("historical release source unavailable")
+                return None
+
+            with patch.object(audit, "frozen_source", side_effect=invalid):
+                findings = []
+                result = audit.audit_release_manifests(root, findings)
+                self.assertEqual(result["verified_historical_entries"], 0)
+                self.assertEqual(result["local_integrity_mismatches"], 1)
+                self.assertEqual(findings[0].code, "historical_release_source_invalid")
 
     def test_release_manifest_fault_injection(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:

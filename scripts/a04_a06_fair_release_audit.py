@@ -16,6 +16,8 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any, cast
 
+from historical_release_source import frozen_source
+
 WORK_PACKAGE_ID = "WP-A04-A06-FAIR-RELEASE-01"
 MILESTONES: tuple[str, str] = ("A04.fair_research_software", "A06.release_assurance")
 EXPECTED_LICENSE = "Apache-2.0"
@@ -822,6 +824,7 @@ def audit_release_manifests(repo_root: Path, findings: list[AuditFinding]) -> di
             "manifests_invalid": 0,
             "total_entries": 0,
             "verified_local_entries": 0,
+            "verified_historical_entries": 0,
             "local_integrity_mismatches": 0,
             "missing_local_references": 0,
             "external_or_remote_entries": 0,
@@ -838,6 +841,7 @@ def audit_release_manifests(repo_root: Path, findings: list[AuditFinding]) -> di
     manifests_invalid = 0
     total_entries = 0
     verified_local = 0
+    verified_historical = 0
     local_mismatches = 0
     missing_local = 0
     ext_counts: Counter[str] = Counter()
@@ -888,6 +892,7 @@ def audit_release_manifests(repo_root: Path, findings: list[AuditFinding]) -> di
         )
 
         m_verified = 0
+        m_historical = 0
         m_mismatch = 0
         m_missing = 0
         m_external = 0
@@ -906,6 +911,26 @@ def audit_release_manifests(repo_root: Path, findings: list[AuditFinding]) -> di
                         f"objects[{idx}] is not a JSON object",
                     )
                 )
+                continue
+
+            try:
+                historical = frozen_source(
+                    repo_root_resolved, rel_manifest, manifest_sha, _as_str(obj.get("source_path"))
+                )
+            except ValueError as exc:
+                m_mismatch += 1
+                local_mismatches += 1
+                findings.append(
+                    AuditFinding(
+                        "historical_release_source_invalid", "releases", rel_manifest, str(exc)
+                    )
+                )
+                continue
+            if historical is not None:
+                m_verified += 1
+                verified_local += 1
+                m_historical += 1
+                verified_historical += 1
                 continue
 
             local_file: Path | None = None
@@ -987,6 +1012,7 @@ def audit_release_manifests(repo_root: Path, findings: list[AuditFinding]) -> di
                 "valid_json": True,
                 "object_count": len(objects),
                 "verified_local": m_verified,
+                "verified_historical": m_historical,
                 "external_or_remote": m_external,
                 "local_integrity_mismatches": m_mismatch,
                 "missing_local_references": m_missing,
@@ -1001,6 +1027,7 @@ def audit_release_manifests(repo_root: Path, findings: list[AuditFinding]) -> di
         "manifests_invalid": manifests_invalid,
         "total_entries": total_entries,
         "verified_local_entries": verified_local,
+        "verified_historical_entries": verified_historical,
         "local_integrity_mismatches": local_mismatches,
         "missing_local_references": missing_local,
         "external_or_remote_entries": external_total,
