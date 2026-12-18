@@ -1,0 +1,93 @@
+{
+  "schema_version": 1,
+  "record_type": "methylation_catalogue_focused_validation",
+  "observed_on": "2026-12-18",
+  "agent": "/root/catalogue",
+  "base_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+  "commands": [
+    {
+      "command": "COVERAGE_FILE=/workspace/scratch/1841f241030e/catalogue-audit-evidence/.coverage tools/hf-release/.venv/bin/python -m coverage run --source=methylation_catalogue_reconcile -m unittest discover -s scripts/tests -p test_methylation_catalogue_reconcile.py",
+      "result": "pass",
+      "coverage": {
+        "covered_lines": 227,
+        "num_statements": 233,
+        "percent_covered": 96.39889196675901,
+        "percent_covered_display": "96",
+        "missing_lines": 6,
+        "excluded_lines": 0,
+        "percent_statements_covered": 97.42489270386267,
+        "percent_statements_covered_display": "97",
+        "num_branches": 128,
+        "num_partial_branches": 7,
+        "covered_branches": 121,
+        "missing_branches": 7,
+        "percent_branches_covered": 94.53125,
+        "percent_branches_covered_display": "95"
+      },
+      "tests": 15
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/ruff check scripts/methylation_catalogue_reconcile.py scripts/tests/test_methylation_catalogue_reconcile.py",
+      "result": "pass"
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/ruff format --check scripts/methylation_catalogue_reconcile.py scripts/tests/test_methylation_catalogue_reconcile.py",
+      "result": "pass"
+    },
+    {
+      "command": "tools/hf-release/.venv/bin/pyright scripts/methylation_catalogue_reconcile.py",
+      "result": "pass",
+      "errors": 0,
+      "warnings": 0
+    }
+  ],
+  "objects_checked": 20,
+  "intake_counts": {
+    "skip_exact": 20
+  },
+  "verification_tier": "immutable_manifest_bytes_and_LFS_metadata_hash_size",
+  "fresh_large_binary_readback": false,
+  "catalogue_file_readback": {
+    "path": "silver/catalogue/2026-12-08-expanded/files.jsonl",
+    "size_bytes": 1335599,
+    "sha256": "1685239828fff078ef04e4a609fc8385b802491db1efa219c23a4f8f4ca0c6b8",
+    "matched_manifest": true
+  },
+  "source_bindings": [
+    {
+      "path": "scripts/methylation_catalogue_reconcile.py",
+      "sha256": "57b824b54793956b6e43b6124733c2be330deed47b950595fac7e346d0d821ce"
+    },
+    {
+      "path": "scripts/tests/test_methylation_catalogue_reconcile.py",
+      "sha256": "a1d1dd1a378ede75758262c423e8fea5f02122161605554bef3b44b949ae5d5a"
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+      "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7"
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
+      "sha256": "0571e78b725aa2bceb70bc622b15573977e4af2d190df5f0ffd897c24720aa25"
+    }
+  ],
+  "review_status": "author_checks_only_pending_independent_integration_review",
+  "repository_acceptance": false,
+  "hosted_acceptance": false,
+  "scientific_admission": false,
+  "publication": false,
+  "review_repairs": [
+    {
+      "finding": "planned duplicate treated as already preserved",
+      "resolution": "reuse_after_planned_copy carries an explicit unexecuted prerequisite; existing verified duplicates alone use skip_duplicate"
+    },
+    {
+      "finding": "truncated tree accepted when hasMore=false",
+      "resolution": "explicit hasMore=false required and truncated=true rejected"
+    },
+    {
+      "finding": "negative venomics label judgement could survive new source labels",
+      "resolution": "current bounded negative review bound to registry SHA256; changed registry requires repeat review"
+    }
+  ]
+}

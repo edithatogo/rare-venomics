@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "record_type": "source_literal_receiving",
+  "status": "bounded_mapping_verified",
+  "tool_version": "typos-cli 1.36.2",
+  "tool_archive_sha256": "d255f509aca7d43a50854cdc5ea94480b13918459992e3b5f2d0d8c4eadddb49",
+  "tool_binary_sha256": "96963a6469aaf4c23053ee122fa12d6a70877e9115c608377aa49465b14772f3",
+  "prior_config_sha256": "aa02e22e54acab6277dccb101341e831847c09b368ec96f588910a8a939e08c1",
+  "config_sha256": "34155b55aeb281eb770f61cab55e562632cb1aea601d5689064713ca5e295039",
+  "native_type": "retained_geo_title",
+  "added_basename": "hub-observation.json",
+  "new_identifiers": 0,
+  "global_word_or_regex_or_file_exclusions_added": false,
+  "source_path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+  "source_sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+  "source_catalogue_sha256": "335fb8d01e2cbc1358992cced5bb6ec3af57537970e449f1a5a3661f70c1c465",
+  "source_accession": "GSE125367",
+  "identifier_sha256": "37ea4188145ab8ce37075a1d35efc43819e6307d13392082be7ffbc6058e1268",
+  "literal_occurrences": 1,
+  "source_bytes_changed": false,
+  "controls": [
+    {
+      "case": "named_exact",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "other_filename",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "log_sha256": "e4160229bec56b47ea44d4dc91265139f5a3bfda7b78eb547979a2def604d2f1"
+    },
+    {
+      "case": "named_other_typo",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "log_sha256": "7c27b86ccf918c84d14135f51801c1f22e4b40bf584a6f3a454a5e8d7b6bef75"
+    },
+    {
+      "case": "named_wrong_case",
+      "exit_code": 2,
+      "expected_exit_code": 2,
+      "log_sha256": "ad938513f5b77e97591154deec8c2b7ecab979b1e04298cdd3ad28907833694e"
+    }
+  ],
+  "candidate_spelling_exit_code": 0,
+  "candidate_spelling_files": 43,
+  "candidate_spelling_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "independent_review": {
+    "agent": "/root/study_design",
+    "mode": "actual_read_only",
+    "decision": "no_blocking_concern",
+    "scope": "existing finite identifier mapping, unique current basename, preservation of source evidence, proposed controls"
+  },
+  "runtime_scope_limitation": "Native spelling is basename and identifier scoped, not runtime hash-enforced; these hashes bind this exact reviewed candidate. Future files with this exact basename require their own source review.",
+  "independent_execution_receiving": {
+    "reviewer": "/root/catalogue",
+    "mode": "actual_read_only_and_exact_target_replay",
+    "decision": "accepted_for_exact_finite_applicability",
+    "config_sha256": "34155b55aeb281eb770f61cab55e562632cb1aea601d5689064713ca5e295039",
+    "source_identity_receipt_sha256": "05b7a8a12a384937cbf4cdec0cc4f7e7e1b87255bf06ef3358b3b803098ea402",
+    "tool_identity_verified": true,
+    "four_control_log_hashes_verified": true,
+    "actual_target_exit_code": 0,
+    "full_candidate_spelling_independently_repeated": false,
+    "scientific_acceptance": false
+  }
+}
