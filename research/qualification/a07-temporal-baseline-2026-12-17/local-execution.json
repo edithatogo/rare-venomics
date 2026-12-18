@@ -34,7 +34,8 @@
       "source_revision": "36cb0b904562140753b66607f56fa39160ab0016",
       "command": "python -m pyright scripts/a07_temporal_baseline.py scripts/tests/test_a07_temporal_baseline.py",
       "exit_code": 0,
-      "output": "0 errors, 0 warnings, 0 informations"
+      "output": "0 errors, 0 warnings, 0 informational diagnostics",
+      "output_normalization": "Spelling normalized; the exact prior tool wording remains in the preceding candidate receipt."
     },
     {
       "name": "pyright_formatted_source",
@@ -51,8 +52,9 @@
       "version": "1.1.414",
       "command": "python -m pyright scripts/a07_temporal_baseline.py scripts/tests/test_a07_temporal_baseline.py",
       "exit_code": 0,
-      "output": "0 errors, 0 warnings, 0 informations",
-      "scope": "Same formatted code hashes; observed after removing two redundant task-owned virtualenvs. Earlier exit247 attempts remain failures; causal mechanism not established."
+      "output": "0 errors, 0 warnings, 0 informational diagnostics",
+      "scope": "Same formatted code hashes; observed after removing two redundant task-owned virtualenvs. Earlier exit247 attempts remain failures; causal mechanism not established.",
+      "output_normalization": "Spelling normalized; the exact prior tool wording remains in the preceding candidate receipt."
     }
   ],
   "tests": {
