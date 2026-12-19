@@ -31,47 +31,130 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
-      # This retained artifact expires on 13 December. Do not trigger this
-      # bounded replay from routine source changes or make it a required check.
-      - name: Receive the accepted native technical fixture archive
+      - name: Check technical carrier rejection controls
+        env:
+          PYTHONPATH: scripts:scripts/tests
+        run: |
+          uv run --no-project --python 3.15.2 python -m unittest -v test_native_qc_receive
+      - name: Record requested reference identities before retrieval
+        env:
+          PYTHONPATH: scripts
+        run: |
+          uv run --no-project --python 3.15.2 python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from native_qc_receive import (
+              CARRIER_RUN, CARRIER_TRANSPORT, ORIGINAL_REFERENCE, TECHNICAL_MEMBERS,
+              initial_technical_attempt,
+          )
+
+          receipt = initial_technical_attempt(
+              ORIGINAL_REFERENCE, CARRIER_TRANSPORT, CARRIER_RUN, TECHNICAL_MEMBERS)
+          receipt.update(
+              scope="native_technical_export_only",
+              source_revision=os.environ["GITHUB_SHA"],
+              github_run_id=os.environ["GITHUB_RUN_ID"],
+              github_run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+              scientific_admitted=False,
+              sample_policy_accepted=False,
+              official_owner_device_accepted=False,
+              publication=False,
+          )
+          output = Path("artifacts/native-qc-receive/receipt.json")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
+      # The carrier is a transport, not new technical or scientific acceptance.
+      # Its selected members must match the unchanged original member pins.
+      - name: Receive the pinned native technical carrier
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/native-qc-receive" artifacts/native-qc-receive
-          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
-            --max-time 120 --max-filesize 39441568 \
+          carrier_work="$RUNNER_TEMP/native-qc-receive"
+          trap 'rm -f "$carrier_work/redirect-url.txt" "$carrier_work/redirect-headers.txt"' EXIT
+          curl --fail --silent --show-error --proto '=https' \
+            --max-time 30 --max-filesize 65536 \
             --header "Authorization: Bearer $GH_TOKEN" \
             --header 'Accept: application/vnd.github+json' \
-            --output "$RUNNER_TEMP/native-qc-receive/native.zip" \
-            'https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/15303996739/zip'
+            --output "$carrier_work/native-transport.json" \
+            'https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101'
+          # Resolve the GitHub redirect before the anonymous storage request.
+          # The credential is never sent to the redirected storage host.
+          archive_status=$(curl --fail --silent --show-error --proto '=https' \
+            --max-time 30 --max-filesize 65536 \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header 'Accept: application/vnd.github+json' \
+            --dump-header "$carrier_work/redirect-headers.txt" \
+            --output /dev/null --write-out '%{http_code}' \
+            'https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101/zip')
+          test "$archive_status" = 302
+          python3 - "$carrier_work" <<'PY'
+          import sys
+          from pathlib import Path
+          from urllib.parse import urlsplit
+
+          work = Path(sys.argv[1])
+          values = [
+              line.split(":", 1)[1].strip()
+              for line in (work / "redirect-headers.txt").read_text().splitlines()
+              if line.lower().startswith("location:")
+          ]
+          if len(values) != 1:
+              raise ValueError("unexpected archive redirect")
+          target = urlsplit(values[0])
+          if (target.scheme != "https" or not target.hostname
+                  or target.username or target.password or target.port not in (None, 443)
+                  or not target.hostname.endswith((".blob.core.windows.net", ".githubusercontent.com"))):
+              raise ValueError("unexpected archive storage host")
+          (work / "redirect-url.txt").write_text(values[0], encoding="utf-8")
+          PY
+          carrier_location=$(cat "$carrier_work/redirect-url.txt")
+          curl --fail --silent --show-error --proto '=https' \
+            --max-time 120 --max-filesize 53089906 \
+            --output "$carrier_work/native.zip" "$carrier_location"
       - name: Reconcile the original native QC counts without new preprocessing
+        if: always()
         env:
           PYTHONPATH: scripts
         shell: bash
         run: |
           set -euo pipefail
           uv run --no-project --python 3.15.2 python - <<'PY'
+          import hashlib
           import json
           import os
           import platform
           import resource
-          import tempfile
           import time
-          import zipfile
           from pathlib import Path
 
-          from native_qc_receive import reconcile_technical_qc
-          from qualify_preprocessing import checked_file
+          from native_qc_receive import (
+              CARRIER_RUN, CARRIER_TRANSPORT, ORIGINAL_REFERENCE, TECHNICAL_MEMBERS,
+              initial_technical_attempt, receive_technical_archive,
+          )
 
           started = time.monotonic()
           work = Path(os.environ["RUNNER_TEMP"]) / "native-qc-receive"
           output = Path("artifacts/native-qc-receive/receipt.json")
+          output.parent.mkdir(parents=True, exist_ok=True)
           receipt = {
+              **initial_technical_attempt(
+                  ORIGINAL_REFERENCE, CARRIER_TRANSPORT, CARRIER_RUN, TECHNICAL_MEMBERS),
               "scope": "native_technical_export_only",
               "status": "failed",
               "source_revision": os.environ["GITHUB_SHA"],
               "github_run_id": os.environ["GITHUB_RUN_ID"],
+              "github_run_attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+              "stage": "retrieval",
+              "original_native_archive_downloaded": False,
+              "reference_members_retained": False,
+              "retention": "aggregate_only",
+              "retention_basis": "research/qualification/t09-estate-schedule-2026-12-08.json",
+              "publication": False,
               "python": platform.python_version(),
               "platform": platform.platform(),
               "scientific_admitted": False,
@@ -79,45 +162,47 @@ jobs:
               "official_owner_device_accepted": False,
           }
           try:
-              native = json.loads(Path("research/qualification/t07-native-named-receiving-2026-11-29.json").read_text())["receiving_main"]["native"]
-              if (native["artifact_id"] != 15303996739 or native["source_revision"] != "1a91b6568cdc63edfc27141c61b5e72d21571413"):
-                  raise ValueError("unexpected native reference artifact identity")
+              transport = CARRIER_TRANSPORT
+              transport_run = CARRIER_RUN
+              observed = json.loads((work / "native-transport.json").read_bytes())
               archive = work / "native.zip"
-              receipt["native_artifact_id"] = native["artifact_id"]
-              receipt["native_artifact_sha256"] = checked_file(archive, {
-                  "bytes": native["actual_bytes"], "sha256": native["actual_sha256"],
+              if not archive.is_file():
+                  raise FileNotFoundError("native carrier retrieval did not complete")
+              receipt["stage"] = "original_reference_identity"
+              native_path = Path("research/qualification/t07-native-named-receiving-2026-11-29.json")
+              native_bytes = native_path.read_bytes()
+              native = json.loads(native_bytes)["receiving_main"]["native"]
+              if (native["artifact_id"] != ORIGINAL_REFERENCE["artifact_id"]
+                      or native["source_revision"] != ORIGINAL_REFERENCE["source_revision"]
+                      or native["actual_bytes"] != ORIGINAL_REFERENCE["bytes"]
+                      or native["actual_sha256"] != ORIGINAL_REFERENCE["sha256"]):
+                  raise ValueError("original native reference identity differs")
+              receipt.update({
+                  "native_artifact_id": native["artifact_id"],
+                  "native_artifact_sha256": native["actual_sha256"],
+                  "native_source_revision": native["source_revision"],
+                  "native_reference_receipt_sha256": hashlib.sha256(native_bytes).hexdigest(),
               })
-              denominator = "technical-cohort-qc-denominator.txt"
-              export = "technical-control-correction-probes.tsv.gz"
-              pins = {
-                  denominator: {"bytes": 4498626, "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"},
-                  export: {"bytes": 14101677, "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"},
-              }
+              pins = TECHNICAL_MEMBERS
               expected = {
                   "manifest_probes": 486427, "fixed_denominator": 408966,
                   "legacy_valid": 366308, "corrected_valid": 366397,
                   "eligible_gained": 89, "eligible_lost": 0,
               }
-              with tempfile.TemporaryDirectory(dir=work) as folder, zipfile.ZipFile(archive) as z:
-                  root = Path(folder)
-                  if len(z.namelist()) != 88 or len(set(z.namelist())) != 88:
-                      raise ValueError("unexpected archive inventory")
-                  for name, pin in pins.items():
-                      if z.getinfo(name).file_size != pin["bytes"]:
-                          raise ValueError("unexpected QC export member size")
-                      (root / name).write_bytes(z.read(name))
-                  result = reconcile_technical_qc(root / denominator, root / export,
-                                                  pins[denominator], pins[export], expected)
-                  receipt.update(result)
+              receipt["stage"] = "carrier_and_original_members"
+              receipt.update(receive_technical_archive(
+                  archive, observed, transport, transport_run, pins, expected, attempt=receipt))
               receipt["status"] = "passed"
+              receipt["stage"] = "complete"
           except Exception as error:
               receipt["error_type"] = type(error).__name__
+              receipt["reason"] = str(error)
               raise
           finally:
               receipt["elapsed_seconds"] = round(time.monotonic() - started, 3)
               receipt["peak_rss_bytes"] = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024
               output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-          print(json.dumps(receipt, indent=2, sort_keys=True))
+              print(json.dumps(receipt, indent=2, sort_keys=True))
           PY
       - name: Preserve aggregate technical receipt only
         if: always()

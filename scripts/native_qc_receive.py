@@ -5,7 +5,12 @@ from __future__ import annotations
 import csv
 import gzip
 import re
+import shutil
+import tempfile
+import zipfile
+from copy import deepcopy
 from pathlib import Path
+from typing import cast
 
 from qualify_limma import require
 from qualify_preprocessing import beta_value, checked_file
@@ -98,3 +103,197 @@ def reconcile_technical_qc(
         "sample_policy_accepted": False,
         "scientific_admitted": False,
     }
+
+
+ORIGINAL_REFERENCE: dict[str, object] = {
+    "artifact_id": 15303996739,
+    "source_revision": "1a91b6568cdc63edfc27141c61b5e72d21571413",
+    "bytes": 39441568,
+    "sha256": "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf",
+}
+CARRIER_TRANSPORT: dict[str, object] = {
+    "id": 16289190101,
+    "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+    "size_in_bytes": 53089906,
+    "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "expired": False,
+}
+CARRIER_RUN: dict[str, object] = {
+    "id": 48306234909,
+    "repository_id": 1467227964,
+    "head_repository_id": 1467227964,
+    "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5",
+}
+TECHNICAL_MEMBERS: dict[str, dict[str, object]] = {
+    "technical-cohort-qc-denominator.txt": {
+        "bytes": 4498626,
+        "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366",
+    },
+    "technical-control-correction-probes.tsv.gz": {
+        "bytes": 14101677,
+        "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728",
+    },
+}
+
+
+def initial_technical_attempt(
+    reference: dict[str, object],
+    transport: dict[str, object],
+    transport_run: dict[str, object],
+    members: dict[str, dict[str, object]],
+) -> dict[str, object]:
+    """Record intended identities before IO without claiming their verification."""
+    return {
+        "status": "failed",
+        "stage": "retrieval",
+        "requested_reference": {
+            **deepcopy(reference),
+            "members": deepcopy(members),
+            "status": "requested_unverified",
+        },
+        "requested_transport": {
+            "artifact": deepcopy(transport),
+            "workflow_run": deepcopy(transport_run),
+            "status": "requested_unverified",
+        },
+    }
+
+
+DENOMINATOR_MEMBER = "technical-cohort-qc-denominator.txt"
+EXPORT_MEMBER = "technical-control-correction-probes.tsv.gz"
+
+
+def _receive_technical_archive(
+    archive: Path,
+    observed: object,
+    transport: dict[str, object],
+    transport_run: dict[str, object],
+    members: dict[str, dict[str, object]],
+    expected: dict[str, int],
+) -> dict[str, object]:
+    """Receive exact technical members from a separately pinned carrier.
+
+    The caller supplies reviewed original member pins and independently observed
+    provider metadata. Additional carrier members are neither read nor admitted.
+    No alternative compressed representation or regenerated output is accepted.
+    """
+    require(isinstance(observed, dict), "missing native carrier metadata")
+    metadata = cast(dict[str, object], observed)
+    require(
+        all(
+            type(metadata.get(k)) is type(v) and metadata.get(k) == v for k, v in transport.items()
+        ),
+        "native carrier identity differs",
+    )
+    require(isinstance(metadata.get("workflow_run"), dict), "missing native carrier run")
+    run = cast(dict[str, object], metadata["workflow_run"])
+    require(
+        all(type(run.get(k)) is type(v) and run.get(k) == v for k, v in transport_run.items()),
+        "native carrier run identity differs",
+    )
+    require(transport.get("expired") is False, "native carrier is expired")
+    archive_digest = transport.get("digest")
+    require(
+        isinstance(archive_digest, str)
+        and bool(re.fullmatch(r"sha256:[a-f0-9]{64}", archive_digest)),
+        "invalid native carrier digest",
+    )
+    archive_pin = {
+        "bytes": transport.get("size_in_bytes"),
+        "sha256": cast(str, archive_digest).removeprefix("sha256:"),
+    }
+    archive_hash = checked_file(archive, archive_pin)
+    require(
+        members.keys() == {DENOMINATOR_MEMBER, EXPORT_MEMBER},
+        "unexpected selected technical members",
+    )
+    with tempfile.TemporaryDirectory(prefix="technical-members-", dir=archive.parent) as folder:
+        root = Path(folder)
+        with zipfile.ZipFile(archive) as zipped:
+            for name, pin in members.items():
+                require(
+                    zipped.namelist().count(name) == 1
+                    and not zipped.getinfo(name).is_dir()
+                    and zipped.getinfo(name).file_size == pin.get("bytes"),
+                    "missing, duplicate or wrong-size technical member",
+                )
+                target = root / name
+                target.write_bytes(zipped.read(name))
+                checked_file(target, pin)
+        result = reconcile_technical_qc(
+            root / DENOMINATOR_MEMBER,
+            root / EXPORT_MEMBER,
+            members[DENOMINATOR_MEMBER],
+            members[EXPORT_MEMBER],
+            expected,
+        )
+        readback: dict[str, dict[str, object]] = {}
+        with tempfile.TemporaryDirectory(prefix="technical-readback-", dir=archive.parent) as temp:
+            clean = Path(temp)
+            for name, pin in members.items():
+                target = clean / name
+                shutil.copyfile(root / name, target)
+                readback[name] = {
+                    "bytes": target.stat().st_size,
+                    "sha256": checked_file(target, pin),
+                }
+        checked_file(archive, archive_pin)
+    return {
+        **result,
+        "native_transport_artifact": {
+            "artifact_id": transport["id"],
+            "artifact_name": transport["name"],
+            "run_id": transport_run["id"],
+            "source_revision": transport_run["head_sha"],
+            "bytes": archive_pin["bytes"],
+            "sha256": archive_hash,
+            "role": "replacement_carrier_only",
+            "expires_at": metadata.get("expires_at"),
+        },
+        "clean_readback": readback,
+        "reference_members_match_pins": True,
+        "reference_members_retained": False,
+    }
+
+
+def receive_technical_archive(
+    archive: Path,
+    observed: object,
+    transport: dict[str, object],
+    transport_run: dict[str, object],
+    members: dict[str, dict[str, object]],
+    expected: dict[str, int],
+    *,
+    attempt: dict[str, object] | None = None,
+) -> dict[str, object]:
+    """Retain an attempted identity on failure; add verified outputs only on success."""
+    if attempt is not None:
+        used_fields = {"native_transport_artifact", "clean_readback", "error_type", "reason"}
+        require(
+            attempt.get("status") == "failed" and not used_fields & attempt.keys(),
+            "a receiving attempt must be fresh",
+        )
+    try:
+        if attempt is not None:
+            requested = initial_technical_attempt({}, transport, transport_run, members)
+            require(
+                attempt.get("requested_transport") == requested["requested_transport"],
+                "attempted carrier identity differs",
+            )
+            reference = attempt.get("requested_reference")
+            require(isinstance(reference, dict), "attempted reference identity is absent")
+            require(
+                cast(dict[str, object], reference).get("members") == members,
+                "attempted technical member identities differ",
+            )
+            attempt["stage"] = "carrier_and_original_members"
+        result = _receive_technical_archive(
+            archive, observed, transport, transport_run, members, expected
+        )
+    except Exception as error:
+        if attempt is not None:
+            attempt.update(status="failed", error_type=type(error).__name__, reason=str(error))
+        raise
+    if attempt is not None:
+        attempt.update(result, status="passed", stage="complete")
+    return result
