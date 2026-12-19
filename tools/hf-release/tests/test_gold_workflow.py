@@ -104,7 +104,12 @@ def step_environment(step: str) -> dict[str, str]:
         for line in match.group(1).splitlines():
             name, value = line.strip().split(":", 1)
             value = value.strip()
-            result[name] = "test-github-token" if value == "${{ github.token }}" else value
+            if value == "${{ github.token }}":
+                result[name] = "test-github-token"
+            elif value[:1] in ("'", '"') and value[-1:] == value[:1]:
+                result[name] = value[1:-1]
+            else:
+                result[name] = value
     return result
 
 
@@ -125,6 +130,9 @@ class WorkflowShellFixture(unittest.TestCase):
             "    'arguments': sys.argv[1:],\n"
             "    'credentials': {name: os.environ[name] for name in\n"
             "        ('GH_TOKEN', 'HF_TOKEN', 'HF_OIDC_RESOURCE') if name in os.environ},\n"
+            "    'offline': {name: os.environ[name] for name in\n"
+            "        ('HF_HUB_DISABLE_IMPLICIT_TOKEN', 'HF_HUB_OFFLINE',\n"
+            "         'TRANSFORMERS_OFFLINE') if name in os.environ},\n"
             "}\n"
             "with open(os.environ['WORKFLOW_TEST_CALLS'], 'a', encoding='utf-8') as stream:\n"
             "    stream.write(json.dumps(record) + '\\n')\n"
