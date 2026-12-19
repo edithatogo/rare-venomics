@@ -259,7 +259,7 @@ class RegionalInferenceResult(TypedDict):
 
 class PathwayInferenceResult(TypedDict):
     pathway: str
-    status: str  # "tested", "held_correlation_not_supplied"
+    status: str  # "tested", "held_correlation_not_supplied", "held_missing_measured_genes"
     reason: str | None
     discovery: CameraTestResult | None
     replication: CameraTestResult | None
@@ -494,6 +494,7 @@ def run_pathway_inference_real(
     mean_inter_gene_corr: float,
 ) -> tuple[list[PathwayInferenceResult], BHResultSummary]:
     """Run CAMERA competitive test on defined pathways for both cohorts."""
+
     def measured_gene_stats(
         cohort: dict[str, dict[str, float]],
     ) -> dict[str, float]:
@@ -764,6 +765,7 @@ def write_receiving_main_reconciliation(
                     ),
                 },
                 "status": "candidate_not_received",
+                "promotes_t02_results": False,
             },
             indent=2,
         )
@@ -1679,7 +1681,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     # Execute-real subcommand: real execution on admitted cohorts
     execute_real_parser = subparsers.add_parser(
-        "execute-real", help="Execute real inference on admitted cohorts (promotes T02.results)"
+        "execute-real", help="Held until verified separate regional/pathway admission"
     )
     execute_real_parser.add_argument(
         "--root", type=Path, help="Repository root (default: auto-detect)"
