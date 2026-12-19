@@ -1696,9 +1696,9 @@ jobs:
         run: |
           set -euo pipefail
           umask 077
-          python -m venv "$GRAPH_WORK/model-runtime"
-          "$GRAPH_WORK/model-runtime/bin/python" -m pip install \
-            --require-hashes --only-binary=:all: --no-cache-dir --disable-pip-version-check \
+          python -m venv --without-pip "$GRAPH_WORK/model-runtime"
+          uv pip install --python "$GRAPH_WORK/model-runtime/bin/python" \
+            --require-hashes --only-binary=:all: --no-cache-dir \
             -r tools/triage-reranker/requirements-linux-x64-py312.lock
           uv sync --project tools/hf-release --frozen --python 3.15.2
       - name: Audit both actual installed runtime inventories

@@ -105,6 +105,69 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
         self.assertNotEqual(self.run_script(step, env=overrides).returncode, 0)
         self.assertEqual(environment.read_text(), original)
 
+    def test_installer_creates_pip_free_venv_and_targets_the_unchanged_hashed_wheels(self):
+        # Create the actual disposable venv. The uv process boundary is offline;
+        # no model wheels, data, or credentials are available to this test.
+        (self.bin / "python").symlink_to(sys.executable)
+        work = self.base / "encoder work with spaces"
+        work.mkdir()
+        step = controls.step_block(
+            self.job, "Install the hash-locked CPU encoder and frozen projection environment"
+        )
+        environment = {
+            "GRAPH_WORK": str(work),
+            "PIP_NO_INDEX": "1",
+            "PIP_DISABLE_PIP_VERSION_CHECK": "1",
+            "PIP_CONFIG_FILE": "/dev/null",
+        }
+        result = self.run_script(step, env=environment)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        interpreter = work / "model-runtime/bin/python"
+        probe = subprocess.run(
+            [
+                str(interpreter),
+                "-I",
+                "-c",
+                "import importlib.metadata, importlib.util, json, sys\n"
+                "print(json.dumps({\n"
+                "    'prefix': sys.prefix,\n"
+                "    'pip': importlib.util.find_spec('pip') is not None,\n"
+                "    'packages': len(list(importlib.metadata.distributions())),\n"
+                "}))\n",
+            ],
+            env=self.env,
+            capture_output=True,
+            text=True,
+            check=False,
+            timeout=30,
+        )
+        self.assertEqual(probe.returncode, 0, probe.stderr)
+        self.assertEqual(
+            json.loads(probe.stdout),
+            {"prefix": str(work / "model-runtime"), "pip": False, "packages": 0},
+        )
+        installation, projection = self.recorded()
+        arguments = installation["arguments"]
+        self.assertEqual(arguments[:2], ["pip", "install"])
+        self.assertEqual(self.option(arguments, "--python"), str(interpreter))
+        self.assertIn("--require-hashes", arguments)
+        self.assertIn("--only-binary=:all:", arguments)
+        self.assertIn("--no-cache-dir", arguments)
+        self.assertEqual(
+            self.option(arguments, "-r"), "tools/triage-reranker/requirements-linux-x64-py312.lock"
+        )
+        self.assertEqual(installation["credentials"], {})
+        self.assertEqual(
+            projection["arguments"],
+            ["sync", "--project", "tools/hf-release", "--frozen", "--python", "3.15.2"],
+        )
+        self.assertIn("version: '0.13.15'", self.job)
+        self.calls.unlink()
+        failure = self.run_script(step, env={**environment, "WORKFLOW_TEST_EXIT": "37"})
+        self.assertEqual(failure.returncode, 37, failure.stderr)
+        self.assertEqual(len(self.recorded()), 1)
+        self.assertEqual(self.recorded()[0]["arguments"][:2], ["pip", "install"])
+
     def test_both_audited_runtimes_and_offline_replay_precede_any_writer(self):
         order = (
             "Retain exact source and locked model identity",
