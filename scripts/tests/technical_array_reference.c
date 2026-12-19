@@ -1,5 +1,6 @@
-/* Thin full-row exporter over the unchanged pinned native SeSAMe API. */
+/* Full-row exporter: legacy lookup or explicit paired-address-order-v1 adapter. */
 #include "sesame.h"
+#include "native_address_order.h"
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -42,8 +43,9 @@ static int snapshot(const char *dir, const char *stage,
 }
 
 int main(int argc, char **argv) {
-    if (argc != 7) {
-        fputs("usage: reference PLATFORM ORDERING MASK GREEN RED NEW_OUTPUT\n", stderr);
+    if (argc != 7 && (argc != 8 || strcmp(argv[7], "paired-address-order-v1"))) {
+        fputs("usage: reference PLATFORM ORDERING MASK GREEN RED NEW_OUTPUT "
+              "[paired-address-order-v1]\n", stderr);
         return 2;
     }
     int32_t expected = !strcmp(argv[1], "EPIC") ? 866553 :
@@ -60,6 +62,7 @@ int main(int argc, char **argv) {
     int failed = 1;
     if (sesame_idat_read(argv[4], &green, &err) ||
         sesame_idat_read(argv[5], &red, &err)) goto done;
+    if (argc == 8 && rare_sort_idat_pair(green, red, &err)) goto done;
     index = sesame_index_open(argv[2], &err);
     if (!index || sesame_index_nprobes(index) != expected) goto done;
     sdf = sesame_sigdf_from_idats(green, red, index, 0, &err);

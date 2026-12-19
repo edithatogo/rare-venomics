@@ -1,14 +1,14 @@
 //! Diagnostic stage exports through the existing IDAT and preprocessing APIs.
-//! Usage: qualify_technical_array PLATFORM ORDERING Q GREEN RED BARCODE NEW_DIR
+//! Usage: qualify_technical_array PLATFORM ORDERING Q BACKGROUND GREEN RED BARCODE NEW_DIR
 //! PLATFORM is EPIC or EPICv2. IDATs and ordering may be plain or gzip encoded.
 //! Q is a complete ordered TSV with header `Probe_ID\tQ` and literal 0/1 bits.
 //! Outputs contain technical-array observations and must remain private.
 //!
-//! Export success is not C/R parity. Existing D/P/B methods are unchanged:
-//! Rust D currently uses Type-I/II pools and a Red-to-Green transform; Rust P/B
-//! have no external background-mask input. Their behavior differs from the
-//! pinned C implementation. The beta formula after D/P/B also remains the
-//! existing Rust formula. The receiving comparator must report those results.
+//! BACKGROUND has complete ordered Probe_ID, background_excluded and
+//! negative_control columns with literal 0/1 bits.
+//! Export success is not C/R parity. D/P/B execute the reviewed repair
+//! candidate against explicit background metadata. The receiving comparator
+//! must still qualify every stage and retain any numerical or masking hold.
 
 use meth_io::{
     Idat, Limits, ProbeChannel, ProbeManifest, ProbeSpec, decode_input, extract_raw_signals,
@@ -124,6 +124,34 @@ fn parse_quality_mask(bytes: &[u8], manifest: &ProbeManifest) -> io::Result<Vec<
     Ok(mask)
 }
 
+fn parse_background(bytes: &[u8], manifest: &ProbeManifest) -> io::Result<(Vec<bool>, Vec<bool>)> {
+    let mut excluded = Vec::with_capacity(manifest.len());
+    let mut negative = Vec::with_capacity(manifest.len());
+    for line in table_lines(bytes, "Probe_ID\tbackground_excluded\tnegative_control")? {
+        if line.len() > MAX_LINE_BYTES || excluded.len() >= manifest.len() {
+            return Err(invalid("background line or row bound exceeded"));
+        }
+        let fields: Vec<_> = line.split('\t').collect();
+        let [id, background_bit, negative_bit] = fields.as_slice() else {
+            return Err(invalid("background table width differs"));
+        };
+        if *id != manifest.probe_ids()[excluded.len()] {
+            return Err(invalid("background full identity or order differs"));
+        }
+        let bit = |value| match value {
+            "0" => Ok(false),
+            "1" => Ok(true),
+            _ => Err(invalid("background tracks require literal 0/1 bits")),
+        };
+        excluded.push(bit(*background_bit)?);
+        negative.push(bit(*negative_bit)?);
+    }
+    if excluded.len() != manifest.len() {
+        return Err(invalid("background row count differs"));
+    }
+    Ok((excluded, negative))
+}
+
 fn validate_pair(green: &Idat<'_>, red: &Idat<'_>, barcode: &str) -> io::Result<()> {
     if barcode.is_empty()
         || barcode.len() > 64
@@ -183,9 +211,9 @@ fn export_stage(directory: &Path, stage: &str, assay: &PreprocessedAssay) -> io:
 
 fn main() -> io::Result<()> {
     let args: Vec<_> = std::env::args_os().skip(1).collect();
-    if args.len() != 7 {
+    if args.len() != 8 {
         return Err(invalid(
-            "expected PLATFORM ORDERING Q GREEN RED EXPECTED_BARCODE NEW_OUTPUT_DIR",
+            "expected PLATFORM ORDERING Q BACKGROUND GREEN RED EXPECTED_BARCODE NEW_OUTPUT_DIR",
         ));
     }
     let platform = args[0]
@@ -196,7 +224,7 @@ fn main() -> io::Result<()> {
         "EPICv2" => 937_690,
         _ => return Err(invalid("supported platforms are EPIC and EPICv2")),
     };
-    let barcode = args[5].to_str().ok_or_else(|| invalid("invalid barcode"))?;
+    let barcode = args[6].to_str().ok_or_else(|| invalid("invalid barcode"))?;
     let limits = Limits {
         max_bytes: MAX_BYTES,
         max_entries: 1_500_000,
@@ -207,8 +235,10 @@ fn main() -> io::Result<()> {
     let manifest = parse_manifest(&ordering, expected_rows)?;
     let q_bytes = read_bounded(Path::new(&args[2]), MAX_BYTES)?;
     let quality_mask = parse_quality_mask(&q_bytes, &manifest)?;
-    let green_source = read_bounded(Path::new(&args[3]), MAX_BYTES)?;
-    let red_source = read_bounded(Path::new(&args[4]), MAX_BYTES)?;
+    let background_bytes = read_bounded(Path::new(&args[3]), MAX_BYTES)?;
+    let (excluded, negative) = parse_background(&background_bytes, &manifest)?;
+    let green_source = read_bounded(Path::new(&args[4]), MAX_BYTES)?;
+    let red_source = read_bounded(Path::new(&args[5]), MAX_BYTES)?;
     let green_bytes = decode_input(&green_source, limits).map_err(invalid)?;
     let red_bytes = decode_input(&red_source, limits).map_err(invalid)?;
     let green = Idat::parse(&green_bytes, limits).map_err(invalid)?;
@@ -216,8 +246,11 @@ fn main() -> io::Result<()> {
     validate_pair(&green, &red, barcode)?;
     let raw = extract_raw_signals(&green, &red, &manifest, 0).map_err(invalid)?;
     let mut assay = PreprocessedAssay::from_raw(&raw);
+    assay
+        .configure_background(manifest.probe_ids(), &excluded, &negative)
+        .map_err(invalid)?;
     let options = QcdpbOptions::default();
-    let output = PathBuf::from(&args[6]);
+    let output = PathBuf::from(&args[7]);
     fs::create_dir(&output)?;
     let mut metadata = BufWriter::new(File::create_new(output.join("metadata.tsv"))?);
     writeln!(metadata, "field\tvalue")?;
@@ -238,15 +271,25 @@ fn main() -> io::Result<()> {
     )?;
     writeln!(metadata, "minimum_beads\t0")?;
     writeln!(metadata, "stages\traw,Q,QC,QCD,QCDP,QCDPB")?;
-    writeln!(metadata, "dye_bias\texisting_nonlinear")?;
+    writeln!(metadata, "dye_bias\tsymmetric_type_i_midpoint_candidate")?;
     writeln!(metadata, "detection_threshold\t{}", options.pval_threshold)?;
     writeln!(metadata, "noob_offset\t{}", options.noob_offset)?;
-    writeln!(metadata, "scope\texisting_method_diagnostic_exports_only")?;
+    writeln!(metadata, "scope\tmethod_repair_candidate_exports")?;
+    writeln!(
+        metadata,
+        "background_excluded_rows\t{}",
+        excluded.iter().filter(|&&v| v).count()
+    )?;
+    writeln!(
+        metadata,
+        "negative_control_rows\t{}",
+        negative.iter().filter(|&&v| v).count()
+    )?;
     writeln!(metadata, "parity_accepted\tfalse")?;
     metadata.flush()?;
 
-    // Public stage calls preserve intermediate values. No algorithm, mask
-    // policy, p-value, beta formula or parameter is supplied by this adapter.
+    // Public stage calls preserve intermediate values. The adapter supplies
+    // metadata selections, with no numerical algorithm or fitted parameters.
     export_stage(&output, "raw", &assay)?;
     assay.apply_quality_mask(&quality_mask).map_err(invalid)?;
     export_stage(&output, "Q", &assay)?;
@@ -300,6 +343,23 @@ mod tests {
             output.extend(bytes);
         }
         output
+    }
+
+    #[test]
+    fn background_selection_rejects_bad_order_bits_and_width() {
+        let manifest = parse_manifest(ORDERING.as_bytes(), 2).unwrap();
+        let header = "Probe_ID\tbackground_excluded\tnegative_control\n";
+        let ids = manifest.probe_ids();
+        let valid = format!("{header}{}\t1\t0\n{}\t0\t1\n", ids[0], ids[1]);
+        assert_eq!(
+            parse_background(valid.as_bytes(), &manifest).unwrap(),
+            (vec![true, false], vec![false, true])
+        );
+        let swapped = format!("{header}{}\t1\t0\n{}\t0\t1\n", ids[1], ids[0]);
+        assert!(parse_background(swapped.as_bytes(), &manifest).is_err());
+        assert!(parse_background(valid.replace("\t1\t0", "\t2\t0").as_bytes(), &manifest).is_err());
+        assert!(parse_background(valid.replace("\t0\t1", "\t0").as_bytes(), &manifest).is_err());
+        assert!(parse_background(header.as_bytes(), &manifest).is_err());
     }
 
     fn example_assay() -> PreprocessedAssay {

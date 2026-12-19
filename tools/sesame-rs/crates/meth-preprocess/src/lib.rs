@@ -44,6 +44,11 @@ pub enum PreprocessError {
     InvalidOffset(f64),
     EmptyOobPool,
     EmptyNormControls,
+    DegenerateDyeSupport,
+    DegenerateNoobScale,
+    NoobFitDidNotConverge,
+    BackgroundAxisMismatch,
+    BackgroundAlreadyApplied,
     InvalidExportBytes { expected: usize, actual: usize },
     Contract(ContractError),
 }
@@ -204,6 +209,10 @@ pub struct PreprocessedAssay {
     corr_ur: Vec<Option<f64>>,
     detection_pvals: Vec<f64>,
     poobah_masked: Vec<bool>,
+    dye_bias_masked: Vec<bool>,
+    background_excluded: Vec<bool>,
+    negative_controls: Vec<bool>,
+    background_selection_explicit: bool,
     betas: Vec<f64>,
     unmasked_betas: Vec<f64>,
     m_values: Vec<f64>,
@@ -271,6 +280,14 @@ impl PreprocessedAssay {
             corr_ur,
             detection_pvals: vec![f64::NAN; count],
             poobah_masked: vec![false; count],
+            dye_bias_masked: vec![false; count],
+            background_excluded: vec![false; count],
+            negative_controls: raw
+                .probe_ids()
+                .iter()
+                .map(|id| id.to_ascii_lowercase().contains("negative"))
+                .collect(),
+            background_selection_explicit: false,
             betas,
             unmasked_betas,
             m_values,

@@ -100,6 +100,45 @@ jobs:
       - name: Run strict verification
         if: github.event_name != 'pull_request'
         run: uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/verify.py --deep --output artifacts/verification/ci
+      - name: Expose bounded diagnostics for failed hosted verification
+        if: failure()
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/verification/ci
+          status=0
+          uv run --project tools/hf-release --frozen --python 3.15.2 \
+            python -m ruff format --diff . \
+            > artifacts/verification/ci/python-format-diff.log 2>&1 || status=$?
+          if [ "$status" -gt 1 ]; then
+            printf 'Formatter diagnostic exited %s\n' "$status"
+          fi
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          root = Path("artifacts/verification/ci")
+          for name in ("sesame-rust-format.log", "python-format-diff.log",
+                       "harness-tests.log", "patch-coverage.log"):
+              path = root / name
+              if not path.is_file():
+                  continue
+              with path.open("r", encoding="utf-8", errors="replace") as stream:
+                  text = stream.read(4 * 1024 * 1024)
+              if name == "harness-tests.log":
+                  lines = text.splitlines()
+                  spans = [i for i, line in enumerate(lines)
+                           if line.startswith(("FAIL:", "ERROR:", "Ran ", "FAILED ("))]
+                  text = "\n".join("\n".join(lines[i:i + 16]) for i in spans)
+              # Prefix every line so a diagnostic cannot become a workflow command.
+              text = re.sub(r"\x1b\[[0-9;]*m", "", text)
+              print("diagnostic_file=" + name)
+              for line in text[:65536].splitlines():
+                  print("diagnostic: " + line)
+              if len(text) > 65536:
+                  print("diagnostic: [truncated; complete log remains in artifact]")
+          PY
       - name: Inventory locked software components
         uses: anchore/sbom-action@dfcb83b97731532d72be422cbc51ee64adb6fd56  # v0.24.4
         with:

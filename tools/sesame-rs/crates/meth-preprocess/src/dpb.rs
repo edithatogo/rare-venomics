@@ -3,8 +3,11 @@
 //!
 //! Preserves raw four-channel observations (`mg`, `mr`, `ug`, `ur`) and
 //! per-stage masks without overwriting source measurements.
+//!
+//! Reference method adaptations: SeSAMe 1.31.12, MIT, Wanding Zhou (2024).
+//! See NOTICE and tests/fixtures/dpb-reference-contract.json for provenance.
 
-use crate::{PreprocessError, PreprocessedAssay, quantile_type7};
+use crate::{PreprocessError, PreprocessedAssay};
 use meth_io::ProbeChannel;
 use meth_types::{CellFlags, DenseRef};
 use std::f64::consts::FRAC_2_SQRT_PI;
@@ -28,6 +31,8 @@ pub struct DyeBiasSummary {
     pub red_median: f64,
     pub scale_factor: f64,
     pub probes_scaled: usize,
+    /// Green Type-I probes held by the nonlinear RG-distortion guard.
+    pub green_failed_masked: usize,
 }
 
 /// Audit summary emitted by Stage P (`pOOBAH` empirical OOB detection).
@@ -36,6 +41,11 @@ pub struct PoobahSummary {
     pub pval_threshold: f64,
     pub green_oob_len: usize,
     pub red_oob_len: usize,
+    /// Pool sizes before the per-channel sparse empirical prior.
+    pub green_background_len: usize,
+    pub red_background_len: usize,
+    pub green_used_prior: bool,
+    pub red_used_prior: bool,
     pub newly_masked: usize,
     pub total_masked: usize,
     pub missing_signal_masked: usize,
@@ -45,12 +55,14 @@ pub struct PoobahSummary {
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct NoobSummary {
     pub offset: f64,
-    pub green_mu: f64,
-    pub green_sigma: f64,
-    pub green_alpha: f64,
-    pub red_mu: f64,
-    pub red_sigma: f64,
-    pub red_alpha: f64,
+    /// No fitted parameters exist when sparse background skips correction.
+    pub green_mu: Option<f64>,
+    pub green_sigma: Option<f64>,
+    pub green_alpha: Option<f64>,
+    pub red_mu: Option<f64>,
+    pub red_sigma: Option<f64>,
+    pub red_alpha: Option<f64>,
+    pub skipped_sparse_background: bool,
     pub probes_corrected: usize,
 }
 
@@ -181,48 +193,156 @@ fn channel_max_finite(m_sig: Option<f64>, u_sig: Option<f64>) -> Option<f64> {
     }
 }
 
-fn map_quantile_red_to_green(value: f64, sorted_red: &[f64], sorted_grn: &[f64]) -> f64 {
-    let n_r = sorted_red.len();
-    let n_g = sorted_grn.len();
-    if n_r == 1 {
-        return value * (sorted_grn[0] / sorted_red[0]);
+// Stage D/B use a sorted quantile with R's one-based interpolation position.
+// Keep the already-qualified Stage C quantile and its operation order intact.
+fn sorted_quantile(values: &[f64], probability: f64) -> f64 {
+    if values.is_empty() {
+        return f64::NAN;
     }
-    if value <= sorted_red[0] {
-        return value * (sorted_grn[0] / sorted_red[0]);
-    }
-    if value >= sorted_red[n_r - 1] {
-        return value * (sorted_grn[n_g - 1] / sorted_red[n_r - 1]);
-    }
-    let hi = sorted_red.partition_point(|&v| v < value).min(n_r - 1);
-    let lo = hi.saturating_sub(1);
-    let span = sorted_red[hi] - sorted_red[lo];
-    let rank_r = if span > 0.0 {
-        (lo as f64) + (value - sorted_red[lo]) / span
+    let position = 1.0 + ((values.len() - 1) as f64) * probability;
+    let lower = (position.floor() as usize).saturating_sub(1);
+    let upper = ((position.ceil() as usize).saturating_sub(1)).min(values.len() - 1);
+    let fraction = position - position.floor();
+    if lower == upper || values[lower] == values[upper] {
+        values[lower]
     } else {
-        lo as f64
-    };
-    let prob = rank_r / ((n_r - 1) as f64);
-    let g_pos = prob * ((n_g - 1) as f64);
-    let g_lo = g_pos.floor() as usize;
-    let g_hi = (g_pos.ceil() as usize).min(n_g - 1);
-    let g_frac = g_pos - (g_lo as f64);
-    (1.0 - g_frac) * sorted_grn[g_lo] + g_frac * sorted_grn[g_hi]
+        (1.0 - fraction) * values[lower] + fraction * values[upper]
+    }
+}
+
+fn finite_mean(values: impl Iterator<Item = f64>) -> f64 {
+    // Compensated summation avoids a temporary buffer on each Huber step.
+    let mut sum = 0.0_f64;
+    let mut compensation = 0.0;
+    let mut count = 0usize;
+    for value in values {
+        let updated = sum + value;
+        compensation += if sum.abs() >= value.abs() {
+            (sum - updated) + value
+        } else {
+            (value - updated) + sum
+        };
+        sum = updated;
+        count += 1;
+    }
+    if count == 0 {
+        f64::NAN
+    } else {
+        (sum + compensation) / count as f64
+    }
+}
+
+/// The SeSAMe getBetas contract differs from a generic offset beta.
+fn sesame_beta(m_sig: Option<f64>, u_sig: Option<f64>) -> f64 {
+    match (m_sig, u_sig) {
+        (Some(m), Some(u)) if m.is_finite() && u.is_finite() && m >= 0.0 && u >= 0.0 => {
+            m.max(1.0) / (m + u).max(2.0)
+        }
+        _ => f64::NAN,
+    }
+}
+
+struct MidpointMap {
+    knots: Vec<(f64, f64)>,
+}
+
+impl MidpointMap {
+    fn new(source: &[f64], target: &[f64]) -> Result<Self, PreprocessError> {
+        if source.len() < 2 || target.is_empty() {
+            return Err(PreprocessError::EmptyNormControls);
+        }
+        let mut knots = Vec::new();
+        let mut first = 0;
+        while first < source.len() {
+            let mut end = first + 1;
+            while end < source.len() && source[end] == source[first] {
+                end += 1;
+            }
+            // Quantile normalization uses the average rank of a tied run.
+            let rank = (first as f64 + (end - 1) as f64) / 2.0;
+            let probability = rank / (source.len() - 1) as f64;
+            let matched = sorted_quantile(target, probability);
+            let midpoint = (source[first] + matched) / 2.0;
+            knots.push((source[first], midpoint));
+            first = end;
+        }
+        // R approx(ties=mean) requires two distinct source coordinates.
+        if knots.len() < 2 {
+            return Err(PreprocessError::DegenerateDyeSupport);
+        }
+        Ok(Self { knots })
+    }
+
+    fn apply(&self, value: f64) -> f64 {
+        let (minimum, minimum_midpoint) = self.knots[0];
+        let (maximum, maximum_midpoint) = self.knots[self.knots.len() - 1];
+        if value < minimum {
+            return minimum_midpoint / minimum * value;
+        }
+        if value > maximum {
+            return value - maximum + maximum_midpoint;
+        }
+        let upper = self.knots.partition_point(|&(x, _)| x < value);
+        if self.knots[upper].0 == value {
+            return self.knots[upper].1;
+        }
+        let (left, left_y) = self.knots[upper - 1];
+        let (right, right_y) = self.knots[upper];
+        left_y + (right_y - left_y) * ((value - left) / (right - left))
+    }
+}
+
+fn huber_location_scale(values: &[f64]) -> Result<(f64, f64), PreprocessError> {
+    if values.is_empty() {
+        return Err(PreprocessError::EmptyOobPool);
+    }
+    let mut sorted = values.to_vec();
+    sorted.sort_by(f64::total_cmp);
+    let mut location = sorted_quantile(&sorted, 0.5);
+    let mut deviations: Vec<f64> = sorted.iter().map(|v| (v - location).abs()).collect();
+    deviations.sort_by(f64::total_cmp);
+    let scale = sorted_quantile(&deviations, 0.5) * 1.4826;
+    if !scale.is_finite() || scale <= 0.0 {
+        return Err(PreprocessError::DegenerateNoobScale);
+    }
+    let radius = 1.5 * scale;
+    for _ in 0..1000 {
+        let next = finite_mean(
+            values
+                .iter()
+                .map(|v| v.clamp(location - radius, location + radius)),
+        );
+        if !next.is_finite() {
+            return Err(PreprocessError::NoobFitDidNotConverge);
+        }
+        // MASS::huber returns the current estimate at this stopping test.
+        if (location - next).abs() < 1e-6 * scale {
+            return Ok((location, scale));
+        }
+        location = next;
+    }
+    Err(PreprocessError::NoobFitDidNotConverge)
 }
 
 fn estimate_noob_params(
     oob_pool: &[f64],
     in_band_pool: &[f64],
 ) -> Result<(f64, f64, f64), PreprocessError> {
-    if oob_pool.is_empty() || in_band_pool.is_empty() {
-        return Err(PreprocessError::EmptyOobPool);
-    }
-    let mu = quantile_type7(oob_pool, 0.5).ok_or(PreprocessError::EmptyOobPool)?;
-    let abs_dev: Vec<f64> = oob_pool.iter().map(|&v| (v - mu).abs()).collect();
-    let mad = quantile_type7(&abs_dev, 0.5).unwrap_or(0.0);
-    let sigma = (mad * 1.4826).max(1.0);
-    let mean_ib = in_band_pool.iter().sum::<f64>() / (in_band_pool.len() as f64);
-    let alpha = (mean_ib - mu).max(10.0);
-    Ok((mu, sigma, alpha))
+    let mut background: Vec<f64> = oob_pool
+        .iter()
+        .map(|&v| if v == 0.0 { 1.0 } else { v })
+        .collect();
+    background.sort_by(f64::total_cmp);
+    let cutoff = sorted_quantile(&background, 0.5)
+        + 10.0 * (sorted_quantile(&background, 0.75) - sorted_quantile(&background, 0.25));
+    background.retain(|&v| v < cutoff);
+    let foreground: Vec<f64> = in_band_pool
+        .iter()
+        .map(|&v| if v == 0.0 { 1.0 } else { v })
+        .collect();
+    let (mu, sigma) = huber_location_scale(&background)?;
+    let (foreground_mu, _) = huber_location_scale(&foreground)?;
+    Ok((mu, sigma, (foreground_mu - mu).max(10.0)))
 }
 
 impl PreprocessedAssay {
@@ -286,7 +406,7 @@ impl PreprocessedAssay {
                 Some(ProbeChannel::TypeII) => (self.corr_ug[idx], self.corr_ur[idx]),
                 None => (None, None),
             };
-            let b = corrected_beta(m_sig, u_sig, 0.0);
+            let b = sesame_beta(m_sig, u_sig);
             let mval = beta_to_m_value(m_sig, u_sig, 1.0);
             self.unmasked_betas[idx] = b;
             self.unmasked_m_values[idx] = mval;
@@ -296,161 +416,247 @@ impl PreprocessedAssay {
         }
     }
 
-    fn channel_in_band_pools(&self) -> (Vec<f64>, Vec<f64>) {
-        let mut grn = Vec::new();
+    /// Bind platform background exclusions and negative-control membership to
+    /// the complete, ordered probe axis. Neither track is a quality mask.
+    ///
+    /// Configure before P/B. Empty negative membership explicitly requests
+    /// no negative controls; the default only recognizes "negative" in IDs.
+    /// Annotated control types require an explicit caller-provided selection.
+    pub fn configure_background<S: AsRef<str>>(
+        &mut self,
+        probe_ids: &[S],
+        excluded: &[bool],
+        negative_controls: &[bool],
+    ) -> Result<(), PreprocessError> {
+        for actual in [probe_ids.len(), excluded.len(), negative_controls.len()] {
+            if actual != self.len() {
+                return Err(PreprocessError::MaskLengthMismatch {
+                    expected: self.len(),
+                    actual,
+                });
+            }
+        }
+        if !probe_ids
+            .iter()
+            .zip(&self.probe_ids)
+            .all(|(a, b)| a.as_ref() == b.as_str())
+        {
+            return Err(PreprocessError::BackgroundAxisMismatch);
+        }
+        if self.stages_applied.iter().any(|stage| {
+            matches!(
+                stage,
+                crate::PrepStage::DetectionPoobah | crate::PrepStage::BackgroundNoob
+            )
+        }) {
+            return Err(PreprocessError::BackgroundAlreadyApplied);
+        }
+        self.background_excluded.copy_from_slice(excluded);
+        self.negative_controls.copy_from_slice(negative_controls);
+        self.background_selection_explicit = true;
+        Ok(())
+    }
+
+    pub fn background_selection_is_explicit(&self) -> bool {
+        self.background_selection_explicit
+    }
+
+    pub fn dye_bias_masked(&self) -> &[bool] {
+        &self.dye_bias_masked
+    }
+
+    fn in_band_pools(
+        &self,
+        type_i_only: bool,
+        unmasked_only: bool,
+        exclude_background: bool,
+    ) -> (Vec<f64>, Vec<f64>) {
+        let mut green = Vec::new();
         let mut red = Vec::new();
         for (idx, probe) in self.probes.iter().enumerate() {
-            match probe.active_channel {
-                Some(ProbeChannel::Green) => {
-                    for val in [self.corr_mg[idx], self.corr_ug[idx]].into_iter().flatten() {
-                        if val.is_finite() && val > 0.0 {
-                            grn.push(val);
-                        }
-                    }
-                }
-                Some(ProbeChannel::Red) => {
-                    for val in [self.corr_mr[idx], self.corr_ur[idx]].into_iter().flatten() {
-                        if val.is_finite() && val > 0.0 {
-                            red.push(val);
-                        }
-                    }
-                }
-                Some(ProbeChannel::TypeII) => {
-                    if let Some(val) = self.corr_ug[idx]
-                        && val.is_finite()
-                        && val > 0.0
-                    {
-                        grn.push(val);
-                    }
-                    if let Some(val) = self.corr_ur[idx]
-                        && val.is_finite()
-                        && val > 0.0
-                    {
-                        red.push(val);
-                    }
-                }
-                None => {}
+            if (unmasked_only && probe.masked)
+                || (exclude_background && self.background_excluded[idx])
+            {
+                continue;
             }
+            let (g, r) = match probe.active_channel {
+                Some(ProbeChannel::Green) => ([self.corr_mg[idx], self.corr_ug[idx]], [None, None]),
+                Some(ProbeChannel::Red) => ([None, None], [self.corr_mr[idx], self.corr_ur[idx]]),
+                Some(ProbeChannel::TypeII) if !type_i_only => {
+                    ([self.corr_ug[idx], None], [self.corr_ur[idx], None])
+                }
+                _ => continue,
+            };
+            green.extend(g.into_iter().flatten().filter(|v| v.is_finite()));
+            red.extend(r.into_iter().flatten().filter(|v| v.is_finite()));
         }
-        grn.sort_by(f64::total_cmp);
+        green.sort_by(f64::total_cmp);
         red.sort_by(f64::total_cmp);
-        (grn, red)
+        (green, red)
     }
 
-    fn oob_pools(&self) -> (Vec<f64>, Vec<f64>) {
-        let mut oob_g = Vec::new();
-        let mut oob_r = Vec::new();
+    fn background_pools(&self) -> (Vec<f64>, Vec<f64>) {
+        let mut green = Vec::new();
+        let mut red = Vec::new();
         for (idx, probe) in self.probes.iter().enumerate() {
-            match probe.active_channel {
-                Some(ProbeChannel::Red) => {
-                    for val in [self.corr_mg[idx], self.corr_ug[idx]].into_iter().flatten() {
-                        if val.is_finite() {
-                            oob_g.push(val);
-                        }
+            if !self.background_excluded[idx] {
+                match probe.active_channel {
+                    Some(ProbeChannel::Red) => {
+                        green.extend(
+                            [self.corr_mg[idx], self.corr_ug[idx]]
+                                .into_iter()
+                                .flatten()
+                                .filter(|v| v.is_finite()),
+                        );
                     }
-                }
-                Some(ProbeChannel::Green) => {
-                    for val in [self.corr_mr[idx], self.corr_ur[idx]].into_iter().flatten() {
-                        if val.is_finite() {
-                            oob_r.push(val);
-                        }
+                    Some(ProbeChannel::Green) => {
+                        red.extend(
+                            [self.corr_mr[idx], self.corr_ur[idx]]
+                                .into_iter()
+                                .flatten()
+                                .filter(|v| v.is_finite()),
+                        );
                     }
+                    _ => {}
                 }
-                Some(ProbeChannel::TypeII) | None => {}
+            }
+            // Native negControls uses the live UG/UR values, including rows
+            // excluded from OOB estimation. A Q mask never selects this pool.
+            if self.negative_controls[idx] {
+                green.extend(self.corr_ug[idx].filter(|v| v.is_finite()));
+                red.extend(self.corr_ur[idx].filter(|v| v.is_finite()));
             }
         }
-        oob_g.sort_by(f64::total_cmp);
-        oob_r.sort_by(f64::total_cmp);
-        (oob_g, oob_r)
+        green.sort_by(f64::total_cmp);
+        red.sort_by(f64::total_cmp);
+        (green, red)
     }
 
-    /// Stage D (`dyeBiasL`): linear median-ratio scaling of Red channel signals
-    /// to match the Green channel median without mutating raw `u16` inputs.
-    pub fn dye_bias_corr_linear(&mut self) -> Result<DyeBiasSummary, PreprocessError> {
-        let (grn, red) = self.channel_in_band_pools();
-        if grn.is_empty() || red.is_empty() {
-            return Err(PreprocessError::EmptyNormControls);
-        }
-        let grn_med = quantile_type7(&grn, 0.5).ok_or(PreprocessError::EmptyNormControls)?;
-        let red_med = quantile_type7(&red, 0.5).ok_or(PreprocessError::EmptyNormControls)?;
-        if grn_med <= 0.0 || red_med <= 0.0 {
-            return Err(PreprocessError::EmptyNormControls);
-        }
-        let scale = grn_med / red_med;
-        let mut probes_scaled = 0usize;
-        for idx in 0..self.probes.len() {
-            let mut touched = false;
-            if let Some(v) = self.corr_mr[idx] {
-                self.corr_mr[idx] = Some(v * scale);
-                touched = true;
+    fn rg_distortion(&self) -> f64 {
+        let mut green = Vec::new();
+        let mut red = Vec::new();
+        for idx in 0..self.len() {
+            let Some((Some(m), Some(u))) = self.corrected_in_band(idx) else {
+                continue;
+            };
+            if !(m + u).is_finite() {
+                continue;
             }
-            if let Some(v) = self.corr_ur[idx] {
-                self.corr_ur[idx] = Some(v * scale);
-                touched = true;
+            match self.probes[idx].active_channel {
+                Some(ProbeChannel::Green) => green.push(m + u),
+                Some(ProbeChannel::Red) => red.push(m + u),
+                _ => {}
             }
+        }
+        green.sort_by(f64::total_cmp);
+        red.sort_by(f64::total_cmp);
+        let median_ratio = sorted_quantile(&red, 0.5) / sorted_quantile(&green, 0.5);
+        let top_ratio = sorted_quantile(&red[red.len().saturating_sub(20)..], 0.5)
+            / sorted_quantile(&green[green.len().saturating_sub(20)..], 0.5);
+        top_ratio / median_ratio
+    }
+
+    fn transform_colors(
+        &mut self,
+        green_map: impl Fn(f64) -> f64,
+        red_map: impl Fn(f64) -> f64,
+    ) -> usize {
+        let mut changed = 0;
+        for idx in 0..self.len() {
+            let touched = self.corr_mg[idx].is_some()
+                || self.corr_mr[idx].is_some()
+                || self.corr_ug[idx].is_some()
+                || self.corr_ur[idx].is_some();
+            self.corr_mg[idx] = self.corr_mg[idx].map(&green_map);
+            self.corr_ug[idx] = self.corr_ug[idx].map(&green_map);
+            self.corr_mr[idx] = self.corr_mr[idx].map(&red_map);
+            self.corr_ur[idx] = self.corr_ur[idx].map(&red_map);
             if touched {
-                probes_scaled += 1;
+                changed += 1;
                 self.probes[idx].flags = self.probes[idx]
                     .flags
                     .union(CellFlags::DERIVED_NORMALIZATION);
             }
         }
+        changed
+    }
+
+    /// Stage D (dyeBiasL): both colors scale to the unmasked in-band mean.
+    /// Their denominators are unmasked Type-I medians, including zeros.
+    pub fn dye_bias_corr_linear(&mut self) -> Result<DyeBiasSummary, PreprocessError> {
+        let (green, red) = self.in_band_pools(true, true, false);
+        let green_median = sorted_quantile(&green, 0.5);
+        let red_median = sorted_quantile(&red, 0.5);
+        let (mut foreground, red_foreground) = self.in_band_pools(false, true, false);
+        foreground.extend(red_foreground);
+        let reference = finite_mean(foreground.iter().copied());
+        if !reference.is_finite()
+            || !green_median.is_finite()
+            || !red_median.is_finite()
+            || green_median <= 0.0
+            || red_median <= 0.0
+        {
+            return Err(PreprocessError::EmptyNormControls);
+        }
+        let green_factor = reference / green_median;
+        let red_factor = reference / red_median;
+        let probes_scaled = self.transform_colors(|v| v * green_factor, |v| v * red_factor);
         self.refresh_derived_views();
         self.stages_applied
             .push(crate::PrepStage::DyeBiasCorrection);
         Ok(DyeBiasSummary {
             method: DyeBiasMethod::Linear,
-            green_count: grn.len(),
+            green_count: green.len(),
             red_count: red.len(),
-            green_median: grn_med,
-            red_median: red_med,
-            scale_factor: scale,
+            green_median,
+            red_median,
+            // Relative red/green scaling; not an absolute factor for both.
+            scale_factor: green_median / red_median,
             probes_scaled,
+            green_failed_masked: 0,
         })
     }
 
-    /// Stage D (`dyeBiasNL`): empirical quantile-normalization of Red channel
-    /// signals onto the Green channel intensity distribution.
+    /// Stage D (dyeBiasNL): symmetric midpoint quantile maps from Type-I
+    /// populations, including Q-masked probes, zeros and unequal sizes.
+    /// The RG-distortion guard masks Green Type-I probes without scaling.
     pub fn dye_bias_corr_nonlinear(&mut self) -> Result<DyeBiasSummary, PreprocessError> {
-        let (grn, red) = self.channel_in_band_pools();
-        if grn.is_empty() || red.is_empty() {
-            return Err(PreprocessError::EmptyNormControls);
-        }
-        let grn_med = quantile_type7(&grn, 0.5).ok_or(PreprocessError::EmptyNormControls)?;
-        let red_med = quantile_type7(&red, 0.5).ok_or(PreprocessError::EmptyNormControls)?;
-        if grn_med <= 0.0 || red_med <= 0.0 {
-            return Err(PreprocessError::EmptyNormControls);
-        }
-        let mut probes_scaled = 0usize;
-        for idx in 0..self.probes.len() {
-            let mut touched = false;
-            if let Some(v) = self.corr_mr[idx] {
-                self.corr_mr[idx] = Some(map_quantile_red_to_green(v, &red, &grn));
-                touched = true;
+        let (green, red) = self.in_band_pools(true, false, false);
+        let green_median = sorted_quantile(&green, 0.5);
+        let red_median = sorted_quantile(&red, 0.5);
+        let mut summary = DyeBiasSummary {
+            method: DyeBiasMethod::Nonlinear,
+            green_count: green.len(),
+            red_count: red.len(),
+            green_median,
+            red_median,
+            scale_factor: green_median / red_median,
+            probes_scaled: 0,
+            green_failed_masked: 0,
+        };
+        let distortion = self.rg_distortion();
+        if distortion.is_nan() || distortion > 10.0 {
+            for (idx, probe) in self.probes.iter_mut().enumerate() {
+                if probe.active_channel == Some(ProbeChannel::Green) {
+                    self.dye_bias_masked[idx] = true;
+                    probe.masked = true;
+                    probe.flags = probe.flags.union(CellFlags::QC_HELD);
+                    summary.green_failed_masked += 1;
+                }
             }
-            if let Some(v) = self.corr_ur[idx] {
-                self.corr_ur[idx] = Some(map_quantile_red_to_green(v, &red, &grn));
-                touched = true;
-            }
-            if touched {
-                probes_scaled += 1;
-                self.probes[idx].flags = self.probes[idx]
-                    .flags
-                    .union(CellFlags::DERIVED_NORMALIZATION);
-            }
+        } else if green.last().copied().unwrap_or(0.0) > 0.0
+            && red.last().copied().unwrap_or(0.0) > 0.0
+        {
+            // Fit both maps before modifying either color or any audit state.
+            let green_map = MidpointMap::new(&green, &red)?;
+            let red_map = MidpointMap::new(&red, &green)?;
+            summary.probes_scaled =
+                self.transform_colors(|v| green_map.apply(v), |v| red_map.apply(v));
         }
         self.refresh_derived_views();
         self.stages_applied
             .push(crate::PrepStage::DyeBiasCorrection);
-        Ok(DyeBiasSummary {
-            method: DyeBiasMethod::Nonlinear,
-            green_count: grn.len(),
-            red_count: red.len(),
-            green_median: grn_med,
-            red_median: red_med,
-            scale_factor: grn_med / red_med,
-            probes_scaled,
-        })
+        Ok(summary)
     }
 
     /// Stage P (`pOOBAH`): empirical out-of-band detection p-value & threshold masking.
@@ -466,18 +672,23 @@ impl PreprocessedAssay {
         if !pval_threshold.is_finite() || pval_threshold <= 0.0 || pval_threshold > 1.0 {
             return Err(PreprocessError::InvalidPvalThreshold(pval_threshold));
         }
-        let (oob_g, oob_r) = self.oob_pools();
+        let (mut oob_g, mut oob_r) = self.background_pools();
+        let green_background_len = oob_g.len();
+        let red_background_len = oob_r.len();
+        let green_used_prior = oob_g.len() <= 100;
+        let red_used_prior = oob_r.len() <= 100;
+        if green_used_prior {
+            oob_g = (1..=1000).map(f64::from).collect();
+        }
+        if red_used_prior {
+            oob_r = (1..=1000).map(f64::from).collect();
+        }
         let max_g: Vec<Option<f64>> = (0..self.probes.len())
             .map(|idx| channel_max_finite(self.corr_mg[idx], self.corr_ug[idx]))
             .collect();
         let max_r: Vec<Option<f64>> = (0..self.probes.len())
             .map(|idx| channel_max_finite(self.corr_mr[idx], self.corr_ur[idx]))
             .collect();
-        let needs_g = max_g.iter().any(Option::is_some);
-        let needs_r = max_r.iter().any(Option::is_some);
-        if (needs_g && oob_g.is_empty()) || (needs_r && oob_r.is_empty()) {
-            return Err(PreprocessError::EmptyOobPool);
-        }
 
         let mut newly_masked = 0usize;
         let mut total_masked = 0usize;
@@ -492,7 +703,11 @@ impl PreprocessedAssay {
                 (None, None) => (1.0, true),
             };
             self.detection_pvals[idx] = pval;
-            if missing_signal || !pval.is_finite() || pval > pval_threshold {
+            if missing_signal {
+                self.probes[idx].flags =
+                    self.probes[idx].flags.union(CellFlags::FAILED_MEASUREMENT);
+            }
+            if pval > pval_threshold {
                 self.poobah_masked[idx] = true;
                 let probe = &mut self.probes[idx];
                 if !probe.masked {
@@ -515,6 +730,10 @@ impl PreprocessedAssay {
             pval_threshold,
             green_oob_len: oob_g.len(),
             red_oob_len: oob_r.len(),
+            green_background_len,
+            red_background_len,
+            green_used_prior,
+            red_used_prior,
             newly_masked,
             total_masked,
             missing_signal_masked,
@@ -526,47 +745,42 @@ impl PreprocessedAssay {
         if !offset.is_finite() || offset < 0.0 {
             return Err(PreprocessError::InvalidOffset(offset));
         }
-        let (oob_g, oob_r) = self.oob_pools();
-        let (ib_g, ib_r) = self.channel_in_band_pools();
+        let (oob_g, oob_r) = self.background_pools();
+        if oob_g.iter().filter(|&&v| v > 0.0).count() < 100
+            || oob_r.iter().filter(|&&v| v > 0.0).count() < 100
+        {
+            self.stages_applied.push(crate::PrepStage::BackgroundNoob);
+            return Ok(NoobSummary {
+                offset,
+                green_mu: None,
+                green_sigma: None,
+                green_alpha: None,
+                red_mu: None,
+                red_sigma: None,
+                red_alpha: None,
+                skipped_sparse_background: true,
+                probes_corrected: 0,
+            });
+        }
+        let (ib_g, ib_r) = self.in_band_pools(false, false, true);
+        // Both fits must succeed before either channel changes.
         let (g_mu, g_sigma, g_alpha) = estimate_noob_params(&oob_g, &ib_g)?;
         let (r_mu, r_sigma, r_alpha) = estimate_noob_params(&oob_r, &ib_r)?;
-
-        let mut probes_corrected = 0usize;
-        for idx in 0..self.probes.len() {
-            let mut touched = false;
-            if let Some(v) = self.corr_mg[idx] {
-                self.corr_mg[idx] = Some(normexp_correct(v, g_mu, g_sigma, g_alpha, offset));
-                touched = true;
-            }
-            if let Some(v) = self.corr_ug[idx] {
-                self.corr_ug[idx] = Some(normexp_correct(v, g_mu, g_sigma, g_alpha, offset));
-                touched = true;
-            }
-            if let Some(v) = self.corr_mr[idx] {
-                self.corr_mr[idx] = Some(normexp_correct(v, r_mu, r_sigma, r_alpha, offset));
-                touched = true;
-            }
-            if let Some(v) = self.corr_ur[idx] {
-                self.corr_ur[idx] = Some(normexp_correct(v, r_mu, r_sigma, r_alpha, offset));
-                touched = true;
-            }
-            if touched {
-                probes_corrected += 1;
-                self.probes[idx].flags = self.probes[idx]
-                    .flags
-                    .union(CellFlags::DERIVED_NORMALIZATION);
-            }
-        }
+        let probes_corrected = self.transform_colors(
+            |v| normexp_correct(v, g_mu, g_sigma, g_alpha, offset),
+            |v| normexp_correct(v, r_mu, r_sigma, r_alpha, offset),
+        );
         self.refresh_derived_views();
         self.stages_applied.push(crate::PrepStage::BackgroundNoob);
         Ok(NoobSummary {
             offset,
-            green_mu: g_mu,
-            green_sigma: g_sigma,
-            green_alpha: g_alpha,
-            red_mu: r_mu,
-            red_sigma: r_sigma,
-            red_alpha: r_alpha,
+            green_mu: Some(g_mu),
+            green_sigma: Some(g_sigma),
+            green_alpha: Some(g_alpha),
+            red_mu: Some(r_mu),
+            red_sigma: Some(r_sigma),
+            red_alpha: Some(r_alpha),
+            skipped_sparse_background: false,
             probes_corrected,
         })
     }
@@ -664,6 +878,10 @@ mod tests {
             corr_ur: vec![Some(140.0), Some(1000.0), None, None],
             detection_pvals: vec![f64::NAN; 4],
             poobah_masked: vec![false; 4],
+            dye_bias_masked: vec![false; 4],
+            background_excluded: vec![false; 4],
+            negative_controls: vec![false; 4],
+            background_selection_explicit: false,
             betas: vec![f64::NAN; 4],
             unmasked_betas: vec![f64::NAN; 4],
             m_values: vec![f64::NAN; 4],
@@ -680,3 +898,6 @@ mod tests {
         }
     }
 }
+
+#[cfg(test)]
+mod parity_regressions;

@@ -21,6 +21,11 @@ from historical_release_source import frozen_source
 WORK_PACKAGE_ID = "WP-A04-A06-FAIR-RELEASE-01"
 MILESTONES: tuple[str, str] = ("A04.fair_research_software", "A06.release_assurance")
 EXPECTED_LICENSE = "Apache-2.0"
+METH_QC_MEMBER = "crates/meth-qc"
+METH_QC_LICENSE = "GPL-2.0-or-later"
+# Reviewed complete texts: changes require a new explicit licence disposition.
+METH_QC_LICENSE_SHA256 = "aaf135472f81c5b4a0dca9367e5bb5e9750032b5bebe5442b36e4c0a47430df3"
+METH_QC_NOTICE_SHA256 = "fdba3afba4d05bb2ee68c523ea4e8aa48073bcde9f8f196d1885369fcec12116"
 EXPECTED_REPOSITORY_URL = "https://github.com/edithatogo/rare-venomics"
 EXPECTED_TITLE = "Rare Venomics"
 PUBLICATION_PATH = "research/qualification/software-release-2026-12-16/publication.json"
@@ -489,6 +494,71 @@ def _audit_catalogue_cargo(repo_root: Path, findings: list[AuditFinding]) -> dic
     }
 
 
+def _audit_meth_qc_disposition(
+    repo_root: Path,
+    member: str,
+    package: dict[str, Any],
+    findings: list[AuditFinding],
+) -> dict[str, Any]:
+    """Verify the one named, non-publishable GPL crate and its complete notices."""
+    member_rel = f"tools/sesame-rs/{member}/Cargo.toml"
+    expected_rel = f"tools/sesame-rs/{METH_QC_MEMBER}/Cargo.toml"
+    root = repo_root.resolve()
+    checks = {
+        "exact_member_path": member == METH_QC_MEMBER,
+        "canonical_manifest_path": (repo_root / member_rel).resolve() == root / expected_rel,
+        "exact_package_name": package.get("name") == "meth-qc",
+        "explicit_license": package.get("license") == METH_QC_LICENSE,
+        "not_publishable": package.get("publish") is False,
+    }
+    for name, passed in checks.items():
+        if not passed:
+            findings.append(
+                AuditFinding(
+                    "license_mismatch",
+                    "metadata",
+                    member_rel,
+                    f"meth-qc licence disposition failed: {name}",
+                )
+            )
+
+    documents: list[dict[str, Any]] = []
+    for rel, expected_sha256 in (
+        (f"tools/sesame-rs/{METH_QC_MEMBER}/LICENSE", METH_QC_LICENSE_SHA256),
+        (f"tools/sesame-rs/{METH_QC_MEMBER}/NOTICE.md", METH_QC_NOTICE_SHA256),
+        ("LICENSES/GPL-2.0-or-later.txt", METH_QC_LICENSE_SHA256),
+    ):
+        path = repo_root / rel
+        regular_file = path.is_file() and path.resolve() == root / rel
+        digest = _sha256_file(path) if regular_file else None
+        verified = digest == expected_sha256
+        documents.append(
+            {
+                "path": rel,
+                "regular_file": regular_file,
+                "sha256": digest,
+                "expected_sha256": expected_sha256,
+                "matches_reviewed_text": verified,
+            }
+        )
+        if not verified:
+            findings.append(
+                AuditFinding(
+                    "license_mismatch",
+                    "metadata",
+                    rel,
+                    "meth-qc requires the complete reviewed licence or provenance notice",
+                )
+            )
+    return {
+        "name": "meth-qc-gpl-2.0-or-later-v1",
+        "checks": checks,
+        "documents": documents,
+        "verified": all(checks.values())
+        and all(document["matches_reviewed_text"] for document in documents),
+    }
+
+
 def _audit_sesame_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[str, Any]:
     rel = "tools/sesame-rs/Cargo.toml"
     data, digest = _load_toml(repo_root, rel, findings)
@@ -538,7 +608,10 @@ def _audit_sesame_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[s
         else:
             resolved_lic = _normalize_license(_as_str(m_lic_raw))
             inherited = False
-        if resolved_lic != EXPECTED_LICENSE:
+        disposition = None
+        if member == METH_QC_MEMBER or m_name == "meth-qc":
+            disposition = _audit_meth_qc_disposition(repo_root, member, m_pkg, findings)
+        if member != METH_QC_MEMBER and resolved_lic != EXPECTED_LICENSE:
             findings.append(
                 AuditFinding(
                     "license_mismatch",
@@ -555,6 +628,7 @@ def _audit_sesame_cargo(repo_root: Path, findings: list[AuditFinding]) -> dict[s
                 "name": m_name,
                 "license": resolved_lic,
                 "license_inherited_from_workspace": inherited,
+                "license_disposition": disposition,
             }
         )
 

@@ -218,6 +218,30 @@ def _make_published_repo(root: Path) -> Path:
     return root
 
 
+def _add_meth_qc(root: Path, *, member: str = "crates/meth-qc") -> Path:
+    """Add the isolated crate with its reviewed, complete licensing documents."""
+    workspace = root / "tools/sesame-rs/Cargo.toml"
+    text = workspace.read_text(encoding="utf-8")
+    text = text.replace(
+        'members = ["crates/meth-types", "crates/meth-explicit"]',
+        f'members = ["crates/meth-types", "crates/meth-explicit", "{member}"]',
+    )
+    _write(workspace, text)
+    crate = root / "tools/sesame-rs" / member
+    _write(
+        crate / "Cargo.toml",
+        '[package]\nname = "meth-qc"\nlicense = "GPL-2.0-or-later"\npublish = false\n',
+    )
+    reviewed = REPO_ROOT / "tools/sesame-rs/crates/meth-qc"
+    for name in ("LICENSE", "NOTICE.md"):
+        _write(crate / name, (reviewed / name).read_text(encoding="utf-8"))
+    _write(
+        root / "LICENSES/GPL-2.0-or-later.txt",
+        (reviewed / "LICENSE").read_text(encoding="utf-8"),
+    )
+    return crate
+
+
 class FairReleaseAuditTests(unittest.TestCase):
     """Comprehensive positive and negative-control tests for the FAIR/release auditor."""
 
@@ -240,13 +264,21 @@ class FairReleaseAuditTests(unittest.TestCase):
         self.assertEqual(meta["hf_release_pyproject"]["license"], "Apache-2.0")
         self.assertEqual(meta["catalogue_cargo"]["license"], "Apache-2.0")
         self.assertEqual(meta["sesame_rs_cargo"]["license"], "Apache-2.0")
-        self.assertEqual(len(meta["sesame_rs_cargo"]["members"]), 3)
+        members = {member["name"]: member for member in meta["sesame_rs_cargo"]["members"]}
+        self.assertEqual(set(members), {"meth-types", "meth-io", "meth-preprocess", "meth-qc"})
+        for name in ("meth-types", "meth-io", "meth-preprocess"):
+            self.assertEqual(members[name]["license"], "Apache-2.0")
+            self.assertIsNone(members[name]["license_disposition"])
+        self.assertEqual(members["meth-qc"]["license"], "GPL-2.0-or-later")
+        self.assertFalse(members["meth-qc"]["license_inherited_from_workspace"])
+        self.assertTrue(members["meth-qc"]["license_disposition"]["verified"])
 
         spdx = receipt_a["spdx_and_licenses"]
         self.assertTrue(spdx["root_license"]["is_apache_2_0"])
         self.assertFalse(spdx["root_notice"]["exists"])
         self.assertTrue(spdx["licenses_directory"]["exists"])
         self.assertIn("Apache-2.0.txt", spdx["licenses_directory"]["files"])
+        self.assertIn("GPL-2.0-or-later.txt", spdx["licenses_directory"]["files"])
         self.assertFalse(spdx["full_spdx_header_coverage"])
         self.assertFalse(spdx["spdx_compliance_fabricated"])
         self.assertGreaterEqual(spdx["scripts_py"]["total"], 97)
@@ -331,6 +363,129 @@ class FairReleaseAuditTests(unittest.TestCase):
             self.assertIn("repository_url_mismatch", codes)
             self.assertIn("title_name_mismatch", codes)
             self.assertFalse(receipt["metadata_consistency"]["all_licenses_consistent"])
+
+    def test_meth_qc_bounded_licence_disposition(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_valid_repo(Path(tmp))
+            _add_meth_qc(root)
+            receipt = audit.run_audit(root)
+            self.assertTrue(receipt["all_checks_passed"], receipt["findings"])
+            metadata = receipt["metadata_consistency"]
+            self.assertTrue(metadata["all_licenses_consistent"])
+            members = metadata["sesame_rs_cargo"]["members"]
+            qc = next(member for member in members if member["name"] == "meth-qc")
+            self.assertEqual(qc["license"], "GPL-2.0-or-later")
+            self.assertFalse(qc["license_inherited_from_workspace"])
+            disposition = qc["license_disposition"]
+            self.assertTrue(disposition["verified"])
+            self.assertTrue(all(disposition["checks"].values()))
+            self.assertEqual(len(disposition["documents"]), 3)
+            for document in disposition["documents"]:
+                self.assertTrue(document["regular_file"])
+                self.assertTrue(document["matches_reviewed_text"])
+                self.assertEqual(document["sha256"], document["expected_sha256"])
+
+    def test_meth_qc_manifest_fault_injection(self) -> None:
+        mutations = (
+            ("wrong name", 'name = "meth-qc"', 'name = "other-crate"'),
+            ("wrong licence", 'license = "GPL-2.0-or-later"', 'license = "Apache-2.0"'),
+            ("missing licence", 'license = "GPL-2.0-or-later"', ""),
+            (
+                "inherited licence",
+                'license = "GPL-2.0-or-later"',
+                "license.workspace = true",
+            ),
+            (
+                "licence URL instead of explicit SPDX",
+                'license = "GPL-2.0-or-later"',
+                'license = "https://spdx.org/licenses/GPL-2.0-or-later.html"',
+            ),
+            ("publishable", "publish = false", "publish = true"),
+            ("implicit publishable default", "publish = false", ""),
+            ("unverified inherited publish", "publish = false", "publish.workspace = true"),
+            ("empty registry allowlist", "publish = false", "publish = []"),
+        )
+        for label, before, after in mutations:
+            with self.subTest(label=label), tempfile.TemporaryDirectory() as tmp:
+                root = _make_valid_repo(Path(tmp))
+                crate = _add_meth_qc(root)
+                manifest = crate / "Cargo.toml"
+                _write(manifest, manifest.read_text(encoding="utf-8").replace(before, after))
+                receipt = audit.run_audit(root)
+                self.assertFalse(receipt["all_checks_passed"])
+                self.assertFalse(receipt["metadata_consistency"]["all_licenses_consistent"])
+                self.assertIn("license_mismatch", [item["code"] for item in receipt["findings"]])
+
+    def test_meth_qc_wrong_path_cannot_claim_disposition(self) -> None:
+        for member in ("crates/renamed-qc", "crates/./meth-qc"):
+            with self.subTest(member=member), tempfile.TemporaryDirectory() as tmp:
+                root = _make_valid_repo(Path(tmp))
+                _add_meth_qc(root, member=member)
+                receipt = audit.run_audit(root)
+                self.assertFalse(receipt["all_checks_passed"])
+                self.assertFalse(receipt["metadata_consistency"]["all_licenses_consistent"])
+                self.assertTrue(
+                    any("exact_member_path" in item["detail"] for item in receipt["findings"])
+                )
+
+    def test_meth_qc_licensing_documents_fail_closed(self) -> None:
+        for rel in (
+            "tools/sesame-rs/crates/meth-qc/LICENSE",
+            "tools/sesame-rs/crates/meth-qc/NOTICE.md",
+            "LICENSES/GPL-2.0-or-later.txt",
+        ):
+            for mutation in ("missing", "empty", "truncated"):
+                with self.subTest(path=rel, mutation=mutation):
+                    with tempfile.TemporaryDirectory() as tmp:
+                        root = _make_valid_repo(Path(tmp))
+                        _add_meth_qc(root)
+                        path = root / rel
+                        if mutation == "missing":
+                            path.unlink()
+                        elif mutation == "empty":
+                            _write(path, "")
+                        else:
+                            _write(path, path.read_text(encoding="utf-8").splitlines()[0] + "\n")
+                        receipt = audit.run_audit(root)
+                        self.assertFalse(receipt["all_checks_passed"])
+                        self.assertFalse(receipt["metadata_consistency"]["all_licenses_consistent"])
+                        self.assertTrue(
+                            any(
+                                item["code"] == "license_mismatch" and item["path"] == rel
+                                for item in receipt["findings"]
+                            )
+                        )
+
+    def test_meth_qc_symlinked_licence_is_not_dedicated_text(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_valid_repo(Path(tmp))
+            crate = _add_meth_qc(root)
+            path = crate / "LICENSE"
+            path.unlink()
+            path.symlink_to(root / "LICENSES/GPL-2.0-or-later.txt")
+            receipt = audit.run_audit(root)
+            self.assertFalse(receipt["all_checks_passed"])
+            self.assertFalse(receipt["metadata_consistency"]["all_licenses_consistent"])
+
+    def test_other_workspace_crate_still_requires_apache(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = _make_valid_repo(Path(tmp))
+            _add_meth_qc(root)
+            _write(
+                root / "tools/sesame-rs/crates/meth-explicit/Cargo.toml",
+                '[package]\nname = "meth-explicit"\n'
+                'license = "GPL-2.0-or-later"\npublish = false\n',
+            )
+            receipt = audit.run_audit(root)
+            self.assertFalse(receipt["all_checks_passed"])
+            self.assertFalse(receipt["metadata_consistency"]["all_licenses_consistent"])
+            self.assertTrue(
+                any(
+                    item["code"] == "license_mismatch"
+                    and item["path"] == "tools/sesame-rs/crates/meth-explicit/Cargo.toml"
+                    for item in receipt["findings"]
+                )
+            )
 
     def test_fabricated_doi_detection(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
