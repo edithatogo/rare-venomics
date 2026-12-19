@@ -26,6 +26,11 @@ class TestSilverFeatureLake(unittest.TestCase):
         self.assertEqual(plan["hub_repository"], "edithatogo/rare-omics-atlas")
         self.assertGreaterEqual(plan["table_count"], 20)
         self.assertTrue(plan["zero_local_retention"])
+        for table in plan["tables"]:
+            self.assertIsNone(table["duckdb_sample_query"])
+            self.assertFalse(table["publication_verified"])
+            self.assertFalse(table["scientific_admission"])
+            self.assertEqual(table["feature_types"]["dataset_id"], "string")
         for mod in (
             "methylation",
             "expression",
@@ -49,6 +54,13 @@ class TestSilverFeatureLake(unittest.TestCase):
             "gene_symbol": "KMT2D",
         }
         sfl.validate_silver_record("methylation", valid_rec, schemas)
+        for number in (True, -0.1, 1.01, "0.42", float("nan"), float("inf")):
+            with self.subTest(number=number), self.assertRaises(ValueError):
+                sfl.validate_silver_record(
+                    "methylation", {**valid_rec, "beta_value": number}, schemas
+                )
+        with self.assertRaisesRegex(ValueError, "Unexpected"):
+            sfl.validate_silver_record("methylation", {**valid_rec, "extra": [1]}, schemas)
 
         with self.assertRaisesRegex(ValueError, "Unsupported Silver modality"):
             sfl.validate_silver_record("unknown_mod", valid_rec, schemas)
@@ -61,6 +73,31 @@ class TestSilverFeatureLake(unittest.TestCase):
 
         with self.assertRaisesRegex(ValueError, "non-empty string"):
             sfl.validate_silver_record("methylation", {**valid_rec, "gene_symbol": "  "}, schemas)
+
+    def test_scalar_contracts_and_commit_bound_queries(self):
+        schemas = sfl.load_silver_schemas()
+        row = dict(dataset_id="a", cohort_id="b", phenotype_id="c", denominator=2, count=0)
+        sfl.validate_silver_record("clinical_aggregate", row, schemas)
+        for invalid in (False, 1.5, 3, -1, 2**63):
+            with self.assertRaises(ValueError):
+                sfl.validate_silver_record("clinical_aggregate", {**row, "count": invalid}, schemas)
+        for columns in (["undefined"], ["dataset_id", "dataset_id"]):
+            with self.assertRaises(ValueError):
+                sfl.table_types({"columns": columns}, "columns", schemas)
+        with self.assertRaisesRegex(ValueError, "boolean"):
+            sfl.validate_silver_record(
+                "proteomics",
+                dict(dataset_id="a", sample_id="b", taxon_id="c", venom_gland_flag=1),
+                schemas,
+                table="sample_metadata_columns",
+            )
+        rev = "a" * 40
+        query = sfl.pinned_feature_query("methylation", "synthetic", rev)
+        self.assertIn(f"@{rev}/silver/methylation/synthetic/features.parquet", query)
+        self.assertTrue(query.endswith("LIMIT 100"))
+        for args in (("m", "x", "main"), ("m", "a/b", rev), ("x'", "b", rev)):
+            with self.assertRaises(ValueError):
+                sfl.pinned_feature_query(*args)
 
     def test_cli_and_malformed_schema_branches(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -165,6 +202,14 @@ class TestSilverFeatureLake(unittest.TestCase):
             multi_plan = sfl.plan_silver_layers(fake)
             self.assertIn("DS-UNRESOLVED", multi_plan["unresolved_datasets"])
             self.assertGreaterEqual(multi_plan["table_count"], 5)
+            dispositions = fake / "research/experiments/source-dispositions.json"
+            original = dispositions.read_text()
+            duplicate = json.loads(original)
+            duplicate["datasets"].append({"accession": "DS_METH", "modality": "methylation"})
+            dispositions.write_text(json.dumps(duplicate))
+            with self.assertRaisesRegex(ValueError, "Ambiguous"):
+                sfl.plan_silver_layers(fake)
+            dispositions.write_text(original)
             self.assertEqual(
                 set(multi_plan["modality_counts"].keys()),
                 {
