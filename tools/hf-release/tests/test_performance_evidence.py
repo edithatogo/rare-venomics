@@ -100,19 +100,156 @@ def fixture():
 
 
 def provider_run(source):
-    return {
+    result = {
         "id": source["run_id"],
         "run_attempt": source["run_attempt"],
         "workflow_id": source["workflow_id"],
         "path": source["workflow_path"],
         "head_sha": source["source_revision"],
         "head_branch": "main",
-        "event": "push",
+        "event": source.get("event", "push"),
         "status": "completed",
         "conclusion": source["conclusion"],
         "repository": {"id": source["repository_id"], "full_name": source["repository"]},
         "head_repository": {"id": source["repository_id"], "full_name": source["repository"]},
     }
+    if "created_at" in source:
+        result["created_at"] = source["created_at"]
+    return result
+
+
+def scheduled_source(kind="lm_window_v1"):
+    plan, source, _files, _zipped = fixture()
+    role = "window" if kind == "lm_window_v1" else "cohort"
+    created = "2027-01-03T03:17:00Z" if role == "window" else "2026-12-20T03:17:00Z"
+    source.update(
+        repository="edithatogo/limma-rust",
+        repository_id=1467383364,
+        workflow_path=".github/workflows/performance-qualification.yml",
+        workflow_id=evidence.LM_WORKFLOW_ID,
+        format=kind,
+        block=None,
+        artifact_name=f"limma-performance-{role}-123-1",
+        event="schedule",
+        created_at=created,
+        zip_members={},
+    )
+    return plan, source
+
+
+def scheduled_cohort(source):
+    return {
+        "identity": evidence.lm_identity(source),
+        "speedup_claim": False,
+        "scientific_admission": False,
+        "acceptance_authorized": False,
+        "maintenance": {
+            "window": copy.deepcopy(evidence.LM_WINDOW),
+            "event": "schedule",
+            "observed_at": source["created_at"],
+            "closure": {
+                name: "c" * 64 for name in ("producer_pin", "protocol", "oracle", "source")
+            },
+        },
+    }
+
+
+def window_run(run_id=1000, created_at="2026-12-20T03:17:00Z", **changes):
+    _plan, source = scheduled_source("lm_cohort_v1")
+    run = provider_run(source)
+    run.update(id=run_id, created_at=created_at, **changes)
+    return run
+
+
+def cohort_for_run(run):
+    _plan, source = scheduled_source("lm_cohort_v1")
+    source.update(
+        run_id=run["id"],
+        run_attempt=run["run_attempt"],
+        source_revision=run["head_sha"],
+        created_at=run["created_at"],
+    )
+    return scheduled_cohort(source)
+
+
+def window_fixture(runs=None, cohorts=None):
+    plan, source = scheduled_source()
+    source["conclusion"] = "failure"
+    runs = [window_run()] if runs is None else runs
+    cohorts = {} if cohorts is None else cohorts
+    runs = sorted(runs, key=lambda run: (run["created_at"], run["id"]))
+    history = evidence.WINDOW_HISTORY
+    files = {
+        f"{history}/provider-runs.json": evidence.canonical(
+            {"total_count": len(runs), "workflow_runs": runs}
+        ),
+        f"{history}/artifact-requests.tsv": "".join(
+            f"{run['id']}\t{run['run_attempt']}\n" for run in runs
+        ).encode("ascii"),
+    }
+    rows = []
+    days = {}
+    qualified = set()
+    for run in runs:
+        prefix = f"{history}/run-{run['id']}"
+        cohort = cohorts.get(run["id"])
+        files[f"{prefix}/download.log"] = b"" if cohort is not None else b"download failed\n"
+        files[f"{prefix}/download-exit.txt"] = b"0\n" if cohort is not None else b"1\n"
+        if cohort is not None:
+            files[f"{prefix}/cohort.json"] = evidence.canonical(cohort)
+            files[f"{prefix}/provider-jobs.json"] = b"{}\n"
+            files[f"{prefix}/provider-jobs.raw.json"] = b"{}\n"
+        day = run["created_at"][:10]
+        days.setdefault(day, []).append(run["id"])
+        holds = [] if cohort is not None else ["missing_or_expired_cohort_artifact"]
+        if not holds:
+            qualified.add(day)
+        rows.append(
+            {
+                "run_id": str(run["id"]),
+                "run_attempt": run["run_attempt"],
+                "day": day,
+                "expected_blocks": [0, 1, 2, 3, 4, 5],
+                "holds": holds,
+            }
+        )
+    start = evidence.utc_timestamp(evidence.LM_WINDOW["start_inclusive"])
+    expected = [
+        (start + evidence.timedelta(days=index)).date().isoformat() for index in range(14)
+    ]
+    report = {
+        "schema_version": 1,
+        "window": copy.deepcopy(evidence.LM_WINDOW),
+        "identity": evidence.lm_identity(source),
+        "event": "schedule",
+        "assessed_at": "2027-01-03T04:00:00Z",
+        "status": "held",
+        "holds": ["original_observation_holds"],
+        "expected_dates": expected,
+        "missing_elapsed_dates": [day for day in expected if day not in days],
+        "pending_dates": [],
+        "same_day_repeats": {day: ids for day, ids in days.items() if len(ids) > 1},
+        "provider_runs_retained": len(runs),
+        "distinct_observation_days": len(days),
+        "qualified_distinct_days": sorted(qualified),
+        "observations": rows,
+        "source_anchor_run_id": str(runs[0]["id"]) if runs else None,
+        "source_anchor_revision": runs[0]["head_sha"] if runs else None,
+        "speedup_claim": False,
+        "acceptance_authorized": False,
+        "scientific_admission": False,
+        "durable_retention_verified": False,
+        "frontier_maturity_certified": False,
+        "rollback": "Stop this observation window; preserve all attempts.",
+    }
+    files[f"{evidence.WINDOW_ASSESSMENT}/window-assessment.json"] = evidence.canonical(report)
+    source["zip_members"] = {name: len(raw) for name, raw in files.items()}
+    return plan, source, files, report
+
+
+def refresh_window(source, files, report):
+    files[f"{evidence.WINDOW_ASSESSMENT}/window-assessment.json"] = evidence.canonical(report)
+    source["zip_members"] = {name: len(raw) for name, raw in files.items()}
 
 
 def unpack(root, files):
@@ -206,7 +343,7 @@ class ContractTests(unittest.TestCase):
             repository="edithatogo/limma-rust",
             repository_id=1467383364,
             workflow_path=".github/workflows/performance-qualification.yml",
-            workflow_id=987,
+            workflow_id=evidence.LM_WORKFLOW_ID,
             format="lm_block_v1",
             block=0,
             artifact_name="limma-performance-block-0-123-1",
@@ -293,6 +430,418 @@ class ContractTests(unittest.TestCase):
                 pin["files"] = files[:-1]
                 with self.assertRaises(evidence.pub.ReleaseError):
                     evidence.inherited_verifier(root, root / "verifier")
+
+
+class ScheduledEvidenceTests(unittest.TestCase):
+    def test_explicit_schedule_pins_preserve_original_events_and_times(self):
+        for kind in ("lm_cohort_v1", "lm_block_v1"):
+            plan, source = scheduled_source(kind)
+            if kind == "lm_block_v1":
+                source.update(block=5, artifact_name="limma-performance-block-5-123-1")
+            source["zip_members"] = {name: 1 for name in evidence.allowed_members(source)}
+            self.assertEqual(evidence.read_plan(evidence.canonical(plan)), plan)
+            value = provider_run(source)
+            evidence.validate_run(value, source)
+            for field, changed in (
+                ("event", "push"),
+                ("created_at", "2026-12-20T03:17:01Z"),
+                ("run_attempt", 2),
+                ("head_sha", "c" * 40),
+                ("head_branch", "draft"),
+                ("workflow_id", 1),
+            ):
+                with self.subTest(kind=kind, field=field):
+                    with self.assertRaises(evidence.pub.ReleaseError):
+                        evidence.validate_run({**value, field: changed}, source)
+            value.pop("created_at")
+            with self.assertRaises(evidence.pub.ReleaseError):
+                evidence.validate_run(value, source)
+
+    def test_unreviewed_events_windows_and_assessment_identity_fail(self):
+        plan, source, _files, _report = window_fixture([])
+        mutations = [
+            lambda p: p["artifacts"][0].pop("created_at"),
+            lambda p: p["artifacts"][0].pop("event"),
+            lambda p: p["artifacts"][0].update(event="push"),
+            lambda p: p["artifacts"][0].update(event="pull_request"),
+            lambda p: p["artifacts"][0].update(event="workflow_dispatch"),
+            lambda p: p["artifacts"][0].update(created_at="2027-01-02T23:59:59Z"),
+            lambda p: p["artifacts"][0].update(created_at="2027-01-04T00:00:00Z"),
+            lambda p: p["artifacts"][0].update(created_at="2028-01-03T03:17:00Z"),
+            lambda p: p["artifacts"][0].update(created_at="2027-01-03T03:17:00+00:00"),
+            lambda p: p["artifacts"][0].update(workflow_id=1),
+            lambda p: p["artifacts"][0].update(worker_schema_verification="executed"),
+            lambda p: p["artifacts"][0].update(artifact_name="limma-performance-window-123-2"),
+        ]
+        for mutation in mutations:
+            changed = copy.deepcopy(plan)
+            mutation(changed)
+            with self.subTest(source=changed["artifacts"][0]):
+                with self.assertRaises((ValueError, evidence.pub.ReleaseError)):
+                    evidence.read_plan(evidence.canonical(changed))
+        for created in ("2026-12-19T23:59:59Z", "2027-01-03T00:00:00Z"):
+            _plan, cohort = scheduled_source("lm_cohort_v1")
+            cohort["created_at"] = created
+            with self.assertRaises(evidence.pub.ReleaseError):
+                evidence.source_event(cohort)
+        _plan, legacy, _files, _zip = fixture()
+        legacy["event"] = "schedule"
+        with self.assertRaises(evidence.pub.ReleaseError):
+            evidence.source_event(legacy)
+        self.assertEqual(evidence.source_event(source), "schedule")
+
+    def test_scheduled_cohort_keeps_its_window_closure_and_nonadmission(self):
+        _plan, source = scheduled_source("lm_cohort_v1")
+        original = scheduled_cohort(source)
+        evidence.validate_lm_cohort(original, source)
+        mutations = [
+            lambda p: p.update(speedup_claim=True),
+            lambda p: p["identity"].update(run_attempt="2"),
+            lambda p: p["maintenance"].update(event="push"),
+            lambda p: p["maintenance"]["window"].update(automatic_extension=True),
+            lambda p: p["maintenance"]["window"].update(automatic_extension=0),
+            lambda p: p["maintenance"].update(observed_at="2026-12-19T23:59:59Z"),
+            lambda p: p["maintenance"]["closure"].pop("oracle"),
+            lambda p: p["maintenance"]["closure"].update(protocol="not-a-digest"),
+        ]
+        for mutation in mutations:
+            changed = copy.deepcopy(original)
+            mutation(changed)
+            with self.subTest(cohort=changed):
+                with self.assertRaises((ValueError, evidence.pub.ReleaseError)):
+                    evidence.validate_lm_cohort(changed, source)
+
+    def test_closed_window_member_limit_389_and_existing_limits_remain(self):
+        plan, source = scheduled_source()
+        source.update(record_state="failed_partial", worker_schema_verification="unavailable")
+        source["zip_members"] = {
+            name: 1 for name in evidence.WINDOW_CORE | evidence.WINDOW_FAILURES
+        }
+        source["zip_members"].update(
+            {
+                f"{evidence.WINDOW_HISTORY}/run-{run_id}/{leaf}": 1
+                for run_id in range(1, 65)
+                for leaf in evidence.WINDOW_RUN_LEAVES
+            }
+        )
+        self.assertEqual(len(source["zip_members"]), 389)
+        evidence.read_plan(evidence.canonical(plan))
+        source["zip_members"]["unexpected.txt"] = 1
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "invalid member inventory"):
+            evidence.read_plan(evidence.canonical(plan))
+        source["zip_members"] = {
+            f"{evidence.WINDOW_HISTORY}/run-{run_id}/download.log": 0
+            for run_id in range(1, 66)
+        } | {f"{evidence.WINDOW_ASSESSMENT}/failure.json": 1}
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "run count exceeds"):
+            evidence.read_plan(evidence.canonical(plan))
+        source.update(
+            format="lm_cohort_v1",
+            created_at="2026-12-20T03:17:00Z",
+            artifact_name="limma-performance-cohort-123-1",
+            zip_members={f"member-{index}": 1 for index in range(129)},
+        )
+        with self.assertRaisesRegex(evidence.pub.ReleaseError, "invalid member inventory"):
+            evidence.read_plan(evidence.canonical(plan))
+
+    def test_only_named_empty_text_is_allowed_and_byte_caps_do_not_change(self):
+        plan, source, _files, _report = window_fixture([])
+        self.assertEqual(
+            source["zip_members"][f"{evidence.WINDOW_HISTORY}/artifact-requests.tsv"], 0
+        )
+        evidence.read_plan(evidence.canonical(plan))
+        mutations = [
+            lambda p: p["artifacts"][0]["zip_members"].update({"unexpected.json": 1}),
+            lambda p: p["artifacts"][0]["zip_members"].update(
+                {f"{evidence.WINDOW_HISTORY}/run-1/../cohort.json": 1}
+            ),
+            lambda p: p["artifacts"][0]["zip_members"].update(
+                {f"{evidence.WINDOW_HISTORY}/provider-runs.json": 0}
+            ),
+            lambda p: p["artifacts"][0]["zip_members"].update(
+                {f"{evidence.WINDOW_ASSESSMENT}/window-assessment.json": 0}
+            ),
+            lambda p: p["artifacts"][0]["zip_members"].update(
+                {f"{evidence.WINDOW_HISTORY}/provider-runs.json": evidence.MAX_MEMBER + 1}
+            ),
+            lambda p: p["artifacts"][0].update(size_bytes=evidence.MAX_ARCHIVE + 1),
+        ]
+        for mutation in mutations:
+            changed = copy.deepcopy(plan)
+            mutation(changed)
+            with self.subTest(source=changed["artifacts"][0]):
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.read_plan(evidence.canonical(changed))
+        with patch.object(evidence, "MAX_UNPACKED", 1):
+            with self.assertRaisesRegex(evidence.pub.ReleaseError, "unpacked evidence"):
+                evidence.read_plan(evidence.canonical(plan))
+
+    def test_provider_inventory_is_complete_bounded_and_source_bound(self):
+        good = {"total_count": 1, "workflow_runs": [window_run()]}
+        self.assertEqual(evidence.window_provider_runs(good), good["workflow_runs"])
+        mutations = [
+            lambda p: p.update(total_count=2),
+            lambda p: p.update(total_count=True),
+            lambda p: p.update(total_count=65, workflow_runs=[window_run(i) for i in range(1, 66)]),
+            lambda p: p.update(total_count=2, workflow_runs=p["workflow_runs"] * 2),
+            lambda p: p["workflow_runs"][0].update(id=0),
+            lambda p: p["workflow_runs"][0].update(run_attempt=True),
+            lambda p: p["workflow_runs"][0].update(event="push"),
+            lambda p: p["workflow_runs"][0].update(head_branch="draft"),
+            lambda p: p["workflow_runs"][0].update(path="other.yml"),
+            lambda p: p["workflow_runs"][0].update(workflow_id=1),
+            lambda p: p["workflow_runs"][0].update(head_sha="0" * 40),
+            lambda p: p["workflow_runs"][0].update(created_at="2027-01-03T00:00:00Z"),
+            lambda p: p["workflow_runs"][0]["head_repository"].update(id=1),
+        ]
+        for mutation in mutations:
+            changed = copy.deepcopy(good)
+            mutation(changed)
+            with self.subTest(inventory=changed):
+                with self.assertRaises((ValueError, evidence.pub.ReleaseError)):
+                    evidence.window_provider_runs(changed)
+
+    def test_failures_duplicates_and_empty_histories_remain_diagnostic(self):
+        histories = [
+            [],
+            [window_run(conclusion="failure"), window_run(1001, run_attempt=2)],
+            [window_run(status="in_progress", conclusion=None)],
+        ]
+        for runs in histories:
+            plan, source, files, report = window_fixture(runs)
+            evidence.read_plan(evidence.canonical(plan))
+            with self.subTest(runs=runs), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                self.assertEqual(evidence.validate_contents(root, source), [])
+                report_path = root / evidence.WINDOW_ASSESSMENT / "window-assessment.json"
+                original = report_path.read_bytes()
+                response = subprocess.CompletedProcess([], 0, b'{"records":[]}', b"")
+                with patch.object(evidence.subprocess, "run", return_value=response):
+                    checked = evidence.verify_bundle(
+                        root,
+                        source,
+                        root / "tools",
+                        Path(sys.executable),
+                        {"repository": "edithatogo/repository-standards", "revision": PARENT},
+                    )
+                self.assertFalse(checked["measurement_complete"])
+                self.assertFalse(checked["scientific_admission"])
+                self.assertFalse(checked["performance_acceptance"])
+                self.assertFalse(checked["frontier_maturity_certified"])
+                self.assertFalse(checked["window_assessment_recomputed"])
+                self.assertEqual(
+                    checked["research_envelope_validation"], "not_applicable_diagnostic_window"
+                )
+                self.assertEqual(checked["checks"], [])
+                self.assertEqual(original, evidence.canonical(report))
+                self.assertEqual(
+                    (root / evidence.WINDOW_ASSESSMENT / "window-assessment.json").read_bytes(),
+                    original,
+                )
+
+    def test_failed_operations_keep_explicit_outcomes_without_fabricated_reports(self):
+        for include_inventory in (False, True):
+            plan, source, files, _report = window_fixture([])
+            files.pop(f"{evidence.WINDOW_ASSESSMENT}/window-assessment.json")
+            if not include_inventory:
+                files = {}
+            files[f"{evidence.WINDOW_ASSESSMENT}/failure.json"] = evidence.canonical(
+                {"status": "failed", "reason": "ValueError", "acceptance_authorized": False}
+            )
+            source.update(
+                record_state="failed_partial",
+                worker_schema_verification="unavailable",
+                zip_members={name: len(raw) for name, raw in files.items()},
+            )
+            evidence.read_plan(evidence.canonical(plan))
+            with tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                self.assertEqual(evidence.validate_contents(root, source), [])
+                failure = root / evidence.WINDOW_ASSESSMENT / "failure.json"
+                failure.write_text('{"status":"failed","acceptance_authorized":true}')
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.validate_contents(root, source)
+
+    def test_changed_assessment_identity_or_denominator_is_rejected(self):
+        _plan, original_source, original_files, original_report = window_fixture(
+            [window_run(), window_run(1001)]
+        )
+        mutations = [
+            lambda p: p["identity"].update(run_attempt="2"),
+            lambda p: p.update(event="push"),
+            lambda p: p["window"].update(automatic_extension=True),
+            lambda p: p["window"].update(automatic_extension=0),
+            lambda p: p.update(scientific_admission=True),
+            lambda p: p.update(frontier_maturity_certified=True),
+            lambda p: p.update(assessed_at="2027-01-03T03:16:59Z"),
+            lambda p: p.update(assessed_at="2027-01-04T00:00:00Z"),
+            lambda p: p.update(provider_runs_retained=1),
+            lambda p: p["observations"].pop(),
+            lambda p: p["observations"][0].update(run_id="wrong"),
+            lambda p: p["observations"][0].update(run_attempt=True),
+            lambda p: p["observations"][0].update(expected_blocks=[False, 1, 2, 3, 4, 5]),
+            lambda p: p["observations"][0].update(holds=[False]),
+            lambda p: p.update(source_anchor_run_id="1001"),
+            lambda p: p.update(source_anchor_revision="c" * 40),
+            lambda p: p.update(qualified_distinct_days=["2026-12-20"]),
+            lambda p: p.update(distinct_observation_days=2),
+            lambda p: p.update(expected_dates=[]),
+            lambda p: p.update(missing_elapsed_dates=[]),
+            lambda p: p.update(pending_dates=["2027-01-02"]),
+            lambda p: p.update(same_day_repeats={}),
+            lambda p: p.update(status="observation_window_complete", holds=[]),
+            lambda p: p.update(holds=[False]),
+        ]
+        for mutation in mutations:
+            source, files, report = (
+                copy.deepcopy(value)
+                for value in (original_source, original_files, original_report)
+            )
+            mutation(report)
+            refresh_window(source, files, report)
+            with self.subTest(report=report), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                with self.assertRaises((ValueError, evidence.pub.ReleaseError)):
+                    evidence.validate_contents(root, source)
+
+    def test_missing_history_and_invalid_download_outcomes_cannot_disappear(self):
+        for kind in ("requests", "run", "outcome", "negative", "oversized", "noninteger"):
+            _plan, source, files, report = window_fixture()
+            prefix = f"{evidence.WINDOW_HISTORY}/run-1000"
+            if kind == "requests":
+                files[f"{evidence.WINDOW_HISTORY}/artifact-requests.tsv"] = b"1001\t1\n"
+            elif kind == "run":
+                files = {name: raw for name, raw in files.items() if not name.startswith(prefix)}
+            elif kind == "outcome":
+                files.pop(f"{prefix}/download-exit.txt")
+            else:
+                files[f"{prefix}/download-exit.txt"] = {
+                    "negative": b"-1\n",
+                    "oversized": b"256\n",
+                    "noninteger": b"unknown\n",
+                }[kind]
+            refresh_window(source, files, report)
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.validate_contents(root, source)
+
+    def test_failed_or_partial_download_is_preserved_but_never_qualified(self):
+        run = window_run()
+        for kind in ("exit", "partial", "malformed", "invalid-jobs", "identity", "future"):
+            _plan, source, files, report = window_fixture(
+                [run], {run["id"]: cohort_for_run(run)}
+            )
+            prefix = f"{evidence.WINDOW_HISTORY}/run-1000"
+            if kind == "exit":
+                files[f"{prefix}/download-exit.txt"] = b"1\n"
+            elif kind == "partial":
+                files.pop(f"{prefix}/provider-jobs.raw.json")
+            elif kind == "malformed":
+                files[f"{prefix}/cohort.json"] = b"malformed JSON\n"
+            elif kind == "invalid-jobs":
+                files[f"{prefix}/provider-jobs.json"] = b"[]\n"
+            else:
+                cohort = evidence.document(files[f"{prefix}/cohort.json"])
+                if kind == "identity":
+                    cohort["identity"]["run_attempt"] = "2"
+                else:
+                    cohort["maintenance"]["observed_at"] = "2027-01-03T05:00:00Z"
+                files[f"{prefix}/cohort.json"] = evidence.canonical(cohort)
+            refresh_window(source, files, report)
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                with self.assertRaises((ValueError, evidence.pub.ReleaseError)):
+                    evidence.validate_contents(root, source)
+                report["observations"][0]["holds"] = ["original_failed_observation"]
+                report["qualified_distinct_days"] = []
+                refresh_window(source, files, report)
+                unpack(root, files)
+                self.assertEqual(evidence.validate_contents(root, source), [])
+
+    def test_source_failure_rerun_or_missing_cohort_cannot_be_qualified(self):
+        runs = [window_run(), window_run(1001, "2026-12-21T03:17:00Z")]
+        for kind in ("provider", "attempt", "source", "missing"):
+            changed = copy.deepcopy(runs)
+            if kind == "provider":
+                changed[1]["conclusion"] = "failure"
+            elif kind == "attempt":
+                changed[1]["run_attempt"] = 2
+            elif kind == "source":
+                changed[1]["head_sha"] = "c" * 40
+            cohorts = {} if kind == "missing" else {1001: cohort_for_run(changed[1])}
+            _plan, source, files, report = window_fixture(changed, cohorts)
+            report["observations"][1]["holds"] = []
+            report["qualified_distinct_days"] = ["2026-12-21"]
+            refresh_window(source, files, report)
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                with self.assertRaises(evidence.pub.ReleaseError):
+                    evidence.validate_contents(root, source)
+
+    def test_full_denominator_cannot_hide_unqualified_or_held_observations(self):
+        start = evidence.utc_timestamp(evidence.LM_WINDOW["start_inclusive"])
+        runs = [
+            window_run(
+                1000 + index,
+                (start + evidence.timedelta(days=index)).strftime("%Y-%m-%dT03:17:00Z"),
+            )
+            for index in range(14)
+        ]
+        for held_count in (1, 14):
+            _plan, source, files, report = window_fixture(
+                runs, {run["id"]: cohort_for_run(run) for run in runs}
+            )
+            report.update(status="observation_window_complete", holds=[])
+            for row in report["observations"][:held_count]:
+                row["holds"] = ["original_observation_hold"]
+            report["qualified_distinct_days"] = [
+                row["day"] for row in report["observations"] if not row["holds"]
+            ]
+            refresh_window(source, files, report)
+            with self.subTest(held_count=held_count), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                unpack(root, files)
+                with self.assertRaisesRegex(evidence.pub.ReleaseError, "observation denominator"):
+                    evidence.validate_contents(root, source)
+
+    def test_structurally_complete_report_does_not_certify_maturity(self):
+        start = evidence.utc_timestamp(evidence.LM_WINDOW["start_inclusive"])
+        runs = [
+            window_run(
+                1000 + index,
+                (start + evidence.timedelta(days=index)).strftime("%Y-%m-%dT03:17:00Z"),
+            )
+            for index in range(14)
+        ]
+        _plan, source, files, report = window_fixture(
+            runs, {run["id"]: cohort_for_run(run) for run in runs}
+        )
+        report.update(status="observation_window_complete", holds=[])
+        source["conclusion"] = "success"
+        refresh_window(source, files, report)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            unpack(root, files)
+            response = subprocess.CompletedProcess([], 0, b'{"records":[]}', b"")
+            with patch.object(evidence.subprocess, "run", return_value=response):
+                checked = evidence.verify_bundle(
+                    root,
+                    source,
+                    root / "tools",
+                    Path(sys.executable),
+                    {"repository": "edithatogo/repository-standards", "revision": PARENT},
+                )
+            self.assertFalse(checked["frontier_maturity_certified"])
+            self.assertFalse(checked["measurement_complete"])
+            self.assertFalse(checked["window_assessment_recomputed"])
+            self.assertEqual(checked["checks"], [])
 
 
 class BundleTests(unittest.TestCase):

@@ -491,3 +491,38 @@ The residual work is now evidence-driven: receive the integrated candidate;
 inspect actual profiles; qualify a justified optimisation; retain the complete
 second-consumer cohort through the trusted publisher; observe the declared
 window; and independently review supported-domain release readiness.
+
+### First observed native diagnostic targets
+
+The native stages of
+[run 50468413564](https://github.com/edithatogo/rare-venomics/actions/runs/50468413564)
+executed on candidate `20067d8aec1bc525642f85a0a4e890e935d07159`.
+Artifact `17301977424` is 236,131 bytes with SHA-256
+`6af006349df426c8bdb6d8a76524b66e478e0b1033459e0b3d742ffb0450bb31`.
+The complete job failed later because the R image lacked GNU time; that
+failure remains recorded. The following observations concern only its
+completed native diagnostic stages and invented workloads.
+
+| Workload | Instructions | Diagnostic target |
+| --- | ---: | --- |
+| Enrichment, 1,024 CpGs | 18,237,315 | Probe mapping: 50.25% inclusive |
+| Detection, 10,000 loci | 83,290,902 | Table parsing: 38.58% inclusive |
+| Detection, 100,000 loci | 812,834,132 | Parsing: 39.58%; writing: 26.95% |
+
+Callgrind percentages are inclusive of child calls; overlapping categories
+must not be added as independent costs. These measurements identify work
+inside these commands, not an R-versus-Rust performance comparison.
+
+At 100,000 loci, DHAT observed 71,798,779 total allocated bytes over 1,200,413
+heap blocks. Total allocation is not live memory or peak RSS. Enrichment
+allocated 907,077 bytes over 12,697 heap blocks and copied 219,918 bytes.
+The independent positive control observed at least its declared 32 MiB
+allocation and 16 MiB copy, and output comparisons passed under each profiler.
+
+The first optimisation candidates are fewer per-field allocations in the
+fixture transport, buffered output, and reuse of deterministic probe/gene
+indices. Preserve the existing numerical order and independent reference.
+Compare a frozen baseline with the proposed change using complete output
+identities and the uninstrumented paired protocol before accepting it.
+These observations do not activate a new whole-library port or establish a
+production bottleneck.

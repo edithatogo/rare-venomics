@@ -4,10 +4,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import subprocess
 import sys
 import time
 import zipfile
+from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import TYPE_CHECKING, Any, cast
 
@@ -61,6 +63,45 @@ LM_COMMON = {
 }
 CASES = ("complete", "missing")
 MODES = ("normal", "slowdown", "wrong-output", "skipped-work")
+
+LM_WORKFLOW_ID = 460200785
+LM_WINDOW: dict[str, Any] = {
+    "schema_version": 1,
+    "id": "lm02-performance-observation-20261220-v1",
+    "start_inclusive": "2026-12-20T00:00:00Z",
+    "end_exclusive": "2027-01-03T00:00:00Z",
+    "calendar": "UTC",
+    "minimum_distinct_observation_days": 10,
+    "maximum_scheduled_cohorts": 14,
+    "temporary_artifact_retention_days": 30,
+    "expected_blocks_per_cohort": [0, 1, 2, 3, 4, 5],
+    "source_anchor": "earliest_provider_assigned_window_run_including_failures",
+    "automatic_extension": False,
+}
+WINDOW_HISTORY = "performance-window-history"
+WINDOW_ASSESSMENT = "performance-window-assessment"
+WINDOW_CORE = {
+    f"{WINDOW_HISTORY}/provider-runs.json",
+    f"{WINDOW_HISTORY}/artifact-requests.tsv",
+    f"{WINDOW_ASSESSMENT}/window-assessment.json",
+}
+WINDOW_FAILURES = {
+    f"{WINDOW_HISTORY}/failure.json",
+    f"{WINDOW_ASSESSMENT}/failure.json",
+}
+WINDOW_RUN_LEAVES = {
+    "download.log",
+    "download-exit.txt",
+    "cohort.json",
+    "provider-jobs.json",
+    "provider-jobs.raw.json",
+    "failure.json",
+}
+WINDOW_RUN_MEMBER = re.compile(r"performance-window-history/run-([1-9][0-9]*)/([^/]+)")
+MAX_WINDOW_RUNS = 64
+MAX_WINDOW_MEMBERS = len(WINDOW_CORE) + len(WINDOW_FAILURES) + MAX_WINDOW_RUNS * len(
+    WINDOW_RUN_LEAVES
+)
 CODE = [
     PLAN,
     PIN,
@@ -89,6 +130,60 @@ def document(raw: bytes) -> Record:
     return result
 
 
+def utc_timestamp(value: Any) -> datetime:
+    require(
+        type(value) is str
+        and re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", value) is not None,
+        "invalid provider timestamp",
+    )
+    return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=UTC)
+
+
+def source_event(source: Record) -> str:
+    event = source.get("event", "push")
+    require(event in ("push", "schedule"), "unreviewed producer event")
+    if "created_at" in source:
+        utc_timestamp(source["created_at"])
+    if event == "schedule":
+        require(
+            source["repository"] == "edithatogo/limma-rust"
+            and source["workflow_id"] == LM_WORKFLOW_ID,
+            "scheduled producer differs",
+        )
+        created = utc_timestamp(source.get("created_at"))
+        first = utc_timestamp(LM_WINDOW["start_inclusive"])
+        last = utc_timestamp(LM_WINDOW["end_exclusive"])
+        if source["format"] == "lm_window_v1":
+            require(last <= created < last + timedelta(days=1), "assessment date differs")
+        else:
+            require(first <= created < last, "scheduled cohort outside frozen window")
+    else:
+        require(source["format"] != "lm_window_v1", "assessment requires its scheduled run")
+    return cast(str, event)
+
+
+def lm_identity(source: Record) -> Record:
+    return {
+        "repository": source["repository"],
+        "source_revision": source["source_revision"],
+        "run_id": str(source["run_id"]),
+        "run_attempt": str(source["run_attempt"]),
+    }
+
+
+def window_run_members(source: Record) -> dict[str, tuple[int, str]]:
+    result: dict[str, tuple[int, str]] = {}
+    for name in cast(dict[str, Any], source["zip_members"]):
+        match = WINDOW_RUN_MEMBER.fullmatch(name)
+        if match is not None and match[2] in WINDOW_RUN_LEAVES:
+            result[name] = (int(match[1]), match[2])
+    require(
+        len({run_id for run_id, _ in result.values()}) <= MAX_WINDOW_RUNS,
+        "window member run count exceeds bound",
+    )
+    return result
+
+
 def allowed_members(source: Record) -> set[str]:
     kind = source["format"]
     if kind == "rv_canary_v1":
@@ -96,6 +191,10 @@ def allowed_members(source: Record) -> set[str]:
             {"research-verification.json"}
             if source["worker_schema_verification"] == "executed"
             else set()
+        )
+    if kind == "lm_window_v1":
+        return WINDOW_CORE | set(window_run_members(source)) | (
+            WINDOW_FAILURES if source["record_state"] == "failed_partial" else set()
         )
     if kind == "lm_block_v1":
         prefix = f"block-{source['block']}/"
@@ -164,7 +263,11 @@ def read_plan(raw: bytes) -> Record:
         "zip_members",
     }
     for source in sources:
-        require(set(source) == fields, "unknown or missing artifact field")
+        require(
+            fields <= set(source) <= fields | {"event", "created_at"},
+            "unknown or missing artifact field",
+        )
+        event = source_event(source)
         for key in (
             "repository_id",
             "workflow_id",
@@ -191,7 +294,8 @@ def read_plan(raw: bytes) -> Record:
         )
         if source["format"] == "rv_canary_v1":
             require(
-                source["repository"] == gate.REPOSITORY
+                event == "push"
+                and source["repository"] == gate.REPOSITORY
                 and source["repository_id"] == gate.REPOSITORY_ID
                 and source["workflow_path"] == ".github/workflows/native-methylaid-qc.yml"
                 and source["workflow_id"] == 441936482
@@ -204,7 +308,8 @@ def read_plan(raw: bytes) -> Record:
                 source["repository"] == "edithatogo/limma-rust"
                 and source["repository_id"] == 1467383364
                 and source["workflow_path"] == ".github/workflows/performance-qualification.yml"
-                and source["format"] in ("lm_block_v1", "lm_cohort_v1"),
+                and source["workflow_id"] == LM_WORKFLOW_ID
+                and source["format"] in ("lm_block_v1", "lm_cohort_v1", "lm_window_v1"),
                 "LM artifact producer differs",
             )
             suffix = f"{source['run_id']}-{source['run_attempt']}"
@@ -213,14 +318,22 @@ def read_plan(raw: bytes) -> Record:
                 expected = f"limma-performance-block-{source['block']}-{suffix}"
             else:
                 require(source["block"] is None, "cohort has a block identity")
-                expected = f"limma-performance-cohort-{suffix}"
+                role = "window" if source["format"] == "lm_window_v1" else "cohort"
+                expected = f"limma-performance-{role}-{suffix}"
+            if source["format"] == "lm_window_v1":
+                require(
+                    source["worker_schema_verification"] != "executed",
+                    "a window assessment contains no research envelopes",
+                )
             require(source["artifact_name"] == expected, "LM artifact name differs")
         identity = (source["repository"], source["artifact_id"])
         require(identity not in seen, "duplicate artifact identity")
         seen.add(identity)
         raw_members = source["zip_members"]
+        member_limit = MAX_WINDOW_MEMBERS if source["format"] == "lm_window_v1" else 128
         require(
-            type(raw_members) is dict and 0 < len(raw_members) <= 128, "invalid member inventory"
+            type(raw_members) is dict and 0 < len(raw_members) <= member_limit,
+            "invalid member inventory",
         )
         permitted = allowed_members(source)
         require(set(raw_members) <= permitted, "unreviewed archive filename")
@@ -236,7 +349,15 @@ def read_plan(raw: bytes) -> Record:
             )
         for name, size in members.items():
             pub.relative_path(name)
-            require(type(size) is int and 0 < size <= MAX_MEMBER, "invalid member size")
+            empty_diagnostic = source["format"] == "lm_window_v1" and (
+                name == f"{WINDOW_HISTORY}/artifact-requests.tsv"
+                or name.endswith("/download.log")
+            )
+            minimum = 0 if empty_diagnostic else 1
+            require(
+                type(size) is int and minimum <= size <= MAX_MEMBER,
+                "invalid member size",
+            )
         require(sum(members.values()) <= MAX_UNPACKED, "unpacked evidence exceeds bound")
     return plan
 
@@ -290,10 +411,12 @@ def validate_run(value: Record, source: Record) -> None:
         "path": source["workflow_path"],
         "head_sha": source["source_revision"],
         "head_branch": "main",
-        "event": "push",
+        "event": source_event(source),
         "status": "completed",
         "conclusion": source["conclusion"],
     }
+    if "created_at" in source:
+        expected["created_at"] = source["created_at"]
     require(
         all(
             type(value.get(key)) is type(wanted) and value[key] == wanted
@@ -365,6 +488,266 @@ def record_paths(source: Record) -> list[tuple[str, str, str, str]]:
             for mode in MODES
         ]
     return []
+
+
+def validate_lm_cohort(cohort: Record, source: Record) -> None:
+    require(
+        all(
+            cohort.get(key) is False
+            for key in ("speedup_claim", "scientific_admission", "acceptance_authorized")
+        )
+        and cohort["identity"] == lm_identity(source),
+        "cohort identity or admission differs",
+    )
+    if source_event(source) == "schedule":
+        binding = cohort["maintenance"]
+        require(
+            canonical(binding["window"]) == canonical(LM_WINDOW)
+            and binding["event"] == "schedule",
+            "scheduled observation boundary differs",
+        )
+        require(
+            utc_timestamp(source["created_at"]) <= utc_timestamp(binding["observed_at"]),
+            "observation predates its provider run",
+        )
+        closure = binding["closure"]
+        require(
+            type(closure) is dict
+            and set(closure) == {"producer_pin", "protocol", "oracle", "source"},
+            "scheduled observation closure differs",
+        )
+        for value in cast(dict[str, Any], closure).values():
+            pipeline.hex_value(value, 64)
+
+
+def window_provider_runs(value: Record) -> list[Record]:
+    runs = pipeline.records(value["workflow_runs"])
+    require(
+        type(value["total_count"]) is int
+        and value["total_count"] == len(runs) <= MAX_WINDOW_RUNS,
+        "partial or oversized window provider inventory",
+    )
+    seen: set[int] = set()
+    for run in runs:
+        require(
+            type(run["id"]) is int
+            and run["id"] > 0
+            and run["id"] not in seen
+            and type(run["run_attempt"]) is int
+            and run["run_attempt"] > 0
+            and run["event"] == "schedule"
+            and run["head_branch"] == "main"
+            and run["path"] == ".github/workflows/performance-qualification.yml"
+            and run["workflow_id"] == LM_WORKFLOW_ID,
+            "window provider identity differs",
+        )
+        seen.add(run["id"])
+        pipeline.hex_value(run["head_sha"], 40)
+        require(bool(run["head_sha"].strip("0")), "zero window source revision")
+        for key in ("repository", "head_repository"):
+            require(
+                run[key]["id"] == 1467383364
+                and run[key]["full_name"] == "edithatogo/limma-rust",
+                "window provider repository differs",
+            )
+        require(
+            utc_timestamp(LM_WINDOW["start_inclusive"])
+            <= utc_timestamp(run["created_at"])
+            < utc_timestamp(LM_WINDOW["end_exclusive"]),
+            "window provider date differs",
+        )
+    return sorted(runs, key=lambda run: (run["created_at"], run["id"]))
+
+
+def validate_window(bundle: Path, source: Record) -> None:
+    """Bind original diagnostic history without rerunning the maturity assessment."""
+    members = cast(dict[str, int], source["zip_members"])
+    run_members = window_run_members(source)
+    for name in members:
+        if name.endswith("/failure.json"):
+            failure = document((bundle / name).read_bytes())
+            require(
+                set(failure) == {"status", "reason", "acceptance_authorized"}
+                and failure["status"] == "failed"
+                and type(failure["reason"]) is str
+                and failure["acceptance_authorized"] is False,
+                "window failure disposition differs",
+            )
+    inventory_name = f"{WINDOW_HISTORY}/provider-runs.json"
+    report_name = f"{WINDOW_ASSESSMENT}/window-assessment.json"
+    if inventory_name not in members:
+        require(
+            source["record_state"] == "failed_partial"
+            and not run_members
+            and report_name not in members,
+            "window history lacks its provider inventory",
+        )
+        return
+    runs = window_provider_runs(document((bundle / inventory_name).read_bytes()))
+    requested = "".join(f"{run['id']}\t{run['run_attempt']}\n" for run in runs).encode("ascii")
+    require(
+        (bundle / WINDOW_HISTORY / "artifact-requests.tsv").read_bytes() == requested,
+        "window download requests omit or replace a provider observation",
+    )
+    require(
+        {run_id for run_id, _ in run_members.values()} == {run["id"] for run in runs},
+        "window history omits or adds a provider run",
+    )
+    available: set[int] = set()
+    for run in runs:
+        prefix = f"{WINDOW_HISTORY}/run-{run['id']}"
+        leaves = {leaf for run_id, leaf in run_members.values() if run_id == run["id"]}
+        require(
+            {"download.log", "download-exit.txt"} <= leaves,
+            "window download outcome is missing",
+        )
+        raw_exit = (bundle / prefix / "download-exit.txt").read_bytes()
+        require(
+            re.fullmatch(rb"(0|[1-9][0-9]{0,2})\n", raw_exit) is not None
+            and int(raw_exit) <= 255,
+            "invalid window download exit",
+        )
+        if (
+            int(raw_exit) == 0
+            and {"cohort.json", "provider-jobs.json", "provider-jobs.raw.json"} <= leaves
+            and "failure.json" not in leaves
+        ):
+            available.add(run["id"])
+    if report_name not in members:
+        require(source["record_state"] == "failed_partial", "missing window assessment")
+        return
+    report = document((bundle / report_name).read_bytes())
+    require(
+        set(report)
+        == {
+            "schema_version",
+            "window",
+            "assessed_at",
+            "status",
+            "holds",
+            "expected_dates",
+            "missing_elapsed_dates",
+            "pending_dates",
+            "same_day_repeats",
+            "provider_runs_retained",
+            "distinct_observation_days",
+            "qualified_distinct_days",
+            "observations",
+            "source_anchor_run_id",
+            "source_anchor_revision",
+            "speedup_claim",
+            "acceptance_authorized",
+            "scientific_admission",
+            "durable_retention_verified",
+            "frontier_maturity_certified",
+            "rollback",
+            "identity",
+            "event",
+        }
+        and type(report["schema_version"]) is int
+        and report["schema_version"] == 1
+        and report["identity"] == lm_identity(source)
+        and report["event"] == "schedule"
+        and canonical(report["window"]) == canonical(LM_WINDOW)
+        and all(
+            report[key] is False
+            for key in (
+                "speedup_claim",
+                "acceptance_authorized",
+                "scientific_admission",
+                "durable_retention_verified",
+                "frontier_maturity_certified",
+            )
+        ),
+        "window assessment identity, scope or admission differs",
+    )
+    assessed = utc_timestamp(report["assessed_at"])
+    require(
+        utc_timestamp(source["created_at"])
+        <= assessed
+        < utc_timestamp(LM_WINDOW["end_exclusive"]) + timedelta(days=1),
+        "window assessment time differs",
+    )
+    observations = pipeline.records(report["observations"])
+    require(
+        type(report["provider_runs_retained"]) is int
+        and report["provider_runs_retained"] == len(runs) == len(observations)
+        and report["status"] in ("held", "observation_window_complete")
+        and type(report["holds"]) is list
+        and all(type(reason) is str for reason in cast(list[Any], report["holds"]))
+        and bool(report["holds"]) == (report["status"] == "held")
+        and (bool(runs) or report["status"] == "held")
+        and type(report["rollback"]) is str,
+        "window assessment dropped observations or promoted an empty inventory",
+    )
+    qualified: set[str] = set()
+    days: dict[str, list[int]] = {}
+    for run, row in zip(runs, observations, strict=True):
+        day = run["created_at"][:10]
+        days.setdefault(day, []).append(run["id"])
+        require(
+            set(row) == {"run_id", "run_attempt", "day", "expected_blocks", "holds"}
+            and row["run_id"] == str(run["id"])
+            and type(row["run_attempt"]) is int
+            and row["run_attempt"] == run["run_attempt"]
+            and row["day"] == day
+            and canonical(row["expected_blocks"]) == canonical([0, 1, 2, 3, 4, 5])
+            and type(row["holds"]) is list
+            and all(type(reason) is str for reason in cast(list[Any], row["holds"])),
+            "window assessment observation identity differs",
+        )
+        if not row["holds"]:
+            require(
+                run["status"] == "completed"
+                and run["conclusion"] == "success"
+                and run["run_attempt"] == 1
+                and run["head_sha"] == runs[0]["head_sha"]
+                and run["id"] in available,
+                "failed, repeated or missing history became a qualified observation",
+            )
+            cohort = document(
+                (bundle / WINDOW_HISTORY / f"run-{run['id']}" / "cohort.json").read_bytes()
+            )
+            child_source = {
+                **source,
+                "format": "lm_cohort_v1",
+                "run_id": run["id"],
+                "run_attempt": run["run_attempt"],
+                "source_revision": run["head_sha"],
+                "created_at": run["created_at"],
+            }
+            validate_lm_cohort(cohort, child_source)
+            for name in ("provider-jobs.json", "provider-jobs.raw.json"):
+                document((bundle / WINDOW_HISTORY / f"run-{run['id']}" / name).read_bytes())
+            require(
+                utc_timestamp(cohort["maintenance"]["observed_at"]) <= assessed,
+                "qualified cohort postdates its assessment",
+            )
+            qualified.add(day)
+    first = utc_timestamp(LM_WINDOW["start_inclusive"])
+    expected_days = [(first + timedelta(days=index)).date().isoformat() for index in range(14)]
+    missing = [day for day in expected_days if day not in days]
+    repeats = {day: ids for day, ids in days.items() if len(ids) > 1}
+    require(
+        report["source_anchor_run_id"] == (str(runs[0]["id"]) if runs else None)
+        and report["source_anchor_revision"] == (runs[0]["head_sha"] if runs else None)
+        and report["qualified_distinct_days"] == sorted(qualified)
+        and type(report["distinct_observation_days"]) is int
+        and report["distinct_observation_days"] == len(days)
+        and report["expected_dates"] == expected_days
+        and report["missing_elapsed_dates"] == missing
+        and report["pending_dates"] == []
+        and report["same_day_repeats"] == repeats
+        and (not (missing or repeats) or report["status"] == "held")
+        and (
+            report["status"] != "observation_window_complete"
+            or (
+                len(qualified) >= LM_WINDOW["minimum_distinct_observation_days"]
+                and not any(row["holds"] for row in observations)
+            )
+        ),
+        "window source anchor or observation denominator differs",
+    )
 
 
 def validate_contents(bundle: Path, source: Record) -> list[tuple[str, str, str, str]]:
@@ -482,25 +865,10 @@ def validate_contents(bundle: Path, source: Record) -> list[tuple[str, str, str,
                     oracle["fresh_R_execution"] is False and bool(oracle["files"]),
                     "LM reference provenance differs",
                 )
+    elif source["format"] == "lm_window_v1":
+        validate_window(bundle, source)
     elif "cohort.json" in source["zip_members"]:
-        cohort = document((bundle / "cohort.json").read_bytes())
-        require(
-            all(
-                cohort.get(key) is False
-                for key in ("speedup_claim", "scientific_admission", "acceptance_authorized")
-            ),
-            "cohort makes an admission claim",
-        )
-        require(
-            cohort["identity"]
-            == {
-                "repository": source["repository"],
-                "source_revision": source["source_revision"],
-                "run_id": str(source["run_id"]),
-                "run_attempt": str(source["run_attempt"]),
-            },
-            "LM cohort identity differs",
-        )
+        validate_lm_cohort(document((bundle / "cohort.json").read_bytes()), source)
     return checked_records
 
 
@@ -564,7 +932,7 @@ def verify_bundle(
             and envelope["scientific_status_verified"] is False,
             "stale or partial verifier response",
         )
-    return {
+    result_record: Record = {
         "schema_version": 1,
         "stage": "preservation_verification",
         "source_artifact": source,
@@ -577,6 +945,14 @@ def verify_bundle(
         "performance_acceptance": False,
         "measurement_complete": source["record_state"] == "complete",
     }
+    if source["format"] == "lm_window_v1":
+        result_record.update(
+            measurement_complete=False,
+            research_envelope_validation="not_applicable_diagnostic_window",
+            window_assessment_recomputed=False,
+            frontier_maturity_certified=False,
+        )
+    return result_record
 
 
 def preserve(
