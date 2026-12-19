@@ -7,18 +7,18 @@ that their broader preservation or scientific extensions are complete.
 
 ## Delivery priorities
 
-| Priority | Work | Completion evidence |
-| --- | --- | --- |
-| P0 | Preserve time-critical reference assets | Original archive and replacement-carrier identities remain distinct; selected member hashes, rights, retention and authorised durable consumer locations are resolved individually. Private preservation and public redistribution have separate receipts. |
-| P0 | Complete Bronze dataset backup | A reconciled source/file inventory distinguishes received, missing, duplicate and held items, with rights, immutable Hub revisions and verified readback for every eligible object. Discovery proposes reviewed intake. |
-| P0 | Remove Conductor scalability bottlenecks | Qualified shared lifecycle capacity preserves accepted history; reusable workflows transfer verified producer artifacts; retries preserve existing candidates and write boundaries. |
-| P1 | Build the Silver feature lake | Typed, harmonised Parquet tables and feature maps pass source-specific validation and immutable remote-query tests. |
-| P1 | Complete layered hybrid GraphRAG | Qualified Layers 0–2, evaluated hybrid retrieval and provenance-bound Gold edge contracts are received as immutable snapshots. |
-| P1 | Implement the factorial analysis engine | Actual eligible consumers execute all planned shards, bind caches to exact inputs and methods, and retain complete scientific gate and result-family receipts. |
-| P1 | Advance Rust and performance engineering | Follow the [existing performance and Rust plan](../t07-backend-qualification/performance-and-rust-plan.md): profile first, retain independent numerical/masking parity, and qualify each selected port before substitution. |
-| P2 | Scale scientific studies | Cross-disease, regional, pathway and multi-omics analyses retain source, QC, biological independence, design and applicable N0–N3 admission. |
-| P2 | Mature automation and assurance | Evaluate models against locked references, measure continuous verification, and obtain any external certification through its actual independent process. |
-| P3 | Conditional storage and compute extensions | Iceberg, DuckLake, array stores and distributed execution require a measured workload gap, comparative qualification, a recovery/rollback plan and an eligible execution route. They are optional extensions. |
+| Priority | Work |
+| --- | --- |
+| P0 | Preserve time-critical reference assets |
+| P0 | Complete Bronze dataset backup |
+| P0 | Remove Conductor scalability bottlenecks |
+| P1 | Build the Silver feature lake |
+| P1 | Complete layered hybrid GraphRAG |
+| P1 | Implement the factorial analysis engine |
+| P1 | Advance Rust and performance engineering |
+| P2 | Scale scientific studies |
+| P2 | Mature automation and assurance |
+| P3 | Conditional storage and compute extensions |
 
 The P0 streams can progress in parallel when their ownership and receiving
 boundaries permit. Complete the Bronze, Silver and graph prerequisites before
@@ -27,6 +27,13 @@ qualification retain their scoped dependencies; a held source does not create
 a blanket hold on unrelated work. Use the existing publisher and qualified
 storage components; introduce no second catalogue, scheduler or publication
 route.
+
+The [existing performance and Rust plan][performance-plan] governs the parallel
+P1 method work: profile first, retain independent numerical and masking parity,
+and qualify each selected port before substitution. Source, transfer, method,
+scientific and external certification acceptance remain distinct.
+
+[performance-plan]: ../t07-backend-qualification/performance-and-rust-plan.md
 
 ## Phase 1 — Complete dataset backup (`T09.complete_dataset_backup`)
 
