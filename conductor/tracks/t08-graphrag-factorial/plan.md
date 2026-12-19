@@ -8,8 +8,8 @@ layered graph exist before scaling automated analyses.
 - [x] Register cross-stream audit and versioned external CPIC snapshot pin
   metadata in `research/registries/dataset-backup-inventory.json` and
   `scripts/dataset_backup_inventory.py` (audit + deterministic `plan-backup`,
-  identifying `received` work packages eligible for archival under
-  `MAX_PACKAGES = 100`).
+  distinguishing unfinished work from received history; the immutable central
+  context-engine pin owns capacity and validation).
 - [ ] Complete source inventory and rights checks for the 18 pending
   envenomation sources (`envenomation-archive-2026-12-18/coverage.json`) and
   qualify the `2026-12-11` CPIC pin increment without altering immutable
@@ -34,11 +34,22 @@ layered graph exist before scaling automated analyses.
 
 ## Phase 3 — Modular 4-workflow spine (`T00.modular_workflows`)
 
-- [x] Stand up reusable `workflow_call` modules (`_discovery-intake`,
-  `_hf-backup`, `_graphrag-build`, `_analysis-tranche`) using `$/`
-  self-repository references.
-- [ ] Consolidate redundant single-purpose workflows onto the four modules and
-  enable scheduled discovery auto-PR intake.
+- [x] Stand up read-only reusable discovery, Silver planning, GraphRAG and
+  analysis-tranche workflows using `$/` self-repository references. The
+  existing `publish-hf.yml` remains the separate trusted write boundary.
+- [ ] Receive the protected central work-package lifecycle correction and its
+  exact context-engine pin. Preserve received history and all source-bound
+  evidence; only unfinished records reserve capacity, and held paths remain
+  reserved until actual receiving.
+- [ ] Qualify same-run artifact ID, checkout revision and SHA-256 handoffs
+  from discovery to intake PR and from GraphRAG to metadata-only shards.
+  Reuse the producer graph rather than rebuild it for each shard. Keep the
+  metadata-only dry-run boundary, reject stale or corrupted payloads, and
+  retain append-only retry artifacts. No forced branch resets.
+- [ ] Consolidate other redundant single-purpose workflows only after matching
+  triggers, permissions, source pins, resource budgets and acceptance gates.
+  Keep the trusted Hub publisher and independent scientific/privacy lanes
+  separate. Verify the actual scheduled discovery intake PR route.
 
 ## Phase 4 — Incremental factorial pipeline (`T08.factorial_analysis_pipeline`)
 
