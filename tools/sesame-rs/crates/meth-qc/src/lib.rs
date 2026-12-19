@@ -2,19 +2,25 @@
 // Copyright (C) 2026 Rare-Venomics contributors.
 // MethylAid-derived summary semantics, adapted 19 December 2026; see NOTICE.md.
 
-//! Checked, single-assay HM450 summary scalars at a native intermediate boundary.
+//! Checked native MethylAid detection and HM450 summary boundaries.
 //!
-//! The caller supplies raw M/U medians, exactly selected raw control intensities,
-//! and the complete native MethylAid detection-probability vector. This crate
-//! does not read IDATs, select addresses, compute medians or estimate detection
-//! probabilities. In particular, pOOBAH is not an interchangeable input.
+//! The default numerical core contains the preserved summary-v1 input API and
+//! native negative-control median/MAD detection over complete integer signal
+//! vectors. The optional `idat` feature reuses meth-io and meth-types for bounded,
+//! named input joins. See README.md for the separately qualified array-v1 scope.
 //!
-//! Evaluation uses one thread, no heap allocation and O(number of loci) work.
-//! Controls and medians must be positive finite raw intensities; their logarithms
-//! are computed here. Missing detection values remain in the denominator.
-//! Assay identity and control-address joins belong to the receiving adapter.
+//! Missing loci remain in detection denominators. Native zero replacement,
+//! literal `1 - pnorm`, control selection, exact flags and full ordered output
+//! families are explicit; pOOBAH is a different method. No platform or clinical
+//! admission follows from passing these technical contracts.
 
 #![forbid(unsafe_code)]
+
+pub mod detection;
+mod normal;
+
+#[cfg(feature = "idat")]
+pub mod array;
 
 use std::error::Error;
 use std::fmt::{Display, Formatter};

@@ -13,6 +13,7 @@ on:
       - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
       - research/contracts/meth-qc-summary-v1.json
+      - research/contracts/meth-qc-array-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
       - tools/sesame-rs/crates/meth-qc/**
       - tools/sesame-rs/Cargo.toml
@@ -31,6 +32,7 @@ on:
       - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
       - research/contracts/meth-qc-summary-v1.json
+      - research/contracts/meth-qc-array-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
       - tools/sesame-rs/crates/meth-qc/**
       - tools/sesame-rs/Cargo.toml
@@ -61,6 +63,10 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
       - name: Test the research-reference and canary boundaries
         timeout-minutes: 2
         shell: bash
@@ -102,13 +108,21 @@ jobs:
           rustc +1.95.0 --version --verbose > "$output/compiler-version.txt"
           cargo +1.95.0 --version > "$output/cargo-version.txt"
           timeout --signal=TERM --kill-after=10s 180s \
-            cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-qc \
+            cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-qc --all-features \
             > "$output/rust-tests.log" 2>&1
           timeout --signal=TERM --kill-after=10s 180s \
             cargo +1.95.0 run --locked --release --manifest-path tools/sesame-rs/Cargo.toml \
               -p meth-qc --example summary_fixture \
             > "$output/rust-summary.tsv" 2> "$output/rust-summary-build.log"
           sha256sum "$output/rust-summary.tsv" > "$output/rust-summary-sha256.txt"
+          timeout --signal=TERM --kill-after=10s 180s \
+            cargo +1.95.0 build --locked --release --manifest-path tools/sesame-rs/Cargo.toml \
+              -p meth-qc --features idat --example array_fixture \
+            > "$output/array-build.log" 2>&1
+          sha256sum tools/sesame-rs/target/release/examples/array_fixture \
+            research/contracts/meth-qc-array-v1.json \
+            tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R \
+            > "$output/array-input-sha256.txt"
       - name: Receive only the previously qualified unrelated HM450 technical pair
         run: |
           set -euo pipefail
@@ -171,6 +185,11 @@ jobs:
                 tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv \
                 artifacts/meth-qc/rust-summary.tsv artifacts/meth-qc
               Rscript --vanilla /qualification.R /input /output
+              Rscript --vanilla tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R \
+                /input/3999492009_R01C01 \
+                /workspace/tools/sesame-rs/target/release/examples/array_fixture \
+                /workspace/artifacts/meth-qc/array
+
             ' || status=$?
           docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
           cp "$output/container-state.json" artifacts/meth-qc/container-state.json
@@ -193,6 +212,39 @@ jobs:
           root = Path("artifacts/performance-canary")
           print("performance_canary=" + (root / "receipt.json").read_text())
           print("performance_evaluation=" + (root / "evaluation.json").read_text())
+          PY
+      - name: Execute the inherited authoritative envelope and artifact verifier
+        timeout-minutes: 4
+        shell: bash
+        run: |
+          set -euo pipefail
+          runtime="$RUNNER_TEMP/performance-evidence-runtime"
+          environment="$RUNNER_TEMP/performance-evidence-python"
+          python3 scripts/tests/performance_harness_canary.py --prepare-runtime "$runtime"
+          uv venv --python 3.15.2 "$environment"
+          uv pip install --python "$environment/bin/python" --only-binary :all: --require-hashes \
+            -r "$runtime/tooling/estate-evidence-requirements.txt"
+          "$environment/bin/python" "$runtime/scripts/research_evidence.py" verify \
+            artifacts/performance-canary/research-run.json --artifact-root artifacts/performance-canary \
+            > artifacts/performance-canary/research-verification.json
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          root = Path("artifacts/performance-canary")
+          record = json.loads((root / "research-run.json").read_bytes())
+          verified = json.loads((root / "research-verification.json").read_bytes())
+          assert record["definition"]["source_revision"] == os.environ["GITHUB_SHA"]
+          assert verified["run_id"] == record["run_id"]
+          assert verified["attempt_id"] == record["attempt"]["id"]
+          canonical = json.dumps(record, sort_keys=True, separators=(",", ":"), ensure_ascii=True, allow_nan=False).encode("ascii")
+          assert verified["envelope_sha256"] == hashlib.sha256(canonical).hexdigest()
+          assert verified["atomic_bundle_snapshot_verified"] is False
+          assert verified["envelope_valid"] is True
+          assert verified["producer_authentication_verified"] is False
+          assert verified["scientific_status_verified"] is False
+          assert verified["local_artifacts"]
           PY
       - name: Preserve the complete canary attempt
         if: always() && steps.performance-canary.outcome != 'skipped'

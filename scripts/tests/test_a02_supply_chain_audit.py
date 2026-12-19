@@ -98,13 +98,13 @@ class ActualRepositoryAuditTests(unittest.TestCase):
         self.assertEqual(summary["unpinned_external_action_refs"], 0)
         self.assertEqual(summary["lockfiles_checked"], 3)
         self.assertEqual(summary["lockfiles_valid"], 3)
-        # meth-qc adds one local workspace crate; external closures are unchanged.
+        # Five local workspace crates; external closures are unchanged.
         self.assertEqual(summary["locked_packages_total"], 244)
         expected_lock_counts = {
             # Total, local, external, and hashed external packages.
             "tools/hf-release/uv.lock": (53, 1, 52, 52),
             "tools/catalogue/Cargo.lock": (181, 1, 180, 180),
-            "tools/sesame-rs/Cargo.lock": (10, 4, 6, 6),
+            "tools/sesame-rs/Cargo.lock": (11, 5, 6, 6),
         }
         self.assertEqual({lf["path"] for lf in receipt["lockfiles"]}, set(expected_lock_counts))
 

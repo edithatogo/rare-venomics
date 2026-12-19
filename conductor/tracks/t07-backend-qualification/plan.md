@@ -1371,3 +1371,32 @@ before any consumer pin advances. Actual execution, independent review,
 source-bound receiving and remaining limitations must be recorded before
 closing this bounded increment. P01-P12 and scientific milestones remain
 open where their broader acceptance evidence is absent.
+
+## 19 December — remaining-work integration
+
+The prior PR424 increment is now archived with exact receiving evidence at
+`conductor/archive/t07_performance_rust_increment1_20261219/`.
+Continue the same WP-T07-PERFORMANCE-RUST-01; preserve all scientific milestone
+states and the already received modular/reference work.
+
+The next combined candidate includes native MethylAid detection and full HM450
+sample/locus adapters; the GPL-scoped enrichment mapping/PWF/family/native-tail
+receiver; Python/R/native profiling; a four-cell Rust compiler/architecture
+matrix; the repaired authoritative central artifact verifier; the actual
+limma-rust six-runner consumer; and preservation through the existing trusted
+publisher. The linked performance and migration documents describe the exact
+supported interfaces and residual method boundaries.
+
+Source completion does not mark these execution gates received:
+- [ ] Full current-base installed-hook, Strict, numerical and privacy checks.
+- [ ] Full native QC and enrichment families with retained failed attempts.
+- [ ] Both compiler versions and both architectures, all declared features.
+- [ ] Actual diagnostic profiles and an independently qualified optimisation.
+- [ ] Six independent limma blocks and all fixed harness failure controls.
+- [ ] Source-bound original artifacts and immutable Hub readback.
+- [ ] Actual 14-day observation, update/rollback and supported-domain review.
+
+The independent urn recurrence stays diagnostic until its full native-tail
+and decision comparison passes. The original native method remains available.
+No time window, speed gain, scientific admission or release maturity can be
+inferred from source implementation or a single successful workflow.

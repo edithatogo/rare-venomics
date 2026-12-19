@@ -42,6 +42,12 @@ NATIVE_CONSUMER = "scripts/native_cohort_qc.R"
 WORKFLOW = ".github/workflows/native-methylaid-qc.yml"
 MODULES = ("bounded_process", "paired_performance_budget", "performance_measurement")
 MODULE_PATHS = {f"scripts/{name}.py" for name in MODULES}
+VERIFIER_PATHS = {
+    "scripts/research_evidence.py",
+    "schemas/research-evidence-run.schema.json",
+    "tooling/estate-evidence-requirements.txt",
+}
+RUNTIME_PATHS = MODULE_PATHS | VERIFIER_PATHS
 METRICS = ("MU", "OP", "BS", "HC", "DP")
 SUMMARY_FIELDS = (
     "assay_id",
@@ -157,7 +163,7 @@ def validate_pin(pin: Any) -> dict[str, Any]:
         or pin["admission"] not in ("pending_receiving", "received")
         or canonical(pin["protocol"]) != canonical(PROTOCOL)
         or type(pin["files"]) is not list
-        or len(pin["files"]) != 3
+        or len(pin["files"]) != 6
     ):
         raise ValueError("invalid_performance_pin")
     seen = set()
@@ -166,7 +172,7 @@ def validate_pin(pin: Any) -> dict[str, Any]:
             type(item) is not dict
             or set(item) != {"path", "sha256", "size_bytes", "git_blob"}
             or type(item["path"]) is not str
-            or item["path"] not in MODULE_PATHS
+            or item["path"] not in RUNTIME_PATHS
             or item["path"] in seen
             or type(item["size_bytes"]) is not int
             or not 0 < item["size_bytes"] <= MAX_FILE
@@ -199,24 +205,33 @@ def verified_bytes(raw: bytes, item: dict[str, Any]) -> bytes:
     return raw
 
 
+def receive_runtime(pin: dict[str, Any], destination: Path) -> None:
+    """Receive the exact six-file runtime in its authoritative relative layout."""
+    validate_pin(pin)
+    destination.mkdir(parents=False, exist_ok=False)
+    for item in pin["files"]:
+        url = (
+            f"https://raw.githubusercontent.com/{pin['repository']}/"
+            f"{pin['revision']}/{item['path']}"
+        )
+        with urlopen(url, timeout=20) as response:
+            raw = verified_bytes(response.read(item["size_bytes"] + 1), item)
+        target = destination / item["path"]
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(raw)
+
+
 @contextmanager
 def inherited_engine(pin: dict[str, Any], runner_temp: Path) -> Iterator[ModuleType]:
-    """Verify all three sources before executing any of them; remove on exit."""
+    """Verify the complete runtime before executing any collector module."""
     if any(name in sys.modules for name in MODULES):
         raise ValueError("ambient_performance_module_collision")
     with tempfile.TemporaryDirectory(prefix="rv-performance-", dir=runner_temp) as directory:
-        destination = Path(directory)
-        for item in pin["files"]:
-            url = (
-                f"https://raw.githubusercontent.com/{pin['repository']}/"
-                f"{pin['revision']}/{item['path']}"
-            )
-            with urlopen(url, timeout=20) as response:
-                raw = verified_bytes(response.read(item["size_bytes"] + 1), item)
-            (destination / Path(item["path"]).name).write_bytes(raw)
+        destination = Path(directory) / "runtime"
+        receive_runtime(pin, destination)
         try:
             for name in MODULES:
-                path = destination / f"{name}.py"
+                path = destination / "scripts" / f"{name}.py"
                 item = next(row for row in pin["files"] if row["path"] == f"scripts/{name}.py")
                 verified_bytes(read_bytes(path), item)
                 spec = importlib.util.spec_from_file_location(name, path)
@@ -449,7 +464,7 @@ def retain_research_run(output: Path, receipt: dict[str, Any]) -> None:
         "One A/A runner block remains inconclusive; no performance acceptance.",
         "Native numerical qualification is a separate preceding R gate.",
         "Compiler observation does not attest the binary build or shared libraries.",
-        "The local research interface is reused; the central schema verifier was not run.",
+        "The authoritative central verifier executes as a separate isolated workflow step.",
         "Rendered diagrams remain held; the workflow is the immutable pipeline reference.",
         "CI artifacts have 14-day retention; durable preservation is not received.",
     ]
@@ -722,10 +737,25 @@ def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--binary", required=True, type=Path)
-    parser.add_argument("--oracle", required=True, type=Path)
-    parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--binary", type=Path)
+    parser.add_argument("--oracle", type=Path)
+    parser.add_argument("--output", type=Path)
+    parser.add_argument("--prepare-runtime", type=Path)
     args = parser.parse_args()
+    if args.prepare_runtime is not None:
+        if any(value is not None for value in (args.binary, args.oracle, args.output)):
+            parser.error("runtime preparation cannot also collect a measurement")
+        pin, _ = research.load(ROOT / PIN_PATH, max_bytes=MAX_FILE)
+        destination = args.prepare_runtime.absolute()
+        temporary = Path(os.environ["RUNNER_TEMP"]).resolve(strict=True)
+        if (os.environ.get("GITHUB_ACTIONS") != "true"
+                or destination.exists() or destination.is_symlink()
+                or not destination.parent.resolve(strict=True).is_relative_to(temporary)):
+            raise ValueError("runtime destination must be new in runner temporary storage")
+        receive_runtime(validate_pin(pin), destination)
+        return 0
+    if any(value is None for value in (args.binary, args.oracle, args.output)):
+        parser.error("collection requires binary, oracle and output")
     output = args.output.resolve()
     # Never overwrite another attempt or retry into an existing evidence directory.
     output.mkdir(parents=True, exist_ok=False)
@@ -747,7 +777,7 @@ def main() -> int:
         if (output / "research-definition.json").is_file():
             retain_research_run(output, receipt)
             receipt["research_envelope"] = "research-run.json"
-            receipt["research_envelope_validation"] = "central_verifier_not_executed"
+            receipt["research_envelope_validation"] = "pending_separate_central_verifier"
     except (OSError, ValueError, KeyError, TypeError, UnicodeError) as error:
         receipt = {
             "schema_version": 1,

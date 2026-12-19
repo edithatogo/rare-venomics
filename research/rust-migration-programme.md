@@ -642,3 +642,60 @@ of its acceptance criteria remains open.
 [semver]: https://doc.rust-lang.org/cargo/reference/semver.html
 [missmethyl-package]: https://bioconductor.org/packages/release/bioc/html/missMethyl.html
 [methylaid-package]: https://bioconductor.org/packages/release/bioc/html/MethylAid.html
+
+## 10. Implemented continuation and supported boundaries
+
+The first received implementation and its failures are preserved in the
+[T07 archive](../conductor/archive/t07_performance_rust_increment1_20261219/index.md).
+The current continuation adds the following actual interfaces, pending their
+own complete hosted qualification and receiving:
+
+| Crate | Added method scope | Reference and acceptance boundary |
+| --- | --- | --- |
+| `meth-qc` | Native MethylAid negative-control median/MAD detection, Type I/II backgrounds, named loci and samples, existing IDAT/address/control adapters and five summary metrics | Exact R 4.5.2 / MethylAid 1.44.0 / minfi 1.56.0 / matrixStats 1.6.0 / HM450 manifest 0.4.0 source closure. Compare every HM450 technical locus and preserve missing denominators and exact flags. |
+| `meth-enrichment` | Probe/gene mapping, multi-gene weights, fractional differential weights, tricube probability weighting, complete-family BH and native-tail receiving | Original missMethyl/limma/BiasedUrn references and complete GO/Reactome families. Exact method, family and raw tails remain visible. |
+| `meth-enrichment` diagnostic | Bounded independent noncentral urn recurrence with analytic/enumeration/monotonicity and malformed/resource cases | Optional Rust replacement requires complete native-tail and decision parity. Default receiving of native tails is not proof that the diagnostic recurrence can replace them. |
+| `meth-preprocess` | Previously received SeSAMe D/P/B and mask/beta repairs | Complete EPIC and EPICv2 C/R/Rust comparison remains required after integration. Technical parity does not confer scientific admission. |
+
+The QC core remains GPL-2.0-or-later. Its optional IDAT feature combines
+existing Apache components under the compatible GPL-3.0-or-later election;
+the corresponding licence and NOTICE are explicit. The enrichment port is
+GPL-2.0-only with exact source provenance. BiasedUrn's GPL-3 numerical source
+is neither copied nor linked into it. The global licence audit has exact
+named-component exceptions and rejects changed notices or unrelated GPL
+packages. Historical publication and earlier audit sources stay immutable.
+
+Rust package names use kebab-case (`meth-qc`, `meth-enrichment`), Rust
+imports use snake_case, and public types use UpperCamelCase. The existing
+workspace, compiler policy, `Result`-based errors, bounded resources,
+documented feature boundaries and `unsafe_code = "forbid"` remain the
+conventions. These workspace components are not automatically published to
+crates.io or promoted to default analysis engines.
+
+### Required receiving sequence
+
+1. Run the full existing native-hook and Strict candidate gates, including
+   the actual five-member workspace and unchanged dependency/coverage rules.
+2. Receive full MethylAid loci and independent synthetic decision/NA/zero-MAD
+   controls. Retain aggregate counts, maximum errors and all failure classes;
+   remove transient technical matrices according to the existing rights policy.
+3. Run original reference installation, technical, limma and enrichment
+   stages. Export and compare the complete probe/gene/PWF/family exchange.
+   Preserve nonzero raw tails; the previously qualified zero-DE boundary
+   remains narrowly defined.
+4. Qualify both supported compiler versions on both named architectures with
+   all/default-disabled feature combinations, documentation and examples.
+5. Independently review exact changed source, then verify protected
+   integration, receiving-main checks and unchanged source identities.
+6. Exercise inherited measurement in rare-venomics and limma-rust; verify
+   durable original evidence and scoped preservation reports.
+7. Complete the prospectively declared observation window and update/rollback
+   exercise. Publish supported-domain release readiness only when its
+   evidence is complete.
+
+The later-library roadmap in section 8 remains active. Existing high-quality
+format, graph, interval, optimisation and numerical engines are preferred when
+their exact semantics fit. No additional whole-library rewrite is activated
+without an actual consumer, a measured bottleneck and an independent oracle.
+Unsupported array platforms, alternative enrichment methods, full-width
+scientific consumers and actual-device qualification remain explicit holds.

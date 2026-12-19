@@ -34,6 +34,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import acquisition_batch as acquisition  # noqa: E402
 import epic_reference as epic  # noqa: E402
+import performance_profile as profiling  # noqa: E402
 import qualify_technical_arrays as receiver  # noqa: E402
 from qualify_limma import digest, read_object, require  # noqa: E402
 from qualify_preprocessing import Q_TRACKS, check_source, checked_file  # noqa: E402
@@ -71,6 +72,7 @@ def run_command(
     evidence: list[Record],
     role: str,
     deadline: float,
+    profile_environment: dict[str, str] | None = None,
 ) -> None:
     """Run one bounded producer; capture logs privately and retain only hashes."""
     remaining = deadline - time.monotonic()
@@ -94,6 +96,9 @@ def run_command(
         "RAYON_NUM_THREADS": "1",
         "YAME_DATA_HOME": str(work / "no-network-assets"),
     }
+    if profile_environment is not None:
+        environment.update(profile_environment)
+    before_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
     started = time.monotonic()
     process: subprocess.Popen[bytes] | None = None
     try:
@@ -125,6 +130,17 @@ def run_command(
         raise
     finally:
         row["elapsed_seconds"] = round(time.monotonic() - started, 6)
+        after_usage = resource.getrusage(resource.RUSAGE_CHILDREN)
+        row["resource_observation"] = {
+            "user_cpu_seconds": after_usage.ru_utime - before_usage.ru_utime,
+            "system_cpu_seconds": after_usage.ru_stime - before_usage.ru_stime,
+            "filesystem_input_operations": after_usage.ru_inblock - before_usage.ru_inblock,
+            "filesystem_output_operations": after_usage.ru_oublock - before_usage.ru_oublock,
+            "children_lifetime_max_rss_kib_linux": after_usage.ru_maxrss,
+            "scope": "serial waited-child accounting; RSS is cumulative high-water, not this command/tree peak",
+            "instrumented": profile_environment is not None,
+            "performance_acceptance": False,
+        }
         for key, path in (("stdout", stdout), ("stderr", stderr)):
             if path.is_file():
                 row[key] = {"bytes": path.stat().st_size, "sha256": digest(path)}
@@ -628,7 +644,7 @@ def replay_platform(
         [
             str(args.rscript),
             "--vanilla",
-            str(R_DRIVER),
+            str(ROOT / "scripts/tests/performance_reference_profile.R") if args.profiles else str(R_DRIVER),
             name,
             str(paths["Grn"]),
             str(paths["Red"]),
@@ -642,7 +658,13 @@ def replay_platform(
         commands,
         "R original full stages",
         deadline,
+        {
+            "PERFORMANCE_R_DRIVER": str(R_DRIVER),
+            "PERFORMANCE_R_OUTPUT": str(work / "r-profile"),
+        } if args.profiles else None,
     )
+    if args.profiles:
+        result["r_profile"] = profiling.receive_r_profile(work / "r-profile")
     background = work / "background.tsv"
     result["background"] = background_input(roots["R"], ids, background)
     run_command(
@@ -687,6 +709,8 @@ def replay_platform(
         "complete stage outputs exceed frozen bound",
     )
     for stage in STAGES:
+        stage_started = time.monotonic()
+        stage_before = profiling.process_snapshot()
         result["stages"][stage] = receiver.compare_stage(
             {engine: root / (stage + ".tsv") for engine, root in roots.items()},
             ids,
@@ -694,6 +718,12 @@ def replay_platform(
             contract["comparison"],
             contract["limits"],
         )
+        result.setdefault("comparison_resources", {})[stage] = {
+            "wall_seconds": time.monotonic() - stage_started,
+            "own_process": profiling.counter_delta(stage_before, profiling.process_snapshot()),
+            "scope": "Python comparison only; own lifetime RSS is not a stage or tree peak",
+            "diagnostic_only": True,
+        }
         print(f"Received complete {name}/{stage}: {len(ids)} rows", flush=True)
     require(
         {key: digest(path) for key, path in paths.items()} == input_hashes,
@@ -727,6 +757,7 @@ def main(argv: list[str] | None = None) -> int:
     for name in ("rscript", "r-source", "native-source", "c-adapter", "rust-adapter"):
         parser.add_argument("--" + name, type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--profiles", action="store_true", help="diagnostic Python/R profiles only")
     args = parser.parse_args(argv)
     require(
         sys.platform == "linux" and os.getenv("GITHUB_ACTIONS") == "true",
@@ -772,6 +803,15 @@ def main(argv: list[str] | None = None) -> int:
         },
         "platforms": {},
     }
+    profile = profiling.PythonProfile(output / "python-profile.json") if args.profiles else None
+    if profile is not None:
+        receipt["profile_source_sha256"] = {
+            path: digest(ROOT / path) for path in (
+                "scripts/performance_profile.py", "scripts/tests/performance_reference_profile.R",
+                "research/contracts/performance-workloads-v1.json",
+            )
+        }
+        profile.__enter__()
     started = time.monotonic()
     deadline = started + WALL_SECONDS
     original_handler = signal.signal(signal.SIGALRM, wall_expired)
@@ -847,6 +887,10 @@ def main(argv: list[str] | None = None) -> int:
     finally:
         signal.setitimer(signal.ITIMER_REAL, 0)
         signal.signal(signal.SIGALRM, original_handler)
+        if profile is not None:
+            failure = None if receipt["status"] == "passed" else RuntimeError
+            profile.__exit__(failure, None, None)
+            receipt["python_profile_sha256"] = digest(output / "python-profile.json")
         receipt["elapsed_seconds"] = round(time.monotonic() - started, 6)
         with (output / "receipt.json").open("x", encoding="utf-8") as stream:
             json.dump(receipt, stream, indent=2, allow_nan=False)

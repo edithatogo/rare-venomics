@@ -1,6 +1,6 @@
 {
   "id": "WP-T07-PERFORMANCE-RUST-01",
-  "objective": "Implement the first bounded performance-harness inheritance, SeSAMe numerical/masking repair and meth-qc native-summary migration increment; preserve the received programme and later-library roadmap through independently qualified maturity.",
+  "objective": "Complete the remaining performance engineering and P1 Rust migration programme through independently qualified numerical, profiling, evidence, robustness, portability, consumer rollout, update/rollback and observed maturity gates.",
   "status": "active",
   "milestones": [
     "T00.strict_code",
@@ -10,15 +10,16 @@
     "T07.consumer_contract"
   ],
   "integrator": "root",
-  "branch": "impl/t07-performance-rust-20261219",
-  "pull_request": 424,
+  "branch": "impl/t07-performance-completion-20261219",
+  "pull_request": null,
   "acceptance": [
-    "Preserve the planning package received in PR422, its original roadmap and canonical scientific readiness. Implement within the same work package and receive producer and consumer through their separate integration boundaries.",
-    "Repair SeSAMe D/P/B, beta floors and mask lineage against independent pinned R stage-fed cases and complete frozen technical-array comparisons; exact identities, missingness and masks plus unchanged numerical tolerances are mandatory. Preserve negative evidence and qualified native fallback.",
-    "Repair the C comparison adapter's address-order precondition without changing original IDAT bytes, original pair validation or probe order; preserve legacy mode and test every synthetic permutation plus complete public technical-array raw values with an independent address dictionary.",
-    "Deliver the actual meth-qc HM450 summary core, exact threshold flags, explicit GPL licence and native-intermediate boundary; qualify known answers, failures and original MethylAid package comparison. Do not claim the detection estimator or complete enrichment migration is implemented.",
-    "Receive the existing central F04 observation adapter before advancing a verified immutable consumer pin; preserve every observation and failure, one pair per independent runner block, and advisory/inconclusive canary semantics.",
-    "Pass the actual current-base installed native hook, complete strict hosted gates, ownership/privacy/resource checks, independent changed-blob review and receiving-main verification. Keep publication, production defaults, speedup claims and scientific admission separate."
+    "Preserve and archive the actually received PR424 increment and producer PR590 evidence; release its unrelated reservations while retaining the broader T07 programme and scientific holds.",
+    "Complete MethylAid-compatible detection and named array/sample inputs using the exact native method, existing Rust I/O components and immutable summary-v1 contract; qualify full technical loci and invented decision/failure cases without substituting pOOBAH.",
+    "Implement the actual missMethyl-compatible mapping, bias/weight, tail and complete-family receiving slice under explicit source licences. Preserve raw native tails and original tolerance; independently test any Rust replacement before accepting its supported domain.",
+    "Execute Python, R and native diagnostics and representative uninstrumented paired workloads with predeclared resource, order, output and noise contracts. Retain all observations and failures; profiling cannot establish a speed claim.",
+    "Execute the existing authoritative central schema validator, verify artifact/source closure, receive durable eligible evidence through the existing trusted publisher, and execute the inherited protocol in a separately owned second actual consumer.",
+    "Demonstrate targeted failure/mutation/property controls, supported compiler/feature/architecture variants, downstream shadow and rollback, plus a genuine update/requalification cycle. Sustained maturity requires its prospectively frozen observation window.",
+    "Pass exact-current-base installed-hook replay, full strict/numerical/privacy/provider gates, independent changed-source review and receiving-main verification; retain concrete unavailable or external dependencies without promoting unsupported scopes."
   ],
   "context": [
     "AGENTS.md",
@@ -33,66 +34,90 @@
     {
       "owner": "root",
       "paths": [
-        ".github/workflows/ci.yml",
         ".github/workflows/native-methylaid-qc.yml",
+        ".github/workflows/performance-rust-qualification.yml",
         ".github/workflows/rare-disease-foundations.yml",
-        "LICENSES/GPL-2.0-or-later.txt",
-        "README.md",
-        "REUSE.toml",
+        "conductor/archive/README.md",
+        "conductor/archive/t07_performance_rust_increment1_20261219/index.md",
+        "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
+        "conductor/archive/t07_performance_rust_increment1_20261219/work-package.json",
         "conductor/performance-harness.json",
         "conductor/tracks/t07-backend-qualification/performance-and-rust-plan.md",
         "conductor/tracks/t07-backend-qualification/plan.md",
-        "conductor/work-packages/WP-A04-A06-FAIR-RELEASE-01.json",
-        "conductor/work-packages/WP-T08-SEARCHRIGHT-CATALOGUE-01.json",
-        "research/contracts/meth-enrichment-reference-v1.json",
-        "research/contracts/meth-qc-summary-v1.json",
-        "research/qualification/performance-rust-2026-12-19/prior-source/a04_a06_fair_release_audit.py.txt",
-        "research/qualification/performance-rust-2026-12-19/prior-source/ci.yml.txt",
-        "research/qualification/performance-rust-2026-12-19/prior-source/test_a04_a06_fair_release_audit.py.txt",
-        "scripts/a04_a06_fair_release_audit.py",
-        "scripts/tests/native_address_order.h",
+        "conductor/work-packages/WP-T07-PERFORMANCE-RUST-01.json",
+        "research/contracts/performance-workloads-v1.json",
+        "research/performance-engineering.md",
+        "research/rust-migration-programme.md",
+        "scripts/performance_profile.py",
         "scripts/tests/performance_harness_canary.py",
+        "scripts/tests/performance_reference_profile.R",
         "scripts/tests/replay_technical_array_repair.py",
-        "scripts/tests/sesame_stage_reference.R",
-        "scripts/tests/technical_array_reference.c",
         "scripts/tests/test_a02_supply_chain_audit.py",
-        "scripts/tests/test_a04_a06_fair_release_audit.py",
-        "scripts/tests/test_native_address_order.c",
         "scripts/tests/test_performance_harness_canary.py",
+        "scripts/tests/test_performance_profile.py",
         "scripts/tests/test_replay_technical_array_repair.py",
-        "software-release-manifest.json",
         "tools/sesame-rs/Cargo.lock",
         "tools/sesame-rs/Cargo.toml",
-        "tools/sesame-rs/crates/meth-preprocess/NOTICE",
-        "tools/sesame-rs/crates/meth-preprocess/examples/qualify_technical_array.rs",
-        "tools/sesame-rs/crates/meth-preprocess/src/dpb.rs",
-        "tools/sesame-rs/crates/meth-preprocess/src/dpb/parity_regressions.rs",
-        "tools/sesame-rs/crates/meth-preprocess/src/lib.rs",
-        "tools/sesame-rs/crates/meth-preprocess/src/qc.rs",
-        "tools/sesame-rs/crates/meth-preprocess/tests/dpb_stages.rs",
-        "tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-reference-contract.json",
-        "tools/sesame-rs/crates/meth-preprocess/tests/fixtures/dpb-stage-inputs.tsv",
-        "tools/sesame-rs/crates/meth-preprocess/tests/qc_export_srs07.rs",
-        "tools/sesame-rs/crates/meth-qc/Cargo.toml",
-        "tools/sesame-rs/crates/meth-qc/LICENSE",
-        "tools/sesame-rs/crates/meth-qc/NOTICE.md",
-        "tools/sesame-rs/crates/meth-qc/README.md",
-        "tools/sesame-rs/crates/meth-qc/examples/summary_fixture.rs",
-        "tools/sesame-rs/crates/meth-qc/src/lib.rs",
-        "tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv",
-        "tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R",
-        "tools/sesame-rs/crates/meth-qc/tests/summary.rs"
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json"
+      ]
+    },
+    {
+      "owner": "qc_completion",
+      "paths": [
+        "research/contracts/meth-qc-array-v1.json",
+        "tools/sesame-rs/crates/meth-qc/**",
+        "scripts/a04_a06_fair_release_audit.py",
+        "scripts/tests/test_a04_a06_fair_release_audit.py",
+        "REUSE.toml",
+        "LICENSES/GPL-2.0-only.txt",
+        "LICENSES/GPL-3.0-or-later.txt"
+      ]
+    },
+    {
+      "owner": "enrichment_completion",
+      "paths": [
+        "scripts/tests/meth_enrichment_reference.R",
+        "scripts/tests/test_meth_enrichment_contract.py",
+        "tools/sesame-rs/crates/meth-enrichment/**"
+      ]
+    },
+    {
+      "owner": "harness_completion",
+      "paths": [
+        "tools/hf-release/performance_evidence.py",
+        "tools/hf-release/tests/test_performance_evidence.py",
+        "research/experiments/performance-evidence.json",
+        "scripts/publish_limma_replay_evidence.py",
+        "scripts/tests/test_publish_limma_replay_evidence.py",
+        ".github/workflows/publish-hf.yml"
       ]
     }
   ],
-  "evidence": [],
+  "evidence": [
+    {
+      "kind": "acceptance",
+      "path": "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
+      "sha256": "e8065b67fc64cc7f75a48cbb5b1baaf057c1df4068eb65d22468d6c34b3f9946",
+      "source_sha": "0df8a5bbb70efa5b5294ab573cfeba1685f43119"
+    },
+    {
+      "kind": "receiving",
+      "path": "conductor/archive/t07_performance_rust_increment1_20261219/receiving.json",
+      "sha256": "e8065b67fc64cc7f75a48cbb5b1baaf057c1df4068eb65d22468d6c34b3f9946",
+      "source_sha": "ff44489bd3746b5c1d309917ae843317ded02a13"
+    }
+  ],
   "exclusions": [
-    "Free standard public hosted execution only; no local repository or dataset retention, no paid compute, no new scheduler or publication.",
-    "Preserve conductor/dependencies.json and its generated conductor/tracks.md. Implementation task completion does not imply scientific or frontier maturity.",
-    "Keep all historical failed reference outputs and unchanged tolerances. Do not promote non-equivalent stages, invent measurements or convert a diagnostic-completion status into numerical acceptance.",
-    "Central shared measurement policy and runtime belong to repository-standards F04. Native detection estimation, complete enrichment implementation, profiling, independent performance cohorts, portability and sustained observation remain open until their own acceptance evidence exists.",
-    "The existing DPB atomic rollback package remains in the active registry for its frozen retrieval case; prior accepted records and all scientific holds are preserved.",
-    "19 December 2026: reserve the otherwise unowned current software-release-manifest.json solely to refresh the reviewed README byte identity after the licence clarification. Preserve the curated membership, tagged publication and every historical release receipt.",
-    "19 December 2026 PR423 current-main integration: PR424 head 0df8a5bbb70efa5b5294ab573cfeba1685f43119 and receiving main ff44489bd3746b5c1d309917ae843317ded02a13 share tree 82cb69efebbd5042c626d7e1c231dadb30db56ee; receiving Strict run 50448145806/job155659897769 passed all 44 checks and all ten receiving push workflows completed successfully. Release only conductor/work-packages/WP-ASSURANCE-01.json and this package metadata record serially to WP-RD-ORCHESTRATION-01/root for the bounded native-reference workflow handoff. Preserve every other writer reservation, the active T07 status, PR424 identity, historical evidence, numerical tolerances and broader performance/Rust/scientific acceptance conditions; this transfer records no new method or scientific acceptance."
+    "All repository tests and workflows run on free standard public GitHub Actions runners; zero local repository or dataset retention, no new spend, credentials or runner registrations.",
+    "Preserve scientific source/use rights, exact full families, native reference pins, prior failures and the canonical dependency graph. A numerical or engineering pass does not grant scientific admission.",
+    "PR423 reference linkage and PR426 modular Conductor/lifecycle changes were received before this integration. Preserve their current-main bytes. PR425 retains Bronze registry/publisher.py and pipeline.json ownership; no overlap with this bounded performance adapter.",
+    "Root is the sole integrator for this package. Contributors return disjoint unreferenced Git commits; central F04 and limma consumers retain separate repository receiving boundaries.",
+    "Shared measurement and evidence policy belongs to repository-standards. Native references and fallback remain available until each candidate's exact supported scope is independently qualified.",
+    "Prior PR424 paths are released except the explicit successor reservations. The archived source/evidence records preserve its acceptance; no unreceived parent scope is marked complete.",
+    "Observation-dependent maturity remains open until actual dated runs meet the frozen window; do not fabricate sustained evidence or select the window after seeing outcomes.",
+    "Existing Assurance/root serially transfers only the publisher workflow and this narrow metadata handoff; its actual runtime, source, dependency, strict-gate and immutable receiving controls remain required.",
+    "19 December 2026 PR423 current-main integration: PR424 head 0df8a5bbb70efa5b5294ab573cfeba1685f43119 and receiving main ff44489bd3746b5c1d309917ae843317ded02a13 share tree 82cb69efebbd5042c626d7e1c231dadb30db56ee; receiving Strict run 50448145806/job155659897769 passed all 44 checks and all ten receiving push workflows completed successfully. Release only conductor/work-packages/WP-ASSURANCE-01.json and this package metadata record serially to WP-RD-ORCHESTRATION-01/root for the bounded native-reference workflow handoff. Preserve every other writer reservation, the active T07 status, PR424 identity, historical evidence, numerical tolerances and broader performance/Rust/scientific acceptance conditions; this transfer records no new method or scientific acceptance.",
+    "After PR423 merge, the two temporary metadata reservations return from WP-RD-ORCHESTRATION-01 to this root integrator; edit its metadata only for this handback. Preserve every other reservation and the active scientific parent."
   ]
 }

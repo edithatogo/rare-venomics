@@ -1,0 +1,370 @@
+{
+  "schema_version": 1,
+  "contract_id": "meth-qc-array-v1",
+  "frozen_on": "2026-12-19",
+  "scope": "Native MethylAid detection over integer raw signals and optional complete HM450 IDAT/control/assay adapter; independently bounded technical qualification",
+  "prior_contract": {
+    "path": "research/contracts/meth-qc-summary-v1.json",
+    "git_blob": "f4d8cf894eae5124eee3cffe5fd535aada492278",
+    "unchanged": true
+  },
+  "source_baseline": {
+    "repository": "edithatogo/rare-venomics",
+    "revision": "ff44489bd3746b5c1d309917ae843317ded02a13",
+    "consumer": "scripts/native_cohort_qc.R",
+    "consumer_git_blob": "e6ffff08c69183ea6bfd52e90616e274ccd83dfe",
+    "consumer_changed": false
+  },
+  "native_reference": {
+    "repository": "https://github.com/bioc/MethylAid",
+    "revision": "b29b80381bc6eb01edb77bb9ab9e4ba3c4edd6a2",
+    "version": "1.44.0",
+    "license": "GPL-2.0-or-later",
+    "sources": {
+      "R/util.R": {
+        "git_blob": "1b7b3c32c699c8d6ed06dc07bde30244db9eeddc",
+        "sha256": "b827cb54b4206406976252c590e47f5dbdb7bc373c4c57df60a2bb74dedcaeca"
+      },
+      "R/summarization.R": {
+        "git_blob": "229180a9d48aa9d1b9ad692c497990e42d7fa2e3",
+        "sha256": "1da0129a85ec519fa795be336a8a567a9d0fd7cb986bef2dd463773fb6f707d0"
+      },
+      "R/summarizeControls.R": {
+        "git_blob": "60e3d90cdc91f5fe45b36eb3474a802b98264e45",
+        "sha256": "9c2ff4a4c0b59d13558ffd4be0c29c0aa20b49bb9c3837c9395cb8d778e006d7"
+      },
+      "R/replaceZeros.R": {
+        "git_blob": "6832dca086255d715ee6d5ca3606f303c4379095",
+        "sha256": "ca9a06f253165d82a01c2be50823fd5658b6320c4f45dc7ea3819638837a41fd"
+      },
+      "R/summarizedData.R": {
+        "git_blob": "f0fa16dae0b1ed8283563170c9fdd8d8b0040925",
+        "sha256": "2d464228b877a18d832985f5687f394bdf3dbd0998a8cff1b9745000c481790a"
+      },
+      "R/filterControlPlots.R": {
+        "git_blob": "3145d3347b12fd7fb3e5bb44aa9ce2e8b20c513a",
+        "sha256": "8410f9809ba469c3afddc8d826ea645974377fd1207b8e6875debc8b12806df3"
+      }
+    },
+    "normal_cdf": {
+      "repository": "https://github.com/wch/r-source",
+      "revision": "de4b0ef2fe1c5e4ff2ef7e53c9d56550e7dfadb1",
+      "revision_reason": "R 4.5.2 release-preparation commit (SVN r88974), VERSION exactly 4.5.2 newline; same exact patch as observed pinned native runtime",
+      "version_file_git_blob": "6cedcff630852f1fd2ebf2dd81bb6a2603d7a2cf",
+      "path": "src/nmath/pnorm.c",
+      "git_blob": "8006fd6df425521cee5e95d8d88d68de789ba387",
+      "sha256": "01d86add6dd5c272852559603f11ae504533c2b4a798d2be5cc88027e7a4c873",
+      "license": "GPL-2.0-or-later",
+      "adaptation": "lower-tail, non-log finite normal CDF; exact upstream coefficient literals and operation order; original notices retained",
+      "constants_source": {
+        "path": "src/include/Rmath.h0.in",
+        "git_blob": "391a9b30463b351db6caa799e18fc8717adb8488",
+        "sha256": "40732d9fcc2e069b9824eb0a66a8fb8f02f25cd14c7308930345a43baccbf5ed",
+        "constants": [
+          "M_SQRT_32",
+          "M_1_SQRT_2PI"
+        ],
+        "upstream_header_license": "LGPL-2.1-or-later",
+        "copied_scope": "two mathematical decimal values only; no header implementation or declarations"
+      }
+    },
+    "runtime": {
+      "R": "4.5.2",
+      "Bioconductor": "3.22",
+      "MethylAid": "1.44.0",
+      "minfi": "1.56.0",
+      "matrixStats": "1.6.0",
+      "IlluminaHumanMethylation450kmanifest": "0.4.0"
+    },
+    "runtime_prior_evidence": {
+      "run_id": 50448145836,
+      "artifact_id": 17293212880,
+      "artifact_sha256": "47c1e7f8191233c28727323a3233718ef629c2cc9e8ce96103f83f76b7ac3dbb",
+      "scope": "prior receiving-main runtime observation; not qualification of the new array implementation"
+    },
+    "container": "bioconductor/bioconductor_docker@sha256:67ab741591c5cd068f8993ca5f0371794c300da9cc5e0b3b2c1c90c9058e4c6f"
+  },
+  "implementation": {
+    "package": "meth-qc",
+    "crate": "meth_qc",
+    "version": "0.1.0",
+    "publish": false,
+    "default_features": [],
+    "core_dependency_policy": "stdlib only",
+    "optional_feature": "idat",
+    "optional_workspace_dependencies": [
+      "meth-io",
+      "meth-types"
+    ],
+    "threads": 1,
+    "precision": "f64",
+    "new_dependency_versions": [],
+    "normal_cdf_module": "src/normal.rs",
+    "detection_module": "src/detection.rs",
+    "array_module": "src/array.rs",
+    "complexity": "detection O(loci + controls log controls) time, O(loci + controls) storage; optional adapter inherits existing full raw extraction costs"
+  },
+  "method": {
+    "intensity_domain": "raw u16 values or missing intermediates; floating, negative and >65535 transport inputs are rejected",
+    "zero_policy": "recorded zero becomes missing before native background, detection and MU medians; raw provenance remains separate",
+    "background": {
+      "location": "median of nonmissing positive negative-control values per channel",
+      "dispersion": "1.4826 times median absolute deviation from channel median",
+      "all_missing": "location and dispersion missing",
+      "zero_dispersion": "native R pnorm sd=0: detection p=1 below mean and p=0 at or above mean"
+    },
+    "detection": {
+      "TypeI_Red": "1 - pnorm(M+U, mean=2*rMu, sd=2*rMad)",
+      "TypeI_Green": "1 - pnorm(M+U, mean=2*gMu, sd=2*gMad)",
+      "TypeII": "1 - pnorm(M+U, mean=rMu+gMu, sd=rMad+gMad)",
+      "arithmetic": "literal subtraction from lower normal CDF; native rounding to zero is preserved",
+      "missing_signals": "any required missing/zero allele or required missing background yields missing probability",
+      "denominator": "complete original native locus universe, including missing probabilities",
+      "pass_operator": "<",
+      "pass_threshold": 0.01
+    },
+    "mu": "native minfi preprocessRaw full M/U locus families, positive integer medians after zero replacement; no bead mask or pseudocount",
+    "controls": "same named NP C/G green, NP A/T red, BS C1/C2/C3 green, BS C4/C5/C6 red and HYB High/Low green scalar groups as unchanged summary-v1",
+    "exact_flags": "native value <= reference threshold; zero decision tolerance",
+    "errors": [
+      "empty locus universe",
+      "negative-control channel shape mismatch",
+      "resource bounds",
+      "blank/duplicate assay identifiers",
+      "mismatched pair/assay counts",
+      "paired address order mismatch",
+      "paired barcode metadata mismatch",
+      "incomplete required probe mapping",
+      "missing required probe/negative/selected control address",
+      "duplicate/zero control address",
+      "ambiguous/missing control subtype or channel mismatch",
+      "zero selected scalar control",
+      "all-missing M or U median"
+    ],
+    "unused_control_annotations": "intersection with observed addresses is allowed; unselected absent controls are not required",
+    "platform_identity": "structural shape/cardinality does not authenticate HM450; external manifest provenance and complete original-runtime comparison are required",
+    "sample_identity": "barcodes/names and duplicate technical columns do not establish biological identity or independence"
+  },
+  "bounds": {
+    "loci_per_assay": 1500000,
+    "control_annotations": 65536,
+    "assays": 16,
+    "cells_per_batch": 8000000,
+    "fixture_text_bytes": 134217728,
+    "fixture_decoded_idat_aggregate_bytes": 536870912,
+    "fixture_identifier_bytes": 256,
+    "fixture_field_bytes": 4096,
+    "candidate_subprocess_timeout_seconds": 180
+  },
+  "fixture_transport": {
+    "executable": "array_fixture",
+    "required_feature": "idat",
+    "detection_arguments": [
+      "detect",
+      "SIGNALS.tsv",
+      "NEGATIVES.tsv",
+      "NEW_OUTPUT_DIRECTORY"
+    ],
+    "array_arguments": [
+      "array",
+      "MANIFEST.tsv",
+      "CONTROLS.tsv",
+      "PAIRS.tsv",
+      "NEW_OUTPUT_DIRECTORY"
+    ],
+    "signals_header": [
+      "assay_id",
+      "probe_id",
+      "design",
+      "methylated",
+      "unmethylated"
+    ],
+    "negatives_header": [
+      "assay_id",
+      "control_id",
+      "green",
+      "red"
+    ],
+    "manifest_header": [
+      "probe_id",
+      "m_address",
+      "u_address",
+      "channel"
+    ],
+    "controls_header": [
+      "address",
+      "type",
+      "extended_type",
+      "channel"
+    ],
+    "pairs_header": [
+      "assay_id",
+      "green",
+      "red"
+    ],
+    "design_values": [
+      "Grn",
+      "Red",
+      "II"
+    ],
+    "control_channel_values": [
+      "Grn",
+      "Red",
+      "Both",
+      "NA",
+      ""
+    ],
+    "axis_rules": "unique exact IDs; contiguous assay groups; same complete ordered feature/control IDs across numerical assays; no relabeling",
+    "number_format": "raw u16 decimal or NA; output f64 scientific with 17 decimal places",
+    "full_outputs": {
+      "detection.tsv": [
+        "assay_id",
+        "probe_id",
+        "p",
+        "passing",
+        "missing"
+      ],
+      "background.tsv": [
+        "assay_id",
+        "channel",
+        "location",
+        "scale",
+        "present",
+        "missing"
+      ],
+      "signals.tsv": [
+        "assay_id",
+        "probe_id",
+        "methylated",
+        "unmethylated"
+      ],
+      "intermediates.tsv": [
+        "assay_id",
+        "field",
+        "value"
+      ],
+      "summary.tsv": [
+        "assay_id",
+        "metric",
+        "value",
+        "reference_threshold",
+        "flagged",
+        "detection_total",
+        "detection_passing",
+        "detection_missing"
+      ]
+    },
+    "output_policy": "new destination only; per-locus/control matrices are temporary and never uploaded by the native oracle"
+  },
+  "qualification": {
+    "driver": "tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R",
+    "required_feature_matrix": [
+      "default",
+      "no-default-features",
+      "idat"
+    ],
+    "invented": {
+      "assays": 10,
+      "loci_per_assay": 3012,
+      "negative_controls_per_assay": 5,
+      "numerical_oracle": "unchanged original MethylAid detectionP body with annotation-accessor substitution only; original replaceZero, matrixStats and R pnorm execute",
+      "scenarios": [
+        "all three designs",
+        "0 and NA signals",
+        "all positive integers 1..1000 plus 2000 and 65535",
+        "ordinary and distinct-assay signals",
+        "even/missing controls",
+        "zero MAD",
+        "single present control",
+        "independent all-missing channels",
+        "both backgrounds missing",
+        "high background",
+        "small MAD",
+        "full feature/control/assay permutations",
+        "duplicate/mismatched axes and out-of-domain failures"
+      ]
+    },
+    "original_hm450": {
+      "unique_original_technical_inputs": 1,
+      "technical_transport_positions": 2,
+      "independent_biological_samples": 0,
+      "source_repository": "zhou-lab/InfiniumAnnotationData",
+      "source_revision": "6d176d6e7e56465403d4478a09fe11b983eeb721",
+      "prefix": "Test/3999492009_R01C01",
+      "channels": [
+        {
+          "suffix": "_Grn.idat",
+          "bytes": 8095289,
+          "sha256": "80ebef9ba5dcacdd1d0c70da9e06ee3d4c914552240858811704638fcfdfe6bd"
+        },
+        {
+          "suffix": "_Red.idat",
+          "bytes": 8095289,
+          "sha256": "0c12f9867f6e8c22056192185a810d2d1436362a67a607e395c66357844612be"
+        }
+      ],
+      "native_calls": [
+        "minfi::read.metharray.exp",
+        "MethylAid::replaceZero",
+        "MethylAid::detectionP",
+        "minfi::preprocessRaw",
+        "MethylAid::summarizeMUvalues",
+        "MethylAid::summarizeControls",
+        "MethylAid::prepareData",
+        "MethylAid::updateObject",
+        "MethylAid::as.background",
+        "existing atlas_qc_flags"
+      ],
+      "full_axis_permutation": true
+    },
+    "numeric_absolute_tolerance": 1e-12,
+    "decision_tolerance": 0,
+    "exact_fields": [
+      "feature and assay IDs/order",
+      "raw M/U including missingness",
+      "raw selected controls and M/U medians",
+      "background present/missing counts",
+      "full probability missingness",
+      "detection flags and total/passing/missing counts",
+      "summary reference thresholds and flags"
+    ],
+    "comparison_policy": "entire declared output family; no probe sampling or detected-only denominator",
+    "retained_outputs": [
+      "array-comparison.tsv",
+      "array-hashes.tsv",
+      "array-executions.tsv",
+      "array-receipt.tsv",
+      "array-failure.tsv when failed",
+      "runtime-versions.tsv",
+      "session-info.txt"
+    ],
+    "cleanup": "temporary manifest/control exports and full candidate probe vectors deleted on success and error",
+    "maturity_status": "executable candidate; exact candidate and receiving-tree hosted evidence is required before acceptance",
+    "remaining_scope": [
+      "EPIC/EPICv2 qualification",
+      "broader independent biological/platform cohorts",
+      "cross-platform portability and sustained fuzzing",
+      "measured whole-pipeline performance gain",
+      "production rollout/update/rollback admission"
+    ],
+    "installed_reference_verification": "Five pinned original MethylAid source files downloaded only to the hosted temporary directory, checked against frozen SHA-256, and parsed without executing their bodies. Eight installed function/method formals and bodies compared to those source definitions before numerical qualification.",
+    "oracle_output_numeric_validation": "Literal NA is the sole missing numeric token; malformed text or nonfinite numeric tokens cannot coerce to a passing missing comparison. Literal identifiers such as NA remain identifiers."
+  },
+  "licensing": {
+    "source": "GPL-2.0-or-later",
+    "default_core": "GPL-2.0-or-later, stdlib-only",
+    "idat_combined_binary": "explicit GPLv3-or-later-compatible election with Apache-2.0 dependencies; not GPLv2-only compatible",
+    "gpl3_text": {
+      "source_repository": "spdx/license-list-data",
+      "source_revision": "8ef412df51e71cd92dafdf837676973375627222",
+      "path": "text/GPL-3.0-or-later.txt",
+      "git_blob": "f6cdd22a6c1fbc887e08a215cb4beb3c47048041",
+      "sha256": "fb981668c18a279e285fc4d83fba1e836cc84dd4daa73c9697d3cfd2d8aca6e0",
+      "crate_path": "tools/sesame-rs/crates/meth-qc/LICENSE-GPL-3.0-or-later"
+    }
+  },
+  "scientific_admission": false,
+  "sample_admission": false,
+  "native_consumer_replaced": false,
+  "measured_speedup_claimed": false
+}

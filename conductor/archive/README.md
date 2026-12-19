@@ -171,3 +171,7 @@ determination for current use; historical holds below do not supersede it.
   previously received PR #248 record archived intact to make room for the
   substantive performance/Rust planning programme. Original acceptance,
   receiving, failure and scientific-state evidence are retained.
+
+- [T07 — First performance and Rust implementation](t07_performance_rust_increment1_20261219/index.md):
+  received PR #424, complete two-array numerical comparison, bounded QC core and
+  inherited measurement canary; broader implementation and maturity continue.

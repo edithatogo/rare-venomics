@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "repo_id": "edithatogo/rare-omics-atlas",
+  "purpose": "synthetic_performance_evidence_preservation",
+  "scientific_admission": false,
+  "performance_acceptance": false,
+  "artifacts": [
+    {
+      "repository": "edithatogo/rare-venomics",
+      "repository_id": 1467227964,
+      "workflow_path": ".github/workflows/native-methylaid-qc.yml",
+      "workflow_id": 441936482,
+      "source_revision": "ff44489bd3746b5c1d309917ae843317ded02a13",
+      "run_id": 50448145836,
+      "run_attempt": 1,
+      "conclusion": "success",
+      "artifact_id": 17293841116,
+      "artifact_name": "performance-canary-ff44489bd3746b5c1d309917ae843317ded02a13",
+      "size_bytes": 15048,
+      "sha256": "9bc83b2df65944e64981d140e7c4bc4133ae7e5424e775e4aa61866bc7d873d4",
+      "format": "rv_canary_v1",
+      "block": null,
+      "record_state": "complete",
+      "worker_schema_verification": "not_executed",
+      "zip_members": {
+        "artifact-hashes.json": 1737,
+        "attempt.json": 438,
+        "environment.json": 1012,
+        "evaluation.json": 980,
+        "oracle-binding.json": 2462,
+        "parameters.json": 728,
+        "plan.json": 1747,
+        "producer-pin.json": 1401,
+        "protocol.json": 370,
+        "raw-receipt.json": 9628,
+        "receipt.json": 1794,
+        "research-definition.json": 1984,
+        "research-run.json": 5711,
+        "source-closure.json": 5160
+      }
+    }
+  ]
+}
