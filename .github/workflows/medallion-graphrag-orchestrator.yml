@@ -163,4 +163,3 @@ jobs:
       graph_sha256: ${{ needs.graphrag.outputs.payload-sha256 }}
       graph_source_revision: ${{ needs.graphrag.outputs.source-revision }}
       dry_run: true
-
