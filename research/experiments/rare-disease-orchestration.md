@@ -153,11 +153,23 @@ default public hosted mode is a dry run: freeze, validate,
 plan and report holds.
 It does not download private inputs, fit patient-derived effects or publish.
 
-Private execution is a separate explicit opt-in and remains restricted to the
-approved self-hosted route on trusted `main`. Existing cohort guards reject
-public hosted and PR contexts. A runner label alone does not qualify the
-runtime, data access or admission. Keep private data and reusable QC outputs in
-the approved private store; public artifacts may contain only cleared receipts.
+The current hosted-only direction has no approved public-runner route for the
+retained private benchmark. The compatibility choice `execute-private` now
+records `approved_hosted_private_route_unavailable` in the existing benchmark,
+preprocessing and study-plan outputs, then exits with code 2. It never loads
+the private inventory or invokes a private adapter in GitHub Actions. The
+workflow has no device queue or private-path inputs; it retains the public
+plan, checksum manifest and summary index even when the request is held.
+Default `dry-run` behavior remains unchanged.
+
+The original private receivers, source/runtime checks, admission/N1 contracts
+and public-hosted rejection remain intact for retained evidence. Their presence
+does not authorise a current private execution environment. Exact-source
+invented-input runtime qualification can use the existing
+[`native-reference.yml`](../../.github/workflows/native-reference.yml);
+it does not replay the patient-derived result or establish owner-device
+acceptance. An approved execution route and independently received
+runtime/layout are still required for a fresh numerical replay.
 
 The parent CLI is `scripts/studies_orchestrator.py`. The QC and benchmark
 modules expose fixed Python APIs and do not have standalone command interfaces.
@@ -177,11 +189,16 @@ uv run --project tools/hf-release --frozen --python 3.15.2 python \
 ```
 
 Use a fresh output path for every attempt. `run` defaults to `dry-run` and
-reports a successful plan separately from held scientific work. Private
-execution uses `--mode execute-private`, an independently pinned private
+reports a successful plan separately from held scientific work. In Actions,
+`--mode execute-private` returns the explicit hosted-route hold before reading
+private locators. It still validates the public inventory and frozen source
+bindings; it grants no scientific, device or publication acceptance.
+
+The historical private contract requires an independently pinned private
 inventory and the exact `--frozen-inventory` with its independently passed
-`--frozen-inventory-sha256`. The Actions entry point handles that hand-off and
-checks exact-main Strict CI before using an existing approved device.
+`--frozen-inventory-sha256`. The fields below document that retained contract,
+not a currently enabled device workflow. No CLI environment variable or
+runner label supplies the missing execution approval.
 
 The private inventory has `schema_version: 1`, optional `qc` and `benchmark`
 sections. QC binds `manifest: {path, sha256}`, an absolute `archives` directory
@@ -215,7 +232,7 @@ output, then builds a derived index outside that run. A private public-status
 projection contains no private numerical tables and cannot certify unseen
 native results or graph-driven scientific admission.
 
-The private replay branch also seals its native files in the common
+The retained private replay implementation seals its native files in the common
 `rare_disease_run` manifest, using the `private-replay` mode. It preserves
 complete and partial attempts, original accepted admission/N1 records, all
 models and observation families, session and resource evidence, and immutable
@@ -268,11 +285,11 @@ The former flat declaration fields are not translated into typed approval.
 Restricted graph inputs remain behind the existing execution-route and private
 output guards.
 
-Completed cohort caches persist below ignored `data/silver` on the selected
-device. They are content-versioned, revalidated and reused only for unchanged
-inputs, source and runtime. An evicted cache is recomputed; Actions artifacts
-are temporary status evidence and are never the private cache. A private
-attempt exits nonzero while mandatory scientific work remains held; consult
+The historical private cache contract uses ignored `data/silver` and revalidates
+complete outputs against unchanged inputs, source and runtime. That contract
+creates no local-retention exception to the current hosted-only direction.
+Actions artifacts contain temporary public status evidence and are never a
+private cache. A held private request exits nonzero; consult the benchmark and
 each retained `T02`, `T03` and `T04` reason list.
 
 Publication remains outside this workflow. Any later approved public release
