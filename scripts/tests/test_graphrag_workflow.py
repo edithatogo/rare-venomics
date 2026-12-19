@@ -157,7 +157,9 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
         )
         self.assertIn("--require-hashes --only-binary=:all:", install)
         self.assertIn("tools/triage-reranker/requirements-linux-x64-py312.lock", install)
-        self.assertIn("--no-cache-dir --disable-pip-version-check", install)
+        self.assertIn("--no-cache-dir", install)
+        self.assertNotIn("--disable-pip-version-check", install)
+        self.assertNotIn("-m pip", install)
         for line in self.job.splitlines():
             if "uv run " in line:
                 self.assertIn("--project tools/hf-release --frozen --python 3.15.2", line)
@@ -165,6 +167,82 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
         self.assertIn("--with pyarrow==26.0.1 --with duckdb==2.0.1", dry)
         self.assertIn("python tools/hf-release/graph_release.py", dry)
         self.assertIn('--source-revision "$SOURCE_REVISION"', dry)
+
+    def test_actual_encoder_bootstrap_excludes_seeded_pip_and_stops_install_failure(self):
+        script = self.script(
+            "Install the hash-locked CPU encoder and frozen projection environment"
+        )
+        self.assertIn("venv --without-pip", script)
+        self.assertNotIn("-m pip", script)
+        binary = self.base / "bootstrap-bin"
+        binary.mkdir()
+        (binary / "python").symlink_to(sys.executable)
+        installer = binary / "uv"
+        installer.write_text(
+            "#!/bin/sh\n"
+            'printf "CALL\\n" >> "$UV_CALL_LOG"\n'
+            'printf "%s\\n" "$@" >> "$UV_CALL_LOG"\n'
+            'if test "$1" = pip && test "$BOOTSTRAP_PIP_FAIL" = 1; then exit 23; fi\n'
+        )
+        installer.chmod(0o700)
+        for failed in (False, True):
+            with self.subTest(encoder_install_failed=failed):
+                work = self.base / f"bootstrap work {failed}"
+                work.mkdir()
+                log = work / "uv-calls.txt"
+                environment = {
+                    **self.env,
+                    "GRAPH_WORK": str(work),
+                    "PATH": str(binary) + os.pathsep + os.defpath,
+                    "PYTHONPATH": "",
+                    "PYTHONNOUSERSITE": "1",
+                    "PIP_NO_INDEX": "1",
+                    "UV_OFFLINE": "1",
+                    "UV_CALL_LOG": str(log),
+                    "BOOTSTRAP_PIP_FAIL": "1" if failed else "0",
+                }
+                result = subprocess.run(
+                    ["/bin/bash", "-c", script],
+                    env=environment,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=30,
+                )
+                self.assertEqual(result.returncode, 23 if failed else 0, result.stderr)
+                calls = [entry.splitlines() for entry in log.read_text().split("CALL\n")[1:]]
+                expected = [
+                    [
+                        "pip",
+                        "install",
+                        "--python",
+                        str(work / "model-runtime/bin/python"),
+                        "--require-hashes",
+                        "--only-binary=:all:",
+                        "--no-cache-dir",
+                        "-r",
+                        "tools/triage-reranker/requirements-linux-x64-py312.lock",
+                    ]
+                ]
+                if not failed:
+                    expected.append(
+                        ["sync", "--project", "tools/hf-release", "--frozen", "--python", "3.15.2"]
+                    )
+                self.assertEqual(calls, expected)
+                probe = subprocess.run(
+                    [
+                        str(work / "model-runtime/bin/python"),
+                        "-I",
+                        "-c",
+                        "import importlib.metadata; assert not list(importlib.metadata.distributions())",
+                    ],
+                    env=environment,
+                    capture_output=True,
+                    text=True,
+                    check=False,
+                    timeout=30,
+                )
+                self.assertEqual(probe.returncode, 0, probe.stderr)
 
     def test_runner_paths_are_initialized_only_after_runner_allocation(self):
         header = self.job.split("    steps:", 1)[0]
@@ -218,7 +296,7 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
         binary.mkdir()
         git = binary / "git"
         git.write_text(
-            '#!/bin/sh\n'
+            "#!/bin/sh\n"
             'test "$#" -eq 2 && test "$1" = rev-parse && test "$2" = HEAD || exit 64\n'
             'printf "%s\\n" "$OBSERVED_REVISION"\n'
             'exit "$GIT_EXIT"\n'

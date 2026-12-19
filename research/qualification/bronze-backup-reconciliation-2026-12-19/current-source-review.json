@@ -11,7 +11,8 @@
   "source_contributions": [
     "fc577b111fc1307ca09f78d2d1513dc8986655df",
     "1eb545cc292d4547e36c9ee7f747dcbce6ecb403",
-    "6c0cacbfcfb199a17ba3e231d0999663e66f3015"
+    "6c0cacbfcfb199a17ba3e231d0999663e66f3015",
+    "ba571885a44640ddd40a2bcd0e58776a199bf898"
   ],
   "scope": [
     "Exact reference member/rights adapter with a distinct publication acceptance boundary",
@@ -78,6 +79,39 @@
         "independent_reviewer": "/root/p1_lake_graph_engine",
         "review_scope": "source_only",
         "production_changes": false
+      }
+    },
+    {
+      "source_revision": "25c615ba578db0a2dcf5620b62b01c9ba6a5bd3e",
+      "strict_run": 50484960271,
+      "strict_job": 155774879984,
+      "conclusion": "failure",
+      "passed_checks": 42,
+      "total_checks": 44,
+      "failed_checks": [
+        "python-lint",
+        "publisher-tests"
+      ],
+      "publisher_tests": 208,
+      "publisher_errors": 72,
+      "publisher_failures": 1,
+      "artifact": {
+        "id": 17308792523,
+        "size_bytes": 469146,
+        "sha256": "a31e9c0d01e33752b2482539d673a16736351d4d0fd662afae40bd29e9e95c21"
+      },
+      "root_cause": "A second legacy receipt-test loader also replaced canonical publisher, and the first repair removed importlib.util still needed by the metadata fixture.",
+      "repair": {
+        "source_revision": "ba571885a44640ddd40a2bcd0e58776a199bf898",
+        "received_paths": [
+          "tools/hf-release/tests/test_publisher.py",
+          "tools/hf-release/tests/test_publisher_receipt.py",
+          "tools/hf-release/tests/test_reference_evidence.py"
+        ],
+        "independent_reviewer": "/root/p1_lake_graph_engine",
+        "review_scope": "source_only",
+        "production_changes": false,
+        "remaining_loader_headers_reviewed": true
       }
     }
   ]

@@ -1,5 +1,6 @@
 import copy
 import hashlib
+import importlib.util
 import json
 import sys
 import tempfile

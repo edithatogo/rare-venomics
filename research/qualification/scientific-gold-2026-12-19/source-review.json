@@ -144,17 +144,85 @@
       },
       "type_errors": 11,
       "source_review_does_not_replace_fresh_hosted_receiving": true
+    },
+    {
+      "candidate": "a294db933b3c81e6f2627035511bcd2444c09186",
+      "strict_run_id": 50485041677,
+      "strict_job_id": 155775133440,
+      "conclusion": "failure",
+      "artifact": {
+        "id": 17309047148,
+        "size_bytes": 481124,
+        "sha256": "bc41d37f5b87494205a547e4fc30d4fcb01687f8977384574f46f3fcc160c891"
+      },
+      "harness": {
+        "tests": 2651,
+        "skipped": 5,
+        "status": "passed",
+        "additional_suites": [
+          12,
+          16
+        ]
+      },
+      "patch_coverage": {
+        "changed_lines": 2677,
+        "missing_lines": 52,
+        "percent": 98
+      },
+      "failed_checks": [
+        "python-lint",
+        "python-format",
+        "publisher-tests"
+      ],
+      "type_errors": 0,
+      "publisher_suite": {
+        "tests": 289,
+        "errors": 72,
+        "failures": 1,
+        "root_cause": "Second legacy receipt loader replaced canonical publisher, with a missing import in the first repair."
+      },
+      "actions_CodeQL": {
+        "results": 0,
+        "artifact_id": 17308476993,
+        "artifact_size_bytes": 20448,
+        "artifact_sha256": "08a3320d57eeeadb9b68e51dc53700bbac981d1b552cb4c94ff3cd4087013fa1"
+      },
+      "medallion": {
+        "run_id": 50485041704,
+        "silver_job_id": 155775280947,
+        "silver": "success",
+        "metadata_graph_job_id": 155775457074,
+        "metadata_graph": "success",
+        "biomedical_job_id": 155775457076,
+        "biomedical": "failure_before_model_execution",
+        "scientific_plan": "skipped",
+        "typed_Gold_reconciliation": "skipped"
+      },
+      "biomedical_runtime": {
+        "artifact_id": 17309120236,
+        "size_bytes": 7739,
+        "sha256": "c5951b98e4c70cf939ff1fcdd9a02cf2f326f8260f2f6147ad60552968064e9d",
+        "vulnerable_bootstrap_package": "pip==25.0.1",
+        "bootstrap_in_encoder_lock": false,
+        "locked_encoder_packages": 20,
+        "locked_package_audits": "clean",
+        "model_execution_observed": false
+      }
     }
   ],
   "repairs": {
     "allocation_time_paths": "Preserve the exact three paths while moving runner-dependent values to supported step contexts.",
     "event_bound_checkouts": "Use the pinned action's event ref and SHA, then require successful exact Git HEAD equality before repository execution; keep all artifact/source handoff checks.",
     "canonical_test_module": "Receive a test-only canonical publisher import and source-path validation; retain production exception classes and rights gates.",
-    "types_and_layout": "Use the exact hosted formatter diagnostics and explicit validated value types; preserve all original numerical and family contracts."
+    "types_and_layout": "Use the exact hosted formatter diagnostics and explicit validated value types; preserve all original numerical and family contracts.",
+    "pip_free_bootstrap": "Use the already pinned uv installer and the unchanged twenty-package hash-locked binary requirements in a standard-library venv created without pip. Preserve both complete actual installed-runtime audits, Grype, source/model pins and offline model replay."
   },
   "followup_sources": {
     "scientific_and_Gold_types_layout_and_tranche": "db352d3936e8f0e11d21ee0b9ecb219e583a960a",
     "graph_workflow_and_canonical_test_loader": "6c0cacbfcfb199a17ba3e231d0999663e66f3015",
-    "publisher_workflow_tests": "5483937a59f6e9cefac59a0af17b2b1e082dfcc9"
+    "publisher_workflow_tests": "5483937a59f6e9cefac59a0af17b2b1e082dfcc9",
+    "complete_canonical_test_loaders": "ba571885a44640ddd40a2bcd0e58776a199bf898",
+    "read_only_pip_free_installer": "8504b448e0102ad960520b226866741fd697e874",
+    "publisher_pip_free_installer": "ba05a679464a986f4ad5b5b61cf33a5aa9930adc"
   }
 }
