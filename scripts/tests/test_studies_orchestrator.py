@@ -1220,9 +1220,7 @@ class HostedExecutionBoundary(unittest.TestCase):
         self.assertEqual(
             result["benchmark"], orchestration.held("dry_run_does_not_replay_benchmark")
         )
-        self.assertTrue(
-            all(v["status"] == "held" for v in records["preprocessing.json"].values())
-        )
+        self.assertTrue(all(v["status"] == "held" for v in records["preprocessing.json"].values()))
 
     def test_private_request_cli_returns_held_code_and_public_reason(self):
         result = {
