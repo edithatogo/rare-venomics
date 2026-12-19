@@ -12,7 +12,7 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Execution mode (qualify or admitted-empirical)
+        description: Synthetic qualification or held empirical request (separate N1 required)
         required: true
         default: qualify
         type: choice
@@ -20,7 +20,7 @@ on:
           - qualify
           - admitted-empirical
       cohort_bundle_path:
-        description: Path to admitted cohort bundle JSON (admitted-empirical mode)
+        description: Reserved empirical bundle path; execution is held pending separate N1
         required: false
         default: ''
         type: string
@@ -74,10 +74,7 @@ jobs:
               scripts/t02_regional_pathway_runner.py qualify \
               --out-dir "$out_dir"
           elif [ "$RUN_MODE" = "admitted-empirical" ]; then
-            if [ -z "$COHORT_BUNDLE_PATH" ] || [ -z "$EXPECTED_BUNDLE_SHA256" ]; then
-              echo "admitted-empirical mode requires cohort_bundle_path and expected_bundle_sha256" >&2
-              exit 1
-            fi
+            # PR401 holds this scientific scope; the runner rejects before reading inputs.
             uv run --project tools/hf-release --frozen --python 3.15.2 python \
               scripts/t02_regional_pathway_runner.py execute-admitted \
               --cohort-bundle "$COHORT_BUNDLE_PATH" \
