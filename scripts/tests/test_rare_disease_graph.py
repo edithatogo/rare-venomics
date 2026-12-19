@@ -13,6 +13,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import rare_disease_batch as batch
 import rare_disease_graph as graph
 from test_study_evidence_graph import edge, fixture, node
 
@@ -494,6 +495,80 @@ class EvidenceGraphAdapterTests(unittest.TestCase):
         self.assertIsNotNone(row["participant_id"])
         self.assertIn("assay_file_link_uncertain", row["reasons"])
         self.assertEqual(graph.build_design(rows, spec)["independent_unit_count"], 15)
+
+    def test_uncertain_cohort_keeps_null_accession_and_complete_exclusion_exports(self):
+        document, _ = synthetic_cohorts()
+        assay = "assay.synthetic-0"
+        edge(document, assay, "in_cohort")["status"] = "uncertain"
+        checked = graph.core.validate_graph(document)
+        with patch.object(graph, "validate_graph", return_value=checked):
+            result = graph.prepare_study(self.public, self.stages["E2"])
+        row = next(row for row in result["exclusions"] if row["assay_id"] == assay)
+        self.assertIsNone(row["dataset_accession"])
+        self.assertIn("cohort_membership_unresolved", row["reasons"])
+        self.assertIn("catalogue_cohort_binding_unresolved", row["reasons"])
+        self.assertEqual(len(row["projection_reasons"]), 3)
+        self.assertEqual(len(result["exclusions"]), 16)
+        self.assertEqual(result["eligible_samples"], [])
+        self.assertFalse(result["scientific_admission"])
+        self.assertTrue(all(item["independent_unit_count"] == 0 for item in result["designs"]))
+        self.assertTrue(all(item["excluded_or_held_count"] == 16 for item in result["designs"]))
+        with tempfile.TemporaryDirectory() as temporary:
+            output = Path(temporary)
+            batch.retain_design(output, result)
+            folder = output / "studies/E2"
+            self.assertEqual(json.loads((folder / "design-report.json").read_bytes()), result)
+            exclusions = (folder / "exclusions.tsv").read_text().splitlines()
+            self.assertEqual(len(exclusions), 17)
+            retained = next(
+                line for line in exclusions if line.startswith(row["assay_accession"] + "\t")
+            )
+            self.assertIn("cohort_membership_unresolved", retained)
+            self.assertIn("catalogue_cohort_binding_unresolved", retained)
+            self.assertEqual(len((folder / "eligible-samples.tsv").read_text().splitlines()), 1)
+
+    def test_multiple_uncertain_cohorts_never_select_an_accession_or_lose_the_assay(self):
+        document, _ = synthetic_cohorts()
+        assay = "assay.synthetic-0"
+        membership = edge(document, assay, "in_cohort")
+        membership["status"] = "uncertain"
+        document["links"].append({**membership, "target": "cohort.GSE116300"})
+        results = []
+        for reverse in (False, True):
+            candidate = copy.deepcopy(document)
+            if reverse:
+                candidate["links"].reverse()
+            checked = graph.core.validate_graph(candidate)
+            with patch.object(graph, "validate_graph", return_value=checked):
+                results.append(graph.prepare_study(self.public, self.stages["E2"]))
+        self.assertEqual(results[0], results[1])
+        rows = [row for row in results[0]["exclusions"] if row["assay_id"] == assay]
+        self.assertEqual(len(rows), 1)
+        self.assertIsNone(rows[0]["dataset_accession"])
+        self.assertIn("cohort_membership_unresolved", rows[0]["reasons"])
+        self.assertIn("catalogue_cohort_binding_unresolved", rows[0]["reasons"])
+        self.assertEqual(len(results[0]["exclusions"]), 16)
+        self.assertEqual(results[0]["eligible_samples"], [])
+        self.assertFalse(results[0]["scientific_admission"])
+        self.assertTrue(all(item["independent_unit_count"] == 0 for item in results[0]["designs"]))
+
+    def test_confirmed_cohort_with_uncertain_alternative_retains_only_confirmed_accession(self):
+        document, _ = synthetic_cohorts()
+        assay = "assay.synthetic-0"
+        membership = edge(document, assay, "in_cohort")
+        document["links"].append(
+            {**membership, "target": "cohort.GSE116300", "status": "uncertain"}
+        )
+        checked = graph.core.validate_graph(document)
+        with patch.object(graph, "validate_graph", return_value=checked):
+            result = graph.prepare_study(self.public, self.stages["E2"])
+        row = next(row for row in result["exclusions"] if row["assay_id"] == assay)
+        self.assertEqual(row["dataset_accession"], "GSE97362")
+        self.assertIn("cohort_membership_unresolved", row["reasons"])
+        self.assertNotIn("catalogue_cohort_binding_unresolved", row["reasons"])
+        self.assertEqual(len(result["exclusions"]), 16)
+        self.assertEqual(result["eligible_samples"], [])
+        self.assertFalse(result["scientific_admission"])
 
     def test_shared_design_core_rejects_disease_platform_confounding(self):
         document, spec = synthetic_cohorts()

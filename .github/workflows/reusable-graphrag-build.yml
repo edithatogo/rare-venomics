@@ -2,6 +2,16 @@ name: Reusable GraphRAG Build
 
 on:
   workflow_call:
+    outputs:
+      artifact-id:
+        description: Exact same-run producer artifact
+        value: ${{ jobs.graphrag-build.outputs.artifact-id }}
+      payload-sha256:
+        description: SHA-256 of the selected JSON payload
+        value: ${{ jobs.graphrag-build.outputs.payload-sha256 }}
+      source-revision:
+        description: Exact producer checkout revision
+        value: ${{ jobs.graphrag-build.outputs.source-revision }}
 
 permissions:
   contents: read
@@ -11,6 +21,10 @@ jobs:
     name: Build & gate 4-layer Hybrid GraphRAG
     runs-on: ubuntu-24.04
     timeout-minutes: 15
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+      payload-sha256: ${{ steps.seal.outputs.payload-sha256 }}
+      source-revision: ${{ steps.seal.outputs.source-revision }}
     permissions:
       contents: read
     steps:
@@ -32,8 +46,18 @@ jobs:
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py verify-gate --snapshot artifacts/medallion/graphrag-snapshot.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py query --snapshot artifacts/medallion/graphrag-snapshot.json --query "Kabuki methylation" --top-k 5 --out artifacts/medallion/hybrid-query-sample.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/medallion_live_checks.py verify-hf-range --snapshot artifacts/medallion/graphrag-snapshot.json --max-objects 2 --out artifacts/medallion/hf-range-check.json
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+      - name: Seal the verified producer payload
+        id: seal
+        run: |
+          set -euo pipefail
+          payload="artifacts/medallion/graphrag-snapshot.json"
+          test -f "$payload" && test ! -L "$payload"
+          printf 'payload-sha256=%s\n' "$(sha256sum "$payload" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          printf 'source-revision=%s\n' "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+      - id: upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:
-          name: medallion-graphrag-snapshot
+          name: medallion-graphrag-snapshot-${{ github.run_attempt }}
           path: artifacts/medallion/
+          if-no-files-found: error
           retention-days: 14

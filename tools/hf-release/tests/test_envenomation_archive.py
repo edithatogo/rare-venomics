@@ -44,6 +44,8 @@ class ArchiveTests(unittest.TestCase):
         rows = [receipt(), receipt(release_id="other")]
         self.assertEqual(gate.select_archive_receipts(selected, registered, rows), [receipt()])
         self.assertEqual(gate.select_archive_receipts(selected, registered, rows[:1]), rows[:1])
+        with self.assertRaisesRegex(ValueError, "archive selection is not registered"):
+            gate.select_archive_receipts(["unknown"], registered, rows)
         for invalid in (
             [receipt(release_id="other")],
             [*rows, receipt(release_id="unknown")],
@@ -213,6 +215,35 @@ class ArchiveTests(unittest.TestCase):
             ):
                 self.assertEqual(gate.main(args), 0)
                 self.assertEqual(gate.main([*args, "--inventory", str(inventory)]), 1)
+                manifest = json.dumps(RELEASE).encode()
+                plan.releases = [
+                    SimpleNamespace(
+                        id="raw-1", manifest=RELEASE, consumers=[], mode="publish", content=manifest
+                    )
+                ]
+                coverage.write_text(
+                    json.dumps(
+                        {
+                            "schema_version": 1,
+                            "catalogue_sha256": digest,
+                            "records": [{**COVERAGE[0], "source_id": "0"}],
+                        }
+                    ),
+                    encoding="utf-8",
+                )
+                row["releases"] = [receipt(manifest_sha256=hashlib.sha256(manifest).hexdigest())]
+                inventory.write_text(json.dumps(row), encoding="utf-8")
+                output = io.StringIO()
+                with contextlib.redirect_stdout(output):
+                    self.assertEqual(gate.main([*args, "--inventory", str(inventory)]), 1)
+                result = json.loads(output.getvalue())
+                self.assertEqual(result["sources"][0]["status"], "fully_archived")
+                self.assertFalse(result["complete"])
+                for bad_hash in ("0" * 64, None):
+                    row["releases"] = [receipt(manifest_sha256=bad_hash)]
+                    inventory.write_text(json.dumps(row), encoding="utf-8")
+                    with self.assertRaisesRegex(ValueError, "archive receipt manifest differs"):
+                        gate.main([*args, "--inventory", str(inventory)])
                 inventory.write_text(
                     json.dumps({**row, "source_revision": "wrong"}), encoding="utf-8"
                 )

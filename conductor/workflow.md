@@ -149,14 +149,27 @@ PR or runtime improvement is claimed before observation.
 
 ## 18 December — modular workflows, registries and snapshots
 
-Converge new and refactored GitHub Actions automation onto four reusable
-`workflow_call` modules (`_discovery-intake`, `_hf-backup`, `_graphrag-build`,
-`_analysis-tranche`) invoked via `$/` self-repository references
-(`T00.modular_workflows`). Use scheduled discovery auto-PR intake for new
-public datasets, versioned external snapshot pins (so upstream drift like
-CPIC `2026-12-11` refreshes on a schedule instead of breaking code PRs),
-declarative dataset/tranche registries decoupled from runner code, and active
-archival of `received` work packages to resolve the `MAX_PACKAGES = 100` cap.
-See [the GraphRAG and factorial track][t08-graphrag-workflow].
+Converge eligible automation onto the reusable discovery-intake, Silver
+planning, GraphRAG-build and analysis-tranche workflows invoked through
+`$/` self-repository references (`T00.modular_workflows`). The existing
+`publish-hf.yml` retains its separate trusted publication boundary.
+Reuse same-run producer artifacts by exact artifact ID, source revision and
+payload digest; keep credential scopes and scientific gates distinct.
 
-[t08-graphrag-workflow]: tracks/t08-graphrag-factorial/index.md
+Use scheduled discovery intake PRs, reviewed versioned external snapshot pins
+and declarative dataset/tranche registries. Discovery reports propose intake;
+they neither approve rights nor replace frozen scientific inputs. Qualify the
+actual scheduled writer independently of read-only PR orchestration.
+
+The shared context engine owns lifecycle capacity: at most 100 unfinished and
+1,000 total work packages, with its 16 MiB aggregate registry budget and strict
+per-file/evidence validation. Retain received records at their existing paths;
+do not delete or move accepted history to free unfinished capacity. Held work
+retains its reservation. Release ownership only after source-bound acceptance
+and receiving, reconciled with the next substantive package.
+
+Apply the owner's 19 December priority order in the
+[GraphRAG and factorial plan][t08-graphrag-workflow]. Priority does not change
+canonical milestone readiness in `dependencies.json`.
+
+[t08-graphrag-workflow]: tracks/t08-graphrag-factorial/plan.md

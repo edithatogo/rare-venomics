@@ -42,9 +42,21 @@ class Contracts(unittest.TestCase):
         old = "https://files.cpicpgx.org/data/report/2026-10-26/diplotype_phenotype/"
         new = old.replace("2026-10-26", "2026-12-11")
         names = (
-            "CACNA1S", "CYP2B6", "CYP2C19", "CYP2C9", "CYP2D6", "CYP3A5",
-            "DPYD", "NUDT15", "RYR1", "SLCO1B1", "TPMT", "UGT1A1",
-            "ABCG2", "G6PD", "NAT2",
+            "CACNA1S",
+            "CYP2B6",
+            "CYP2C19",
+            "CYP2C9",
+            "CYP2D6",
+            "CYP3A5",
+            "DPYD",
+            "NUDT15",
+            "RYR1",
+            "SLCO1B1",
+            "TPMT",
+            "UGT1A1",
+            "ABCG2",
+            "G6PD",
+            "NAT2",
         )
         for gene in names:
             suffix = f"{gene}_Diplotype_Phenotype_Table.xlsx"

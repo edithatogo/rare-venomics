@@ -1,0 +1,232 @@
+{
+  "schema_version": 1,
+  "record_type": "rare_disease_reference_and_linkage_continuation",
+  "observed_date": "2026-12-19",
+  "repository": "edithatogo/rare-venomics",
+  "base_revision": "47969442d67cce94f3c332eeb828d7d7c15c46dd",
+  "scope": "Receive prior bounded engineering increments and repair unresolved-cohort exclusion and exact native technical reference receiving; no new scientific admission.",
+  "scientific_admission": false,
+  "publication_authorized": false,
+  "predecessor_receiving": [
+    {
+      "pull_request": 415,
+      "head": "3ea760af56ef52a444adbb18be060d41f9639bdd",
+      "receiving_revision": "a11703e52af825f8c9e7705205462bfa12314d59",
+      "tree": "1c92a2c4c66f9cc32417dd464cbc9e3fb6a7741a",
+      "changed_blobs_verified": 16,
+      "native": {
+        "run_id": 50436022737,
+        "job_id": 155620745903,
+        "passed_checks": 44
+      },
+      "receiving": {
+        "run_id": 50437023977,
+        "job_id": 155624001348,
+        "passed_checks": 44
+      },
+      "scope": "Hosted-only orchestration hold, Sotos residual-df bound, original annotation member recovery; scientific parents remain open."
+    },
+    {
+      "pull_request": 386,
+      "head": "98e990dce7cd4b80b6e047895c4fca32ceac0802",
+      "receiving_revision": "174b30aaa408dcf2921fdd586852ea1c31423a24",
+      "tree": "d8cba2ded12eb57cae69244acb1204ee1c7b4a08",
+      "native": {
+        "run_id": 50255779777,
+        "passed_checks": 44,
+        "job_id": 155001848717
+      },
+      "receiving": {
+        "run_id": 50257133020,
+        "status": "success",
+        "job_id": 155006447715,
+        "passed_checks": 44
+      },
+      "scope": "Bounded graph and study design engineering received; twelve public projections held. Shared core integration separately received in PR390.",
+      "acceptance_observation": "Retrospectively observed on 19 December 2026: accepted head 98e990dce7cd4b80b6e047895c4fca32ceac0802 passed actual installed native-hook run50255779777/job155001848717; receiving main174b30aaa408dcf2921fdd586852ea1c31423a24 passed run50257133020/job155006447715. Both logs have 44 distinct passed checks. This report was created later and did not exist at those historical commits; it receives only the bounded graph/design engineering scope."
+    },
+    {
+      "pull_request": 390,
+      "head": "29e92d6edf66c8e48089e0425453df3d8c1c4ab2",
+      "receiving_revision": "a9d60ef11a0f006bcd946cdc6aff67c31f650e24",
+      "tree": "8466fe611b6ab6c10e1767f2e931fe89a63dc222",
+      "scope": "Existing orchestrator consumes shared typed graph; no scientific promotion."
+    },
+    {
+      "pull_request": 401,
+      "head": "d779186a41c523c35186622392b954ecbc08895e",
+      "receiving_revision": "af576fe45ad7daf20ecad4a570c68b5fe91a9f9f",
+      "tree": "227922d36a3204040035088df0f35150a7b8715a",
+      "native": {
+        "run_id": 50434315508,
+        "job_id": 155615114945,
+        "passed_checks": 44
+      },
+      "initial_receiving": {
+        "run_id": 50435183047,
+        "job_id": 155617957758,
+        "status": "cancelled"
+      },
+      "later_receiving": {
+        "revision": "a11703e52af825f8c9e7705205462bfa12314d59",
+        "run_id": 50437023977,
+        "job_id": 155624001348,
+        "passed_checks": 44,
+        "blobs": {
+          "scripts/t02_regional_pathway_inference.py": "9e0e3a84605fd4404a99c63d65714cf50ca22cba",
+          "scripts/tests/test_t02_regional_pathway_inference.py": "334ce19eec3d2c4d42896e23a8766a9ae48c8f8c"
+        }
+      },
+      "scope": "Regional/pathway engineering only; CpG-only N1 does not admit regional/pathway inference."
+    }
+  ],
+  "serial_ownership": [
+    {
+      "path": ".github/workflows/native-qc-export-replay.yml",
+      "from_package": "WP-ASSURANCE-01",
+      "from_writer": "root",
+      "to_package": "WP-RD-ORCHESTRATION-01",
+      "to_writer": "reference_lifecycle",
+      "scope": "Only bounded technical archive receiving and its aggregate failure/readback receipt."
+    },
+    {
+      "path": "scripts/rare_disease_graph.py",
+      "package": "WP-RD-ORCHESTRATION-01",
+      "from_writer": "study_design",
+      "to_writer": "scientific_readiness",
+      "scope": "Uncertain cohort links remain exclusions with no fabricated accession."
+    },
+    {
+      "path": "scripts/tests/test_rare_disease_graph.py",
+      "package": "WP-RD-ORCHESTRATION-01",
+      "from_writer": null,
+      "to_writer": "scientific_readiness",
+      "scope": "Synthetic adapter and retained-export regressions."
+    },
+    {
+      "path": "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json",
+      "from_package": "WP-T02-REGIONAL-PATHWAY-01",
+      "from_writer": "regional_pathway_spec",
+      "to_package": "WP-RD-ORCHESTRATION-01",
+      "to_writer": "root",
+      "scope": "Reconcile PR401 and current continuation pointer only; preserve unresolved scientific reservations."
+    }
+  ],
+  "reference_transport": {
+    "id": 16289190101,
+    "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
+    "size_in_bytes": 53089906,
+    "url": "https://api.github.com/repos/edithatogo/rare-venomics/actions/artifacts/16289190101",
+    "expired": false,
+    "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
+    "created_at": "2026-12-09T13:16:09Z",
+    "updated_at": "2026-12-09T13:16:09Z",
+    "expires_at": "2026-12-23T13:16:03Z",
+    "workflow_run": {
+      "id": 48306234909,
+      "repository_id": 1467227964,
+      "head_repository_id": 1467227964,
+      "head_branch": "main",
+      "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5"
+    },
+    "archive_bytes_read_locally": false,
+    "role": "Replacement carrier only; all selected original member pins remain mandatory."
+  },
+  "reference_retention": {
+    "current": "aggregate_only",
+    "durable_hub_members": "held",
+    "whole_archive_publication": false,
+    "existing_basis": "research/qualification/t09-estate-schedule-2026-12-08.json",
+    "required": "Exact member-specific source/distribution review and an approved immutable consumer locator through the existing publisher.",
+    "source_assessment": [
+      {
+        "source": "InfiniumAnnotationData",
+        "revision": "6d176d6e7e56465403d4478a09fe11b983eeb721",
+        "observed": "Pinned root has no LICENSE file; README is a single heading. This does not establish file-specific redistribution permission."
+      },
+      {
+        "source": "InfiniumAnnotation",
+        "revision": "678acbeddfb746c1ddfa24c5c1ca9f5197a61ee2",
+        "observed": "Pinned root has no LICENSE file; README documents manufacturer-derived ordering and annotation provenance. Related software terms do not automatically license these data."
+      },
+      {
+        "source": "scripts/tests/qualify_reference.R",
+        "blob": "3f9e18635969115fb82f8468524f6475042fd879",
+        "observed": "Technical export derives from an unrelated HM450 fixture; annotation stage emits package notices. Package declarations require connection to the exact selected members before a distribution decision."
+      }
+    ]
+  },
+  "held_science": [
+    "No approved hosted route for restricted original Kabuki inputs; historic sealed acceptance remains valid.",
+    "Original component adjudication and post-QC design files remain unlocated; no reconstruction from assay identifiers.",
+    "GSE191276 has at most four residual df for six independent individual units under the unchanged minimum of five.",
+    "E4/E5 and regional/pathway inference retain cohort, covariance, complete-family and independent-validation admission requirements.",
+    "Searchright PR865 remains the separate provider-repair owner; no unqualified producer pin update."
+  ],
+  "acceptance_boundary": [
+    "A null cohort link yields explicit exclusions and null accession, never a KeyError or uncertain match.",
+    "Exact provider, archive, original technical members, counts and clean readback are required; all failures remain typed failed receipts.",
+    "No local repository or biological dataset retention; only existing standard free hosted CI.",
+    "Complete candidate native-hook, strict, privacy, dependency and applicable coverage/provider checks, then receiving-main blob and run verification."
+  ],
+  "validation": {
+    "status": "pending_current_candidate",
+    "baseline": {
+      "revision": "47969442d67cce94f3c332eeb828d7d7c15c46dd",
+      "run_id": 50440668642,
+      "job_id": 155635940282,
+      "status": "passed",
+      "privacy_job_id": 155635940480,
+      "privacy_status": "passed",
+      "dependency_status": "expected_skip",
+      "passed_checks": 44,
+      "artifact": {
+        "id": 17290562751,
+        "bytes": 528596,
+        "sha256": "58bf22d6b15449cf8544daaacf30fc590c5506cbbe36596cc6b1539d3c9c56e9",
+        "verification": "Provider metadata and actual completed job log; archive not downloaded."
+      }
+    },
+    "local_repository_execution": false,
+    "failed_attempts": [
+      {
+        "head_revision": "00fc6fb0c2e760266a9717e53a9f331b825d7f27",
+        "tested_merge_revision": "708f093e3f19c5670984940e33c499a940143d1e",
+        "workflow_run_id": 50441569388,
+        "job_id": 155638849950,
+        "check": "work_package_receiving_audit.py --check",
+        "status": "failed",
+        "artifact": {
+          "id": 17290344580,
+          "bytes": 859,
+          "sha256": "e6077a1f9e8d1be39c357d935c18b43f701cf075e5a9ab9927034509595675a1",
+          "archive_crc": "passed",
+          "retained_member": "work_package_receiving.json",
+          "readback": "Aggregate metadata ZIP decoded and checked in memory; no repository or biological payload retained."
+        },
+        "findings": [
+          {
+            "code": "missing_receiving_receipts",
+            "package_id": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
+            "detail": "missing source-bound evidence kinds: acceptance"
+          },
+          {
+            "code": "duplicate_pull_request",
+            "package_id": "WP-T02-REGIONAL-PATHWAY-01",
+            "detail": "PR #423 also claimed by WP-RD-ORCHESTRATION-01"
+          }
+        ],
+        "repair": "Add retrospective source-bound graph acceptance evidence; retain PR401 as the regional package's accepted engineering pointer and record its metadata-only handoff to PR423 separately.",
+        "auditor_changed": false,
+        "successor_hosted_validation": "required_not_yet_observed",
+        "scientific_admission": false
+      }
+    ]
+  },
+  "evidence_interpretation": {
+    "record_type": "retrospective_receiving_observation",
+    "observed_at_revision": "47969442d67cce94f3c332eeb828d7d7c15c46dd",
+    "historical_source_sha": "Each package evidence source_sha names the accepted or receiving source described by the observation, not a commit containing this later report.",
+    "historical_files_unchanged": true
+  }
+}

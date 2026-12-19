@@ -1,14 +1,25 @@
 """Independent fixtures for the selected technical QC exchange."""
 
+import copy
 import gzip
 import hashlib
 import sys
 import tempfile
 import unittest
+import warnings
+import zipfile
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from native_qc_receive import reconcile_technical_qc
+from native_qc_receive import (
+    DENOMINATOR_MEMBER,
+    EXPORT_MEMBER,
+    ORIGINAL_REFERENCE,
+    initial_technical_attempt,
+    receive_technical_archive,
+    reconcile_technical_qc,
+)
 
 
 class NativeQCReceiving(unittest.TestCase):
@@ -144,3 +155,202 @@ class NativeQCReceiving(unittest.TestCase):
         self.write_export()
         with self.assertRaises(ValueError):
             self.receive(export_pin=pin)
+
+
+class TechnicalCarrierReceiving(unittest.TestCase):
+    setUp = NativeQCReceiving.setUp
+    write_export = NativeQCReceiving.write_export
+    pin = staticmethod(NativeQCReceiving.pin)
+
+    def prepare_carrier(self, omit=None, duplicate=None, substitute=None):
+        self.archive = self.root / "carrier.zip"
+        payloads = {
+            DENOMINATOR_MEMBER: self.denominator.read_bytes(),
+            EXPORT_MEMBER: self.export.read_bytes(),
+        }
+        self.members = {
+            DENOMINATOR_MEMBER: self.pin(self.denominator),
+            EXPORT_MEMBER: self.pin(self.export),
+        }
+        with warnings.catch_warnings(), zipfile.ZipFile(self.archive, "w") as zipped:
+            warnings.simplefilter("ignore", UserWarning)
+            for name, payload in payloads.items():
+                if name != omit:
+                    zipped.writestr(
+                        name, payload if substitute is None else substitute.get(name, payload)
+                    )
+                if name == duplicate:
+                    zipped.writestr(name, payload)
+            zipped.writestr("unselected.txt", "not part of the received technical scope")
+        pin = self.pin(self.archive)
+        self.transport = {
+            "id": 11,
+            "name": "native-reference-synthetic",
+            "size_in_bytes": pin["bytes"],
+            "digest": "sha256:" + pin["sha256"],
+            "expired": False,
+        }
+        self.transport_run = {
+            "id": 22,
+            "repository_id": 33,
+            "head_repository_id": 33,
+            "head_sha": "a" * 40,
+        }
+        self.observed = {
+            **self.transport,
+            "workflow_run": dict(self.transport_run),
+            "expires_at": "2099-01-01T00:00:00Z",
+        }
+
+    def receive_archive(self, attempt=None):
+        return receive_technical_archive(
+            self.archive,
+            self.observed,
+            self.transport,
+            self.transport_run,
+            self.members,
+            self.expected,
+            attempt=attempt,
+        )
+
+    def test_receives_only_exact_members_and_clean_readback(self):
+        self.prepare_carrier()
+        attempt = initial_technical_attempt(
+            ORIGINAL_REFERENCE, self.transport, self.transport_run, self.members
+        )
+        result = self.receive_archive(attempt)
+        self.assertEqual(attempt["status"], "passed")
+        self.assertEqual(attempt["clean_readback"], self.members)
+        self.assertEqual(attempt["requested_reference"]["status"], "requested_unverified")
+        self.assertEqual(attempt["requested_transport"]["status"], "requested_unverified")
+        completed = copy.deepcopy(attempt)
+        with self.assertRaisesRegex(ValueError, "must be fresh"):
+            self.receive_archive(attempt)
+        self.assertEqual(attempt, completed)
+        self.assertEqual(result["counts"], self.expected)
+        self.assertEqual(result["clean_readback"], self.members)
+        self.assertEqual(result["native_transport_artifact"]["artifact_id"], 11)
+        self.assertEqual(result["native_transport_artifact"]["role"], "replacement_carrier_only")
+        self.assertTrue(result["reference_members_match_pins"])
+        self.assertFalse(result["reference_members_retained"])
+        self.assertFalse(result["scientific_admitted"])
+        self.assertFalse(result["sample_policy_accepted"])
+        self.assertEqual(
+            sorted(p.name for p in self.root.iterdir()),
+            ["carrier.zip", "denominator.txt", "native.tsv.gz"],
+        )
+
+    def test_provider_identity_is_typed_and_exact(self):
+        self.prepare_carrier()
+        original = copy.deepcopy(self.observed)
+        invalid = [
+            None,
+            {**original, "id": "11"},
+            {**original, "expired": True},
+            {**original, "workflow_run": None},
+            {**original, "workflow_run": {**self.transport_run, "head_sha": "b" * 40}},
+            {**original, "workflow_run": {**self.transport_run, "repository_id": "33"}},
+        ]
+        for value in invalid:
+            with self.subTest(value=value), self.assertRaises(ValueError):
+                self.observed = value
+                self.receive_archive()
+
+    def test_carrier_pin_and_selected_member_inventory_reject_drift(self):
+        self.prepare_carrier()
+        self.archive.write_bytes(self.archive.read_bytes() + b"extra")
+        with self.assertRaises(ValueError):
+            self.receive_archive()
+        self.prepare_carrier()
+        self.transport["digest"] = self.observed["digest"] = "sha256:" + "0" * 64
+        with self.assertRaises(ValueError):
+            self.receive_archive()
+        for field, value in (("digest", "not-a-digest"), ("expired", True)):
+            self.prepare_carrier()
+            self.transport[field] = self.observed[field] = value
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                self.receive_archive()
+        self.prepare_carrier()
+        self.members["unselected.txt"] = {"bytes": 0, "sha256": "0" * 64}
+        with self.assertRaises(ValueError):
+            self.receive_archive()
+
+    def test_missing_duplicate_size_and_exact_bytes_are_rejected(self):
+        for name in (DENOMINATOR_MEMBER, EXPORT_MEMBER):
+            for kwargs in (
+                {"omit": name},
+                {"duplicate": name},
+                {"substitute": {name: b"short"}},
+            ):
+                self.prepare_carrier(**kwargs)
+                with self.subTest(name=name, kwargs=kwargs), self.assertRaises(ValueError):
+                    self.receive_archive()
+        raw = self.denominator.read_bytes()
+        self.prepare_carrier(substitute={DENOMINATOR_MEMBER: b"X" + raw[1:]})
+        with self.assertRaises(ValueError):
+            self.receive_archive()
+
+    def test_clean_readback_is_verified_and_temporary_members_removed(self):
+        self.prepare_carrier()
+
+        def corrupt_copy(source, target):
+            payload = source.read_bytes()
+            target.write_bytes(b"X" + payload[1:])
+
+        with mock.patch("native_qc_receive.shutil.copyfile", side_effect=corrupt_copy):
+            with self.assertRaises(ValueError):
+                self.receive_archive()
+        self.assertFalse(any(p.is_dir() for p in self.root.iterdir()))
+
+        def change_archive(source, target):
+            target.write_bytes(source.read_bytes())
+            self.archive.write_bytes(self.archive.read_bytes() + b"changed")
+
+        with mock.patch("native_qc_receive.shutil.copyfile", side_effect=change_archive):
+            with self.assertRaises(ValueError):
+                self.receive_archive()
+        self.assertFalse(any(p.is_dir() for p in self.root.iterdir()))
+
+    def test_failure_retains_requested_identities_without_verified_readback(self):
+        for failure in (
+            "carrier",
+            "member",
+            "request",
+            "reference",
+            "member_request",
+            "missing_archive",
+        ):
+            self.prepare_carrier()
+            if failure == "member":
+                raw = self.denominator.read_bytes()
+                self.prepare_carrier(substitute={DENOMINATOR_MEMBER: b"X" + raw[1:]})
+            attempt = initial_technical_attempt(
+                ORIGINAL_REFERENCE, self.transport, self.transport_run, self.members
+            )
+            if failure == "missing_archive":
+                self.archive.unlink()
+            elif failure == "carrier":
+                self.observed["id"] = 99
+            elif failure == "request":
+                attempt["requested_transport"]["artifact"]["id"] = 99
+            elif failure == "reference":
+                attempt["requested_reference"] = None
+            elif failure == "member_request":
+                attempt["requested_reference"]["members"] = {}
+            requested = copy.deepcopy(attempt)
+            with self.subTest(failure=failure), self.assertRaises((ValueError, FileNotFoundError)):
+                self.receive_archive(attempt)
+            self.assertEqual(attempt["requested_reference"], requested["requested_reference"])
+            self.assertEqual(attempt["requested_transport"], requested["requested_transport"])
+            self.assertEqual(attempt["status"], "failed")
+            self.assertEqual(
+                attempt["error_type"],
+                "FileNotFoundError" if failure == "missing_archive" else "ValueError",
+            )
+            self.assertNotIn("native_transport_artifact", attempt)
+            self.assertNotIn("clean_readback", attempt)
+            self.assertNotIn("reference_members_match_pins", attempt)
+            failed = copy.deepcopy(attempt)
+            with self.assertRaisesRegex(ValueError, "must be fresh"):
+                self.receive_archive(attempt)
+            self.assertEqual(attempt, failed)

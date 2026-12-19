@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "base_revision": "47969442d67cce94f3c332eeb828d7d7c15c46dd",
+  "scope": "Source review of bounded graph exclusion and technical carrier recovery; actual candidate execution is separate.",
+  "actual_independent_agents": true,
+  "reviewers": [
+    {
+      "agent": "scientific_readiness",
+      "roles": [
+        "R05 bioinformatics",
+        "R06 reproducibility governance"
+      ],
+      "candidate_blobs": {
+        ".github/workflows/native-qc-export-replay.yml": "d2e477d823bb7a358e1f862b4e3da992a3e46769",
+        "scripts/native_qc_receive.py": "32a2781a74c66b895f32ab8fadb31e537fecd237",
+        "scripts/tests/test_native_qc_receive.py": "449bbfaee64d7efbe33d7b52c0c064d27458fc77"
+      },
+      "decision": "source_review_passed_execution_pending",
+      "observations": [
+        "Typed provider/run identity and whole-carrier checksum precede selected exact original members.",
+        "Original QC count oracle, clean readback and post-read archive checksum remain mandatory.",
+        "Failure receipts retain aggregate scope, with no source redistribution or scientific admission."
+      ],
+      "attempted_falsification": "Inspected missing/wrong provider identity, duplicate or altered member and readback corruption regressions; actual hosted tests remain pending.",
+      "strongest_alternative_explanation": "The replacement archive could contain a different compressed technical export despite matching annotation members.",
+      "decision_impact": "Actual original technical member hash verification remains mandatory; source review cannot certify carrier compatibility.",
+      "limitations": [
+        "Workflow retains its original finite replay trigger scope; helper-only changes are checked by Strict CI, not automatically by this carrier replay.",
+        "Carrier expiration and member-specific redistribution remain unresolved."
+      ]
+    },
+    {
+      "agent": "reference_lifecycle",
+      "roles": [
+        "R05 bioinformatics",
+        "R06 reproducibility governance"
+      ],
+      "candidate_blobs": {
+        "scripts/rare_disease_graph.py": "31c06924a07b5b005e0ef511914534995d574972",
+        "scripts/tests/test_rare_disease_graph.py": "0d7114085d5b42fbefb1c85747b8cef6c18333f8"
+      },
+      "decision": "source_review_passed_execution_pending",
+      "observations": [
+        "Independently compared both candidate blobs with exact original sources and inspected shared core projection.",
+        "Both nodes[None] dereferences are guarded; unresolved accession stays null and complete exclusions remain.",
+        "Synthetic regressions use real shared projection, design and retained-export behavior; only the validated source fixture seam is replaced."
+      ],
+      "attempted_falsification": "Checked uncertain-only, multiple uncertain alternatives and confirmed-with-uncertain membership against core output; actual tests remain pending.",
+      "strongest_alternative_explanation": "The core may still derive held-row rights diagnostics from its first uncertain candidate.",
+      "decision_impact": "No uncertain cohort is admitted or reported as a confirmed accession; the bounded repair does not change core rights semantics.",
+      "limitations": [
+        "Synthetic order-invariance control covers its declared fixture; it does not certify all possible diagnostic field ordering."
+      ]
+    },
+    {
+      "agent": "root",
+      "roles": [
+        "integration",
+        "R06 reproducibility governance"
+      ],
+      "candidate_blobs": {
+        ".github/workflows/native-qc-export-replay.yml": "d2e477d823bb7a358e1f862b4e3da992a3e46769",
+        "scripts/native_qc_receive.py": "32a2781a74c66b895f32ab8fadb31e537fecd237",
+        "scripts/tests/test_native_qc_receive.py": "449bbfaee64d7efbe33d7b52c0c064d27458fc77",
+        "scripts/rare_disease_graph.py": "31c06924a07b5b005e0ef511914534995d574972",
+        "scripts/tests/test_rare_disease_graph.py": "0d7114085d5b42fbefb1c85747b8cef6c18333f8"
+      },
+      "decision": "source_review_passed_execution_pending",
+      "observations": [
+        "Unresolved cohort IDs remain null and preserve every excluded assay and per-projection reason.",
+        "Confirmed membership with uncertain alternatives remains excluded; candidate cohort order cannot select an identity.",
+        "Reviewed existing caller and publisher/retention boundaries; no new catalogue, publisher or scientific cohort introduced."
+      ],
+      "attempted_falsification": "Compared null-cohort dereferences in the original adapter with the proposed guard and exporter assertions; traced typed transport and checksum controls.",
+      "strongest_alternative_explanation": "A runtime or formatting defect may remain despite source review.",
+      "decision_impact": "Require all hosted candidate checks and receiving-main verification before delivery."
+    }
+  ],
+  "execution": {
+    "local_repository_execution": false,
+    "local_dataset_retention": false,
+    "hosted_candidate": "pending"
+  },
+  "scientific_admission": false,
+  "publication_authorized": false
+}
