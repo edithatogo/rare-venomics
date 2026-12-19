@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "artifact": "openssf_passing_criteria_reassessment",
+  "assessment_date": "2026-12-19",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 420,
+  "work_package": "WP-ASSURANCE-01",
+  "milestones": [
+    "A04.fair_research_software",
+    "A05.advanced_verification",
+    "A06.release_assurance",
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "writer": "root",
+  "branch": "maintenance/openssf-passing-evidence-20261219",
+  "source_revision": "ed0815134a17836e741d0c92c06dd3ff6a9236ec",
+  "criteria_source": "https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/docs/criteria.md",
+  "objective": "Evidence-bound reassessment of the six unknown Passing criteria; preserve original assessments and all security/scientific gates.",
+  "draft_before": {
+    "Met": 60,
+    "N/A": 1,
+    "?": 6,
+    "Unmet": 0
+  },
+  "proposed_after": {
+    "Met": 65,
+    "N/A": 1,
+    "?": 1,
+    "Unmet": 0
+  },
+  "provider": {
+    "project": 18196,
+    "actual_scorecard_run": 50435991498,
+    "actual_badge_state": "InProgress",
+    "score": 2,
+    "provider_saved_answers_read": false,
+    "provider_submission": false,
+    "reason": "Public badge retrieval inaccessible; browser host permission unavailable; no connected desktop device. No provider write, badge award or native alert closure claimed."
+  },
+  "release": {
+    "tag": "v0.1.0-alpha.1",
+    "source_revision": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+    "published_at": "2026-12-16T06:37:40Z",
+    "manifest_files": 28,
+    "notes_present": true,
+    "known_qualifying_assigned_runtime_fixes_identified": 0,
+    "report_group_path_overlap": [
+      {
+        "pr": 95,
+        "included": 0
+      },
+      {
+        "pr": 103,
+        "included": 0
+      },
+      {
+        "pr": 312,
+        "included": 0
+      },
+      {
+        "pr": 334,
+        "included": 0
+      },
+      {
+        "pr": 182,
+        "included": 0
+      },
+      {
+        "pr": 186,
+        "included": 0
+      },
+      {
+        "pr": 198,
+        "included": 2,
+        "scope": "documentation only; previous compatibility-hash dispositions"
+      }
+    ],
+    "advisory_search_limits": "Earlier authenticated overview showed zero security advisories; direct advisory/NVD endpoints and external BadgeApp unavailable in this session. Exact GitHub public PR-comment CVE/GHSA searches returned no matches; no exhaustive external database result asserted.",
+    "release_strict_run": 49734867750,
+    "release_advisory_checks_passed": [
+      "rust-advisories",
+      "sesame-rust-advisories",
+      "python-advisories"
+    ],
+    "known_dependency_fix": {
+      "pr": 138,
+      "identifiers": [
+        "RUSTSEC-2026-0649",
+        "RUSTSEC-2026-0650"
+      ],
+      "fixed_version": "1.0.157",
+      "merged_at": "2026-12-07T10:09:43Z",
+      "release_and_af576fe_catalogue_lock_blob": "89ace256d32e0abdbf751b39fc32d6d8485abe08"
+    },
+    "other_dependency_history": "PR54 upstream CI dependency repair received; PR178 two INFO Unmaintained records are not severity-assigned vulnerabilities."
+  },
+  "strict": {
+    "run_id": 50433858343,
+    "source_revision": "8ea41a1e08dfd83c26bdb87172d5871688ed752f",
+    "artifact_id": 17287771689,
+    "artifact_sha256": "1a0cfe3b811aa360e55801f8670f27614003506dc73e8cc718210969f1a94568",
+    "receipt_status": "passed",
+    "scope": "full",
+    "dirty_paths": [],
+    "coverage": [
+      {
+        "component": "Python",
+        "lines_covered": 49569,
+        "lines_valid": 49913,
+        "branches_covered": 16282,
+        "branches_valid": 16640
+      },
+      {
+        "component": "Rust catalogue",
+        "lines_covered": 1063,
+        "lines_valid": 1311,
+        "branches": "unmeasured"
+      },
+      {
+        "component": "SeSAMe Rust",
+        "lines_covered": 2207,
+        "lines_valid": 2222,
+        "branches": "unmeasured"
+      }
+    ],
+    "patch": {
+      "covered": 110,
+      "valid": 118
+    },
+    "dependency_logs": {
+      "rustsec_catalogue": {
+        "crate_dependencies": 181,
+        "advisories_loaded": 1662,
+        "passed": true
+      },
+      "rustsec_sesame": {
+        "crate_dependencies": 9,
+        "advisories_loaded": 1662,
+        "passed": true
+      },
+      "pip_audit": {
+        "known_vulnerabilities": 0,
+        "passed": true
+      }
+    },
+    "coverage_boundary": "The qualitative suggested criterion is supported by major measured components and actual native/input/functional test evidence, not by extrapolating line coverage to unknown Rust branches or uninstrumented C/R/research."
+  },
+  "current_static": {
+    "run_id": 50435991808,
+    "source_revision": "ed0815134a17836e741d0c92c06dd3ff6a9236ec",
+    "sarif": [
+      {
+        "language": "Python",
+        "artifact_id": 17287987011,
+        "zip_sha256": "5c602e638dbb17a5e274ba0dbe2d4c9a0de440e1278792e8f47c00698ed74fb3",
+        "results": 0,
+        "execution_successful": true,
+        "notifications": {
+          "none": 980,
+          "note": 5
+        }
+      },
+      {
+        "language": "Rust",
+        "artifact_id": 17287797986,
+        "zip_sha256": "00e0f7ebfd80c1496dc0a20db99f29823db08ee694d8d3659920537cf64fa2e3",
+        "results": 0,
+        "execution_successful": true,
+        "notifications": {
+          "note": 58,
+          "none": 635,
+          "unspecified": 8
+        }
+      },
+      {
+        "language": "Actions",
+        "artifact_id": 17287708570,
+        "zip_sha256": "4cce59b59b30a5a6be4eaf9b3a9a74cd74811dada15282cb8b1deea10178ee74",
+        "results": 0,
+        "execution_successful": true,
+        "notifications": {
+          "none": 570
+        }
+      }
+    ],
+    "grype": {
+      "artifact_id": 17288286701,
+      "zip_sha256": "87012f47b2977118002ac4eb2da16e35184f32c5c5f74b0fb88aca690f0a14d6",
+      "identified_packages": 50,
+      "matches": 0,
+      "blocking_matches": 0,
+      "database_age_hours": 20.862,
+      "scope": "identified publisher package versions, not completeness or reachability"
+    },
+    "preceding_scoped_opengrep": {
+      "source": "af576fe45ad7daf20ecad4a570c68b5fe91a9f9f",
+      "run_id": 50435183468,
+      "job_id": 155617959129,
+      "scanned_files": 4,
+      "findings": 2,
+      "reviewed_not_applicable": 2,
+      "undisposed": 0,
+      "analysis_errors": 0
+    },
+    "historical": [
+      {
+        "pr": 312,
+        "received": "2026-12-15T11:41:15Z"
+      },
+      {
+        "pr": 182,
+        "received": "2026-12-09T14:54:24Z"
+      },
+      {
+        "pr": 186,
+        "received": "2026-12-09T15:54:20Z"
+      },
+      {
+        "pr": 387,
+        "received": "2026-12-18T09:06:21Z",
+        "finding_count": 7,
+        "disposition": "received repair; current raw Python SARIF zero"
+      }
+    ],
+    "limits": "Current zero-result SARIF is actual successful scoped analysis, not complete extraction or provider alert history. Existing source-specific OpenGrep/Qodana and offline-fixture dispositions preserved."
+  },
+  "dynamic": {
+    "fuzz_repair_pr": 289,
+    "fuzz_repair_receiving": "24c32d0a54e98a2763373f8ea70675099a818aba",
+    "fuzz_repair_merged_at": "2026-12-15T03:54:48Z",
+    "hosted_run": 49814002661,
+    "artifact_id": 17007559631,
+    "zip_sha256": "e4466388dbf7b20630f1e4dd2184bfb467ac977e5d16010f6beead8c4788429b",
+    "synthetic_inputs": 520,
+    "crashes": 0,
+    "nonfinite_leakages": 0,
+    "mutants": 12,
+    "killed": 12,
+    "errors": 0,
+    "source_bytes_unchanged": true,
+    "native_runs": [
+      49677172795,
+      49677172675,
+      49677172775
+    ],
+    "known_semantic_holds": "Four malformed-reader accepts retain their existing qualification hold. No confirmed exploitable severity assignment established; no reader or scientific admission is changed. Intentional failure controls, unsupported leak instrumentation, and third-party scope exclusions remain."
+  },
+  "response": {
+    "previous_pairs": 11,
+    "previous_followup": "https://github.com/edithatogo/rare-venomics/blob/ed0815134a17836e741d0c92c06dd3ff6a9236ec/research/qualification/software-release-2026-12-16/public-report-response-followup-2026-12-16.json",
+    "additional_observed_pairs": [
+      {
+        "pr": 355,
+        "report": 4944842740,
+        "reply": 4945091045,
+        "seconds": 1166
+      },
+      {
+        "pr": 358,
+        "report": 4945616903,
+        "reply": 4945756185,
+        "seconds": 671
+      },
+      {
+        "pr": 362,
+        "report": 4946495068,
+        "reply": 4946571398,
+        "seconds": 350
+      },
+      {
+        "pr": 370,
+        "report": 4954227536,
+        "reply": 4973158758,
+        "seconds": 110164
+      },
+      {
+        "pr": 370,
+        "report": 4954227565,
+        "reply": 4973159194,
+        "seconds": 110168
+      }
+    ],
+    "new_acknowledgments": [
+      {
+        "pr": 396,
+        "report": 4975930198,
+        "reply": 4985897492,
+        "disposition": "closed unmerged candidate; observed immutable main pin and zero Actions SARIF"
+      },
+      {
+        "pr": 396,
+        "report": 4975938817,
+        "reply": 4985897629,
+        "disposition": "closed unmerged integration finding"
+      },
+      {
+        "pr": 409,
+        "report": 4978892809,
+        "reply": 4985897748,
+        "disposition": "received provenance review; not classified as confirmed exploitable vulnerability"
+      },
+      {
+        "pr": 228,
+        "report": 4901450837,
+        "reply": 4985897903,
+        "disposition": "security-adjacent functional report acknowledged; remediation/severity not inferred"
+      }
+    ],
+    "unresolved": "Public review-summary census completed; 13/13 identified explicit public report threads timely. Refreshed private-report channel evidence and inaccessible native alert/advisory lifecycle readback remain. Internal scan diagnostics are not automatically distinct received vulnerability reports.",
+    "public_history_reconciliation": {
+      "observed_at_utc": "2026-12-19T03:35:07Z",
+      "normative_criterion": "https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/docs/criteria.md#vulnerability_report_response",
+      "threshold_seconds": 1209600,
+      "window_start": "2026-06-19",
+      "repository_inventory": {
+        "records": 420,
+        "prs": 410,
+        "non_pr_issues": 10,
+        "last_number": 422,
+        "absent_numbers": [
+          86,
+          89
+        ],
+        "review_submission_batches": [
+          {
+            "first": 1,
+            "last": 22,
+            "prs": 20,
+            "reviews": 4
+          },
+          {
+            "first": 23,
+            "last": 43,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 44,
+            "last": 63,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 64,
+            "last": 83,
+            "prs": 20,
+            "reviews": 6
+          },
+          {
+            "first": 84,
+            "last": 103,
+            "prs": 18,
+            "reviews": 27
+          },
+          {
+            "first": 104,
+            "last": 124,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 125,
+            "last": 144,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 145,
+            "last": 164,
+            "prs": 20,
+            "reviews": 6
+          },
+          {
+            "first": 165,
+            "last": 185,
+            "prs": 20,
+            "reviews": 1
+          },
+          {
+            "first": 186,
+            "last": 205,
+            "prs": 20,
+            "reviews": 4
+          },
+          {
+            "first": 206,
+            "last": 225,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 226,
+            "last": 245,
+            "prs": 20,
+            "reviews": 22
+          },
+          {
+            "first": 246,
+            "last": 265,
+            "prs": 20,
+            "reviews": 15
+          },
+          {
+            "first": 266,
+            "last": 285,
+            "prs": 20,
+            "reviews": 33
+          },
+          {
+            "first": 286,
+            "last": 305,
+            "prs": 20,
+            "reviews": 30
+          },
+          {
+            "first": 306,
+            "last": 325,
+            "prs": 20,
+            "reviews": 42
+          },
+          {
+            "first": 326,
+            "last": 345,
+            "prs": 20,
+            "reviews": 41
+          },
+          {
+            "first": 346,
+            "last": 365,
+            "prs": 20,
+            "reviews": 44
+          },
+          {
+            "first": 366,
+            "last": 385,
+            "prs": 20,
+            "reviews": 11
+          },
+          {
+            "first": 386,
+            "last": 406,
+            "prs": 20,
+            "reviews": 16
+          },
+          {
+            "first": 407,
+            "last": 422,
+            "prs": 12,
+            "reviews": 13
+          }
+        ],
+        "successful_pr_review_reads": 410,
+        "review_submissions": 315,
+        "authors": {
+          "edithatogo": 180,
+          "chatgpt-codex-connector[bot]": 107,
+          "amazon-q-developer[bot]": 24,
+          "github-advanced-security[bot]": 4
+        },
+        "method": "Enumerated public issues and PRs through terminal page, fetched review submissions separately for every enumerated PR, screened all returned review bodies for vulnerability and security-report indicators, examined matching records and linked inline findings. No additional explicit summary-only vulnerability report identified. Not a claim of manual semantic review of every line.",
+        "keyword_positive_review_ids": [
+          6142683869,
+          6199468199,
+          6199500753,
+          6200013275,
+          6200033105
+        ],
+        "keyword_disposition": "Four negative/non-report statements and one duplicated explicit PR95 report."
+      },
+      "conversation_comments": {
+        "pages": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          28,
+          0
+        ],
+        "unique": 1428,
+        "additional_explicit_non_owner_report_candidates": 0,
+        "method": "Security-report/advisory indicator screening; prior source-bound audit and direct threads retained."
+      },
+      "inline_comments": {
+        "snapshot_pages": [
+          100,
+          100,
+          100,
+          82,
+          0
+        ],
+        "unique": 382,
+        "roots": 209,
+        "scanner_roots": 11,
+        "explicit_amazon_q_security_roots": 2,
+        "method": "Complete initial snapshot pages; subsequent PR422 review inspected separately, no explicit security report."
+      },
+      "primary_report_pairs": [
+        {
+          "pr": 95,
+          "report": 4808236353,
+          "reported": "2026-12-05T01:43:06Z",
+          "reply": 4808404003,
+          "replied": "2026-12-05T02:09:29Z",
+          "kind": "inline",
+          "seconds": 1583,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808404003"
+        },
+        {
+          "pr": 103,
+          "report": 4809285680,
+          "reported": "2026-12-05T05:22:59Z",
+          "reply": 7437137554,
+          "replied": "2026-12-05T11:22:57Z",
+          "kind": "issue",
+          "seconds": 21598,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285680",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/103#issuecomment-7437137554"
+        },
+        {
+          "pr": 312,
+          "report": 4927268437,
+          "reported": "2026-12-15T09:49:37Z",
+          "reply": 4928053460,
+          "replied": "2026-12-15T10:44:39Z",
+          "kind": "inline",
+          "native_alert": 28,
+          "seconds": 3302,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4927268437",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4928053460"
+        },
+        {
+          "pr": 348,
+          "report": 4941867341,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 14,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867341",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867355,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 15,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867355",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867361,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 16,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867361",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867370,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 17,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867370",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867375,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 18,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867375",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867384,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 19,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867384",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867392,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 20,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867392",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 370,
+          "report": 4954227536,
+          "reported": "2026-12-16T22:30:33Z",
+          "reply": 4973158758,
+          "replied": "2026-12-18T05:06:37Z",
+          "kind": "inline",
+          "native_alert": 29,
+          "seconds": 110164,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4954227536",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4973158758"
+        },
+        {
+          "pr": 370,
+          "report": 4954227565,
+          "reported": "2026-12-16T22:30:33Z",
+          "reply": 4973159194,
+          "replied": "2026-12-18T05:06:41Z",
+          "kind": "inline",
+          "native_alert": 30,
+          "seconds": 110168,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4954227565",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4973159194"
+        },
+        {
+          "pr": 396,
+          "report": 4975930198,
+          "reported": "2026-12-18T10:09:23Z",
+          "reply": 4985897492,
+          "replied": "2026-12-19T03:14:54Z",
+          "kind": "inline",
+          "native_alert": 31,
+          "seconds": 61531,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/396#discussion_r4975930198",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/396#discussion_r4985897492"
+        }
+      ],
+      "primary_reports": 13,
+      "primary_reports_within_14_days": 13,
+      "maximum_primary_response_seconds": 110168,
+      "additional_security_adjacent_pairs": [
+        {
+          "pr": 101,
+          "report": 4809193192,
+          "reported": "2026-12-05T04:58:41Z",
+          "reply": 7432532434,
+          "replied": "2026-12-05T05:18:54Z",
+          "classification": "admission guard",
+          "seconds": 1213
+        },
+        {
+          "pr": 101,
+          "report": 4809193202,
+          "reported": "2026-12-05T04:58:41Z",
+          "reply": 7432532434,
+          "replied": "2026-12-05T05:18:54Z",
+          "classification": "preflight guard",
+          "seconds": 1213
+        },
+        {
+          "pr": 334,
+          "report": 4937441335,
+          "reported": "2026-12-15T21:56:18Z",
+          "reply": 4938356582,
+          "replied": "2026-12-15T23:18:49Z",
+          "classification": "repository integrity audit",
+          "seconds": 4951
+        },
+        {
+          "pr": 388,
+          "report": 4974615984,
+          "reported": "2026-12-18T08:05:37Z",
+          "reply": 7841013029,
+          "replied": "2026-12-18T12:56:47Z",
+          "classification": "workflow pin validation",
+          "seconds": 17470
+        },
+        {
+          "pr": 283,
+          "report": 4923771483,
+          "reported": "2026-12-15T03:20:36Z",
+          "reply": 7860157938,
+          "replied": "2026-12-19T03:35:07Z",
+          "classification": "fuzz harness only; actual repair received in PR289 on 15 December",
+          "seconds": 346471
+        },
+        {
+          "pr": 283,
+          "report": 4923771488,
+          "reported": "2026-12-15T03:20:36Z",
+          "reply": 7860157938,
+          "replied": "2026-12-19T03:35:07Z",
+          "classification": "fuzz harness only; actual repair received in PR289 on 15 December",
+          "seconds": 346471
+        }
+      ],
+      "public_scope_result": "All 13 identified explicit public vulnerability/scanner report threads have specific acknowledgments within 14 days; prior adjacent cases retained separately. No late public primary response identified.",
+      "owner_private_report_attestation": {
+        "last_confirmed_local_date": "2026-12-16",
+        "scope": "preceding six months; no private reports per prior recorded owner attestation",
+        "refresh": "not available for subsequent period",
+        "private_provider_records_read": false
+      },
+      "limitations": [
+        "Native GitHub code-scanning and security-advisory endpoints inaccessible through connector; prior native overview displayed zero advisories and no open CodeQL alerts, not a complete alert history. Internal scanner diagnostics are not automatically distinct received reports.",
+        "Dated live public collection; edits/deletions and inaccessible private channels cannot be independently established.",
+        "No backdating, severity inference or remediation-time claim."
+      ],
+      "remaining_gate": "Owner confirmation whether any private reports including private GitHub advisories, email or other channels were received after 16 December; reconcile first-response timestamps if any."
+    }
+  },
+  "criteria": [
+    {
+      "id": "release_notes_vulns",
+      "proposed_status": "Met",
+      "reason": "The only published software release is the bounded v0.1.0-alpha.1 catalogue preview, published 16 December 2026. Its 28-file manifest was compared with the reviewed project-runtime, workflow and static-analysis report groups in the 16 December census: PRs 95, 103, 312, 334, 182 and 186 have no included paths; PR198 overlaps only documentation and has reviewed compatibility-hash dispositions. No qualifying CVE/GHSA-like project-runtime assignment requiring a release-note entry was identified in the reviewed reports. Dependency advisories are outside this criterion. The earlier authenticated security overview showed zero advisories; independent direct advisory/NVD retrieval is unavailable, so the assessment is based on known documented reports, not a guarantee that no undiscovered vulnerability exists. https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
+    },
+    {
+      "id": "vulnerabilities_fixed_60_days",
+      "proposed_status": "Met",
+      "reason": "At the 19 December 2026 audit, no known medium-or-higher vulnerability publicly disclosed more than 60 days earlier was identified as outstanding in the reviewed project records. Project creation 22 November 2026 does not waive dependency exposure. The actual published-release Strict run 49734867750 passed the Rust, SeSAMe Rust and Python advisory checks; receiving Strict run 50433858343 raw RustSec and pip-audit logs passed, and current main ed0815134a17836e741d0c92c06dd3ff6a9236ec Scorecard reports zero existing detected vulnerabilities and Grype matches zero across 50 identified publisher packages. The two known serde_json advisories were addressed on 7 December, with 1.0.157 verified in both the released and audited later catalogue lock. INFO maintenance notices remain distinct. This is a dated known-findings assessment, not universal vulnerability or third-party reachability certification. https://github.com/edithatogo/rare-venomics/actions/runs/49734867750 https://github.com/edithatogo/rare-venomics/actions/runs/50433858343 https://github.com/edithatogo/rare-venomics/actions/runs/50435991498 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
+    },
+    {
+      "id": "static_analysis_fixed",
+      "proposed_status": "Met",
+      "reason": "Reviewed known static-analysis finding history and actual current-main SARIF, rather than only workflow status. On ed0815134a17836e741d0c92c06dd3ff6a9236ec, successful CodeQL invocations returned zero results in Python, Rust and Actions (three raw artifacts, extraction diagnostics retained). The historical regex and workflow findings were received in PR312 and PR182/186; seven later offline fixture diagnostics were addressed by merged PR387 and current zero-result replay. The current scoped OpenGrep run on af576fe recorded two source-specific reviewed not-applicable compatibility findings, zero undisposed and zero analysis errors; historical Qodana/CodeQL applicability records remain. The unmerged PR396 report was acknowledged and that candidate was rejected. No known confirmed medium-or-higher exploitable static-analysis finding remains outstanding in this reviewed evidence. This does not claim complete extraction, all historical alert numbers closed, or unscanned language coverage. https://github.com/edithatogo/rare-venomics/actions/runs/50435991808 https://github.com/edithatogo/rare-venomics/pull/387 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
+    },
+    {
+      "id": "dynamic_analysis_fixed",
+      "proposed_status": "Met",
+      "reason": "Reconciled documented dynamic findings and repairs: PR289 received the two fuzz-adapter review repairs on 15 December; the actual hosted A05 receiving artifact 17007559631 reports 520 synthetic inputs, zero crashes or nonfinite leakage, and all 12 in-memory mutation controls killed without errors or source writes. Native ASan/UBSan qualification includes the six scoped C helpers and actual R/BLAS hosted runs; intentional diagnostic controls and the unsupported leak/startup cases are retained separately. Four existing malformed-reader semantic accepts remain explicit scientific/reader qualification holds and are not classified as confirmed exploitable medium-or-higher vulnerabilities by the observed evidence. No known confirmed qualifying dynamic-analysis finding remains unremediated in the reviewed corpus. No exhaustive memory safety or scientific acceptance claimed. https://github.com/edithatogo/rare-venomics/actions/runs/49814002661 https://github.com/edithatogo/rare-venomics/actions/runs/49677172795 https://github.com/edithatogo/rare-venomics/actions/runs/49677172775 https://github.com/edithatogo/rare-venomics/pull/289 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
+    },
+    {
+      "id": "test_most",
+      "proposed_status": "Met",
+      "reason": "Suggested criterion: the actual full Strict receipt and raw coverage reports at 8ea41a1e08dfd83c26bdb87172d5871688ed752f measure Python 49,569/49,913 lines and 16,282/16,640 branches, Rust catalogue 1,063/1,311 lines, and SeSAMe Rust 2,207/2,222 lines. Functional test evidence includes the public catalogue CLI, publisher, full harness, native C/R reference checks and 520 input-variant A05 executions. The measured major software components and their input/functional test suites support the qualitative most-coverage suggestion. Rust branch counts are unmeasured; R/C and research paths are not assigned a coverage percentage; patch coverage is a separate gate. No whole-repository 99 percent claim. https://github.com/edithatogo/rare-venomics/actions/runs/50433858343/artifacts/17287771689 https://github.com/edithatogo/rare-venomics/actions/runs/49814002661 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
+    },
+    {
+      "id": "vulnerability_report_response",
+      "proposed_status": "?",
+      "reason": "19 December audit enumerated 410 public PRs and 315 review submissions, screened 1,428 conversation comments and 382 inline review comments at the initial snapshot, and reconciled all 13 identified explicit vulnerability/scanner reports (11 CodeQL and two Amazon Q). All 13 have specific acknowledgments within 14 days; longest observed first response 110168 seconds (30 h 36 min 8 s). No additional explicit summary-only report identified. Security-adjacent cases retained separately, including the two PR283 harness reviews with a current explicit acknowledgment and PR289 receiving evidence. Owner's 16 December attestation covered private reports in the preceding six months; confirmation for the subsequent interval and native private advisory/closed alert history are unavailable. Public evidence supports the criterion; retain Unknown pending private-channel confirmation, without treating internal scan diagnostics as automatically distinct received reports or backdating any response. https://github.com/edithatogo/rare-venomics/issues/420 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
+    }
+  ],
+  "limitations": [
+    "These are source-bound self-assessment proposals for known and reviewed findings; no independent certification, exhaustive absence-of-vulnerability proof or external provider award is claimed.",
+    "Actual provider receiving, final review, current-base native-hook replay and hosted verification remain required. Do not merge solely on this document's evidence.",
+    "Older assessment receipts and their source identities remain unchanged; no scientific milestone or release content is promoted."
+  ],
+  "promotes_scientific_milestone": false,
+  "promotes_assurance_milestone": false
+}
