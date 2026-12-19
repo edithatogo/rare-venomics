@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "artifact": "openssf_provider_applicability_reconciliation",
+  "assessment_date": "2026-12-19",
+  "timezone": "Australia/Brisbane",
+  "repository": "edithatogo/rare-venomics",
+  "issue": 420,
+  "work_package": "WP-ASSURANCE-01",
+  "milestones": [
+    "A04.fair_research_software",
+    "A05.advanced_verification",
+    "A06.release_assurance",
+    "A07.operational_maturity"
+  ],
+  "integrator": "root",
+  "writer": "root",
+  "branch": "maintenance/openssf-provider-reconciliation-20261219",
+  "source_revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
+  "objective": "Reconcile the repository import with the provider release-note applicability rule and record the saved provider assessment while retaining the unknown private response history.",
+  "acceptance_boundary": "The two import fields match the saved provider and the added receipt preserves dated evidence, limitations and package ownership. Exact-candidate installed-hook, hosted gates and protected receiving remain required.",
+  "scope": {
+    "changed_paths": [
+      ".bestpractices.json",
+      "research/qualification/software-release-2026-12-16/provider-applicability-reconciliation-2026-12-19.json"
+    ],
+    "existing_owner": "root in active WP-ASSURANCE-01",
+    "concurrent_prs_checked": [
+      427,
+      431,
+      432,
+      433,
+      434
+    ],
+    "overlapping_changed_paths": [],
+    "manifest_edit": "Not required: existing path reservations cover both files, as in PR421. Preserve the concurrent PR427 assurance-manifest handoff."
+  },
+  "draft_before": {
+    "Met": 65,
+    "N/A": 1,
+    "?": 1,
+    "Unmet": 0
+  },
+  "proposed_after": {
+    "Met": 64,
+    "N/A": 2,
+    "?": 1,
+    "Unmet": 0
+  },
+  "criterion": {
+    "id": "release_notes_vulns",
+    "previous_status": "Met",
+    "proposed_status": "N/A",
+    "justification": "Not applicable to the only published release: no publicly known project-runtime vulnerability with a CVE or similar assignment was identified as fixed in the bounded v0.1.0-alpha.1 catalogue preview. The 19 December assessment compared its 28-file manifest with the documented reports; dependency advisories are outside this criterion. This follows the provider's instruction to choose N/A where no qualifying publicly known vulnerability exists, and replaces the obsolete no-release rationale. No claim of exhaustive vulnerability discovery is made. https://github.com/edithatogo/rare-venomics/releases/tag/v0.1.0-alpha.1 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json",
+    "official_source": "https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/docs/criteria.md#release_notes_vulns",
+    "applicability": "The provider directs N/A when no qualifying publicly known runtime vulnerability applies; the criterion covers project results and excludes dependency advisories.",
+    "release_tag": "v0.1.0-alpha.1",
+    "release_source": "4da47a7cdea5ff0b85e11957d8a7c367718939af",
+    "release_manifest_files": 28,
+    "known_qualifying_assigned_runtime_fixes_identified": 0,
+    "advisory_search_limits": "Preserve the historical reassessment's bounded report review and unavailable independent direct advisory/NVD retrieval. This classification does not assert exhaustive absence of vulnerabilities."
+  },
+  "provider": {
+    "project": 18196,
+    "url": "https://www.bestpractices.dev/en/projects/18196/passing",
+    "previous_saved_percent": 87,
+    "previous_saved_updated_at": "2026-12-16T10:30:34Z",
+    "submission": true,
+    "saved_readback": true,
+    "saved_percent": 99,
+    "badge_level": "in_progress",
+    "last_updated_at": "2026-12-19T11:00:17Z",
+    "saved_counts": {
+      "Met": 64,
+      "N/A": 2,
+      "?": 1,
+      "Unmet": 0
+    },
+    "release_notes_vulns_status": "N/A",
+    "vulnerability_report_response_status": "?",
+    "data_license": "CDLA-Permissive-2.0",
+    "evidence": "Authenticated native provider form submitted; result page and disabled saved criterion selections read back."
+  },
+  "retained_unknown": {
+    "criterion": "vulnerability_report_response",
+    "status": "?",
+    "last_owner_private_report_attestation_date": "2026-12-16",
+    "public_explicit_reports_reviewed": 13,
+    "public_reports_acknowledged_within_14_days": 13,
+    "longest_public_response_seconds": 110168,
+    "missing": "Whether private reports were received after the recorded owner attestation; receipt and initial acknowledgement dates if any.",
+    "source_fields_unchanged": true
+  },
+  "historical_evidence": {
+    "reassessment": "research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json",
+    "blob": "f4d8845bd47640155dfb30783e21118f45789c1c",
+    "preserved_unchanged": true,
+    "prior_receiving_pr": 421
+  },
+  "baseline": {
+    "revision": "2ec82f6f8e08c6f856d24f5883dd432cc5864ca0",
+    "strict_run": 50477362257,
+    "strict_job": 155751661862,
+    "strict_verification": "success",
+    "privacy_job": 155751662177,
+    "privacy_and_secrets": "success",
+    "scope": "Actual current-main hosted baseline inspected; does not qualify this candidate."
+  },
+  "review": {
+    "method": "Independent read-only agent reviewed official applicability, source evidence, path ownership and receiving route; root verified actual provider submission and readback.",
+    "actual_independent_context": true,
+    "simulated_human_approval": false,
+    "exact_candidate_review": "Required before merge; keep outcome with the PR evidence."
+  },
+  "receiving": {
+    "candidate_checks": "pending",
+    "installed_hook_replay": "pending",
+    "protected_merge": "pending",
+    "receiving_main": "pending",
+    "evidence_location": "Subsequent candidate, review and receiving results belong in this continuation's PR/CI record; no receipt-only follow-up commit."
+  },
+  "remaining": [
+    "Obtain factual private-report history without inferring it from the instruction to continue.",
+    "Complete exact-candidate review, installed-hook replay, current hosted gates and receiving-main checks.",
+    "Observe actual Passing before claiming it; rerun the existing Scorecard workflow and verify alert 7 before closing issue 420."
+  ],
+  "promotes_scientific_milestone": false,
+  "promotes_assurance_milestone": false
+}
