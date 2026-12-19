@@ -40,6 +40,8 @@ CODE = (
     "tools/hf-release/publisher.py",
     "tools/hf-release/pyproject.toml",
     "tools/hf-release/uv.lock",
+    ".github/actions/publisher-runtime-sbom/action.yml",
+    ".github/actions/publisher-runtime-sbom/inventory.py",
     "scripts/publisher_strict_gate.py",
     "scripts/graphrag_snapshot.py",
     "scripts/layered_hybrid_graphrag.py",

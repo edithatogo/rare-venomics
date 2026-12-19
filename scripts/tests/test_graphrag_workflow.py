@@ -20,6 +20,8 @@ STAGES = (
     "source",
     "install",
     "runtime",
+    "encoder_inventory",
+    "projection_inventory",
     "encoder_scan",
     "projection_scan",
     "inputs",
@@ -359,7 +361,19 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
             block = self.step(f"Enforce the installed {role} runtime vulnerability policy")
             self.assertIn("mode: enforce", block)
             self.assertIn("severity-cutoff: critical", block)
-            self.assertIn(f"/{role}-runtime.cyclonedx.json", block)
+            self.assertIn("sbom: ${{ steps." + role + "-inventory.outputs.sbom }}", block)
+            inventory = self.step(f"Catalogue the actual installed {role} runtime")
+            self.assertIn(
+                "uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@"
+                "c4a65ab4656eeb75447c7c5f701826a5b9410e79",
+                inventory,
+            )
+            self.assertIn(f"runtime-profile: {role}", inventory)
+            self.assertIn("source-revision: ${{ github.sha }}", inventory)
+            self.assertLess(
+                self.job.index(f"Catalogue the actual installed {role} runtime"),
+                self.job.index(f"Enforce the installed {role} runtime vulnerability policy"),
+            )
             self.assertIn("upload-artifact: 'false'", block)
         self.assertLess(
             self.job.index("Enforce the installed projection runtime vulnerability policy"),
