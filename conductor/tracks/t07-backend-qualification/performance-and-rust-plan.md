@@ -502,9 +502,14 @@ stale metadata snapshot or create a competing publisher.
 ### Executable acceptance for this continuation
 
 1. Remove measured temporary detection-table/identifier allocations with borrowed
-   slices of validated immutable input. Preserve full syntactic validation before
-   semantic parsing, complete ordered axes, numerical implementation and exact
-   error precedence. Exercise the example's real parser tests explicitly.
+   slices of validated immutable input. Emit detection probabilities directly to
+   the existing writer using the unchanged 17-digit exponential format and NA
+   marker. The received 100000-locus DHAT profile attributes 6493637 allocated
+   bytes and 299798 blocks to that probability-formatting callsite; this is
+   allocation turnover, with zero contribution at the recorded global peak.
+   Preserve full syntactic validation before semantic parsing, complete ordered
+   axes, numerical implementation and exact error precedence. Exercise the
+   example's real parser and complete-output tests explicitly.
 2. Build baseline66feb and the candidate on the same free public runner with
    Rust1.95.0, locked dependencies and matching release/debug-symbol settings.
    Freeze the protocol before observation. Compare all detection/background

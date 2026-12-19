@@ -251,7 +251,7 @@ jobs:
               "performance_acceptance": False,
           }, indent=2) + "\n")
           PY
-      - name: Compare detection parsing allocations against the frozen baseline
+      - name: Compare detection allocations against the frozen baseline
         timeout-minutes: 10
         shell: bash
         run: |
