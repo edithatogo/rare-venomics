@@ -21,7 +21,8 @@ import pride_search_evidence as search  # noqa: E402
 REVISION = "a" * 40
 PARENT = "b" * 40
 COMMIT = "c" * 40
-SECRET = "PRIVATE-SYNTHETIC-SOURCE-TOKEN"
+# Invented, noncredential marker detects accidental disclosure in fixture outputs.
+SYNTHETIC_OPAQUE_MARKER = "PRIVATE-SYNTHETIC-SOURCE-TOKEN"
 
 
 class Response(io.BytesIO):
@@ -59,9 +60,9 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.source = dict(search.SOURCE)
         self.stack.enter_context(patch.object(search, "SOURCE", self.source))
         self.payload = (
-            SECRET + "\nSynthetic unchanged payload, no source observations.\n"
+            SYNTHETIC_OPAQUE_MARKER + "\nSynthetic unchanged payload, no source observations.\n"
         ).encode()
-        self.name = SECRET + ".ctxt"
+        self.name = SYNTHETIC_OPAQUE_MARKER + ".ctxt"
         self.url = search.DIRECTORY_URL + self.name
         self.source.update(
             payload_size_bytes=len(self.payload),
@@ -212,7 +213,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertEqual((name, url), (self.name, self.url))
         self.assertEqual(receipt["search_entries"], 1)
         self.assertFalse(receipt["filename_and_locations_disclosed"])
-        self.assertNotIn(SECRET, search.encoded(receipt).decode())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, search.encoded(receipt).decode())
         self.assertNotIn(self.url, search.encoded(receipt).decode())
 
     def malformed_selection(self, change):
@@ -230,7 +231,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         elif change == "bad-category":
             self.rows[0]["fileCategory"]["value"] = "OTHER"
         elif change == "bad-name":
-            self.rows[-1]["fileName"] = "../" + SECRET
+            self.rows[-1]["fileName"] = "../" + SYNTHETIC_OPAQUE_MARKER
         elif change == "size":
             self.rows[-1]["fileSizeBytes"] += 1
         elif change == "boolean-size":
@@ -239,12 +240,12 @@ class PrideSearchEvidenceTests(unittest.TestCase):
             self.rows[-1]["publicFileLocations"] = []
         else:
             routes = {
-                "foreign-route": "https://example.invalid/" + SECRET,
+                "foreign-route": "https://example.invalid/" + SYNTHETIC_OPAQUE_MARKER,
                 "foreign-project-route": self.url.replace("PXD041548", "PXD000000"),
                 "credentials": self.url.replace("https://", "https://name:secret@"),
-                "query": self.url + "?private=" + SECRET,
+                "query": self.url + "?private=" + SYNTHETIC_OPAQUE_MARKER,
                 "redirect-style": self.url.replace("/2024/03/", "/2024/03/../03/"),
-                "no-https-route": "fasp://example.invalid/" + SECRET,
+                "no-https-route": "fasp://example.invalid/" + SYNTHETIC_OPAQUE_MARKER,
             }
             self.rows[-1]["publicFileLocations"] = [{"value": routes[change]}]
         self.refresh_metadata()
@@ -338,7 +339,11 @@ class PrideSearchEvidenceTests(unittest.TestCase):
                     data += b"x"
                 elif kind == "hash":
                     data = b"x" * len(data)
-                effective = "https://example.invalid/" + SECRET if kind == "redirect" else self.url
+                effective = (
+                    "https://example.invalid/" + SYNTHETIC_OPAQUE_MARKER
+                    if kind == "redirect"
+                    else self.url
+                )
                 status = 500 if kind == "status" else 200
                 opener = Mock()
                 opener.open.side_effect = (
@@ -450,8 +455,8 @@ class PrideSearchEvidenceTests(unittest.TestCase):
             [item["kind"] for item in observed["manifest"]["objects"]],
             ["retained_artifact", "metadata", "metadata"],
         )
-        self.assertNotIn(SECRET.encode(), observed["metadata"])
-        self.assertNotIn(SECRET, search.encoded(receipt).decode())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER.encode(), observed["metadata"])
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, search.encoded(receipt).decode())
 
     def test_byte_hash_failure_cleans_every_private_object_and_stops_preparation(self):
         def corrupt(source, path, batch):
@@ -476,7 +481,9 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.accept_fixture()
         with (
             patch.object(
-                search, "require_source", side_effect=[None, search.pub.ReleaseError(SECRET)]
+                search,
+                "require_source",
+                side_effect=[None, search.pub.ReleaseError(SYNTHETIC_OPAQUE_MARKER)],
             ),
             patch.object(search.gate, "wait_for_strict", return_value={"status": "passed"}),
             patch.object(search.acquisition, "download") as transfer,
@@ -689,7 +696,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertNotIn("original_byte_readback", receipt)
         self.assertTrue(receipt["temporary_bytes_cleanup_complete"])
         self.assertFalse(self.work.exists())
-        self.assertNotIn(SECRET, self.receipt_path.read_text())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, self.receipt_path.read_text())
 
     def test_download_failure_after_commit_preserves_commit_and_sanitizes_error(self):
         public, writer, _factory = self.publication_fixture()
@@ -706,7 +713,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertTrue(receipt["publication"])
         self.assertFalse(receipt["publication_verified"])
         self.assertNotIn("original_byte_readback", receipt)
-        self.assertNotIn(SECRET, self.receipt_path.read_text())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, self.receipt_path.read_text())
         self.assertFalse(self.work.exists())
 
     def test_occupied_release_still_requires_full_original_bytes_without_rewrite(self):
@@ -915,7 +922,9 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         for key in self.context():
             with (
                 self.subTest(key=key),
-                patch.dict(os.environ, {**self.context(), key: SECRET}, clear=True),
+                patch.dict(
+                    os.environ, {**self.context(), key: SYNTHETIC_OPAQUE_MARKER}, clear=True
+                ),
             ):
                 with self.assertRaises(search.pub.ReleaseError):
                     search.require_source(ROOT, REVISION, False)
@@ -956,7 +965,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         ):
             self.assertEqual(search.main(self.command()), 1)
         raw = self.receipt_path.read_text()
-        self.assertNotIn(SECRET, raw + stdout.getvalue() + stderr.getvalue())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, raw + stdout.getvalue() + stderr.getvalue())
         receipt = json.loads(raw)
         self.assertEqual(receipt["failure"], "opaque_search_boundary_failed")
         self.assertTrue(receipt["temporary_bytes_cleanup_complete"])
@@ -971,7 +980,9 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         _public, writer, _factory = self.publication_fixture()
         with (
             patch.object(search, "ROOT", self.root),
-            patch.object(search.pub, "verify_remote", side_effect=ValueError(SECRET)),
+            patch.object(
+                search.pub, "verify_remote", side_effect=ValueError(SYNTHETIC_OPAQUE_MARKER)
+            ),
         ):
             self.assertEqual(search.main(self.command(True)), 1)
         writer.create_commit.assert_called_once()
@@ -980,7 +991,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertEqual(receipt["status"], "failed")
         self.assertTrue(receipt["publication"])
         self.assertFalse(receipt["publication_verified"])
-        self.assertNotIn(SECRET, self.receipt_path.read_text())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, self.receipt_path.read_text())
         self.assertFalse(self.work.exists())
 
     def test_source_advance_after_hub_read_prevents_writer_construction(self):
@@ -1032,7 +1043,7 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertFalse(receipt["scientific_admission"])
         self.assertFalse(receipt["publication_verified"])
         self.assertEqual(len(receipt["prepared_objects"]), 5)
-        self.assertNotIn(SECRET, self.receipt_path.read_text())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, self.receipt_path.read_text())
 
     def test_receipt_created_during_qualification_is_not_overwritten(self):
         def preserve(*_args):

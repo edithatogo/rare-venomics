@@ -17,7 +17,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import bronze_source_inventory as inv  # noqa: E402
 
 REVISION = "a" * 40
-SECRET = "PRIVATE-FIXTURE-NAME-AND-PATH"
+# Invented, noncredential marker detects accidental disclosure in fixture outputs.
+SYNTHETIC_OPAQUE_MARKER = "PRIVATE-FIXTURE-NAME-AND-PATH"
 RUNTIME = "rustc 1.95.0 (012345678 2026-04-01)"
 
 
@@ -40,7 +41,7 @@ class NativeProcess:
     def wait(self, timeout):
         self.calls += 1
         if self.timed_out and self.calls == 1:
-            raise subprocess.TimeoutExpired(["cargo"], timeout, stderr=SECRET)
+            raise subprocess.TimeoutExpired(["cargo"], timeout, stderr=SYNTHETIC_OPAQUE_MARKER)
         return self.code
 
 
@@ -64,27 +65,29 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             "analysis_admitted": False,
             "source_file_count": 1,
             "source_request_ids": sorted(inv.acquisition.digest(url.encode()) for url in urls),
-            "error": SECRET if failed else None,
+            "error": SYNTHETIC_OPAQUE_MARKER if failed else None,
         }
         self.datasets.append(dataset)
         if failed:
-            self.requests.append({"url": urls[0], "error": SECRET, "http_status": None})
+            self.requests.append(
+                {"url": urls[0], "error": SYNTHETIC_OPAQUE_MARKER, "http_status": None}
+            )
             return
         source = {
             "projectAccessions": [accession],
-            "fileName": SECRET + ".raw",
-            "publicFileLocations": [{"value": "ftp://example.invalid/" + SECRET}],
+            "fileName": SYNTHETIC_OPAQUE_MARKER + ".raw",
+            "publicFileLocations": [{"value": "ftp://example.invalid/" + SYNTHETIC_OPAQUE_MARKER}],
             "fileSizeBytes": None,
             "checksum": "f" * 40,
             "fileCategory": {"value": "RAW"},
-            "contacts": [SECRET],
+            "contacts": [SYNTHETIC_OPAQUE_MARKER],
         }
         project = {
             "accession": accession,
             "license": "CC0",
             "publicationDate": "2026-01-01",
             "submissionDate": None,
-            "contacts": [SECRET],
+            "contacts": [SYNTHETIC_OPAQUE_MARKER],
         }
         for url, value in zip(urls, (project, [source]), strict=True):
             key = inv.acquisition.digest(url.encode())
@@ -188,7 +191,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             self.assertEqual(row["source_license_label"], "CC0")
         other = [row for key, row in rows.items() if key not in inv.PRIDE_IDS]
         self.assertTrue(all(row["status"] == "not_enumerated_by_this_adapter" for row in other))
-        self.assertNotIn(SECRET, inv.encoded(rows).decode())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(rows).decode())
         self.assertNotIn("example.invalid", inv.encoded(rows).decode())
 
     def test_failure_and_truncation_preserve_complete_successful_checkpoints(self):
@@ -202,7 +205,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         self.assertFalse(rows[inv.PRIDE_IDS[0]]["checkpoint_files_complete"]["datasets"])
         self.assertEqual(rows[inv.PRIDE_IDS[1]]["status"], "provider_attempt_failed")
         self.assertEqual(rows[inv.PRIDE_IDS[2]]["status"], "not_observed_in_checkpoint")
-        self.assertNotIn(SECRET, inv.encoded(rows).decode())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(rows).decode())
 
     def bad_case(self, change):
         self.datasets.clear()
@@ -224,7 +227,9 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         elif change == "size":
             self.change_response(accession, True, lambda v: v[0].update(fileSizeBytes=True))
         elif change == "checksum":
-            self.change_response(accession, True, lambda v: v[0].update(checksum=SECRET))
+            self.change_response(
+                accession, True, lambda v: v[0].update(checksum=SYNTHETIC_OPAQUE_MARKER)
+            )
         elif change == "locations":
             self.change_response(accession, True, lambda v: v[0].update(publicFileLocations=None))
         elif change == "native":
@@ -234,7 +239,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         elif change == "duplicate-source":
             self.datasets.append(dict(self.datasets[-1]))
         elif change == "redirect":
-            self.requests[-1]["final_url"] = "https://example.invalid/" + SECRET
+            self.requests[-1]["final_url"] = "https://example.invalid/" + SYNTHETIC_OPAQUE_MARKER
         elif change == "duplicate-response":
             self.requests.append(dict(self.requests[-1]))
         elif change == "cache-reused":
@@ -250,7 +255,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         rows = self.receive()
         self.assertEqual(rows[inv.PRIDE_IDS[0]]["status"], "complete_primary_response_enumerated")
         self.assertEqual(rows[accession]["status"], "metadata_qualification_failed")
-        self.assertNotIn(SECRET, inv.encoded(rows).decode())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(rows).decode())
 
     def test_changed_or_ambiguous_source_is_rejected_without_losing_other_sources(self):
         for change in (
@@ -308,12 +313,16 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         accession = inv.PRIDE_IDS[0]
         self.fixture(accession)
         self.change_response(
-            accession, False, lambda v: v.update(license={"name": SECRET}, publicationDate=SECRET)
+            accession,
+            False,
+            lambda v: v.update(
+                license={"name": SYNTHETIC_OPAQUE_MARKER}, publicationDate=SYNTHETIC_OPAQUE_MARKER
+            ),
         )
         row = self.receive()[accession]
         self.assertIsNone(row["source_license_label"])
         self.assertIsNone(row["source_dates"]["publicationDate"])
-        self.requests.append({"url": "https://example.invalid/" + SECRET})
+        self.requests.append({"url": "https://example.invalid/" + SYNTHETIC_OPAQUE_MARKER})
         with self.assertRaisesRegex(ValueError, "^native checkpoint contains a foreign source$"):
             self.receive()
 
@@ -347,8 +356,8 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             for accession in inv.PRIDE_IDS if all_sources else inv.PRIDE_IDS[:1]:
                 self.fixture(accession)
             self.write()
-            kwargs["stdout"].write(SECRET.encode())
-            kwargs["stderr"].write(SECRET.encode())
+            kwargs["stdout"].write(SYNTHETIC_OPAQUE_MARKER.encode())
+            kwargs["stderr"].write(SYNTHETIC_OPAQUE_MARKER.encode())
             return process
 
         receipt = {}
@@ -365,7 +374,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             ["rustc", "+1.95.0", "--version"], text=True, timeout=30, stderr=subprocess.PIPE
         )
         self.assertEqual(stdout.getvalue() + stderr.getvalue(), "")
-        self.assertNotIn(SECRET, inv.encoded(receipt).decode())
+        self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, inv.encoded(receipt).decode())
         self.assertFalse(self.work.exists())
         self.assertTrue(receipt["raw_metadata_cleanup_complete"])
         if timed_out:
@@ -390,12 +399,14 @@ class BronzeSourceInventoryTests(unittest.TestCase):
                 self.assertEqual(receipt["complete_primary_response_count"], 1)
 
     def test_runtime_and_launch_failures_clean_private_work(self):
-        for runtime in (SECRET, RUNTIME):
+        for runtime in (SYNTHETIC_OPAQUE_MARKER, RUNTIME):
             with self.subTest(runtime=runtime):
                 receipt = {}
                 with (
                     patch.object(inv.subprocess, "check_output", return_value=runtime),
-                    patch.object(inv.subprocess, "Popen", side_effect=OSError(SECRET)),
+                    patch.object(
+                        inv.subprocess, "Popen", side_effect=OSError(SYNTHETIC_OPAQUE_MARKER)
+                    ),
                 ):
                     with self.assertRaises((ValueError, OSError)):
                         inv.enumerate_sources(ROOT, self.work, self.sources, receipt)
@@ -443,7 +454,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
                 self.assertEqual(receipt["complete_primary_response_count"], 7)
                 self.assertFalse(receipt["raw_metadata_cleanup_complete"])
                 self.assertTrue(self.work.exists() or self.work.is_symlink())
-                self.assertNotIn(SECRET, destination.read_text())
+                self.assertNotIn(SYNTHETIC_OPAQUE_MARKER, destination.read_text())
                 if self.work.is_symlink():
                     self.work.unlink()
                 else:
@@ -480,7 +491,10 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         self.assertTrue(all(call.kwargs["capture_output"] for call in run.call_args_list))
         self.assertIn("tools/catalogue/Cargo.lock", run.call_args_list[0].args[0])
         for key in env:
-            with self.subTest(key=key), patch.dict(os.environ, {**env, key: SECRET}, clear=True):
+            with (
+                self.subTest(key=key),
+                patch.dict(os.environ, {**env, key: SYNTHETIC_OPAQUE_MARKER}, clear=True),
+            ):
                 with self.assertRaises(ValueError):
                     inv.require_source(ROOT, REVISION)
         with (
@@ -503,12 +517,14 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         stdout, stderr = io.StringIO(), io.StringIO()
         with (
             patch.object(inv, "require_source"),
-            patch.object(inv, "enumerate_sources", side_effect=ValueError(SECRET)),
+            patch.object(inv, "enumerate_sources", side_effect=ValueError(SYNTHETIC_OPAQUE_MARKER)),
             redirect_stdout(stdout),
             redirect_stderr(stderr),
         ):
             self.assertEqual(inv.main(command), 1)
-        self.assertNotIn(SECRET, destination.read_text() + stdout.getvalue() + stderr.getvalue())
+        self.assertNotIn(
+            SYNTHETIC_OPAQUE_MARKER, destination.read_text() + stdout.getvalue() + stderr.getvalue()
+        )
         original = destination.read_bytes()
         with patch.object(inv, "require_source") as guard:
             self.assertEqual(inv.main(command), 1)
