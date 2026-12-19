@@ -39,7 +39,8 @@ permissions:
 
 concurrency:
   group: p1-performance-rust-${{ github.event.pull_request.number || github.ref }}
-  cancel-in-progress: true
+  # Preserve the bounded native reference attempt when the branch advances.
+  cancel-in-progress: false
 
 jobs:
   rust-portability:

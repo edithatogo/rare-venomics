@@ -647,8 +647,10 @@ of its acceptance criteria remains open.
 
 The first received implementation and its failures are preserved in the
 [T07 archive](../conductor/archive/t07_performance_rust_increment1_20261219/index.md).
-The current continuation adds the following actual interfaces, pending their
-own complete hosted qualification and receiving:
+The current continuation adds the following actual interfaces. Their complete
+hosted qualification, integration and receiving outcomes are recorded in
+[PR #427](https://github.com/edithatogo/rare-venomics/pull/427); acceptance applies
+only to the explicitly verified scope:
 
 - **`meth-qc`:** Native MethylAid negative-control median/MAD detection,
   Type I/II backgrounds, named loci and samples, existing IDAT/address/control

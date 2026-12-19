@@ -441,8 +441,9 @@ acceptance steps.
   output hashes, limits and failures.
 - **Independent consumer:** Six separately assigned limma-rust runner blocks
   exercise complete and missing R fixtures, with fixed slowdown, wrong-output
-  and skipped-work controls. Each job supplies one independent pair;
-  repetitions within a job do not add independent observations.
+  and skipped-work controls. Each job supplies one matched pair;
+  repetitions within a job do not add independent runner blocks. Distinct
+  provider assignments do not attest physical or statistical independence.
 
 Scalene remains an available Python investigation option. This continuation
 implements cProfile, tracemalloc, Rprof, Callgrind and DHAT; it does not claim
@@ -526,3 +527,33 @@ Compare a frozen baseline with the proposed change using complete output
 identities and the uninstrumented paired protocol before accepting it.
 These observations do not activate a new whole-library port or establish a
 production bottleneck.
+
+
+### Received second-consumer artifacts and final integration
+
+[Limma PR #11](https://github.com/edithatogo/limma-rust/pull/11)
+merged at `d4d1d13652f5ba7f93117f4b11cb1ec9929d4974`, with the same
+qualified tree `39596e200dbea8f96aeda788f7aae10955dd58ed`.
+Its actual push/main
+[performance run 50473098799](https://github.com/edithatogo/limma-rust/actions/runs/50473098799)
+completed all six blocks and provider-cohort verification. All seven original
+archives were checked for exact size, digest and ZIP integrity. The six blocks
+contain 48 source/run/attempt-bound research envelopes with matching canonical
+worker-verification digests. The three runtime strata contain three, two and
+one runner blocks; all 24 comparisons remain inconclusive at the frozen minimum
+of six. The push run is not a scheduled observation day or a speedup claim.
+
+The [reviewed preservation plan](experiments/performance-evidence.json) retains
+the original rare-venomics canary unchanged and adds only those seven actual
+main-receiving artifacts. Durable retention requires the existing publisher's
+successful immutable byte readback; including an artifact in the plan is not
+that outcome. Current-source qualification, integration and receiving results
+are recorded in [rare-venomics PR #427](https://github.com/edithatogo/rare-venomics/pull/427).
+
+Repeated current-main and formatter updates interrupted the original R
+reference installation before numerical comparison. The P1 workflow now lets
+its bounded current attempt finish when the branch advances, retaining the
+45-minute job limit and its existing step/resource budgets. Each final source
+still requires its own complete numerical and strict qualification. Interrupted
+attempts remain interrupted evidence, and the prospective observation window
+retains its original dates and acceptance conditions.
