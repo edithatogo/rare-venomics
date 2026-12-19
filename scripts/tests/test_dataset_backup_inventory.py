@@ -17,6 +17,21 @@ if str(ROOT / "scripts") not in sys.path:
 import dataset_backup_inventory as dbi  # noqa: E402
 
 
+def copy_coverage_inputs(root: Path) -> None:
+    """Copy only committed public metadata needed by the actual coverage validator."""
+    paths = (
+        dbi.archive.CATALOGUE_PATH,
+        dbi.archive.COVERAGE_PATH,
+        "research/qualification/envenomation-archive-2026-12-18/coverage.json",
+        "research/qualification/envenomation-archive-2026-12-18/"
+        "source-inventory-review-2026-12-19.json",
+    )
+    for relative in paths:
+        target = root / relative
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy(ROOT / relative, target)
+
+
 class TestDatasetBackupInventory(unittest.TestCase):
     def test_real_repository_audit_and_plan(self) -> None:
         summary = dbi.audit_backup_inventory(ROOT)
@@ -24,7 +39,18 @@ class TestDatasetBackupInventory(unittest.TestCase):
         self.assertGreaterEqual(summary["total_registered_releases"], 47)
         self.assertGreaterEqual(summary["unpiped_release_count"], 44)
         self.assertEqual(summary["core_dataset_count"], 29)
-        self.assertEqual(summary["pending_envenomation_sources"], 18)
+        self.assertEqual(summary["pending_envenomation_sources"], 17)
+        self.assertEqual(summary["envenomation_source_count"], 18)
+        self.assertEqual(summary["unresolved_envenomation_sources"], 18)
+        self.assertEqual(
+            summary["envenomation_state_counts"],
+            {"pending": 17, "rights_hold": 1, "source_unavailable": 0, "complete": 0},
+        )
+        self.assertEqual(summary["envenomation_coverage_path"], dbi.archive.COVERAGE_PATH)
+        self.assertEqual(
+            summary["envenomation_catalogue_sha256"],
+            "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a",
+        )
         self.assertIn("cpic_corpus", summary["external_snapshots"])
         self.assertGreater(summary["work_packages_total"], 0)
         self.assertEqual(
@@ -40,6 +66,8 @@ class TestDatasetBackupInventory(unittest.TestCase):
             len(plan["publish_releases"]) + len(plan["reuse_releases"]),
             summary["total_registered_releases"],
         )
+        for field in dbi.ENVENOMATION_FIELDS:
+            self.assertEqual(plan[field], summary[field])
 
     def test_cli_outputs_and_error_cases(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
@@ -82,9 +110,7 @@ class TestDatasetBackupInventory(unittest.TestCase):
             (fake / "research/experiments/source-dispositions.json").write_text(
                 json.dumps({"datasets": [{}], "additional_sources": []}), encoding="utf-8"
             )
-            (
-                fake / "research/qualification/envenomation-archive-2026-12-18/coverage.json"
-            ).write_text(json.dumps({"records": [{"state": "complete"}]}), encoding="utf-8")
+            copy_coverage_inputs(fake)
             (fake / "conductor/work-packages/WP-ONE.json").write_text(
                 json.dumps({"status": "received"}), encoding="utf-8"
             )
@@ -206,19 +232,19 @@ class TestDatasetBackupInventory(unittest.TestCase):
             (fake / "research/experiments/source-dispositions.json").write_text(
                 json.dumps({"datasets": [], "additional_sources": []}), encoding="utf-8"
             )
-            (
-                fake / "research/qualification/envenomation-archive-2026-12-18/coverage.json"
-            ).write_text(json.dumps({"records": "bad"}), encoding="utf-8")
-            with self.assertRaisesRegex(ValueError, "records must be a list"):
+            coverage_path = fake / dbi.archive.COVERAGE_PATH
+            good_coverage = json.loads(coverage_path.read_text(encoding="utf-8"))
+            bad_coverage = dict(good_coverage)
+            bad_coverage["records"] = "bad"
+            coverage_path.write_text(json.dumps(bad_coverage), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "coverage structure"):
                 dbi.audit_backup_inventory(fake)
-            (
-                fake / "research/qualification/envenomation-archive-2026-12-18/coverage.json"
-            ).write_text(json.dumps({"records": []}), encoding="utf-8")
+            coverage_path.write_text(json.dumps(good_coverage), encoding="utf-8")
             (fake / "conductor/work-packages/WP-TWO.json").write_text(
                 json.dumps({"status": "active"}), encoding="utf-8"
             )
             res2 = dbi.audit_backup_inventory(fake)
-            self.assertEqual(res2["pending_envenomation_sources"], 18)
+            self.assertEqual(res2["pending_envenomation_sources"], 17)
             self.assertEqual(res2["received_work_packages_archivable"], 1)
             self.assertEqual(res2["work_packages_received"], 1)
             self.assertEqual(res2["work_packages_unfinished"], 1)
@@ -228,6 +254,84 @@ class TestDatasetBackupInventory(unittest.TestCase):
             shutil.rmtree(fake / "conductor/work-packages")
             with self.assertRaisesRegex(ValueError, "work-packages directory missing"):
                 dbi.audit_backup_inventory(fake)
+
+    def test_coverage_rejects_stale_identity_and_false_completeness(self) -> None:
+        cases = (
+            "legacy",
+            "catalogue_bytes",
+            "catalogue_hash",
+            "missing",
+            "duplicate",
+            "unknown_id",
+            "unknown_state",
+            "nonstring_state",
+            "false_complete",
+            "false_denominator",
+            "evidence_bytes",
+            "linked_coverage",
+        )
+        for case in cases:
+            with self.subTest(case=case), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                copy_coverage_inputs(root)
+                relative = dbi.archive.COVERAGE_PATH
+                path = root / relative
+                coverage = json.loads(path.read_text(encoding="utf-8"))
+                if case == "legacy":
+                    relative = (
+                        "research/qualification/envenomation-archive-2026-12-18/coverage.json"
+                    )
+                elif case == "catalogue_bytes":
+                    catalogue = root / dbi.archive.CATALOGUE_PATH
+                    catalogue.write_bytes(catalogue.read_bytes() + b"\n")
+                elif case == "catalogue_hash":
+                    coverage["catalogue_sha256"] = "0" * 64
+                elif case == "missing":
+                    coverage["records"].pop()
+                elif case == "duplicate":
+                    coverage["records"].append(dict(coverage["records"][0]))
+                elif case == "unknown_id":
+                    coverage["records"][0]["source_id"] = "UNREGISTERED-SOURCE"
+                elif case == "unknown_state":
+                    coverage["records"][0]["state"] = "published"
+                elif case == "nonstring_state":
+                    coverage["records"][0]["state"] = True
+                elif case == "false_complete":
+                    coverage["records"][0]["state"] = "complete"
+                elif case == "false_denominator":
+                    coverage["records"][0]["inventory"]["complete"] = True
+                    coverage["records"][0]["inventory"]["expected_files"] = 1
+                elif case == "evidence_bytes":
+                    evidence = root / coverage["evidence_files"][0]["path"]
+                    evidence.write_bytes(evidence.read_bytes() + b"\n")
+                elif case == "linked_coverage":
+                    original = path.with_suffix(".original")
+                    path.rename(original)
+                    path.symlink_to(original)
+                if case != "linked_coverage":
+                    path.write_text(json.dumps(coverage), encoding="utf-8")
+                with self.assertRaises(ValueError):
+                    dbi._envenomation_coverage(root, relative)
+
+    def test_held_and_unavailable_sources_stay_unresolved(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            copy_coverage_inputs(root)
+            path = root / dbi.archive.COVERAGE_PATH
+            coverage = json.loads(path.read_text(encoding="utf-8"))
+            # Synthetic adverse dispositions cannot turn absent inventories into completion.
+            for row in coverage["records"]:
+                row["state"] = "rights_hold"
+            coverage["records"][0]["state"] = "source_unavailable"
+            path.write_text(json.dumps(coverage), encoding="utf-8")
+            summary = dbi._envenomation_coverage(root, dbi.archive.COVERAGE_PATH)
+            self.assertEqual(summary["pending_envenomation_sources"], 0)
+            self.assertEqual(summary["envenomation_source_count"], 18)
+            self.assertEqual(summary["unresolved_envenomation_sources"], 18)
+            self.assertEqual(
+                summary["envenomation_state_counts"],
+                {"pending": 0, "rights_hold": 17, "source_unavailable": 1, "complete": 0},
+            )
 
 
 if __name__ == "__main__":

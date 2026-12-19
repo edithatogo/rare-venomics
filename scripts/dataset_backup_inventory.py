@@ -11,7 +11,22 @@ from pathlib import Path
 from typing import Any, cast
 
 ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT / "tools/hf-release") not in sys.path:
+    sys.path.insert(0, str(ROOT / "tools/hf-release"))
+
+import envenomation_archive as archive  # noqa: E402
+import publisher as pub  # noqa: E402
+
 INVENTORY_PATH = "research/registries/dataset-backup-inventory.json"
+ENVENOMATION_FIELDS = (
+    "pending_envenomation_sources",
+    "envenomation_source_count",
+    "envenomation_state_counts",
+    "unresolved_envenomation_sources",
+    "envenomation_catalogue_sha256",
+    "envenomation_coverage_path",
+    "envenomation_coverage_sha256",
+)
 
 
 def _load_json_object(root: Path, rel_path: str) -> dict[str, Any]:
@@ -26,6 +41,31 @@ def _load_json_object(root: Path, rel_path: str) -> dict[str, Any]:
 
 def _sha256_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _envenomation_coverage(root: Path, coverage_path: str) -> dict[str, Any]:
+    """Receive the existing reviewed whole-source denominator without transferring files."""
+    try:
+        catalogue_raw = pub.local_path(root, archive.CATALOGUE_PATH).read_bytes()
+        coverage_raw = pub.local_path(root, coverage_path).read_bytes()
+        records, _ = archive.read_coverage(root, catalogue_raw, coverage_raw)
+    except (KeyError, TypeError, pub.ReleaseError) as exc:
+        raise ValueError("Invalid envenomation coverage structure") from exc
+    states = {"pending": 0, "rights_hold": 0, "source_unavailable": 0, "complete": 0}
+    for record in records:
+        state = record.get("state")
+        if not isinstance(state, str) or state not in states:
+            raise ValueError("Unknown envenomation source disposition")
+        states[state] += 1
+    return {
+        "pending_envenomation_sources": states["pending"],
+        "envenomation_source_count": len(records),
+        "envenomation_state_counts": states,
+        "unresolved_envenomation_sources": len(records) - states["complete"],
+        "envenomation_catalogue_sha256": hashlib.sha256(catalogue_raw).hexdigest(),
+        "envenomation_coverage_path": coverage_path,
+        "envenomation_coverage_sha256": hashlib.sha256(coverage_raw).hexdigest(),
+    }
 
 
 def audit_backup_inventory(root: Path = ROOT) -> dict[str, Any]:
@@ -47,7 +87,6 @@ def audit_backup_inventory(root: Path = ROOT) -> dict[str, Any]:
     if pipeline.get("dataset_repo_id") != inv["hub_repository"]:
         raise ValueError("hub_repository does not match pipeline.json dataset_repo_id")
     dispositions = _load_json_object(root, dispositions_path)
-    coverage = _load_json_object(root, coverage_path)
 
     releases_raw = pipeline.get("input_releases")
     if not isinstance(releases_raw, list) or not releases_raw:
@@ -80,16 +119,7 @@ def audit_backup_inventory(root: Path = ROOT) -> dict[str, Any]:
     datasets = cast(list[Any], datasets_raw)
     additional = cast(list[Any], additional_raw)
 
-    cov_records = coverage.get("records")
-    if not isinstance(cov_records, list):
-        raise ValueError("coverage.json records must be a list")
-    non_pending = sum(
-        1
-        for rec in cast(list[dict[str, Any]], cov_records)
-        if rec.get("state") not in (None, "pending")
-    )
-    # Unlisted sources in the 18-source envenomation archive default to pending.
-    pending_envenomation = max(0, 18 - non_pending)
+    coverage_summary = _envenomation_coverage(root, coverage_path)
 
     snapshots_raw = inv.get("external_snapshots")
     if not isinstance(snapshots_raw, dict) or not snapshots_raw:
@@ -133,7 +163,7 @@ def audit_backup_inventory(root: Path = ROOT) -> dict[str, Any]:
         "unpiped_release_count": len(unpiped_ids),
         "core_dataset_count": len(datasets),
         "additional_source_count": len(additional),
-        "pending_envenomation_sources": pending_envenomation,
+        **coverage_summary,
         "external_snapshots": snapshot_status,
         # Capacity enforcement belongs to the pinned central context engine.
         "work_packages_total": len(wp_files),
@@ -161,7 +191,7 @@ def plan_backup_batch(root: Path = ROOT) -> dict[str, Any]:
         "target_mode": "hosted-pipeline",
         "publish_releases": publish_releases,
         "reuse_releases": reuse_releases,
-        "pending_envenomation_sources": summary["pending_envenomation_sources"],
+        **{key: summary[key] for key in ENVENOMATION_FIELDS},
         "external_snapshots": summary["external_snapshots"],
         "zero_local_retention": True,
     }
