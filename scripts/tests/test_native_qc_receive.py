@@ -313,7 +313,12 @@ class TechnicalCarrierReceiving(unittest.TestCase):
 
     def test_failure_retains_requested_identities_without_verified_readback(self):
         for failure in (
-            "carrier", "member", "request", "reference", "member_request", "missing_archive"
+            "carrier",
+            "member",
+            "request",
+            "reference",
+            "member_request",
+            "missing_archive",
         ):
             self.prepare_carrier()
             if failure == "member":
