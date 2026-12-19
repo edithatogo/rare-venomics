@@ -392,3 +392,44 @@ records. Integrity failures and permanent transport failures are not retried.
 The existing whole-replay deadline remains in force, and any incomplete
 platform still fails the complete comparison. These repairs require a fresh
 hosted execution; they do not retrospectively change the failed attempts.
+
+### Complete-array and repaired consumer observation
+
+Candidate `0830b2833fc844426f7e7d51197990e489bf2329` was tested as merge
+`5d8e20762c70d682991db10e3953ea8aff2a9fc4`, exact tree
+`d4217a928bf61b3f5c28fb3d622a1c3a25ab0447`.
+
+[Native comparison run 50446225601](https://github.com/edithatogo/rare-venomics/actions/runs/50446225601)
+passed the 18-case pinned R oracle and both complete arrays: 866,553 EPIC
+probes and 937,690 EPICv2 probes, all six stages and all three C/R/Rust pairs.
+Every mask, channel and missingness comparison passed, with no value over the
+unchanged numerical tolerance. The receipt reports complete families and a
+passed numerical comparison; parity acceptance, production admission and
+scientific admission remain false. Acquisition succeeded on each first attempt
+in this run, so retry behavior is established by the separate deterministic
+controls, not inferred from this successful transfer. The C reference lane
+also passed its full address-order, legacy and sanitizer checks.
+
+[Native QC and consumer run 50446225593](https://github.com/edithatogo/rare-venomics/actions/runs/50446225593)
+passed the 14 canary boundary tests, the nine-assay/45-metric-row native
+MethylAid comparison and the actual repaired collector. All eight observations
+completed and the evaluator retained one usable pair with an inconclusive
+outcome. Artifact `17291699745` has SHA-256
+`45eb148b8d529a54a498be8d92ac03d3371ce2f08c8c68c3a2da5765fefd62b3`;
+its 14 files include the frozen definition, raw observations, evaluation and
+research envelope. Definition, receipt and raw-observation run IDs agree.
+The envelope records execution passed, science not assessed and publication
+not published. The central schema verifier and durable preservation remain
+explicitly unreceived; no speedup or method admission is asserted.
+
+[Strict run 50446225609](https://github.com/edithatogo/rare-venomics/actions/runs/50446225609)
+ran the full installed-hook verification. All 2,488 shared Python tests passed
+apart from five declared skips; the separate 12- and 16-test groups passed.
+Every Rust, coverage, dependency, type, format, contract and privacy gate
+passed. The attempt still failed because the Python linter required explicit
+binding of three loop values in two negative-test callbacks. Repository health
+also flagged an invented wrong-checksum byte string. The continuation binds those
+callback values and uses an equally invalid same-length test payload. No
+production algorithm, source pin, comparison criterion or expected failure is
+changed. The exact final candidate still requires full protected and
+receiving-main verification, recorded in the PR report.

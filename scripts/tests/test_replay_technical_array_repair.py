@@ -137,11 +137,11 @@ class TechnicalReplayTransportTests(unittest.TestCase):
         self.assertFalse(self.target.exists())
 
     def test_changed_identity_is_permanent_and_partial_file_is_removed(self) -> None:
-        for payload in (b"abd", b"ab", b"abcd"):
+        for payload in (b"bad", b"ab", b"abcd"):
             with self.subTest(payload=payload):
                 self.evidence.clear()
 
-                def changed(_source, target, _batch) -> None:
+                def changed(_source, target, _batch, payload=payload) -> None:
                     target.write_bytes(payload)
 
                 with (
@@ -409,7 +409,7 @@ class TechnicalReplayTransportTests(unittest.TestCase):
                 original = urllib.error.HTTPError(self.source.url, status, "response", None, body)
                 calls = 0
 
-                def transport(source, target, batch) -> None:
+                def transport(source, target, batch, original=original, body=body) -> None:
                     nonlocal calls
                     calls += 1
                     if calls == 1:
