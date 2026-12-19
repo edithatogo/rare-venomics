@@ -581,9 +581,7 @@ def _audit_code_coverage(
     scripts_apache, scripts_methods, scripts_uncovered, scripts_mismatched = _check_group(
         script_files, "scripts"
     )
-    wf_apache, wf_methods, wf_uncovered, wf_mismatched = _check_group(
-        workflow_files, "workflows"
-    )
+    wf_apache, wf_methods, wf_uncovered, wf_mismatched = _check_group(workflow_files, "workflows")
     total_checked = len(script_files) + len(workflow_files)
     total_apache = scripts_apache + wf_apache
     total_methods = scripts_methods + wf_methods

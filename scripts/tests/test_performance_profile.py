@@ -1,4 +1,5 @@
 """Failure and scope checks for diagnostic-only Python/R profiling."""
+
 from __future__ import annotations
 
 import json
@@ -39,21 +40,19 @@ class ProfileTests(unittest.TestCase):
                 self.assertEqual(descend(4), 4)
                 self.assertEqual(sum(range(10)), 45)
             record = json.loads(output.read_text())
-            recursive = [
-                row for row in record["functions"]
-                if row["function"] == "descend"
-            ]
+            recursive = [row for row in record["functions"] if row["function"] == "descend"]
             self.assertEqual(len(recursive), 1)
             self.assertEqual(recursive[0]["calls"], 5)
             self.assertEqual(recursive[0]["primitive_calls"], 1)
-            self.assertGreaterEqual(recursive[0]["cumulative_seconds"],
-                                    recursive[0]["self_seconds"])
+            self.assertGreaterEqual(
+                recursive[0]["cumulative_seconds"], recursive[0]["self_seconds"]
+            )
             builtins = [row for row in record["functions"] if row["file"] == "~"]
             self.assertTrue(any("sum" in row["function"] for row in builtins))
             self.assertTrue(all(row["line"] == 0 for row in builtins))
-            self.assertTrue(all(
-                0 <= row["primitive_calls"] <= row["calls"] for row in record["functions"]
-            ))
+            self.assertTrue(
+                all(0 <= row["primitive_calls"] <= row["calls"] for row in record["functions"])
+            )
 
     def test_failure_is_retained_and_propagated(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -81,24 +80,30 @@ class ProfileTests(unittest.TestCase):
                 tracemalloc.stop()
 
     def test_counter_scope_and_missing_io_remain_explicit(self):
-        self.assertEqual(profile.counter_delta(
-            {"lifetime_rss": 3, "cpu": 2, "io": None},
-            {"lifetime_rss": 5, "cpu": 7, "io": None}),
-            {"lifetime_rss": 5, "cpu": 5, "io": None})
+        self.assertEqual(
+            profile.counter_delta(
+                {"lifetime_rss": 3, "cpu": 2, "io": None}, {"lifetime_rss": 5, "cpu": 7, "io": None}
+            ),
+            {"lifetime_rss": 5, "cpu": 5, "io": None},
+        )
         with patch.object(Path, "read_text", side_effect=OSError):
             observed = profile.process_snapshot()
         self.assertIsNone(observed["storage_read_bytes"])
         self.assertGreaterEqual(observed["user_cpu_seconds"], 0)
         self.assertEqual(profile.source_label("/outside/example.py"), "example.py")
-        self.assertEqual(profile.source_label(str(profile.ROOT / "scripts/test.py")), "scripts/test.py")
+        self.assertEqual(
+            profile.source_label(str(profile.ROOT / "scripts/test.py")), "scripts/test.py"
+        )
         self.assertEqual(profile.source_label("~"), "~")
 
     def fixture(self, root):
         (root / "profile-metadata.tsv").write_text(
             "metric\tvalue\nsampling_seconds\t1.2\ninterval_seconds\t0.01\n"
-            "memory_profiling\t1\ncompleted\t1\n")
+            "memory_profiling\t1\ncompleted\t1\n"
+        )
         (root / "profile-functions.tsv").write_text(
-            "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\nkernel\t1.2\t0.5\t2.0\n")
+            "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\nkernel\t1.2\t0.5\t2.0\n"
+        )
 
     def test_r_receiver_accepts_only_complete_bounded_finite_profiles(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -117,7 +122,8 @@ class ProfileTests(unittest.TestCase):
                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\nkernel\tinf\t0\t2\n",
                 "wrong\tfields\none\ttwo\n",
                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n\t1\t0\t2\n",
-                "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n" + "kernel\t1\t0\t2\n" * 129,
+                "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                + "kernel\t1\t0\t2\n" * 129,
             ):
                 self.fixture(root)
                 (root / "profile-functions.tsv").write_text(replacement)
@@ -150,22 +156,32 @@ class ProfileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             cases = (
-                ("profile-metadata.tsv",
-                 "metric\tvalue\tmetric\nsampling_seconds\t1.2\tsampling_seconds\n"
-                 "interval_seconds\t0.01\tinterval_seconds\n"
-                 "memory_profiling\t1\tmemory_profiling\ncompleted\t1\tcompleted\n"),
-                ("profile-metadata.tsv",
-                 "metric\tvalue\nsampling_seconds\t1.2\ninterval_seconds\t0.01\n"
-                 "memory_profiling\t1\ncompleted\n"),
-                ("profile-functions.tsv",
-                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
-                 "kernel\t1.2\t0.5\t2.0\textra\n"),
-                ("profile-functions.tsv",
-                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
-                 "kernel\t1.2\n"),
-                ("profile-functions.tsv",
-                 "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
-                 '"kernel\t1.2\t0.5\t2.0\n'),
+                (
+                    "profile-metadata.tsv",
+                    "metric\tvalue\tmetric\nsampling_seconds\t1.2\tsampling_seconds\n"
+                    "interval_seconds\t0.01\tinterval_seconds\n"
+                    "memory_profiling\t1\tmemory_profiling\ncompleted\t1\tcompleted\n",
+                ),
+                (
+                    "profile-metadata.tsv",
+                    "metric\tvalue\nsampling_seconds\t1.2\ninterval_seconds\t0.01\n"
+                    "memory_profiling\t1\ncompleted\n",
+                ),
+                (
+                    "profile-functions.tsv",
+                    "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                    "kernel\t1.2\t0.5\t2.0\textra\n",
+                ),
+                (
+                    "profile-functions.tsv",
+                    "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                    "kernel\t1.2\n",
+                ),
+                (
+                    "profile-functions.tsv",
+                    "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
+                    '"kernel\t1.2\t0.5\t2.0\n',
+                ),
             )
             for filename, text in cases:
                 with self.subTest(filename=filename, text=text):
@@ -181,15 +197,15 @@ class ProfileTests(unittest.TestCase):
                 with self.subTest(row=row):
                     self.fixture(root)
                     (root / "profile-functions.tsv").write_text(
-                        "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n"
-                        + row
+                        "function\ttotal_seconds\tself_seconds\tpositive_memory_delta_mib\n" + row
                     )
                     with self.assertRaises(ValueError):
                         profile.receive_r_profile(root)
             self.fixture(root)
             meta = root / "profile-metadata.tsv"
-            meta.write_text(meta.read_text().replace("sampling_seconds\t1.2",
-                                                    "sampling_seconds\t0"))
+            meta.write_text(
+                meta.read_text().replace("sampling_seconds\t1.2", "sampling_seconds\t0")
+            )
             with self.assertRaises(ValueError):
                 profile.receive_r_profile(root)
 

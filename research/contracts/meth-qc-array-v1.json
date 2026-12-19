@@ -371,15 +371,17 @@
       "bounds": {
         "annotation_rows": 65536,
         "type_levels": 32,
-        "color_levels": 32,
+        "color_levels": 65536,
         "field_characters": 128,
-        "nonempty_inventory_rows": 256
+        "nonempty_inventory_rows": 65536,
+        "inventory_rows_not_greater_than_annotation_rows": true
       },
       "invariants": [
         "original Color substitutions leave method roles unchanged",
         "exact control-row permutation",
         "missing, duplicated and ambiguous selected subtypes reject",
-        "wrong selected channel role rejects before IDAT execution"
+        "wrong selected channel role rejects before IDAT execution",
+        "observed tuple aggregation preserves every original Color label, explicit missingness and all annotation counts without a Cartesian table"
       ]
     }
   },

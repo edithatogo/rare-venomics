@@ -264,25 +264,69 @@ native_control_roles <- function(controls) {
         "Grn","Grn")
     roles
 }
-record_control_annotation <- function(controls,roles,scratch) {
-    stopifnot(length(roles)==nrow(controls),nrow(controls)<=65536L)
+control_annotation_inventory <- function(controls,roles) {
+    stopifnot(is.data.frame(controls),all(c("Type","Color") %in% names(controls)),
+        nrow(controls)>0L,nrow(controls)<=65536L,length(roles)==nrow(controls),
+        !anyNA(roles),all(roles %in% c("Grn","Red","Both","NA")))
     colors <- as.character(controls$Color)
     missing_color <- is.na(colors)
     colors[missing_color] <- "<missing>"
     kinds <- as.character(controls$Type)
     stopifnot(!anyNA(kinds),all(nchar(kinds)<=128L),all(nchar(colors)<=128L),
         !any(grepl("[\r\n\t]",kinds)),!any(grepl("[\r\n\t]",colors)),
-        length(unique(kinds))<=32L,length(unique(colors))<=32L)
-    inventory <- as.data.frame(table(type=kinds,native_color=colors,
-        native_color_missing=missing_color,method_channel=roles))
-    inventory <- inventory[inventory$Freq>0L,,drop=FALSE]
-    names(inventory)[names(inventory)=="Freq"] <- "controls"
-    stopifnot(nrow(inventory)<=256L,sum(inventory$controls)==nrow(controls))
+        length(unique(kinds))<=32L)
+    rows <- data.frame(type=kinds,native_color=colors,
+        native_color_missing=missing_color,method_channel=roles)
+    # Original Color is annotation, not a small channel enum. Aggregate only
+    # observed tuples; a Cartesian table can expand beyond the input bound.
+    inventory <- aggregate(list(controls=rep.int(1L,nrow(rows))),by=rows,FUN=sum)
+    stopifnot(nrow(inventory)<=nrow(controls),all(inventory$controls>0L),
+        sum(inventory$controls)==nrow(controls))
+    inventory
+}
+record_control_annotation <- function(controls,roles,scratch) {
+    inventory <- control_annotation_inventory(controls,roles)
     atlas_qc_emit(inventory,file.path(output,"native-control-colour-inventory.tsv"))
     # Full original public annotation remains ephemeral. Retain only its hash.
     path <- write_input(controls[,c("Address","Type","Color","ExtendedType")],
         file.path(scratch,"native-original-control-annotation.tsv"))
     remember("original_control_annotation_before_method_roles",path)
+}
+qualify_control_annotation_inventory <- function() {
+    palette <- sprintf("synthetic-palette-%03d",seq_len(257L))
+    colors <- c(palette,NA_character_,"<missing>",palette[c(1L,257L)],
+        NA_character_,"<missing>")
+    controls <- data.frame(Type=rep("NEGATIVE",length(colors)),Color=colors)
+    roles <- rep("Both",nrow(controls))
+    inventory <- control_annotation_inventory(controls,roles)
+    check("control_annotation_inventory","all_original_palette_labels",
+        nrow(inventory)==259L && all(palette %in% inventory$native_color) &&
+        sum(inventory$controls)==nrow(controls))
+    expected <- rep.int(1L,length(palette))
+    expected[c(1L,257L)] <- 2L
+    check("control_annotation_inventory","duplicate_tuple_counts",
+        all(inventory$controls[match(palette,inventory$native_color)]==expected))
+    sentinel <- inventory[inventory$native_color=="<missing>",,drop=FALSE]
+    check("control_annotation_inventory","missing_and_literal_label_distinct",
+        nrow(sentinel)==2L && setequal(sentinel$native_color_missing,c(FALSE,TRUE)) &&
+        all(sentinel$controls==2L))
+    reversed <- rev(seq_len(nrow(controls)))
+    check("control_annotation_inventory","order_invariant_complete_inventory",
+        identical(inventory,control_annotation_inventory(controls[reversed,,drop=FALSE],
+            roles[reversed])))
+    malformed <- controls
+    malformed$Color[1L] <- "embedded\tseparator"
+    missing_type <- controls
+    missing_type$Type[1L] <- NA_character_
+    too_long <- controls
+    too_long$Color[1L] <- paste(rep("x",129L),collapse="")
+    too_many <- controls[rep(1L,65537L),,drop=FALSE]
+    for (case in c("malformed","missing_type","too_long","too_many")) {
+        value <- get(case)
+        rejected <- inherits(try(control_annotation_inventory(value,
+            rep("Both",nrow(value))),silent=TRUE),"try-error")
+        check("control_annotation_inventory",paste0(case,"_rejected"),rejected)
+    }
 }
 qualify_control_roles <- function(controls,roles) {
     changed_colors <- controls
@@ -576,6 +620,7 @@ main <- function() {
         "research/contracts/meth-qc-array-v1.json")) {
         remember("qualification_input",path)
     }
+    qualify_control_annotation_inventory()
     invented_oracle(scratch)
     real_oracle(scratch)
     if (!all(vapply(comparisons,function(row) isTRUE(row$pass),logical(1)))) {

@@ -110,7 +110,8 @@ class ReuseSpdxAuditTests(unittest.TestCase):
                 report = audit.audit_repository(root)
                 self.assertFalse(report["all_checks_passed"])
                 mismatches = [
-                    item["path"] for item in report["findings"]
+                    item["path"]
+                    for item in report["findings"]
                     if item["code"] == "code_license_mismatch"
                 ]
                 self.assertEqual(mismatches, [audit.METH_ENRICHMENT_REFERENCE_PATH])
@@ -124,14 +125,13 @@ class ReuseSpdxAuditTests(unittest.TestCase):
                 path = root / audit.METH_ENRICHMENT_REFERENCE_PATH
                 _write(path, "# SPDX-License-Identifier: GPL-3.0-only\n")
                 if override == "companion":
-                    _write(Path(str(path) + ".license"),
-                           "SPDX-License-Identifier: GPL-2.0-only\n")
+                    _write(Path(str(path) + ".license"), "SPDX-License-Identifier: GPL-2.0-only\n")
                 else:
                     reuse = root / "REUSE.toml"
                     _write(
                         reuse,
                         reuse.read_text(encoding="utf-8")
-                        + '\n[[annotations]]\n'
+                        + "\n[[annotations]]\n"
                         + f'path = "{audit.METH_ENRICHMENT_REFERENCE_PATH}"\n'
                         + 'precedence = "toml"\n'
                         + 'SPDX-FileCopyrightText = "Synthetic mutation"\n'
@@ -141,8 +141,7 @@ class ReuseSpdxAuditTests(unittest.TestCase):
                 report = audit.audit_repository(root)
                 self.assertFalse(report["all_checks_passed"])
                 mismatches = [
-                    item for item in report["findings"]
-                    if item["code"] == "code_license_mismatch"
+                    item for item in report["findings"] if item["code"] == "code_license_mismatch"
                 ]
                 self.assertEqual(len(mismatches), 1)
                 self.assertEqual(mismatches[0]["path"], audit.METH_ENRICHMENT_REFERENCE_PATH)
@@ -164,7 +163,8 @@ class ReuseSpdxAuditTests(unittest.TestCase):
             report = audit.audit_repository(root)
             self.assertFalse(report["all_checks_passed"])
             mismatches = {
-                item["path"] for item in report["findings"]
+                item["path"]
+                for item in report["findings"]
                 if item["code"] == "code_license_mismatch"
             }
             self.assertEqual(mismatches, set(other_paths))

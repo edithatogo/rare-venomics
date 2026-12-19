@@ -51,7 +51,6 @@
         "tools/hf-release/envenomation_archive.py",
         "tools/hf-release/tests/test_envenomation_archive.py",
         "research/qualification/envenomation-archive-2026-12-18/",
-        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
         "research/experiments/pipeline.json",
         "research/registries/dataset-backup-inventory.json",
         "research/releases/2026-12-19-cpic-diplotypes/",
@@ -59,7 +58,6 @@
         ".github/workflows/rare-disease-orchestration.yml",
         "research/experiments/rare-disease-orchestration.md",
         "scripts/tests/test_rare_disease_graph.py",
-        "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
         "scripts/tests/test_rare_disease_batch.py",
         "scripts/tests/test_rare_disease_integration.py",
         "research/qualification/bronze-backup-reconciliation-2026-12-19/",
@@ -71,8 +69,7 @@
         "conductor/work-packages/WP-T00-MODULAR-LIFECYCLE-01.json",
         "conductor/dependencies.json",
         "conductor/tracks.md",
-        "conductor/index.md",
-        "conductor/work-packages/WP-ASSURANCE-01.json"
+        "conductor/index.md"
       ]
     }
   ],
@@ -264,10 +261,11 @@
     "After current-main integration, scripts/tests/test_study_graph_sources.py transfers serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/study_consumer_audit only to separate current-source validation from immutable v1 replay. Retain the exact original study-plan fixture, every historical registry rejection and all current private-execution holds. Generic historical selectors, production code, current studies, original graph and prior receipts remain unchanged; full combined-tree receiving remains required.",
     "Transfer the completed _typos.toml reservation serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/root for the exact historical-studies-v1.json basename. Reuse the existing study-plan generated-identifier rule unchanged. Preserve the immutable snapshot bytes, all other spelling checks, package status, scientific definitions, privacy pins and current-base native/hosted receiving requirements.",
     "The archive completeness gate prerequisite is recorded in this active package without changing existing source manifests, publisher permissions, credentials, or closing issue #398.",
-    "19 December 2026: root serially transfers only .github/opengrep-reviewed-findings.json to WP-T07-PERFORMANCE-RUST-01 for the new performance_evidence.py scanned-file inventory row. The existing four file identities, two complete reviewed findings, scanner/rule/severity/exit policy and all prior intake evidence remain unchanged. This metadata edit records that narrow transfer; every other reservation, intake scope and scientific condition remains active."
+    "19 December 2026: root serially transfers only .github/opengrep-reviewed-findings.json to WP-T07-PERFORMANCE-RUST-01 for the new performance_evidence.py scanned-file inventory row. The existing four file identities, two complete reviewed findings, scanner/rule/severity/exit policy and all prior intake evidence remain unchanged. This metadata edit records that narrow transfer; every other reservation, intake scope and scientific condition remains active.",
     "PR425 continues the existing archive package after PR391; retain every historical manifest, source record and scientific consumer. New dated reference storage does not activate the new CPIC edition in scientific replay. No unreviewed envenomation payload selection.",
     "PR425 serial handoff follows independently verified PR423 engineering receiving at 8afba14f424db6e68ce7c4f6d8e23a5205a5c437. Only research/study-evidence/studies.json, .github/workflows/rare-disease-orchestration.yml, research/experiments/rare-disease-orchestration.md, scripts/tests/test_rare_disease_graph.py and conductor/work-packages/WP-RD-ORCHESTRATION-01.json transfer from their existing RD writers to WP-T09-ENVENOMATION-INTAKE-01/root. The two unreserved batch/integration tests and the new research/qualification/bronze-backup-reconciliation-2026-12-19/ directory are reserved explicitly by that same T09 writer. The RD package keeps its active status, PR423 binding, branch, milestones, all other writers and its entire existing study-pipeline qualification directory. No dual reservation or second PR425 package is introduced. The exact receipt is research/qualification/bronze-backup-reconciliation-2026-12-19/serial-rd-handoff.json. Release the temporary RD package-record reservation at T09 receiving before a later RD continuation reclaims it. Historical evidence, scientific CPIC selection, rights, N1 and scientific holds remain unchanged.",
-    "After fully verified PR426 engineering receiving, receive its bounded lifecycle record and reserve exactly the existing reusable discovery workflow, that T00 metadata record, scripts/acquisition_batch.py, scripts/tests/test_acquisition_batch.py, research/acquisition-batches/pmc-supplements.json and research/qualification/pmc-supplement-intake-2026-12-19/source-review.json in this single T09 package. Preserve every T00 historical writer and evidence entry and all received MAINT metadata/receipts. The optional three-supplement byte qualification does not infer payload SHA256 values, ZIP-member redistribution rights, immutable Hub retention or scientific admission; no parent caller, shared acquisition action, README, credential or publisher boundary is added or changed by this extension."
+    "After fully verified PR426 engineering receiving, receive its bounded lifecycle record and reserve exactly the existing reusable discovery workflow, that T00 metadata record, scripts/acquisition_batch.py, scripts/tests/test_acquisition_batch.py, research/acquisition-batches/pmc-supplements.json and research/qualification/pmc-supplement-intake-2026-12-19/source-review.json in this single T09 package. Preserve every T00 historical writer and evidence entry and all received MAINT metadata/receipts. The optional three-supplement byte qualification does not infer payload SHA256 values, ZIP-member redistribution rights, immutable Hub retention or scientific admission; no parent caller, shared acquisition action, README, credential or publisher boundary is added or changed by this extension.",
+    "PR427 continues from current main 1d1bd0969b2911c4ca4125cbffc24bd1497f3d5e. Transfer only conductor/work-packages/WP-ASSURANCE-01.json, conductor/work-packages/WP-RD-ORCHESTRATION-01.json and this package's metadata edit reservations serially to WP-T07-PERFORMANCE-RUST-01/root for its bounded performance integration and failing-check repairs. Preserve this package's active status, all other writer reservations, historical PR425 records, pending receiving evidence and scientific holds."
   ],
   "pull_request": 425
 }
