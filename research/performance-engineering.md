@@ -313,3 +313,9 @@ Retain the qualified reference fallback and earlier failures.
 [samply]: https://github.com/mstange/samply
 [rprof]: https://stat.ethz.ch/R-manual/R-devel/library/utils/html/Rprof.html
 [hyperfine]: https://github.com/sharkdp/hyperfine
+
+The coordinated central planning candidate is
+[repository-standards PR #584][central-candidate]. Its source acceptance and
+later executable consumer inheritance are separate gates.
+
+[central-candidate]: https://github.com/edithatogo/repository-standards/pull/584
