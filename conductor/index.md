@@ -163,17 +163,19 @@ The original joint V01/V02 question and conditional genetic-susceptibility
 question retain their linked evidence requirements. Source preservation does
 not trigger scientific execution.
 
-## 18 December — graph-first medallion and factorial architecture
+## 19 December — P0 delivery and medallion prerequisites
 
-Owner direction on 18 December 2026 specifies hosted-only GitHub Actions
-execution and Hugging Face Hub backup with zero local repository or dataset
-retention. In medallion order, Bronze backup
-(`T09.complete_dataset_backup`), harmonized Silver Parquet feature tables
-(`T08.silver_feature_lake`), and Layers 0–2 of the Layered Hybrid GraphRAG
-(`T08.layered_hybrid_graphrag`) complete before scaling modular workflows
-(`T00.modular_workflows`) and the incremental two-tier factorial pipeline
-(`T08.factorial_analysis_pipeline`). See the [GraphRAG and factorial
-track][t08-graphrag-track].
+The owner's 19 December priority order supersedes the earlier sequence for
+modular workflow engineering. Time-critical reference preservation, Bronze
+backup (`T09.complete_dataset_backup`) and Conductor lifecycle/modular workflow
+work (`T00.modular_workflows`) can progress in parallel where ownership and
+receiving boundaries permit. GitHub Actions execution and eligible Hugging Face
+backup retain the existing hosting and retention policy. Bronze backup,
+harmonized Silver tables (`T08.silver_feature_lake`) and Layers 0–2 of the Layered
+Hybrid GraphRAG (`T08.layered_hybrid_graphrag`) still precede scaling the two-tier
+factorial pipeline (`T08.factorial_analysis_pipeline`). Bounded engineering
+receipt does not complete broader scientific milestones. See the [GraphRAG and
+factorial track][t08-graphrag-track].
 
 [t08-graphrag-track]: tracks/t08-graphrag-factorial/index.md
 

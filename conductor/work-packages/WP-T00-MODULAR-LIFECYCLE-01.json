@@ -1,7 +1,7 @@
 {
   "id": "WP-T00-MODULAR-LIFECYCLE-01",
   "objective": "Receive shared retained-history capacity, truthful package telemetry and exact same-run read-only workflow handoffs without modifying scientific or trusted-publisher boundaries.",
-  "status": "active",
+  "status": "received",
   "milestones": [
     "T00.modular_workflows",
     "T00.context",
@@ -51,11 +51,24 @@
       "path": "research/qualification/modular-workflows-2026-12-19/producer-and-baseline.json",
       "sha256": "067ca27aed5787a35e67deed032b50b0724f912863ab0a0837ba95b5d3fffb9a",
       "source_sha": "b6a1d39ea00ba1ed50b20e952b67da8e284ea20d"
+    },
+    {
+      "kind": "acceptance",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/modular-lifecycle-receiving.json",
+      "sha256": "986ee57279f68a314534a8e0ae1faa77c1e8ccf71b6a2af5e40bebe67c6f0a39",
+      "source_sha": "077d69f18764c13eb4541b77e4ca957c9dccb543"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/modular-lifecycle-receiving.json",
+      "sha256": "986ee57279f68a314534a8e0ae1faa77c1e8ccf71b6a2af5e40bebe67c6f0a39",
+      "source_sha": "8a933b9d833433d3782ed890e8be8eafe89a261f"
     }
   ],
   "exclusions": [
     "Preserve all 100 historical/active records and existing PR423 and PR425 ownership. No source manifest or study-evidence pin changes.",
     "Existing trusted publish-hf.yml remains the sole public data writer; no new credential, paid runner, empirical or private scientific execution.",
-    "No automatic status transition, archival deletion, force push, or scientific milestone promotion."
+    "No automatic status transition, archival deletion, force push, or scientific milestone promotion.",
+    "After exact PR426 engineering acceptance and receiving-main qualification, this bounded modular lifecycle package is received with all former writer paths retained as historical scope. WP-T09-ENVENOMATION-INTAKE-01/root reserves only .github/workflows/reusable-discovery-intake.yml and this package metadata for the subsequent bounded PMC acquisition extension and this source-bound receipt. Downstream trusted data transfer and discovery retain their separate observed status; this code closeout does not establish Bronze completeness. This manual evidence-backed closeout changes no scientific milestone, publisher permission, paid execution, scheduler or automatic transition authority."
   ]
 }

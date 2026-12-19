@@ -1,0 +1,250 @@
+{
+  "schema_version": 1,
+  "record_type": "catalogue_source_receiving",
+  "source_revision": "d6ff055d513129773b8fe4829dcb6a3d522732da",
+  "source_checkpoint_verified": true,
+  "preview_only": false,
+  "source_tree": "2d453861060848d39e615d0c52b94d37719bf64e",
+  "retained_observation": {
+    "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+    "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+    "source_revision": "9a413a35018c212f81311da93100ec1ed6fc70bf",
+    "unchanged": true
+  },
+  "previous_catalogue": {
+    "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
+    "sha256": "e099571f89e0ada40a0dd6f8e13442b522cc49bc57d2dc88e85fde93b87e95f1",
+    "unchanged": true
+  },
+  "current_catalogue": {
+    "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json",
+    "sha256": "bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb"
+  },
+  "changed_source_bindings": [
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "803c197ecbe6d8d78d3e8542dd0c8552cc5bf81f2541af8a718ade97272fd013",
+      "previous_sha256": "7c49124189ca63e0db9a9ec6a7737533eaa09df63c346a92b0b4625b4c3cc7f5"
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "sha256": "208d6fe1bc908dcb84afaf8f06c20b182477c71046a45f98e1308b4bb8ea3a1e",
+      "previous_sha256": "a56a495cdb6c69c1279d6ff2817289aef1ef7b4df0ed01cfa5a71c8ceaefced0"
+    }
+  ],
+  "counts": {
+    "accessions": 11,
+    "exact_file_tuples": 20,
+    "skip_exact": 20,
+    "copies": 0
+  },
+  "all_other_catalogue_fields_identical": true,
+  "all_study_definitions_identical": true,
+  "fresh_network_observation": false,
+  "payload_downloads": false,
+  "scientific_admission": false,
+  "publication_performed": false,
+  "generator_entrypoint": "scripts/methylation_catalogue_reconcile.py:reconcile(root, context)",
+  "producer_input_count": 23,
+  "producer_input_paths": [
+    "conductor/tracks/t03-comparison/spec.md",
+    "research/analyses.md",
+    "research/datasets.md",
+    "research/experiments/pipeline.json",
+    "research/experiments/source-dispositions.json",
+    "research/qualification/bronze-methylation-receiving-2026-12-08.json",
+    "research/qualification/bronze-platform-source-release-review-2026-12-09.json",
+    "research/qualification/processed-source-qualification-2026-12-10.json",
+    "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+    "research/registries/dataset-rights.json",
+    "research/registries/v02-source-feasibility.json",
+    "research/releases/2026-12-08-catalogue-35/manifest.json",
+    "research/releases/2026-12-08-geo-originals/manifest.json",
+    "research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+    "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+    "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+    "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+    "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+    "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+    "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+    "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+    "scripts/methylation_catalogue_reconcile.py",
+    "tools/hf-release/publisher.py"
+  ],
+  "import_dependencies": [
+    "scripts/advisory_triage.py",
+    "scripts/work_package_receiving_audit.py"
+  ],
+  "source_files": [
+    {
+      "path": "conductor/tracks/t03-comparison/spec.md",
+      "sha256": "e307e364d037d2ec780ff8561c1789dbb2889f916445c4591f736aee1194065d",
+      "git_blob": "b9a9f5d4330bd3a23ab1e9f39de929d75bd5d444",
+      "size_bytes": 7653
+    },
+    {
+      "path": "research/analyses.md",
+      "sha256": "7498e0b14cef5b7b61b16898b804e0bf9996cd8c7fb3fff7871605ee65eb91dd",
+      "git_blob": "a6dabc6a8839fb1e8990191d1dd7c6abce662c11",
+      "size_bytes": 11619
+    },
+    {
+      "path": "research/datasets.md",
+      "sha256": "a049d29451244431349f4c26ccaff982df7b17c869fa64675d1539be137ea828",
+      "git_blob": "2f986b2ba28e55662570282ee8729d0ee2cc61ba",
+      "size_bytes": 15306
+    },
+    {
+      "path": "research/experiments/pipeline.json",
+      "sha256": "803c197ecbe6d8d78d3e8542dd0c8552cc5bf81f2541af8a718ade97272fd013",
+      "git_blob": "6b909f55b6d21f0b9751ee153ad7b84376e061ad",
+      "size_bytes": 34535
+    },
+    {
+      "path": "research/experiments/source-dispositions.json",
+      "sha256": "208d6fe1bc908dcb84afaf8f06c20b182477c71046a45f98e1308b4bb8ea3a1e",
+      "git_blob": "a03ba16ca8baee78160d5051b8fcf0dea2cf24e0",
+      "size_bytes": 106470
+    },
+    {
+      "path": "research/qualification/bronze-methylation-receiving-2026-12-08.json",
+      "sha256": "a6d69aa2996285a3c932fccecd27737fed1b456b48b27ac6c6218ad63888063e",
+      "git_blob": "c5e553f8b5a79d2181ebee919625f422b121956b",
+      "size_bytes": 25302
+    },
+    {
+      "path": "research/qualification/bronze-platform-source-release-review-2026-12-09.json",
+      "sha256": "3cc0f331217597c2881bec2b7e0659b0320ff966d86ed0235e5e9cbe49e302d1",
+      "git_blob": "e845ae735894b85124104280bb4fff1083f3e72d",
+      "size_bytes": 27929
+    },
+    {
+      "path": "research/qualification/methylation-catalogue-2026-12-18/hub-observation.json",
+      "sha256": "ac006f71cb0b0b5e3e2d23740ee9d927717a8bcf7de5ea269218b3d47294b0e7",
+      "git_blob": "935ef03145b0b88733e87efbde06ee9cbbbf15c7",
+      "size_bytes": 177652
+    },
+    {
+      "path": "research/qualification/processed-source-qualification-2026-12-10.json",
+      "sha256": "e73c8276d51dd65ad5cc31dd1e8665b230a4768d53c6edcdec053a604f534060",
+      "git_blob": "fbc6cacabdc976657b2bbdb64f3b754d88545a72",
+      "size_bytes": 35783
+    },
+    {
+      "path": "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
+      "sha256": "e099571f89e0ada40a0dd6f8e13442b522cc49bc57d2dc88e85fde93b87e95f1",
+      "git_blob": "c184e490ba9a9f2d7463f5cbb139f5e0a76aa25f",
+      "size_bytes": 66268
+    },
+    {
+      "path": "research/qualification/t00-rights-reconciliation-2026-12-10.json",
+      "sha256": "93dd657d85f8fd41bd18a0574d36f46a587b4cd195a0be1d118e249e5ad1c7c6",
+      "git_blob": "fd5661c82b29148fea6c52354defad56e5ad7c9b",
+      "size_bytes": 5751
+    },
+    {
+      "path": "research/registries/dataset-rights.json",
+      "sha256": "d07604c04b5f027c1be78642b13cf15c444166828410815972a0b6e7226d0aff",
+      "git_blob": "3833dd5cc0068735a5143fd7eed30f3553134385",
+      "size_bytes": 80450
+    },
+    {
+      "path": "research/registries/v02-source-feasibility.json",
+      "sha256": "bdfaf861d5aa8db357bed910ac3f5d4261733cd296b1c61d5a9eacf5e382ce0f",
+      "git_blob": "8b90d8196145778c047463064e457e997414128f",
+      "size_bytes": 25631
+    },
+    {
+      "path": "research/releases/2026-12-08-catalogue-35/manifest.json",
+      "sha256": "5cd1b32671eaaa4b54a298bb353213996c5ae6f9141c560ca21e5bc8e6c98894",
+      "git_blob": "e17e9e8bf80e4bca39ac1d7a4b465a089ce27c13",
+      "size_bytes": 3986
+    },
+    {
+      "path": "research/releases/2026-12-08-geo-originals/manifest.json",
+      "sha256": "d20f47083d6f26f5b52f2b843cd4342077327611e60c716c417451c5c156f731",
+      "git_blob": "8e916310fdbfd7c1f6b8d7a6a8d4649d394ccac0",
+      "size_bytes": 3428
+    },
+    {
+      "path": "research/releases/2026-12-08-methylation-matrices-wave2/manifest.json",
+      "sha256": "c48bcb1e87af8e8aef4767e328002dae5af498fcee344a69e7bf929441375c8e",
+      "git_blob": "5f598d2ee7d0814b91f972aee6384e89df635f0e",
+      "size_bytes": 9529
+    },
+    {
+      "path": "research/releases/2026-12-08-methylation-originals-wave1/manifest.json",
+      "sha256": "ae782b4863ebead696337aa44aff5979b593d18ededb450aed7bc5d95cc791ab",
+      "git_blob": "09fe612b637e2cd14533eaad3d7a438c42dbac0c",
+      "size_bytes": 2858
+    },
+    {
+      "path": "research/releases/2026-12-09-methylation-originals-wave3/manifest.json",
+      "sha256": "1f52f5906145571b67fc2576e12bc89bb27a0ebed00b9dd44d8a9604278c51ea",
+      "git_blob": "ec2386f1517f7e356f6d75843e417f25aeb1af7f",
+      "size_bytes": 3882
+    },
+    {
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/NOTICE.md",
+      "sha256": "7c4261d39ade4f187ef7851d86959d18a65366a4b15717b283440c4c37a78c41",
+      "git_blob": "7121f6f591c8212cba4ce0f75931fbd0b8805257",
+      "size_bytes": 4126
+    },
+    {
+      "path": "research/releases/2026-12-10-kabuki-neural-chip-original/manifest.json",
+      "sha256": "1d101c73cbb3e86759d16d41fac5f0b788b059c6f1d873f51180075e6f3874b7",
+      "git_blob": "7ed4f18fe41be21bf006deae379e715b5d1a5628",
+      "size_bytes": 1473
+    },
+    {
+      "path": "research/releases/2026-12-10-methylation-processed-originals/manifest.json",
+      "sha256": "104668b83a2808528dd2a41ca62ddf7a53107644754c33fd461436c768276baf",
+      "git_blob": "4cc25323f8d5a15fb659e1b3c74f27ece4e0cca9",
+      "size_bytes": 13488
+    },
+    {
+      "path": "research/releases/2026-12-10-rare-disease-array-chromatin-originals/manifest.json",
+      "sha256": "5cef0da56693f71b45e1fef304cb513af847bc55228299a1048492bb529e5b2f",
+      "git_blob": "278e026416d2fa01f7d926b7aee4421b67618d0a",
+      "size_bytes": 3770
+    },
+    {
+      "path": "research/releases/2026-12-10-rare-disease-processed-originals/manifest.json",
+      "sha256": "e73e7f922cdaad478531cbc2f75a6910ea2aa5e83302d45f0a31110b17d72540",
+      "git_blob": "4200e7663ef6fd04cecb48b0350f8169ff9d4724",
+      "size_bytes": 6096
+    },
+    {
+      "path": "research/study-evidence/studies.json",
+      "sha256": "b3af90abc5012385510be0b733c6397109ecfe44f811ab4ded2eb36e1dd6a61a",
+      "git_blob": "d326b6603b037950614fc2781cce38fba6002122",
+      "size_bytes": 24031
+    },
+    {
+      "path": "scripts/advisory_triage.py",
+      "sha256": "638003003fbe8dc3b6ba85fc657081d5da5ecd1536ec9cc9b67f7ed00d367f0e",
+      "git_blob": "98075bea5e1ab6b7ef9ab5b0f3e979bb4c9e3d40",
+      "size_bytes": 37713
+    },
+    {
+      "path": "scripts/methylation_catalogue_reconcile.py",
+      "sha256": "8b94f91fdb6ea714a502adde35334223f9967747212e825642cfe619ce1cebda",
+      "git_blob": "b87c2bbdc0dd83f2c2b99bcd8b43eba46f1f779c",
+      "size_bytes": 23882
+    },
+    {
+      "path": "scripts/work_package_receiving_audit.py",
+      "sha256": "b5cfa0a75bf6b27cdac13320b2c34a5af64bd0f97d9ad2889a475f070071040b",
+      "git_blob": "cdccf0a94fd6691c424749ca6aa6274f16676b8e",
+      "size_bytes": 12686
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+      "git_blob": "8d45f64237a947a1d8fd96a9d23a2d0bf5b6927a",
+      "size_bytes": 53297
+    }
+  ],
+  "validation_runtime": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "native_hosted_and_receiving_gates": "pending"
+}

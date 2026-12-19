@@ -18,7 +18,9 @@ import rare_disease_batch as batch
 import studies_orchestrator as orchestration
 
 ROOT = batch.ROOT
-CATALOGUE = ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json"
+CATALOGUE = (
+    ROOT / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json"
+)
 # Historical whole-release evidence seeds an explicitly synthetic current-plan
 # fixture below. It remains unchanged and is never a fresh Hub observation.
 # Scoped current-checkout receipts have separate regressions.
@@ -117,6 +119,7 @@ class RareDiseaseIntegrationTests(unittest.TestCase):
         for name in (
             "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
             "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+            "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
         ):
             with self.subTest(catalogue=name):
                 catalogue = ROOT / name

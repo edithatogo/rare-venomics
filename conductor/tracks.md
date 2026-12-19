@@ -89,7 +89,7 @@ Prerequisites: `T00.context`.
 
 Recorded status: planned.
 
-Prerequisites: `T00.hosted_ci`, `T08.layered_hybrid_graphrag`.
+Prerequisites: `T00.hosted_ci`.
 
 ## `T00.native_hooks`
 
