@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "status": "received",
+  "scope": "PR424 first performance/Rust implementation increment only",
+  "repository": "edithatogo/rare-venomics",
+  "pull_request": 424,
+  "candidate_head": "0df8a5bbb70efa5b5294ab573cfeba1685f43119",
+  "tested_merge": "48feb93335224d4f890f56d2255dd7a6e4a2a86b",
+  "receiving_commit": "ff44489bd3746b5c1d309917ae843317ded02a13",
+  "receiving_tree": "82cb69efebbd5042c626d7e1c231dadb30db56ee",
+  "observed_at": "2026-12-19T08:20:11Z",
+  "source": "https://github.com/edithatogo/rare-venomics/pull/424",
+  "strict": {
+    "run_id": 50448145806,
+    "job_id": 155659897769,
+    "status": "passed",
+    "check_count": 44,
+    "artifact_id": 17293544171,
+    "artifact_sha256": "e455ef51fac28685ddd2392174f3046f6770fb8ac9349093e24ff0a78c9545f5"
+  },
+  "numerical": {
+    "run_id": 50448145785,
+    "status": "passed",
+    "platforms": {
+      "EPIC": 866553,
+      "EPICv2": 937690
+    },
+    "stages": 6,
+    "pairs_per_stage": 3,
+    "mask_channel_missingness_mismatches": 0,
+    "over_frozen_tolerance": 0,
+    "parity_accepted": false,
+    "artifact_id": 17293343474,
+    "artifact_sha256": "fd55c0990d9a808a0ceaa77983d7dbc8bdd12a2294a8ea6abbaece932a3870b2"
+  },
+  "qc_canary": {
+    "run_id": 50448145836,
+    "status": "passed",
+    "summary_assays": 9,
+    "summary_metric_rows": 45,
+    "observations": 8,
+    "usable_pairs": 1,
+    "classification": "inconclusive",
+    "artifact_id": 17293841116,
+    "artifact_sha256": "9bc83b2df65944e64981d140e7c4bc4133ae7e5424e775e4aa61866bc7d873d4"
+  },
+  "later_orchestration": {
+    "run_id": 50448145828,
+    "status": "success",
+    "observed_at": "2026-12-19T08:20:11Z"
+  },
+  "producer": {
+    "repository": "edithatogo/repository-standards",
+    "pull_request": 590,
+    "revision": "a08203278f0dc82dd7d1c4ccab71dff56b45c97b",
+    "receiving_run": 50442159729
+  },
+  "scientific_admission": false,
+  "production_admission": false,
+  "remaining": [
+    "Complete QC estimator and named array/sample adapters",
+    "Enrichment numerical implementation and independent intermediates",
+    "Comprehensive profiles and representative paired performance cohorts",
+    "Central schema execution and durable evidence receiving",
+    "Second actual independent consumer",
+    "Broader fault/feature/platform qualification",
+    "Downstream shadow, update and rollback",
+    "Sustained observation"
+  ]
+}

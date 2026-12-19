@@ -412,3 +412,147 @@ The coordinated central planning candidate is
 later executable consumer inheritance are separate gates.
 
 [central-candidate]: https://github.com/edithatogo/repository-standards/pull/584
+
+## 19 December continuation: executable diagnostic coverage
+
+The received first increment is preserved in
+[its source-bound archive](../conductor/archive/t07_performance_rust_increment1_20261219/index.md).
+The continuation uses
+[one frozen workload contract](contracts/performance-workloads-v1.json)
+and the existing T07 work package. Source integration, actual hosted results,
+receiving on main, durable publication and elapsed observation are separate
+acceptance steps.
+
+- **Python:** cProfile records function costs for complete technical-array
+  orchestration and comparisons. The receipt records process CPU, I/O counters
+  and lifetime peak RSS. Tracemalloc runs on the bounded invented positive
+  control; allocation tracing stays off during full-array replay to preserve
+  its memory envelope.
+- **R:** Rprof samples the original technical-array and enrichment methods.
+  Bounded function and heap summaries retain sampled time and positive heap
+  changes. These heap samples are not process RSS or complete allocation
+  ownership.
+- **Rust and native code:** Callgrind and DHAT record instructions, allocation
+  lifetime and copies for the unchanged enrichment APIs and invented
+  10,000/100,000-locus QC inputs. A separate 32 MiB allocation control checks
+  that collection is working. Instrumented time is diagnostic.
+- **Shared measurement:** The received central collector, evaluator and
+  authoritative envelope verifier retain raw attempts, execution order,
+  output hashes, limits and failures.
+- **Independent consumer:** Six separately assigned limma-rust runner blocks
+  exercise complete and missing R fixtures, with fixed slowdown, wrong-output
+  and skipped-work controls. Each job supplies one matched pair;
+  repetitions within a job do not add independent runner blocks. Distinct
+  provider assignments do not attest physical or statistical independence.
+
+Scalene remains an available Python investigation option. This continuation
+implements cProfile, tracemalloc, Rprof, Callgrind and DHAT; it does not claim
+Scalene execution. Native and R coverage is necessary because Python-only
+profiling cannot explain the complete numerical pipeline.
+
+The new qualification lane records Rust 1.95.0 and 1.100.1, x86-64 and Arm64,
+all features and no default features, Clippy, rustdoc and the declared formatter.
+Each actual attempt must succeed before that cell is qualified. Existing
+Strict CI, installed-hook replay, native numerical comparisons and privacy
+gates remain independent requirements. Public standard hosted runners and
+bounded jobs retain the zero-spend constraint.
+
+The central verifier is received from an immutable six-file closure, including
+the authoritative schema and hash-locked isolated validator dependency. A
+verification report must match the complete canonical envelope, its run ID and
+attempt ID. It reports exactly what it checked: local bytes at read time.
+The publisher must freeze and upload those bytes; local validation alone
+does not authenticate a producer, prove atomic multi-file snapshots or
+establish durable retention.
+
+Durable preservation uses the existing Hugging Face publisher and existing
+dataset. The reviewed plan pins provider repository/workflow/run/attempt,
+source, compressed artifact hash and size, and exact member inventory.
+Original ZIPs and original claims remain unchanged. A separate preservation
+report records re-verification and immutable Hub readback; it cannot rewrite
+what ran in an earlier attempt.
+
+### Performance decisions and continued observation
+
+A profile identifies a candidate change; accept it only after repeating the
+uninstrumented paired protocol and the complete scientific comparison.
+Retain a change only if its supported workload improves without new numerical,
+masking, memory or portability failures. Record negative outcomes and restore
+the accepted producer pin when a candidate regresses.
+
+The second consumer defines a prospective 14-day observation window with at
+least ten distinct observed days and at most fourteen scheduled cohorts.
+Same-day retries cannot manufacture elapsed maturity. Hardware strata remain
+separate. Missing, noisy, stale or drifted evidence prevents promotion.
+A compiler or shared-producer update requires a new source-bound receiving
+cycle, with the previous qualified fallback available. This window remains
+open until the actual dated evidence meets the frozen requirements.
+
+The residual work is now evidence-driven: receive the integrated candidate;
+inspect actual profiles; qualify a justified optimisation; retain the complete
+second-consumer cohort through the trusted publisher; observe the declared
+window; and independently review supported-domain release readiness.
+
+### First observed native diagnostic targets
+
+The native stages of
+[run 50468413564](https://github.com/edithatogo/rare-venomics/actions/runs/50468413564)
+executed on candidate `20067d8aec1bc525642f85a0a4e890e935d07159`.
+Artifact `17301977424` is 236,131 bytes with SHA-256
+`6af006349df426c8bdb6d8a76524b66e478e0b1033459e0b3d742ffb0450bb31`.
+The complete job failed later because the R image lacked GNU time; that
+failure remains recorded. The following observations concern only its
+completed native diagnostic stages and invented workloads.
+
+| Workload | Instructions | Diagnostic target |
+| --- | ---: | --- |
+| Enrichment, 1,024 CpGs | 18,237,315 | Probe mapping: 50.25% inclusive |
+| Detection, 10,000 loci | 83,290,902 | Table parsing: 38.58% inclusive |
+| Detection, 100,000 loci | 812,834,132 | Parsing: 39.58%; writing: 26.95% |
+
+Callgrind percentages are inclusive of child calls; overlapping categories
+must not be added as independent costs. These measurements identify work
+inside these commands, not an R-versus-Rust performance comparison.
+
+At 100,000 loci, DHAT observed 71,798,779 total allocated bytes over 1,200,413
+heap blocks. Total allocation is not live memory or peak RSS. Enrichment
+allocated 907,077 bytes over 12,697 heap blocks and copied 219,918 bytes.
+The independent positive control observed at least its declared 32 MiB
+allocation and 16 MiB copy, and output comparisons passed under each profiler.
+
+The first optimisation candidates are fewer per-field allocations in the
+fixture transport, buffered output, and reuse of deterministic probe/gene
+indices. Preserve the existing numerical order and independent reference.
+Compare a frozen baseline with the proposed change using complete output
+identities and the uninstrumented paired protocol before accepting it.
+These observations do not activate a new whole-library port or establish a
+production bottleneck.
+
+### Received second-consumer artifacts and final integration
+
+[Limma PR #11](https://github.com/edithatogo/limma-rust/pull/11)
+merged at `d4d1d13652f5ba7f93117f4b11cb1ec9929d4974`, with the same
+qualified tree `39596e200dbea8f96aeda788f7aae10955dd58ed`.
+Its actual push/main
+[performance run 50473098799](https://github.com/edithatogo/limma-rust/actions/runs/50473098799)
+completed all six blocks and provider-cohort verification. All seven original
+archives were checked for exact size, digest and ZIP integrity. The six blocks
+contain 48 source/run/attempt-bound research envelopes with matching canonical
+worker-verification digests. The three runtime strata contain three, two and
+one runner blocks; all 24 comparisons remain inconclusive at the frozen minimum
+of six. The push run is not a scheduled observation day or a speedup claim.
+
+The [reviewed preservation plan](experiments/performance-evidence.json) retains
+the original rare-venomics canary unchanged and adds only those seven actual
+main-receiving artifacts. Durable retention requires the existing publisher's
+successful immutable byte readback; including an artifact in the plan is not
+that outcome. Current-source qualification, integration and receiving results
+are recorded in [rare-venomics PR #427](https://github.com/edithatogo/rare-venomics/pull/427).
+
+Repeated current-main and formatter updates interrupted the original R
+reference installation before numerical comparison. The P1 workflow now lets
+its bounded current attempt finish when the branch advances, retaining the
+45-minute job limit and its existing step/resource budgets. Each final source
+still requires its own complete numerical and strict qualification. Interrupted
+attempts remain interrupted evidence, and the prospective observation window
+retains its original dates and acceptance conditions.
