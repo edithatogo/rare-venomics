@@ -108,7 +108,9 @@ class PerformanceCanaryTests(unittest.TestCase):
     def regenerate_input_hashes(self):
         inputs = "file\tsha256\n"
         for path in (
-            self.root / canary.FIXTURE, self.oracle, self.root / canary.NATIVE_CONSUMER,
+            self.root / canary.FIXTURE,
+            self.oracle,
+            self.root / canary.NATIVE_CONSUMER,
         ):
             name = path.relative_to(self.root).as_posix()
             inputs += f"{name}\t{canary.digest(path.read_bytes())}\n"
@@ -125,15 +127,20 @@ class PerformanceCanaryTests(unittest.TestCase):
             ("source-closure.json", {"source_revision": "a" * 40}),
             ("oracle-binding.json", {"native_comparison_status": "invented_test_only"}),
             ("producer-pin.json", make_pin()),
-            ("attempt.json", {
-                "id": attempt_id, "observed_at": "2026-12-19T00:00:00+00:00",
-                "hosted": {"GITHUB_RUN_ID": "10", "GITHUB_RUN_ATTEMPT": attempt_id},
-                "artifact_retention": {
-                    "kind": "ephemeral_GitHub_Actions_artifact",
-                    "retention_days": 14, "durable_preservation": "held",
-                    "expiry_observed": False,
+            (
+                "attempt.json",
+                {
+                    "id": attempt_id,
+                    "observed_at": "2026-12-19T00:00:00+00:00",
+                    "hosted": {"GITHUB_RUN_ID": "10", "GITHUB_RUN_ATTEMPT": attempt_id},
+                    "artifact_retention": {
+                        "kind": "ephemeral_GitHub_Actions_artifact",
+                        "retention_days": 14,
+                        "durable_preservation": "held",
+                        "expiry_observed": False,
+                    },
                 },
-            }),
+            ),
         ):
             canary.write_json(output / name, value)
         run_id = canary.freeze_research_definition(self.root, output, "a" * 40)
@@ -238,7 +245,6 @@ class PerformanceCanaryTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     canary.qualified_oracle(self.root, self.oracle)
 
-
     def test_regenerated_hashes_do_not_authorize_changed_native_sources(self):
         for path in (canary.NATIVE_DRIVER, canary.NATIVE_CONSUMER):
             with self.subTest(path=path):
@@ -263,29 +269,77 @@ class PerformanceCanaryTests(unittest.TestCase):
             },
         )
         for section, field in (
-            ("qualification", "native_driver"), ("source_baseline", "consumer"),
+            ("qualification", "native_driver"),
+            ("source_baseline", "consumer"),
         ):
             changed = copy.deepcopy(contract)
             changed[section][field] = "different/source.R"
-            with self.subTest(field=field), self.assertRaisesRegex(
-                ValueError, "native_source_differs_from_frozen_contract"
+            with (
+                self.subTest(field=field),
+                self.assertRaisesRegex(ValueError, "native_source_differs_from_frozen_contract"),
             ):
                 canary.native_source_bindings(self.root, changed)
+
+    def test_dot_directory_workflow_is_external_without_relaxing_artifact_paths(self):
+        self.assertEqual(canary.WORKFLOW, ".github/workflows/native-methylaid-qc.yml")
+        self.write(canary.WORKFLOW, b"name: invented canary workflow\n")
+        with self.assertRaisesRegex(ValueError, "invalid relative path"):
+            canary.research.reference(self.root, canary.WORKFLOW, "workflow-pipeline")
+
+        output, run_id = self.research_bundle()
+        definition, _ = canary.research.load(output / "research-definition.json")
+        pipeline = definition["pipeline"]
+        self.assertEqual(pipeline["retention"], "external")
+        self.assertEqual(pipeline["revision"], "a" * 40)
+        self.assertEqual(
+            pipeline["locator"],
+            "https://github.com/edithatogo/rare-venomics/blob/"
+            + "a" * 40
+            + "/.github/workflows/native-methylaid-qc.yml",
+        )
+        self.assertEqual(
+            pipeline["sha256"], canary.digest((self.root / canary.WORKFLOW).read_bytes())
+        )
+        self.assertEqual(run_id, "sha256:" + canary.digest(canary.canonical(definition)))
+
+    def test_external_workflow_reference_rejects_linked_source(self):
+        target = self.write("workflow-source.yml", b"name: invented canary workflow\n")
+        workflow = self.root / canary.WORKFLOW
+        workflow.parent.mkdir(parents=True)
+        workflow.symlink_to(target)
+        output = self.root / "linked-source-research"
+        output.mkdir()
+        with self.assertRaisesRegex(ValueError, "linked_workflow_source"):
+            canary.freeze_research_definition(self.root, output, "a" * 40)
+        self.assertFalse((output / "research-definition.json").exists())
 
     def test_research_identity_uses_the_existing_local_api_and_closed_definition(self):
         self.assertIs(canary.canonical, canary.research.canonical)
         self.assertIs(canary.digest, canary.research.digest)
         self.assertIs(canary.write_json, canary.research.write_json)
-        self.assertTrue({
-            "scripts/experiment_pipeline.py", "scripts/model_eval.py",
-            "scripts/named_artifact_receiving.py", "rust-toolchain.toml", canary.WORKFLOW,
-        }.issubset(canary.SOURCE_PATHS))
+        self.assertTrue(
+            {
+                "scripts/experiment_pipeline.py",
+                "scripts/model_eval.py",
+                "scripts/named_artifact_receiving.py",
+                "rust-toolchain.toml",
+                canary.WORKFLOW,
+            }.issubset(canary.SOURCE_PATHS)
+        )
         output, run_id = self.research_bundle()
         definition, _ = canary.research.load(output / "research-definition.json")
-        self.assertEqual(set(definition), {
-            "repository", "source_revision", "protocol", "inputs", "pipeline",
-            "environment", "parameters",
-        })
+        self.assertEqual(
+            set(definition),
+            {
+                "repository",
+                "source_revision",
+                "protocol",
+                "inputs",
+                "pipeline",
+                "environment",
+                "parameters",
+            },
+        )
         self.assertEqual(
             run_id, "sha256:" + canary.research.digest(canary.research.canonical(definition))
         )
@@ -297,20 +351,23 @@ class PerformanceCanaryTests(unittest.TestCase):
             expected = canary.research.reference(output, name, role)
             expected["retention"] = "ephemeral"
             self.assertEqual(definition[key], expected)
-        self.assertEqual(definition["pipeline"], {
-            "role": "workflow-pipeline",
-            "locator": (
-                "https://github.com/edithatogo/rare-venomics/blob/"
-                + "a" * 40 + "/" + canary.WORKFLOW
-            ),
-            "revision": "a" * 40,
-            "sha256": canary.research.digest((self.root / canary.WORKFLOW).read_bytes()),
-            "retention": "external",
-        })
+        self.assertEqual(
+            definition["pipeline"],
+            {
+                "role": "workflow-pipeline",
+                "locator": (
+                    "https://github.com/edithatogo/rare-venomics/blob/"
+                    + "a" * 40
+                    + "/"
+                    + canary.WORKFLOW
+                ),
+                "revision": "a" * 40,
+                "sha256": canary.research.digest((self.root / canary.WORKFLOW).read_bytes()),
+                "retention": "external",
+            },
+        )
         for reference in definition["inputs"]:
-            expected = canary.research.reference(
-                output, reference["locator"], reference["role"]
-            )
+            expected = canary.research.reference(output, reference["locator"], reference["role"])
             expected["retention"] = "ephemeral"
             self.assertEqual(reference, expected)
 
@@ -319,35 +376,63 @@ class PerformanceCanaryTests(unittest.TestCase):
         for index in (1, 2):
             attempt_id = f"github-10-{index}"
             output, run_id = self.research_bundle(f"research-{index}", attempt_id)
-            canary.write_json(output / "plan.json", {
-                "run_id": run_id, "attempt_id": attempt_id, "block_id": str(index),
-            })
+            canary.write_json(
+                output / "plan.json",
+                {
+                    "run_id": run_id,
+                    "attempt_id": attempt_id,
+                    "block_id": str(index),
+                },
+            )
             canary.write_json(output / "raw-receipt.json", {"observations": []})
             canary.write_json(output / "evaluation.json", {"classification": "inconclusive"})
-            canary.retain_research_run(output, {
-                "status": "completed_inconclusive", "run_id": run_id,
-                "attempt_id": attempt_id,
-            })
+            canary.retain_research_run(
+                output,
+                {
+                    "status": "completed_inconclusive",
+                    "run_id": run_id,
+                    "attempt_id": attempt_id,
+                },
+            )
             record, _ = canary.research.load(output / "research-run.json")
             envelopes.append(record)
-            self.assertEqual(set(record), {
-                "schema_version", "experiment_id", "record_mode", "definition",
-                "run_id", "attempt", "diagrams",
-            })
+            self.assertEqual(
+                set(record),
+                {
+                    "schema_version",
+                    "experiment_id",
+                    "record_mode",
+                    "definition",
+                    "run_id",
+                    "attempt",
+                    "diagrams",
+                },
+            )
             attempt = record["attempt"]
-            self.assertEqual(set(attempt), {
-                "id", "observed_at", "execution_status", "scientific_status",
-                "publication_status", "evidence", "outputs", "limitations",
-            })
+            self.assertEqual(
+                set(attempt),
+                {
+                    "id",
+                    "observed_at",
+                    "execution_status",
+                    "scientific_status",
+                    "publication_status",
+                    "evidence",
+                    "outputs",
+                    "limitations",
+                },
+            )
             self.assertEqual(canary.research.identifier(attempt["id"]), attempt_id)
             self.assertEqual(attempt["execution_status"], "passed")
             self.assertEqual(attempt["scientific_status"], "not_assessed")
             self.assertEqual(attempt["publication_status"], "not_published")
             self.assertEqual(set(record["diagrams"]), {"bpmn", "mermaid", "erd"})
-            self.assertTrue(all(
-                ref["retention"] == "held" and ref["reason"]
-                for ref in record["diagrams"].values()
-            ))
+            self.assertTrue(
+                all(
+                    ref["retention"] == "held" and ref["reason"]
+                    for ref in record["diagrams"].values()
+                )
+            )
             for reference in attempt["evidence"] + attempt["outputs"]:
                 expected = canary.research.reference(
                     output, reference["locator"], reference["role"]
@@ -362,34 +447,47 @@ class PerformanceCanaryTests(unittest.TestCase):
     def test_research_run_rejects_changed_collector_identity(self):
         output, run_id = self.research_bundle()
         for changed in (
-            {"run_id": "sha256:" + "f" * 64}, {"attempt_id": "github-10-2"},
+            {"run_id": "sha256:" + "f" * 64},
+            {"attempt_id": "github-10-2"},
         ):
             receipt = {
                 "status": "completed_inconclusive",
-                "run_id": run_id, "attempt_id": "github-10-1",
+                "run_id": run_id,
+                "attempt_id": "github-10-1",
             }
             receipt.update(changed)
-            with self.subTest(changed=changed), self.assertRaisesRegex(
-                ValueError, "collector_research_identity_mismatch"
+            with (
+                self.subTest(changed=changed),
+                self.assertRaisesRegex(ValueError, "collector_research_identity_mismatch"),
             ):
                 canary.retain_research_run(output, receipt)
             self.assertFalse((output / "research-run.json").exists())
 
     def test_failed_collection_retains_an_explicit_held_output(self):
         output, _ = self.research_bundle()
-        canary.retain_research_run(output, {
-            "status": "held_or_failed", "reason": "invented bounded failure",
-        })
+        canary.retain_research_run(
+            output,
+            {
+                "status": "held_or_failed",
+                "reason": "invented bounded failure",
+            },
+        )
         record, _ = canary.research.load(output / "research-run.json")
         self.assertEqual(record["attempt"]["execution_status"], "failed")
         self.assertEqual(record["attempt"]["scientific_status"], "not_assessed")
-        self.assertEqual(record["attempt"]["outputs"], [{
-            "role": "measurement-output", "retention": "held",
-            "reason": "Collection failed before a measurement artifact was retained.",
-        }])
-        self.assertTrue(any(
-            "invented bounded failure" in item for item in record["attempt"]["limitations"]
-        ))
+        self.assertEqual(
+            record["attempt"]["outputs"],
+            [
+                {
+                    "role": "measurement-output",
+                    "retention": "held",
+                    "reason": "Collection failed before a measurement artifact was retained.",
+                }
+            ],
+        )
+        self.assertTrue(
+            any("invented bounded failure" in item for item in record["attempt"]["limitations"])
+        )
 
 
 if __name__ == "__main__":

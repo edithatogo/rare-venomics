@@ -86,8 +86,11 @@ SOURCE_PATHS = (
     f"{CRATE}/tests/native_summary_oracle.R",
     "scripts/native_cohort_qc.R",
     "tools/sesame-rs/Cargo.toml",
-    "tools/sesame-rs/Cargo.lock", "rust-toolchain.toml", WORKFLOW,
-    "scripts/experiment_pipeline.py", "scripts/model_eval.py",
+    "tools/sesame-rs/Cargo.lock",
+    "rust-toolchain.toml",
+    WORKFLOW,
+    "scripts/experiment_pipeline.py",
+    "scripts/model_eval.py",
     "scripts/named_artifact_receiving.py",
 )
 MAX_FILE = 1024 * 1024
@@ -263,9 +266,11 @@ def native_source_bindings(root: Path, contract: dict[str, Any]) -> dict[str, st
     result = {}
     for path, declared, expected in bindings:
         if (
-            declared != path or type(expected) is not str
+            declared != path
+            or type(expected) is not str
             or re.fullmatch(r"[0-9a-f]{40}", expected) is None
-            or not expected.strip("0") or git_blob(read_bytes(root / path)) != expected
+            or not expected.strip("0")
+            or git_blob(read_bytes(root / path)) != expected
         ):
             raise ValueError("native_source_differs_from_frozen_contract")
         result[path] = expected
@@ -367,7 +372,6 @@ def source_snapshot(root: Path, binary: Path, oracle: Path) -> dict[str, Any]:
     return result
 
 
-
 def artifact_reference(output: Path, name: str, role: str) -> dict[str, Any]:
     """Use the research reference API without asserting durable preservation."""
     result = research.reference(output, name, role)
@@ -377,14 +381,18 @@ def artifact_reference(output: Path, name: str, role: str) -> dict[str, Any]:
 
 def freeze_research_definition(root: Path, output: Path, revision: str) -> str:
     """Freeze the existing seven-field definition before collecting observations."""
-    pipeline = research.reference(root, WORKFLOW, "workflow-pipeline")
-    pipeline.update(
-        locator=(
-            f"https://github.com/edithatogo/rare-venomics/blob/{revision}/{WORKFLOW}"
-        ),
-        revision=revision,
-        retention="external",
-    )
+    # The artifact helper intentionally rejects names beginning with ".".
+    # This fixed repository source uses an external Git reference instead.
+    workflow_path = root.absolute() / WORKFLOW
+    if workflow_path.resolve(strict=True) != workflow_path:
+        raise ValueError("linked_workflow_source")
+    pipeline = {
+        "role": "workflow-pipeline",
+        "locator": f"https://github.com/edithatogo/rare-venomics/blob/{revision}/{WORKFLOW}",
+        "revision": revision,
+        "sha256": digest(read_bytes(workflow_path)),
+        "retention": "external",
+    }
     definition = {
         "repository": "edithatogo/rare-venomics",
         "source_revision": revision,
@@ -408,9 +416,7 @@ def retain_research_run(output: Path, receipt: dict[str, Any]) -> None:
     run_id = "sha256:" + digest(canonical(definition))
     attempt_id = research.identifier(attempt["id"])
     completed = receipt["status"] == "completed_inconclusive"
-    if completed and (
-        receipt["run_id"] != run_id or receipt["attempt_id"] != attempt_id
-    ):
+    if completed and (receipt["run_id"] != run_id or receipt["attempt_id"] != attempt_id):
         raise ValueError("collector_research_identity_mismatch")
     evidence = [
         artifact_reference(output, name, role)
@@ -432,10 +438,13 @@ def retain_research_run(output: Path, receipt: dict[str, Any]) -> None:
         if (output / name).is_file()
     ]
     if not outputs:
-        outputs = [{
-            "role": "measurement-output", "retention": "held",
-            "reason": "Collection failed before a measurement artifact was retained.",
-        }]
+        outputs = [
+            {
+                "role": "measurement-output",
+                "retention": "held",
+                "reason": "Collection failed before a measurement artifact was retained.",
+            }
+        ]
     limitations = [
         "One A/A runner block remains inconclusive; no performance acceptance.",
         "Native numerical qualification is a separate preceding R gate.",
@@ -464,13 +473,15 @@ def retain_research_run(output: Path, receipt: dict[str, Any]) -> None:
         },
         "diagrams": {
             name: {
-                "role": name, "retention": "held",
+                "role": name,
+                "retention": "held",
                 "reason": "This bounded collector did not generate a rendered diagram.",
             }
             for name in ("bpmn", "mermaid", "erd")
         },
     }
     write_json(output / "research-run.json", record)
+
 
 def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
     if os.environ.get("GITHUB_ACTIONS") != "true" or os.name != "posix":
@@ -605,22 +616,25 @@ def collect(binary: Path, oracle: Path, output: Path) -> dict[str, Any]:
             "protocol_sha256": protocol_sha,
             "arm": arm,
         }
-        attempt_id = (
-            f"github-{identity['GITHUB_RUN_ID']}-{identity['GITHUB_RUN_ATTEMPT']}"
-        )
+        attempt_id = f"github-{identity['GITHUB_RUN_ID']}-{identity['GITHUB_RUN_ATTEMPT']}"
         write_json(output / "environment.json", context)
         write_json(output / "source-closure.json", closure)
         write_json(output / "protocol.json", PROTOCOL)
         write_json(output / "parameters.json", parameters)
-        write_json(output / "attempt.json", {
-            "id": attempt_id, "observed_at": datetime.now(UTC).isoformat(),
-            "hosted": identity,
-            "artifact_retention": {
-                "kind": "ephemeral_GitHub_Actions_artifact",
-                "retention_days": 14, "durable_preservation": "held",
-                "expiry_observed": False,
+        write_json(
+            output / "attempt.json",
+            {
+                "id": attempt_id,
+                "observed_at": datetime.now(UTC).isoformat(),
+                "hosted": identity,
+                "artifact_retention": {
+                    "kind": "ephemeral_GitHub_Actions_artifact",
+                    "retention_days": 14,
+                    "durable_preservation": "held",
+                    "expiry_observed": False,
+                },
             },
-        })
+        )
         run_id = freeze_research_definition(ROOT, output, revision)
         spec = {
             "schema_version": 1,
@@ -736,10 +750,13 @@ def main() -> int:
             receipt["research_envelope_validation"] = "central_verifier_not_executed"
     except (OSError, ValueError, KeyError, TypeError, UnicodeError) as error:
         receipt = {
-            "schema_version": 1, "status": "held_or_failed",
+            "schema_version": 1,
+            "status": "held_or_failed",
             "reason": f"research_envelope_retention_failed: {error}",
-            "speedup_claim": False, "provenance_verified": False,
-            "acceptance_authorized": False, "scientific_admission": False,
+            "speedup_claim": False,
+            "provenance_verified": False,
+            "acceptance_authorized": False,
+            "scientific_admission": False,
         }
         status = 1
     write_json(output / "receipt.json", receipt)

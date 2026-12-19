@@ -14,6 +14,7 @@ on:
       - scripts/tests/technical_array_reference.R
       - scripts/tests/sesame_stage_reference.R
       - scripts/tests/replay_technical_array_repair.py
+      - scripts/tests/test_replay_technical_array_repair.py
       - scripts/tests/mapping_reference.c
       - scripts/tests/mapping_reference.R
       - scripts/acquisition_batch.py
@@ -43,6 +44,7 @@ on:
       - scripts/tests/technical_array_reference.R
       - scripts/tests/sesame_stage_reference.R
       - scripts/tests/replay_technical_array_repair.py
+      - scripts/tests/test_replay_technical_array_repair.py
       - scripts/tests/mapping_reference.c
       - scripts/tests/mapping_reference.R
       - scripts/acquisition_batch.py
@@ -404,6 +406,15 @@ jobs:
         with:
           version: '0.13.15'
           enable-cache: false
+      - name: Test bounded technical acquisition before native setup
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/verification/sesame-repair
+          uv run --no-project --python 3.15.2 python \
+            scripts/tests/test_replay_technical_array_repair.py -v \
+            > artifacts/verification/sesame-repair/transport-tests.log 2>&1
       - name: Prepare the pinned C and serial R repair references
         shell: bash
         run: |
@@ -495,7 +506,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python3 scripts/tests/replay_technical_array_repair.py \
+          uv run --no-project --python 3.15.2 python scripts/tests/replay_technical_array_repair.py \
             --rscript "$RUNNER_TEMP/sesame-repair-runtime/environment/bin/Rscript" \
             --r-source "$RUNNER_TEMP/sesame-repair-runtime/source" \
             --native-source "$RUNNER_TEMP/sesame-repair-native" \

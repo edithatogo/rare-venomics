@@ -7,6 +7,9 @@ on:
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/tests/performance_harness_canary.py
       - scripts/tests/test_performance_harness_canary.py
+      - scripts/experiment_pipeline.py
+      - scripts/model_eval.py
+      - scripts/named_artifact_receiving.py
       - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
       - research/contracts/meth-qc-summary-v1.json
@@ -22,6 +25,9 @@ on:
       - scripts/tests/test_native_methylaid_qc.R
       - scripts/tests/performance_harness_canary.py
       - scripts/tests/test_performance_harness_canary.py
+      - scripts/experiment_pipeline.py
+      - scripts/model_eval.py
+      - scripts/named_artifact_receiving.py
       - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
       - research/contracts/meth-qc-summary-v1.json
@@ -55,6 +61,16 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
+      - name: Test the research-reference and canary boundaries
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p artifacts/meth-qc
+          timeout --signal=TERM --kill-after=10s 60s \
+            python3 -m unittest discover -s scripts/tests \
+              -p test_performance_harness_canary.py -v \
+            > artifacts/meth-qc/canary-unit-tests.log 2>&1
       - name: Test and export the bounded Rust summary fixture
         timeout-minutes: 10
         shell: bash

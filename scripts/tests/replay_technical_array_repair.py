@@ -11,15 +11,21 @@ from __future__ import annotations
 
 import argparse
 import csv
+import errno
 import hashlib
 import json
 import os
 import resource
 import signal
+import socket
+import stat
 import subprocess
 import sys
 import tempfile
 import time
+import urllib.error
+from contextlib import ExitStack
+from dataclasses import replace
 from pathlib import Path
 from typing import Any
 
@@ -35,6 +41,11 @@ from qualify_preprocessing import Q_TRACKS, check_source, checked_file  # noqa: 
 Record = dict[str, Any]
 WALL_SECONDS = 24 * 60
 COMMAND_SECONDS = 900
+DOWNLOAD_SECONDS = 120
+DOWNLOAD_ATTEMPTS = 3
+DOWNLOAD_RETRY_DELAYS = (1, 2)
+DOWNLOAD_MAX_BYTES = 20_000_000
+IDENTITY_CHUNK_BYTES = 64 * 1024
 PARENT_MEMORY = 512 * 1024 * 1024
 CHILD_MEMORY = 3584 * 1024 * 1024
 R_DRIVER = ROOT / "scripts/tests/technical_array_reference.R"
@@ -147,8 +158,237 @@ def source_bindings(args: argparse.Namespace, contract: Record) -> dict[str, str
     return result
 
 
+def retryable_transport_error(error: OSError | ValueError) -> bool:
+    """Retry only transient transport failures, never changed response identities."""
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code in {408, 429, 500, 502, 503, 504}
+    reason = error.reason if isinstance(error, urllib.error.URLError) else error
+    return isinstance(reason, (TimeoutError, ConnectionError)) or (
+        isinstance(reason, OSError)
+        and reason.errno
+        in {
+            errno.ECONNREFUSED,
+            errno.ECONNRESET,
+            errno.ETIMEDOUT,
+            errno.EHOSTUNREACH,
+            errno.ENETUNREACH,
+            socket.EAI_AGAIN,
+        }
+    )
+
+
+def transfer_error_record(error: OSError | ValueError) -> Record:
+    """Retain bounded classifications, never response bodies or arbitrary error text."""
+    reason = error.reason if isinstance(error, urllib.error.URLError) else error
+    return {
+        "error_type": type(error).__name__,
+        "reason_type": type(reason).__name__,
+        "errno": reason.errno if isinstance(reason, OSError) else None,
+        "http_status": error.code if isinstance(error, urllib.error.HTTPError) else None,
+    }
+
+
+def download_parent(target: Path, stack: ExitStack) -> tuple[int, str]:
+    """Anchor every directory component without following any symlink."""
+    parts = target.absolute().parts
+    require(1 < len(parts) <= 64 and ".." not in parts, "unsafe input ancestry")
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    directory = os.open(parts[0], flags)
+    stack.callback(os.close, directory)
+    for part in parts[1:-1]:
+        directory = os.open(part, flags, dir_fd=directory)
+        stack.callback(os.close, directory)
+    return directory, parts[-1]
+
+
+def record_downloaded_identity(target: Path, record: Record, maximum_bytes: int) -> bool:
+    """Hash only a bounded regular file opened through symlink-free descriptors."""
+    record["identity_status"] = "unavailable"
+    record.pop("observed_sha256", None)
+    try:
+        require(
+            type(maximum_bytes) is int and 0 < maximum_bytes <= DOWNLOAD_MAX_BYTES,
+            "invalid identity capture bound",
+        )
+        with ExitStack() as stack:
+            directory, name = download_parent(target, stack)
+            descriptor = os.open(
+                name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory
+            )
+            stack.callback(os.close, descriptor)
+            before = os.fstat(descriptor)
+            require(stat.S_ISREG(before.st_mode), "nonregular identity target")
+            require(before.st_nlink == 1, "identity target is not a dedicated file")
+            record["observed_bytes"] = before.st_size
+            require(before.st_size <= maximum_bytes, "identity target exceeds byte bound")
+            checksum = hashlib.sha256()
+            total = 0
+            while chunk := os.read(
+                descriptor, min(IDENTITY_CHUNK_BYTES, maximum_bytes - total + 1)
+            ):
+                total += len(chunk)
+                require(total <= maximum_bytes, "identity stream exceeds byte bound")
+                checksum.update(chunk)
+            after = os.fstat(descriptor)
+            require(
+                total == before.st_size == after.st_size
+                and before.st_mtime_ns == after.st_mtime_ns
+                and before.st_ctime_ns == after.st_ctime_ns,
+                "identity target changed during capture",
+            )
+            observed = checksum.hexdigest()
+        record["observed_sha256"] = observed
+        record["identity_status"] = "available"
+        return True
+    except TimeoutError:
+        # Preserve the enclosing replay timer's interruption.
+        raise
+    except Exception as error:
+        record["identity_error_type"] = type(error).__name__
+        record["identity_errno"] = error.errno if isinstance(error, OSError) else None
+        return False
+
+
+def remove_download_partial(target: Path, record: Record) -> bool:
+    """Remove the final entry without following either it or linked ancestors."""
+    try:
+        with ExitStack() as stack:
+            directory, name = download_parent(target, stack)
+            os.unlink(name, dir_fd=directory)
+        record["cleanup_status"] = "removed"
+        return True
+    except FileNotFoundError:
+        record["cleanup_status"] = "absent"
+        return True
+    except TimeoutError:
+        raise
+    except Exception as error:
+        record["cleanup_status"] = "failed"
+        record["cleanup_error_type"] = type(error).__name__
+        record["cleanup_errno"] = error.errno if isinstance(error, OSError) else None
+        return False
+
+
+def close_transport_response(error: OSError | ValueError | None, record: Record) -> None:
+    if isinstance(error, urllib.error.HTTPError):
+        try:
+            error.close()
+            record["response_close_status"] = "closed"
+        except TimeoutError:
+            raise
+        except Exception as close_error:
+            record["response_close_status"] = "failed"
+            record["response_close_error_type"] = type(close_error).__name__
+
+
+def download_with_receipt(
+    source: acquisition.Source,
+    target: Path,
+    batch: acquisition.Batch,
+    pin: Record,
+    evidence: list[Record],
+    deadline: float,
+) -> None:
+    """Share a retry/acceptance budget; the outer replay timer interrupts blocking I/O."""
+    require(not target.exists(), "raw input target must be new")
+    require(
+        source.expected_bytes == pin["bytes"] and source.expected_sha256 == pin["sha256"],
+        "download source and immutable pin differ",
+    )
+    started = time.monotonic()
+    transfer_deadline = min(deadline, started + batch.limits["timeout_seconds"])
+    attempts: list[Record] = []
+    row: Record = {
+        "kind": "raw",
+        "name": source.name,
+        "source_url": source.url,
+        "expected_bytes": pin["bytes"],
+        "expected_sha256": pin["sha256"],
+        "status": "failed",
+        "attempts": attempts,
+        "mirror_used": False,
+    }
+    evidence.append(row)
+    try:
+        for index in range(DOWNLOAD_ATTEMPTS):
+            remaining = transfer_deadline - time.monotonic()
+            if remaining < 1:
+                row["failure_reason"] = "download_budget_exhausted"
+                raise TimeoutError("technical input download budget exhausted")
+            timeout = min(DOWNLOAD_SECONDS, int(remaining))
+            bounded = replace(
+                batch,
+                sources=(source,),
+                limits={**batch.limits, "timeout_seconds": timeout, "retries": 0},
+            )
+            attempt: Record = {
+                "number": index + 1,
+                "timeout_seconds": timeout,
+                "status": "failed",
+            }
+            attempts.append(attempt)
+            attempt_started = time.monotonic()
+            failure: OSError | ValueError | None = None
+            capture_attempted = False
+            cleanup_ok = True
+            try:
+                acquisition.download(source, target, bounded)
+                capture_attempted = True
+                require(
+                    record_downloaded_identity(target, attempt, pin["bytes"]),
+                    "download identity capture unavailable",
+                )
+                require(
+                    attempt["observed_bytes"] == pin["bytes"]
+                    and attempt["observed_sha256"] == pin["sha256"],
+                    "download identity differs from immutable pin",
+                )
+                require(time.monotonic() < transfer_deadline, "download deadline exceeded")
+                attempt["status"] = "passed"
+            except (OSError, ValueError) as error:
+                failure = error
+                attempt.update(transfer_error_record(error))
+                attempt["retryable"] = retryable_transport_error(error)
+            finally:
+                attempt["elapsed_seconds"] = round(time.monotonic() - attempt_started, 6)
+                try:
+                    if not capture_attempted:
+                        record_downloaded_identity(target, attempt, pin["bytes"])
+                finally:
+                    try:
+                        close_transport_response(failure, attempt)
+                    finally:
+                        if attempt["status"] != "passed":
+                            cleanup_ok = remove_download_partial(target, attempt)
+            if failure is None:
+                row["status"] = "passed"
+                return
+            if not cleanup_ok:
+                attempt["retry_stopped"] = "partial_cleanup_failed"
+                raise failure
+            if attempt.get("response_close_status") == "failed":
+                attempt["retry_stopped"] = "response_close_failed"
+                raise failure
+            if not attempt["retryable"] or index + 1 == DOWNLOAD_ATTEMPTS:
+                raise failure
+            delay = DOWNLOAD_RETRY_DELAYS[index]
+            if time.monotonic() + delay + 1 >= transfer_deadline:
+                row["failure_reason"] = "download_budget_exhausted"
+                raise failure
+            attempt["retry_delay_seconds"] = delay
+            time.sleep(delay)
+    finally:
+        row["elapsed_seconds"] = round(time.monotonic() - started, 6)
+
+
 def download_inputs(
-    name: str, spec: Record, audit: Record, platform_pin: Record, work: Path
+    name: str,
+    spec: Record,
+    audit: Record,
+    platform_pin: Record,
+    work: Path,
+    evidence: list[Record],
+    deadline: float,
 ) -> tuple[dict[str, Path], dict[str, Record]]:
     paths: dict[str, Path] = {}
     pins: dict[str, Record] = {}
@@ -161,7 +401,11 @@ def download_inputs(
         batch_sha256=receiver.CONTRACT_SHA256,
         ledger_sha256=contract_audit_hash(audit),
         sources=(),
-        limits={"max_object_bytes": 20_000_000, "timeout_seconds": 120, "retries": 0},
+        limits={
+            "max_object_bytes": DOWNLOAD_MAX_BYTES,
+            "timeout_seconds": DOWNLOAD_SECONDS,
+            "retries": 0,
+        },
     )
     for item in selected:
         pin = spec["raw_objects"][item["name"]]
@@ -174,8 +418,7 @@ def download_inputs(
             expected_bytes=pin["bytes"],
             expected_sha256=pin["sha256"],
         )
-        acquisition.download(source, target, batch)
-        checked_file(target, pin)
+        download_with_receipt(source, target, batch, pin, evidence, deadline)
         paths[item["channel"]] = target
         pins[item["channel"]] = pin
         target.chmod(0o400)
@@ -188,7 +431,32 @@ def download_inputs(
             "annotation contract mismatch",
         )
         target = work / f"{name}.{suffix}"
-        epic.fetch_asset(pin, target)
+        observation: Record = {
+            "kind": "annotation",
+            "name": target.name,
+            "source_url": epic.BASE_URL + pin["path"],
+            "expected_bytes": pin["bytes"],
+            "expected_sha256": pin["sha256"],
+            "expected_git_blob": pin["git_blob"],
+            "status": "failed",
+        }
+        evidence.append(observation)
+        asset_started = time.monotonic()
+        try:
+            require(asset_started < deadline, "technical replay wall budget exhausted")
+            epic.fetch_asset(pin, target)
+            observation["status"] = "passed"
+        except (OSError, ValueError) as error:
+            observation.update(transfer_error_record(error))
+            close_transport_response(error, observation)
+            raise
+        finally:
+            observation["elapsed_seconds"] = round(time.monotonic() - asset_started, 6)
+            try:
+                record_downloaded_identity(target, observation, pin["bytes"])
+            finally:
+                if observation["status"] != "passed":
+                    remove_download_partial(target, observation)
         target.chmod(0o400)
         paths[kind] = target
         pins[kind] = pin
@@ -346,8 +614,9 @@ def replay_platform(
     deadline: float,
 ) -> None:
     commands: list[Record] = []
-    result.update(status="running", commands=commands, stages={})
-    paths, pins = download_inputs(name, spec, audit, annotation, work)
+    acquisitions: list[Record] = []
+    result.update(status="running", commands=commands, stages={}, acquisitions=acquisitions)
+    paths, pins = download_inputs(name, spec, audit, annotation, work, acquisitions, deadline)
     result["input_sha256"] = {key: checked_file(paths[key], pin) for key, pin in pins.items()}
     ids = receiver.ordered_ids(paths["ordering"], spec["rows"], 4096)
     result["masks"] = decode_masks(
@@ -488,6 +757,13 @@ def main(argv: list[str] | None = None) -> int:
         "limits": {
             "wall_seconds": WALL_SECONDS,
             "command_seconds": COMMAND_SECONDS,
+            "raw_download_attempts": DOWNLOAD_ATTEMPTS,
+            "raw_download_seconds": DOWNLOAD_SECONDS,
+            "raw_download_budget_scope": (
+                "shared retry/acceptance budget; "
+                "blocking I/O is interrupted by the outer replay timer"
+            ),
+            "raw_download_retry_delays_seconds": list(DOWNLOAD_RETRY_DELAYS),
             "cpu_affinity_maximum": 2,
             "parent_address_space_bytes": PARENT_MEMORY,
             "child_address_space_bytes": CHILD_MEMORY,
