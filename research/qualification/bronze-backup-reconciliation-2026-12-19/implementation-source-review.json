@@ -76,8 +76,8 @@
     },
     {
       "path": ".github/opengrep-reviewed-findings.json",
-      "size_bytes": 4710,
-      "sha256": "5234c4bd39fbd74dda6eba69f32bf5801db8bd2000b2d8dd1ab31704f0cd9286"
+      "size_bytes": 6622,
+      "sha256": "f97fa34115c9a933d372cb915a8f62424dbcebbc48974fd74611e1380f074ce5"
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/native-resource-identity-receiving.json",
@@ -88,6 +88,11 @@
       "path": ".github/workflows/repository-assurance.yml",
       "size_bytes": 35149,
       "sha256": "c88a07ea4e237c8926665c79f943f78d0277cbd679b7c55e8a0e964ad727c3df"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/opengrep-finding-identities.json",
+      "size_bytes": 4330,
+      "sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351"
     }
   ],
   "reuse": {
@@ -340,7 +345,7 @@
     ]
   },
   "integration_review": {
-    "status": "combined_source_and_observed_repairs_accepted_next_head_hosted_qualification_required",
+    "status": "source_and_exact_finding_independently_reviewed_final_hosted_receiving_required",
     "integrator": "root",
     "source_base": "54cb5d777e10d3448d691fe15fff978f0874abef",
     "contributors": [
@@ -534,6 +539,77 @@
         "conductor/work-packages/WP-ASSURANCE-01.json"
       ],
       "all_other_writers_preserved": true
+    },
+    "final_metadata_review": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "candidate": "94259237810e540d3f5bb8a4598b298f7eb174a6",
+      "tree": "695fa9ebf8b75788ab26add36db78d4093584ce3",
+      "decision": "accepted_source_only",
+      "source_hashes_verified": 16,
+      "new_evidence_hashes_verified": 3,
+      "packages": 102,
+      "received": 88,
+      "active": 12,
+      "review": 2,
+      "reservations": 442,
+      "overlaps": 0,
+      "evidence_entries": 759,
+      "changed_paths": 20,
+      "all_changed_paths_exclusively_owned": true,
+      "other_reservations_preserved": true,
+      "wording_repair": "Describe p/python as the unchanged registry selector, rather than content-pinned rules."
+    },
+    "actual_sast_diagnostic": {
+      "run_id": 50505575197,
+      "run_attempt": 1,
+      "central_job_id": 155838244117,
+      "diagnostic_job_id": 155838333234,
+      "pr_head": "94259237810e540d3f5bb8a4598b298f7eb174a6",
+      "tested_source": "f82674bc4e78fc84e90f0c10176b11d0aaa0e0f1",
+      "source_tree": "695fa9ebf8b75788ab26add36db78d4093584ce3",
+      "status": "success",
+      "artifact": {
+        "id": 17316522657,
+        "size_bytes": 1622,
+        "sha256": "d495f5002439118d2ddf141411d4cf987f988e23d2ddf7cf8c789354ad51932a"
+      },
+      "receipt": {
+        "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/opengrep-finding-identities.json",
+        "size_bytes": 4330,
+        "sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351",
+        "git_blob": "f508370c123270eaa1e25b3f7585c531a3a76928"
+      },
+      "independent_receivers": [
+        "/root/p0_assets_bronze",
+        "/root/p1_lake_graph_engine"
+      ],
+      "root_exact_projected_receipt_read": true,
+      "scanned_files": 10,
+      "findings": 3,
+      "analysis_errors": 0,
+      "scanner_exit": 1,
+      "native_controls_passed": true,
+      "raw_cleanup_complete": true,
+      "raw_source_or_diagnostics_retained": false,
+      "old_fingerprints_unchanged": true,
+      "original_discarded_scan_report_recovered": false
+    },
+    "exact_sast_finding_review": {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "decision": "not_applicable_to_cryptographic_security",
+      "check_id": "python.lang.security.insecure-hash-algorithms.insecure-hash-algorithm-sha1",
+      "end_line": 622,
+      "finding_sha256": "9b24b7e7431c3fd629a76199123b29230574d2236af44d9e0de9fb097cf94ad9",
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "severity": "WARNING",
+      "source_sha256": "91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05",
+      "start_line": 622,
+      "review_url": "https://github.com/edithatogo/rare-venomics/pull/440#issue-7123332775",
+      "reason": "Separate agent /root/p1_lake_graph_engine independently received the successful bounded diagnostic from PR 440 assurance run 50505575197, attempt 1, job 155838333234, on tested source f82674bc4e78fc84e90f0c10176b11d0aaa0e0f1 (the same tree as candidate 94259237810e540d3f5bb8a4598b298f7eb174a6). It verified artifact 17316522657 and its exact projected receipt, ten source files, three findings, zero analysis errors, both unchanged prior fingerprints and completed raw cleanup. This exact warning at line 622 correctly detects SHA-1 use. Its security applicability is absent: download must complete pub.verify_file validation of the fixed size of 21493014 bytes and full SHA-256 before hashlib.sha1(usedforsecurity=False) is constructed. That calculation adds only a historical compatibility comparison with the provider checksum-list entry, whose source file is separately pinned by SHA-256. SHA-1 cannot replace or bypass SHA-256 and size validation. New publication and occupied replay also require full immutable pipeline.remote_bytes and the fixed original SHA-256 and size before publication_verified. The source SHA-256 is 91311f2a9b7b5f53742550ec1bcd57a0eedfc585b59f6fafc87f14babda40a05. Preserve the provider's explicitly unknown checksum-algorithm declaration, all rights and scientific holds, engine 1.33.1, p/python selector, WARNING/ERROR severities and scanner exit policy. This independently reviewed disposition is limited to the exact finding. It changes no code and adds no blanket rule exclusion or automatic disposition. The fresh exact-set gate must still match this complete finding and all existing dispositions.",
+      "code_changed": false,
+      "scanner_policy_changed": false,
+      "scope_extended": false,
+      "next_actual_exact_set_gate_required": true
     }
   },
   "ena_receiving_component": {
