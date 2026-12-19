@@ -68,9 +68,14 @@ jobs:
             exit 0
           fi
           BRANCH="chore/discovery-intake-latest"
+          CONTENT_B64="$(base64 -w0 artifacts/medallion/discovery-intake-report.json)"
+          REMOTE_CONTENT="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.content' 2>/dev/null | tr -d '\n' || true)"
+          if [ -n "$REMOTE_CONTENT" ] && [ "$REMOTE_CONTENT" = "$CONTENT_B64" ]; then
+            echo "Pending intake branch already matches generated report; leaving branch untouched."
+            exit 0
+          fi
           gh api -X POST "repos/${REPO}/git/refs" -f ref="refs/heads/${BRANCH}" -f sha="${BASE_SHA}" >/dev/null 2>&1 || \
             gh api -X PATCH "repos/${REPO}/git/refs/heads/${BRANCH}" -f sha="${BASE_SHA}" -F force=true >/dev/null
-          CONTENT_B64="$(base64 -w0 artifacts/medallion/discovery-intake-report.json)"
           FILE_SHA="$(gh api "repos/${REPO}/contents/${TARGET}?ref=${BRANCH}" --jq '.sha' 2>/dev/null || true)"
           if [ -n "$FILE_SHA" ]; then
             gh api -X PUT "repos/${REPO}/contents/${TARGET}" \
