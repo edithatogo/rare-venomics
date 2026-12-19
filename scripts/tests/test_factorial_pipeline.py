@@ -36,15 +36,15 @@ class TestFactorialPipeline(unittest.TestCase):
         self.assertGreater(plan["status_counts"]["not_applicable"], 0)
         self.assertGreater(plan["status_counts"]["held"], 0)
 
-        # Delta-skip when first scheduled cell (single + pairwise) is already cached
-        first_sched = next(c["cell_id"] for c in plan["cells"] if c["status"] == "scheduled")
-        first_pair = next(
-            c["cell_id"]
-            for c in plan["cells"]
-            if c["mode"] == "pairwise" and c["status"] == "scheduled"
-        )
-        plan_delta = fp.plan_factorial_cells(snap, cfg, existing_cell_ids={first_sched, first_pair})
-        self.assertEqual(plan_delta["status_counts"]["skipped_cached"], 2)
+        pairs = [c for c in plan["cells"] if c["mode"] == "pairwise"]
+        self.assertTrue(pairs)
+        self.assertTrue(all(c["status"] == "held" for c in pairs))
+        with self.assertRaisesRegex(ValueError, "Cache lacks"):
+            fp.plan_factorial_cells(snap, cfg, existing_cell_ids={pairs[0]["cell_id"]})
+        held = fp.execute_shard(snap, plan, tranche_id="cross_layer_concordance")
+        self.assertEqual(held["status"], "no_scheduled_cells")
+        self.assertEqual(len(pairs), held["tranche_dispositions"]["held"])
+        self.assertEqual(held["gold_edges"], [])
 
         # Execute one shard + confirmatory tier
         res = fp.execute_shard(snap, plan, tranche_id="methylation_cpg", shard_index=0)
@@ -53,15 +53,16 @@ class TestFactorialPipeline(unittest.TestCase):
         ok, errs = lhg.verify_graph_gate(res["updated_snapshot"])
         self.assertTrue(ok, errs)
 
+        config = dict(tier="confirmatory", freeze_sha256="f" * 64)
         conf = fp.execute_shard(
             snap,
-            plan,
+            fp.plan_factorial_cells(snap, cfg, **config),
             tranche_id="cross_layer_concordance",
             shard_index=0,
             tier="confirmatory",
             freeze_sha256="f" * 64,
         )
-        self.assertGreater(conf["executed_count"], 0)
+        self.assertEqual(conf["executed_count"], 0)
 
         # Re-planning against updated_snapshot preserves input graph_rev & skips cached cells
         done_ids = {e["cell_id"] for e in res["gold_edges"]}
@@ -72,7 +73,7 @@ class TestFactorialPipeline(unittest.TestCase):
         # Confirmatory run on same tranche does not overwrite exploratory Gold edges
         conf_same = fp.execute_shard(
             res["updated_snapshot"],
-            plan,
+            fp.plan_factorial_cells(snap, cfg, tier="confirmatory", freeze_sha256="e" * 64),
             tranche_id="methylation_cpg",
             shard_index=0,
             tier="confirmatory",
@@ -82,6 +83,69 @@ class TestFactorialPipeline(unittest.TestCase):
             len(conf_same["updated_snapshot"]["layers"]["layer_3_gold_results"]["edges"]),
             res["executed_count"] + conf_same["executed_count"],
         )
+
+    def test_pair_requires_evidence_and_execution_rechecks_plan(self):
+        cfg = fp.load_analysis_tranches(ROOT)
+        snap = lhg.build_layered_graphrag(ROOT)
+        plan = fp.plan_factorial_cells(snap, cfg)
+        for changes in ({"tier": "invalid"}, {"tier": "confirmatory"}, {"freeze_sha256": "a" * 64}):
+            with self.assertRaises(ValueError):
+                fp.plan_factorial_cells(snap, cfg, **changes)
+        for args in (
+            {"tranche_id": "unknown"},
+            {"tranche_id": "methylation_cpg", "shard_index": 999},
+            {"tranche_id": "all", "tier": "confirmatory", "freeze_sha256": "0" * 64},
+        ):
+            with self.assertRaises(ValueError):
+                fp.execute_shard(snap, plan, **args)
+        plan["shards"][0]["cell_ids"].append(
+            next(c["cell_id"] for c in plan["cells"] if c["status"] == "held")
+        )
+        plan["plan_sha256"] = fp._canonical_sha256(
+            {k: v for k, v in plan.items() if k != "plan_sha256"}
+        )
+        with self.assertRaisesRegex(ValueError, "Changed factorial plan"):
+            fp.execute_shard(snap, plan, tranche_id="all")
+        layers = snap["layers"]
+        target = next(
+            n["id"] for n in layers["layer_2_study_context"]["nodes"] if n["kind"] == "cohort"
+        )
+        ref = layers["layer_2_study_context"]["evidence"][0]["id"]
+        edges = layers["layer_2_study_context"]["edges"]
+        for dataset in ("gse97362", "gse116300"):
+            edges.append(
+                dict(
+                    source="dataset:methylation:" + dataset,
+                    target=target,
+                    relation="has_anchor_bridge",
+                    status="confirmed",
+                    evidence=[ref],
+                )
+            )
+
+        def refresh():
+            snap["snapshot_id"] = lhg._canonical_sha256(
+                {k: snap[k] for k in ("schema_version", "hub_repository", "layers")}
+            )
+            return fp.plan_factorial_cells(snap, cfg)
+
+        self.assertEqual(refresh()["status_counts"], plan["status_counts"])
+        cfg["tranches"][-1]["requires_graph_bridge"] = False
+        self.assertEqual(refresh()["status_counts"], plan["status_counts"])
+        with self.assertRaisesRegex(ValueError, "Stale"):
+            fp.execute_shard(snap, plan, tranche_id="all")
+
+    def test_cache_rejects_a_valid_receipt_for_the_wrong_tranche(self):
+        cfg = fp.load_analysis_tranches(ROOT)
+        snap = lhg.build_layered_graphrag(ROOT)
+        plan = fp.plan_factorial_cells(snap, cfg)
+        result = fp.execute_shard(snap, plan, tranche_id="methylation_cpg")
+        edge = dict(result["gold_edges"][0], tranche_id="regional_pathway")
+        receipt = lhg.metadata_receipt(edge, plan["graph_rev"])
+        edge["evidence_sha256"] = receipt["evidence_sha256"]
+        updated = lhg.merge_gold_edges(snap, [edge], [receipt])
+        with self.assertRaisesRegex(ValueError, "Cached Gold metadata"):
+            fp.plan_factorial_cells(updated, cfg, existing_cell_ids={edge["cell_id"]})
 
     def test_error_branches_and_validation(self) -> None:
         cfg = fp.load_analysis_tranches(ROOT)
@@ -179,7 +243,12 @@ class TestFactorialPipeline(unittest.TestCase):
             gold_out = Path(tmp) / "gold.json"
 
             self.assertEqual(lhg.main(["build", "--root", str(ROOT), "--out", str(snap_path)]), 0)
-            idx_path.write_text(json.dumps(["nonexistent_cell"]), encoding="utf-8")
+            idx_path.write_text("{}", encoding="utf-8")
+            self.assertEqual(
+                fp.main(["plan", "--snapshot", str(snap_path), "--existing-index", str(idx_path)]),
+                1,
+            )
+            idx_path.write_text("[]", encoding="utf-8")
 
             self.assertEqual(
                 fp.main(
