@@ -1,7 +1,7 @@
 {
   "id": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
   "objective": "Connect the existing rare-disease catalogue, scoped acceptance, source rights, linkage assertions and immutable Hub read-back evidence in one versioned metadata graph, then generate structural eligible/excluded sample tables, requested contrasts, fixed design matrices and missing/non-estimable combination reports for the existing study plan.",
-  "status": "review",
+  "status": "received",
   "milestones": [
     "T01.sample_contract",
     "T01.analysis_admission",
@@ -33,7 +33,8 @@
     "research/ci-plan.md",
     "research/experiments/rare-disease-orchestration.md",
     "scripts/rare_disease_graph.py",
-    "scripts/studies_orchestrator.py"
+    "scripts/studies_orchestrator.py",
+    "research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json"
   ],
   "writers": [
     {
@@ -169,6 +170,12 @@
       "kind": "implementation",
       "path": "research/qualification/envenomation-omics-intake-2026-12-18/source-snapshots/config-516cdd349/_typos.toml",
       "sha256": "e730d366efafc0b29658a2dfda014fcea86bf2315162963e8426593124e6117d"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json",
+      "sha256": "86ff2d681a5305e1c2c4346db960091c89c43a101f0df6f60e1a0a508d99ffe1",
+      "source_sha": "174b30aaa408dcf2921fdd586852ea1c31423a24"
     }
   ],
   "exclusions": [
@@ -191,6 +198,7 @@
     "Receive the merged PR389 successor configuration as an additional exact snapshot, preserving its digest alongside the preceding graph configuration snapshot. The intake adds its separately reviewed finite source-taxonomy entry to that current configuration; all prior graph/source evidence and acceptance remain unchanged.",
     "Current-main PR391 at69a70b446c580fc41180a924f93bac1dfbd125ec arrived during PR395 verification. Preserve its independently received source metadata, historical snapshots, two fixture helpers and all prior qualification records. The pipeline, three rare-disease tests and these four package records transfer serially to WP-RD-ORCHESTRATION-01 only for current-source reconciliation; unchanged spelling and OpenGrep declarations remain with the intake package. Keep the restored published source-contract identity, regenerate a distinct rare-disease catalogue from the retained immutable observation, and retain all prior runs/catalogues unchanged. Historical and current source cases retain explicit separate assertions. The privacy setup documentation already belongs to the RD continuation and its full33255 runtime pins are unchanged. This reconciliation grants no new venom acquisition, mirroring, publication, numerical inference or scientific admission. The intake package retains its independent publication and receiving boundary; new current-base native and hosted receiving remain required.",
     "19 December serial handoff to WP-RD-ORCHESTRATION-01 releases only scripts/tests/test_study_design.py and research/study-evidence/README.md after exact PR386 receiving at 174b30aaa408dcf2921fdd586852ea1c31423a24 (tree d8cba2ded12eb57cae69244acb1204ee1c7b4a08, 44/44 main checks). The continuation clarifies a source-size residual-df limit and current versus immutable v1 replay. Preserve graph algorithms, archived v1, historical receipts, remaining owners and parent scientific holds.",
-    "The first PR415 deterministic receiving audit exposed two current-path evidence pins after the bounded study hold/test edits. Preserve the exact baseline f802ca90 test and study bytes under the continuation source-snapshots and redirect only those historical implementation locators, retaining their original hashes. Current implementation is separately source-bound by continuation-review.json; no verifier, historical result, v1 graph or admission is changed."
+    "The first PR415 deterministic receiving audit exposed two current-path evidence pins after the bounded study hold/test edits. Preserve the exact baseline f802ca90 test and study bytes under the continuation source-snapshots and redirect only those historical implementation locators, retaining their original hashes. Current implementation is separately source-bound by continuation-review.json; no verifier, historical result, v1 graph or admission is changed.",
+    "19 December reconciliation receives only the already merged PR386 bounded graph/design engineering scope at 174b30aaa408dcf2921fdd586852ea1c31423a24, with exact accepted tree and native/main checks, plus shared-core integration PR390. Release completed package path reservations; no scientific milestone, historic graph, source evidence, contrast or admission is promoted. The active orchestration continuation owns its explicit compatibility-adapter repair."
   ]
 }

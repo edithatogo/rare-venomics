@@ -1,6 +1,6 @@
 {
   "id": "WP-RD-ORCHESTRATION-01",
-  "objective": "Receive the completed documentation increment, reconcile the hosted-only study entry point, expose the small Sotos design limit and recover exact public reference identities without changing accepted science or publication authority.",
+  "objective": "Receive prior bounded increments, preserve uncertain cohort links as exclusions and recover the exact native technical reference members through the existing hosted receiver, retaining scientific and publication holds.",
   "status": "active",
   "milestones": [
     "T01.analysis_admission",
@@ -13,7 +13,7 @@
     "T09.hf_publication"
   ],
   "integrator": "root",
-  "branch": "fix/rd-hosted-recovery-20261219",
+  "branch": "fix/rd-reference-linkage-20261219",
   "acceptance": [
     "Derive frozen inputs, required and optional cohort roles, and stage requirements from the existing pipeline, source dispositions, reviewed release manifests and canonical Conductor graph; do not introduce numbered study definitions.",
     "Independently verify each selected cohort and every shared control at the immutable release revision; preserve failed whole-release receipts and isolate optional-only or unrelated-payload failures within mixed releases.",
@@ -44,7 +44,11 @@
     "Under the current hosted-only direction, the manual entry point has no private device queue or private locator inputs. An execute-private request records an explicit held outcome before private inventory access; default public dry-run and checksum sealing remain.",
     "Keep GSE191276 inferentially held at the unchanged minimum residual degrees of freedom: even six admissible individual rows have at most four after intercept and disease. The pooled parental assay supplies no additional independent unit.",
     "Receive the unexpired native-reference carrier by exact archive identity, then independently verify the original coordinate and gene-pair member hashes and clean readback. Preserve original and transport identities separately and retain aggregate receipts only.",
-    "Preserve historical graph v1 and current producer pins. The current study hold explanation changes no contrasts, factors, scientific admission, frozen N1, numerical tolerances, source rights or publication permission."
+    "Preserve historical graph v1 and current producer pins. The current study hold explanation changes no contrasts, factors, scientific admission, frozen N1, numerical tolerances, source rights or publication permission.",
+    "Preserve unresolved cohort membership as an explicit retained exclusion with a null accession; uncertain alternatives cannot be chosen or counted as independent units. Retain all assay rows and complete per-study reports through the actual adapter and exporter.",
+    "Verify the replacement native technical carrier against provider/run identity and exact bytes, then require the unchanged original denominator and compressed export hashes, QC counts and clean copied readback. Missing, expired, mismatched or duplicate selected members remain failures with an aggregate typed receipt.",
+    "Receive the exact prior PR415, graph PR386/390 and regional/pathway PR401 engineering scopes using their actual source, native and receiving-main evidence. Correct stale package pointers with this substantive increment; keep incomplete science active.",
+    "Keep reference member redistribution held until exact member-specific rights and an approved immutable destination are recorded. This increment does not upload a full native archive or widen the trusted publisher."
   ],
   "context": [
     "AGENTS.md",
@@ -71,7 +75,11 @@
     "research/qualification/study-pipeline-2026-12-18/documentation-review.json",
     "research/qualification/study-pipeline-2026-12-19/continuation.json",
     "research/qualification/study-pipeline-2026-12-19/continuation-review.json",
-    "research/qualification/study-pipeline-2026-12-19/reference-recovery-attempt1.json"
+    "research/qualification/study-pipeline-2026-12-19/reference-recovery-attempt1.json",
+    "research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json",
+    "scripts/native_qc_receive.py",
+    "scripts/tests/test_native_qc_receive.py",
+    "research/qualification/study-pipeline-2026-12-19/reference-linkage-review.json"
   ],
   "writers": [
     {
@@ -84,7 +92,9 @@
         "research/qualification/study-pipeline-2026-12-18/consolidation.json",
         "conductor/work-packages/WP-RD-ORCHESTRATION-01.json",
         "conductor/work-packages/WP-RD-STUDY-EVIDENCE-GRAPH-01.json",
-        "research/qualification/study-pipeline-2026-12-19/"
+        "research/qualification/study-pipeline-2026-12-19/",
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "conductor/work-packages/WP-T02-REGIONAL-PATHWAY-01.json"
       ]
     },
     {
@@ -99,9 +109,10 @@
       ]
     },
     {
-      "owner": "study_design",
+      "owner": "scientific_readiness",
       "paths": [
-        "scripts/rare_disease_graph.py"
+        "scripts/rare_disease_graph.py",
+        "scripts/tests/test_rare_disease_graph.py"
       ]
     },
     {
@@ -137,6 +148,14 @@
       "owner": "discovery_repair",
       "paths": [
         ".github/workflows/model-reference-replay.yml"
+      ]
+    },
+    {
+      "owner": "reference_lifecycle",
+      "paths": [
+        ".github/workflows/native-qc-export-replay.yml",
+        "scripts/native_qc_receive.py",
+        "scripts/tests/test_native_qc_receive.py"
       ]
     }
   ],
@@ -362,6 +381,17 @@
       "path": "research/qualification/study-pipeline-2026-12-19/receiving-audit-attempt1.json",
       "sha256": "d2c09ad84de8e1f40e8d1345282b9af02556ae94ef309bde6fb1b98550bb9228",
       "source_sha": "7d3265df7af3db2b31e900234d5c8f41d226ccb0"
+    },
+    {
+      "kind": "receiving",
+      "path": "research/qualification/study-pipeline-2026-12-19/reference-linkage-continuation.json",
+      "sha256": "86ff2d681a5305e1c2c4346db960091c89c43a101f0df6f60e1a0a508d99ffe1",
+      "source_sha": "a11703e52af825f8c9e7705205462bfa12314d59"
+    },
+    {
+      "kind": "implementation",
+      "path": "research/qualification/study-pipeline-2026-12-19/reference-linkage-review.json",
+      "sha256": "19cab3cfe29b46372860ade82cdb7cd88173467c035f85312acc4ebe4f122feb"
     }
   ],
   "exclusions": [
@@ -417,7 +447,7 @@
     "19 December continuation receives PR406 from its retained exact-tree/native/main evidence and releases the completed README, source-preview and predecessor metadata reservations. PR413 owns its current independent source-preview change. Keep all prior qualification bytes unchanged.",
     "The received graph test and README reservations transfer serially from WP-RD-STUDY-EVIDENCE-GRAPH-01 to this package for one synthetic residual-df boundary control and current-versus-historical replay guidance. The graph engine and archived v1 remain unchanged.",
     "The later hosted-only owner direction supersedes the earlier device-queue guidance for this entry point. Public-only held receipts replace the unavailable self-hosted dispatch, without relaxing the original private execution guard or granting a public empirical route.",
-    "The replacement reference archive is a transport carrier only. Exact original member identities remain mandatory; no full archive or reference member is republished. Searchright PR865 and regional PR401 remain with their active integrators; their pending gates are not completed here."
-  ],
-  "pull_request": 415
+    "The replacement reference archive is a transport carrier only. Exact original member identities remain mandatory; no full archive or reference member is republished. Searchright PR865 and regional PR401 remain with their active integrators; their pending gates are not completed here.",
+    "19 December reference/linkage continuation receives PR415 as a bounded engineering increment and preserves its original accepted science. Only the stated workflow, adapter, tests and serial metadata handoffs enter this candidate. Searchright PR865 is an independent upstream repair and does not change the accepted producer pin here."
+  ]
 }

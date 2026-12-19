@@ -389,7 +389,11 @@ def prepare_study(graph: Record, definition: Record, root: Path = ROOT) -> Recor
     for spec in definition["projections"]:
         rows = project_rows(checked, spec, stage_id)
         for row in rows:
-            accession = checked.nodes[row["cohort_id"]]["attrs"]["accession"]
+            cohort_id = row["cohort_id"]
+            if cohort_id is None:
+                row["reasons"] = sorted({*row["reasons"], "catalogue_cohort_binding_unresolved"})
+                continue
+            accession = checked.nodes[cohort_id]["attrs"]["accession"]
             row["reasons"] = sorted(
                 {
                     *row["reasons"],
@@ -432,7 +436,9 @@ def prepare_study(graph: Record, definition: Record, root: Path = ROOT) -> Recor
                 {
                     "assay_id": row["assay_id"],
                     "assay_accession": row["assay_accession"],
-                    "dataset_accession": checked.nodes[row["cohort_id"]]["attrs"]["accession"],
+                    "dataset_accession": None
+                    if row["cohort_id"] is None
+                    else checked.nodes[row["cohort_id"]]["attrs"]["accession"],
                     "reasons": [],
                     "projection_reasons": {},
                 },
