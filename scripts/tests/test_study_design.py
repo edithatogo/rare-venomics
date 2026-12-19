@@ -290,6 +290,48 @@ class StudyDesign(unittest.TestCase):
         self.assertFalse(result["ready"])
         self.assertIn("insufficient_residual_df", result["reasons"])
 
+    def test_six_individual_rows_and_a_pool_cannot_meet_five_residual_df(self):
+        all_rows, spec = fixture()
+        rows = all_rows[:3] + all_rows[4:7]
+        for row in all_rows:
+            row["platform"] = "HM450"
+        spec["factors"]["platform"] = ["HM450"]
+        spec["minimum_residual_df"] = 5
+        pooled = copy.deepcopy(all_rows[0])
+        pooled.update(
+            assay_id="synthetic-pooled-parental",
+            participant_id=None,
+            specimen_id=None,
+            independent_unit=None,
+            unit_basis=None,
+            reasons=["pooled_parental_assay_not_an_independent_unit"],
+        )
+
+        result = build_design([*rows, pooled], spec)
+        self.assertEqual(len(result["eligible_rows"]), 6)
+        self.assertEqual(result["independent_unit_count"], 6)
+        self.assertEqual(result["columns"], ["intercept", "disease=Kabuki"])
+        self.assertEqual((result["rank"], result["residual_df"]), (2, 4))
+        self.assertTrue(result["contrasts"][0]["estimable"])
+        self.assertFalse(result["ready"])
+        self.assertFalse(result["scientific_admission"])
+        self.assertEqual(result["reasons"], ["insufficient_residual_df"])
+        self.assertEqual(len(result["exclusions"]), 1)
+        self.assertEqual(result["exclusions"][0]["assay_id"], pooled["assay_id"])
+        self.assertIn(
+            "pooled_parental_assay_not_an_independent_unit",
+            result["exclusions"][0]["reasons"],
+        )
+        self.assertIn("independent_unit_unresolved", result["exclusions"][0]["reasons"])
+
+        # A distinct synthetic individual, rather than the pool, reaches the floor.
+        boundary = build_design([*rows, all_rows[3]], spec)
+        self.assertEqual(boundary["independent_unit_count"], 7)
+        self.assertEqual((boundary["rank"], boundary["residual_df"]), (2, 5))
+        self.assertTrue(boundary["ready"])
+        self.assertFalse(boundary["scientific_admission"])
+        self.assertEqual(boundary["exclusions"], [])
+
     def test_preexisting_study_holds_are_retained(self):
         rows, spec = fixture()
         spec["holds"] = ["n1_not_frozen"]

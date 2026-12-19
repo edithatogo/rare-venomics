@@ -663,6 +663,10 @@ def run(
     catalogue_sha256: str | None = None,
 ) -> Record:
     pipeline.require(mode in {"dry-run", "execute-private"}, "invalid mode")
+    # The hosted-only Actions entry has no approved route for private inputs.
+    # Decide before dereferencing private locators; preserve the historical
+    # private receivers and their separate execution guard.
+    hosted_private_hold = mode == "execute-private" and os.environ.get("GITHUB_ACTIONS") == "true"
     pipeline.require(output.absolute().resolve() == output.absolute(), "linked output")
     output.mkdir(parents=True, mode=0o700, exist_ok=False)
     pipeline.require(
@@ -694,7 +698,11 @@ def run(
             bundle.retain_design(output, design)
     qc = {row["accession"]: held("cohort_preprocessing_not_admitted") for row in frozen["cohorts"]}
     benchmark = held("dry_run_does_not_replay_benchmark")
-    if mode == "execute-private":
+    if hosted_private_hold:
+        benchmark = held("approved_hosted_private_route_unavailable")
+        for accession in ("GSE97362", "GSE116300"):
+            qc[accession] = held("approved_hosted_private_route_unavailable")
+    elif mode == "execute-private":
         cohort_native_qc.execution_route()
         if private_inventory is None or private_inventory_sha256 is None:
             benchmark = held("retained_private_inventory_missing")
@@ -832,6 +840,7 @@ def main() -> int:
                 {
                     "status": result["status"],
                     "freeze_id": result["freeze_id"],
+                    "benchmark_reason_codes": result.get("benchmark", {}).get("reason_codes", []),
                     "publication_enabled": False,
                 }
             )
