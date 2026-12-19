@@ -14,6 +14,13 @@ research/qualification/v01-issue30-2026-12-12/original-conversion-readme.txt -te
 # Applies to every generated source archive of commits containing these rules.
 * export-ignore
 /.gitattributes -export-ignore
+# Commit-bound Actions also use source archives; export only these two original
+# inventory sources. Running the action still requires the full checked-out tree.
+/.github -export-ignore
+/.github/actions -export-ignore
+/.github/actions/publisher-runtime-sbom -export-ignore
+/.github/actions/publisher-runtime-sbom/action.yml -export-ignore
+/.github/actions/publisher-runtime-sbom/inventory.py -export-ignore
 /CHANGELOG.md -export-ignore
 /CITATION.cff -export-ignore
 /LICENSE -export-ignore

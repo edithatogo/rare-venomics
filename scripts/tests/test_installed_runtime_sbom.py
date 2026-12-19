@@ -10,9 +10,11 @@ import json
 import os
 import subprocess
 import sys
+import tarfile
 import tempfile
 import textwrap
 import unittest
+import zipfile
 from pathlib import Path
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -222,7 +224,9 @@ class InstalledRuntimeBoundary(unittest.TestCase):
                 observed = self.observation()
                 observed["paths"] = [str(self.native_site), str(site_path)]
                 environment = {
-                    "RUNNER_TEMP": str(self.runner), key: str(work), "UV_CACHE_DIR": str(cache),
+                    "RUNNER_TEMP": str(self.runner),
+                    key: str(work),
+                    "UV_CACHE_DIR": str(cache),
                 }
                 self.assertEqual(
                     SBOM.runtime_paths(observed, profile, self.root, environment),
@@ -575,6 +579,121 @@ class InstalledRuntimeAction(unittest.TestCase):
         result = self.run_action("gold", UV_EXIT="37")
         self.assertEqual(result.returncode, 37)
         self.assertEqual(sum(value[0] == "uv" for value in self.recorded()), 1)
+
+
+class InstalledRuntimeArchive(unittest.TestCase):
+    """Exercise the actual archive policy with source files and synthetic exclusions."""
+
+    def setUp(self):
+        self.temporary = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temporary.cleanup)
+        self.root = Path(self.temporary.name)
+        spec = importlib.util.spec_from_file_location(
+            "runtime_archive_validator", ROOT / "scripts/software_release.py"
+        )
+        if spec is None or spec.loader is None:
+            raise RuntimeError("the existing source archive validator cannot load")
+        self.release = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.release)
+        self.manifest, self.manifest_bytes = self.release.load_manifest(
+            ROOT / self.release.MANIFEST
+        )
+        self.expected = {item["path"] for item in self.manifest["files"]}
+        self.action_files = {
+            ".github/actions/publisher-runtime-sbom/action.yml",
+            ".github/actions/publisher-runtime-sbom/inventory.py",
+        }
+        self.assertEqual(
+            {name for name in self.expected if name.startswith(".github/")},
+            self.action_files,
+        )
+        # Copy only the reviewed catalogue/source list into a disposable hosted
+        # fixture. No repository dataset, model weight or dependency is copied.
+        for item in self.manifest["files"]:
+            path = self.root / item["path"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_bytes((ROOT / item["path"]).read_bytes())
+            path.chmod(0o755 if item["mode"] == "100755" else 0o644)
+        self.excluded = (
+            ".github/actions/publisher-runtime-sbom/unreviewed.json",
+            ".github/actions/other/action.yml",
+            ".github/workflows/unreviewed.yml",
+            "research/unreviewed-payload.tsv",
+            "research/releases/unreviewed/source.zip",
+            "scripts/unreviewed.py",
+            "tools/hf-release/publisher.py",
+            "tools/dense-retrieval/unreviewed.onnx",
+        )
+        for name in self.excluded:
+            path = self.root / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text("synthetic excluded sentinel\n")
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True, timeout=30)
+        self.attributes = (self.root / ".gitattributes").read_text()
+
+    def archive(self, format_name):
+        subprocess.run(["git", "add", "."], cwd=self.root, check=True, timeout=30)
+        tree = subprocess.check_output(
+            ["git", "write-tree"], cwd=self.root, text=True, timeout=30
+        ).strip()
+        return subprocess.check_output(
+            ["git", "archive", "--format=" + format_name, "--prefix=source/", tree],
+            cwd=self.root,
+            timeout=30,
+        )
+
+    def test_actual_zip_and_tar_export_only_the_two_action_sources_plus_the_existing_preview(self):
+        self.assertIn("* export-ignore\n", self.attributes)
+        self.release.check_tree(self.root, self.manifest, self.manifest_bytes)
+        raw_zip = self.archive("zip")
+        archive_path = self.root / "source-preview.zip"
+        archive_path.write_bytes(raw_zip)
+        receipt = self.release.check_zip(archive_path, self.manifest, self.manifest_bytes)
+        self.assertEqual(receipt["file_count"], len(self.expected))
+        self.assertFalse(receipt["rights_or_scientific_admission_verified"])
+        with zipfile.ZipFile(io.BytesIO(raw_zip)) as archive:
+            files = {
+                item.filename.removeprefix("source/")
+                for item in archive.infolist()
+                if not item.is_dir()
+            }
+            self.assertEqual(files, self.expected)
+            for name in self.action_files:
+                self.assertEqual(archive.read("source/" + name), (ROOT / name).read_bytes())
+        archive_path.unlink()
+        raw_tar = self.archive("tar")
+        with tarfile.open(fileobj=io.BytesIO(raw_tar), mode="r:") as archive:
+            members = archive.getmembers()
+            self.assertTrue(all(item.isfile() or item.isdir() for item in members))
+            files = {item.name.removeprefix("source/") for item in members if item.isfile()}
+            self.assertEqual(files, self.expected)
+            self.assertTrue(self.action_files.isdisjoint(self.excluded))
+            self.assertTrue(set(self.excluded).isdisjoint(files))
+            for name in self.action_files:
+                stream = archive.extractfile("source/" + name)
+                self.assertIsNotNone(stream)
+                with stream:
+                    self.assertEqual(stream.read(), (ROOT / name).read_bytes())
+
+    def test_missing_any_action_parent_or_file_rule_cannot_load_a_complete_action_bundle(self):
+        for rule in (
+            "/.github -export-ignore\n",
+            "/.github/actions -export-ignore\n",
+            "/.github/actions/publisher-runtime-sbom -export-ignore\n",
+            "/.github/actions/publisher-runtime-sbom/action.yml -export-ignore\n",
+            "/.github/actions/publisher-runtime-sbom/inventory.py -export-ignore\n",
+        ):
+            with self.subTest(rule=rule):
+                self.assertEqual(self.attributes.count(rule), 1)
+                (self.root / ".gitattributes").write_text(self.attributes.replace(rule, ""))
+                with zipfile.ZipFile(io.BytesIO(self.archive("zip"))) as archive:
+                    files = {
+                        item.filename.removeprefix("source/")
+                        for item in archive.infolist()
+                        if not item.is_dir()
+                    }
+                self.assertFalse(self.action_files <= files)
+        (self.root / ".gitattributes").write_text(self.attributes)
 
 
 if __name__ == "__main__":

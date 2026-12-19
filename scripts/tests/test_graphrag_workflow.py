@@ -361,11 +361,9 @@ class BiomedicalGraphWorkflow(unittest.TestCase):
             block = self.step(f"Enforce the installed {role} runtime vulnerability policy")
             self.assertIn("mode: enforce", block)
             self.assertIn("severity-cutoff: critical", block)
-            self.assertIn(
-                "sbom: ${{ steps." + role + "-inventory.outputs.sbom }}", block
-            )
+            self.assertIn("sbom: ${{ steps." + role + "-inventory.outputs.sbom }}", block)
             inventory = self.step(f"Catalogue the actual installed {role} runtime")
-            self.assertIn("uses: ./.github/actions/publisher-runtime-sbom", inventory)
+            self.assertIn("uses: $/.github/actions/publisher-runtime-sbom", inventory)
             self.assertIn(f"runtime-profile: {role}", inventory)
             self.assertIn("source-revision: ${{ github.sha }}", inventory)
             self.assertLess(

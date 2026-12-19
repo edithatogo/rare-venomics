@@ -1,14 +1,28 @@
 {
   "schema_version": 1,
   "version": "0.1.0-alpha.1",
-  "scope": "Catalogue toolkit source preview with all catalogue tests and two attributed reference projections; no full research snapshot or scientific admission.",
+  "scope": "Catalogue toolkit source preview with all catalogue tests, two attributed reference projections and two original runtime-inventory action sources. The action requires the full checked-out project; no full research snapshot or scientific admission.",
   "files": [
     {
       "path": ".gitattributes",
       "mode": "100644",
-      "bytes": 2429,
-      "sha256": "c855a0f959fa99bfbf2ab33120c168bf37240584cad110268c6895afa9155a4b",
+      "bytes": 2836,
+      "sha256": "4609467c572493a2f8a53715cfc0b267f63f69cbfcddbe2e0ac72fd0eb11ef47",
       "rights": "Apache-2.0 for original project software/documentation; existing notices retained."
+    },
+    {
+      "path": ".github/actions/publisher-runtime-sbom/action.yml",
+      "mode": "100644",
+      "bytes": 7135,
+      "sha256": "263aee4b6d34985882d71d440936d2ddc92c9aa8d08b1f95ffc34180f53d9480",
+      "rights": "Apache-2.0 for original project runtime-inventory software; external scanner tools and their licences are not bundled."
+    },
+    {
+      "path": ".github/actions/publisher-runtime-sbom/inventory.py",
+      "mode": "100644",
+      "bytes": 24835,
+      "sha256": "a493abfc4acfcb1f5c19aea17564246a855139f6e611a3d9451b238ed1aded4d",
+      "rights": "Apache-2.0 for original project runtime-inventory software; external scanner tools and their licences are not bundled."
     },
     {
       "path": "CHANGELOG.md",

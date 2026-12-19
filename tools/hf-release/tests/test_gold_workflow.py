@@ -348,7 +348,7 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         offsets = [self.job.index("      - name: " + name + "\n") for name in ordered]
         self.assertEqual(offsets, sorted(offsets))
         inventory = step_block(self.job, ordered[1])
-        self.assertIn("uses: ./.github/actions/publisher-runtime-sbom", inventory)
+        self.assertIn("uses: $/.github/actions/publisher-runtime-sbom", inventory)
         self.assertIn("runtime-profile: gold", inventory)
         self.assertIn("source-revision: ${{ github.sha }}", inventory)
         scan = step_block(self.job, ordered[2])
@@ -369,10 +369,14 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         result = self.run_script(initialize, env={"GITHUB_ENV": str(environment_file)})
         self.assertEqual(result.returncode, 0, result.stderr)
         observed = dict(line.split("=", 1) for line in environment_file.read_text().splitlines())
-        self.assertEqual(observed, {
-            "GOLD_WORK": str(self.work), "HF_HOME": str(self.work / "hub-cache"),
-            "UV_CACHE_DIR": str(self.work / "uv-cache"),
-        })
+        self.assertEqual(
+            observed,
+            {
+                "GOLD_WORK": str(self.work),
+                "HF_HOME": str(self.work / "hub-cache"),
+                "UV_CACHE_DIR": str(self.work / "uv-cache"),
+            },
+        )
 
     def test_failed_catalogue_prevents_provider_receiving_and_publication_but_keeps_evidence(self):
         import test_silver_workflow as boundary
@@ -380,8 +384,9 @@ class HostedGoldWorkflow(WorkflowShellFixture):
         job = boundary.job_block(self.workflow, "hosted-gold")
         items = boundary.steps(job)
         inventory = next(
-            index for index, step in enumerate(items)
-            if boundary.field(step, "uses", 8) == "./.github/actions/publisher-runtime-sbom"
+            index
+            for index, step in enumerate(items)
+            if boundary.field(step, "uses", 8) == "$/.github/actions/publisher-runtime-sbom"
         )
         context = {
             "github": {

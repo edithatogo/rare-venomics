@@ -277,7 +277,8 @@ class InstalledRuntimeSbomMerge(unittest.TestCase):
     def test_collection_metadata_and_tool_shapes_cannot_disappear(self):
         for field in ("components", "services", "dependencies", "properties", "externalReferences"):
             with self.subTest(field=field):
-                raw = document()
+                # Empty references keep each case at its collection-shape boundary.
+                raw = empty_document()
                 raw[field] = {}
                 with self.assertRaisesRegex(ValueError, "inventory array has an invalid shape"):
                     inventory.merge_documents([raw])
@@ -318,9 +319,7 @@ class InstalledRuntimeSbomMerge(unittest.TestCase):
     def test_raw_family_and_expanded_merged_bytes_have_separate_limits(self):
         raw = [empty_document()]
         raw[0]["components"] = [package()]
-        raw[0]["dependencies"] = [
-            {"ref": "package", "dependsOn": ["native"]} for _ in range(100)
-        ]
+        raw[0]["dependencies"] = [{"ref": "package", "dependsOn": ["native"]} for _ in range(100)]
         total = sum(len(inventory.canonical(item)) for item in raw)
         with patch.object(inventory, "MAX_TOTAL_BYTES", total - 1):
             with self.assertRaisesRegex(ValueError, "inventory family exceeds bound"):

@@ -178,7 +178,7 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
         )
         cls.audit = one(lambda step: '"pip_audit"' in field(step, "run", 8))
         cls.inventory = one(
-            lambda step: field(step, "uses", 8) == "./.github/actions/publisher-runtime-sbom"
+            lambda step: field(step, "uses", 8) == "$/.github/actions/publisher-runtime-sbom"
         )
         cls.scan = one(lambda step: "/grype-scan@" in field(step, "uses", 8))
         cls.retention = one(lambda step: "actions/upload-artifact@" in field(step, "uses", 8))
@@ -269,36 +269,50 @@ class SilverWorkflowBoundaryTests(unittest.TestCase):
 
     def test_overlay_cache_initialization_and_cleanup_use_only_the_fixed_ephemeral_root(self):
         initialize = next(
-            step for step in self.steps
+            step
+            for step in self.steps
             if field(step, "name", 8) == "Initialize ephemeral Silver paths"
         )
         with tempfile.TemporaryDirectory(prefix="silver runner ") as temporary:
             runner = Path(temporary)
             environment_file = runner / "environment"
             environment = {
-                "PATH": os.defpath, "RUNNER_TEMP": str(runner),
+                "PATH": os.defpath,
+                "RUNNER_TEMP": str(runner),
                 "GITHUB_ENV": str(environment_file),
             }
             result = subprocess.run(
                 ["/bin/bash", "-c", field(initialize, "run", 8)],
-                env=environment, capture_output=True, text=True, check=False, timeout=30,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             work = runner / "silver-publication"
             observed = dict(
                 line.split("=", 1) for line in environment_file.read_text().splitlines()
             )
-            self.assertEqual(observed, {
-                "SILVER_WORK": str(work), "HF_HOME": str(work / "hub-cache"),
-                "UV_CACHE_DIR": str(work / "uv-cache"),
-            })
+            self.assertEqual(
+                observed,
+                {
+                    "SILVER_WORK": str(work),
+                    "HF_HOME": str(work / "hub-cache"),
+                    "UV_CACHE_DIR": str(work / "uv-cache"),
+                },
+            )
             (work / "uv-cache").mkdir()
             (work / "uv-cache/fixture").write_text("ephemeral overlay")
             owner = runner / "owner"
             owner.write_text("preserve")
             result = subprocess.run(
                 ["/bin/bash", "-c", field(self.steps[self.cleanup], "run", 8)],
-                env=environment, capture_output=True, text=True, check=False, timeout=30,
+                env=environment,
+                capture_output=True,
+                text=True,
+                check=False,
+                timeout=30,
             )
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertFalse((work / "uv-cache").exists())

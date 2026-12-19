@@ -90,7 +90,7 @@
     }
   ],
   "integrated_tests_observed": true,
-  "actual_biomedical_inference_observed": false,
+  "actual_biomedical_inference_observed": true,
   "new_hub_publication_observed": false,
   "new_scientific_replay_observed": false,
   "independent_retrieval_quality_qualified": false,
@@ -316,6 +316,189 @@
       "patch_percent": 98,
       "type_errors": 0,
       "scientific_admission": false
+    },
+    {
+      "record_type": "actual_work_package_receiving_failure",
+      "source_revision": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5",
+      "run_id": 50488641863,
+      "job_id": 155786222288,
+      "artifact": {
+        "id": 17310071317,
+        "size_bytes": 858,
+        "sha256": "84414b273d9da854e182a2dd8d19782ff96bd8a5e9e5205ad31dc12912b7dd76"
+      },
+      "receipt": {
+        "path": "work_package_receiving.json",
+        "size_bytes": 1534,
+        "sha256": "4bf32567781e8c1a44a357f71b3c3c941dd278f186ad47e87d93e33ba7f489d7"
+      },
+      "finding_count": 1,
+      "finding": "Historical Silver implementation evidence resolved to a changed live adapter.",
+      "repair": "Retain the exact historical bytes at the reserved prior-source snapshot; bind current live source separately without changing the original source identity or auditor.",
+      "tested_merge": "ba36ffaf7b1678037fc82da520d24d2022fa531f"
+    },
+    {
+      "record_type": "actual_biomedical_engineering_qualification",
+      "pr_head": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5",
+      "tested_merge": "ba36ffaf7b1678037fc82da520d24d2022fa531f",
+      "source_tree": "6fa12831aefc9df8738f7cf7b798b0e49e8e13aa",
+      "run_id": 50488641896,
+      "job_id": 155786398146,
+      "conclusion": "success",
+      "artifact": {
+        "id": 17310071726,
+        "size_bytes": 2630011,
+        "sha256": "f78c1b84c66097ea91522423c7b75d521aba85f440b7cec82a0ad09518f44213"
+      },
+      "qualification": {
+        "path": "qualification.json",
+        "size_bytes": 7407,
+        "sha256": "37b8b90c392fba3fc3447882fc9837250520864c30977d72b9e35b2a7162a86c",
+        "status": "engineering_qualified",
+        "successful_outcomes": 11,
+        "document_rows": 707,
+        "query_rows": 3,
+        "pinned_assets": 6,
+        "max_replay_absolute_difference": 0,
+        "query_index_parity_cases": 3,
+        "results_per_case": 5
+      },
+      "dry_receipt": {
+        "size_bytes": 13387,
+        "sha256": "c80cfebb0eead633b16f9888a329be1ae5f07061718e3f30bce835e9e565f32d",
+        "status": "dry_run_verified",
+        "snapshot_id": "2ea30c4610511285727fd0691c0a54c92a21c12996d3b1aa9499bf82061bf089",
+        "payload_objects": 9
+      },
+      "runtime": {
+        "encoder": {
+          "installed_packages": 20,
+          "catalogued_packages": 20,
+          "scanned_paths": 1,
+          "retained_components": 2022,
+          "generation_receipt_sha256": "639fd5463ceb038f7de978417426fb1de7e04e5df2bef2b2e463024bc90fa0d9"
+        },
+        "projection": {
+          "installed_packages": 52,
+          "catalogued_packages": 52,
+          "scanned_paths": 3,
+          "retained_components": 8795,
+          "generation_receipt_sha256": "9ef9ad59cacb5b28c0a4b3554d81a026d8597b2b169f2e692e2e87ed6ede7543"
+        },
+        "grype_version": "0.122.1",
+        "grype_policy": "enforce",
+        "grype_matches": 0,
+        "database_sha256": "0293de721098f750cb223349caa4027fbcac386efef88b6402cc7d00f8ea4f1c",
+        "inventory_helper_sha256": "15db1ef5b0b1942ea69f4f167a52f76c520c1bcb1ea6f37b191a54d6ae48c006"
+      },
+      "new_hub_publication": false,
+      "remote_snapshot_receiving": false,
+      "independent_retrieval_quality_qualified": false,
+      "independent_numerical_reference": false,
+      "scientific_admission": false,
+      "clinical_qualification": false,
+      "actual_aggregate_bytes_verified_by": "/root/p1_lake_graph_engine"
+    },
+    {
+      "record_type": "actual_typed_gold_held_receiving",
+      "pr_head": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5",
+      "tested_merge": "ba36ffaf7b1678037fc82da520d24d2022fa531f",
+      "run_id": 50488641896,
+      "job_id": 155787390522,
+      "conclusion": "success",
+      "python": "3.15.2",
+      "pyarrow": "26.0.1",
+      "artifact": {
+        "id": 17309474816,
+        "size_bytes": 34379,
+        "sha256": "9e046a2f73bd046bf20608b9a93f7bc7b7c1fa23151db73ad4d48ddfbaae590f"
+      },
+      "manifest_sha256": "a71f8af23e39436eb739dcc3dcd75c190d1981eeeb7f23ff1984e1f63ec7d7d6",
+      "content_id": "9357e24824a7673c3006aed1bf8c953f46b178b5ff842c4a92126b67a7fc7354",
+      "results_index": {
+        "path": "results_index.parquet",
+        "size_bytes": 9953,
+        "sha256": "4313b377bc685c41496710b042ead0e44c45b84b8f7d297bb2f9a1d963242681",
+        "rows": 2,
+        "held": 2,
+        "passed": 0,
+        "cached": 0,
+        "failed": 0,
+        "missing": 0
+      },
+      "reconciliation_artifact": {
+        "id": 17310107821,
+        "size_bytes": 673,
+        "sha256": "37f1d65db64f9989fa8aefb9174384010d7f0f05771bb815ed020428b1eb8666"
+      },
+      "unregistered_factorial_holds": 450,
+      "numerical_execution": false,
+      "fresh_scientific_results": false,
+      "scientific_admission": false,
+      "new_hub_publication": false,
+      "actual_aggregate_bytes_verified_by": "/root/rust_science_assurance"
+    },
+    {
+      "record_type": "actual_complete_metadata_shard_reconciliation",
+      "pr_head": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5",
+      "tested_merge": "ba36ffaf7b1678037fc82da520d24d2022fa531f",
+      "run_id": 50488641896,
+      "job_id": 155787816955,
+      "conclusion": "success",
+      "artifact": {
+        "id": 17309823683,
+        "size_bytes": 113662,
+        "sha256": "4106eff46c7d0a52a34eec578bf3661a19f271db5c2476fa5d0c5976a1f5eaeb"
+      },
+      "reconciliation": {
+        "path": "reconciliation.json",
+        "size_bytes": 1932616,
+        "sha256": "fc8c1e68735052a18f65f7dc65c9b0e5f3c6dfdc19ec31978a42dc441f5d591e"
+      },
+      "plan_sha256": "527d9401d2b7e718b916108451182dd8d1622e27bde333bafb50ac8849e7d837",
+      "shards": 10,
+      "attempts": 10,
+      "cells": 450,
+      "metadata_completed": 43,
+      "held": 300,
+      "not_applicable": 107,
+      "failed": 0,
+      "not_executed": 0,
+      "cached": 0,
+      "shard_distribution": {
+        "methylation": 3,
+        "regional_pathway": 3,
+        "transcriptomics": 1,
+        "venom_proteomics": 1,
+        "clinical_toxinology": 1,
+        "pgx_corpus": 1
+      },
+      "fresh_numerical_execution": false,
+      "scientific_admission": false,
+      "actual_aggregate_bytes_verified_by": "/root/rust_science_assurance"
+    },
+    {
+      "record_type": "actual_native_hook_candidate_failure",
+      "pr_head": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5",
+      "tested_merge": "ba36ffaf7b1678037fc82da520d24d2022fa531f",
+      "run_id": 50488641899,
+      "job_id": 155786223617,
+      "artifact": {
+        "id": 17310362692,
+        "size_bytes": 479392,
+        "sha256": "e8b67423458fafcc405e615d205599f75416668daf6df7c1a29e391d6476d2ea"
+      },
+      "failed_checks": [
+        "contracts",
+        "python-format",
+        "harness-tests"
+      ],
+      "findings": [
+        "The historical Silver implementation pointer still resolved to a changed live source.",
+        "Actual formatter output requires layout normalization.",
+        "Two new malformed-collection fixtures removed definitions while retaining their references; dangling-reference validation correctly ran before the intended shape assertion."
+      ],
+      "repair_boundary": "Preserve historical source, apply exact formatter layout and isolate malformed-collection fixtures without changing production validation, dropping controls or broadening assertions."
     }
   ],
   "repairs": {
@@ -336,7 +519,11 @@
     "publisher_pip_free_installer": "ba05a679464a986f4ad5b5b61cf33a5aa9930adc",
     "installed_runtime_sbom": "232789fb5ea06bc3a8bd2d1615605ebc9f210401",
     "runtime_sbom_merge_regressions": "821caefb3b0f29910460d4cf8aea712495050d3c",
-    "runtime_sbom_layout": "86ab06aa4a0625663363c57360f7c659569b3462"
+    "runtime_sbom_layout": "86ab06aa4a0625663363c57360f7c659569b3462",
+    "runtime_sbom_observed_formatter_and_archive": "c82b924a96783b9330886a1e31fd0ba4aa34078f",
+    "runtime_sbom_merger_fixture_repair": "262ebbd730a660c51016479307d798e346502606",
+    "runtime_sbom_self_action_references": "3a2ad3258757a535990eefb77e398bb8d776767b",
+    "runtime_sbom_archive_source_review": "19f9de8b3b0a3fa33ee960a84c50ac84af86f9dc"
   },
   "current_repair_source_review": "independently_reviewed_source_pending_combined_hosted_receiving",
   "runtime_inventory_review": {
@@ -389,8 +576,8 @@
       },
       {
         "path": ".github/actions/publisher-runtime-sbom/inventory.py",
-        "bytes": 24843,
-        "sha256": "15db1ef5b0b1942ea69f4f167a52f76c520c1bcb1ea6f37b191a54d6ae48c006"
+        "bytes": 24835,
+        "sha256": "a493abfc4acfcb1f5c19aea17564246a855139f6e611a3d9451b238ed1aded4d"
       }
     ],
     "layout_only_followup": "86ab06aa4a0625663363c57360f7c659569b3462"
@@ -428,5 +615,51 @@
       "gold_receiving_observed": false,
       "immutable_hub_publication_observed": false
     }
-  ]
+  ],
+  "receiving_followup_review": {
+    "status": "independently_reviewed_source_pending_fresh_hosted_qualification",
+    "historical_source": {
+      "path": "research/qualification/scientific-gold-2026-12-19/prior-source/silver_release.py.txt",
+      "blob": "84c662e095823da90b3ca79423b39d71d45cc6f4",
+      "bytes": 12096,
+      "sha256": "c45c54e9aa74c8bcc7863929f31dc2e263ba11f318c0fdb67d7cc1d63faa8fa6",
+      "original_source": "ceba995309ec9e3f7722ffc5a7c3c7620e2d634e"
+    },
+    "actual_formatter_diff": {
+      "bytes": 7490,
+      "sha256": "9e825eed3ab9e21b1578e9056b3f1d8467222080696830d74260bffe1d686fac"
+    },
+    "archive": {
+      "files": 30,
+      "added_sources": [
+        ".github/actions/publisher-runtime-sbom/action.yml",
+        ".github/actions/publisher-runtime-sbom/inventory.py"
+      ],
+      "attributes_sha256": "4609467c572493a2f8a53715cfc0b267f63f69cbfcddbe2e0ac72fd0eb11ef47",
+      "manifest_sha256": "f06f10cfc6cbb8aa05a74751da0f563b5a04c710ed0c3daac4e83c1f13182daa",
+      "manifest_bytes": 9193,
+      "default_export_exclusion_preserved": true,
+      "validator_changed": false,
+      "historical_rights_assessment_changed": false,
+      "actual_archive_and_action_loader_receiving_observed": false
+    },
+    "tests": {
+      "merger_controls": 24,
+      "shape_assertions_preserved": true,
+      "additional_archive_controls": "Actual git ZIP and TAR exports, exact existing validator, eight synthetic excluded paths and each missing action parent/file rule."
+    },
+    "independent_reviewers": [
+      "/root/p0_assets_bronze",
+      "/root/rust_science_assurance",
+      "/root/p1_lake_graph_engine"
+    ],
+    "root_source_review": "Accepted exact diffs; final combined ownership/source review and fresh native/runtime receiving remain required."
+  },
+  "actual_biomedical_inference_evidence": {
+    "pr_head": "b17d5996c5e73b5c6948f8f68883df9cf4527aa5",
+    "tested_merge": "ba36ffaf7b1678037fc82da520d24d2022fa531f",
+    "run_id": 50488641896,
+    "job_id": 155786398146
+  },
+  "current_repair_biomedical_inference_observed": false
 }

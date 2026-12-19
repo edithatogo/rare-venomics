@@ -158,8 +158,7 @@ def runtime_paths(
     require(isinstance(raw_paths, list), "actual installed paths must be an array")
     path_values = cast(list[Any], raw_paths)
     require(
-        0 < len(path_values) <= MAX_PATHS
-        and all(isinstance(value, str) for value in path_values),
+        0 < len(path_values) <= MAX_PATHS and all(isinstance(value, str) for value in path_values),
         "actual installed paths are absent or exceed their bound",
     )
     paths = [Path(value) for value in cast(list[str], path_values)]
