@@ -307,7 +307,433 @@
         "disposition": "security-adjacent functional report acknowledged; remediation/severity not inferred"
       }
     ],
-    "unresolved": "Provider native closed-alert/advisory histories, all review-summary-only reports, and refreshed private-channel attestation. No universal response-time denominator or certification inferred; no historical response dates fabricated."
+    "unresolved": "Public review-summary census completed; 13/13 identified explicit public report threads timely. Refreshed private-report channel evidence and inaccessible native alert/advisory lifecycle readback remain. Internal scan diagnostics are not automatically distinct received vulnerability reports.",
+    "public_history_reconciliation": {
+      "observed_at_utc": "2026-12-19T03:35:07Z",
+      "normative_criterion": "https://github.com/ossf/best-practices-badge/blob/3f0d74b0cd6039bcee6cde39beb805de98a2e786/docs/criteria.md#vulnerability_report_response",
+      "threshold_seconds": 1209600,
+      "window_start": "2026-06-19",
+      "repository_inventory": {
+        "records": 420,
+        "prs": 410,
+        "non_pr_issues": 10,
+        "last_number": 422,
+        "absent_numbers": [
+          86,
+          89
+        ],
+        "review_submission_batches": [
+          {
+            "first": 1,
+            "last": 22,
+            "prs": 20,
+            "reviews": 4
+          },
+          {
+            "first": 23,
+            "last": 43,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 44,
+            "last": 63,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 64,
+            "last": 83,
+            "prs": 20,
+            "reviews": 6
+          },
+          {
+            "first": 84,
+            "last": 103,
+            "prs": 18,
+            "reviews": 27
+          },
+          {
+            "first": 104,
+            "last": 124,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 125,
+            "last": 144,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 145,
+            "last": 164,
+            "prs": 20,
+            "reviews": 6
+          },
+          {
+            "first": 165,
+            "last": 185,
+            "prs": 20,
+            "reviews": 1
+          },
+          {
+            "first": 186,
+            "last": 205,
+            "prs": 20,
+            "reviews": 4
+          },
+          {
+            "first": 206,
+            "last": 225,
+            "prs": 20,
+            "reviews": 0
+          },
+          {
+            "first": 226,
+            "last": 245,
+            "prs": 20,
+            "reviews": 22
+          },
+          {
+            "first": 246,
+            "last": 265,
+            "prs": 20,
+            "reviews": 15
+          },
+          {
+            "first": 266,
+            "last": 285,
+            "prs": 20,
+            "reviews": 33
+          },
+          {
+            "first": 286,
+            "last": 305,
+            "prs": 20,
+            "reviews": 30
+          },
+          {
+            "first": 306,
+            "last": 325,
+            "prs": 20,
+            "reviews": 42
+          },
+          {
+            "first": 326,
+            "last": 345,
+            "prs": 20,
+            "reviews": 41
+          },
+          {
+            "first": 346,
+            "last": 365,
+            "prs": 20,
+            "reviews": 44
+          },
+          {
+            "first": 366,
+            "last": 385,
+            "prs": 20,
+            "reviews": 11
+          },
+          {
+            "first": 386,
+            "last": 406,
+            "prs": 20,
+            "reviews": 16
+          },
+          {
+            "first": 407,
+            "last": 422,
+            "prs": 12,
+            "reviews": 13
+          }
+        ],
+        "successful_pr_review_reads": 410,
+        "review_submissions": 315,
+        "authors": {
+          "edithatogo": 180,
+          "chatgpt-codex-connector[bot]": 107,
+          "amazon-q-developer[bot]": 24,
+          "github-advanced-security[bot]": 4
+        },
+        "method": "Enumerated public issues and PRs through terminal page, fetched review submissions separately for every enumerated PR, screened all returned review bodies for vulnerability and security-report indicators, examined matching records and linked inline findings. No additional explicit summary-only vulnerability report identified. Not a claim of manual semantic review of every line.",
+        "keyword_positive_review_ids": [
+          6142683869,
+          6199468199,
+          6199500753,
+          6200013275,
+          6200033105
+        ],
+        "keyword_disposition": "Four negative/non-report statements and one duplicated explicit PR95 report."
+      },
+      "conversation_comments": {
+        "pages": [
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          100,
+          28,
+          0
+        ],
+        "unique": 1428,
+        "additional_explicit_non_owner_report_candidates": 0,
+        "method": "Security-report/advisory indicator screening; prior source-bound audit and direct threads retained."
+      },
+      "inline_comments": {
+        "snapshot_pages": [
+          100,
+          100,
+          100,
+          82,
+          0
+        ],
+        "unique": 382,
+        "roots": 209,
+        "scanner_roots": 11,
+        "explicit_amazon_q_security_roots": 2,
+        "method": "Complete initial snapshot pages; subsequent PR422 review inspected separately, no explicit security report."
+      },
+      "primary_report_pairs": [
+        {
+          "pr": 95,
+          "report": 4808236353,
+          "reported": "2026-12-05T01:43:06Z",
+          "reply": 4808404003,
+          "replied": "2026-12-05T02:09:29Z",
+          "kind": "inline",
+          "seconds": 1583,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808236353",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/95#discussion_r4808404003"
+        },
+        {
+          "pr": 103,
+          "report": 4809285680,
+          "reported": "2026-12-05T05:22:59Z",
+          "reply": 7437137554,
+          "replied": "2026-12-05T11:22:57Z",
+          "kind": "issue",
+          "seconds": 21598,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/103#discussion_r4809285680",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/103#issuecomment-7437137554"
+        },
+        {
+          "pr": 312,
+          "report": 4927268437,
+          "reported": "2026-12-15T09:49:37Z",
+          "reply": 4928053460,
+          "replied": "2026-12-15T10:44:39Z",
+          "kind": "inline",
+          "native_alert": 28,
+          "seconds": 3302,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4927268437",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/312#discussion_r4928053460"
+        },
+        {
+          "pr": 348,
+          "report": 4941867341,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 14,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867341",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867355,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 15,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867355",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867361,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 16,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867361",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867370,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 17,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867370",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867375,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 18,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867375",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867384,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 19,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867384",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 348,
+          "report": 4941867392,
+          "reported": "2026-12-16T06:49:00Z",
+          "reply": 7762268694,
+          "replied": "2026-12-16T07:05:02Z",
+          "kind": "issue",
+          "native_alert": 20,
+          "seconds": 962,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/348#discussion_r4941867392",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/348#issuecomment-7762268694"
+        },
+        {
+          "pr": 370,
+          "report": 4954227536,
+          "reported": "2026-12-16T22:30:33Z",
+          "reply": 4973158758,
+          "replied": "2026-12-18T05:06:37Z",
+          "kind": "inline",
+          "native_alert": 29,
+          "seconds": 110164,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4954227536",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4973158758"
+        },
+        {
+          "pr": 370,
+          "report": 4954227565,
+          "reported": "2026-12-16T22:30:33Z",
+          "reply": 4973159194,
+          "replied": "2026-12-18T05:06:41Z",
+          "kind": "inline",
+          "native_alert": 30,
+          "seconds": 110168,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4954227565",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/370#discussion_r4973159194"
+        },
+        {
+          "pr": 396,
+          "report": 4975930198,
+          "reported": "2026-12-18T10:09:23Z",
+          "reply": 4985897492,
+          "replied": "2026-12-19T03:14:54Z",
+          "kind": "inline",
+          "native_alert": 31,
+          "seconds": 61531,
+          "report_url": "https://github.com/edithatogo/rare-venomics/pull/396#discussion_r4975930198",
+          "response_url": "https://github.com/edithatogo/rare-venomics/pull/396#discussion_r4985897492"
+        }
+      ],
+      "primary_reports": 13,
+      "primary_reports_within_14_days": 13,
+      "maximum_primary_response_seconds": 110168,
+      "additional_security_adjacent_pairs": [
+        {
+          "pr": 101,
+          "report": 4809193192,
+          "reported": "2026-12-05T04:58:41Z",
+          "reply": 7432532434,
+          "replied": "2026-12-05T05:18:54Z",
+          "classification": "admission guard",
+          "seconds": 1213
+        },
+        {
+          "pr": 101,
+          "report": 4809193202,
+          "reported": "2026-12-05T04:58:41Z",
+          "reply": 7432532434,
+          "replied": "2026-12-05T05:18:54Z",
+          "classification": "preflight guard",
+          "seconds": 1213
+        },
+        {
+          "pr": 334,
+          "report": 4937441335,
+          "reported": "2026-12-15T21:56:18Z",
+          "reply": 4938356582,
+          "replied": "2026-12-15T23:18:49Z",
+          "classification": "repository integrity audit",
+          "seconds": 4951
+        },
+        {
+          "pr": 388,
+          "report": 4974615984,
+          "reported": "2026-12-18T08:05:37Z",
+          "reply": 7841013029,
+          "replied": "2026-12-18T12:56:47Z",
+          "classification": "workflow pin validation",
+          "seconds": 17470
+        },
+        {
+          "pr": 283,
+          "report": 4923771483,
+          "reported": "2026-12-15T03:20:36Z",
+          "reply": 7860157938,
+          "replied": "2026-12-19T03:35:07Z",
+          "classification": "fuzz harness only; actual repair received in PR289 on 15 December",
+          "seconds": 346471
+        },
+        {
+          "pr": 283,
+          "report": 4923771488,
+          "reported": "2026-12-15T03:20:36Z",
+          "reply": 7860157938,
+          "replied": "2026-12-19T03:35:07Z",
+          "classification": "fuzz harness only; actual repair received in PR289 on 15 December",
+          "seconds": 346471
+        }
+      ],
+      "public_scope_result": "All 13 identified explicit public vulnerability/scanner report threads have specific acknowledgments within 14 days; prior adjacent cases retained separately. No late public primary response identified.",
+      "owner_private_report_attestation": {
+        "last_confirmed_local_date": "2026-12-16",
+        "scope": "preceding six months; no private reports per prior recorded owner attestation",
+        "refresh": "not available for subsequent period",
+        "private_provider_records_read": false
+      },
+      "limitations": [
+        "Native GitHub code-scanning and security-advisory endpoints inaccessible through connector; prior native overview displayed zero advisories and no open CodeQL alerts, not a complete alert history. Internal scanner diagnostics are not automatically distinct received reports.",
+        "Dated live public collection; edits/deletions and inaccessible private channels cannot be independently established.",
+        "No backdating, severity inference or remediation-time claim."
+      ],
+      "remaining_gate": "Owner confirmation whether any private reports including private GitHub advisories, email or other channels were received after 16 December; reconcile first-response timestamps if any."
+    }
   },
   "criteria": [
     {
@@ -338,7 +764,7 @@
     {
       "id": "vulnerability_report_response",
       "proposed_status": "?",
-      "reason": "The 16 December census verified eleven timely public report-response pairs. Fresh review-thread readback found direct acknowledgments for additional PR355, PR358, PR362 and both PR370 findings; actual dated responses were added to the previously unacknowledged PR396 scanner report and related PR396, PR409 and PR228 review records. The historical denominator still lacks complete native closed-alert/advisory and every review-summary-only record; current private-channel attestation beyond 16 December is not available. No established 14-day breach was identified in the reviewed pairs, but the universal response-time attestation remains held. https://github.com/edithatogo/rare-venomics/issues/420 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
+      "reason": "19 December audit enumerated 410 public PRs and 315 review submissions, screened 1,428 conversation comments and 382 inline review comments at the initial snapshot, and reconciled all 13 identified explicit vulnerability/scanner reports (11 CodeQL and two Amazon Q). All 13 have specific acknowledgments within 14 days; longest observed first response 110168 seconds (30 h 36 min 8 s). No additional explicit summary-only report identified. Security-adjacent cases retained separately, including the two PR283 harness reviews with a current explicit acknowledgment and PR289 receiving evidence. Owner's 16 December attestation covered private reports in the preceding six months; confirmation for the subsequent interval and native private advisory/closed alert history are unavailable. Public evidence supports the criterion; retain Unknown pending private-channel confirmation, without treating internal scan diagnostics as automatically distinct received reports or backdating any response. https://github.com/edithatogo/rare-venomics/issues/420 https://github.com/edithatogo/rare-venomics/blob/main/research/qualification/software-release-2026-12-16/passing-criteria-reassessment-2026-12-19.json"
     }
   ],
   "limitations": [
