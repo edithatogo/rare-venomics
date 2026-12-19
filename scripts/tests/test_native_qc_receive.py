@@ -15,6 +15,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from native_qc_receive import (
     DENOMINATOR_MEMBER,
     EXPORT_MEMBER,
+    ORIGINAL_REFERENCE,
+    initial_technical_attempt,
     receive_technical_archive,
     reconcile_technical_qc,
 )
@@ -200,7 +202,7 @@ class TechnicalCarrierReceiving(unittest.TestCase):
             "expires_at": "2099-01-01T00:00:00Z",
         }
 
-    def receive_archive(self):
+    def receive_archive(self, attempt=None):
         return receive_technical_archive(
             self.archive,
             self.observed,
@@ -208,11 +210,23 @@ class TechnicalCarrierReceiving(unittest.TestCase):
             self.transport_run,
             self.members,
             self.expected,
+            attempt=attempt,
         )
 
     def test_receives_only_exact_members_and_clean_readback(self):
         self.prepare_carrier()
-        result = self.receive_archive()
+        attempt = initial_technical_attempt(
+            ORIGINAL_REFERENCE, self.transport, self.transport_run, self.members
+        )
+        result = self.receive_archive(attempt)
+        self.assertEqual(attempt["status"], "passed")
+        self.assertEqual(attempt["clean_readback"], self.members)
+        self.assertEqual(attempt["requested_reference"]["status"], "requested_unverified")
+        self.assertEqual(attempt["requested_transport"]["status"], "requested_unverified")
+        completed = copy.deepcopy(attempt)
+        with self.assertRaisesRegex(ValueError, "must be fresh"):
+            self.receive_archive(attempt)
+        self.assertEqual(attempt, completed)
         self.assertEqual(result["counts"], self.expected)
         self.assertEqual(result["clean_readback"], self.members)
         self.assertEqual(result["native_transport_artifact"]["artifact_id"], 11)
@@ -296,3 +310,42 @@ class TechnicalCarrierReceiving(unittest.TestCase):
             with self.assertRaises(ValueError):
                 self.receive_archive()
         self.assertFalse(any(p.is_dir() for p in self.root.iterdir()))
+
+    def test_failure_retains_requested_identities_without_verified_readback(self):
+        for failure in (
+            "carrier", "member", "request", "reference", "member_request", "missing_archive"
+        ):
+            self.prepare_carrier()
+            if failure == "member":
+                raw = self.denominator.read_bytes()
+                self.prepare_carrier(substitute={DENOMINATOR_MEMBER: b"X" + raw[1:]})
+            attempt = initial_technical_attempt(
+                ORIGINAL_REFERENCE, self.transport, self.transport_run, self.members
+            )
+            if failure == "missing_archive":
+                self.archive.unlink()
+            elif failure == "carrier":
+                self.observed["id"] = 99
+            elif failure == "request":
+                attempt["requested_transport"]["artifact"]["id"] = 99
+            elif failure == "reference":
+                attempt["requested_reference"] = None
+            elif failure == "member_request":
+                attempt["requested_reference"]["members"] = {}
+            requested = copy.deepcopy(attempt)
+            with self.subTest(failure=failure), self.assertRaises((ValueError, FileNotFoundError)):
+                self.receive_archive(attempt)
+            self.assertEqual(attempt["requested_reference"], requested["requested_reference"])
+            self.assertEqual(attempt["requested_transport"], requested["requested_transport"])
+            self.assertEqual(attempt["status"], "failed")
+            self.assertEqual(
+                attempt["error_type"],
+                "FileNotFoundError" if failure == "missing_archive" else "ValueError",
+            )
+            self.assertNotIn("native_transport_artifact", attempt)
+            self.assertNotIn("clean_readback", attempt)
+            self.assertNotIn("reference_members_match_pins", attempt)
+            failed = copy.deepcopy(attempt)
+            with self.assertRaisesRegex(ValueError, "must be fresh"):
+                self.receive_archive(attempt)
+            self.assertEqual(attempt, failed)

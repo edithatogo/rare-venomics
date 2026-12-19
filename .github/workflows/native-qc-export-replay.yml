@@ -36,6 +36,36 @@ jobs:
           PYTHONPATH: scripts:scripts/tests
         run: |
           uv run --no-project --python 3.15.2 python -m unittest -v test_native_qc_receive
+      - name: Record requested reference identities before retrieval
+        env:
+          PYTHONPATH: scripts
+        run: |
+          uv run --no-project --python 3.15.2 python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from native_qc_receive import (
+              CARRIER_RUN, CARRIER_TRANSPORT, ORIGINAL_REFERENCE, TECHNICAL_MEMBERS,
+              initial_technical_attempt,
+          )
+
+          receipt = initial_technical_attempt(
+              ORIGINAL_REFERENCE, CARRIER_TRANSPORT, CARRIER_RUN, TECHNICAL_MEMBERS)
+          receipt.update(
+              scope="native_technical_export_only",
+              source_revision=os.environ["GITHUB_SHA"],
+              github_run_id=os.environ["GITHUB_RUN_ID"],
+              github_run_attempt=os.environ["GITHUB_RUN_ATTEMPT"],
+              scientific_admitted=False,
+              sample_policy_accepted=False,
+              official_owner_device_accepted=False,
+              publication=False,
+          )
+          output = Path("artifacts/native-qc-receive/receipt.json")
+          output.parent.mkdir(parents=True, exist_ok=True)
+          output.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+          PY
       # The carrier is a transport, not new technical or scientific acceptance.
       # Its selected members must match the unchanged original member pins.
       - name: Receive the pinned native technical carrier
@@ -102,13 +132,18 @@ jobs:
           import time
           from pathlib import Path
 
-          from native_qc_receive import receive_technical_archive
+          from native_qc_receive import (
+              CARRIER_RUN, CARRIER_TRANSPORT, ORIGINAL_REFERENCE, TECHNICAL_MEMBERS,
+              initial_technical_attempt, receive_technical_archive,
+          )
 
           started = time.monotonic()
           work = Path(os.environ["RUNNER_TEMP"]) / "native-qc-receive"
           output = Path("artifacts/native-qc-receive/receipt.json")
           output.parent.mkdir(parents=True, exist_ok=True)
           receipt = {
+              **initial_technical_attempt(
+                  ORIGINAL_REFERENCE, CARRIER_TRANSPORT, CARRIER_RUN, TECHNICAL_MEMBERS),
               "scope": "native_technical_export_only",
               "status": "failed",
               "source_revision": os.environ["GITHUB_SHA"],
@@ -127,19 +162,8 @@ jobs:
               "official_owner_device_accepted": False,
           }
           try:
-              transport = {
-                  "id": 16289190101,
-                  "name": "native-reference-dbb85da7dc597812ff1b22da594122394c9297d5",
-                  "size_in_bytes": 53089906,
-                  "digest": "sha256:ab4869476267c102f278465d58c02759590edf5d89e6b43ea191f066c79e0936",
-                  "expired": False,
-              }
-              transport_run = {
-                  "id": 48306234909,
-                  "repository_id": 1467227964,
-                  "head_repository_id": 1467227964,
-                  "head_sha": "dbb85da7dc597812ff1b22da594122394c9297d5",
-              }
+              transport = CARRIER_TRANSPORT
+              transport_run = CARRIER_RUN
               observed = json.loads((work / "native-transport.json").read_bytes())
               archive = work / "native.zip"
               if not archive.is_file():
@@ -148,10 +172,10 @@ jobs:
               native_path = Path("research/qualification/t07-native-named-receiving-2026-11-29.json")
               native_bytes = native_path.read_bytes()
               native = json.loads(native_bytes)["receiving_main"]["native"]
-              if (native["artifact_id"] != 15303996739
-                      or native["source_revision"] != "1a91b6568cdc63edfc27141c61b5e72d21571413"
-                      or native["actual_bytes"] != 39441568
-                      or native["actual_sha256"] != "393dfe4d6574e3c15cc04600f24ba49edbf745ad58fd571c83b1bf9b6a0aaeaf"):
+              if (native["artifact_id"] != ORIGINAL_REFERENCE["artifact_id"]
+                      or native["source_revision"] != ORIGINAL_REFERENCE["source_revision"]
+                      or native["actual_bytes"] != ORIGINAL_REFERENCE["bytes"]
+                      or native["actual_sha256"] != ORIGINAL_REFERENCE["sha256"]):
                   raise ValueError("original native reference identity differs")
               receipt.update({
                   "native_artifact_id": native["artifact_id"],
@@ -159,12 +183,7 @@ jobs:
                   "native_source_revision": native["source_revision"],
                   "native_reference_receipt_sha256": hashlib.sha256(native_bytes).hexdigest(),
               })
-              denominator = "technical-cohort-qc-denominator.txt"
-              export = "technical-control-correction-probes.tsv.gz"
-              pins = {
-                  denominator: {"bytes": 4498626, "sha256": "1d413041ee2bee0666b42ccb0a50c5180a305a4684f1327559796ec67e5f2366"},
-                  export: {"bytes": 14101677, "sha256": "44d41359cfe6fceecb017348938e9e184987ace798b8dd9b59a2756d5aa5b728"},
-              }
+              pins = TECHNICAL_MEMBERS
               expected = {
                   "manifest_probes": 486427, "fixed_denominator": 408966,
                   "legacy_valid": 366308, "corrected_valid": 366397,
@@ -172,7 +191,7 @@ jobs:
               }
               receipt["stage"] = "carrier_and_original_members"
               receipt.update(receive_technical_archive(
-                  archive, observed, transport, transport_run, pins, expected))
+                  archive, observed, transport, transport_run, pins, expected, attempt=receipt))
               receipt["status"] = "passed"
               receipt["stage"] = "complete"
           except Exception as error:

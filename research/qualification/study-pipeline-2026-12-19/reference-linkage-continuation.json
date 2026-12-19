@@ -33,13 +33,17 @@
       "tree": "d8cba2ded12eb57cae69244acb1204ee1c7b4a08",
       "native": {
         "run_id": 50255779777,
-        "passed_checks": 44
+        "passed_checks": 44,
+        "job_id": 155001848717
       },
       "receiving": {
         "run_id": 50257133020,
-        "status": "success"
+        "status": "success",
+        "job_id": 155006447715,
+        "passed_checks": 44
       },
-      "scope": "Bounded graph and study design engineering received; twelve public projections held. Shared core integration separately received in PR390."
+      "scope": "Bounded graph and study design engineering received; twelve public projections held. Shared core integration separately received in PR390.",
+      "acceptance_observation": "Retrospectively observed on 19 December 2026: accepted head 98e990dce7cd4b80b6e047895c4fca32ceac0802 passed actual installed native-hook run50255779777/job155001848717; receiving main174b30aaa408dcf2921fdd586852ea1c31423a24 passed run50257133020/job155006447715. Both logs have 44 distinct passed checks. This report was created later and did not exist at those historical commits; it receives only the bounded graph/design engineering scope."
     },
     {
       "pull_request": 390,
@@ -183,6 +187,46 @@
         "verification": "Provider metadata and actual completed job log; archive not downloaded."
       }
     },
-    "local_repository_execution": false
+    "local_repository_execution": false,
+    "failed_attempts": [
+      {
+        "head_revision": "00fc6fb0c2e760266a9717e53a9f331b825d7f27",
+        "tested_merge_revision": "708f093e3f19c5670984940e33c499a940143d1e",
+        "workflow_run_id": 50441569388,
+        "job_id": 155638849950,
+        "check": "work_package_receiving_audit.py --check",
+        "status": "failed",
+        "artifact": {
+          "id": 17290344580,
+          "bytes": 859,
+          "sha256": "e6077a1f9e8d1be39c357d935c18b43f701cf075e5a9ab9927034509595675a1",
+          "archive_crc": "passed",
+          "retained_member": "work_package_receiving.json",
+          "readback": "Aggregate metadata ZIP decoded and checked in memory; no repository or biological payload retained."
+        },
+        "findings": [
+          {
+            "code": "missing_receiving_receipts",
+            "package_id": "WP-RD-STUDY-EVIDENCE-GRAPH-01",
+            "detail": "missing source-bound evidence kinds: acceptance"
+          },
+          {
+            "code": "duplicate_pull_request",
+            "package_id": "WP-T02-REGIONAL-PATHWAY-01",
+            "detail": "PR #423 also claimed by WP-RD-ORCHESTRATION-01"
+          }
+        ],
+        "repair": "Add retrospective source-bound graph acceptance evidence; retain PR401 as the regional package's accepted engineering pointer and record its metadata-only handoff to PR423 separately.",
+        "auditor_changed": false,
+        "successor_hosted_validation": "required_not_yet_observed",
+        "scientific_admission": false
+      }
+    ]
+  },
+  "evidence_interpretation": {
+    "record_type": "retrospective_receiving_observation",
+    "observed_at_revision": "47969442d67cce94f3c332eeb828d7d7c15c46dd",
+    "historical_source_sha": "Each package evidence source_sha names the accepted or receiving source described by the observation, not a commit containing this later report.",
+    "historical_files_unchanged": true
   }
 }
