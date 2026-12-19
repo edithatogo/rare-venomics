@@ -44,7 +44,11 @@ def _sha256_file(path: Path) -> str:
 
 
 def _envenomation_coverage(root: Path, coverage_path: str) -> dict[str, Any]:
-    """Receive the existing reviewed whole-source denominator without transferring files."""
+    """Receive the existing reviewed whole-source denominator without transferring files.
+
+    The complete count denotes reviewed source inventory only. It does not establish
+    immutable backup byte retention, redistribution rights or scientific acceptance.
+    """
     try:
         catalogue_raw = pub.local_path(root, archive.CATALOGUE_PATH).read_bytes()
         coverage_raw = pub.local_path(root, coverage_path).read_bytes()
