@@ -1,6 +1,6 @@
 [workspace]
-members = ["crates/meth-types", "crates/meth-io", "crates/meth-preprocess", "crates/meth-qc"]
-default-members = ["crates/meth-types", "crates/meth-io", "crates/meth-preprocess", "crates/meth-qc"]
+members = ["crates/meth-types", "crates/meth-io", "crates/meth-preprocess", "crates/meth-qc", "crates/meth-enrichment"]
+default-members = ["crates/meth-types", "crates/meth-io", "crates/meth-preprocess", "crates/meth-qc", "crates/meth-enrichment"]
 resolver = "3"
 
 [workspace.package]

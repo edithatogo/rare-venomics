@@ -40,6 +40,15 @@ def make_pin(payloads=None):
                 "git_blob": blob(raw),
             }
             for name, raw in zip(canary.MODULES, payloads, strict=True)
+        ]
+        + [
+            {
+                "path": path,
+                "sha256": canary.digest(b"verified fixture\n"),
+                "size_bytes": len(b"verified fixture\n"),
+                "git_blob": blob(b"verified fixture\n"),
+            }
+            for path in sorted(canary.VERIFIER_PATHS)
         ],
         "protocol": copy.deepcopy(canary.PROTOCOL),
     }
@@ -202,9 +211,24 @@ class PerformanceCanaryTests(unittest.TestCase):
         self.assertTrue(all(name not in sys.modules for name in canary.MODULES))
         self.assertEqual(list(self.root.iterdir()), [self.oracle.parent])
 
+    def test_schema_bytes_are_verified_before_any_collector_import(self):
+        payloads = [b"raise AssertionError('must not execute')\n"] * 3
+        pin = make_pin(payloads)
+        responses = [io.BytesIO(raw) for raw in payloads]
+        responses.append(io.BytesIO(b"wrong schema\n"))
+        with patch.object(canary, "urlopen", side_effect=responses):
+            with self.assertRaisesRegex(ValueError, "producer_bytes_differ"):
+                with canary.inherited_engine(pin, self.root):
+                    self.fail("altered schema entered collector")
+        old_pin = copy.deepcopy(pin)
+        old_pin["files"] = old_pin["files"][:3]
+        with self.assertRaises(ValueError):
+            canary.validate_pin(old_pin)
+
     def test_verified_engine_is_ephemeral_and_rejects_ambient_modules(self):
         pin = make_pin()
         responses = [io.BytesIO(b"VALUE = 1\n") for _ in canary.MODULES]
+        responses += [io.BytesIO(b"verified fixture\n") for _ in canary.VERIFIER_PATHS]
         with patch.object(canary, "urlopen", side_effect=responses):
             with canary.inherited_engine(pin, self.root) as engine:
                 self.assertEqual(engine.VALUE, 1)
