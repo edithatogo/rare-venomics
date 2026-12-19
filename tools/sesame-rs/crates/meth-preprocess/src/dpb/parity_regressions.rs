@@ -417,20 +417,29 @@ fn assert_reference(actual: f64, expected: &str, label: &str) {
     );
 }
 
-#[test]
-#[ignore = "requires unchanged pinned R source output from hosted qualification"]
-fn stage_fed_pinned_r_oracle() {
-    let output = std::env::var("SESAME_STAGE_REFERENCE_OUTPUT")
-        .expect("set SESAME_STAGE_REFERENCE_OUTPUT to actual pinned R output");
-    let output = std::fs::read_to_string(output).expect("read pinned R stage output");
+fn assert_stage_reference(rows: &[Row], output: &str, expected_errors: &[&str]) {
+    assert!(!rows.is_empty(), "empty fixture family");
     let mut lines = output.lines();
     assert_eq!(
-        lines.next().unwrap(),
+        lines.next().expect("reference header"),
         "case\tstage\tprobe_id\tstatus\tmg\tmr\tug\tur\tmask\tbeta\tunmasked_beta\tdetection_p"
     );
     let reference: Vec<Vec<_>> = lines.map(|line| line.split('\t').collect()).collect();
-    let rows = fixture();
     assert_eq!(reference.len(), rows.len(), "complete fixture row coverage");
+    let mut identities = BTreeSet::new();
+    for row in rows {
+        assert!(!row.case.is_empty() && !row.id.is_empty(), "empty identity");
+        assert!(
+            identities.insert((row.case.as_str(), row.id.as_str())),
+            "duplicate fixture identity"
+        );
+    }
+    let errors: BTreeSet<_> = expected_errors.iter().copied().collect();
+    assert_eq!(errors.len(), expected_errors.len(), "duplicate error case");
+    for name in &errors {
+        assert!(rows.iter().any(|row| row.case == *name), "missing error case");
+    }
+    let mut families = BTreeSet::new();
     let mut start = 0;
     while start < rows.len() {
         let mut end = start + 1;
@@ -438,13 +447,27 @@ fn stage_fed_pinned_r_oracle() {
             end += 1;
         }
         let case = &rows[start..end];
+        assert!(
+            families.insert(case[0].case.as_str()),
+            "noncontiguous fixture family"
+        );
+        for row in case {
+            assert_eq!(row.stage, case[0].stage, "inconsistent family stage");
+            assert_eq!(
+                row.threshold.to_bits(),
+                case[0].threshold.to_bits(),
+                "inconsistent family threshold"
+            );
+            assert_eq!(
+                row.offset.to_bits(),
+                case[0].offset.to_bits(),
+                "inconsistent family offset"
+            );
+        }
         let mut data = assay(case);
         let before = data.clone();
         let result = execute(&mut data, &case[0]);
-        let expected_error = matches!(
-            case[0].case.as_str(),
-            "d_singular" | "b_constant_bg" | "b_constant_ib"
-        );
+        let expected_error = errors.contains(case[0].case.as_str());
         assert_eq!(result.is_err(), expected_error, "{}", case[0].case);
         if expected_error {
             assert_unchanged(&data, &before);
@@ -456,10 +479,9 @@ fn stage_fed_pinned_r_oracle() {
             assert_eq!(expected[1], row.stage);
             assert_eq!(expected[2], row.id);
             assert_eq!(expected[3], if expected_error { "error" } else { "ok" });
-            if expected_error {
-                continue;
-            }
             let label = format!("{}:{}", row.case, row.id);
+            // Error cases also carry the original signals and derived views.
+            // They must not bypass numerical, mask or missingness validation.
             for (signal, field) in [
                 (data.corr_mg[idx], 4),
                 (data.corr_mr[idx], 5),
@@ -478,5 +500,205 @@ fn stage_fed_pinned_r_oracle() {
             assert_reference(data.detection_pvals[idx], expected[11], &label);
         }
         start = end;
+    }
+}
+
+#[test]
+#[ignore = "requires unchanged pinned R source output from hosted qualification"]
+fn stage_fed_pinned_r_oracle() {
+    let output = std::env::var("SESAME_STAGE_REFERENCE_OUTPUT")
+        .expect("set SESAME_STAGE_REFERENCE_OUTPUT to actual pinned R output");
+    let output = std::fs::read_to_string(output).expect("read pinned R stage output");
+    assert_stage_reference(
+        &fixture(),
+        &output,
+        &["d_singular", "b_constant_bg", "b_constant_ib"],
+    );
+}
+
+fn synthetic_parser_fixture() -> (Vec<Row>, String) {
+    // Hand-derived parser fixtures, not measured native R output:
+    // P uses the sparse 1:1000 prior: min(1 - 2/1000, 1 - 3/1000).
+    // B leaves a singleton unchanged; D has one distinct source knot.
+    let first = Row {
+        case: "synthetic_p".into(),
+        stage: "P".into(),
+        threshold: 1.0,
+        offset: 15.0,
+        id: "synthetic_1".into(),
+        channel: ProbeChannel::TypeII,
+        mask: false,
+        background: false,
+        negative: false,
+        signals: [Some(2.0), None, None, Some(3.0)],
+    };
+    let zero = Row {
+        id: "synthetic_2".into(),
+        mask: true,
+        signals: [Some(0.0), None, None, Some(0.0)],
+        ..first.clone()
+    };
+    let sparse = Row {
+        case: "synthetic_b".into(),
+        stage: "B".into(),
+        id: "synthetic_3".into(),
+        signals: [Some(4.0), None, None, Some(6.0)],
+        ..first.clone()
+    };
+    let green = Row {
+        case: "synthetic_error".into(),
+        stage: "D".into(),
+        id: "synthetic_4".into(),
+        channel: ProbeChannel::Green,
+        signals: [Some(1.0); 4],
+        ..first.clone()
+    };
+    let red = Row {
+        id: "synthetic_5".into(),
+        channel: ProbeChannel::Red,
+        ..green.clone()
+    };
+    let reference = concat!(
+        "case\tstage\tprobe_id\tstatus\tmg\tmr\tug\tur\tmask\tbeta\tunmasked_beta\tdetection_p\n",
+        "synthetic_p\tP\tsynthetic_1\tok\t2\tNA\tNA\t3\t0\t0.4\t0.4\t0.997\n",
+        "synthetic_p\tP\tsynthetic_2\tok\t0\tNA\tNA\t0\t1\tNA\t0.5\t1\n",
+        "synthetic_b\tB\tsynthetic_3\tok\t4\tNA\tNA\t6\t0\t0.4\t0.4\tNA\n",
+        "synthetic_error\tD\tsynthetic_4\terror\t1\t1\t1\t1\t0\t0.5\t0.5\tNA\n",
+        "synthetic_error\tD\tsynthetic_5\terror\t1\t1\t1\t1\t0\t0.5\t0.5\tNA\n",
+    );
+    (vec![first, zero, sparse, green, red], reference.into())
+}
+
+fn assert_parser_rejects(rows: &[Row], reference: &str, errors: &[&str]) {
+    assert!(
+        std::panic::catch_unwind(|| assert_stage_reference(rows, reference, errors)).is_err()
+    );
+}
+
+#[test]
+fn reference_validator_accepts_hand_derived_parser_fixture() {
+    let (rows, reference) = synthetic_parser_fixture();
+    assert_stage_reference(&rows, &reference, &["synthetic_error"]);
+    assert_reference(f64::NAN, "NA", "missing");
+    assert_reference(0.0, "5e-13", "absolute acceptance");
+    assert_reference(1e30 + 5e17, "1e30", "relative acceptance");
+}
+
+#[test]
+fn reference_validator_rejects_missing_extra_duplicate_and_reordered_rows() {
+    let (rows, reference) = synthetic_parser_fixture();
+    let lines: Vec<_> = reference.lines().collect();
+    for invalid in [
+        String::new(),
+        reference.replacen("probe_id", "other_id", 1),
+        lines[..lines.len() - 1].join("\n"),
+        format!("{reference}{}\n", lines[1]),
+        format!("{reference}\n"),
+    ] {
+        assert_parser_rejects(&rows, &invalid, &["synthetic_error"]);
+    }
+    let mut duplicate = lines.clone();
+    duplicate[2] = duplicate[1];
+    assert_parser_rejects(&rows, &duplicate.join("\n"), &["synthetic_error"]);
+    for (left, right) in [(1, 2), (1, 3), (4, 5)] {
+        let mut reordered = lines.clone();
+        reordered.swap(left, right);
+        assert_parser_rejects(&rows, &reordered.join("\n"), &["synthetic_error"]);
+    }
+}
+
+#[test]
+fn reference_validator_rejects_schema_identity_status_mask_and_numeric_mutations() {
+    let (rows, reference) = synthetic_parser_fixture();
+    for (line, column, replacement) in [
+        (1, 0, "other_case"),
+        (1, 1, "B"),
+        (1, 2, "other_probe"),
+        (1, 3, "error"),
+        (1, 3, "held"),
+        (1, 4, "NA"),
+        (1, 5, "0"),
+        (1, 4, "NaN"),
+        (1, 4, "inf"),
+        (1, 4, "not_a_number"),
+        (1, 8, "2"),
+        (1, 8, "1"),
+        (1, 9, "0.5"),
+        (1, 10, "NA"),
+        (1, 11, "0.998"),
+        (4, 3, "ok"),
+        (4, 4, "2"),
+        (4, 8, "1"),
+        (4, 11, "0"),
+    ] {
+        let mut cells: Vec<Vec<_>> = reference
+            .lines()
+            .map(|row| row.split('\t').collect())
+            .collect();
+        cells[line][column] = replacement;
+        let invalid = cells
+            .iter()
+            .map(|row| row.join("\t"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert_parser_rejects(&rows, &invalid, &["synthetic_error"]);
+    }
+    for extra in [false, true] {
+        let mut cells: Vec<Vec<_>> = reference
+            .lines()
+            .map(|row| row.split('\t').collect())
+            .collect();
+        if extra {
+            cells[1].push("extra");
+        } else {
+            let _ = cells[1].pop();
+        }
+        let invalid = cells
+            .iter()
+            .map(|row| row.join("\t"))
+            .collect::<Vec<_>>()
+            .join("\n");
+        assert_parser_rejects(&rows, &invalid, &["synthetic_error"]);
+    }
+}
+
+#[test]
+fn reference_validator_rejects_incomplete_or_inconsistent_input_families() {
+    let (rows, reference) = synthetic_parser_fixture();
+    assert_parser_rejects(&[], &reference, &["synthetic_error"]);
+    assert_parser_rejects(&rows, &reference, &[]);
+    assert_parser_rejects(&rows, &reference, &["absent_error"]);
+    assert_parser_rejects(&rows, &reference, &["synthetic_error", "synthetic_error"]);
+    for mutation in 0..6 {
+        let mut invalid = rows.clone();
+        match mutation {
+            0 => invalid[1].id = invalid[0].id.clone(),
+            1 => invalid[0].case.clear(),
+            2 => invalid[0].id.clear(),
+            3 => invalid[1].stage = "B".into(),
+            4 => invalid[1].threshold = 0.5,
+            _ => invalid[1].offset = 0.0,
+        }
+        assert_parser_rejects(&invalid, &reference, &["synthetic_error"]);
+    }
+    let mut interleaved = rows.clone();
+    interleaved.swap(1, 2);
+    let mut lines: Vec<_> = reference.lines().collect();
+    lines.swap(2, 3);
+    assert_parser_rejects(&interleaved, &lines.join("\n"), &["synthetic_error"]);
+}
+
+#[test]
+fn reference_numeric_rule_rejects_nonfinite_and_outside_fixed_tolerance_values() {
+    for (actual, expected) in [
+        (f64::INFINITY, "1"),
+        (1.0, "inf"),
+        (1.0, "NaN"),
+        (0.0, "2e-12"),
+        (1e30 + 2e18, "1e30"),
+    ] {
+        assert!(
+            std::panic::catch_unwind(|| assert_reference(actual, expected, "mutation")).is_err()
+        );
     }
 }
