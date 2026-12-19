@@ -126,8 +126,9 @@ fn resolve<'a>(
                 (Some(_), None) => {
                     // Check if simple version exists (phase mismatch)
                     if let Some(pair) = pair {
-                        let simple_key = pair.join("/");
-                        if rows.contains_key(&simple_key) {
+                        let mut unphased = pair;
+                        unphased.sort_unstable();
+                        if rows.contains_key(&unphased.join("/")) {
                             "unsupported"
                         } else {
                             "unmapped"
@@ -149,8 +150,10 @@ fn resolve<'a>(
                 (Some(_), None) => {
                     // Check if phased version exists (phase mismatch)
                     if let Some(pair) = pair {
-                        let phased_key = pair.join("|");
-                        if rows.contains_key(&phased_key) {
+                        let reversed = [pair[1], pair[0]];
+                        if rows.contains_key(&pair.join("|"))
+                            || rows.contains_key(&reversed.join("|"))
+                        {
                             "unsupported"
                         } else {
                             "unmapped"
@@ -166,6 +169,29 @@ fn resolve<'a>(
         }
         None => ("unsupported", None),
     }
+}
+
+fn phased_replay_matches(rows: &BTreeMap<String, (Row, DiplotypeKind)>, row: &Row) -> usize {
+    let Some(pair) = parse_phased(&row.diplotype) else {
+        return 0;
+    };
+    let reversed = [pair[1], pair[0]].join("|");
+    let (status, found) = resolve(rows, &row.diplotype);
+    let exact = status == "phased_match" && found.is_some_and(|found| std::ptr::eq(found, row));
+    let (status, found) = resolve(rows, &reversed);
+    let reverse = if let Some((expected, DiplotypeKind::Phased)) = rows.get(&reversed) {
+        status == "phased_match" && found.is_some_and(|found| std::ptr::eq(found, expected))
+    } else {
+        let mut unphased = pair;
+        unphased.sort_unstable();
+        let expected_status = if rows.contains_key(&unphased.join("/")) {
+            "unsupported"
+        } else {
+            "unmapped"
+        };
+        status == expected_status && found.is_none()
+    };
+    usize::from(exact) + usize::from(reverse)
 }
 
 fn process_single_reference(
@@ -329,17 +355,7 @@ fn corpus_replay(manifest_path: &PathBuf) -> Result<Value, Box<dyn std::error::E
             .sum::<usize>()
             + phased_rows
                 .iter()
-                .map(|(row, _)| {
-                    let reversed = row.diplotype.split('|').rev().collect::<Vec<_>>().join("|");
-                    [row.diplotype.as_str(), reversed.as_str()]
-                        .into_iter()
-                        .filter(|query| {
-                            resolve(&rows, query)
-                                .1
-                                .is_some_and(|found| std::ptr::eq(found, row))
-                        })
-                        .count()
-                })
+                .map(|(row, _)| phased_replay_matches(&rows, row))
                 .sum::<usize>();
         total_matching_lookups += gene_matching_lookups;
 
@@ -471,17 +487,7 @@ fn lookup(args: Args) -> Result<Value, Box<dyn std::error::Error>> {
             .sum::<usize>()
             + phased_rows
                 .iter()
-                .map(|(row, _)| {
-                    let reversed = row.diplotype.split('|').rev().collect::<Vec<_>>().join("|");
-                    [row.diplotype.as_str(), reversed.as_str()]
-                        .into_iter()
-                        .filter(|query| {
-                            resolve(&rows, query)
-                                .1
-                                .is_some_and(|found| std::ptr::eq(found, row))
-                        })
-                        .count()
-                })
+                .map(|(row, _)| phased_replay_matches(&rows, row))
                 .sum::<usize>();
         let expected_lookups = simple_rows.len() * 2 + phased_rows.len() * 2;
         return Ok(json!({

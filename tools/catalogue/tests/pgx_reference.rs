@@ -210,6 +210,80 @@ fn phased_diplotype_parsing_and_resolution() {
 }
 
 #[test]
+fn phased_replay_checks_exact_and_reversed_expected_results() {
+    let root = std::env::temp_dir().join(format!(
+        "pgx-phase-replay-{}-{}",
+        std::process::id(),
+        SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap()
+            .as_nanos()
+    ));
+    fs::create_dir(&root).unwrap();
+    let path = root.join("reference.json");
+    let manifest_path = root.join("manifest.json");
+    let mut table = json!({
+        "gene": "CYP2D6",
+        "version": "invented-test-v1",
+        "diplotypes": [
+            {"diplotype":"*1|*2","diplotypekey":{"*1":1,"*2":1},"phenotype":"Phase A"},
+            {"diplotype":"*2|*1","diplotypekey":{"*1":1,"*2":1},"phenotype":"Phase B"},
+            {"diplotype":"*1|*3","diplotypekey":{"*1":1,"*3":1},"phenotype":"Phase C"},
+            {"diplotype":"*1|*4","diplotypekey":{"*1":1,"*4":1},"phenotype":"Phase D"},
+            {"diplotype":"*1/*4","diplotypekey":{"*1":1,"*4":1},"phenotype":"Unphased"}
+        ]
+    });
+    for omit_reverse in [false, true] {
+        if omit_reverse {
+            table["diplotypes"].as_array_mut().unwrap().remove(1);
+        }
+        let data = serde_json::to_vec(&table).unwrap();
+        fs::write(&path, &data).unwrap();
+        let digest = hash(&data);
+        let expected = if omit_reverse { 8 } else { 10 };
+        let output = Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+            .arg("--reference")
+            .arg(&path)
+            .args([
+                "--sha256",
+                &digest,
+                "--source-version",
+                "invented-test-v1",
+                "--gene",
+                "CYP2D6",
+                "--replay",
+            ])
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(report["expected_lookups"], expected);
+        assert_eq!(report["matching_lookups"], expected);
+        assert_eq!(report["mismatches"], 0);
+        let manifest = json!({
+            "schema_version": 1,
+            "entries": [
+                {"gene":"CYP2D6","version":"invented-test-v1",
+                 "reference_path":path,"expected_sha256":digest}
+            ]
+        });
+        fs::write(&manifest_path, serde_json::to_vec(&manifest).unwrap()).unwrap();
+        let output = Command::new(env!("CARGO_BIN_EXE_pgx-reference"))
+            .arg("--corpus-replay")
+            .arg(&manifest_path)
+            .output()
+            .unwrap();
+        assert!(output.status.success());
+        let report: Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert_eq!(report["total_expected_lookups"], expected);
+        assert_eq!(report["total_matching_lookups"], expected);
+        assert_eq!(report["total_mismatches"], 0);
+        assert_eq!(report["analysis_admitted"], false);
+    }
+    fs::remove_dir_all(root).unwrap();
+}
+
+#[test]
 fn replay_checks_complete_simple_tables_without_extending_single_call_scope() {
     let root = std::env::temp_dir().join(format!(
         "pgx-replay-{}-{}",
