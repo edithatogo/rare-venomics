@@ -9,8 +9,8 @@
   "source_bindings": [
     {
       "path": "scripts/proteomexchange_source_inventory.py",
-      "size_bytes": 19422,
-      "sha256": "98361cbdc8fbdfce180b25ca5418dfe2005303f01acd50c8f123c4e0fa7c90e8"
+      "size_bytes": 19406,
+      "sha256": "fffc326e515b97de28c684e3b0e19f1a649ab967e432d7168dbd8aa5718f44d5"
     },
     {
       "path": "scripts/tests/test_proteomexchange_source_inventory.py",
@@ -100,7 +100,7 @@
     "hosted_test_outcome": null
   },
   "pending_receiving": [
-    "Normal hosted formatting, lint, type, test and installed-hook qualification of the integrated candidate.",
+    "Normal hosted formatting, lint, type, test and installed-hook qualification of the corrected exact integrated candidate. The preceding candidate's43/44 result remains failed.",
     "Actual default-off manual current-main receiving of original metadata bytes, exact projection match, source-bound receipt and cleanup.",
     "Separate review and implementation are required for any current iProX enumeration, source-file size/checksum identity, source payload retention or source-specific rights."
   ],
@@ -216,6 +216,106 @@
     "rendered_projection_bytes": 6974,
     "rendered_projection_sha256": "790b23bb4092a01b540f435a373026d68f29444358714afa9277f80e5bec7093",
     "repository_execution": false,
-    "new_tests_executed": false
+    "new_tests_executed": false,
+    "formatter_successor_reviewed": "a7b72e06df672822e865b6273154f596fe9af9fe",
+    "corrected_candidate_repository_execution": false
+  },
+  "preceding_source_review": {
+    "git_blob": "d3e1c4778b9cc22714e5676180db0334427c691e",
+    "bytes": 10915,
+    "sha256": "fe4df39f29e5715e2b1fc3001dc520ab34d62c7d5393810be336dd4f8d4075c5",
+    "retained_in_git_history": true
+  },
+  "preceding_hosted_candidate_receiving": {
+    "candidate": "b4cb48d8b15aef18ce7407e2ae1488f1e7d4279f",
+    "tree": "70b46b40b04e3e564f8e8e9cab223f0768a8ba35",
+    "tested_merge": "1186b76683635f2923486358d85285a0d2da3a71",
+    "base": "2155dc54ce05de66be60346133ea51a4d60a220b",
+    "run": 50520097883,
+    "attempt": 1,
+    "job": 155883346297,
+    "conclusion": "failure",
+    "completed_at": "2026-12-19T18:03:32.964242Z",
+    "verification_scope": "full",
+    "passed": 43,
+    "total": 44,
+    "failed_checks": [
+      "python-format"
+    ],
+    "not_applicable_checks": [],
+    "expected_staged_paths": 7,
+    "source_tree_sha256": "ae3b682bb9fe7ad382ccd3433aa76a36ae79fd13c8d3e35dd7f85a87d29f94b7",
+    "receipt_source_revision": "2155dc54ce05de66be60346133ea51a4d60a220b",
+    "receipt_source_explanation": "Native workflow soft-resets to base and verifies the staged PR tree; independent checkout log binds tested merge1186.",
+    "successful_native_hook_receipt": false,
+    "clean_main_receiving": false,
+    "artifact": {
+      "id": 17323540053,
+      "bytes": 483061,
+      "sha256": "e2ff3c3e0a784de77d18c1792c239ad6017c47c02b96a13a7022717f3f89c10b",
+      "members": 63,
+      "expanded_bytes": 5173246,
+      "full_hash_and_crc_verified": true
+    },
+    "receipt": {
+      "bytes": 18640,
+      "sha256": "9dc4eee457b6ecf182c4380056efdd02b60d6184d06a94659c7bdbb846a13a16"
+    },
+    "test_receiving": {
+      "new_test_names": 32,
+      "unique": true,
+      "all_passed": true,
+      "harness_tests": 2783,
+      "harness_skips": 5,
+      "additional_tests": [
+        12,
+        16
+      ],
+      "harness_log": {
+        "bytes": 486059,
+        "sha256": "0a4444e6a92d4355f741027db1ffc36e75f5a541c02caeeafc531b75e131dc52"
+      },
+      "line_coverage": 0.9905,
+      "branch_coverage": 0.9167,
+      "branch_sensitive_diff_covered": 206,
+      "branch_sensitive_diff_lines": 210,
+      "branch_sensitive_diff_percent": 98.1,
+      "uncovered_diff_lines": [
+        196,
+        197,
+        509,
+        510
+      ],
+      "lint": "pass",
+      "type_errors": 0,
+      "type_warnings": 0,
+      "type_information": 0,
+      "formatted_unchanged_files": 406,
+      "format_files_requiring_change": 1
+    },
+    "received_by": "/root/pr442_strict_receiving"
+  },
+  "formatter_only_correction": {
+    "contributor": "pr442_strict_receiving",
+    "commit": "a7b72e06df672822e865b6273154f596fe9af9fe",
+    "parent": "b4cb48d8b15aef18ce7407e2ae1488f1e7d4279f",
+    "source_blob": "e028e1b54d3fbfdbbfc506374eb9d91f3bd009df",
+    "changed_paths": [
+      "scripts/proteomexchange_source_inventory.py"
+    ],
+    "demonstrated_formatter_joins": 2,
+    "code_tokens_and_behavior_changed": false,
+    "tests_changed": false,
+    "gates_changed": false,
+    "local_execution": false,
+    "independent_review": {
+      "reviewer": "p1_lake_graph_engine",
+      "kind": "separate_agent_not_human",
+      "literal_replacements_reproduce_source": true,
+      "inverse_reproduces_failed_candidate_source": true,
+      "operators_literals_evaluation_order_and_messages_unchanged": true,
+      "size_and_sha256_independently_verified": true
+    },
+    "corrected_candidate_hosted_qualification_complete": false
   }
 }
