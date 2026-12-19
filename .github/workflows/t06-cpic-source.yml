@@ -9,6 +9,7 @@ on:
       - 'tools/catalogue/tests/pgx_reference.rs'
       - 'scripts/pgx_reference_compare.jq'
       - 'research/registries/t06-cpic-corpus-pins-2026-12-06.json'
+      - 'research/registries/t06-cpic-corpus-pins-2026-12-19.json'
       - 'scripts/pgx_cpic_catalogue.jq'
       - 'scripts/pgx_cpic_corpus.sh'
       - 'scripts/pgx_cpic_fidelity.sh'
@@ -490,9 +491,11 @@ jobs:
           export CARGO_TARGET_DIR="$RUNNER_TEMP/t06-corpus-target"
           cargo +1.95.0 test --locked --manifest-path tools/catalogue/Cargo.toml --test pgx_reference
           cargo +1.95.0 build --locked --manifest-path tools/catalogue/Cargo.toml --bin pgx-reference
-          PGX_REFERENCE_BINARY="$CARGO_TARGET_DIR/debug/pgx-reference" bash scripts/pgx_cpic_corpus.sh "$RUNNER_TEMP/t06-cpic-corpus.json"
-          jq -e --slurpfile pins research/registries/t06-cpic-corpus-pins-2026-12-06.json '
-            ([.files[]|select(.status=="reference_bytes_observed_not_admitted")|.id]|sort)
+          PGX_REFERENCE_BINARY="$CARGO_TARGET_DIR/debug/pgx-reference" bash scripts/pgx_cpic_corpus.sh "$RUNNER_TEMP/t06-cpic-corpus.json" 2026-12-11
+          jq -e --slurpfile pins research/registries/t06-cpic-corpus-pins-2026-12-19.json '
+            .pin_edition == $pins[0].edition
+            and .scientific_acceptance == false and .publication == false
+            and ([.files[]|select(.status=="reference_bytes_observed_not_admitted")|.id]|sort)
               == ([$pins[0].files[]|select(.status=="reference_bytes_observed_not_admitted")|.id]|sort)
             and all(.files[]|select(.status=="reference_bytes_observed_not_admitted");
               .reference_fidelity.status=="exact_reference_agreement"

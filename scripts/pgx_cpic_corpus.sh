@@ -7,9 +7,15 @@ receipt=$1
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
 api='https://api.cpicpgx.org/v1/file_status'
-pins="$root/research/registries/t06-cpic-corpus-pins-2026-12-06.json"
+edition="${2:-2026-10-26}"
+case "$edition" in
+  2026-10-26) pins="$root/research/registries/t06-cpic-corpus-pins-2026-12-06.json" ;;
+  2026-12-11) pins="$root/research/registries/t06-cpic-corpus-pins-2026-12-19.json" ;;
+  *) echo "Unknown pinned corpus edition" >&2; exit 2 ;;
+esac
 jq -n --arg revision "$GITHUB_SHA" --arg date "$(date -u +%FT%TZ)" --arg api "$api" \
-  '{schema_version:1,status:"held_catalogue",source_revision:$revision,retrieved_at:$date,api:$api,publication:false,scientific_acceptance:false,live_database_version_unverified:true,pages:[],files:[]}' > "$receipt"
+  --arg edition "$edition" --arg pin_hash "$(sha256sum "$pins" | cut -d ' ' -f 1)" \
+  '{schema_version:1,status:"held_catalogue",source_revision:$revision,retrieved_at:$date,api:$api,pin_edition:$edition,pin_register_sha256:$pin_hash,publication:false,scientific_acceptance:false,live_database_version_unverified:true,pages:[],files:[]}' > "$receipt"
 offset=0
 total=0
 pages=0
@@ -92,7 +98,7 @@ PY
         .latest_change == $item.latest_change and .size_bytes == $result[0].size_bytes and
         .sha256 == $result[0].sha256)
     ' "$pins" >/dev/null; then
-      PYTHONPATH="$root/scripts" python3 - "$path" "$work/file.json" "$(jq -er '.gene' <<< "$item")" "$work/literal-reference.json" <<'PYPROFILE'
+      PYTHONPATH="$root/scripts" python3 - "$path" "$work/file.json" "$(jq -er '.gene' <<< "$item")" "$work/literal-reference.json" "$edition" <<'PYPROFILE'
 import json
 import sys
 import xml.etree.ElementTree as ET
@@ -107,6 +113,7 @@ from pgx_workbook_reference import profile_diplotypes
 source, output = map(Path, sys.argv[1:3])
 gene = sys.argv[3]
 literal_reference = Path(sys.argv[4])
+edition = sys.argv[5]
 result = json.loads(output.read_text())
 try:
     with zipfile.ZipFile(source) as book:
@@ -133,7 +140,6 @@ try:
         if not any(profile[field] for field in (
             "missing_pairs", "invalid_label_rows", "unexpected_column_rows", "noncontiguous_rows"
         )):
-            edition = "2026-10-26"  # fixed observed pin-register edition
             literal_reference.write_text(json.dumps({
                 "gene": gene, "version": edition,
                 "rows": [{"diplotype": row.get(1), "source_label": row.get(3)}
@@ -151,7 +157,7 @@ PYPROFILE
         .source_profile.status == "held_non_simple_or_invalid_shape"
       ' "$work/file.json" >/dev/null; then
         # A failed primary request or comparison leaves a scoped disposition, not a successful result.
-        if ! bash "$root/scripts/pgx_cpic_fidelity.sh" "$(jq -er '.gene' <<< "$item")" '2026-10-26' \
+        if ! bash "$root/scripts/pgx_cpic_fidelity.sh" "$(jq -er '.gene' <<< "$item")" "$edition" \
           "$work/literal-reference.json" "$work/fidelity.json"; then
           echo "Primary comparison held for artifact $id" >&2
         fi
@@ -161,7 +167,7 @@ PYPROFILE
         jq --slurpfile fidelity "$work/fidelity.json" '.reference_fidelity=$fidelity[0]' \
           "$work/file.json" > "$work/profile.json"
         mv "$work/profile.json" "$work/file.json"
-        if ! bash "$root/scripts/pgx_cpic_native_replay.sh" "$(jq -er '.gene' <<< "$item")" '2026-10-26' \
+        if ! bash "$root/scripts/pgx_cpic_native_replay.sh" "$(jq -er '.gene' <<< "$item")" "$edition" \
           "$work/literal-reference.json" "$work/fidelity.json" "${PGX_REFERENCE_BINARY:-}" "$work/native-replay.json"; then
           echo "Native reference replay held for artifact $id" >&2
         fi
