@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-19",
+  "scope": "public_AIHW_Silver_and_complete_metadata_reconciliation",
+  "status": "candidate_requires_hosted_and_receiving_qualification",
+  "baseline": {
+    "pull_request": 429,
+    "source_revision": "cad6341686a0e2ec1d633c6c068c527fbc6c1642",
+    "qualifier_sha256": "3f9619c6fef126aa795bcfccf6c17460ce9be06d557e8c72190a171c17829a09"
+  },
+  "contributions": {
+    "silver": "85836334a61a93b3b8bd7a8cf778729b3e532434",
+    "graph": "82188802df64771201268f252cdd83cff91786cb",
+    "factorial_and_workflows": "d2bfe96176f691390236c96eb1158705996dfb1c",
+    "silver_publisher": "ceba995309ec9e3f7722ffc5a7c3c7620e2d634e"
+  },
+  "source_reviews": [
+    {
+      "reviewer": "/root/p1_lake_graph_engine",
+      "component": "bounded_silver_publisher",
+      "decision": "accepted_after_receipt_and_remote_contract_corrections",
+      "mode": "source_only",
+      "tests_observed": false
+    }
+  ],
+  "tests_observed": false,
+  "publication_observed": false,
+  "remote_query_observed": false,
+  "new_scientific_admission": false,
+  "human_peer_review": false,
+  "publisher_activation": "awaiting_serial_release_of_T07_workflow_reservation"
+}

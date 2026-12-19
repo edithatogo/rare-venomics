@@ -4,64 +4,194 @@
   "uri_template": "hf://datasets/{hub_repository}/silver/{modality}/{dataset_id}/{table}.parquet",
   "duckdb_read_template": "SELECT * FROM read_parquet('{uri}') LIMIT 100",
   "column_types": {
-    "dataset_id": "string", "sample_id": "string", "probe_id": "string",
-    "gene_symbol": "string", "gene_id": "string", "beta_value": "float64",
-    "normalized_count": "float64", "tissue": "string", "condition": "string",
-    "batch": "string", "platform": "string", "peptide_id": "string",
-    "intensity": "float64", "uniprot_accession": "string", "taxon_id": "string",
-    "venom_gland_flag": "bool", "cohort_id": "string", "phenotype_id": "string",
-    "count": "int64", "denominator": "int64", "outcome_scope": "string",
-    "star_allele": "string", "drug_id": "string", "cpic_level": "string",
-    "edition": "string", "guideline_url": "string", "genome_build": "string",
-    "mapping_status": "string", "entity_id": "string"
+    "dataset_id": "string",
+    "sample_id": "string",
+    "probe_id": "string",
+    "gene_symbol": "string",
+    "gene_id": "string",
+    "beta_value": "float64",
+    "normalized_count": "float64",
+    "tissue": "string",
+    "condition": "string",
+    "batch": "string",
+    "platform": "string",
+    "peptide_id": "string",
+    "intensity": "float64",
+    "uniprot_accession": "string",
+    "taxon_id": "string",
+    "venom_gland_flag": "bool",
+    "cohort_id": "string",
+    "phenotype_id": "string",
+    "count": "int64",
+    "denominator": "int64",
+    "outcome_scope": "string",
+    "star_allele": "string",
+    "drug_id": "string",
+    "cpic_level": "string",
+    "edition": "string",
+    "guideline_url": "string",
+    "genome_build": "string",
+    "mapping_status": "string",
+    "entity_id": "string",
+    "source_sheet": "string",
+    "source_cell": "string",
+    "source_label": "string",
+    "source_sha256": "string"
   },
   "modalities": {
     "methylation": {
-      "required_columns": ["dataset_id", "sample_id", "probe_id", "beta_value", "gene_symbol"],
+      "required_columns": [
+        "dataset_id",
+        "sample_id",
+        "probe_id",
+        "beta_value",
+        "gene_symbol"
+      ],
       "feature_id_column": "probe_id",
-      "feature_map_columns": ["dataset_id", "probe_id", "genome_build", "mapping_status", "entity_id", "gene_symbol"],
-      "units": {"beta_value": "fraction"},
+      "feature_map_columns": [
+        "dataset_id",
+        "probe_id",
+        "genome_build",
+        "mapping_status",
+        "entity_id",
+        "gene_symbol"
+      ],
+      "units": {
+        "beta_value": "fraction"
+      },
       "anchor_entity_type": "gene",
-      "sample_metadata_columns": ["dataset_id", "sample_id", "tissue", "condition", "batch"],
+      "sample_metadata_columns": [
+        "dataset_id",
+        "sample_id",
+        "tissue",
+        "condition",
+        "batch"
+      ],
       "embed_raw_matrix_in_graph": false
     },
     "expression": {
-      "required_columns": ["dataset_id", "sample_id", "gene_id", "normalized_count", "gene_symbol"],
+      "required_columns": [
+        "dataset_id",
+        "sample_id",
+        "gene_id",
+        "normalized_count",
+        "gene_symbol"
+      ],
       "feature_id_column": "gene_id",
       "anchor_entity_type": "gene",
-      "sample_metadata_columns": ["dataset_id", "sample_id", "tissue", "condition", "platform"],
+      "sample_metadata_columns": [
+        "dataset_id",
+        "sample_id",
+        "tissue",
+        "condition",
+        "platform"
+      ],
       "embed_raw_matrix_in_graph": false
     },
     "proteomics": {
-      "required_columns": ["dataset_id", "sample_id", "peptide_id", "intensity", "uniprot_accession"],
+      "required_columns": [
+        "dataset_id",
+        "sample_id",
+        "peptide_id",
+        "intensity",
+        "uniprot_accession"
+      ],
       "feature_id_column": "peptide_id",
       "anchor_entity_type": "protein",
-      "sample_metadata_columns": ["dataset_id", "sample_id", "taxon_id", "venom_gland_flag"],
+      "sample_metadata_columns": [
+        "dataset_id",
+        "sample_id",
+        "taxon_id",
+        "venom_gland_flag"
+      ],
       "embed_raw_matrix_in_graph": false
     },
     "clinical_aggregate": {
-      "required_columns": ["dataset_id", "cohort_id", "phenotype_id", "count", "denominator"],
+      "required_columns": [
+        "dataset_id",
+        "cohort_id",
+        "phenotype_id",
+        "count",
+        "denominator"
+      ],
       "feature_id_column": "phenotype_id",
       "anchor_entity_type": "phenotype",
-      "sample_metadata_columns": ["dataset_id", "cohort_id", "taxon_id", "outcome_scope"],
-      "embed_raw_matrix_in_graph": false
+      "sample_metadata_columns": [
+        "dataset_id",
+        "cohort_id",
+        "taxon_id",
+        "outcome_scope"
+      ],
+      "embed_raw_matrix_in_graph": false,
+      "feature_map_columns": [
+        "dataset_id",
+        "phenotype_id",
+        "entity_id",
+        "mapping_status",
+        "source_sheet",
+        "source_cell",
+        "source_label",
+        "source_sha256"
+      ],
+      "nullable_columns": {
+        "sample_metadata_columns": [
+          "taxon_id"
+        ],
+        "feature_map_columns": [
+          "entity_id"
+        ]
+      },
+      "units": {
+        "count": "published_source_cases",
+        "denominator": "same_source_population_and_period"
+      }
     },
     "pgx_reference": {
-      "required_columns": ["dataset_id", "star_allele", "gene_symbol", "drug_id", "cpic_level"],
+      "required_columns": [
+        "dataset_id",
+        "star_allele",
+        "gene_symbol",
+        "drug_id",
+        "cpic_level"
+      ],
       "feature_id_column": "star_allele",
       "anchor_entity_type": "drug_toxin",
-      "sample_metadata_columns": ["dataset_id", "edition", "guideline_url"],
+      "sample_metadata_columns": [
+        "dataset_id",
+        "edition",
+        "guideline_url"
+      ],
       "embed_raw_matrix_in_graph": false
     }
   },
   "anchor_ontologies": {
-    "gene": ["HGNC", "Ensembl"],
-    "protein": ["UniProt"],
-    "pathway": ["Reactome", "GO"],
-    "disease": ["MONDO"],
-    "phenotype": ["HPO"],
-    "tissue": ["Uberon", "CL"],
-    "taxon": ["NCBITaxon"],
-    "drug_toxin": ["ChEMBL", "CPIC"]
+    "gene": [
+      "HGNC",
+      "Ensembl"
+    ],
+    "protein": [
+      "UniProt"
+    ],
+    "pathway": [
+      "Reactome",
+      "GO"
+    ],
+    "disease": [
+      "MONDO"
+    ],
+    "phenotype": [
+      "HPO"
+    ],
+    "tissue": [
+      "Uberon",
+      "CL"
+    ],
+    "taxon": [
+      "NCBITaxon"
+    ],
+    "drug_toxin": [
+      "ChEMBL",
+      "CPIC"
+    ]
   }
 }

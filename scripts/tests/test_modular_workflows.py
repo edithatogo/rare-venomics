@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import hashlib
+import json
 import os
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -18,6 +20,8 @@ if str(ROOT / "scripts") not in sys.path:
 
 import a02_supply_chain_audit as a02  # noqa: E402
 import a07_ops_telemetry_audit as a07  # noqa: E402
+import factorial_pipeline as fp  # noqa: E402
+import layered_hybrid_graphrag as lhg  # noqa: E402
 
 MODULAR_WORKFLOWS = (
     ".github/workflows/reusable-discovery-intake.yml",
@@ -83,12 +87,16 @@ class TestModularWorkflows(unittest.TestCase):
             path.parent.mkdir(parents=True)
             payload = b'{"synthetic":true}\n'
             path.write_bytes(payload)
+            plan = path.with_name("factorial-plan.json")
+            plan_payload = b'{"synthetic_plan":true}\n'
+            plan.write_bytes(plan_payload)
             env = {
                 **os.environ,
                 "DRY_RUN": "true",
                 "GITHUB_SHA": "a" * 40,
                 "SOURCE_REVISION": "a" * 40,
                 "EXPECTED_SHA256": hashlib.sha256(payload).hexdigest(),
+                "EXPECTED_PLAN_SHA256": hashlib.sha256(plan_payload).hexdigest(),
             }
 
             def receive(**changes: str) -> int:
@@ -101,6 +109,17 @@ class TestModularWorkflows(unittest.TestCase):
                 ).returncode
 
             self.assertEqual(receive(), 0)
+            self.assertNotEqual(receive(EXPECTED_PLAN_SHA256="bad"), 0)
+            plan.write_bytes(b"changed plan")
+            self.assertNotEqual(receive(), 0)
+            plan.unlink()
+            self.assertNotEqual(receive(), 0)
+            other_plan = Path(tmp) / "other-plan.json"
+            other_plan.write_bytes(plan_payload)
+            plan.symlink_to(other_plan)
+            self.assertNotEqual(receive(), 0)
+            plan.unlink()
+            plan.write_bytes(plan_payload)
             self.assertNotEqual(receive(DRY_RUN="false"), 0)
             self.assertNotEqual(receive(SOURCE_REVISION="b" * 40), 0)
             self.assertNotEqual(receive(EXPECTED_SHA256="bad"), 0)
@@ -128,6 +147,153 @@ class TestModularWorkflows(unittest.TestCase):
         self.assertIn("needs: discovery", orch)
         self.assertIn("needs: silver", orch)
         self.assertIn("needs: graphrag", orch)
+
+    @staticmethod
+    def workflow_script(name: str, step: str) -> str:
+        workflow = (ROOT / ".github/workflows" / name).read_text(encoding="utf-8")
+        block = workflow.split("      - name: " + step + "\n", 1)[1]
+        block = block.split("\n      - ", 1)[0]
+        return textwrap.dedent(block.split("        run: |\n", 1)[1])
+
+    def test_complete_matrix_handoff_uses_one_locked_runtime_and_keeps_attempts(self):
+        graph = (ROOT / ".github/workflows/reusable-graphrag-build.yml").read_text()
+        analysis = (ROOT / ".github/workflows/reusable-analysis-tranche.yml").read_text()
+        orchestrator = (ROOT / ".github/workflows/medallion-graphrag-orchestrator.yml").read_text()
+        self.assertIn("factorial_pipeline.py plan --snapshot", graph)
+        self.assertIn("factorial_pipeline.py matrix --snapshot", graph)
+        self.assertIn("factorial_pipeline.py consumer-intents", graph)
+        self.assertIn("github.repository_id == '1467227964'", graph)
+        self.assertIn("github.ref == 'refs/heads/main'", graph)
+        self.assertIn(
+            "(github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')",
+            graph,
+        )
+        self.assertEqual(graph.count("factorial_pipeline.py receive-result"), 2)
+        self.assertIn("--receiver vit --hub-revision 0471b1d2822a939a3de088d9f62f6a77e24e07b5", graph)
+        self.assertIn("layered_hybrid_graphrag.py merge-received", graph)
+        self.assertLess(graph.index("merge-received"), graph.index("factorial_pipeline.py plan"))
+        self.assertIn("matrix: ${{ fromJSON(needs.graphrag.outputs.matrix) }}", orchestrator)
+        self.assertIn("shard_index: ${{ matrix.shard_index }}", orchestrator)
+        self.assertNotIn("shard_index: '0'", orchestrator)
+        self.assertIn("max-parallel: 2", orchestrator)
+        self.assertIn("plan_sha256: ${{ needs.graphrag.outputs.plan-sha256 }}", orchestrator)
+        self.assertIn("--plan artifacts/medallion/factorial-plan.json", analysis)
+        self.assertIn('--attempt-id "run-$GITHUB_RUN_ID-attempt-$GITHUB_RUN_ATTEMPT"', analysis)
+        self.assertIn("--compact", analysis)
+        self.assertIn("pattern: medallion-tranche-receipt-*", orchestrator)
+        self.assertIn("merge-multiple: false", orchestrator)
+        self.assertIn("if: always() && needs.graphrag.result == 'success'", orchestrator)
+        self.assertIn("if: always() && steps.handoff.outcome == 'success'", orchestrator)
+        for workflow in (graph, analysis, orchestrator):
+            for line in workflow.splitlines():
+                if "uv run " in line:
+                    self.assertIn("--project tools/hf-release --frozen --python 3.15.2", line)
+
+    def test_workflow_reconciliation_retains_retries_and_fails_on_missing_receipts(self):
+        script = self.workflow_script(
+            "medallion-graphrag-orchestrator.yml",
+            "Reconcile all scheduled held failed and missing cells",
+        )
+        launch = (
+            "uv run --project tools/hf-release --frozen --python 3.15.2 python "
+            "scripts/factorial_pipeline.py"
+        )
+        self.assertIn(launch, script)
+        # Use this hosted test's already locked interpreter for the actual CLI.
+        script = script.replace(
+            launch, shlex.join([sys.executable, str(ROOT / "scripts/factorial_pipeline.py")])
+        )
+        snapshot = lhg.build_layered_graphrag(ROOT)
+        plan = fp.plan_factorial_cells(snapshot, fp.load_analysis_tranches(ROOT))
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            inputs = root / "artifacts/medallion"
+            inputs.mkdir(parents=True)
+            (inputs / "graphrag-snapshot.json").write_text(json.dumps(snapshot))
+            (inputs / "factorial-plan.json").write_text(json.dumps(plan))
+            destination = root / "runner/factorial-reconciliation"
+            receipt_paths = []
+            for index, shard in enumerate(plan["shards"]):
+                path = destination / "receipts" / f"shard-{index}" / "tranche-receipt.json"
+                path.parent.mkdir(parents=True)
+                report = fp.execute_shard(
+                    snapshot, plan, tranche_id=shard["tranche_id"],
+                    shard_index=shard["shard_index"], attempt_id="attempt-2",
+                    include_snapshot=False,
+                )
+                path.write_text(json.dumps(report))
+                receipt_paths.append(path)
+            first = plan["shards"][0]
+            failed_path = destination / "receipts/earlier-failed/tranche-receipt.json"
+            failed_path.parent.mkdir()
+            failed_path.write_text(json.dumps({
+                "schema_version": 1, "status": "failed",
+                "tranche_id": first["tranche_id"], "shard_index": first["shard_index"],
+                "attempt_id": "attempt-1", "plan_sha256": plan["plan_sha256"],
+                "graph_rev": plan["graph_rev"], "error_type": "OSError",
+                "scientific_admission": False,
+            }))
+
+            def receive():
+                return subprocess.run(
+                    ["bash", "-c", script], cwd=root,
+                    env={**os.environ, "RUNNER_TEMP": str(root / "runner")},
+                    capture_output=True, text=True, check=False,
+                )
+
+            result = receive()
+            self.assertEqual(result.returncode, 0, result.stderr)
+            final = destination / "reconciliation.json"
+            received = json.loads(final.read_text())
+            self.assertEqual(len(received["attempts"]), len(plan["shards"]) + 1)
+            self.assertTrue(any(row["status"] == "failed" for row in received["attempts"]))
+            self.assertEqual(sum(received["counts"].values()), plan["total_cells"])
+            self.assertFalse(received["scientific_admission"])
+            final.unlink()
+            receipt_paths[0].unlink()
+            failed_path.unlink()
+            result = receive()
+            self.assertNotEqual(result.returncode, 0)
+            received = json.loads(final.read_text())
+            self.assertFalse(received["all_shards_succeeded"])
+            self.assertEqual(received["counts"]["not_executed"], len(first["cell_ids"]))
+            self.assertEqual(received["counts"]["held"], plan["status_counts"]["held"])
+
+    def test_workflow_final_status_cannot_hide_a_missing_or_failed_reconciler(self):
+        script = self.workflow_script(
+            "medallion-graphrag-orchestrator.yml",
+            "Retain reconciliation status even when the receiver could not start",
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {
+                **os.environ, "RUNNER_TEMP": tmp, "GITHUB_RUN_ID": "123",
+                "GITHUB_RUN_ATTEMPT": "2", "GITHUB_SHA": "a" * 40,
+                "HANDOFF_OUTCOME": "success", "ATTEMPTS_OUTCOME": "success",
+                "RECONCILIATION_OUTCOME": "success", "EXPECTED_SHARD_COUNT": "2",
+            }
+            for changes, expected_status in (
+                ({}, "metadata_complete"),
+                ({"HANDOFF_OUTCOME": "failure"}, "incomplete"),
+                ({"RECONCILIATION_OUTCOME": "skipped"}, "incomplete"),
+                ({"RECONCILIATION_OUTCOME": "failure"}, "incomplete"),
+                ({"ATTEMPTS_OUTCOME": "failure"}, "incomplete"),
+                (
+                    {"ATTEMPTS_OUTCOME": "failure", "EXPECTED_SHARD_COUNT": "0"},
+                    "metadata_complete",
+                ),
+            ):
+                with self.subTest(changes=changes):
+                    result = subprocess.run(
+                        ["bash", "-c", script], env={**env, **changes},
+                        capture_output=True, check=False,
+                    )
+                    status = json.loads(
+                        (Path(tmp) / "factorial-reconciliation/workflow-status.json").read_text()
+                    )
+                    self.assertEqual(status["status"], expected_status)
+                    self.assertEqual(result.returncode == 0, expected_status == "metadata_complete")
+                    self.assertFalse(status["scientific_admission"])
+                    self.assertFalse(status["fresh_numerical_execution"])
 
 
 if __name__ == "__main__":

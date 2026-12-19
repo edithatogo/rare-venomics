@@ -146,20 +146,114 @@ jobs:
   analysis-tranche:
     name: Gated analysis tranche
     needs: graphrag
+    if: needs.graphrag.outputs.shard-count != '0'
     strategy:
       fail-fast: false
       max-parallel: 2
-      matrix:
-        tranche_id:
-          - methylation_cpg
-          - cross_layer_concordance
+      matrix: ${{ fromJSON(needs.graphrag.outputs.matrix) }}
     permissions:
       contents: read
     uses: $/.github/workflows/reusable-analysis-tranche.yml
     with:
       tranche_id: ${{ matrix.tranche_id }}
-      shard_index: '0'
+      shard_index: ${{ matrix.shard_index }}
       graph_artifact_id: ${{ needs.graphrag.outputs.artifact-id }}
       graph_sha256: ${{ needs.graphrag.outputs.payload-sha256 }}
+      plan_sha256: ${{ needs.graphrag.outputs.plan-sha256 }}
       graph_source_revision: ${{ needs.graphrag.outputs.source-revision }}
       dry_run: true
+
+  reconcile:
+    name: Reconcile every planned metadata cell
+    needs: [graphrag, analysis-tranche]
+    if: always() && needs.graphrag.result == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    outputs:
+      artifact-id: ${{ steps.upload.outputs.artifact-id }}
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          version: '0.13.15'
+          enable-cache: false
+      - name: Receive this run's exact graph and complete plan
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          artifact-ids: ${{ needs.graphrag.outputs.artifact-id }}
+          path: artifacts/medallion
+          merge-multiple: true
+      - name: Verify exact graph and plan for reconciliation
+        id: handoff
+        env:
+          EXPECTED_SHA256: ${{ needs.graphrag.outputs.payload-sha256 }}
+          EXPECTED_PLAN_SHA256: ${{ needs.graphrag.outputs.plan-sha256 }}
+          SOURCE_REVISION: ${{ needs.graphrag.outputs.source-revision }}
+        run: |
+          set -euo pipefail
+          test "$SOURCE_REVISION" = "$GITHUB_SHA"
+          [[ "$EXPECTED_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$EXPECTED_PLAN_SHA256" =~ ^[0-9a-f]{64}$ ]]
+          test -f artifacts/medallion/graphrag-snapshot.json
+          test ! -L artifacts/medallion/graphrag-snapshot.json
+          test -f artifacts/medallion/factorial-plan.json
+          test ! -L artifacts/medallion/factorial-plan.json
+          printf '%s  %s\n' "$EXPECTED_SHA256" artifacts/medallion/graphrag-snapshot.json | sha256sum --check --strict
+          printf '%s  %s\n' "$EXPECTED_PLAN_SHA256" artifacts/medallion/factorial-plan.json | sha256sum --check --strict
+      - name: Receive every same-run shard attempt without overwriting retries
+        id: attempts
+        continue-on-error: true
+        uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131  # v7.0.0
+        with:
+          pattern: medallion-tranche-receipt-*
+          path: ${{ runner.temp }}/factorial-reconciliation/receipts
+          merge-multiple: false
+      - name: Reconcile all scheduled held failed and missing cells
+        id: reconcile
+        if: always() && steps.handoff.outcome == 'success'
+        run: |
+          set -euo pipefail
+          destination="$RUNNER_TEMP/factorial-reconciliation"
+          mkdir -p "$destination/receipts"
+          receipts=()
+          while IFS= read -r -d '' path; do
+            receipts+=(--receipt "$path")
+          done < <(find "$destination/receipts" -type f -name tranche-receipt.json -print0 | sort -z)
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py reconcile --snapshot artifacts/medallion/graphrag-snapshot.json --plan artifacts/medallion/factorial-plan.json "${receipts[@]}" --out "$destination/reconciliation.json"
+      - name: Retain reconciliation status even when the receiver could not start
+        if: always()
+        env:
+          HANDOFF_OUTCOME: ${{ steps.handoff.outcome }}
+          ATTEMPTS_OUTCOME: ${{ steps.attempts.outcome }}
+          RECONCILIATION_OUTCOME: ${{ steps.reconcile.outcome }}
+          EXPECTED_SHARD_COUNT: ${{ needs.graphrag.outputs.shard-count }}
+        run: |
+          set -euo pipefail
+          destination="$RUNNER_TEMP/factorial-reconciliation"
+          mkdir -p "$destination"
+          status=incomplete
+          if [ "$HANDOFF_OUTCOME" = success ] && [ "$RECONCILIATION_OUTCOME" = success ]; then
+            if [ "$EXPECTED_SHARD_COUNT" = 0 ] || [ "$ATTEMPTS_OUTCOME" = success ]; then
+              status=metadata_complete
+            fi
+          fi
+          printf '{"schema_version":1,"record_type":"factorial_workflow_reconciliation","status":"%s","run_id":"%s","run_attempt":"%s","source_revision":"%s","handoff_outcome":"%s","attempts_download_outcome":"%s","reconciliation_outcome":"%s","scientific_admission":false,"fresh_numerical_execution":false}\n' "$status" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$GITHUB_SHA" "$HANDOFF_OUTCOME" "$ATTEMPTS_OUTCOME" "$RECONCILIATION_OUTCOME" > "$destination/workflow-status.json"
+          test "$status" = metadata_complete
+      - id: upload
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: medallion-factorial-reconciliation-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/factorial-reconciliation/
+          if-no-files-found: error
+          retention-days: 14

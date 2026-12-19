@@ -19,10 +19,19 @@ if str(SCRIPTS_DIR) not in sys.path:
 import dataset_backup_inventory as dbi  # noqa: E402
 import silver_feature_lake as sfl  # noqa: E402
 import study_graph_sources as sgs  # noqa: E402
+from experiment_pipeline import reject_constant, unique  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 EMBED_DIM = 32
 _TOKEN_RE = re.compile(r"[a-z0-9]+")
+HISTORICAL_VALIDATION_SCOPE = "structural_payload_only_requires_fixed_receiving"
+HISTORICAL_RELEASES = {
+    "first-results": "2026-12-11-venomics-first-results",
+    "vit": "2026-12-11-venomics-vit-results",
+}
+MAX_SNAPSHOT_BYTES = 16 * 1024 * 1024
+MAX_RECEIPT_BYTES = 256 * 1024
+MAX_RECEIVED_RESULTS = 16
 _GOLD_REQUIRED_FIELDS = (
     "cell_id",
     "tranche_id",
@@ -282,6 +291,8 @@ def build_layered_graphrag(root: Path = ROOT) -> dict[str, Any]:
             "schema_version": 1,
             "edges": [],
             "receipts": [],
+            "received_result_families": [],
+            "received_result_validation_scope": HISTORICAL_VALIDATION_SCOPE,
         },
     }
 
@@ -367,6 +378,171 @@ def _gold_records(
     return records
 
 
+def _is_digest(value: object, length: int = 64) -> bool:
+    return isinstance(value, str) and re.fullmatch(rf"[0-9a-f]{{{length}}}", value) is not None
+
+
+def _is_relative_object_path(value: object) -> bool:
+    return (
+        isinstance(value, str)
+        and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._/-]*", value) is not None
+        and not any(part in ("", ".", "..") for part in value.split("/"))
+    )
+
+
+def validate_historical_result(record: object) -> None:
+    """Check shape and payload integrity only; fixed receiving establishes scientific evidence."""
+    fields = {
+        "schema_version",
+        "record_type",
+        "receiver",
+        "release_id",
+        "source",
+        "registered_manifest",
+        "protocol_sha256",
+        "execution_sha256",
+        "n2_sha256",
+        "input_objects_sha256",
+        "output_family_sha256",
+        "outputs",
+        "family",
+        "result_scope",
+        "fresh_numerical_execution",
+        "scientific_admission",
+        "payload_sha256",
+    }
+    if not isinstance(record, dict):
+        raise ValueError("Invalid historical result fields")
+    record = cast(dict[str, Any], record)
+    if set(record) != fields:
+        raise ValueError("Invalid historical result fields")
+    if (
+        type(record["schema_version"]) is not int
+        or record["schema_version"] != 1
+        or record["record_type"] != "verified_historical_result"
+        or record["receiver"] not in ("first-results", "vit")
+        or not isinstance(record["release_id"], str)
+        or re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", record["release_id"]) is None
+        or record["result_scope"] != "historical_N2_accepted_complete_family"
+        or record["fresh_numerical_execution"] is not False
+        or record["scientific_admission"] is not False
+    ):
+        raise ValueError("Invalid historical result scope")
+    release_id = HISTORICAL_RELEASES[record["receiver"]]
+    if record["release_id"] != release_id:
+        raise ValueError("Historical receiver release identity mismatch")
+    for key in (
+        "protocol_sha256",
+        "execution_sha256",
+        "n2_sha256",
+        "input_objects_sha256",
+        "output_family_sha256",
+        "payload_sha256",
+    ):
+        if not _is_digest(record[key]):
+            raise ValueError("Invalid historical evidence digest")
+    source_raw = record["source"]
+    if not isinstance(source_raw, dict):
+        raise ValueError("Invalid historical immutable source")
+    source = cast(dict[str, Any], source_raw)
+    if (
+        set(source) != {"repo_id", "revision", "path", "sha256", "size_bytes"}
+        or source["repo_id"] != "edithatogo/rare-omics-atlas"
+        or not _is_digest(source["revision"], 40)
+        or source["path"] != f"releases/{release_id}/N2.json"
+        or source["sha256"] != record["n2_sha256"]
+        or type(source["size_bytes"]) is not int
+        or not 0 < source["size_bytes"] < 2**63
+    ):
+        raise ValueError("Invalid historical immutable source")
+    manifest_raw = record["registered_manifest"]
+    if not isinstance(manifest_raw, dict):
+        raise ValueError("Invalid historical registered manifest")
+    manifest = cast(dict[str, Any], manifest_raw)
+    if (
+        set(manifest) != {"repository", "path", "sha256"}
+        or manifest["repository"] != "edithatogo/rare-venomics"
+        or manifest["path"] != f"research/releases/{release_id}/manifest.json"
+        or not _is_digest(manifest["sha256"])
+    ):
+        raise ValueError("Invalid historical registered manifest")
+    expected = 5 if record["receiver"] == "first-results" else 3
+    family_raw = record["family"]
+    if not isinstance(family_raw, dict):
+        raise ValueError("Invalid historical complete output family")
+    family = cast(dict[str, Any], family_raw)
+    wanted_family = {
+        "unit": "registered_output_objects",
+        "expected": expected,
+        "complete": expected,
+        "held": 0,
+        "failed": 0,
+        "null": 0,
+    }
+    if family != wanted_family or any(
+        type(family[key]) is not int for key in ("expected", "complete", "held", "failed", "null")
+    ):
+        raise ValueError("Invalid historical complete output family")
+    outputs_raw = record["outputs"]
+    if not isinstance(outputs_raw, list) or len(cast(list[object], outputs_raw)) != expected:
+        raise ValueError("Invalid historical output inventory")
+    outputs = cast(list[object], outputs_raw)
+    paths: list[str] = []
+    for item_raw in outputs:
+        if not isinstance(item_raw, dict):
+            raise ValueError("Invalid historical output object")
+        item = cast(dict[str, Any], item_raw)
+        if (
+            set(item) != {"path", "size_bytes", "sha256"}
+            or not _is_relative_object_path(item["path"])
+            or not _is_digest(item["sha256"])
+            or type(item["size_bytes"]) is not int
+            or not 0 < item["size_bytes"] < 2**63
+        ):
+            raise ValueError("Invalid historical output object")
+        paths.append(item["path"])
+    if paths != sorted(set(paths)) or record["output_family_sha256"] != _canonical_sha256(outputs):
+        raise ValueError("Historical output family identity mismatch")
+    payload = {key: value for key, value in record.items() if key != "payload_sha256"}
+    if record["payload_sha256"] != _canonical_sha256(payload):
+        raise ValueError("Historical result payload integrity mismatch")
+
+
+def _historical_records(records: list[dict[str, Any]]) -> dict[str, dict[str, Any]]:
+    selected: dict[str, dict[str, Any]] = {}
+    for record in records:
+        validate_historical_result(record)
+        identity = _canonical_sha256(
+            {key: record[key] for key in ("receiver", "release_id", "source")}
+        )
+        if identity in selected:
+            raise ValueError("Duplicate historical result identity")
+        selected[identity] = record
+    return selected
+
+
+def merge_historical_results(
+    snapshot: dict[str, Any], results: list[dict[str, Any]]
+) -> dict[str, Any]:
+    """Retain received-source assertions without granting receiving or cache authority."""
+    ok, errors = verify_graph_gate(snapshot)
+    if not ok:
+        raise ValueError("Graph gate failed: " + "; ".join(errors))
+    updated = cast(dict[str, Any], json.loads(json.dumps(snapshot)))
+    gold = updated["layers"]["layer_3_gold_results"]
+    records = _historical_records(gold.get("received_result_families", []))
+    for identity, record in _historical_records(results).items():
+        if identity in records and records[identity] != record:
+            raise ValueError("Contradictory historical result for an existing source")
+        records[identity] = record
+    gold["received_result_families"] = [records[key] for key in sorted(records)]
+    gold["received_result_validation_scope"] = HISTORICAL_VALIDATION_SCOPE
+    updated["snapshot_id"] = _canonical_sha256(
+        {key: updated[key] for key in ("schema_version", "hub_repository", "layers")}
+    )
+    return updated
+
+
 def _dataset_ids(snapshot: dict[str, Any]) -> set[str]:
     return {
         node["label"]
@@ -424,6 +600,18 @@ def verify_graph_gate(snapshot: dict[str, Any]) -> tuple[bool, list[str]]:
             or not isinstance(gold_map.get("receipts"), list)
         ):
             errors.append("invalid layer_3_gold_results structure")
+        if "received_result_families" in gold_map:
+            raw_records = gold_map["received_result_families"]
+            if (
+                not isinstance(raw_records, list)
+                or gold_map.get("received_result_validation_scope") != HISTORICAL_VALIDATION_SCOPE
+            ):
+                errors.append("Invalid historical receiving scope")
+            else:
+                try:
+                    _historical_records(cast(list[dict[str, Any]], raw_records))
+                except ValueError as exc:
+                    errors.append(str(exc))
 
     if not errors:
         inputs = [
@@ -574,17 +762,69 @@ def merge_gold_edges(
     return snap_copy
 
 
+def _unlinked_path(path: Path) -> Path:
+    absolute = path.absolute()
+    if absolute.is_symlink() or absolute.resolve() != absolute:
+        raise ValueError("Received-result paths must not contain symlinks or parent traversal")
+    return absolute
+
+
+def _read_bounded_object(path: Path, maximum: int) -> dict[str, Any]:
+    path = _unlinked_path(path)
+    if not path.is_file() or not 0 < path.stat().st_size <= maximum:
+        raise ValueError("Received-result input is missing, empty or oversized")
+    with path.open("rb") as stream:
+        raw = stream.read(maximum + 1)
+    if len(raw) > maximum:
+        raise ValueError("Received-result input exceeded its byte bound")
+    value: object = json.loads(raw, object_pairs_hook=unique, parse_constant=reject_constant)
+    if not isinstance(value, dict):
+        raise ValueError("Received-result JSON must be an object")
+    return cast(dict[str, Any], value)
+
+
+def merge_received_files(snapshot_path: Path, receipt_paths: list[Path], output: Path) -> None:
+    """Receive bounded JSON assertions into a new graph file; do not rerun source receiving."""
+    if not 1 <= len(receipt_paths) <= MAX_RECEIVED_RESULTS:
+        raise ValueError("Expected one to sixteen received-result files")
+    output = _unlinked_path(output)
+    if output.exists():
+        raise ValueError("Received-result output must be a new file")
+    snapshot = _read_bounded_object(snapshot_path, MAX_SNAPSHOT_BYTES)
+    records = [_read_bounded_object(path, MAX_RECEIPT_BYTES) for path in receipt_paths]
+    updated = merge_historical_results(snapshot, records)
+    previous = snapshot["layers"]["layer_3_gold_results"].get("received_result_families", [])
+    received = updated["layers"]["layer_3_gold_results"]["received_result_families"]
+    if len(received) != len(previous) + len(records):
+        raise ValueError("Duplicate received-result evidence is already present")
+    serialized = json.dumps(updated, indent=2, sort_keys=True, allow_nan=False)
+    payload = (serialized + "\n").encode("utf-8")
+    if len(payload) > MAX_SNAPSHOT_BYTES:
+        raise ValueError("Received-result output exceeds the snapshot byte bound")
+    output.parent.mkdir(parents=True, exist_ok=True)
+    with output.open("xb") as stream:
+        stream.write(payload)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("build", "verify-gate", "query"))
+    parser.add_argument("command", choices=("build", "verify-gate", "query", "merge-received"))
     parser.add_argument("--root", type=Path, default=ROOT)
     parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--received-result", type=Path, action="append", default=[])
     parser.add_argument("--out", type=Path)
     parser.add_argument("--query", default="Kabuki methylation")
     parser.add_argument("--top-k", type=int, default=5)
     args = parser.parse_args(argv)
 
     try:
+        if args.command == "merge-received":
+            if args.snapshot is None or args.out is None:
+                raise ValueError("--snapshot and --out are required for merge-received")
+            merge_received_files(args.snapshot, args.received_result, args.out)
+            return 0
+        if args.received_result:
+            raise ValueError("--received-result requires merge-received")
         if args.command == "build":
             result: Any = build_layered_graphrag(args.root)
         elif args.command == "verify-gate":
@@ -602,7 +842,7 @@ def main(argv: list[str] | None = None) -> int:
                 else build_layered_graphrag(args.root)
             )
             result = {"results": hybrid_query(snap, args.query, top_k=args.top_k)}
-    except (ValueError, json.JSONDecodeError, OSError) as exc:
+    except (ValueError, json.JSONDecodeError, OSError, RecursionError) as exc:
         print(f"Layered Hybrid GraphRAG error: {exc}", file=sys.stderr)
         return 1
 

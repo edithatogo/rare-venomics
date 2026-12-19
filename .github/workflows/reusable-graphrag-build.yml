@@ -12,6 +12,15 @@ on:
       source-revision:
         description: Exact producer checkout revision
         value: ${{ jobs.graphrag-build.outputs.source-revision }}
+      plan-sha256:
+        description: SHA-256 of the complete factorial plan file
+        value: ${{ jobs.graphrag-build.outputs.plan-sha256 }}
+      matrix:
+        description: Complete bounded tranche and shard matrix
+        value: ${{ jobs.graphrag-build.outputs.matrix }}
+      shard-count:
+        description: Number of scheduled whole-cell shards
+        value: ${{ jobs.graphrag-build.outputs.shard-count }}
 
 permissions:
   contents: read
@@ -25,6 +34,9 @@ jobs:
       artifact-id: ${{ steps.upload.outputs.artifact-id }}
       payload-sha256: ${{ steps.seal.outputs.payload-sha256 }}
       source-revision: ${{ steps.seal.outputs.source-revision }}
+      plan-sha256: ${{ steps.seal.outputs.plan-sha256 }}
+      matrix: ${{ steps.seal.outputs.matrix }}
+      shard-count: ${{ steps.seal.outputs.shard-count }}
     permissions:
       contents: read
     steps:
@@ -34,6 +46,7 @@ jobs:
           egress-policy: audit
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
+          ref: ${{ github.sha }}
           persist-credentials: false
           submodules: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
@@ -44,16 +57,52 @@ jobs:
         run: |
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py build --out artifacts/medallion/graphrag-snapshot.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py verify-gate --snapshot artifacts/medallion/graphrag-snapshot.json
-          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py query --snapshot artifacts/medallion/graphrag-snapshot.json --query "Kabuki methylation" --top-k 5 --out artifacts/medallion/hybrid-query-sample.json
           uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/medallion_live_checks.py verify-hf-range --snapshot artifacts/medallion/graphrag-snapshot.json --max-objects 2 --out artifacts/medallion/hf-range-check.json
+      - name: Receive the two fixed complete historical result families
+        if: >-
+          github.repository == 'edithatogo/rare-venomics' &&
+          github.repository_id == '1467227964' &&
+          github.ref == 'refs/heads/main' &&
+          (github.event_name == 'workflow_dispatch' || github.event_name == 'schedule')
+        env:
+          HF_HOME: ${{ runner.temp }}/factorial-result-readback
+          HF_HUB_DISABLE_TELEMETRY: '1'
+        run: |
+          set -euo pipefail
+          # First-results: exact registered reuse revision. VIT: original publication
+          # commit whose complete manifest matches the registered 44e101f... pin.
+          # The fixed receiver reads and checks every original result object.
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py receive-result --receiver first-results --hub-revision 818bc2bee80a0619b8d4659830e5cdb9d0ea7e00 --out artifacts/medallion/received-first-results.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py receive-result --receiver vit --hub-revision 0471b1d2822a939a3de088d9f62f6a77e24e07b5 --out artifacts/medallion/received-vit-results.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py merge-received --snapshot artifacts/medallion/graphrag-snapshot.json --received-result artifacts/medallion/received-first-results.json --received-result artifacts/medallion/received-vit-results.json --out artifacts/medallion/graphrag-received-snapshot.json
+          mv artifacts/medallion/graphrag-snapshot.json artifacts/medallion/graphrag-metadata-snapshot.json
+          mv artifacts/medallion/graphrag-received-snapshot.json artifacts/medallion/graphrag-snapshot.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py verify-gate --snapshot artifacts/medallion/graphrag-snapshot.json
+      - name: Plan every eligible whole-cell metadata shard
+        run: |
+          set -euo pipefail
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/layered_hybrid_graphrag.py query --snapshot artifacts/medallion/graphrag-snapshot.json --query "Kabuki methylation" --top-k 5 --out artifacts/medallion/hybrid-query-sample.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py plan --snapshot artifacts/medallion/graphrag-snapshot.json --out artifacts/medallion/factorial-plan.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py matrix --snapshot artifacts/medallion/graphrag-snapshot.json --plan artifacts/medallion/factorial-plan.json --out artifacts/medallion/factorial-matrix.json
+          uv run --project tools/hf-release --frozen --python 3.15.2 python scripts/factorial_pipeline.py consumer-intents --out artifacts/medallion/fixed-consumer-intents.json
       - name: Seal the verified producer payload
         id: seal
         run: |
           set -euo pipefail
           payload="artifacts/medallion/graphrag-snapshot.json"
+          plan="artifacts/medallion/factorial-plan.json"
+          matrix="artifacts/medallion/factorial-matrix.json"
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
           test -f "$payload" && test ! -L "$payload"
+          test -f "$plan" && test ! -L "$plan"
+          test -f "$matrix" && test ! -L "$matrix"
+          jq -e '.include | type == "array" and length <= 256' "$matrix" >/dev/null
+          test "$(jq '.include | length' "$matrix")" = "$(jq .shard_count "$plan")"
           printf 'payload-sha256=%s\n' "$(sha256sum "$payload" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
+          printf 'plan-sha256=%s\n' "$(sha256sum "$plan" | cut -d ' ' -f 1)" >> "$GITHUB_OUTPUT"
           printf 'source-revision=%s\n' "$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          printf 'matrix=%s\n' "$(jq -c . "$matrix")" >> "$GITHUB_OUTPUT"
+          printf 'shard-count=%s\n' "$(jq .shard_count "$plan")" >> "$GITHUB_OUTPUT"
       - id: upload
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
         with:

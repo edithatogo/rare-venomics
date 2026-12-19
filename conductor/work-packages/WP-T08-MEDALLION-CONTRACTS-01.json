@@ -1,6 +1,6 @@
 {
   "id": "WP-T08-MEDALLION-CONTRACTS-01",
-  "objective": "Verify typed Silver contracts for synthetic human methylation data, protect metadata-only GraphRAG and Gold receipt identities, and hold unlinked factorial pairs.",
+  "objective": "Receive exact public AIHW aggregate Silver tables and immutable remote queries, layered historical-result contracts, complete bounded metadata-shard reconciliation, and fixed scientific consumer admission without changing original science.",
   "status": "active",
   "milestones": [
     "T08.silver_feature_lake",
@@ -9,13 +9,15 @@
     "T00.modular_workflows"
   ],
   "integrator": "root",
-  "branch": "feat/t08-silver-graph-contracts-20261219",
+  "branch": "impl/t08-public-silver-factorial-20261219",
   "pull_request": null,
   "acceptance": [
-    "Synthetic feature, sample and mapping tables round-trip through typed Parquet and a bounded DuckDB join on hosted execution. Report the exact schemas and hashes without publishing data.",
-    "Gold metadata edges and receipts match one-to-one, reject contradictory evidence and unsupported scientific claims, and replay idempotently.",
-    "Modality labels confer no pairing evidence. Reject stale plans, wrong tiers and unintended shards. Preserve explicit held and cached dispositions.",
-    "Receive only after independent review, current-base native-hook replay and protected hosted checks."
+    "Retain the received PR429 synthetic typed-table and graph gates. Generate exactly the reviewed AIHW aggregate tables from the original received bytes, preserve suppression literals and original units, and hold uncertain entity mappings.",
+    "Publish only the fixed six-object AIHW Silver family through the existing trusted publisher after source, current-main, Strict and runtime qualification. Verify immutable object bytes and actual bounded DuckDB joins. Partial or changed occupied releases must fail without replacement.",
+    "Bind historical Layer 3 result families to each fixed original manifest, N2, protocol, execution and complete output inventory. Source receivers read actual immutable bytes. Structural graph validation alone grants no fresh scientific admission or cache authority.",
+    "Bind factorial plan and cache identity to full immutable inputs, method/parameter/source/runtime contracts. Schedule every eligible whole-family shard within the existing resource cap, preserve attempts, and reject missing, failed, duplicate, contradictory or stale receipts during complete reconciliation.",
+    "Qualify producer/consumer source and artifact hashes on the actual locked hosted runtime; retain all held, null and failed dispositions. Pairwise scientific work remains held without reviewed specimen/biological linkage.",
+    "Receive only after independent exact-source review, current-base installed native-hook replay, all applicable protected hosted/provider checks and receiving-main execution."
   ],
   "context": [
     "AGENTS.md",
@@ -39,7 +41,16 @@
         "research/registries/silver-layer-schemas.json",
         ".github/workflows/reusable-silver-normalize.yml",
         "research/qualification/silver-contracts-2026-12-19/qualify.py",
-        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json"
+        "conductor/work-packages/WP-T08-MEDALLION-CONTRACTS-01.json",
+        ".github/workflows/reusable-graphrag-build.yml",
+        ".github/workflows/reusable-analysis-tranche.yml",
+        ".github/workflows/medallion-graphrag-orchestrator.yml",
+        "scripts/tests/test_modular_workflows.py",
+        "tools/hf-release/silver_release.py",
+        "tools/hf-release/tests/test_silver_release.py",
+        "conductor/tracks/t08-graphrag-factorial/plan.md",
+        "research/qualification/silver-contracts-2026-12-19/implementation-review.json",
+        "research/qualification/silver-contracts-2026-12-19/README.md"
       ]
     }
   ],
@@ -47,11 +58,21 @@
     {
       "kind": "implementation",
       "path": "research/qualification/silver-contracts-2026-12-19/qualify.py",
-      "sha256": "3f9619c6fef126aa795bcfccf6c17460ce9be06d557e8c72190a171c17829a09"
+      "sha256": "d21e1bd2c132a8a73ebb53cda79675f3a0a268246742d0aee80cc4163d4a0dba",
+      "source_sha": "85836334a61a93b3b8bd7a8cf778729b3e532434"
+    },
+    {
+      "kind": "implementation",
+      "path": "tools/hf-release/silver_release.py",
+      "sha256": "c45c54e9aa74c8bcc7863929f31dc2e263ba11f318c0fdb67d7cc1d63faa8fa6",
+      "source_sha": "ceba995309ec9e3f7722ffc5a7c3c7620e2d634e"
     }
   ],
   "exclusions": [
-    "Synthetic qualification and metadata gates only. No raw samples, new sources, publishing, scientific execution, external certification or milestone changes.",
-    "Production Silver readback, entity adjudication and scientific result admission require their own evidence. Keep existing source and numerical holds."
+    "Continuation explicitly expands PR429's received synthetic-only baseline under the owner's complete-implementation instruction. Preserve all baseline evidence in immutable Git history; new source, publication, numerical and receiving claims require their own observations.",
+    "Only the already received AIHW aggregate source is selected for real Silver generation. Other modalities, uncertain entity/taxon mappings and pairwise biological links remain held.",
+    "No new biological question, source family, patient-level output, original protocol change, tolerance relaxation, incomplete multiple-testing family, new credentials or paid compute.",
+    "Historical-result receipt is distinct from fresh numerical execution and prospective scientific admission. External certification and sustained performance maturity require actual independent observations.",
+    "Publisher workflow edits must be serialized after the current T07 integrator releases the exact path. Until then the new adapter is a candidate without an activated publication route."
   ]
 }
