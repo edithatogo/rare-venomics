@@ -251,8 +251,20 @@ def receive_response(cache: Path, url: str, requests: list[Record]) -> tuple[Any
 
 
 def file_projection(accession: str, source: Record, native: Record) -> Record:
+    raw_memberships = source.get("projectAccessions")
+    require(isinstance(raw_memberships, list), "file memberships are not an array")
+    members = cast(list[Any], raw_memberships)
     require(
-        source.get("projectAccessions") == [accession],
+        1 <= len(members) <= 64
+        and all(
+            isinstance(item, str) and 0 < len(item) <= 64 and item.isprintable()
+            for item in members
+        ),
+        "file membership shape differs",
+    )
+    memberships = cast(list[str], members)
+    require(
+        accession in memberships and len(set(memberships)) == len(memberships),
         "file project membership differs",
     )
     name = source.get("fileName")

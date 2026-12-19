@@ -11,13 +11,13 @@
   "source_files": [
     {
       "path": "scripts/bronze_source_inventory.py",
-      "size_bytes": 22373,
-      "sha256": "c320bb0bd4501b25588fbd574cfd4227eeb44ec21411d39c0e7f2c26133fdca1"
+      "size_bytes": 22858,
+      "sha256": "e1cf6c1a266e00de2e0f93d1d0e70cb1ef12f14bdab1aaeb8ea1492f226e07e3"
     },
     {
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "size_bytes": 20599,
-      "sha256": "cfa010397640046f8b0f259b711b7afb5ba4f8daffb278cc2866684ad2bf1922"
+      "size_bytes": 21980,
+      "sha256": "cf487332090fd51e17fdf33cf61f36076d61cd0c7a66f3f8ae2ed105485ebe59"
     },
     {
       "path": "tools/hf-release/pride_search_evidence.py",
@@ -26,8 +26,8 @@
     },
     {
       "path": "tools/hf-release/tests/test_pride_search_evidence.py",
-      "size_bytes": 34176,
-      "sha256": "1eaf2543a23aa1d8f0cfadd67d8b21158a65f6ddc640813c0d5cab2fd9582101"
+      "size_bytes": 35309,
+      "sha256": "c4d50535f41a6f344d8c8f573732affeddde92bcd0a888299811b876e0e17c64"
     },
     {
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
@@ -95,8 +95,8 @@
     }
   ],
   "synthetic_regression_design": {
-    "inventory_methods": 11,
-    "search_methods": 25,
+    "inventory_methods": 13,
+    "search_methods": 26,
     "controls": [
       "fixed input/type/source closure",
       "partial checkpoint preservation",
@@ -152,6 +152,17 @@
       "finding": "Nested untyped JSON collection checks can lose strict type information before bounded iteration.",
       "repair": "Validate collection/object shape, cast to explicit list[Any]/Record locals, then inspect lengths and fields. Runtime rejection and projection semantics remain unchanged.",
       "review_mode": "implementation source review, actual hosted typing still pending"
+    },
+    {
+      "prior_candidate": "3106f4b2325d15d1d91369d9b7ba0eeefbf6c558",
+      "finding": "The native PRIDE normalizer permits files shared with another project; requiring a singleton membership would introduce an unsupported inventory assumption.",
+      "repair": "Only the general metadata receiver now accepts a bounded distinct nonempty string membership list containing the requested accession. It adds no requests and emits only the requested source plus opaque identities. SEARCH keeps its historical singleton requirement. Positive sharing and missing/duplicate/malformed membership controls added.",
+      "review_mode": "actual independent source review by p1_lake_graph_engine; final repaired-source review pending"
+    },
+    {
+      "finding": "The positive occupied-release fixture delegated remote verification to a mock and did not establish rejection of partial occupancy.",
+      "repair": "A one-object-occupied fixture now executes the real publisher.verify_remote family-count check with an actual RepoFile object and asserts rejection before credentialed writer construction, commit or public download.",
+      "review_mode": "actual independent source review by p1_lake_graph_engine; hosted regression unexecuted"
     }
   ],
   "native_order_evidence": {
@@ -159,5 +170,12 @@
     "normalizer_blob": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
     "driver_blob": "cda727b998cf7ed2bf75fd37ed2743647661b4e6",
     "finding": "normalise_pride iterates the raw file array in order and pushes one normalized row per item; main appends per-source file rows without sorting. Only the accession list is sorted. Filtering checkpoint rows by accession preserves raw file-array order."
+  },
+  "remote_verification_scope": {
+    "local_acquisition": "Complete actual size/SHA-256 and computed selected-object SHA-1 compared with the named provider entry.",
+    "standard_publisher": "Existing publisher.verify_remote at the immutable Hub revision; LFS objects are checked by provider size/SHA-256 metadata and small ordinary Git blobs by bounded immutable byte downloads.",
+    "fresh_full_remote_search_payload_download": false,
+    "actual_publication_observed": false,
+    "interpretation": "The 21,493,014-byte SEARCH object uses the existing large-object LFS verification protocol. Do not describe this as a fresh full remote payload download."
   }
 }

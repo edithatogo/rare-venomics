@@ -276,6 +276,36 @@ class BronzeSourceInventoryTests(unittest.TestCase):
             with self.subTest(change=change):
                 self.bad_case(change)
 
+    def test_shared_project_membership_matches_native_without_new_requests(self):
+        accession = inv.PRIDE_IDS[0]
+        self.fixture(accession)
+        self.change_response(
+            accession,
+            True,
+            lambda value: value[0].update(projectAccessions=[accession, "PXD999999"]),
+        )
+        row = self.receive()[accession]
+        self.assertEqual(row["status"], "complete_primary_response_enumerated")
+        self.assertEqual(row["source_file_count"], 1)
+        self.assertEqual(len(self.requests), 2)
+        self.assertNotIn("PXD999999", inv.encoded(row).decode())
+        self.assertFalse(row["rights_review_complete"])
+        self.assertFalse(row["full_source_backup_complete"])
+
+    def test_missing_duplicate_or_malformed_project_memberships_are_rejected(self):
+        accession = inv.PRIDE_IDS[0]
+        self.fixture(accession)
+        for memberships in (None, [], ["PXD999999"], [accession, accession], [accession, 1]):
+            with self.subTest(memberships=memberships):
+                self.change_response(
+                    accession,
+                    True,
+                    lambda value, members=memberships: value[0].update(projectAccessions=members),
+                )
+                self.assertEqual(
+                    self.receive()[accession]["status"], "metadata_qualification_failed"
+                )
+
     def test_foreign_checkpoint_and_unrecognized_license_are_not_exported(self):
         accession = inv.PRIDE_IDS[0]
         self.fixture(accession)

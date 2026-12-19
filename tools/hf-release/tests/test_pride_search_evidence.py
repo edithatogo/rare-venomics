@@ -553,6 +553,31 @@ class PrideSearchEvidenceTests(unittest.TestCase):
         self.assertEqual(len(receipt["remote_objects"]), 5)
         self.assertEqual(receipt["status"], "already_published_verified")
 
+    def test_one_occupied_object_fails_real_full_family_verification_before_writer(self):
+        from huggingface_hub.hf_api import RepoFile
+
+        public, writer, factory = self.publication_fixture()
+        public.get_paths_info.return_value = [
+            RepoFile(
+                path=f"{search.PREFIX}/{search.PAYLOAD_NAME}",
+                size=len(self.payload),
+                oid="0" * 40,
+            )
+        ]
+        with (
+            patch.object(search.pub, "public_download") as download,
+            patch.object(search.pipeline, "existing_provenance") as provenance,
+        ):
+            with self.assertRaisesRegex(search.pub.ReleaseError, "missing or duplicates"):
+                search.preserve(self.root, self.work, REVISION, True, {})
+        self.assertEqual(public.get_paths_info.call_count, 2)
+        self.assertEqual(len(public.get_paths_info.call_args.kwargs["paths"]), 4)
+        self.assertEqual(factory.call_count, 1)
+        writer.create_commit.assert_not_called()
+        download.assert_not_called()
+        provenance.assert_not_called()
+        self.assertFalse(self.work.exists())
+
     def test_private_hub_blocks_credentialed_writer(self):
         public, writer, factory = self.publication_fixture()
         public.repo_info.return_value.private = True
