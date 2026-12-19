@@ -153,7 +153,11 @@ A tighter native calculation alone does not establish an independent exact
 oracle, a Rust numerical defect or a qualified standalone replacement.
 
 The rust-resource-observations.tsv file separates mapping,
-PWF/set construction, receiving/BH and the recurrence. It is observational
+PWF/set construction, receiving/BH and the recurrence. The recurrence stage
+also includes the precision-comparison aggregation; its timer is not directly
+comparable with earlier kernel-only observations. A comparison with no available
+pairs reports an undefined maximum as NA, preserving its full unavailable count.
+It is observational
 evidence, not a paired speedup measurement; the native exporter also includes
 reference recomputation and serialization work.
 

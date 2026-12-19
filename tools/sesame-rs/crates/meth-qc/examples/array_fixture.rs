@@ -487,7 +487,11 @@ mod tests {
     fn table_shape_bounds_and_line_endings_are_unchanged() {
         let directory = FixtureDirectory::new();
         let cases = [
-            ("wrong\nleft\tvalue\n", 1, "fixture header differs from the versioned contract"),
+            (
+                "wrong\nleft\tvalue\n",
+                1,
+                "fixture header differs from the versioned contract",
+            ),
             ("a\tb\n", 1, "fixture has no data rows"),
             ("a\tb\nleft\n", 1, INVALID_FIELD),
             ("a\tb\nleft\tvalue\textra\n", 1, INVALID_FIELD),
@@ -499,7 +503,9 @@ mod tests {
         for (content, max_rows, expected) in cases {
             let path = directory.write("table.tsv", content);
             assert_eq!(
-                table_text(&path, &["a", "b"], max_rows).unwrap_err().to_string(),
+                table_text(&path, &["a", "b"], max_rows)
+                    .unwrap_err()
+                    .to_string(),
                 expected
             );
             assert_eq!(
@@ -518,10 +524,8 @@ mod tests {
             ]
         );
         for length in [4096, 4097] {
-            let path = directory.write(
-                "table.tsv",
-                format!("a\tb\nleft\t{}\n", "x".repeat(length)),
-            );
+            let path =
+                directory.write("table.tsv", format!("a\tb\nleft\t{}\n", "x".repeat(length)));
             let result = table_text(&path, &["a", "b"], 1);
             if length == 4096 {
                 assert!(result.is_ok());
@@ -671,12 +675,12 @@ mod tests {
         ];
         for (signal_rows, control_rows, expected) in cases {
             let signals = directory.write("signals.tsv", format!("{SIGNAL_HEADER}{signal_rows}"));
-            let controls = directory.write(
-                "controls.tsv",
-                format!("{CONTROL_HEADER}{control_rows}"),
-            );
+            let controls =
+                directory.write("controls.tsv", format!("{CONTROL_HEADER}{control_rows}"));
             assert_eq!(
-                detect_mode(&signals, &controls, &directory.output()).unwrap_err().to_string(),
+                detect_mode(&signals, &controls, &directory.output())
+                    .unwrap_err()
+                    .to_string(),
                 expected
             );
             assert!(!Path::new(&directory.output()).exists());

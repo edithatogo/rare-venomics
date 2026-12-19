@@ -257,8 +257,12 @@ jobs:
         run: |
           set -euo pipefail
           output="$GITHUB_WORKSPACE/artifacts/performance-profiles"
-          binary="$GITHUB_WORKSPACE/tools/sesame-rs/target/release/examples/array_fixture"
-          previous="$GITHUB_WORKSPACE/performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture"
+          programs="$RUNNER_TEMP/detection-binaries"
+          mkdir "$programs"
+          install -m 755 tools/sesame-rs/target/release/examples/array_fixture "$programs/proposed"
+          install -m 755 performance-baseline-source/tools/sesame-rs/target/release/examples/array_fixture "$programs/baseline"
+          binary="$programs/proposed"
+          previous="$programs/baseline"
           work="$RUNNER_TEMP/detection-profile"
           mkdir "$work"
           ulimit -f 65536
@@ -321,10 +325,11 @@ jobs:
           done
           for arm in baseline candidate; do
             executable="$binary"
-            if [ "$arm" = baseline ]; then executable="$previous"; fi
-            timeout --signal=TERM --kill-after=10s 120s valgrind --tool=dhat --dhat-out-file="$output/detection-100000-$arm-dhat.json" "$executable" detect "$work/signals-100000.tsv" "$work/negatives.tsv" "$work/heap-$arm" > "$output/detection-$arm-heap.stdout" 2> "$output/detection-$arm-heap.log"
-            cmp "$work/baseline-100000-0/detection.tsv" "$work/heap-$arm/detection.tsv"
-            cmp "$work/baseline-100000-0/background.tsv" "$work/heap-$arm/background.tsv"
+            label=next
+            if [ "$arm" = baseline ]; then executable="$previous"; label=base; fi
+            timeout --signal=TERM --kill-after=10s 120s valgrind --tool=dhat --dhat-out-file="$output/detection-100000-$arm-dhat.json" "$executable" detect "$work/signals-100000.tsv" "$work/negatives.tsv" "$work/heap-$label" > "$output/detection-$arm-heap.stdout" 2> "$output/detection-$arm-heap.log"
+            cmp "$work/baseline-100000-0/detection.tsv" "$work/heap-$label/detection.tsv"
+            cmp "$work/baseline-100000-0/background.tsv" "$work/heap-$label/background.tsv"
           done
           PYTHONPATH=scripts python3 - <<'PY'
           import hashlib
@@ -375,7 +380,7 @@ jobs:
               "scientific_admission": False,
               "limitations": [
                   "One synthetic hosted block; no throughput or population inference.",
-                  "DHAT allocations include process/argument/export overhead.",
+                  "DHAT allocations include process/export overhead; both executable and heap-output paths have equal lengths.",
                   "GNU time logs are uninstrumented descriptive observations, not a timing gate.",
                   "Baseline equality is a transport regression check; native R remains separate.",
               ],

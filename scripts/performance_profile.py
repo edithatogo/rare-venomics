@@ -13,7 +13,7 @@ import resource
 import time
 import tracemalloc
 from pathlib import Path
-from typing import Any, TypedDict
+from typing import Any, TypedDict, cast
 
 ROOT = Path(__file__).resolve().parents[1]
 MAX_FUNCTIONS = 256
@@ -261,10 +261,12 @@ def receive_dhat_profile(path: Path) -> dict[str, Any]:
             result[key] = value
         return result
 
-    data = json.loads(raw, object_pairs_hook=unique_object)
+    decoded: object = json.loads(raw, object_pairs_hook=unique_object)
+    if type(decoded) is not dict:
+        raise ValueError("invalid DHAT v2 heap profile")
+    data = cast(dict[str, Any], decoded)
     if (
-        type(data) is not dict
-        or type(data.get("dhatFileVersion")) is not int
+        type(data.get("dhatFileVersion")) is not int
         or data["dhatFileVersion"] != 2
         or data.get("mode") != "heap"
         or data.get("tu") != "instrs"
@@ -281,18 +283,23 @@ def receive_dhat_profile(path: Path) -> dict[str, Any]:
         "gbk": "global_peak_blocks",
     }
     totals = dict.fromkeys(names, 0)
-    for point in data["pps"]:
-        if type(point) is not dict or any(
-            type(point.get(key)) is not int or not 0 <= point[key] <= 2**64 - 1
-            for key in names
+    points = cast(list[Any], data["pps"])
+    for raw_point in points:
+        if type(raw_point) is not dict:
+            raise ValueError("invalid DHAT allocation counters")
+        point = cast(dict[str, Any], raw_point)
+        if any(
+            type(point.get(key)) is not int or not 0 <= point[key] <= 2**64 - 1 for key in names
         ):
             raise ValueError("invalid DHAT allocation counters")
         if point["gb"] > point["tb"] or point["gbk"] > point["tbk"]:
             raise ValueError("DHAT peak exceeds cumulative allocation")
         for key in names:
             totals[key] += point[key]
-    if totals["tb"] == 0 or totals["tbk"] == 0 or any(
-        value > 2**64 - 1 for value in totals.values()
+    if (
+        totals["tb"] == 0
+        or totals["tbk"] == 0
+        or any(value > 2**64 - 1 for value in totals.values())
     ):
         raise ValueError("empty or overflowing DHAT allocation totals")
     return {
@@ -301,7 +308,7 @@ def receive_dhat_profile(path: Path) -> dict[str, Any]:
         "scientific_admission": False,
         "profile_sha256": hashlib.sha256(raw).hexdigest(),
         "profile_bytes": len(raw),
-        "program_points": len(data["pps"]),
+        "program_points": len(points),
         "scope": "intercepted heap allocations; global peak sums gb, never per-point mb",
         "excluded": "RSS, stack, custom arenas, GPU memory and uninstrumented elapsed time",
         **{names[key]: value for key, value in totals.items()},

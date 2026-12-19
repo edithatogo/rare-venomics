@@ -205,6 +205,10 @@ struct DiagnosticComparison {
 }
 
 impl DiagnosticComparison {
+    fn maximum_error(&self) -> Option<f64> {
+        (self.terms > self.unavailable).then_some(self.maximum_absolute_error)
+    }
+
     fn record(&mut self, set_id: &str, actual: Option<f64>, expected: Option<f64>) {
         self.terms += 1;
         if let (Some(actual), Some(expected)) = (actual, expected) {
@@ -825,16 +829,52 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             };
             let [default_direct, precise_sum, tighter_direct, finest_direct] = *native_convergence;
             for (comparison, actual, expected) in [
-                ("recurrence_vs_native_received", recurrence_value, Some(row.received_p)),
-                ("recurrence_vs_native_precise", recurrence_value, Some(audit.precise)),
-                ("recurrence_vs_default_direct", recurrence_value, default_direct),
+                (
+                    "recurrence_vs_native_received",
+                    recurrence_value,
+                    Some(row.received_p),
+                ),
+                (
+                    "recurrence_vs_native_precise",
+                    recurrence_value,
+                    Some(audit.precise),
+                ),
+                (
+                    "recurrence_vs_default_direct",
+                    recurrence_value,
+                    default_direct,
+                ),
                 ("recurrence_vs_precise_sum", recurrence_value, precise_sum),
-                ("recurrence_vs_tighter_direct", recurrence_value, tighter_direct),
-                ("recurrence_vs_finest_direct", recurrence_value, finest_direct),
-                ("native_default_sum_vs_direct", Some(audit.original_sum), default_direct),
-                ("native_precise_direct_vs_sum", Some(audit.precise), precise_sum),
-                ("native_precise_vs_tighter_direct", Some(audit.precise), tighter_direct),
-                ("native_tighter_vs_finest_direct", tighter_direct, finest_direct),
+                (
+                    "recurrence_vs_tighter_direct",
+                    recurrence_value,
+                    tighter_direct,
+                ),
+                (
+                    "recurrence_vs_finest_direct",
+                    recurrence_value,
+                    finest_direct,
+                ),
+                (
+                    "native_default_sum_vs_direct",
+                    Some(audit.original_sum),
+                    default_direct,
+                ),
+                (
+                    "native_precise_direct_vs_sum",
+                    Some(audit.precise),
+                    precise_sum,
+                ),
+                (
+                    "native_precise_vs_tighter_direct",
+                    Some(audit.precise),
+                    tighter_direct,
+                ),
+                (
+                    "native_tighter_vs_finest_direct",
+                    tighter_direct,
+                    finest_direct,
+                ),
             ] {
                 convergence_checks
                     .entry((name.clone(), comparison))
@@ -865,12 +905,14 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
     for ((collection, comparison), summary) in &convergence_checks {
         writeln!(
             convergence_report,
-            "{collection}\t{comparison}\t{}\t{}\t{}\t{}\t{:.17e}\t{}",
+            "{collection}\t{comparison}\t{}\t{}\t{}\t{}\t{}\t{}",
             summary.terms,
             summary.terms - summary.unavailable,
             summary.unavailable,
             summary.mismatches,
-            summary.maximum_absolute_error,
+            summary
+                .maximum_error()
+                .map_or_else(|| "NA".to_owned(), |value| format!("{value:.17e}")),
             if summary.maximum_error_set.is_empty() {
                 "NA"
             } else {
@@ -1169,6 +1211,10 @@ mod tests {
 
     #[test]
     fn convergence_summary_keeps_missing_terms_and_the_fixed_tolerance() {
+        let mut missing = DiagnosticComparison::default();
+        assert_eq!(missing.maximum_error(), None);
+        missing.record("unavailable", None, None);
+        assert_eq!(missing.maximum_error(), None);
         let mut summary = DiagnosticComparison::default();
         summary.record("boundary", Some(0.0), Some(1e-12));
         summary.record("mismatch", Some(0.0), Some(2e-12));
@@ -1178,6 +1224,7 @@ mod tests {
         assert_eq!(summary.unavailable, 2);
         assert_eq!(summary.mismatches, 1);
         assert_eq!(summary.maximum_absolute_error, 2e-12);
+        assert_eq!(summary.maximum_error(), Some(2e-12));
         assert_eq!(summary.maximum_error_set, "mismatch");
     }
 }
