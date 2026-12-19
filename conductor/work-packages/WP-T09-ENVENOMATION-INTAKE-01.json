@@ -101,7 +101,11 @@
         "scripts/ena_source_inventory.py",
         "scripts/tests/test_ena_source_inventory.py",
         ".github/workflows/repository-assurance.yml",
-        "conductor/work-packages/WP-ASSURANCE-01.json"
+        "conductor/work-packages/WP-ASSURANCE-01.json",
+        "scripts/dataset_backup_inventory.py",
+        "scripts/tests/test_dataset_backup_inventory.py",
+        "scripts/medallion_live_checks.py",
+        "scripts/tests/test_medallion_live_checks.py"
       ]
     }
   ],
@@ -280,7 +284,7 @@
     {
       "kind": "implementation",
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/implementation-source-review.json",
-      "sha256": "3f7882dad1ad187d510a1afaa9b98fa6dcfc28c954e2d8bb7c57ea5455df498b"
+      "sha256": "55d8ff21db88847fd3014d307a0458117e2e55c2def71ccb85559c6d6d0d51eb"
     },
     {
       "kind": "implementation",
@@ -325,7 +329,9 @@
     "This substantive continuation preserves all prior PR425/426/427/430/431/432/437 source and failure records. The new metadata wrapper does not add MetaboLights, MassIVE or iProX enumeration, infer missing expected file counts, copy unavailable payloads or treat cross-index file arrays as current primary revisions. The existing publisher workflow and all other T08 writers remain unchanged. Six new source/test paths are reserved by this same T09/root integrator, with no competing package or branch writer.",
     "Original native reference metadata was received from still-live artifact 16289190101 using five validated HTTP 206 ranges totalling 8122 bytes. The unique 390-byte reference-objects.tsv has SHA-256 30c587c8407b3de63d1f568b2d9169f9da4f3c24ba037c92abee24d9ae66b52d and confirms historical EH7317/HM450.address and EH7319/KYCG.HM450.Mask.20220123, alongside two other static resource identities. Its four serialized-RDS SHA-256 values are historical declarations from saveRDS(version=3), not newly received RDS or upstream-file checksums. No RDS/probe/sample-data member was transferred, and exact-member redistribution and underlying-byte qualification remain held. Preserve the separately verified private carrier and its distinct archive identity.",
     "PR440 actual OpenGrep run 50503969307/job 155833249168 scanned all ten declared files with zero analysis errors and one new undisposed finding, but the unchanged central wrapper retained no finding identity. Transfer only .github/workflows/repository-assurance.yml from WP-ASSURANCE-01/root and conductor/work-packages/WP-ASSURANCE-01.json from WP-T08-MEDALLION-CONTRACTS-01/root serially to WP-T09-ENVENOMATION-INTAKE-01/root for a bounded failure-only diagnostic receipt. Preserve the exact central blocking job, engine, rules, severities, source inventory and existing dispositions. The additional read-only standard-runner job records only exact source/finding identities, never matched snippets, raw reports or arbitrary provider diagnostics. It cannot approve a finding or waive a gate. Preserve all other ownership, evidence, readiness and scientific boundaries; receive any disposition only after actual identity evidence and independent review.",
-    "The actual PR440 diagnostic receipt is retained byte-for-byte from successful run 50505575197, attempt 1/job 155838333234. Separate-agent review accepted only the exact SEARCH SHA-1 warning as not applicable to cryptographic security because complete fixed SHA-256/size verification precedes the additive historical compatibility check, and immutable publication requires the same strong original-byte readback. Preserve the warning's complete fingerprint, source hash and real PR review reference. Every future scan must match the existing exact-set gate. No raw finding/source snippet, code change, broad scanner exclusion, rights grant or scientific admission is introduced."
+    "The actual PR440 diagnostic receipt is retained byte-for-byte from successful run 50505575197, attempt 1/job 155838333234. Separate-agent review accepted only the exact SEARCH SHA-1 warning as not applicable to cryptographic security because complete fixed SHA-256/size verification precedes the additive historical compatibility check, and immutable publication requires the same strong original-byte readback. Preserve the warning's complete fingerprint, source hash and real PR review reference. Every future scan must match the existing exact-set gate. No raw finding/source snippet, code change, broad scanner exclusion, rights grant or scientific admission is introduced.",
+    "PR440 completion audit extends only the existing active T09/root reservation to the previously unowned scripts/dataset_backup_inventory.py and scripts/tests/test_dataset_backup_inventory.py. The existing registry and archive validator already belong to this writer. Bind the active backup inventory to the reviewed dated coverage ledger, reuse exact catalogue/review validation and distinguish pending, rights-held and complete states. Preserve the historical empty ledger, every source-specific rights condition, canonical readiness, current-main safety and all other ownership. Offline inventory reconciliation grants no payload acquisition, public retention or scientific admission.",
+    "The same PR440 backup-summary correction adds only the previously unowned scripts/medallion_live_checks.py and scripts/tests/test_medallion_live_checks.py. Its existing discovery caller consumes the already validated coverage identities and separate unresolved counts; remove the duplicate historical-ledger read without changing remote query or publisher behavior. No other writer or historical receipt is altered."
   ],
   "pull_request": 440
 }

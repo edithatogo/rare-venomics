@@ -93,6 +93,31 @@
       "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/opengrep-finding-identities.json",
       "size_bytes": 4330,
       "sha256": "d62c7d8452d3ef3eb694463e88ad6561f6177a61cc6b9375a8c09b8fb2221351"
+    },
+    {
+      "path": "research/registries/dataset-backup-inventory.json",
+      "size_bytes": 1153,
+      "sha256": "55725703307794e4969bf7a148097ad6803c68923c51af1cc722d2a090d9ac68"
+    },
+    {
+      "path": "scripts/dataset_backup_inventory.py",
+      "size_bytes": 9881,
+      "sha256": "556345a6278203dc516bafa1cce0132943dedc586a42ac00556c16dee1cf2463"
+    },
+    {
+      "path": "scripts/tests/test_dataset_backup_inventory.py",
+      "size_bytes": 15842,
+      "sha256": "437631e9b1a29a6bd5e65098d6ff53cdd3a7d5234dd459f241fce59c6819dae5"
+    },
+    {
+      "path": "scripts/medallion_live_checks.py",
+      "size_bytes": 7851,
+      "sha256": "69da23ab73fbd7578591609e6c6ca0794ceeb631059095f7fb09f1871a44e236"
+    },
+    {
+      "path": "scripts/tests/test_medallion_live_checks.py",
+      "size_bytes": 7824,
+      "sha256": "7bd49c4e82ed4065c47f8bfac411a4d6df082b4cdcc4e8be367e01ee9e11f544"
     }
   ],
   "reuse": {
@@ -671,6 +696,148 @@
       "sast_reviewed_not_applicable": 3,
       "sast_undisposed": 0,
       "diagnostic_skipped_as_expected": true
+    },
+    "received_3570": {
+      "candidate": "3570dae763fbc0f07f209d53da476064524bce56",
+      "tested_merge": "eebb30d8e7c3a839c6f87056444c81f5456a4e34",
+      "git_tree": "70140aa7917f911a4849403b860c7e95da49f9f6",
+      "strict": {
+        "run": 50506777212,
+        "job": 155842088839,
+        "conclusion": "success",
+        "artifact": {
+          "id": 17317438223,
+          "bytes": 583925,
+          "sha256": "37837fa1de70ea0d6058688988ecb8ef86940c29cfa8fa9a97a2053644a9d6b7",
+          "members": 64,
+          "all_CRC_verified": true
+        },
+        "receipt": {
+          "bytes": 19570,
+          "sha256": "db7eca7adb1e705830fb86a396095a5ad617af0b399b967e3af7abadfb202af7",
+          "source_tree_sha256": "e54d603cede556bae84b24b2f21604ea9f93fcf8b4d3b2ed671bcf077ebe6531",
+          "checks_passed": 44,
+          "failed_checks": []
+        },
+        "native_hook": {
+          "bytes": 235,
+          "sha256": "28b13184f5a9484c639a05fe074d39d2565f5989364a71fc3187affd788e0681",
+          "replay": "fab86c051567472bd2bcbb435eb5e0458ec2e831",
+          "base": "54cb5d777e10d3448d691fe15fff978f0874abef",
+          "staged_paths": 21,
+          "hook_passed": true
+        },
+        "harness_tests": 2748,
+        "harness_skipped": 5,
+        "additional_suites": [
+          12,
+          16
+        ],
+        "publisher_tests": 330,
+        "formatted_python_files": 405,
+        "pyright_errors": 0,
+        "pyright_warnings": 0,
+        "patch_lines": 756,
+        "patch_uncovered_lines": 10,
+        "patch_coverage_reported_percent": 98,
+        "total_python_coverage_reported_percent": 99,
+        "privacy_blocking_findings": 0,
+        "privacy_phone_number_advisories": 3,
+        "independent_receiver": "/root/p0_assets_bronze"
+      },
+      "codeql": {
+        "run": 50506777590,
+        "aggregate": 155842250460,
+        "aggregate_conclusion": "success",
+        "annotations": 0,
+        "all_languages": [
+          "actions",
+          "python",
+          "rust"
+        ],
+        "all_execution_successful": true,
+        "all_SARIF_results": 0,
+        "independent_receiver": "/root/p1_lake_graph_engine",
+        "rust": {
+          "artifact_id": 17317765761,
+          "artifact_bytes": 24916,
+          "artifact_sha256": "02419f97b490354e289073619779b6cf718d97e7c60a3b9be819a7fcb3bfbf24",
+          "sarif_bytes": 234394,
+          "sarif_sha256": "cc497fda4e711d573755e1114077894a28b0cb712e27b50cb95d6c84967046b0",
+          "version": "2.27.6"
+        }
+      },
+      "scope": "Received current3570 engineering; the subsequently identified inventory/caller correction requires combined-source qualification before merge."
+    },
+    "active_inventory_correction": {
+      "source_commit": "227705e51a65e47695e48f5b82eabfdc0a7fee28",
+      "source_parent": "3570dae763fbc0f07f209d53da476064524bce56",
+      "source_tree": "bd0cfa3aff27fb577ccf2ccb7190877b1a4dbcc5",
+      "author": "/root/rust_science_assurance",
+      "integrator": "/root",
+      "independent_review": {
+        "reviewer": "/root/p1_lake_graph_engine",
+        "candidate": "227705e51a65e47695e48f5b82eabfdc0a7fee28",
+        "decision": "accepted_source_only",
+        "production_defects_found": 0,
+        "all_five_paths_reviewed": true,
+        "existing_frozen_runtime_reused": true,
+        "provider_not_started": true,
+        "closed_state_guard": true,
+        "actual_validation_negative_cases": [
+          "stale catalogue",
+          "missing source",
+          "duplicate source",
+          "unknown source",
+          "unknown state",
+          "evidence mismatch",
+          "false completeness",
+          "symlink"
+        ],
+        "HF_range_prefix_unchanged": true,
+        "CLI_suffix_unchanged": true,
+        "requested_clarification": "Complete refers to reviewed source inventory, not immutable byte retention or rights/scientific acceptance.",
+        "requires_actual_hosted_qualification": true,
+        "final_candidate": "c675fd922d2ea9e8849c9a8f2a1c88018149b15c",
+        "docstring_clarification_applied": true,
+        "remaining_source_defects": 0
+      },
+      "problem": "The active inventory and direct discovery caller read the historical empty coverage ledger. Pending counts were derived without catalogue, source-identity or state validation, and rights-held sources were not reported separately.",
+      "reuse": {
+        "path": "tools/hf-release/envenomation_archive.py",
+        "revision": "3570dae763fbc0f07f209d53da476064524bce56",
+        "function": "read_coverage",
+        "shared_source_unchanged": true
+      },
+      "active_coverage": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+      "reviewed_coverage_states": {
+        "pending": 17,
+        "rights_hold": 1,
+        "source_unavailable": 0,
+        "complete": 0
+      },
+      "unresolved_sources": 18,
+      "change": "Receive the exact catalogue-bound coverage and review evidence through the existing validator, enforce the four allowed states, propagate coverage identities and distinct state/unresolved counts through the backup plan and discovery report, and recommend review whenever any source remains unresolved.",
+      "bounded_caller_search": "Two current module/test pairs plus research/registries/discovery-intake-latest.json; preserve that historical snapshot.",
+      "new_exact_reservations": [
+        "scripts/dataset_backup_inventory.py",
+        "scripts/tests/test_dataset_backup_inventory.py",
+        "scripts/medallion_live_checks.py",
+        "scripts/tests/test_medallion_live_checks.py"
+      ],
+      "already_owned_registry": true,
+      "historical_ledger_changed": false,
+      "publisher_changed": false,
+      "workflow_changed": false,
+      "dependencies_changed": false,
+      "source_rights_changed": false,
+      "coverage_state_count_is_immutable_retention_proof": false,
+      "whole_source_backup_complete": false,
+      "scientific_admission": false,
+      "local_repository_execution": false,
+      "new_hosted_qualification_required": true,
+      "final_source_commit": "c675fd922d2ea9e8849c9a8f2a1c88018149b15c",
+      "final_source_tree": "3ca8413f219862b4ac5ca8b7cf75be44a5d0b7b6"
     }
   },
   "ena_receiving_component": {
