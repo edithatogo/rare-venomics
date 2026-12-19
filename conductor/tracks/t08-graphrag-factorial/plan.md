@@ -83,11 +83,11 @@ scientific and external certification acceptance remain distinct.
 - [x] Stand up read-only reusable discovery, Silver planning, GraphRAG and
   analysis-tranche workflows using `$/` self-repository references. The
   existing `publish-hf.yml` remains the separate trusted write boundary.
-- [ ] Receive the protected central work-package lifecycle correction and its
+- [x] Receive the protected central work-package lifecycle correction and its
   exact context-engine pin. Preserve received history and all source-bound
   evidence; only unfinished records reserve capacity, and held paths remain
   reserved until actual receiving.
-- [ ] Qualify same-run artifact ID, checkout revision and SHA-256 handoffs
+- [x] Qualify same-run artifact ID, checkout revision and SHA-256 handoffs
   from discovery to intake PR and from GraphRAG to metadata-only shards.
   Reuse the producer graph rather than rebuild it for each shard. Keep the
   metadata-only dry-run boundary, reject stale or corrupted payloads, and
@@ -100,6 +100,20 @@ scientific and external certification acceptance remain distinct.
   triggers, permissions, source pins, resource budgets and acceptance gates.
   Keep the trusted Hub publisher and independent scientific/privacy lanes
   separate.
+
+The bounded lifecycle and handoff source was received in [PR426][modular-receiving]
+with exact-tree native-hook and 44-command receiving verification. The manual
+[discovery run 50478920377][discovery-writer] also exercised the real same-run
+handoffs for the two original metadata-only shard-zero tranches and opened
+[bot-authored PR433][discovery-pr] after the
+owner enabled the required repository setting. This proves the actual writer
+path and manual invocation; a scheduled invocation remains a separate pending
+observation. The broader workflow milestone and remaining consolidation stay
+open in the canonical dependency graph.
+
+[modular-receiving]: ../../../research/qualification/bronze-backup-reconciliation-2026-12-19/modular-lifecycle-receiving.json
+[discovery-writer]: https://github.com/edithatogo/rare-venomics/actions/runs/50478920377
+[discovery-pr]: https://github.com/edithatogo/rare-venomics/pull/433
 
 ## Phase 4 — Incremental factorial pipeline (`T08.factorial_analysis_pipeline`)
 
