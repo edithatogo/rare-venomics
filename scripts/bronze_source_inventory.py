@@ -263,21 +263,21 @@ def file_projection(accession: str, source: Record, native: Record) -> Record:
         and 0 < len(name) <= 4096
         and name.isprintable()
         and isinstance(locations, list)
-        and len(locations) <= 8
         and isinstance(category, dict),
         "file metadata shape differs",
     )
     location_rows = cast(list[Any], locations)
-    require(
-        all(
-            isinstance(item, dict)
-            and isinstance(item.get("value"), str)
-            and len(item["value"]) <= 8192
-            and item["value"].isprintable()
-            for item in location_rows
-        ),
-        "file locations differ",
-    )
+    require(len(location_rows) <= 8, "file location count differs")
+    urls: list[str] = []
+    for item in location_rows:
+        require(isinstance(item, dict), "file location is not an object")
+        location = cast(Record, item)
+        value = location.get("value")
+        require(
+            isinstance(value, str) and len(value) <= 8192 and value.isprintable(),
+            "file locations differ",
+        )
+        urls.append(cast(str, value))
     category_value = cast(Record, category).get("value")
     require(
         isinstance(category_value, str)
@@ -298,7 +298,6 @@ def file_projection(accession: str, source: Record, native: Record) -> Record:
         ),
         "declared checksum shape differs",
     )
-    urls = [item["value"] for item in location_rows]
     require(
         native.get("dataset_accession") == accession
         and native.get("file_name") == name
@@ -328,11 +327,11 @@ def receive_source(
     project, project_receipt = receive_response(cache, endpoint(accession), requests)
     source_files, file_receipt = receive_response(cache, endpoint(accession, True), requests)
     require(
-        isinstance(project, dict)
-        and project.get("accession") == accession
-        and isinstance(source_files, list),
+        isinstance(project, dict) and isinstance(source_files, list),
         "project or complete file array differs",
     )
+    project_row = cast(Record, project)
+    require(project_row.get("accession") == accession, "project accession differs")
     source_rows = cast(list[Any], source_files)
     require(
         len(source_rows) <= LIMITS["max_rows"]
@@ -363,11 +362,11 @@ def receive_source(
         require(name not in names, "duplicate source object")
         names.add(name)
         projected.append(projection)
-    license_value = cast(Record, project).get("license")
+    license_value = project_row.get("license")
     license_label = license_value if license_value in ("CC0", "CC-BY", "CC-BY-4.0") else None
     dates: Record = {}
     for key in ("publicationDate", "submissionDate"):
-        value = cast(Record, project).get(key)
+        value = project_row.get(key)
         dates[key] = (
             value
             if isinstance(value, str)
@@ -462,7 +461,7 @@ def enumerate_sources(root: Path, work: Path, sources: list[Record], receipt: Re
         (work / "registry.json").write_bytes(encoded(registry))
         receipt["native_registry_sha256"] = acquisition.digest(encoded(registry))
         runtime = subprocess.check_output(
-            ["rustc", "--version"], text=True, timeout=30, stderr=subprocess.PIPE
+            ["rustc", "+1.95.0", "--version"], text=True, timeout=30, stderr=subprocess.PIPE
         ).strip()
         require(
             re.fullmatch(
@@ -474,6 +473,7 @@ def enumerate_sources(root: Path, work: Path, sources: list[Record], receipt: Re
         receipt["native_runtime"] = runtime
         command = [
             "cargo",
+            "+1.95.0",
             "run",
             "--locked",
             "--release",

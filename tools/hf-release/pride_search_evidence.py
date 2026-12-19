@@ -296,17 +296,20 @@ def select_search(raw: bytes) -> tuple[str, str, Record]:
     )
     name = cast(str, row["fileName"])
     locations = row.get("publicFileLocations")
-    require(isinstance(locations, list) and 1 <= len(locations) <= 8, "SEARCH locations differ")
+    require(isinstance(locations, list), "SEARCH locations are not an array")
+    location_rows = cast(list[Any], locations)
+    require(1 <= len(location_rows) <= 8, "SEARCH location count differs")
     expected = DIRECTORY_URL + quote(name, safe="._-")
     source_urls: set[str] = set()
-    for item in cast(list[Any], locations):
+    for item in location_rows:
+        require(isinstance(item, dict), "SEARCH location is not an object")
+        location_row = cast(Record, item)
+        value = location_row.get("value")
         require(
-            isinstance(item, dict)
-            and isinstance(item.get("value"), str)
-            and len(item["value"]) <= 4096,
+            isinstance(value, str) and len(value) <= 4096,
             "SEARCH location shape differs",
         )
-        location = cast(str, item["value"])
+        location = cast(str, value)
         parsed = urlsplit(location)
         if parsed.scheme not in {"ftp", "https"}:
             continue

@@ -310,7 +310,7 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         process = NativeProcess(exit_code, timed_out)
 
         def start(command, **kwargs):
-            self.assertEqual(command[:4], ["cargo", "run", "--locked", "--release"])
+            self.assertEqual(command[:5], ["cargo", "+1.95.0", "run", "--locked", "--release"])
             self.assertNotIn("--extra", command)
             self.assertTrue(kwargs["start_new_session"])
             self.assertEqual(kwargs["env"]["CARGO_TARGET_DIR"], str(self.work / "native-target"))
@@ -328,13 +328,16 @@ class BronzeSourceInventoryTests(unittest.TestCase):
         receipt = {}
         stdout, stderr = io.StringIO(), io.StringIO()
         with (
-            patch.object(inv.subprocess, "check_output", return_value=RUNTIME),
+            patch.object(inv.subprocess, "check_output", return_value=RUNTIME) as compiler,
             patch.object(inv.subprocess, "Popen", side_effect=start),
             patch.object(inv.os, "killpg") as kill,
             redirect_stdout(stdout),
             redirect_stderr(stderr),
         ):
             inv.enumerate_sources(ROOT, self.work, self.sources, receipt)
+        compiler.assert_called_once_with(
+            ["rustc", "+1.95.0", "--version"], text=True, timeout=30, stderr=subprocess.PIPE
+        )
         self.assertEqual(stdout.getvalue() + stderr.getvalue(), "")
         self.assertNotIn(SECRET, inv.encoded(receipt).decode())
         self.assertFalse(self.work.exists())

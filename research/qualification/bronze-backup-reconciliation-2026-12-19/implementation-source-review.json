@@ -11,18 +11,18 @@
   "source_files": [
     {
       "path": "scripts/bronze_source_inventory.py",
-      "size_bytes": 22206,
-      "sha256": "63e0ac02fbd1877645811c0ead459b22ce2b7bcfaf076926a23d76b9a5246179"
+      "size_bytes": 22373,
+      "sha256": "c320bb0bd4501b25588fbd574cfd4227eeb44ec21411d39c0e7f2c26133fdca1"
     },
     {
       "path": "scripts/tests/test_bronze_source_inventory.py",
-      "size_bytes": 20431,
-      "sha256": "909ba83b36012fda682b8fe0ad8c7f2bf9fd2622b55f36426b680273f24e634d"
+      "size_bytes": 20599,
+      "sha256": "cfa010397640046f8b0f259b711b7afb5ba4f8daffb278cc2866684ad2bf1922"
     },
     {
       "path": "tools/hf-release/pride_search_evidence.py",
-      "size_bytes": 25284,
-      "sha256": "4bfd28e3a690076286c8bf5ea6b45d301c34e4524eb82d05f8e95683ca83be7c"
+      "size_bytes": 25455,
+      "sha256": "d9b41c47ba105ff85b8f7e4b174a96e0dcdb42b7cffcacdb511ea6faf7d7957b"
     },
     {
       "path": "tools/hf-release/tests/test_pride_search_evidence.py",
@@ -140,5 +140,24 @@
     "Exact disclosure/receiving review before any existing-publisher activation"
   ],
   "parent_complete_dataset_backup": false,
-  "canonical_milestones_changed": false
+  "canonical_milestones_changed": false,
+  "source_repairs": [
+    {
+      "prior_candidate": "3de23f131fb856e228990bbbe0c0def7a2a4647c",
+      "finding": "Installing Rust 1.95.0 does not select it for bare cargo/rustc commands.",
+      "repair": "Both commands explicitly select +1.95.0; the actual argv regression verifies compiler and native launcher pins.",
+      "review_mode": "root actual source review, no execution"
+    },
+    {
+      "finding": "Nested untyped JSON collection checks can lose strict type information before bounded iteration.",
+      "repair": "Validate collection/object shape, cast to explicit list[Any]/Record locals, then inspect lengths and fields. Runtime rejection and projection semantics remain unchanged.",
+      "review_mode": "implementation source review, actual hosted typing still pending"
+    }
+  ],
+  "native_order_evidence": {
+    "source_revision": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+    "normalizer_blob": "7536e5f207dd2b3bfe41fb2c8a13de8b1b4449ae",
+    "driver_blob": "cda727b998cf7ed2bf75fd37ed2743647661b4e6",
+    "finding": "normalise_pride iterates the raw file array in order and pushes one normalized row per item; main appends per-source file rows without sorting. Only the accession list is sorted. Filtering checkpoint rows by accession preserves raw file-array order."
+  }
 }
