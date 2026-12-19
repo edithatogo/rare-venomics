@@ -51,7 +51,7 @@ SHA-256.
 | E3 Kabuki replication, GSE116300 | Primary, array row, row plus column |
 | E3 conditional EPIC, GSE218186 | Separate candidate primary model |
 | E4 Sotos/Weaver, GSE74432 | Joint case/control and direct disease contrasts |
-| E4 Sotos, GSE191276 | Descriptive-only candidate under the current residual-df floor |
+| E4 Sotos, GSE191276 | Descriptive candidate; inferential design held |
 | E5 cross-study transfer | Existing conditional model comparisons |
 | E6 Sotos and ADNP | Two conditional multiomics comparisons |
 
