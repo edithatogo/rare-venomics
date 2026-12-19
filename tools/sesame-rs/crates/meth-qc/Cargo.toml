@@ -5,8 +5,17 @@ edition.workspace = true
 rust-version.workspace = true
 publish = false
 license = "GPL-2.0-or-later"
-description = "Checked HM450 MethylAid summary scalars from native intermediates"
+description = "Checked native MethylAid detection and HM450 QC boundaries"
 readme = "README.md"
+
+[dependencies]
+meth-io = { workspace = true, optional = true }
+meth-types = { workspace = true, optional = true }
 
 [features]
 default = []
+idat = ["dep:meth-io", "dep:meth-types"]
+
+[[example]]
+name = "array_fixture"
+required-features = ["idat"]

@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "contract_id": "performance-workloads-v1",
+  "created_at": "2026-12-19T08:36:00Z",
+  "owner": "WP-T07-PERFORMANCE-RUST-01",
+  "scope": "diagnostics and bounded independent synthetic comparisons",
+  "admission": {
+    "scientific": false,
+    "production": false,
+    "mandatory_performance_gate": false
+  },
+  "execution": {
+    "provider": "GitHub Actions",
+    "runner_tier": "standard public free only",
+    "local_repository_or_data_retention": false
+  },
+  "profiles": {
+    "python": "cProfile complete EPIC/EPICv2 comparison; tracemalloc bounded synthetic control",
+    "r": "Rprof 0.01-second samples, positive heap increments in MiB; maximum128 functions",
+    "rust": "Valgrind3.22.0 Callgrind, DHAT heap and copy on invented enrichment/detection",
+    "rust_inputs": [
+      "1024 CpGs,256 genes,32 sets",
+      "10000/100000 loci,3 designs,64 controls"
+    ],
+    "heap_control_bytes": 33554432,
+    "valgrind_deb_sha256": "744e081e5cf3d5c598b499dbb7d2250ea3f2869dde4a4d7b231fe6114f347d7d",
+    "limitations": [
+      "Instrumented times are not performance measurements.",
+      "Own/waited-child lifetime RSS is not simultaneous process-tree peak.",
+      "Python tracing excludes native heap; R sampling misses transient events.",
+      "Callgrind events are simulated. No GPU/hardware-counter claim.",
+      "Scalene is not executed by these standard-profiler adapters."
+    ]
+  },
+  "comparisons": {
+    "collector": "inherited performance_measurement.py",
+    "evaluator": "inherited paired_performance_budget.py",
+    "rare_venomics": "one A/A summary block; inconclusive",
+    "limma": "six fixed separate hosted jobs; balanced first arm; hardware strata",
+    "controls": [
+      "A/A",
+      "slowdown",
+      "wrong output",
+      "skipped work",
+      "incomplete cohort",
+      "source/runtime drift"
+    ],
+    "failed_blocks": "retain; never shorten expected cohort"
+  },
+  "correctness": {
+    "sesame": "full EPIC866553/EPICv2 937690; raw/Q/QC/QCD/QCDP/QCDPB; unchanged1e-12 abs-or-rel; exact masks",
+    "qc": "pinned R4.5.2/MethylAid1.44.0/minfi1.56.0 full HM450 plus invented boundaries",
+    "enrichment": "full original GO/Reactomev98 families; native-tail exchange explicit"
+  },
+  "portability": {
+    "edition": "2024",
+    "msrv": "1.95.0",
+    "second_compiler": "1.100.1",
+    "runners": [
+      "ubuntu-24.04",
+      "ubuntu-24.04-arm"
+    ],
+    "features": [
+      "all",
+      "no-default"
+    ],
+    "gates": [
+      "fmt",
+      "clippy-Dwarnings",
+      "tests",
+      "rustdoc-Dwarnings",
+      "locked metadata"
+    ]
+  },
+  "observation": {
+    "status": "prospective_not_elapsed",
+    "window_days": 14,
+    "minimum_distinct_daily_observations": 10,
+    "maximum_scheduled_cohorts": 14,
+    "blocks_per_lm_cohort": 6,
+    "missing_failed_days": "retain without replacement",
+    "drift": "separate strata; renew baseline",
+    "regression": "advisory hold; explicit rollback; no scientific promotion",
+    "start": "first received exact-source main observation",
+    "maturity": "actual elapsed window, review, durable readback and update/rollback evidence"
+  }
+}

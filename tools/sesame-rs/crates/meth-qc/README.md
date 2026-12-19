@@ -1,96 +1,239 @@
 # meth-qc
 
-Checked HM450 MU, OP, BS, HC and DP scalars and exact reference flags from
-native MethylAid intermediates. The Cargo package is `meth-qc`; its Rust
-import is `meth_qc`. This internal crate has no dependencies, performs no
-heap allocation in its numerical function and uses one CPU thread.
+Native MethylAid negative-control detection, HM450 M/U and control summaries,
+and exact reference flags behind bounded Rust interfaces. The Cargo package
+is `meth-qc`; the Rust import is `meth_qc`. Default features are empty.
+The numerical core uses the Rust standard library; the optional `idat`
+feature reuses the existing `meth-io` reader and `meth-types` axes.
 
-## Implemented boundary
+## Preserved summary API
 
-Supply one assay's two positive finite native M/U medians, twelve selected
-raw control intensities and the complete native detection-probability vector.
-The fixed arrays name the exact control channels and subtypes. The core takes
-log2 itself, computes the five summaries and applies the existing HM450
-thresholds. It rejects empty detection universes, invalid probabilities and
-nonpositive/nonfinite intensities. Missing detection values are explicit
-`None`, remain in the denominator and do not pass. Probability equality at
-0.01 fails detection; metric equality at its reference threshold is flagged.
+`summarize_hm450` accepts one assay's two positive finite raw M/U medians,
+twelve selected raw controls and the complete native detection vector. It
+takes log2 once, returns MU/OP/BS/HC/DP, and applies exact HM450 thresholds.
+Its [summary-v1 contract][summary-contract], invented fixture and original
+native oracle remain byte-for-byte unchanged. The existing native consumer
+continues to define production behaviour.
 
-The input medians still come from native `preprocessRaw` plus
-`colMedians(..., na.rm=TRUE)`. Native raw-zero replacement, address joins,
-manifest selection and the negative-control median/MAD detection estimator
-remain upstream. A pOOBAH vector does not satisfy this method contract.
-The core accepts one assay, so it cannot establish sample identity or verify a
-control manifest. A future receiving adapter must reuse the existing named
-axis and IDAT contracts and prove those joins.
+Missing detection values are `None`, remain in the denominator and never
+pass. A probability equal to 0.01 fails detection; a diagnostic equal to its
+reference threshold is flagged. Invalid supplied probabilities, empty locus
+universes and nonpositive/nonfinite required scalar inputs are errors.
+The function remains allocation-free and uses one thread.
 
-This is an actual numerical summary implementation, with its scope frozen in
-[the QC contract][contract]. It does not replace the existing native consumer.
-Synthetic parity does not establish full MethylAid equivalence, a performance
-gain, sample admission or scientific admission. The remaining implementation
-and maturity gates stay in [the migration programme][programme].
+## Native detection
+
+`detection::detect_native` accepts the complete ordered signal universe
+and aligned green/red negative-control values. Raw signals are `Option<u16>`,
+matching the reused IDAT reader's integer mean intensities. The function
+reproduces the native method:
+
+1. Recorded zero and absent intermediate values become missing.
+2. Each negative-control channel independently removes missing values,
+   computes its median and computes MAD with the native constant 1.4826.
+3. Type-I signals use twice their channel's location and dispersion. Type-II
+   signals use the sum of red/green locations and the sum of their dispersions.
+4. Detection is the literal `1 - pnorm` used by MethylAid. The internal
+   lower-CDF adaptation preserves R 4.5.2 coefficient literals and arithmetic.
+   An upper-tail replacement would change native rounding to zero.
+5. A zero MAD has R's degenerate-distribution behaviour: intensity equal to
+   the mean has p = 0 after subtraction. Missing required signals or an
+   all-missing required background produce missing p, never a fabricated pass.
+
+The return value includes every locus, explicit background location/scale,
+present/missing control counts, and total/passing/missing locus counts.
+Probability values are never substituted from SeSAMe pOOBAH. The complete
+native manifest is the denominator; neither eligible-analysis loci nor
+detected-only loci can replace it.
+
+The default numerical boundary does not authenticate addresses, assay labels
+or annotation provenance. It accepts empty negative-control vectors as an
+all-missing background, consistent with a numerical intermediate containing
+no observations. The IDAT adapter requires a nonempty authenticated negative
+control selection and complete required address joins.
+
+## Optional IDAT and batch boundary
+
+With `--features idat`, `array::Hm450ArrayLayout` combines a complete
+`meth_io::ProbeManifest` with native control annotations. It verifies unique
+nonzero control addresses, full probe mappings, selected native subtype
+cardinalities, declared method channel roles and unambiguous control labels.
+It does not infer that an arbitrary manifest is HM450 from those properties.
+
+A control annotation's `Color` field is not this channel-role declaration.
+The original MethylAid `as.background` method chooses `IntGrn` or `IntRed`
+from `Type` and `ExtendedType`: NP C/G and BS C1/C2/C3 use green; NP A/T
+and BS C4/C5/C6 use red; HYB High/Low use green. The reference exporter
+derives those roles explicitly, declares both channels for negative controls
+and leaves unselected controls unspecified. The Rust adapter independently
+checks selected roles against those native subtype rules.
+
+The hosted oracle retains a bounded original-colour/type/role inventory and
+the hash of the full original control annotation. Full annotation rows remain
+temporary. Changing annotation colours must not alter the selected roles;
+missing, repeated or ambiguous subtypes and an incorrect declared role fail.
+This corrects the receiving failure in run 50468413589, where annotation
+colours had been mistaken for assay channels. It does not relax the selected
+control channel checks or replace the native numerical method.
+
+`receive_hm450` uses the existing reader and signal assembler. Paired
+ordered address bytes and optional barcode metadata must agree. Required
+probe, negative-control and selected summary-control addresses must exist.
+Unused control annotations absent from observations are permitted, as in
+native `summarizeControls` intersection. Recorded zeros, missing addresses
+and malformed annotation remain different cases. Zero M/U values are omitted
+from their native medians; all-missing M or U and zero selected scalar controls
+are explicit receiver errors. Native MethylAid does not apply a bead-count
+mask here, so this adapter does not introduce one.
+
+The result retains all ordered raw M/U pairs, all detection probabilities and
+backgrounds, native raw control values, M/U medians and five scalar summaries.
+The raw signals retain recorded zeros; the oracle's comparison export maps
+those zeros to native missing values. Separate raw observations are not
+overwritten with corrected values.
+
+`receive_hm450_batch` validates the complete exact feature and assay axes
+through `meth-types` and returns an atomic batch. Blank or duplicate assay IDs,
+unequal pair/assay counts, mismatched channel pairs and failed required inputs
+reject the batch. Identifiers are not sorted, normalized or relabelled.
+A method to collect probabilities in column-major order explicitly allocates
+a new vector; individual assay columns can be borrowed without that copy.
+Barcode equality and named axes do not establish patient identity or sample
+independence.
+
+Explicit limits are 1,500,000 loci per assay, 65,536 control annotations,
+16 assays and 8,000,000 cells per batch. Detection uses
+O(loci + controls log controls) time and O(loci + controls) storage. The
+adapter also inherits the reader's byte/directory/record limits and its full
+raw signal extraction costs. These are engineering bounds, not accepted
+platform sizes or performance targets.
 
 ## Hosted qualification
 
-Run these commands on the approved GitHub-hosted runner, after the integrator
-adds this crate to the workspace and its lockfile:
+All execution belongs on the approved free public GitHub Actions runner.
+No local repository clone, dataset copy, test run or formatting run is required.
+
+The receiving workflow must exercise the default/no-default/idat matrix,
+its normal formatting and Clippy gates, and the pre-existing summary oracle:
 
 ```sh
-cargo test --locked --manifest-path tools/sesame-rs/Cargo.toml -p meth-qc
-cargo run --locked --release --manifest-path tools/sesame-rs/Cargo.toml \
-  -p meth-qc --example summary_fixture > artifacts/meth-qc/rust-summary.tsv
+cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml \
+  -p meth-qc
+cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml \
+  -p meth-qc --no-default-features
+cargo +1.95.0 test --locked --manifest-path tools/sesame-rs/Cargo.toml \
+  -p meth-qc --features idat
+cargo +1.95.0 clippy --locked --manifest-path tools/sesame-rs/Cargo.toml \
+  -p meth-qc --all-targets --all-features -- -D warnings
+cargo +1.95.0 build --locked --release \
+  --manifest-path tools/sesame-rs/Cargo.toml \
+  -p meth-qc --features idat --example array_fixture
 ```
 
-The example compiles the invented TSV fixture with `include_str!`. It accepts
-no input arguments and writes deterministic TSV to stdout. Its eight columns
-are assay ID, metric, value, reference threshold, flag, total loci, passing
-loci and missing loci. Assays retain fixture order; each has MU/OP/BS/HC/DP
-order. Values and thresholds use scientific notation with 17 decimal places.
-
-In the pinned native reference container, with the repository root as the
-working directory and MethylAid 1.44.0/minfi 1.56.0 already installed:
+In the existing pinned native container, install the exact received reference
+versions: R 4.5.2, Bioconductor 3.22, MethylAid 1.44.0, minfi 1.56.0,
+matrixStats 1.6.0 and IlluminaHumanMethylation450kmanifest 0.4.0. Mount the
+repository read-only at `/work`, the already approved original technical
+pair at `/input`, and an existing writable aggregate-output directory. Run:
 
 ```sh
-Rscript --vanilla \
-  tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R \
-  tools/sesame-rs/crates/meth-qc/tests/fixtures/hm450-summary-v1.tsv \
-  artifacts/meth-qc/rust-summary.tsv artifacts/meth-qc
+Rscript --vanilla tools/sesame-rs/crates/meth-qc/tests/native_array_oracle.R \
+  /input/3999492009_R01C01 \
+  /work/tools/sesame-rs/target/release/examples/array_fixture \
+  /work/artifacts/meth-qc-array
 ```
 
-The native driver constructs original MethylAid objects from the same invented
-inputs and calls its original `prepareData`, `updateObject` and
-`as.background` methods. It reuses the native receiving thresholds and flags.
-It preserves native output and per-field comparisons before the final gate:
-absolute scalar error at most 1e-12; exact flags, thresholds, counts, names,
-order and family. No tolerance may turn a decision mismatch into a pass.
+Before numerical comparison, five immutable MethylAid source files are downloaded
+into the hosted temporary directory and checked against frozen SHA-256 values.
+Eight installed function/method bodies and formals must match the pinned source
+definitions. The source bodies are parsed for comparison, not executed as a
+replacement numerical implementation. Actual runtime information is retained
+even when version qualification fails. Malformed numeric output cannot be
+silently coerced into an accepted missing value.
 
-Keep the fixture, source revision, compiler, native package versions,
-container digest, input/output hashes and actual exit status with each
-receipt. Unit tests cover independent powers-of-two answers, adjacent
-floating-point decisions, all-missing and malformed inputs, control
-permutations, common scaling and intensity extremes. These bounded tests are
-not a claim of fuzzing, broad portability or mature production qualification.
+The new oracle has two independent scopes.
 
-For a process-level harness canary, build once and invoke
-`tools/sesame-rs/target/release/examples/summary_fixture` directly. The scope
-includes process startup, parsing the compiled fixture and TSV emission.
-An identical-command A/A comparison qualifies harness behaviour only.
-A future hot-loop benchmark requires an actual measured question; do not
-interpret this tiny fixture as an IDAT pipeline speedup.
+- **Invented numerical detection.** Ten named assays, 3,012 loci each and
+  all three probe designs exercise zero/missing signals, independently
+  missing backgrounds, even medians, zero MAD, a single present control,
+  large integer signals, small MAD and threshold neighbourhoods. It calls
+  the unchanged original MethylAid `detectionP` body with only annotation
+  accessors adapted to those invented addresses. Original native
+  `replaceZero`, matrixStats and R pnorm perform the computations.
+  Feature, control and assay permutations repeat complete-output comparison.
+- **One original HM450 technical input.** The previously qualified public
+  IDAT pair is checked against its exact sizes and SHA-256 values. Native
+  minfi supplies the full manifest/control exports; original MethylAid
+  supplies detection, M/U medians and control summaries. Two named positions
+  reuse that single technical input to exercise multi-assay transport; they
+  are not independent biological samples. A full manifest/control/assay
+  permutation repeats the receiving comparison.
 
-## Licence and distribution boundary
+Every probability and raw M/U value is compared, not a sample of loci.
+All background values, selected raw controls, medians, scalar diagnostics,
+denominators, flags and axes are checked. Continuous detection/summary
+tolerance is fixed at absolute 1e-12; integer raw signals, raw control/median
+values, thresholds, missingness, identities, order and decisions are exact.
+No tolerance converts a decision mismatch into a pass. Failing comparisons,
+exit statuses, version information and hashes are recorded before the gate.
 
-This crate explicitly uses GPL-2.0-or-later, including its Rust source,
-example, invented fixtures and oracle driver. It does not inherit the
-workspace's Apache declaration. [NOTICE.md](NOTICE.md) records the exact
-MethylAid source and adaptation; [LICENSE](LICENSE) contains the GPL text.
-`publish = false` prevents accidental registry publication.
+The driver deletes its temporary manifest, full probe vectors and candidate
+outputs on success or error. Only aggregate comparison/exit receipts,
+versions, installed-function hashes and input/output hashes are retained;
+failure messages contain no exported per-locus matrix. Keep failed-run
+receipts and receiving-tree identities with the successful evidence.
 
-The standalone crate currently links only the Rust standard library. There
-is no dependency from the existing Apache crates onto this crate and no new
-combined production executable. Any future linking/distribution change must
-review its complete licence closure and notices at that receiving boundary.
-The retained native method and annotation dependencies keep their own terms.
+Unit tests add known answers, zero-dispersion equality, all positive u16
+signals, seeded permutation/color-exchange/scale invariants, address/control
+failures, zero-vs-absent behaviour, resource bounds and atomic distinct-assay
+transport. These bounded checks are not an unbounded fuzz campaign.
 
-[contract]: ../../../../research/contracts/meth-qc-summary-v1.json
-[programme]: ../../../../research/rust-migration-programme.md
+## Fixture executable and profiling
+
+`array_fixture` is a hosted qualification tool with two explicit modes:
+
+```text
+array_fixture detect SIGNALS.tsv NEGATIVES.tsv NEW_OUTPUT_DIRECTORY
+array_fixture array MANIFEST.tsv CONTROLS.tsv PAIRS.tsv NEW_OUTPUT_DIRECTORY
+```
+
+The [array-v1 contract][array-contract] specifies exact TSV headers and axes.
+The destination must not already exist. Each text input is bounded to
+128 MiB, decoded IDAT inputs to 512 MiB in aggregate, and all IDs/rows to
+explicit limits. Unknown designs/channels, missing required fields,
+duplicate/noncontiguous sample groups and malformed u16 values fail.
+
+The detection mode supports fixed invented 10k/100k-locus process benchmarks.
+Profile allocation/copies, instructions, time and memory in separately named
+diagnostic runs. This process boundary includes parsing, validation, median/
+MAD, normal CDF work and full TSV output. The IDAT mode additionally includes
+the existing reader and signal assembler. Do not call either process
+measurement a pure numerical hot-loop result, and do not derive a pipeline
+speedup from the unchanged nine-assay summary-fixture canary.
+
+Include all new Rust modules, feature selections, Cargo.lock, binary and
+contract/fixture identities in the inherited harness source closure.
+Keep profiling overhead separate from timing comparisons and retain
+allocation/copy visibility controls. Only a measured allocation or compute
+bottleneck should justify replacing shared reader code or adding a different
+algorithm. Production rollout and rollback remain explicit receiving gates.
+
+## Scope and licence
+
+Array-v1 adds executable implementation and qualification; it does not widen
+the immutable summary-v1 claim or change the original production consumer.
+A successful bounded HM450 run does not establish EPIC/EPICv2 compatibility,
+clinical admission, a complete M2–M6 portability/fuzzing programme, or a
+measured speedup. Those questions stay visible in the migration programme
+with actual receiving evidence required.
+
+Source is GPL-2.0-or-later. The stdlib-only numerical core uses the existing
+GPL text. Executables that enable `idat` combine Apache-2.0 dependencies and
+explicitly elect a GPLv3-or-later-compatible distribution. They are not
+described as GPLv2-only compatible. [NOTICE.md](NOTICE.md) preserves exact
+MethylAid/R provenance and the feature-qualified licence closure.
+[LICENSE-GPL-3.0-or-later](LICENSE-GPL-3.0-or-later) includes the full GPLv3 text.
+`publish = false` remains set.
+
+[summary-contract]: ../../../../research/contracts/meth-qc-summary-v1.json
+[array-contract]: ../../../../research/contracts/meth-qc-array-v1.json

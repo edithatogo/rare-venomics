@@ -48,7 +48,9 @@ pub fn deserialize_cg_f32_le(
 ) -> Result<Vec<f32>, PreprocessError> {
     checked_expected_bytes(expected_len, 4, bytes.len())?;
     Ok(bytes
-        .chunks_exact(4)
+        .as_chunks::<4>()
+        .0
+        .iter()
         .map(|chunk| f32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]))
         .collect())
 }
@@ -79,7 +81,9 @@ pub fn deserialize_cg_f64_le(
 ) -> Result<Vec<f64>, PreprocessError> {
     checked_expected_bytes(expected_len, 8, bytes.len())?;
     Ok(bytes
-        .chunks_exact(8)
+        .as_chunks::<8>()
+        .0
+        .iter()
         .map(|chunk| {
             f64::from_le_bytes([
                 chunk[0], chunk[1], chunk[2], chunk[3], chunk[4], chunk[5], chunk[6], chunk[7],
@@ -96,7 +100,7 @@ pub fn deserialize_flags_le(
 ) -> Result<Vec<CellFlags>, PreprocessError> {
     checked_expected_bytes(expected_len, 4, bytes.len())?;
     let mut out = Vec::with_capacity(expected_len);
-    for chunk in bytes.chunks_exact(4) {
+    for chunk in bytes.as_chunks::<4>().0 {
         let bits = u32::from_le_bytes([chunk[0], chunk[1], chunk[2], chunk[3]]);
         let flag = CellFlags::try_from_bits(bits).map_err(PreprocessError::Contract)?;
         out.push(flag);

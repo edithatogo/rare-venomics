@@ -34,6 +34,10 @@ dependencies = [
 ]
 
 [[package]]
+name = "meth-enrichment"
+version = "0.1.0"
+
+[[package]]
 name = "meth-io"
 version = "0.1.0"
 dependencies = [
@@ -52,6 +56,10 @@ dependencies = [
 [[package]]
 name = "meth-qc"
 version = "0.1.0"
+dependencies = [
+ "meth-io",
+ "meth-types",
+]
 
 [[package]]
 name = "meth-types"
