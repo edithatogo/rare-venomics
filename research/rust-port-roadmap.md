@@ -593,3 +593,15 @@ consumer. Prefer the existing C engine if profiling and deployment do not
 justify a rewrite. Retain these project-authored synthetic receipts via the
 existing T09 publication owner after integration and exact manifest review; no
 direct upload or altered analysis graph.
+
+## 19 December — P1 migration and later-library programme
+
+The [Rust migration programme](rust-migration-programme.md) is the current
+execution plan for P1 numerical QC and probe-aware enrichment, idiomatic
+package/API naming, source/licence disposition and M0-M6 qualification.
+Its later-library table supplies explicit activation conditions for the
+remaining candidates. The [performance programme](performance-engineering.md)
+and [SeSAMe repair plan](sesame-parity-repair-plan.md) govern measured
+optimisation and the unresolved preprocessing discrepancies. Earlier method
+assessments remain historical evidence; planned ports are not current
+implementations or scientifically accepted replacements.

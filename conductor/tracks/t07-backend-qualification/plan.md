@@ -1325,3 +1325,12 @@ remain unchanged. C/R and Rust acceptance is recorded by platform and stage;
 a successful diagnostic process is never full numerical qualification.
 
 [rd-technical-20261214]: ../../../research/qualification/rare-disease-foundations-2026-12-14/technical-array-comparison/
+
+## 19 December — comprehensive performance and Rust migration
+
+Execute the [performance and Rust work plan](performance-and-rust-plan.md)
+for this programme: P01-P12 cover measurement, SeSAMe numerical/masking
+repair, QC/enrichment ports, central inheritance, consumer receiving and
+maturity. The linked SR/QC/EN tasks preserve independent native references,
+full families and existing tolerances. This increment supplies plans and
+source diagnosis; it does not mark those implementation tasks executed.
