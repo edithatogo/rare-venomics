@@ -35,38 +35,46 @@ fn bounded_read(path: &str, cap: usize) -> Result<Vec<u8>> {
     Ok(bytes)
 }
 
-fn table(path: &str, header: &[&str], max_rows: usize) -> Result<Vec<Vec<String>>> {
+fn table_text(path: &str, header: &[&str], max_rows: usize) -> Result<String> {
     let content = String::from_utf8(bounded_read(path, TEXT_LIMIT)?)?;
     let mut lines = content.lines();
     if lines.next() != Some(header.join("\t").as_str()) {
         return Err("fixture header differs from the versioned contract".into());
     }
-    let mut rows = Vec::new();
+    // Validate every row before semantic parsing, preserving later-row error
+    // precedence while allowing detection to borrow from one bounded buffer.
+    let mut rows = 0;
     for line in lines {
-        if rows.len() >= max_rows {
+        if rows >= max_rows {
             return Err("fixture row bound exceeded".into());
         }
-        let fields: Vec<String> = line.split('\t').map(str::to_owned).collect();
-        if fields.len() != header.len()
-            || fields
-                .iter()
-                .any(|field| field.len() > 4096 || field.chars().any(char::is_control))
+        let mut fields = line.split('\t');
+        if fields.clone().count() != header.len()
+            || fields.any(|field| field.len() > 4096 || field.chars().any(char::is_control))
         {
             return Err("invalid fixture field count, length or control character".into());
         }
-        rows.push(fields);
+        rows += 1;
     }
-    if rows.is_empty() {
+    if rows == 0 {
         return Err("fixture has no data rows".into());
     }
-    Ok(rows)
+    Ok(content)
 }
 
-fn identifier(value: &str) -> Result<String> {
+fn table(path: &str, header: &[&str], max_rows: usize) -> Result<Vec<Vec<String>>> {
+    Ok(table_text(path, header, max_rows)?
+        .lines()
+        .skip(1)
+        .map(|line| line.split('\t').map(str::to_owned).collect())
+        .collect())
+}
+
+fn identifier(value: &str) -> Result<&str> {
     if value.trim().is_empty() || value.len() > 256 || value.chars().any(char::is_control) {
         return Err("blank, oversized or unsafe fixture identifier".into());
     }
-    Ok(value.to_owned())
+    Ok(value)
 }
 
 fn address(value: &str) -> Result<Option<u32>> {
@@ -106,17 +114,23 @@ fn write_detection(
     probabilities: &mut impl Write,
     backgrounds: &mut impl Write,
     assay: &str,
-    probes: &[String],
+    probes: &[impl AsRef<str>],
     result: &NativeDetection,
 ) -> Result<()> {
     if probes.len() != result.probabilities().len() {
         return Err("output detection axis mismatch".into());
     }
     for (probe, &value) in probes.iter().zip(result.probabilities()) {
+        let probe = probe.as_ref();
+        write!(probabilities, "{assay}\t{probe}\t")?;
+        if let Some(value) = value {
+            write!(probabilities, "{value:.17e}")?;
+        } else {
+            probabilities.write_all(b"NA")?;
+        }
         writeln!(
             probabilities,
-            "{assay}\t{probe}\t{}\t{}\t{}",
-            number(value),
+            "\t{}\t{}",
             truth(value.is_some_and(|p| p < meth_qc::DETECTION_THRESHOLD)),
             truth(value.is_none())
         )?;
@@ -163,7 +177,7 @@ fn array_mode(
     .into_iter()
     .map(|row| {
         Ok(ProbeSpec {
-            probe_id: identifier(&row[0])?,
+            probe_id: identifier(&row[0])?.to_owned(),
             m_address: address(&row[1])?,
             u_address: address(&row[2])?,
             channel: match row[3].as_str() {
@@ -185,7 +199,7 @@ fn array_mode(
     .map(|row| {
         Ok(ControlSpec {
             address: address(&row[0])?.ok_or("control address is missing")?,
-            kind: identifier(&row[1])?,
+            kind: identifier(&row[1])?.to_owned(),
             extended_type: row[2].clone(),
             channel: match row[3].as_str() {
                 "Grn" => ControlChannel::Green,
@@ -201,7 +215,7 @@ fn array_mode(
     let pairs = table(pair_path, &["assay_id", "green", "red"], MAX_BATCH_ASSAYS)?;
     let ids = pairs
         .iter()
-        .map(|row| identifier(&row[0]))
+        .map(|row| identifier(&row[0]).map(str::to_owned))
         .collect::<Result<Vec<_>>>()?;
     let limits = Limits::default();
     let mut cumulative_bytes = 0usize;
@@ -304,17 +318,17 @@ fn array_mode(
 }
 
 #[derive(Default)]
-struct DetectionAssay {
-    id: String,
-    probe_ids: Vec<String>,
+struct DetectionAssay<'a> {
+    id: &'a str,
+    probe_ids: Vec<&'a str>,
     signals: Vec<DetectionSignal>,
-    control_ids: Vec<String>,
+    control_ids: Vec<&'a str>,
     green: Vec<Option<u16>>,
     red: Vec<Option<u16>>,
 }
 
 fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()> {
-    let rows = table(
+    let rows = table_text(
         signal_path,
         &[
             "assay_id",
@@ -325,45 +339,50 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
         ],
         MAX_BATCH_CELLS,
     )?;
-    let mut assays: Vec<DetectionAssay> = Vec::new();
+    let mut assays: Vec<DetectionAssay<'_>> = Vec::new();
     let mut seen_assays = HashSet::new();
     let mut seen_probes = HashSet::new();
-    for row in rows {
+    let mut row = Vec::with_capacity(5);
+    for line in rows.lines().skip(1) {
+        row.clear();
+        row.extend(line.split('\t'));
         if assays.last().is_none_or(|assay| assay.id != row[0]) {
-            if assays.len() >= MAX_BATCH_ASSAYS || !seen_assays.insert(identifier(&row[0])?) {
+            if assays.len() >= MAX_BATCH_ASSAYS || !seen_assays.insert(identifier(row[0])?) {
                 return Err("assay axis is oversized, duplicated or noncontiguous".into());
             }
             assays.push(DetectionAssay {
-                id: row[0].clone(),
+                id: row[0],
                 ..DetectionAssay::default()
             });
             seen_probes.clear();
         }
         let assay = assays.last_mut().ok_or("missing assay")?;
-        let probe = identifier(&row[1])?;
-        if !seen_probes.insert(probe.clone()) || assay.probe_ids.len() >= MAX_DETECTION_LOCI {
+        let probe = identifier(row[1])?;
+        if !seen_probes.insert(probe) || assay.probe_ids.len() >= MAX_DETECTION_LOCI {
             return Err("probe axis is oversized or duplicated".into());
         }
         assay.probe_ids.push(probe);
         assay.signals.push(DetectionSignal {
-            design: match row[2].as_str() {
+            design: match row[2] {
                 "Grn" => DetectionDesign::TypeIGreen,
                 "Red" => DetectionDesign::TypeIRed,
                 "II" => DetectionDesign::TypeII,
                 _ => return Err("unrecognized native detection design".into()),
             },
-            methylated: raw(&row[3])?,
-            unmethylated: raw(&row[4])?,
+            methylated: raw(row[3])?,
+            unmethylated: raw(row[4])?,
         });
     }
-    let controls = table(
+    let controls = table_text(
         control_path,
         &["assay_id", "control_id", "green", "red"],
         MAX_BATCH_ASSAYS * MAX_NEGATIVE_CONTROLS,
     )?;
     let mut last_index = 0;
     let mut seen_controls = HashSet::new();
-    for row in controls {
+    for line in controls.lines().skip(1) {
+        row.clear();
+        row.extend(line.split('\t'));
         let index = assays
             .iter()
             .position(|assay| assay.id == row[0])
@@ -375,16 +394,14 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
             seen_controls.clear();
             last_index = index;
         }
-        let control = identifier(&row[1])?;
+        let control = identifier(row[1])?;
         let assay = &mut assays[index];
-        if !seen_controls.insert(control.clone())
-            || assay.control_ids.len() >= MAX_NEGATIVE_CONTROLS
-        {
+        if !seen_controls.insert(control) || assay.control_ids.len() >= MAX_NEGATIVE_CONTROLS {
             return Err("negative-control axis is oversized or duplicated".into());
         }
         assay.control_ids.push(control);
-        assay.green.push(raw(&row[2])?);
-        assay.red.push(raw(&row[3])?);
+        assay.green.push(raw(row[2])?);
+        assay.red.push(raw(row[3])?);
     }
     for assay in &assays {
         if assay.probe_ids != assays[0].probe_ids
@@ -403,7 +420,7 @@ fn detect_mode(signal_path: &str, control_path: &str, output: &str) -> Result<()
         write_detection(
             &mut detection,
             &mut background,
-            &assay.id,
+            assay.id,
             &assay.probe_ids,
             result,
         )?;
@@ -426,5 +443,262 @@ fn main() -> Result<()> {
             "usage: array_fixture detect SIGNALS NEGATIVES OUT | array_fixture array MANIFEST CONTROLS PAIRS OUT"
                 .into(),
         ),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::path::PathBuf;
+    use std::sync::atomic::{AtomicU64, Ordering};
+
+    const SIGNAL_HEADER: &str = "assay_id\tprobe_id\tdesign\tmethylated\tunmethylated\n";
+    const CONTROL_HEADER: &str = "assay_id\tcontrol_id\tgreen\tred\n";
+    const INVALID_FIELD: &str = "invalid fixture field count, length or control character";
+
+    struct FixtureDirectory(PathBuf);
+
+    impl FixtureDirectory {
+        fn new() -> Self {
+            static NEXT: AtomicU64 = AtomicU64::new(0);
+            let name = format!(
+                "meth-qc-array-fixture-{}-{}",
+                std::process::id(),
+                NEXT.fetch_add(1, Ordering::Relaxed)
+            );
+            let path = std::env::temp_dir().join(name);
+            fs::create_dir(&path).unwrap();
+            Self(path)
+        }
+
+        fn write(&self, name: &str, bytes: impl AsRef<[u8]>) -> String {
+            let path = self.0.join(name);
+            fs::write(&path, bytes).unwrap();
+            path.to_str().unwrap().to_owned()
+        }
+
+        fn output(&self) -> String {
+            self.0.join("output").to_str().unwrap().to_owned()
+        }
+    }
+
+    impl Drop for FixtureDirectory {
+        fn drop(&mut self) {
+            let _ = fs::remove_dir_all(&self.0);
+        }
+    }
+
+    #[test]
+    fn table_shape_bounds_and_line_endings_are_unchanged() {
+        let directory = FixtureDirectory::new();
+        let cases = [
+            (
+                "wrong\nleft\tvalue\n",
+                1,
+                "fixture header differs from the versioned contract",
+            ),
+            ("a\tb\n", 1, "fixture has no data rows"),
+            ("a\tb\nleft\n", 1, INVALID_FIELD),
+            ("a\tb\nleft\tvalue\textra\n", 1, INVALID_FIELD),
+            ("a\tb\n\n", 1, INVALID_FIELD),
+            ("a\tb\nleft\tva\u{7}lue\n", 1, INVALID_FIELD),
+            ("a\tb\nleft\tvalue\n\n", 1, "fixture row bound exceeded"),
+            ("a\tb\nmalformed\n", 0, "fixture row bound exceeded"),
+        ];
+        for (content, max_rows, expected) in cases {
+            let path = directory.write("table.tsv", content);
+            assert_eq!(
+                table_text(&path, &["a", "b"], max_rows)
+                    .unwrap_err()
+                    .to_string(),
+                expected
+            );
+            assert_eq!(
+                table(&path, &["a", "b"], max_rows).unwrap_err().to_string(),
+                expected
+            );
+        }
+        let content = "a\tb\r\nleft\t\r\nright\tvalue";
+        let path = directory.write("table.tsv", content);
+        assert_eq!(table_text(&path, &["a", "b"], 2).unwrap(), content);
+        assert_eq!(
+            table(&path, &["a", "b"], 2).unwrap(),
+            vec![
+                vec!["left".to_owned(), String::new()],
+                vec!["right".to_owned(), "value".to_owned()],
+            ]
+        );
+        for length in [4096, 4097] {
+            let path =
+                directory.write("table.tsv", format!("a\tb\nleft\t{}\n", "x".repeat(length)));
+            let result = table_text(&path, &["a", "b"], 1);
+            if length == 4096 {
+                assert!(result.is_ok());
+            } else {
+                assert_eq!(result.unwrap_err().to_string(), INVALID_FIELD);
+            }
+        }
+        let path = directory.write("table.tsv", b"a\tb\nleft\t\xff\n");
+        assert!(table_text(&path, &["a", "b"], 1).is_err());
+        let path = directory.write("table.tsv", "1234");
+        assert_eq!(
+            bounded_read(&path, 3).unwrap_err().to_string(),
+            "input file exceeds its byte bound or is not a regular file"
+        );
+        assert_eq!(identifier(&"x".repeat(256)).unwrap().len(), 256);
+        assert_eq!(
+            identifier(&"x".repeat(257)).unwrap_err().to_string(),
+            "blank, oversized or unsafe fixture identifier"
+        );
+    }
+
+    #[test]
+    fn borrowed_rows_preserve_full_ordered_axes_zero_and_na_outputs() {
+        let directory = FixtureDirectory::new();
+        let signals = directory.write(
+            "signals.tsv",
+            format!(
+                "{SIGNAL_HEADER}{}",
+                concat!(
+                    "sample-z\tcg-z\tGrn\t50\t50\n",
+                    "sample-z\tcg-a\tRed\t300\t300\n",
+                    "sample-z\tcg-m\tII\tNA\t300\n",
+                    "sample-a\tcg-z\tGrn\t100\t100\n",
+                    "sample-a\tcg-a\tRed\t0\t400\n",
+                    "sample-a\tcg-m\tII\t100\t200\n",
+                )
+            ),
+        );
+        let controls = directory.write(
+            "controls.tsv",
+            format!(
+                "{CONTROL_HEADER}{}",
+                concat!(
+                    "sample-z\tneg-z\t100\t200\n",
+                    "sample-z\tneg-a\t100\t200\n",
+                    "sample-a\tneg-z\t100\t200\n",
+                    "sample-a\tneg-a\t100\t200\n",
+                )
+            ),
+        );
+        detect_mode(&signals, &controls, &directory.output()).unwrap();
+        assert_eq!(
+            fs::read_to_string(directory.0.join("output/detection.tsv")).unwrap(),
+            concat!(
+                "assay_id\tprobe_id\tp\tpassing\tmissing\n",
+                "sample-z\tcg-z\t1.00000000000000000e0\tFALSE\tFALSE\n",
+                "sample-z\tcg-a\t0.00000000000000000e0\tTRUE\tFALSE\n",
+                "sample-z\tcg-m\tNA\tFALSE\tTRUE\n",
+                "sample-a\tcg-z\t0.00000000000000000e0\tTRUE\tFALSE\n",
+                "sample-a\tcg-a\tNA\tFALSE\tTRUE\n",
+                "sample-a\tcg-m\t0.00000000000000000e0\tTRUE\tFALSE\n",
+            )
+        );
+        assert_eq!(
+            fs::read_to_string(directory.0.join("output/background.tsv")).unwrap(),
+            concat!(
+                "assay_id\tchannel\tlocation\tscale\tpresent\tmissing\n",
+                "sample-z\tGrn\t1.00000000000000000e2\t0.00000000000000000e0\t2\t0\n",
+                "sample-z\tRed\t2.00000000000000000e2\t0.00000000000000000e0\t2\t0\n",
+                "sample-a\tGrn\t1.00000000000000000e2\t0.00000000000000000e0\t2\t0\n",
+                "sample-a\tRed\t2.00000000000000000e2\t0.00000000000000000e0\t2\t0\n",
+            )
+        );
+    }
+
+    #[test]
+    fn detection_rejections_keep_error_precedence_and_do_not_create_output() {
+        let directory = FixtureDirectory::new();
+        let signal = "sample-z\tcg-z\tGrn\t50\t50\n";
+        let control = "sample-z\tneg-z\t100\t200\n";
+        let cases = [
+            (
+                "sample-z\tcg-z\tinvalid\t50\t50\nsample-z\tshort\n",
+                control,
+                INVALID_FIELD,
+            ),
+            (
+                "sample-z\tcg-z\tinvalid\t50\t50\n",
+                control,
+                "unrecognized native detection design",
+            ),
+            (
+                "sample-z\tcg-z\tGrn\tNaN\t50\n",
+                control,
+                "invalid digit found in string",
+            ),
+            (
+                "sample-z\tcg-z\tGrn\t65536\t50\n",
+                control,
+                "number too large to fit in target type",
+            ),
+            (
+                "sample-z\tcg-z\tGrn\t50\t50\nsample-z\tcg-z\tinvalid\t50\t50\n",
+                control,
+                "probe axis is oversized or duplicated",
+            ),
+            (
+                concat!(
+                    "sample-z\tcg-z\tGrn\t50\t50\n",
+                    "sample-a\tcg-z\tGrn\t50\t50\n",
+                    "sample-z\tcg-z\tGrn\t50\t50\n",
+                ),
+                control,
+                "assay axis is oversized, duplicated or noncontiguous",
+            ),
+            (
+                "\tcg-z\tGrn\t50\t50\n",
+                control,
+                "blank, oversized or unsafe fixture identifier",
+            ),
+            (
+                "sample-z\t\tGrn\t50\t50\n",
+                control,
+                "blank, oversized or unsafe fixture identifier",
+            ),
+            (signal, "unknown\tneg-z\t100\t200\nshort\n", INVALID_FIELD),
+            (
+                signal,
+                "unknown\tneg-z\t100\t200\n",
+                "control assay is absent from signal axis",
+            ),
+            (
+                signal,
+                "sample-z\tneg-z\t100\t200\nsample-z\tneg-z\t100\t200\n",
+                "negative-control axis is oversized or duplicated",
+            ),
+            (
+                "sample-z\tcg-z\tGrn\t50\t50\nsample-a\tcg-z\tGrn\t50\t50\n",
+                "sample-a\tneg-z\t100\t200\nsample-z\tneg-z\t100\t200\n",
+                "negative-control assay order differs",
+            ),
+            (
+                "sample-z\tcg-z\tGrn\t50\t50\nsample-a\tcg-a\tGrn\t50\t50\n",
+                "sample-z\tneg-z\t100\t200\nsample-a\tneg-z\t100\t200\n",
+                "full ordered assay feature/control axes disagree",
+            ),
+        ];
+        for (signal_rows, control_rows, expected) in cases {
+            let signals = directory.write("signals.tsv", format!("{SIGNAL_HEADER}{signal_rows}"));
+            let controls =
+                directory.write("controls.tsv", format!("{CONTROL_HEADER}{control_rows}"));
+            assert_eq!(
+                detect_mode(&signals, &controls, &directory.output())
+                    .unwrap_err()
+                    .to_string(),
+                expected
+            );
+            assert!(!Path::new(&directory.output()).exists());
+        }
+        let signals = directory.write(
+            "signals.tsv",
+            format!("{SIGNAL_HEADER}sample-z\tcg-z\tinvalid\t50\t50\n"),
+        );
+        assert_eq!(
+            detect_mode(&signals, "absent-controls.tsv", &directory.output())
+                .unwrap_err()
+                .to_string(),
+            "unrecognized native detection design"
+        );
     }
 }

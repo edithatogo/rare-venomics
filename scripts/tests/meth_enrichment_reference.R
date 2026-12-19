@@ -25,6 +25,14 @@ sha256 <- function(path) {
     substr(value,1L,64L)
 }
 fmt <- function(x) sprintf("%.17g",x)
+# These are requested precisions, not certified error bounds. Keep failed
+# diagnostics as explicit rows without replacing any original native result.
+evaluate_tail <- function(value) tryCatch({
+    value <- force(value)
+    stopifnot(length(value)==1L,is.finite(value))
+    list(value=fmt(value),status="computed")
+},error=function(error) list(value="NA",status=paste0("error:",
+    substr(gsub("[\t\r\n]"," ",conditionMessage(error)),1L,512L))))
 emit <- function(x,name) {
     stopifnot(is.data.frame(x),!anyDuplicated(names(x)))
     write.table(x,file.path(output,name),sep="\t",quote=FALSE,
@@ -45,6 +53,8 @@ for(package in names(pins)) {
         identical(as.character(packageVersion(package)),unname(pins[[package]])))
 }
 suppressPackageStartupMessages(library(missMethyl))
+stopifnot(identical(formals(BiasedUrn::pWNCHypergeo)$precision,1e-7),
+    identical(formals(BiasedUrn::dWNCHypergeo)$precision,1e-7))
 emit(data.frame(package=names(pins),version=unname(pins),
     license=vapply(names(pins),function(package)
         as.character(packageDescription(package,fields="License")),character(1))),
@@ -160,6 +170,7 @@ collections <- list(GO=go$idList,Reactome=reactome_sets)
 natives <- list(GO=go_native,Reactome=reactome_native)
 prefixes <- c(GO="enrichment",Reactome="reactome")
 all_sets <- all_members <- all_intermediates <- all_audits <- list()
+all_convergence <- list()
 source_failures <- character()
 for(collection in names(collections)) {
     sets <- collections[[collection]]
@@ -203,6 +214,7 @@ for(collection in names(collections)) {
     all_members[[collection]] <- members
     rows <- vector("list",length(sets))
     audits <- vector("list",length(expected_ids))
+    convergence <- vector("list",length(expected_ids))
     tested <- 0L
     for(i in seq_along(sets)) {
         id <- names(sets)[i]
@@ -236,6 +248,28 @@ for(collection in names(collections)) {
         direct <- BiasedUrn::pWNCHypergeo(as.integer(fractional)-1L,sizes[i],
             length(mapped$universe)-sizes[i],length(mapped$sig.eg),odds,
             precision=1e-12,lower.tail=FALSE)
+        # Distinguish native approximation precision from p-plus-density
+        # arithmetic on the same unrounded original parameters. No Rust output
+        # participates in any of these independent native calculations.
+        default_direct <- evaluate_tail(BiasedUrn::pWNCHypergeo(
+            as.integer(fractional)-1L,sizes[i],length(mapped$universe)-sizes[i],
+            length(mapped$sig.eg),odds,lower.tail=FALSE))
+        precise_sum <- evaluate_tail(BiasedUrn::pWNCHypergeo(fractional,sizes[i],
+            length(mapped$universe)-sizes[i],length(mapped$sig.eg),odds,
+            precision=1e-12,lower.tail=FALSE)+BiasedUrn::dWNCHypergeo(
+                fractional,sizes[i],length(mapped$universe)-sizes[i],
+                length(mapped$sig.eg),odds,precision=1e-12))
+        tighter_direct <- evaluate_tail(BiasedUrn::pWNCHypergeo(
+            as.integer(fractional)-1L,sizes[i],length(mapped$universe)-sizes[i],
+            length(mapped$sig.eg),odds,precision=1e-14,lower.tail=FALSE))
+        finest_direct <- evaluate_tail(BiasedUrn::pWNCHypergeo(
+            as.integer(fractional)-1L,sizes[i],length(mapped$universe)-sizes[i],
+            length(mapped$sig.eg),odds,precision=1e-16,lower.tail=FALSE))
+        convergence[[tested]] <- data.frame(collection=collection,set_id=id,
+            default_direct=default_direct$value,default_status=default_direct$status,
+            precise_sum=precise_sum$value,precise_sum_status=precise_sum$status,
+            tighter_direct=tighter_direct$value,tighter_status=tighter_direct$status,
+            finest_direct=finest_direct$value,finest_status=finest_direct$status)
         rows[[i]] <- data.frame(collection=collection,set_id=id,disposition="tested",
             N=sizes[i],fractional_DE=fmt(fractional),native_integer_DE=floor(fractional),
             draws=length(mapped$sig.eg),pwf_inside=fmt(inside),pwf_outside=fmt(outside),
@@ -249,11 +283,13 @@ for(collection in names(collections)) {
     stopifnot(tested==nrow(native))
     all_intermediates[[collection]] <- do.call(rbind,rows)
     all_audits[[collection]] <- do.call(rbind,audits)
+    all_convergence[[collection]] <- do.call(rbind,convergence)
 }
 emit(do.call(rbind,all_sets),"set-index.tsv")
 emit(do.call(rbind,all_members),"set-membership.tsv")
 emit(do.call(rbind,all_intermediates),"set-intermediates.tsv")
 emit(do.call(rbind,all_audits),"native-tail-audit.tsv")
+emit(do.call(rbind,all_convergence),"native-tail-convergence.tsv")
 # Native golden grid is separate from the Rust sequence-enumeration tests.
 urn <- expand.grid(red=c(1L,2L,4L,9L),white=c(1L,3L,8L),
     odds=c(0.1,0.5,1,2,10),fraction=c(0,0.75),KEEP.OUT.ATTRS=FALSE)
@@ -307,6 +343,7 @@ metadata <- c(schema="meth-enrichment-exchange-v1",platform="450K",build="hg19",
     annotation_license=as.character(packageDescription(
         "IlluminaHumanMethylation450kanno.ilmn12.hg19",fields="License")),reactome_license="CC0-1.0",
     thread_policy="OMP=1;OPENBLAS=1;MKL=1",
+    tail_convergence_requested_precisions="default=1e-7;precise=1e-12;tighter=1e-14;finest=1e-16",
     original_source_qualified=if(length(source_failures)) "false" else "true",
     scientific_admission="false")
 emit(data.frame(key=names(metadata),value=unname(metadata)),"metadata.tsv")

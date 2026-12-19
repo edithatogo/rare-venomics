@@ -186,6 +186,8 @@ jobs:
             tools/hf-release/publisher.py tools/hf-release/pyproject.toml \
             tools/hf-release/uv.lock tools/dense-retrieval/model-lock.json \
             tools/triage-reranker/requirements-linux-x64-py312.lock \
+            .github/actions/publisher-runtime-sbom/action.yml \
+            .github/actions/publisher-runtime-sbom/inventory.py \
             > "$GRAPH_WORK/evidence/source-files.sha256"
           cp tools/dense-retrieval/model-lock.json "$GRAPH_WORK/evidence/model-lock.json"
           cp tools/triage-reranker/requirements-linux-x64-py312.lock \
@@ -267,11 +269,18 @@ jobs:
                   command.extend(["--path", path])
               subprocess.run(command, check=True, timeout=300)
           PY
+      - name: Catalogue the actual installed encoder runtime
+        id: encoder-inventory
+        uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@c4a65ab4656eeb75447c7c5f701826a5b9410e79
+        with:
+          runtime-profile: encoder
+          source-revision: ${{ github.sha }}
+          output-directory: ${{ runner.temp }}/graph-biomedical/evidence/syft-encoder
       - name: Enforce the installed encoder runtime vulnerability policy
         id: encoder-scan
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/graph-biomedical/evidence/encoder-runtime.cyclonedx.json
+          sbom: ${{ steps.encoder-inventory.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
@@ -279,11 +288,18 @@ jobs:
           output-directory: ${{ runner.temp }}/graph-biomedical/evidence/grype-encoder
           artifact-name: grype-graph-encoder-${{ github.sha }}-${{ github.run_attempt }}
           upload-artifact: 'false'
+      - name: Catalogue the actual installed projection runtime
+        id: projection-inventory
+        uses: edithatogo/rare-venomics/.github/actions/publisher-runtime-sbom@c4a65ab4656eeb75447c7c5f701826a5b9410e79
+        with:
+          runtime-profile: projection
+          source-revision: ${{ github.sha }}
+          output-directory: ${{ runner.temp }}/graph-biomedical/evidence/syft-projection
       - name: Enforce the installed projection runtime vulnerability policy
         id: projection-scan
         uses: edithatogo/repository-standards/.github/actions/grype-scan@57e5a8dfbfd93f3bee5607dee68aa547f0bd9cdf
         with:
-          sbom: ${{ runner.temp }}/graph-biomedical/evidence/projection-runtime.cyclonedx.json
+          sbom: ${{ steps.projection-inventory.outputs.sbom }}
           mode: enforce
           severity-cutoff: critical
           source-sha: ${{ github.sha }}
@@ -347,6 +363,8 @@ jobs:
           SOURCE_OUTCOME: ${{ steps.source.outcome }}
           INSTALL_OUTCOME: ${{ steps.install.outcome }}
           RUNTIME_OUTCOME: ${{ steps.runtime.outcome }}
+          ENCODER_INVENTORY_OUTCOME: ${{ steps.encoder-inventory.outcome }}
+          PROJECTION_INVENTORY_OUTCOME: ${{ steps.projection-inventory.outcome }}
           ENCODER_SCAN_OUTCOME: ${{ steps.encoder-scan.outcome }}
           PROJECTION_SCAN_OUTCOME: ${{ steps.projection-scan.outcome }}
           INPUTS_OUTCOME: ${{ steps.inputs.outcome }}
@@ -366,7 +384,8 @@ jobs:
           evidence = work / "evidence"
           evidence.mkdir(parents=True, exist_ok=True)
           stages = (
-              "source", "install", "runtime", "encoder_scan", "projection_scan",
+              "source", "install", "runtime", "encoder_inventory", "projection_inventory",
+              "encoder_scan", "projection_scan",
               "inputs", "cold", "warm", "qualify",
           )
           outcomes = {name: os.environ.get(name.upper() + "_OUTCOME", "") for name in stages}

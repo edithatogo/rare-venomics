@@ -40,6 +40,8 @@ CODE = (
     "tools/hf-release/pipeline.py",
     "tools/hf-release/pyproject.toml",
     "tools/hf-release/uv.lock",
+    ".github/actions/publisher-runtime-sbom/action.yml",
+    ".github/actions/publisher-runtime-sbom/inventory.py",
     "scripts/publisher_strict_gate.py",
     "scripts/publish_limma_replay_evidence.py",
     "scripts/gold_result_index.py",

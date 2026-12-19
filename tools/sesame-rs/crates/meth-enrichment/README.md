@@ -103,6 +103,10 @@ evidence includes:
   fractional DE, odds, raw/received p values and separate-family FDR.
 - Original p-plus-density sums, exact-zero-fallback flags and independent
   precise-inclusive-tail values for every tested term.
+- A separate full-family native precision ladder: direct inclusive tails at
+  the unchanged default, requested 1e-14 and requested 1e-16, plus the original
+  p-plus-density arithmetic requested at 1e-12. Every native diagnostic error
+  is retained as an explicit NA/status pair for its original term.
 - Fifty-six short, tied-bias, constant and boundary PWF cases, plus a native
   small-urn parameter grid.
 - Installed package versions/licences, original function bodies and hashes,
@@ -129,8 +133,31 @@ or truncating its families.
 The rust-qualification.tsv report separates the accepted native-input slice
 from the full-family alternative-tail comparison. The rust-tail-diagnostics.tsv
 file retains every alternative result/error, including approximation
-disagreements. The rust-resource-observations.tsv file separates mapping,
-PWF/set construction, receiving/BH and the recurrence. It is observational
+disagreements. The additional native-tail-convergence.tsv file preserves
+the independently computed precision ladder and error messages; it is hashed
+with the original native exchange. The executable requires every tested term
+exactly once in its original collection order, including diagnostic errors.
+The rust-tail-convergence-summary.tsv report counts all terms, comparisons,
+unavailable values and mismatches, and records maximum absolute errors with
+their set IDs for each complete collection. Join the unchanged per-term Rust
+diagnostics to the native ladder on collection/set_id to inspect any result.
+
+Requested precision is an algorithm input, not a certified bound on native
+error. The precision ladder distinguishes approximation changes from the
+p-plus-density versus direct-tail calculation without choosing an oracle after
+seeing the results. It adds no qualification bypass: the default-native and
+original precision=1e-12 comparisons, complete-family BH, exact decisions,
+fallback accounting and original urn grid remain mandatory for strict tail
+parity. The 1e-12 absolute-or-relative acceptance tolerance is unchanged.
+A tighter native calculation alone does not establish an independent exact
+oracle, a Rust numerical defect or a qualified standalone replacement.
+
+The rust-resource-observations.tsv file separates mapping,
+PWF/set construction, receiving/BH and the recurrence. The recurrence stage
+also includes the precision-comparison aggregation; its timer is not directly
+comparable with earlier kernel-only observations. A comparison with no available
+pairs reports an undefined maximum as NA, preserving its full unavailable count.
+It is observational
 evidence, not a paired speedup measurement; the native exporter also includes
 reference recomputation and serialization work.
 
@@ -170,6 +197,10 @@ probabilities, BH ties, bounded work and underflow. Independent sequence
 enumeration, analytic urn cases, monotone tails and exact discrete-null
 calibration falsify the recurrence without using it to generate its own
 expected values. Constant/short PWF tests complement the original-R grid.
+The existing qualification example is also a Cargo test target. Its tests
+reject ambiguous value/error pairs and missing, duplicate or reordered
+precision-ladder rows, and verify that unavailable comparisons retain the
+complete denominator and unchanged 1e-12 tolerance.
 
 The release remains gated on actual hosted compilation, formatting, lint,
 coverage and complete native-oracle results for the integrated commit. Further

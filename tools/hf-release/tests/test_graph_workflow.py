@@ -21,6 +21,8 @@ STAGES = (
     "source",
     "install",
     "runtime",
+    "encoder_inventory",
+    "projection_inventory",
     "encoder_scan",
     "projection_scan",
     "inputs",
@@ -173,7 +175,9 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
             "Retain exact source and locked model identity",
             "Install the hash-locked CPU encoder and frozen projection environment",
             "Audit both actual installed runtime inventories",
+            "Catalogue the actual installed encoder runtime",
             "Enforce the installed encoder runtime vulnerability policy",
+            "Catalogue the actual installed projection runtime",
             "Enforce the installed projection runtime vulnerability policy",
             "Prepare the bounded source-bound graph corpus",
             "Encode MedEmbed with a new empty cache",
@@ -191,7 +195,13 @@ class HostedGraphWorkflow(controls.WorkflowShellFixture):
             step = controls.step_block(
                 self.job, f"Enforce the installed {role} runtime vulnerability policy"
             )
-            self.assertIn(f"{role}-runtime.cyclonedx.json", step)
+            self.assertIn("sbom: ${{ steps." + role + "-inventory.outputs.sbom }}", step)
+            inventory = controls.step_block(
+                self.job, f"Catalogue the actual installed {role} runtime"
+            )
+            self.assertIn("uses: " + controls.RUNTIME_ACTION, inventory)
+            self.assertIn(f"runtime-profile: {role}", inventory)
+            self.assertIn("source-revision: ${{ github.sha }}", inventory)
             self.assertIn("mode: enforce", step)
             self.assertIn("severity-cutoff: critical", step)
         for name in order:

@@ -7,6 +7,10 @@ inputs:
   source-revision:
     description: Exact checked-out source commit
     required: true
+  runtime-profile:
+    description: Closed installed environment profile; publisher preserves the native default
+    required: false
+    default: publisher
 outputs:
   sbom:
     description: Identity-bearing CycloneDX inventory of the actual runtime
@@ -20,9 +24,11 @@ runs:
       env:
         SBOM_OUTPUT: ${{ inputs.output-directory }}
         SBOM_SOURCE: ${{ inputs.source-revision }}
+        SBOM_PROFILE: ${{ inputs.runtime-profile }}
       run: |
         set -euo pipefail
-        test "$(git rev-parse HEAD)" = "$SBOM_SOURCE"
+        source_revision="$(git rev-parse HEAD)"
+        test "$source_revision" = "$SBOM_SOURCE"
         sbom_tools=$(mktemp -d "$RUNNER_TEMP/publisher-sbom-source.XXXXXXXX")
         trap 'rm -rf -- "$sbom_tools"' EXIT
         curl --fail --location --proto '=https' --tlsv1.2 --retry 2 --max-time 90 \
@@ -30,6 +36,30 @@ runs:
           --output "$sbom_tools/grype_scan.py"
         printf '%s  %s\n' '08d5cf680b975edb7b139f1164728bb11a9022f09cbfb34c1812599eae5ba7dc' \
           "$sbom_tools/grype_scan.py" | sha256sum --check -
+        case "$SBOM_PROFILE" in
+          publisher)
+            ;;
+          encoder|projection|gold)
+            git ls-files --error-unmatch \
+              .github/actions/publisher-runtime-sbom/action.yml \
+              .github/actions/publisher-runtime-sbom/inventory.py > /dev/null
+            git diff --quiet HEAD -- .github/actions/publisher-runtime-sbom
+            runtime_overlays=()
+            case "$SBOM_PROFILE" in
+              encoder) ;;
+              projection) runtime_overlays=(--with pyarrow==26.0.1 --with duckdb==2.0.1) ;;
+              gold) runtime_overlays=(--with pyarrow==26.0.1) ;;
+            esac
+            uv run --project tools/hf-release --frozen --python 3.15.2 \
+              "${runtime_overlays[@]}" python .github/actions/publisher-runtime-sbom/inventory.py \
+              --profile "$SBOM_PROFILE" --central-helper "$sbom_tools/grype_scan.py"
+            exit 0
+            ;;
+          *)
+            printf '%s\n' 'Unsupported installed runtime profile' >&2
+            exit 1
+            ;;
+        esac
         uv run --project tools/hf-release --frozen --python 3.15.2 python - "$sbom_tools" <<'PYTHON'
         import hashlib
         import importlib.metadata
