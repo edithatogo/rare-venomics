@@ -3,8 +3,12 @@
 
 from __future__ import annotations
 
+import hashlib
+import os
+import subprocess
 import sys
 import tempfile
+import textwrap
 import unittest
 from pathlib import Path
 
@@ -65,6 +69,49 @@ class TestModularWorkflows(unittest.TestCase):
         self.assertIn("needs.graphrag.outputs.artifact-id", orchestrator)
         self.assertIn("needs.discovery.outputs.artifact-id", orchestrator)
         self.assertNotIn("force=true", orchestrator)
+
+    def test_exact_handoff_rejects_tampering_and_non_dry_run(self) -> None:
+        workflow = (ROOT / ".github/workflows/reusable-analysis-tranche.yml").read_text(
+            encoding="utf-8"
+        )
+        block = workflow.split(
+            "      - name: Verify graph handoff and metadata-only execution boundary\n", 1
+        )[1].split("\n      - name:", 1)[0]
+        script = textwrap.dedent(block.split("        run: |\n", 1)[1])
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "artifacts/medallion/graphrag-snapshot.json"
+            path.parent.mkdir(parents=True)
+            payload = b'{"synthetic":true}\n'
+            path.write_bytes(payload)
+            env = {
+                **os.environ,
+                "DRY_RUN": "true",
+                "GITHUB_SHA": "a" * 40,
+                "SOURCE_REVISION": "a" * 40,
+                "EXPECTED_SHA256": hashlib.sha256(payload).hexdigest(),
+            }
+
+            def receive(**changes: str) -> int:
+                return subprocess.run(
+                    ["bash", "-c", script],
+                    cwd=tmp,
+                    env={**env, **changes},
+                    capture_output=True,
+                    check=False,
+                ).returncode
+
+            self.assertEqual(receive(), 0)
+            self.assertNotEqual(receive(DRY_RUN="false"), 0)
+            self.assertNotEqual(receive(SOURCE_REVISION="b" * 40), 0)
+            self.assertNotEqual(receive(EXPECTED_SHA256="bad"), 0)
+            path.write_bytes(b"changed")
+            self.assertNotEqual(receive(), 0)
+            path.unlink()
+            self.assertNotEqual(receive(), 0)
+            other = Path(tmp) / "other.json"
+            other.write_bytes(payload)
+            path.symlink_to(other)
+            self.assertNotEqual(receive(), 0)
 
     def test_orchestrator_uses_bare_self_refs_and_medallion_dag(self) -> None:
         orch = (ROOT / ".github/workflows/medallion-graphrag-orchestrator.yml").read_text(
