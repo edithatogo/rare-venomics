@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "record_type": "source_implementation_review",
+  "date": "2026-12-19",
+  "base_revision": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+  "package": "WP-T09-ENVENOMATION-INTAKE-01",
+  "implementation_owner": "p0_assets_bronze",
+  "integrator": "root",
+  "status": "independent_source_review_and_hosted_receiving_pending",
+  "objective": "Implement the fixed eighteen-source metadata receiver using the existing seven-source PRIDE transport and the separately missing opaque PXD041548 SEARCH acquisition/publication handoff.",
+  "source_files": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "size_bytes": 22206,
+      "sha256": "63e0ac02fbd1877645811c0ead459b22ce2b7bcfaf076926a23d76b9a5246179"
+    },
+    {
+      "path": "scripts/tests/test_bronze_source_inventory.py",
+      "size_bytes": 20431,
+      "sha256": "909ba83b36012fda682b8fe0ad8c7f2bf9fd2622b55f36426b680273f24e634d"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "size_bytes": 25284,
+      "sha256": "4bfd28e3a690076286c8bf5ea6b45d301c34e4524eb82d05f8e95683ca83be7c"
+    },
+    {
+      "path": "tools/hf-release/tests/test_pride_search_evidence.py",
+      "size_bytes": 34176,
+      "sha256": "1eaf2543a23aa1d8f0cfadd67d8b21158a65f6ddc640813c0d5cab2fd9582101"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-input.json",
+      "size_bytes": 1235,
+      "sha256": "82c6f3bfaf72868d3b2d0403616588f3ece8bfc0e64b02ffc4e539a22c8e78ba"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/pride-search-selector-contract.json",
+      "size_bytes": 3024,
+      "sha256": "e440c6b2c9f43177113bb52023df827fe67b560ba73703389f10dc1febbc2fa2"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/source-metadata-observations.json",
+      "size_bytes": 15347,
+      "sha256": "b3ada0522172fe04eb3aa3236dbedcb4e095cfea02c04d3731f6d4d6e38b5aee"
+    }
+  ],
+  "reuse": {
+    "native_enumerator": "tools/catalogue/src/main.rs",
+    "native_normalizer": "tools/catalogue/src/lib.rs",
+    "bounded_transfer": "scripts/acquisition_batch.py",
+    "manifest_and_cas_readback": "tools/hf-release/publisher.py",
+    "immutable_existing_provenance": "tools/hf-release/pipeline.py",
+    "current_main_strict": "scripts/publisher_strict_gate.py"
+  },
+  "implementation_boundaries": [
+    "The metadata receiver is fixed to all eighteen catalogue records and exactly seven native PRIDE accessions. It does not add provider transport for the other eleven records.",
+    "Native provider output and stdout/stderr remain in a new external work directory. Complete source rows are received even after a nonzero native exit or a bounded timeout; raw output, cache and build directory are removed after receipt projection.",
+    "Every accepted native source binds both actual primary metadata responses, full returned-array count, per-object opaque identity and nullable declared bytes/checksums. The source-declared checksum algorithm stays null; no payload download or repository-wide total is inferred.",
+    "All seven sources use opaque filename/location projection in this first receiver. The independent 144-path cross-index observation remains explicitly secondary metadata without a primary revision or payload identity.",
+    "The SEARCH selector binds the exact historical 69272-byte metadata response, one SEARCH member, 21493014-byte original and named provider checksum-list comparison. It follows no redirects and does not fetch any RAW file.",
+    "The SEARCH adapter prepares only the unchanged original at a generic destination, fixed NOTICE and allowlisted public review, then delegates manifest/provenance/CAS/immutable readback to the existing publisher.",
+    "The committed review holds --upload before Strict wait, credential construction or transfer. Future activation requires source-bound actual qualification and exact payload/receipt disclosure review in the existing trusted publisher context.",
+    "An opaque output name does not remove identifiers inside original bytes. No new blanket institutional or author-permission prerequisite is invented.",
+    "Receipts use exclusive creation with a final canonical-path/symlink recheck; failure receipts omit original names, paths, source URLs, provider errors and command logs.",
+    "No shared workflow, publisher implementation, scanner policy, Pyright scope, work-package metadata or canonical milestone status is changed by this contribution."
+  ],
+  "cli_contracts": [
+    {
+      "path": "scripts/bronze_source_inventory.py",
+      "arguments": [
+        "--source-revision",
+        "40-hex SHA",
+        "--work-dir",
+        "new external path",
+        "--receipt",
+        "new external sibling JSON"
+      ],
+      "runtime": "Existing source-bound Python 3.15.2 plus pinned Rust 1.95.0; fixed manual main read-only discovery identity",
+      "success_scope": "complete seven returned primary response arrays; eighteen explicit source dispositions; full backup remains false"
+    },
+    {
+      "path": "tools/hf-release/pride_search_evidence.py",
+      "arguments": [
+        "--source-revision",
+        "40-hex SHA",
+        "--work-dir",
+        "new external path",
+        "--receipt",
+        "new external sibling JSON",
+        "optional --upload"
+      ],
+      "default_scope": "actual exact-byte qualification and retained-artifact preparation with temporary cleanup",
+      "upload_scope": "existing fixed trusted publisher only, after actual independent receiving/disclosure review, current main Strict, resource-scoped CAS and immutable byte readback"
+    }
+  ],
+  "synthetic_regression_design": {
+    "inventory_methods": 11,
+    "search_methods": 25,
+    "controls": [
+      "fixed input/type/source closure",
+      "partial checkpoint preservation",
+      "truncated and malformed JSON",
+      "foreign and duplicate project/file/request identities",
+      "source metadata and payload hash/size mismatch",
+      "unknown sizes and unknown checksum algorithms",
+      "private provider strings excluded from stdout/stderr/receipts",
+      "native process-group timeout cleanup",
+      "fixed metadata selector and exact HTTPS conversion",
+      "redirect/credentials/query/path drift rejection",
+      "named provider checksum versus actual payload SHA-1",
+      "held upload before authentication and acquisition",
+      "source advance after Strict and after Hub read",
+      "one existing CAS writer and complete immutable readback",
+      "existing publication verification without rewrite",
+      "observed remote commit retained when readback fails",
+      "exclusive receipt creation and parent-symlink races"
+    ]
+  },
+  "actual_execution": {
+    "local_repository_execution": false,
+    "local_tests": false,
+    "hosted_tests": false,
+    "actual_native_enumeration": false,
+    "actual_search_requalification": false,
+    "publication": false,
+    "scientific_admission": false
+  },
+  "independent_review": {
+    "status": "pending",
+    "reviewer": null,
+    "source_review_only": true
+  },
+  "receiving_requirements": [
+    "Independent source review of exact blobs",
+    "Root serial shared-path ownership handoff and exact workflow/typing/SAST integration",
+    "Current-base installed native-hook replay and all protected hosted checks",
+    "Observed clean receiving main",
+    "Separate manual native metadata and opaque SEARCH qualification receipts",
+    "Exact disclosure/receiving review before any existing-publisher activation"
+  ],
+  "parent_complete_dataset_backup": false,
+  "canonical_milestones_changed": false
+}

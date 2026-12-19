@@ -1,0 +1,386 @@
+{
+  "schema_version": 1,
+  "record_type": "labelled_metadata_followthrough_observations",
+  "observed_on": "2026-12-19",
+  "source_revision": "34a4b202b84437e4398b3c4ff3709c986a1c8052",
+  "catalogue": {
+    "path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "sha256": "47cd33b39d48b46286a43e4b81e60943ec5d8e541a1e4a6cb8c8bdd6c825772a"
+  },
+  "baseline_coverage_path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+  "meaning": [
+    "This record does not replace the original eighteen-source coverage or any acquired-byte receipt.",
+    "The new native wrapper can enumerate seven PRIDE sources; it has no native MetaboLights, MassIVE, iProX, NCBI BioProject or article-supplement transport.",
+    "Not yet reviewed through an available primary interface is different from an observed access limitation. Web-renderer or request transport failures do not establish an HTTP denial or a private dataset.",
+    "All future source file counts refer to the complete returned files/all array. They do not independently prove repository completeness, payload acquisition, rights or scientific admission."
+  ],
+  "cross_index": {
+    "git_blob": "daa9942ca50a737ee0ba2feb32a2071243156302",
+    "size_bytes": 10545,
+    "sha256": "d93657aba13141657d5edba872f8276ada0780ae4230f0074417deb8a2c6e70f",
+    "record_count": 5,
+    "path_count": 144,
+    "scope": "Complete visible OmicsDI file_versions arrays for five PRIDE identifiers; secondary cross-index metadata, no bound primary revision, original-response byte hash, file sizes or file checksums."
+  },
+  "historical_search": {
+    "source_receipt_path": "research/qualification/t06-input-readiness-2026-12-02.json",
+    "source_receipt_sha256": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b",
+    "payload_size_bytes": 21493014,
+    "payload_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+    "metadata_entries": 61,
+    "current_requalification_observed": false
+  },
+  "records": [
+    {
+      "source_id": "PMC6563188",
+      "known_accessions": [
+        "S-EPMC6563188"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://www.mdpi.com/2072-6651/11/5/246",
+        "redistribution": "permitted with attribution; preserve original files and licence"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PMC8618272",
+      "known_accessions": [
+        "S-EPMC8618272"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "evidence": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8618272/",
+        "redistribution": "permitted with attribution; preserve original files and licence"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD041548",
+      "known_accessions": [
+        "PXD041548"
+      ],
+      "implementation_scope": "fixed_native_pride_enumeration",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "pride_deposit": "CC0",
+        "article_and_supplements": "CC-BY-4.0",
+        "evidence": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PRJNA855360",
+      "known_accessions": [
+        "PRJNA855360",
+        "SRP384752",
+        "SAMN29490060"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article_and_published_supplement": "CC-BY-4.0",
+        "raw_read_specific_licence": "not separately assessed in this task",
+        "evidence": "https://www.mdpi.com/2072-6651/16/6/276"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS9306",
+      "known_accessions": [
+        "MTBLS9306"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "CC-BY-4.0",
+        "metabolights_data": "EMBL-EBI terms; not separately evaluated for raw mirroring"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "MTBLS5430",
+      "known_accessions": [
+        "MTBLS5430"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "open_access_MDPI; check specific file licence before mirror",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PMC8473211",
+      "known_accessions": [],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "CC-BY-4.0",
+        "raw_data": "not_applicable_no_verified_raw_deposit"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PMC9503785",
+      "known_accessions": [
+        "MSV000089455"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "CC-BY-4.0",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "10.1021/pr101208f",
+      "known_accessions": [],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "copyright_ACS_2011_available_to_purchase",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD016503",
+      "known_accessions": [
+        "PXD016503"
+      ],
+      "implementation_scope": "fixed_native_pride_enumeration",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": 12,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD021561",
+      "known_accessions": [
+        "PXD021561"
+      ],
+      "implementation_scope": "fixed_native_pride_enumeration",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": 31,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD021060",
+      "known_accessions": [
+        "PXD021060"
+      ],
+      "implementation_scope": "fixed_native_pride_enumeration",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": 33,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "CC-BY",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD056368",
+      "known_accessions": [
+        "PXD056368",
+        "MTBLS11304"
+      ],
+      "implementation_scope": "fixed_native_pride_enumeration",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD040300",
+      "known_accessions": [
+        "PXD040300",
+        "IPX0005955000"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD066016",
+      "known_accessions": [
+        "PXD066016"
+      ],
+      "implementation_scope": "fixed_native_pride_enumeration",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": 27,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD057613",
+      "known_accessions": [
+        "PXD057613",
+        "MSV000096324"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PXD073641",
+      "known_accessions": [
+        "PXD073641"
+      ],
+      "implementation_scope": "fixed_native_pride_enumeration",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": 41,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "not_verified",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    },
+    {
+      "source_id": "PMC13480627",
+      "known_accessions": [
+        "IPX0018067000"
+      ],
+      "implementation_scope": "outside_this_native_provider_subset",
+      "new_native_metadata_receiving": "not_executed",
+      "secondary_indexed_file_count": null,
+      "secondary_count_is_primary_completeness": false,
+      "prior_rights": {
+        "article": "CC-BY",
+        "raw_data": "not_verified"
+      },
+      "prior_rights_source": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+      "new_rights_review_performed": false,
+      "new_payloads_downloaded": false,
+      "full_source_backup_complete": false,
+      "scientific_admission": false
+    }
+  ],
+  "new_workflow_runs_observed": false,
+  "new_payload_downloads": 0,
+  "publication": false,
+  "scientific_admission": false
+}

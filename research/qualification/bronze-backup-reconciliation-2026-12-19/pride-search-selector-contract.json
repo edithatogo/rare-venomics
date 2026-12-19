@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "release_id": "2026-12-19-pride-opaque-search",
+  "source": {
+    "project": "PXD041548",
+    "metadata_url": "https://www.ebi.ac.uk/pride/ws/archive/v2/projects/PXD041548/files",
+    "metadata_size_bytes": 69272,
+    "metadata_sha256": "db0c1abc8260a9c767580b6dddde0690e923f055b716515d8d4caef0c3237438",
+    "inventory_entries": 61,
+    "raw_entries": 60,
+    "search_entries": 1,
+    "payload_size_bytes": 21493014,
+    "payload_sha256": "d6a5ad7eaacb7efb3dec466fc387706cf366d47abb16c07dec889a6645d5a977",
+    "payload_computed_sha1": "8a0e0cc403326e7be2e15983053636eefcee0a24",
+    "checksum_list_url": "https://ftp.pride.ebi.ac.uk/pride/data/archive/2024/03/PXD041548/checksum.txt",
+    "checksum_list_size_bytes": 6529,
+    "checksum_list_sha256": "19f8aafe7119b9e337913a56337004025abc21b59a972ca80e313988c5a0d3fa",
+    "provider_checksum_algorithm_explicit": false,
+    "source_project_license_label": "CC0"
+  },
+  "historical_bindings": {
+    "research/qualification/acquisition-admission-2026-12-08/pride-search-selector-review.json": "a69afa91429a5a437f56ff935d855b9540059e89addd2ea530ab611cc4bd97c3",
+    "research/qualification/t06-input-readiness-2026-12-02.json": "ba04466b947118da25594edb529b7a25f3299e661d5f80ce3d8a5e27f3cf992b"
+  },
+  "scientific_admission": false,
+  "consumer_stages": [],
+  "filename_and_locations_disclosed": false,
+  "review": {
+    "decision": "held_pending_actual_qualification_and_disclosure",
+    "checks": {
+      "historical_source_identity": true,
+      "project_redistribution_basis": true,
+      "opaque_transport_qualified": false,
+      "payload_public_disclosure_reviewed": false,
+      "receipt_public_disclosure_reviewed": false,
+      "current_source_receiving_verified": false
+    },
+    "execution_mode": "source_implementation_only",
+    "reviewer": null,
+    "implementation_owner": "p0_assets_bronze",
+    "actual_receiving": null
+  },
+  "scope": [
+    "Qualify only the unique SEARCH member of the exact historical metadata response, with the historical complete payload SHA-256, size and named-provider SHA-1 comparison.",
+    "The PRIDE project CC0 declaration and current-use determination are already recorded. No new blanket institutional or author-permission prerequisite is introduced.",
+    "The complete original payload remains byte-identical. An opaque destination and receipt do not remove original machine paths or other identifiers within that payload.",
+    "The fixed source-path disclosure and payload-content disclosure review, actual hosted qualification and receiving record must be complete before the existing trusted publisher can upload.",
+    "Public metadata contains only the fixed public project endpoint, source hashes, generic output paths and explicitly reviewed fields. Original selected filename, FTP/Aspera locations and native errors are not included.",
+    "All sixty RAW objects, source-person/run linkage, numerical inference and scientific admission remain outside this preservation contract."
+  ]
+}
