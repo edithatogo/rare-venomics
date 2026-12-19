@@ -177,13 +177,13 @@ No executable command is accepted from an input inventory. To inspect the
 registered immutable releases, then freeze and evaluate the existing graph:
 
 ```sh
-catalogue=research/qualification/study-pipeline-2026-12-18
-catalogue_sha=e099571f89e0ada40a0dd6f8e13442b522cc49bc57d2dc88e85fde93b87e95f1
+catalogue=research/qualification/bronze-backup-reconciliation-2026-12-19
+catalogue_sha=bd1cf61b6e27dbcb64481baf63bd1475c1af4e5168c770b16a369229adced7eb
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py inventory --out /tmp/rd-inventory.json
 uv run --project tools/hf-release --frozen --python 3.15.2 python \
   scripts/studies_orchestrator.py run --hub-inventory /tmp/rd-inventory.json \
-  --catalogue "$catalogue/reconciliation-main-69a7.json" \
+  --catalogue "$catalogue/reconciliation-cpic.json" \
   --catalogue-sha256 "$catalogue_sha" \
   --out /tmp/rd-dry-run
 ```

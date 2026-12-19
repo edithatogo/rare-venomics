@@ -2,6 +2,12 @@ name: Reusable Discovery Intake
 
 on:
   workflow_call:
+    inputs:
+      qualify_pmc_supplements:
+        description: Qualify the three reviewed public supplements; aggregate receipts only
+        required: false
+        type: boolean
+        default: false
     outputs:
       artifact-id:
         description: Exact same-run producer artifact
@@ -12,6 +18,14 @@ on:
       source-revision:
         description: Exact producer checkout revision
         value: ${{ jobs.discovery-intake.outputs.source-revision }}
+
+  workflow_dispatch:
+    inputs:
+      qualify_pmc_supplements:
+        description: Qualify the three reviewed public supplements; aggregate receipts only
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -58,5 +72,46 @@ jobs:
         with:
           name: medallion-discovery-intake-${{ github.run_attempt }}
           path: artifacts/medallion/
+          if-no-files-found: error
+          retention-days: 14
+
+  pmc-supplement-intake:
+    name: Qualify reviewed public supplement bytes
+    if: >-
+      inputs.qualify_pmc_supplements &&
+      github.repository_id == '1467227964' &&
+      github.ref == 'refs/heads/main' &&
+      github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - name: Harden the runner (Audit all outbound calls)
+        uses: step-security/harden-runner@a0aec960f8e7f7f2a0335a089fb53d28a4bedeab  # v2.24.0
+        with:
+          egress-policy: audit
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          submodules: false
+      - name: Require the exact current main checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git ls-remote --exit-code origin refs/heads/main | cut -f1)" = "$GITHUB_SHA"
+      - name: Receive only the fixed reviewed supplement batch
+        uses: edithatogo/rare-venomics/.github/actions/acquisition-runtime@8a933b9d833433d3782ed890e8be8eafe89a261f
+        with:
+          batch: research/acquisition-batches/pmc-supplements.json
+          output: ${{ runner.temp }}/pmc-supplement-intake
+      - name: Retain aggregate attempt receipts, including failures
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: pmc-supplement-intake-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/pmc-supplement-intake/attempt-*.json
           if-no-files-found: error
           retention-days: 14

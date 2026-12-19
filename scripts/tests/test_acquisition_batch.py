@@ -7,6 +7,8 @@ import json
 import sys
 import tempfile
 import unittest
+import warnings
+import zipfile
 from dataclasses import replace
 from http.client import IncompleteRead
 from pathlib import Path
@@ -18,6 +20,7 @@ import acquisition_batch as batcher
 REVISION = "a" * 40
 PLATFORM = "research/acquisition-batches/geo-platform.json"
 SERIES = "research/acquisition-batches/geo-series.json"
+SUPPLEMENTS = "research/acquisition-batches/pmc-supplements.json"
 
 
 class BatchTests(unittest.TestCase):
@@ -60,6 +63,7 @@ class BatchTests(unittest.TestCase):
         return replace(self.platform, sources=sources), payloads
 
     def execute(self, batch, fetch, **kwargs):
+        kwargs.setdefault("available_bytes", lambda _path: 10**12)
         return batcher.run_batch(
             batch,
             self.output,
@@ -95,6 +99,185 @@ class BatchTests(unittest.TestCase):
                 batcher.load_batch(batcher.ROOT, PLATFORM, accession, invalid_names)
         with self.assertRaises(ValueError):
             first.identity("main")
+
+    def test_supplement_plan_is_exact_and_payload_hashes_remain_unobserved(self):
+        batch = batcher.load_batch(batcher.ROOT, SUPPLEMENTS)
+        self.assertEqual(3, len(batch.sources))
+        self.assertEqual(5_576_168, sum(s.expected_bytes for s in batch.sources))
+        self.assertTrue(all(s.expected_sha256 is None for s in batch.sources))
+        self.assertEqual(
+            1, len(batcher.load_batch(batcher.ROOT, SUPPLEMENTS, "PMC9610966").sources)
+        )
+        mutations = [
+            lambda d: d.update(objects=None),
+            lambda d: d["objects"].pop(),
+            lambda d: d["objects"].__setitem__(0, None),
+            lambda d: d["objects"][0].update(pmcid="PMC0000000"),
+            lambda d: d["objects"][0].update(pmcid=d["objects"][1]["pmcid"]),
+            lambda d: d["objects"][0].update(name="../unreviewed.zip"),
+            lambda d: d["objects"][0].update(source_url="https://example.invalid/file.zip"),
+            lambda d: d["objects"][0].update(size_bytes=True),
+            lambda d: d["objects"][0].update(size_bytes=0),
+            lambda d: d["objects"][0].update(size_bytes=-1),
+            lambda d: d["objects"][0].update(size_bytes=2_251_884),
+            lambda d: d["objects"][0].update(size_bytes=3_145_729),
+            lambda d: d["objects"][0].update(sha256="0" * 64),
+            lambda d: d["objects"][0].pop("sha256"),
+            lambda d: d["objects"][0].update(payload_received=True),
+        ]
+        for mutate in mutations:
+            value, ledger = self.fixture(SUPPLEMENTS)
+            mutate(ledger)
+            self.write_manifest(value, ledger)
+            with self.subTest(mutation=mutate), self.assertRaises(ValueError):
+                batcher.load_batch(self.root, "batch.json")
+
+    def zip_payload(self, members, compression=zipfile.ZIP_STORED):
+        output = io.BytesIO()
+        with (
+            warnings.catch_warnings(),
+            zipfile.ZipFile(output, "w", compression=compression) as archive,
+        ):
+            warnings.simplefilter("ignore", UserWarning)
+            for name, content in members:
+                archive.writestr(name, content)
+        return output.getvalue()
+
+    def supplement_fixture(self, content):
+        batch = batcher.load_batch(batcher.ROOT, SUPPLEMENTS)
+        source = replace(batch.sources[0], expected_bytes=len(content))
+        path = self.work / source.name
+        path.write_bytes(content)
+        return source, path, replace(batch, sources=(source,))
+
+    def test_zip_crc_streaming_counts_and_pending_rights_are_separate(self):
+        content = self.zip_payload(
+            [("folder/", b""), ("folder/table.tsv", b"invented\n")], zipfile.ZIP_DEFLATED
+        )
+        source, path, batch = self.supplement_fixture(content)
+        result = batcher.inspect(source, path, batch)
+        self.assertEqual(batcher.digest(content), result["observed_sha256"])
+        self.assertEqual("complete_zip_crc", result["format_check"]["kind"])
+        self.assertEqual(1, result["format_check"]["files"])
+        self.assertEqual(2, result["format_check"]["members"])
+        self.assertEqual(9, result["format_check"]["uncompressed_bytes"])
+        self.assertFalse(result["format_check"]["member_notices_reviewed"])
+        self.assertNotIn("table.tsv", json.dumps(result))
+        path.unlink()
+
+        def fetch(_source, target, _batch):
+            target.write_bytes(content)
+            return source.url
+
+        receipt = batcher.record(self.execute(batch, fetch))
+        self.assertEqual("all_verified", receipt["status"])
+        self.assertFalse(receipt["payload_hashes_predeclared"])
+        self.assertEqual(
+            "separate_pending_review", receipt["source_specific_rights_and_notice_review"]
+        )
+        self.assertIsNone(receipt["objects"][0]["expected_sha256"])
+        self.assertEqual(source.url, receipt["objects"][0]["effective_url"])
+        self.assertFalse(receipt["publication"])
+        self.assertFalse(receipt["raw_retained"])
+        self.assertEqual([], list(self.work.iterdir()))
+
+    def test_zip_rejects_unsafe_members_without_extraction(self):
+        link = zipfile.ZipInfo("link")
+        link.create_system = 3
+        link.external_attr = 0o120777 << 16
+        cases = [[], [("folder/", b"")], [(link, b"target")], [("folder/", b"data")]]
+        cases.extend(
+            [
+                [(name, b"invented")]
+                for name in (
+                    ".",
+                    "/absolute",
+                    "../outside",
+                    "folder/../outside",
+                    "./alias",
+                    "folder//alias",
+                    "folder\\outside",
+                    "C:/outside",
+                    "control\x01name",
+                )
+            ]
+        )
+        cases.append([("same", b"a"), ("same", b"b")])
+        for members in cases:
+            source, path, batch = self.supplement_fixture(self.zip_payload(members))
+            with self.subTest(members=members), self.assertRaises(ValueError):
+                batcher.inspect(source, path, batch)
+        self.assertFalse((self.root / "outside").exists())
+        source, path, batch = self.supplement_fixture(
+            self.zip_payload([("table", b"a")], zipfile.ZIP_BZIP2)
+        )
+        with self.assertRaises(ValueError):
+            batcher.inspect(source, path, batch)
+
+    def test_zip_size_member_expansion_crc_and_elapsed_bounds(self):
+        content = self.zip_payload([("one", b"invented"), ("two", b"more")])
+        source, path, batch = self.supplement_fixture(content)
+        for field, limit in (
+            ("max_members", 1),
+            ("max_uncompressed_bytes", 1),
+            ("max_object_bytes", 1),
+        ):
+            with self.subTest(field=field), self.assertRaises(ValueError):
+                batcher.inspect(source, path, replace(batch, limits={**batch.limits, field: limit}))
+        for expected_bytes in (0, len(content) - 1, len(content) + 1):
+            with self.subTest(size=expected_bytes), self.assertRaises(ValueError):
+                batcher.inspect(replace(source, expected_bytes=expected_bytes), path, batch)
+        with self.assertRaises(ValueError):
+            batcher.inspect(replace(source, expected_sha256="0" * 64), path, batch)
+        with (
+            patch.object(batcher.time, "monotonic", side_effect=[0, 181]),
+            self.assertRaises(ValueError),
+        ):
+            batcher.inspect(source, path, batch)
+        corrupt = bytearray(content)
+        corrupt[30 + len("one")] ^= 1
+        for bad in (bytes(corrupt), content[:-1]):
+            source, path, batch = self.supplement_fixture(bad)
+            with self.assertRaises(zipfile.BadZipFile):
+                batcher.inspect(source, path, batch)
+        path.unlink()
+
+        def fetch(_source, target, _batch):
+            target.write_bytes(bad)
+
+        receipt = batcher.record(self.execute(batch, fetch))
+        self.assertEqual("incomplete", receipt["status"])
+        self.assertEqual("BadZipFile", receipt["objects"][0]["failure_type"])
+        self.assertEqual(batcher.digest(bad), receipt["objects"][0]["observed_sha256"])
+        self.assertFalse(receipt["raw_retained"])
+        self.assertEqual([], list(self.work.iterdir()))
+
+    def test_supplement_redirect_is_single_hop_and_exact_provider_study_file(self):
+        batch = batcher.load_batch(batcher.ROOT, SUPPLEMENTS, "PMC9610966")
+        source = batch.sources[0]
+        allowed = "https://ftp.ebi.ac.uk/pub/databases/biostudies/S-EPMC/966/S-EPMC9610966/Files/toxins-14-00657-s001.zip"
+        handler = batcher.BioStudiesRedirect(source)
+        req = batcher.urllib.request.Request(source.url)
+        redirected = handler.redirect_request(req, None, 302, "", {}, allowed)
+        self.assertEqual(allowed, redirected.full_url)
+        self.assertIsNone(handler.redirect_request(redirected, None, 302, "", {}, allowed))
+        for bad in (
+            allowed.replace("https:", "http:"),
+            allowed.replace("ftp.ebi.ac.uk", "example.invalid"),
+            allowed.replace("S-EPMC9610966", "S-EPMC8473211"),
+            allowed + "?unreviewed=1",
+            allowed + "#fragment",
+            allowed.replace("toxins-14-00657", "unreviewed"),
+            allowed.replace("ftp.ebi.ac.uk", "user@ftp.ebi.ac.uk"),
+            allowed.replace("ftp.ebi.ac.uk", "ftp.ebi.ac.uk:443"),
+        ):
+            with self.subTest(url=bad):
+                self.assertFalse(handler.allows(bad))
+                self.assertIsNone(handler.redirect_request(req, None, 302, "", {}, bad))
+        with patch.object(batcher.urllib.request, "build_opener") as build:
+            build.return_value.open.return_value = self.response(source, b"invented", allowed)
+            self.assertEqual(allowed, batcher.download(source, self.work / source.name, batch))
+            self.assertIsInstance(build.call_args.args[0], batcher.BioStudiesRedirect)
 
     def test_batch_validation_keeps_schema_pins_scope_and_budgets(self):
         mutations = [
@@ -387,6 +570,8 @@ class BatchTests(unittest.TestCase):
         source = batch.sources[0]
         target = self.work / source.name
         batch = replace(batch, limits={**batch.limits, "retries": 1})
+        with self.assertRaises(ValueError):
+            batcher.download(source, target, replace(batch, limits={**batch.limits, "retries": -1}))
         with patch.object(batcher.urllib.request, "build_opener") as build:
             opener = build.return_value
             opener.open.side_effect = [

@@ -1,0 +1,116 @@
+{
+  "schema_version": 1,
+  "record_type": "independent_opengrep_source_review",
+  "review_date": "2026-12-19",
+  "reviewer": "bronze_reconciliation contributor, independent of PR425 production-source authorship",
+  "repository": "edithatogo/rare-venomics",
+  "base_revision": "ff44489bd3746b5c1d309917ae843317ded02a13",
+  "reviewed_source_revision": "d7d29a20c9f09ba9dabc5b21de8e215034ee2b98",
+  "integration_source_revision": "d6ff055d513129773b8fe4829dcb6a3d522732da",
+  "independent_review_url": "https://github.com/edithatogo/rare-venomics/pull/425#issuecomment-7863928979",
+  "source_review_completed": true,
+  "new_scanner_execution_observed": false,
+  "final_hosted_exact_set_gate": "pending",
+  "reviewed_files": [
+    {
+      "path": "tools/hf-release/catalogue.py",
+      "sha256": "7d77c65a2da40a3fadd7ce9fcc249bf2d1eed6d94384104e31cd2977d3c58958"
+    },
+    {
+      "path": "tools/hf-release/envenomation_archive.py",
+      "sha256": "275852254b00eb0d831ad3fa3935bc536a7bde182e40277e58a35b058e6f59a4"
+    },
+    {
+      "path": "tools/hf-release/pipeline.py",
+      "sha256": "110985ffb08c19424fff03345ac38149eaef47306ed90cac50ff801fd203bde4"
+    },
+    {
+      "path": "tools/hf-release/publisher.py",
+      "sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada"
+    }
+  ],
+  "publisher_review": {
+    "base_sha256": "635ffe73187f8ba752f645136cf8fbef8cf5c6f441041524060007bba0212382",
+    "candidate_sha256": "787cff741e1a7ece0af33f5efb184405f811942fa946a55d9c554275a29dbada",
+    "base_bytes": 53053,
+    "candidate_bytes": 53297,
+    "changed_functions_or_classes": [
+      "validate_external_source"
+    ],
+    "exact_delta_only_dated_allowlist": true,
+    "verify_file_and_bytes_payload_ast_identical": true,
+    "scanner_replay_performed": false,
+    "review_scope": "Independent source review of exact candidate allowlist expansion; no scan, scientific admission, or publication acceptance"
+  },
+  "archive_review": {
+    "before_sha256": "01446c30b91d0b26be2289e14facdea3a15c3816e59d408698864462521b01c6",
+    "after_sha256": "275852254b00eb0d831ad3fa3935bc536a7bde182e40277e58a35b058e6f59a4",
+    "added_function": "select_archive_receipts",
+    "changed_existing_function": "main",
+    "all_other_function_and_class_asts_identical": true,
+    "checks": [
+      "Unique release receipts; selected IDs must be registered.",
+      "Observed IDs must exactly cover the registered plan or be a subset of selected archive IDs.",
+      "A missing selected release remains absent and fails full archival reconciliation.",
+      "Every selected receipt binds the exact registered manifest SHA256 before object reconciliation.",
+      "Existing clean-checkout, exact plan/source revision, immutable Hub revision, object SHA256/size and pending/rights/source-unavailable holds remain enforced."
+    ],
+    "focused_validation": {
+      "tests_passed": 13,
+      "failures": 0,
+      "scope": "Synthetic archive tests in current local contributor runtime; hosted native qualification pending"
+    }
+  },
+  "finding_basis": {
+    "retained_report": "research/qualification/envenomation-omics-intake-2026-12-18/opengrep-receiving-4869/replay/candidate/opengrep-sast/report.json",
+    "retained_report_sha256": "1372760d15f707e8aaa87f93cf3b2edee99212f53fac5026a0b0d70d625b5a3b",
+    "old_complete_fingerprints_match_declaration": true,
+    "observed_new_scan": false,
+    "prospective_findings": [
+      {
+        "original_fingerprint": "829dc79c108794a83593e43e5606d9ba0c565c270aaf22a11981db43fcc84187",
+        "derived_fingerprint": "4dd3866ac364c0ac0bbe679a4d7e5fcb287f000f9b43a2b90406b5744f9926a3",
+        "source_slice_byte_identical": true,
+        "line_delta": 5,
+        "byte_offset_delta": 244
+      },
+      {
+        "original_fingerprint": "0b8cfda009e56f2b99c755129ea5a765f1617d251b5cc4e9ad95b5444ab9ce5f",
+        "derived_fingerprint": "6a35e29f833a283db56e44478f36cc788c3b81c4a8551920327f1b934fd15eed",
+        "source_slice_byte_identical": true,
+        "line_delta": 5,
+        "byte_offset_delta": 244
+      }
+    ]
+  },
+  "hosted_contract": {
+    "workflow": "edithatogo/repository-standards/.github/workflows/reusable-opengrep-sast.yml@fa7e62a63b4b703fd98df248b8c226c163ec709c",
+    "engine_version": "1.33.1",
+    "engine_sha256": "46e8133cc490f9f50518061590ce2f6be5a08afaeda034471c0ceda4b3899808",
+    "rules_selector": "p/python",
+    "severities": [
+      "WARNING",
+      "ERROR"
+    ],
+    "scan_options": [
+      "--json",
+      "--strict",
+      "--error"
+    ],
+    "source_path": "tools/hf-release",
+    "expected_scanned_files": 4,
+    "expected_findings": 2,
+    "expected_analysis_errors": 0,
+    "expected_scanner_exit": 1,
+    "raw_findings_upload": false,
+    "source_and_finding_exact_set_guard_unchanged": true
+  },
+  "limits": [
+    "The source comparison and focused tests are actual observations; future scan and receiving statuses are not fabricated.",
+    "The source checkpoint and review URL were independently observed. Fresh hosted qualification and receiving remain separate requirements.",
+    "A fresh hosted actual exact-set scan must accept; derived fingerprints are not proof of that result."
+  ],
+  "scientific_admission": false,
+  "publication_performed": false,
+  "remote_writes": false
+}

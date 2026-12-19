@@ -19,7 +19,8 @@ import publisher
 import rare_disease_batch as batch
 
 INVENTORY = (
-    batch.ROOT / "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json"
+    batch.ROOT
+    / "research/qualification/bronze-backup-reconciliation-2026-12-19/reconciliation-cpic.json"
 )
 
 
@@ -137,6 +138,7 @@ class RareDiseaseBatchTests(unittest.TestCase):
         for name in (
             "research/qualification/methylation-catalogue-2026-12-18/reconciliation.json",
             "research/qualification/study-pipeline-2026-12-18/reconciliation-current.json",
+            "research/qualification/study-pipeline-2026-12-18/reconciliation-main-69a7.json",
         ):
             with self.subTest(catalogue=name):
                 inventory = batch.ROOT / name
