@@ -1106,6 +1106,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/performance-publication/evidence"
           printf '%s\n' \
             "PERFORMANCE_WORK=$RUNNER_TEMP/performance-publication" \
             "HF_HOME=$RUNNER_TEMP/performance-publication/hub-cache" >> "$GITHUB_ENV"
