@@ -30,7 +30,17 @@
       "Python tracing excludes native heap; R sampling misses transient events.",
       "Callgrind events are simulated. No GPU/hardware-counter claim.",
       "Scalene is not executed by these standard-profiler adapters."
-    ]
+    ],
+    "detection_allocation_comparison": {
+      "baseline_revision": "66feb3bd6c807fc71b86689975454cfbfda42cf4",
+      "baseline_method": "same locked compiler; complete frozen pre-optimisation crate source",
+      "workload": "fixed invented10000/100000 loci with3 designs and64 controls; same files both arms",
+      "correctness": "36 byte comparisons of complete detection/background exports including instrumented runs",
+      "resource_gate": "nonincreasing DHAT allocated bytes/blocks and bytes at global heap peak",
+      "repeated_uninstrumented_observations": "one warmup plus3 alternating AB/BA repetitions; GNU time descriptive logs",
+      "independent_runner_blocks": 1,
+      "inference": "no timing significance, speedup, scientific or production acceptance"
+    }
   },
   "comparisons": {
     "collector": "inherited performance_measurement.py",

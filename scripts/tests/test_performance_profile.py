@@ -225,5 +225,108 @@ class ProfileTests(unittest.TestCase):
                 profile.receive_r_profile(root)
 
 
+class DhatTests(unittest.TestCase):
+    def fixture(self):
+        return {
+            "dhatFileVersion": 2,
+            "mode": "heap",
+            "tu": "instrs",
+            "tg": 12,
+            "te": 20,
+            "pps": [
+                {"tb": 100, "tbk": 5, "gb": 30, "gbk": 2, "mb": 90},
+                {"tb": 200, "tbk": 8, "gb": 70, "gbk": 3, "mb": 180},
+            ],
+        }
+
+    def receive(self, data):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "heap.json"
+            path.write_text(json.dumps(data))
+            return profile.receive_dhat_profile(path)
+
+    def test_common_peak_is_not_sum_of_unrelated_local_peaks(self):
+        result = self.receive(self.fixture())
+        self.assertEqual(result["allocated_bytes"], 300)
+        self.assertEqual(result["allocated_blocks"], 13)
+        self.assertEqual(result["global_peak_bytes"], 100)
+        self.assertEqual(result["global_peak_blocks"], 5)
+        self.assertEqual(result["program_points"], 2)
+        self.assertFalse(result["performance_acceptance"])
+        self.assertFalse(result["scientific_admission"])
+        self.assertEqual(len(result["profile_sha256"]), 64)
+
+    def test_wrong_profile_modes_versions_and_incomplete_events_fail(self):
+        cases = [
+            [],
+            {},
+            {**self.fixture(), "mode": "copy"},
+            {**self.fixture(), "dhatFileVersion": True},
+            {**self.fixture(), "dhatFileVersion": 3},
+            {**self.fixture(), "tu": "seconds"},
+            {**self.fixture(), "pps": []},
+            {**self.fixture(), "pps": {}},
+            {**self.fixture(), "pps": [{}] * 65537},
+            {**self.fixture(), "tg": -1},
+            {**self.fixture(), "tg": True},
+            {**self.fixture(), "tg": 21},
+            {**self.fixture(), "pps": [[]]},
+        ]
+        for data in cases:
+            with self.subTest(data=str(data)[:200]), self.assertRaises(ValueError):
+                self.receive(data)
+
+    def test_noninteger_negative_missing_and_contradictory_counters_fail(self):
+        for key in ("tb", "tbk", "gb", "gbk"):
+            for value in (None, True, -1, 1.5, "1", 2**64, float("nan")):
+                data = self.fixture()
+                data["pps"][0][key] = value
+                with self.subTest(key=key, value=value), self.assertRaises(ValueError):
+                    self.receive(data)
+        for replacement in ({"gb": 101}, {"gbk": 6}):
+            data = self.fixture()
+            data["pps"][0].update(replacement)
+            with self.assertRaises(ValueError):
+                self.receive(data)
+        for key in ("tb", "tbk"):
+            data = self.fixture()
+            for row in data["pps"]:
+                row.update({key: 2**64 - 1})
+            with self.assertRaises(ValueError):
+                self.receive(data)
+        data = self.fixture()
+        data["pps"] = [{"tb": 0, "tbk": 0, "gb": 0, "gbk": 0}]
+        with self.assertRaises(ValueError):
+            self.receive(data)
+
+    def test_duplicate_or_malformed_json_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "heap.json"
+            for raw in ('{"mode":"heap","mode":"copy"}', "{", ""):
+                path.write_text(raw)
+                with self.assertRaises(ValueError):
+                    profile.receive_dhat_profile(path)
+
+    def test_missing_linked_oversized_and_growing_profile_is_rejected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            path = root / "heap.json"
+            with self.assertRaises(ValueError):
+                profile.receive_dhat_profile(path)
+            target = root / "target.json"
+            target.write_text(json.dumps(self.fixture()))
+            path.symlink_to(target)
+            with self.assertRaises(ValueError):
+                profile.receive_dhat_profile(path)
+            path.unlink()
+            with path.open("wb") as stream:
+                stream.truncate(16 * 1024 * 1024 + 1)
+            with self.assertRaises(ValueError):
+                profile.receive_dhat_profile(path)
+            with patch.object(Path, "stat", return_value=target.stat()):
+                with self.assertRaisesRegex(ValueError, "grew"):
+                    profile.receive_dhat_profile(path)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -137,6 +137,7 @@ fn verify_hashes(directory: &Path) -> Result<()> {
         "set-membership.tsv",
         "set-intermediates.tsv",
         "native-tail-audit.tsv",
+        "native-tail-convergence.tsv",
         "pwf-cases.tsv",
         "urn-cases.tsv",
     ] {
@@ -182,6 +183,43 @@ struct TailAudit {
     precise: f64,
 }
 
+// A missing diagnostic value remains explicit; it is never a zero probability.
+fn native_diagnostic(value: &str, status: &str) -> Result<Option<f64>> {
+    if status == "computed" {
+        return number(value).map(Some);
+    }
+    ensure(
+        value == "NA" && status.starts_with("error:"),
+        "invalid native convergence status/value",
+    )?;
+    Ok(None)
+}
+
+#[derive(Default)]
+struct DiagnosticComparison {
+    terms: usize,
+    unavailable: usize,
+    mismatches: usize,
+    maximum_absolute_error: f64,
+    maximum_error_set: String,
+}
+
+impl DiagnosticComparison {
+    fn record(&mut self, set_id: &str, actual: Option<f64>, expected: Option<f64>) {
+        self.terms += 1;
+        if let (Some(actual), Some(expected)) = (actual, expected) {
+            self.mismatches += usize::from(!near(actual, expected));
+            let error = (actual - expected).abs();
+            if error > self.maximum_absolute_error {
+                self.maximum_absolute_error = error;
+                self.maximum_error_set = set_id.to_owned();
+            }
+        } else {
+            self.unavailable += 1;
+        }
+    }
+}
+
 #[derive(Default)]
 struct Collection {
     sets: Vec<GeneSet>,
@@ -191,6 +229,35 @@ struct Collection {
     native: Vec<NativeTail>,
     received: Vec<(f64, f64)>,
     audits: BTreeMap<String, TailAudit>,
+    convergence: Vec<[Option<f64>; 4]>,
+}
+
+impl Collection {
+    fn receive_convergence(&mut self, set_id: &str, values: &[&str]) -> Result<()> {
+        ensure(values.len() == 8, "invalid native convergence columns")?;
+        let expected = self
+            .native
+            .get(self.convergence.len())
+            .ok_or_else(|| failure("extra native convergence row"))?;
+        ensure(
+            expected.request.set_id == set_id,
+            "native convergence family/order drift",
+        )?;
+        self.convergence.push([
+            native_diagnostic(values[0], values[1])?,
+            native_diagnostic(values[2], values[3])?,
+            native_diagnostic(values[4], values[5])?,
+            native_diagnostic(values[6], values[7])?,
+        ]);
+        Ok(())
+    }
+
+    fn complete_convergence(&self) -> Result<()> {
+        ensure(
+            self.convergence.len() == self.native.len() && !self.native.is_empty(),
+            "incomplete native convergence family",
+        )
+    }
 }
 
 fn run(directory: &Path, strict_tail: bool) -> Result<()> {
@@ -220,6 +287,10 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         ),
         ("scientific_admission", "false"),
         ("original_source_qualified", "true"),
+        (
+            "tail_convergence_requested_precisions",
+            "default=1e-7;precise=1e-12;tighter=1e-14;finest=1e-16",
+        ),
     ] {
         ensure(
             metadata.get(key).map(String::as_str) == Some(value),
@@ -587,6 +658,32 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             )
         },
     )?;
+    rows(
+        directory,
+        "native-tail-convergence.tsv",
+        &[
+            "collection",
+            "set_id",
+            "default_direct",
+            "default_status",
+            "precise_sum",
+            "precise_sum_status",
+            "tighter_direct",
+            "tighter_status",
+            "finest_direct",
+            "finest_status",
+        ],
+        |_, row| {
+            collections
+                .get_mut(row[0])
+                .ok_or_else(|| failure("convergence has unknown collection"))?
+                .receive_convergence(row[1], &row[2..])
+        },
+    )?;
+    for collection in collections.values() {
+        collection.complete_convergence()?;
+    }
+    let mut convergence_checks: BTreeMap<(String, &str), DiagnosticComparison> = BTreeMap::new();
     let mut resource = File::create(directory.join("rust-resource-observations.tsv"))?;
     writeln!(resource, "metric\tseconds")?;
     writeln!(resource, "mapping\t{mapping_seconds:.17e}")?;
@@ -665,7 +762,11 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
         let tail_started = Instant::now();
         let mut recurrence = Vec::with_capacity(received.len());
         let mut recurrence_complete = true;
-        for (row, &(native_p, native_fdr)) in received.iter().zip(&collection.received) {
+        for ((row, &(native_p, native_fdr)), native_convergence) in received
+            .iter()
+            .zip(&collection.received)
+            .zip(&collection.convergence)
+        {
             checks.compare("received p", row.received_p, native_p)?;
             checks.compare("received full-family BH", row.received_fdr, native_fdr)?;
             ensure(
@@ -691,7 +792,7 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             }
             fallback_count += usize::from(audit.fallback);
             diagnostic_total += 1;
-            match diagnostic_wallenius_tail(&row.request, 2_000_000) {
+            let recurrence_value = match diagnostic_wallenius_tail(&row.request, 2_000_000) {
                 Ok(value) => {
                     native_tail_mismatches += usize::from(!near(value, row.received_p));
                     precise_tail_mismatches += usize::from(!near(value, audit.precise));
@@ -705,6 +806,7 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                         audit.precise,
                         audit.fallback,
                     )?;
+                    Some(value)
                 }
                 Err(error) => {
                     recurrence_complete = false;
@@ -718,7 +820,26 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
                         audit.precise,
                         audit.fallback,
                     )?;
+                    None
                 }
+            };
+            let [default_direct, precise_sum, tighter_direct, finest_direct] = *native_convergence;
+            for (comparison, actual, expected) in [
+                ("recurrence_vs_native_received", recurrence_value, Some(row.received_p)),
+                ("recurrence_vs_native_precise", recurrence_value, Some(audit.precise)),
+                ("recurrence_vs_default_direct", recurrence_value, default_direct),
+                ("recurrence_vs_precise_sum", recurrence_value, precise_sum),
+                ("recurrence_vs_tighter_direct", recurrence_value, tighter_direct),
+                ("recurrence_vs_finest_direct", recurrence_value, finest_direct),
+                ("native_default_sum_vs_direct", Some(audit.original_sum), default_direct),
+                ("native_precise_direct_vs_sum", Some(audit.precise), precise_sum),
+                ("native_precise_vs_tighter_direct", Some(audit.precise), tighter_direct),
+                ("native_tighter_vs_finest_direct", tighter_direct, finest_direct),
+            ] {
+                convergence_checks
+                    .entry((name.clone(), comparison))
+                    .or_default()
+                    .record(&row.request.set_id, actual, expected);
             }
         }
         // A failed tail invalidates the whole alternative BH family. It is
@@ -736,6 +857,29 @@ fn run(directory: &Path, strict_tail: bool) -> Result<()> {
             tail_started.elapsed().as_secs_f64()
         )?;
     }
+    let mut convergence_report = File::create(directory.join("rust-tail-convergence-summary.tsv"))?;
+    writeln!(
+        convergence_report,
+        "collection\tcomparison\tterms\tcompared\tunavailable\tmismatches\tmaximum_absolute_error\tmaximum_error_set"
+    )?;
+    for ((collection, comparison), summary) in &convergence_checks {
+        writeln!(
+            convergence_report,
+            "{collection}\t{comparison}\t{}\t{}\t{}\t{}\t{:.17e}\t{}",
+            summary.terms,
+            summary.terms - summary.unavailable,
+            summary.unavailable,
+            summary.mismatches,
+            summary.maximum_absolute_error,
+            if summary.maximum_error_set.is_empty() {
+                "NA"
+            } else {
+                &summary.maximum_error_set
+            },
+        )?;
+    }
+    // Precision convergence is additional evidence. It never overrides the
+    // frozen default-native or precision=1e-12 qualification below.
     let mut urn_mismatches = 0;
     let mut urn_errors = 0;
     let urn_count = rows(
@@ -941,5 +1085,99 @@ fn main() -> ExitCode {
             eprintln!("Enrichment qualification failed: {message}");
             ExitCode::FAILURE
         }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn collection() -> Collection {
+        Collection {
+            native: ["first", "second"]
+                .into_iter()
+                .map(|id| NativeTail {
+                    request: TailRequest {
+                        set_id: id.to_owned(),
+                        red: 2,
+                        white: 2,
+                        draws: 2,
+                        fractional_de: 1.0,
+                        reported_de: 1,
+                        odds: 1.0,
+                    },
+                    raw_p: 5.0 / 6.0,
+                    raw_fdr: 5.0 / 6.0,
+                })
+                .collect(),
+            ..Collection::default()
+        }
+    }
+
+    #[test]
+    fn native_convergence_retains_errors_and_rejects_ambiguous_values() {
+        assert_eq!(native_diagnostic("0.5", "computed").unwrap(), Some(0.5));
+        assert_eq!(
+            native_diagnostic("NA", "error:native precision failed").unwrap(),
+            None
+        );
+        // Raw diagnostics preserve finite approximation overshoot; they do
+        // not silently clip values to make a precision comparison pass.
+        let overshoot = 1.0 + 5e-15;
+        assert_eq!(
+            native_diagnostic(&format!("{overshoot:.17e}"), "computed").unwrap(),
+            Some(overshoot)
+        );
+        for (value, status) in [
+            ("NA", "computed"),
+            ("NaN", "computed"),
+            ("inf", "computed"),
+            ("0", "error:native precision failed"),
+            ("NA", "unknown"),
+        ] {
+            assert!(native_diagnostic(value, status).is_err());
+        }
+    }
+
+    #[test]
+    fn native_convergence_requires_each_original_family_row_once_in_order() {
+        let values = [
+            "0.5",
+            "computed",
+            "0.5",
+            "computed",
+            "0.5",
+            "computed",
+            "NA",
+            "error:native precision failed",
+        ];
+        let mut family = collection();
+        assert!(family.complete_convergence().is_err());
+        assert!(family.receive_convergence("second", &values).is_err());
+        assert!(family.receive_convergence("first", &values[..7]).is_err());
+        assert!(family.convergence.is_empty());
+        family.receive_convergence("first", &values).unwrap();
+        assert!(family.complete_convergence().is_err());
+        assert!(family.receive_convergence("first", &values).is_err());
+        assert_eq!(family.convergence.len(), 1);
+        family.receive_convergence("second", &values).unwrap();
+        family.complete_convergence().unwrap();
+        assert_eq!(family.convergence[1][3], None);
+        assert!(family.receive_convergence("second", &values).is_err());
+        assert!(Collection::default().complete_convergence().is_err());
+    }
+
+    #[test]
+    fn convergence_summary_keeps_missing_terms_and_the_fixed_tolerance() {
+        let mut summary = DiagnosticComparison::default();
+        summary.record("boundary", Some(0.0), Some(1e-12));
+        summary.record("mismatch", Some(0.0), Some(2e-12));
+        summary.record("native-error", Some(0.5), None);
+        summary.record("recurrence-error", None, Some(0.5));
+        assert_eq!(summary.terms, 4);
+        assert_eq!(summary.unavailable, 2);
+        assert_eq!(summary.mismatches, 1);
+        assert_eq!(summary.maximum_absolute_error, 2e-12);
+        assert_eq!(summary.maximum_error_set, "mismatch");
     }
 }

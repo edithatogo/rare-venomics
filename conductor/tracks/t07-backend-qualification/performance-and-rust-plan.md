@@ -463,3 +463,74 @@ The independent urn recurrence stays diagnostic until its full native-tail
 and decision comparison passes. The original native method remains available.
 No time window, speed gain, scientific admission or release maturity can be
 inferred from source implementation or a single successful workflow.
+
+
+## 19 December — measured parser and oracle-convergence continuation
+
+The preceding bounded implementation was received through
+[PR427](https://github.com/edithatogo/rare-venomics/pull/427) at
+`ab013e2c2a77da449a99a0340390f36260f7e39c`, tree
+`feaaa4b947c185ded59c6868d21c952d22057334`. Its actual-main QC run50481691782,
+SeSAMe run50481691821 and enrichment/profile run50481691780 passed their
+declared engineering boundaries. This receives native detection and full-array
+transport, mapping/PWF/native-tail receiving, diagnostic profiles and the
+four compiler/architecture cells. It does not qualify the independent urn tail.
+
+The central six-file closure is received at repository-standards PR604,
+revision613422dc046d858c39866e61bea6dcab67ebdd7f; limma PR11 is received at
+d4d1d13652f5ba7f93117f4b11cb1ec9929d4974. Six runner jobs exist, but the
+observed3+2+1 hardware/runtime split leaves the comparisons inconclusive.
+Physical independence is not established by different job identifiers.
+
+The exact approved eight-archive performance selection completed immutable
+preservation in
+[run50487989228](https://github.com/edithatogo/rare-venomics/actions/runs/50487989228)
+at publisher source66feb3bd6c807fc71b86689975454cfbfda42cf4.
+Hub commit
+[0fe91f9b3522e23682977e3c463339b2c702ae78](https://huggingface.co/datasets/edithatogo/rare-omics-atlas/commit/0fe91f9b3522e23682977e3c463339b2c702ae78)
+holds25 verified objects/2171105 bytes, including eight unchanged original
+archives and their separate preservation records. Original worker claims are
+preserved. The full mixed native-reference archive is still outside that
+approved selection, pending its own source/attribution review.
+
+This substantive continuation remains within WP-T07-PERFORMANCE-RUST-01.
+T08 PR437 retains its live shared publisher, assurance and package-record
+reservations. The present writers edit only the already reserved T07 Rust,
+profile, workflow and plan paths. Final reconciliation of the PR427 archive and
+package branch record must preserve that serial handoff; it cannot restore a
+stale metadata snapshot or create a competing publisher.
+
+### Executable acceptance for this continuation
+
+1. Remove measured temporary detection-table/identifier allocations with borrowed
+   slices of validated immutable input. Preserve full syntactic validation before
+   semantic parsing, complete ordered axes, numerical implementation and exact
+   error precedence. Exercise the example's real parser tests explicitly.
+2. Build baseline66feb and the candidate on the same free public runner with
+   Rust1.95.0, locked dependencies and matching release/debug-symbol settings.
+   Freeze the protocol before observation. Compare all detection/background
+   export bytes for10000/100000 invented loci, three designs and64 controls.
+   Retain one warmup and three alternating AB/BA uninstrumented repetitions.
+3. Record both actual DHAT heap profiles. Require no increase in cumulative
+   allocated bytes/blocks or global-peak live bytes on the fixed100000-locus
+   workload. Sum per-site bytes at the common global peak; never sum unrelated
+   site maxima. Preserve raw resource logs and source/binary/input/tool hashes.
+   One hosted block supports no timing-significance or throughput claim.
+4. Retain all native default and precision1e-12 tail columns and unchanged
+   qualification predicates. Add complete-family stricter requested precision
+   and direct-tail versus p+d diagnostics to test native convergence. Missing
+   native values remain explicit held/error observations. Change neither the
+   Rust recurrence nor a frozen tolerance on the basis of a suspected cause.
+5. Independently qualify actual limma crate packaging and named consumer outputs
+   at its own repository boundary. Reproducible packaging does not count as an
+   actual dependency-update/rollback cycle.
+6. Execute the exact-current-base native hook, full Strict/privacy/provider
+   checks, native QC, complete original enrichment family and supported
+   compiler/architecture combinations. Independently review changed source and
+   observe receiving-main results before claiming delivery.
+
+The14-day limma window remains20December2026–2January2027; assessment is
+3January at13:17 Australia/Brisbane. No present push, packaging exercise or
+diagnostic profile earns a scheduled observation day. Supported-domain,
+shadow/default-backend, real update/rollback and scientific admission remain
+their original separate evidence gates.
