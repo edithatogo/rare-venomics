@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "record_type": "performance_evidence_preservation_source_review",
-  "status": "candidate_pending_independent_review_and_hosted_receiving",
+  "status": "source_review_accepted_hosted_receiving_pending",
   "purpose": "Preserve the complete existing main54 invented A/A canary through the unchanged sole publisher.",
   "base": {
     "repository": "edithatogo/rare-venomics",
@@ -266,9 +266,28 @@
   ],
   "regression_scope": "The existing observed-plan test now checks the exact one-family artifact and 15-member executed-worker contract, and validates the complete original eight-family plan with a fixed byte digest. All existing authority, member-inventory, budget, verifier, cache and publication negative controls are unchanged.",
   "independent_source_review": {
-    "status": "pending",
-    "reviewers": [],
-    "execution_claimed": false
+    "status": "accepted_source_only",
+    "reviewed_candidate_commit": "0303c7ff051e47441dfa886829646f37709b2aa8",
+    "reviewers": [
+      {
+        "reviewer": "/root/p1_lake_graph_engine",
+        "decision": "accepted_source_only",
+        "review_mode": "source review with independent bounded metadata-only artifact receiving",
+        "scope": [
+          "The complete four-path contribution and exact original historical-plan Git blob.",
+          "All 15 artifact member sizes and SHA256 identities, independently received in RAM, and the original worker envelope binding.",
+          "The recorded original-outcome and worker projections against the independently verified member identities; the inconclusive and false authority flags remain unchanged.",
+          "Current and historical plan regression assertions, with existing negative controls unchanged.",
+          "The unchanged publisher adapter, workflow, format and bounds."
+        ],
+        "repository_code_executed": false,
+        "hosted_candidate_tests_executed": false,
+        "inherited_verifier_reexecuted": false,
+        "new_immutable_Hub_preservation_observed": false
+      }
+    ],
+    "execution_claimed": false,
+    "remaining_gate": "Integrated-source hosted qualification and the existing source-bound sole-publisher receiving, inherited verification and immutable full readback remain pending."
   },
   "receiving_requirements": [
     "Independent review of the four changed paths and exact historical-plan identity.",
