@@ -6,16 +6,18 @@
     "T08.api_catalogue",
     "T09.hf_publication",
     "T06.toxicology_sources",
-    "V02.animal_evidence"
+    "V02.animal_evidence",
+    "T09.complete_dataset_backup"
   ],
   "integrator": "root",
-  "branch": "work/envenomation-source-intake-20261218",
+  "branch": "work/bronze-backup-reconciliation-20261219",
   "acceptance": [
     "All 18 submitted identifiable sources have primary evidence, corrected organism/specimen classifications, exact accession aliases, explicit rights limits and no inferred independent participants.",
     "Two unchanged CC-BY-4.0 original clinical supplements have verified byte identities and attribution; three existing Hub files are immutable references and are not republished.",
     "The existing publisher accepts only the two exact additional source URLs and retains every prior source, current-main CI, scoped OIDC, guarded-parent and immutable-readback boundary.",
     "Actual separate-agent review, exact-current-base native-hook replay, protected hosted gates, receiving-main verification and immutable Hub publication establish this bounded delivery.",
-    "The read-only 18-source envenomation archive completeness gate selects only registered 4 GB-bounded preservation releases without scientific consumers and reports unreviewed sources as pending without closing issue #398."
+    "The read-only 18-source envenomation archive completeness gate selects only registered 4 GB-bounded preservation releases without scientific consumers and reports unreviewed sources as pending without closing issue #398.",
+    "Preserve the independently observed CPIC 11 December edition as a separate storage-only release after protected receiving and actual immutable readback; retain the historical edition and unresolved record."
   ],
   "context": [
     "AGENTS.md",
@@ -24,7 +26,9 @@
     "conductor/capability-crosswalk.md",
     "tools/hf-release/README.md",
     "research/qualification/envenomation-omics-intake-2026-12-18/README.md",
-    "research/releases/2026-12-18-envenomation-omics-intake/sources.json"
+    "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "research/registries/t06-cpic-corpus-pins-2026-12-19.json",
+    "research/releases/2026-12-19-cpic-diplotypes/manifest.json"
   ],
   "writers": [
     {
@@ -42,7 +46,11 @@
         "scripts/tests/test_venomics_requalification.py",
         "tools/hf-release/envenomation_archive.py",
         "tools/hf-release/tests/test_envenomation_archive.py",
-        "research/qualification/envenomation-archive-2026-12-18/"
+        "research/qualification/envenomation-archive-2026-12-18/",
+        "conductor/work-packages/WP-T09-ENVENOMATION-INTAKE-01.json",
+        "research/experiments/pipeline.json",
+        "research/registries/dataset-backup-inventory.json",
+        "research/releases/2026-12-19-cpic-diplotypes/"
       ]
     }
   ],
@@ -212,7 +220,8 @@
     "Current-main PR391 at69a70b446c580fc41180a924f93bac1dfbd125ec arrived during PR395 verification. Preserve its independently received source metadata, historical snapshots, two fixture helpers and all prior qualification records. The pipeline, three rare-disease tests and these four package records transfer serially to WP-RD-ORCHESTRATION-01 only for current-source reconciliation; unchanged spelling and OpenGrep declarations remain with the intake package. Keep the restored published source-contract identity, regenerate a distinct rare-disease catalogue from the retained immutable observation, and retain all prior runs/catalogues unchanged. Historical and current source cases retain explicit separate assertions. The privacy setup documentation already belongs to the RD continuation and its full33255 runtime pins are unchanged. This reconciliation grants no new venom acquisition, mirroring, publication, numerical inference or scientific admission. The intake package retains its independent publication and receiving boundary; new current-base native and hosted receiving remain required.",
     "After current-main integration, scripts/tests/test_study_graph_sources.py transfers serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/study_consumer_audit only to separate current-source validation from immutable v1 replay. Retain the exact original study-plan fixture, every historical registry rejection and all current private-execution holds. Generic historical selectors, production code, current studies, original graph and prior receipts remain unchanged; full combined-tree receiving remains required.",
     "Transfer the completed _typos.toml reservation serially from WP-T09-ENVENOMATION-INTAKE-01/root to WP-RD-ORCHESTRATION-01/root for the exact historical-studies-v1.json basename. Reuse the existing study-plan generated-identifier rule unchanged. Preserve the immutable snapshot bytes, all other spelling checks, package status, scientific definitions, privacy pins and current-base native/hosted receiving requirements.",
-    "The archive completeness gate prerequisite is recorded in this active package without changing existing source manifests, publisher permissions, credentials, or closing issue #398."
+    "The archive completeness gate prerequisite is recorded in this active package without changing existing source manifests, publisher permissions, credentials, or closing issue #398.",
+    "PR425 continues the existing archive package after PR391; retain every historical manifest, source record and scientific consumer. New dated reference storage does not activate the new CPIC edition in scientific replay. No unreviewed envenomation payload selection."
   ],
-  "pull_request": 391
+  "pull_request": 425
 }
