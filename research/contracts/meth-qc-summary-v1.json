@@ -179,8 +179,8 @@
       "do not substitute the 408966-site downstream analysis denominator",
       "do not source golden outputs from the candidate Rust implementation"
     ],
-    "fixture_cases": 7,
-    "fixture_git_blob": "e9947d714a2dc620c717b273fd075bdce8740562"
+    "fixture_cases": 9,
+    "fixture_git_blob": "39036e26b2430a4afbe22849631e69efbb296e9f"
   },
   "qualification": {
     "native_driver": "tools/sesame-rs/crates/meth-qc/tests/native_summary_oracle.R",
@@ -218,7 +218,8 @@
       "invalid probabilities",
       "control and locus permutations",
       "common intensity scaling",
-      "positive subnormal and maximal finite intensities"
+      "positive subnormal and maximal finite intensities",
+      "BS cancellation above 12.75 with both native fixture orders and all 36 independent channel permutations"
     ],
     "maturity_status": "candidate implementation; actual hosted execution and independent receiving evidence are required",
     "remaining_holds": [

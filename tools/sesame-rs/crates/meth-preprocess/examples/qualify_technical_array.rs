@@ -124,10 +124,7 @@ fn parse_quality_mask(bytes: &[u8], manifest: &ProbeManifest) -> io::Result<Vec<
     Ok(mask)
 }
 
-fn parse_background(
-    bytes: &[u8],
-    manifest: &ProbeManifest,
-) -> io::Result<(Vec<bool>, Vec<bool>)> {
+fn parse_background(bytes: &[u8], manifest: &ProbeManifest) -> io::Result<(Vec<bool>, Vec<bool>)> {
     let mut excluded = Vec::with_capacity(manifest.len());
     let mut negative = Vec::with_capacity(manifest.len());
     for line in table_lines(bytes, "Probe_ID\tbackground_excluded\tnegative_control")? {
@@ -249,7 +246,8 @@ fn main() -> io::Result<()> {
     validate_pair(&green, &red, barcode)?;
     let raw = extract_raw_signals(&green, &red, &manifest, 0).map_err(invalid)?;
     let mut assay = PreprocessedAssay::from_raw(&raw);
-    assay.configure_background(manifest.probe_ids(), &excluded, &negative)
+    assay
+        .configure_background(manifest.probe_ids(), &excluded, &negative)
         .map_err(invalid)?;
     let options = QcdpbOptions::default();
     let output = PathBuf::from(&args[7]);
@@ -277,10 +275,16 @@ fn main() -> io::Result<()> {
     writeln!(metadata, "detection_threshold\t{}", options.pval_threshold)?;
     writeln!(metadata, "noob_offset\t{}", options.noob_offset)?;
     writeln!(metadata, "scope\tmethod_repair_candidate_exports")?;
-    writeln!(metadata, "background_excluded_rows\t{}",
-        excluded.iter().filter(|&&v| v).count())?;
-    writeln!(metadata, "negative_control_rows\t{}",
-        negative.iter().filter(|&&v| v).count())?;
+    writeln!(
+        metadata,
+        "background_excluded_rows\t{}",
+        excluded.iter().filter(|&&v| v).count()
+    )?;
+    writeln!(
+        metadata,
+        "negative_control_rows\t{}",
+        negative.iter().filter(|&&v| v).count()
+    )?;
     writeln!(metadata, "parity_accepted\tfalse")?;
     metadata.flush()?;
 
@@ -347,14 +351,14 @@ mod tests {
         let header = "Probe_ID\tbackground_excluded\tnegative_control\n";
         let ids = manifest.probe_ids();
         let valid = format!("{header}{}\t1\t0\n{}\t0\t1\n", ids[0], ids[1]);
-        assert_eq!(parse_background(valid.as_bytes(), &manifest).unwrap(),
-            (vec![true, false], vec![false, true]));
+        assert_eq!(
+            parse_background(valid.as_bytes(), &manifest).unwrap(),
+            (vec![true, false], vec![false, true])
+        );
         let swapped = format!("{header}{}\t1\t0\n{}\t0\t1\n", ids[1], ids[0]);
         assert!(parse_background(swapped.as_bytes(), &manifest).is_err());
-        assert!(parse_background(valid.replace("\t1\t0", "\t2\t0").as_bytes(),
-            &manifest).is_err());
-        assert!(parse_background(valid.replace("\t0\t1", "\t0").as_bytes(),
-            &manifest).is_err());
+        assert!(parse_background(valid.replace("\t1\t0", "\t2\t0").as_bytes(), &manifest).is_err());
+        assert!(parse_background(valid.replace("\t0\t1", "\t0").as_bytes(), &manifest).is_err());
         assert!(parse_background(header.as_bytes(), &manifest).is_err());
     }
 

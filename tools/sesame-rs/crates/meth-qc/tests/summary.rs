@@ -46,7 +46,11 @@ fn equality_and_adjacent_floats_control_flags_without_a_tolerance() {
         flag_hm450(HM450_THRESHOLDS.map(f64::next_up)).unwrap(),
         [false; 5]
     );
-    let p = [Some(0.01_f64.next_down()), Some(0.01), Some(0.01_f64.next_up())];
+    let p = [
+        Some(0.01_f64.next_down()),
+        Some(0.01),
+        Some(0.01_f64.next_up()),
+    ];
     let result = summarize_hm450(&input(&p)).unwrap();
     assert_eq!(result.detection().passing, 1);
     assert_eq!(result.values()[4], 1.0 / 3.0);
@@ -145,5 +149,84 @@ fn positive_subnormal_and_large_intensities_remain_finite() {
         for metric in actual.values().iter().take(4) {
             assert!((*metric - value.log2()).abs() <= 1e-12);
         }
+    }
+}
+
+#[test]
+fn native_bs_cancellation_keeps_the_above_threshold_decision_in_every_order() {
+    // Invented raw controls: 2^1000, 2^(38.25 + 2^-47), and 2^-1000.
+    // Their analytic mean log2 is (38.25 + 2^-47) / 3, strictly above 12.75.
+    // Naive addition of the first two logs drops the small increment and
+    // incorrectly flags this sample; cancellation-first order does not.
+    let raw = [
+        1.0715086071862673e301,
+        326_886_762_694.862_3,
+        9.332636185032189e-302,
+    ];
+    let expected = (38.25 + 2.0_f64.powi(-47)) / 3.0;
+    assert!(expected > HM450_THRESHOLDS[2]);
+    let permutations: [[usize; 3]; 6] = [
+        [0, 1, 2],
+        [0, 2, 1],
+        [1, 0, 2],
+        [1, 2, 0],
+        [2, 0, 1],
+        [2, 1, 0],
+    ];
+    let probabilities = [Some(0.001), Some(0.001)];
+    for green in permutations {
+        for red in permutations {
+            let mut data = input(&probabilities);
+            data.bisulfite_green_c1_c2_c3 = green.map(|i| raw[i]);
+            data.bisulfite_red_c4_c5_c6 = red.map(|i| raw[i]);
+            let actual = summarize_hm450(&data).unwrap();
+            assert!((actual.values()[2] - expected).abs() <= 1e-12);
+            assert!(
+                actual.values()[2] > HM450_THRESHOLDS[2] && !actual.flagged()[2],
+                "BS decision changed for green {green:?}, red {red:?}"
+            );
+        }
+    }
+}
+
+#[test]
+fn public_error_messages_identify_the_failed_input() {
+    let probabilities = [Some(0.001)];
+    let mut invalid_intensity = input(&probabilities);
+    invalid_intensity.bisulfite_red_c4_c5_c6[2] = 0.0;
+    let invalid_probabilities = [Some(0.001), Some(f64::NAN)];
+    let mut invalid_metrics = HM450_THRESHOLDS;
+    invalid_metrics[3] = f64::INFINITY;
+
+    let cases = [
+        (
+            summarize_hm450(&invalid_intensity).unwrap_err(),
+            QcError::InvalidIntensity {
+                field: "BS red C4/C5/C6",
+                index: 2,
+            },
+            "BS red C4/C5/C6[2] must be a positive finite raw intensity",
+        ),
+        (
+            summarize_hm450(&input(&[])).unwrap_err(),
+            QcError::EmptyDetectionUniverse,
+            "detection universe is empty",
+        ),
+        (
+            summarize_hm450(&input(&invalid_probabilities)).unwrap_err(),
+            QcError::InvalidDetectionProbability { index: 1 },
+            "detection probability 1 is outside finite [0, 1]",
+        ),
+        (
+            flag_hm450(invalid_metrics).unwrap_err(),
+            QcError::InvalidMetric { index: 3 },
+            "invalid HM450 metric at index 3",
+        ),
+    ];
+    for (actual, expected, message) in cases {
+        assert_eq!(actual, expected);
+        assert_eq!(actual.to_string(), message);
+        let reported: &dyn std::error::Error = &actual;
+        assert!(reported.source().is_none());
     }
 }

@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "repository": "edithatogo/repository-standards",
+  "revision": "a08203278f0dc82dd7d1c4ccab71dff56b45c97b",
+  "admission": "received",
+  "receiving_run_url": "https://github.com/edithatogo/repository-standards/actions/runs/50442159729",
+  "files": [
+    {
+      "path": "scripts/performance_measurement.py",
+      "sha256": "8be88607dc226cd8c5c966ccc17fa577e5f8790dd94fa5ba3328e74eccb25a02",
+      "size_bytes": 15367,
+      "git_blob": "60e89dd74882fafaebde135ee4081b92eb28c14c"
+    },
+    {
+      "path": "scripts/bounded_process.py",
+      "sha256": "912cbdbd8e8e44cbdada6f2a0d6a8b9fde52f02edf80f92c640e296db56113d5",
+      "size_bytes": 2291,
+      "git_blob": "920ce8ee81d9bd5c15dbb5fa73e95926884c48eb"
+    },
+    {
+      "path": "scripts/paired_performance_budget.py",
+      "sha256": "4cab1f8ca62c460a2e78cb21d2d69e3e85d08b16f8ce72875365515a57136a92",
+      "size_bytes": 3396,
+      "git_blob": "53b20336a53c134ff483f7f562326536c87967f9"
+    }
+  ],
+  "protocol": {
+    "kind": "meth_qc_summary_aa_canary_v1",
+    "expected_pairs": 1,
+    "repetitions": 3,
+    "warmups": 1,
+    "timeout_seconds": 2,
+    "command_deadline_budget_seconds": 16,
+    "output_limit_bytes": 65536,
+    "max_spread_basis_points": 2000,
+    "budget_basis_points": 500,
+    "first_arm": "baseline",
+    "env": {
+      "LANG": "C",
+      "LC_ALL": "C",
+      "RUST_BACKTRACE": "0"
+    }
+  }
+}

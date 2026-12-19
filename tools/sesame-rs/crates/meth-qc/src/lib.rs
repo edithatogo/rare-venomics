@@ -88,7 +88,10 @@ impl Display for QcError {
     fn fmt(&self, f: &mut Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::InvalidIntensity { field, index } => {
-                write!(f, "{field}[{index}] must be a positive finite raw intensity")
+                write!(
+                    f,
+                    "{field}[{index}] must be a positive finite raw intensity"
+                )
             }
             Self::EmptyDetectionUniverse => write!(f, "detection universe is empty"),
             Self::InvalidDetectionProbability { index } => {
@@ -103,15 +106,52 @@ impl Display for QcError {
 
 impl Error for QcError {}
 
-fn mean_log2(values: &[f64], field: &'static str) -> Result<f64, QcError> {
+// Error-free addition for the bounded finite log2 values and residuals below.
+// Keep both components: forming a residual in f64 alone can lose the same
+// small term that the correction pass is meant to recover.
+fn sum_with_roundoff(left: f64, right: f64) -> (f64, f64) {
+    let sum = left + right;
+    let virtual_right = sum - left;
+    let roundoff = (left - (sum - virtual_right)) + (right - virtual_right);
+    (sum, roundoff)
+}
+
+// Used only for two/three control logs or their at most six residual components.
+// No allocation, unbounded reduction or replacement math dependency is needed.
+fn compensated_sum(values: impl Iterator<Item = f64>) -> f64 {
     let mut sum = 0.0;
+    let mut correction = 0.0;
+    for value in values {
+        let (next, roundoff) = sum_with_roundoff(sum, value);
+        sum = next;
+        correction += roundoff;
+    }
+    sum + correction
+}
+
+fn mean_log2<const N: usize>(values: &[f64; N], field: &'static str) -> Result<f64, QcError> {
+    let mut logs = [0.0; N];
     for (index, &value) in values.iter().enumerate() {
         if !value.is_finite() || value <= 0.0 {
             return Err(QcError::InvalidIntensity { field, index });
         }
-        sum += value.log2();
+        logs[index] = value.log2();
     }
-    Ok(sum / values.len() as f64)
+    if N == 2 {
+        // Preserve the native two-value MU/HC arithmetic (also the NP mean).
+        return Ok(0.5 * (logs[0] + logs[1]));
+    }
+    // The only other caller is a fixed three-control BS channel. Native R mean
+    // accumulates in extended precision and corrects the residual about its
+    // initial mean. Compensate both passes here and retain subtraction roundoff;
+    // a naive f64 residual pass can itself perturb an exact threshold decision.
+    let divisor = N as f64;
+    let mean = compensated_sum(logs.iter().copied()) / divisor;
+    let residual = compensated_sum(logs.iter().flat_map(|&value| {
+        let (difference, roundoff) = sum_with_roundoff(value, -mean);
+        [difference, roundoff]
+    }));
+    Ok(mean + residual / divisor)
 }
 
 /// Apply the pinned receiver's exact `value <= threshold` rule.

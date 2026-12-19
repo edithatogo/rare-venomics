@@ -307,8 +307,11 @@ fn huber_location_scale(values: &[f64]) -> Result<(f64, f64), PreprocessError> {
     }
     let radius = 1.5 * scale;
     for _ in 0..1000 {
-        let next = finite_mean(values.iter()
-            .map(|v| v.clamp(location - radius, location + radius)));
+        let next = finite_mean(
+            values
+                .iter()
+                .map(|v| v.clamp(location - radius, location + radius)),
+        );
         if !next.is_finite() {
             return Err(PreprocessError::NoobFitDidNotConverge);
         }
@@ -433,11 +436,18 @@ impl PreprocessedAssay {
                 });
             }
         }
-        if !probe_ids.iter().zip(&self.probe_ids).all(|(a, b)| a.as_ref() == b.as_str()) {
+        if !probe_ids
+            .iter()
+            .zip(&self.probe_ids)
+            .all(|(a, b)| a.as_ref() == b.as_str())
+        {
             return Err(PreprocessError::BackgroundAxisMismatch);
         }
         if self.stages_applied.iter().any(|stage| {
-            matches!(stage, crate::PrepStage::DetectionPoobah | crate::PrepStage::BackgroundNoob)
+            matches!(
+                stage,
+                crate::PrepStage::DetectionPoobah | crate::PrepStage::BackgroundNoob
+            )
         }) {
             return Err(PreprocessError::BackgroundAlreadyApplied);
         }
@@ -492,12 +502,20 @@ impl PreprocessedAssay {
             if !self.background_excluded[idx] {
                 match probe.active_channel {
                     Some(ProbeChannel::Red) => {
-                        green.extend([self.corr_mg[idx], self.corr_ug[idx]]
-                            .into_iter().flatten().filter(|v| v.is_finite()));
+                        green.extend(
+                            [self.corr_mg[idx], self.corr_ug[idx]]
+                                .into_iter()
+                                .flatten()
+                                .filter(|v| v.is_finite()),
+                        );
                     }
                     Some(ProbeChannel::Green) => {
-                        red.extend([self.corr_mr[idx], self.corr_ur[idx]]
-                            .into_iter().flatten().filter(|v| v.is_finite()));
+                        red.extend(
+                            [self.corr_mr[idx], self.corr_ur[idx]]
+                                .into_iter()
+                                .flatten()
+                                .filter(|v| v.is_finite()),
+                        );
                     }
                     _ => {}
                 }
@@ -555,8 +573,9 @@ impl PreprocessedAssay {
             self.corr_ur[idx] = self.corr_ur[idx].map(&red_map);
             if touched {
                 changed += 1;
-                self.probes[idx].flags =
-                    self.probes[idx].flags.union(CellFlags::DERIVED_NORMALIZATION);
+                self.probes[idx].flags = self.probes[idx]
+                    .flags
+                    .union(CellFlags::DERIVED_NORMALIZATION);
             }
         }
         changed
@@ -571,19 +590,20 @@ impl PreprocessedAssay {
         let (mut foreground, red_foreground) = self.in_band_pools(false, true, false);
         foreground.extend(red_foreground);
         let reference = finite_mean(foreground.iter().copied());
-        if !reference.is_finite() || !green_median.is_finite() || !red_median.is_finite()
-            || green_median <= 0.0 || red_median <= 0.0
+        if !reference.is_finite()
+            || !green_median.is_finite()
+            || !red_median.is_finite()
+            || green_median <= 0.0
+            || red_median <= 0.0
         {
             return Err(PreprocessError::EmptyNormControls);
         }
         let green_factor = reference / green_median;
         let red_factor = reference / red_median;
-        let probes_scaled = self.transform_colors(
-            |v| v * green_factor,
-            |v| v * red_factor,
-        );
+        let probes_scaled = self.transform_colors(|v| v * green_factor, |v| v * red_factor);
         self.refresh_derived_views();
-        self.stages_applied.push(crate::PrepStage::DyeBiasCorrection);
+        self.stages_applied
+            .push(crate::PrepStage::DyeBiasCorrection);
         Ok(DyeBiasSummary {
             method: DyeBiasMethod::Linear,
             green_count: green.len(),
@@ -630,13 +650,12 @@ impl PreprocessedAssay {
             // Fit both maps before modifying either color or any audit state.
             let green_map = MidpointMap::new(&green, &red)?;
             let red_map = MidpointMap::new(&red, &green)?;
-            summary.probes_scaled = self.transform_colors(
-                |v| green_map.apply(v),
-                |v| red_map.apply(v),
-            );
+            summary.probes_scaled =
+                self.transform_colors(|v| green_map.apply(v), |v| red_map.apply(v));
         }
         self.refresh_derived_views();
-        self.stages_applied.push(crate::PrepStage::DyeBiasCorrection);
+        self.stages_applied
+            .push(crate::PrepStage::DyeBiasCorrection);
         Ok(summary)
     }
 

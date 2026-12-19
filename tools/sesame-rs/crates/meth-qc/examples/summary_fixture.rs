@@ -71,7 +71,11 @@ fn main() -> Result<(), Box<dyn Error>> {
                 METRIC_NAMES[i],
                 summary.values()[i],
                 HM450_THRESHOLDS[i],
-                if summary.flagged()[i] { "TRUE" } else { "FALSE" },
+                if summary.flagged()[i] {
+                    "TRUE"
+                } else {
+                    "FALSE"
+                },
                 counts.total,
                 counts.passing,
                 counts.missing,

@@ -286,6 +286,7 @@ jobs:
               receipt["status"] = "passed_memory_and_address_order_diagnostics"
           finally:
               (out / "technical-memory-receipt.json").write_text(json.dumps(receipt, indent=2) + "\n")
+          print("address_order_receipt=" + json.dumps(receipt, separators=(",", ":")))
           PY
       - name: Retain aggregate reference evidence
         if: always()
@@ -501,6 +502,18 @@ jobs:
             --c-adapter "$RUNNER_TEMP/sesame-repair-native-adapter" \
             --rust-adapter "$GITHUB_WORKSPACE/tools/sesame-rs/target/release/examples/qualify_technical_array" \
             --output artifacts/verification/sesame-repair/technical-arrays
+      - name: Report aggregate technical comparison
+        if: success() || failure()
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          path = Path("artifacts/verification/sesame-repair/technical-arrays/receipt.json")
+          if path.is_file():
+              receipt = json.loads(path.read_bytes())
+              print("repair_receipt=" + json.dumps(receipt, separators=(",", ":")))
+          PY
       - name: Confirm source identity after execution
         if: success() || failure()
         shell: bash

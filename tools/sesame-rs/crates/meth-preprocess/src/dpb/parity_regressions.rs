@@ -39,37 +39,47 @@ fn fixture() -> Vec<Row> {
         "case\tstage\tthreshold\toffset\tprobe_id\tchannel\tmask\tbackground_excluded\tnegative_control\tmg\tmr\tug\tur"
     );
     let mut identities = BTreeSet::new();
-    lines.map(|line| {
-        let fields: Vec<_> = line.split('\t').collect();
-        assert_eq!(fields.len(), 13);
-        assert!(identities.insert((fields[0].to_string(), fields[4].to_string())));
-        let bit = |text| match text {
-            "0" => false,
-            "1" => true,
-            _ => panic!("invalid fixture boolean"),
-        };
-        Row {
-            case: fields[0].into(),
-            stage: fields[1].into(),
-            threshold: fields[2].parse().unwrap(),
-            offset: fields[3].parse().unwrap(),
-            id: fields[4].into(),
-            channel: match fields[5] {
-                "G" => ProbeChannel::Green,
-                "R" => ProbeChannel::Red,
-                "2" => ProbeChannel::TypeII,
-                _ => panic!("invalid fixture channel"),
-            },
-            mask: bit(fields[6]),
-            background: bit(fields[7]),
-            negative: bit(fields[8]),
-            signals: [number(fields[9]), number(fields[10]), number(fields[11]), number(fields[12])],
-        }
-    }).collect()
+    lines
+        .map(|line| {
+            let fields: Vec<_> = line.split('\t').collect();
+            assert_eq!(fields.len(), 13);
+            assert!(identities.insert((fields[0].to_string(), fields[4].to_string())));
+            let bit = |text| match text {
+                "0" => false,
+                "1" => true,
+                _ => panic!("invalid fixture boolean"),
+            };
+            Row {
+                case: fields[0].into(),
+                stage: fields[1].into(),
+                threshold: fields[2].parse().unwrap(),
+                offset: fields[3].parse().unwrap(),
+                id: fields[4].into(),
+                channel: match fields[5] {
+                    "G" => ProbeChannel::Green,
+                    "R" => ProbeChannel::Red,
+                    "2" => ProbeChannel::TypeII,
+                    _ => panic!("invalid fixture channel"),
+                },
+                mask: bit(fields[6]),
+                background: bit(fields[7]),
+                negative: bit(fields[8]),
+                signals: [
+                    number(fields[9]),
+                    number(fields[10]),
+                    number(fields[11]),
+                    number(fields[12]),
+                ],
+            }
+        })
+        .collect()
 }
 
 fn case_rows(name: &str) -> Vec<Row> {
-    let rows: Vec<_> = fixture().into_iter().filter(|row| row.case == name).collect();
+    let rows: Vec<_> = fixture()
+        .into_iter()
+        .filter(|row| row.case == name)
+        .collect();
     assert!(!rows.is_empty(), "unknown fixture case: {name}");
     rows
 }
@@ -78,23 +88,32 @@ fn assay(rows: &[Row]) -> PreprocessedAssay {
     let count = rows.len();
     // Stage-fed fixtures may contain fractional corrected intensities.
     // They never fabricate fractional values as raw u16 observations.
-    let raw = |v: Option<f64>| v.filter(|x| x.fract() == 0.0 && *x <= u16::MAX as f64)
-        .map(|x| x as u16);
+    let raw = |v: Option<f64>| {
+        v.filter(|x| x.fract() == 0.0 && *x <= u16::MAX as f64)
+            .map(|x| x as u16)
+    };
     let mut answer = PreprocessedAssay {
         probe_ids: rows.iter().map(|row| row.id.clone()).collect(),
-        probes: rows.iter().map(|row| PreprocessedProbe {
-            manifest_channel: row.channel,
-            active_channel: Some(row.channel),
-            mg: raw(row.signals[0]),
-            mr: raw(row.signals[1]),
-            ug: raw(row.signals[2]),
-            ur: raw(row.signals[3]),
-            quality_masked: row.mask,
-            channel_failed: false,
-            channel_failed_masked: false,
-            masked: row.mask,
-            flags: if row.mask { CellFlags::QC_HELD } else { CellFlags::empty() },
-        }).collect(),
+        probes: rows
+            .iter()
+            .map(|row| PreprocessedProbe {
+                manifest_channel: row.channel,
+                active_channel: Some(row.channel),
+                mg: raw(row.signals[0]),
+                mr: raw(row.signals[1]),
+                ug: raw(row.signals[2]),
+                ur: raw(row.signals[3]),
+                quality_masked: row.mask,
+                channel_failed: false,
+                channel_failed_masked: false,
+                masked: row.mask,
+                flags: if row.mask {
+                    CellFlags::QC_HELD
+                } else {
+                    CellFlags::empty()
+                },
+            })
+            .collect(),
         corr_mg: rows.iter().map(|row| row.signals[0]).collect(),
         corr_mr: rows.iter().map(|row| row.signals[1]).collect(),
         corr_ug: rows.iter().map(|row| row.signals[2]).collect(),
@@ -115,7 +134,9 @@ fn assay(rows: &[Row]) -> PreprocessedAssay {
     let ids: Vec<_> = rows.iter().map(|row| row.id.as_str()).collect();
     let excluded: Vec<_> = rows.iter().map(|row| row.background).collect();
     let negative: Vec<_> = rows.iter().map(|row| row.negative).collect();
-    answer.configure_background(&ids, &excluded, &negative).unwrap();
+    answer
+        .configure_background(&ids, &excluded, &negative)
+        .unwrap();
     answer.refresh_derived_views();
     answer
 }
@@ -162,8 +183,10 @@ fn symmetric_midpoints_tails_and_raw_immutability_are_analytical() {
     assert_eq!(data.unmasked_betas[5], 0.4);
     assert!(data.betas[0].is_nan());
     for (after, before) in data.probes.iter().zip(raw_before) {
-        assert_eq!((after.mg, after.mr, after.ug, after.ur),
-            (before.mg, before.mr, before.ug, before.ur));
+        assert_eq!(
+            (after.mg, after.mr, after.ug, after.ur),
+            (before.mg, before.mr, before.ug, before.ur)
+        );
     }
 }
 
@@ -196,8 +219,10 @@ fn distortion_guard_has_strict_boundary_and_separate_mask_lineage() {
         assert_eq!(data.corr_ug, before.corr_ug);
         assert_eq!(data.corr_ur, before.corr_ur);
         for (idx, probe) in data.probes.iter().enumerate() {
-            assert_eq!(data.dye_bias_masked[idx],
-                probe.active_channel == Some(ProbeChannel::Green));
+            assert_eq!(
+                data.dye_bias_masked[idx],
+                probe.active_channel == Some(ProbeChannel::Green)
+            );
         }
     }
 }
@@ -215,7 +240,10 @@ fn sparse_prior_boundary_and_threshold_masks_are_exact() {
     assert!(!data.poobah_masked[4]);
     let mut boundary = assay(&case_rows("p_100_101"));
     let report = boundary.detection_poobah(0.05).unwrap();
-    assert_eq!((report.green_background_len, report.red_background_len), (100, 101));
+    assert_eq!(
+        (report.green_background_len, report.red_background_len),
+        (100, 101)
+    );
     assert!(report.green_used_prior);
     assert!(!report.red_used_prior);
     let mut one = assay(&case_rows("p_threshold_one"));
@@ -239,14 +267,20 @@ fn background_selection_is_independent_of_quality_and_axis_checked() {
     let mut ids = data.probe_ids.clone();
     ids.swap(0, 1);
     let mask = vec![false; ids.len()];
-    assert_eq!(data.configure_background(&ids, &mask, &mask),
-        Err(PreprocessError::BackgroundAxisMismatch));
+    assert_eq!(
+        data.configure_background(&ids, &mask, &mask),
+        Err(PreprocessError::BackgroundAxisMismatch)
+    );
     let ids = data.probe_ids.clone();
-    assert!(matches!(data.configure_background(&ids, &[], &mask),
-        Err(PreprocessError::MaskLengthMismatch { .. })));
+    assert!(matches!(
+        data.configure_background(&ids, &[], &mask),
+        Err(PreprocessError::MaskLengthMismatch { .. })
+    ));
     data.detection_poobah(0.05).unwrap();
-    assert_eq!(data.configure_background(&ids, &mask, &mask),
-        Err(PreprocessError::BackgroundAlreadyApplied));
+    assert_eq!(
+        data.configure_background(&ids, &mask, &mask),
+        Err(PreprocessError::BackgroundAlreadyApplied)
+    );
 }
 
 #[test]
@@ -273,7 +307,13 @@ fn noob_sparse_branch_and_degenerate_fits_do_not_mutate_signals() {
     assert!(!summary.skipped_sparse_background);
     assert!(summary.green_mu.is_some());
     assert!(summary.green_sigma.unwrap() > 0.0);
-    assert!(fitted.corr_ug.iter().flatten().all(|v| v.is_finite() && *v > 15.0));
+    assert!(
+        fitted
+            .corr_ug
+            .iter()
+            .flatten()
+            .all(|v| v.is_finite() && *v > 15.0)
+    );
 }
 
 #[test]
@@ -282,8 +322,10 @@ fn huber_location_keeps_fixed_mad_and_declared_convergence() {
     assert_eq!(sigma, 1.4826);
     // Fixed point: 5 mu = 0 + 1 + 2 + 3 + mu + 1.5 * sigma.
     assert!((mu - (6.0 + 1.5 * sigma) / 4.0).abs() < 1e-6 * sigma);
-    assert_eq!(huber_location_scale(&[2.0; 5]),
-        Err(PreprocessError::DegenerateNoobScale));
+    assert_eq!(
+        huber_location_scale(&[2.0; 5]),
+        Err(PreprocessError::DegenerateNoobScale)
+    );
     let mut data = assay(&case_rows("b_alpha_floor"));
     let fit = data.background_noob(15.0).unwrap();
     assert_eq!(fit.green_alpha, Some(10.0));
@@ -314,7 +356,10 @@ fn stage_results_are_equivariant_to_row_permutation() {
         execute(&mut backward, &reversed[0]).unwrap();
         for idx in 0..rows.len() {
             let reverse_idx = rows.len() - 1 - idx;
-            assert_eq!(forward.probes[idx].masked, backward.probes[reverse_idx].masked);
+            assert_eq!(
+                forward.probes[idx].masked,
+                backward.probes[reverse_idx].masked
+            );
             for (a, b) in [
                 (forward.corr_mg[idx], backward.corr_mg[reverse_idx]),
                 (forward.corr_mr[idx], backward.corr_mr[reverse_idx]),
@@ -323,8 +368,10 @@ fn stage_results_are_equivariant_to_row_permutation() {
             ] {
                 assert_eq!(a, b);
             }
-            assert_eq!(forward.detection_pvals[idx].to_bits(),
-                backward.detection_pvals[reverse_idx].to_bits());
+            assert_eq!(
+                forward.detection_pvals[idx].to_bits(),
+                backward.detection_pvals[reverse_idx].to_bits()
+            );
         }
     }
 }
@@ -335,13 +382,21 @@ fn poobah_rerun_never_removes_existing_masks() {
     data.detection_poobah(0.05).unwrap();
     let before: Vec<_> = data.probes.iter().map(|probe| probe.masked).collect();
     data.detection_poobah(1.0).unwrap();
-    assert_eq!(data.probes.iter().map(|probe| probe.masked).collect::<Vec<_>>(), before);
+    assert_eq!(
+        data.probes
+            .iter()
+            .map(|probe| probe.masked)
+            .collect::<Vec<_>>(),
+        before
+    );
 }
 
 #[test]
 fn reference_gate_rejects_missingness_and_numeric_corruption() {
     for (actual, expected) in [(0.0, "NA"), (f64::NAN, "0"), (0.1, "0.2")] {
-        assert!(std::panic::catch_unwind(|| assert_reference(actual, expected, "mutation")).is_err());
+        assert!(
+            std::panic::catch_unwind(|| assert_reference(actual, expected, "mutation")).is_err()
+        );
     }
 }
 
@@ -351,10 +406,15 @@ fn assert_reference(actual: f64, expected: &str, label: &str) {
         return;
     }
     let expected: f64 = expected.parse().expect("reference f64");
-    assert!(expected.is_finite() && actual.is_finite(), "{label}: nonfinite value");
+    assert!(
+        expected.is_finite() && actual.is_finite(),
+        "{label}: nonfinite value"
+    );
     let delta = (actual - expected).abs();
-    assert!(delta <= 1e-12 || delta <= 1e-12 * expected.abs(),
-        "{label}: actual={actual:.17e}, reference={expected:.17e}, delta={delta:.17e}");
+    assert!(
+        delta <= 1e-12 || delta <= 1e-12 * expected.abs(),
+        "{label}: actual={actual:.17e}, reference={expected:.17e}, delta={delta:.17e}"
+    );
 }
 
 #[test]
@@ -364,8 +424,10 @@ fn stage_fed_pinned_r_oracle() {
         .expect("set SESAME_STAGE_REFERENCE_OUTPUT to actual pinned R output");
     let output = std::fs::read_to_string(output).expect("read pinned R stage output");
     let mut lines = output.lines();
-    assert_eq!(lines.next().unwrap(),
-        "case\tstage\tprobe_id\tstatus\tmg\tmr\tug\tur\tmask\tbeta\tunmasked_beta\tdetection_p");
+    assert_eq!(
+        lines.next().unwrap(),
+        "case\tstage\tprobe_id\tstatus\tmg\tmr\tug\tur\tmask\tbeta\tunmasked_beta\tdetection_p"
+    );
     let reference: Vec<Vec<_>> = lines.map(|line| line.split('\t').collect()).collect();
     let rows = fixture();
     assert_eq!(reference.len(), rows.len(), "complete fixture row coverage");
@@ -379,8 +441,10 @@ fn stage_fed_pinned_r_oracle() {
         let mut data = assay(case);
         let before = data.clone();
         let result = execute(&mut data, &case[0]);
-        let expected_error = matches!(case[0].case.as_str(),
-            "d_singular" | "b_constant_bg" | "b_constant_ib");
+        let expected_error = matches!(
+            case[0].case.as_str(),
+            "d_singular" | "b_constant_bg" | "b_constant_ib"
+        );
         assert_eq!(result.is_err(), expected_error, "{}", case[0].case);
         if expected_error {
             assert_unchanged(&data, &before);
@@ -404,8 +468,11 @@ fn stage_fed_pinned_r_oracle() {
             ] {
                 assert_reference(signal.unwrap_or(f64::NAN), expected[field], &label);
             }
-            assert_eq!(if data.probes[idx].masked { "1" } else { "0" }, expected[8],
-                "{label}: mask");
+            assert_eq!(
+                if data.probes[idx].masked { "1" } else { "0" },
+                expected[8],
+                "{label}: mask"
+            );
             assert_reference(data.betas[idx], expected[9], &label);
             assert_reference(data.unmasked_betas[idx], expected[10], &label);
             assert_reference(data.detection_pvals[idx], expected[11], &label);

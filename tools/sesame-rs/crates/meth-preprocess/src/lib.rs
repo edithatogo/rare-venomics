@@ -282,8 +282,11 @@ impl PreprocessedAssay {
             poobah_masked: vec![false; count],
             dye_bias_masked: vec![false; count],
             background_excluded: vec![false; count],
-            negative_controls: raw.probe_ids().iter()
-                .map(|id| id.to_ascii_lowercase().contains("negative")).collect(),
+            negative_controls: raw
+                .probe_ids()
+                .iter()
+                .map(|id| id.to_ascii_lowercase().contains("negative"))
+                .collect(),
             background_selection_explicit: false,
             betas,
             unmasked_betas,

@@ -5,6 +5,9 @@ on:
     paths:
       - .github/workflows/native-methylaid-qc.yml
       - scripts/tests/test_native_methylaid_qc.R
+      - scripts/tests/performance_harness_canary.py
+      - scripts/tests/test_performance_harness_canary.py
+      - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
       - research/contracts/meth-qc-summary-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
@@ -17,6 +20,9 @@ on:
     paths:
       - .github/workflows/native-methylaid-qc.yml
       - scripts/tests/test_native_methylaid_qc.R
+      - scripts/tests/performance_harness_canary.py
+      - scripts/tests/test_performance_harness_canary.py
+      - conductor/performance-harness.json
       - scripts/native_cohort_qc.R
       - research/contracts/meth-qc-summary-v1.json
       - research/contracts/sesame-hm450-raw-q-v1.json
@@ -153,6 +159,31 @@ jobs:
           docker inspect "$name" --format '{{json .State}}' > "$output/container-state.json"
           cp "$output/container-state.json" artifacts/meth-qc/container-state.json
           exit "$status"
+      - name: Collect one inherited A/A performance observation block
+        id: performance-canary
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 scripts/tests/performance_harness_canary.py \
+            --binary tools/sesame-rs/target/release/examples/summary_fixture \
+            --oracle artifacts/meth-qc/rust-summary.tsv \
+            --output artifacts/performance-canary
+          python3 - <<'PY'
+          from pathlib import Path
+
+          root = Path("artifacts/performance-canary")
+          print("performance_canary=" + (root / "receipt.json").read_text())
+          print("performance_evaluation=" + (root / "evaluation.json").read_text())
+          PY
+      - name: Preserve the complete canary attempt
+        if: always() && steps.performance-canary.outcome != 'skipped'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: performance-canary-${{ github.sha }}
+          path: artifacts/performance-canary
+          if-no-files-found: error
+          retention-days: 14
       - name: Preserve aggregate technical diagnostics only
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2

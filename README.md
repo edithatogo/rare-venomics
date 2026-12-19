@@ -403,8 +403,10 @@ evidence of failed and superseded attempts.
 
 ## Licensing, data rights and research use
 
-Original project code in this repository is licensed under the [Apache License,
-Version 2.0](LICENSE) (`Apache-2.0`). Source data, terminology, third-party code
+Original project code in this repository uses the [Apache License,
+Version 2.0](LICENSE) (`Apache-2.0`), except for the isolated `meth-qc` crate,
+which uses [GPL-2.0-or-later][meth-qc-license] with a dedicated
+[provenance notice][meth-qc-notice]. Source data, terminology, third-party code
 and imported artifacts retain their own licences, notices and restrictions; this
 code licence does not relicense them. See [dataset
 rights](research/dataset-rights.md) and [source access and
@@ -444,3 +446,5 @@ continuity.
 [bothrops-extension]: research/analyses/venomics-clinical-completion-2026-12-13/bothrops-extension.md
 [vit-results]: research/releases/2026-12-11-venomics-vit-results/N2.md
 [regional-results]: research/qualification/scientific-use-2026-12-12/README.md#kabuki-all-six-descriptive-regional-panels
+[meth-qc-license]: tools/sesame-rs/crates/meth-qc/LICENSE
+[meth-qc-notice]: tools/sesame-rs/crates/meth-qc/NOTICE.md

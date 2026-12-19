@@ -49,7 +49,7 @@
     "B": "noob(combine.neg=TRUE, offset per case); either color <100 positive entries leaves signals unchanged",
     "beta": "getBetas(mask=TRUE/FALSE, sum.TypeI=FALSE, collapseToPfx=FALSE)"
   },
-  "metadata_adapter": "Only sesameDataList/Get/Has retrieval is fixture-backed. Native backgroundMask, negControls and numerical functions are unchanged. Platform is explicitly EPIC; controls are live rows selected by native Address/Type metadata.",
+  "metadata_adapter": "Only sesameDataList/Get/Has retrieval is fixture-backed. Native backgroundMask, negControls and numerical functions are unchanged. Platform is explicitly EPIC; controls are live rows selected by native Address/Type metadata. With no fixture control rows, the cache returns NULL so native controls() selects its empty-control fallback.",
   "acceptance": {
     "absolute_tolerance": 1e-12,
     "relative_tolerance": 1e-12,
@@ -89,5 +89,9 @@
     "unsupported-platform qualification",
     "scientific or clinical admission",
     "performance claims without measured harness receipts"
-  ]
+  ],
+  "driver": {
+    "file": "scripts/tests/sesame_stage_reference.R",
+    "git_blob": "c3a1f81b15ec33e0988e6e2997db5b762387a57a"
+  }
 }

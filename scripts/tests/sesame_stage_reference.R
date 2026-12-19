@@ -62,7 +62,10 @@ sesameDataHas <- function(name) {
 sesameDataGet <- function(name) {
     stopifnot(is.character(name), length(name) == 1L)
     if (identical(name, cache_name)) return(mask_db)
-    if (identical(name, "EPIC.address")) return(list(controls=control_db))
+    if (identical(name, "EPIC.address")) {
+        # An absent control table selects the native empty-control fallback.
+        return(list(controls=if (nrow(control_db) == 0L) NULL else control_db))
+    }
     stop("undeclared metadata request")
 }
 expected_errors <- c("d_singular", "b_constant_bg", "b_constant_ib")

@@ -102,3 +102,10 @@ precedence = "toml"
 SPDX-FileCopyrightText = "Source-specific; see per-bundle qualification records and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md"
 SPDX-License-Identifier = "LicenseRef-SourceSpecific"
 SPDX-FileComment = "Qualification bundles contain mixed project notes and frozen third-party provider artifacts; retain per-bundle source terms and research/qualification/assurance-followthrough-2026-12-16/source-archive-rights.md without conflating Apache-2.0 code rights with external data rights."
+
+[[annotations]]
+path = "tools/sesame-rs/crates/meth-qc/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Rare Venomics contributors"
+SPDX-License-Identifier = "GPL-2.0-or-later"
+SPDX-FileComment = "Isolated MethylAid-compatible summary crate; retains the complete GPL terms and upstream provenance in its LICENSE and NOTICE.md."

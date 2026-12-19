@@ -213,9 +213,9 @@ pub fn compute_sample_qc_with_pre_mask(
         dt_all.push(pval, pval_threshold);
         let was_pre_masked = match pre_detection_masked {
             Some(mask) => mask[idx],
-            None => probe.quality_masked
-                || probe.channel_failed_masked
-                || assay.dye_bias_masked()[idx],
+            None => {
+                probe.quality_masked || probe.channel_failed_masked || assay.dye_bias_masked()[idx]
+            }
         };
         pre_mask_buf.push(was_pre_masked);
         if !was_pre_masked {
