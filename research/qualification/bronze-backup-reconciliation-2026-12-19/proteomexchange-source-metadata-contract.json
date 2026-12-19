@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "inventory_id": "proteomexchange-fixed-announcement-metadata-2026-12-19",
+  "authored_on": "2026-12-19",
+  "spec": {
+    "project": "PXD040300",
+    "provider_project": "IPX0005955000",
+    "announcement_request_identity": "PXD040300.0-1",
+    "request_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD040300.0-1&outputMode=XML&test=no",
+    "xml_format_version": "1.4.0",
+    "hosting_repository": "iProX",
+    "announce_date": "2023-02-21",
+    "observed_declared_file_count": 33,
+    "observed_declared_category_counts": {
+      "RAW": 32,
+      "SEARCH": 1
+    },
+    "rendered_declaration_projection_sha256": "790b23bb4092a01b540f435a373026d68f29444358714afa9277f80e5bec7093",
+    "declaration_projection_convention": "UTF-8 JSON array sorted lexicographically by exact DatasetFile id; objects have exact id,name,cv_accession,cv_name,uri strings; sort_keys=True,separators=(',',':'),ensure_ascii=True,allow_nan=False; no URI rewriting, whitespace stripping or other normalization",
+    "file_locator_namespace": "http://download.iprox.org/IPX0005955000/IPX0005955001/",
+    "file_locators_are_never_requested": true,
+    "original_response_sha256": null,
+    "original_response_size_bytes": null,
+    "limits": {
+      "max_object_bytes": 4194304,
+      "timeout_seconds": 60,
+      "retries": 1,
+      "max_xml_elements": 4096,
+      "max_xml_depth": 32,
+      "max_locator_chars": 2048,
+      "max_filename_chars": 256,
+      "max_receipt_bytes": 1048576
+    }
+  },
+  "consumer": {
+    "source_id": "PXD040300",
+    "catalogue_path": "research/releases/2026-12-18-envenomation-omics-intake/sources.json",
+    "catalogue_git_blob": "74d7a6de7cce5c7190883006d1d387f3416f2971",
+    "coverage_path": "research/qualification/envenomation-archive-2026-12-18/coverage-2026-12-19.json",
+    "source_class": "nonhuman_host_response",
+    "existing_catalogue_accessions": [
+      "PXD040300",
+      "IPX0005955000"
+    ],
+    "scientific_admission": false
+  },
+  "observed_primary_evidence": {
+    "source_url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD040300.0-1&outputMode=XML&test=no",
+    "representation": "Actual primary announcement XML rendered as 173 numbered lines by the web retrieval tool; not an original raw-byte download.",
+    "observed_on_utc": "2026-12-19",
+    "xml_dataset_id": "PXD040300",
+    "xml_format_version": "1.4.0",
+    "announcement_request_identity": "PXD040300.0-1",
+    "revision_meaning": "The request and authoritative registry history identify announcement revision 1. The XML has no separate accession-version CV field.",
+    "full_rendered_file_list_observed": true,
+    "unique_declared_ids": 33,
+    "unique_declared_names": 33,
+    "unique_declared_locators": 33,
+    "raw_uri_cv_term": "MS:1002846",
+    "raw_uri_declarations": 32,
+    "search_uri_cv_term": "MS:1002849",
+    "search_uri_declarations": 1,
+    "declared_sizes_present": false,
+    "declared_checksums_present": false,
+    "declared_file_versions_present": false,
+    "licence_present": false,
+    "original_response_sha256": null,
+    "original_response_size_bytes": null,
+    "derived_projection_sha256": "790b23bb4092a01b540f435a373026d68f29444358714afa9277f80e5bec7093",
+    "derived_projection_meaning": "Hash of canonical selected declaration fields transcribed from the rendered actual response. It binds the observed membership without retaining names or paths; it is not the hash of an original XML response or any source data file.",
+    "provider_paths_contacts_and_description_committed": false
+  },
+  "primary_contract_sources": [
+    {
+      "url": "https://proteomecentral.proteomexchange.org/cgi/GetDataset?ID=PXD040300",
+      "scope": "Authoritative selected study identity, iProX hosting, announcement history and revision-specific XML link."
+    },
+    {
+      "url": "https://github.com/proteomexchange/proteomecentral/blob/02a38e05eda2d53cbb145b51f042fc832572aed6/lib/schemas/proteomeXchange-1.4.0.xsd",
+      "git_blob": "1772e2a184a49f7ca54e53206f13ec5646258f47",
+      "scope": "DatasetFileList is optional; a present list requires at least one DatasetFile. The receiver validates a closed selected-field contract, not a claim of full XSD validation. No referenced schema is fetched."
+    },
+    {
+      "url": "https://github.com/PRIDE-Archive/pridepy/blob/854604939541c00a1e7e4ddfb57b56253100d8c7/pridepy/download/proteomexchange.py",
+      "git_blob": "32ea72e721ba4b523fbda3d878535b35bbe93e45",
+      "scope": "Primary upstream client uses the HTTPS GetDataset XML endpoint. Its generic download paths and RAW-only filtering are not invoked or copied into this receiver."
+    }
+  ],
+  "runtime": {
+    "python": "3.15.2",
+    "workflow": ".github/workflows/reusable-discovery-intake.yml",
+    "event": "workflow_dispatch",
+    "branch": "main",
+    "repository": "edithatogo/rare-venomics",
+    "repository_id": "1467227964",
+    "runner": "github-hosted Linux",
+    "permissions": "contents:read",
+    "new_runtime_dependencies": [],
+    "dispatch_input": "inspect_proteomexchange_source_metadata",
+    "dispatch_default": false,
+    "cli": [
+      "python",
+      "scripts/proteomexchange_source_inventory.py",
+      "--source-revision",
+      "$GITHUB_SHA",
+      "--work-dir",
+      "$RUNNER_TEMP/proteomexchange-source-inventory-work",
+      "--receipt",
+      "$RUNNER_TEMP/proteomexchange-source-inventory-receipt.json"
+    ],
+    "transport": "Reuse acquisition_batch.download with the fixed HTTPS metadata URL, NoRedirect, closed byte/time/retry bounds, and one private ephemeral XML file.",
+    "lifecycle": "Reuse the reviewed ENA lifecycle pattern: exact current-main checks before and after receiving, tracked clean source closure, new canonical external work, separate new exclusive receipt, and failed receiving if owned cleanup leaves a path.",
+    "xml": "UTF-8 and control validation, reject DTD/entity declarations before stdlib ElementTree parsing, then bounded tree and closed selected-field validation. The existing venomics_metadata.biosamples discipline is reused without changing that module or claiming a generic XML helper."
+  },
+  "projection": {
+    "declaration_denominator": "Exactly the declarations in PXD040300.0-1; not current iProX contents or a complete Bronze backup.",
+    "absent_file_list": "Unknown/undeclared; receipt keeps null counts/files and receiving fails because the observed declaration list is missing.",
+    "present_empty_file_list": "Malformed for the observed schema; receiving fails.",
+    "opaque_file_ids": "SHA256 of UTF-8 'proteomexchange-provider-locator' + NUL + the exact literal declared URI; not file-content hashes.",
+    "retained_fields": [
+      "opaque file ID",
+      "RAW or SEARCH category",
+      "explicit null size/checksum/algorithm/file-version",
+      "actual acquired metadata response size and SHA256",
+      "derived declaration-projection digest",
+      "source/run identity",
+      "fixed error type only"
+    ],
+    "filenames": false,
+    "provider_file_paths": false,
+    "contacts": false,
+    "description": false,
+    "listed_http_data_uris_followed": false,
+    "forced_https_rewrite": false,
+    "payload_transport": false,
+    "current_source_file_denominator": null,
+    "current_repository_inventory_complete": false
+  },
+  "receiving": {
+    "implementation_authored": true,
+    "independent_final_implementation_review": "pending",
+    "tests_executed": false,
+    "hosted_original_response_observed": false,
+    "current_repository_inventory_complete": false,
+    "source_payloads_downloaded": 0,
+    "source_payloads_retained": false,
+    "file_sizes_verified": false,
+    "file_checksums_verified": false,
+    "source_specific_redistribution_rights": "not_established",
+    "publication_authorized": false,
+    "scientific_admission": false,
+    "production_accepted": false
+  }
+}

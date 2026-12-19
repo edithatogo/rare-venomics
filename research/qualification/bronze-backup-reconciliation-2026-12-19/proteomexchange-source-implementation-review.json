@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "review_id": "proteomexchange-announcement-receiver-source-2026-12-19",
+  "source_base_revision": "737972fa1859a9fa8b7b10eadcdc61a9ecea4897",
+  "source_base_tree": "184dd879d313dbc685bc85e475ab4581f24e47d0",
+  "status": "authored_pending_independent_implementation_review_and_hosted_qualification",
+  "scope": "One fixed revisioned PXD040300 announcement metadata receiver for the existing T09 Bronze catalogue consumer.",
+  "contributor": "p0_assets_bronze",
+  "source_bindings": [
+    {
+      "path": "scripts/proteomexchange_source_inventory.py",
+      "size_bytes": 19422,
+      "sha256": "98361cbdc8fbdfce180b25ca5418dfe2005303f01acd50c8f123c4e0fa7c90e8"
+    },
+    {
+      "path": "scripts/tests/test_proteomexchange_source_inventory.py",
+      "size_bytes": 31973,
+      "sha256": "86ed547f31902a81f30a865e3b6e24f6d3101277c34e33d71a9e04f0ad9cb71e"
+    },
+    {
+      "path": "research/qualification/bronze-backup-reconciliation-2026-12-19/proteomexchange-source-metadata-contract.json",
+      "size_bytes": 7891,
+      "sha256": "4d0a48bc35ecc201eae5b8f6d58896bf2ea3e2d58115b45249c1871572140805"
+    }
+  ],
+  "existing_reuse": [
+    {
+      "path": "scripts/acquisition_batch.py",
+      "git_blob": "e86daefec00a1ca485686aa394e2b71644ac09d0",
+      "use": "Unchanged bounded download and NoRedirect; no generic data-source transport added."
+    },
+    {
+      "path": "scripts/ena_source_inventory.py",
+      "git_blob": "4e4b2a76f13285dce32fa4833c4052d68f6e4bec",
+      "use": "Reviewed lifecycle pattern reused in the new module; ENA is not edited or imported as an unrelated provider."
+    },
+    {
+      "path": "scripts/venomics_metadata.py",
+      "git_blob": "3545cf5d4e22d4eaaaddc463014e82461a67e67d",
+      "use": "Existing UTF-8, DTD/entity rejection and ElementTree discipline followed; its parser is embedded in biosamples, not a generic helper."
+    }
+  ],
+  "completed_design_reviews": [
+    {
+      "reviewer": "root",
+      "scope": "Accepted the exact selected primary response plus existing consumer, four-file reservation, closed request, opaque projection, separately labelled rendered-projection hash and original-byte receiving boundary.",
+      "implementation_review": false
+    },
+    {
+      "reviewer": "p1_lake_graph_engine",
+      "reviewer_kind": "separate_agent",
+      "scope": "Independently read the 173-line primary announcement and official 1.4.0 schema, confirmed 33 unique IDs/names/URIs and 32 RAW plus 1 SEARCH, optional versus empty-list semantics, and no ownership overlaps.",
+      "implementation_review": false,
+      "not_human_peer_review": true
+    }
+  ],
+  "implementation_decisions": [
+    "Exact .0-1 request binds the announcement revision; XML formatVersion 1.4.0 is a different field. No nonexistent version CV field is invented.",
+    "The rendered declaration fingerprint is one deterministic canonical JSON projection of exact selected fields. It is not an original-response or source-file hash. No production override exists.",
+    "The listed HTTP locators are validated and hashed only. No payload transfer, forced HTTPS rewrite, schema fetch, generic accession/URL override, publication, or new credentials.",
+    "A missing list yields unknown/null declarations and failed receiving; a present-empty, truncated, duplicated, foreign, malformed or changed declaration set fails.",
+    "Actual received metadata bytes alone receive the hosted response size/SHA. Public receipts never contain names, paths, contacts, descriptions, raw XML or exception messages.",
+    "Work and receipt are distinct new canonical external paths. The final receipt is rechecked and opened exclusively. Cleanup failure or residual work forces failed receiving.",
+    "Current-source guards cover fixed main, exact repository/run/runtime, loaded module paths, tracked source closure, clean checkout and remote main before and after acquisition."
+  ],
+  "authored_tests": {
+    "methods": 32,
+    "fixtures": "Invented 33-row XML matching the observed declaration structure, with synthetic noncredential strings. Tests patch only the expected declaration fingerprint for synthetic positives; a separate locked-contract/digest-change control rejects the synthetic response under the real fingerprint.",
+    "original_raw_byte_fixture": false,
+    "controls": [
+      "opaque projection and unknowns",
+      "canonical ordering without URI rewriting",
+      "absent versus empty declarations",
+      "wrong identities/repository/date/schema",
+      "missing and ambiguous identifiers/containers",
+      "complete count/category/entry-ID membership",
+      "duplicate names/locators",
+      "malformed CV structure",
+      "foreign or ambiguous locators",
+      "changed normalized declaration fingerprint",
+      "malformed/truncated/DTD/entity/oversized/deep XML",
+      "strict contract types and frozen fingerprint",
+      "manual current-main source closure",
+      "foreign runtime/repository/event and git failures",
+      "actual metadata-only transfer path and redirect rejection",
+      "failure-path disclosure",
+      "source advance",
+      "new external path validation",
+      "competing and raced receipts",
+      "parent symlink change",
+      "cleanup residuals/errors",
+      "receipt byte limit"
+    ],
+    "executed": false,
+    "hosted_test_outcome": null
+  },
+  "pending_receiving": [
+    "Independent review of the actual four-file implementation candidate.",
+    "Normal hosted formatting, lint, type, test and installed-hook qualification of the integrated candidate.",
+    "Actual default-off manual current-main receiving of original metadata bytes, exact projection match, source-bound receipt and cleanup.",
+    "Separate review and implementation are required for any current iProX enumeration, source-file size/checksum identity, source payload retention or source-specific rights."
+  ],
+  "workflow_integration": {
+    "owner": "root",
+    "workflow": ".github/workflows/reusable-discovery-intake.yml",
+    "input": "inspect_proteomexchange_source_metadata",
+    "input_default": false,
+    "job": "proteomexchange-source-metadata",
+    "included_in_contribution": false
+  },
+  "tests_executed": false,
+  "live_provider_acquisition_executed": false,
+  "original_response_sha256": null,
+  "current_repository_inventory_complete": false,
+  "source_payloads_downloaded": 0,
+  "public_publication": false,
+  "scientific_admission": false,
+  "production_accepted": false
+}
